@@ -7,12 +7,168 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/corridors-and-decisions.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `c6a57dea82d228f39f28e1dd10dd8a0793b40356a416a896b7e12c3aec5167e3`
-- **Entries**: 95 (6 packs · 76 official_fact · 19 community_experience · S1=68, S2=8, S3=19)
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
+- **Domain SHA-256**: `f90451d217247b97abff0b2f429d4b3b868fa8d613a45cff0a8722050bcc4464`
+- **Entries**: 107 (7 packs · 88 official_fact · 19 community_experience · S1=80, S2=8, S3=19)
 - **Latest checked**: 2026-12-30
 
-## Entries (95)
+## Entries (107)
+
+### Boat hire versus outings under amber rain in Hong Kong (香港水上活动中心租艇与旅程遇黄雨的区别)
+- **ID**: `cdx_a27.corridors_decisions.boat-rental` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: With amber rain at 07:00, hire follows the centre’s reporting procedure and staff decide based on local conditions. Outings including course excursions are cancelled. Check safe access with the centre first.
+- **Summary (ZH)**: 上午7时黄雨警告下，租艇项目仍按中心报到规则，由职员视当地天气决定。旅程包括课程内的旅程取消。先确认交通及安全情况再行动。
+- **Actionable steps**:
+  - With amber rain at 07:00, hire follows the centre’s reporting procedure and staff decide based on local conditions.
+  - Outings including course excursions are cancelled. Check safe access with the centre first.
+- **Pitfalls / warnings**:
+  - 报到不保证下水，不在危险情况下赶路。
+- **Sources**:
+  - [S1] 香港康乐及文化事务署: https://www.lcsd.gov.hk/en/watersport/common/doc/wsc_users_guide_c.pdf#page=1
+
+### Can another camper take a Tsuen Kam booking? (荃锦营地预报转差，能让朋友顶替吗？)
+- **ID**: `cdx_a27.corridors_decisions.camp-name` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Bookings cannot be transferred. The applicant must attend with matching ID. To change the date, pitch or applicant, cancel online or in person at the service office and reapply. Cancelling after 18:00 on the day before arrival may suspend booking privileges for 90 days.
+- **Summary (ZH)**: 名额不能转让，申请人须在营地且姓名与入营证件相符。改日期、营位或申请人须取消原预约再申请，可网上或亲到服务处取消。晚于入营前一天18时取消可能停约90天。
+- **Actionable steps**:
+  - Bookings cannot be transferred. The applicant must attend with matching ID.
+  - For a voluntary change of date, pitch or applicant, cancel online or at the service office and reapply.
+- **Pitfalls / warnings**:
+  - 晚于入营前一天18时取消可能停约90天，取消后不保证能重新订到同一营位。
+- **Sources**:
+  - [S1] 香港渔农自然护理署: https://www.camping.gov.hk/tc/notes.php
+
+### Does a closed Tsuen Kam campsite roll a stay forward? (荃锦营地因风雨关闭后能直接顺延吗？)
+- **ID**: `cdx_a27.corridors_decisions.camp-rebook` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Red or black rain or cyclone signal 3 or higher closes the campsite for the rest of the day. Leave promptly as instructed. All bookings for that day are cancelled. The site reopens on the second calendar day if safe. Check availability and book again.
+- **Summary (ZH)**: 红雨、黑雨或三号或以上风球触发当天余下时间关闭，按指示尽快离营。当天预约自动取消，须重新预约。营地在安全条件下于第二个历日重开，另核实际开放及余位。
+- **Actionable steps**:
+  - Leave promptly as directed. Bookings for that day are cancelled.
+  - Confirm reopening and availability and book again before returning.
+- **Pitfalls / warnings**:
+  - 无自动顺延，不保证次日有位。
+- **Sources**:
+  - [S1] 香港渔农自然护理署: https://www.camping.gov.hk/tc/notes.php
+
+### Moving a Zhuhai Chimelong circus visit because of rain (珠海长隆遇雨想把马戏换到明天)
+- **ID**: `cdx_a27.corridors_decisions.circus-switch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhuhai
+- **Summary (EN)**: Regular circus tickets for use from 7 November 2022 cannot be switched directly to another date, guest or showtime. Check show notices first. For a voluntary change verify refund terms and new availability before cancelling and rebooking.
+- **Summary (ZH)**: 2022年11月7日起使用的常规马戏门票预订成功后不能直接改日期、使用人或场次。查有无官方调整。个人变更先核退票条件和新场余位，再退订重买。
+- **Actionable steps**:
+  - Regular circus tickets for use from 7 November 2022 cannot be switched directly to another date, guest or showtime.
+  - Check show notices first. For a voluntary change verify refund terms and new availability before cancelling and rebooking.
+- **Pitfalls / warnings**:
+  - 不保证免手续费，不套用到特殊停演公告。
+- **Sources**:
+  - [S1] 长隆旅游度假区: https://www.chimelong.com/zh/question/?from=zh-acting-circus
+
+### HKMO Express coach cancellations in severe rain (港澳快线暴雨时该等通知还是退改？)
+- **ID**: `cdx_a27.corridors_decisions.coach-cancel` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong, macau
+- **Summary (EN)**: Red or black rain and signal 8 or higher can trigger short-notice coach or stop cancellations. For an actual coach cancellation under this rule, use the original seller within seven working days from that day for a free change or refund.
+- **Summary (ZH)**: 红黑暴雨、八号或以上风球等影响安全时，港澳快线可临时取消班次或站点。确认班车因此取消后，自当日起七个工作天内到原购票地或平台免费改签或退票。
+- **Actionable steps**:
+  - Red or black rain and signal 8 or higher can trigger short-notice coach or stop cancellations.
+  - For an actual coach cancellation under this rule, use the original seller within seven working days from that day for a free change or refund.
+- **Pitfalls / warnings**:
+  - 仅警告或停靠点变化不能推出整班取消，不适用于其他运营商。
+- **Sources**:
+  - [S1] 港澳快线: https://hkmoexpress.com/announcement/detail?newsId=2
+
+### Storm warnings before and during an HK Phil concert (港乐开演前与演出途中出现恶劣天气怎么办？)
+- **ID**: `cdx_a27.corridors_decisions.concert-weather` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: If a black rain warning or signal 8 or higher is issued three hours before curtain, the concert will not proceed as scheduled. Check HK Phil’s cancellation notices. If black rain or signal 8 starts during the concert, patrons may leave or stay after an announcement. The performance continues.
+- **Summary (ZH)**: 若开演前三小时发出黑雨或八号及以上风球，港乐演出不按原计划举行，请查官网取消通知。演出中才发黑雨或八号风球，现场会宣布可选择离开或留下，演出继续。
+- **Actionable steps**:
+  - Check HK Phil’s cancellation notices if black rain or signal 8 or higher is issued three hours before curtain.
+  - If black rain or signal 8 begins during the concert, follow the announcement and choose whether to leave or stay.
+- **Pitfalls / warnings**:
+  - 不推断离席可退票、再次入场或获交通补偿。
+- **Sources**:
+  - [S1] 香港管弦乐团: https://www.hkphil.org/what-s-on/tickets/special-announcement
+
+### Signal 8 after entering the Hong Kong Palace Museum (香港故宫入馆后升八号风球，弹性票怎么办？)
+- **ID**: `cdx_a27.corridors_decisions.cyclone-used` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: The museum closes immediately on signal 8 or higher during opening hours. All basic tickets for the day and used flexible tickets gain 60 days from that date. Keep the ticket and check reopening before returning within validity.
+- **Summary (ZH)**: 开馆期间升八号或以上风球即闭馆。当天所有基本票及已使用的弹性时段票自受影响日起延长60日。保留原票，核对开放日后在有效期内凭原票入场。
+- **Actionable steps**:
+  - The museum closes immediately on signal 8 or higher during opening hours. All basic tickets for the day and used flexible tickets gain 60 days from that date.
+  - Keep the ticket and check reopening before returning within validity.
+- **Pitfalls / warnings**:
+  - 不推断未使用弹性票也获此延期，不含交通费处理。
+- **Sources**:
+  - [S1] 香港故宫文化博物馆: https://www.hkpm.org.hk/sc/visit/plan-your-visit
+
+### Which Guangzhou Chimelong rain options are inside my park? (广州长隆入园后下雨，哪些备选在本园内？)
+- **ID**: `cdx_a27.corridors_decisions.guangzhou-indoor` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Safari Park lists koalas and pandas indoors. Birds Park lists the nocturnal and magical creature exhibits. Paradise lists a 4D cinema. Confirm outdoor rides after rain during operating hours.
+- **Summary (ZH)**: 动物世界可先查考拉乐园和熊猫乐园，飞鸟乐园查夜行馆和奇妙精灵馆。欢乐世界另有四维影院等，雨停后在营业时间内再核室外设施。
+- **Actionable steps**:
+  - Safari Park lists koalas and pandas indoors. Birds Park lists the nocturnal and magical creature exhibits.
+  - Paradise lists a 4D cinema. Confirm outdoor rides after rain during operating hours.
+- **Pitfalls / warnings**:
+  - 不承诺可跨园、项目在开或门票可改日。
+- **Sources**:
+  - [S1] 长隆旅游度假区: https://www.chimelong.com/question/
+
+### A rain closure affecting a Wuhan day trip and hotel (武汉周边暴雨闭园，酒店和门票怎么协商？)
+- **ID**: `cdx_a27.corridors_decisions.hubei-closure` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: Hubei’s tourism department recommends keeping warnings, closure notices, orders and receipts. Ask each provider about unused costs or postponement. If unresolved, seek coordination via 12345 or 12315.
+- **Summary (ZH)**: 湖北文旅厅建议保留预警、闭园公告、订单及支付凭证，向酒店、平台或景区协商未发生费用退款或延期。协商不成可联系12345或12315请求协调。
+- **Actionable steps**:
+  - Hubei’s tourism department recommends keeping warnings, closure notices, orders and receipts. Ask each provider about unused costs or postponement.
+  - If unresolved, seek coordination via 12345 or 12315.
+- **Pitfalls / warnings**:
+  - 仅转述主管部门办事建议，不认定个案或承诺全退。
+- **Sources**:
+  - [S1] 湖北省文化和旅游厅: https://wlt.hubei.gov.cn/hdjl/lxgs/202609/t20260904_6008044.shtml
+
+### Rain and a Shiliupu cruise booked through Suishenxing (雨天想退随申行十六铺游船票)
+- **ID**: `cdx_a27.corridors_decisions.pujiang-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The Suishenxing FAQ requires day or night cruise tickets to be unused, unactivated and unexpired for refunds. Check order status. The boarding QR uses the pickup code and booking phone number. Missing the boat alone does not establish eligibility.
+- **Summary (ZH)**: 随申行浦江游览日航、夜游退款条件为未使用、未激活、未过期。先核订单状态，预约二维码须以取票码和下单手机号兑换，不能仅凭未上船判断。
+- **Actionable steps**:
+  - The Suishenxing FAQ requires day or night cruise tickets to be unused, unactivated and unexpired for refunds.
+  - Check order status. The boarding QR uses the pickup code and booking phone number. Missing the boat alone does not establish eligibility.
+- **Pitfalls / warnings**:
+  - 未说明兑换是否即激活，也不替代船方临时停航规定。
+- **Sources**:
+  - [S1] 上海市交通委员会: https://jtw.sh.gov.cn/zsk/20250207/41c7395639a94fee90bc53415e4d6b1d.html
+
+### Returning to Hong Kong Railway Museum after a cyclone downgrade (香港铁路博物馆风球降级后还值得折返吗？)
+- **ID**: `cdx_a27.corridors_decisions.rail-clearance` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: After signal 8 or higher clears or drops to 3 or below, service resumes within two hours if conditions permit and at least three hours remain. With less than three hours left the museum stays closed for the day. Check before travelling.
+- **Summary (ZH)**: 八号或以上信号取消或降至三号或以下，距正常闭馆至少三小时且条件允许，才会在两小时内恢复。不足三小时则当天不再开放，核实后再出发。
+- **Actionable steps**:
+  - After signal 8 or higher clears or drops to 3 or below, service resumes within two hours if conditions permit and at least three hours remain.
+  - With less than three hours left the museum stays closed for the day. Check before travelling.
+- **Pitfalls / warnings**:
+  - 不按香港故宫的开馆阈值计算。
+- **Sources**:
+  - [S1] 香港文化博物馆: https://www.heritagemuseum.gov.hk/en/branch_museum/railway.html
+
+### Unused Hong Kong Palace Museum basic tickets during black rain (香港故宫黑雨下的未用基本票)
+- **ID**: `cdx_a27.corridors_decisions.rain-not-used` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Black rain before opening delays access. After opening the museum offers limited indoor service and suspends outdoor activities. Keep the original unused basic ticket for that day. Validity extends 60 days from the affected date. Flexible tickets are excluded.
+- **Summary (ZH)**: 黑雨在开馆前生效则暂不开，开馆后生效则馆内有限服务、户外暂停。未用即日基本票自受影响当日起延长60日，保留原票。弹性时段票不适用。
+- **Actionable steps**:
+  - Black rain before opening delays access. After opening the museum offers limited indoor service and suspends outdoor activities.
+  - Keep the original unused basic ticket for that day. Validity extends 60 days from the affected date. Flexible tickets are excluded.
+- **Pitfalls / warnings**:
+  - 不套用到已使用基本票或八号风球。
+- **Sources**:
+  - [S1] 香港故宫文化博物馆: https://www.hkpm.org.hk/sc/visit/plan-your-visit
 
 ### Which MTR interchange for Shenzhen Bay or Huanggang early on New Year’s Day? (元旦凌晨从港铁换车，深圳湾和皇岗各走哪站？)
 - **ID**: `cdx_a7.corridors_decisions.border-night-buses` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-02
@@ -572,7 +728,7 @@
 - **Summary (EN)**: The New Year break is 1–3 January 2027. A new rail timetable took effect on 28 December 2026, affecting some stops and times.
 - **Summary (ZH)**: 元旦放假1月1日至3日。铁路已于2026年12月28日启用新运行图，部分列车时刻和停站可能变化。
 - **Actionable steps**:
-  - confirm your train, stops and onward connection in 12306.
+  - Confirm your train, stops and onward connection in 12306.
 - **Pitfalls / warnings**:
   - 旧行程截图不能证明当前停站。
 - **Sources**:

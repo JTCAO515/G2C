@@ -3,16 +3,16 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
+  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
   "total_domains": 16,
-  "total_packs": 122,
-  "total_entries": 1918,
+  "total_packs": 216,
+  "total_entries": 3142,
   "evidence_counts": {
-    "official_fact": 1715,
+    "official_fact": 2939,
     "community_experience": 203
   },
   "source_tier_counts": {
-    "S1": 1641,
+    "S1": 2865,
     "S2": 74,
     "S3": 203
   },
@@ -23,19 +23,19 @@
       "title_en": "Accessibility, Senior & Solo Travel in China",
       "title_zh": "无障碍、银发长辈与独自游中国",
       "description_en": "Step-free transit access, senior admission discounts, solo traveler safety & compliant connectivity facts.",
-      "pack_count": 7,
-      "entry_count": 98,
+      "pack_count": 12,
+      "entry_count": 164,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 89,
+        "official_fact": 155,
         "community_experience": 9
       },
       "source_tier_counts": {
-        "S1": 87,
+        "S1": 153,
         "S2": 2,
         "S3": 9
       },
-      "domain_sha256": "f07f22f4c6a90c0aedc718b8b1de7306d72d0eb3b0d76a902feb388c7c74e1e9"
+      "domain_sha256": "c2cd8bd5788bcb443178ec85b6851f8bf913a338227dd8d37f8236ac66a686fd"
     },
     {
       "domain_dir": "attractions-booking-master",
@@ -43,19 +43,19 @@
       "title_en": "China Attractions Foreign-Passport Booking Rules",
       "title_zh": "中国核心景区外籍护照预约总库",
       "description_en": "Official advance booking windows, Beijing-time release rules, closures and official-only zero-commission portals.",
-      "pack_count": 10,
-      "entry_count": 199,
+      "pack_count": 16,
+      "entry_count": 277,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 199,
+        "official_fact": 277,
         "community_experience": 0
       },
       "source_tier_counts": {
-        "S1": 172,
+        "S1": 250,
         "S2": 27,
         "S3": 0
       },
-      "domain_sha256": "54dd82c71670d376d17d3a9d41a6434b83d67b10b0fb666f34a5ff823f1ec688"
+      "domain_sha256": "4a7259933a59002c0e3b33bb29996ee64e7ceef7f9063478973fba9ddffcebac"
     },
     {
       "domain_dir": "care-and-wellness",
@@ -63,19 +63,19 @@
       "title_en": "Public 3A Hospital Admin & Non-Clinical Wellness Navigation",
       "title_zh": "公立三甲国际部行政导诊与合规康养边界",
       "description_en": "Strictly non-clinical public hospital administrative navigation, GB/T 47801-2026 escort boundaries, insurance GOP and 120 triage.",
-      "pack_count": 6,
-      "entry_count": 73,
+      "pack_count": 10,
+      "entry_count": 125,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 69,
+        "official_fact": 121,
         "community_experience": 4
       },
       "source_tier_counts": {
-        "S1": 69,
+        "S1": 121,
         "S2": 0,
         "S3": 4
       },
-      "domain_sha256": "b5a2b243adbc2d776325545216498c1dacb279f40ea53e2adebf4e9960aa425c",
+      "domain_sha256": "b501c73904eb07ef36ec62c8b406ecbaf32805eea4fb5a297aa1ea6cb6964753",
       "scope_notice": "Non-clinical administrative information only — not medical advice, diagnosis, or treatment guidance. For medical emergencies in mainland China, call 120."
     },
     {
@@ -104,19 +104,19 @@
       "title_en": "China Corridors, Seasons, Holidays & Layover Decisions",
       "title_zh": "中国经典走廊、官假热力与中转决策矩阵",
       "description_en": "2026–2027 public holidays and make-up workdays, regional weather hazards, classic multi-day corridors and 6–24h layovers.",
-      "pack_count": 6,
-      "entry_count": 95,
+      "pack_count": 7,
+      "entry_count": 107,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 76,
+        "official_fact": 88,
         "community_experience": 19
       },
       "source_tier_counts": {
-        "S1": 68,
+        "S1": 80,
         "S2": 8,
         "S3": 19
       },
-      "domain_sha256": "c6a57dea82d228f39f28e1dd10dd8a0793b40356a416a896b7e12c3aec5167e3"
+      "domain_sha256": "f90451d217247b97abff0b2f429d4b3b868fa8d613a45cff0a8722050bcc4464"
     },
     {
       "domain_dir": "events-cruise-gba",
@@ -124,19 +124,19 @@
       "title_en": "Events, Cruise Ports & Greater Bay Area Crossings",
       "title_zh": "节庆演出、邮轮母港与粤港澳大湾区跨境",
       "description_en": "15-day cruise visa-free ports, GBA cross-border ferries/rail and major seasonal festivals.",
-      "pack_count": 5,
-      "entry_count": 70,
+      "pack_count": 8,
+      "entry_count": 106,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 60,
+        "official_fact": 96,
         "community_experience": 10
       },
       "source_tier_counts": {
-        "S1": 57,
+        "S1": 93,
         "S2": 3,
         "S3": 10
       },
-      "domain_sha256": "4f0ac172b928a6730c9f6dc5dc6023986ccac7c8e7316428dae839d410137095"
+      "domain_sha256": "0672d3154e8414a7a7801c755f5898bd229ca8423ab261ccc75c1d84a794d20b"
     },
     {
       "domain_dir": "experiences-nightlife-family",
@@ -144,19 +144,19 @@
       "title_en": "Cultural Experiences, Nightlife & Family Travel",
       "title_zh": "文化体验、夜游与亲子家庭出行",
       "description_en": "Family museum pacing, age-based child ticket rules, cultural performances and evening neighborhood tips.",
-      "pack_count": 7,
-      "entry_count": 93,
+      "pack_count": 12,
+      "entry_count": 159,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 77,
+        "official_fact": 143,
         "community_experience": 16
       },
       "source_tier_counts": {
-        "S1": 71,
+        "S1": 137,
         "S2": 6,
         "S3": 16
       },
-      "domain_sha256": "08c508f22f88539a19e4c23567c059a01f3a2f3be89a1845387b70f80d332b62"
+      "domain_sha256": "35f46670ef688ed01e57ba07c7a5f0033fe6a22ddc58b9db7c83f8e16b0b23db"
     },
     {
       "domain_dir": "food-and-allergens",
@@ -164,19 +164,19 @@
       "title_en": "Chinese Cuisine Allergens, Halal & Vegetarian Dining",
       "title_zh": "中国菜系过敏原、清真与素食餐饮矩阵",
       "description_en": "Regional hidden allergens, Halal (清真) verification, vegetarian/Buddhist dining and kitchen communication phrases.",
-      "pack_count": 9,
-      "entry_count": 139,
+      "pack_count": 22,
+      "entry_count": 311,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 101,
+        "official_fact": 273,
         "community_experience": 38
       },
       "source_tier_counts": {
-        "S1": 101,
+        "S1": 273,
         "S2": 0,
         "S3": 38
       },
-      "domain_sha256": "936f8e8e5e38338f1aa20d9aea227a17339fdc908830bbdea84ad8cabf6ead03",
+      "domain_sha256": "42ba1f8e6707c05d4f8288cfe70370ec26096c3dfdd6ab2241fec3a674474b9d",
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
     },
     {
@@ -185,19 +185,19 @@
       "title_en": "Long-Stay Living, Permits & 24-Hour Accommodation Registration",
       "title_zh": "长居签证、24小时住宿登记与生活合规",
       "description_en": "Article 39 24-hour accommodation registration portals, residence permits, banking, leasing and 183-day tax rules.",
-      "pack_count": 17,
-      "entry_count": 312,
+      "pack_count": 31,
+      "entry_count": 499,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 304,
+        "official_fact": 491,
         "community_experience": 8
       },
       "source_tier_counts": {
-        "S1": 304,
+        "S1": 491,
         "S2": 0,
         "S3": 8
       },
-      "domain_sha256": "fe75c931ea3135f9bafee4c054b92d4d74bdbbf2bbfe1afc463f2ce03f53957c",
+      "domain_sha256": "6716073cc43922e271dd12616d68d57343deb495c7266331b58b27904e719f1c",
       "scope_notice": "Informational reference compiled from official Chinese government notices — not formal legal or tax advice. Confirm binding requirements with NIA (12367) or local authorities."
     },
     {
@@ -206,19 +206,19 @@
       "title_en": "Foreign-Card Mobile Payments, Departure Tax Refund & Shopping",
       "title_zh": "外卡移动支付、离境退税与合规购物",
       "description_en": "Weixin Pay & Alipay foreign-card rules, RMB 200 fee thresholds, 11%/8% departure VAT refund, instant refund and e-CNY.",
-      "pack_count": 9,
-      "entry_count": 134,
+      "pack_count": 19,
+      "entry_count": 261,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 130,
+        "official_fact": 257,
         "community_experience": 4
       },
       "source_tier_counts": {
-        "S1": 129,
+        "S1": 256,
         "S2": 1,
         "S3": 4
       },
-      "domain_sha256": "80504f478750f7491a79550af510d8c318c97436e844a334e1fedb78a0309a23"
+      "domain_sha256": "fe8a125c9a897119993b99e94e575598bbd00eb03dfffbfa71b94baf328500ea"
     },
     {
       "domain_dir": "policies-and-safety",
@@ -226,19 +226,19 @@
       "title_en": "Entry Policies, CAAC 3C Aviation, 12306 Rail & Safety",
       "title_zh": "入境免签、民航3C充电宝、12306铁路与应急安全",
       "description_en": "50-country 30-day & 57-country 240h transit policies, CAAC 3C power bank ban, 12306 refund/luggage rules and embassies.",
-      "pack_count": 6,
-      "entry_count": 104,
+      "pack_count": 10,
+      "entry_count": 156,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 95,
+        "official_fact": 147,
         "community_experience": 9
       },
       "source_tier_counts": {
-        "S1": 95,
+        "S1": 147,
         "S2": 0,
         "S3": 9
       },
-      "domain_sha256": "c16f8e9b685d86ff5775b1c280abccf45bd682880072270faf77ff31254455c4",
+      "domain_sha256": "01fe5d68f20ad035a8053cb44a0f12d7735d57f6f0e0a2a275e8437989e21066",
       "scope_notice": "Informational reference compiled from official notices — not formal legal or medical advice. Border admission is always at the discretion of immigration officers; emergencies: 110/120/119/12367."
     },
     {
@@ -247,19 +247,19 @@
       "title_en": "Connectivity (eSIM/SIM/+86), Visitor Apps & On-Trip Logistics",
       "title_zh": "通讯eSIM/+86、入境必备App与在华物流服务",
       "description_en": "Passport SIM/eSIM rules, luggage storage/shipping, mini-programs working without +86 and 12345 citizen hotlines.",
-      "pack_count": 10,
-      "entry_count": 192,
+      "pack_count": 21,
+      "entry_count": 335,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 176,
+        "official_fact": 319,
         "community_experience": 16
       },
       "source_tier_counts": {
-        "S1": 176,
+        "S1": 319,
         "S2": 0,
         "S3": 16
       },
-      "domain_sha256": "5d62ccbdf7444479f80a38b01ccf4f49bbdeabc643e6c40595a1d25540cc50ba"
+      "domain_sha256": "0ef5f9429a7439311018e49a860daf0fb02c7e34342ed55a40cf8bc1e902e489"
     },
     {
       "domain_dir": "sourcing-and-trade-fairs",
@@ -267,19 +267,19 @@
       "title_en": "Canton Fair, Yiwu & China Trade Fair Sourcing",
       "title_zh": "广交会、义乌与在华商贸采购指南",
       "description_en": "Canton Fair buyer badges, Yiwu International Trade City operations, sample customs and business payment rules.",
-      "pack_count": 6,
-      "entry_count": 71,
+      "pack_count": 8,
+      "entry_count": 97,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 64,
+        "official_fact": 90,
         "community_experience": 7
       },
       "source_tier_counts": {
-        "S1": 61,
+        "S1": 87,
         "S2": 3,
         "S3": 7
       },
-      "domain_sha256": "4f79f3e42d9053221e851d063e52454178ff210dc1b00bac71cdd9f6e0954ac0"
+      "domain_sha256": "2eb2b5bca782287958ad79bff097b57b1e7e10eaca6048a7a0b992f80c313b3a"
     },
     {
       "domain_dir": "transit-hubs-and-ports-240h",
@@ -287,19 +287,19 @@
       "title_en": "240-Hour Visa-Free Transit, 65 Open Ports & Mega Airports",
       "title_zh": "240小时过境免签、65个口岸与大型枢纽机场运作",
       "description_en": "65 open ports across 24 provinces, 6 city-restricted provinces, A->CN->B third-region routing and airside/landside airport operations.",
-      "pack_count": 5,
-      "entry_count": 60,
-      "latest_checked_on": "2026-12-29",
+      "pack_count": 6,
+      "entry_count": 74,
+      "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 54,
+        "official_fact": 68,
         "community_experience": 6
       },
       "source_tier_counts": {
-        "S1": 51,
+        "S1": 65,
         "S2": 3,
         "S3": 6
       },
-      "domain_sha256": "607c05c32c14f4a3042f4764f9bdc65133be6cf2fb66037da417e7ce86031f1c"
+      "domain_sha256": "d939a2f3c8c5b444195ecfc4039d0ad59b68f6fede7ec82355e0c03c5aaa77f2"
     },
     {
       "domain_dir": "transport",
@@ -307,19 +307,19 @@
       "title_en": "China High-Speed Rail Stations, Airports, Metro & DiDi",
       "title_zh": "中国高铁枢纽站、国际机场、地铁与打车出行",
       "description_en": "Tier-1 & regional airport transfers, HSR mega-station layouts, metro contactless card tap rules and ride-hailing.",
-      "pack_count": 9,
-      "entry_count": 139,
+      "pack_count": 20,
+      "entry_count": 281,
       "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 131,
+        "official_fact": 273,
         "community_experience": 8
       },
       "source_tier_counts": {
-        "S1": 121,
+        "S1": 263,
         "S2": 10,
         "S3": 8
       },
-      "domain_sha256": "99901709a2b25261f39f00bee636f3d6682346482f22a74cc4e3d35d9e90b5b5"
+      "domain_sha256": "4fa68cfb9500e65713d3207aa8fbaef1c7059ae97ffecdb8785096d1e2b68e04"
     },
     {
       "domain_dir": "winter-ski-and-outdoor",
@@ -327,19 +327,19 @@
       "title_en": "Winter Ski Resorts, National Parks & High-Altitude Treks",
       "title_zh": "北方与新疆滑雪、国家公园与高海拔徒步安全",
       "description_en": "Northeast & Xinjiang ski resorts, national park entry logistics, high-altitude pacing and border-permit boundaries.",
-      "pack_count": 5,
-      "entry_count": 58,
-      "latest_checked_on": "2026-12-29",
+      "pack_count": 9,
+      "entry_count": 109,
+      "latest_checked_on": "2026-12-30",
       "evidence_counts": {
-        "official_fact": 55,
+        "official_fact": 106,
         "community_experience": 3
       },
       "source_tier_counts": {
-        "S1": 45,
+        "S1": 96,
         "S2": 10,
         "S3": 3
       },
-      "domain_sha256": "4f11e19b948a63465f44ae9e140193e962d3b0a6457db964b2c8f5946c83b1fe"
+      "domain_sha256": "1a79fec7f41de2edf7d96e449cb4a364b417e20c19ffe7360bcced239c847a43"
     }
   ]
 }

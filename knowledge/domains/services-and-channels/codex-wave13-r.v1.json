@@ -1,0 +1,763 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave13-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r14.services_channels.skypearl-old-number",
+      "domain": "services_channels",
+      "subtopic": "account_recovery",
+      "tags": [
+        "南航明珠",
+        "Sky Pearl Club",
+        "China Southern"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南航明珠初始密码忘了，入会时登记的手机号也已停用",
+      "title_en": "Forgot your Sky Pearl password after losing access to your registered phone number?",
+      "summary_zh": "南航明珠俱乐部网站「登录 → 忘记密码」可在原登记手机停用时尝试在线身份认证。已办身份认证的会员也可在南航 App 的「我 → 会员登录 → 找回密码」办理。",
+      "summary_en": "If the mobile number you registered with Sky Pearl is no longer active, try online identity verification through Forgot Password on the club website. Previously verified members can also use Me → Member Login → Retrieve Password in the China Southern app.",
+      "applicability": {
+        "who": "南航明珠会员",
+        "when": "原手机停用",
+        "conditions": [
+          "限明珠会员密码"
+        ],
+        "limitations": [
+          "不保证外国证件线上识别成功，恢复会员密码不会更改已出票资料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如还要更改会员资料，向南航95539核实，境外可拨 +86-20-95539。",
+        "「旧号已停用，护照能走哪种会员核验？」"
+      ],
+      "actionable_steps_en": [
+        "For profile changes ask China Southern at 95539 or +86-20-95539 from overseas.",
+        "“The old line is inactive. Which membership check accepts my passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证外国证件线上识别成功，恢复会员密码不会更改已出票资料。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "club": "Sky Pearl",
+        "alternative": "online identity verification",
+        "international_help": "+862095539"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/club/1aa5mb0k0mnhf.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "初始密码问答列旧手机号停用时的在线身份认证及已认证会员App入口。"
+        },
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/club/1aa5meegrk8i.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "更改个人资料的咨询渠道包括南航销售服务热线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r14.services_channels.cx-login-voice",
+      "domain": "services_channels",
+      "subtopic": "account_recovery",
+      "tags": [
+        "国泰航空",
+        "Cathay",
+        "SMS OTP",
+        "Passkey"
+      ],
+      "cities": [
+        "hongkong",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国泰登录已通过密码，漫游短信仍收不到",
+      "title_en": "Cathay sign-in requests a code after the password",
+      "summary_zh": "国泰登录可能因双重验证或异常活动要求验证。若显示 I didn’t receive a code，可看是否提供语音电话或其他身份验证。",
+      "summary_en": "Cathay may prompt for extra verification due to two-factor settings or unusual activity. If I didn’t receive a code appears, check for a voice call or another offered method.",
+      "applicability": {
+        "who": "本人国泰会员",
+        "when": "短信失败但仍能接听电话",
+        "conditions": [
+          "仅限国泰实际显示的选项"
+        ],
+        "limitations": [
+          "无法保证必有电话选项或换邮箱能解除此次验证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "只用国泰页面列出的本人验证方式，没选项时联系官方支持。",
+        "「我能接电话但短信收不到，可以用语音验证吗？」"
+      ],
+      "actionable_steps_en": [
+        "Use only the options offered for your account. Contact Cathay if none work.",
+        "“I can receive calls but no texts. Is voice verification available?”"
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证必有电话选项或换邮箱能解除此次验证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "provider": "Cathay",
+        "challenge": [
+          "two-factor",
+          "unusual activity"
+        ],
+        "voice": "if offered"
+      },
+      "sources": [
+        {
+          "url": "https://www.cathaypacific.com/cx/en_HK/faqs/cathay-membership-programme/sign-in-account-security/sign-in/why-am-i-asked-to-enter-a-one-time-verification-code-when-signing-in-what-should-i-do-if-i-cant-receive-it.html",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "登录异常可能触发通行密钥或短信挑战，未收码选项可能提供电话或其他验证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r14.services_channels.gd-telecom-reactivate",
+      "domain": "services_channels",
+      "subtopic": "account_recovery",
+      "tags": [
+        "广东电信",
+        "China Telecom Guangdong",
+        "客户密码"
+      ],
+      "cities": [
+        "guangzhou",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广东电信冻结过的客户密码能在网上重新激活吗",
+      "title_en": "Reactivating a frozen Guangdong Telecom customer password",
+      "summary_zh": "广东电信区分普通权限和高级权限。前者可在网上营业厅重新激活，后者须凭有效身份证件去电信营业厅。",
+      "summary_en": "Guangdong Telecom allows online reactivation for ordinary customer passwords. Higher-privilege passwords require valid ID at a Telecom service outlet.",
+      "applicability": {
+        "who": "广东电信实名客户",
+        "when": "曾主动冻结或取消客户密码",
+        "conditions": [
+          "仅限广东公司该类客户密码"
+        ],
+        "limitations": [
+          "不同于补 SIM 卡或恢复手机解锁码，护照受理网点须核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查原权限类型，确认哪家营业厅可核验原登记证件。",
+        "「我曾冻结客户密码，原来是哪种权限？」"
+      ],
+      "actionable_steps_en": [
+        "Check your previous access level and which outlet accepts the registered document.",
+        "“I froze the service password. Which permission level did it have?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不同于补 SIM 卡或恢复手机解锁码，护照受理网点须核实。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "ordinary": "online service hall",
+        "advanced": "in person with valid ID"
+      },
+      "sources": [
+        {
+          "url": "https://m.gd.189.cn/support/servguide/2011/12/05/32700.htm",
+          "publisher": "中国电信广东公司",
+          "tier": "S1",
+          "excerpt": "客户密码冻结或取消后，普通权限可网厅重新激活，高级权限限持有效证件至营业厅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r14.services_channels.huawei-linked-id",
+      "domain": "services_channels",
+      "subtopic": "account_recovery",
+      "tags": [
+        "HUAWEI ID",
+        "华为账号",
+        "Account change request"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "华为账号换境外号码，旧手机还登录着怎么办",
+      "title_en": "HUAWEI ID recovery with an old signed-in phone",
+      "summary_zh": "原号码或关联邮箱已不可用时，按华为指引提交账号变更请求。仍登录可从设置中打开华为账号个人信息，进入电话变更。未登录可从登录页帮助进入更改手机号或邮箱。",
+      "summary_en": "If the linked contact is unusable, submit a HUAWEI ID account change request. On a signed-in device use Personal info → Phone → Change. Otherwise use Help on the sign-in page to change phone or email.",
+      "applicability": {
+        "who": "华为国际支持页面适用用户",
+        "when": "换号后无法接原渠道验证码",
+        "conditions": [
+          "以本人设备和账号地区界面为准"
+        ],
+        "limitations": [
+          "新号码仍须经审核，不承诺即时恢复。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若原号码仍可用，按重设页核对加号和国家码，避免把格式问题当作停号。",
+        "「旧号码停用了，在哪提交联系方式变更请求？」"
+      ],
+      "actionable_steps_en": [
+        "If the original line works, check the plus sign and country code on the reset form.",
+        "“My old number was disconnected. Where do I request a contact change?”"
+      ],
+      "pitfalls_or_warnings": [
+        "新号码仍须经审核，不承诺即时恢复。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "provider": "HUAWEI ID",
+        "signed_in_path": "Personal info → Phone → Change",
+        "signed_out_path": "Help → Change phone number/email address"
+      },
+      "sources": [
+        {
+          "url": "https://consumer.huawei.com/en/support/content/en-us00770241/",
+          "publisher": "HUAWEI Support Global",
+          "tier": "S1",
+          "excerpt": "原联系方式是否可用决定密码重设路径，国际号码需含加号与国家码。"
+        },
+        {
+          "url": "https://consumer.huawei.com/en/support/content/en-us00770246/",
+          "publisher": "HUAWEI Support Global",
+          "tier": "S1",
+          "excerpt": "无法使用原手机或邮箱时提交账号变更请求，区分已登录与未登录设备。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r14.services_channels.xiaomi-recovery-mail",
+      "domain": "services_channels",
+      "subtopic": "account_recovery",
+      "tags": [
+        "小米账号",
+        "Mi Account",
+        "Xiaomi Account",
+        "安全邮箱"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "小米账号原号码停用，安全邮箱还能用",
+      "title_en": "Recover a Xiaomi account with the linked recovery email",
+      "summary_zh": "重设小米账号密码时，手机无法收码可选择其他验证方式，使用已绑定的安全邮箱。如原验证方式都不可用，按 Reset your recovery phone 提交资料审核。",
+      "summary_en": "On Xiaomi’s reset page choose another verification method and use the linked recovery email if the phone is unavailable. If existing methods fail, use Reset your recovery phone to request a review.",
+      "applicability": {
+        "who": "本人小米国际账号用户",
+        "when": "旅行换机后丢号",
+        "conditions": [
+          "仅限官方恢复页实际提供的路径"
+        ],
+        "limitations": [
+          "随意新建的邮箱不能代替绑定邮箱，申诉不保证通过。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认原安全邮箱能访问，再按官方流程处理密码或恢复号码。",
+        "「我只能用原绑定邮箱，可以选邮件验证吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check access to the linked inbox and follow the official flow for the password or recovery number.",
+        "“I still have the linked email. Can I verify there?”"
+      ],
+      "pitfalls_or_warnings": [
+        "随意新建的邮箱不能代替绑定邮箱，申诉不保证通过。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "provider": "Xiaomi",
+        "mailbox": "previously linked",
+        "no_access": "Reset your recovery phone"
+      },
+      "sources": [
+        {
+          "url": "https://www.mi.com/global/support/faq/details/KA-07094/",
+          "publisher": "Xiaomi Global Support",
+          "tier": "S1",
+          "excerpt": "小米全球支持列更换验证方法、使用绑定安全邮箱和恢复手机审核申请。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r14.services_channels.samsung-pending-change",
+      "domain": "services_channels",
+      "subtopic": "account_recovery",
+      "tags": [
+        "Samsung account",
+        "三星账号",
+        "Two-step verification"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "三星两步验证换号已提交，重提能加快吗",
+      "title_en": "Pending Samsung two-step number change",
+      "summary_zh": "按三星美国支持页，原号码变更后可在未收到验证码提示下选择更改号码。审核流程可长达两周，完成前重复提交会重算等待时间。",
+      "summary_en": "Samsung US lists a phone change option under the missing-code prompt. Verification may take up to two weeks. Another request before completion restarts that timeline.",
+      "applicability": {
+        "who": "适用三星美国支持流程的旅客",
+        "when": "旧号停用且已有待处理申请",
+        "conditions": [
+          "不推及所有地区"
+        ],
+        "limitations": [
+          "不可把预计时间作为承诺，也不要因赶行程反复提交。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看通知及本人其他已登录 Galaxy 的验证选项。",
+        "「换号还在审核，可以查原申请吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check notices and any other Galaxy device already signed into your account.",
+        "“Can you check the pending change without restarting it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不可把预计时间作为承诺，也不要因赶行程反复提交。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "provider": "Samsung US",
+        "published_review_weeks": 2,
+        "resubmission_restarts": true
+      },
+      "sources": [
+        {
+          "url": "https://www.samsung.com/us/support/answer/ANS10001596/",
+          "publisher": "Samsung US Support",
+          "tier": "S1",
+          "excerpt": "三星美国支持页说明可用另一已登录Galaxy，旧号重置经审核，重复提交会重算等待。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r14.services_channels.wallet-card",
+      "domain": "services_channels",
+      "subtopic": "device_migration",
+      "tags": [
+        "Apple Wallet",
+        "大陆交通卡"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "换机后旧 iPhone 也显示大陆交通卡",
+      "title_en": "Mainland transit card still visible on an old iPhone",
+      "summary_zh": "大陆交通卡在 Apple 钱包一次只能用于一台设备。直接转移需要旧机在附近联网，转移后旧卡可能仍显示但不能用。",
+      "summary_en": "A mainland transit card can be active in Apple Wallet on only one device. Direct transfer needs the old phone nearby and online. Its old entry may remain visible but disabled.",
+      "applicability": {
+        "who": "本人交通卡持有人",
+        "when": "换机后旧 iPhone 也显示大陆交通卡",
+        "conditions": [
+          "限支持的大陆交通卡"
+        ],
+        "limitations": [
+          "不推断旧机丢失后也可用此方法。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "新机钱包添加卡片时查找旧卡，先核实状态。",
+        "「旧卡还显示，哪台设备能刷？」"
+      ],
+      "actionable_steps_en": [
+        "Check Cards Found For You when adding a card on the new phone.",
+        "“The old card is still visible. Which device can tap in?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断旧机丢失后也可用此方法。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "active_devices": "one",
+        "old_device": "nearby and online"
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-us/108373",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "陆内交通卡仅能在一台设备使用，直接迁移需旧机在附近联网。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r14.services_channels.octopus-restoration",
+      "domain": "services_channels",
+      "subtopic": "device_migration",
+      "tags": [
+        "旅客八达通",
+        "Octopus App for Tourists"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港旅客八达通换机后怎么恢复原卡",
+      "title_en": "Recovering a tourist Octopus on a replacement iPhone",
+      "summary_zh": "遗失旧机后，可通过Apple账户页面或查找功能移除八达通卡，再用相同Apple账户在兼容设备恢复已备份的卡。正常转移保留卡号及余额。",
+      "summary_en": "After losing the old device, remove the Octopus card via your Apple Account page or Find My. Restore the backup using the same Apple Account. Transfer retains the number and value.",
+      "applicability": {
+        "who": "旅客八达通用户",
+        "when": "香港旅客八达通换机后怎么恢复原卡",
+        "conditions": [
+          "适用的iPhone或Apple Watch"
+        ],
+        "limitations": [
+          "只处理卡片，不解除设备查找保护。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实原账户和卡片备份。",
+        "「能核实原八达通的备份吗？」"
+      ],
+      "actionable_steps_en": [
+        "Verify the original account and backup first.",
+        "“Can you check my original Octopus backup?”"
+      ],
+      "pitfalls_or_warnings": [
+        "只处理卡片，不解除设备查找保护。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "account": "same Apple Account",
+        "scope": "tourist Octopus"
+      },
+      "sources": [
+        {
+          "url": "https://www.octopus.com.hk/en/consumer/customer-service/faq/tourist-apple-pay/refund.html",
+          "publisher": "八达通卡有限公司",
+          "tier": "S1",
+          "excerpt": "可从Apple账户页或查找中移除卡片。"
+        },
+        {
+          "url": "https://www.octopus.com.hk/en/consumer/customer-service/faq/tourist-apple-pay/manage.html",
+          "publisher": "八达通卡有限公司",
+          "tier": "S1",
+          "excerpt": "恢复备份用同一Apple账户，转移保留卡号和余额。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r14.services_channels.ms-organization",
+      "domain": "services_channels",
+      "subtopic": "device_migration",
+      "tags": [
+        "Microsoft Authenticator",
+        "微软身份验证器"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "微软验证器换机后只有单位账号名",
+      "title_en": "Only the work account name returned in Authenticator",
+      "summary_zh": "微软验证器仅支持同平台备份恢复。即使同平台，工作或学校账号也只恢复名称，仍需重新登录和注册。",
+      "summary_en": "Microsoft Authenticator restores backups on the same platform only. Work or school accounts restore the name alone and require fresh sign-in and registration.",
+      "applicability": {
+        "who": "出差或留学用户",
+        "when": "微软验证器换机后只有单位账号名",
+        "conditions": [
+          "已启用该产品备份"
+        ],
+        "limitations": [
+          "不替代所在单位的验证要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在新机完成注册前保留旧设备。",
+        "「名称已经恢复，怎样重新注册设备？」"
+      ],
+      "actionable_steps_en": [
+        "Keep the original device until new registration is complete.",
+        "“The name returned. How do I register this device again?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不替代所在单位的验证要求。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "cross_platform_restore": "no",
+        "work_account": "name only"
+      },
+      "sources": [
+        {
+          "url": "https://support.microsoft.com/en-us/authenticator/restore-account-credentials-from-microsoft-authenticator",
+          "publisher": "Microsoft Support",
+          "tier": "S1",
+          "excerpt": "工作或学校账号只恢复名称，需重新注册。"
+        },
+        {
+          "url": "https://support.microsoft.com/en-us/authenticator/back-up-your-accounts-in-microsoft-authenticator",
+          "publisher": "Microsoft Support",
+          "tier": "S1",
+          "excerpt": "仅能在同设备平台还原备份。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r14.services_channels.google-local-auth",
+      "domain": "services_channels",
+      "subtopic": "device_migration",
+      "tags": [
+        "Google Authenticator",
+        "谷歌身份验证器"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "谷歌身份验证器没同步，旧机不在怎么办",
+      "title_en": "Google Authenticator without the original phone",
+      "summary_zh": "原来用 Google 账号同步的，可在新机验证器登录同一账号检查。无账号模式的手动迁移需要保存原条目的旧设备。",
+      "summary_en": "Previously synced entries can return by signing into the same Google Account in Authenticator. Local-only manual transfer needs the original device.",
+      "applicability": {
+        "who": "本人验证器用户",
+        "when": "谷歌身份验证器没同步，旧机不在怎么办",
+        "conditions": [
+          "仅在官方服务可用并可本人验证时"
+        ],
+        "limitations": [
+          "不保证境内可达，勿分享迁移二维码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "原机已丢又无同步时，逐个联系关联服务按其流程恢复。",
+        "「我此前只在本机使用，怎样申请本人账户恢复？」"
+      ],
+      "actionable_steps_en": [
+        "Without sync or the original phone, use each linked service’s own recovery process.",
+        "“My entries were local only. How do I request account recovery?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证境内可达，勿分享迁移二维码。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "synced": "same account",
+        "manual_transfer": "old device needed"
+      },
+      "sources": [
+        {
+          "url": "https://support.google.com/accounts/answer/1066447/get-verification-codes-with-google-authenticator-iphone-amp-ipad",
+          "publisher": "Google Account Help",
+          "tier": "S1",
+          "excerpt": "账号同步和本地手动转移条件有别，后者需要原设备。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r14.services_channels.apple-web-wait",
+      "domain": "services_channels",
+      "subtopic": "account_recovery",
+      "tags": [
+        "Apple Account",
+        "苹果账户恢复"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Apple 网页恢复等待中，旧 iPad 还能用吗",
+      "title_en": "An old iPad during Apple web account recovery",
+      "summary_zh": "如果你从网页发起 Apple 账户恢复，等待期间请关闭自己的所有 Apple 设备。已登录该账户的设备产生活动会取消申请。想起密码并正常登录也会取消申请。",
+      "summary_en": "If you started account recovery on the web, turn off all your Apple devices while you wait. Activity from a signed-in device will cancel the request. Signing in with a remembered password also cancels it.",
+      "applicability": {
+        "who": "本人 Apple 账号用户",
+        "when": "Apple 网页恢复等待中，旧 iPad 还能用吗",
+        "conditions": [
+          "仅指网页发起的账户恢复"
+        ],
+        "limitations": [
+          "不能把网页说明套给所有设备发起的申请。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实发起渠道，再按Apple通知处理。",
+        "「这次从网页申请，继续用旧设备会中断吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check where recovery started and follow Apple’s notice.",
+        "“I started on the web. Could using my old device interrupt it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把网页说明套给所有设备发起的申请。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "source": "web",
+        "account_activity": "Activity from a signed-in device cancels the request.",
+        "during_wait": "Turn off all your Apple devices."
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-sg/102656",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "网页发起后，等待期间应关闭所有 Apple 设备。已登录设备的活动会取消该恢复请求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r14.services_channels.apple-contact-scope",
+      "domain": "services_channels",
+      "subtopic": "account_recovery",
+      "tags": [
+        "Apple Account",
+        "恢复联系人",
+        "Recovery Contact"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Apple 恢复联系人能看到我的行程吗",
+      "title_en": "What can an Apple recovery contact see",
+      "summary_zh": "预先设置的 Apple 恢复联系人可按官方恢复流程提供恢复码。该角色本身不能读取或登录你的账户。",
+      "summary_en": "A preselected Apple recovery contact can help generate a recovery code through Apple’s process. The role gives no access to your account.",
+      "applicability": {
+        "who": "此前设置过恢复联系人的旅客",
+        "when": "Apple 恢复联系人能看到我的行程吗",
+        "conditions": [
+          "本人忘记密码或设备密码"
+        ],
+        "limitations": [
+          "普通同行人不自动具备此身份。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本人在自己的设备上完成恢复，不把账户交给对方。",
+        "「这位联系人可以帮我恢复哪一步？」"
+      ],
+      "actionable_steps_en": [
+        "Finish recovery yourself on your device and keep control of the account.",
+        "“Which step can my existing contact help me complete?”"
+      ],
+      "pitfalls_or_warnings": [
+        "普通同行人不自动具备此身份。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "designation": "prior",
+        "account_access": "none"
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-euro/102641",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "预先指定的恢复联系人可协助提供恢复码，不获账户访问权限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

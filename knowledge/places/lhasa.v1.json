@@ -491,6 +491,60 @@
       }
     },
     {
+      "id": "pl_ls_lhasa_w7f_shang_palace",
+      "city": "lhasa",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "拉萨香格里拉香宫",
+      "name_en": "Shang Palace, Shangri-La Lhasa",
+      "aliases_zh": [
+        "香宫"
+      ],
+      "aliases_en": [
+        "Shang Palace"
+      ],
+      "address_zh": "拉萨市罗布林卡路19号拉萨香格里拉1层",
+      "address_en": "Level 1, 19 Norbulingka Road, Lhasa, Tibet Autonomous Region",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.shangri-la.com/cn/lhasa/shangrila/dining/restaurants/shang-palace/",
+      "sources": [
+        "https://www.shangri-la.com/cn/lhasa/shangrila/dining/restaurants/shang-palace/",
+        "https://www.shangri-la.com/lhasa/shangrila/dining/restaurants/shang-palace/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "香宫列手把牛肉、牦牛肉汤锅和风味小吃拼盘。",
+      "intro_short_en": "The menu highlights hand-grab beef, a yak beef pot and a local snack platter.",
+      "intro_long_zh": "香宫列手把牛肉、牦牛肉汤锅和风味小吃拼盘。向前台报餐厅名与楼层，不要把其他城市的香宫菜单当成本店菜单。",
+      "intro_long_en": "The menu highlights hand-grab beef, a yak beef pot and a local snack platter. Ask for Shang Palace on level 1 and check this branch’s menu.",
+      "cuisine_zh": "藏式风味、川菜及粤菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_ls_lhasa_wanda_plaza",
       "city": "lhasa",
       "category": "shopping",

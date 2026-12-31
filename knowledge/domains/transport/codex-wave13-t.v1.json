@@ -1,0 +1,840 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave13-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t14.transport.lanzhou-west-coach",
+      "domain": "transport",
+      "subtopic": "inter_station_transfer",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "兰州西站换机场巴士，旧上车点找不到车",
+      "title_en": "Lanzhou West, find the relocated airport bus",
+      "summary_zh": "2026年8月5日起，兰州西客站往中川机场的三号线迁到北广场西公交停车场1号落客区，靠近88路。",
+      "summary_en": "From 5 August 2026, airport bus 3 from Lanzhou West uses drop-off area 1 in the west bus lot of North Square, near bus 88.",
+      "applicability": {
+        "who": "铁路转飞机旅客",
+        "when": "离开兰州西站时",
+        "conditions": [
+          "兰州西往中川机场方向"
+        ],
+        "limitations": [
+          "落客区是地标，88路不是机场三号线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从北广场找西公交停车场。",
+        "确认三号线余班，若不合适可另查兰州西至中川机场东的城际席位。"
+      ],
+      "actionable_steps_en": [
+        "Look for the west bus lot at North Square.",
+        "Verify bus 3 departures or check rail availability from Lanzhou West to Zhongchuan Airport East."
+      ],
+      "pitfalls_or_warnings": [
+        "落客区是地标，88路不是机场三号线。"
+      ],
+      "structured_facts": {
+        "effective": "2026-08-05",
+        "route": 3,
+        "stop": "北广场西公交停车场1号落客区",
+        "landmark": "88路"
+      },
+      "sources": [
+        {
+          "url": "https://www.lzxq.gov.cn/system/2026/08/06/031413218.shtml",
+          "publisher": "兰州新区门户·机场巴士迁点公告",
+          "tier": "S1",
+          "excerpt": "三号线乘车点迁址及地标。"
+        },
+        {
+          "url": "https://zwfw.gansu.gov.cn/lanzhouxinqu/tsfw/zsyzfwzq/tzzn/art/2025/art_5b555f04784d44f4b1725fdc76c1e4c7.html",
+          "publisher": "甘肃政务服务网·兰州新区",
+          "tier": "S1",
+          "excerpt": "中川机场东站已运营，兰州西有城际衔接。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective",
+        "route",
+        "stop",
+        "landmark"
+      ],
+      "tags": [
+        "兰州西客站",
+        "Lanzhou West",
+        "中川机场东"
+      ]
+    },
+    {
+      "id": "cdx_t14.transport.changsha-jintai",
+      "domain": "transport",
+      "subtopic": "inter_station_transfer",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长沙城际车票写长沙站，地铁却指锦泰广场",
+      "title_en": "Changsha intercity trains and Jintai Square",
+      "summary_zh": "长株潭城际长沙站在长沙火车站东广场，普速西站房在西广场。东广场西南侧有地下通道连接出站厅与地铁2号线锦泰广场站。",
+      "summary_en": "The Changsha intercity concourse is on East Square. The conventional west building is on West Square. A passage on the southwest side of East Square connects arrivals to Jintai Square on metro line 2.",
+      "applicability": {
+        "who": "长株潭城际旅客",
+        "when": "找地铁或接车时",
+        "conditions": [
+          "铁路长沙站东广场"
+        ],
+        "limitations": [
+          "不是长沙南站，通道连通不表示免验票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看清铁路车场和广场方向。",
+        "城际下车换2号线跟锦泰广场标识走，听从现场验票安检要求。"
+      ],
+      "actionable_steps_en": [
+        "Check which railway concourse your ticket uses.",
+        "From the intercity side follow Jintai Square signs and observe all fare and screening checks."
+      ],
+      "pitfalls_or_warnings": [
+        "不是长沙南站，通道连通不表示免验票。"
+      ],
+      "structured_facts": {
+        "rail": "长沙站东广场",
+        "metro": "锦泰广场站",
+        "line": 2,
+        "passage": "东广场西南侧地下"
+      },
+      "sources": [
+        {
+          "url": "https://www.hunan.gov.cn/hnszf/hnyw/zwdt/202212/t20221227_29168833.html",
+          "publisher": "湖南省人民政府",
+          "tier": "S1",
+          "excerpt": "城际东广场地下通道连接锦泰广场站。"
+        },
+        {
+          "url": "https://jtt.hunan.gov.cn/jtt/bsfw/ggfw/gjfw/hcz/201904/t20190429_5325137.html",
+          "publisher": "湖南省交通运输厅",
+          "tier": "S1",
+          "excerpt": "城际和普速分设东西站房。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "rail",
+        "metro",
+        "line",
+        "passage"
+      ],
+      "tags": [
+        "长沙站",
+        "锦泰广场",
+        "Jintai Square"
+      ]
+    },
+    {
+      "id": "cdx_t14.transport.guiyang-east-mode",
+      "domain": "transport",
+      "subtopic": "inter_station_transfer",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "贵阳东客站旧名与贵阳东站不能混用",
+      "title_en": "Guiyang East Coach Station versus Guiyang East Railway Station",
+      "summary_zh": "旧称 Guiyang East Coach Station 的公路站现称龙洞堡客运站，在南明区。高铁贵阳东站位于乌当区。",
+      "summary_en": "The former Guiyang East Coach Station is Longdongbao Bus Terminal in Nanming. Guiyang East Railway Station is in Wudang.",
+      "applicability": {
+        "who": "持英文订单旅客",
+        "when": "向司机报目的地前",
+        "conditions": [
+          "贵阳市内公路与铁路站点"
+        ],
+        "limitations": [
+          "仅写 East 不能确定交通方式。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对客票是巴士还是火车。",
+        "火车出示“贵阳东站、乌当区”，长途公路票核实龙洞堡客运站。"
+      ],
+      "actionable_steps_en": [
+        "Check the transport mode on the booking.",
+        "For rail show 贵阳东站 in Wudang. For coaches confirm Longdongbao Bus Terminal."
+      ],
+      "pitfalls_or_warnings": [
+        "仅写 East 不能确定交通方式。"
+      ],
+      "structured_facts": {
+        "old": "Guiyang East Coach Station",
+        "coach": "龙洞堡客运站·南明区",
+        "rail": "贵阳东站·乌当区"
+      },
+      "sources": [
+        {
+          "url": "https://english.guiyang.gov.cn/2026-07/01/c_1056568.htm",
+          "publisher": "贵阳市政府英文网·长途汽车站",
+          "tier": "S1",
+          "excerpt": "公路站旧称及现名、行政区。"
+        },
+        {
+          "url": "https://english.guiyang.gov.cn/2026-07/01/c_1056567.htm",
+          "publisher": "贵阳市政府英文网·火车站",
+          "tier": "S1",
+          "excerpt": "铁路贵阳东站位于乌当区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "old",
+        "coach",
+        "rail"
+      ],
+      "tags": [
+        "Guiyang East",
+        "龙洞堡客运站",
+        "贵阳东站"
+      ]
+    },
+    {
+      "id": "cdx_t14.transport.guiyangbei-bus65",
+      "domain": "transport",
+      "subtopic": "inter_station_transfer",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "贵阳北到贵阳站，不想再换两次车",
+      "title_en": "Guiyang North to Guiyang Railway Station by bus",
+      "summary_zh": "贵阳英文公交表列65路双向连接贵阳北站与贵阳站，服务时段06:30–22:00。贵阳东不在这对终点里。",
+      "summary_en": "The city lists bus 65 between Guiyangbei and Guiyang Railway Station in both directions, 06:30–22:00. Guiyang East is a separate station.",
+      "applicability": {
+        "who": "两段车票站名不同的人",
+        "when": "在贵阳或贵阳北下车后",
+        "conditions": [
+          "按当日65路实际发班"
+        ],
+        "limitations": [
+          "服务窗口不保证每站末车或衔接时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认后段站名有没有北字。",
+        "查65路对向站牌和预计到站，另留国铁进站时间。"
+      ],
+      "actionable_steps_en": [
+        "Check the suffix 北 on both tickets.",
+        "Verify bus 65 direction and next departure, allowing time to re-enter the railway station."
+      ],
+      "pitfalls_or_warnings": [
+        "服务窗口不保证每站末车或衔接时间。"
+      ],
+      "structured_facts": {
+        "route": 65,
+        "ends": [
+          "Guiyangbei",
+          "Guiyang Railway Station"
+        ],
+        "window": [
+          "06:30",
+          "22:00"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.guiyang.gov.cn/2026-07/01/c_1056572.htm",
+          "publisher": "贵阳市政府英文网·公交信息",
+          "tier": "S1",
+          "excerpt": "公交表第65路双向和服务时段。"
+        },
+        {
+          "url": "https://english.guiyang.gov.cn/2026-07/01/c_1056567.htm",
+          "publisher": "贵阳市政府英文网·火车站",
+          "tier": "S1",
+          "excerpt": "贵阳、贵阳北与贵阳东分别列站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "route",
+        "ends",
+        "window"
+      ],
+      "tags": [
+        "Guiyangbei",
+        "贵阳北站",
+        "65路"
+      ]
+    },
+    {
+      "id": "cdx_t14.transport.huahu-not-airport",
+      "domain": "transport",
+      "subtopic": "inter_station_transfer",
+      "cities": [
+        "ezhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "花湖站下车就到花湖机场吗",
+      "title_en": "Huahu rail station is a separate destination from the airport",
+      "summary_zh": "花湖站是鄂州花湖开发区的铁路站。公交公司把花湖高铁站102路与机场专线801、802分列。机场专线指南列801接鄂州火车站，802接葛店南。",
+      "summary_en": "Huahu is a railway station in Ezhou. The operator separates its 102 bus from airport routes 801 and 802, listed for Ezhou Railway Station and Gedian South respectively.",
+      "applicability": {
+        "who": "要去鄂州花湖机场的人",
+        "when": "选接驳火车站时",
+        "conditions": [
+          "按实际航班和当日公交确认"
+        ],
+        "limitations": [
+          "未证明102直达机场。早期开航时刻不沿用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查所乘列车是否停鄂州站或葛店南。",
+        "对应确认801或802。若已在花湖站，另向站务查公路接续。"
+      ],
+      "actionable_steps_en": [
+        "Check whether your train serves Ezhou or Gedian South.",
+        "Confirm the corresponding airport bus. At Huahu rail station ask for an onward road connection."
+      ],
+      "pitfalls_or_warnings": [
+        "未证明102直达机场。早期开航时刻不沿用。"
+      ],
+      "structured_facts": {
+        "rail": "花湖站",
+        "rail_bus": 102,
+        "airport_bus": {
+          "801": "鄂州站",
+          "802": "葛店南站"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://gdkfq.ezhou.gov.cn/gk/xxgkml/jtys/202512/t20251220_740810.html",
+          "publisher": "鄂州市公共交通有限公司·鄂州政府门户",
+          "tier": "S1",
+          "excerpt": "运营企业区分花湖高铁站及机场专线。"
+        },
+        {
+          "url": "https://www.ezhou.gov.cn/gk/xxgkml/ggqysydwxxgk/jtys/sggjtky/202508/t20250824_721494.html",
+          "publisher": "鄂州市人民政府·城市公交客运线路站点一览表",
+          "tier": "S1",
+          "excerpt": "801在花湖机场和鄂州火车站之间运行，802连接葛店南站与花湖机场。"
+        },
+        {
+          "url": "https://fgw.ezhou.gov.cn/hdjl/lxhf/202603/t20260312_753973.html",
+          "publisher": "鄂州市发改委",
+          "tier": "S1",
+          "excerpt": "发改委确认花湖站为铁路客运站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "rail",
+        "rail_bus",
+        "airport_bus"
+      ],
+      "tags": [
+        "鄂州花湖机场",
+        "花湖站",
+        "Gedian South"
+      ]
+    },
+    {
+      "id": "cdx_t14.transport.dongguan-xipingxi",
+      "domain": "transport",
+      "subtopic": "inter_station_transfer",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "西平西和东莞西，都有一个西怎么换",
+      "title_en": "Xiping West or Dongguan West, which metro connection?",
+      "summary_zh": "广惠城际西平西站衔接地铁2号线西平站。东莞西站接地铁1号线、广惠和穗深城际。两条地铁在市民中心换乘。",
+      "summary_en": "Xiping West connects to Xiping on metro line 2. Dongguan West connects to metro line 1 and the Guangzhou–Huizhou and Guangzhou–Shenzhen intercity lines. Change metro lines at Civic Center.",
+      "applicability": {
+        "who": "误到另一站的旅客",
+        "when": "准备重新选线时",
+        "conditions": [
+          "东莞地铁与城际换乘"
+        ],
+        "limitations": [
+          "不能仅凭西字认站，地铁和城际票要分别核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照后段票面西平西或东莞西。",
+        "若误在另一地铁线，查市民中心换线和余班，预留城际验票时间。"
+      ],
+      "actionable_steps_en": [
+        "Match 西平西 or 东莞西 to the onward ticket.",
+        "If on the other metro line, check the change at 市民中心 and allow time for intercity ticket checks."
+      ],
+      "pitfalls_or_warnings": [
+        "不能仅凭西字认站，地铁和城际票要分别核实。"
+      ],
+      "structured_facts": {
+        "xipingxi": "西平站2号线",
+        "dongguanxi": "东莞西站1号线",
+        "change": "市民中心"
+      },
+      "sources": [
+        {
+          "url": "https://gdjt.dg.gov.cn/gkmlpt/content/4/4472/post_4472256.html",
+          "publisher": "东莞市轨道交通局",
+          "tier": "S1",
+          "excerpt": "轨道交通局列两座城际站的地铁对应站及1、2号线换乘点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "xipingxi",
+        "dongguanxi",
+        "change"
+      ],
+      "tags": [
+        "西平西",
+        "东莞西",
+        "Xiping West",
+        "Dongguan West"
+      ]
+    },
+    {
+      "id": "cdx_t14.transport.changchun-west-link",
+      "domain": "transport",
+      "subtopic": "inter_station_transfer",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "长春西下车，下一段在长春站",
+      "title_en": "Changing from Changchun West to Changchun Station",
+      "summary_zh": "长春西站接轨道2号线，长春站接1号线。两站之间可查经解放大路换线的走法。",
+      "summary_en": "Changchun West connects to line 2 and Changchun Station to line 1. Check the interchange at Jiefang Dalu for a station change.",
+      "applicability": {
+        "who": "吉林跨站旅客",
+        "when": "长春西下车时",
+        "conditions": [
+          "只引用省交通厅指引中的固定轨道站点。"
+        ],
+        "limitations": [
+          "不引用活动加车，不保证接续。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认票面为长春站，按2号线去解放大路。",
+        "换1号线查经长春站的方向，另留重新进站时间。"
+      ],
+      "actionable_steps_en": [
+        "Check the ticket for 长春 and follow line 2 to Jiefang Dalu.",
+        "Change to line 1 in the direction serving Changchun Station and allow time to enter the railway station."
+      ],
+      "pitfalls_or_warnings": [
+        "不引用活动加车，不保证接续。"
+      ],
+      "structured_facts": {
+        "origin": "长春西",
+        "first": 2,
+        "via": "解放大路",
+        "next_line": 1,
+        "to": "长春站"
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.jl.gov.cn/ygj/jtyw_5912/202605/t20260522_9626038.html",
+          "publisher": "吉林省交通运输厅",
+          "tier": "S1",
+          "excerpt": "省交通厅列长春站1号线、长春西2号线及解放大路换乘。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "origin",
+        "first",
+        "via",
+        "next_line",
+        "to"
+      ],
+      "tags": [
+        "Changchun West",
+        "长春西站",
+        "解放大路"
+      ]
+    },
+    {
+      "id": "cdx_t14.transport.dongguan-west-national",
+      "domain": "transport",
+      "subtopic": "inter_station_transfer",
+      "cities": [
+        "dongguan",
+        "foshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "佛山西、东莞西下城际接国铁，要先出站吗",
+      "title_en": "From Guangdong Intercity to national rail at Foshan West or Dongguan West",
+      "summary_zh": "两站公布有城际换国铁便捷通道，按指定流线可免重复安检。东莞西在莞惠城际到达区设有换乘广播与标识。",
+      "summary_en": "Both stations list dedicated intercity-to-national rail transfer passages with recognized screening. At Dongguan West check the Dongguan–Huizhou arrivals signs and announcements.",
+      "applicability": {
+        "who": "城际下车转国铁的人",
+        "when": "尚未走普通出口时",
+        "conditions": [
+          "同站且现场启用对应通道。"
+        ],
+        "limitations": [
+          "互认不免实名查验，不能套到不同站名的跨城换站。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在站台确认下一程国铁站名。",
+        "先找便捷换乘标志并出示下一程证件，若通道关闭按站务指引重新进站。"
+      ],
+      "actionable_steps_en": [
+        "Verify the national rail station name.",
+        "Look for 便捷换乘 and present the required documents. Follow staff if the passage is unavailable."
+      ],
+      "pitfalls_or_warnings": [
+        "互认不免实名查验，不能套到不同站名的跨城换站。"
+      ],
+      "structured_facts": {
+        "stations": [
+          "佛山西",
+          "东莞西"
+        ],
+        "direction": "城际至国铁",
+        "condition": "指定便捷换乘流线"
+      },
+      "sources": [
+        {
+          "url": "https://www.huadu.gov.cn/gzhdjt/gkmlpt/content/9/9611/post_9611778.html",
+          "publisher": "广州市花都区交通运输局",
+          "tier": "S1",
+          "excerpt": "城际转国铁在佛山西、东莞西等站安检互认。佛山西站台及换乘通道设标识，东莞西在莞惠到达区设换乘指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "stations",
+        "direction",
+        "condition"
+      ],
+      "tags": [
+        "佛山西站",
+        "东莞西站",
+        "广东城际",
+        "国铁换乘"
+      ]
+    },
+    {
+      "id": "cdx_t14.transport.lanzhou-spring-connection",
+      "domain": "transport",
+      "subtopic": "airside_or_landside",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "兰州春秋联程不到75分钟，先问哪种服务",
+      "title_en": "Short Spring Airlines connection at Lanzhou",
+      "summary_zh": "春秋列兰州非隔夜间隔75分钟以上可问中转柜台代转行李。少于75分钟可在首航段起飞前两小时联系机场预约极速中转，预约时段07:00–23:00。",
+      "summary_en": "Spring lists baggage transfer for non-overnight connections of at least 75 minutes. For shorter gaps contact the airport two hours before the first flight about expedited transfer during the 07:00–23:00 booking window.",
+      "applicability": {
+        "who": "春秋国内中转旅客",
+        "when": "首段起飞前",
+        "conditions": [
+          "春秋实际承运联程，按机场当日受理。"
+        ],
+        "limitations": [
+          "极速中转不等于自动直挂，延误时行李可能不同机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对两段行李额及行李牌。",
+        "短衔接先预约并确认是否需自取，不能以已有机票代替确认。"
+      ],
+      "actionable_steps_en": [
+        "Verify both baggage allowances and the tag.",
+        "Ask in advance about reclaim and expedited assistance. Late bags may follow separately."
+      ],
+      "pitfalls_or_warnings": [
+        "极速中转不等于自动直挂，延误时行李可能不同机。"
+      ],
+      "structured_facts": {
+        "hub": "LHW",
+        "threshold_minutes": 75,
+        "overnight_excluded": true,
+        "reservation_hours": "07:00–23:00"
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/static/GetConnectingForApp",
+          "publisher": "春秋航空中转联程产品规则及合作机场指南",
+          "tier": "S1",
+          "excerpt": "兰州中转参考分开列行李代转与极速预约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hub",
+        "threshold_minutes",
+        "overnight_excluded",
+        "reservation_hours"
+      ],
+      "tags": [
+        "兰州中川",
+        "春秋航空",
+        "Spring Airlines",
+        "极速中转"
+      ]
+    },
+    {
+      "id": "cdx_t14.transport.sjw-overnight-claim",
+      "domain": "transport",
+      "subtopic": "airside_or_landside",
+      "cities": [
+        "shijiazhuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "石家庄春秋隔夜转机，酒店接驳前先取箱吗",
+      "title_en": "Spring Airlines overnight at Shijiazhuang, collect bags before the hotel",
+      "summary_zh": "春秋列石家庄国内代转限非隔夜。按计划次日衔接的住宿旅客先在一楼提箱，次日按指南提前两小时到 T2 二楼出发柜台办理。",
+      "summary_en": "Spring’s domestic baggage transfer service at Shijiazhuang is limited to same-day connections. For an overnight stay, collect your bags on level 1 before the hotel shuttle. Return to T2 departures on level 2 two hours before the next flight.",
+      "applicability": {
+        "who": "隔夜国内联程旅客",
+        "when": "前后段计划日期不同",
+        "conditions": [
+          "石家庄正定机场春秋联程住宿场景。"
+        ],
+        "limitations": [
+          "免费住宿须至少在首段航班计划起飞前1天预约，不能当天默认有房。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向中转柜台核实取箱，先领行李再乘接驳车。",
+        "通过河北机场旅客服务小程序提前申请并确认住宿，次日重新交包。"
+      ],
+      "actionable_steps_en": [
+        "Confirm reclaim at the transfer desk and collect bags before the shuttle.",
+        "Apply for the hotel through 河北机场旅客服务 at least one day before the first scheduled departure. Confirm the booking and check your bags again the next day."
+      ],
+      "pitfalls_or_warnings": [
+        "免费住宿须至少在首段航班计划起飞前1天预约，不能当天默认有房。"
+      ],
+      "structured_facts": {
+        "hub": "SJW",
+        "reclaim": "1F",
+        "recheck": "T2 2F",
+        "advance_hours": 2,
+        "hotel_lead_days_min": 1
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/static/GetConnectingForApp",
+          "publisher": "春秋航空中转联程产品规则及合作机场指南",
+          "tier": "S1",
+          "excerpt": "石家庄非隔夜行李代转与隔夜住宿取行李说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hub",
+        "reclaim",
+        "recheck",
+        "advance_hours",
+        "hotel_lead_days_min"
+      ],
+      "tags": [
+        "石家庄正定机场",
+        "Spring Airlines",
+        "隔夜中转"
+      ]
+    },
+    {
+      "id": "cdx_t14.transport.swa-transfer-allowance",
+      "domain": "transport",
+      "subtopic": "airside_or_landside",
+      "cities": [
+        "jieyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "揭阳潮汕转机，两段有一段没行李额",
+      "title_en": "Jieyang connection with a missing baggage allowance",
+      "summary_zh": "春秋列当日国内转机须间隔至少90分钟，已有两段行李额，前段南航除外，才可按该说明申请代转。",
+      "summary_en": "Spring lists same-day domestic connections of at least 90 minutes with baggage allowance on both legs. China Southern inbound flights are excluded from this offer.",
+      "applicability": {
+        "who": "经揭阳转国内的人",
+        "when": "交运行李前",
+        "conditions": [
+          "仅春秋所列机场合作服务。"
+        ],
+        "limitations": [
+          "达到时间门槛不等于已获批准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对前段实际承运人与两段行李额度。",
+        "拿证件、两程信息到中转柜台申请，缺额度先咨询是否要自取重托。"
+      ],
+      "actionable_steps_en": [
+        "Check the first operator and both allowances.",
+        "Show ID and both flight records at the transfer desk. Ask about reclaim if one allowance is missing."
+      ],
+      "pitfalls_or_warnings": [
+        "达到时间门槛不等于已获批准。"
+      ],
+      "structured_facts": {
+        "hub": "SWA",
+        "min_minutes": 90,
+        "allowance_legs": 2,
+        "excluded_inbound": "南航",
+        "day": "当天"
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/static/GetConnectingForApp",
+          "publisher": "春秋航空中转联程产品规则及合作机场指南",
+          "tier": "S1",
+          "excerpt": "揭阳条款列90分钟、两段行李额与前段例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hub",
+        "min_minutes",
+        "allowance_legs",
+        "excluded_inbound",
+        "day"
+      ],
+      "tags": [
+        "揭阳潮汕机场",
+        "行李代转",
+        "Jieyang"
+      ]
+    },
+    {
+      "id": "cdx_t14.transport.khn-no-bag-transfer",
+      "domain": "transport",
+      "subtopic": "airside_or_landside",
+      "cities": [
+        "nanchang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南昌昌北转国内，同行人一人有托运怎么办",
+      "title_en": "Nanchang domestic transfer, only one traveler checked a bag",
+      "summary_zh": "春秋南昌指引的国内转国内免二次安检服务限无托运行李旅客，先到中转柜台办理。带托运的同行人要另核票内是否含通程直挂及现场是否已办。",
+      "summary_en": "Spring’s Nanchang guide limits the domestic transfer screening shortcut to passengers without checked bags after desk processing. A companion with bags must verify through service separately.",
+      "applicability": {
+        "who": "同行人托运状态不同",
+        "when": "下机后分流时",
+        "conditions": [
+          "春秋实际承运的国内联程。"
+        ],
+        "limitations": [
+          "同一订单不代表两人能走同一通道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "无托运者先找中转柜台。",
+        "有托运者核行李牌及直挂结果，未办直挂按指引自提重托并重办登机手续。"
+      ],
+      "actionable_steps_en": [
+        "Without bags ask the transfer desk first.",
+        "With bags verify the tag and through handling. If not through, reclaim, recheck and complete onward check-in."
+      ],
+      "pitfalls_or_warnings": [
+        "同一订单不代表两人能走同一通道。"
+      ],
+      "structured_facts": {
+        "hub": "KHN",
+        "route": "国内转国内",
+        "condition": "无托运行李且已办中转手续"
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/static/GetConnectingForApp",
+          "publisher": "春秋航空中转联程产品规则及合作机场指南",
+          "tier": "S1",
+          "excerpt": "南昌免二次安检限无托运且柜台已办理者。"
+        },
+        {
+          "url": "https://help.ch.com/List/b7a546881d914ae1941a769dc5ea579f.html",
+          "publisher": "春秋航空在线帮助",
+          "tier": "S1",
+          "excerpt": "普通中转需自提重托，通程产品仍以实际办理为准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hub",
+        "route",
+        "condition"
+      ],
+      "tags": [
+        "南昌昌北",
+        "Spring Airlines",
+        "through baggage"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // PR-W2 Offline CI verification:
-// 1. Deterministic whitelist-sanitized fact sync (16 domains / 122 packs / 1,918 entries,
-//    49 attractions incl. 30 official-only zero-commission, 100 cities / 1,920 places / 592 CC0 coords).
+// 1. Deterministic whitelist-sanitized fact sync (16 domains / 216 packs / 3,142 entries,
+//    49 attractions incl. 30 official-only zero-commission, 100 cities / 2,525 places / 592 CC0 coords).
 // 2. Full /datasets catalog + 6 flagship thematic open datasets (HTML + JSON + Markdown)
 //    + 16 vertical domain streams (JSON + Markdown) under CC-BY-4.0 with valid Schema.org DataCatalog & Dataset JSON-LD.
 // 3. Expanded /cities (100 cities) & /tickets (49 attractions) static SSR audit + ADR-0018 zero-commission hard lock.
@@ -81,6 +81,8 @@ const LEGIT_S123_PROSE_PATTERNS = [
   /,\s*and\s+S3\b/g,
   /Metro\s+1\/3\/S1\/S3/g,
   /Metro\s+S1/g,
+  /未列\s*S1/g,
+  /\bS1\s+is\s+not\s+on\s+the\s+extended/gi,
   /^\s*S[123]\s*$/g,
   /Z\/Q1\/X1\/S1/g,
   /Z、Q1、X1、S1、J1/g,
@@ -209,7 +211,7 @@ function auditJsonTree(node, fileLabel, prefix = '') {
   }
 }
 
-test('sync-facts.mjs --check passes deterministically with 16 domains/1,918 entries, 49 attractions/30 official-only, 100 cities/1,920 places', () => {
+test('sync-facts.mjs --check passes deterministically with 16 domains/3,142 entries, 49 attractions/30 official-only, 100 cities/2,525 places', () => {
   const out = execFileSync(process.execPath, [path.join(WEB, 'scripts/sync-facts.mjs'), '--check'], {
     encoding: 'utf8',
   });
@@ -218,7 +220,7 @@ test('sync-facts.mjs --check passes deterministically with 16 domains/1,918 entr
   const citiesSnap = JSON.parse(fs.readFileSync(path.join(WEB, 'src/data/facts/cities_places.snapshot.json'), 'utf8'));
   assert.equal(citiesSnap.city_count, 100);
   assert.equal(citiesSnap.cities.length, 100);
-  assert.equal(citiesSnap.total_places, 1920);
+  assert.equal(citiesSnap.total_places, 2525);
   assert.equal(citiesSnap.cc0_coordinates_count, 592);
   assert.equal(citiesSnap.license, 'CC-BY-4.0');
 
@@ -237,9 +239,9 @@ test('sync-facts.mjs --check passes deterministically with 16 domains/1,918 entr
     fs.readFileSync(path.join(WEB, 'src/data/facts/open_domains_index.snapshot.json'), 'utf8'),
   );
   assert.equal(domainsIdx.total_domains, 16);
-  assert.equal(domainsIdx.total_packs, 122);
-  assert.equal(domainsIdx.total_entries, 1918);
-  assert.equal(domainsIdx.evidence_counts.official_fact, 1715);
+  assert.equal(domainsIdx.total_packs, 216);
+  assert.equal(domainsIdx.total_entries, 3142);
+  assert.equal(domainsIdx.evidence_counts.official_fact, 2939);
   assert.equal(domainsIdx.evidence_counts.community_experience, 203);
   assert.match(domainsIdx.corpus_sha256, /^[0-9a-f]{64}$/);
   assert.deepEqual(domainsIdx.domains.map((d) => d.domain_dir).sort(), [...EXPECTED_16_DOMAINS].sort());
@@ -257,7 +259,7 @@ test('all 100 city pages and 49 attraction ticket pages render cleanly with ADR-
   const citiesIdxHtml = fs.readFileSync(path.join(WEB, 'cities/index.html'), 'utf8');
   assertCleanStaticHtml(citiesIdxHtml, 'cities/index.html', `${SITE_URL}/cities`, titles, descs);
   assert.ok(citiesIdxHtml.includes('100 China city guides'));
-  assert.ok(citiesIdxHtml.includes('1920'));
+  assert.ok(citiesIdxHtml.includes('2525'));
 
   for (const city of citiesSnap.cities) {
     const rel = `cities/${city.slug}/index.html`;
@@ -394,8 +396,8 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
     }
     if (slug === 'china-100-cities-bilingual-places-directory') {
       assert.equal(parsed.cities.length, 100);
-      assert.equal(parsed.summary_stats.total_places, 1920);
-      assert.equal(parsed.summary_stats.exported_places_count, 1920);
+      assert.equal(parsed.summary_stats.total_places, 2525);
+      assert.equal(parsed.summary_stats.exported_places_count, 2525);
       assert.equal(parsed.summary_stats.cc0_coordinates_count, 592);
       assert.equal(parsed.summary_stats.exported_cc0_coordinates_count, 592);
       assert.equal(parsed.summary_stats.truncated, false);
@@ -404,7 +406,7 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
         (sum, c) => sum + c.places.filter((p) => p.coordinates !== null).length,
         0,
       );
-      assert.equal(actualPlaces, 1920, 'exported places array must contain all 1,920 places');
+      assert.equal(actualPlaces, 2525, 'exported places array must contain all 2,525 places');
       assert.equal(actualCc0, 592, 'exported places array must contain all 592 CC0-1.0 coordinates');
       // P2-3: Ensure JSON-LD FAQ has no raw <slug> angle bracket
       assert.ok(!JSON.stringify(ld).includes('<slug>'), `${htmlRel}: JSON-LD must not contain raw <slug>`);
@@ -476,7 +478,35 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
     assert.ok(!FORBIDDEN_HTTP_URL_RE.test(md), `${mdRel}: leaked non-HTTPS http:// URL`);
     assert.doesNotMatch(md, /<script|\/Users\/|file:\/\/\/|(?:^|[\s"'(=])\/home\/[a-z0-9._-]+\/|CJ Agent/i);
   }
-  assert.equal(domainEntriesTotal, 1918, 'all 16 domain streams must sum to 1,918 bilingual entries');
+  assert.equal(domainEntriesTotal, 3142, 'all 16 domain streams must sum to 3,142 bilingual entries');
+
+  // Verify PR #3766 P2 & PR #3771 R1 P1-1 sanitization polish in sync-facts.mjs source & output:
+  // 1) Airline baggage recheck idioms preserved (bag/routine/reclaim and/reclaim, recheck),
+  // 2) Sentence-initial `Recheck` -> `Confirm`, 3) `A != B` preserved (`!(?!=)`).
+  const syncSrc = fs.readFileSync(path.join(WEB, 'scripts/sync-facts.mjs'), 'utf8');
+  assert.ok(
+    syncSrc.includes('(?<!(?:bag|bags|baggage|luggage|routine|reclaim,|reclaim\\s+and)\\s)\\brecheck\\b'),
+    'sync-facts.mjs must protect airline baggage recheck idioms',
+  );
+  assert.ok(syncSrc.includes("m[0].toUpperCase() ? 'Confirm' : 'confirm'"), 'sync-facts.mjs must preserve Recheck casing');
+  assert.ok(syncSrc.includes('[,.;:?]|!(?!=)'), 'sync-facts.mjs must not strip space before != operator');
+  const transit240hRaw = fs.readFileSync(path.join(WEB, 'datasets/domains/transit-hubs-and-ports-240h.json'), 'utf8');
+  assert.ok(!transit240hRaw.includes('bag confirm'), 'bag recheck must never be corrupted into bag confirm');
+  assert.ok(transit240hRaw.includes('no routine recheck'), 'hgh-osaka-reprint must preserve "routine recheck"');
+  assert.ok(
+    transit240hRaw.includes('reclaim and recheck as instructed'),
+    'foc-inbound-reconfirm must preserve "reclaim and recheck"',
+  );
+  assert.ok(
+    transit240hRaw.includes('where to reclaim and recheck if not through'),
+    'hu-next-morning-query must preserve "reclaim and recheck"',
+  );
+  const transportRawCheck = fs.readFileSync(path.join(WEB, 'datasets/domains/transport.json'), 'utf8');
+  assert.ok(transportRawCheck.includes('bag recheck'), 'ctu-tfu-midnight must preserve "bag recheck"');
+  assert.ok(
+    transportRawCheck.includes('reclaim, recheck and complete onward check-in'),
+    'khn-no-bag-transfer must preserve "reclaim, recheck"',
+  );
 
   // Verify legitimate transit/airport/visa S1/S2/S3 tokens survived prose tier sanitization intact.
   const transportJson = fs.readFileSync(path.join(WEB, 'datasets/domains/transport.json'), 'utf8');
@@ -520,10 +550,10 @@ test('llms.txt, llms-full.txt, sitemap.xml and GEO Benchmark 120 pass complete o
   ]) {
     assert.ok(txt.includes('/datasets'), `${label} missing /datasets`);
     assert.ok(txt.includes('CC-BY-4.0'), `${label} missing CC-BY-4.0`);
-    assert.ok(txt.includes('1918'), `${label} missing 1918 entries count`);
+    assert.ok(txt.includes('3142'), `${label} missing 3142 entries count`);
     assert.ok(txt.includes('49'), `${label} missing 49 attractions`);
     assert.ok(txt.includes('100'), `${label} missing 100 cities`);
-    assert.ok(txt.includes('1920'), `${label} missing 1920 places`);
+    assert.ok(txt.includes('2525'), `${label} missing 2525 places`);
     for (const slug of FLAGSHIP_SLUGS) {
       assert.ok(txt.includes(`/datasets/${slug}`), `${label} missing flagship ${slug}`);
     }

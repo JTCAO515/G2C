@@ -7,14 +7,14 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/care-and-wellness.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `b5a2b243adbc2d776325545216498c1dacb279f40ea53e2adebf4e9960aa425c`
-- **Entries**: 73 (6 packs · 69 official_fact · 4 community_experience · S1=69, S2=0, S3=4)
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
+- **Domain SHA-256**: `b501c73904eb07ef36ec62c8b406ecbaf32805eea4fb5a297aa1ea6cb6964753`
+- **Entries**: 125 (10 packs · 121 official_fact · 4 community_experience · S1=121, S2=0, S3=4)
 - **Latest checked**: 2026-12-30
 
 > **Scope & compliance notice**: Non-clinical administrative information only — not medical advice, diagnosis, or treatment guidance. For medical emergencies in mainland China, call 120.
 
-## Entries (73)
+## Entries (125)
 
 ### Traveler Community Experience: Administrative Tradeoffs Between Standard Public Outpatient Wings and International Departments (境外旅客社区经验：公立普通门诊/体检部与国际医疗部的行政动线权衡)
 - **ID**: `care.checkup.community-traveler-public-vs-intl-tradeoffs` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -943,6 +943,524 @@
 - **Sources**:
   - [S1] 复旦大学附属中山医院国际医疗部: https://www.zs-hospital.sh.cn/guoji/channel/5344.html
 
+### Asking for language help at HKU-Shenzhen Hospital (港大深圳医院听不懂说明时怎样请求协助)
+- **ID**: `cdx_r17.care_and_wellness.hku-language-request` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Ask staff for a clearer explanation and name the language you need. The hospital offers help where possible and prohibits photography and audio or video recording on site.
+- **Summary (ZH)**: 可直接要求工作人员再说明并提出语言需求。院方表示会尽力协助，院内禁止拍照、摄像和录音。
+- **Actionable steps**:
+  - Ask staff to write down the next desk instead of recording the conversation.
+  - “Could someone explain this again in Korean?”
+- **Pitfalls / warnings**:
+  - 未承诺特定语种或即时专职口译。
+- **Sources**:
+  - [S1] 香港大学深圳医院: https://www.hku-szh.org/xgdxszyy/jyzn/jyxz/cryjyxz/content/post_781644.html
+  - [S1] 深圳市卫生健康委: https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html
+
+### Reporting belongings missing inside HKU-Shenzhen Hospital (港大深圳医院住院期间物品不见了)
+- **ID**: `cdx_r17.care_and_wellness.hku-lost-inside` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Ask staff to help search and, if necessary, report the loss to the local police station. Hospital guidance assigns safekeeping to patients or family and disclaims responsibility for loss or damage.
+- **Summary (ZH)**: 可请院方协助寻找，必要时请其协助向辖区派出所报案。院方须知载明个人财物由本人或家属保管，院方不承担遗失或损坏责任。
+- **Actionable steps**:
+  - Tell staff where and when you last saw it. Ask for help if you cannot keep belongings safe yourself.
+  - “My backpack disappeared on the ward. Can you help me report it?”
+- **Pitfalls / warnings**:
+  - 协寻不代表已经立案、找回或承诺赔偿。
+- **Sources**:
+  - [S1] 香港大学深圳医院: https://www.hku-szh.org/xgdxszyy/jyzn/jyxz/cryjyxz/content/post_781644.html
+  - [S1] 深圳市卫生健康委: https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html
+
+### Collecting HKU-Shenzhen Hospital copies with a residence permit (港澳居民在港大深圳医院申请病案后如何取件)
+- **ID**: `cdx_r17.care_and_wellness.hku-permit-copy` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Hong Kong and Macao residents can upload their mainland residence permit in the hospital WeChat account under 智慧医院 → 便民服务 → 病案复印. Complete face verification, select copies and collection, then prepay.
+- **Summary (ZH)**: 港澳居民可用港澳居民居住证在医院微信公众号的智慧医院、便民服务、病案复印申请。上传材料、人脸核验、选内容份数及取件方式并预付。
+- **Actionable steps**:
+  - The hospital says requesting both copies and courier delivery through WeChat means agreeing to waive the right to be present when the records are copied. Confirm the delivery area and decide whether you agree before submitting.
+  - Choose SF Express freight collect or bring the pickup code to the inpatient service centre on B1 of Block B, weekdays 08:00–12:00 and 13:30–17:30 except public holidays.
+  - “Is my pickup code ready to use?”
+- **Pitfalls / warnings**:
+  - 外籍证件走窗口，勿推断可寄境外或出院即取。
+- **Sources**:
+  - [S1] 香港大学深圳医院: https://www.hku-szh.org/xgdxszyy/jyzn/jyxz/cryjyxz/content/post_776793.html
+  - [S1] 深圳市卫生健康委: https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html
+
+### Finding family facilities at SYSU Nansha (南沙中山一院带婴儿和长者，便民设施怎么找)
+- **ID**: `cdx_r17.care_and_wellness.ns-access-with-baby` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: The nursing room is by pediatric outpatients on B1. Shared wheelchair points are east outside the floor 1 lobby and by the outdoor lift on B1.
+- **Summary (ZH)**: 母婴室在临床诊疗中心负一楼儿科门诊。共享轮椅点在一楼大厅外东侧、负一楼户外电梯旁。
+- **Actionable steps**:
+  - Check availability and terms at the floor 1 information desk.
+  - “Could you point out the nursing room and nearest wheelchair point?”
+- **Pitfalls / warnings**:
+  - 不推断轮椅有库存或免费。
+- **Sources**:
+  - [S1] 中山大学附属第一医院南沙院区: https://nansha.fahsysu.org.cn/basic/28975
+  - [S1] 中山大学附属第一医院: https://www.fahsysu.org.cn/basic/20879
+  - [S1] 中山大学附属第一医院: https://gcp.fahsysu.org.cn/sites/1h.gcp.sysucloud1.sysu.edu.cn/files/2024-07/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E9%99%84%E5%B1%9E%E7%AC%AC%E4%B8%80%E5%8C%BB%E9%99%A2%E5%9B%BD%E5%AE%B6%E8%8D%AF%E7%89%A9%E4%B8%B4%E5%BA%8A%E8%AF%95%E9%AA%8C%E6%9C%BA%E6%9E%84%E4%BB%8B%E7%BB%8D-2024%E5%B9%B47%E6%9C%88.pdf
+
+### Special admission help at SYSU First Hospital Nansha (中山一院南沙特诊入院，自助机不能读护照去哪问)
+- **ID**: `cdx_r17.care_and_wellness.ns-admission-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: For help with registration the Nansha guide directs special-service admissions to International Medical Center floor 10. Regular inpatient billing is east on floor 1 of the clinical center.
+- **Summary (ZH)**: 南沙院区自助入院指引列入院通知书和身份证。需协助时特诊患者联系国际医疗中心10楼，普通住院去临床诊疗中心一楼东侧住院收费处。
+- **Actionable steps**:
+  - Have the notice and valid ID ready and confirm the category.
+  - “My notice says special service. Where can I register with a passport?”
+- **Pitfalls / warnings**:
+  - 不按国籍划分特诊，不保证机器支持护照。
+- **Sources**:
+  - [S1] 中山大学附属第一医院南沙院区: https://nansha.fahsysu.org.cn/basic/28973
+  - [S1] 中山大学附属第一医院: https://www.fahsysu.org.cn/basic/20879
+  - [S1] 中山大学附属第一医院: https://gcp.fahsysu.org.cn/sites/1h.gcp.sysucloud1.sysu.edu.cn/files/2024-07/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E9%99%84%E5%B1%9E%E7%AC%AC%E4%B8%80%E5%8C%BB%E9%99%A2%E5%9B%BD%E5%AE%B6%E8%8D%AF%E7%89%A9%E4%B8%B4%E5%BA%8A%E8%AF%95%E9%AA%8C%E6%9C%BA%E6%9E%84%E4%BB%8B%E7%BB%8D-2024%E5%B9%B47%E6%9C%88.pdf
+
+### Copying versus stamping a certificate in Nansha (南沙中山一院已有证明，复印和审核盖章在哪里)
+- **ID**: `cdx_r17.care_and_wellness.ns-certificate-stamp` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Take the issued certificate and related outpatient or emergency record to the floor 1 information desk for review and stamping. General copying is opposite the service center on the east side.
+- **Summary (ZH)**: 门急诊开具的疾病诊断证明书须连同相应病历给临床诊疗中心一楼咨询导医台审核盖章。普通复印点在一楼东侧医疗服务中心对面。
+- **Actionable steps**:
+  - Bring both records and explain the intended use.
+  - “I have the certificate and record. Where can I request review?”
+- **Pitfalls / warnings**:
+  - 复印件不自动带审核效力，未承诺翻译。
+- **Sources**:
+  - [S1] 中山大学附属第一医院南沙院区: https://nansha.fahsysu.org.cn/basic/28971
+  - [S1] 中山大学附属第一医院南沙院区: https://nansha.fahsysu.org.cn/basic/28975
+  - [S1] 中山大学附属第一医院: https://www.fahsysu.org.cn/basic/20879
+  - [S1] 中山大学附属第一医院: https://gcp.fahsysu.org.cn/sites/1h.gcp.sysucloud1.sysu.edu.cn/files/2024-07/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E9%99%84%E5%B1%9E%E7%AC%AC%E4%B8%80%E5%8C%BB%E9%99%A2%E5%9B%BD%E5%AE%B6%E8%8D%AF%E7%89%A9%E4%B8%B4%E5%BA%8A%E8%AF%95%E9%AA%8C%E6%9C%BA%E6%9E%84%E4%BB%8B%E7%BB%8D-2024%E5%B9%B47%E6%9C%88.pdf
+
+### Failed check-in or missed call at Nansha (南沙中山一院机器报到失败或错过叫号)
+- **ID**: `cdx_r17.care_and_wellness.ns-checkin-stalled` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Take the registration slip to the department nursing station if check-in fails. Once checked in, view the queue in the mini program or kiosk. A missed turn requires requeuing.
+- **Summary (ZH)**: 报到不成功可持挂号凭证到就诊科室护士站。完成后可用小程序排队叫号或自助机候诊等待查询看进度，过号要重新排序。
+- **Actionable steps**:
+  - Check status before asking staff to requeue you.
+  - “Could you check whether my check-in failed or I missed my turn?”
+- **Pitfalls / warnings**:
+  - 付款成功不代表已报到，不能保证恢复原顺序。
+- **Sources**:
+  - [S1] 中山大学附属第一医院南沙院区: https://nansha.fahsysu.org.cn/basic/28963
+  - [S1] 中山大学附属第一医院南沙院区: https://nansha.fahsysu.org.cn/basic/28964
+  - [S1] 中山大学附属第一医院: https://www.fahsysu.org.cn/basic/20879
+  - [S1] 中山大学附属第一医院: https://gcp.fahsysu.org.cn/sites/1h.gcp.sysucloud1.sysu.edu.cn/files/2024-07/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E9%99%84%E5%B1%9E%E7%AC%AC%E4%B8%80%E5%8C%BB%E9%99%A2%E5%9B%BD%E5%AE%B6%E8%8D%AF%E7%89%A9%E4%B8%B4%E5%BA%8A%E8%AF%95%E9%AA%8C%E6%9C%BA%E6%9E%84%E4%BB%8B%E7%BB%8D-2024%E5%B9%B47%E6%9C%88.pdf
+
+### Adding relatives to a Nansha hospital profile (南沙中山一院小程序，家长实名后能直接加孩子吗)
+- **ID**: `cdx_r17.care_and_wellness.ns-family-link` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: The Nansha mini program allows up to five relatives after registration. Verify each relative’s valid ID first. For a foreign passport use the floor 1 staffed registration desk.
+- **Summary (ZH)**: 本人注册南沙院区小程序后可加最多五名亲属。须先凭亲属有效证件在机器或窗口实名。外国护照可向临床诊疗中心一楼人工窗口询问。
+- **Actionable steps**:
+  - Check the selected patient and registered ID before linking.
+  - “Can you verify my child’s passport before I link the profile?”
+- **Pitfalls / warnings**:
+  - 家长账号验证不能替代孩子本人身份。
+- **Sources**:
+  - [S1] 中山大学附属第一医院南沙院区: https://nansha.fahsysu.org.cn/basic/28961
+  - [S1] 中山大学附属第一医院: https://www.fahsysu.org.cn/basic/20879
+  - [S1] 中山大学附属第一医院: https://gcp.fahsysu.org.cn/sites/1h.gcp.sysucloud1.sysu.edu.cn/files/2024-07/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E9%99%84%E5%B1%9E%E7%AC%AC%E4%B8%80%E5%8C%BB%E9%99%A2%E5%9B%BD%E5%AE%B6%E8%8D%AF%E7%89%A9%E4%B8%B4%E5%BA%8A%E8%AF%95%E9%AA%8C%E6%9C%BA%E6%9E%84%E4%BB%8B%E7%BB%8D-2024%E5%B9%B47%E6%9C%88.pdf
+
+### Nansha lab results without a chip card (南沙中山一院没芯片卡怎么打印检验结果)
+- **ID**: `cdx_r17.care_and_wellness.ns-results-number` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Use the outpatient number at clinical center kiosks on B1 through floor 4 for lab results within six months. The west floor 1 kiosk is listed for round-the-clock self-service.
+- **Summary (ZH)**: 临床诊疗中心负一至四楼自助机可录入门诊号打印半年内检验结果。一楼西侧机器列有全天自助服务。
+- **Actionable steps**:
+  - Use your own visit number and check date and report type.
+  - “Can I print a four-month-old result with my outpatient number?”
+- **Pitfalls / warnings**:
+  - 不等于人工窗口全天开放或半年外资料已删除。
+- **Sources**:
+  - [S1] 中山大学附属第一医院南沙院区: https://nansha.fahsysu.org.cn/basic/28970
+  - [S1] 中山大学附属第一医院: https://www.fahsysu.org.cn/basic/20879
+  - [S1] 中山大学附属第一医院: https://gcp.fahsysu.org.cn/sites/1h.gcp.sysucloud1.sysu.edu.cn/files/2024-07/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E9%99%84%E5%B1%9E%E7%AC%AC%E4%B8%80%E5%8C%BB%E9%99%A2%E5%9B%BD%E5%AE%B6%E8%8D%AF%E7%89%A9%E4%B8%B4%E5%BA%8A%E8%AF%95%E9%AA%8C%E6%9C%BA%E6%9E%84%E4%BB%8B%E7%BB%8D-2024%E5%B9%B47%E6%9C%88.pdf
+
+### Saturday collection by a representative at Tongji in Hankou (武汉同济光谷出院后周六委托到汉口复印)
+- **ID**: `cdx_r17.care_and_wellness.tj-proxy-saturday` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: Records from Hankou, Optics Valley and Sino-French New City can be requested at any of their three desks. On ordinary Saturdays use Floor 2, Unit 4, Building 303 in Hankou, 08:00–12:00 or 14:30–17:30.
+- **Summary (ZH)**: 同济汉口、光谷、中法新城三处病案人工窗口互通。普通周六可去汉口303栋4单元2楼，时段为8:00–12:00和14:30–17:30。
+- **Actionable steps**:
+  - Bring the patient's and representative's original, valid IDs. Call 027-83663320 first to check the authorization requirements and whether the records are ready.
+  - “What authorization do I need to bring as the patient's representative?”
+- **Pitfalls / warnings**:
+  - 节假日另行通知，不推定免委托书或已归档。
+- **Sources**:
+  - [S1] 武汉同济医院: https://www.tjh.com.cn/MedicalService/HospitalizationNotice.html
+  - [S1] 湖北省卫生健康委: https://wjw.hubei.gov.cn/zfxxgk/zc/gkwj/ywh/202604/t20260414_5914204.shtml
+
+### Getting another copy of a Tongji inpatient bill and breakdown (武汉同济住院清单打印过一次后再取副本)
+- **ID**: `cdx_r17.care_and_wellness.tj-repeat-bills` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: After discharge settlement the machine offers one print. Download the invoice and charge breakdown on mobile for yourself or a linked patient and print again as needed.
+- **Summary (ZH)**: 出院结算后院内设备提供一次打印。手机端可下载电子票据与费用清单，按需重印本人或已绑定常用就诊人的材料。
+- **Actionable steps**:
+  - In 掌上同济 open 智慧医疗 → 电子发票 → 住院电子发票 and check both documents.
+  - “Can you help me find the breakdown for this admission?”
+- **Pitfalls / warnings**:
+  - 移动端路径来自院方操作指南，界面可能调整，保险是否接受另核。
+- **Sources**:
+  - [S1] 武汉同济医院: https://www.tjh.com.cn/TjhNews/20220922_49062.html
+  - [S1] 湖北省卫生健康委: https://wjw.hubei.gov.cn/zfxxgk/zc/gkwj/ywh/202604/t20260414_5914204.shtml
+
+### Using the Hankou records kiosk on a Sunday (武汉同济周日到哪里自助打印病案)
+- **ID**: `cdx_r17.care_and_wellness.tj-sunday-machine` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: The Sunday and public holiday kiosk runs 08:00–17:30 on Floor 2, Unit 4, Building 303 in Hankou. The regular staffed schedule is Monday to Saturday.
+- **Summary (ZH)**: 周日和法定节假日公布的自助时段为8:00–17:30，地点在汉口院区303栋4单元2楼。汉口人工病案窗口常规仅周一至周六。
+- **Actionable steps**:
+  - Check ID support and record readiness with 027-83663320 during staffed hours.
+  - “Will the Sunday kiosk accept my passport?”
+- **Pitfalls / warnings**:
+  - 未确认护照识别或跨院区自助互通，人工节假日另行通知。
+- **Sources**:
+  - [S1] 武汉同济医院: https://www.tjh.com.cn/MedicalService/HospitalizationNotice.html
+  - [S1] 湖北省卫生健康委: https://wjw.hubei.gov.cn/zfxxgk/zc/gkwj/ywh/202604/t20260414_5914204.shtml
+
+### AIG HK documentation for hospital income and lost earnings (香港AIG住院津贴和收入损失为何需要不同证明)
+- **ID**: `cdx_r19.care_and_wellness.aig-cash` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: AIG HK's travel checklist for hospital income or lost earnings asks for a medical certificate showing diagnosis and hospital days plus a discharge summary.
+- **Summary (ZH)**: 香港AIG旅行索偿表对住院现金或收入损失列明医生出具的诊断及住院日数证明、出院总结。
+- **Actionable steps**:
+  - For lost earnings add an employer letter confirming employment and pay during sick leave.
+  - “Could the certificate specify the length of stay?”
+- **Pitfalls / warnings**:
+  - 仅对应索偿项目，不确认保单有该责任。
+- **Sources**:
+  - [S1] AIG Hong Kong: https://www.aig.com.hk/content/dam/aig/apac/hong-kong/documents/forms/travel_claim_form_hk_202602.pdf
+
+### Requesting receipts back from AIG HK for another claim (香港AIG交了收据后还想给另一家使用)
+- **ID**: `cdx_r19.care_and_wellness.aig-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: AIG HK generally needs originals depending on receipt and claim type. Indicate a return request on the claim form. The FAQ describes a certified true copy after assessment.
+- **Summary (ZH)**: AIG香港说明旅行理赔一般要原件，依票据和项目而异。要返还须在提交表格时注明，官网写明评估后提供核证副本。
+- **Actionable steps**:
+  - Check if the other insurer accepts certified copies.
+  - “Please note my return request. Which document will I receive?”
+- **Pitfalls / warnings**:
+  - 不可承诺退回纸质原件或重复赔付。
+- **Sources**:
+  - [S1] AIG Hong Kong: https://www.aig.com.hk/campaign-pages/travel-claims-procedure
+
+### Splitting mainland and Hong Kong expenses on AIG HK's travel form (香港AIG如何分开填内地医疗与回港覆诊)
+- **ID**: `cdx_r19.care_and_wellness.aig-split` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For AIG HK travel form 2A, state currency for overseas expenses and list Hong Kong follow-up costs separately. Original receipts and reports should document diagnosis and onset date.
+- **Summary (ZH)**: 适用AIG香港旅行索偿表第2A部分时，海外费用注明币种，香港覆诊费另填。收据及报告原件须反映诊断和发病或受伤日期。
+- **Actionable steps**:
+  - Check referral letter requirements for specialist services.
+  - “Does the report show the onset date and is referral documentation available?”
+- **Pitfalls / warnings**:
+  - 以个人保单地域定义为准，不保证覆诊赔付。
+- **Sources**:
+  - [S1] AIG Hong Kong: https://www.aig.com.hk/content/dam/aig/apac/hong-kong/documents/forms/travel_claim_form_hk_202602.pdf
+
+### Checking a report before leaving hospital for Blue Cross HK (香港蓝十字旅行险离院前核对报告内容)
+- **ID**: `cdx_r19.care_and_wellness.blue-report` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The Blue Cross HK travel form lists original invoices or receipts and a qualified professional’s report or confirmation including diagnosis, onset dates, symptoms, services and prescriptions where applicable.
+- **Summary (ZH)**: 蓝十字旅行索偿表列医院账单或医疗收据原件，另需合资格专业人士的报告或书面确认，涵盖诊断、开始日期、症状、服务摘要及处方等。
+- **Actionable steps**:
+  - For admissions check date, time and duration.
+  - “Could you include both admission time and length of stay?”
+- **Pitfalls / warnings**:
+  - 不能用付款截图替代所列文件，未核实译文要求。
+- **Sources**:
+  - [S1] 香港蓝十字保险: https://ap.bluecross.com.hk/shared/forms/Travel_Insurance_Claims_Form.pdf
+
+### Income Singapore travel claims after an employer has paid part (新加坡Income旅行险遇单位已承担部分费用)
+- **ID**: `cdx_r19.care_and_wellness.income-reimbursed` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Under Income Singapore’s travel claims instructions file within 30 days of the insured incident. Include a copy of the previous employer or insurer reimbursement letter or discharge voucher.
+- **Summary (ZH)**: 适用Income旅行险理赔页时，保险事故后30天内申报。已获雇主或其他保险报销，另附报销函或结清凭据副本。
+- **Actionable steps**:
+  - Include Singapore departure and return evidence, final bills, receipts and a doctor's memo with onset, cause and details.
+  - “Could I get written confirmation of the amount already reimbursed?”
+- **Pitfalls / warnings**:
+  - 仅适用该理赔页，不推定可重复获赔或从回国起算。
+- **Sources**:
+  - [S1] Income Insurance Singapore: https://www.income.com.sg/claims/travel-claims
+
+### Splitting Kyokai Kenpo documents across months and settings (日本协会健保跨月住院与门诊怎样分表)
+- **ID**: `cdx_r19.care_and_wellness.jp-form-split` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Japan's Kyokai Kenpo requires separate certification per month, patient, institution and inpatient or outpatient setting. Patients cannot complete it themselves.
+- **Summary (ZH)**: 日本協会けんぽ的海外疗养费证明须按月、患者、机构、住院或门诊分别准备。不可由患者自行填写。
+- **Actionable steps**:
+  - Ask the treating doctor to complete and sign each form and specify currency on Form B.
+  - “Please separate the months and state CNY on each statement.”
+- **Pitfalls / warnings**:
+  - 仅限该制度，不能自行补签或代填。
+- **Sources**:
+  - [S1] 全国健康保険協会（協会けんぽ）: https://www.kyoukaikenpo.or.jp/benefit/overseas_medical_expenses/
+
+### Proving a trip again without passport stamps for Kyokai Kenpo (日本协会健保再次申报时缺护照章怎么办)
+- **ID**: `cdx_r19.care_and_wellness.jp-repeat-proof` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Each Kyokai Kenpo application needs evidence of the stay abroad and the patient's consent form. Ticket copies including e-ticket records are listed.
+- **Summary (ZH)**: 每次申请均须附境外停留证明及就诊者同意书。官方列举机票复印件，含电子票存根。
+- **Actionable steps**:
+  - Retain matching dates and include consent for possible hospital enquiries.
+  - “Could you help me locate the e-ticket record for this trip?”
+- **Pitfalls / warnings**:
+  - 不保证单张票据必然足够，不要求在聊天中上传证件。
+- **Sources**:
+  - [S1] 全国健康保険協会（協会けんぽ）: https://www.kyoukaikenpo.or.jp/benefit/overseas_medical_expenses/
+
+### Using Chinese hospital forms for Kyokai Kenpo (日本协会健保能否用中国医院自己的表格)
+- **ID**: `cdx_r19.care_and_wellness.jp-translation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Hospital forms with equivalent fields and content can be used with Japanese translations. Supply original receipts with translations signed by the translator with address and phone number.
+- **Summary (ZH)**: 医院自有格式须包含规定的同等项目和内容，并附日译。收据交原件和日译，译者签名并写明地址和电话。
+- **Actionable steps**:
+  - Check for missing fields and ask the hospital to complete them.
+  - “Can the missing items be added to this certificate?”
+- **Pitfalls / warnings**:
+  - 未保证自动翻译、特定译者或电子截图获认可。
+- **Sources**:
+  - [S1] 全国健康保険協会（協会けんぽ）: https://www.kyoukaikenpo.or.jp/benefit/overseas_medical_expenses/
+
+### Originals to collect in China for Osaka City NHI (大阪市国保离开中国医院前要拿哪些原件)
+- **ID**: `cdx_r19.care_and_wellness.osaka-originals` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For Osaka City NHI have the doctor complete Form A and the doctor or hospital administrative director complete Form B. Collect both originals and the original receipt for full payment.
+- **Summary (ZH)**: 大阪市国民健康保险申请海外疗养费，Form A请医生填写，Form B由医生或医院事务局长填写。两表与全额支付收据均需原件。
+- **Actionable steps**:
+  - Add Japanese translations with translator name and address, trip evidence and inquiry consent.
+  - “Could I get both original forms and the receipt for full payment?”
+- **Pitfalls / warnings**:
+  - 仅大阪市国保，不能套用其他保险制度。
+- **Sources**:
+  - [S1] 大阪市国民健康保険: https://www.city.osaka.lg.jp/fukushi/page/0000369686.html
+
+### Checking daily charges before discharge at PUMCH (北京协和出院前核对每日费用)
+- **ID**: `cdx_r19.care_and_wellness.pumch-detail` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: At PUMCH ask the ward nurses' station or admission office for daily and total charges. Request printed items, unit prices, quantities and amounts at settlement.
+- **Summary (ZH)**: 住院期间可在病房护士站或住院处窗口查日清单和总费用。结算时可要求打印含项目名称、单价、数量与金额的清单。
+- **Actionable steps**:
+  - Check available detail for disease-based or DRG billing.
+  - “Could I check yesterday's breakdown and the running total?”
+- **Pitfalls / warnings**:
+  - 按病种及DRG属于清单规则例外，勿承诺每项均可拆分。
+- **Sources**:
+  - [S1] 北京协和医院: https://www.pumch.cn/research/gudie.html
+  - [S1] 北京协和医院: https://www.pumch.cn/detail/14945.html
+
+### A missing invoice versus a second payment list at PUMCH (北京协和遗失发票与补打明细有何区别)
+- **ID**: `cdx_r19.care_and_wellness.pumch-invoice-loss` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Since October 1, 2024, PUMCH has used electronic medical receipts. If you lose a printout, check the hospital app or official WeChat account for the original electronic receipt, or ask about kiosk printing. Staffed counters no longer issue the former paper receipts. An itemized payment list is separate.
+- **Summary (ZH)**: 北京协和医院自2024年10月1日起全面使用医疗收费电子票据。丢失打印件时可先在医院App或微信公众号查找原电子票据，也可询问自助机打印。人工窗口不再提供原有纸质医疗票据。缴费明细是另一份文件。
+- **Actionable steps**:
+  - In the PUMCH app open 我 → 电子票据, select the patient and payment, and download the receipt. You can also check the hospital’s official WeChat account under 个人中心.
+  - For a separate payment list, the FAQ specifies an original ID card at a cashier. Ask how to verify your passport and link the visit. Check older paper invoices separately.
+- **Pitfalls / warnings**:
+  - 不把明细当发票，不推定电子票下载受同样限制。
+- **Sources**:
+  - [S1] 北京协和医院: https://www.pumch.cn/research/gudie.html
+  - [S1] 北京协和医院: https://www.pumch.cn/patientQA.html
+  - [S1] 北京协和医院: https://www.pumch.cn/department_ims/detail/39883.html
+
+### Obtaining a second lab sheet at PUMCH (北京协和化验单给了单位后再拿一份)
+- **ID**: `cdx_r19.care_and_wellness.pumch-lab-again` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: PUMCH offers one free report print. For another copy, use the paid Medical Records desk on the first floor of the outpatient building. The FAQ describes six months, while the outpatient guide lists kiosk printing for up to one year. Confirm older reports with the hospital.
+- **Summary (ZH)**: 北京协和化验报告只可免费打印一次。已拿过一份，再要副本可到门诊楼一层病案科窗口缴费复印。门诊问答写半年内可自助打印，门诊须知第10项则写一年以内，不应把半年当作唯一截止时间。
+- **Actionable steps**:
+  - Tell the desk you printed once and check ID requirements.
+  - “I've used my first print. What else do I need with a passport?”
+- **Pitfalls / warnings**:
+  - 未确认自助机支持护照或超期资料流程。
+- **Sources**:
+  - [S1] 北京协和医院: https://www.pumch.cn/research/gudie.html
+  - [S1] 北京协和医院: https://www.pumch.cn/patientQA.html
+  - [S1] 北京协和医院: https://www.pumch.cn/medical_notice.html
+
+### Cover-More Australia's checklist for a health-related itinerary change (澳洲Cover-More旅途中因健康原因改程需留哪些英文清单项目)
+- **ID**: `cdx_r23.care_and_wellness.cover-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For Additional Expenses Benefit after departure, health-related changes for a policyholder require a certificate from the practitioner consulted during the trip confirming the need to change plans.
+- **Summary (ZH)**: 适用出发后额外开支项目，保单持有人因健康原因改程需旅途中接诊者的证明，说明改程必要性。
+- **Actionable steps**:
+  - Keep the itinerary copy, itemised hotel account, tickets and receipts. Retain originals after scanning.
+  - “Can the practitioner confirm whether documentation is available for the change?”
+- **Pitfalls / warnings**:
+  - 不自行判断能否旅行，英文清单不等于院方承诺英文证明。
+- **Sources**:
+  - [S1] Cover-More Australia: https://www.covermore.com.au/claims
+
+### Keeping originals after a Cover-More Australia medical upload (澳洲Cover-More上传中国医院票据后能丢原件吗)
+- **ID**: `cdx_r23.care_and_wellness.cover-medical-original` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Cover-More Australia lists scanned or copied receipts with itemised accounts for overseas medical and dental claims. Keep original bills, receipts and medical reports or hospital records describing the issue.
+- **Summary (ZH)**: 澳洲Cover-More海外医疗及牙科材料列逐项账单和收据扫描件或复印件，并要求保留原始收据、账单及说明情况的医疗报告或医院记录。
+- **Actionable steps**:
+  - Save incomplete online claims and return within the stated maximum of 28 days.
+  - “Could I have the itemised bill and original report for my claim?”
+- **Pitfalls / warnings**:
+  - 草稿期限不等于索赔期限，未确认翻译格式或赔付。
+- **Sources**:
+  - [S1] Cover-More Australia: https://www.covermore.com.au/claims
+
+### Language help for families settling bills at Children’s Hospital of Fudan University (上海复旦儿科国际部家属怎样请求结算语言协助)
+- **ID**: `cdx_r23.care_and_wellness.fudan-family` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The international department reports multilingual translation devices and bedside settlement. Families can ask the ward about both.
+- **Summary (ZH)**: 复旦大学附属儿科医院报道国际医疗部引入多语种翻译机并开展床旁结算，住院家属可向病区核实。
+- **Actionable steps**:
+  - Name your language and ask where to settle and collect documents.
+  - “Could we use a translation device to discuss bedside settlement?”
+- **Pitfalls / warnings**:
+  - 不保证指定语言、人工翻译、英文病历或保险直付。
+- **Sources**:
+  - [S1] 复旦大学附属儿科医院: https://ch.shmu.edu.cn/main/news/content/id/492/pid/19186.html
+  - [S1] 复旦大学附属儿科医院: https://ch.shmu.edu.cn/news/content/pid/11544/id/548.html
+
+### After receiving an admission slip from the international department (北医三院国际部门诊开了住院单后还要准备什么)
+- **ID**: `cdx_r23.care_and_wellness.puh-admit-guarantee` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Wait for admission instructions from Peking University Third Hospital after the slip is issued. Direct-billing patients should request a guarantee of payment from their insurer beforehand.
+- **Summary (ZH)**: 北京大学第三医院国际部开具住院通知单后需等待医院通知入院。商保直付患者应在入院前联系保险公司申请费用担保函。
+- **Actionable steps**:
+  - Use 诊疗 → 我的住院 in the official service account for advance details.
+  - “I have the slip. Should I wait for an admission message?”
+- **Pitfalls / warnings**:
+  - 不代表床位或保险批准已确认。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/166061.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Selecting an evening appointment at Peking University Third Hospital (北医三院下班后预约应选哪类号)
+- **ID**: `cdx_r23.care_and_wellness.puh-after-office` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The international department guide lists mainly specialist evening sessions Monday to Friday 17:30–20:00. Select the department’s 晚间门诊（特需） option.
+- **Summary (ZH)**: 国际医疗部攻略列周一至五17:30–20:00晚间特需，以专家门诊为主。在线挂号选对应科室晚间门诊（特需）。
+- **Actionable steps**:
+  - Use the ticket to locate the correct check-in scanner.
+  - “Which area is printed on my ticket for check-in?”
+- **Pitfalls / warnings**:
+  - 普通非急诊预约，当前排班和号源另核，不提供诊疗判断。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/166061.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Getting a certificate stamped for an insurance claim at PKU Third (北医三院门诊为保险索赔开证明能否事后盖复印件)
+- **ID**: `cdx_r23.care_and_wellness.puh-claim-stamp` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: For an outpatient claim certificate the hospital requires an introduction letter from the relevant organisation and medical records. The issue time must be recorded.
+- **Summary (ZH)**: 北医三院门诊因保险索赔开诊断证明需单位或相关单位介绍信及病历记录，注明开具时间。
+- **Actionable steps**:
+  - Take the original for review at the outpatient service centre stamp desk the same day. Copies are not stamped.
+  - “I have the letter. Can you review the original today?”
+- **Pitfalls / warnings**:
+  - 仅限门诊须知，不能保证接受任意保险邮件或英文出具。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/2541/112991.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Replacing a lost discharge certificate at PKU Third (北医三院丢了出院诊断证明应先到哪儿)
+- **ID**: `cdx_r23.care_and_wellness.puh-discharge-replace` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Ask the inpatient ward for a replacement discharge certificate. The patient then takes it to Medical Affairs on Floor 1, Section 2 of the Administration Building for review and stamping.
+- **Summary (ZH)**: 出院诊断证明书遗失先联系原住院病房补开。患者再持新证明去行政楼2段一层医务处办公室审核盖章。
+- **Actionable steps**:
+  - Check the campus and documents with the ward first.
+  - “I lost the discharge certificate. Can the original ward reissue it?”
+- **Pitfalls / warnings**:
+  - 未证实远程补开或代领，不指向费用清单窗口。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/2551/182431.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Commercial cover and ID checks at Peking University Third Hospital (北医三院国际医疗部外籍商保预约后如何取号)
+- **ID**: `cdx_r23.care_and_wellness.puh-imc-foreign` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The international department’s commercial insurance guide lists 15611908308 for foreign patients on working days 08:00–17:00. Your insurer can also request a booking.
+- **Summary (ZH)**: 北医三院国际医疗部商保预约指南列外籍患者工作日8:00–17:00拨15611908308。也可请保险公司客服代约。
+- **Actionable steps**:
+  - After app booking verify identity with outpatient staff before direct-billing ticket collection.
+  - “I booked already. Where do I verify my insurance status?”
+- **Pitfalls / warnings**:
+  - 须核实当前签约及个人保障，未确认英语接听。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/166061.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Sending someone for a replacement inpatient breakdown at PKU Third (北医三院请人补领住院费用明细)
+- **ID**: `cdx_r23.care_and_wellness.puh-itemized-copy` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: For replacement itemized charges the hospital lists copies of the patient's and representative's ID cards annotated with admission and discharge dates and inpatient record number.
+- **Summary (ZH)**: 北医三院补领住院费用明细清单，代办需患者及代办人身份证复印件，在复印件上注明入出院日期及住院病历号。
+- **Actionable steps**:
+  - Go to inpatient office Window 10 on working days. Check passport and authorization rules first.
+  - “Will a passport copy work and do I need a letter of authority?”
+- **Pitfalls / warnings**:
+  - 同条中央医疗住院票据限2025年1月1日前结算，不能套到新发票。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/2551/182431.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Lost a cash deposit slip before settling at PKU Third (北医三院结账前弄丢现金押金凭条)
+- **ID**: `cdx_r23.care_and_wellness.puh-lost-deposit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: For a lost inpatient deposit slip paid by cash, cheque or remittance, bring ID card copies for patient, payer and person handling discharge settlement.
+- **Summary (ZH)**: 现金、支票、汇款的住院预交金收据遗失，办理出院结算时院方列患者、交款人、经办人身份证复印件。
+- **Actionable steps**:
+  - Check foreign ID acceptance first. Cheques also need the issuer’s letter naming patient, cheque number and amount for review.
+  - “The payer and patient differ. Can you confirm ID requirements?”
+- **Pitfalls / warnings**:
+  - 不保证护照替代或立即补发。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/2551/182431.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Checking for a missing settlement notice at PKU Third (北医三院出院后还没看到结算通知)
+- **ID**: `cdx_r23.care_and_wellness.puh-no-notice` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Patients who paid entirely by WeChat, QR or bank card may choose online settlement. For non-obstetric cases the notice usually arrives within three working days of discharge. For obstetrics, timing depends on when the certificate is submitted.
+- **Summary (ZH)**: 住院全程微信、扫码或银行卡支付者可选线上结算。非产科通常出院后3个工作日内通知，产科通知时间取决于诊断证明提交时间。
+- **Actionable steps**:
+  - Look in 住院消息 in the app message centre. Submit mailing details within 30 days of notification.
+  - “Can you check if my notice has been sent?”
+- **Pitfalls / warnings**:
+  - 不承诺境外寄递、混合现金资格或产科固定时限。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/2551/185871.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### When an international clinic slot is missing at Peking University Third Hospital (北医三院国际部自助机没有目标号源怎么办)
+- **ID**: `cdx_r23.care_and_wellness.puh-no-slot` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Kiosks show slots within seven days. For a doctor outside the regular schedule or a missing slot, call 010-82265553 on working days 08:00–17:00 to ask for coordination.
+- **Summary (ZH)**: 院内自助机查七日内号源。目标医生非常规出诊或未约到，可工作日8:00–17:00拨特约专线010-82265553协调。
+- **Actionable steps**:
+  - Give the hospital the department, doctor's name and preferred time. Verify private details only there.
+  - “I saw no appointment on the kiosk. Could you check another time?”
+- **Pitfalls / warnings**:
+  - 协调不等于加号成功，不要求向聊天提供病情或证件。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/166061.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
+### Finding the inpatient receipt outside the PKU Third mail packet (北医三院收到邮寄明细后为什么还缺住院收据)
+- **ID**: `cdx_r23.care_and_wellness.puh-receipt-download` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: After online settlement the mailed set includes the discharge certificate, applicable insurance statement and charge breakdown. The inpatient receipt is electronic.
+- **Summary (ZH)**: 线上结算后北医三院邮寄出院诊断证明、适用的医保结算单及费用明细。住院收费收据为电子收据。
+- **Actionable steps**:
+  - Download and print from 电子票据 in the official service account or app.
+  - “Could you show me where the inpatient e-receipt is?”
+- **Pitfalls / warnings**:
+  - 不承诺纸质原件随寄或境外保险接受。
+- **Sources**:
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/2551/185871.htm
+  - [S1] 北京大学第三医院: https://www.puh3.net.cn/info/5421/113301.htm
+
 ### Ask about reserving record copies before leaving Chengdu (成都华西医院，出院就走如何提前登记复印病历)
 - **ID**: `cdx_r5.care_and_wellness.cd-west-china-archive-request` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: chengdu
@@ -1167,6 +1685,218 @@
   - 不能因是亲属省略核验。外文材料是否需要译件、如何出示原件，先请病案中心确认。
 - **Sources**:
   - [S1] 陕西省人民医院: https://www.spph-sx.com/info/2699/67541.htm
+  - [S1] 陕西省人民医院: https://www.spph-sx.com/yygk/yyjs.htm
+
+### Missed online cancellation at Jiangsu Province Hospital of Chinese Medicine (江苏省中医院，网上预约前一晚错过退号怎么办)
+- **ID**: `cdx_r9.care_and_wellness.nj-booked-night-cancel` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanjing
+- **Summary (EN)**: The hospital’s 2024 guide gives a 23:30 cutoff the previous day for cancellation through the original booking channel and refund to the original payment method. If missed, ask the main campus cashier during your reserved slot before that session ends.
+- **Summary (ZH)**: 江苏省中医院 2024 年指南要求预约号在就诊前一日 23:30 前通过原预约渠道取消，费用原路退。错过后，尽早在本人预约时段内到本部人工收费窗口询问，当节次结束后不再办理。
+- **Actionable steps**:
+  - The main campus lists before noon for morning sessions and before 17:00 for afternoon sessions. Go within your reserved slot and check the current cutoff.
+  - “I missed online cancellation but my slot is still running. Can you check whether the desk can cancel it?”
+- **Pitfalls / warnings**:
+  - 以院方当日规则为准。不可假设电话能退或过时仍可退款。
+- **Sources**:
+  - [S1] 江苏省中医院: https://www.jshtcm.com/gzb/treatment_w/detail/1839.html
+  - [S1] 江苏省中医院: https://www.jshtcm.com/single/detail/686.html
+
+### Same-day cancellation cutoffs at Jiangsu Province Hospital of Chinese Medicine (江苏省中医院，紫东和江宁下午退现场号别套用本部时间)
+- **ID**: `cdx_r9.care_and_wellness.nj-day-ticket-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanjing
+- **Summary (EN)**: The 2024 campus guide directs unused walk-in registrations to a staffed cashier. Morning cutoff is before noon. Afternoon cutoffs are before 17:00 at the main campus and before 16:00 at Zidong and Jiangning.
+- **Summary (ZH)**: 2024 年院方分院区指南列，未就诊的当日现场号到人工收费窗口退。上午号均须 12:00 前，下午号本部 17:00 前，紫东和江宁 16:00 前。
+- **Actionable steps**:
+  - Check campus and session on the slip and go promptly to the appropriate staffed cashier.
+  - “This is an unused walk-in registration from today. Which afternoon cutoff applies here?”
+- **Pitfalls / warnings**:
+  - 另一页通用时限未区分上述分院区。不要按线上预约退号流程处理。
+- **Sources**:
+  - [S1] 江苏省中医院: https://www.jshtcm.com/gzb/treatment_w/detail/1841.html
+  - [S1] 江苏省中医院: https://www.jshtcm.com/gzb/treatment_w/detail/1839.html
+  - [S1] 江苏省中医院: https://www.jshtcm.com/single/detail/686.html
+
+### A second outpatient record copy at lunchtime at PUMCH Dongdan (北京协和东单，午间想再打一份门诊病历)
+- **ID**: `cdx_r9.care_and_wellness.pumch-dongdan-copy-noon` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: At Dongdan, the first print of an outpatient record within three months can use a kiosk with patient ID or a hospital visit credential. For extra copies or records over three months use Medical Records. Weekdays 12:00–13:30 the guide directs visitors to Surgery Building window 10.
+- **Summary (ZH)**: 东单院区三个月内门诊病历首次可凭患者身份证或就医凭证在自助机打印。已经打印过再要副本，或病历超过三个月，走病案窗口。工作日 12:00–13:30 指引为外科楼 10 号窗口。
+- **Actionable steps**:
+  - Bring original valid ID. The normal weekday records desk is on outpatient floor 1. Confirm the lunchtime arrangement on arrival.
+  - “I’ve printed my outpatient record once and need another copy. Is Surgery Building window 10 handling copies over lunch?”
+- **Pitfalls / warnings**:
+  - 不能把检验报告自助打印期限套到门诊病历，也不保证节假日服务。
+- **Sources**:
+  - [S1] 北京协和医院: https://www.pumch.cn/medical_notice.html
+  - [S1] 北京协和医院: https://www.pumch.cn/detail/45735.html
+
+### Incomplete patient details in the PUMCH app (北京协和 App 提示身份信息不全，要重新建档吗)
+- **ID**: `cdx_r9.care_and_wellness.pumch-incomplete-registration` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Peking Union Medical College Hospital lists a valid original passport for first registration. If an existing profile shows incomplete details, open 就诊人管理 in the hospital app, complete the information and then book.
+- **Summary (ZH)**: 北京协和医院列出本人有效护照原件作为首次建档证件之一。若挂号时 App 已有档案但提示信息不全，先在「就诊人管理」补录资料，补全后再挂号。
+- **Actionable steps**:
+  - Verify the selected patient. If the app cannot complete the profile, bring the original passport and ask at a staffed cashier.
+  - “I already have a profile but it says details are missing. Could you check which field I need to complete?”
+- **Pitfalls / warnings**:
+  - 补录缺项不能替代更改已确认的姓名或护照号码，不能保证每类护照可在线操作。
+- **Sources**:
+  - [S1] 北京协和医院: https://www.pumch.cn/medical_notice.html
+  - [S1] 北京协和医院: https://www.pumch.cn/detail/45735.html
+
+### Why an insurer may contact you after PUMCH direct billing (北京协和国际医疗部办了直付，保险公司后来又要收钱)
+- **ID**: `cdx_r9.care_and_wellness.pumch-insurance-reconciliation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The IMS insurance FAQ says an insurer may seek repayment of uncovered charges after review, sometimes through its hospital representative. Without direct billing the patient pays first and then files a claim with the insurer.
+- **Summary (ZH)**: 协和国际医疗部的商保问答说明，保险公司审核后，可能要求患者返还不在保障范围内的费用，部分由驻院代表经办。无法直付时则需先自行支付，再向保险方申报。
+- **Actionable steps**:
+  - Use the insurer contact on your policy to verify the charges, coverage and collection authority. If paying first, ask which documents to keep.
+  - “Could you itemize what was outside coverage and confirm who is authorized to collect it?”
+- **Pitfalls / warnings**:
+  - 旧说明不能证明任何催款通知真实，也不能证明本次欠费。
+- **Sources**:
+  - [S1] 北京协和医院: https://www.pumch.cn/department_ims/detail/18680.html
+  - [S1] 北京协和医院: https://www.pumch.cn/detail/45735.html
+
+### Weekend clinic versus booking line at PUMCH International Medical Services (北京协和国际医疗部，周末有门诊为什么预约专线没接)
+- **ID**: `cdx_r9.care_and_wellness.pumch-weekend-booking-line` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: PUMCH International Medical Services lists Saturday and Sunday clinic hours of 08:00–12:00. Its booking lines run Monday to Friday 08:00–17:00. International visitors can try the IMS English section of the official PUMCH app.
+- **Summary (ZH)**: 北京协和国际医疗部页面列周六、周日门诊 08:00–12:00，预约专线则为周一至周五 08:00–17:00。外籍患者可通过协和官方 App 国际医疗部英文界面尝试预约。
+- **Actionable steps**:
+  - A friend helping you can use 我 → 就诊人管理 → 添加就诊人 to add the actual patient in the official app before booking.
+  - “I’d like an IMS weekend appointment. Could you confirm how to book and when to check in?”
+- **Pitfalls / warnings**:
+  - 普通预约电话与门诊时段不同，不保证即时回电、当天有号或节假日开放。
+- **Sources**:
+  - [S1] 北京协和医院: https://www.pumch.cn/department_ims/reservation/1.html
+  - [S1] 北京协和医院: https://www.pumch.cn/detail/45735.html
+
+### Shanghai Children’s Hospital special clinic campus and weekend enquiries (上海市儿童医院特诊部，周末去北京西路还是泸定路)
+- **ID**: `cdx_r9.care_and_wellness.sh-child-special-campuses` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The special clinic lists outpatient sessions daily from 08:00 to 11:00 and 13:00 to 16:00. Shanghai local booking numbers are 62793211 for Beijing West Road and 52976386 for Luding Road. Confirm your campus and date.
+- **Summary (ZH)**: 特诊部列门诊时段为周一至周日 08:00–11:00、13:00–16:00。北京西路院区门诊预约 62793211，泸定路院区门诊预约 52976386。先确认院区和当日安排。
+- **Actionable steps**:
+  - The addresses are No. 24, Lane 1400, Beijing West Road in Jing’an and 355 Luding Road in Putuo.
+  - “We’d like a weekend special clinic appointment. Could you confirm the campus, date and check-in counter?”
+- **Pitfalls / warnings**:
+  - 门诊时段不能当作电话接听时间，节假日、号源及语言另核。
+- **Sources**:
+  - [S1] 上海市儿童医院: https://www.shchildren.com.cn/ks/qt/ks_tzb/contents/537/3120.html
+  - [S1] 上海市儿童医院: https://www.shchildren.com.cn/contents/419/2605.html
+
+### Does a listed TPA mean my child’s bill is settled at Shanghai Children’s Hospital? (上海市儿童医院特诊部，保险管理公司在名单里就能免付吗)
+- **ID**: `cdx_r9.care_and_wellness.sh-child-tpa` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The special clinic at Shanghai Children’s Hospital lists insurers and third-party administrators (TPAs). Its cashless process includes financial confirmation after the appointment and visit, before the clinic settles with the insurer.
+- **Summary (ZH)**: 该院特诊部公布保险公司和第三方管理机构（TPA）合作信息。免付现金流程在预约和就诊后还有财务确认，随后才由特诊部与保险机构直接结算。
+- **Actionable steps**:
+  - Check the child’s plan, insurer and administrator. Ask the special clinic what financial verification is needed.
+  - “Our administrator is listed. Is financial confirmation complete, and do we have a balance to pay?”
+- **Pitfalls / warnings**:
+  - 名单不能证明孩子本次所有费用均在保障范围内，先核实剩余应付部分。
+- **Sources**:
+  - [S1] 上海市儿童医院: https://www.shchildren.com.cn/ks/qt/ks_tzb/contents/537/3120.html
+  - [S1] 上海市儿童医院: https://www.shchildren.com.cn/contents/419/2605.html
+
+### Update a passport number at Sir Run Run Shaw Hospital (杭州邵逸夫医院，换护照后去哪里更新旧档)
+- **ID**: `cdx_r9.care_and_wellness.srrsh-new-passport` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hangzhou
+- **Summary (EN)**: The outpatient guide lists name and ID number changes under records services at the first-floor comprehensive service center. The kiosk lists phone number changes. It does not confirm passport number updates.
+- **Summary (ZH)**: 院方门诊指南把姓名、证件号等修改列在门诊楼一楼综合服务中心的病案复印服务项下。自助机列有修改手机号功能，不能据此推断可以改护照号。
+- **Actionable steps**:
+  - Tell staff you have an existing record and ask what evidence links your old and new IDs.
+  - “My passport number changed. Where can I verify the change and keep my existing patient number? What proof is required?”
+- **Pitfalls / warnings**:
+  - 未列外籍换证材料清单，不能保证只凭新护照合并档案。
+- **Sources**:
+  - [S1] 浙江大学医学院附属邵逸夫医院: https://www.srrsh.com/articleInfo/137
+  - [S1] 浙江大学医学院附属邵逸夫医院: https://www.srrsh.com/abouts
+
+### Printing, document review and refunds at the Qiantang campus (邵逸夫医院钱塘院区，发票打印、证明审核与退费在哪办)
+- **ID**: `cdx_r9.care_and_wellness.srrsh-receipt-vs-stamp` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hangzhou
+- **Summary (EN)**: The Qiantang outpatient kiosks on all floors list invoices and visit records. For review and stamping of an existing medical certificate, ask the first-floor service center’s review desk. Refund enquiries go to settlement there.
+- **Summary (ZH)**: 钱塘院区门诊各楼层自助机可打印发票、病历等门诊文书。需审核盖章的医疗诊断证明找门诊楼一楼综合服务中心医学审核业务，退费问结算业务。
+- **Actionable steps**:
+  - Sort the request into invoice, record copy or review of an existing certificate.
+  - “I’ve printed the invoice. Could you point out the desk for certificate review and the one for refunds?”
+- **Pitfalls / warnings**:
+  - 打印不能代替审核，不保证能出英文版、盖章或获退费。
+- **Sources**:
+  - [S1] 浙江大学医学院附属邵逸夫医院: https://www.srrsh.com/articleInfo/137
+  - [S1] 浙江大学医学院附属邵逸夫医院: https://www.srrsh.com/abouts
+
+### Printing an outpatient report at 7 pm on Sunday in Shenzhen (港大深圳医院周日晚七点，门诊报告还可以去哪里打印)
+- **ID**: `cdx_r9.care_and_wellness.sz-outpatient-print-evening` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: HKU–Shenzhen Hospital lists daily kiosk hours of 07:30–18:30 on floors 1–4 of the outpatient medical technology building. Its ground-floor atrium service desk lists 07:30–19:30. During outpatient closure the guide directs patients to inpatient building B, B1.
+- **Summary (ZH)**: 港大深圳医院列门诊医技楼一至四楼自助机每天 07:30–18:30，一楼中庭门诊便民服务中心每天 07:30–19:30。门诊停诊期间，指南另指住院 B 栋负一楼便民中心。
+- **Actionable steps**:
+  - Have the patient number ready. Check the report type and ID requirements with the service desk.
+  - “The kiosk has closed. Can this report be printed on floor 1, or must I collect it from the department?”
+- **Pitfalls / warnings**:
+  - 不推断住院便民中心全天开放，某些科内报告须回科室护士站。
+- **Sources**:
+  - [S1] 香港大学深圳医院: https://www.hku-szh.org/xgdxszyy/jyzn/jyxz/mjzjyxz/content/post_781641.html
+  - [S1] 深圳市卫生健康委员会: https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html
+
+### Sunday booking options at HKU–Shenzhen Hospital (港大深圳医院周日预约，英语电话和国际中心都接听吗)
+- **ID**: `cdx_r9.care_and_wellness.sz-sunday-booking-routes` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: The general outpatient English booking line excludes Sundays and public holidays. The International Medical Center’s Shenzhen line, 0755-86913388, lists weekends 08:00–12:30 and 14:00–17:30 except public holidays. Its Hong Kong line excludes weekends.
+- **Summary (ZH)**: 普通门诊英语预约线周日及公众假期不服务。国际医疗中心深圳线 0755-86913388 列周末 08:00–12:30、14:00–17:30，公众假期除外。国际中心香港线周末不服务。
+- **Actionable steps**:
+  - For general outpatient bookings, ask about kiosks or cashier counters on floors 1–4. The listed cashier booking route excludes obstetrics.
+  - “I need a general outpatient booking. The English line is unavailable today. Which staffed counter can take a passport?”
+- **Pitfalls / warnings**:
+  - 国际中心电话不能推定可代约普通门诊。当天号源和机器对护照的支持须核实。
+- **Sources**:
+  - [S1] 香港大学深圳医院: https://www.hku-szh.org/en/PatientInfo/BookingService/BookingGuidelines/
+  - [S1] 香港大学深圳医院: https://www.hku-szh.org/en/PatientInfo/PatientInfo/OutpatientProcedures/content/post_1993834.html
+  - [S1] 深圳市卫生健康委员会: https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html
+
+### An older HKU–Shenzhen outpatient report is missing in WeChat (港大深圳医院微信看不到旧报告，是否已被删除)
+- **ID**: `cdx_r9.care_and_wellness.sz-wechat-report-age` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: WeChat self-service covers test and examination reports within 180 days. An older report missing there does not establish deletion. On-site kiosks let you select a document type, date and item.
+- **Summary (ZH)**: 院方微信自助查询仅显示 180 天内的检查、检验报告。超过范围查不到，不能据此判断资料已经删除。院内可按证件类型、日期和项目通过自助终端查询。
+- **Actionable steps**:
+  - In the hkuszh WeChat account, open 智慧医院, verify the selected patient and use 查看报告 under outpatient services.
+  - “This older report is missing from WeChat. Could you use my patient number and date to check where to request it?”
+- **Pitfalls / warnings**:
+  - 未公布所有历史资料的保管期限，未证实每类护照都能用终端。
+- **Sources**:
+  - [S1] 香港大学深圳医院: https://www.hku-szh.org/xgdxszyy/jyzn/jyxz/mjzjyxz/content/post_781641.html
+  - [S1] 深圳市卫生健康委员会: https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html
+
+### When an insurer requests records at Shaanxi Provincial People’s Hospital (陕西省人民医院，保险公司自己来调病历要带什么)
+- **ID**: `cdx_r9.care_and_wellness.xa-insurer-file-request` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian
+- **Summary (EN)**: An insurer requesting a living patient’s records needs a policy copy, the representative’s valid ID and work badge, an introduction letter from the organization and legal proof of consent from the patient or representative.
+- **Summary (ZH)**: 保险机构经办人申请复印在世患者病历时，须知列有保险合同复印件、经办人有效身份证件、工作证、单位介绍信，以及患者本人或代理人同意的法定证明材料。
+- **Actionable steps**:
+  - Confirm the applicant category and foreign documentation requirements with Medical Records. Check the scope of consent.
+  - “The insurer’s employee will apply. Besides the policy copy, what employer letter and proof of consent do you require?”
+- **Pitfalls / warnings**:
+  - 不适用于普通亲属代办。境外机构材料的形式和受理条件另核，不能据此保证理赔。
+- **Sources**:
+  - [S1] 陕西省人民医院: https://www.spph-sx.com/info/2699/67541.htm
+  - [S1] 陕西省人民医院: https://www.spph-sx.com/yygk/yyjs.htm
+
+### Keep your own invoice file before transferring an electronic receipt in Xi’an (陕西省人民医院电子票夹，发票发给别人后自己还能看到吗)
+- **ID**: `cdx_r9.care_and_wellness.xa-invoice-send-vs-download` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian
+- **Summary (EN)**: In the wallet shown by Shaanxi Provincial People’s Hospital, once a recipient accepts a transferred receipt, it leaves your wallet. To keep your own file use 票据下载 or 发送至邮箱 for a PDF.
+- **Summary (ZH)**: 在院方所示电子票夹中，使用「发送电子票据」且对方接收后，该票据会移出自己的票夹。若只是自己存档，可点「票据下载」或「发送至邮箱」取得 PDF。
+- **Actionable steps**:
+  - Check whether the recipient needs a file or a receipt transfer. Download and check your own copy first.
+  - “I only need the PDF in my own inbox. Which option keeps the receipt in my wallet?”
+- **Pitfalls / warnings**:
+  - 发送票据与下载文件用途不同，不能保证转移后可撤回或继续在原票夹查看。
+- **Sources**:
+  - [S1] 陕西省人民医院: https://www.spph-sx.com/info/2699/53391.htm
   - [S1] 陕西省人民医院: https://www.spph-sx.com/yygk/yyjs.htm
 
 ---

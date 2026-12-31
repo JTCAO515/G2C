@@ -1,0 +1,866 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave13-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h14.living_and_expat_ops.xn-hie-railway-local-radius",
+      "domain": "living_and_expat_ops",
+      "subtopic": "local_radius",
+      "cities": [
+        "xining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西宁高铁站智选假日酒店｜本地车能去机场吗",
+      "title_en": "Holiday Inn Express Xining Railway Station — Local shuttle limits",
+      "summary_zh": "酒店把本地接驳范围列为半径2公里，地点为酒店门前，标价50元。曹家堡机场一栏明确没有班车。店内有自助洗衣。",
+      "summary_en": "The local shuttle lists a 2 km radius, a meeting point outside the hotel and CNY 50. No shuttle serves Caojiapu Airport. Self-service laundry is on site.",
+      "applicability": {
+        "who": "高铁转飞机的住客",
+        "when": "安排接送前",
+        "conditions": [
+          "仅限本店本地接驳"
+        ],
+        "limitations": [
+          "不保证班次或充足座位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报目的地核实是否在范围内和计价单位。",
+        "去机场另订交通。"
+      ],
+      "actionable_steps_en": [
+        "Verify the destination and fare basis.",
+        "Arrange separate airport transport."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证班次或充足座位。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xn_hie_railway",
+        "name_zh": "西宁高铁站智选假日酒店",
+        "name_en": "Holiday Inn Express Xining Railway Station",
+        "scope": "property",
+        "local_radius_km": 2,
+        "listed_cny": 50,
+        "meeting": "hotel front",
+        "airport_shuttle_XNN": false,
+        "self_laundry": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/xining/xnnrw/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "接驳分列本地两公里、酒店门前及收费，机场无车，另列自助洗衣。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local_radius_km",
+        "listed_cny",
+        "meeting",
+        "airport_shuttle_XNN",
+        "self_laundry"
+      ]
+    },
+    {
+      "id": "cdx_h14.living_and_expat_ops.hhht-hie-east-station-accessible-laundry",
+      "domain": "living_and_expat_ops",
+      "subtopic": "accessible_laundry",
+      "cities": [
+        "hohhot"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "呼和浩特东站智选假日酒店｜轮椅住客能否预留洗衣设施附近的房间",
+      "title_en": "Holiday Inn Express Hohhot East Station — Accessible rooms and self-service laundry",
+      "summary_zh": "酒店列一间无障碍客房，入口及餐厅有坡道，另列店内自助洗衣和有限客房清洁。",
+      "summary_en": "One accessible room is listed, with ramps to the property and restaurant. Laundry is self-service on site and housekeeping is limited.",
+      "applicability": {
+        "who": "需要无障碍设施的住客",
+        "when": "订房时",
+        "conditions": [
+          "限呼和浩特东站分店"
+        ],
+        "limitations": [
+          "餐厅坡道不能证明洗衣房也无台阶。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认房间可订。",
+        "请酒店逐段说明到洗衣房的路线和操作高度。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the room first.",
+        "Verify the route to the laundry and machine controls."
+      ],
+      "pitfalls_or_warnings": [
+        "餐厅坡道不能证明洗衣房也无台阶。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hhht_hie_east_station",
+        "name_zh": "呼和浩特东站智选假日酒店",
+        "name_en": "Holiday Inn Express Hohhot East Station",
+        "scope": "property",
+        "accessible_rooms": 1,
+        "ramps": [
+          "entrance",
+          "restaurant"
+        ],
+        "self_laundry": true,
+        "housekeeping": "limited"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/hohhot/hethh/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "一间无障碍房，酒店和餐厅有坡道，洗衣与清洁另列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "accessible_rooms",
+        "ramps",
+        "self_laundry",
+        "housekeeping"
+      ]
+    },
+    {
+      "id": "cdx_h14.living_and_expat_ops.urc-hie-urumqi-station-dry-or-self",
+      "domain": "living_and_expat_ops",
+      "subtopic": "dry_or_self",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "乌鲁木齐高铁站智选假日酒店｜自洗和当日干洗能否分开安排",
+      "title_en": "Holiday Inn Express Urumqi Station — Self-service versus same-day dry cleaning",
+      "summary_zh": "本店同时列自助洗衣、当日干洗、收取干洗物或代办洗衣及每日客房清洁。",
+      "summary_en": "The hotel lists self-service laundry, same-day dry cleaning, dry-cleaning collection or valet laundry, and daily housekeeping.",
+      "applicability": {
+        "who": "赶下一段列车的住客",
+        "when": "交衣前",
+        "conditions": [
+          "限乌鲁木齐高铁站分店"
+        ],
+        "limitations": [
+          "当日干洗未承诺任意时间交件都能赶上列车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通衣物问洗衣房开放和收费。",
+        "正装另核收件截止和交还时间。"
+      ],
+      "actionable_steps_en": [
+        "Ask when the laundry room is available and at what cost.",
+        "Confirm the dry-cleaning cutoff and return time separately."
+      ],
+      "pitfalls_or_warnings": [
+        "当日干洗未承诺任意时间交件都能赶上列车。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_urc_hie_urumqi_station",
+        "name_zh": "乌鲁木齐高铁站智选假日酒店",
+        "name_en": "Holiday Inn Express Urumqi Station",
+        "scope": "property",
+        "self_laundry": true,
+        "same_day_dry_cleaning": true,
+        "housekeeping": "daily"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/urumqi/urcqi/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "客房及洗衣栏分别列自洗、当日干洗、收送及每日清洁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "self_laundry",
+        "same_day_dry_cleaning",
+        "housekeeping"
+      ]
+    },
+    {
+      "id": "cdx_h14.living_and_expat_ops.ly-hix-city-center-train-laundry",
+      "domain": "living_and_expat_ops",
+      "subtopic": "train_laundry",
+      "cities": [
+        "luoyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "洛阳中心智选假日酒店｜有自洗和充电，机场有班车吗",
+      "title_en": "Holiday Inn Express Luoyang City Center — Laundry, charging and airport access",
+      "summary_zh": "本店有自助洗衣与电动车充电站，地面和地下共列158个免费住客车位。北郊机场没有酒店班车。",
+      "summary_en": "On-site laundry and EV charging are listed. Guest parking includes 158 free spaces above and below ground. No hotel shuttle serves Beijiao Airport.",
+      "applicability": {
+        "who": "自驾或飞抵洛阳的住客",
+        "when": "决定行李和交通前",
+        "conditions": [
+          "限洛阳中心店"
+        ],
+        "limitations": [
+          "免费车位不表示充电或洗衣免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "机场抵达另约交通。",
+        "自驾核实充电及洗烘费用。"
+      ],
+      "actionable_steps_en": [
+        "Arrange transport from the airport.",
+        "Verify charging and laundry costs."
+      ],
+      "pitfalls_or_warnings": [
+        "免费车位不表示充电或洗衣免费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_ly_hix_city_center",
+        "name_zh": "洛阳中心智选假日酒店",
+        "name_en": "Holiday Inn Express Luoyang City Center",
+        "scope": "property",
+        "self_laundry": true,
+        "guest_parking_spaces": 158,
+        "ev_charging": true,
+        "airport_shuttle_LYA": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/luoyang/lyaex/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "北郊机场无班车；停车栏列车位、充电站，服务栏列自洗。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "self_laundry",
+        "guest_parking_spaces",
+        "ev_charging",
+        "airport_shuttle_LYA"
+      ]
+    },
+    {
+      "id": "cdx_h14.living_and_expat_ops.khg-voco-kashgar-service-animals",
+      "domain": "living_and_expat_ops",
+      "subtopic": "service_animals",
+      "cities": [
+        "kashgar"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "喀什古城voco酒店｜宠物押金栏能证明可带普通宠物吗",
+      "title_en": "voco Kashgar Ancient Town — Reading the pet deposit field",
+      "summary_zh": "分店文字只允许导盲犬和服务动物，其他宠物目前不允许。另有1,000元宠物损坏押金字段。酒店列四间无障碍房。",
+      "summary_en": "The written policy admits guide dogs and service animals only. A separate CNY 1,000 pet damage deposit field is shown. Four accessible rooms are listed.",
+      "applicability": {
+        "who": "携普通宠物或服务动物、需核实准入的住客",
+        "when": "付款前",
+        "conditions": [
+          "只适用于喀什古城voco"
+        ],
+        "limitations": [
+          "押金栏不能推翻准入限制，也不能认定服务动物必交。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按分店正文，普通宠物不获准入住。带服务动物时，先向分店核实准入条件。",
+        "向酒店确认押金是否适用及房间余量。"
+      ],
+      "actionable_steps_en": [
+        "The written policy excludes ordinary pets. If travelling with a service animal, ask the hotel to confirm its requirements.",
+        "Ask whether the deposit applies and check room inventory."
+      ],
+      "pitfalls_or_warnings": [
+        "押金栏不能推翻准入限制，也不能认定服务动物必交。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_khg_voco_kashgar",
+        "name_zh": "喀什古城voco酒店",
+        "name_en": "voco Kashgar Ancient Town",
+        "scope": "property",
+        "allowed": "guide dogs and service animals only",
+        "listed_damage_deposit_cny": 1000,
+        "accessible_rooms": 4
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/voco/hotels/us/en/kashgar/khgst/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "文字限导盲犬及服务动物；另列损坏押金，未交代适用对象。"
+        }
+      ],
+      "conflicts": [
+        "分店宠物政策正文只允许导盲犬和服务动物，同页另有仅限犬只、数量1及损坏押金栏。不能依据这些字段认定普通犬获准入住。"
+      ],
+      "needs_recheck_fields": [
+        "allowed",
+        "listed_damage_deposit_cny",
+        "accessible_rooms"
+      ]
+    },
+    {
+      "id": "cdx_h14.living_and_expat_ops.cz-crowne-plaza-riverside-single-room",
+      "domain": "living_and_expat_ops",
+      "subtopic": "single_room",
+      "cities": [
+        "chaozhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "潮州腾瑞皇冠假日酒店｜两位同行者都需要独立无障碍房怎么办",
+      "title_en": "Crowne Plaza Chaozhou Riverside — When two accessible rooms are needed",
+      "summary_zh": "酒店仅列一间无障碍客房，另列轮椅、连通房及入口旁下客点。没有揭阳潮汕机场班车。",
+      "summary_en": "Only one accessible room is listed. Wheelchairs, connecting rooms and an entrance drop-off are listed separately. There is no Jieyang Chaoshan airport shuttle.",
+      "applicability": {
+        "who": "分住两间的家庭",
+        "when": "锁定房型前",
+        "conditions": [
+          "仅限潮州腾瑞分店"
+        ],
+        "limitations": [
+          "不能把连通房计为第二间无障碍房。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "需要两间时先核实是否有可满足需求的其他房型。",
+        "车辆接送另安排。"
+      ],
+      "actionable_steps_en": [
+        "Check alternative layouts if two accessible rooms are essential.",
+        "Book transport separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把连通房计为第二间无障碍房。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cz_crowne_plaza_riverside",
+        "name_zh": "潮州腾瑞皇冠假日酒店",
+        "name_en": "Crowne Plaza Chaozhou Riverside",
+        "scope": "property",
+        "accessible_rooms": 1,
+        "connecting_option": true,
+        "dropoff": "beside entrance",
+        "wheelchair": true,
+        "airport_shuttle_SWA": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/chaozhou/swacg/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "设施栏列单间无障碍房、连通房和轮椅，交通栏列邻门下客、机场无班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "accessible_rooms",
+        "connecting_option",
+        "dropoff",
+        "wheelchair",
+        "airport_shuttle_SWA"
+      ]
+    },
+    {
+      "id": "cdx_h14.living_and_expat_ops.xg-hotel-indigo-arrival-bay",
+      "domain": "living_and_expat_ops",
+      "subtopic": "arrival_bay",
+      "cities": [
+        "shangrila"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "迪庆月光城英迪格酒店｜自驾需要同时确认哪两项余量",
+      "title_en": "Hotel Indigo Diqing Moonlight City — Booking an accessible room and parking bay",
+      "summary_zh": "本店各列一个无障碍车位和一间无障碍房。停车区至入口地势平坦，下客点靠近入口。另列当日干洗。",
+      "summary_en": "The property lists one accessible parking space and one accessible room. Parking to entrance is level, with an adjacent drop-off. Same-day dry cleaning is listed.",
+      "applicability": {
+        "who": "自驾的行动不便住客",
+        "when": "抵达香格里拉市前",
+        "conditions": [
+          "仅指迪庆月光城英迪格"
+        ],
+        "limitations": [
+          "房间确认不代表已留车位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分开确认房间和车位。",
+        "若车位已满，先问可否在入口旁下客。"
+      ],
+      "actionable_steps_en": [
+        "Check room and parking availability separately.",
+        "If the bay is taken, verify entrance drop-off access."
+      ],
+      "pitfalls_or_warnings": [
+        "房间确认不代表已留车位。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xg_hotel_indigo",
+        "name_zh": "迪庆月光城英迪格酒店",
+        "name_en": "Hotel Indigo Diqing Moonlight City",
+        "scope": "property",
+        "accessible_rooms": 1,
+        "accessible_bays": 1,
+        "approach": "level",
+        "dropoff": "adjacent",
+        "same_day_dry_cleaning": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/diqing/digdq/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "无障碍房和车位各一，停车到门口平坦，另有入口下客点和当日干洗。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "accessible_rooms",
+        "accessible_bays",
+        "approach",
+        "dropoff",
+        "same_day_dry_cleaning"
+      ]
+    },
+    {
+      "id": "cdx_h14.living_and_expat_ops.nantong-holiday-inn-oasis-coach-ramp",
+      "domain": "living_and_expat_ops",
+      "subtopic": "coach_ramp",
+      "cities": [
+        "nantong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南通绿洲国际假日酒店｜团队大巴下客后到餐厅怎样衔接",
+      "title_en": "Holiday Inn Nantong Oasis International — From coach drop-off to the restaurant",
+      "summary_zh": "酒店允许大巴等车辆停车，入口旁可下客。酒店及餐厅列坡道，公布五个无障碍停车位、两间无障碍房。",
+      "summary_en": "Bus parking and a drop-off by the entrance are listed. Ramps serve the property and restaurant. There are five accessible bays and two accessible rooms.",
+      "applicability": {
+        "who": "有轮椅使用者的旅行团",
+        "when": "预订团队房前",
+        "conditions": [
+          "仅指南通绿洲国际假日"
+        ],
+        "limitations": [
+          "五个车位不等于五间房，未核大巴是否免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前核实大巴车型和下客位置。",
+        "分别确认房间、车位和当日坡道通行。"
+      ],
+      "actionable_steps_en": [
+        "Confirm coach dimensions and drop-off.",
+        "Verify rooms, parking and ramp access independently."
+      ],
+      "pitfalls_or_warnings": [
+        "五个车位不等于五间房，未核大巴是否免费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_nantong_holiday_inn_oasis",
+        "name_zh": "南通绿洲国际假日酒店",
+        "name_en": "Holiday Inn Nantong Oasis International",
+        "scope": "property",
+        "bus_parking_listed": true,
+        "accessible_rooms": 2,
+        "accessible_bays": 5,
+        "ramps": [
+          "property",
+          "restaurant"
+        ],
+        "dropoff": "adjacent"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/holidayinn/hotels/us/en/nantong/ntgoc/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "大巴列为允许车辆，餐厅和酒店有坡道；五个无障碍车位，两间无障碍房。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "bus_parking_listed",
+        "accessible_rooms",
+        "accessible_bays",
+        "ramps",
+        "dropoff"
+      ]
+    },
+    {
+      "id": "cdx_h14.living_and_expat_ops.qz-crowne-plaza-riverview-parking-voucher",
+      "domain": "living_and_expat_ops",
+      "subtopic": "parking_voucher",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "泉州滨江皇冠假日酒店｜住客免费停车离场前要拿什么",
+      "title_en": "Crowne Plaza Quanzhou Riverview — Collecting a parking ticket before leaving",
+      "summary_zh": "住客免费停车，酒店要求在前台领取停车票。酒店另列三间无障碍客房和入口旁下客点，晋江机场没有本店班车。",
+      "summary_en": "Guests park free and should collect a parking ticket at reception. Three accessible rooms and a drop-off by the entrance are listed. No shuttle serves Jinjiang Airport.",
+      "applicability": {
+        "who": "自驾住客",
+        "when": "停车或驶离前",
+        "conditions": [
+          "限泉州滨江皇冠假日"
+        ],
+        "limitations": [
+          "不能默认车牌自动免费放行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入住时问停车票如何领用。",
+        "离场前确认多次进出是否要重领。"
+      ],
+      "actionable_steps_en": [
+        "Ask reception for the parking ticket.",
+        "Check whether repeat entries require new tickets."
+      ],
+      "pitfalls_or_warnings": [
+        "不能默认车牌自动免费放行。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_qz_crowne_plaza_riverview",
+        "name_zh": "泉州滨江皇冠假日酒店",
+        "name_en": "Crowne Plaza Quanzhou Riverview",
+        "scope": "property",
+        "guest_parking_free": true,
+        "ticket_collection": "front desk",
+        "accessible_rooms": 3,
+        "entrance_dropoff": true,
+        "airport_shuttle_JJN": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/quanzhou/jjnrq/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "前台领停车票，三间无障碍房，下客点临门，无晋江机场班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "guest_parking_free",
+        "ticket_collection",
+        "accessible_rooms",
+        "entrance_dropoff",
+        "airport_shuttle_JJN"
+      ]
+    },
+    {
+      "id": "cdx_h14.living_and_expat_ops.wx-intercontinental-guest-parking",
+      "domain": "living_and_expat_ops",
+      "subtopic": "guest_parking",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "无锡君来洲际酒店｜来接住客的朋友能否同享免费停车",
+      "title_en": "InterContinental Wuxi — Parking for a visiting driver",
+      "summary_zh": "住客停车免费。餐饮顾客和健身俱乐部会员免四小时，其他访客半小时内免费。分店仅列一个无障碍车位和四间无障碍客房。",
+      "summary_en": "In-house guests park free. Diners and fitness club members get four hours. Other visitors get 30 minutes. One accessible bay and four accessible rooms are listed.",
+      "applicability": {
+        "who": "由亲友开车来接的住客",
+        "when": "约定接车前",
+        "conditions": [
+          "限无锡君来洲际"
+        ],
+        "limitations": [
+          "不能把住客资格直接转给接送司机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认司机适用哪类停车待遇。",
+        "超时前问计费方式，无障碍车位另核。"
+      ],
+      "actionable_steps_en": [
+        "Check which category covers the driver.",
+        "Ask about overrun fees and accessible parking separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把住客资格直接转给接送司机。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_wx_intercontinental",
+        "name_zh": "无锡君来洲际酒店",
+        "name_en": "InterContinental Wuxi",
+        "scope": "property",
+        "parking_free_minutes": {
+          "dining_or_fitness": 240,
+          "other_visitors": 30
+        },
+        "inhouse_free": true,
+        "accessible_bays": 1,
+        "accessible_rooms": 4
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/wuxi/wuxha/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "停车栏分住客、用餐或健身客人和其他来访者列明时长，另列车位与房间数。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "parking_free_minutes",
+        "inhouse_free",
+        "accessible_bays",
+        "accessible_rooms"
+      ]
+    },
+    {
+      "id": "cdx_h14.living_and_expat_ops.wz-marriott-transfer-operator",
+      "domain": "living_and_expat_ops",
+      "subtopic": "transfer_operator",
+      "cities": [
+        "wenzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "温州万豪酒店｜龙湾机场两档接送价是同一种车吗",
+      "title_en": "Wenzhou Marriott Hotel — Two Longwan Airport transfer listings",
+      "summary_zh": "酒店接驳标价单程420元、往返840元。替代交通栏列温州机场集团单程150元、往返300元。两项均要求预约。",
+      "summary_en": "The Longwan shuttle is quoted at CNY 420 one way or 840 return. The alternative listed under Wenzhou Airport Group is CNY 150 or 300 respectively. Both require booking.",
+      "applicability": {
+        "who": "从温州龙湾机场抵达的旅客",
+        "when": "订车前",
+        "conditions": [
+          "仅指龙湾机场栏目"
+        ],
+        "limitations": [
+          "不能按低价推定为酒店同一接驳，也不能套用其他机场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确定运营方、车型及收费单位。",
+        "确认具体上车点和是否直达酒店。"
+      ],
+      "actionable_steps_en": [
+        "Check provider, vehicle and fare basis.",
+        "Confirm the meeting point and final stop."
+      ],
+      "pitfalls_or_warnings": [
+        "不能按低价推定为酒店同一接驳，也不能套用其他机场。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_wz_marriott",
+        "name_zh": "温州万豪酒店",
+        "name_en": "Wenzhou Marriott Hotel",
+        "scope": "property",
+        "airport": "Wenzhou Longwan",
+        "shuttle_cny": {
+          "one_way": 420,
+          "return": 840
+        },
+        "airport_group_cny": {
+          "one_way": 150,
+          "return": 300
+        },
+        "both_reservation_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/wnzmc-wenzhou-marriott-hotel/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "龙湾机场栏分别列酒店和机场集团报价，两种都要求预约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport",
+        "shuttle_cny",
+        "airport_group_cny",
+        "both_reservation_required"
+      ]
+    },
+    {
+      "id": "cdx_h14.living_and_expat_ops.yc-jw-marriott-airport-alternative",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_alternative",
+      "cities": [
+        "yinchuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "银川JW万豪酒店｜25元交通选项能在酒店门口等吗",
+      "title_en": "JW Marriott Hotel Yinchuan — Interpreting the CNY 25 airport option",
+      "summary_zh": "酒店明确没有河东机场班车。单程25元列在西部机场集团替代交通下，未说明直达酒店。酒店在金凤区北京中路166号。",
+      "summary_en": "No hotel shuttle serves Hedong Airport. The one-way CNY 25 listing is an alternative from China West Airport Group, without a promised hotel stop. The hotel is at 166 Beijing Middle Road, Jinfeng District.",
+      "applicability": {
+        "who": "抵达银川的住客",
+        "when": "订机场交通时",
+        "conditions": [
+          "仅指银川JW万豪"
+        ],
+        "limitations": [
+          "标价不代表已售票或含门到门接送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查运营方当前乘车点及停靠站。",
+        "用酒店地址核对末段是否另需用车。"
+      ],
+      "actionable_steps_en": [
+        "Verify current stops with the operator.",
+        "Use the hotel address to plan the last leg."
+      ],
+      "pitfalls_or_warnings": [
+        "标价不代表已售票或含门到门接送。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yc_jw_marriott",
+        "name_zh": "银川JW万豪酒店",
+        "name_en": "JW Marriott Hotel Yinchuan",
+        "scope": "property",
+        "hotel_shuttle": false,
+        "alternative_operator": "China West Airport Group",
+        "listed_one_way_cny": 25,
+        "address_zh": "金凤区北京中路166号"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/incjw-jw-marriott-hotel-yinchuan/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "机场栏明确无酒店班车，25元为另列的机场集团单程选项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hotel_shuttle",
+        "alternative_operator",
+        "listed_one_way_cny",
+        "address_zh"
+      ]
+    },
+    {
+      "id": "cdx_h14.living_and_expat_ops.zhenjiang-marriott-hotel-hearing-kit",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hearing_kit",
+      "cities": [
+        "zhenjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "镇江苏宁万豪酒店｜需要听障提醒和洗浴扶手时怎样选房",
+      "title_en": "Zhenjiang Marriott Hotel — Hearing alerts and bathroom supports",
+      "summary_zh": "分店列听障客房和／或设备包、低位门镜、浴缸扶手、可推进轮椅的淋浴和转移式淋浴。",
+      "summary_en": "The property lists hearing-accessible rooms and/or kits, lowered door viewers, tub rails, roll-in showers and transfer showers.",
+      "applicability": {
+        "who": "需要听障和行动辅助的旅客",
+        "when": "选房前",
+        "conditions": [
+          "镇江苏宁万豪设施清单"
+        ],
+        "limitations": [
+          "“和／或”不保证房间与设备包同时提供，未列具体提醒功能。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "列明需要的提醒功能及门镜高度。",
+        "明确淋浴类型，确认同一房间内的实际组合。"
+      ],
+      "actionable_steps_en": [
+        "Specify alert functions and viewer height.",
+        "Confirm the shower type and actual combination in one room."
+      ],
+      "pitfalls_or_warnings": [
+        "“和／或”不保证房间与设备包同时提供，未列具体提醒功能。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_zhenjiang_marriott_hotel",
+        "name_zh": "镇江苏宁万豪酒店",
+        "name_en": "Zhenjiang Marriott Hotel",
+        "scope": "property",
+        "hearing_access": "rooms and/or kits",
+        "lowered_viewer": true,
+        "tub_rails": true,
+        "shower_types": [
+          "roll-in",
+          "transfer"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/czxzm-zhenjiang-marriott-hotel/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "客房无障碍列表分别列听障客房或套件、低位观察孔及两种淋浴。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hearing_access",
+        "lowered_viewer",
+        "tub_rails",
+        "shower_types"
+      ]
+    }
+  ]
+}

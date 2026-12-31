@@ -1,0 +1,931 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "codex-wave14-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.aqua-luna-storm",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "cruise_refund",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Aqua Luna因恶劣天气取消后如何办？",
+      "title_en": "What if Aqua Luna cancels for bad weather?",
+      "summary_zh": "运营方将三号风球或红色暴雨警告及以上列为取消条件，可协助改期或全额退款。",
+      "summary_en": "The operator lists Signal 3 or a red rainstorm warning or higher as cancellation triggers and offers rescheduling or a full refund.",
+      "applicability": {
+        "who": "已订游客",
+        "when": "运营方取消航次时",
+        "conditions": [
+          "Aqua Luna游船"
+        ],
+        "limitations": [
+          "普通阵雨或自行不去不能套用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对警告和所订航次取消通知。",
+        "用官方邮件渠道提供确认号，说明改期或退款选择。"
+      ],
+      "actionable_steps_en": [
+        "Verify the warning and sailing notice.",
+        "Email the operator your confirmation number and preferred remedy."
+      ],
+      "pitfalls_or_warnings": [
+        "普通阵雨或自行不去不能套用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "张保仔号",
+        "venue_en": "Aqua Luna",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "Aqua Luna游船",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "options": [
+          "改期",
+          "全额退款"
+        ],
+        "auto_refund": null
+      },
+      "sources": [
+        {
+          "url": "https://www.aqualuna.com.hk/faq",
+          "publisher": "Aqua Luna",
+          "tier": "S1",
+          "excerpt": "rescheduling your booking for a later date or issuing a full refund"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "auto_refund"
+      ],
+      "tags": [
+        "张保仔号",
+        "Aqua Luna"
+      ]
+    },
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.dukling-sails",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "sail_vs_cancel",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "鸭灵号没升帆就是停航吗？",
+      "title_en": "Is a Dukling trip cancelled if the sails stay down?",
+      "summary_zh": "因天气无法扬帆仍可照常航行，不因此退赔。三号或以上风球、红色或黑色暴雨警告则属停航条件。",
+      "summary_en": "A sailing may operate without raised sails, with no refund for that alone. Signal 3 or above and red or black rain warnings are cancellation conditions.",
+      "applicability": {
+        "who": "持票人",
+        "when": "开航前",
+        "conditions": [
+          "Dukling维港航次"
+        ],
+        "limitations": [
+          "改期或退款须核实，不能保证全退。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看船方天气公告确认是否停航。",
+        "已停航才按公告询问能否改期或退款。"
+      ],
+      "actionable_steps_en": [
+        "Check Dukling’s weather notice for actual cancellation.",
+        "If cancelled, ask about available rebooking or refund options."
+      ],
+      "pitfalls_or_warnings": [
+        "改期或退款须核实，不能保证全退。"
+      ],
+      "structured_facts": {
+        "venue_zh": "鸭灵号",
+        "venue_en": "Dukling",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "Dukling维港航次",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "sails_down_refund": false,
+        "cancel_min_signal": 3
+      },
+      "sources": [
+        {
+          "url": "https://dukling.com.hk/en/weather/",
+          "publisher": "Dukling",
+          "tier": "S1",
+          "excerpt": "If the sails fail to open due to weather conditions"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "鸭灵号",
+        "Dukling"
+      ]
+    },
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.dukling-early-return",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "weather_turnback",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "鸭灵号出航后遇雨提前回码头，剩余时长能索赔吗？",
+      "title_en": "Is unused Dukling sailing time compensated after a weather turnback?",
+      "summary_zh": "航程中出现恶劣天气如黄色暴雨警告，船长可决定提前回港。条款写明不补偿剩余未用时间。",
+      "summary_en": "During a voyage the captain can return early in poor weather such as an amber rainstorm warning. The unused time is not compensated under the terms.",
+      "applicability": {
+        "who": "已登船旅客",
+        "when": "航程中",
+        "conditions": [
+          "Dukling中途返航"
+        ],
+        "limitations": [
+          "不代表黄色暴雨一律提前返航。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "听从船员指示确认靠岸点。",
+        "核对已开航条款，勿混用开航前取消规则。"
+      ],
+      "actionable_steps_en": [
+        "Follow crew instructions on where to disembark.",
+        "Check the underway terms separately from pre-departure cancellation."
+      ],
+      "pitfalls_or_warnings": [
+        "不代表黄色暴雨一律提前返航。"
+      ],
+      "structured_facts": {
+        "venue_zh": "鸭灵号",
+        "venue_en": "Dukling",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "Dukling中途返航",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "decision": "船长",
+        "unused_time_compensation": false
+      },
+      "sources": [
+        {
+          "url": "https://dukling.com.hk/en/order/",
+          "publisher": "Dukling",
+          "tier": "S1",
+          "excerpt": "No compensation will be provided for any unused time remaining"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "鸭灵号",
+        "Dukling"
+      ]
+    },
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.jinan-night-water",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "night_cruise",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南护城河白天售票，晚上就一定开船吗？",
+      "title_en": "Does daytime ticketing guarantee a Jinan moat night cruise?",
+      "summary_zh": "护城河游船仅当日分时放票。无特殊天气及水位影响时通常08:30开始；夜航依水位动态调整。",
+      "summary_en": "Moat tickets are released in batches on the visit day, normally from 08:30 if conditions permit. Night sailings depend on water level.",
+      "applicability": {
+        "who": "散客",
+        "when": "计划夜游时",
+        "conditions": [
+          "护城河夜航"
+        ],
+        "limitations": [
+          "白天可售不代表夜航或退款资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "当天查看“第一泉景区”小程序温馨提示。",
+        "另核夜航场次再排晚间行程。"
+      ],
+      "actionable_steps_en": [
+        "Check notices in 第一泉景区 that day.",
+        "Confirm a night sailing before arranging your evening."
+      ],
+      "pitfalls_or_warnings": [
+        "白天可售不代表夜航或退款资格。"
+      ],
+      "structured_facts": {
+        "venue_zh": "天下第一泉景区",
+        "venue_en": "Best Spring Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "护城河夜航",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": "2026-09-21"
+          }
+        ],
+        "same_day_only": true,
+        "night_water_dependent": true,
+        "refund": null
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_59cc186e16804473ae87dfd122bb24b6.html",
+          "publisher": "济南市人民政府",
+          "tier": "S1",
+          "excerpt": "夜航情况，视护城河水位动态调整"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "refund"
+      ],
+      "tags": [
+        "天下第一泉景区",
+        "Best Spring Scenic Area"
+      ]
+    },
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.daming-wind",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "suspension_check",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大明湖停航提示和湖面仍有船，应该信哪个？",
+      "title_en": "Why are boats visible during a Daming Lake suspension?",
+      "summary_zh": "岸上风感与湖面条件可能不同，已开出的船可能正在收船。看见船不能证明后续航次复航。",
+      "summary_en": "Wind on shore may differ from the lake. Earlier boats can still be returning after departures stop. Visible boats are not evidence of a restart.",
+      "applicability": {
+        "who": "候船游客",
+        "when": "出现停航提示时",
+        "conditions": [
+          "济南大明湖游船"
+        ],
+        "limitations": [
+          "问答中的天气示例不代表当前停航。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按当前码头停航指引暂停排船计划。",
+        "天气转稳后向景区服务台确认是否恢复。"
+      ],
+      "actionable_steps_en": [
+        "Follow the current pier suspension notice.",
+        "Recheck with the operator once conditions stabilise."
+      ],
+      "pitfalls_or_warnings": [
+        "问答中的天气示例不代表当前停航。"
+      ],
+      "structured_facts": {
+        "venue_zh": "天下第一泉景区",
+        "venue_en": "Best Spring Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "济南大明湖游船",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": "2026-09-21"
+          }
+        ],
+        "visible_boats_confirm_restart": false,
+        "live_status": null
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_59cc186e16804473ae87dfd122bb24b6.html",
+          "publisher": "济南市人民政府",
+          "tier": "S1",
+          "excerpt": "您看到的游船为此前发出航次，目前正在陆续收船"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "live_status"
+      ],
+      "tags": [
+        "天下第一泉景区",
+        "Best Spring Scenic Area"
+      ]
+    },
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.jinji-missed",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "voluntary_cancel",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州金鸡湖起雾，怕赶不上船要等到检票截止才退吗？",
+      "title_en": "Should I wait until the Jinji Lake boarding cutoff to cancel?",
+      "summary_zh": "景区分时预约指引列明，个人退订应在开船前30分钟申请，提前10分钟停止检票，个人误船不退。风雨雾可能影响发船。",
+      "summary_en": "The timed-cruise guide calls for a cancellation request 30 minutes before departure. Checks end ten minutes before. Personal no-shows are not refundable. Wind, rain or fog may affect departures.",
+      "applicability": {
+        "who": "已购票者",
+        "when": "原订单适用分时预约指引时",
+        "conditions": [
+          "金鸡湖游船分时票"
+        ],
+        "limitations": [
+          "指引没有给出天气停航统一退款金额。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对本单是否使用该指引，问码头是否正式停航。",
+        "如自行变更，尽早按订单渠道退订。"
+      ],
+      "actionable_steps_en": [
+        "Verify these terms apply and ask whether the sailing is officially suspended.",
+        "For voluntary cancellation apply early through the booking channel."
+      ],
+      "pitfalls_or_warnings": [
+        "指引没有给出天气停航统一退款金额。"
+      ],
+      "structured_facts": {
+        "venue_zh": "金鸡湖景区游船",
+        "venue_en": "Jinji Lake sightseeing boat",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "金鸡湖游船分时票",
+        "notice_date": "2023-03-21",
+        "source_dates": [
+          {
+            "notice_date": "2023-03-21",
+            "page_date": "2023-03-21"
+          }
+        ],
+        "cancel_lead": 30,
+        "check_lead": 10,
+        "weather_refund": null
+      },
+      "sources": [
+        {
+          "url": "https://jinjilake.sipac.gov.cn/zuixinzixun_article-342-4235.html",
+          "publisher": "金鸡湖景区",
+          "tier": "S1",
+          "excerpt": "因个人原因没有赶上开船无法退票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "weather_refund"
+      ],
+      "tags": [
+        "金鸡湖景区游船",
+        "Jinji Lake sightseeing boat"
+      ]
+    },
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.crystal-return",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "cable_downgrade",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "昂坪回程想改坐标准车厢，算停运退差价吗？",
+      "title_en": "Can I get a difference refund on a standard cabin return?",
+      "summary_zh": "水晶车厢往返票返东涌可选标准车厢，自选降档不退差价。暴雨或雷暴时缆车可能暂停，须另核实。",
+      "summary_en": "Crystal round-trip holders may choose a standard cabin back to Tung Chung without a fare-difference refund. Rainstorms or thunderstorms can interrupt service.",
+      "applicability": {
+        "who": "水晶往返票持有人",
+        "when": "计划返程时",
+        "conditions": [
+          "昂坪360水晶车厢往返票"
+        ],
+        "limitations": [
+          "不能保证已使用去程者有固定退款比例。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按昂坪360官网核对是否停运。",
+        "若确已停运且已用去程，向客服核对余程处理。"
+      ],
+      "actionable_steps_en": [
+        "Check service status with Ngong Ping 360.",
+        "For suspended service after the outbound leg, ask customer service about the unused return."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证已使用去程者有固定退款比例。"
+      ],
+      "structured_facts": {
+        "venue_zh": "昂坪360",
+        "venue_en": "Ngong Ping 360",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "昂坪360水晶车厢往返票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "voluntary_downgrade_refund": false,
+        "unused_return_amount": null
+      },
+      "sources": [
+        {
+          "url": "https://www.np360.com.hk/en/visitor-information/faqs",
+          "publisher": "昂坪360",
+          "tier": "S1",
+          "excerpt": "no refund of the price difference will be issued"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "unused_return_amount"
+      ],
+      "tags": [
+        "昂坪360",
+        "Ngong Ping 360"
+      ]
+    },
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.water-centre-refund",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "activity_refund",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港水上活动中心取消一节课，从哪天算退款期限？",
+      "title_en": "When does the water sports refund deadline start?",
+      "summary_zh": "恶劣天气取消后，中心先通知改期或补课安排。无法安排时，可在整项活动结束后30天内向主办中心申请全部或部分退款。",
+      "summary_en": "After weather cancellation, check rescheduling or make-up arrangements first. If neither is available, apply to the organising centre for a full or partial refund within 30 days after the entire activity ends.",
+      "applicability": {
+        "who": "活动参加者",
+        "when": "天气取消后",
+        "conditions": [
+          "香港康文署水上活动中心活动"
+        ],
+        "limitations": [
+          "不按单节取消日推算，不承诺全退。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留中心取消通知，查是否补课。",
+        "按整项活动结束日期核算，向主办中心申请。"
+      ],
+      "actionable_steps_en": [
+        "Keep the notice and check for replacement sessions.",
+        "Use the full programme end date when applying."
+      ],
+      "pitfalls_or_warnings": [
+        "不按单节取消日推算，不承诺全退。"
+      ],
+      "structured_facts": {
+        "venue_zh": "康文署水上活动中心",
+        "venue_en": "LCSD Water Sports Centres",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港康文署水上活动中心活动",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "review_version": "2026-04",
+        "days_after_programme_end": 30,
+        "full_guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.lcsd.gov.hk/en/watersport/common/doc/wsc_users_guide_c.pdf#page=1",
+          "publisher": "香港康乐及文化事务署",
+          "tier": "S1",
+          "excerpt": "如未能安排改期或補課，參加者可申請退回全部/部分活動費用"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "康文署水上活动中心",
+        "LCSD Water Sports Centres"
+      ]
+    },
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.water-centre-warnings",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "activity_suspension",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港水上课遇三号风球，后面的课全取消吗？",
+      "title_en": "Does Signal 3 cancel the rest of a multi-day course?",
+      "summary_zh": "按康文署水上活动中心指引，上午7时三号或以上热带气旋警告、黑雨或极端情况生效，多日班取消当天课程，余下课程照原期安排。",
+      "summary_en": "Under the centre guide, Signal 3 or higher, black rain or extreme conditions at 07:00 cancel that day’s session of a multi-day course. Remaining sessions stay scheduled.",
+      "applicability": {
+        "who": "多日班学员",
+        "when": "课程当日早晨",
+        "conditions": [
+          "康文署水上活动中心多日训练班"
+        ],
+        "limitations": [
+          "不套到私人旅行团或航运班表。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按当地07:00有效警告核对。",
+        "听从中心安排，再查下一课前的最新通知。"
+      ],
+      "actionable_steps_en": [
+        "Check the warning in force at 07:00 local time.",
+        "Follow centre instructions and recheck before the next class."
+      ],
+      "pitfalls_or_warnings": [
+        "不套到私人旅行团或航运班表。"
+      ],
+      "structured_facts": {
+        "venue_zh": "康文署水上活动中心",
+        "venue_en": "LCSD Water Sports Centres",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "康文署水上活动中心多日训练班",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "reference_time": "07:00",
+        "scope": "当日课程",
+        "review_version": "2026-04"
+      },
+      "sources": [
+        {
+          "url": "https://www.lcsd.gov.hk/en/watersport/common/doc/wsc_users_guide_c.pdf#page=1",
+          "publisher": "香港康乐及文化事务署",
+          "tier": "S1",
+          "excerpt": "餘下課程則會如期進行"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "康文署水上活动中心",
+        "LCSD Water Sports Centres"
+      ]
+    },
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.wetland-warning",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "guided_tour_weather",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港湿地探索遇暴雨，会自动改期吗？",
+      "title_en": "Is a weather-cancelled Wetland Adventure tour automatically moved?",
+      "summary_zh": "活动前两小时内发出红雨、黑雨或八号及以上热带气旋警告，活动取消且不另通知。因天气取消不改期、不补办。",
+      "summary_en": "A red or black rain warning or Signal 8 or above issued within two hours before the activity cancels the tour without further notice. No postponement or replacement is provided.",
+      "applicability": {
+        "who": "团体参加者",
+        "when": "活动开始前",
+        "conditions": [
+          "香港湿地公园湿地探索导赏"
+        ],
+        "limitations": [
+          "导赏取消不证明公园全闭或门票自动退。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看香港天文台警告时间。",
+        "另核门票处理及以后团期。"
+      ],
+      "actionable_steps_en": [
+        "Check the Observatory warning time.",
+        "Check admission ticket arrangements and future tours separately."
+      ],
+      "pitfalls_or_warnings": [
+        "导赏取消不证明公园全闭或门票自动退。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港湿地公园",
+        "venue_en": "Hong Kong Wetland Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港湿地公园湿地探索导赏",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "lead_hours": 2,
+        "make_up": false,
+        "admission_refund": null
+      },
+      "sources": [
+        {
+          "url": "https://wetlandpark.gov.hk/tc/education/wetland-adventure",
+          "publisher": "香港湿地公园",
+          "tier": "S1",
+          "excerpt": "取消之活動將不設延期或補辦安排"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "admission_refund"
+      ],
+      "tags": [
+        "香港湿地公园",
+        "Hong Kong Wetland Park"
+      ]
+    },
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.trail-auto-cancel",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "weather_no_show",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港破边洲段因天气自动取消，还会记缺席吗？",
+      "title_en": "Does a weather cancellation at Po Pin Chau count as absence?",
+      "summary_zh": "系统因恶劣天气自动取消的预约不记缺席。若突发事故导致来不及提前24小时取消且未能到场，可从原到访日起7个工作天内向平台申请覆核。",
+      "summary_en": "Automatic weather cancellations do not count as no-shows. For emergencies preventing timely cancellation and attendance, seek review within seven working days from the reserved visit date.",
+      "applicability": {
+        "who": "有有效预约的游客",
+        "when": "天气影响指定日期时",
+        "conditions": [
+          "破边洲段实名预约"
+        ],
+        "limitations": [
+          "个人判断有雨不等于系统取消，覆核非保证豁免。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认是系统自动取消还是本人未到。",
+        "需覆核时联系平台客服，等正式结果。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the system actually cancelled the slot.",
+        "Use platform support for review and wait for the decision."
+      ],
+      "pitfalls_or_warnings": [
+        "个人判断有雨不等于系统取消，覆核非保证豁免。"
+      ],
+      "structured_facts": {
+        "venue_zh": "破边洲段",
+        "venue_en": "Po Pin Chau Section",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "破边洲段实名预约",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "automatic_weather_absence": false,
+        "review_business_days": 7
+      },
+      "sources": [
+        {
+          "url": "https://www.hiking.gov.hk/ppcbooking",
+          "publisher": "香港渔农自然护理署",
+          "tier": "S1",
+          "excerpt": "有關人士將不會被視作缺席"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "破边洲段",
+        "Po Pin Chau Section"
+      ]
+    },
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.dujiangyan-closed",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "entry_refund",
+      "cities": [
+        "dujiangyan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "都江堰遇闭园，没进门和已进门退票一样吗？",
+      "title_en": "Does Dujiangyan closure guidance cover tickets already used?",
+      "summary_zh": "限流或闭园条款明确未入园者可申请退票。按官微未用票流程须在游览截止日次日23:59前自行取消。",
+      "summary_en": "The closure and capacity rule covers visitors who have not entered. For unused tickets in the official WeChat process, cancel before 23:59 on the day after the last visit date.",
+      "applicability": {
+        "who": "尚未入园的官微订票者",
+        "when": "确认景区限流或闭园后",
+        "conditions": [
+          "都江堰景区官微未用票"
+        ],
+        "limitations": [
+          "不保证已入园者或单个项目暂停可退全票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对是否核销和原订单渠道。",
+        "适用官微订单到“悦游都江堰—我的订单”办理。"
+      ],
+      "actionable_steps_en": [
+        "Check redemption status and the original booking channel.",
+        "For eligible WeChat orders use 悦游都江堰 → 我的订单."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证已入园者或单个项目暂停可退全票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "都江堰景区",
+        "venue_en": "Dujiangyan Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "都江堰景区官微未用票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "unredeemed_only": true,
+        "cancel_before_next_day": "23:59",
+        "partial_use_refund": null
+      },
+      "sources": [
+        {
+          "url": "https://www.djy517.com/online.html?channelCode=mpyd",
+          "publisher": "青城山都江堰景区",
+          "tier": "S1",
+          "excerpt": "未入园游客可申请退票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "partial_use_refund"
+      ],
+      "tags": [
+        "都江堰景区",
+        "Dujiangyan Scenic Area"
+      ]
+    },
+    {
+      "id": "cdx_a15.winter_ski_and_outdoor.hengqin-rain",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "indoor_show",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "珠海长隆下雨，晚间剧场也自动停演吗？",
+      "title_en": "Does rain automatically cancel Hengqin’s indoor shows?",
+      "summary_zh": "珠海横琴长隆剧院和长隆卡卡剧场均为室内场馆，通常下雨不影响，极特殊恶劣天气可能调整。",
+      "summary_en": "Chimelong Theatre and Kaka Theatre are indoor venues. Ordinary rain generally does not prevent performances, but severe weather can change arrangements.",
+      "applicability": {
+        "who": "室内演出观众",
+        "when": "雨天出发前",
+        "conditions": [
+          "珠海横琴长隆剧院及卡卡剧场"
+        ],
+        "limitations": [
+          "不能由户外项目暂停推断室内演出退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单上的具体剧院和场次。",
+        "查看长隆官网最新通知，变动后按原票条款询问。"
+      ],
+      "actionable_steps_en": [
+        "Check the exact theatre and session.",
+        "Check the latest Chimelong notice and consult the original ticket terms if affected."
+      ],
+      "pitfalls_or_warnings": [
+        "不能由户外项目暂停推断室内演出退款。"
+      ],
+      "structured_facts": {
+        "venue_zh": "横琴长隆剧院",
+        "venue_en": "Chimelong Theatre, Hengqin",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "珠海横琴长隆剧院及卡卡剧场",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "indoor": true,
+        "rain_auto_cancel": false,
+        "refund": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/zh/question/?open=4034",
+          "publisher": "珠海长隆度假区",
+          "tier": "S1",
+          "excerpt": "如受极特殊恶劣天气影响，演出安排可能有所调整"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "refund"
+      ],
+      "tags": [
+        "横琴长隆剧院",
+        "Chimelong Theatre, Hengqin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,746 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave18-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t19.transport.train_bus_delay",
+      "domain": "transport",
+      "subtopic": "disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "跨站公交晚点错过第二趟车能否免退票费",
+      "title_en": "Missing a train because the cross-town bus ran late",
+      "summary_zh": "12306换乘提示区分铁路晚点停运和个人或第三方造成的延误，后者自行承担换乘风险。国铁联程要求前段到站和后段发站同站或同城且可接续，单凭同城不能把公交延误当铁路原因。",
+      "summary_en": "12306 distinguishes railway disruption from personal or third-party delays at your risk. The rail legs must connect at the same station or within the same city. This alone does not cover a late local bus.",
+      "applicability": {
+        "who": "分段购买车票者",
+        "when": "衔接失败时",
+        "conditions": [
+          "12306换乘提示区分铁路晚点停运和个人或第三方造成的延误，后者自行承担换乘风险"
+        ],
+        "limitations": [
+          "不自动免退票费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记录实际延误环节",
+        "尽早向铁路核实余票和改签"
+      ],
+      "actionable_steps_en": [
+        "Identify the delayed leg",
+        "Check rebooking with railway staff now"
+      ],
+      "pitfalls_or_warnings": [
+        "不自动免退票费"
+      ],
+      "structured_facts": {
+        "scope": "12306换乘提示区分铁路晚点停运和个人或第三方造成的延误，后者自行承担换乘风险",
+        "rule": "国铁联程要求前段到站和后段发站同站或同城且可接续，单凭同城不能把公交延误当铁路原因"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/chooseSeat_transferConnection.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "12306换乘提示区分铁路晚点停运和个人或第三方造成的延误，后者自行承担换乘风险。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "国铁联程要求前段到站和后段发站同站或同城且可接续，单凭同城不能把公交延误当铁路原因。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "12306",
+        "中转换乘"
+      ]
+    },
+    {
+      "id": "cdx_t19.transport.rail_alt",
+      "domain": "transport",
+      "subtopic": "disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "停运后铁路另行安排座位的差价",
+      "title_en": "Different seat price after a railway disruption",
+      "summary_zh": "国铁因铁路责任或自然灾害等不能照票运送时应采取必要安置，铁路安排其他车次或席位较贵不补收。较便宜退差额且不收退票费，旅客自行在车上换席另算。",
+      "summary_en": "If railway responsibility or a natural disaster prevents travel as booked, a costlier replacement arranged by the railway costs no extra. A cheaper one earns a fee-free difference refund. A voluntary onboard change differs.",
+      "applicability": {
+        "who": "国铁普通客票旅客",
+        "when": "铁路责任或自然灾害等导致不能照票乘车时",
+        "conditions": [
+          "国铁因铁路责任或自然灾害等不能照票运送时应采取必要安置，铁路安排其他车次或席位较贵不补收"
+        ],
+        "limitations": [
+          "须由铁路安排"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认属于安置",
+        "留原票核对价差"
+      ],
+      "actionable_steps_en": [
+        "Confirm official reassignment",
+        "Compare with the original ticket"
+      ],
+      "pitfalls_or_warnings": [
+        "须由铁路安排"
+      ],
+      "structured_facts": {
+        "scope": "国铁因铁路责任或自然灾害等不能照票运送时应采取必要安置，铁路安排其他车次或席位较贵不补收",
+        "rule": "较便宜退差额且不收退票费，旅客自行在车上换席另算"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "国铁因铁路责任或自然灾害等不能照票运送时应采取必要安置，铁路安排其他车次或席位较贵不补收。较便宜退差额且不收退票费，旅客自行在车上换席另算。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国铁客规",
+        "换座"
+      ]
+    },
+    {
+      "id": "cdx_t19.transport.spring_missed",
+      "domain": "transport",
+      "subtopic": "disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "春秋后段提前导致联程接不上",
+      "title_en": "Spring brings the onward flight forward",
+      "summary_zh": "春秋实际承运的中转联程产品任一程提前、延误或取消导致另一程不能正常衔接可申请非自愿退改。仅单段异常未破坏衔接时按春秋运输总条件相应条款处理。",
+      "summary_en": "On Spring-operated connecting products, an earlier flight, delay or cancellation breaking the connection allows a request for involuntary change or refund. An isolated disruption follows the general conditions.",
+      "applicability": {
+        "who": "春秋实际承运中转联程旅客",
+        "when": "前后段无法衔接时",
+        "conditions": [
+          "春秋实际承运的中转联程产品任一程提前、延误或取消导致另一程不能正常衔接可申请非自愿退改"
+        ],
+        "limitations": [
+          "不含自行拼票推定"
+        ]
+      },
+      "actionable_steps_zh": [
+        "留调时通知",
+        "提交两段行程要求按衔接中断审核"
+      ],
+      "actionable_steps_en": [
+        "Keep the notice",
+        "Submit both legs for review"
+      ],
+      "pitfalls_or_warnings": [
+        "不含自行拼票推定"
+      ],
+      "structured_facts": {
+        "scope": "春秋实际承运的中转联程产品任一程提前、延误或取消导致另一程不能正常衔接可申请非自愿退改",
+        "rule": "仅单段异常未破坏衔接时按春秋运输总条件相应条款处理"
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/static/GetConnectingForApp",
+          "publisher": "春秋航空",
+          "tier": "S1",
+          "excerpt": "春秋实际承运的中转联程产品任一程提前、延误或取消导致另一程不能正常衔接可申请非自愿退改。仅单段异常未破坏衔接时按春秋运输总条件相应条款处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "春秋航空",
+        "中转联程"
+      ]
+    },
+    {
+      "id": "cdx_t19.transport.spring_discount",
+      "domain": "transport",
+      "subtopic": "disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "自改地面交通后退春秋一段的优惠",
+      "title_en": "Dropping one discounted Spring segment",
+      "summary_zh": "春秋联程优惠票自愿退部分按该段对应时段退票规则办理。任意一段退票取消联程优惠，优惠额从退款中扣减。",
+      "summary_en": "Voluntarily refunding one leg follows that leg’s time band. Dropping any segment removes the connecting discount and deducts its value from the refund.",
+      "applicability": {
+        "who": "春秋实际承运联程优惠票旅客",
+        "when": "主动改乘地面交通时",
+        "conditions": [
+          "春秋联程优惠票自愿退部分按该段对应时段退票规则办理"
+        ],
+        "limitations": [
+          "航变导致衔接中断另审"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查是否属于非自愿",
+        "核退票试算再确认"
+      ],
+      "actionable_steps_en": [
+        "Check disruption eligibility first",
+        "Review the refund quote"
+      ],
+      "pitfalls_or_warnings": [
+        "航变导致衔接中断另审"
+      ],
+      "structured_facts": {
+        "scope": "春秋联程优惠票自愿退部分按该段对应时段退票规则办理",
+        "rule": "任意一段退票取消联程优惠，优惠额从退款中扣减"
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/static/GetConnectingForApp",
+          "publisher": "春秋航空",
+          "tier": "S1",
+          "excerpt": "春秋联程优惠票自愿退部分按该段对应时段退票规则办理。任意一段退票取消联程优惠，优惠额从退款中扣减。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "春秋航空",
+        "联程优惠"
+      ]
+    },
+    {
+      "id": "cdx_t19.transport.spring_rail",
+      "domain": "transport",
+      "subtopic": "disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "春秋空铁快线因火车晚点误机",
+      "title_en": "Late train on Spring’s air–rail product",
+      "summary_zh": "春秋空铁快线的铁路和航空段各按承运方现行规则处理非自愿退改。旅客或一方承运单位导致衔接错失，产品规定另一方不承担运输责任。",
+      "summary_en": "Spring’s air–rail product applies separate rail and air rules. Its terms do not shift transport responsibility to the other operator when one operator or the traveller breaks the connection.",
+      "applicability": {
+        "who": "春秋空铁快线旅客",
+        "when": "错失航空段时",
+        "conditions": [
+          "春秋空铁快线的铁路和航空段各按承运方现行规则处理非自愿退改"
+        ],
+        "limitations": [
+          "不代判争议结果"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留晚点凭据",
+        "分别问铁路处置和航司票规"
+      ],
+      "actionable_steps_en": [
+        "Keep evidence of lateness",
+        "Ask each operator about its segment"
+      ],
+      "pitfalls_or_warnings": [
+        "不代判争议结果"
+      ],
+      "structured_facts": {
+        "scope": "春秋空铁快线的铁路和航空段各按承运方现行规则处理非自愿退改",
+        "rule": "旅客或一方承运单位导致衔接错失，产品规定另一方不承担运输责任"
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/notice-airline-and-train",
+          "publisher": "春秋航空",
+          "tier": "S1",
+          "excerpt": "春秋空铁快线的铁路和航空段各按承运方现行规则处理非自愿退改。旅客或一方承运单位导致衔接错失，产品规定另一方不承担运输责任。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "春秋航空",
+        "空铁快线"
+      ]
+    },
+    {
+      "id": "cdx_t19.transport.cz_regular",
+      "domain": "transport",
+      "subtopic": "disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航和春秋空铁订单能在哪里改火车票",
+      "title_en": "Which airline channel changes the rail leg?",
+      "summary_zh": "南航空铁普通运价产品不在南航办理铁路段改签，可去车站窗口或按规则退后另购。春秋空铁快线允许在联运销售渠道按铁路时效改一次，已打纸质报销凭证去指定站窗。",
+      "summary_en": "China Southern regular air–rail customers can change at a station window or refund and buy separately. Spring allows one rail change through its sales channel within railway deadlines, with printed reimbursement vouchers handled at a designated station window.",
+      "applicability": {
+        "who": "普通运价空铁旅客",
+        "when": "改铁路段前",
+        "conditions": [
+          "南航空铁普通运价产品不在南航办理铁路段改签，可去车站窗口或按规则退后另购"
+        ],
+        "limitations": [
+          "铁路新规优先，不保证余票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "辨认购买产品",
+        "先查改签条件再考虑退购"
+      ],
+      "actionable_steps_en": [
+        "Identify the seller",
+        "Check change options before cancelling"
+      ],
+      "pitfalls_or_warnings": [
+        "铁路新规优先，不保证余票"
+      ],
+      "structured_facts": {
+        "scope": "南航空铁普通运价产品不在南航办理铁路段改签，可去车站窗口或按规则退后另购",
+        "rule": "春秋空铁快线允许在联运销售渠道按铁路时效改一次，已打纸质报销凭证去指定站窗"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/newh5/cn/tourguide/booking/orders/product/ktlygz/index.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航空铁普通运价产品不在南航办理铁路段改签，可去车站窗口或按规则退后另购。"
+        },
+        {
+          "url": "https://flights.ch.com/notice-airline-and-train",
+          "publisher": "春秋航空",
+          "tier": "S1",
+          "excerpt": "春秋空铁快线允许在联运销售渠道按铁路时效改一次，已打纸质报销凭证去指定站窗。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "空铁联运",
+        "南航",
+        "春秋空铁快线"
+      ]
+    },
+    {
+      "id": "cdx_t19.transport.cz_bundle",
+      "domain": "transport",
+      "subtopic": "disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航空铁特惠退哪段在先",
+      "title_en": "Refund sequence for China Southern air–rail specials",
+      "summary_zh": "南航空铁特惠退票可同时提交航空与铁路段申请。分开办理须先航空后铁路，不支持先单退铁路段。",
+      "summary_en": "For China Southern’s special air–rail product submit both refund requests together or the air leg first followed by rail. Rail-first is not listed.",
+      "applicability": {
+        "who": "南航空铁特惠旅客",
+        "when": "改路前",
+        "conditions": [
+          "南航空铁特惠退票可同时提交航空与铁路段申请"
+        ],
+        "limitations": [
+          "普通运价另行处理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核订单写明的产品",
+        "保留航段时先问南航"
+      ],
+      "actionable_steps_en": [
+        "Check product name",
+        "Consult the airline before trying to keep the flight"
+      ],
+      "pitfalls_or_warnings": [
+        "普通运价另行处理"
+      ],
+      "structured_facts": {
+        "scope": "南航空铁特惠退票可同时提交航空与铁路段申请",
+        "rule": "分开办理须先航空后铁路，不支持先单退铁路段"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/newh5/cn/tourguide/booking/orders/product/ktlygz/index.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航空铁特惠退票可同时提交航空与铁路段申请。分开办理须先航空后铁路，不支持先单退铁路段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航",
+        "空铁特惠"
+      ]
+    },
+    {
+      "id": "cdx_t19.transport.cz_shuttle",
+      "domain": "transport",
+      "subtopic": "disruption",
+      "cities": [
+        "suzhou",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南航苏州拼车遇签转或改路",
+      "title_en": "China Southern’s Suzhou shared ride after rerouting",
+      "summary_zh": "南航空地联运苏州拼车须提前电话确认上车地点时间，不联系视为放弃。按订票顺序使用，跳程无效，航空段签转则不再提供地面段。",
+      "summary_en": "Call the operator ahead to confirm Suzhou pickup time and place or forfeit the ride. Use segments in order. Endorsement to another airline removes the ground service.",
+      "applicability": {
+        "who": "持适用空地联运散客票者",
+        "when": "上海苏州段调整时",
+        "conditions": [
+          "南航空地联运上海与苏州衔接的国际或中国港澳台地区航班适用散客订单，不含免票和里程兑换客票。"
+        ],
+        "limitations": [
+          "不代表今日有售，普通调时与签转不同"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核航班是否签转",
+        "联系运输方或另订交通"
+      ],
+      "actionable_steps_en": [
+        "Check for endorsement",
+        "Contact the operator or arrange a replacement"
+      ],
+      "pitfalls_or_warnings": [
+        "不代表今日有售，普通调时与签转不同"
+      ],
+      "structured_facts": {
+        "scope": "南航空地联运苏州拼车须提前电话确认上车地点时间，不联系视为放弃",
+        "rule": "按订票顺序使用，跳程无效，航空段签转则不再提供地面段"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/touch/app/airlandtransport/airbustransport/index.shtml?advertCode=LQQ",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航空地联运苏州拼车须提前电话确认上车地点时间，不联系视为放弃。按订票顺序使用，跳程无效，航空段签转则不再提供地面段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航",
+        "空地联运",
+        "苏州拼车"
+      ]
+    },
+    {
+      "id": "cdx_t19.transport.ca_scan",
+      "domain": "transport",
+      "subtopic": "disruption",
+      "cities": [
+        "chengdu",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国航空巴扫码后错过当班能否隔天乘",
+      "title_en": "Air China bus after the QR was validated",
+      "summary_zh": "国航北京成都空巴订单二维码按预订乘车日期两个自然日内有效，成都为动态码。柜台或扫码验证后只限当天，可在同线有空位时换班，末班错过自理交通或住宿。",
+      "summary_en": "For Beijing and Chengdu the two-calendar-day QR validity is based on the reserved bus travel date, not the date of purchase. Chengdu uses a dynamic code. Once validated, the service is valid only that day. A different same-route departure needs available seats. After the last bus, arrange onward travel or lodging yourself.",
+      "applicability": {
+        "who": "北京成都已订空巴者",
+        "when": "已验码误班后",
+        "conditions": [
+          "国航北京成都空巴订单二维码按预订乘车日期两个自然日内有效，成都为动态码"
+        ],
+        "limitations": [
+          "不按滚动48小时计算"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示原订单核验状态",
+        "询问今天同线余座"
+      ],
+      "actionable_steps_en": [
+        "Show the original booking status",
+        "Check same-route seats today"
+      ],
+      "pitfalls_or_warnings": [
+        "不按滚动48小时计算"
+      ],
+      "structured_facts": {
+        "scope": "国航北京成都空巴订单二维码按预订乘车日期两个自然日内有效，成都为动态码",
+        "rule": "柜台或扫码验证后只限当天，可在同线有空位时换班，末班错过自理交通或住宿"
+      },
+      "sources": [
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/dklyinstruction@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国航北京成都空巴订单二维码按预订乘车日期两个自然日内有效，成都为动态码。柜台或扫码验证后只限当天，可在同线有空位时换班，末班错过自理交通或住宿。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国航",
+        "空巴联运",
+        "成都天府"
+      ]
+    },
+    {
+      "id": "cdx_t19.transport.ca_rebook",
+      "domain": "transport",
+      "subtopic": "disruption",
+      "cities": [
+        "beijing",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "航班改期后如何保住国航空巴订单",
+      "title_en": "Air China bus booking after a flight change",
+      "summary_zh": "国航关联航班或票变动须核订单有效性，取消后重订，退机票则关联服务同时取消。北京成都须在起飞前30日含以内、办理登机手续前经国航App或支付宝微信小程序订。",
+      "summary_en": "Recheck the Air China bus order after a flight change. Rebook if cancelled. Refunding the flight cancels the service. For Beijing and Chengdu, book within 30 days before departure and before check-in via the airline app or Alipay or WeChat mini program.",
+      "applicability": {
+        "who": "北京成都合资格旅客",
+        "when": "变更日期或客票时",
+        "conditions": [
+          "国航关联航班或票变动须核订单有效性，取消后重订，退机票则关联服务同时取消"
+        ],
+        "limitations": [
+          "限符合舱位条件的999票CA实际承运等适用订单，座位有限"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查订单状态",
+        "值机前查新日期余位"
+      ],
+      "actionable_steps_en": [
+        "Check status",
+        "Check new availability before check-in"
+      ],
+      "pitfalls_or_warnings": [
+        "限符合舱位条件的999票CA实际承运等适用订单，座位有限"
+      ],
+      "structured_facts": {
+        "scope": "国航关联航班或票变动须核订单有效性，取消后重订，退机票则关联服务同时取消",
+        "rule": "北京成都须在起飞前30日含以内、办理登机手续前经国航App或支付宝微信小程序订"
+      },
+      "sources": [
+        {
+          "url": "https://m.airchina.com.cn/ac/c/invoke/dklyinstruction@pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国航关联航班或票变动须核订单有效性，取消后重订，退机票则关联服务同时取消。北京成都须在起飞前30日含以内、办理登机手续前经国航App或支付宝微信小程序订。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国航空巴",
+        "Air China"
+      ]
+    },
+    {
+      "id": "cdx_t19.transport.hu_evidence",
+      "domain": "transport",
+      "subtopic": "disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "海航国际航班延误证明能替代退改审核吗",
+      "title_en": "Hainan international flight disruption proof",
+      "summary_zh": "海航国际航班延误或取消可在海航App、微信公众号或小程序下载不正常航班证明。证明本身不能决定非自愿退改或赔偿资格。在客票未列地点发生不正常航班而申请退票，另需始发站登机牌原件、该证明和本人有效证件。",
+      "summary_en": "Download a disruption certificate via Hainan Airlines’ app, WeChat account or mini program. It does not by itself establish entitlement to a change, refund or compensation. For a refund after disruption at a location not on the ticket, present the original boarding pass from the departure station, certificate and valid ID.",
+      "applicability": {
+        "who": "适用2026年7月17日版国际运输条件旅客",
+        "when": "延误取消后",
+        "conditions": [
+          "海航国际航班延误或取消可在海航App、微信公众号或小程序下载不正常航班证明"
+        ],
+        "limitations": [
+          "不推定第三方一定接受"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存证明",
+        "另向出票方核适用条款"
+      ],
+      "actionable_steps_en": [
+        "Save the certificate",
+        "Ask the issuer to check fare rules"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定第三方一定接受"
+      ],
+      "structured_facts": {
+        "scope": "海航国际航班延误或取消可在海航App、微信公众号或小程序下载不正常航班证明",
+        "rule": "证明本身不能决定非自愿退改或赔偿资格。在客票未列地点发生不正常航班而申请退票，另需始发站登机牌原件、该证明和本人有效证件。"
+      },
+      "sources": [
+        {
+          "url": "https://www.hainanairlines.com/go/DOCS/GCIC_DOC/GCIC20261015CN.pdf?SITE=CBHZCBHZ#page=16",
+          "publisher": "海南航空",
+          "tier": "S1",
+          "excerpt": "第7.2.7项说明下载渠道及证明效力；第9.3.4项列非票载地点发生异常时的退票材料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "海南航空",
+        "不正常航班证明"
+      ]
+    },
+    {
+      "id": "cdx_t19.transport.hu_weather",
+      "domain": "transport",
+      "subtopic": "disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "海航国际段非航司原因签转的差价",
+      "title_en": "Fare differences on an involuntary Hainan transfer",
+      "summary_zh": "非海航原因的国际票非自愿变更可考虑免费改至最近有座海航班次。签转须票规允许且旅客和接收承运人同意，票价税费差额旅客承担。",
+      "summary_en": "For disruption outside Hainan’s responsibility, the next available Hainan flight may be arranged free. Transfer to another carrier requires fare permission and both passenger and receiving carrier consent. The passenger covers fare and tax differences.",
+      "applicability": {
+        "who": "适用2026年7月17日版国际运输条件旅客",
+        "when": "非海航原因非自愿变更",
+        "conditions": [
+          "非海航原因的国际票非自愿变更可考虑免费改至最近有座海航班次"
+        ],
+        "limitations": [
+          "不保证任选他航"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问最近本航余座",
+        "签转前核差价"
+      ],
+      "actionable_steps_en": [
+        "Ask about Hainan seats",
+        "Check differences before agreeing"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证任选他航"
+      ],
+      "structured_facts": {
+        "scope": "非海航原因的国际票非自愿变更可考虑免费改至最近有座海航班次",
+        "rule": "签转须票规允许且旅客和接收承运人同意，票价税费差额旅客承担"
+      },
+      "sources": [
+        {
+          "url": "https://www.hainanairlines.com/go/DOCS/GCIC_DOC/GCIC20261015CN.pdf?SITE=CBHZCBHZ#page=17",
+          "publisher": "海南航空",
+          "tier": "S1",
+          "excerpt": "非海航原因的国际票非自愿变更可考虑免费改至最近有座海航班次。签转须票规允许且旅客和接收承运人同意，票价税费差额旅客承担。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "海南航空",
+        "国际签转"
+      ]
+    }
+  ]
+}

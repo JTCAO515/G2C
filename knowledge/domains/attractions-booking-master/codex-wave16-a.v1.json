@@ -1,0 +1,951 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave16-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a17.booking_rules.anmin-hours",
+      "domain": "booking_rules",
+      "subtopic": "same_address",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "安民巷文化馆周一开放，非遗厅也开吗？",
+      "title_en": "Does the Anmin Lane heritage hall follow the cultural centre’s Monday hours?",
+      "summary_zh": "区名录列文化馆每日09:00–21:00，互动厅常规周二至周日09:00–19:00，周一整修，法定节假日除外。",
+      "summary_en": "The cultural centre lists daily 09:00–21:00. The interactive hall lists Tuesday–Sunday 09:00–19:00 and Monday maintenance except statutory holidays.",
+      "applicability": {
+        "who": "散客",
+        "when": "常规开放周",
+        "conditions": [
+          "鼓楼区非遗互动厅"
+        ],
+        "limitations": [
+          "节假日例外未给具体时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认目的地是安民巷12号互动厅。",
+        "周一或晚间先核对厅方通知。"
+      ],
+      "actionable_steps_en": [
+        "Specify the interactive hall at 12 Anmin Lane.",
+        "Check hall notices for Monday or evening visits."
+      ],
+      "pitfalls_or_warnings": [
+        "节假日例外未给具体时段。"
+      ],
+      "structured_facts": {
+        "venue_zh": "鼓楼区非物质文化互动体验厅",
+        "venue_en": "Gulou Intangible Heritage Experience Hall",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "鼓楼区非遗互动厅",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": "2026-07-21"
+          }
+        ],
+        "regular_closed": "Monday",
+        "regular_end": "19:00",
+        "holiday_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gl.gov.cn/xjwz/zwgkml/zdlyxxgk/ggwhty/ggwhtyss/202607/t20260721_5348790.htm",
+          "publisher": "福州市鼓楼区人民政府",
+          "tier": "S1",
+          "excerpt": "场馆逢周一闭馆整修"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "holiday_hours"
+      ],
+      "tags": [
+        "鼓楼区非物质文化互动体验厅",
+        "Gulou Intangible Heritage Experience Hall"
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.nanxiang-reserve",
+      "domain": "booking_rules",
+      "subtopic": "workshop_booking",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南翔小笼体验课到了再排队吗？",
+      "title_en": "How do I check a Nanxiang dumpling workshop?",
+      "summary_zh": "嘉定区指南为生产街134号的体验馆列出电话预约，上海本地号码69120286。公布的开放时间不能代替上课确认。",
+      "summary_en": "The Jiading guide lists phone reservations at local number 69120286 for the workshop at 134 Shengchan Street. Opening hours alone do not confirm a class.",
+      "applicability": {
+        "who": "家庭散客",
+        "when": "计划小笼制作时",
+        "conditions": [
+          "嘉定南翔制作体验"
+        ],
+        "limitations": [
+          "未核实电话英语服务、现场余位或课程费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向体验馆询问当天名额和儿童要求。",
+        "确认开始时间后再前往生产街。"
+      ],
+      "actionable_steps_en": [
+        "Call the workshop to check availability and child requirements.",
+        "Confirm the start time before travelling."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实电话英语服务、现场余位或课程费用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "南翔小笼馒头文化体验馆",
+        "venue_en": "Nanxiang Xiaolongbao Culture Workshop",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉定南翔制作体验",
+        "notice_date": "2026-07-26",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-26",
+            "page_date": "2026-07-26"
+          }
+        ],
+        "local_booking_phone": "69120286",
+        "walk_in_guaranteed": false,
+        "english_phone": null
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20260727/454face729fa44d99197e79b00b5af69.html",
+          "publisher": "嘉定区人民政府（上海市政府）",
+          "tier": "S1",
+          "excerpt": "６９１２０２８６（电话预约）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "english_phone"
+      ],
+      "tags": [
+        "南翔小笼馒头文化体验馆",
+        "Nanxiang Xiaolongbao Culture Workshop"
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.suzhou-device",
+      "domain": "booking_rules",
+      "subtopic": "device_return",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏博本馆语音机与AR设备在哪里借还？",
+      "title_en": "Where do Suzhou Museum guide rentals start and end?",
+      "summary_zh": "中英语音机在大厅东侧咨询租用，AR设备在安检室左侧或大厅服务台。两者使用时效均为4小时，须到馆内租借处归还。",
+      "summary_en": "Ask on the lobby’s east side for Chinese or English audio. AR units are by the left of security or at the lobby desk. Both last four hours and go back to an indoor rental point.",
+      "applicability": {
+        "who": "本馆设备租用者",
+        "when": "参观当日",
+        "conditions": [
+          "苏博本馆语音与AR"
+        ],
+        "limitations": [
+          "不外推至西馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先选语音或AR，记下借出时间。",
+        "出馆前归还，误带出按官网对应设备联系方式处理。"
+      ],
+      "actionable_steps_en": [
+        "Choose a device and note the start time.",
+        "Return before exit. For accidental removal contact the listed device team."
+      ],
+      "pitfalls_or_warnings": [
+        "不外推至西馆。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏博本馆语音与AR",
+        "notice_date": "2025-01-08",
+        "source_dates": [
+          {
+            "notice_date": "2025-01-08",
+            "page_date": "2025-01-08"
+          }
+        ],
+        "duration_hours": 4,
+        "audio": "大厅东侧",
+        "ar": [
+          "安检室左侧",
+          "大厅服务台"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "语音导览和AR导览设备使用时效均为4小时"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州博物馆本馆",
+        "Suzhou Museum main site"
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.suzhou-team-guide",
+      "domain": "booking_rules",
+      "subtopic": "group_guidance",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏博本馆英文团队讲解默认包含特展吗？",
+      "title_en": "Does Suzhou Museum’s English group tour include a special exhibition?",
+      "summary_zh": "本馆全程团队讲解分不含特展至少60分钟、含一个特展至少90分钟，每批至多30人。团队助手设备需押存身份凭证。",
+      "summary_en": "Full tours offer at least 60 minutes without special exhibitions or 90 with one. Groups are capped at 30 per batch. An identity credential is held for the receiver system.",
+      "applicability": {
+        "who": "预约团队",
+        "when": "安排导览前",
+        "conditions": [
+          "苏博本馆专职人工讲解"
+        ],
+        "limitations": [
+          "不保证英语余位或所有证件均可押存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "明确是否含特展，超员先问分批安排。",
+        "结束后还接收器并领回凭证。"
+      ],
+      "actionable_steps_en": [
+        "Specify exhibition coverage and ask about splitting larger groups.",
+        "Return receivers and reclaim the credential."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证英语余位或所有证件均可押存。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏博本馆专职人工讲解",
+        "notice_date": "2025-01-08",
+        "source_dates": [
+          {
+            "notice_date": "2025-01-08",
+            "page_date": "2025-01-08"
+          }
+        ],
+        "batch_max": 30,
+        "minutes_min": [
+          60,
+          90
+        ],
+        "credential_deposit": true
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "观众使用团队助手设备时需押存身份凭证"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州博物馆本馆",
+        "Suzhou Museum main site"
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.beijing-planetarium-rental",
+      "domain": "booking_rules",
+      "subtopic": "audio_deposit",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天文馆语音导览机的押金是不是租金？",
+      "title_en": "Which part of the Beijing Planetarium audio payment is refundable?",
+      "summary_zh": "B馆服务台两侧可自助租借，微信或支付宝支付。租金20元，押金200元，归还时押金自动退回。",
+      "summary_en": "Self-service rental is available beside the Hall B service desk via WeChat or Alipay. The CNY 20 rental is separate from the CNY 200 deposit automatically returned on device return.",
+      "applicability": {
+        "who": "租用者",
+        "when": "当日入馆后",
+        "conditions": [
+          "北京天文馆语音导览"
+        ],
+        "limitations": [
+          "不承诺支付机构即时入账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在B馆确认租金与押金。",
+        "离馆前自助归还，保留付款记录核对退押。"
+      ],
+      "actionable_steps_en": [
+        "Confirm both amounts at Hall B.",
+        "Return the unit before leaving and check the deposit transaction."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺支付机构即时入账。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京天文馆",
+        "venue_en": "Beijing Planetarium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京天文馆语音导览",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "rental_cny": 20,
+        "deposit_cny": 200,
+        "return_before_exit": true
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/cgzn/ykfw/index.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "归还设备时押金自动退回"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京天文馆",
+        "Beijing Planetarium"
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.planetarium-screening",
+      "domain": "booking_rules",
+      "subtopic": "show_ticket",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天文馆免费展厅票能进剧场或换下一场吗？",
+      "title_en": "Does free gallery entry include a Beijing Planetarium show?",
+      "summary_zh": "免费展厅票不含电影，当日剧场票含展厅。剧场场次不互通；未核验剧场票普通退票须至少提前30分钟申请。",
+      "summary_en": "Free gallery admission excludes screenings. Same-day show tickets include the galleries. Sessions are not interchangeable. Request refunds for unvalidated show tickets at least 30 minutes early.",
+      "applicability": {
+        "who": "个人游客",
+        "when": "购票或退票时",
+        "conditions": [
+          "北京天文馆剧场票"
+        ],
+        "limitations": [
+          "不承诺过时退款或预售天数。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对剧场和场次。",
+        "未核验且距开场至少30分钟时可从原订单申请退票，再查其他场次。逾时请票务核实，不要持原票去下一场。"
+      ],
+      "actionable_steps_en": [
+        "Check the theatre and session.",
+        "If your ticket is unused and at least 30 minutes remain, request a refund through the order and check other screenings. After the cutoff ask the box office. The ticket cannot be used for another session."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺过时退款或预售天数。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京天文馆",
+        "venue_en": "Beijing Planetarium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京天文馆剧场票",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "gallery_included": true,
+        "interchangeable": false,
+        "refund_lead_minutes": 30
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/xwzx/gndt/4028c1369dd5b6c5019dd807c1260019.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "剧场票包含展厅票"
+        },
+        {
+          "url": "https://www.bjp.org.cn/cgzn/pwxx/index.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "剧场票和活动票，请在开场前30分钟以上申请"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京天文馆",
+        "Beijing Planetarium"
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.planetarium-language",
+      "domain": "booking_rules",
+      "subtopic": "audio_language",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天文馆俄语导览能覆盖全部影片吗？",
+      "title_en": "Does Russian audio at Beijing Planetarium cover every film?",
+      "summary_zh": "设备列中、英、日、韩、俄、德、法、西班牙语八种。仅部分节目如《奇妙的星空》《奔向月球》列有影音同步。",
+      "summary_en": "Devices list Chinese, English, Japanese, Korean, Russian, German, French and Spanish. Only selected programmes such as 奇妙的星空 and 奔向月球 list synchronised audio.",
+      "applicability": {
+        "who": "外语游客",
+        "when": "租机前",
+        "conditions": [
+          "北京天文馆自助语音机"
+        ],
+        "limitations": [
+          "不保证每片都有八语版本。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向服务台核对所选影片和语种。",
+        "持剧场票入场佩戴耳机收听。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the film and language at the desk.",
+        "Use headphones inside with a valid show ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每片都有八语版本。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京天文馆",
+        "venue_en": "Beijing Planetarium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京天文馆自助语音机",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "languages": [
+          "zh",
+          "en",
+          "ja",
+          "ko",
+          "ru",
+          "de",
+          "fr",
+          "es"
+        ],
+        "all_films": false
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/cgzn/ykfw/index.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "部分科普节目《奇妙的星空》"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京天文馆",
+        "Beijing Planetarium"
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.panda-device",
+      "domain": "booking_rules",
+      "subtopic": "device_return",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都熊猫基地可以换个门还讲解器吗？",
+      "title_en": "Must I return a Chengdu Panda Base audio guide to its original locker?",
+      "summary_zh": "自助讲解器可在基地内任一对应柜机的空仓归还。全园和博物馆设备租费分别为每天每台30元和20元。",
+      "summary_en": "Use any compatible kiosk with a free slot inside the base. Daily rentals cost CNY 30 for the full park or 20 for the museum.",
+      "applicability": {
+        "who": "自助机用户",
+        "when": "园内参观时",
+        "conditions": [
+          "成都熊猫基地自助讲解器"
+        ],
+        "limitations": [
+          "不保证每个门口都有可用空仓。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "微信或支付宝扫码，选语种和设备，按提示免押授权。",
+        "离园前插入基地内空仓确认归还。"
+      ],
+      "actionable_steps_en": [
+        "Scan with WeChat or Alipay and follow the authorisation prompts.",
+        "Insert the unit into an empty slot before leaving and confirm return."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每个门口都有可用空仓。"
+      ],
+      "structured_facts": {
+        "venue_zh": "成都大熊猫繁育研究基地",
+        "venue_en": "Chengdu Research Base of Giant Panda Breeding",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "成都熊猫基地自助讲解器",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "park_cny": 30,
+        "museum_cny": 20,
+        "any_inpark_kiosk": true
+      },
+      "sources": [
+        {
+          "url": "https://m.panda.org.cn/cn/service/explain/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "在熊猫基地内任意一自助讲解器柜机皆可归还设备"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "成都大熊猫繁育研究基地",
+        "Chengdu Research Base of Giant Panda Breeding"
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.wetland-return",
+      "domain": "booking_rules",
+      "subtopic": "reentry",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港湿地公园当天出去吃饭再回来要留什么？",
+      "title_en": "How do day-ticket holders return to Hong Kong Wetland Park?",
+      "summary_zh": "离开访客中心闸口前到询问处盖手背水印，当天再入出示票尾和盖印。",
+      "summary_en": "Get a hand stamp at the enquiry counter before leaving the visitor centre gates. Show the ticket stub and stamp to return the same day.",
+      "applicability": {
+        "who": "即日票观众",
+        "when": "临时离场前",
+        "conditions": [
+          "香港湿地公园即日入场证"
+        ],
+        "limitations": [
+          "不保证出闸后补盖或隔天有效。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先盖印再出闸。",
+        "保存票尾并与印记一起出示。"
+      ],
+      "actionable_steps_en": [
+        "Get stamped before exiting.",
+        "Keep the stub and show both on return."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证出闸后补盖或隔天有效。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港湿地公园",
+        "venue_en": "Hong Kong Wetland Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港湿地公园即日入场证",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "before_exit": true,
+        "proof": [
+          "票尾",
+          "手背水印"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://sc.afcd.gov.hk/b5/wetlandpark.gov.hk/tc/faq",
+          "publisher": "香港渔农自然护理署",
+          "tier": "S1",
+          "excerpt": "出閘離開訪客中心前須到詢問處於手背蓋上水印"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港湿地公园",
+        "Hong Kong Wetland Park"
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.wetland-groups",
+      "domain": "booking_rules",
+      "subtopic": "same_day_group",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港湿地公园网上团体额度已满，还有现场票吗？",
+      "title_en": "If Wetland Park group booking is full, can we ask at the counter?",
+      "summary_zh": "网上或传真团体预约满额后，若当天未超过公园人数上限，可在售票处买即日团体票。已约团体新增人员需一并付款才适用相应优惠。",
+      "summary_en": "When online or fax group quotas are full, same-day group tickets may still be sold below park capacity. Pay together for additional members to receive the group discount.",
+      "applicability": {
+        "who": "团体负责人",
+        "when": "到访日",
+        "conditions": [
+          "湿地公园团体入场票"
+        ],
+        "limitations": [
+          "不保证现场有票或有导赏。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对团体资格并询问当天容量。",
+        "合并人数及付款，导赏另核。"
+      ],
+      "actionable_steps_en": [
+        "Check eligibility and capacity with the counter.",
+        "Confirm headcount and pay together. Check guided tours separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证现场有票或有导赏。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港湿地公园",
+        "venue_en": "Hong Kong Wetland Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "湿地公园团体入场票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "conditional_counter": true,
+        "extra_members_single_payment": true
+      },
+      "sources": [
+        {
+          "url": "https://sc.afcd.gov.hk/b5/wetlandpark.gov.hk/tc/faq",
+          "publisher": "香港渔农自然护理署",
+          "tier": "S1",
+          "excerpt": "團體仍可以購買即日團體票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港湿地公园",
+        "Hong Kong Wetland Park"
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.hkmoa-self-guide",
+      "domain": "booking_rules",
+      "subtopic": "phone_audio",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港艺术馆公众导赏额满，有手机语音替代吗？",
+      "title_en": "What can I use if a Hong Kong Museum of Art public tour fills up?",
+      "summary_zh": "部分展览可从馆方语音导赏页点展名收听，现场也可扫展厅入口二维码。耳机自备。",
+      "summary_en": "Selected exhibitions have audio tracks on the museum site or via QR codes at gallery entrances. Bring your own earphones.",
+      "applicability": {
+        "who": "散客",
+        "when": "不参加团体导赏时",
+        "conditions": [
+          "香港艺术馆手机语音导赏"
+        ],
+        "limitations": [
+          "不保证每个展览及每种语言均有。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到馆前先看所选展览是否在列表。",
+        "现场扫入口码，戴耳机收听。"
+      ],
+      "actionable_steps_en": [
+        "Check for your exhibition before visiting.",
+        "Scan at the gallery and listen on earphones."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每个展览及每种语言均有。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港艺术馆",
+        "venue_en": "Hong Kong Museum of Art",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港艺术馆手机语音导赏",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "personal_headphones": true,
+        "qr_location": "展厅入口"
+      },
+      "sources": [
+        {
+          "url": "https://hk.art.museum/en/web/ma/visit/audio-guide-tour.html",
+          "publisher": "香港艺术馆",
+          "tier": "S1",
+          "excerpt": "bring your own earphones"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港艺术馆",
+        "Hong Kong Museum of Art"
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.grand-prix-guide",
+      "domain": "booking_rules",
+      "subtopic": "guided_capacity",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门大赛车博物馆英文导赏是否含游戏时间？",
+      "title_en": "Does the Macao Grand Prix Museum English tour include gaming time?",
+      "summary_zh": "常规11:30栏列葡语或英语。公众导赏先到先得，每团最多30人，约45分钟不含互动或游戏。",
+      "summary_en": "The regular 11:30 slot lists Portuguese or English. Public tours are first come, first served for up to 30. Around 45 minutes excludes games and interactive activities.",
+      "applicability": {
+        "who": "个人观众",
+        "when": "常规开放日",
+        "conditions": [
+          "澳门大赛车博物馆公众导赏"
+        ],
+        "limitations": [
+          "不承诺11:30两种语言同时开团。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "开馆日先确认当天语言和名额。",
+        "导赏设备用毕归还，再另留游戏时间。"
+      ],
+      "actionable_steps_en": [
+        "Check the day’s language and remaining capacity.",
+        "Return the loan device and allow separate time for games."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺11:30两种语言同时开团。"
+      ],
+      "structured_facts": {
+        "venue_zh": "澳门大赛车博物馆",
+        "venue_en": "Macao Grand Prix Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "澳门大赛车博物馆公众导赏",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "languages_at_1130": [
+          "pt",
+          "en"
+        ],
+        "quota": 30,
+        "duration_min_approx": 45,
+        "games_included": false
+      },
+      "sources": [
+        {
+          "url": "https://mgpm.macaotourism.gov.mo/zh-hans/about/tours",
+          "publisher": "澳门大赛车博物馆",
+          "tier": "S1",
+          "excerpt": "每团导赏名额上限为30人"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "澳门大赛车博物馆",
+        "Macao Grand Prix Museum"
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.hubei-lecture-stamp",
+      "domain": "booking_rules",
+      "subtopic": "reentry",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "湖北省科技馆去科普报告厅后还想回馆，在哪一步办手续？",
+      "title_en": "How do I return after a Hubei science lecture?",
+      "summary_zh": "已预约科普报告厅活动者要先出闸再前往报告厅。需要二次入馆时须在出闸前加盖隐形章。",
+      "summary_en": "Visitors booked for the lecture hall must pass the exit gates to reach it. Get an invisible stamp before exiting if you plan to return.",
+      "applicability": {
+        "who": "已约报告厅观众",
+        "when": "2026-08-01起按公告执行",
+        "conditions": [
+          "湖北省科技馆科普报告厅动线"
+        ],
+        "limitations": [
+          "未确认补盖或返馆最晚时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到出口前向工作人员说明还要返馆。",
+        "确认盖章，再出闸往报告厅。"
+      ],
+      "actionable_steps_en": [
+        "Tell staff before exiting that you plan to return.",
+        "Get the stamp, then exit for the lecture hall."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认补盖或返馆最晚时刻。"
+      ],
+      "structured_facts": {
+        "venue_zh": "湖北省科技馆",
+        "venue_en": "Hubei Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "湖北省科技馆科普报告厅动线",
+        "notice_date": "2026-07-31",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-31",
+            "page_date": "2026-07-30"
+          }
+        ],
+        "stamp_before_exit": true,
+        "reentry_cutoff": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hbstm.org.cn/webart/WebArtInfo/3691/?p=72",
+          "publisher": "湖北省科技馆",
+          "tier": "S1",
+          "excerpt": "如需二次进馆，请提前加盖隐形章"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "reentry_cutoff"
+      ],
+      "tags": [
+        "湖北省科技馆",
+        "Hubei Science and Technology Museum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,822 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave13-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s14.payments_tax_shopping.hybrid-order",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cash_alternative",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "线上预约、到店付不成，能改付人民币现金吗",
+      "title_en": "Cash after a failed online reservation payment",
+      "summary_zh": "线上预约、线下完成服务或交货且具备当面收款条件时，应支持现金。交易、付款和服务全部在线的，规则要求事先公示支付方式。",
+      "summary_en": "Cash must be supported for online bookings fulfilled in person where face-to-face collection is available. Fully online transactions require payment methods to be disclosed in advance.",
+      "applicability": {
+        "who": "在中国内地卡或钱包失效的境外旅客",
+        "when": "网上预约后到店付款时",
+        "conditions": [
+          "实际当面服务或线上预约后具备现场收款条件"
+        ],
+        "limitations": [
+          "依法应使用非现金工具的情形除外，不保证未付款的预约继续保留。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查看是否已扣款及预约状态。",
+        "确认未付再问门店现金收款处。纯线上服务按公示方式办理。"
+      ],
+      "actionable_steps_en": [
+        "Check the debit and reservation status.",
+        "If unpaid, ask the store for its cash desk. For entirely online services check the posted options."
+      ],
+      "pitfalls_or_warnings": [
+        "依法应使用非现金工具的情形除外，不保证未付款的预约继续保留。"
+      ],
+      "structured_facts": {
+        "effective": "2026-02-01",
+        "channel": "线上预约线下履约",
+        "cash_condition": "具备当面收款条件",
+        "online_only": "提前公示支付方式"
+      },
+      "sources": [
+        {
+          "url": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=105387",
+          "publisher": "中国人民银行等三部门公告〔2025〕第29号（商务部法规库）",
+          "tier": "S1",
+          "excerpt": "第三、四、六、十九条区分线下履约和全部在线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective",
+        "channel",
+        "cash_condition",
+        "online_only"
+      ],
+      "tags": [
+        "人民币现金",
+        "RMB cash",
+        "线上预约线下履约"
+      ]
+    },
+    {
+      "id": "cdx_s14.payments_tax_shopping.unattended-machine",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cash_alternative",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "只有二维码的无人售货机断网，怎么用现金",
+      "title_en": "A QR-only vending machine is offline",
+      "summary_zh": "自助服务经营者应公示支付方式、现金转换方式和服务联系电话，并适当满足网络或设备故障等情况下的现金需求。现金转换不得加收手续费。",
+      "summary_en": "Self-service operators must post payment methods, cash conversion arrangements and a service number. They must accommodate cash needs during outages by appropriate means without a conversion fee.",
+      "applicability": {
+        "who": "在中国内地卡或钱包失效的境外旅客",
+        "when": "无人售货或自助机联网失败时",
+        "conditions": [
+          "柜机没有人工直接收款"
+        ],
+        "limitations": [
+          "不表示每台机器都能吞钞，也不保证马上有工作人员到场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认钱包是否扣款，查看机身公示。",
+        "未付款时按公示电话问现金替代渠道和具体位置。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the wallet was charged and read the notice.",
+        "If unpaid, call the posted operator number for the cash option and location."
+      ],
+      "pitfalls_or_warnings": [
+        "不表示每台机器都能吞钞，也不保证马上有工作人员到场。"
+      ],
+      "structured_facts": {
+        "effective": "2026-02-01",
+        "channel": "无人值守设备",
+        "posted": [
+          "支付方式",
+          "现金转换",
+          "服务电话"
+        ],
+        "cash_conversion_surcharge": false
+      },
+      "sources": [
+        {
+          "url": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=105387",
+          "publisher": "中国人民银行等三部门公告〔2025〕第29号（商务部法规库）",
+          "tier": "S1",
+          "excerpt": "第五、十九条说明无人值守支付应急、公示与转换要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective",
+        "channel",
+        "posted",
+        "cash_conversion_surcharge"
+      ],
+      "tags": [
+        "人民币现金",
+        "RMB cash",
+        "无人值守设备"
+      ]
+    },
+    {
+      "id": "cdx_s14.payments_tax_shopping.closed-loop-park",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cash_alternative",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "景区只用园区卡，手机失效可以在哪里充值",
+      "title_en": "Cash access inside a stored-value attraction",
+      "summary_zh": "实行统一一卡通结算的景区应提供便利的现金充值和退卡服务，并公示方式和服务电话。",
+      "summary_en": "A centrally managed attraction using a single stored-value system must provide convenient cash top-up and card return services and post contact details.",
+      "applicability": {
+        "who": "在中国内地卡或钱包失效的境外旅客",
+        "when": "游客进入统一一卡通场所时",
+        "conditions": [
+          "园区、景区等统一管理并采用一卡通结算"
+        ],
+        "limitations": [
+          "不等同于每个摊位都单独收现金，押金和余额处理细则另问运营方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找园区公示的现金充值位置，先确认退卡条件。",
+        "离园前按运营方流程退卡，有疑问拨公示号码。"
+      ],
+      "actionable_steps_en": [
+        "Locate the posted cash top-up point and check return conditions.",
+        "Use the operator’s card return process before leaving. Call the posted number if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "不等同于每个摊位都单独收现金，押金和余额处理细则另问运营方。"
+      ],
+      "structured_facts": {
+        "effective": "2026-02-01",
+        "channel": "景区一卡通",
+        "services": [
+          "现金充值",
+          "退卡"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=105387",
+          "publisher": "中国人民银行等三部门公告〔2025〕第29号（商务部法规库）",
+          "tier": "S1",
+          "excerpt": "第五条明确统一结算的场所需要提供现金充值、退卡便利。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective",
+        "channel",
+        "services"
+      ],
+      "tags": [
+        "人民币现金",
+        "RMB cash",
+        "景区一卡通"
+      ]
+    },
+    {
+      "id": "cdx_s14.payments_tax_shopping.cash-small-change",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cash_alternative",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "商店说零钱太多不收，和纸币破损有什么不同",
+      "title_en": "Too many coins versus a damaged banknote",
+      "summary_zh": "大量零钱难以清点时，应协商或引导到银行换适宜券别，不能只因清点困难拒收。若有拒收或歧视，可保存证据向当地人民银行分支机构反映。",
+      "summary_en": "With excessive small change the business should discuss a solution or direct you to a bank for other denominations. Counting difficulty alone does not justify refusal. Preserve evidence for the local PBOC branch if needed.",
+      "applicability": {
+        "who": "在中国内地卡或钱包失效的境外旅客",
+        "when": "用很多小面额人民币结账时",
+        "conditions": [
+          "大量硬币或小额纸币超出正常清点能力"
+        ],
+        "limitations": [
+          "争议纸币真伪或偶发不宜流通票币不能直接认定为拒收。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先区分钱币状态争议和清点困难。",
+        "协商换券或分批，记录实际沟通经过。"
+      ],
+      "actionable_steps_en": [
+        "Distinguish note condition from counting difficulty.",
+        "Discuss changing denominations or counting in batches and keep a record."
+      ],
+      "pitfalls_or_warnings": [
+        "争议纸币真伪或偶发不宜流通票币不能直接认定为拒收。"
+      ],
+      "structured_facts": {
+        "effective": "2026-02-01",
+        "channel": "大量零钱",
+        "resolution": "协商或换券",
+        "authority": "当地人民银行分支机构"
+      },
+      "sources": [
+        {
+          "url": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=105387",
+          "publisher": "中国人民银行等三部门公告〔2025〕第29号（商务部法规库）",
+          "tier": "S1",
+          "excerpt": "第十至十二、十五条区分流通争议和拒收救济。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective",
+        "channel",
+        "resolution",
+        "authority"
+      ],
+      "tags": [
+        "人民币现金",
+        "RMB cash",
+        "大量零钱"
+      ]
+    },
+    {
+      "id": "cdx_s14.payments_tax_shopping.gcash-alipay-partner",
+      "domain": "payments_tax_shopping",
+      "subtopic": "issuer_troubleshooting",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "GCash 扫中国商户码没反应，怎样判断能否换方式",
+      "title_en": "GCash Global Pay failed in China",
+      "summary_zh": "GCash 将中国列为可用地区，要求 Fully Verified 账户及 Alipay+ 合作商户。交易记录没有该笔且余额未扣，帮助页才据此判断未成功。",
+      "summary_en": "China is listed, but Global Pay needs a Fully Verified account and an Alipay+ partner merchant. No history entry and no balance deduction together indicate failure.",
+      "applicability": {
+        "who": "在华使用GCash的境外旅客",
+        "when": "在中国扫商户码失败时",
+        "conditions": [
+          "仅限本人GCash对应交易"
+        ],
+        "limitations": [
+          "不证明所有支付宝收款码都能使用，个人转账不适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对商户资格、收件箱、交易历史和余额。",
+        "无扣款且无记录再选择商家支持的其他付款方式，若已扣款先查原交易。"
+      ],
+      "actionable_steps_en": [
+        "Check merchant eligibility, Inbox, transaction history and balance.",
+        "Use another accepted method after confirming no entry and no debit. Investigate any deduction first."
+      ],
+      "pitfalls_or_warnings": [
+        "不证明所有支付宝收款码都能使用，个人转账不适用。"
+      ],
+      "structured_facts": {
+        "provider": "GCash",
+        "requires": [
+          "Fully Verified",
+          "Alipay+合作商户"
+        ],
+        "failure_check": [
+          "无记录",
+          "无扣款"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://gcash.com/services/global-pay",
+          "publisher": "GCash Global Pay",
+          "tier": "S1",
+          "excerpt": "Global Pay列出中国。"
+        },
+        {
+          "url": "https://help.gcash.com/hc/en-us/articles/7540023800601-Can-I-use-GCash-QR-to-pay-abroad",
+          "publisher": "GCash Help Center",
+          "tier": "S1",
+          "excerpt": "境外扫码需完成验证及合作商户。"
+        },
+        {
+          "url": "https://help.gcash.com/hc/en-us/articles/40995097563673-My-GCash-payment-or-transaction-was-unsuccessful-but-my-wallet-was-deducted-How-do-I-get-a-refund",
+          "publisher": "GCash Help Center",
+          "tier": "S1",
+          "excerpt": "无记录且无扣款才判断未成功。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "provider",
+        "requires",
+        "failure_check"
+      ],
+      "tags": [
+        "GCash",
+        "Global Pay",
+        "Alipay+"
+      ]
+    },
+    {
+      "id": "cdx_s14.payments_tax_shopping.gcash-qr-duplicate",
+      "domain": "payments_tax_shopping",
+      "subtopic": "issuer_troubleshooting",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "GCash 重复扣款，为什么有时要分别提两张工单",
+      "title_en": "One or two GCash support tickets for a duplicate QR charge?",
+      "summary_zh": "仅有一条记录却多扣，GCash 描述额外金额会在24–48小时自动冲回。两条均在历史里时按每笔不同参考号分别提交工单。",
+      "summary_en": "For an extra debit with only one entry, GCash describes automatic reversal in 24–48 hours. If both appear, file separate tickets for the distinct references.",
+      "applicability": {
+        "who": "在华使用GCash的境外旅客",
+        "when": "一笔扫码疑似多扣时",
+        "conditions": [
+          "仅限本人GCash对应交易"
+        ],
+        "limitations": [
+          "官方扫码通用流程，跨境交易的实际处理以账户工单为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "进入 Transactions，逐笔选扫码交易。",
+        "点 Get Help 选择重复扣款原因，每笔向官方分别附对应截图。"
+      ],
+      "actionable_steps_en": [
+        "Open each QR payment in Transactions.",
+        "Use Get Help for duplicate charges. Attach the corresponding screenshot to each official ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "官方扫码通用流程，跨境交易的实际处理以账户工单为准。"
+      ],
+      "structured_facts": {
+        "provider": "GCash",
+        "single_record_hours": [
+          24,
+          48
+        ],
+        "two_records": "每笔一单",
+        "route": "Transactions → Get Help"
+      },
+      "sources": [
+        {
+          "url": "https://help.gcash.com/hc/en-us/articles/31315974255129-Multiple-charges-for-scan-QR-payment",
+          "publisher": "GCash Help Center",
+          "tier": "S1",
+          "excerpt": "扫码扣费帮助按历史记录条数区分冲正与逐笔建单。"
+        },
+        {
+          "url": "https://help.gcash.com/hc/en-us/articles/7540023800601-Can-I-use-GCash-QR-to-pay-abroad",
+          "publisher": "GCash Help Center",
+          "tier": "S1",
+          "excerpt": "仅限受支持的境外商户扫码场景。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "provider",
+        "single_record_hours",
+        "two_records",
+        "route"
+      ],
+      "tags": [
+        "GCash",
+        "Scan QR",
+        "Reference ID"
+      ]
+    },
+    {
+      "id": "cdx_s14.payments_tax_shopping.wise-expired-refund",
+      "domain": "payments_tax_shopping",
+      "subtopic": "issuer_troubleshooting",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Wise 卡到期或重发，原卡部分退款去哪",
+      "title_en": "Where does a partial refund go after a Wise card expires?",
+      "summary_zh": "Wise 允许商户向已取消或过期的原卡退款，款项回 Wise 账户。用 Apple Pay 等钱包支付亦可回该账户，部分退款同样适用。",
+      "summary_en": "Merchants can refund an expired or canceled Wise card. The credit goes to the Wise account, including partial refunds and purchases made through a mobile wallet such as Apple Pay.",
+      "applicability": {
+        "who": "在华使用Wise的境外旅客",
+        "when": "完成的卡消费由商家发起退款后",
+        "conditions": [
+          "仅限本人Wise对应交易"
+        ],
+        "limitations": [
+          "取消或过期的是卡片，不能推断已关闭账户也能直接收款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实商户实际发出退款的日期，通常需5–10个工作日。",
+        "超10个工作日先向商户索取退款证明，Wise 在收到前不能追踪。"
+      ],
+      "actionable_steps_en": [
+        "Check when the merchant sent it. Allow 5–10 working days in typical cases.",
+        "After ten working days ask the merchant for proof first. Wise cannot track the credit before receipt."
+      ],
+      "pitfalls_or_warnings": [
+        "取消或过期的是卡片，不能推断已关闭账户也能直接收款。"
+      ],
+      "structured_facts": {
+        "provider": "Wise",
+        "destination": "Wise账户",
+        "usual_workdays": [
+          5,
+          10
+        ],
+        "count_from": "商户发出退款"
+      },
+      "sources": [
+        {
+          "url": "https://wise.com/help/articles/2935785/how-long-does-a-refund-to-my-wise-card-take",
+          "publisher": "Wise Help Centre",
+          "tier": "S1",
+          "excerpt": "完成交易的退款处理，包括已取消卡、过期卡、钱包和部分退。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "provider",
+        "destination",
+        "usual_workdays",
+        "count_from"
+      ],
+      "tags": [
+        "Wise",
+        "expired card",
+        "partial refund"
+      ]
+    },
+    {
+      "id": "cdx_s14.payments_tax_shopping.wise-deposit-reversal",
+      "domain": "payments_tax_shopping",
+      "subtopic": "issuer_troubleshooting",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Wise 租车保证金没退，需撤销还是另发退款",
+      "title_en": "Wise rental deposit still pending after return",
+      "summary_zh": "Pending 金额尚被冻结，商户可取消授权。若商家不处理，普通等待常为七天，租车和保证金可能长达三十天。",
+      "summary_en": "Pending funds are reserved. The merchant can cancel the authorization. Without action the usual seven days may stretch to 30 for rentals or deposits.",
+      "applicability": {
+        "who": "在华使用Wise的境外旅客",
+        "when": "租车押金仍显示Pending时",
+        "conditions": [
+          "仅限本人Wise对应交易"
+        ],
+        "limitations": [
+          "不适用已完成扣款后商家另发的退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对租车交易状态并请商家确认授权是否已释放。",
+        "若已变为完成交易，再查商户退款记录。"
+      ],
+      "actionable_steps_en": [
+        "Check the rental entry and ask the merchant about releasing the hold.",
+        "If it settled, check for a separate merchant refund."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用已完成扣款后商家另发的退款。"
+      ],
+      "structured_facts": {
+        "provider": "Wise",
+        "pending_action": "商家取消授权",
+        "possible_rental_days": 30
+      },
+      "sources": [
+        {
+          "url": "https://wise.com/help/articles/2935785/how-long-does-a-refund-to-my-wise-card-take",
+          "publisher": "Wise Help Centre",
+          "tier": "S1",
+          "excerpt": "区分已完成退款和等待释放的租车授权。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "provider",
+        "pending_action",
+        "possible_rental_days"
+      ],
+      "tags": [
+        "Wise",
+        "rental deposit",
+        "reversal"
+      ]
+    },
+    {
+      "id": "cdx_s14.payments_tax_shopping.wise-atm-no-cash",
+      "domain": "payments_tax_shopping",
+      "subtopic": "issuer_troubleshooting",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Wise 卡取现未吐钞，离开机器前记录什么",
+      "title_en": "Wise ATM debit with no cash: what to record",
+      "summary_zh": "Wise 要求先联系 ATM 运营方。保存凭条、时间、金额、机器编号和操作号，后续按交易状态处理。",
+      "summary_en": "Contact the ATM operator first. Save the receipt, time, amount, ATM identifier and operation number. Next steps depend on withdrawal status.",
+      "applicability": {
+        "who": "在华使用Wise的境外旅客",
+        "when": "ATM记账但未吐钞时",
+        "conditions": [
+          "仅限本人Wise对应交易"
+        ],
+        "limitations": [
+          "无现金吐出与吞卡不同，未承诺自动退回时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在现场安全记录机器信息并联系运营方。",
+        "Wise 查状态，已完成且运营方未解决时走官方争议入口；待处理先跟进冲回。"
+      ],
+      "actionable_steps_en": [
+        "Record the terminal details safely and call the operator.",
+        "Check Wise. For a completed debit unresolved by the operator use the dispute route. Monitor reversal for pending entries."
+      ],
+      "pitfalls_or_warnings": [
+        "无现金吐出与吞卡不同，未承诺自动退回时间。"
+      ],
+      "structured_facts": {
+        "provider": "Wise",
+        "record": [
+          "凭条",
+          "时间",
+          "金额",
+          "机器号",
+          "操作号"
+        ],
+        "initial_contact": "ATM运营方"
+      },
+      "sources": [
+        {
+          "url": "https://wise.com/help/articles/2977983/an-atm-didnt-give-me-my-cash",
+          "publisher": "Wise Help Centre",
+          "tier": "S1",
+          "excerpt": "未吐钞先留凭证、联系机具方，完成交易未解决可提交争议。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "provider",
+        "record",
+        "initial_contact"
+      ],
+      "tags": [
+        "Wise",
+        "ATM",
+        "cash not dispensed"
+      ]
+    },
+    {
+      "id": "cdx_s14.payments_tax_shopping.revolut-sg-verification",
+      "domain": "payments_tax_shopping",
+      "subtopic": "issuer_troubleshooting",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新加坡 Revolut 卡验证和租车预授权怎么区分",
+      "title_en": "Card Verification versus a rental hold on Revolut Singapore",
+      "summary_zh": "添加支付服务时可能产生零或小额 Card Verification，验证后冲回。预授权则临时冻结金额，商户释放或到期才解除，Revolut 不能代为取消。",
+      "summary_en": "Adding a payment service can create a zero or small Card Verification entry that reverses after verification. A preauthorization is held until merchant release or expiry. Revolut cannot cancel it.",
+      "applicability": {
+        "who": "在华使用Revolut Singapore的境外旅客",
+        "when": "添加支付服务后出现小额记录",
+        "conditions": [
+          "仅限本人Revolut Singapore对应交易"
+        ],
+        "limitations": [
+          "仅适用于本人发起且有相应标签的交易，不能把陌生扣款一律解释为验证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "点交易在 Status 查验证冲回日期。",
+        "另有重复预授权时联系原商家核对。"
+      ],
+      "actionable_steps_en": [
+        "Open Status for the verification reversal date.",
+        "Ask the merchant to check any duplicate preauthorization."
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用于本人发起且有相应标签的交易，不能把陌生扣款一律解释为验证。"
+      ],
+      "structured_facts": {
+        "provider": "Revolut Singapore",
+        "verification_label": "Card Verification",
+        "lookup": "Status",
+        "release": "商家释放或授权到期"
+      },
+      "sources": [
+        {
+          "url": "https://help.revolut.com/en-SG/help/card-payments-withdrawals/getting-started-with-card-payments/what-is-card-verification/",
+          "publisher": "Revolut Singapore",
+          "tier": "S1",
+          "excerpt": "新加坡个人版核卡、预授权分别说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "provider",
+        "verification_label",
+        "lookup",
+        "release"
+      ],
+      "tags": [
+        "Revolut Singapore",
+        "Card Verification",
+        "pre-authorisation"
+      ]
+    },
+    {
+      "id": "cdx_s14.payments_tax_shopping.revolut-uk-offline",
+      "domain": "payments_tax_shopping",
+      "subtopic": "issuer_troubleshooting",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "英国 Revolut 同店隔天又扣，是重复付款吗",
+      "title_en": "Reverted and successful Revolut entries a day apart",
+      "summary_zh": "商户可能后来重新处理曾失败的离线交易，于是同时显示 Reverted 与成功记录。两条记录本身不能证明双扣。",
+      "summary_en": "An offline merchant retry can produce one reverted and one successful entry. Seeing both alone does not establish double settlement.",
+      "applicability": {
+        "who": "在华使用Revolut UK的境外旅客",
+        "when": "同店先撤销又入账时",
+        "conditions": [
+          "仅限本人Revolut UK对应交易"
+        ],
+        "limitations": [
+          "仅限英国个人卡帮助中的延迟离线交易。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照同店历史和实际结算金额。",
+        "不认识或金额不对时点开对应交易，选择 Get help。"
+      ],
+      "actionable_steps_en": [
+        "Compare the merchant history and settled amounts.",
+        "For an incorrect or unrecognized charge, open it and choose Get help."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限英国个人卡帮助中的延迟离线交易。"
+      ],
+      "structured_facts": {
+        "provider": "Revolut UK",
+        "statuses": [
+          "Reverted",
+          "成功"
+        ],
+        "support": "交易历史 → Get help"
+      },
+      "sources": [
+        {
+          "url": "https://help.revolut.com/help/card-payments-withdrawals/help-with-a-transaction/what-to-do-if-i-see-a-delayed-offline-transaction-in-the-app/",
+          "publisher": "Revolut UK",
+          "tier": "S1",
+          "excerpt": "英国版解释离线重试与异常交易求助路径。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "provider",
+        "statuses",
+        "support"
+      ],
+      "tags": [
+        "Revolut UK",
+        "offline payment",
+        "reverted"
+      ]
+    },
+    {
+      "id": "cdx_s14.payments_tax_shopping.revolut-uk-cash",
+      "domain": "payments_tax_shopping",
+      "subtopic": "issuer_troubleshooting",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Revolut 英国账户取现待处理，哪天能查到冲回",
+      "title_en": "Where to find the pending ATM reversal date in Revolut UK",
+      "summary_zh": "未取得现金时，待处理的取现预计在应用列明日期后自动冲回。Revolut 说明不能提前完成或撤销。",
+      "summary_en": "If no cash was received, the pending withdrawal should reverse after the date shown in the app. Revolut says it cannot complete or reverse it early.",
+      "applicability": {
+        "who": "在华使用Revolut UK的境外旅客",
+        "when": "取现未吐钞且授权待处理时",
+        "conditions": [
+          "仅限本人Revolut UK对应交易"
+        ],
+        "limitations": [
+          "只有待处理取现按该说明操作。若已取到现金，不能按未吐钞申请。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先联系ATM运营方。",
+        "在 Home → See all 选取现记录，在 Status 看日期。"
+      ],
+      "actionable_steps_en": [
+        "Contact the ATM provider first.",
+        "Choose the withdrawal under Home → See all, then check Status."
+      ],
+      "pitfalls_or_warnings": [
+        "只有待处理取现按该说明操作。若已取到现金，不能按未吐钞申请。"
+      ],
+      "structured_facts": {
+        "provider": "Revolut UK",
+        "lookup": "Home → See all → withdrawal → Status",
+        "expedite": false
+      },
+      "sources": [
+        {
+          "url": "https://help.revolut.com/help/card-payments-withdrawals/withdrawing-cash-issues/why-is-my-atm-withdrawal-pending/",
+          "publisher": "Revolut UK",
+          "tier": "S1",
+          "excerpt": "英国个人版待处理取现说明给出日期入口和处理权限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "provider",
+        "lookup",
+        "expedite"
+      ],
+      "tags": [
+        "Revolut UK",
+        "ATM",
+        "withdrawal status"
+      ]
+    }
+  ]
+}

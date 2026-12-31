@@ -1,0 +1,949 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-wave24-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f25.experiences_nightlife_family.scene-child-disagreement",
+      "tags": [
+        "北京中国大饭店咖啡苑",
+        "China World Hotel Scene a Café",
+        "儿童单人自助晚餐",
+        "Child buffet dinner offer"
+      ],
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_child_offer",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京中国大饭店咖啡苑｜儿童单人自助晚餐",
+      "title_en": "China World Hotel Scene a Café · Child buffet dinner offer",
+      "summary_zh": "未满12岁单人优惠页列周三至周六晚餐。餐厅总页儿童价199元的晚餐只列周五、周六。周三、周四先按券名和日期确认再付款。",
+      "summary_en": "The offer for children under 12 lists Wednesday through Saturday dinners. The restaurant page lists the CNY 199 child rate for Friday and Saturday dinners only. Verify the exact voucher and date before paying for Wednesday or Thursday.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "北京中国大饭店咖啡苑 · 儿童单人自助晚餐",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "产品口径可能不同，不能擅自裁定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这张儿童单人券周四晚能用吗？”",
+        "产品口径可能不同，不能擅自裁定。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this child voucher valid for Thursday dinner?”",
+        "Show staff in Chinese: \"这张儿童单人券周四晚能用吗？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "产品口径可能不同，不能擅自裁定。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京中国大饭店咖啡苑",
+        "venue_or_area_en": "China World Hotel Scene a Café",
+        "source_scope": "child_offer",
+        "item_zh": "儿童单人自助晚餐",
+        "item_en": "Child buffet dinner offer",
+        "booking_conditions_zh": [
+          "单人优惠限未满12岁，列周三至周六晚餐",
+          "总页儿童价晚餐只列周五周六，周三周四须核"
+        ],
+        "show_staff_zh": "这张儿童单人券周四晚能用吗？",
+        "staff_question_en": "Is this child voucher valid for Thursday dinner?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前",
+        "document_discrepancy": "儿童单人优惠页列周三至周六晚餐，餐厅总页的儿童价格只列周五、周六。产品与日期须向餐厅确认。"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/beijing/chinaworld/offer-detail/dining/children-buffet/",
+          "tier": "S1",
+          "publisher": "北京中国大饭店",
+          "excerpt": "未满12岁儿童单人优惠，午餐周一至周日，晚餐周三至周六。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/restaurants-bars/beijing/chinaworld/scene-a-cafe/",
+          "tier": "S1",
+          "publisher": "北京中国大饭店",
+          "excerpt": "总页儿童自助晚餐列周五至周六，节日及特殊活动另询。"
+        }
+      ],
+      "conflicts": [
+        "儿童单人优惠页列周三至周六晚餐，餐厅总页的儿童价格只列周五、周六。产品与日期须向餐厅确认。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.scene-family-set",
+      "tags": [
+        "北京中国大饭店咖啡苑",
+        "China World Hotel Scene a Café",
+        "两大一小自助",
+        "Buffet for two adults and a child"
+      ],
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_family_buffet",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京中国大饭店咖啡苑｜两大一小自助",
+      "title_en": "China World Hotel Scene a Café · Buffet for two adults and a child",
+      "summary_zh": "两大一小995元，午餐每日，晚餐周五六。周末午餐11:30–14:30。节假日与特殊活动另询。",
+      "summary_en": "The CNY 995 family listing covers daily lunch but only Friday and Saturday dinners. Weekend lunch runs 11:30–14:30. Check holidays and event dates separately.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "北京中国大饭店咖啡苑 · 两大一小自助",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "不将单人券年龄条件套用家庭套餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这天两大一小套餐能用吗？小孩年龄怎么核？”",
+        "不将单人券年龄条件套用家庭套餐。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the family package valid that day? What age qualifies?”",
+        "Show staff in Chinese: \"这天两大一小套餐能用吗？小孩年龄怎么核？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "不将单人券年龄条件套用家庭套餐。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京中国大饭店咖啡苑",
+        "venue_or_area_en": "China World Hotel Scene a Café",
+        "source_scope": "family_buffet",
+        "item_zh": "两大一小自助",
+        "item_en": "Buffet for two adults and a child",
+        "booking_conditions_zh": [
+          "两大一小995元，午餐每日、晚餐周五周六",
+          "周末午餐11:30至14:30，节假日和特殊活动另问"
+        ],
+        "show_staff_zh": "这天两大一小套餐能用吗？小孩年龄怎么核？",
+        "staff_question_en": "Is the family package valid that day? What age qualifies?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/restaurants-bars/beijing/chinaworld/scene-a-cafe/",
+          "tier": "S1",
+          "publisher": "北京中国大饭店",
+          "excerpt": "两大一小995元，午餐每日、晚餐周五周六，周末午餐11:30至14:30，节假日和特殊活动另问。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.shang-market-weekend",
+      "tags": [
+        "北京首钢园香格里拉香景庭",
+        "Shang Market, Shougang Park",
+        "香景庭周末与假期",
+        "Weekend and holiday buffet"
+      ],
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_buffet_schedule",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京首钢园香格里拉香景庭｜香景庭周末与假期",
+      "title_en": "Shang Market, Shougang Park · Weekend and holiday buffet",
+      "summary_zh": "周末及公众假期有午晚自助，要求提前预订。正常周末午餐12:00–15:00，晚餐17:30–21:00，假期另核。",
+      "summary_en": "Weekend and public holiday lunch and dinner buffets require advance booking. Normal weekend hours are 12:00–15:00 and 17:30–21:00. Verify holiday hours.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "北京首钢园香格里拉香景庭 · 香景庭周末与假期",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "不将周末价或时段自动套到工作日遇假期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这天是公众假期，午餐自助几点开始，能先订位吗？”",
+        "不将周末价或时段自动套到工作日遇假期。"
+      ],
+      "actionable_steps_en": [
+        "Ask “When does the holiday lunch buffet start? Can I reserve ahead?”",
+        "Show staff in Chinese: \"这天是公众假期，午餐自助几点开始，能先订位吗？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "不将周末价或时段自动套到工作日遇假期。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京首钢园香格里拉香景庭",
+        "venue_or_area_en": "Shang Market, Shougang Park",
+        "source_scope": "buffet_schedule",
+        "item_zh": "香景庭周末与假期",
+        "item_en": "Weekend and holiday buffet",
+        "booking_conditions_zh": [
+          "周末和公众假期有午晚自助，需提前订位",
+          "常规周末午餐12:00至15:00、晚餐17:30至21:00"
+        ],
+        "show_staff_zh": "这天是公众假期，午餐自助几点开始，能先订位吗？",
+        "staff_question_en": "When does the holiday lunch buffet start? Can I reserve ahead?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/restaurants-bars/beijing/shangrilashougangpark/shang-market/",
+          "tier": "S1",
+          "publisher": "北京首钢园香格里拉香景庭",
+          "excerpt": "周末和公众假期有午晚自助，需提前订位，常规周末午餐12:00至15:00、晚餐17:30至21:00。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.icafe-walk-in",
+      "tags": [
+        "大连香格里拉 iCafé",
+        "Shangri-La Dalian iCafé",
+        "非住店会员儿童餐",
+        "Non-resident member dining"
+      ],
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_member_rate",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "大连香格里拉 iCafé｜非住店会员儿童餐",
+      "title_en": "Shangri-La Dalian iCafé · Non-resident member dining",
+      "summary_zh": "非住店香格里拉会会员未满12岁儿童自助半价。早餐周一至周五06:00–10:00，周末至10:30。",
+      "summary_en": "At iCafé the Circle plan gives walk-in members’ children under 12 half-price buffets. Breakfast runs from 06:00 until 10:00 weekdays or 10:30 weekends.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "大连香格里拉 iCafé · 非住店会员儿童餐",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "未确认非会员、客房送餐或折扣叠加。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我们是非住店会员，孩子五岁，周六早餐如何核会员价？”",
+        "未确认非会员、客房送餐或折扣叠加。"
+      ],
+      "actionable_steps_en": [
+        "Ask “We're walk-in members with a five-year-old. How do you verify Saturday breakfast eligibility?”",
+        "Show staff in Chinese: \"我们是非住店会员，孩子五岁，周六早餐如何核会员价？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认非会员、客房送餐或折扣叠加。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "大连香格里拉 iCafé",
+        "venue_or_area_en": "Shangri-La Dalian iCafé",
+        "source_scope": "member_rate",
+        "item_zh": "非住店会员儿童餐",
+        "item_en": "Non-resident member dining",
+        "booking_conditions_zh": [
+          "非住店会员未满12岁儿童自助半价",
+          "早餐六点开始，周末10:30结束，平日10:00结束"
+        ],
+        "show_staff_zh": "我们是非住店会员，孩子五岁，周六早餐如何核会员价？",
+        "staff_question_en": "We're walk-in members with a five-year-old. How do you verify Saturday breakfast eligibility?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/dalian/shangrila/dining/restaurants/icafe/",
+          "tier": "S1",
+          "publisher": "大连香格里拉 iCafé",
+          "excerpt": "非住店会员未满12岁儿童自助半价，早餐六点开始，周末10:30结束，平日10:00结束。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.song-lunch-age",
+      "tags": [
+        "哈尔滨松北香格里拉 Café Song",
+        "Café Song, Songbei Harbin",
+        "Café Song 午餐",
+        "Lunch cutoff and child age"
+      ],
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_buffet_schedule",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨松北香格里拉 Café Song｜Café Song 午餐",
+      "title_en": "Café Song, Songbei Harbin · Lunch cutoff and child age",
+      "summary_zh": "午餐11:30开始，平日至14:00，周六日至14:30。会员儿童半价档不含已满12岁者。",
+      "summary_en": "Café Song lunch runs from 11:30 to 14:00 weekdays or 14:30 weekends. The Circle child half-price provision excludes children who have turned 12.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "哈尔滨松北香格里拉 Café Song · Café Song 午餐",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "餐期结束时间与最后入座时间需区分。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“孩子刚满十二岁，午餐怎么收费？周五最晚几点能入座？”",
+        "餐期结束时间与最后入座时间需区分。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Our child just turned twelve. What is the lunch rate and last seating on Friday?”",
+        "Show staff in Chinese: \"孩子刚满十二岁，午餐怎么收费？周五最晚几点能入座？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "餐期结束时间与最后入座时间需区分。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "哈尔滨松北香格里拉 Café Song",
+        "venue_or_area_en": "Café Song, Songbei Harbin",
+        "source_scope": "buffet_schedule",
+        "item_zh": "Café Song 午餐",
+        "item_en": "Lunch cutoff and child age",
+        "booking_conditions_zh": [
+          "午餐平日11:30至14:00，周末至14:30",
+          "会员儿童半价条件不含已满12岁"
+        ],
+        "show_staff_zh": "孩子刚满十二岁，午餐怎么收费？周五最晚几点能入座？",
+        "staff_question_en": "Our child just turned twelve. What is the lunch rate and last seating on Friday?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/restaurants-bars/harbin/songbeishangrila/cafe-song/",
+          "tier": "S1",
+          "publisher": "哈尔滨松北香格里拉 Café Song",
+          "excerpt": "午餐平日11:30至14:00，周末至14:30，会员儿童半价条件不含已满12岁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.penguin-kitchen",
+      "tags": [
+        "珠海长隆企鹅酒店",
+        "Chimelong Penguin Hotel",
+        "帝企鹅自助餐厅与食街",
+        "Emperor Penguin buffet and Food Street"
+      ],
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_family_dining",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "珠海长隆企鹅酒店｜帝企鹅自助餐厅与食街",
+      "title_en": "Chimelong Penguin Hotel · Emperor Penguin buffet and Food Street",
+      "summary_zh": "酒店一层帝企鹅自助餐厅早餐07:00–10:30、午餐10:30–14:00。乐乐大厨的儿童厨房在食街，食街午晚餐11:00–21:30。",
+      "summary_en": "On level one the buffet schedules breakfast 07:00–10:30 and lunch 10:30–14:00. The children's kitchen is listed at Food Street, serving lunch and dinner 11:00–21:30.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "珠海长隆企鹅酒店 · 帝企鹅自助餐厅与食街",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "未证实餐券互通或儿童厨房随早餐开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“儿童厨房是在食街吗？我的早餐券能用在哪个餐厅？”",
+        "未证实餐券互通或儿童厨房随早餐开放。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the children's kitchen at Food Street? Which restaurant takes my breakfast voucher?”",
+        "Show staff in Chinese: \"儿童厨房是在食街吗？我的早餐券能用在哪个餐厅？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "未证实餐券互通或儿童厨房随早餐开放。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "珠海长隆企鹅酒店",
+        "venue_or_area_en": "Chimelong Penguin Hotel",
+        "source_scope": "family_dining",
+        "item_zh": "帝企鹅自助餐厅与食街",
+        "item_en": "Emperor Penguin buffet and Food Street",
+        "booking_conditions_zh": [
+          "帝企鹅自助早餐10:30结束，午餐同时开始",
+          "儿童厨房列在食街，午晚餐11:00开始，两者均在一层"
+        ],
+        "show_staff_zh": "儿童厨房是在食街吗？我的早餐券能用在哪个餐厅？",
+        "staff_question_en": "Is the children's kitchen at Food Street? Which restaurant takes my breakfast voucher?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/zh/Penguinhotel/food/?positionIndex=446",
+          "tier": "S1",
+          "publisher": "珠海长隆企鹅酒店",
+          "excerpt": "帝企鹅自助早餐10:30结束，午餐同时开始，儿童厨房列在食街，午晚餐11:00开始，两者均在一层。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.hotel-breakfast-comparison",
+      "tags": [
+        "香港迪士尼云龙轩",
+        "Dragon Wind",
+        "云龙轩和翠乐庭早餐",
+        "Dragon Wind and Enchanted Garden breakfast"
+      ],
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_breakfast",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼云龙轩｜云龙轩和翠乐庭早餐",
+      "title_en": "Dragon Wind · Dragon Wind and Enchanted Garden breakfast",
+      "summary_zh": "2025年4月起的价表列两店3至11岁儿童价。云龙轩每日07:30至11:00，228港元起。翠乐庭07:30至09:00及09:30至11:00，248港元起。均另加10%服务费。09:15不在翠乐庭列出的场次内，按日期核实。",
+      "summary_en": "The April 2025 tables list child prices for ages 3–11. Dragon Wind runs 07:30–11:00 daily from HK$228. Enchanted Garden runs 07:30–09:00 and 09:30–11:00 from HK$248. Both add 10% service. At 09:15 Enchanted Garden is between sessions. Check the chosen date.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "香港迪士尼云龙轩 · 云龙轩和翠乐庭早餐",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "时段不保证随时可入座，未说明两岁以下收费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“九点一刻能入座吗？能确认场次和含服务费的儿童价吗？”",
+        "时段不保证随时可入座，未说明两岁以下收费。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can we be seated at 09:15? Please confirm the session and child price including service.”",
+        "Show staff in Chinese: \"九点一刻能入座吗？能确认场次和含服务费的儿童价吗？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "时段不保证随时可入座，未说明两岁以下收费。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼云龙轩",
+        "venue_or_area_en": "Dragon Wind",
+        "source_scope": "breakfast",
+        "item_zh": "云龙轩和翠乐庭早餐",
+        "item_en": "Dragon Wind and Enchanted Garden breakfast",
+        "booking_conditions_zh": [
+          "云龙轩每日07:30至11:00，3至11岁228港元起",
+          "翠乐庭分07:30至09:00和09:30至11:00，3至11岁248港元起，两者加10%"
+        ],
+        "show_staff_zh": "九点一刻能入座吗？能确认场次和含服务费的儿童价吗？",
+        "staff_question_en": "Can we be seated at 09:15? Please confirm the session and child price including service.",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://secure.cdn1.wdpromedia.com/media/hkdl/dining/dragon-wind-buffet-times-prices-en.pdf",
+          "tier": "S1",
+          "publisher": "香港迪士尼乐园度假区",
+          "excerpt": "云龙轩早餐每日07:30–11:00，3至11岁228港元起，另加10%。"
+        },
+        {
+          "url": "https://secure.cdn1.wdpromedia.com/media/hkdl/dining/enchanted-garden-buffet-times-prices-en.pdf",
+          "tier": "S1",
+          "publisher": "香港迪士尼乐园度假区",
+          "excerpt": "翠乐庭早餐分07:30–09:00和09:30–11:00，3至11岁HK$248起，加10%服务费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.garden-holiday-dinner",
+      "tags": [
+        "香港迪士尼翠乐庭餐厅",
+        "Enchanted Garden",
+        "翠乐庭节日前夕晚餐",
+        "Holiday eve dinner"
+      ],
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_dinner",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼翠乐庭餐厅｜翠乐庭节日前夕晚餐",
+      "title_en": "Enchanted Garden · Holiday eve dinner",
+      "summary_zh": "翠乐庭2025年3月29日起的价表列周一至周四全段17:30至22:00，3至11岁438港元起。公众假期前夕同段508港元起，另加10%服务费。按日期确认。",
+      "summary_en": "The Enchanted Garden table effective 29 March 2025 lists full seating from 17:30 to 22:00. Ages 3–11 start at HK$438 Monday to Thursday and HK$508 on public holiday eves, plus 10% service. Verify the actual date and session.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "香港迪士尼翠乐庭餐厅 · 翠乐庭节日前夕晚餐",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "日期条件重叠须确认，普通工作日价格不能锁定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这天按普通周四还是公众假期前夕收费？订的是全段吗？”",
+        "日期条件重叠须确认，普通工作日价格不能锁定。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this priced as a regular Thursday or a public holiday eve? Is it a full seating?”",
+        "Show staff in Chinese: \"这天按普通周四还是公众假期前夕收费？订的是全段吗？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "日期条件重叠须确认，普通工作日价格不能锁定。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼翠乐庭餐厅",
+        "venue_or_area_en": "Enchanted Garden",
+        "source_scope": "dinner",
+        "item_zh": "翠乐庭节日前夕晚餐",
+        "item_en": "Holiday eve dinner",
+        "booking_conditions_zh": [
+          "周一至周四全段17:30至22:00，儿童438港元起",
+          "公众假期前夕儿童508港元起，均为3至11岁另加10%"
+        ],
+        "show_staff_zh": "这天按普通周四还是公众假期前夕收费？订的是全段吗？",
+        "staff_question_en": "Is this priced as a regular Thursday or a public holiday eve? Is it a full seating?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://secure.cdn1.wdpromedia.com/media/hkdl/dining/enchanted-garden-buffet-times-prices-en.pdf",
+          "tier": "S1",
+          "publisher": "香港迪士尼乐园度假区",
+          "excerpt": "周一至周四全段17:30至22:00，儿童438港元起，公众假期前夕儿童508港元起，均为3至11岁另加10%。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.udatsu-children-p2",
+      "tags": [
+        "香港 Udatsu Sushi",
+        "Udatsu Sushi Hong Kong",
+        "儿童入座与饮食限制",
+        "Child admission and dietary restrictions"
+      ],
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_booking_terms",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Udatsu Sushi｜儿童入座与饮食限制",
+      "title_en": "Udatsu Sushi Hong Kong · Child admission and dietary restrictions",
+      "summary_zh": "餐厅欢迎五岁及以上儿童。预订时须说清限制，店方明确无法接待素食者或不能吃生鱼、贝甲类海鲜或米饭的客人。",
+      "summary_en": "Guests aged five and up are welcome. Disclose restrictions when booking. The venue says it cannot accommodate vegetarians or diners unable to eat raw fish, shellfish or rice.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "香港 Udatsu Sushi · 儿童入座与饮食限制",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "年龄符合不表示供应熟食儿童套餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "孩子满五岁符合年龄条件，但餐厅明确无法接待不能吃生鱼的客人。先改选能满足饮食限制的餐厅。",
+        "如需核实条款，可在订位前询问：“孩子五岁，不能吃生鱼。请确认你们的饮食限制。”"
+      ],
+      "actionable_steps_en": [
+        "A five-year-old meets the age requirement, but the restaurant says it cannot accommodate diners unable to eat raw fish. Consider a venue that can meet this restriction.",
+        "Before booking, ask “Our child is five and cannot eat raw fish. Please confirm your dietary policy.”"
+      ],
+      "pitfalls_or_warnings": [
+        "年龄符合不表示供应熟食儿童套餐。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Udatsu Sushi",
+        "venue_or_area_en": "Udatsu Sushi Hong Kong",
+        "source_scope": "booking_terms",
+        "item_zh": "儿童入座与饮食限制",
+        "item_en": "Child admission and dietary restrictions",
+        "booking_conditions_zh": [
+          "欢迎五岁及以上儿童",
+          "预订时告知限制，无法接待不吃生鱼者或素食者等"
+        ],
+        "show_staff_zh": "孩子五岁但不吃生鱼，能否在订位前确认餐食限制？",
+        "staff_question_en": "Our child is five but cannot eat raw fish. Can we confirm the restrictions before booking?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前",
+        "pdf_page": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf",
+          "tier": "S1",
+          "publisher": "香港 Udatsu Sushi",
+          "excerpt": "PDF 第2页。欢迎五岁及以上儿童，预订时告知限制，无法接待不吃生鱼者或素食者等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.udatsu-party-size-p1",
+      "tags": [
+        "香港 Udatsu Sushi",
+        "Udatsu Sushi Hong Kong",
+        "人数与免费退改期限",
+        "Party size and cancellation deadline"
+      ],
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_booking_terms",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Udatsu Sushi｜人数与免费退改期限",
+      "title_en": "Udatsu Sushi Hong Kong · Party size and cancellation deadline",
+      "summary_zh": "1至6人仅官网预订，套餐价50%信用卡预授权，免罚退改须提前48小时。7人起直接联系餐厅，按50%银行转账订金并提供凭证，免罚退改须提前一周。改人数前核实新安排。",
+      "summary_en": "For 1–6 guests book on the website with a 50% card hold and give 48 hours’ notice for penalty-free changes or cancellation. For 7 or more contact the restaurant directly, pay a 50% deposit by bank transfer with proof and give one week’s notice. Confirm the new terms before changing the party size.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "香港 Udatsu Sushi · 人数与免费退改期限",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "免罚不代表已扣款退款无手续费，按确认单核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“人数从六人改成七人，订位渠道和免罚截止点怎么变？”",
+        "免罚不代表已扣款退款无手续费，按确认单核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “We may go from six to seven. Which booking method and deadline apply?”",
+        "Show staff in Chinese: \"人数从六人改成七人，订位渠道和免罚截止点怎么变？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "免罚不代表已扣款退款无手续费，按确认单核实。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Udatsu Sushi",
+        "venue_or_area_en": "Udatsu Sushi Hong Kong",
+        "source_scope": "booking_terms",
+        "item_zh": "人数与免费退改期限",
+        "item_en": "Party size and cancellation deadline",
+        "booking_conditions_zh": [
+          "1至6人官网预订，提前48小时免罚退改",
+          "7人起直接联系餐厅，须提前一周"
+        ],
+        "show_staff_zh": "人数从六人改成七人，订位渠道和免罚截止点怎么变？",
+        "staff_question_en": "We may go from six to seven. Which booking method and deadline apply?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前",
+        "pdf_page": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf",
+          "tier": "S1",
+          "publisher": "香港 Udatsu Sushi",
+          "excerpt": "PDF 第1页。1至6人官网预订，提前48小时免罚退改，7人起直接联系餐厅，须提前一周。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.udatsu-late-arrival-p2",
+      "tags": [
+        "香港 Udatsu Sushi",
+        "Udatsu Sushi Hong Kong",
+        "迟到与漏餐",
+        "Late arrival and missed courses"
+      ],
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_booking_terms",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Udatsu Sushi｜迟到与漏餐",
+      "title_en": "Udatsu Sushi Hong Kong · Late arrival and missed courses",
+      "summary_zh": "餐叙按预约时间开始。迟到超过30分钟会跳过部分菜，达到60分钟不再提供服务并按规定扣信用卡预授权。",
+      "summary_en": "Service starts at booking time. More than 30 minutes late means skipped courses. At 60 minutes or more there is no service and the credit card hold is charged under the policy.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "香港 Udatsu Sushi · 迟到与漏餐",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "限该店有预授权的订单，未列具体漏菜内容。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我们可能迟到四十分钟，哪些菜会跳过？如果满一小时怎样处理？”",
+        "限该店有预授权的订单，未列具体漏菜内容。"
+      ],
+      "actionable_steps_en": [
+        "Ask “We may be forty minutes late. What will be skipped, and what happens at an hour?”",
+        "Show staff in Chinese: \"我们可能迟到四十分钟，哪些菜会跳过？如果满一小时怎样处理？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "限该店有预授权的订单，未列具体漏菜内容。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Udatsu Sushi",
+        "venue_or_area_en": "Udatsu Sushi Hong Kong",
+        "source_scope": "booking_terms",
+        "item_zh": "迟到与漏餐",
+        "item_en": "Late arrival and missed courses",
+        "booking_conditions_zh": [
+          "超过30分钟会跳过部分菜",
+          "满60分钟停止接待并按规定扣预授权"
+        ],
+        "show_staff_zh": "我们可能迟到四十分钟，哪些菜会跳过？如果满一小时怎样处理？",
+        "staff_question_en": "We may be forty minutes late. What will be skipped, and what happens at an hour?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前",
+        "pdf_page": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf",
+          "tier": "S1",
+          "publisher": "香港 Udatsu Sushi",
+          "excerpt": "PDF 第2页。超过30分钟会跳过部分菜，满60分钟停止接待并按规定扣预授权。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.udatsu-hold-refund",
+      "tags": [
+        "香港 Udatsu Sushi",
+        "Udatsu Sushi Hong Kong",
+        "信用卡预授权与退款",
+        "Card hold versus refund"
+      ],
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_booking_terms",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Udatsu Sushi｜信用卡预授权与退款",
+      "title_en": "Udatsu Sushi Hong Kong · Card hold versus refund",
+      "summary_zh": "1–6人订位须按套餐价50%做信用卡预授权。按时成功取消会撤销预授权；若已扣款再退，条款列每人150港元的Stripe处理费。",
+      "summary_en": "For 1–6 guests a card hold covers 50% of the course price. Timely successful cancellation voids the hold. For a charged deposit refunded to the cardholder the terms specify a Stripe fee of HK$150 per person.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "香港 Udatsu Sushi · 信用卡预授权与退款",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "未承诺银行入账时间，不套用到大团银行转账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是预授权还是已经扣款？取消后是撤销还是退款？”",
+        "未承诺银行入账时间，不套用到大团银行转账。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this a hold or a captured charge? Will it be voided or refunded?”",
+        "Show staff in Chinese: \"这是预授权还是已经扣款？取消后是撤销还是退款？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "未承诺银行入账时间，不套用到大团银行转账。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Udatsu Sushi",
+        "venue_or_area_en": "Udatsu Sushi Hong Kong",
+        "source_scope": "booking_terms",
+        "item_zh": "信用卡预授权与退款",
+        "item_en": "Card hold versus refund",
+        "booking_conditions_zh": [
+          "1至6人为套餐价50%信用卡预授权，按期成功取消撤销",
+          "已扣款再退给持卡人时列每人150港元处理费"
+        ],
+        "show_staff_zh": "这是预授权还是已经扣款？取消后是撤销还是退款？",
+        "staff_question_en": "Is this a hold or a captured charge? Will it be voided or refunded?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf",
+          "tier": "S1",
+          "publisher": "香港 Udatsu Sushi",
+          "excerpt": "1至6人为套餐价50%信用卡预授权，按期成功取消撤销，已扣款再退给持卡人时列每人150港元处理费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

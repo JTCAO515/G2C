@@ -1,0 +1,753 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave19-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t20.transport.hld_names",
+      "domain": "transport",
+      "subtopic": "station_identity",
+      "cities": [
+        "hulunbuir"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "海拉尔东山旧标签和满洲里接机别混用",
+      "title_en": "Hailar Dongshan and Manzhouli pickup labels",
+      "summary_zh": "市政府公告确认呼伦贝尔海拉尔机场获批更名为呼伦贝尔海拉尔国际机场。东航目录中呼伦贝尔东山机场括注海拉尔，另列满洲里西郊国际机场。",
+      "summary_en": "The city confirms the name Hulunbuir Hailar International Airport. China Eastern labels Dongshan as Hailar and lists Manzhouli Xijiao separately.",
+      "applicability": {
+        "who": "到呼伦贝尔接机者",
+        "when": "核对英文预订单时",
+        "conditions": [
+          "市政府公告确认呼伦贝尔海拉尔机场获批更名为呼伦贝尔海拉尔国际机场"
+        ],
+        "limitations": [
+          "不能从名称推定航班、接机位置或跨城车程。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将Hailar与海拉尔对应",
+        "凭航班到达机场全名改接机单"
+      ],
+      "actionable_steps_en": [
+        "Match Hailar to 海拉尔",
+        "Confirm the full arrival airport before arranging pickup"
+      ],
+      "pitfalls_or_warnings": [
+        "不从目录推更名日期或接机车程"
+      ],
+      "structured_facts": {
+        "scope": "市政府公告确认呼伦贝尔海拉尔机场获批更名为呼伦贝尔海拉尔国际机场",
+        "rule": "东航目录中呼伦贝尔东山机场括注海拉尔，另列满洲里西郊国际机场"
+      },
+      "sources": [
+        {
+          "url": "https://www.hlbe.gov.cn/News/show/1392225.html",
+          "publisher": "呼伦贝尔市人民政府",
+          "tier": "S1",
+          "excerpt": "机场国际名称已获批。介绍沿革时也提及东山机场旧名。"
+        },
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/TravelTips/airportguide/airportinfo/H_Ariport/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "东航目录中呼伦贝尔东山机场括注海拉尔，另列满洲里西郊国际机场。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "呼伦贝尔海拉尔国际机场",
+        "东山机场",
+        "满洲里西郊国际机场"
+      ]
+    },
+    {
+      "id": "cdx_t20.transport.hld_wuchang",
+      "domain": "transport",
+      "subtopic": "station_identity",
+      "cities": [
+        "hulunbuir",
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉到呼伦贝尔直达车两头怎么填",
+      "title_en": "Rail search names between Wuhan and Hulunbuir",
+      "summary_zh": "武汉交通部门2026年1月调图示例的武汉端是武昌站。呼伦贝尔端是海拉尔，牙克石为沿途另一站。",
+      "summary_en": "The January 2026 example starts at Wuchang in Wuhan. Hailar is the Hulunbuir endpoint and Yakeshi a different stop on that service.",
+      "applicability": {
+        "who": "按城市宣传搜票者",
+        "when": "选起终站时",
+        "conditions": [
+          "武汉交通部门2026年1月调图示例的武汉端是武昌站"
+        ],
+        "limitations": [
+          "不承诺现行直达车次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "用武昌至海拉尔试查",
+        "按实际出票站安排接送"
+      ],
+      "actionable_steps_en": [
+        "Search Wuchang to Hailar",
+        "Match transfers to the issued ticket"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺现行直达车次"
+      ],
+      "structured_facts": {
+        "scope": "武汉交通部门2026年1月调图示例的武汉端是武昌站",
+        "rule": "呼伦贝尔端是海拉尔，牙克石为沿途另一站"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202601/t20260126_2718571.shtml",
+          "publisher": "武汉市交通运输局",
+          "tier": "S1",
+          "excerpt": "武汉交通部门2026年1月调图示例的武汉端是武昌站。呼伦贝尔端是海拉尔，牙克石为沿途另一站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "呼伦贝尔",
+        "海拉尔站",
+        "武昌站",
+        "牙克石"
+      ]
+    },
+    {
+      "id": "cdx_t20.transport.hld_origin",
+      "domain": "transport",
+      "subtopic": "station_identity",
+      "cities": [
+        "hulunbuir",
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "海拉尔往哈尔滨别把列车始发站当上车站",
+      "title_en": "Hailar boarding versus a Manzhouli train origin",
+      "summary_zh": "2026年7月哈铁调图把原海拉尔至哈尔滨K7090始发延至满洲里。同次公告另列海拉尔往满洲里K7193，方向不同。",
+      "summary_en": "The July 2026 adjustment extended K7090’s origin to Manzhouli for Harbin. K7193 was separately listed from Hailar towards Manzhouli.",
+      "applicability": {
+        "who": "持北疆铁路行程者",
+        "when": "车次起点变化时",
+        "conditions": [
+          "2026年7月哈铁调图把原海拉尔至哈尔滨K7090始发延至满洲里"
+        ],
+        "limitations": [
+          "不保证当日停站"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看本人票面发站",
+        "核当天停站后再决定是否跨城"
+      ],
+      "actionable_steps_en": [
+        "Read your boarding station",
+        "Verify current calls before changing towns"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当日停站"
+      ],
+      "structured_facts": {
+        "scope": "2026年7月哈铁调图把原海拉尔至哈尔滨K7090始发延至满洲里",
+        "rule": "同次公告另列海拉尔往满洲里K7193，方向不同"
+      },
+      "sources": [
+        {
+          "url": "https://jkj.hlj.gov.cn/hljjkj/szfxx01/202606/c00_31952270.shtml",
+          "publisher": "黑龙江省疾病预防控制局·龙江要闻",
+          "tier": "S1",
+          "excerpt": "2026年7月哈铁调图把原海拉尔至哈尔滨K7090始发延至满洲里。同次公告另列海拉尔往满洲里K7193，方向不同。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "海拉尔",
+        "满洲里",
+        "K7090"
+      ]
+    },
+    {
+      "id": "cdx_t20.transport.xuz_coach",
+      "domain": "transport",
+      "subtopic": "station_identity",
+      "cities": [
+        "xuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "徐州老火车站和高铁站分别去哪坐机场巴士",
+      "title_en": "Airport coach pickup at the two Xuzhou stations",
+      "summary_zh": "徐州机场把徐州站对应汽车总站、徐州东站对应高铁站巴士。班车页高铁站上车点写徐州汽车东站，可查徐州空港巴士或巴士管家。",
+      "summary_en": "Xuzhou Station pairs with the main coach terminal. Xuzhou East pairs with 徐州汽车东站. Check 徐州空港巴士 or 巴士管家 for availability.",
+      "applicability": {
+        "who": "从市区坐机场巴士者",
+        "when": "选出发点时",
+        "conditions": [
+          "徐州机场把徐州站对应汽车总站、徐州东站对应高铁站巴士"
+        ],
+        "limitations": [
+          "旧发车表不作实时依据"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核车票东字",
+        "按实际售票点上车"
+      ],
+      "actionable_steps_en": [
+        "Check for East on the ticket",
+        "Confirm today’s pickup before walking"
+      ],
+      "pitfalls_or_warnings": [
+        "旧发车表不作实时依据"
+      ],
+      "structured_facts": {
+        "scope": "徐州机场把徐州站对应汽车总站、徐州东站对应高铁站巴士",
+        "rule": "班车页高铁站上车点写徐州汽车东站，可查徐州空港巴士或巴士管家"
+      },
+      "sources": [
+        {
+          "url": "https://www.xzairport.com/chengji.aspx?id=18",
+          "publisher": "徐州观音国际机场",
+          "tier": "S1",
+          "excerpt": "徐州机场把徐州站对应汽车总站、徐州东站对应高铁站巴士。"
+        },
+        {
+          "url": "https://www.xzairport.com/chengji.aspx?id=13",
+          "publisher": "徐州观音国际机场",
+          "tier": "S1",
+          "excerpt": "班车页高铁站上车点写徐州汽车东站，可查徐州空港巴士或巴士管家。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "徐州站",
+        "徐州东站",
+        "徐州空港巴士"
+      ]
+    },
+    {
+      "id": "cdx_t20.transport.xuz_shuttle",
+      "domain": "transport",
+      "subtopic": "station_identity",
+      "cities": [
+        "xuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "观音机场站接驳在哪一侧等",
+      "title_en": "Where to wait at Guanyin Airport railway station",
+      "summary_zh": "观音机场站往航站楼的收费接驳在铁路出站口停车场上车，指南列到站后15分钟发车。反向在航站楼楼前停车场，指南列列车发车前30分钟开，随铁路时刻每日调整。",
+      "summary_en": "From Guanyin Airport Station use the exit car park for the paid shuttle listed 15 minutes after train arrival. In reverse use the terminal front car park 30 minutes before train departure. Timings change daily.",
+      "applicability": {
+        "who": "使用机场站旅客",
+        "when": "双向衔接时",
+        "conditions": [
+          "观音机场站往航站楼的收费接驳在铁路出站口停车场上车，指南列到站后15分钟发车"
+        ],
+        "limitations": [
+          "仅适用观音机场站，现场核班"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核铁路站名",
+        "问当天接驳时间，错过找机场交通服务"
+      ],
+      "actionable_steps_en": [
+        "Check the exact rail stop",
+        "Confirm the shuttle today and ask staff if missed"
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用观音机场站，现场核班"
+      ],
+      "structured_facts": {
+        "scope": "观音机场站往航站楼的收费接驳在铁路出站口停车场上车，指南列到站后15分钟发车",
+        "rule": "反向在航站楼楼前停车场，指南列列车发车前30分钟开，随铁路时刻每日调整"
+      },
+      "sources": [
+        {
+          "url": "https://www.xzairport.com/chengji.aspx?id=18",
+          "publisher": "徐州观音国际机场",
+          "tier": "S1",
+          "excerpt": "观音机场站往航站楼的收费接驳在铁路出站口停车场上车，指南列到站后15分钟发车。反向在航站楼楼前停车场，指南列列车发车前30分钟开，随铁路时刻每日调整。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "观音机场站",
+        "观音机场高铁站",
+        "徐州观音国际机场"
+      ]
+    },
+    {
+      "id": "cdx_t20.transport.xuz_metro",
+      "domain": "transport",
+      "subtopic": "station_identity",
+      "cities": [
+        "xuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "到了徐州火车站怎样辨别往东站方向",
+      "title_en": "Correcting a wrong stop on Xuzhou Metro",
+      "summary_zh": "徐州地铁路窝至徐州东站查询示例中徐州火车站和徐州东站是不同站。由徐州火车站去东站沿子房山、金龙湖方向，不用换线。",
+      "summary_en": "Xuzhou Railway Station and Xuzhou East are separate metro stops. Take the Xuzhou East direction via Zifangshan and Jinlonghu on the same line.",
+      "applicability": {
+        "who": "走错铁路站者",
+        "when": "地铁运营时",
+        "conditions": [
+          "徐州地铁路窝至徐州东站查询示例中徐州火车站和徐州东站是不同站"
+        ],
+        "limitations": [
+          "不承诺赶车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看下一站子房山",
+        "核当日运营和铁路停检时间"
+      ],
+      "actionable_steps_en": [
+        "Check for Zifangshan next",
+        "Check service and rail gate closing"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺赶车"
+      ],
+      "structured_facts": {
+        "scope": "徐州地铁路窝至徐州东站查询示例中徐州火车站和徐州东站是不同站",
+        "rule": "由徐州火车站去东站沿子房山、金龙湖方向，不用换线"
+      },
+      "sources": [
+        {
+          "url": "https://www.xzdtjt.com/wap/1/53/lineSearch",
+          "publisher": "徐州地铁",
+          "tier": "S1",
+          "excerpt": "徐州地铁路窝至徐州东站查询示例中徐州火车站和徐州东站是不同站。由徐州火车站去东站沿子房山、金龙湖方向，不用换线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "徐州火车站",
+        "徐州东站",
+        "路窝"
+      ]
+    },
+    {
+      "id": "cdx_t20.transport.xuz_taxi",
+      "domain": "transport",
+      "subtopic": "station_identity",
+      "cities": [
+        "xuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "徐州落地错过巴士后去哪里排出租车",
+      "title_en": "Taxi queue after missing the Xuzhou coach",
+      "summary_zh": "徐州观音机场T2一楼到达厅2号门外右前方约15米为出租车上客点。汽车租赁蓄车区在T2西高架桥下方左侧。",
+      "summary_en": "The taxi queue is about 15 m ahead to the right outside T2 arrivals door 2 on level 1. The rental staging area is on the left under the west viaduct.",
+      "applicability": {
+        "who": "T2到达旅客",
+        "when": "改乘出租车时",
+        "conditions": [
+          "徐州观音机场T2一楼到达厅2号门外右前方约15米为出租车上客点"
+        ],
+        "limitations": [
+          "不保证夜间供车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按出租车标识排队",
+        "向司机出示铁路站全名"
+      ],
+      "actionable_steps_en": [
+        "Follow taxi signs",
+        "Show the driver the full station name"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证夜间供车"
+      ],
+      "structured_facts": {
+        "scope": "徐州观音机场T2一楼到达厅2号门外右前方约15米为出租车上客点",
+        "rule": "汽车租赁蓄车区在T2西高架桥下方左侧"
+      },
+      "sources": [
+        {
+          "url": "https://www.xzairport.com/chengji.aspx?id=12",
+          "publisher": "徐州观音国际机场",
+          "tier": "S1",
+          "excerpt": "徐州观音机场T2一楼到达厅2号门外右前方约15米为出租车上客点。汽车租赁蓄车区在T2西高架桥下方左侧。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "观音机场T2",
+        "出租车上客点"
+      ]
+    },
+    {
+      "id": "cdx_t20.transport.tur_station",
+      "domain": "transport",
+      "subtopic": "station_identity",
+      "cities": [
+        "turpan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "吐鲁番站下车能把北站当同一站吗",
+      "title_en": "Turpan and Turpan North are separate",
+      "summary_zh": "自治区交通资料将吐鲁番火车站定位于大河沿镇。吐鲁番北为另一个近市区的高铁站，资料所述大河沿站也不是北站。",
+      "summary_en": "The regional guide places Turpan Station in Daheyan town. Turpan North is a separate high-speed station nearer the city. Daheyan Station in the guide is not Turpan North either.",
+      "applicability": {
+        "who": "异站换乘者",
+        "when": "核对两张铁路票时",
+        "conditions": [
+          "自治区交通资料将吐鲁番火车站定位于大河沿镇"
+        ],
+        "limitations": [
+          "旧文只取地理区别，不推换乘车次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐段核对北字",
+        "异站另查当日地面交通"
+      ],
+      "actionable_steps_en": [
+        "Check both station suffixes",
+        "Arrange current ground transport between stations"
+      ],
+      "pitfalls_or_warnings": [
+        "旧文只取地理区别，不推换乘车次"
+      ],
+      "structured_facts": {
+        "scope": "自治区交通资料将吐鲁番火车站定位于大河沿镇",
+        "rule": "吐鲁番北为另一个近市区的高铁站，资料所述大河沿站也不是北站"
+      },
+      "sources": [
+        {
+          "url": "https://www.xinjiang.gov.cn/xinjiang/jhgh/201708/227b862fdee34ba29fc0d98f80705180.shtml",
+          "publisher": "新疆维吾尔自治区政府",
+          "tier": "S1",
+          "excerpt": "自治区交通资料将吐鲁番火车站定位于大河沿镇。吐鲁番北为另一个近市区的高铁站，资料所述大河沿站也不是北站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "吐鲁番站",
+        "吐鲁番北站",
+        "大河沿镇"
+      ]
+    },
+    {
+      "id": "cdx_t20.transport.tur_link",
+      "domain": "transport",
+      "subtopic": "station_identity",
+      "cities": [
+        "turpan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "吐鲁番机场换高铁先问连廊通往哪站",
+      "title_en": "Which Turpan station does the airport link serve?",
+      "summary_zh": "吐鲁番市资料所述机场空铁连廊连接吐鲁番北站。设计路线从机场经自动步道至综合交通换乘中心再经地下人行通道进北站。",
+      "summary_en": "The city describes a link to Turpan North via a moving walkway, transfer centre and underground pedestrian passage. Check whether the route is open before relying on it.",
+      "applicability": {
+        "who": "机场落地转高铁者",
+        "when": "找北站时",
+        "conditions": [
+          "吐鲁番市资料所述机场空铁连廊连接吐鲁番北站"
+        ],
+        "limitations": [
+          "建设资料不证明今日开通状态或步行时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向到达厅问能否通行",
+        "关闭时问地面替代"
+      ],
+      "actionable_steps_en": [
+        "Confirm access at arrivals",
+        "Ask for surface transport if closed"
+      ],
+      "pitfalls_or_warnings": [
+        "建设资料不证明今日开通状态或步行时间"
+      ],
+      "structured_facts": {
+        "scope": "吐鲁番市资料所述机场空铁连廊连接吐鲁番北站",
+        "rule": "设计路线从机场经自动步道至综合交通换乘中心再经地下人行通道进北站"
+      },
+      "sources": [
+        {
+          "url": "https://www.tlf.gov.cn/tlfs/c106219/202209/71542d0cf25044108de4ab69ed4abd1a.shtml",
+          "publisher": "吐鲁番市政府",
+          "tier": "S1",
+          "excerpt": "吐鲁番市资料所述机场空铁连廊连接吐鲁番北站。设计路线从机场经自动步道至综合交通换乘中心再经地下人行通道进北站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "吐鲁番机场",
+        "吐鲁番北站",
+        "空铁连廊"
+      ]
+    },
+    {
+      "id": "cdx_t20.transport.tur_help",
+      "domain": "transport",
+      "subtopic": "station_identity",
+      "cities": [
+        "turpan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "吐鲁番北换车搬不动箱子找谁",
+      "title_en": "Finding baggage help at Turpan North",
+      "summary_zh": "官方报道吐鲁番北站组建天山雪莲服务队。服务包括帮助旅客提拿行李，报道地点为北站候车厅。",
+      "summary_en": "An official report identifies the 天山雪莲 team at Turpan North and mentions help carrying bags. Ask waiting hall staff about current availability.",
+      "applicability": {
+        "who": "携重箱旅客",
+        "when": "站内求助时",
+        "conditions": [
+          "官方报道吐鲁番北站组建天山雪莲服务队"
+        ],
+        "limitations": [
+          "非托运、寄存或送往另一站承诺"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问北站站务",
+        "确认可协助的距离"
+      ],
+      "actionable_steps_en": [
+        "Ask station staff",
+        "Confirm how far help extends"
+      ],
+      "pitfalls_or_warnings": [
+        "非托运、寄存或送往另一站承诺"
+      ],
+      "structured_facts": {
+        "scope": "官方报道吐鲁番北站组建天山雪莲服务队",
+        "rule": "服务包括帮助旅客提拿行李，报道地点为北站候车厅"
+      },
+      "sources": [
+        {
+          "url": "https://www.kashi.gov.cn/ksdqxzgs/c106707/202508/a8094e3c46164c799bb439a919ede486.shtml",
+          "publisher": "喀什地区行政公署",
+          "tier": "S1",
+          "excerpt": "官方报道吐鲁番北站组建天山雪莲服务队。服务包括帮助旅客提拿行李，报道地点为北站候车厅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "吐鲁番北站",
+        "天山雪莲"
+      ]
+    },
+    {
+      "id": "cdx_t20.transport.tongzhou",
+      "domain": "transport",
+      "subtopic": "station_identity",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "旧地图的通州站和北京通州站怎么区分",
+      "title_en": "Beijing Tongzhou versus the old Tongzhou station",
+      "summary_zh": "北京通州站是城市副中心综合交通枢纽内的城际铁路车站。原京哈线通州站按命名公告更名为中仓站。",
+      "summary_en": "Beijing Tongzhou is the intercity station in the sub-centre hub. The naming notice assigns Zhongcang to the former Tongzhou station on the Beijing–Harbin line.",
+      "applicability": {
+        "who": "使用旧地图者",
+        "when": "预约送站时",
+        "conditions": [
+          "北京通州站是城市副中心综合交通枢纽内的城际铁路车站"
+        ],
+        "limitations": [
+          "不推定中仓站办理客运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "发送票面完整中文名",
+        "核司机目的地为对应枢纽"
+      ],
+      "actionable_steps_en": [
+        "Share the full station name",
+        "Check the selected hub"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定中仓站办理客运"
+      ],
+      "structured_facts": {
+        "scope": "北京通州站是城市副中心综合交通枢纽内的城际铁路车站",
+        "rule": "原京哈线通州站按命名公告更名为中仓站"
+      },
+      "sources": [
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/csfzxzdq/csfzxzzqdt/202512/t20251226_4366269.html",
+          "publisher": "北京市重点站区管理委员会",
+          "tier": "S1",
+          "excerpt": "北京通州站是城市副中心综合交通枢纽内的城际铁路车站。原京哈线通州站按命名公告更名为中仓站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "北京通州站",
+        "中仓站",
+        "城市副中心"
+      ]
+    },
+    {
+      "id": "cdx_t20.transport.xinzhou",
+      "domain": "transport",
+      "subtopic": "station_identity",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "搜索新洲东站为何出现武汉新洲",
+      "title_en": "Why older plans say Xinzhou East",
+      "summary_zh": "武汉交通部门说明阜黄高铁环评公示将新洲东站调整为武汉新洲站。同一建设项目红安东调整为红安，公示涉及项目站名，不能据此判断售票。",
+      "summary_en": "The Fuyang–Huanggang project notice changed Xinzhou East to Wuhan Xinzhou and Hong’an East to Hong’an in the plans. It does not establish passenger service.",
+      "applicability": {
+        "who": "参考旧线路图者",
+        "when": "选购铁路票前",
+        "conditions": [
+          "武汉交通部门说明阜黄高铁环评公示将新洲东站调整为武汉新洲站"
+        ],
+        "limitations": [
+          "仅识别规划名，不证明既有同名站改名"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在12306查实际日期",
+        "无售票结果不要凭建设图前往"
+      ],
+      "actionable_steps_en": [
+        "Check the travel date in 12306",
+        "Do not travel on the strength of a planning map"
+      ],
+      "pitfalls_or_warnings": [
+        "仅识别规划名，不证明既有同名站改名"
+      ],
+      "structured_facts": {
+        "scope": "武汉交通部门说明阜黄高铁环评公示将新洲东站调整为武汉新洲站",
+        "rule": "同一建设项目红安东调整为红安，公示涉及项目站名，不能据此判断售票"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202605/t20260528_2770533.shtml",
+          "publisher": "武汉市交通运输局",
+          "tier": "S1",
+          "excerpt": "武汉交通部门说明阜黄高铁环评公示将新洲东站调整为武汉新洲站。同一建设项目红安东调整为红安，公示涉及项目站名，不能据此判断售票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "武汉新洲站",
+        "新洲东站",
+        "阜黄高铁"
+      ]
+    }
+  ]
+}

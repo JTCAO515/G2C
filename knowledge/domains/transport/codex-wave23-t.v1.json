@@ -1,0 +1,745 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave23-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t24.transport.urc_intl",
+      "domain": "transport",
+      "subtopic": "arrival_transfer",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "乌鲁木齐入境转国内先找哪条通道",
+      "title_en": "International to domestic at Urumqi",
+      "summary_zh": "乌鲁木齐北区航站楼国际转国内通道在入境行李提取区西侧，海关核验后按中转值机指引走。免重复提箱和值机属通程合作服务，须确认本票实际办理。",
+      "summary_en": "The international-to-domestic channel is west of inbound reclaim in Urumqi’s north terminal. Follow customs and transfer check-in instructions. Confirm through service before leaving bags behind.",
+      "applicability": {
+        "who": "国际到达转国内旅客",
+        "when": "到入境行李区时",
+        "conditions": [
+          "乌鲁木齐北区航站楼国际转国内通道在入境行李提取区西侧，海关核验后按中转值机指引走"
+        ],
+        "limitations": [
+          "不保证免提，非入境许可"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看行李条终点",
+        "向通道人员确认取箱要求"
+      ],
+      "actionable_steps_en": [
+        "Read the bag tag",
+        "Ask staff about reclaim"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证免提，非入境许可"
+      ],
+      "structured_facts": {
+        "scope": "乌鲁木齐北区航站楼国际转国内通道在入境行李提取区西侧，海关核验后按中转值机指引走",
+        "rule": "免重复提箱和值机属通程合作服务，须确认本票实际办理"
+      },
+      "sources": [
+        {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119052/202506/58be635a200b4889b2875280a3ca0399.shtml",
+          "publisher": "乌鲁木齐市政府",
+          "tier": "S1",
+          "excerpt": "乌鲁木齐北区航站楼国际转国内通道在入境行李提取区西侧，海关核验后按中转值机指引走。"
+        },
+        {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119052/202604/857f2dd6898448919e51c939d54a391e.shtml",
+          "publisher": "乌鲁木齐市政府",
+          "tier": "S1",
+          "excerpt": "免重复提箱和值机属通程合作服务，须确认本票实际办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "乌鲁木齐天山国际机场",
+        "URC",
+        "国际转国内"
+      ]
+    },
+    {
+      "id": "cdx_t24.transport.urc_service",
+      "domain": "transport",
+      "subtopic": "arrival_transfer",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "天山机场接机人没到，哪里问交通",
+      "title_en": "Help with a missed pickup at Urumqi",
+      "summary_zh": "乌鲁木齐外籍人员综合服务中心正对到达厅国际旅客出口，可协助预约出租车或酒店接送。入口屏幕全天循环中英文指引，不能据此推定人工柜台全天服务。",
+      "summary_en": "Opposite the international arrivals exit, the foreign visitor centre can help book taxis or hotel pickups. Its bilingual screen runs around the clock. Staff hours are separate.",
+      "applicability": {
+        "who": "已抵国际到达公共区旅客",
+        "when": "找接送时",
+        "conditions": [
+          "乌鲁木齐外籍人员综合服务中心正对到达厅国际旅客出口，可协助预约出租车或酒店接送"
+        ],
+        "limitations": [
+          "不保证有车或免费接送"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看出口正对面指引",
+        "向柜台确认交通和费用"
+      ],
+      "actionable_steps_en": [
+        "Look opposite the exit",
+        "Confirm transport and price with staff"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证有车或免费接送"
+      ],
+      "structured_facts": {
+        "scope": "乌鲁木齐外籍人员综合服务中心正对到达厅国际旅客出口，可协助预约出租车或酒店接送",
+        "rule": "入口屏幕全天循环中英文指引，不能据此推定人工柜台全天服务"
+      },
+      "sources": [
+        {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119052/202510/1505fab5650040c68ac787f5e784fc84.shtml",
+          "publisher": "乌鲁木齐市政府",
+          "tier": "S1",
+          "excerpt": "乌鲁木齐外籍人员综合服务中心正对到达厅国际旅客出口，可协助预约出租车或酒店接送。入口屏幕全天循环中英文指引，不能据此推定人工柜台全天服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "乌鲁木齐外籍人员综合服务中心",
+        "URC"
+      ]
+    },
+    {
+      "id": "cdx_t24.transport.urc_express",
+      "domain": "transport",
+      "subtopic": "arrival_transfer",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "乌鲁木齐南航快线L03能取行李吗",
+      "title_en": "China Southern Express at Urumqi North",
+      "summary_zh": "乌鲁木齐南航快线北航站楼L03为出发优享值机。北航站区到达便捷取箱列19号转盘，按航班屏确认。",
+      "summary_en": "For eligible China Southern Express flights L03 is a departures counter at the north terminal. The listed arrival belt is 19. Verify the flight display.",
+      "applicability": {
+        "who": "适用快线旅客",
+        "when": "辨认接机文字时",
+        "conditions": [
+          "乌鲁木齐南航快线北航站楼L03为出发优享值机"
+        ],
+        "limitations": [
+          "非所有南航班次固定转盘"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核航班快线标志",
+        "以当天行李屏为准"
+      ],
+      "actionable_steps_en": [
+        "Check Express status",
+        "Follow live reclaim displays"
+      ],
+      "pitfalls_or_warnings": [
+        "非所有南航班次固定转盘"
+      ],
+      "structured_facts": {
+        "scope": "乌鲁木齐南航快线北航站楼L03为出发优享值机",
+        "rule": "北航站区到达便捷取箱列19号转盘，按航班屏确认"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/mcms/mcms/CN/zh/2025/20250427_6/index.html",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "乌鲁木齐南航快线北航站楼L03为出发优享值机。北航站区到达便捷取箱列19号转盘，按航班屏确认。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航快线",
+        "天山机场",
+        "L03"
+      ]
+    },
+    {
+      "id": "cdx_t24.transport.xiy_transfer",
+      "domain": "transport",
+      "subtopic": "arrival_transfer",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西安春秋联程未取箱能否先办下一段",
+      "title_en": "Spring through Xi’an with a short inbound delay",
+      "summary_zh": "春秋西安中转参考指引可直接到航站楼中转柜台办登机牌和行李转运，无需先去行李厅。前段晚到可能人箱不同机，须向机场确认后送安排。",
+      "summary_en": "Spring’s Xi’an guide sends eligible connections directly to transfer staff for passes and bag transfer. A late arrival can separate the bag from your flight. Confirm onward handling.",
+      "applicability": {
+        "who": "春秋中转联程旅客",
+        "when": "前段晚到时",
+        "conditions": [
+          "春秋西安中转参考指引可直接到航站楼中转柜台办登机牌和行李转运，无需先去行李厅"
+        ],
+        "limitations": [
+          "以西部机场旅客服务和现场安排为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示前后段和行李牌",
+        "确认箱子实际转运状态"
+      ],
+      "actionable_steps_en": [
+        "Show both legs and the tag",
+        "Confirm the bag transfer status"
+      ],
+      "pitfalls_or_warnings": [
+        "以西部机场旅客服务和现场安排为准"
+      ],
+      "structured_facts": {
+        "scope": "春秋西安中转参考指引可直接到航站楼中转柜台办登机牌和行李转运，无需先去行李厅",
+        "rule": "前段晚到可能人箱不同机，须向机场确认后送安排"
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/static/GetConnectingForApp",
+          "publisher": "春秋航空",
+          "tier": "S1",
+          "excerpt": "春秋西安中转参考指引可直接到航站楼中转柜台办登机牌和行李转运，无需先去行李厅。前段晚到可能人箱不同机，须向机场确认后送安排。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "春秋航空",
+        "西安咸阳机场",
+        "西部机场旅客服务"
+      ]
+    },
+    {
+      "id": "cdx_t24.transport.she_express",
+      "domain": "transport",
+      "subtopic": "arrival_transfer",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "桃仙快线接机信息里的21号和4至5号",
+      "title_en": "Gate versus bag belt at Shenyang",
+      "summary_zh": "沈阳桃仙南航快线优先使用21号登机口，并非固定取箱点。便捷提取列到达4至5号转盘，出发优享值机位置为A2。",
+      "summary_en": "Gate 21 is a preferred boarding gate on China Southern Express at Shenyang. Arriving passengers should check belts 4–5. A2 is for outbound check-in.",
+      "applicability": {
+        "who": "南航快线旅客",
+        "when": "落地找箱子时",
+        "conditions": [
+          "沈阳桃仙南航快线优先使用21号登机口，并非固定取箱点"
+        ],
+        "limitations": [
+          "最终看现场显示"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按航班号查屏",
+        "取箱后再约公共区见面"
+      ],
+      "actionable_steps_en": [
+        "Check the flight number",
+        "Meet outside after reclaim"
+      ],
+      "pitfalls_or_warnings": [
+        "最终看现场显示"
+      ],
+      "structured_facts": {
+        "scope": "沈阳桃仙南航快线优先使用21号登机口，并非固定取箱点",
+        "rule": "便捷提取列到达4至5号转盘，出发优享值机位置为A2"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/mcms/mcms/CN/zh/2025/20250427_6/index.html",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "沈阳桃仙南航快线优先使用21号登机口，并非固定取箱点。便捷提取列到达4至5号转盘，出发优享值机位置为A2。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "沈阳桃仙",
+        "南航快线",
+        "SHE"
+      ]
+    },
+    {
+      "id": "cdx_t24.transport.hrb_through",
+      "domain": "transport",
+      "subtopic": "arrival_transfer",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨转机，两张分开买的票能否直接走",
+      "title_en": "Through service at Harbin versus separate bookings",
+      "summary_zh": "经哈飞所述一次值机、一次安检和行李直挂针对通程航班。服务标准还列一次支付，分开购买不能据此默认已办理。",
+      "summary_en": "Harbin’s through product lists single check-in, screening and baggage transfer as well as one payment. Separate purchases do not prove that service applies.",
+      "applicability": {
+        "who": "经哈尔滨转机者",
+        "when": "交托行李前",
+        "conditions": [
+          "经哈飞所述一次值机、一次安检和行李直挂针对通程航班"
+        ],
+        "limitations": [
+          "不承诺分票可直挂"
+        ]
+      },
+      "actionable_steps_zh": [
+        "始发柜台出示两程",
+        "确认终点行李牌再离开"
+      ],
+      "actionable_steps_en": [
+        "Show both legs at origin",
+        "Read the destination tag before leaving"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺分票可直挂"
+      ],
+      "structured_facts": {
+        "scope": "经哈飞所述一次值机、一次安检和行李直挂针对通程航班",
+        "rule": "服务标准还列一次支付，分开购买不能据此默认已办理"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114212/202607/c00_31962788.shtml",
+          "publisher": "黑龙江省文旅厅",
+          "tier": "S1",
+          "excerpt": "经哈飞所述一次值机、一次安检和行李直挂针对通程航班。服务标准还列一次支付，分开购买不能据此默认已办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "经哈飞",
+        "哈尔滨机场",
+        "通程航班"
+      ]
+    },
+    {
+      "id": "cdx_t24.transport.kwe_hall",
+      "domain": "transport",
+      "subtopic": "arrival_transfer",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "贵阳乘摆渡车到达还能去通程厅吗",
+      "title_en": "Shuttle arrivals at Guiyang’s through hall",
+      "summary_zh": "贵阳龙洞堡通程中转厅在T2，通程旅客可通过廊桥或摆渡车抵达。厅内可完成值机和登机相关手续，无需自行穿梭多个柜台。",
+      "summary_en": "Guiyang’s T2 through hall accepts eligible transfers via bridge or shuttle. Check-in and boarding procedures can be handled there.",
+      "applicability": {
+        "who": "已获通程安排旅客",
+        "when": "飞机停远机位时",
+        "conditions": [
+          "贵阳龙洞堡通程中转厅在T2，通程旅客可通过廊桥或摆渡车抵达"
+        ],
+        "limitations": [
+          "不推定所有摆渡车都停此处或自动代转行李"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下车前问中转分流",
+        "核下一段登机指引"
+      ],
+      "actionable_steps_en": [
+        "Ask about transfer routing",
+        "Confirm onward boarding instructions"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定所有摆渡车都停此处或自动代转行李"
+      ],
+      "structured_facts": {
+        "scope": "贵阳龙洞堡通程中转厅在T2，通程旅客可通过廊桥或摆渡车抵达",
+        "rule": "厅内可完成值机和登机相关手续，无需自行穿梭多个柜台"
+      },
+      "sources": [
+        {
+          "url": "https://www.eguizhou.gov.cn/2025-07/17/c_1140226.htm",
+          "publisher": "贵州省英文政府网",
+          "tier": "S1",
+          "excerpt": "贵阳龙洞堡通程中转厅在T2，通程旅客可通过廊桥或摆渡车抵达。厅内可完成值机和登机相关手续，无需自行穿梭多个柜台。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "龙洞堡机场",
+        "KWE",
+        "通程中转厅"
+      ]
+    },
+    {
+      "id": "cdx_t24.transport.kmg_split",
+      "domain": "transport",
+      "subtopic": "arrival_transfer",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "昆明快线常用转盘没有箱子先查分流",
+      "title_en": "Reclaim overflow on Kunming Express arrivals",
+      "summary_zh": "南航快线昆明优享行李提取常列8或9号转盘。高峰或特殊情况部分分流至7或10号，D11和D12属出发值机。",
+      "summary_en": "In Kunming, China Southern Express lists belts 8 and 9 with possible overflow to 7 or 10. D11 and D12 are departure counters.",
+      "applicability": {
+        "who": "适用快线到达者",
+        "when": "未见行李时",
+        "conditions": [
+          "南航快线昆明优享行李提取常列8或9号转盘"
+        ],
+        "limitations": [
+          "未见行李需向现场人员查询"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看行李屏和分流提示",
+        "仍未到则凭行李牌报查"
+      ],
+      "actionable_steps_en": [
+        "Read the overflow display",
+        "Report missing baggage with your tag"
+      ],
+      "pitfalls_or_warnings": [
+        "未见行李需向现场人员查询"
+      ],
+      "structured_facts": {
+        "scope": "南航快线昆明优享行李提取常列8或9号转盘",
+        "rule": "高峰或特殊情况部分分流至7或10号，D11和D12属出发值机"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/mcms/mcms/CN/zh/2025/20250427_6/index.html",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航快线昆明优享行李提取常列8或9号转盘。高峰或特殊情况部分分流至7或10号，D11和D12属出发值机。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "昆明长水",
+        "南航快线",
+        "KMG"
+      ]
+    },
+    {
+      "id": "cdx_t24.transport.ctu_switch",
+      "domain": "transport",
+      "subtopic": "arrival_transfer",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "托运后想把南航快线改到成都另一机场",
+      "title_en": "Switching Chengdu airports after bag drop",
+      "summary_zh": "南航快线自愿换乘范围含双流和天府互换，不支持同时换出发地与目的地。已托运行李、已申请特殊服务或使用来回程票价、中转票价及支线联程运价者不适用该跨机场权益。",
+      "summary_en": "Eligible China Southern Express flights allow swapping Shuangliu and Tianfu at one end only. Checked bags, requested special assistance and return, transfer or regional connecting fares exclude this airport-switch benefit.",
+      "applicability": {
+        "who": "南航国内784指定快线票旅客",
+        "when": "2026年9月21日起适用航班",
+        "conditions": [
+          "南航快线自愿换乘范围含双流和天府互换，不支持同时换出发地与目的地"
+        ],
+        "limitations": [
+          "非一般改签结论，舱位时间票种仍须核"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问南航原票及行李处置",
+        "确认后再跨机场"
+      ],
+      "actionable_steps_en": [
+        "Check fare and bag handling",
+        "Move only after confirmation"
+      ],
+      "pitfalls_or_warnings": [
+        "非一般改签结论，舱位时间票种仍须核"
+      ],
+      "structured_facts": {
+        "scope": "南航快线自愿换乘范围含双流和天府互换，不支持同时换出发地与目的地",
+        "rule": "已托运行李、已申请特殊服务或使用来回程票价、中转票价及支线联程运价者不适用该跨机场权益"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/mcms/mcms/CN/zh/2025/20250427_6/index.html",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航快线自愿换乘范围含双流和天府互换，不支持同时换出发地与目的地。已托运行李、已申请特殊服务或使用来回程票价、中转票价及支线联程运价者不适用该跨机场权益。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航快线",
+        "双流",
+        "天府",
+        "784"
+      ]
+    },
+    {
+      "id": "cdx_t24.transport.sjw_storage",
+      "domain": "transport",
+      "subtopic": "arrival_transfer",
+      "cities": [
+        "shijiazhuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "石家庄春秋转机领寄存牌后去哪放包",
+      "title_en": "Spring storage voucher versus bag drop at Shijiazhuang",
+      "summary_zh": "石家庄春秋中转指南凭登机牌或订票信息在中转中心或T2一楼服务柜台领行李寄存牌。在T2值机C区后面安检斜对面小件寄存，免费最长24小时，营业从6时至出港航班结束。",
+      "summary_en": "Show boarding pass or booking at the transfer centre or T2 level 1 service desk. Take the voucher behind T2 check-in C opposite security at an angle. Up to 24 hours free, service from 06:00 until departures finish.",
+      "applicability": {
+        "who": "适用联程中转旅客",
+        "when": "中转暂存随身包时",
+        "conditions": [
+          "石家庄春秋中转指南凭登机牌或订票信息在中转中心或T2一楼服务柜台领行李寄存牌"
+        ],
+        "limitations": [
+          "非全天取件保障，先核资格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先领牌",
+        "问清关门时间再离开"
+      ],
+      "actionable_steps_en": [
+        "Collect the voucher",
+        "Confirm collection hours"
+      ],
+      "pitfalls_or_warnings": [
+        "非全天取件保障，先核资格"
+      ],
+      "structured_facts": {
+        "scope": "石家庄春秋中转指南凭登机牌或订票信息在中转中心或T2一楼服务柜台领行李寄存牌",
+        "rule": "在T2值机C区后面安检斜对面小件寄存，免费最长24小时，营业从6时至出港航班结束"
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/static/GetConnectingForApp",
+          "publisher": "春秋航空",
+          "tier": "S1",
+          "excerpt": "石家庄春秋中转指南凭登机牌或订票信息在中转中心或T2一楼服务柜台领行李寄存牌。在T2值机C区后面安检斜对面小件寄存，免费最长24小时，营业从6时至出港航班结束。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "石家庄正定机场",
+        "春秋航空",
+        "行李寄存牌"
+      ]
+    },
+    {
+      "id": "cdx_t24.transport.hu_lost_stub",
+      "domain": "transport",
+      "subtopic": "arrival_transfer",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "海航国际抵达行李牌小票遗失怎样领箱",
+      "title_en": "Lost baggage stub on Hainan international arrivals",
+      "summary_zh": "行李牌识别联遗失须立即向海航挂失。领取须提供足够证明并出具收据，仅指认箱子不能保证交付。",
+      "summary_en": "Report a missing baggage claim stub to Hainan immediately. Provide sufficient proof and issue a receipt at collection under its international terms.",
+      "applicability": {
+        "who": "适用海航2026年7月17日版国际条款旅客",
+        "when": "领取前",
+        "conditions": [
+          "行李牌识别联遗失须立即向海航挂失"
+        ],
+        "limitations": [
+          "是否足够由航司核验"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先报失",
+        "按员工要求当面核对证件票据"
+      ],
+      "actionable_steps_en": [
+        "Report the loss",
+        "Show supporting documents in person"
+      ],
+      "pitfalls_or_warnings": [
+        "是否足够由航司核验"
+      ],
+      "structured_facts": {
+        "scope": "行李牌识别联遗失须立即向海航挂失",
+        "rule": "领取须提供足够证明并出具收据，仅指认箱子不能保证交付"
+      },
+      "sources": [
+        {
+          "url": "https://www.hainanairlines.com/go/DOCS/GCIC_DOC/GCIC20261015CN.pdf?SITE=CBHZCBHZ#page=37",
+          "publisher": "海南航空",
+          "tier": "S1",
+          "excerpt": "行李牌识别联遗失须立即向海航挂失。领取须提供足够证明并出具收据，仅指认箱子不能保证交付。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "海南航空",
+        "行李牌识别联"
+      ]
+    },
+    {
+      "id": "cdx_t24.transport.hu_late_case",
+      "domain": "transport",
+      "subtopic": "arrival_transfer",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "海航国际托运迟到与旅客晚取的区别",
+      "title_en": "Delayed Hainan baggage versus late collection",
+      "summary_zh": "海航国际条款下延误行李免保管费，非旅客原因延误时除国家另有规定可要求免费送达或协商解决。正常到达却未立即领取，保管费从行李到达次日8时起算。",
+      "summary_en": "Delayed bags incur no storage fee. Unless national rules differ, for delays outside your control request free delivery or a negotiated solution. Ordinary uncollected bags incur fees from 08:00 the day after arrival.",
+      "applicability": {
+        "who": "适用海航2026年7月17日版国际条款旅客",
+        "when": "转车前行李未到",
+        "conditions": [
+          "海航国际条款下延误行李免保管费，非旅客原因延误时除国家另有规定可要求免费送达或协商解决"
+        ],
+        "limitations": [
+          "不承诺具体送达地址时限"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认延误登记",
+        "约定交付方式再转车"
+      ],
+      "actionable_steps_en": [
+        "Confirm delay registration",
+        "Agree on handover before leaving"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺具体送达地址时限"
+      ],
+      "structured_facts": {
+        "scope": "海航国际条款下延误行李免保管费，非旅客原因延误时除国家另有规定可要求免费送达或协商解决",
+        "rule": "正常到达却未立即领取，保管费从行李到达次日8时起算"
+      },
+      "sources": [
+        {
+          "url": "https://www.hainanairlines.com/go/DOCS/GCIC_DOC/GCIC20261015CN.pdf?SITE=CBHZCBHZ#page=37",
+          "publisher": "海南航空",
+          "tier": "S1",
+          "excerpt": "海航国际条款下延误行李免保管费，非旅客原因延误时除国家另有规定可要求免费送达或协商解决。正常到达却未立即领取，保管费从行李到达次日8时起算。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "海南航空",
+        "延误行李",
+        "保管费"
+      ]
+    }
+  ]
+}

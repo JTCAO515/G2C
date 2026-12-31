@@ -1,0 +1,960 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave18-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a19.booking_rules.tower-family",
+      "domain": "booking_rules",
+      "subtopic": "foreign_child",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "正阳门城楼外国儿童免费，家长还要约吗？",
+      "title_en": "Do parents need reservations with a foreign child at Zhengyangmen?",
+      "summary_zh": "未满18岁含外籍人士预约后可凭有效证件原件免费参观。未满14岁须成人陪同，两人均须按规定预约。",
+      "summary_en": "Under-18s including foreign visitors enter free with a reservation and original valid ID. Under-14s need an adult. Both must book.",
+      "applicability": {
+        "who": "外籍家庭",
+        "when": "按预约时段",
+        "conditions": [
+          "正阳门城楼"
+        ],
+        "limitations": [
+          "成人票资格单独判断，箭楼另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "非内地游客可用护照实名预约。",
+        "带原证件、凭证按时段到城楼西门。"
+      ],
+      "actionable_steps_en": [
+        "Book each non-mainland visitor with an accepted ID such as a passport.",
+        "Take the original ID and booking proof to the west entrance."
+      ],
+      "pitfalls_or_warnings": [
+        "成人票资格单独判断，箭楼另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "正阳门城楼",
+        "venue_en": "Zhengyangmen Gate Tower",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "正阳门城楼",
+        "notice_date": "2026-07-27",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-27",
+            "page_date": "2026-07-27"
+          }
+        ],
+        "free_under": 18,
+        "adult_under": 14,
+        "passport": true
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html",
+          "publisher": "北京市政府（北京发布）",
+          "tier": "S1",
+          "excerpt": "含港澳台居民及外籍人士"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "正阳门城楼",
+        "Zhengyangmen Gate Tower"
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.bell-residency",
+      "domain": "booking_rules",
+      "subtopic": "foreign_senior",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京两处60岁免费规则对外国游客一样吗？",
+      "title_en": "Do the same senior rules apply at the bell museum and Zhengyangmen?",
+      "summary_zh": "大钟寺古钟博物馆60岁起免票明列获永久居留权的外国人。正阳门城楼60岁起明列外籍人士，仍须预约、带有效证件原件。",
+      "summary_en": "The bell museum explicitly includes foreign permanent residents from age 60. Zhengyangmen Gate Tower lists foreign visitors from 60 with a booking and original valid ID.",
+      "applicability": {
+        "who": "年满60岁的外国旅客",
+        "when": "比较博物馆与城楼时",
+        "conditions": [
+          "古钟博物馆与正阳门城楼普通参观"
+        ],
+        "limitations": [
+          "古钟馆未明确普通外国护照单独适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "短期游客向古钟馆核实，别仅凭年龄断定。",
+        "城楼用预约证件原件核验。"
+      ],
+      "actionable_steps_en": [
+        "Short-stay visitors should verify eligibility with the bell museum.",
+        "Present the original booking ID at the tower."
+      ],
+      "pitfalls_or_warnings": [
+        "古钟馆未明确普通外国护照单独适用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "大钟寺古钟博物馆",
+        "venue_en": "Dazhong Temple Ancient Bell Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "古钟博物馆与正阳门城楼普通参观",
+        "notice_date": "2025-08-20",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-20",
+            "page_date": "2025-08-20"
+          },
+          {
+            "notice_date": "2026-07-27",
+            "page_date": "2026-07-27"
+          }
+        ],
+        "bell_permanent_resident": true,
+        "bell_passport_only": null,
+        "tower_foreign_senior": true
+      },
+      "sources": [
+        {
+          "url": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1729028/1729037/1729027/743736573/index.html",
+          "publisher": "北京市文物局",
+          "tier": "S1",
+          "excerpt": "含港澳台居民及获得永久居留权的外国人"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html",
+          "publisher": "北京市政府（北京发布）",
+          "tier": "S1",
+          "excerpt": "60周岁（含）以上观众"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "bell_passport_only"
+      ],
+      "tags": [
+        "大钟寺古钟博物馆",
+        "Dazhong Temple Ancient Bell Museum"
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.stone-wednesday",
+      "domain": "booking_rules",
+      "subtopic": "student_fallback",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "留学生参观北京石刻馆，周三免费票怎么拿？",
+      "title_en": "How can an international student try for Wednesday admission at Beijing’s stone museum?",
+      "summary_zh": "石刻馆学生票排除留学生。周三200个免费名额从上周三17:00开始预约；古钟馆的周三前200名按现场售票处取票顺序。",
+      "summary_en": "The stone museum excludes international students from student pricing. Its 200 Wednesday places open the previous Wednesday at 17:00. The bell museum instead counts the first 200 tickets collected on site.",
+      "applicability": {
+        "who": "成年留学生",
+        "when": "周三参观",
+        "conditions": [
+          "石刻馆学生与周三名额"
+        ],
+        "limitations": [
+          "两馆额度独立，未明确护照在线录入方式。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在石刻馆官微查周三票。",
+        "售完链接不显示，另查普通票。"
+      ],
+      "actionable_steps_en": [
+        "Check the stone museum’s official WeChat for Wednesday tickets.",
+        "If the link has gone after sellout, check standard tickets."
+      ],
+      "pitfalls_or_warnings": [
+        "两馆额度独立，未明确护照在线录入方式。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京石刻艺术博物馆",
+        "venue_en": "Beijing Stone Carving Art Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "石刻馆学生与周三名额",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": "2025-08-20",
+            "page_date": "2025-08-20"
+          }
+        ],
+        "quota": 200,
+        "release": "上周三17:00",
+        "student_excludes_international": true
+      },
+      "sources": [
+        {
+          "url": "https://www.bjstoneartmuseum.org.cn/CN/service/canguanmenpiao/",
+          "publisher": "北京石刻艺术博物馆",
+          "tier": "S1",
+          "excerpt": "每周三200名观众免费参观"
+        },
+        {
+          "url": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1729028/1729037/1729027/743736573/index.html",
+          "publisher": "北京市文物局",
+          "tier": "S1",
+          "excerpt": "每周三前200名观众免费参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京石刻艺术博物馆",
+        "Beijing Stone Carving Art Museum"
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.liugong-child",
+      "domain": "booking_rules",
+      "subtopic": "child_ferry",
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "刘公岛外籍儿童只看身高还是也看年龄？",
+      "title_en": "Is height the only child test at Liugong Island?",
+      "summary_zh": "公布规则中，6岁及以下或身高不超过1.2米可免往返船票与景点门票。外籍游客需在售票窗口核验证件后现场预约购票。",
+      "summary_en": "Published criteria waive both the ferry and site ticket for children aged six or under or no taller than 120 cm. Foreign visitors use the ticket window for document checks and booking.",
+      "applicability": {
+        "who": "外籍家庭",
+        "when": "乘船前",
+        "conditions": [
+          "刘公岛儿童优待"
+        ],
+        "limitations": [
+          "不承诺单靠护照照片或线上免票码放行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按年龄和身高分别核对。",
+        "携带儿童有效证件到窗口确认适用票种。"
+      ],
+      "actionable_steps_en": [
+        "Check both age and height.",
+        "Bring the child’s valid ID to the counter to confirm eligibility."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺单靠护照照片或线上免票码放行。"
+      ],
+      "structured_facts": {
+        "venue_zh": "刘公岛景区",
+        "venue_en": "Liugong Island",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "刘公岛儿童优待",
+        "notice_date": "2026-04-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-20",
+            "page_date": "2026-04-20"
+          }
+        ],
+        "free_age_lte": 6,
+        "free_height_cm_lte": 120,
+        "logic": "OR",
+        "foreign_counter": true
+      },
+      "sources": [
+        {
+          "url": "https://qsyxxgk.weihai.gov.cn/art/2026/4/20/art_85585_2871057.html",
+          "publisher": "威海市旅游码头有限责任公司",
+          "tier": "S1",
+          "excerpt": "免往返船票和景点门票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "刘公岛景区",
+        "Liugong Island"
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.liugong-senior",
+      "domain": "booking_rules",
+      "subtopic": "senior_ferry",
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "刘公岛老人免景点票还需付船费吗？",
+      "title_en": "Does the Liugong Island senior waiver include the ferry?",
+      "summary_zh": "公告将60周岁以上老人列入免景点门票、进出岛船票31元的类别。外籍及港澳台游客需现场核验证件后预约购票。",
+      "summary_en": "The listed senior category (60周岁以上) waives site admission and charges CNY 31 for the round-trip ferry. Foreign visitors and travellers from Hong Kong, Macao and Taiwan should have their documents and eligibility checked at the ticket window.",
+      "applicability": {
+        "who": "年长游客",
+        "when": "登岛前",
+        "conditions": [
+          "刘公岛船票与景点票"
+        ],
+        "limitations": [
+          "公告没有保证任何外籍证件都可直接享受。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先到售票窗口核实证件和优惠资格。",
+        "符合条件也须单列船费。"
+      ],
+      "actionable_steps_en": [
+        "Verify your documents and eligibility at the counter.",
+        "Budget for the ferry even when site entry is waived."
+      ],
+      "pitfalls_or_warnings": [
+        "公告没有保证任何外籍证件都可直接享受。"
+      ],
+      "structured_facts": {
+        "venue_zh": "刘公岛景区",
+        "venue_en": "Liugong Island",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "刘公岛船票与景点票",
+        "notice_date": "2026-04-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-20",
+            "page_date": "2026-04-20"
+          }
+        ],
+        "site_fee_if_eligible": 0,
+        "ferry_cny_if_eligible": 31,
+        "foreign_automatic": null
+      },
+      "sources": [
+        {
+          "url": "https://qsyxxgk.weihai.gov.cn/art/2026/4/20/art_85585_2871057.html",
+          "publisher": "威海市旅游码头有限责任公司",
+          "tier": "S1",
+          "excerpt": "免景点门票，进出岛船票31元"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "foreign_automatic"
+      ],
+      "tags": [
+        "刘公岛景区",
+        "Liugong Island"
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.shenzhen-senior",
+      "domain": "booking_rules",
+      "subtopic": "resident_scope",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳外籍长者住在当地就能免费乘地铁吗？",
+      "title_en": "Does living in Shenzhen make a foreign senior eligible for free metro rides?",
+      "summary_zh": "深圳民政答复说明，所列敬老优待覆盖在深居住的符合条件老人，包括港澳台老人，外籍老人暂不适用该项政策。",
+      "summary_en": "Shenzhen Civil Affairs includes eligible residents from Hong Kong, Macao and Taiwan but says this scheme does not currently cover foreign seniors.",
+      "applicability": {
+        "who": "外国长者",
+        "when": "家庭出行前",
+        "conditions": [
+          "深圳市敬老乘车优待"
+        ],
+        "limitations": [
+          "仅指这项市级优待，景区另有规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分外国护照和港澳台居民居住证。",
+        "没有其他有效优待时准备常规车费。"
+      ],
+      "actionable_steps_en": [
+        "Distinguish a foreign passport from a residence card for Hong Kong, Macao or Taiwan residents.",
+        "Budget the normal fare unless separately eligible."
+      ],
+      "pitfalls_or_warnings": [
+        "仅指这项市级优待，景区另有规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "深圳敬老优待",
+        "venue_en": "Shenzhen senior concessions",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "深圳市敬老乘车优待",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": "2025-07-11"
+          }
+        ],
+        "foreign_eligible": false,
+        "automatic_by_residence": false
+      },
+      "sources": [
+        {
+          "url": "https://mzj.sz.gov.cn/szmz/pc/zmhd/ywzsk/sbgc/content/post_12274248.html",
+          "publisher": "深圳市民政局",
+          "tier": "S1",
+          "excerpt": "外籍老人暂时无法享受我市敬老优惠待遇"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "深圳敬老优待",
+        "Shenzhen senior concessions"
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.ngong-senior",
+      "domain": "booking_rules",
+      "subtopic": "residency",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "昂坪360普通长者票只看护照年龄吗？",
+      "title_en": "Is a passport showing age sufficient for the Ngong Ping senior fare?",
+      "summary_zh": "常规长者票限香港居民，须持有效乐悠咭或香港长者咭。外国游客仅凭护照年龄不能据此使用。",
+      "summary_en": "The standard senior fare requires Hong Kong residency and a valid JoyYou Card or Hong Kong Senior Citizen Card. A tourist passport by itself does not qualify.",
+      "applicability": {
+        "who": "长者",
+        "when": "购票前",
+        "conditions": [
+          "昂坪360常规缆车长者票"
+        ],
+        "limitations": [
+          "不沿用限时促销证明条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查常规票还是特别促销。",
+        "无指定证明按普通票预算。"
+      ],
+      "actionable_steps_en": [
+        "Distinguish regular fares from promotions.",
+        "Plan for regular pricing without the listed proof."
+      ],
+      "pitfalls_or_warnings": [
+        "不沿用限时促销证明条件。"
+      ],
+      "structured_facts": {
+        "venue_zh": "昂坪360",
+        "venue_en": "Ngong Ping 360",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "昂坪360常规缆车长者票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "hk_resident": true,
+        "proof": [
+          "乐悠咭",
+          "香港长者咭"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.np360.com.hk/en/tickets-promotions/tickets-tours/cable-car-tickets",
+          "publisher": "昂坪360",
+          "tier": "S1",
+          "excerpt": "Senior fare is only applicable to Hong Kong residents"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "昂坪360",
+        "Ngong Ping 360"
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.ngong-family",
+      "domain": "booking_rules",
+      "subtopic": "child_escort",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "昂坪缆车，14岁哥哥可以带11岁弟弟吗？",
+      "title_en": "Can a 14-year-old accompany an 11-year-old on Ngong Ping?",
+      "summary_zh": "0至2岁免费，3至11岁适用儿童价。未满12岁须有年满15岁的人陪同，工作人员可要求年龄证明。",
+      "summary_en": "Ages 0–2 ride free and ages 3–11 qualify for child fares. Under-12s need someone aged at least 15. Age evidence may be requested.",
+      "applicability": {
+        "who": "家庭游客",
+        "when": "乘车前",
+        "conditions": [
+          "昂坪普通客票"
+        ],
+        "limitations": [
+          "不承诺任意形式证明、包厢票价相同条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按乘车日年龄确认票种。",
+        "安排符合年龄的陪同人并准备年龄证明。"
+      ],
+      "actionable_steps_en": [
+        "Check age on the ride date.",
+        "Arrange an eligible companion and bring age evidence."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺任意形式证明、包厢票价相同条件。"
+      ],
+      "structured_facts": {
+        "venue_zh": "昂坪360",
+        "venue_en": "Ngong Ping 360",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "昂坪普通客票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "child": [
+          3,
+          11
+        ],
+        "escort_min": 15
+      },
+      "sources": [
+        {
+          "url": "https://www.np360.com.hk/en/tickets-promotions/tickets-tours/cable-car-tickets",
+          "publisher": "昂坪360",
+          "tier": "S1",
+          "excerpt": "children under 12 years of age must be accompanied"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "昂坪360",
+        "Ngong Ping 360"
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.macao-age",
+      "domain": "booking_rules",
+      "subtopic": "museum_waiver",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门博物馆免票年龄和本地居民资格怎样区分？",
+      "title_en": "How do Macao Museum age waivers differ from resident entry?",
+      "summary_zh": "大炮台澳门博物馆名录将12岁及以下、65岁及以上与持澳门居民身份证者分别列为免费类别。没有写明外籍年龄核验的具体文件。",
+      "summary_en": "The museum at Mount Fortress lists ages 12 and under, ages 65 and over, and Macao resident ID holders as separate free categories. The directory does not specify foreign proof of age.",
+      "applicability": {
+        "who": "家庭游客",
+        "when": "参观前",
+        "conditions": [
+          "大炮台澳门博物馆"
+        ],
+        "limitations": [
+          "不套用澳门大赛车博物馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对馆址为澳门博物馆前地112号。",
+        "带年龄证明向馆方确认。"
+      ],
+      "actionable_steps_en": [
+        "Check for 112 Praceta do Museu de Macau.",
+        "Ask staff to check acceptable proof of age."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用澳门大赛车博物馆。"
+      ],
+      "structured_facts": {
+        "venue_zh": "澳门博物馆",
+        "venue_en": "Macao Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "大炮台澳门博物馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "free_lte": 12,
+        "free_gte": 65,
+        "foreign_proof": null
+      },
+      "sources": [
+        {
+          "url": "https://www.museums.gov.mo/chis/museums.html",
+          "publisher": "澳门的博物馆官方名录",
+          "tier": "S1",
+          "excerpt": "12岁或以下儿童、65岁或以上长者"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "foreign_proof"
+      ],
+      "tags": [
+        "澳门博物馆",
+        "Macao Museum"
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.hkpm-senior",
+      "domain": "booking_rules",
+      "subtopic": "foreign_senior",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港故宫文化博物馆长者优惠接受境外证件吗？",
+      "title_en": "What can overseas seniors show at the Hong Kong Palace Museum?",
+      "summary_zh": "长者优惠从60岁起，馆方列境外原居国长者证及其他旅行证件等为证明途径。优惠并非免票。",
+      "summary_en": "Concession eligibility starts at 60. The museum lists home-country senior cards and other travel documents as evidence. This is discounted admission.",
+      "applicability": {
+        "who": "境外长者",
+        "when": "购票与入馆时",
+        "conditions": [
+          "香港故宫长者票"
+        ],
+        "limitations": [
+          "不推定免票或其他场馆同样认可。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选择目标展览的优惠类别。",
+        "携有效证件供核验。"
+      ],
+      "actionable_steps_en": [
+        "Check the concession category for the exhibition.",
+        "Bring valid proof for inspection."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定免票或其他场馆同样认可。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫长者票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "senior_from": 60,
+        "home_country_card": true,
+        "other_travel_documents": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/en/faqs",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "Senior Citizen Card (issued by home country if any)"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港故宫文化博物馆",
+        "Hong Kong Palace Museum"
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.hkpm-students",
+      "domain": "booking_rules",
+      "subtopic": "student_proof",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同一张海外学生证能用于香港故宫和港乐吗？",
+      "title_en": "Does the same overseas student card work at HKPM and HK Phil?",
+      "summary_zh": "香港故宫全日制学生优惠接受本地、非本地学生证或同等证明，证明表还列有身份证或旅行证件。港乐普通学生票核验本地全日制身份，未能证明须补全票价及手续费。",
+      "summary_en": "For full-time students, HKPM lists local or non-local student cards or equivalent proof, alongside identity or travel documents. HK Phil requires proof of local full-time study. Without it, full price and handling charges apply.",
+      "applicability": {
+        "who": "境外在读学生",
+        "when": "安排同城参观和观演时",
+        "conditions": [
+          "香港故宫及港乐普通学生票"
+        ],
+        "limitations": [
+          "不能凭国籍代替就读地或在读身份。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实全日制身份和就读地。",
+        "香港故宫备学生证或同等证明及身份证明或旅行证件。港乐另按本地全日制条件核票。"
+      ],
+      "actionable_steps_en": [
+        "Check enrolment status and place of study.",
+        "Bring student credentials and ID or a travel document to HKPM. Check local full-time eligibility separately for HK Phil."
+      ],
+      "pitfalls_or_warnings": [
+        "不能凭国籍代替就读地或在读身份。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫及港乐普通学生票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "museum_nonlocal_student_proof": true,
+        "concert_local_fulltime": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/en/faqs",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "Local and non-local Student Card (or equivalent)"
+        },
+        {
+          "url": "https://www.hkphil.org/what-s-on/tickets/order-now",
+          "publisher": "香港管弦乐团",
+          "tier": "S1",
+          "excerpt": "local full-time students"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港故宫文化博物馆",
+        "Hong Kong Palace Museum"
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.hkpm-carer",
+      "domain": "booking_rules",
+      "subtopic": "international_proof",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港故宫境外残障证明和陪同者优惠怎么办？",
+      "title_en": "Does HKPM list overseas disability documentation and companion concessions?",
+      "summary_zh": "馆方列明可核验原居国签发的同等国际文件。优惠覆盖符合条件的访客及一名随行照顾者，陪同者须与其同行。",
+      "summary_en": "The museum accepts equivalent international documents issued by the home country. A concession also covers one accompanying carer attending with the eligible visitor.",
+      "applicability": {
+        "who": "携境外证明的家庭",
+        "when": "入馆前",
+        "conditions": [
+          "香港故宫残障及陪同优惠"
+        ],
+        "limitations": [
+          "不是全家免票，不能推断任何文件都符合。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向馆方确认文件等效性。",
+        "一起到场核验，其他人按自身资格购票。"
+      ],
+      "actionable_steps_en": [
+        "Check document equivalence with the museum.",
+        "Arrive together. Extra companions need independent eligibility."
+      ],
+      "pitfalls_or_warnings": [
+        "不是全家免票，不能推断任何文件都符合。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫残障及陪同优惠",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "max_companion": 1,
+        "attend_together": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/en/faqs",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "equivalent international documents issued by home country"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港故宫文化博物馆",
+        "Hong Kong Palace Museum"
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.joyyou-visitor",
+      "domain": "booking_rules",
+      "subtopic": "local_transport",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港逛馆长者优惠可直接延伸到交通吗？",
+      "title_en": "Does a Hong Kong museum concession qualify me for senior transport fares?",
+      "summary_zh": "2026年4月3日起的政府长者交通优惠要求年满60岁香港居民使用乐悠咭，普通外国游客不能只凭护照年龄享受此计划。",
+      "summary_en": "The government transport scheme from 3 April 2026 requires Hong Kong residents aged 60+ to use a JoyYou Card. A foreign visitor’s age alone does not qualify.",
+      "applicability": {
+        "who": "长者家庭",
+        "when": "2026-04-03起",
+        "conditions": [
+          "香港政府长者公共交通计划"
+        ],
+        "limitations": [
+          "不判断各营办商独立票种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实香港居民身份和持卡条件。",
+        "核对具体路线是否参加，机场A及NA线路属所列例外。"
+      ],
+      "actionable_steps_en": [
+        "Verify residency and card requirements.",
+        "Check the route. Airport A and NA routes are listed exceptions."
+      ],
+      "pitfalls_or_warnings": [
+        "不判断各营办商独立票种。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港公共交通长者优惠",
+        "venue_en": "JoyYou Card",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港政府长者公共交通计划",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "age_min": 60,
+        "hk_resident": true,
+        "joyyou": true,
+        "excluded": [
+          "A",
+          "NA"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/filemanager/en/content_4712/TD-leaflet-website-Eng.pdf#page=1",
+          "publisher": "香港运输署",
+          "tier": "S1",
+          "excerpt": "Hong Kong residents aged 60 or above must use a JoyYou Card"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港公共交通长者优惠",
+        "JoyYou Card"
+      ]
+    }
+  ]
+}

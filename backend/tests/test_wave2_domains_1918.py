@@ -100,10 +100,10 @@ EXPECTED_WAVE2_PACKS: dict[str, int] = {
 }
 
 EXPECTED_TOTAL_DOMAINS = 16
-EXPECTED_TOTAL_FILES = 122
-EXPECTED_TOTAL_ENTRIES = 1918
-EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 1715, 'community_experience': 203}
-EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 1641, 'S2': 74, 'S3': 203}
+EXPECTED_TOTAL_FILES = 216
+EXPECTED_TOTAL_ENTRIES = 3142
+EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 2939, 'community_experience': 203}
+EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 2865, 'S2': 74, 'S3': 203}
 
 WAVE2_NEW_CITY_PAIRS: tuple[tuple[str, str], ...] = (
     ('chaka', '茶卡'),
@@ -419,7 +419,7 @@ def test_wave2_xiamen_relocation_alignment_near_review_expiries_and_cross_corpus
         if e['is_expired']
     }
     assert exp_sh == exp_utc
-    assert len(exp_sh) == 20  # 5 Codex R1 + 15 Codex R2
+    assert len(exp_sh) == 29  # 5 Codex R1 + 15 Codex R2 + 9 Codex R7
     assert set(CODEX_R2_REVIEW_SOON_IDS.keys()) <= exp_sh
 
     # KB35 <-> Codex R2 hotel cross-corpus conflict notes are recorded cleanly.
@@ -462,8 +462,8 @@ def test_wave2_max_limit_city_aliases_100pct_and_regional_mappings():
         ('qinghai', '青海', 'booking_s1.haixi.chaka-salt-lake'),
         ('gansu', '甘肃', 'booking_s1.dunhuang.mogao-caves'),
     ):
-        r_en = dk.search_domain_entries(city=en_reg, as_of='2026-12-30', limit=500)
-        r_zh = dk.search_domain_entries(city=zh_reg, as_of='2026-12-30', limit=500)
+        r_en = dk.search_domain_entries(city=en_reg, as_of='2026-12-30', limit=dk.MAX_LIMIT)
+        r_zh = dk.search_domain_entries(city=zh_reg, as_of='2026-12-30', limit=dk.MAX_LIMIT)
         assert [h['id'] for h in r_en] == [h['id'] for h in r_zh]
         assert any(h['id'] == must_contain_id for h in r_en), (en_reg, must_contain_id)
 
@@ -549,13 +549,13 @@ import cj_api.domain_knowledge as domain_kb
 
 assert domain_kb.REPO_ROOT.resolve() == root
 kb = domain_kb.load_domain_kb()
-assert len(kb.entries) == 1918, f'expected 1918 entries, got {len(kb.entries)}'
+assert len(kb.entries) == 3142, f'expected 3142 entries, got {len(kb.entries)}'
 assert len(domain_kb.list_domains()) == 16
-assert domain_kb.MAX_LIMIT >= 3000
+assert domain_kb.MAX_LIMIT >= 5000
 
 all_entries = domain_kb.search_domain_entries(as_of='2026-12-30', limit=domain_kb.MAX_LIMIT)
-assert len(all_entries) == 1918
-assert sum(1 for e in all_entries if e['is_official']) == 1715
+assert len(all_entries) == 3142
+assert sum(1 for e in all_entries if e['is_official']) == 2939
 assert sum(1 for e in all_entries if not e['is_official']) == 203
 
 assert domain_kb.get_entry_by_id('cdx_a7.corridors_decisions.lo-wu-last-train', as_of='2026-12-30') is not None

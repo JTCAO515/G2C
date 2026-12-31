@@ -1,0 +1,757 @@
+{
+  "version": 1,
+  "domain": "policies_safety",
+  "pack_id": "codex-wave14-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r15.policies_safety.sh-hotel-slip",
+      "domain": "policies_safety",
+      "subtopic": "lodging_document",
+      "tags": [
+        "上海旅馆",
+        "护照报失证明",
+        "受理回执"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海酒店能否用出入境签发的回执登记",
+      "title_en": "Checking into a Shanghai hotel with an Exit-Entry receipt",
+      "summary_zh": "上海规定允许依据出入境部门出具的签证或居留许可取证凭单、受理回执或护照报失证明上记载的证件信息办理住宿登记。",
+      "summary_en": "Shanghai hotels may register overseas guests using document details on an Exit-Entry visa or residence collection slip, acceptance receipt or passport loss certificate.",
+      "applicability": {
+        "who": "证件收存或遗失的境外旅客",
+        "when": "上海酒店能否用出入境签发的回执登记",
+        "conditions": [
+          "限上海旅馆业登记"
+        ],
+        "limitations": [
+          "派出所一般报警回执不能直接当成这些凭证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示原文件，请前台核对签发机关与记载信息。",
+        "「请按出入境部门这份凭证上的信息核对登记条件。」"
+      ],
+      "actionable_steps_en": [
+        "Show the original and ask staff to verify issuer and document details.",
+        "“Can you check registration using the details on this Exit-Entry document?”"
+      ],
+      "pitfalls_or_warnings": [
+        "派出所一般报警回执不能直接当成这些凭证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "Shanghai hotel",
+        "issuer": "Exit-Entry"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/gwk/search/content/GKXX-20250429111830516--5518",
+          "publisher": "上海市公安局",
+          "tier": "S1",
+          "excerpt": "旅馆业登记规定附件备注列三种出入境部门凭证及用途。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r15.policies_safety.sh-hotel-no-id",
+      "domain": "policies_safety",
+      "subtopic": "lodging_document",
+      "tags": [
+        "住宿核查单",
+        "上海酒店",
+        "hotel ID verification"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海酒店只有模糊的护照照片怎么办",
+      "title_en": "Unreadable passport copy at a Shanghai hotel",
+      "summary_zh": "无法出示有效证件时，酒店所在地派出所或出入境部门可核查身份，核实后出具境外人员住宿核查单。可远程核验时酒店应协助。",
+      "summary_en": "Local police or Exit-Entry can verify identity and issue an overseas guest lodging verification form. The hotel assists when remote verification is available.",
+      "applicability": {
+        "who": "无有效证件的境外旅客",
+        "when": "上海酒店只有模糊的护照照片怎么办",
+        "conditions": [
+          "上海旅馆所在地核查"
+        ],
+        "limitations": [
+          "不能证实身份时不出具核查单，照片不能替代核验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请前台联系属地公安，按官方要求提供真实资料。",
+        "「请协助查询无有效身份证件境外人员住宿核查单怎么办。」"
+      ],
+      "actionable_steps_en": [
+        "Ask reception to contact the competent authority and provide truthful information there.",
+        "“Can you help me ask about the police lodging verification form?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能证实身份时不出具核查单，照片不能替代核验。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "issuer": "local police or Exit-Entry",
+        "remote": "conditional"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/gwk/search/content/GKXX-20250429111830516--5518",
+          "publisher": "上海市公安局",
+          "tier": "S1",
+          "excerpt": "第三至第五条列无有效证件境外人员身份核查、远程协助及不能证实时的限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r15.policies_safety.sh-private-lost-registration",
+      "domain": "policies_safety",
+      "subtopic": "lodging_document",
+      "tags": [
+        "上海住宿登记",
+        "寄宿",
+        "住宿登记表补开"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "住上海朋友家，丢证后怎样申报或补打住宿登记表",
+      "title_en": "Staying with friends in Shanghai after document loss",
+      "summary_zh": "外国人遗失出入境证件，可先向出入境部门报失，凭报失证明申报住宿登记。已办登记但表格丢失，可向原申报渠道申请补开或重印。",
+      "summary_en": "Foreigners can report the document loss to Exit-Entry and use the resulting certificate for private accommodation registration. A missing registration form can be requested again through the original filing channel.",
+      "applicability": {
+        "who": "住朋友家的外国人",
+        "when": "住上海朋友家，丢证后怎样申报或补打住宿登记表",
+        "conditions": [
+          "上海非旅馆住所，入住24小时内申报"
+        ],
+        "limitations": [
+          "登记表不是护照报失证明，不替代出境文件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "由留宿人到公安窗口申报还需其有效证件。",
+        "「我已登记，丢的是登记表，可以从原渠道重印吗？」"
+      ],
+      "actionable_steps_en": [
+        "A host filing at a police desk also brings valid personal ID.",
+        "“I registered already. Can I reprint the missing form through the original channel?”"
+      ],
+      "pitfalls_or_warnings": [
+        "登记表不是护照报失证明，不替代出境文件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "non-hotel Shanghai",
+        "reprint": "original filing channel"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/202508bmgfxwj/20250425/11c6e8a0d7cc47d5bf973f4046b47fba.html",
+          "publisher": "上海市公安局",
+          "tier": "S1",
+          "excerpt": "旅馆外住所办法第6至9条列报失、留宿人代报及原渠道补开登记表。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r15.policies_safety.rail-after-boarding-id",
+      "domain": "policies_safety",
+      "subtopic": "rail_document_loss",
+      "tags": [
+        "国铁",
+        "列车补票",
+        "客运记录"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "列车开动后才丢购票证件，出站前先办什么",
+      "title_en": "Booking ID lost aboard a mainland train",
+      "summary_zh": "在车上或出站前丢失购票身份证件，先找铁路人员办理补票，凭后补车票出站。车上须核实席位使用正常，车站须核实无出站检票记录，符合条件开客运记录。",
+      "summary_en": "For ID loss on board or before exit, arrange a replacement fare ticket for exit. The crew checks seat use or the station checks for no recorded exit before issuing the passenger record.",
+      "applicability": {
+        "who": "购票证件在途中遗失的旅客",
+        "when": "列车开动后才丢购票证件，出站前先办什么",
+        "conditions": [
+          "国铁境内列车，尚未出站"
+        ],
+        "limitations": [
+          "不套用乘车前遗失或跨境车规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留后补票及纸质客运记录供后续核验。",
+        "「我是在车上丢的，能核实席位并开客运记录吗？」"
+      ],
+      "actionable_steps_en": [
+        "Keep the replacement ticket and any paper passenger record.",
+        "“I lost my ID on board. Could you check seat use and issue the passenger record?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不套用乘车前遗失或跨境车规则。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "stage": "on board or before exit",
+        "record": "客运记录"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第39条区分列车核实席位和车站核实无出站记录，补票后开记录。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r15.policies_safety.rail-overlap-refund",
+      "domain": "policies_safety",
+      "subtopic": "rail_document_loss",
+      "tags": [
+        "国铁",
+        "后补车票退票",
+        "遗失购票证件"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "已经补过火车票，找回身份材料后怎样申请退款",
+      "title_en": "Request a refund for a replacement rail fare",
+      "summary_zh": "自乘车日起30日内到该列车经停站退票窗口，携购票证件发证机构办理的临时身份证明和后补车票。如已开具纸质客运记录，还要携带该纸件。仅办理后补票与原票区间重叠部分，原票已有出站记录时后补票不退。",
+      "summary_en": "Apply within 30 days of travel at a refund window at a stop of that train. Bring temporary ID proof from the issuing authority, the replacement ticket and any paper passenger record. Only the common segment qualifies for review.",
+      "applicability": {
+        "who": "遗失证件后已在车上或出站前补票者",
+        "when": "已经补过火车票，找回身份材料后怎样申请退款",
+        "conditions": [
+          "国铁境内规则第39条"
+        ],
+        "limitations": [
+          "原票有出站记录时后补票不退，领馆新证能否替代临时证明需问铁路。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核原票出站记录和发证机构证明。",
+        "「请核对两张票重叠的区间和退票材料。」"
+      ],
+      "actionable_steps_en": [
+        "Check the original exit record and accepted issuer proof first.",
+        "“Could you check the overlapping segment and supporting documents?”"
+      ],
+      "pitfalls_or_warnings": [
+        "原票有出站记录时后补票不退，领馆新证能否替代临时证明需问铁路。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "days_from_travel": "30",
+        "scope": "overlapping section only"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "第39条列30日内临时身份证明、后补票、纸质记录及重叠区间退款条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r15.policies_safety.bj-coach-manual",
+      "domain": "policies_safety",
+      "subtopic": "coach_document",
+      "tags": [
+        "北京省际长途汽车",
+        "护照报失证明",
+        "手工录入"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京省际汽车站读不出护照报失证明",
+      "title_en": "Passport loss certificate unreadable at a Beijing coach terminal",
+      "summary_zh": "北京省际客运实名制办法将地方公安出入境管理部门开具的护照报失证明列为有效证件。有效证件不能机读时售票员手工录入。",
+      "summary_en": "Beijing’s interprovincial coach rules list a passport loss certificate issued by local public security Exit-Entry. Staff manually enter valid documents that cannot be machine-read.",
+      "applicability": {
+        "who": "离京省际大巴旅客",
+        "when": "北京省际汽车站读不出护照报失证明",
+        "conditions": [
+          "北京规定覆盖的省际道路客运站点"
+        ],
+        "limitations": [
+          "不等于任意报案单，购票后仍须票证一致并接受安检。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到售票窗口出示证明并当场核对票面。",
+        "「机器读不了，可以按证明手工录入吗？」"
+      ],
+      "actionable_steps_en": [
+        "Present the certificate at a staffed window and check the printed details immediately.",
+        "“Can you enter this valid certificate manually?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不等于任意报案单，购票后仍须票证一致并接受安检。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "Beijing interprovincial coach",
+        "unreadable": "manual entry"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/zhengce/gfxwj/sj/202503/t20250317_4036550.html",
+          "publisher": "北京市交通委员会运输管理局",
+          "tier": "S1",
+          "excerpt": "北京现行省际客运办法列出入境签发报失证明和不可机读证件手工录入验票流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r15.policies_safety.hna-domestic-reissue",
+      "domain": "policies_safety",
+      "subtopic": "air_document_check",
+      "tags": [
+        "海南航空",
+        "Hainan Airlines",
+        "国内航班安检"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "换发新护照后乘海航国内航班，酒店登记回执够吗",
+      "title_en": "Check a Hainan Airlines domestic booking after passport replacement",
+      "summary_zh": "国内航班安检核对旅客、有效乘机身份证件和乘机凭证信息。海航列有外籍旅客护照、外国人永久居留身份证等，不能从酒店已登记推定回执可登机。",
+      "summary_en": "Domestic security checks match the traveller, valid flight ID and boarding credentials. Hainan Airlines lists foreign passports and foreign permanent resident IDs among accepted documents. A hotel registration does not establish acceptance for flight.",
+      "applicability": {
+        "who": "持新护照或临时证件的外籍旅客",
+        "when": "换发新护照后乘海航国内航班，酒店登记回执够吗",
+        "conditions": [
+          "海南航空境内航段"
+        ],
+        "limitations": [
+          "不承诺临时旅行证或报失回执可替代有效乘机证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前向海航和出发机场核实证件类别及原订单资料，必要时到值机柜台核对。",
+        "「机票是旧证件订的，请核对新证件与订单信息是否一致。」"
+      ],
+      "actionable_steps_en": [
+        "Check document type and booking details with Hainan Airlines and the departure airport before check-in.",
+        "“Please compare my replacement document with the original booking.”"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺临时旅行证或报失回执可替代有效乘机证件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "airline": "HU",
+        "scope": "domestic security matching"
+      },
+      "sources": [
+        {
+          "url": "https://www.hainanairlines.com/HUPortal/dyn/portal/DisplayPage?COUNTRY_SITE=CN&LANGUAGE=CN&PAGE=ACIG&SITE=CBHZCBHZ",
+          "publisher": "海南航空",
+          "tier": "S1",
+          "excerpt": "海南航空机场乘机指南列外籍旅客乘机证件及一致性核对。"
+        },
+        {
+          "url": "https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633450.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "民用航空安全检查规则第31条列有效身份证件与乘机凭证要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r15.policies_safety.sz-reissue-photo",
+      "domain": "policies_safety",
+      "subtopic": "exit_entry_documents",
+      "tags": [
+        "深圳出入境",
+        "护照报失证明",
+        "数字相片回执"
+      ],
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "取得新护照后在深圳补办签证，照片和回执怎么准备",
+      "title_en": "Photo and receipt requirements for visa reissue in Shenzhen after passport replacement",
+      "summary_zh": "原持中国签证且需补办者，深圳指南列明新护照或其他国际旅行证件原件、贴照申请表及本人签字的广东省外国人签证数字相片采集检测回执。",
+      "summary_en": "For visitors needing visa reissue in Shenzhen, the guide lists an original new passport or travel document, a form with photo and a signed Guangdong foreign visa digital photo receipt.",
+      "applicability": {
+        "who": "在深圳补发原签证的持签旅客",
+        "when": "已取得新护照，准备在深圳补办原签证",
+        "conditions": [
+          "外籍人士已取得新证件"
+        ],
+        "limitations": [
+          "中英文材料表第4项不一致，分别涉及护照报失证明及住宿登记材料，不能认定二选一。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向深圳公安出入境确认两项及原签证类别的补充材料。",
+        "「报失证明和临时住宿登记表要分别交原件还是复印件？」"
+      ],
+      "actionable_steps_en": [
+        "Ask Shenzhen Exit-Entry about both records and requirements for the original visa type.",
+        "“Which originals and copies do you need for the loss and accommodation records?”"
+      ],
+      "pitfalls_or_warnings": [
+        "中英文材料表第4项不一致，分别涉及护照报失证明及住宿登记材料，不能认定二选一。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "city": "Shenzhen",
+        "photo_receipt": "signed Guangdong digital visa photo receipt"
+      },
+      "sources": [
+        {
+          "url": "https://ga.sz.gov.cn/JMHD/YWZSK/CRJGL_ZS/content/post_11092902.html",
+          "publisher": "深圳市公安局",
+          "tier": "S1",
+          "excerpt": "深圳公安列报失、领馆补照和重新申请签证证件顺序。"
+        },
+        {
+          "url": "https://www.sz.gov.cn/en_szgov/news/infocus/loss/",
+          "publisher": "深圳市政府英文网",
+          "tier": "S1",
+          "excerpt": "深圳双语指南第四步列原件与相片回执，第四项中英文材料表述不同。"
+        }
+      ],
+      "conflicts": [
+        "深圳双语清单第四项中文写报失证明复印件验原件，英文写住宿登记。须向受理机关核实。"
+      ],
+      "needs_recheck_fields": [
+        "applicability.limitations"
+      ]
+    },
+    {
+      "id": "cdx_r15.policies_safety.cn-stay-permit-reissue",
+      "domain": "policies_safety",
+      "subtopic": "exit_entry_documents",
+      "tags": [
+        "外国人停留证件",
+        "stay permit",
+        "国家移民管理局"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新护照已经到手，原来是停留证件丢了怎么办",
+      "title_en": "Replacing a lost mainland stay permit after getting a new passport",
+      "summary_zh": "停留证件遗失、损毁或被盗抢，申请补发的专项材料是本人护照报失证明或本国驻华使领馆照会，另配新有效护照或其他国际旅行证件。",
+      "summary_en": "For a missing, stolen or damaged stay permit, the specific supporting evidence is passport loss confirmation or a diplomatic note from your mission in China, together with a new valid passport or international travel document.",
+      "applicability": {
+        "who": "原持外国人停留证件者",
+        "when": "新护照已经到手，原来是停留证件丢了怎么办",
+        "conditions": [
+          "内地停留证件补发，非居留许可"
+        ],
+        "limitations": [
+          "另有申请表、照片及核验手续，补发不保证延长原期限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向公安出入境核对原证件类型并提交相应申请。",
+        "「原来是停留证件，馆方照会可以配合这本新护照申请吗？」"
+      ],
+      "actionable_steps_en": [
+        "Confirm the document category with public security Exit-Entry before applying.",
+        "“Can the mission’s note accompany this passport for stay permit reissue?”"
+      ],
+      "pitfalls_or_warnings": [
+        "另有申请表、照片及核验手续，补发不保证延长原期限。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "document": "stay permit",
+        "specific_evidence": "loss confirmation or diplomatic note plus new travel ID"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792656/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "停留证件遗失损毁或被盗抢补发需报失证明或馆方照会及新有效证件，受理后另行审核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r15.policies_safety.hk-child-endorsement",
+      "domain": "policies_safety",
+      "subtopic": "exit_entry_documents",
+      "tags": [
+        "Transfer of Endorsement",
+        "ID 405",
+        "香港入境事务处"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港访客丢旧证后，未满十六岁转移签注谁签字",
+      "title_en": "Transferring a Hong Kong visitor endorsement for a child after loss",
+      "summary_zh": "香港访客更新旅行证件可询问转移签注。申请表 ID 405 由未满16岁申请人的父母或法定监护人签署。旧证遗失须提供香港警方报失证明。",
+      "summary_en": "A visitor replacing a travel document may apply to transfer the Hong Kong endorsement. A parent or legal guardian signs ID 405 for an applicant under 16. Loss of the old document requires a Hong Kong police loss memo.",
+      "applicability": {
+        "who": "香港访客家庭",
+        "when": "香港访客丢旧证后，未满十六岁转移签注谁签字",
+        "conditions": [
+          "香港入境事务处签注转移"
+        ],
+        "limitations": [
+          "不适用内地签证补发，不推定获准延长逗留。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备新旅行证件及能提供的原件，按具体申请原因核对附件。",
+        "「孩子十五岁，已经有警方报失记录，要如何提交转移申请？」"
+      ],
+      "actionable_steps_en": [
+        "Prepare the new document and any available old document. Check supporting evidence for your reason.",
+        "“My child is 15 and has a police loss memo. How do I file the transfer?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不适用内地签证补发，不推定获准延长逗留。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "region": "Hong Kong",
+        "form": "ID 405",
+        "guardian_signature": "under 16"
+      },
+      "sources": [
+        {
+          "url": "https://www.immd.gov.hk/eng/services/estoe.html",
+          "publisher": "香港入境事务处",
+          "tier": "S1",
+          "excerpt": "访客或非永久居民换证转移签注，列遗失警方记录、ID405表和未满16岁签署规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r15.policies_safety.bluecross-loss-evidence",
+      "domain": "policies_safety",
+      "subtopic": "insurance_documentation",
+      "tags": [
+        "蓝十字",
+        "Blue Cross",
+        "Travel Insurance Claim Form"
+      ],
+      "cities": [
+        "hongkong",
+        "shenzhen",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "补领旅行证件后，蓝十字索偿要留下哪些收据",
+      "title_en": "Keep the right originals for a Blue Cross travel document claim",
+      "summary_zh": "蓝十字旅行险索偿表将当地警方报告正本或警方口供记录副本，与发证机关补领发票及收据正本分开列示。因补证额外产生的交通、住宿也应分别保留票据。",
+      "summary_en": "Blue Cross’s travel claim form distinguishes a local police report original or police statement copy from issuing authority invoices and original replacement receipts. Keep separate proof of extra travel and lodging for replacement.",
+      "applicability": {
+        "who": "持对应蓝十字旅行保险的旅客",
+        "when": "补领旅行证件后，蓝十字索偿要留下哪些收据",
+        "conditions": [
+          "以所持保险版本及正式理赔清单为准"
+        ],
+        "limitations": [
+          "支付截图不能假定等效，不承诺赔付。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在离开发证窗口、酒店及交通服务方前索取正式原始票据。",
+        "「请把补证费用与其他开支分开开收据。」"
+      ],
+      "actionable_steps_en": [
+        "Request itemized originals from the issuer, hotel and transport provider before leaving.",
+        "“Could I get a separate receipt for document replacement?”"
+      ],
+      "pitfalls_or_warnings": [
+        "支付截图不能假定等效，不承诺赔付。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "insurer": "Blue Cross Asia-Pacific",
+        "issuer_receipts": "originals"
+      },
+      "sources": [
+        {
+          "url": "https://ap.bluecross.com.hk/shared/forms/Travel_Insurance_Claims_Form.pdf",
+          "publisher": "Blue Cross (Asia-Pacific) Insurance Limited",
+          "tier": "S1",
+          "excerpt": "旅行险索偿表要求当地警方资料、签发机关补领票据及适用的新增交通住宿收据。"
+        },
+        {
+          "url": "https://ap.bluecross.com.hk/shared/tncs/SmartGo_GBA_Travel_TnC.pdf",
+          "publisher": "Blue Cross (Asia-Pacific) Insurance Limited",
+          "tier": "S1",
+          "excerpt": "智易Go条款第5节及索偿文件部分列警方报告和补办原始凭证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r15.policies_safety.smartgo-dual-replacement",
+      "domain": "policies_safety",
+      "subtopic": "insurance_documentation",
+      "tags": [
+        "SmartGo GBA",
+        "智易Go大湾区旅游保",
+        "蓝十字"
+      ],
+      "cities": [
+        "hongkong",
+        "shenzhen",
+        "guangzhou",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "蓝十字智易Go，临时和正式护照两笔都算吗",
+      "title_en": "SmartGo GBA with both temporary and regular replacement fees",
+      "summary_zh": "按蓝十字智易Go大湾区旅游保 GBT/01/2024 第5节，两种证都补办时，签发费按较高一项考虑，不相加。额外交通住宿限合理且专为到最近签发机构补证的支出。",
+      "summary_en": "Under Blue Cross SmartGo GBA GBT/01/2024 section 5, only the higher of the temporary and regular document fees is considered. Extra travel and accommodation must be reasonable and solely for replacement at the nearest issuing body.",
+      "applicability": {
+        "who": "从香港出发且适用该版本的大湾区旅客",
+        "when": "蓝十字智易Go，临时和正式护照两笔都算吗",
+        "conditions": [
+          "以发现遗失处最近的签发机构为准"
+        ],
+        "limitations": [
+          "受限额及除外条款约束，不能套用到其他产品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "发现后24小时内或尽快向警方报告并留证，核对条款后提交两份费用凭证。",
+        "「补临时证和正式证分别有收据，哪些额外行程需要说明原因？」"
+      ],
+      "actionable_steps_en": [
+        "Report to police within 24 hours or as soon as practicable. Retain proof and check both receipts against the policy.",
+        "“I have both receipts. What extra travel costs need explanation?”"
+      ],
+      "pitfalls_or_warnings": [
+        "受限额及除外条款约束，不能套用到其他产品。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "policy": "GBT/01/2024",
+        "section": "5",
+        "document_fees": "higher not sum"
+      },
+      "sources": [
+        {
+          "url": "https://ap.bluecross.com.hk/shared/tncs/SmartGo_GBA_Travel_TnC.pdf",
+          "publisher": "Blue Cross (Asia-Pacific) Insurance Limited",
+          "tier": "S1",
+          "excerpt": "GBT/01/2024第5节列临时和正式证费取其高、额外支出必要性与报案条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

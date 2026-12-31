@@ -1173,6 +1173,97 @@
       }
     },
     {
+      "id": "pl_nb_ningbo_w21s_apple_tianyi",
+      "city": "ningbo",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "Apple 天一广场",
+      "name_en": "Apple Tianyi Square",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "宁波市海曙区碶闸街155号天一广场",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "海曙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.apple.com.cn/retail/tianyisquare/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "electronics_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "碶闸街155号天一广场内的Apple技术支持点。",
+      "intro_short_en": "Apple technical support at 155 Qizha Street, Tianyi Square.",
+      "intro_long_zh": "碶闸街155号天一广场内的Apple技术支持点。可询问Apple账户恢复，操作前先核对预约。",
+      "intro_long_en": "Apple technical support at 155 Qizha Street, Tianyi Square. Ask about account recovery and confirm appointments first.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_nb_ningbo_w7t_arrival_desk",
+      "city": "ningbo",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "铁路宁波站到达层中心服务台",
+      "name_en": "Ningbo Railway Station Arrivals Information Desk",
+      "aliases_zh": [
+        "宁波站到达层服务台"
+      ],
+      "aliases_en": [],
+      "address_zh": "铁路宁波站到达层中心服务台",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.haishu.gov.cn/col/col1229100454/art/2026/art_19c322d72da84e00aa6ba87ec9021c9c.html",
+      "sources": [
+        "https://www.haishu.gov.cn/col/col1229100454/art/2026/art_19c322d72da84e00aa6ba87ec9021c9c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到达层中心服务台提供综合问询和应急帮扶。",
+      "intro_short_en": "The arrivals desk handles directions and requests for urgent assistance.",
+      "intro_long_zh": "到达层中心服务台提供综合问询和应急帮扶。抵甬后在到达层找中心服务台。志愿服务有排班，未核实深夜值守和寄存服务。",
+      "intro_long_en": "The arrivals desk handles directions and requests for urgent assistance. Look on the arrivals level. Volunteer shifts do not establish overnight staffing or bag storage.",
+      "services_zh": "到达层中心服务台提供综合问询和应急帮扶。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_nb_old_bund",
       "city": "ningbo",
       "category": "attraction",

@@ -145,6 +145,513 @@
       }
     },
     {
+      "id": "pl_nc_nanchang_first_affiliated_hospital",
+      "city": "nanchang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "南昌大学第一附属医院（东湖/象湖院区就医导航）",
+      "name_en": "First Affiliated Hospital of Nanchang Univ (ER Guide)",
+      "aliases_zh": [
+        "南大一附院",
+        "江西省第一附属医院"
+      ],
+      "aliases_en": [
+        "1st Affiliated Hospital of Nanchang University"
+      ],
+      "address_zh": "江西省南昌市东湖区东湖院区 / 南昌县象湖院区（南昌大学第一附属医院）",
+      "address_en": "Donghu Campus (Donghu District) & Xianghu Campus (Nanchang County), Nanchang, Jiangxi",
+      "address_source": null,
+      "district_zh": "东湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cdyfy.com/"
+        ]
+      },
+      "official_url": "https://www.cdyfy.com/",
+      "sources": [
+        "https://rczp.ncu.edu.cn/gcc/1a09b26ac28e4a74abfe07c59e4edecd.htm",
+        "https://www.cdyfy.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；挂号与各院区专科分布请以官网为准；危急情况优先拨打120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "全国首批三甲A+公立综合医院就医导航（急救120）",
+      "intro_short_en": "Top-tier Grade-3A (A+) public hospital in Nanchang; dial 120 for emergencies.",
+      "intro_long_zh": "南昌大学第一附属医院为全国首批三级甲等公立综合医院，连续5年获国家三级公立医院考核A+，拥有东湖、象湖两院区（编制床位5600张）及国家级胸痛中心与卒中中心，官网设预约挂号、来院导航及English入口；紧急情况请直拨120。",
+      "intro_long_en": "One of China's first Grade-3A public hospitals rated A+ for five consecutive years, the First Affiliated Hospital of Nanchang University operates Donghu and Xianghu campuses (5,600 beds) with national chest-pain and stroke centers and an English portal. Dial 120 in crisis.",
+      "services_zh": "全国首批三甲A+公立医院东湖/象湖两院区导航与预约挂号入口；危急情况直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanchang_first_affiliated_hospital); 南昌大学官方2025-03简介及南大一附院官网核实全国首批三甲、连续5年A+、东湖/象湖院区及English入口；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_nc_nanchang_jiangxi_gan_opera",
+      "city": "nanchang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "江西省赣剧院（国家级非遗赣剧传承演出院团）",
+      "name_en": "Jiangxi Gan Opera Theatre (Intangible Heritage Opera)",
+      "aliases_zh": [
+        "江西赣剧院",
+        "赣剧非遗演出"
+      ],
+      "aliases_en": [
+        "Jiangxi Provincial Gan Opera Troupe"
+      ],
+      "address_zh": "江西省南昌市东湖区（江西省赣剧院，具体演出场馆以当期票面与官方公告为准）",
+      "address_en": "Donghu District, Nanchang, Jiangxi (exact performance stage per current playbill)",
+      "address_source": null,
+      "district_zh": "东湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/jx/201701/t20170105_787274.htm",
+        "https://www.shicheng.gov.cn/scxxxgk/whfwscx256/202410/4a66d10abbb74d9aa77cb69ccd46df14.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "剧团既在南昌市内剧场及惠民舞台演出，亦赴省内外及海外巡演（曾登台爱丁堡艺术节），出行前需确认当期南昌场次。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "1953年建院的国家级非遗赣剧团，专攻弋阳腔与临川四梦",
+      "intro_short_en": "Founded 1953, China's sole troupe preserving Yiyang Gan Opera & Tang Xianzu plays.",
+      "intro_long_zh": "江西省赣剧院成立于1953年，是中国唯一完整保存并演唱弋阳腔、青阳腔且擅演汤显祖“临川四梦”名剧的古典戏曲专业剧院。赣剧拥有600余年历史，2011年列入国家级非物质文化遗产名录，常演《邯郸记》《游园惊梦》等经典剧目。",
+      "intro_long_en": "Founded in 1953, Jiangxi Gan Opera Theatre is China's only classical opera troupe preserving the 600-year-old Yiyang and Qingyang vocal styles (inscribed as National Intangible Cultural Heritage in 2011) and specializing in Tang Xianzu's Four Dreams of Linchuan.",
+      "booking": "recommended",
+      "booking_channel_zh": "关注江西省赣剧院官方公告及当期合作剧场票务渠道",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanchang_jiangxi_gan_opera); 文化和旅游部官网及江西地方政府信息公开页核实1953年建院、弋阳腔/青阳腔传承、2011年国家级非遗名录及代表剧目"
+      }
+    },
+    {
+      "id": "pl_nc_nanchang_metro_hub_luggage",
+      "city": "nanchang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "南昌地铁重点枢纽与景区站便民行李寄存服务",
+      "name_en": "Nanchang Metro Hub & Sightseeing Luggage Storage",
+      "aliases_zh": [
+        "南昌地铁行李免费寄存",
+        "南昌西站八一馆万寿宫地铁寄存"
+      ],
+      "aliases_en": [
+        "Nanchang Metro Free Luggage Drop Service"
+      ],
+      "address_zh": "江西省南昌市地铁八一馆站、万寿宫站、南昌西站等重点客流站点便民服务点",
+      "address_en": "Service desks at major Nanchang Metro stations incl. Bayi Memorial Hall, Wanshou Palace & Nanchang West Station",
+      "address_source": null,
+      "district_zh": "红谷滩区",
+      "nearest_metro": {
+        "station_zh": "南昌西站",
+        "station_en": "Nanchang West Railway Station",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ganxian.gov.cn/gxqxxgk/c111839k/202602/5fddf58be9cb4a7dbfef6c0c5030821f.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "切勿存放贵重物品及违禁品。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南昌地铁八一馆、万寿宫、南昌西站等重点站点便民行李寄存",
+      "intro_short_en": "Convenience luggage storage at key Nanchang Metro hub and sightseeing stations.",
+      "intro_long_zh": "南昌地铁在客流密集的枢纽与核心景区车站（包括八一馆站、万寿宫站、南昌西站等）于假期及客流高峰期布设便民驿站服务点，面向旅客提供免费行李寄存、应急充电、简易医药箱及热水等暖心服务，便于高铁换乘与城区游览。",
+      "intro_long_en": "During holidays and peak travel periods, Nanchang Metro operates convenience service booths at high-traffic hub and scenic stations—including Bayi Memorial Hall, Wanshou Palace, and Nanchang West Station—offering free luggage storage, charging, and hot water.",
+      "services_zh": "重点枢纽及景区地铁站（八一馆/万寿宫/南昌西站等）节假日便民免费行李寄存、应急充电与热水",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanchang_metro_hub_luggage); 江西地方政府信息公开网2026-02公告核实南昌地铁在八一馆、万寿宫、南昌西站设便民驿站提供行李免费寄存服务"
+      }
+    },
+    {
+      "id": "pl_nc_nanchang_mixc",
+      "city": "nanchang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "南昌万象城",
+      "name_en": "The MixC Nanchang",
+      "aliases_zh": [
+        "华润南昌万象城"
+      ],
+      "aliases_en": [
+        "Nanchang MixC"
+      ],
+      "address_zh": "江西省南昌市红谷滩区核心商圈（南昌万象城）",
+      "address_en": "Honggutan Core Commercial District, Honggutan District, Nanchang, Jiangxi",
+      "address_source": null,
+      "district_zh": "红谷滩区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202301/11/WS63be80dea3102ada8b22abd3.html",
+        "https://jx.chinadaily.com.cn/a/202401/27/WS65b46ed6a310af3247ffd90f.html",
+        "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS643bead7a31053798936ff3d.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "红谷滩主力时尚商业地标，汇集区域首店与国际艺术特展",
+      "intro_short_en": "Flagship Honggutan mall hosting regional flagship stores and international art shows.",
+      "intro_long_zh": "位于南昌红谷滩区核心板块的大型高端购物中心，聚集江西首家华为双层旗舰店（1170平方米）等众多品牌首店。商场兼具商文旅融合策展活力，先后落地大英图书馆·世界像素江西首展、世界插画大赛（WIA）华中首展等文化大展。",
+      "intro_long_en": "A flagship commercial landmark in Nanchang's Honggutan District featuring Jiangxi's first two-story Huawei flagship store (1,170 sqm) alongside fashion, dining, and major cultural exhibitions including the British Library World Pixels show and WIA illustration showcase.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanchang_mixc); 中国日报网三篇报道核实南昌万象城江西首家华为旗舰店及大英图书馆、WIA插画等国际策展运营"
+      }
+    },
+    {
+      "id": "pl_nc_nanchang_poly_grand_theatre",
+      "city": "nanchang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "南昌保利大剧院",
+      "name_en": "Nanchang Poly Grand Theatre",
+      "aliases_zh": [
+        "九龙湖保利大剧院"
+      ],
+      "aliases_en": [
+        "Poly Grand Theatre Nanchang"
+      ],
+      "address_zh": "江西省南昌市红谷滩区九龙湖畔（南昌保利大剧院）",
+      "address_en": "Jiulong Lake Waterfront, Honggutan District, Nanchang, Jiangxi",
+      "address_source": null,
+      "district_zh": "红谷滩区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/jx/202508/t20250819_961779.htm",
+        "https://cn.chinadaily.com.cn/a/202604/11/WS69d9f50fa310942cc49a72b7.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "文旅部官网核实规模与座席数。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "九龙湖畔“瓷方”地标大剧院，设1600座歌剧厅与多功能厅",
+      "intro_short_en": "Porcelain-cube grand theatre on Jiulong Lake with 1,600-seat opera hall.",
+      "intro_long_zh": "坐落于南昌市红谷滩区九龙湖畔，建筑面积4.5万平方米，以棱角分明的“瓷方”为建筑原型，内设1600座席歌剧厅、470座席多功能厅及艺术教育培训中心。承接《南孔》等国内外精品音乐剧、舞剧与交响音乐会，为南昌新晋城市会客厅。",
+      "intro_long_en": "Set beside Jiulong Lake in Honggutan District, this 45,000-sqm porcelain-inspired landmark houses a 1,600-seat opera hall, a 470-seat multi-purpose theatre, and an arts education center staging touring musicals, dance dramas, and concerts.",
+      "booking": "required",
+      "booking_channel_zh": "南昌保利大剧院官方公众号/保利票务实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanchang_poly_grand_theatre); 文化和旅游部官网2025-08报道及中国日报网2026-04演出报道核实九龙湖畔区位、4.5万㎡、1600+470座及瓷方造型"
+      }
+    },
+    {
+      "id": "pl_nc_nanchang_shanshan_outlets",
+      "city": "nanchang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "南昌杉杉奥特莱斯购物广场",
+      "name_en": "Nanchang Shanshan Outlets Plaza",
+      "aliases_zh": [
+        "南昌杉杉奥莱"
+      ],
+      "aliases_en": [
+        "Shanshan Outlets Nanchang"
+      ],
+      "address_zh": "江西省南昌市红谷滩区九龙湖片区（南昌杉杉奥特莱斯购物广场）",
+      "address_en": "Jiulonghu Area, Honggutan District, Nanchang, Jiangxi",
+      "address_source": null,
+      "district_zh": "红谷滩区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS644bd2caa31053798937245e.html",
+        "https://www.news.cn/money/20240709/a88f8192d3d8417db1015889a2fc339a/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "outlet",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "红谷滩九龙湖大型名品折扣奥特莱斯与假日促消费商圈",
+      "intro_short_en": "Large designer outlet shopping plaza in Honggutan's Jiulonghu district.",
+      "intro_long_zh": "位于南昌市红谷滩区九龙湖片区的大型品牌折扣奥特莱斯综合体，主打国内外服饰箱包与运动名品折扣，常年配合江西省及南昌市商务部门开展假日促销、满减补贴与银行卡联名让利活动，适合返程前集中采买。",
+      "intro_long_en": "Situated in Honggutan's Jiulonghu area near Nanchang West Station, Nanchang Shanshan Outlets Plaza is a major discount retail destination offering international and domestic fashion brands alongside seasonal provincial shopping promotions.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanchang_shanshan_outlets); 中国日报网江西消费专题及新华网数字金融消费报道核实南昌杉杉奥特莱斯商业运营"
+      }
+    },
+    {
+      "id": "pl_nc_nanchang_tourism_distribution_center",
+      "city": "nanchang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "南昌全域旅游集散中心",
+      "name_en": "Nanchang All-Region Tourist Distribution Center",
+      "aliases_zh": [
+        "江西南昌全域旅游集散中心"
+      ],
+      "aliases_en": [
+        "Nanchang Tourist Distribution Hub"
+      ],
+      "address_zh": "江西省南昌市西湖区南昌全域旅游集散中心",
+      "address_en": "Nanchang All-Region Tourist Distribution Center, Xihu District, Nanchang, Jiangxi",
+      "address_source": null,
+      "district_zh": "西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jx.chinadaily.com.cn/a/202401/09/WS659d4437a310af3247ffb616.html",
+        "https://www.qingdao.gov.cn/credit/csxy_99/xywh_99/202407/t20240705_8115316.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南昌官方旅游集散枢纽，开行精品直通车并设巴士主题邮局",
+      "intro_short_en": "Official Nanchang tourist hub running 1-to-2-day shuttle tours & bus post office.",
+      "intro_long_zh": "南昌全域旅游集散中心为市级文旅公共服务与线路集散平台，常态化组织南昌“一日游”“两日游”文化旅游精品线路大巴。中心与中国邮政联建“巴士主题邮局”提供咨询与文创服务，并承接南昌市文旅局“信用+文旅”诚信推广活动。",
+      "intro_long_en": "Nanchang All-Region Tourist Distribution Center serves as the city's official visitor service and excursion hub, running curated one- and two-day tourist bus routes, hosting a Bus-Themed Post Office in the waiting lounge, and supporting municipal tourism integrity initiatives.",
+      "services_zh": "南昌“一日游”“两日游”精品旅游大巴集散、游客候车咨询、“巴士主题邮局”文创邮政服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanchang_tourism_distribution_center); 中国日报网江西频道及政府信用平台报道核实南昌全域旅游集散中心巴士主题邮局、精品旅游线路与文旅局合作活动"
+      }
+    },
+    {
+      "id": "pl_nc_nanchang_w21s_nikon_xinni",
+      "city": "nanchang",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康南昌特约维修店（青山湖区新尼技术服务中心）",
+      "name_en": "Nikon authorised repair shop in Nanchang",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南昌市青山湖区北京东路438号恒茂梦时代广场7号写字楼812-B室",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "青山湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "camera_service",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "恒茂梦时代广场7号写字楼812-B室可问尼康维修。",
+      "intro_short_en": "Nikon service enquiries in office tower 7, room 812-B.",
+      "intro_long_zh": "恒茂梦时代广场7号写字楼812-B室可问尼康维修。尼康名录列青山湖区新尼技术服务中心，送修前确认镜头型号。",
+      "intro_long_en": "Nikon service enquiries in office tower 7, room 812-B. The listing names Xinni Technical Service Centre. Confirm your lens model before visiting.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_nc_nanchang_w7a_jiangxi_art",
+      "city": "nanchang",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "江西艺术中心",
+      "name_en": "Jiangxi Art Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南昌市青山湖区高新大道1978号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "青山湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.jxsac.cn/about_us_1/1.html",
+      "sources": [
+        "https://www.jxsac.cn/about_us_1/1.html",
+        "https://www.ccgp.gov.cn/cggg/dfgg/dylygg/202607/t20260722_26982596.htm",
+        "https://www.tianjinjuilliard.edu.cn/news/2021/05/new-force-chamber-music"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "江西艺术中心有大剧院和音乐厅，音乐厅在北侧。",
+      "intro_short_en": "The concert hall is north of the grand theatre at Jiangxi Art Center.",
+      "intro_long_zh": "江西艺术中心有大剧院和音乐厅，音乐厅在北侧。请在高新大道1978号按票面场馆指示分流，儿童剧和音乐会不能只按中心名称找入口。",
+      "intro_long_en": "The concert hall is north of the grand theatre at Jiangxi Art Center. At 1978 Gaoxin Avenue follow the hall name on your ticket. The centre hosts both stage productions and concerts.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_nc_nanchang_wushang_mall",
+      "city": "nanchang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "南昌武商MALL",
+      "name_en": "Nanchang Wushang Mall",
+      "aliases_zh": [
+        "南昌武商广场",
+        "武商MALL南昌"
+      ],
+      "aliases_en": [
+        "Wushang Mall Nanchang"
+      ],
+      "address_zh": "江西省南昌市东湖区八一广场东北侧（南昌武商MALL）",
+      "address_en": "Northeast Side of Bayi Square, Donghu District, Nanchang, Jiangxi",
+      "address_source": null,
+      "district_zh": "东湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.wushang.com.cn/view/4287.html",
+      "sources": [
+        "https://www.wushang.com.cn/view/4287.html",
+        "https://www.wuhan.gov.cn/ztzl/23zt/flsxsgb/202305/t20230521_2203663.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "八一广场畔江西首座奢侈品购物中心与省级现代服务业集聚区",
+      "intro_short_en": "Jiangxi's first luxury shopping mall beside Bayi Square spanning 227,300 sqm.",
+      "intro_long_zh": "武商集团首个跨省商业项目，2023年4月28日在南昌八一广场东北侧开业，总建筑面积22.73万平方米（地下1层至地上7层），获评“2024年江西省级现代服务业集聚区”。馆内集聚26家国际大牌、高端美妆、珠宝腕表与餐饮影院。",
+      "intro_long_en": "Opened on April 28, 2023 on the northeast side of Bayi Square, Nanchang Wushang Mall is Jiangxi's first luxury mall and a provincial modern service hub spanning 227,300 sqm from B1 to 7F, hosting 26 international luxury brands, prestige beauty, dining, and cinema.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanchang_wushang_mall); 武商集团官网及武汉市政府门户网站核实22.73万方规模、2023年开业、江西首座重奢定位及省级集聚区称号"
+      }
+    },
+    {
       "id": "pl_nc_railway_station",
       "city": "nanchang",
       "category": "hub",

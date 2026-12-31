@@ -1,0 +1,1013 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-wave8-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a9.experiences_nightlife_family.jiangxi-counter-hours",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "box_office",
+      "cities": [
+        "nanchang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南昌江西艺术中心晚上还能现场买票吗？",
+      "title_en": "Can I buy at the Jiangxi Art Center counter in the evening?",
+      "summary_zh": "售票大厅与电话预订列出的服务时间相同。有演出日09:00至20:00，无演出日09:00至18:00。",
+      "summary_en": "The box office and telephone booking line list 09:00–20:00 on performance days and 09:00–18:00 on days without performances.",
+      "applicability": {
+        "who": "想在傍晚现场购票的散客",
+        "when": "前往现场之前",
+        "conditions": [
+          "江西艺术中心常规售票服务"
+        ],
+        "limitations": [
+          "看的是去买票当天是否有演出，不是所购演出的日期。服务时间不保证余票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查去窗口当天是否有演出。",
+        "去高新大道1978号江西艺术中心售票大厅，核对剧场和日期。"
+      ],
+      "actionable_steps_en": [
+        "Check whether anything is scheduled on the day you visit the counter.",
+        "Go to 江西艺术中心售票大厅 at 1978 Gaoxin Avenue and verify the hall and date."
+      ],
+      "pitfalls_or_warnings": [
+        "看的是去买票当天是否有演出，不是所购演出的日期。服务时间不保证余票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "江西艺术中心",
+        "venue_en": "Jiangxi Art Center",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "江西艺术中心常规售票服务",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "performance_day": [
+          "09:00",
+          "20:00"
+        ],
+        "nonperformance_day": [
+          "09:00",
+          "18:00"
+        ],
+        "counter": "高新大道1978号江西艺术中心售票大厅"
+      },
+      "sources": [
+        {
+          "url": "https://www.jxsac.cn/ycgp/1649796130658291712.html",
+          "publisher": "江西艺术中心剧院管理有限责任公司",
+          "tier": "S1",
+          "excerpt": "无演出日9:00-18:00　有演出日9:00-20:00"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.jiangxi-family-order",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_booking",
+      "cities": [
+        "nanchang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "江西艺术中心六人带孩子，能只给成人下单吗？",
+      "title_en": "Does every child need a ticket at Jiangxi Art Center?",
+      "summary_zh": "中心购票指南规定儿童也须凭票入场，每笔订单最多6张，常规票不支持退换。",
+      "summary_en": "Children need tickets. The general purchase guide limits each order to six tickets and does not offer standard returns or exchanges.",
+      "applicability": {
+        "who": "有儿童同行的观众",
+        "when": "购票前",
+        "conditions": [
+          "江西艺术中心普通演出票"
+        ],
+        "limitations": [
+          "未列统一身高、儿童折扣或最低年龄，须另查所选演出。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把儿童计入票数。超过6人时先向票房确认余位及连座安排。",
+        "付款前核对儿童限制、厅名和日期。"
+      ],
+      "actionable_steps_en": [
+        "Count the children. For more than six people ask the box office about availability and adjacent seats.",
+        "Verify the programme’s child restrictions, venue and date before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "未列统一身高、儿童折扣或最低年龄，须另查所选演出。"
+      ],
+      "structured_facts": {
+        "venue_zh": "江西艺术中心",
+        "venue_en": "Jiangxi Art Center",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "江西艺术中心普通演出票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "children_ticket_required": true,
+        "max_tickets_per_order": 6,
+        "child_height_cm": null,
+        "standard_exchange": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jxsac.cn/ycgp/1649796130658291712.html",
+          "publisher": "江西艺术中心剧院管理有限责任公司",
+          "tier": "S1",
+          "excerpt": "儿童一律凭票入场"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "programme_age_limit"
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.guangzhou-child-exception",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "show_specific_child_rule",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-17",
+      "update_cadence": "event_driven",
+      "title_zh": "广州大剧院2027年1月羊年音乐会，身高110厘米能进吗？",
+      "title_en": "Does a 110 cm child meet the January 2027 Year of the Goat concert limit?",
+      "summary_zh": "歌剧厅1月15、16日19:30的“音你而喜”专页写明，低于1米不能入场，所有观众含儿童一人一票、儿童全票。110厘米符合该场身高条件。",
+      "summary_en": "For the 19:30 音你而喜 concerts on 15 and 16 January 2027 at the Opera Hall, the event page excludes children below 100 cm. A 110 cm child meets the height condition and needs a full ticket.",
+      "applicability": {
+        "who": "儿童同行的观众",
+        "when": "2027-01-15及2027-01-16指定场次",
+        "conditions": [
+          "别看我只是一只羊2027「音你而喜」羊年音乐会"
+        ],
+        "limitations": [
+          "这两场按专页，不把1米标准推广到全院。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对日期、剧名与歌剧厅。",
+        "为孩子单独备票，提前半小时入场。"
+      ],
+      "actionable_steps_en": [
+        "Match the title, date and Opera Hall to the booking.",
+        "Arrange a separate ticket for the child and arrive 30 minutes early."
+      ],
+      "pitfalls_or_warnings": [
+        "这两场按专页，不把1米标准推广到全院。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州大剧院",
+        "venue_en": "Guangzhou Opera House",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "别看我只是一只羊2027「音你而喜」羊年音乐会",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "effective_from": "2027-01-15",
+        "effective_through": "2027-01-16",
+        "show_time": "19:30",
+        "min_height_cm": 100,
+        "child_full_ticket": true
+      },
+      "sources": [
+        {
+          "url": "https://www.gzdjy.org/piao/4/24250.html",
+          "publisher": "广州大剧院",
+          "tier": "S1",
+          "excerpt": "身高1米以下儿童无法入场"
+        },
+        {
+          "url": "https://www.gzdjy.org/index.html",
+          "publisher": "广州大剧院",
+          "tier": "S1",
+          "excerpt": "部分演出有特殊说明以页面展示为准"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.guangzhou-stub",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "damaged_ticket",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州大剧院纸票副券丢了，能用付款记录补办吗？",
+      "title_en": "Can a payment record replace a lost Guangzhou Opera House ticket stub?",
+      "summary_zh": "剧院通用须知要求持演出票入场。个人原因丢失、损毁票券或遗失副券无法进场，常规规则不提供挂失补办。",
+      "summary_en": "The theatre requires the performance ticket. A ticket lost or damaged by the holder, or missing its stub, cannot be used for admission. Standard rules offer no replacement.",
+      "applicability": {
+        "who": "已购票的观众",
+        "when": "出发和验票前",
+        "conditions": [
+          "广州大剧院常规演出票"
+        ],
+        "limitations": [
+          "不能保证付款截图、订单号或身份证件可替代票券。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存完整纸票和副券，电子票要能打开。",
+        "发现票损先问票务中心，别只拿支付截图排队。"
+      ],
+      "actionable_steps_en": [
+        "Keep the ticket and stub intact, or make sure the electronic ticket opens.",
+        "Ask the box office about damage before queuing. Do not rely on a payment screenshot."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证付款截图、订单号或身份证件可替代票券。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州大剧院",
+        "venue_en": "Guangzhou Opera House",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "广州大剧院常规演出票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "missing_stub_admission": false,
+        "standard_replacement": false,
+        "proof": "演出门票"
+      },
+      "sources": [
+        {
+          "url": "https://www.gzdjy.org/index.html",
+          "publisher": "广州大剧院",
+          "tier": "S1",
+          "excerpt": "遗失副券均无法进场观演"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.guangzhou-floor",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "seat_selection",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州大剧院歌剧厅能跨楼层和家人坐一起吗？",
+      "title_en": "Can my family change levels inside Guangzhou Opera House?",
+      "summary_zh": "观众只能进入票面楼层并对号入座。歌剧厅乐池及A区前两排无阶梯，二、三楼前排有栏杆，边后座也可能影响字幕视线。",
+      "summary_en": "Use the level and seat on your ticket. The orchestra pit and first two rows of section A are flat. Front railings on levels 2 and 3 or side and rear seating can affect sightlines, including surtitles.",
+      "applicability": {
+        "who": "同行购票或依靠字幕的观众",
+        "when": "选座前及检票时",
+        "conditions": [
+          "广州大剧院歌剧厅常规座位"
+        ],
+        "limitations": [
+          "视线提示不表示该场一定有外语字幕。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "付款前确认同行票位在同层并核对座号。",
+        "若依赖字幕，先向剧院确认字幕语种和座位视线。"
+      ],
+      "actionable_steps_en": [
+        "Choose the same level and check seat numbers before paying.",
+        "Check the language and sightline for that production with the theatre."
+      ],
+      "pitfalls_or_warnings": [
+        "视线提示不表示该场一定有外语字幕。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州大剧院",
+        "venue_en": "Guangzhou Opera House",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "广州大剧院歌剧厅常规座位",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "cross_level_entry": false,
+        "flat_rows": "乐池及A区1至2排",
+        "front_rail_levels": [
+          2,
+          3
+        ],
+        "surtitles_available": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gzdjy.org/index.html",
+          "publisher": "广州大剧院",
+          "tier": "S1",
+          "excerpt": "严禁跨层入场"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.guangzhou-online-cutoff",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_pickup",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-17",
+      "update_cadence": "event_driven",
+      "title_zh": "广州羊年音乐会选座后能一直留座到开演吗？",
+      "title_en": "How long are selected seats held for Guangzhou’s January 2027 family concert?",
+      "summary_zh": "2027年1月15、16日19:30羊年音乐会选座后须15分钟内完成支付，线上提前1小时停售。线下暂不能核销优惠券。",
+      "summary_en": "For the 19:30 concerts on 15 and 16 January 2027, pay within 15 minutes to retain selected seats. Online sales end one hour before the show. Coupons cannot be redeemed offline under the listing.",
+      "applicability": {
+        "who": "选择线上购票或现场自取的观众",
+        "when": "2027-01-15及2027-01-16指定场次",
+        "conditions": [
+          "别看我只是一只羊2027「音你而喜」羊年音乐会"
+        ],
+        "limitations": [
+          "线上停售、保留座位和取票是三件事。未公布自取证件清单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对支付倒计时与网上停售时刻，不能把选座当作购票成功。",
+        "选广州大剧院票务中心自取时，在订单填写取票人姓名及联系方式。"
+      ],
+      "actionable_steps_en": [
+        "Check both deadlines. Seat selection alone does not confirm a purchase.",
+        "For collection at the theatre ticket centre, enter the collector’s name and contact details in the order."
+      ],
+      "pitfalls_or_warnings": [
+        "线上停售、保留座位和取票是三件事。未公布自取证件清单。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州大剧院",
+        "venue_en": "Guangzhou Opera House",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "别看我只是一只羊2027「音你而喜」羊年音乐会",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "effective_from": "2027-01-15",
+        "effective_through": "2027-01-16",
+        "payment_minutes": 15,
+        "online_cutoff_minutes_before": 60,
+        "pickup_fields": [
+          "姓名",
+          "联系方式"
+        ],
+        "pickup_documents": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gzdjy.org/piao/4/24250.html",
+          "publisher": "广州大剧院",
+          "tier": "S1",
+          "excerpt": "选座购买请于15分钟内完成支付流程"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.ncpa-evening-counter",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_pickup",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国家大剧院18:30去窗口取明天的演出票可以吗？",
+      "title_en": "Can I collect tomorrow’s NCPA ticket at the counter at 18:30?",
+      "summary_zh": "官方订单页列现场取票09:00至19:30，但18:00至19:30售票窗口只取当日演出票。窗口可核验订单号、购票手机号等。",
+      "summary_en": "The official order page lists collection from 09:00 to 19:30. From 18:00 to 19:30 counters only issue tickets for that day. Counter verification options include the order number or booking phone number.",
+      "applicability": {
+        "who": "订单提示现场取票的观众",
+        "when": "计划提前取票时",
+        "conditions": [
+          "国家大剧院官方演出订单窗口取票"
+        ],
+        "limitations": [
+          "晚间限制明确针对售票窗口，未说明机器同期是否能取次日票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "非当日票尽量在18:00前到，核对订单所列取票点。",
+        "自助机可用取票二维码，刷身份证取票须购票时预留身份证信息。"
+      ],
+      "actionable_steps_en": [
+        "For a future date, arrive before 18:00 and check your collection location.",
+        "Use a collection QR code at the kiosk. ID-card collection requires the ID details to have been supplied at purchase."
+      ],
+      "pitfalls_or_warnings": [
+        "晚间限制明确针对售票窗口，未说明机器同期是否能取次日票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "国家大剧院",
+        "venue_en": "National Centre for the Performing Arts",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "国家大剧院官方演出订单窗口取票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "collection": [
+          "09:00",
+          "19:30"
+        ],
+        "counter_same_day_only": [
+          "18:00",
+          "19:30"
+        ],
+        "future_ticket_kiosk_evening": null
+      },
+      "sources": [
+        {
+          "url": "https://wticket.chncpa.org/orderDetail.html",
+          "publisher": "国家大剧院",
+          "tier": "S1",
+          "excerpt": "售票窗口18:00-19:30仅支持取当日演出票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.ncpa-visitor-ticket",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_scope",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国家大剧院参观票可以留到晚上看空间演出吗？",
+      "title_en": "Does an NCPA sightseeing ticket cover an evening performance in a public space?",
+      "summary_zh": "常规参观17:00截止。18:00后空间演出须持当日晚间演出票。补打参观票仍是参观凭证。",
+      "summary_en": "Regular sightseeing ends at 17:00. Space performances after 18:00 require an evening performance ticket for that date. Printing a visitor ticket does not change its scope.",
+      "applicability": {
+        "who": "已订参观票的游客",
+        "when": "常规参观日",
+        "conditions": [
+          "国家大剧院参观票和18:00后空间演出"
+        ],
+        "limitations": [
+          "不推定每天都有晚间演出或17:00至18:00可留场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "参观凭本人证件或购票二维码，需纸票可到大厅东售票处补打当日参观票。",
+        "另查当晚节目，核对演出票日期再到场。"
+      ],
+      "actionable_steps_en": [
+        "Use your ID or booking QR code. The east ticket counter in the lobby can print that day’s visitor ticket.",
+        "Check the evening programme and the date on the required performance ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定每天都有晚间演出或17:00至18:00可留场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "国家大剧院",
+        "venue_en": "National Centre for the Performing Arts",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "国家大剧院参观票和18:00后空间演出",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "visit_ends": "17:00",
+        "after_18_requires_evening_ticket": true,
+        "visitor_print": "大厅东售票处"
+      },
+      "sources": [
+        {
+          "url": "https://www.chncpa.org/cgyl_278/cggp/?kfType=3",
+          "publisher": "国家大剧院",
+          "tier": "S1",
+          "excerpt": "18:00后空间演出需持当日晚间演出票入场"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.ncpa-luggage",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "cloakroom",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国家大剧院看演出，大行李和饮料怎么处理？",
+      "title_en": "Can I take luggage or drinks into an NCPA performance?",
+      "summary_zh": "食品、饮料和大件行李不要带进剧场。剧院购票及观演须知明确不寄存食品和饮料。先向工作人员确认箱子能否接收，符合要求的物品可在衣帽间免费寄存，离场时取回。",
+      "summary_en": "Keep food, drinks and large bags out of the auditorium. The theatre’s visitor rules exclude food and drinks from storage. Ask staff if your case is accepted. The cloakroom is free for permitted items. Collect them when leaving.",
+      "applicability": {
+        "who": "携带普通行李的购票观众",
+        "when": "观演安检及离场时",
+        "conditions": [
+          "国家大剧院观演衣帽间"
+        ],
+        "limitations": [
+          "不把普通物品寄存指引延伸至禁限物，未确认尺寸上限、余位和过夜服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把取票、安检和寄存时间都算进去。",
+        "先问工作人员能否收存你的箱子，离场时取回。"
+      ],
+      "actionable_steps_en": [
+        "Allow time for collection, screening and storage.",
+        "Ask whether your case is accepted and collect it on departure."
+      ],
+      "pitfalls_or_warnings": [
+        "不把普通物品寄存指引延伸至禁限物，未确认尺寸上限、余位和过夜服务。"
+      ],
+      "structured_facts": {
+        "venue_zh": "国家大剧院",
+        "venue_en": "National Centre for the Performing Arts",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "国家大剧院观演衣帽间",
+        "notice_date": "2025-07-24",
+        "source_dates": [
+          {
+            "notice_date": "2025-07-24",
+            "page_date": "2025-07-24"
+          },
+          {
+            "notice_date": "2024-05-06",
+            "page_date": "2024-05-06"
+          }
+        ],
+        "location": "衣帽间",
+        "fee_for_permitted_items": false,
+        "collection": "离场时",
+        "size_limit": null,
+        "food_drink_storage": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chncpa.org/zxdtxlm/jyxw_2994/202507/t20250724_277706.shtml",
+          "publisher": "国家大剧院",
+          "tier": "S1",
+          "excerpt": "将其免费寄存在衣帽间，待离场时取出"
+        },
+        {
+          "url": "https://www.chncpa.org/gywm0118/bzzx/gkyc_398/202203/t20220314_241196.shtml",
+          "publisher": "国家大剧院",
+          "tier": "S1",
+          "excerpt": "购票及观演须知第四节明确不提供食品、饮料寄存。"
+        }
+      ],
+      "conflicts": [
+        "2025年文明观演新闻泛称可按指引寄存，购票及观演须知明确排除食品和饮料，按具体限制处理。"
+      ],
+      "needs_recheck_fields": [
+        "food_drink_storage",
+        "fee_for_permitted_items"
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.bpac-height-by-product",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "child_admission",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京艺术中心身高110厘米能看演出、艺术活动还是参观？",
+      "title_en": "Which Beijing Performing Arts Centre activities suit a 110 cm child?",
+      "summary_zh": "通常演出不接待1.2米及以下儿童，艺术活动不接待1米及以下儿童。110厘米符合艺术活动的一般身高条件，普通参观没有这两条身高限制。",
+      "summary_en": "Standard shows exclude children 120 cm or shorter. Arts activities exclude those 100 cm or shorter. At 110 cm the child clears the arts-activity height rule. These height limits do not apply to sightseeing.",
+      "applicability": {
+        "who": "带儿童的家庭",
+        "when": "选票前",
+        "conditions": [
+          "北京艺术中心演出、艺术活动与参观"
+        ],
+        "limitations": [
+          "有特别说明按场次执行，参观无身高限制不代表免预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认页面写的是演出、艺术活动还是参观。",
+        "核对儿童例外及预约方式后再决定。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the listing is 演出, 艺术活动 or 参观.",
+        "Check event exceptions and reservation requirements before deciding."
+      ],
+      "pitfalls_or_warnings": [
+        "有特别说明按场次执行，参观无身高限制不代表免预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京艺术中心",
+        "venue_en": "Beijing Performing Arts Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京艺术中心演出、艺术活动与参观",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "performance_excluded_lte_cm": 120,
+        "arts_activity_excluded_lte_cm": 100,
+        "sightseeing_same_rule": false
+      },
+      "sources": [
+        {
+          "url": "https://bpac.chncpa.org/cjwt/",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "观看艺术活动时，1米及以下儿童不可入场"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.bpac-unpaid-order",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "order_cancellation",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京艺术中心选错场次，未支付和已支付怎么办？",
+      "title_en": "Can I cancel a Beijing Performing Arts Centre order for the wrong date?",
+      "summary_zh": "按中心官网问答，未支付订单可自行取消，提交20分钟未付会自动取消。已支付成功的订单不可按此流程取消。",
+      "summary_en": "The centre’s FAQ permits cancellation of unpaid orders and automatic cancellation after 20 minutes without payment. The same process cannot cancel a successfully paid order.",
+      "applicability": {
+        "who": "使用官方“我的大剧院”下单的观众",
+        "when": "发现日期或场次选错时",
+        "conditions": [
+          "北京艺术中心常规演出票订单"
+        ],
+        "limitations": [
+          "不适用于另有公告的停演或延期处理，未保证重新下单仍有原座。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到“我的大剧院”里的“我的订单”核实支付状态。",
+        "未付先取消再重选，已付先向票务中心查询具体场次说明。"
+      ],
+      "actionable_steps_en": [
+        "Check 我的订单 under 我的大剧院 for payment status.",
+        "Cancel an unpaid order before reselecting. For a paid ticket, check the event terms with the box office."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于另有公告的停演或延期处理，未保证重新下单仍有原座。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京艺术中心",
+        "venue_en": "Beijing Performing Arts Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京艺术中心常规演出票订单",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "unpaid_timeout_minutes": 20,
+        "unpaid_self_cancel": true,
+        "paid_self_cancel": false
+      },
+      "sources": [
+        {
+          "url": "https://bpac.chncpa.org/cjwt/",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "订单提交后20分钟未支付的情况下系统自动取消"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.hkcc-cloakroom",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "cloakroom",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港文化中心开场前，带大件物品去哪儿？",
+      "title_en": "Where can I leave bulky items before a Hong Kong Cultural Centre show?",
+      "summary_zh": "文化中心大堂设衣帽间，可查询大件物品寄存。场方建议提前10至15分钟到场，迟到须等待合适间隙或中场。",
+      "summary_en": "Ask at the cloakroom in the centre foyer about large items. The venue recommends arriving 10–15 minutes before the start. Latecomers wait for an appropriate break or interval.",
+      "applicability": {
+        "who": "携大件物品的观众",
+        "when": "开场前或已迟到时",
+        "conditions": [
+          "香港文化中心常规表演节目"
+        ],
+        "limitations": [
+          "未核实收费、箱子尺寸和余位。特别节目另看主办方迟到限制。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先去大堂衣帽间询问是否收存，额外预留排队时间。",
+        "错过开场请等引座员指引，别自行入席。"
+      ],
+      "actionable_steps_en": [
+        "Ask the foyer cloakroom whether it accepts your item. Allow extra queueing time.",
+        "If late, wait for an usher. Specific shows may have stricter rules."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实收费、箱子尺寸和余位。特别节目另看主办方迟到限制。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港文化中心",
+        "venue_en": "Hong Kong Cultural Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港文化中心常规表演节目",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "cloakroom": "大堂",
+        "suggested_early_minutes": [
+          10,
+          15
+        ],
+        "fee": null,
+        "size_limit": null
+      },
+      "sources": [
+        {
+          "url": "https://www.lcsd.gov.hk/en/hkcc/aboutus/attendingaperformance.html",
+          "publisher": "香港康乐及文化事务署（香港文化中心）",
+          "tier": "S1",
+          "excerpt": "Cloakroom located at the Foyer of the Centre"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/sc/hkcc/aboutus/attendingaperformance.html",
+          "publisher": "香港康乐及文化事务署（香港文化中心）",
+          "tier": "S1",
+          "excerpt": "迟到的观众将在适当的时候或中场休息时获安排进场"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.hkcc-reentry",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "temporary_exit",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港文化中心演出中途出去，拿着票就能回来吗？",
+      "title_en": "Does my ticket guarantee re-entry at Hong Kong Cultural Centre?",
+      "summary_zh": "非紧急情况需要暂离时，应等节目段落结束再离席。是否安排再次入场由场地方决定，持票不保证立即返回。",
+      "summary_en": "For a routine exit wait for a suitable break. Venue management decides whether to readmit you, so a ticket does not guarantee immediate return.",
+      "applicability": {
+        "who": "考虑演出中途暂离的观众",
+        "when": "正常演出期间",
+        "conditions": [
+          "香港文化中心观众席暂离和再入场"
+        ],
+        "limitations": [
+          "不适用于紧急疏散，也不承诺具体节目一定有中场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "暂离前先向引座员确认能否再入及允许时机。",
+        "等合适段落再离席，回来按指定时间和指引入场。"
+      ],
+      "actionable_steps_en": [
+        "Ask an usher about readmission and timing before leaving.",
+        "Step out at a suitable break and follow staff directions when you return."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于紧急疏散，也不承诺具体节目一定有中场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港文化中心",
+        "venue_en": "Hong Kong Cultural Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港文化中心观众席暂离和再入场",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "automatic_reentry": false,
+        "decision_by": "场地管理方",
+        "guaranteed_interval": false
+      },
+      "sources": [
+        {
+          "url": "https://www.lcsd.gov.hk/en/hkcc/aboutus/attendingaperformance.html",
+          "publisher": "香港康乐及文化事务署（香港文化中心）",
+          "tier": "S1",
+          "excerpt": "Readmission is at the discretion of venue management."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.urbtix-claim-id",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_collection",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港城市售票网用虚拟卡订票，可以直接刷卡取票吗？",
+      "title_en": "Can I collect a URBTIX ticket by presenting a virtual card?",
+      "summary_zh": "官网和手机应用的实体取票指引排除虚拟卡直接验卡。按取票编号方式领取时，需要系统购票时生成的取票编号与密码。",
+      "summary_en": "For web and app bookings, virtual cards are excluded from card-based collection. If the order uses claim-ID collection, you need both the system-generated claim ID and its password.",
+      "applicability": {
+        "who": "选择领取实体票的观众",
+        "when": "到城市售票网柜台或自助机前",
+        "conditions": [
+          "香港城市售票网官网或应用订单"
+        ],
+        "limitations": [
+          "不推定每单可临时切换取票方式，不适用于其他平台。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查订单列出的取票方式，原实体信用卡验卡与编号取票分开。",
+        "在官方自助机或售票点按提示操作，勿在聊天中发送密码。"
+      ],
+      "actionable_steps_en": [
+        "Check your order for the chosen method, either the original physical credit card or claim credentials.",
+        "Use the official kiosk or outlet. Never share the collection password in chat."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定每单可临时切换取票方式，不适用于其他平台。"
+      ],
+      "structured_facts": {
+        "venue_zh": "城市售票网",
+        "venue_en": "URBTIX",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港城市售票网官网或应用订单",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "virtual_card_for_card_collection": false,
+        "claim_id_requires_password": true,
+        "pickup": [
+          "城市售票网售票点",
+          "自助取票机"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.lcsd.gov.hk/en/ticket/mobile_booking.html",
+          "publisher": "香港康乐及文化事务署",
+          "tier": "S1",
+          "excerpt": "except virtual card"
+        },
+        {
+          "url": "https://www2.lcsd.gov.hk/en/ticket/ticket.html",
+          "publisher": "香港康乐及文化事务署",
+          "tier": "S1",
+          "excerpt": "claim ID and password automatically generated by the system"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

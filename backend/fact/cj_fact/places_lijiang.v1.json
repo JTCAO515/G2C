@@ -843,6 +843,159 @@
       }
     },
     {
+      "id": "pl_lj_lijiang_w25s_spruce_post",
+      "city": "lijiang",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "玉龙雪山云杉坪主题邮局",
+      "name_en": "Yunshanping Themed Post Office",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "丽江市玉龙雪山云杉坪索道下部站",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinapost.com.cn/cn/report/2510/4555-1.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "运营方或市政府公开介绍有地点及商品信息，非实时门店目录。请行前复核。",
+      "subcategory": "souvenir_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "云杉坪索道下部站，可问雪山主题明信片及邮戳。",
+      "intro_short_en": "Snow mountain postcards at the lower Yunshanping cableway station.",
+      "intro_long_zh": "云杉坪索道下部站，可问雪山主题明信片及邮戳。运营介绍提到纳西东巴文祝福图案，文创区选卡后可向服务台问盖戳。",
+      "intro_long_en": "Snow mountain postcards at the lower Yunshanping cableway station. China Post mentions Naxi Dongba blessing motifs. Ask the counter about available postmarks.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_lj_lijiang_w7f_dian_xiang_guan",
+      "city": "lijiang",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "丽江金茂隐逸酒店滇香馆中餐厅",
+      "name_en": "Dian Xiang Guan Chinese Restaurant, Jinmao Purelax Lijiang",
+      "aliases_zh": [
+        "滇香馆中餐厅"
+      ],
+      "aliases_en": [
+        "Dian Xiang Guan Chinese Restaurant"
+      ],
+      "address_zh": "丽江市古城区香江路8号丽江金茂隐逸酒店",
+      "address_en": "No. 8 Xiangjiang Road, Gucheng District, Lijiang",
+      "address_source": "official",
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+      "sources": [
+        "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+        "https://www.hyatt.com/unbound-collection/en-US/ljggh-jinmao-purelax-lijiang/dining",
+        "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中餐厅零点菜单列山珍菌香过桥米线和招牌沾益辣子鸡。",
+      "intro_short_en": "The à la carte menu lists mushroom crossing-the-bridge noodles and Zhanyi chicken.",
+      "intro_long_zh": "中餐厅零点菜单列山珍菌香过桥米线和招牌沾益辣子鸡。同酒店另有悦·火塘。找滇菜零点菜单时请说滇香馆。",
+      "intro_long_en": "The à la carte menu lists mushroom crossing-the-bridge noodles and Zhanyi chicken. Ask for Dian Xiang Guan for the Yunnan à la carte menu, rather than Hi Fire.",
+      "cuisine_zh": "滇菜及川菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_lj_lijiang_w7f_hi_fire",
+      "city": "lijiang",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "丽江金茂隐逸酒店悦·火塘",
+      "name_en": "Hi Fire, Jinmao Purelax Lijiang",
+      "aliases_zh": [
+        "悦·火塘"
+      ],
+      "aliases_en": [
+        "Hi Fire"
+      ],
+      "address_zh": "丽江市古城区香江路8号丽江金茂隐逸酒店",
+      "address_en": "No. 8 Xiangjiang Road, Gucheng District, Lijiang",
+      "address_source": "official",
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+      "sources": [
+        "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+        "https://www.hyatt.com/unbound-collection/en-US/ljggh-jinmao-purelax-lijiang/dining",
+        "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/hi-fire/Hi-Fire-Menu.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "火塘餐厅菜单列牦牛肉火锅、黑山羊火锅和尼西鸡火锅。",
+      "intro_short_en": "The hotpot and barbecue menu lists yak, black goat and Nixi chicken hot pots.",
+      "intro_long_zh": "火塘餐厅菜单列牦牛肉火锅、黑山羊火锅和尼西鸡火锅。牦牛肉火锅在该版菜单中有红汤和白汤选项。",
+      "intro_long_en": "The hotpot and barbecue menu lists yak, black goat and Nixi chicken hot pots. The published menu lists spicy and white broth options for the yak hot pot.",
+      "cuisine_zh": "火锅及烧烤",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_lj_mufu_palace",
       "city": "lijiang",
       "category": "attraction",

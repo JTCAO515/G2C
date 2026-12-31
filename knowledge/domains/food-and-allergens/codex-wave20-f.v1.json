@@ -1,0 +1,777 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave20-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f21.food_and_allergens.caesar-chicken-bacon",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "凯撒鸡肉卷",
+        "Caesar Chicken Wrap"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "shanghai",
+        "hangzhou",
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜凯撒鸡肉卷",
+      "title_en": "Starbucks China · Caesar Chicken Wrap",
+      "summary_zh": "星巴克中国将这款卷限定在江浙沪门店。烟熏鸡肉之外还列培根，未写明培根肉源及酱料配方。",
+      "summary_en": "The China menu limits this wrap to Jiangsu, Zhejiang and Shanghai. It lists smoked chicken and bacon without specifying the bacon meat or dressing recipe.",
+      "applicability": {
+        "who": "在连锁门店核对产品版本和饮食限制的旅客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 凯撒鸡肉卷",
+          "官网仅列江浙沪门店，城市为检索示例，逐店确认"
+        ],
+        "limitations": [
+          "不保证区内每店供应或可拆除培根。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“培根是什么肉？鸡肉和酱能分开核对吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What meat is the bacon made from? Could we check the chicken and dressing separately?”",
+        "Show staff in Chinese: \"培根是什么肉？鸡肉和酱能分开核对吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证区内每店供应或可拆除培根。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "chain_menu",
+        "item_zh": "凯撒鸡肉卷",
+        "item_en": "Caesar Chicken Wrap",
+        "documented_components_zh": [
+          "官网仅列江浙沪门店",
+          "烟熏鸡肉外还列培根，肉源未注明"
+        ],
+        "show_staff_zh": "培根是什么肉？鸡肉和酱能分开核对吗？",
+        "staff_question_en": "What meat is the bacon made from? Could we check the chicken and dressing separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "培根是什么肉",
+          "鸡肉和酱能分开核对吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/food/sandwich/caesar-chicken-wrap/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "官网仅列江浙沪门店，烟熏鸡肉外还列培根，肉源未注明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f21.food_and_allergens.pastrami-chia",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "帕斯雀牛肉三明治",
+        "Pastrami Sandwich"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "shanghai",
+        "hangzhou",
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜帕斯雀牛肉三明治",
+      "title_en": "Starbucks China · Pastrami Sandwich",
+      "summary_zh": "官网的江浙沪版本在面包表面铺奇亚籽，馅料有马苏里拉芝士。只改牛肉馅仍要检查面包。",
+      "summary_en": "The Jiangsu, Zhejiang and Shanghai listing puts chia seeds on the bread and mozzarella in the filling. Changing the filling leaves the bread to check.",
+      "applicability": {
+        "who": "在连锁门店核对产品版本和饮食限制的旅客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 帕斯雀牛肉三明治",
+          "官网仅列江浙沪门店，城市为检索示例，逐店确认"
+        ],
+        "limitations": [
+          "其他地区、无籽面包及换面包服务均未确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“面包上铺的是什么籽？有未铺籽的版本吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which seeds are on the bread? Do you have a version without them?”",
+        "Show staff in Chinese: \"面包上铺的是什么籽？有未铺籽的版本吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "其他地区、无籽面包及换面包服务均未确认。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "chain_menu",
+        "item_zh": "帕斯雀牛肉三明治",
+        "item_en": "Pastrami Sandwich",
+        "documented_components_zh": [
+          "江浙沪版本面包铺奇亚籽",
+          "馅料有马苏里拉芝士"
+        ],
+        "show_staff_zh": "面包上铺的是什么籽？有未铺籽的版本吗？",
+        "staff_question_en": "Which seeds are on the bread? Do you have a version without them?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "面包上铺的是什么籽",
+          "有未铺籽的版本吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/food/sandwich/pastrami-sandwich/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "江浙沪版本面包铺奇亚籽，馅料有马苏里拉芝士。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f21.food_and_allergens.avocado-bagel-cheddar",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "牛油果鸡肉焙果",
+        "Avocado and Chicken Bagel"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜牛油果鸡肉焙果",
+      "title_en": "Starbucks China · Avocado and Chicken Bagel",
+      "summary_zh": "该款把牛油果酱与车达芝士配在熏煮鸡胸肉旁。酱的完整配方未列，去酱不能代替查芝士。",
+      "summary_en": "The listed smoked chicken breast comes with avocado spread and cheddar. Removing the spread would still leave the cheese to check.",
+      "applicability": {
+        "who": "在连锁门店核对产品版本和饮食限制的旅客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 牛油果鸡肉焙果",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "未核实焙果体配料或门店可否拆分。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“酱和车达芝士是分开加的吗？能看焙果和酱的配料吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the spread and cheddar added separately? May I see the bagel and spread ingredients?”",
+        "Show staff in Chinese: \"酱和车达芝士是分开加的吗？能看焙果和酱的配料吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实焙果体配料或门店可否拆分。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "chain_menu",
+        "item_zh": "牛油果鸡肉焙果",
+        "item_en": "Avocado and Chicken Bagel",
+        "documented_components_zh": [
+          "列熏煮鸡胸肉和牛油果酱",
+          "另列车达芝士"
+        ],
+        "show_staff_zh": "酱和车达芝士是分开加的吗？能看焙果和酱的配料吗？",
+        "staff_question_en": "Are the spread and cheddar added separately? May I see the bagel and spread ingredients?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "酱和车达芝士是分开加的吗",
+          "能看焙果和酱的配料吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/food/sandwich/avocado-and-chicken-bagel/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "列熏煮鸡胸肉和牛油果酱，另列车达芝士。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f21.food_and_allergens.tiramisu-marsala",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "星巴克咖啡提拉米苏蛋糕",
+        "Coffee Tiramisu Cake"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜星巴克咖啡提拉米苏蛋糕",
+      "title_en": "Starbucks China · Coffee Tiramisu Cake",
+      "summary_zh": "产品说明列玛莎拉白葡萄酒、马斯卡波尼芝士及咖啡。手指饼干浸泡其中，不能把酒当作可去的表面装饰。",
+      "summary_en": "The recipe lists Marsala wine, mascarpone and coffee, with soaked ladyfingers. Do not treat the wine as a removable garnish.",
+      "applicability": {
+        "who": "在连锁门店核对产品版本和饮食限制的旅客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 星巴克咖啡提拉米苏蛋糕",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "未列酒精残留量，不能凭加热推断。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款有用酒浸泡吗？有没有制作时完全不用酒的甜点？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is wine used in the soak? Is there a dessert made without any alcohol?”",
+        "Show staff in Chinese: \"这款有用酒浸泡吗？有没有制作时完全不用酒的甜点？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未列酒精残留量，不能凭加热推断。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "chain_menu",
+        "item_zh": "星巴克咖啡提拉米苏蛋糕",
+        "item_en": "Coffee Tiramisu Cake",
+        "documented_components_zh": [
+          "配方列玛莎拉葡萄酒和马斯卡波尼",
+          "手指饼干浸泡其中"
+        ],
+        "show_staff_zh": "这款有用酒浸泡吗？有没有制作时完全不用酒的甜点？",
+        "staff_question_en": "Is wine used in the soak? Is there a dessert made without any alcohol?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款有用酒浸泡吗",
+          "有没有制作时完全不用酒的甜点"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/food/cake-dessert/italian-tiramisu/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "配方列玛莎拉葡萄酒和马斯卡波尼，手指饼干浸泡其中。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f21.food_and_allergens.whole-wheat-mixed-nuts",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "全麦核桃麦芬",
+        "Whole Wheat Walnut Muffin"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜全麦核桃麦芬",
+      "title_en": "Starbucks China · Whole Wheat Walnut Muffin",
+      "summary_zh": "名称点出核桃，正文却说用多种坚果，未逐一列名。需要按实物查全表。",
+      "summary_en": "The name singles out walnuts but the description mentions several nuts. It does not identify every variety.",
+      "applicability": {
+        "who": "在连锁门店核对产品版本和饮食限制的旅客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 全麦核桃麦芬",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "不能由核桃推定其他坚果的有无。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能看这批的坚果明细和共线提示吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Could I check the nut list and any shared-line warning for this batch?”",
+        "Show staff in Chinese: \"能看这批的坚果明细和共线提示吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能由核桃推定其他坚果的有无。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "chain_menu",
+        "item_zh": "全麦核桃麦芬",
+        "item_en": "Whole Wheat Walnut Muffin",
+        "documented_components_zh": [
+          "名称有核桃，正文说明多种坚果",
+          "未逐种列出，须查包装或门店资料"
+        ],
+        "show_staff_zh": "能看这批的坚果明细和共线提示吗？",
+        "staff_question_en": "Could I check the nut list and any shared-line warning for this batch?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能看这批的坚果明细和共线提示吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/food/bakery/whole-wheat-walnut-muffin/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "名称有核桃，正文说明多种坚果，未逐种列出，须查包装或门店资料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f21.food_and_allergens.huvudroll-meat-codes",
+      "tags": [
+        "宜家中国",
+        "IKEA China",
+        "HUVUDROLL 冷冻肉丸",
+        "HUVUDROLL frozen meatballs"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_retail_product",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "宜家中国｜HUVUDROLL 冷冻肉丸",
+      "title_en": "IKEA China · HUVUDROLL frozen meatballs",
+      "summary_zh": "806.176.78 的调味肉料包括牛肉和猪肉。505.147.66 是同系列鸡肉丸，两款都可配奶油沙司，别靠配菜图片辨肉。",
+      "summary_en": "Article 806.176.78 uses beef and pork. The chicken version is 505.147.66. Both suggest cream sauce, so check the number rather than the serving photo.",
+      "applicability": {
+        "who": "在连锁门店核对产品版本和饮食限制的旅客",
+        "when": "下单前",
+        "conditions": [
+          "宜家中国 · HUVUDROLL 冷冻肉丸",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "零售袋装信息不能替代餐厅当日批次或清真认证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是哪个货号？能把这袋的所有肉类配料指给我看吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which article is this? Can you point out every meat listed on the bag?”",
+        "Show staff in Chinese: \"这是哪个货号？能把这袋的所有肉类配料指给我看吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "零售袋装信息不能替代餐厅当日批次或清真认证。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "宜家中国",
+        "venue_or_area_en": "IKEA China",
+        "source_scope": "retail_product",
+        "item_zh": "HUVUDROLL 冷冻肉丸",
+        "item_en": "HUVUDROLL frozen meatballs",
+        "documented_components_zh": [
+          "806.176.78 同时用牛肉和猪肉",
+          "505.147.66 另为鸡肉丸"
+        ],
+        "show_staff_zh": "这是哪个货号？能把这袋的所有肉类配料指给我看吗？",
+        "staff_question_en": "Which article is this? Can you point out every meat listed on the bag?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这是哪个货号",
+          "能把这袋的所有肉类配料指给我看吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/p/huvudroll-rou-wan-leng-dong-80617678/",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "806.176.78 使用牛肉和猪肉，建议配奶油沙司。"
+        },
+        {
+          "url": "https://www.ikea.cn/cn/zh/p/huvudroll-ji-rou-wan-leng-dong-50514766/",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "505.147.66 为同系列鸡肉丸，配菜示例也有奶油沙司。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f21.food_and_allergens.vegetable-balls-chickpea",
+      "tags": [
+        "宜家中国",
+        "IKEA China",
+        "HUVUDROLL 蔬菜丸",
+        "HUVUDROLL vegetable balls"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_retail_product",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "宜家中国｜HUVUDROLL 蔬菜丸",
+      "title_en": "IKEA China · HUVUDROLL vegetable balls",
+      "summary_zh": "宜家中国称604.885.83蔬菜丸不含动物成分。商品介绍列鹰嘴豆、玉米、甘蓝等，设计师介绍还列绿豌豆。避开豆类时要核对实物。",
+      "summary_en": "IKEA China describes 604.885.83 as free of animal ingredients. The product description lists chickpeas, corn and cabbage. The designer’s notes also mention green peas. Check the package if avoiding legumes.",
+      "applicability": {
+        "who": "在连锁门店核对产品版本和饮食限制的旅客",
+        "when": "下单前",
+        "conditions": [
+          "宜家中国 · HUVUDROLL 蔬菜丸",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "不推及植物蛋白肉丸、餐厅配菜或共线情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能看这袋蔬菜丸的豆类成分和生产线提示吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can we check the legumes and production-line warnings on this bag?”",
+        "Show staff in Chinese: \"能看这袋蔬菜丸的豆类成分和生产线提示吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推及植物蛋白肉丸、餐厅配菜或共线情况。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "宜家中国",
+        "venue_or_area_en": "IKEA China",
+        "source_scope": "retail_product",
+        "item_zh": "HUVUDROLL 蔬菜丸",
+        "item_en": "HUVUDROLL vegetable balls",
+        "documented_components_zh": [
+          "604.885.83 标不含动物成分",
+          "蔬菜颗粒包括鹰嘴豆"
+        ],
+        "show_staff_zh": "能看这袋蔬菜丸的豆类成分和生产线提示吗？",
+        "staff_question_en": "Can we check the legumes and production-line warnings on this bag?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能看这袋蔬菜丸的豆类成分和生产线提示吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/p/huvudroll-shu-cai-wan-leng-dong-60488583/",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "604.885.83 标不含动物成分，蔬菜颗粒包括鹰嘴豆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f21.food_and_allergens.dill-salmon-sauces",
+      "tags": [
+        "宜家中国",
+        "IKEA China",
+        "莳萝柠檬沙司与三文鱼调料",
+        "Dill sauces for salmon"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_retail_product",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "宜家中国｜莳萝柠檬沙司与三文鱼调料",
+      "title_en": "IKEA China · Dill sauces for salmon",
+      "summary_zh": "604.792.77 是预拌的莳萝柠檬沙司，可蘸食或焗烤。200.288.90 是甜味芥末酱，也能用来拌沙拉。",
+      "summary_en": "The premixed lemon and dill sauce 604.792.77 can be a dip or a bake-in sauce. Salmon condiment 200.288.90 is a sweet mustard sauce also suggested for salad.",
+      "applicability": {
+        "who": "在连锁门店核对产品版本和饮食限制的旅客",
+        "when": "下单前",
+        "conditions": [
+          "宜家中国 · 莳萝柠檬沙司与三文鱼调料",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "搭配鱼类未证明调味品含鱼，不能排除任一酱的未列成分。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这份鱼用哪款酱？是焗烤前淋上去的还是另放的？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which sauce goes with this fish? Is it baked on or served separately?”",
+        "Show staff in Chinese: \"这份鱼用哪款酱？是焗烤前淋上去的还是另放的？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "搭配鱼类未证明调味品含鱼，不能排除任一酱的未列成分。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "宜家中国",
+        "venue_or_area_en": "IKEA China",
+        "source_scope": "retail_product",
+        "item_zh": "莳萝柠檬沙司与三文鱼调料",
+        "item_en": "Dill sauces for salmon",
+        "documented_components_zh": [
+          "604.792.77 为预拌柠檬莳萝酱，可焗烤",
+          "200.288.90 为甜味芥末酱"
+        ],
+        "show_staff_zh": "这份鱼用哪款酱？是焗烤前淋上去的还是另放的？",
+        "staff_question_en": "Which sauce goes with this fish? Is it baked on or served separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这份鱼用哪款酱",
+          "是焗烤前淋上去的还是另放的"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/p/laeckergom-lai-ke-gu-mu-shi-luo-ning-meng-sha-si-fu-he-diao-wei-liao-60479277/",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "604.792.77 为预拌柠檬莳萝酱，可作蘸料或用于焗烤。"
+        },
+        {
+          "url": "https://www.ikea.cn/cn/zh/p/sas-senap-dill-san-wen-yu-diao-liao-20028890/",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "200.288.90 三文鱼调料为甜味芥末酱，也可拌沙拉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f21.food_and_allergens.pret-classic-super-club",
+      "tags": [
+        "香港 Pret",
+        "Pret Hong Kong",
+        "Classic Super Club 三明治",
+        "Classic Super Club"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_allergens",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Pret｜Classic Super Club 三明治",
+      "title_en": "Pret Hong Kong · Classic Super Club",
+      "summary_zh": "香港 Pret 列鸡肉、美乃滋和烟熏培根。整款声明含芝麻、大豆、蛋、芥末、小麦等，未按层标示。品牌明确提示交叉接触风险高。",
+      "summary_en": "Pret Hong Kong lists chicken, mayonnaise and smoked bacon. The whole sandwich contains sesame, soya, egg, mustard and wheat among other ingredients. The brand warns of a high risk of cross-contact and gives no layer-by-layer breakdown.",
+      "applicability": {
+        "who": "在连锁门店核对产品版本和饮食限制的旅客",
+        "when": "下单前",
+        "conditions": [
+          "香港 Pret · Classic Super Club 三明治",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "品牌提示交叉接触风险，不能由去酱推定成品适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能查面包和美乃滋各自的芝麻、芥末标示吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you check sesame and mustard separately for the bread and mayo?”",
+        "Show staff in Chinese: \"能查面包和美乃滋各自的芝麻、芥末标示吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "品牌提示交叉接触风险，不能由去酱推定成品适用。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Pret",
+        "venue_or_area_en": "Pret Hong Kong",
+        "source_scope": "chain_allergens",
+        "item_zh": "Classic Super Club 三明治",
+        "item_en": "Classic Super Club",
+        "documented_components_zh": [
+          "有美乃滋与烟熏培根",
+          "整款声明含芝麻和芥末等，未定位到单层"
+        ],
+        "show_staff_zh": "能查面包和美乃滋各自的芝麻、芥末标示吗？",
+        "staff_question_en": "Can you check sesame and mustard separately for the bread and mayo?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能查面包和美乃滋各自的芝麻、芥末标示吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.pret.hk/en-HK/products/HK002497/classic-super-club",
+          "tier": "S1",
+          "publisher": "香港 Pret",
+          "excerpt": "有美乃滋与烟熏培根，整款声明含芝麻和芥末等，未定位到单层。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

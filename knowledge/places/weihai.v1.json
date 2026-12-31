@@ -475,6 +475,226 @@
       }
     },
     {
+      "id": "pl_weh_weihai_aoya_tax_refund",
+      "city": "weihai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "AOYA奥雅全球购（威海综保区国企直营离境退税商店）",
+      "name_en": "AOYA Global Shop Weihai (SOE Departure Tax-Refund Store)",
+      "aliases_zh": [
+        "奥雅全球购",
+        "威海综保区跨境新零售体验店"
+      ],
+      "aliases_en": [
+        "AOYA Weihai Cross-Border & Tax-Refund Store"
+      ],
+      "address_zh": "山东省威海市环翠区青岛中路106号乐天世纪城2期洪太极广场东门一楼（奥雅旗舰店）；环翠区威高广场B馆负一层（威高广场店）；经区大庆路53号九龙城二楼（九龙城店）",
+      "address_en": "Flagship: 1F East Gate, Hongtaiji Plaza, No. 106 Qingdao Middle Rd, Huancui; B1 Hall B Wego Plaza; 2F Jiulongcheng No. 53 Daqing Rd, Weihai",
+      "address_source": "official",
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://weihai2world.com/tax-refund.html",
+          "https://peking.bjd.com.cn/content/s6ad325ece4b039a8e2f26f39.html"
+        ]
+      },
+      "official_url": "https://weihai2world.com/tax-refund.html",
+      "sources": [
+        "https://weihai2world.com/tax-refund.html",
+        "https://weihai2world.com/where-to-buy.html",
+        "https://peking.bjd.com.cn/content/s6ad325ece4b039a8e2f26f39.html",
+        "https://www.weihai.gov.cn/art/2026/7/1/art_58818_6457665.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "官网2026年11月30日更新页核实各店精确门牌、营业时间与直拨电话（旗舰店18363109618）。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": "旗舰店：7-8月08:30-23:00，11月至次年3月08:30-21:30，其余月份08:30-22:00；威高广场店10:00-22:00；九龙城店09:30-21:30",
+      "hours_source": null,
+      "intro_short_zh": "威海综保区国企直营进口店，已落地离境退税与多语指南",
+      "intro_short_en": "Weihai Bonded Zone SOE imported-goods chain offering departure tax refund.",
+      "intro_long_zh": "由威海综合保税区财政局全资控股国企直营，常态在售6500余种海关监管正品进口美妆及日韩商品，在市区设奥雅旗舰店、威高广场店、九龙城店等多家常年门店。已获批山东省离境退税商店并完成首单境外旅客退税，柜台备有英韩多语种退税手册。",
+      "intro_long_en": "Directly operated by a 100% state-owned enterprise under the Weihai Comprehensive Bonded Zone Finance Bureau, AOYA stocks 6,500+ customs-verified imported goods across its flagship, Wego Plaza, and Jiulongcheng stores. Approved as a Shandong departure tax-refund retailer with English and Korean guides, it processes tax refunds on duty-paid goods (minimum RMB 200).",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_weihai_aoya_tax_refund); 品牌官网2026年11月门店指南、北京日报2026年10月首单退税报道及威海市政府网2026年7月资讯交叉核实"
+      }
+    },
+    {
+      "id": "pl_weh_weihai_central_hospital",
+      "city": "weihai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "威海市中心医院（三级甲等综合医院·含省级国际医疗中心）",
+      "name_en": "Weihai Central Hospital (Grade-3A & Int'l Medical Center)",
+      "aliases_zh": [
+        "青岛大学附属威海市中心医院",
+        "文登中心医院"
+      ],
+      "aliases_en": [
+        "Qingdao University Affiliated Weihai Central Hospital"
+      ],
+      "address_zh": "山东省威海市文登区（威海市中心医院）",
+      "address_en": "Wendeng District, Weihai, Shandong (Weihai Central Hospital)",
+      "address_source": null,
+      "district_zh": "文登区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.weihai.gov.cn/art/2026/6/30/art_74500_6453246.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.weihai.gov.cn/art/2026/6/30/art_74500_6453246.html",
+        "https://www.weihai.gov.cn/art/2026/12/10/art_97104_6775585.html",
+        "https://qsyxxgk.weihai.gov.cn/col/col86804/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；医院官网未支持HTTPS故以威海市政府2026年6月卫健委官方公告为主证，危重症优先拨打120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "威海三甲公立综合医院与省级国际医疗中心导航（急救120）",
+      "intro_short_en": "Grade-3A Weihai public hospital with provincial Int'l Medical Center; ER 120.",
+      "intro_long_zh": "始建于1941年，隶属威海市卫生健康委员会管理的国家三级甲等公立综合医院、青岛大学附属医院及国际紧急救援中心网络医院，建有省级首批国际医疗中心与国家胸痛中心，设临床医技科室93个（2025年门急诊量93.69万人次）；危急重症请直拨120。",
+      "intro_long_en": "Founded in 1941 and affiliated with Qingdao University, Weihai Central Hospital is a Grade-3A public hospital in Wendeng District, an International Emergency Rescue Center network hospital, and host to a first-batch Shandong Provincial International Medical Center across 93 departments. Bring your passport; dial 120 for emergencies.",
+      "services_zh": "三级甲等公立综合医院、国际紧急救援中心网络医院与省级国际医疗中心就医导航；急救直拨120",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_weihai_central_hospital); 威海市政府网2026年6月30日卫健委公告核实三甲综合医院、国际紧急救援网络医院与省级首批国际医疗中心资质；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_weh_weihai_dashuibo_airport_tax_refund",
+      "city": "weihai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "威海大水泊国际机场离境退税口岸核验与退付点",
+      "name_en": "Weihai Dashuibo Airport Departure Tax-Refund Desk",
+      "aliases_zh": [
+        "威海机场离境退税口岸",
+        "WEH离境退税核验点"
+      ],
+      "aliases_en": [
+        "WEH Airport Departure Tax Refund Verification"
+      ],
+      "address_zh": "山东省威海市文登区威海大水泊国际机场国际出发海关验核点及隔离区离境退税窗口",
+      "address_en": "Int'l Departures Customs Verification & Airside Refund Counter, Weihai Dashuibo Int'l Airport",
+      "address_source": null,
+      "district_zh": "文登区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://m.dzplus.dzng.com/share/general/0/NEWS3006000GTFZEKUONCKWU",
+          "https://peking.bjd.com.cn/content/s6ad325ece4b039a8e2f26f39.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://m.dzplus.dzng.com/share/general/0/NEWS3006000GTFZEKUONCKWU",
+        "https://peking.bjd.com.cn/content/s6ad325ece4b039a8e2f26f39.html",
+        "https://weihai2world.com/tax-refund.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "柜台开放时间与国际出港航班同步。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "山东四大离境退税航空口岸之一，支持机场海关验核与退付",
+      "intro_short_en": "Shandong designated departure tax-refund port at Weihai Dashuibo Airport.",
+      "intro_long_zh": "威海大水泊国际机场为山东省内4个指定离境退税航空口岸之一（济南、青岛、烟台、威海）。境外旅客在威海备案离境退税商店（如AOYA奥雅等）购买符合条件的完税商品后，离境时持商品、护照、申请单及发票经威海机场海关验核签章，即可于隔离区退税点办理退税。",
+      "intro_long_en": "Weihai Dashuibo International Airport is one of Shandong's four designated air ports for departure tax refunds. Overseas travelers purchasing eligible duty-paid goods (minimum RMB 200) at Weihai tax-free stores present their passport, refund forms, invoices, and unused items to airport customs before collecting refunds airside.",
+      "services_zh": "境外旅客离境退税机场海关验核签章与国际隔离区代理机构退税办理",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_weihai_dashuibo_airport_tax_refund); 大众新闻2025年12月省商务厅专访、北京日报2026年10月报道及AOYA官网退税流程指南交叉核实"
+      }
+    },
+    {
+      "id": "pl_weh_weihai_grand_theatre",
+      "city": "weihai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "威海大剧院（威海保利大剧院）",
+      "name_en": "Weihai Grand Theatre (Weihai Poly Grand Theatre)",
+      "aliases_zh": [
+        "威海大剧院",
+        "威海保利大剧院"
+      ],
+      "aliases_en": [
+        "Weihai Poly Grand Theater"
+      ],
+      "address_zh": "山东省威海市环翠区竹岛街道海滨中路片区（威海大剧院）",
+      "address_en": "Haibin Middle Road Area, Zhudao Subdistrict, Huancui District, Weihai, Shandong",
+      "address_source": null,
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.polytheatre.com/polytheatre/index",
+      "sources": [
+        "https://www.weihai.gov.cn/art/2026/2/9/art_58817_6142786.html",
+        "https://www.weihai.gov.cn/art/2025/1/27/art_58817_5216365.html",
+        "https://www.polytheatre.com/polytheatre/index"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "威海市中心核心综合大剧院，承接音乐会、话剧与非遗展演",
+      "intro_short_en": "Weihai's flagship Poly-circuit grand theatre for concerts, drama & galas.",
+      "intro_long_zh": "位于威海市环翠区滨海文化核心带，由保利剧院院线参与专业化演艺运营，是威海规格最高的大型综合演艺殿堂。常年承接威海市春节联欢晚会、国内外交响音乐会、话剧、舞剧及传统京剧与胶东非遗主题展演。",
+      "intro_long_en": "Situated along Huancui District's coastal cultural corridor and linked to the Poly Theatre circuit, Weihai Grand Theatre is the city's premier performing arts venue. It hosts major civic galas alongside touring symphonies, dramas, Peking Opera, and Jiaodong intangible-heritage showcases.",
+      "booking": "recommended",
+      "booking_channel_zh": "保利票务官方App/微信小程序或威海大剧院票务中心购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_weihai_grand_theatre); 威海市政府网2026年2月与2025年1月官方报道及北京保利剧院官网核实场馆持续运营与大型演出功能"
+      }
+    },
+    {
       "id": "pl_weh_weihai_marriott",
       "city": "weihai",
       "category": "hotel",
@@ -722,6 +942,61 @@
       }
     },
     {
+      "id": "pl_weh_weihai_qiaoxiang_cruise",
+      "city": "weihai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "威海“侨乡号”游轮（威海湾全景海上观光）",
+      "name_en": "Qiaoxiang Cruise Weihai (Weihai Bay Panoramic Boat Tour)",
+      "aliases_zh": [
+        "侨乡号游轮",
+        "威海湾海上观光游轮"
+      ],
+      "aliases_en": [
+        "Qiaoxiang Sightseeing Cruise Weihai Bay"
+      ],
+      "address_zh": "山东省威海市环翠区海滨北路101-2号（侨乡号游轮登船码头）",
+      "address_en": "No. 101-2 Haibin North Road (Qiaoxiang Cruise Boarding Pier), Huancui District, Weihai, Shandong",
+      "address_source": "official",
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlj.weihai.gov.cn/art/2026/11/19/art_64051_6753768.html",
+        "https://www.weihai.gov.cn/art/2025/10/14/art_58817_5858248.html",
+        "https://www.weihai.gov.cn/szdt/web/mapIndex/3?mapClassificationId=&mapClassificationPid=31&area=&name="
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "威海文旅局2026年11月名录核实4A等级与电话0631-5197171，威海数字便民地图核实海滨北路101-2号位置。",
+      "subcategory": "boat_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家4A级威海湾全景海上观光游轮，海上纵览海岸线与日落",
+      "intro_short_en": "4A-rated panoramic sightseeing cruise across Weihai Bay's scenic coastline.",
+      "intro_long_zh": "“威海海滨生态公园风景带·侨乡号游轮”列入威海市文化和旅游局2026年官方A级旅游景区名录（4A级），亦为威海市官方推荐山海主题旅游打卡点。游轮自海滨北路101-2号启航环游威海湾，可在甲板全景饱览威海市区滨海天际线与海湾风貌。",
+      "intro_long_en": "Listed in Weihai Culture and Tourism Bureau's November 2026 directory as a 4A-rated attraction, the Qiaoxiang Cruise sails from 101-2 Haibin North Road for panoramic sightseeing across Weihai Bay. Distinct from the Liugong Island museum ferry, it focuses on open-deck coastal skyline views and seasonal sailings (inquiry: 0631-5197171).",
+      "booking": "recommended",
+      "booking_channel_zh": "侨乡号游轮官方购票渠道或码头售票处预约（咨询0631-5197171）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_weihai_qiaoxiang_cruise); 威海市文旅局2026年11月19日A级景区名录、威海市政府网2025年10月线路推介及威海市数字便民地图交叉核实"
+      }
+    },
+    {
       "id": "pl_weh_weihai_station",
       "city": "weihai",
       "category": "hub",
@@ -783,6 +1058,215 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_weh_weihai_station_smart_luggage",
+      "city": "weihai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "威海站/威海北站小件行李寄存与“千里山海自在游”多语种智慧寄送",
+      "name_en": "Weihai Rail Luggage Storage & Multilingual Smart Delivery",
+      "aliases_zh": [
+        "威海站小件寄存处",
+        "威海千里山海自在游智慧寄送柜"
+      ],
+      "aliases_en": [
+        "Weihai Station Luggage Storage & Smart Lockers"
+      ],
+      "address_zh": "山东省威海市经区威海站及高区环山路20号威海北站小件寄存处（含全市交通场站/景区/酒店40余处“千里山海自在游”智慧寄送柜）",
+      "address_en": "Weihai Station (Jingqu) & Weihai North Station (No. 20 Huanshan Rd, Gaoqu) Baggage Desks + 40+ Smart Lockers citywide",
+      "address_source": "official",
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.weihai.gov.cn/art/2025/9/30/art_58818_5849809.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.weihai.gov.cn/art/2023/12/19/art_131377_4209549.html",
+        "https://www.weihai.gov.cn/art/2025/9/30/art_58818_5849809.html",
+        "https://gzw.weihai.gov.cn/art/2020/9/2/art_15268_2377262.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "实际寄存柜收费与顺丰寄递费率以柜屏实时公示为准。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "威海高铁站官方寄存与全市40余处中英韩日智慧行李寄送柜",
+      "intro_short_en": "Official rail luggage storage & 40+ CN/EN/KR/JP smart baggage delivery lockers.",
+      "intro_long_zh": "威海站与威海北站（高区环山路20号，办公电话0631-5890096）均设官方小件寄存处，公示标准为5小时内10元/件、超时每小时加收1元。2025年9月威海文旅局另联合丰巢与顺丰在全市交通场站、景区及酒店布设40余处“千里山海自在游”智慧寄送柜，提供中英韩日界面及“存转寄”服务。",
+      "intro_long_en": "Weihai Station and Weihai North Station (20 Huanshan Rd) run official baggage storage desks at published rates (RMB 10/bag up to 5 hours; RMB 1/hour thereafter). Since September 2025, Weihai Culture & Tourism Bureau also deployed 40+ smart luggage lockers across hubs, attractions, and hotels with CN/EN/KR/JP menus and direct SF Express forwarding.",
+      "services_zh": "威海站/威海北站官方小件行李寄存（5小时内10元/件）及全市40余处中英韩日多语种智慧寄存与“存转寄”寄递",
+      "needs_passport": false,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_weihai_station_smart_luggage); 威海市政府网交通局收费答复、2025年9月文旅局智慧寄送公告及市国资委交通场站信息三方核实"
+      }
+    },
+    {
+      "id": "pl_weh_weihai_w21r_exitentry",
+      "city": "weihai",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "威海市公安局出入境管理支队接待大厅",
+      "name_en": "Weihai Public Security Exit-Entry Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "威海市文化中路89号",
+      "address_en": "89 Wenhua Middle Road, Weihai",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.weihai.gov.cn/art/2026/12/8/art_81609_6797466.html",
+        "https://www.weihai.gov.cn/art/2025/10/15/art_125436_4330170.html",
+        "https://en.nia.gov.cn/n167/n262/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市出入境接待点，支队职责包括外国人签证证件管理。",
+      "intro_short_en": "City exit-entry hall. Its division handles foreign visa document matters.",
+      "intro_long_zh": "支队负责外国人签证证件管理。移民局英文目录厅名与地址城市名不一致，先向支队核实接待地点及业务窗口。",
+      "intro_long_en": "The division handles foreign visa documents. The English directory lists Weiyuan in the hall name and Weihai in the address. Confirm the reception site and desk with the division on 0631-5225961.",
+      "services_zh": "市出入境接待点，支队职责包括外国人签证证件管理。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_weh_weihai_wego_plaza",
+      "city": "weihai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "威海威高广场（省级智慧商圈试点与绿色商场）",
+      "name_en": "Wego Plaza Weihai (Provincial Smart Shopping Hub)",
+      "aliases_zh": [
+        "威高购物中心",
+        "威高生活汇"
+      ],
+      "aliases_en": [
+        "Weigao Plaza Weihai",
+        "Wego Shopping Center"
+      ],
+      "address_zh": "山东省威海市环翠区中心商圈（威高广场）",
+      "address_en": "Central Commercial Area (Wego Plaza), Huancui District, Weihai, Shandong",
+      "address_source": null,
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://rsj.weihai.gov.cn/art/2025/7/15/art_45707_5651325.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://rsj.weihai.gov.cn/art/2025/7/15/art_45707_5651325.html",
+        "https://www.weihai.gov.cn/art/2022/12/4/art_79843_3218405.html",
+        "https://www.weihai.gov.cn/art/2026/10/4/art_58817_6655665.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体营业时间以商场当日公告为准；同商圈周边亦可步行至威海振华商厦（同列官方外籍人士消费指南）。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "环翠区地标都市综合体，省级智慧商圈与威海首家绿色商场",
+      "intro_short_en": "Weihai's flagship downtown complex, provincial smart hub & green mall.",
+      "intro_long_zh": "位于威海市环翠区核心商圈，是威海首个集商业零售、休闲娱乐、商务办公与酒店于一体的都市综合体，获评全国首批、威海首家“绿色商场”并入选山东省首批智慧商圈试点。2025年入选威海官方外籍人士购物消费指南推荐地标，节假日首店与市集活动活跃。",
+      "intro_long_en": "Featured in Weihai's 2025 official expat shopping guide, Wego Plaza in Huancui District is Weihai's first full urban retail-leisure complex, its first nationally recognized 'Green Shopping Mall,' and a first-batch Shandong Provincial Smart Commercial District pilot hosting new regional first-stores and seasonal markets.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_weihai_wego_plaza); 威海市人社局2025年7月外籍人士购物指南及威海市政府网2022/2026年报道核实省级智慧商圈、绿色商场与当前活跃运营"
+      }
+    },
+    {
+      "id": "pl_weh_weihai_xixiang_craft_hall",
+      "city": "weihai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "威海锡镶非遗艺术文化馆（同庆顺威海锡镶技艺）",
+      "name_en": "Weihai Pewter-Inlay Intangible Heritage Art Hall (Xixiang)",
+      "aliases_zh": [
+        "威海锡镶文化艺术馆",
+        "威海民俗文化邨锡镶非遗馆"
+      ],
+      "aliases_en": [
+        "Weihai Xixiang Pewter Craft Hall"
+      ],
+      "address_zh": "山东省威海市环翠区威海民俗文化邨（威海锡镶艺术文化馆）",
+      "address_en": "Weihai Folk Culture Village (Weihai Pewter-Inlay Art Hall), Huancui District, Weihai, Shandong",
+      "address_source": null,
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.weihai.gov.cn/art/2022/6/16/art_58817_2861701.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlj.weihai.gov.cn/art/2017/2/7/art_13688_873882.html",
+        "https://www.weihai.gov.cn/art/2025/10/24/art_58817_5883665.html",
+        "https://jyj.weihai.gov.cn/art/2023/12/13/art_54133_4193088.html",
+        "https://www.weihai.gov.cn/art/2022/6/16/art_58817_2861701.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "威海市群众艺术馆非遗展馆（青岛北路150号）亦常设威海锡镶等200余项非遗展示并多次接待外籍友人体验；具体开放时段与手作预约以现场公告为准。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "百年省级非遗威海锡镶展示馆，品鉴选购手工锡镶茶具文创",
+      "intro_short_en": "Intangible-heritage hall showcasing Weihai's century-old pewter-inlaid teaware.",
+      "intro_long_zh": "威海锡镶技艺发祥于清光绪末年，为威海独有的省级非物质文化遗产，将纯锡冶炼、镂雕后手工镶嵌于宜兴紫砂或瓷质茶具之上。威海民俗文化邨内的威海锡镶艺术文化馆集中展示百年老壶与“同庆顺”非遗文创茶具、饰品，并提供非遗錾刻体验。",
+      "intro_long_en": "Unique to Weihai since the late Qing Dynasty and listed as a Shandong Provincial Intangible Cultural Heritage craft, Weihai Xixiang inlays hand-chiseled pewter motifs onto Yixing purple-clay and porcelain teaware. Located in Weihai Folk Culture Village, the art hall exhibits antique pieces, sells contemporary craftware, and hosts engraving workshops.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_weihai_xixiang_craft_hall); 威海市文旅局、教育局与市政府网2025年10月省非遗IP应用案例报道交叉核实威海锡镶非遗地位、艺术馆载体及外籍体验活动"
       }
     }
   ]

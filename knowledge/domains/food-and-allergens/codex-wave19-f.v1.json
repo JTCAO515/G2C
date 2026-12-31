@@ -1,0 +1,1021 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave19-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f20.food_and_allergens.yanji-flour",
+      "tags": [
+        "延吉金达莱",
+        "Jindalai, Yanji",
+        "荞麦冷面",
+        "Buckwheat noodle blend"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "延吉金达莱｜荞麦冷面是否纯荞麦",
+      "title_en": "Jindalai, Yanji · Buckwheat noodle blend",
+      "summary_zh": "金达莱档案以荞麦为主，另列小麦粉、地瓜粉、土豆粉、橡子粉。换配菜不能改变面条配方。",
+      "summary_en": "The archive lists buckwheat plus wheat, sweet potato, potato and acorn flours. Changing toppings leaves the noodle blend unchanged.",
+      "applicability": {
+        "who": "需核对地方食材和做法的访客",
+        "when": "下单前",
+        "conditions": [
+          "延吉金达莱 · 荞麦冷面是否纯荞麦",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "不适用于延吉所有冷面店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天这批冷面粉里有小麦吗？可以看粉料袋吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this batch use wheat? May I see the flour label?”",
+        "Show staff in Chinese: \"今天这批冷面粉里有小麦吗？可以看粉料袋吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于延吉所有冷面店。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "延吉金达莱",
+        "venue_or_area_en": "Jindalai, Yanji",
+        "source_scope": "heritage",
+        "item_zh": "荞麦冷面是否纯荞麦",
+        "item_en": "Buckwheat noodle blend",
+        "documented_components_zh": [
+          "品牌档案同时列荞麦和小麦粉",
+          "换浇头不改变面条配方"
+        ],
+        "show_staff_zh": "今天这批冷面粉里有小麦吗？可以看粉料袋吗？",
+        "staff_question_en": "Does this batch use wheat? May I see the flour label?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天这批冷面粉里有小麦吗",
+          "可以看粉料袋吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/c5ee58fecd384a388308ada6b530047c",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "品牌档案同时列荞麦和小麦粉，换浇头不改变面条配方。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f20.food_and_allergens.yanji-soy-soups",
+      "tags": [
+        "吉林省文旅厅延吉线路",
+        "Yanji regional guide",
+        "大酱汤",
+        "Soy soup variations"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "吉林省文旅厅延吉线路｜三种酱汤怎么问汤底",
+      "title_en": "Yanji regional guide · Soy soup variations",
+      "summary_zh": "延吉线路的大酱汤示例包含肉类、海鲜与豆腐，臭酱汤提到黄豆发酵，姊妹酱汤另列洋葱、豆腐和淘米水。后两者也未列完整汤方。",
+      "summary_en": "The guide mentions meat and seafood in its doenjang soup example, fermented soybeans in 臭酱汤, and tofu, onion and rice rinsing water in 姊妹酱汤. None is a complete store recipe.",
+      "applicability": {
+        "who": "需核对地方食材和做法的访客",
+        "when": "下单前",
+        "conditions": [
+          "吉林省文旅厅延吉线路 · 三种酱汤怎么问汤底",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "仅为地方示例。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这三款分别用什么汤底？有没有鱼干、海鲜或肉汤？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What stocks do the three soups use? Any dried fish, seafood or meat stock?”",
+        "Show staff in Chinese: \"这三款分别用什么汤底？有没有鱼干、海鲜或肉汤？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅为地方示例。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "吉林省文旅厅延吉线路",
+        "venue_or_area_en": "Yanji regional guide",
+        "source_scope": "regional_example",
+        "item_zh": "三种酱汤怎么问汤底",
+        "item_en": "Soy soup variations",
+        "documented_components_zh": [
+          "大酱汤示例列肉与海鲜",
+          "姊妹酱汤列豆腐等但不能确认全素"
+        ],
+        "show_staff_zh": "这三款分别用什么汤底？有没有鱼干、海鲜或肉汤？",
+        "staff_question_en": "What stocks do the three soups use? Any dried fish, seafood or meat stock?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这三款分别用什么汤底",
+          "有没有鱼干、海鲜或肉汤"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.jl.gov.cn/ztzl/jlslyxlhxj/gdxl/ybz/yjs/202506/t20250625_9264370.html",
+          "tier": "S1",
+          "publisher": "吉林省文化和旅游厅",
+          "excerpt": "大酱汤示例列肉与海鲜，姊妹酱汤列豆腐等但不能确认全素。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f20.food_and_allergens.yanji-rice-drinks",
+      "tags": [
+        "吉林省文旅厅延吉线路",
+        "Yanji regional guide",
+        "米露",
+        "Two rice drinks"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "吉林省文旅厅延吉线路｜米露与奶油米酒",
+      "title_en": "Yanji regional guide · Two rice drinks",
+      "summary_zh": "延吉米露示例在发酵糯米过滤后加牛奶、蜂蜜；奶油米酒示例以米酒加淡奶油、炼乳。米露名称不能排除乳品，资料也没给其酒精检测。",
+      "summary_en": "The guide’s milu adds milk and honey to filtered fermented rice. Creamy rice wine adds cream and condensed milk to rice wine. Check both dairy and alcohol separately.",
+      "applicability": {
+        "who": "需核对地方食材和做法的访客",
+        "when": "下单前",
+        "conditions": [
+          "吉林省文旅厅延吉线路 · 米露与奶油米酒",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不能把发酵自动换算成酒精度。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“米露有加奶和蜂蜜吗？有没有确认过酒精含量的包装？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this milu contain milk and honey? Is alcohol content documented on a package?”",
+        "Show staff in Chinese: \"米露有加奶和蜂蜜吗？有没有确认过酒精含量的包装？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把发酵自动换算成酒精度。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "吉林省文旅厅延吉线路",
+        "venue_or_area_en": "Yanji regional guide",
+        "source_scope": "regional_example",
+        "item_zh": "米露与奶油米酒",
+        "item_en": "Two rice drinks",
+        "documented_components_zh": [
+          "米露示例有牛奶和蜂蜜",
+          "奶油米酒有酒及乳制品，米露酒精含量未知"
+        ],
+        "show_staff_zh": "米露有加奶和蜂蜜吗？有没有确认过酒精含量的包装？",
+        "staff_question_en": "Does this milu contain milk and honey? Is alcohol content documented on a package?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "米露有加奶和蜂蜜吗",
+          "有没有确认过酒精含量的包装"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.jl.gov.cn/ztzl/jlslyxlhxj/gdxl/ybz/yjs/202506/t20250625_9264370.html",
+          "tier": "S1",
+          "publisher": "吉林省文化和旅游厅",
+          "excerpt": "米露示例有牛奶和蜂蜜，奶油米酒有酒及乳制品，米露酒精含量未知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f20.food_and_allergens.yanji-snow-ice",
+      "tags": [
+        "吉林省文旅厅延吉线路",
+        "Yanji regional guide",
+        "雪冰",
+        "Soy powder on shaved ice"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "吉林省文旅厅延吉线路｜雪冰的粉和条状配料",
+      "title_en": "Yanji regional guide · Soy powder on shaved ice",
+      "summary_zh": "延吉线路举例在冰沙上搭配黄豆粉、打糕条和水果。撤掉果粒不处理黄豆粉，冰沙本身用水还是奶也没有说明。",
+      "summary_en": "The example pairs shaved ice with soybean powder, rice cake strips and fruit. The ice base is unspecified. Removing fruit does not remove soy powder.",
+      "applicability": {
+        "who": "需核对地方食材和做法的访客",
+        "when": "下单前",
+        "conditions": [
+          "吉林省文旅厅延吉线路 · 雪冰的粉和条状配料",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不从雪冰外观判断配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“粉是黄豆粉吗？冰底用水还是奶？能在撒粉前另做吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is that soybean powder? Is the base milk or water? Can it be prepared separately?”",
+        "Show staff in Chinese: \"粉是黄豆粉吗？冰底用水还是奶？能在撒粉前另做吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不从雪冰外观判断配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "吉林省文旅厅延吉线路",
+        "venue_or_area_en": "Yanji regional guide",
+        "source_scope": "regional_example",
+        "item_zh": "雪冰的粉和条状配料",
+        "item_en": "Soy powder on shaved ice",
+        "documented_components_zh": [
+          "雪冰示例列黄豆粉及打糕条",
+          "冰底是否含乳待核"
+        ],
+        "show_staff_zh": "粉是黄豆粉吗？冰底用水还是奶？能在撒粉前另做吗？",
+        "staff_question_en": "Is that soybean powder? Is the base milk or water? Can it be prepared separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "粉是黄豆粉吗",
+          "冰底用水还是奶",
+          "能在撒粉前另做吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.jl.gov.cn/ztzl/jlslyxlhxj/gdxl/ybz/yjs/202506/t20250625_9264370.html",
+          "tier": "S1",
+          "publisher": "吉林省文化和旅游厅",
+          "excerpt": "雪冰示例列黄豆粉及打糕条，冰底是否含乳待核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f20.food_and_allergens.langzhong-bun",
+      "tags": [
+        "阆中保宁蒸馍",
+        "Baoning, Langzhong",
+        "白糖蒸馍",
+        "Steamed bun dough"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "langzhong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "阆中保宁蒸馍｜白糖蒸馍的粉和发酵",
+      "title_en": "Baoning, Langzhong · Steamed bun dough",
+      "summary_zh": "保宁蒸馍档案列小麦面粉，用水酵母和面并多次发酵。白色和松软口感都不是米制品证据。",
+      "summary_en": "Baoning’s archived dough uses wheat flour and a water-based starter with repeated fermentation. White color does not establish a rice base.",
+      "applicability": {
+        "who": "需核对地方食材和做法的访客",
+        "when": "下单前",
+        "conditions": [
+          "阆中保宁蒸馍 · 白糖蒸馍的粉和发酵",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "只指阆中保宁品牌，不按旧文估算保存期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款蒸馍用小麦面粉吗？有原包装吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is wheat flour used? Can I see the original pack?”",
+        "Show staff in Chinese: \"这款蒸馍用小麦面粉吗？有原包装吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "只指阆中保宁品牌，不按旧文估算保存期。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "阆中保宁蒸馍",
+        "venue_or_area_en": "Baoning, Langzhong",
+        "source_scope": "heritage",
+        "item_zh": "白糖蒸馍的粉和发酵",
+        "item_en": "Steamed bun dough",
+        "documented_components_zh": [
+          "传统原料为小麦面粉",
+          "发酵不能证明不含小麦"
+        ],
+        "show_staff_zh": "这款蒸馍用小麦面粉吗？有原包装吗？",
+        "staff_question_en": "Is wheat flour used? Can I see the original pack?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款蒸馍用小麦面粉吗",
+          "有原包装吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/deb63d5fe5af49e8985c5099e27aa0dd",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "传统原料为小麦面粉，发酵不能证明不含小麦。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f20.food_and_allergens.langzhong-bran",
+      "tags": [
+        "四川保宁醋",
+        "Baoning vinegar",
+        "保宁醋",
+        "Bran in historical vinegar making"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "langzhong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "四川保宁醋｜保宁醋只用大米吗？",
+      "title_en": "Baoning vinegar · Bran in historical vinegar making",
+      "summary_zh": "阆中保宁醋历史介绍提到麦麸与大米同用，不能把英文简称 rice vinegar 当完整配方。应看店里实际调汁用醋。",
+      "summary_en": "The Baoning account names wheat bran and rice together. A short rice vinegar translation cannot replace checking the bottle used in the dressing.",
+      "applicability": {
+        "who": "需核对地方食材和做法的访客",
+        "when": "下单前",
+        "conditions": [
+          "四川保宁醋 · 保宁醋只用大米吗？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "不推断任何成品检测结果。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这瓶醋的配料有麦麸吗？凉菜调汁已经放醋了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is wheat bran listed on this vinegar? Has it already gone into the dressing?”",
+        "Show staff in Chinese: \"这瓶醋的配料有麦麸吗？凉菜调汁已经放醋了吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断任何成品检测结果。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "四川保宁醋",
+        "venue_or_area_en": "Baoning vinegar",
+        "source_scope": "heritage",
+        "item_zh": "保宁醋只用大米吗？",
+        "item_en": "Bran in historical vinegar making",
+        "documented_components_zh": [
+          "历史做法有麦麸和大米",
+          "须查当瓶及是否预拌"
+        ],
+        "show_staff_zh": "这瓶醋的配料有麦麸吗？凉菜调汁已经放醋了吗？",
+        "staff_question_en": "Is wheat bran listed on this vinegar? Has it already gone into the dressing?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这瓶醋的配料有麦麸吗",
+          "凉菜调汁已经放醋了吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/3a01a4541a7c496c8244b249936ef6ac",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "历史做法有麦麸和大米，须查当瓶及是否预拌。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f20.food_and_allergens.langzhong-beef",
+      "tags": [
+        "阆中张飞牛肉",
+        "Zhang Fei Beef",
+        "张飞牛肉",
+        "Dark coating on Zhang Fei beef"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "langzhong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "阆中张飞牛肉｜张飞牛肉的深色表面",
+      "title_en": "Zhang Fei Beef · Dark coating on Zhang Fei beef",
+      "summary_zh": "档案描述花椒、盐等腌制，另述早年上烟涂百草霜，并注明企业2003年已声明去掉表面百草霜。不能照搬旧工艺判断今天的颜色。",
+      "summary_en": "The archive describes curing with Sichuan pepper and salt. The company announced in 2003 that it had removed the historical dark coating called baicaoshuang. Check the label for the specific product.",
+      "applicability": {
+        "who": "需核对地方食材和做法的访客",
+        "when": "下单前",
+        "conditions": [
+          "阆中张飞牛肉 · 张飞牛肉的深色表面",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "未核实具体包装。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这包是哪个口味？表面用了什么调料？能看配料表吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which variety is this and what seasoning is on the surface? May I see the label?”",
+        "Show staff in Chinese: \"这包是哪个口味？表面用了什么调料？能看配料表吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实具体包装。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "阆中张飞牛肉",
+        "venue_or_area_en": "Zhang Fei Beef",
+        "source_scope": "heritage",
+        "item_zh": "张飞牛肉的深色表面",
+        "item_en": "Dark coating on Zhang Fei beef",
+        "documented_components_zh": [
+          "传统腌制列花椒和盐",
+          "档案记载企业2003年声明去掉表面百草霜"
+        ],
+        "show_staff_zh": "这包是哪个口味？表面用了什么调料？能看配料表吗？",
+        "staff_question_en": "Which variety is this and what seasoning is on the surface? May I see the label?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这包是哪个口味",
+          "表面用了什么调料",
+          "能看配料表吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f0b8f439619f4f0ab9e0da0f2f5eb621",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "传统腌制列花椒和盐，档案记载企业2003年声明去掉表面百草霜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f20.food_and_allergens.zhenjiang-vinegar",
+      "tags": [
+        "镇江恒顺",
+        "Hengshun",
+        "镇江香醋",
+        "Zhenjiang aromatic vinegar"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "zhenjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "镇江恒顺｜恒顺香醋的糯米和麸皮",
+      "title_en": "Hengshun · Zhenjiang aromatic vinegar",
+      "summary_zh": "恒顺档案以糯米为主要原料，制醅时还要往酒液加麸皮和稻糠。该段没有明确麸皮的谷物品种，需按具体型号核实。",
+      "summary_en": "Hengshun’s process starts with glutinous rice and adds bran and rice husk material during fermentation. The passage does not specify the grain source of the bran.",
+      "applicability": {
+        "who": "需核对地方食材和做法的访客",
+        "when": "下单前",
+        "conditions": [
+          "镇江恒顺 · 恒顺香醋的糯米和麸皮",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "不把保宁醋资料套给恒顺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请查这款香醋的麸皮来源，瓶身有没有具体谷物提示？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which grain is the bran from? Is it identified on the bottle?”",
+        "Show staff in Chinese: \"请查这款香醋的麸皮来源，瓶身有没有具体谷物提示？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不把保宁醋资料套给恒顺。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "镇江恒顺",
+        "venue_or_area_en": "Hengshun",
+        "source_scope": "heritage",
+        "item_zh": "恒顺香醋的糯米和麸皮",
+        "item_en": "Zhenjiang aromatic vinegar",
+        "documented_components_zh": [
+          "档案有糯米、麸皮及稻糠",
+          "未注明麸皮具体来源"
+        ],
+        "show_staff_zh": "请查这款香醋的麸皮来源，瓶身有没有具体谷物提示？",
+        "staff_question_en": "Which grain is the bran from? Is it identified on the bottle?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请查这款香醋的麸皮来源，瓶身有没有具体谷物提示"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/63ca59f94a0e44629c30f3234f2019df",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "档案有糯米、麸皮及稻糠，未注明麸皮具体来源。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f20.food_and_allergens.zhenjiang-yaorou",
+      "tags": [
+        "镇江宴春",
+        "Yanchun, Zhenjiang",
+        "水晶肴肉",
+        "Three names for a local dish"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "zhenjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "镇江宴春｜水晶肴蹄与肴肉是不是两种菜",
+      "title_en": "Yanchun, Zhenjiang · Three names for a local dish",
+      "summary_zh": "江苏地方美食资料将镇江肴肉、水晶肴肉、水晶肴蹄列为别名。宴春也把水晶肴蹄列为代表产品。若避肉，换叫法没有解决原料问题。",
+      "summary_en": "The regional guide gives three names for the same local speciality. Yanchun lists 水晶肴蹄. Ask about the actual cut and stock rather than choosing by the word crystal.",
+      "applicability": {
+        "who": "需核对地方食材和做法的访客",
+        "when": "下单前",
+        "conditions": [
+          "镇江宴春 · 水晶肴蹄与肴肉是不是两种菜",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "只用地方页的别名信息，不将传说当配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这份水晶肴蹄和肴肉是同一种吗？肉和冻各用什么做的？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this the same dish as yaorou? What are the meat and jelly made from?”",
+        "Show staff in Chinese: \"这份水晶肴蹄和肴肉是同一种吗？肉和冻各用什么做的？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "只用地方页的别名信息，不将传说当配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "镇江宴春",
+        "venue_or_area_en": "Yanchun, Zhenjiang",
+        "source_scope": "heritage",
+        "item_zh": "水晶肴蹄与肴肉是不是两种菜",
+        "item_en": "Three names for a local dish",
+        "documented_components_zh": [
+          "宴春列水晶肴蹄",
+          "地方资料把肴肉、水晶肴肉、水晶肴蹄作为别名"
+        ],
+        "show_staff_zh": "这份水晶肴蹄和肴肉是同一种吗？肉和冻各用什么做的？",
+        "staff_question_en": "Is this the same dish as yaorou? What are the meat and jelly made from?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这份水晶肴蹄和肴肉是同一种吗",
+          "肉和冻各用什么做的"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/0440494eede6423c968779c512fe9148",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "宴春列水晶肴蹄，地方资料把肴肉、水晶肴肉、水晶肴蹄作为别名。"
+        },
+        {
+          "url": "https://www.jsstb.gov.cn/ms/201211/t20121114_3368012.htm",
+          "tier": "S1",
+          "publisher": "江苏与台湾",
+          "excerpt": "江苏与台湾地方美食条目明确列肴肉、水晶肴肉、水晶肴蹄三个称呼。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f20.food_and_allergens.yangzhou-sanding",
+      "tags": [
+        "扬州富春茶社",
+        "Fuchun, Yangzhou",
+        "三丁包",
+        "Three diced fillings"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "yangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "扬州富春茶社｜三丁包里是哪三丁？",
+      "title_en": "Fuchun, Yangzhou · Three diced fillings",
+      "summary_zh": "富春茶社传统三丁包以鸡肉丁、猪肉丁和鲜笋丁为馅。竹笋只是其中一项，英文 three diced 不足以说明肉源。",
+      "summary_en": "The Fuchun filling combines diced chicken, pork and bamboo shoots. Bamboo is only one part of the traditional mix.",
+      "applicability": {
+        "who": "需核对地方食材和做法的访客",
+        "when": "下单前",
+        "conditions": [
+          "扬州富春茶社 · 三丁包里是哪三丁？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "仅限品牌历史配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这批三丁馅是鸡肉、猪肉和笋一起拌的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are chicken, pork and bamboo shoots mixed together in this batch?”",
+        "Show staff in Chinese: \"这批三丁馅是鸡肉、猪肉和笋一起拌的吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限品牌历史配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "扬州富春茶社",
+        "venue_or_area_en": "Fuchun, Yangzhou",
+        "source_scope": "heritage",
+        "item_zh": "三丁包里是哪三丁？",
+        "item_en": "Three diced fillings",
+        "documented_components_zh": [
+          "富春档案列鸡肉丁和猪肉丁",
+          "第三项是鲜笋丁，当前馅料再问"
+        ],
+        "show_staff_zh": "这批三丁馅是鸡肉、猪肉和笋一起拌的吗？",
+        "staff_question_en": "Are chicken, pork and bamboo shoots mixed together in this batch?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这批三丁馅是鸡肉、猪肉和笋一起拌的吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/4cbac9b1689b44498c33653f95dcbb35",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "富春档案列鸡肉丁和猪肉丁，第三项是鲜笋丁，当前馅料再问。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f20.food_and_allergens.yangzhou-scalded-tofu",
+      "tags": [
+        "扬州富春茶社",
+        "Fuchun, Yangzhou",
+        "烫干丝",
+        "Scalded bean curd strips"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "yangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "扬州富春茶社｜烫干丝与虾米麻油",
+      "title_en": "Fuchun, Yangzhou · Scalded bean curd strips",
+      "summary_zh": "富春烫干丝的工艺写小磨麻油、三伏秋油、姜丝和虾米。烫是处理方式，佐料另算。",
+      "summary_en": "Fuchun’s archived scalded tofu strips include sesame oil, sanfu qiuyou, ginger and dried shrimp. Scalding describes one step before seasoning.",
+      "applicability": {
+        "who": "需核对地方食材和做法的访客",
+        "when": "下单前",
+        "conditions": [
+          "扬州富春茶社 · 烫干丝与虾米麻油",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "仅限扬州富春茶社档案中的烫干丝，其他店铺及大煮干丝另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“干丝烫好后能不能先留一份，不拌麻油和虾米？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Could you set a portion aside before adding sesame oil and dried shrimp?”",
+        "Show staff in Chinese: \"干丝烫好后能不能先留一份，不拌麻油和虾米？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不等于南京其他品牌煮干丝的配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "扬州富春茶社",
+        "venue_or_area_en": "Fuchun, Yangzhou",
+        "source_scope": "heritage",
+        "item_zh": "烫干丝与虾米麻油",
+        "item_en": "Scalded bean curd strips",
+        "documented_components_zh": [
+          "烫干丝另加小磨麻油",
+          "虾米也是佐料，需拌前确认"
+        ],
+        "show_staff_zh": "干丝烫好后能不能先留一份，不拌麻油和虾米？",
+        "staff_question_en": "Could you set a portion aside before adding sesame oil and dried shrimp?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "干丝烫好后能不能先留一份，不拌麻油和虾米"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/4cbac9b1689b44498c33653f95dcbb35",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "烫干丝另加小磨麻油，虾米也是佐料，需拌前确认。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f20.food_and_allergens.yangzhou-kuilongzhu",
+      "tags": [
+        "扬州富春茶社",
+        "Fuchun, Yangzhou",
+        "魁龙珠",
+        "Kuilongzhu blend"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "yangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "扬州富春茶社｜魁龙珠是单纯花茶吗？",
+      "title_en": "Fuchun, Yangzhou · Kuilongzhu blend",
+      "summary_zh": "富春档案记魁龙珠由安徽魁针、浙江龙井与珠兰配制，珠兰用于窨茶。不能据花香认定只有花、没有茶叶。",
+      "summary_en": "The Fuchun profile combines Kuizhen, Longjing and zhulan flowers used to scent the tea. Floral aroma does not mean an all-flower infusion.",
+      "applicability": {
+        "who": "需核对地方食材和做法的访客",
+        "when": "下单前",
+        "conditions": [
+          "扬州富春茶社 · 魁龙珠是单纯花茶吗？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "未核实咖啡因数值。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这壶用了哪几种茶叶？有没有只泡花草、不用茶叶的选择？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which tea leaves are in the pot? Do you offer a leaf-free herbal infusion?”",
+        "Show staff in Chinese: \"这壶用了哪几种茶叶？有没有只泡花草、不用茶叶的选择？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实咖啡因数值。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "扬州富春茶社",
+        "venue_or_area_en": "Fuchun, Yangzhou",
+        "source_scope": "heritage",
+        "item_zh": "魁龙珠是单纯花茶吗？",
+        "item_en": "Kuilongzhu blend",
+        "documented_components_zh": [
+          "魁针与龙井是茶底组成",
+          "珠兰用于窨制，并非纯花草"
+        ],
+        "show_staff_zh": "这壶用了哪几种茶叶？有没有只泡花草、不用茶叶的选择？",
+        "staff_question_en": "Which tea leaves are in the pot? Do you offer a leaf-free herbal infusion?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这壶用了哪几种茶叶",
+          "有没有只泡花草、不用茶叶的选择"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/4cbac9b1689b44498c33653f95dcbb35",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "魁针与龙井是茶底组成，珠兰用于窨制，并非纯花草。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

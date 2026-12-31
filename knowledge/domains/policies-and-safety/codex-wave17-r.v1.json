@@ -1,0 +1,788 @@
+{
+  "version": 1,
+  "domain": "policies_safety",
+  "pack_id": "codex-wave17-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r18.policies_safety.jn-other-city",
+      "domain": "policies_safety",
+      "subtopic": "异地报警",
+      "tags": [
+        "异地报警",
+        "济南",
+        "110",
+        "area code"
+      ],
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "离开济南后怎样向事发地警方报案",
+      "title_en": "Calling the incident city after leaving Jinan",
+      "summary_zh": "在中国境内异地拨打案发地110，济南应急指南建议先拨案发地电话区号，再拨110。",
+      "summary_en": "From another mainland city the Jinan guide directs callers to dial the incident city's area code followed by 110.",
+      "applicability": {
+        "who": "济南相关旅客",
+        "when": "离开济南后怎样向事发地警方报案",
+        "conditions": [
+          "在中国境内异地拨打案发地110，济南应急指南建议先拨案发地电话区号，再拨110"
+        ],
+        "limitations": [
+          "不推断国际线路可用或能自动定位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说清时间、方位、姓名和联系方式，不知路名可报公交站或建筑物。",
+        "「事情发生在济南这个车站旁，我现在已到外地。」"
+      ],
+      "actionable_steps_en": [
+        "Give the time, location, name and callback details. Use a bus stop or landmark if needed.",
+        "“It happened near this station in Jinan. I am now in another city.”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断国际线路可用或能自动定位。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "异地用事发地区号加110",
+        "procedure": "可报公交站并提供时间和回电信息"
+      },
+      "sources": [
+        {
+          "url": "https://jnsafety.jinan.gov.cn/col34045/art/2024/art_34045_2923473.html",
+          "publisher": "济南市应急管理局",
+          "tier": "S1",
+          "excerpt": "从异地拨打案发地110先加当地电话区号，可报地标和联系方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r18.policies_safety.silent-report",
+      "domain": "policies_safety",
+      "subtopic": "短信报警",
+      "tags": [
+        "短信报警",
+        "无法出声",
+        "12110",
+        "SMS"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "暂时不能安全讲话时怎样发报警短信",
+      "title_en": "Reporting by text when speaking is unsafe",
+      "summary_zh": "能安全讲话时优先拨110。不能安全出声但能发短信时，可向12110简述地点、时间和正在发生的危险，并注明能否接电话。短信是辅助渠道，不保证及时送达。",
+      "summary_en": "Call 110 if it is safe to speak. If you can safely text but not speak, send 12110 the exact location, time, what is happening and whether a call back is safe. SMS is a supplementary channel and delivery may be delayed.",
+      "applicability": {
+        "who": "无法出声相关旅客",
+        "when": "暂时不能安全讲话时怎样发报警短信",
+        "conditions": [
+          "公安短信报警12110是补充渠道，能安全通话优先110"
+        ],
+        "limitations": [
+          "不保证漫游短信送达、实时响应或外语识别。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若安全，先将提示音设为静音。把括号替换为真实情况，只写实际发生的事。",
+        "「我在【城市、详细地址或地标】。现在是【时间】，发生了【具体情况】。我不能安全接听来电，请短信联系。」"
+      ],
+      "actionable_steps_en": [
+        "If safe, silence notifications. Replace the placeholders with accurate details and describe only what happened.",
+        "“I’m at [city and exact address or landmark]. It’s [time]. [Describe what is happening.] It is unsafe for me to answer a call. Please text.”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证漫游短信送达、实时响应或外语识别。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "12110为辅助渠道，能安全讲话优先110",
+        "procedure": "地址、危险和不能接回电都应写清"
+      },
+      "sources": [
+        {
+          "url": "https://www.jingyuan.gov.cn/zfxxgk/bmhxzxxgk/xzxxgk/bwz/fdzdgknr/yjxx/art/2023/art_3b0aa1760b8541c9b74da370e1e9c28a.html",
+          "publisher": "靖远县人民政府",
+          "tier": "S1",
+          "excerpt": "写明地址、事件及能否接电话，注意提示音。"
+        },
+        {
+          "url": "https://www.jcgov.gov.cn/dtxx/zxts/202303/t20230328_1771725.shtml",
+          "publisher": "晋城市人民政府",
+          "tier": "S1",
+          "excerpt": "12110定位为辅助方式，可加电话区号末三位。"
+        }
+      ],
+      "conflicts": [
+        "地方提示提及短信后缀，示例不足以据此推算全国各市的投递号码。不在未确认城市时拼接区号。"
+      ],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r18.policies_safety.sz-foreign-police",
+      "domain": "policies_safety",
+      "subtopic": "多语报警",
+      "tags": [
+        "多语报警",
+        "深圳110",
+        "视频接警",
+        "interpreter"
+      ],
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳遇险时用俄语请求接警协助",
+      "title_en": "Requesting Russian assistance from Shenzhen police",
+      "summary_zh": "深圳110接警中心公布的视频接警舱支持英、法、俄、日等语言实时翻译，也有英语接警人员。",
+      "summary_en": "Shenzhen police report English-speaking operators and video booths supporting real-time translation in English, French, Russian and Japanese among other languages.",
+      "applicability": {
+        "who": "深圳110相关旅客",
+        "when": "深圳遇险时用俄语请求接警协助",
+        "conditions": [
+          "深圳110接警中心公布的视频接警舱支持英、法、俄、日等语言实时翻译，也有英语接警人员"
+        ],
+        "limitations": [
+          "技术能力不等于每次都有人工俄语或自动开启视频。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拨110先说位置和危险，说明语种，按接警员指示保持通话。",
+        "「我说俄语，在这里被人跟踪，请帮我转接。」"
+      ],
+      "actionable_steps_en": [
+        "Call 110, give your location and danger, name your language and follow the operator's directions.",
+        "“I speak Russian. I am being followed here. Please help me communicate.”"
+      ],
+      "pitfalls_or_warnings": [
+        "技术能力不等于每次都有人工俄语或自动开启视频。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "拨深圳110先说明位置危险",
+        "procedure": "视频接警舱支持俄语翻译但不保证人工"
+      },
+      "sources": [
+        {
+          "url": "https://ga.sz.gov.cn/szsgajgkml/szsgajgkml/qt/gzdt/content/post_12681894.html",
+          "publisher": "深圳市公安局",
+          "tier": "S1",
+          "excerpt": "深圳警方公布英语接警培训及视频接警舱英法俄日等实时翻译能力。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r18.policies_safety.bj-night-language",
+      "domain": "policies_safety",
+      "subtopic": "紧急热线",
+      "tags": [
+        "紧急热线",
+        "北京",
+        "119",
+        "120",
+        "电话翻译"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京深夜打紧急热线能否要求德语",
+      "title_en": "Requesting German on a Beijing emergency call at night",
+      "summary_zh": "火情立即拨119，先报准确位置和火情。北京外办2022年资料列110、119、120免费电话翻译，英语每日24小时，德语当时每日8小时。可请求德语协助，但不能保证深夜有德语服务。",
+      "summary_en": "Call 119 immediately for a fire. Give the exact location and describe the fire. Beijing’s 2022 guidance listed free interpretation on 110, 119 and 120, with English available around the clock and German for eight hours a day. Ask for German, but do not rely on it overnight.",
+      "applicability": {
+        "who": "北京相关旅客",
+        "when": "北京深夜打紧急热线能否要求德语",
+        "conditions": [
+          "北京外办介绍110、119、120可提供免费电话翻译，列有英语、德语等。未核实德语当夜值班。"
+        ],
+        "limitations": [
+          "外办介绍未给德语当日班表，勿等待翻译再报警。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不要等待翻译才报警。报清起火地点并说明希望使用的语言。",
+        "「【区、街道、门牌或地标】起火了。能帮我联系德语或英语翻译吗？」"
+      ],
+      "actionable_steps_en": [
+        "Report the fire without waiting for an interpreter. Give the location first.",
+        "“There is a fire at [district, street, number or landmark]. Can you connect a German or English interpreter?”"
+      ],
+      "pitfalls_or_warnings": [
+        "外办介绍未给德语当日班表，勿等待翻译再报警。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "火情立即拨119并说明位置",
+        "procedure": "北京紧急热线有德语等电话翻译，夜间德语未核实"
+      },
+      "sources": [
+        {
+          "url": "https://wb.beijing.gov.cn/home/wswm/yyhj/smjwy/202208/t20220822_2797226.html",
+          "publisher": "北京市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "北京外办介绍110、119、120和12345的免费电话翻译与不同服务时长。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r18.policies_safety.danger-transfer",
+      "domain": "policies_safety",
+      "subtopic": "紧急转接",
+      "tags": [
+        "紧急转接",
+        "政务求助",
+        "12345",
+        "110"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "市政投诉突然变成人身险情怎么办",
+      "title_en": "When a public service complaint becomes dangerous",
+      "summary_zh": "12345处理非紧急政务诉求。公共设施已危及安全、需警方参与时拨110。职责交叉可三方沟通，协商仍不明由首接平台先受理，紧急险情由110先处置。",
+      "summary_en": "12345 handles routine public service requests. Call 110 for an immediate public hazard requiring police. Both lines may confer with you. If responsibility remains unclear the first line takes the request and police prioritize imminent danger.",
+      "applicability": {
+        "who": "政务求助相关旅客",
+        "when": "市政投诉突然变成人身险情怎么办",
+        "conditions": [
+          "12345处理非紧急政务诉求"
+        ],
+        "limitations": [
+          "不保证三方通话或到场时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "立即说清新增危险、人员和具体位置。",
+        "「刚投诉的设施现在正在坠落，有行人经过，请马上联系警方。」"
+      ],
+      "actionable_steps_en": [
+        "Describe the new danger, people at risk and exact spot immediately.",
+        "“Parts of the structure are now falling near pedestrians. Please alert police immediately.”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证三方通话或到场时间。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "出现危及安全险情应立即联系110",
+        "procedure": "职责交叉可三方沟通，仍不清首接先受理"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202205/t20220516_2711529.html",
+          "publisher": "国务院办公厅（北京市政府转载）",
+          "tier": "S1",
+          "excerpt": "职责交叉可三方沟通，协商不明首接先受理，危及安全时警方先处置。"
+        },
+        {
+          "url": "https://gat.hubei.gov.cn/bmdt/dtyw/202311/t20231116_4948107.shtml",
+          "publisher": "湖北省公安厅",
+          "tier": "S1",
+          "excerpt": "湖北公安列举公共设施险情和非警务诉求分流。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r18.policies_safety.es-beijing-emergency",
+      "domain": "policies_safety",
+      "subtopic": "领事值班",
+      "tags": [
+        "领事值班",
+        "西班牙公民",
+        "Pekín",
+        "emergencia consular"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西班牙人在北京受困时何时找值班领事",
+      "title_en": "When Spanish visitors in Beijing can call the duty consul",
+      "summary_zh": "西班牙公民在北京遇事故、暴力、自然灾害或失证致严重无助，可全天联系领事紧急电话 +86 13911461886。",
+      "summary_en": "Spanish citizens in Beijing facing danger or serious distress after accidents, violence, disasters or document loss may call +86 13911461886 at any hour.",
+      "applicability": {
+        "who": "西班牙公民相关旅客",
+        "when": "西班牙人在北京受困时何时找值班领事",
+        "conditions": [
+          "西班牙公民在北京遇事故、暴力、自然灾害或失证致严重无助，可全天联系领事紧急电话 +86 13911461886"
+        ],
+        "limitations": [
+          "只限领事紧急协助，不能替代当地救援。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明国籍、地点和紧急困难，普通签证、公证问题转常规渠道。",
+        "「我在北京遇到事故，急需联系西班牙领事。」"
+      ],
+      "actionable_steps_en": [
+        "Give nationality, location and urgent need. Use regular channels for visa or notarial questions.",
+        "“I have had an accident in Beijing and urgently need the Spanish consul.”"
+      ],
+      "pitfalls_or_warnings": [
+        "只限领事紧急协助，不能替代当地救援。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "北京领事紧急电话+86 13911461886全天",
+        "procedure": "常规签证咨询不受理"
+      },
+      "sources": [
+        {
+          "url": "https://www.exteriores.gob.es/Consulados/pekin/es/ServiciosConsulares/Paginas/index.aspx?scca=Emergencia+Consular&scco=China&scd=225&scs=Asistencia+en+caso+de+emergencia",
+          "publisher": "西班牙驻北京总领事馆",
+          "tier": "S1",
+          "excerpt": "北京领区值班电话受理严重危险和失助，不答一般签证等常规手续。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r18.policies_safety.es-shanghai-detained",
+      "domain": "policies_safety",
+      "subtopic": "领事联络",
+      "tags": [
+        "领事联络",
+        "西班牙公民",
+        "Shanghai",
+        "detención"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西班牙公民在上海被拘后怎样联系领事",
+      "title_en": "Contacting Spain's consul after detention in Shanghai",
+      "summary_zh": "在上海被拘的西班牙公民可要求拨 +86 13916547726 联系领事。本人授权后可安排领事探访。",
+      "summary_en": "Spanish nationals detained in Shanghai can request contact with their consul on +86 13916547726. A consular visit requires the detainee’s authorization.",
+      "applicability": {
+        "who": "西班牙公民相关旅客",
+        "when": "西班牙公民在上海被拘后怎样联系领事",
+        "conditions": [
+          "在上海被拘的西班牙公民可要求拨 +86 13916547726 联系领事"
+        ],
+        "limitations": [
+          "不能承诺释放、探视时间或法律结果。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "可要求律师名单供参考，领馆不能推荐指定律师。",
+        "「我希望联系西班牙领事，并了解探访安排。」"
+      ],
+      "actionable_steps_en": [
+        "Ask for a list of lawyers for information. The consulate cannot recommend a particular one.",
+        "“I wish to contact the Spanish consul and ask about a visit.”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能承诺释放、探视时间或法律结果。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "可要求联系+86 13916547726，探访需本人授权",
+        "procedure": "可提供律师名单但不能推荐指定律师"
+      },
+      "sources": [
+        {
+          "url": "https://www.exteriores.gob.es/Consulados/shanghai/es/ServiciosConsulares/Paginas/index.aspx?scca=Emergencia+Consular&scco=China&scd=266&scs=Detenidos",
+          "publisher": "西班牙驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "被拘者可要求联系领事，探访须授权，不能推荐特定律师。"
+        },
+        {
+          "url": "https://www.exteriores.gob.es/Consulados/shanghai/es/Consulado/Paginas/Horario%2C-Localizacion-y-Contacto.aspx",
+          "publisher": "西班牙驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "上海领区紧急专线号码。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r18.policies_safety.es-family-consent",
+      "domain": "policies_safety",
+      "subtopic": "领事隐私",
+      "tags": [
+        "领事隐私",
+        "西班牙公民家属",
+        "familiares",
+        "detenidos"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海被拘西班牙人的亲属能直接问到详情吗",
+      "title_en": "What relatives can learn about a Spanish detainee in Shanghai",
+      "summary_zh": "亲友问询时，西班牙驻上海总领馆先征询被拘者。只有本人明确授权才会告知有关情况。",
+      "summary_en": "Spain's Shanghai consulate checks with the detainee first. It can disclose detention details to relatives or close contacts only with express authorization.",
+      "applicability": {
+        "who": "西班牙公民家属相关旅客",
+        "when": "上海被拘西班牙人的亲属能直接问到详情吗",
+        "conditions": [
+          "亲友问询时，西班牙驻上海总领馆先征询被拘者"
+        ],
+        "limitations": [
+          "亲属关系不能代替明确授权，不索取私人资料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请领馆征询授权，再询问可行的通信和探访安排。",
+        "「请先征得本人同意，再告诉我可以怎么联系他。」"
+      ],
+      "actionable_steps_en": [
+        "Ask the mission to seek consent and then explain communication and visiting options.",
+        "“Please seek his consent before telling me how I can reach him.”"
+      ],
+      "pitfalls_or_warnings": [
+        "亲属关系不能代替明确授权，不索取私人资料。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "亲属问询须先征得被拘者明确授权",
+        "procedure": "同意后可告知沟通或探访方式"
+      },
+      "sources": [
+        {
+          "url": "https://www.exteriores.gob.es/Consulados/shanghai/es/ServiciosConsulares/Paginas/index.aspx?scca=Emergencia+Consular&scco=China&scd=266&scs=Detenidos",
+          "publisher": "西班牙驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "向亲友通报被拘情况及联系探访可能性须先取得被拘者明确授权。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r18.policies_safety.sg-jiangxi-night",
+      "domain": "policies_safety",
+      "subtopic": "领事值班",
+      "tags": [
+        "领事值班",
+        "新加坡公民",
+        "Xiamen",
+        "江西"
+      ],
+      "cities": [
+        "ganzhou",
+        "nanchang",
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新加坡旅客在赣州夜间紧急求助",
+      "title_en": "Singapore consular emergencies in Ganzhou at night",
+      "summary_zh": "福建和江西均属新加坡驻厦门总领馆。常规时间周一至周五8:30–12:30、13:30–17:00，非办公时间急需领事帮助拨 +86 13806071221。",
+      "summary_en": "Singapore's Xiamen mission covers Jiangxi and Fujian. Regular hours are Monday to Friday 08:30–12:30 and 13:30–17:00. Call +86 13806071221 for urgent consular help after hours.",
+      "applicability": {
+        "who": "新加坡公民相关旅客",
+        "when": "新加坡旅客在赣州夜间紧急求助",
+        "conditions": [
+          "福建和江西均属新加坡驻厦门总领馆"
+        ],
+        "limitations": [
+          "仅限紧急领事求助，不代表夜间开门。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说清人在江西，普通询问改走办公渠道。",
+        "「我是新加坡人，在赣州遇到紧急情况，请帮我联系厦门值班员。」"
+      ],
+      "actionable_steps_en": [
+        "Give your location in Jiangxi. Keep routine enquiries for office hours.",
+        "“I'm Singaporean and need the Xiamen duty officer for an emergency in Ganzhou.”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限紧急领事求助，不代表夜间开门。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "江西属厦门，急事拨+86 13806071221",
+        "procedure": "值班不处理一般查询"
+      },
+      "sources": [
+        {
+          "url": "https://chengdu.mfa.gov.sg/consular-services/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "非办公时间值班电话只处理紧急领事事务。"
+        },
+        {
+          "url": "https://chengdu.mfa.gov.sg/contact-details-of-missions-in-china/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "福建和江西同属厦门总领馆，公布办公时间和紧急联系。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r18.policies_safety.sg-hunan-hubei",
+      "domain": "policies_safety",
+      "subtopic": "跨区领保",
+      "tags": [
+        "跨区领保",
+        "新加坡公民",
+        "Hunan",
+        "Hubei"
+      ],
+      "cities": [
+        "changsha",
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新加坡旅客从长沙到武汉后领事值班归谁",
+      "title_en": "Singapore duty contacts when crossing from Hunan to Hubei",
+      "summary_zh": "湖南由广州总领馆负责，紧急电话 +86 13922296253。到湖北后对应北京使馆 +86 13910755251。",
+      "summary_en": "Hunan is covered by Guangzhou on +86 13922296253. In Hubei contact the Beijing embassy on +86 13910755251 for an emergency.",
+      "applicability": {
+        "who": "新加坡公民相关旅客",
+        "when": "新加坡旅客从长沙到武汉后领事值班归谁",
+        "conditions": [
+          "湖南由广州总领馆负责，紧急电话 +86 13922296253"
+        ],
+        "limitations": [
+          "非办公时段值班不受理普通咨询，不代替当地报警。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报当前所在地。另可联系新加坡外交部领事响应中心 +65 63798800。",
+        "「我们已到武汉，需要新加坡领事紧急帮助。」"
+      ],
+      "actionable_steps_en": [
+        "Give your current location. The Singapore MFA Consular Response Centre is at +65 63798800.",
+        "“We have reached Wuhan and need urgent Singapore consular help.”"
+      ],
+      "pitfalls_or_warnings": [
+        "非办公时段值班不受理普通咨询，不代替当地报警。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "湖南属广州，湖北属北京",
+        "procedure": "武汉紧急联系+86 13910755251"
+      },
+      "sources": [
+        {
+          "url": "https://chengdu.mfa.gov.sg/contact-details-of-missions-in-china/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "湖南属广州而湖北属北京，另有外交部响应中心。"
+        },
+        {
+          "url": "https://chengdu.mfa.gov.sg/consular-services/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "非办公时间紧急电话清单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r18.policies_safety.sg-disaster-contact",
+      "domain": "policies_safety",
+      "subtopic": "灾害联络",
+      "tags": [
+        "灾害联络",
+        "新加坡公民",
+        "eRegister",
+        "MFA"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新加坡旅客担心台风时如何留下行程联系资料",
+      "title_en": "Registering a China trip with Singapore MFA before a storm",
+      "summary_zh": "新加坡外交部中国旅行页的 eRegister 行程登记可方便外交部在自然灾害等紧急事件中联系旅客，必要时协助。",
+      "summary_en": "The eRegister link on Singapore MFA's China page lets the ministry contact travellers in a disaster and assist if needed.",
+      "applicability": {
+        "who": "新加坡公民相关旅客",
+        "when": "新加坡旅客担心台风时如何留下行程联系资料",
+        "conditions": [
+          "新加坡外交部中国旅行页的 eRegister 行程登记可方便外交部在自然灾害等紧急事件中联系旅客，必要时协助"
+        ],
+        "limitations": [
+          "登记不等于报案、撤离预约或保证救援。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前和旅途中查看当地气象信息，遵从当地部门指引。",
+        "「附近哪里能看到当地发布的天气和应急通知？」"
+      ],
+      "actionable_steps_en": [
+        "Monitor local forecasts before and during travel and follow local instructions.",
+        "“Where can I see official local forecasts and emergency notices?”"
+      ],
+      "pitfalls_or_warnings": [
+        "登记不等于报案、撤离预约或保证救援。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "新加坡外交部中国页eRegister可登记行程便于灾时联系",
+        "procedure": "查看当地天气并听从当地官方指引"
+      },
+      "sources": [
+        {
+          "url": "https://www.mfa.gov.sg/travelling-overseas/travel-advisories-notices-and-visa-information/china/",
+          "publisher": "新加坡外交部",
+          "tier": "S1",
+          "excerpt": "新加坡外交部中国页提供行程登记以便灾时联系，提醒留意当地天气和官方指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r18.policies_safety.bj-admin-interpret",
+      "domain": "policies_safety",
+      "subtopic": "政务翻译",
+      "tags": [
+        "政务翻译",
+        "北京12345",
+        "外籍护照",
+        "GO BEIJING"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京政务活动页面不收护照时如何用外语求助",
+      "title_en": "Language support for a Beijing public event form that rejects passports",
+      "summary_zh": "北京12345受理非紧急政务诉求。市政府2026年10月介绍八语全天服务，英语有专席，其他语种可转北外多语言服务中心三方沟通。",
+      "summary_en": "Beijing's 12345 handles non-urgent public service issues. An October 2026 report describes eight languages around the clock, with dedicated English staff and three-way calls via BFSU for other languages.",
+      "applicability": {
+        "who": "北京12345相关旅客",
+        "when": "北京政务活动页面不收护照时如何用外语求助",
+        "conditions": [
+          "北京12345受理非紧急政务诉求"
+        ],
+        "limitations": [
+          "报道个案不承诺系统修改、名额、回电时限或紧急救援。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明活动名称及表单阻碍，询问其他报名入口。",
+        "「我用护照无法报名，能帮我联系主办部门吗？」"
+      ],
+      "actionable_steps_en": [
+        "Describe the event and form error. Ask about another registration route.",
+        "“The form rejects my passport. Could you help me reach the organiser?”"
+      ],
+      "pitfalls_or_warnings": [
+        "报道个案不承诺系统修改、名额、回电时限或紧急救援。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "非紧急政务可找北京12345，2026年报道八语全天",
+        "procedure": "英语专席，其他语种可通过北外三方通话"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/srpc/lt/ltsd/202610/t20261012_4898789.html",
+          "publisher": "北京市人民政府门户网站（新华社报道）",
+          "tier": "S1",
+          "excerpt": "2026年10月披露12345八语全天，其他语种可由北外志愿者三方通话，报道曾处理活动护照录入问题。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202205/t20220516_2711529.html",
+          "publisher": "国务院办公厅（北京市政府转载）",
+          "tier": "S1",
+          "excerpt": "政务服务限非紧急事项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

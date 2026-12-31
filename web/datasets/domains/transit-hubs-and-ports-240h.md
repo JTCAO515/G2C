@@ -7,12 +7,204 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/transit-hubs-and-ports-240h.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `607c05c32c14f4a3042f4764f9bdc65133be6cf2fb66037da417e7ce86031f1c`
-- **Entries**: 60 (5 packs · 54 official_fact · 6 community_experience · S1=51, S2=3, S3=6)
-- **Latest checked**: 2026-12-29
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
+- **Domain SHA-256**: `d939a2f3c8c5b444195ecfc4039d0ad59b68f6fede7ec82355e0c03c5aaa77f2`
+- **Entries**: 74 (6 packs · 68 official_fact · 6 community_experience · S1=65, S2=3, S3=6)
+- **Latest checked**: 2026-12-30
 
-## Entries (60)
+## Entries (74)
+
+### Tokyo via Fuzhou, through bags still need customs reconfirmation (东京经福州转国内，行李直挂后还要找谁)
+- **ID**: `cdx_t11.transit_hubs_240h.foc-inbound-reconfirm` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: fuzhou
+- **Summary (EN)**: From Tokyo to a domestic XiamenAir flight via Fuzhou in the same operating day, confirmed through service normally avoids bag reclaim. After entry checks, contact staff in the transfer waiting area for customs reconfirmation of checked bags.
+- **Summary (ZH)**: 东京始发、同运行日转厦航境内航班，已办一票到底及行李直挂的旅客按指南无需常规提取重托。但入境联检后仍要在中转旅客等待区联系工作人员进行行李通关再确认。
+- **Actionable steps**:
+  - Confirm through travel on one ticket or booking, all flights operated by XiamenAir, and processing at origin. Codeshares and charters are excluded.
+  - Check the bag tag and follow immigration and customs instructions.
+  - At the transfer waiting area confirm baggage clearance and the onward pass before domestic security. Without through handling, reclaim and recheck as instructed.
+- **Pitfalls / warnings**:
+  - 若未办直挂，普通流程包括提取行李、过海关及续程值机。不能凭行李条跳过查验。
+- **Sources**:
+  - [S1] 厦门航空·福州枢纽中转服务: https://www.xiamenair.com/zh-ww/article-detail?articleLink=/cms-i18n-ow/cms-zh-ww/channels/2857.json
+
+### XiamenAir in Fuzhou, does midnight break a same-day connection? (福州凌晨转厦航，过了零点还属于当日吗)
+- **ID**: `cdx_t11.transit_hubs_240h.foc-operating-day` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: fuzhou
+- **Summary (EN)**: At Fuzhou, XiamenAir defines one operating day as 05:00 to 04:59 the next day. Compare scheduled arrival and departure. This matters for listed same-day connections such as Singapore via Fuzhou to a domestic flight.
+- **Summary (ZH)**: 厦航福州枢纽把 05:00 至次日 04:59 算作同一运行日。按前段计划落地和后段计划起飞比较。新加坡入福州转境内的当日通程服务可按此口径核对。
+- **Actionable steps**:
+  - Confirm through travel on one ticket or booking, all flights operated by XiamenAir, and processing at origin. Codeshares and charters are excluded.
+  - Compare both scheduled local dates and times against the 05:00 boundary.
+  - If they span operating days, check baggage and check-in separately. This clock cannot determine immigration status.
+- **Pitfalls / warnings**:
+  - 不按实际延误时间重算。此定义不适用于边检停留期限或其他枢纽。
+- **Sources**:
+  - [S1] 厦门航空·福州枢纽中转服务: https://www.xiamenair.com/zh-ww/article-detail?articleLink=/cms-i18n-ow/cms-zh-ww/channels/2857.json
+
+### Fuzhou arrivals, does staying in T2 mean bags transfer automatically? (国际到福州转国内，两个航班都在 T2 就能直挂吗)
+- **ID**: `cdx_t11.transit_hubs_240h.foc-operator-terminal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: fuzhou
+- **Summary (EN)**: Fuzhou’s 16 September 2026 plan assigns international and regional flights plus domestic flights operated by XiamenAir, Hebei Airlines and Jiangxi Air to T2. Other domestic operators were assigned T1. Sharing a terminal does not confer through baggage.
+- **Summary (ZH)**: 福州 2026 年 9 月 16 日分区指引把国际及港澳台航班和厦航、河北航、江西航实际承运的国内航班列在 T2。其余国内航司列在 T1。楼层分配不能证明联程行李服务。
+- **Actionable steps**:
+  - Read the operating carrier and verify the terminal on the live board.
+  - Follow entry and baggage instructions. If not checked through, reclaim and check in with the onward carrier.
+- **Pitfalls / warnings**:
+  - 河北航、江西航国内航班与厦航同楼，不能据此套用厦航自营通程条件。
+- **Sources**:
+  - [S1] 福州新区管委会·长乐机场T2运营分区: https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202609/t20260918_5373186.htm
+  - [S1] 厦门航空·福州枢纽中转服务: https://www.xiamenair.com/zh-ww/article-detail?articleLink=/cms-i18n-ow/cms-zh-ww/channels/2857.json
+
+### Auckland via Haikou to Beijing Daxing, does a terminal change mean bag reclaim? (奥克兰经海口转北京大兴，换楼一定要重托吗)
+- **ID**: `cdx_t11.transit_hubs_240h.hak-auckland-terminal-bags` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: haikou
+- **Summary (EN)**: The first cross-terminal through service announced at Meilan on 26 June 2026 covers the Capital Airlines and Hainan Airlines Beijing Daxing–Haikou–Auckland pairing in both directions. If processed at origin, the airport transfers the bags and passengers change terminals separately.
+- **Summary (ZH)**: 美兰机场 2026 年 6 月 26 日首阶段跨楼通程服务列首都航空与海南航空北京大兴往返海口、奥克兰的组合。已在始发站办妥对应通程时，行李由机场转运，人按指示换楼。
+- **Actionable steps**:
+  - Confirm both operators and the bag tag destination.
+  - Complete required immigration, customs and security checks. Confirm bag status before taking the free shuttle to the onward terminal.
+- **Pitfalls / warnings**:
+  - 不能从同集团或同订票网站推断已办通程。本人仍须完成入境、海关和安检手续。
+- **Sources**:
+  - [S1] 海口江东新区管理局·美兰机场中转信息: https://jdxq.haikou.gov.cn/xinwen/2026/show-11241.html
+
+### Haikou international check-in overnight, B10 or A13? (海口国际出发凌晨值机，B10 和 A13 怎么分)
+- **ID**: `cdx_t11.transit_hubs_240h.hak-overnight-counter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: haikou
+- **Summary (EN)**: Meilan lists T2 international and regional night desks B10 for Hainan Airlines and A13 for other airlines. The published 16:00–04:00 window serves applicable departures before 07:00 the next day.
+- **Summary (ZH)**: 美兰机场公布的 T2 夜间国际及地区值机柜台，海航在 B10、其他航司在 A13。所列时段 16:00 至次日 04:00，可办次日 07:00 前起飞的适用航班。
+- **Actionable steps**:
+  - Check the operating airline and local date using the window that began the previous afternoon.
+  - Ask the assigned desk to confirm eligibility and bag-drop deadlines. The 04:00 desk closing time is not your check-in deadline.
+- **Pitfalls / warnings**:
+  - 04:00 不是所有航班的截载时刻。07:00 整和更晚航班不能直接套用。
+- **Sources**:
+  - [S1] 海口江东新区管理局·美兰机场中转信息: https://jdxq.haikou.gov.cn/xinwen/2026/show-11241.html
+
+### Haikou overnight, reaching Hainan Airlines international departures from T1 (海口凌晨从 T1 换 T2，海航国际出发去哪等车)
+- **ID**: `cdx_t11.transit_hubs_240h.hak-overnight-shuttle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: haikou
+- **Summary (EN)**: Hainan Airlines lists a 24-hour free shuttle at level 1 door 3 in both terminals at Meilan. Check posted departures. HU international and regional check-in is at island B in T2.
+- **Summary (ZH)**: 海航指南列美兰两楼免费摆渡车在 T1、T2 各自一楼 3 号门乘坐，24 小时运行，以现场发车标识为准。海航国际及地区航班柜台在 T2 的 B 岛。
+- **Actionable steps**:
+  - Check bag reclaim and the onward local date first.
+  - Take the shuttle from T1 level 1 door 3. At T2 check island B opening and flight-specific deadlines.
+- **Pitfalls / warnings**:
+  - 摆渡全天运行不表示值机柜台全天开放，也不证明托运行李自动换楼。
+- **Sources**:
+  - [S1] 海南航空·海口国际及地区中转: https://www.hnair.com/dachenghaihang/zzfw/gjdqhbzz/hkgjjdqzz/201905/t20190524_38459.html
+
+### Hong Kong via Hangzhou to Harbin, printing the domestic pass (香港经杭州飞哈尔滨，行李直挂后还要重打登机牌吗)
+- **ID**: `cdx_t11.transit_hubs_240h.hgh-mf-harbin` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hangzhou
+- **Summary (EN)**: For the eligible same-day XiamenAir transfer from Hong Kong via Hangzhou to Harbin, complete entry formalities, reprint the domestic pass at the XiamenAir transfer desk and contact staff in the waiting area about baggage clearance.
+- **Summary (ZH)**: 厦航同日香港经杭州至哈尔滨的指定直挂服务，办理入境后须按指引到中转厅厦航国内值机柜台重打登机牌，并在中转旅客等待区联系工作人员确认行李通关。
+- **Actionable steps**:
+  - Confirm through travel on one ticket or booking, all flights operated by XiamenAir, and processing at origin. Codeshares and charters are excluded.
+  - Show the first boarding pass and bag receipt to the domestic transfer desk after entry.
+  - Follow customs and security instructions. The airline lists a 150-minute minimum for this direction.
+- **Pitfalls / warnings**:
+  - 此方向厦航列最短衔接150分钟。不可套到其他目的地或认定一定赶上。
+- **Sources**:
+  - [S1] 厦门航空·杭州中转枢纽服务: https://www.xiamenair.com/zh-ww/article-detail?articleLink=/cms-i18n-ow/cms-zh-ww/channels/16201.json
+
+### Shenzhen via Hangzhou to Osaka, finding the international boarding pass desk (深圳经杭州去大阪，T3 到达后去哪里补国际登机牌)
+- **ID**: `cdx_t11.transit_hubs_240h.hgh-osaka-reprint` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hangzhou
+- **Summary (EN)**: On eligible same-day XiamenAir services from Shenzhen via Hangzhou to Osaka, through bags need no routine recheck. Reprint the international pass at the XiamenAir desk in the T4 transfer hall. From T3 take the inter-terminal passage.
+- **Summary (ZH)**: 符合厦航深圳经杭州当日转大阪直挂条件时，不需自行提箱重托，但要在 T4 中转厅厦航国际值机柜台重打登机牌。若国内段到 T3，先走跨楼通道。
+- **Actionable steps**:
+  - Confirm through travel on one ticket or booking, all flights operated by XiamenAir, and processing at origin. Codeshares and charters are excluded.
+  - Confirm the arrival terminal and travel documents.
+  - Collect the new pass in T4 and complete departure controls. Transfer processing opens two hours before departure. XiamenAir lists a 120-minute minimum.
+- **Pitfalls / warnings**:
+  - 机场列该中转厅在续程起飞前两小时开始办理，非关柜时间。航司列该方向最短衔接120分钟。
+- **Sources**:
+  - [S1] 厦门航空·杭州中转枢纽服务: https://www.xiamenair.com/zh-ww/article-detail?articleLink=/cms-i18n-ow/cms-zh-ww/channels/16201.json
+  - [S1] 杭州萧山国际机场: https://www.hzairport.com/ride/transfer.html
+
+### Hainan Airlines after midnight, is under 24 hours enough for through bags? (海航转次日凌晨国际航班，少于 24 小时就能直挂吗)
+- **ID**: `cdx_t11.transit_hubs_240h.hu-next-morning-query` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: haikou, changsha, chongqing
+- **Summary (EN)**: Hainan Airlines normally compares the scheduled arrival and onward departure calendar dates. Selected early next-day international or regional departures are exceptions. Route approval, station capability and minimum connection time also matter.
+- **Summary (ZH)**: 海航国际及地区行李直达查询按前段计划到达与后段计划起飞在同一天判断。部分次日凌晨出港班次例外。航线批准、两地保障能力和最短衔接时间都影响适用性。
+- **Actionable steps**:
+  - Ask Hainan Airlines to check the exact revised flights and airports for an overnight exception.
+  - At origin confirm any customs inspection authorization and the bag tag destination. Ask where to reclaim and recheck if not through.
+- **Pitfalls / warnings**:
+  - 不能套厦航福州运行日定义。换季、变更航班号或时刻后须重新确认。
+- **Sources**:
+  - [S1] 海南航空·国际及地区行李直达查询: https://new.hnair.com/hainanair/ibe/common/throughCheckIn.do
+
+### Hangzhou via Quanzhou, why visit island F with a through bag? (杭州经泉州出境，行李直挂为何还要去 F 岛)
+- **ID**: `cdx_t11.transit_hubs_240h.jjn-international-island-f` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: quanzhou
+- **Summary (EN)**: For an eligible connection from Hangzhou via Quanzhou to an international or regional flight within 24 hours, a through bag can stay checked. When onward check-in opens, use island F in international departures by door 4 at Quanzhou.
+- **Summary (ZH)**: 从杭州经泉州 24 小时内接厦航国际或地区航班，已获行李直挂的旅客通常无需取箱。待续程开放办理后，到泉州机场 4 号门国际出发厅 F 岛办理联程值机。
+- **Actionable steps**:
+  - Confirm through travel on one ticket or booking, all flights operated by XiamenAir, and processing at origin. Codeshares and charters are excluded.
+  - Keep the inbound boarding pass and check when onward processing opens.
+  - Use door 4, island F, then follow departure controls.
+- **Pitfalls / warnings**:
+  - 行李直挂不能代替证件审核、续程值机及出境手续。
+- **Sources**:
+  - [S1] 厦门航空·泉州枢纽中转服务: https://www.xiamenair.com/zh-ww/article-detail?articleLink=/cms-i18n-ow/cms-zh-ww/channels/16199.json
+
+### Manila via Quanzhou, where to wait for a through bag (马尼拉经泉州转国内，直挂箱子在哪里等放行)
+- **ID**: `cdx_t11.transit_hubs_240h.jjn-manila-hold` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: quanzhou
+- **Summary (EN)**: XiamenAir lists Manila, Singapore, Kuala Lumpur and Macao for eligible domestic connections within 24 hours at Quanzhou. With confirmed through processing, follow entry and customs procedures and wait for baggage clearance in the international arrivals transfer waiting area.
+- **Summary (ZH)**: 厦航列马尼拉、新加坡、吉隆坡、澳门始发，24 小时内在泉州接厦航境内航班可核办通程。已办妥者通常无需提箱重托，完成入境和海关手续后仍要在国际进港旅客中转等候区等查验完成。
+- **Actionable steps**:
+  - Confirm through travel on one ticket or booking, all flights operated by XiamenAir, and processing at origin. Codeshares and charters are excluded.
+  - Keep both passes and the bag receipt.
+  - Wait for clearance before proceeding. The airline window is not immigration permission.
+- **Pitfalls / warnings**:
+  - 该24小时是航空服务条件，不能用来推断国内转机免入境。
+- **Sources**:
+  - [S1] 厦门航空·泉州枢纽中转服务: https://www.xiamenair.com/zh-ww/article-detail?articleLink=/cms-i18n-ow/cms-zh-ww/channels/16199.json
+
+### International arrival at Tianfu, bags for a domestic flight from Shuangliu (天府国际到达转双流国内段，拿到登机牌后箱子怎么办)
+- **ID**: `cdx_t11.transit_hubs_240h.tfu-ctu-t09` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: Chengdu’s inter-airport guide lists T09 in Tianfu baggage claim for international and regional arrivals and T28 for domestic arrivals. Even if staff issue an onward boarding pass, checked bags must be handed in at Shuangliu.
+- **Summary (ZH)**: 成都双流机场指南将天府国际及港澳台到达旅客的跨场咨询和值机点列在行李提取厅综合中转区 T09，国内到达则为 T28。即使提前办了登机牌，托运行李仍要到双流办理。
+- **Actionable steps**:
+  - After entry checks ask at T09 and reclaim bags as required before customs.
+  - Allow time for travel to CTU, bag drop and security. The guide lists 08:30–21:30 at the transfer desk. Confirm current hours.
+- **Pitfalls / warnings**:
+  - 跨场不是楼内转机。指南列柜台08:30–21:30，未确认夜间开放或免费代运行李。
+- **Sources**:
+  - [S1] 成都双流国际机场: https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60
+
+### Sydney via Wuhan, customs calls for a through bag (悉尼经武汉转国内，直挂后海关让开箱怎么办)
+- **ID**: `cdx_t11.transit_hubs_240h.wuh-screen-baggage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: Wuhan Customs describes a Sydney arrival through service with both boarding passes issued at origin. Through bags undergo background customs screening and may still be opened for inspection. Check the clearance display or inquiry terminal in the transfer area.
+- **Summary (ZH)**: 武汉海关以悉尼入境通程航班为例，已在始发办好国内国际两段登记并直挂的行李，在武汉接受后台查验。若判图存疑仍会开包检查。通程区有行李通关状态屏和查询设备。
+- **Actionable steps**:
+  - Keep both passes and the bag tag. Check with transfer staff after entry procedures.
+  - If called for inspection, follow customs instructions and alert staff to your connection before heading to the gate.
+- **Pitfalls / warnings**:
+  - 历史航班案例不证明今天具体班次适用，也不能保证免检。
+- **Sources**:
+  - [S1] 武汉市政府·天河机场海关说明: https://www.wuhan.gov.cn/sy/whyw/202410/t20241014_2468033.shtml
+
+### Wuhan transit and a hotel shuttle outside the transit area (武汉转第三地，看到酒店接驳能直接离开国际中转区吗)
+- **ID**: `cdx_t11.transit_hubs_240h.wuh-transit-hotel` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: For a confirmed international connection via Wuhan to a third country or region within 24 hours, take valid travel documents to ground staff for transit verification. If relying on direct transit, apply to border inspection before leaving the designated area for a landside hotel.
+- **Summary (ZH)**: 从武汉天河直接转第三国或地区，持有效国际旅行证件及定妥座位的国际联程机票、不超过24小时且不离开口岸限定区域，可请地服引导至国际中转区核验。若仅依赖直接过境安排而需要离开限定区，应先向边检申请临时入境许可。
+- **Actionable steps**:
+  - Ask ground staff whether the onward flight and bags can be handled within the designated area.
+  - If you need landside access, speak to border officers first. Do not leave without permission.
+- **Pitfalls / warnings**:
+  - 酒店券、联程票和短停留都不能证明获准进入陆侧，不能套用于境内续程。
+- **Sources**:
+  - [S1] 武汉市商务局·武汉边检站通关说明: https://sw.wuhan.gov.cn/xwdt/gzdt/202511/t20251106_2672927.shtml
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n897453/c1751080/content.html
+  - [S1] 国家移民管理局·过境免签政策: https://www.nia.gov.cn/n741440/n741577/c1731205/content.html
 
 ### Which Hunan airports are designated for this transit policy? (长沙和张家界是否只有一个可用入境机场？)
 - **ID**: `cdx_x.transit_hubs_240h.changsha` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
@@ -638,7 +830,7 @@
 - **Summary (ZH)**: 港珠澳大桥穿梭巴士（金巴）24小时全天候开行“港珠线”与“港澳线”，日间（06:00-23:59）繁忙5分钟一班、非繁忙10-15分钟一班，夜间（00:00-05:59）15-30分钟一班。票价统一：港澳出发日间HK$/MOP 65、夜间70；珠海出发日间CNY 58、夜间63（珠海口岸支持Visa/Mastercard、银联、微信/支付宝及现金）。尤为关键的是，港珠澳大桥口岸已于2025年11月5日正式纳入240小时过境免签65个适用口岸！
 - **Actionable steps**:
   - Prepare accepted payment methods: HK Port takes Octopus, WeChat Pay, Alipay, UnionPay, POS cards, and HKD cash; Zhuhai Port accepts Visa/Mastercard, UnionPay, WeChat Pay, Alipay, and CNY cash.
-  - Leverage HZMB Port's 240h TWOV status (since Nov 5, 2025) for valid third-region loops: e.g., Hong Kong -> HZMB Golden Bus into Zhuhai/Mainland China -> exit to Macao via Hengqin/HZMB (or fly out to a third country), satisfying A (HK)!= C (Macao/foreign country).
+  - Leverage HZMB Port's 240h TWOV status (since Nov 5, 2025) for valid third-region loops: e.g., Hong Kong -> HZMB Golden Bus into Zhuhai/Mainland China -> exit to Macao via Hengqin/HZMB (or fly out to a third country), satisfying A (HK) != C (Macao/foreign country).
   - Budget HK$70 / CNY 63 for overnight departures (00:00–05:59) and allow 15–30 minutes between buses plus border clearance time.
 - **Pitfalls / warnings**:
   - 区分两个完全不同的动线：乘金巴走“港珠线”须先入境香港再去大桥香港口岸；若想从香港机场下机后“免入境香港直接乘车赴澳门”，须走机场禁区内“海天中转大楼澳门直驳巴士”，不可误出香港入境大厅！
@@ -754,7 +946,7 @@
 - **Summary (EN)**: From frequent denied-boarding and border-refusal reports on r/Chinavisa and r/travelchina (non-official community experience): the #1 240h TWOV failure is booking an A -> China -> A round trip (e.g., US -> Shanghai -> US) or overlooking an immediate intermediate hub (e.g., London -> Tokyo -> Shanghai -> Tokyo counts as Japan -> China -> Japan!). Communities also strongly warn against 'throwaway' third-country tickets, as exit immigration audits actual departure destinations and penalizes violations.
 - **Summary (ZH)**: 基于海外旅行社区（r/Chinavisa、r/travelchina）高频被拒登机与边检劝返案例总结（非官方规则）：240小时过境免签头号翻车原因是误以为“只要停留不超过10天即可往返（如美国->上海->美国）”，或忽略了紧邻进出中国的境外经停点（如伦敦->东京->上海->东京被判为日本->中国->日本）。社区同时严正警示：企图用“买张飞香港假票/弃程票骗过入境后再改飞回原出发国”极易在出境边检核查完整航班轨迹时面临违法滞留追责。
 - **Actionable steps**:
-  - [Self-Check] List every flight leg and isolate ONLY the last non-mainland country/region directly before Mainland China (A) and the first non-mainland country/region directly after Mainland China (C); confirm A!= C.
+  - [Self-Check] List every flight leg and isolate ONLY the last non-mainland country/region directly before Mainland China (A) and the first non-mainland country/region directly after Mainland China (C); confirm A != C.
   - [Compliant Routing] To visit China for up to 10 days from the US without a visa, genuinely fly US -> Shanghai (240h TWOV) -> Hong Kong / Seoul / Tokyo / Taipei -> US rather than trying to loop US -> China -> US.
   - [Stopover Trap Check] When buying one-stop tickets, verify your inbound and outbound flights do NOT both connect through the exact same hub (e.g., both via Seoul ICN or HKG), which turns the China portion into ICN -> China -> ICN and invalidates TWOV.
 - **Pitfalls / warnings**:
@@ -945,7 +1137,7 @@
 - **Summary (ZH)**: 与中国建交国家的外国公民持普通护照先抵香港或澳门，经港澳合法注册旅行社组团（2人及以上）进入粤港澳大湾区内地9市（广、深、珠、佛、东、中、江、肇、惠）或汕头市，可享144小时（6天）免签“团进团出”。该政策不限57国名单且允许“香港进->广东->回香港”，但必须参团、不得自由行，与240小时个人过境免签定位完全不同。
 - **Actionable steps**:
   - If you lack 30-day visa-free eligibility and want an HK -> Shenzhen/Guangzhou -> HK round trip (ineligible for 240h TWOV), book a 2+ group itinerary through a legally registered Hong Kong or Macao travel agency under the Guangdong 144-hour group policy.
-  - If you are a citizen of one of the 57 TWOV countries traveling HK -> Guangdong -> Macao or a third country (A!= C), use 240-hour solo TWOV via West Kowloon HSR, HZMB, Hengqin, Pazhou, CAN, or SZX for independent travel across 24 provinces.
+  - If you are a citizen of one of the 57 TWOV countries traveling HK -> Guangdong -> Macao or a third country (A != C), use 240-hour solo TWOV via West Kowloon HSR, HZMB, Hengqin, Pazhou, CAN, or SZX for independent travel across 24 provinces.
   - Verify the HK/Macao agency's official license and confirm group roster filing cutoffs and synchronized entry/exit schedules before payment.
 - **Pitfalls / warnings**:
   - 切勿混淆“广东144小时港澳团签”（仍维持144小时、仅限参团、限大湾区9市或汕头）与已升级的“全国240小时个人过境免签”（240小时、自由行、可跨24省、需第三国/地区联程票）。

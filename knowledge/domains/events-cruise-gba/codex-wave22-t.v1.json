@@ -1,0 +1,758 @@
+{
+  "version": 1,
+  "domain": "events_cruise_gba",
+  "pack_id": "codex-wave22-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t23.events_cruise_gba.hkkf_case",
+      "domain": "events_cruise_gba",
+      "subtopic": "baggage_connections",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "港九小轮长条箱怎样判断免费",
+      "title_en": "Testing a long case on HKKF",
+      "summary_zh": "港九小轮每名乘客免费带一只不超过60厘米长、30厘米宽、80厘米高的箱子。体积或任一边超标准按货运表处理，异常尺寸或重货可拒运。",
+      "summary_en": "One case per person up to 60 cm long, 30 cm wide and 80 cm high is free. Excess volume or any over-limit side triggers freight rules. Abnormal or heavy goods may be refused.",
+      "applicability": {
+        "who": "港九小轮旅客",
+        "when": "排队前",
+        "conditions": [
+          "港九小轮每名乘客免费带一只不超过60厘米长、30厘米宽、80厘米高的箱子"
+        ],
+        "limitations": [
+          "不按三边和折算"
+        ]
+      },
+      "actionable_steps_zh": [
+        "测各边",
+        "向码头核实接收条件"
+      ],
+      "actionable_steps_en": [
+        "Measure each side",
+        "Confirm freight acceptance at the pier"
+      ],
+      "pitfalls_or_warnings": [
+        "不按三边和折算"
+      ],
+      "structured_facts": {
+        "scope": "港九小轮每名乘客免费带一只不超过60厘米长、30厘米宽、80厘米高的箱子",
+        "rule": "体积或任一边超标准按货运表处理，异常尺寸或重货可拒运"
+      },
+      "sources": [
+        {
+          "url": "https://hkkf.com.hk/en/notes-to-ferry-passengers-2/",
+          "publisher": "Hong Kong & Kowloon Ferry",
+          "tier": "S1",
+          "excerpt": "港九小轮每名乘客免费带一只不超过60厘米长、30厘米宽、80厘米高的箱子。体积或任一边超标准按货运表处理，异常尺寸或重货可拒运。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "HKKF",
+        "港九小轮"
+      ]
+    },
+    {
+      "id": "cdx_t23.events_cruise_gba.hkkf_cargo",
+      "domain": "events_cruise_gba",
+      "subtopic": "baggage_connections",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "港九小轮载货班次两个南丫岛码头不同",
+      "title_en": "HKKF freight schedules for Lamma piers",
+      "summary_zh": "港九小轮中环往返榕树湾及坪洲仅指定班次有货运。中环往返索罟湾列全部班次有货运，是否实际承运仍由公司决定。",
+      "summary_en": "Central services to and from Yung Shue Wan and Peng Chau accept freight on selected sailings. Sok Kwu Wan lists all sailings, subject to operator acceptance.",
+      "applicability": {
+        "who": "携需货运物品者",
+        "when": "选码头时",
+        "conditions": [
+          "港九小轮中环往返榕树湾及坪洲仅指定班次有货运"
+        ],
+        "limitations": [
+          "不代表可在两码头间无缝转运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按目的码头筛班",
+        "确认物品可收"
+      ],
+      "actionable_steps_en": [
+        "Choose the exact pier",
+        "Check acceptance before travel"
+      ],
+      "pitfalls_or_warnings": [
+        "不代表可在两码头间无缝转运"
+      ],
+      "structured_facts": {
+        "scope": "港九小轮中环往返榕树湾及坪洲仅指定班次有货运",
+        "rule": "中环往返索罟湾列全部班次有货运，是否实际承运仍由公司决定"
+      },
+      "sources": [
+        {
+          "url": "https://hkkf.com.hk/en/notes-to-ferry-passengers-2/",
+          "publisher": "Hong Kong & Kowloon Ferry",
+          "tier": "S1",
+          "excerpt": "港九小轮中环往返榕树湾及坪洲仅指定班次有货运。中环往返索罟湾列全部班次有货运，是否实际承运仍由公司决定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "HKKF",
+        "榕树湾",
+        "索罟湾",
+        "坪洲"
+      ]
+    },
+    {
+      "id": "cdx_t23.events_cruise_gba.central_goods",
+      "domain": "events_cruise_gba",
+      "subtopic": "baggage_connections",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "中环去长洲带设备箱在哪办货票",
+      "title_en": "Equipment from Central to Cheung Chau",
+      "summary_zh": "中环五码头往长洲，新渡轮列小于32英寸宽、23英寸高、12英寸深的手提箱袋例外。其余须带物品到货票售票处购货票，登船放指定载货区，先核可载货班次。",
+      "summary_en": "On Sun Ferry from Central Pier 5 to Cheung Chau the exception is for hand cases or bags smaller than 32 inches wide, 23 high and 12 deep. Otherwise take the item to the freight office, use a freight sailing and store it in the designated area.",
+      "applicability": {
+        "who": "新渡轮旅客",
+        "when": "登船前",
+        "conditions": [
+          "中环五码头往长洲，新渡轮列小于32英寸宽、23英寸高、12英寸深的手提箱袋例外"
+        ],
+        "limitations": [
+          "不推及其他公司"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查载货标识",
+        "带实物询价"
+      ],
+      "actionable_steps_en": [
+        "Check freight markings",
+        "Present the item at the freight desk"
+      ],
+      "pitfalls_or_warnings": [
+        "不推及其他公司"
+      ],
+      "structured_facts": {
+        "scope": "中环五码头往长洲，新渡轮列小于32英寸宽、23英寸高、12英寸深的手提箱袋例外",
+        "rule": "其余须带物品到货票售票处购货票，登船放指定载货区，先核可载货班次"
+      },
+      "sources": [
+        {
+          "url": "https://www.sunferry.com.hk/cn/route-and-fare/timetable",
+          "publisher": "新渡轮",
+          "tier": "S1",
+          "excerpt": "中环五码头往长洲，新渡轮列小于32英寸宽、23英寸高、12英寸深的手提箱袋例外。其余须带物品到货票售票处购货票，登船放指定载货区，先核可载货班次。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "新渡轮",
+        "中环五码头",
+        "长洲"
+      ]
+    },
+    {
+      "id": "cdx_t23.events_cruise_gba.central_wait",
+      "domain": "events_cruise_gba",
+      "subtopic": "baggage_connections",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长洲接铁路别只按高速船航时选车",
+      "title_en": "Planning a train after the Cheung Chau ferry",
+      "summary_zh": "中环五码头与长洲航线座位先到先得，满座须等下一班。普通渡轮约55至60分钟，高速船约35至40分钟，均受天气海况和交通影响。",
+      "summary_en": "Seats on the Central Pier 5–Cheung Chau route are first come first served. If full wait for the next boat. Allow roughly 55–60 minutes on ordinary ferries or 35–40 on fast ones, subject to conditions.",
+      "applicability": {
+        "who": "新渡轮接车旅客",
+        "when": "排返程时",
+        "conditions": [
+          "中环五码头与长洲航线座位先到先得，满座须等下一班"
+        ],
+        "limitations": [
+          "不含前往铁路站及通关时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认船种和排队情况",
+        "另留跨站时间"
+      ],
+      "actionable_steps_en": [
+        "Check boat type and queues",
+        "Budget separately for station transfer"
+      ],
+      "pitfalls_or_warnings": [
+        "不含前往铁路站及通关时间"
+      ],
+      "structured_facts": {
+        "scope": "中环五码头与长洲航线座位先到先得，满座须等下一班",
+        "rule": "普通渡轮约55至60分钟，高速船约35至40分钟，均受天气海况和交通影响"
+      },
+      "sources": [
+        {
+          "url": "https://www.sunferry.com.hk/cn/route-and-fare/timetable",
+          "publisher": "新渡轮",
+          "tier": "S1",
+          "excerpt": "中环五码头与长洲航线座位先到先得，满座须等下一班。普通渡轮约55至60分钟，高速船约35至40分钟，均受天气海况和交通影响。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "长洲",
+        "中环五号码头",
+        "高速船"
+      ]
+    },
+    {
+      "id": "cdx_t23.events_cruise_gba.hka_size",
+      "domain": "events_cruise_gba",
+      "subtopic": "baggage_connections",
+      "cities": [
+        "hong_kong",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "蛇口到香港机场随身箱按谁的尺寸",
+      "title_en": "Cabin case on the ferry to HKIA",
+      "summary_zh": "香港机场内地或澳门接驳船手提行李限9×14×22英寸以内。其余行李规定要向船公司或航司核实，不能单凭机票额度决定。",
+      "summary_en": "HKIA’s connecting ferry hand baggage limit is 9 × 14 × 22 inches. Check remaining rules with the ferry or airline. A flight allowance alone is insufficient.",
+      "applicability": {
+        "who": "内地船转机者",
+        "when": "打包时",
+        "conditions": [
+          "香港机场内地或澳门接驳船手提行李限9×14×22英寸以内"
+        ],
+        "limitations": [
+          "不适用于香港市区船"
+        ]
+      },
+      "actionable_steps_zh": [
+        "量含包装外部尺寸",
+        "超限先问托运方案"
+      ],
+      "actionable_steps_en": [
+        "Measure packed dimensions",
+        "Ask about checked options if oversized"
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于香港市区船"
+      ],
+      "structured_facts": {
+        "scope": "香港机场内地或澳门接驳船手提行李限9×14×22英寸以内",
+        "rule": "其余行李规定要向船公司或航司核实，不能单凭机票额度决定"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "香港机场内地或澳门接驳船手提行李限9×14×22英寸以内。其余行李规定要向船公司或航司核实，不能单凭机票额度决定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "SkyPier",
+        "香港机场海天中转大楼"
+      ]
+    },
+    {
+      "id": "cdx_t23.events_cruise_gba.wk_priority",
+      "domain": "events_cruise_gba",
+      "subtopic": "baggage_connections",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "轮渡转西九龙二等座带娃可用哪个优先通道",
+      "title_en": "Family lane at West Kowloon after the ferry",
+      "summary_zh": "西九龙站B1优先通道涵盖带婴幼儿或儿童旅客，可办实名验票及行李安检。B3贵宾室的席别清单不含二等座。B1实名验票于开车前30分钟停止，持护照须额外留时。",
+      "summary_en": "Passengers with babies or children can use the B1 priority lane for identity, ticket, baggage and security checks. Second class is not listed for the B3 lounge. B1 verification closes 30 minutes before departure. Allow extra time with passports.",
+      "applicability": {
+        "who": "带孩子乘跨境高铁者",
+        "when": "进站核验时",
+        "conditions": [
+          "港铁西九龙B1优先通道涵盖带婴幼儿或儿童旅客，可办实名验票及行李安检，B3贵宾室另看席别"
+        ],
+        "limitations": [
+          "不免边检"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先去B1问优先通道",
+        "留出双边手续时间"
+      ],
+      "actionable_steps_en": [
+        "Ask for priority on B1",
+        "Allow for both border checks"
+      ],
+      "pitfalls_or_warnings": [
+        "不免边检"
+      ],
+      "structured_facts": {
+        "scope": "港铁西九龙B1优先通道涵盖带婴幼儿或儿童旅客，可办实名验票及行李安检，B3贵宾室另看席别",
+        "rule": "B1实名验票于开车前30分钟停止，持护照须额外留时"
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/services-facilities/station-facilities.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "港铁西九龙B1优先通道涵盖带婴幼儿或儿童旅客，可办实名验票及行李安检，B3贵宾室另看席别。"
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/guide/process-departure.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "B1实名验票于开车前30分钟停止，持护照须额外留时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "西九龙站",
+        "Priority Lane"
+      ]
+    },
+    {
+      "id": "cdx_t23.events_cruise_gba.ship_rail_size",
+      "domain": "events_cruise_gba",
+      "subtopic": "baggage_connections",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "邮轮箱子合规也要再算跨境高铁尺寸",
+      "title_en": "An MSC suitcase on the Hong Kong high-speed train",
+      "summary_zh": "MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票。港铁跨境高铁成人普通行李合计20公斤，每件三边和不超130厘米，无托运。",
+      "summary_en": "MSC lists 90 × 75 × 43 cm and 23 kg per checked case, subject to ticket. Hong Kong high-speed rail allows an ordinary adult 20 kg total, 130 cm combined per item and no check-in.",
+      "applicability": {
+        "who": "邮轮转港铁高铁成人旅客",
+        "when": "订火车前",
+        "conditions": [
+          "MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票"
+        ],
+        "limitations": [
+          "仅比较普通箱，不含辅助用具"
+        ]
+      },
+      "actionable_steps_zh": [
+        "称全部行李并逐件量",
+        "超限提前另安排运输"
+      ],
+      "actionable_steps_en": [
+        "Weigh all and measure each",
+        "Arrange separate delivery in advance"
+      ],
+      "pitfalls_or_warnings": [
+        "仅比较普通箱，不含辅助用具"
+      ],
+      "structured_facts": {
+        "scope": "MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票",
+        "rule": "港铁跨境高铁成人普通行李合计20公斤，每件三边和不超130厘米，无托运"
+      },
+      "sources": [
+        {
+          "url": "https://www.msccruises.com/int/manage-booking/before-you-go/luggage",
+          "publisher": "MSC Cruises",
+          "tier": "S1",
+          "excerpt": "MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票。"
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/sc/guide/carriage-of-luggage.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "港铁跨境高铁成人普通行李合计20公斤，每件三边和不超130厘米，无托运。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "MSC Cruises",
+        "香港西九龙",
+        "高铁行李"
+      ]
+    },
+    {
+      "id": "cdx_t23.events_cruise_gba.msc_cabin",
+      "domain": "events_cruise_gba",
+      "subtopic": "baggage_connections",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "MSC多人同舱超件能现场加钱吗",
+      "title_en": "MSC total luggage in a shared cabin",
+      "summary_zh": "MSC国际指南每人最多两只托运箱和两件手提，手提每件不超56×45×25厘米且不超23公斤。同舱全员合计上限8件及100公斤，超额值船不收，订票时向船方或代理询另付费货运。",
+      "summary_en": "MSC lists two suitcases and two hand bags per person, each hand bag up to 56 × 45 × 25 cm and 23 kg. The shared cabin cap is eight items and 100 kg. Ask about separate paid freight at booking. Excess is refused at check-in.",
+      "applicability": {
+        "who": "同舱多人",
+        "when": "订舱时",
+        "conditions": [
+          "MSC国际指南每人最多两只托运箱和两件手提，手提每件不超56×45×25厘米且不超23公斤"
+        ],
+        "limitations": [
+          "船票另列限制须核"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐人点件",
+        "全舱汇总重量"
+      ],
+      "actionable_steps_en": [
+        "Count per person",
+        "Total all cabin bags"
+      ],
+      "pitfalls_or_warnings": [
+        "船票另列限制须核"
+      ],
+      "structured_facts": {
+        "scope": "MSC国际指南每人最多两只托运箱和两件手提，手提每件不超56×45×25厘米且不超23公斤",
+        "rule": "同舱全员合计上限8件及100公斤，超额值船不收，订票时向船方或代理询另付费货运"
+      },
+      "sources": [
+        {
+          "url": "https://www.msccruises.com/int/manage-booking/before-you-go/luggage",
+          "publisher": "MSC Cruises",
+          "tier": "S1",
+          "excerpt": "MSC国际指南每人最多两只托运箱和两件手提，手提每件不超56×45×25厘米且不超23公斤。同舱全员合计上限8件及100公斤，超额值船不收，订票时向船方或代理询另付费货运。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "MSC Cruises",
+        "舱房行李"
+      ]
+    },
+    {
+      "id": "cdx_t23.events_cruise_gba.msc_fragile",
+      "domain": "events_cruise_gba",
+      "subtopic": "baggage_connections",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "MSC托运前把哪些东西和箱子分开",
+      "title_en": "Fragile goods and MSC bag labels",
+      "summary_zh": "MSC要求易碎、私人或贵重物品只作手提，客舱行李通常下午晚些至傍晚才送到。交运前每件标姓名、船名、舱号、开航日期和港口。",
+      "summary_en": "MSC requires fragile, personal or valuable items in hand luggage. Delivery generally runs late afternoon to early evening. Label each checked bag with name, ship, cabin number, departure date and port.",
+      "applicability": {
+        "who": "携易碎品者",
+        "when": "交箱前",
+        "conditions": [
+          "MSC要求易碎、私人或贵重物品只作手提，客舱行李通常下午晚些至傍晚才送到"
+        ],
+        "limitations": [
+          "不保证送达时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分出易碎和当日用品",
+        "核对各件标签"
+      ],
+      "actionable_steps_en": [
+        "Separate breakables and essentials",
+        "Check every label"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证送达时间"
+      ],
+      "structured_facts": {
+        "scope": "MSC要求易碎、私人或贵重物品只作手提，客舱行李通常下午晚些至傍晚才送到",
+        "rule": "交运前每件标姓名、船名、舱号、开航日期和港口"
+      },
+      "sources": [
+        {
+          "url": "https://www.msccruises.com/int/manage-booking/before-you-go/luggage",
+          "publisher": "MSC Cruises",
+          "tier": "S1",
+          "excerpt": "MSC要求易碎、私人或贵重物品只作手提，客舱行李通常下午晚些至傍晚才送到。"
+        },
+        {
+          "url": "https://www.msccruises.com/int/manage-booking/before-you-go/embarkation",
+          "publisher": "MSC Cruises",
+          "tier": "S1",
+          "excerpt": "交运前每件标姓名、船名、舱号、开航日期和港口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "MSC Cruises",
+        "行李标签"
+      ]
+    },
+    {
+      "id": "cdx_t23.events_cruise_gba.msc_leave",
+      "domain": "events_cruise_gba",
+      "subtopic": "baggage_connections",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "MSC停稳后能马上自行拖箱赶车吗",
+      "title_en": "MSC self-assist before a train",
+      "summary_zh": "MSC自助离船须自己携全部行李，待当地主管部门放行。通常约抵达一小时后开始，受口岸运作影响，提前腾房不等于能下船。",
+      "summary_en": "Carry all bags yourself and wait for local clearance. MSC says disembarkation generally starts about an hour after arrival, subject to operations. Vacating the cabin is separate.",
+      "applicability": {
+        "who": "MSC离船旅客",
+        "when": "选择自助离船时",
+        "conditions": [
+          "MSC自助离船须自己携全部行李，待当地主管部门放行"
+        ],
+        "limitations": [
+          "不作固定接车时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认放行广播",
+        "为陆侧交通留弹性"
+      ],
+      "actionable_steps_en": [
+        "Check release announcements",
+        "Allow flexibility for transport"
+      ],
+      "pitfalls_or_warnings": [
+        "不作固定接车时间"
+      ],
+      "structured_facts": {
+        "scope": "MSC自助离船须自己携全部行李，待当地主管部门放行",
+        "rule": "通常约抵达一小时后开始，受口岸运作影响，提前腾房不等于能下船"
+      },
+      "sources": [
+        {
+          "url": "https://www.msccruises.com/int/faq/disembarkation",
+          "publisher": "MSC Cruises",
+          "tier": "S1",
+          "excerpt": "MSC自助离船须自己携全部行李，待当地主管部门放行。通常约抵达一小时后开始，受口岸运作影响，提前腾房不等于能下船。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "MSC Cruises",
+        "Self-Assist"
+      ]
+    },
+    {
+      "id": "cdx_t23.events_cruise_gba.rci_access",
+      "domain": "events_cruise_gba",
+      "subtopic": "baggage_connections",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "皇家加勒比离船要轮椅协助能否选自提早走",
+      "title_en": "Wheelchair help and Royal Caribbean early departure",
+      "summary_zh": "皇家加勒比新加坡指南自助早离须前夜行李留房、自行带走，不提供轮椅协助。常规离船使用行李服务及分配的离船时间，有协助需要须提前向船方核实。",
+      "summary_en": "The Singapore guide requires keeping bags overnight and carrying them yourself for early departure, with no wheelchair assistance. Regular departure uses assigned timing and baggage service. Confirm support separately.",
+      "applicability": {
+        "who": "适用皇家加勒比新加坡站说明者",
+        "when": "选离船方式时",
+        "conditions": [
+          "皇家加勒比新加坡指南自助早离须前夜行李留房、自行带走，不提供轮椅协助"
+        ],
+        "limitations": [
+          "不保证常规协助自动安排"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先联系船方",
+        "按确认方式处理箱子"
+      ],
+      "actionable_steps_en": [
+        "Arrange help first",
+        "Handle bags according to the confirmed option"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证常规协助自动安排"
+      ],
+      "structured_facts": {
+        "scope": "皇家加勒比新加坡指南自助早离须前夜行李留房、自行带走，不提供轮椅协助",
+        "rule": "常规离船使用行李服务及分配的离船时间，有协助需要须提前向船方核实"
+      },
+      "sources": [
+        {
+          "url": "https://www.royalcaribbean.com/sgp/en/faq/questions/what-is-the-difference-between-self-assist-and-regular-departure",
+          "publisher": "Royal Caribbean Singapore",
+          "tier": "S1",
+          "excerpt": "皇家加勒比新加坡指南自助早离须前夜行李留房、自行带走，不提供轮椅协助。常规离船使用行李服务及分配的离船时间，有协助需要须提前向船方核实。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "Royal Caribbean",
+        "Self-Assist Early Departure"
+      ]
+    },
+    {
+      "id": "cdx_t23.events_cruise_gba.rci_collect",
+      "domain": "events_cruise_gba",
+      "subtopic": "baggage_connections",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "皇家加勒比常规离船按什么号码找箱子",
+      "title_en": "Finding Royal Caribbean bags after regular departure",
+      "summary_zh": "皇家加勒比常规离船按指定时间前夜挂签放舱门外，随身留证件机票贵重物。次日等叫号，携SeaPass离船，按行李牌号码去对应领取区。",
+      "summary_en": "For standard departure tag bags outside the cabin by the specified time the night before. Keep passports, flight tickets and valuables. Wait for your number, leave with SeaPass and find the area matching the luggage tag number.",
+      "applicability": {
+        "who": "适用新加坡站常规离船指南者",
+        "when": "离船前一晚",
+        "conditions": [
+          "皇家加勒比常规离船按指定时间前夜挂签放舱门外，随身留证件机票贵重物"
+        ],
+        "limitations": [
+          "码头现场程序优先"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留行李牌信息",
+        "领取后按现场检查流程前往交通区"
+      ],
+      "actionable_steps_en": [
+        "Keep tag details",
+        "Follow port checks after collection"
+      ],
+      "pitfalls_or_warnings": [
+        "码头现场程序优先"
+      ],
+      "structured_facts": {
+        "scope": "皇家加勒比常规离船按指定时间前夜挂签放舱门外，随身留证件机票贵重物",
+        "rule": "次日等叫号，携SeaPass离船，按行李牌号码去对应领取区"
+      },
+      "sources": [
+        {
+          "url": "https://www.royalcaribbean.com/sgp/en/faq/questions/what-is-the-difference-between-self-assist-and-regular-departure",
+          "publisher": "Royal Caribbean Singapore",
+          "tier": "S1",
+          "excerpt": "皇家加勒比常规离船按指定时间前夜挂签放舱门外，随身留证件机票贵重物。次日等叫号，携SeaPass离船，按行李牌号码去对应领取区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "Royal Caribbean",
+        "SeaPass",
+        "行李领取区"
+      ]
+    }
+  ]
+}

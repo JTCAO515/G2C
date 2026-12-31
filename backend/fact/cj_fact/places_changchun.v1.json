@@ -88,6 +88,325 @@
       }
     },
     {
+      "id": "pl_cc_changchun_dingfengzhen",
+      "city": "changchun",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "鼎丰真（中华老字号传统糕点）",
+      "name_en": "Dingfengzhen (China Time-Honored Pastry Brand)",
+      "aliases_zh": [
+        "长春鼎丰真",
+        "鼎丰真糕点老字号"
+      ],
+      "aliases_en": [
+        "Dingfengzhen Traditional Pastries Changchun"
+      ],
+      "address_zh": "吉林省长春市朝阳区重庆路商圈与新民大街老字号展销片区（鼎丰真门店）",
+      "address_en": "Chongqing Road Shopping Area & Xinmin Street Heritage Market, Chaoyang District, Changchun",
+      "address_source": null,
+      "district_zh": "朝阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jl.gov.cn/szfzt/dxdc/jljxs/jlxxsqt/202505/t20250519_3456863.html",
+        "https://www.jl.gov.cn/yaowen/202510/t20251007_3503034.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "各门店实时营业时间以现场公示为准。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "始创1911年的长春百年中华老字号传统中式糕点品牌",
+      "intro_short_en": "Century-old China Time-Honored pastry maker founded in Changchun in 1911.",
+      "intro_long_zh": "鼎丰真于1911年在长春大马路与四马路十字路口创立，是吉林省知名的中华老字号与非遗传统糕点代表品牌。重庆路商圈门店及新民大街市集均提供各色中式传统点心与端午粽子等时令礼盒，深受外地游客喜爱。",
+      "intro_long_en": "Founded in Changchun in 1911, Dingfengzhen is a celebrated China Time-Honored pastry brand preserving Northeast Chinese baking craftsmanship. Visitors can purchase classic gift-boxed pastries and seasonal delicacies at its Chongqing Road shop or Xinmin Street heritage market.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changchun_dingfengzhen); 吉林省政府官网2025年5月与10月两篇深度报道核实1911年创始历史、中华老字号及重庆路门店/新民市集"
+      }
+    },
+    {
+      "id": "pl_cc_changchun_eurasia_mall",
+      "city": "changchun",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "长春欧亚卖场（离境退税商店）",
+      "name_en": "Changchun Eurasia Mall (Departure Tax Refund Mega-Mall)",
+      "aliases_zh": [
+        "欧亚卖场",
+        "长春欧亚卖场有限责任公司"
+      ],
+      "aliases_en": [
+        "Eurasia Shopping Mall Changchun"
+      ],
+      "address_zh": "吉林省长春市朝阳区开运街5178号",
+      "address_en": "No. 5178 Kaiyun Street, Chaoyang District, Changchun, Jilin",
+      "address_source": "official",
+      "district_zh": "朝阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/qg/202604/t20260430_965673.html",
+          "https://swt.jl.gov.cn/tzgg/202509/t20250901_9313657.html"
+        ]
+      },
+      "official_url": "https://www.ccoymc.com/",
+      "sources": [
+        "https://www.ccoymc.com/",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/qg/202604/t20260430_965673.html",
+        "https://swt.jl.gov.cn/tzgg/202509/t20250901_9313657.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "官网服务热线0431-85541405 / 85541455；场内面积庞大，建议结合楼层导览图规划逛街动线。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "62万方超大型现代化购物中心与吉林离境退税商圈",
+      "intro_short_en": "620,000-sqm Eurasia mega-mall in Changchun with tax-refund retail options.",
+      "intro_long_zh": "长春欧亚卖场位于朝阳区开运街5178号，2000年开业，单体建筑面积达62万平方米，涵盖黄金珠宝、户外体服、百货食品、生态广场及运动PARK，已入驻2027长春大冬会特许商品旗舰店，并为吉林省备案离境退税商店。",
+      "intro_long_en": "Located at No. 5178 Kaiyun Street in Chaoyang District, Changchun Eurasia Mall spans 620,000 sqm across jewelry, outdoor gear, department retail, and an indoor eco-plaza. It is a registered Jilin departure tax-refund store and hosts the 2027 Winter Universiade flagship shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changchun_eurasia_mall); 欧亚卖场官网直接核实开运街5178号门牌、62万㎡面积与2026年底动态，文化和旅游部2026年4月通报与吉林省商务厅公告核实其备案离境退税商店资质"
+      }
+    },
+    {
+      "id": "pl_cc_changchun_ice_snow_new_world",
+      "city": "changchun",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "长春冰雪新天地",
+      "name_en": "Changchun Ice and Snow New World",
+      "aliases_zh": [
+        "第八届长春冰雪新天地"
+      ],
+      "aliases_en": [
+        "Changchun Ice & Snow World"
+      ],
+      "address_zh": "吉林省长春市莲花山生态旅游度假区片区（长春冰雪新天地）",
+      "address_en": "Lianhuashan Ecological Tourism Resort Area, Changchun, Jilin",
+      "address_source": null,
+      "district_zh": "二道区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jl.gov.cn/yaowen/202612/t20261227_3698005.html",
+        "https://www.chinanews.com.cn/sh/2026/12-26/10755356.shtml",
+        "https://www.jl.gov.cn/szfzt/gzlfz/sydt/202501/t20250129_3359696.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "季节性园区，非冰雪季不开放冰雕项目；建议傍晚入园同时观赏日景雪塑与夜间幻彩灯光。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "156万方冬季巨型冰雪乐园，含520米冰滑梯与实景演艺",
+      "intro_short_en": "1.56M-sqm winter ice-sculpture theme park with 520m slide & live night shows.",
+      "intro_long_zh": "长春冰雪节主会场，第八届园区占地156万平方米，耸立42米高“万卷冰书”主冰雕及四大名著冰雕雪塑，配套全长520米冰滑梯、1314米雪漂流及夜间全域沉浸式冰雪实景演艺，为长春冬季核心体验。",
+      "intro_long_en": "Host venue of the 30th Changchun Ice & Snow Festival (8th season opened Dec 26, 2026), this 1.56-million-sqm winter park showcases a 42-meter ice tower, Four Great Classics sculptures, a 520m ice slide, 1,314m snow tubing, and immersive night shows.",
+      "booking": "recommended",
+      "booking_channel_zh": "长春冰雪新天地官方小程序或景区售票处预约购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changchun_ice_snow_new_world); 吉林省政府官网2026年12月27日与中新网12月26日报道核实第八届开园、156万㎡面积、42米主雕及520米冰滑梯/1314米雪漂流"
+      }
+    },
+    {
+      "id": "pl_cc_changchun_jlu_first_hospital",
+      "city": "changchun",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "吉林大学第一医院（三级甲等公立医院导航）",
+      "name_en": "The First Hospital of Jilin University (Grade-3A Navigation)",
+      "aliases_zh": [
+        "吉林大学白求恩第一医院",
+        "吉大一院"
+      ],
+      "aliases_en": [
+        "Norman Bethune First Hospital of Jilin University"
+      ],
+      "address_zh": "吉林省长春市朝阳区新民大街71号（官网另注新民大街1号）",
+      "address_en": "No. 71 Xinmin Street (also listed as No. 1 Xinmin St), Chaoyang District, Changchun, Jilin",
+      "address_source": "official",
+      "district_zh": "朝阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jdyy.cn/index.php?a=index&c=Lists&m=home&tid=8"
+        ]
+      },
+      "official_url": "https://www.jdyy.cn/index.php?a=index&c=Lists&m=home&tid=8",
+      "sources": [
+        "https://www.jdyy.cn/index.php?a=index&c=Lists&m=home&tid=8",
+        "https://jdyy.cn/index.php?m=home&c=Lists&a=index&tid=4300",
+        "https://www.jlu.edu.cn/fwzn/fsyy.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；官网提供EN英文版本页面，发热咨询电话0431-81879901-10。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家卫健委直属三甲公立医院就医导航（急救直拨120）",
+      "intro_short_en": "NHC-affiliated Grade-3A public hospital navigation; dial 120 in emergencies.",
+      "intro_long_zh": "吉林大学第一医院（白求恩第一医院）位于长春市朝阳区新民大街71号（另注新民大街1号），为国家卫健委属管大型综合三级甲等医院，开放床位5900余张。总机0431-88782222，门诊咨询0431-81878000（8:00-16:30）；急救直拨120。",
+      "intro_long_en": "Located at No. 71 (also listed No. 1) Xinmin Street in Chaoyang District, the First Hospital of Jilin University is a 5,900-bed NHC-affiliated Grade-3A public general hospital with emergency green channels. Switchboard: 0431-88782222; outpatient inquiries: 0431-81878000 (08:00-16:30). Dial 120 in emergencies.",
+      "services_zh": "国家三甲综合公立医院门急诊导航与咨询热线（总机0431-88782222、门诊咨询0431-81878000）；危急情况直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changchun_jlu_first_hospital); 吉大一院官网医院简介与联系页面及吉林大学官网核实三甲资质、新民大街门牌、总机与门诊咨询时段；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_cc_changchun_longjia_t1_tax_refund",
+      "city": "changchun",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "长春龙嘉国际机场T1离境退税口岸退付点",
+      "name_en": "Changchun Longjia Airport T1 Departure Tax Refund Desk",
+      "aliases_zh": [
+        "龙嘉机场离境退税办理点",
+        "龙嘉机场T1隔离区中行退税窗口"
+      ],
+      "aliases_en": [
+        "CGQ Terminal 1 Airside Tax Refund Office"
+      ],
+      "address_zh": "吉林省长春市九台区机场路3500号（长春龙嘉国际机场T1航站楼隔离区内3号登机口对面西侧）",
+      "address_en": "West Side Opposite Gate 3, Airside Restricted Area, Terminal 1, No. 3500 Jichang Rd, Jiutai District, Changchun",
+      "address_source": "official",
+      "district_zh": "九台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://swt.jl.gov.cn/tzgg/202509/t20250901_9313657.html",
+          "https://www.jl.gov.cn/szfzt/gzlfz/gzdt/202509/t20250901_3494659.html"
+        ]
+      },
+      "official_url": "https://swt.jl.gov.cn/tzgg/202509/t20250901_9313657.html",
+      "sources": [
+        "https://swt.jl.gov.cn/tzgg/202509/t20250901_9313657.html",
+        "https://www.jl.gov.cn/szfzt/gzlfz/gzdt/202509/t20250901_3494659.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "退税率按适用税率分别为11%或8%（含代理手续费）。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "龙嘉机场T1隔离区3号登机口对面中行多语种离境退税点",
+      "intro_short_en": "CGQ T1 airside Bank of China multilingual tax-refund desk opposite Gate 3.",
+      "intro_long_zh": "吉林省自2025年9月1日起在长春龙嘉国际机场启用离境退税口岸，退税办理点位于T1航站楼隔离区内3号登机口对面西侧，由中国银行吉林省分行独家代理，提供英语、韩语等多语种服务及现金或银行卡退付。",
+      "intro_long_en": "Opened September 1, 2025 at No. 3500 Jichang Road, Changchun Longjia Airport's departure tax-refund office sits on the west side opposite Gate 3 inside Terminal 1's airside restricted zone. Operated by Bank of China Jilin, it provides English/Korean service for verified purchases >=200 CNY.",
+      "services_zh": "T1隔离区离境退税海关验核后退付（英语/韩语多语种服务、支持现金及银行卡转账）",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changchun_longjia_t1_tax_refund); 吉林省商务厅中英双文公告与省政府官网直接核实机场路3500号、T1隔离区3号登机口对面西侧、200元起退及中行英语/韩语服务"
+      }
+    },
+    {
+      "id": "pl_cc_changchun_mixc",
+      "city": "changchun",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "长春万象城（离境退税商店）",
+      "name_en": "The MixC Changchun (Departure Tax Refund Mall)",
+      "aliases_zh": [
+        "华润长春万象城"
+      ],
+      "aliases_en": [
+        "Changchun MixC",
+        "China Resources MixC Changchun"
+      ],
+      "address_zh": "吉林省长春市南关区人民大街与解放大路交会处片区（长春万象城）",
+      "address_en": "Renmin Street & Jiefang Road Intersection Area, Nanguan District, Changchun, Jilin",
+      "address_source": null,
+      "district_zh": "南关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jl.gov.cn/yaowen/202610/t20261029_3682768.html",
+          "https://swt.jl.gov.cn/tzgg/202509/t20250901_9313657.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jl.gov.cn/yaowen/202610/t20261029_3682768.html",
+        "https://swt.jl.gov.cn/tzgg/202509/t20250901_9313657.html",
+        "https://jl.chinadaily.com.cn/a/202307/29/WS64c4b570a3109d7585e470c8.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "营业时间及场内退税门店名单以商场当日公示为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东北第二座重奢万象城，吉林首批离境退税高端商场",
+      "intro_short_en": "Flagship luxury MixC mall in Changchun & Jilin inaugural tax-refund hub.",
+      "intro_long_zh": "华润置地打造的东北第二座万象城，商业空间地上7层地下5层，为长春双轨接驳TOD高端商业标杆，汇聚众多首进品牌与国际名品，纳入长春市离境退税重点商户网络，支持境外旅客满200元退税。",
+      "intro_long_en": "China Resources Land's second MixC luxury mall in Northeast China features 7 above-ground and 5 underground levels directly linked to Changchun transit. Hosting over 80 first-in-city brands, it is part of Changchun's official departure tax-refund network (200 CNY minimum).",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changchun_mixc); 吉林省政府官网2026年10月报道、省商务厅双语退税公告及中国日报吉林站核实离境退税重点商户资质与15万㎡商业体量"
+      }
+    },
+    {
       "id": "pl_cc_changchun_station",
       "city": "changchun",
       "category": "hub",
@@ -165,6 +484,533 @@
       }
     },
     {
+      "id": "pl_cc_changchun_taolimei_grand_theatre",
+      "city": "changchun",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "吉林省桃李梅大剧院",
+      "name_en": "Jilin Taolimei Grand Theatre",
+      "aliases_zh": [
+        "长春桃李梅大剧院"
+      ],
+      "aliases_en": [
+        "Taolimei Grand Theater Changchun"
+      ],
+      "address_zh": "吉林省长春市朝阳区自由大路片区（吉林省桃李梅大剧院）",
+      "address_en": "Ziyou Avenue Area, Chaoyang District, Changchun, Jilin",
+      "address_source": null,
+      "district_zh": "朝阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/jl/202109/t20210930_928127.html",
+        "https://jl.cri.cn/2022-09-23/c7ea728a-c250-ff74-7be1-1d52aa143268.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "以吉剧名作命名的省级戏曲剧场，常演吉剧与地方戏曲",
+      "intro_short_en": "Provincial opera theatre named after Jiju classic Taolimei in Changchun.",
+      "intro_long_zh": "吉林省桃李梅大剧院以1960年首演的吉剧奠基之作《桃李梅》命名，是吉林省戏曲剧院吉剧团常态化演出与国家级戏曲人才培养汇报的核心专业剧场，适合深度体验东北特色地方戏曲艺术。",
+      "intro_long_en": "Named after 'Taolimei', the landmark 1960 founding work of Jilin's regional Jiju opera, Jilin Taolimei Grand Theatre serves as the home stage of the Jilin Opera Theatre Jiju Troupe, staging traditional Jiju operas and Northeast Chinese theatrical showcases.",
+      "booking": "required",
+      "booking_channel_zh": "吉林省戏曲剧院官方票务渠道按演出档期购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changchun_taolimei_grand_theatre); 文化和旅游部官网与国际在线吉林频道核实桃李梅大剧院吉剧常演阵地身份；因门牌号来源有分歧不写门牌"
+      }
+    },
+    {
+      "id": "pl_cc_changchun_w11a_peoples_art",
+      "city": "changchun",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "长春人民艺术剧场",
+      "name_en": "Changchun People’s Art Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长春市宽城区长江路581号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "宽城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whhlyt.jl.gov.cn/ggfw/whcg/yccg/201508/t20150824_2597400.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "省文旅厅的场馆介绍较早，未将历史资料当作当前运营证明。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "长江路东侧的历史剧场，设有大、小剧场。",
+      "intro_short_en": "A historic venue east of Changjiang Road with two auditoriums.",
+      "intro_long_zh": "长江路东侧的历史剧场，设有大、小剧场。资料记载曾用名东北电影院。按本次演出票面确认厅名和接待状态。",
+      "intro_long_en": "A historic venue east of Changjiang Road with two auditoriums. Older records mention the former Northeast Cinema. Verify the auditorium and current access before travelling.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_cc_changchun_w11f_shang_palace",
+      "city": "changchun",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "长春香格里拉香宫",
+      "name_en": "Shang Palace, Shangri-La Changchun",
+      "aliases_zh": [
+        "香宫"
+      ],
+      "aliases_en": [
+        "Shang Palace"
+      ],
+      "address_zh": "西安大路569号长春香格里拉2层",
+      "address_en": "Level 2, 569 Xian Road, Changchun",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.shangri-la.com/cn/changchun/shangrila/dining/restaurants/shang-palace/",
+      "sources": [
+        "https://www.shangri-la.com/cn/changchun/shangrila/dining/restaurants/shang-palace/",
+        "https://www.shangri-la.com/changchun/shangrila/dining/restaurants/shang-palace/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可问农家肉饼蒸膏蟹和古法蒸老虎斑鱼。",
+      "intro_short_en": "The hotel highlights steamed crab with meat patties and traditionally steamed grouper.",
+      "intro_long_zh": "可问农家肉饼蒸膏蟹和古法蒸老虎斑鱼。公开资料用于定位和辨认菜品，出发前请复核门店与当日供应。",
+      "intro_long_en": "The hotel highlights steamed crab with meat patties and traditionally steamed grouper. Check the current location and menu before traveling.",
+      "cuisine_zh": "粤菜、东北菜及点心",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_cc_changchun_w15s_zhuozhan_watch",
+      "city": "changchun",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "东方表行长春卓展购物中心店",
+      "name_en": "Oriental Watch, Changchun Zhuozhan",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长春市重庆路1255号长春卓展购物中心首层C区1116号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.rolex.com/zh-hans-cn/rolex-dealers/orientalwatchchinatradingcoltd-1724/rswi_17027-changchun-chinesemainland"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "watch_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "长春卓展首层C区1116号为品牌列名的东方表行。",
+      "intro_short_en": "Find the listed watch retailer in Zone C, level 1, unit 1116.",
+      "intro_long_zh": "长春卓展首层C区1116号为品牌列名的东方表行。按重庆路1255号找商场。特约零售身份不等于可现场鉴定二手表。",
+      "intro_long_en": "Find the listed watch retailer in Zone C, level 1, unit 1116. Use 1255 Chongqing Road. Retailer status does not establish on-site authentication of pre-owned watches.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_cc_changchun_w25f_shen",
+      "city": "changchun",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "长春香格里拉参咖啡",
+      "name_en": "Shen Café at Shangri-La Changchun",
+      "aliases_zh": [
+        "参咖啡"
+      ],
+      "aliases_en": [],
+      "address_zh": "长春市西安大路569号1层",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.shangri-la.com/cn/changchun/shangrila/dining/restaurants/shen-cafe/",
+      "sources": [
+        "https://www.shangri-la.com/cn/changchun/shangrila/dining/restaurants/shen-cafe/",
+        "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shen-cafe/Shen-Cafe.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "除自助晚餐外，零点菜单列奶油蘑菇汤、匈牙利式牛肉汤。",
+      "intro_short_en": "Alongside buffet dinner, the à la carte list includes cream of mushroom and beef soups.",
+      "intro_long_zh": "除自助晚餐外，零点菜单列奶油蘑菇汤、匈牙利式牛肉汤。资料所列地点与品项，出发前请复核门店和当日供应。",
+      "intro_long_en": "Alongside buffet dinner, the à la carte list includes cream of mushroom and beef soups. Confirm the current location and availability before visiting.",
+      "cuisine_zh": "国际自助与单点",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_cc_changchun_w25r_guoli",
+      "city": "changchun",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "吉林省长春市国立公证处",
+      "name_en": "Changchun Guoli Notary Office",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长春市同志街900号",
+      "address_en": "900 Tongzhi Street, Changchun",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sft.jl.gov.cn/jgsz/zsdw_158969/jlsglgzc/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "省司法厅直属公证机构，办理涉外等公证事项。",
+      "intro_short_en": "Provincial justice department notary for foreign-related matters.",
+      "intro_long_zh": "省司法厅直属公证机构，办理涉外等公证事项。涉外婚姻材料可先问本地业务电话88922196，不是结婚登记机关。",
+      "intro_long_en": "Provincial justice department notary for foreign-related matters. Ask local number 88922196 about marriage documents. This is not a marriage registry.",
+      "services_zh": "省司法厅直属公证机构，办理涉外等公证事项。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_cc_changchun_w25r_provincialwindow",
+      "city": "changchun",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "吉林省政务大厅外办认证窗口",
+      "name_en": "Jilin Provincial Service Hall Foreign Affairs Certification Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长春市人民大街9999号省政务大厅一楼",
+      "address_en": "Ground floor, Provincial Service Hall, 9999 Renmin Street, Changchun",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cs.mfa.gov.cn/lh/lsrz_149494/zzg/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "吉林省级认证窗口，与长春市外办分址。",
+      "intro_short_en": "Provincial certification counter, distinct from the Changchun municipal office.",
+      "intro_long_zh": "吉林省级认证窗口，与长春市外办分址。吉林外办0431-82752831。若通知写长春外办，先核南环城路3066号。",
+      "intro_long_en": "Provincial certification counter, distinct from the Changchun municipal office. Call 0431-82752831. If directed to the city office check 3066 Nanhuancheng Road instead.",
+      "services_zh": "吉林省级认证窗口，与长春市外办分址。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_cc_changchun_w25r_xinwei",
+      "city": "changchun",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "吉林省长春市信维公证处",
+      "name_en": "Changchun Xinwei Notary Office",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长春市南关区南湖大路1119号恒业广场B座18、19楼",
+      "address_en": "Floors 18–19, Tower B, Hengye Plaza, 1119 Nanhu Road, Nanguan, Changchun",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sft.jl.gov.cn/jgsz/zsdw_158969/jlsxwgzc/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "原吉林省公证处，省司法厅资料列有涉外资格人员和翻译科。",
+      "intro_short_en": "Former Jilin Provincial Notary Office with a listed translation section.",
+      "intro_long_zh": "原吉林省公证处，省司法厅资料列有涉外资格人员和翻译科。先用本地电话88987381核实语种及具体文件要求。",
+      "intro_long_en": "Former Jilin Provincial Notary Office with a listed translation section. Check the language and paperwork on local number 88987381 before visiting.",
+      "services_zh": "原吉林省公证处，省司法厅资料列有涉外资格人员和翻译科。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_cc_changchun_w7h_longjia_t1_storage",
+      "city": "changchun",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "长春龙嘉国际机场T1行李寄存处",
+      "name_en": "Luggage Storage, Changchun Longjia Airport T1",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长春龙嘉国际机场1号航站楼一楼17号门对面",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://m.ccairport.cn/changchun/contents/9/6.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "T1寄存在一楼17号门对面，服务时段跟随国际航班保障。",
+      "intro_short_en": "Find T1 storage opposite door 17 on level 1. Hours depend on international flights.",
+      "intro_long_zh": "T1寄存在一楼17号门对面，服务时段跟随国际航班保障。机场指南要求行李安检并凭本人有效证件办理。取件前确认柜台时间，不要套用T2时段。",
+      "intro_long_en": "Find T1 storage opposite door 17 on level 1. Hours depend on international flights. Bring your own valid ID for the screening and deposit process. Confirm collection hours separately from T2.",
+      "services_zh": "T1寄存在一楼17号门对面，服务时段跟随国际航班保障。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_cc_changchun_w7h_longjia_t1_welcome",
+      "city": "changchun",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "长春龙嘉国际机场T1“吉便利”出入境一站式综合服务窗口",
+      "name_en": "Ji Bian Li Visitor Services Window, Changchun Longjia Airport T1",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长春龙嘉国际机场1号航站楼",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jl.gov.cn/szyw/zwlb/202601/t20260127_3549341.html",
+        "https://sthjt.jl.gov.cn/zcjd/jlszcjd/jlscxyhyshj/tj/202603/t20260317_3596065.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在T1可问手机卡登记、公交卡、移动支付和吉林旅游路线。",
+      "intro_short_en": "Ask at T1 about SIM registration, transit cards, mobile payments and local routes.",
+      "intro_long_zh": "在T1可问手机卡登记、公交卡、移动支付和吉林旅游路线。认准“吉便利”窗口。官方介绍还列出住宿登记咨询，未公布具体柜台号或保证现场办结。",
+      "intro_long_en": "Ask at T1 about SIM registration, transit cards, mobile payments and local routes. Look for 吉便利. Staff can also advise on accommodation registration. Confirm what can be completed on site.",
+      "services_zh": "在T1可问手机卡登记、公交卡、移动支付和吉林旅游路线。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_cc_changchun_w7h_longjia_t2_storage",
+      "city": "changchun",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "长春龙嘉国际机场T2行李寄存处",
+      "name_en": "Luggage Storage, Changchun Longjia Airport T2",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长春龙嘉国际机场2号航站楼三楼出发大厅A岛值机柜台后侧",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://m.ccairport.cn/changchun/contents/9/6.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "T2寄存在三楼A岛值机柜台后侧，4号门旁是打包点。",
+      "intro_short_en": "T2 storage is behind check-in island A on level 3. Door 4 is for wrapping.",
+      "intro_long_zh": "T2寄存在三楼A岛值机柜台后侧，4号门旁是打包点。行李须安检并凭本人有效证件办理，机场须知列充电宝及锂电池禁止寄存。跨航站楼取回未核实。",
+      "intro_long_en": "T2 storage is behind check-in island A on level 3. Door 4 is for wrapping. Storage requires screening and valid personal ID. Power banks and lithium batteries are excluded. Confirm the return terminal.",
+      "services_zh": "T2寄存在三楼A岛值机柜台后侧，4号门旁是打包点。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_cc_changchun_west_station",
       "city": "changchun",
       "category": "hub",
@@ -239,6 +1085,60 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cc_changchun_zoo_xiyou_night_tour",
+      "city": "changchun",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "长春市动植物公园（西游主题夜游演艺）",
+      "name_en": "Changchun Zoological & Botanical Park (Journey to West Night Tour)",
+      "aliases_zh": [
+        "长春动植物公园西游记主题夜游",
+        "雪饼猴互动演艺园"
+      ],
+      "aliases_en": [
+        "Changchun Zoo Journey to the West Night Show"
+      ],
+      "address_zh": "吉林省长春市南关区自由大路片区（长春市动植物公园）",
+      "address_en": "Ziyou Avenue Area, Nanguan District, Changchun, Jilin",
+      "address_source": null,
+      "district_zh": "南关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jl.gov.cn/szfzt/gzlfz/sydt/202501/t20250129_3359696.html",
+        "https://www.chinanews.com.cn/sh/2026/12-26/10755356.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "NPC互动演出语言以中文为主，节假日夜场客流较大建议错峰或提前预约。",
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "主打“逐梦西游”实景穿越夜游与“雪饼猴”互动的乐园",
+      "intro_short_en": "Iconic Changchun park famed for Journey to the West live night tours.",
+      "intro_long_zh": "长春市动植物公园突破传统日间游园模式，推出“实景穿越·逐梦西游记”主题夜游及沉浸式NPC互动演艺，凭借“雪饼猴”等鲜活角色与冬季升级的西游冰雪微场景成为长春现象级夜间文旅目的地。",
+      "intro_long_en": "Transforming a classic urban park into a viral night destination, Changchun Zoological & Botanical Park stages live 'Journey to the West' immersive night tours featuring interactive character performers like the famed 'Snow-Cake Monkey' and winter-upgraded themed scenes.",
+      "booking": "recommended",
+      "booking_channel_zh": "长春市动植物公园官方购票渠道预约日/夜场门票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changchun_zoo_xiyou_night_tour); 吉林省政府官网2025年1月与中新网2026年12月报道核实西游主题夜游、雪饼猴互动与2026雪季升级"
       }
     },
     {

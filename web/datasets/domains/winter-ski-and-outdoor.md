@@ -7,12 +7,684 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/winter-ski-and-outdoor.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `4f11e19b948a63465f44ae9e140193e962d3b0a6457db964b2c8f5946c83b1fe`
-- **Entries**: 58 (5 packs · 55 official_fact · 3 community_experience · S1=45, S2=10, S3=3)
-- **Latest checked**: 2026-12-29
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
+- **Domain SHA-256**: `1a79fec7f41de2edf7d96e449cb4a364b417e20c19ffe7360bcced239c847a43`
+- **Entries**: 109 (9 packs · 106 official_fact · 3 community_experience · S1=96, S2=10, S3=3)
+- **Latest checked**: 2026-12-30
 
-## Entries (58)
+## Entries (109)
+
+### Do both Badaling lifts start together after maintenance? (八达岭北线检修后，南北两线同时开始吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.badaling-winter-lines` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-13
+- **Cities**: beijing
+- **Summary (EN)**: The reopening notice effective 12 December 2026 lists the north aerial cableway at 07:30–16:00 and the south ground funicular at 08:50–16:00.
+- **Summary (ZH)**: 2026年12月12日恢复运营公告列北线空中索道07:30至16:00，南线地面缆车08:50至16:00。
+- **Actionable steps**:
+  - Check the line. Only the north service is within the posted window at 08:00.
+  - Check for new suspension notices on the day.
+- **Pitfalls / warnings**:
+  - 这是复运公告所列时间，不代表全天候运行或16:00前到达一定能乘。
+- **Sources**:
+  - [S1] 延庆区长城管理处（北京市政府）: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261211_4984380.html
+
+### Are the last Baozhen ferries symmetric? (崇明堡镇高速船，两个方向最晚几点出发？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.baozhen-direction` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-01
+- **Cities**: shanghai
+- **Summary (EN)**: For 8 October 2026–28 February 2027 the last scheduled Baozhen to Baoyang sailing is 16:20. The reverse leaves at 15:20. The solstice change applies to the Nanmen route.
+- **Summary (ZH)**: 2026年10月8日至2027年2月28日，堡镇至宝杨计划末班16:20，宝杨至堡镇15:20。冬至临调针对南门航线。
+- **Actionable steps**:
+  - Use 宝杨开 toward Baozhen and 堡镇开 in the other direction.
+  - Check operations with the ferry company and verify alternatives if late.
+- **Pitfalls / warnings**:
+  - 不保证班次实际运行，不能按南门末班安排。
+- **Sources**:
+  - [S1] 上海市崇明区人民政府: https://www.shcm.gov.cn/xwzx/002008/20260923/47e735e2-d9c2-4592-9454-ec30ec907348.html
+  - [S1] 上海发布（上海客轮公司）: https://www.shanghai.gov.cn/nw17239/20261116/f653ea0aae774687a9326601821c041d.html
+  - [S1] 上海市崇明区人民政府: https://www.shcm.gov.cn/xwzx/002008/20261224/ce92fa0e-8f8c-43cb-b55d-07c657fc6215.html
+
+### Can I hike independently during the Bayanbulak shutdown? (巴音布鲁克暂停营业，能下车自行徒步吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.bayanbulak-winter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-13
+- **Cities**: hejing
+- **Summary (EN)**: The management committee suspended visits, sales and sightseeing from midnight on 12 October 2026. Unauthorised crossings, hikes into the mountains and outdoor exploration are prohibited.
+- **Summary (ZH)**: 管委会自2026年10月12日零时暂停接待、售票和观光。公告明确禁止私自穿越、徒步进山和户外探险。
+- **Actionable steps**:
+  - Remove the visit from your closure-period itinerary.
+  - Wait for a reopening notice and avoid undeveloped surrounding areas.
+- **Pitfalls / warnings**:
+  - 公告提到途经车辆并非允许游客下车进入，未公布确定复开日。
+- **Sources**:
+  - [S1] 巴州巴音布鲁克景区管委会（和静县政府）: https://www.xjhj.gov.cn/xjhjx/c117354qs/202610/8c6db185065d45d8b42c3601208fba41.shtml
+
+### Are the Purple Bamboo and Taoranting park boats running this winter? (北京紫竹院和陶然亭冬季还可以划船吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.beijing-boat-season` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-13
+- **Cities**: beijing
+- **Summary (EN)**: Purple Bamboo Park suspended Lotus Ferry service on 27 October 2026. Its main lake boats and Taoranting Park boats stopped on 2 November. No firm restart date was given.
+- **Summary (ZH)**: 紫竹院荷花渡码头自2026年10月27日停航，大湖游船和陶然亭公园游船均自11月2日停航。公告未列确切复航日。
+- **Actionable steps**:
+  - Check the park and pier, not just park opening hours.
+  - Check the specific park’s restart notice before planning a boat ride.
+- **Pitfalls / warnings**:
+  - 停航只针对游船，不代表整个公园关闭。
+- **Sources**:
+  - [S1] 北京市紫竹院公园管理处: https://gygl.beijing.gov.cn/xxgk/xxgk_tzgg/202610/t20261027_4919861.html
+  - [S1] 北京市陶然亭公园管理处: https://gygl.beijing.gov.cn/xxgk/xxgk_tzgg/202611/t20261110_4940186.html
+
+### Is entering Yangyuanshan before 17:00 enough? (阳元山到通泰桥冬季17点前进去就行吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.danxia-night` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-01
+- **Cities**: shaoguan
+- **Summary (EN)**: From 1 January through 30 April 2027 this section closes from 17:00 to 07:00 the next day. Visitors already inside must leave before the restriction begins.
+- **Summary (ZH)**: 新规自2027年1月1日实施。本轮1月至4月，阳元山—通泰桥区域17:00至次日07:00暂停开放，已进入者也须在管控前撤出。
+- **Actionable steps**:
+  - Plan to be out before 17:00 or choose another day.
+  - Follow exit directions and stay out during restricted hours.
+- **Pitfalls / warnings**:
+  - 仅限该区域本季，不代表丹霞山全部景点同一时间关闭。
+- **Sources**:
+  - [S1] 韶关市丹霞山管理委员会: https://dxs.sg.gov.cn/fzlm/tpxw/content/post_2903920.html
+
+### What stays open during the Secret Garden winter closure? (中国园林博物馆秘密花园冬季养护，其他区域还能看吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.garden-conservation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-13
+- **Cities**: beijing
+- **Summary (EN)**: The Secret Garden closed to regular visitors on 23 November 2026. Other galleries and outdoor exhibits were listed as open. Early April 2027 is an estimate, not a confirmed reopening date.
+- **Summary (ZH)**: 秘密花园自2026年11月23日暂停公众参观。馆方称其余展厅和室外展区正常接待，预计2027年4月上旬重开秘密花园，没有确定日期。
+- **Actionable steps**:
+  - Plan around the other galleries and open outdoor exhibits.
+  - Check separate registration for volunteer or educational activities.
+- **Pitfalls / warnings**:
+  - 养护期另办的志愿和科普活动须看专门报名通知。
+- **Sources**:
+  - [S1] 中国园林博物馆（北京市公园管理中心）: https://gygl.beijing.gov.cn/xxgk/xxgk_gyxx/202612/t20261209_4978347.html
+
+### Does Jiayuguan’s family bus benefit waive the child’s admission too? (嘉峪关亲子组合票免费带孩子坐车，等于孩子门票全免吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.jiayuguan-family-bus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-05-01
+- **Cities**: jiayuguan
+- **Summary (EN)**: The winter notice lists CNY 90 full and CNY 45 half admission for the heritage area. The fortress admission and round-trip bus family product allows one under-18 to ride free. Admission eligibility is separate.
+- **Summary (ZH)**: 市文旅局冬春公告列文物景区淡季全票90元、半票45元。关城“门票+往返观光车”亲子组合可免费带一名未满18岁者坐观光车，入园资格另核。
+- **Actionable steps**:
+  - Check that the product specifically includes the family round-trip shuttle.
+  - Confirm child admission and availability separately.
+- **Pitfalls / warnings**:
+  - 淡季票价截至2027年4月30日，组合产品在售与否须核实，不能推广至所有联票。
+- **Sources**:
+  - [S1] 嘉峪关市文化和旅游局: https://www.jyg.gov.cn/wlj/xwdt/bmdt/tpxw/art/2026/art_a24399f2873f42de987368719ecadf3b.html
+
+### Does a Jiuzhaigou sightseeing bus ticket mean every trail is open? (九寨沟冬季观光车票保所有栈道可达吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.jiuzhai-winter-limits` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-04-01
+- **Cities**: jiuzhaigou
+- **Summary (EN)**: From 16 November 2026 to 31 March 2027 admission and the sightseeing bus are each CNY 80. Insurance at CNY 10 is optional. Seasonal conservation closes some sights and boardwalks.
+- **Summary (ZH)**: 2026年11月16日至2027年3月31日，门票和观光车票各80元，10元保险自愿购买。部分景点和栈道季节性轮休，不能凭车票判断步道开放。
+- **Actionable steps**:
+  - Check the admission, bus and optional insurance items separately.
+  - Check the specific boardwalk at the visitor center and board only at designated stops.
+- **Pitfalls / warnings**:
+  - 本通告未列完整封闭清单，不能据此指定某段开放或收费项目随票全包。
+- **Sources**:
+  - [S1] 九寨沟风景名胜区管理局: https://www.jiuzhai.com/news/notice/11554-2026-11-10-00-53-01
+
+### Can I book a winter shoot or camp at Linzhou’s Mystery Forest? (林周神秘树林冬季还能预约拍摄或露营吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.linzhou-forest` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-04-26
+- **Cities**: lhasa
+- **Summary (EN)**: From 10 December 2026 to 25 April 2027 the forest at Dangjie Village suspends visits, photography, camping and site rental. Visitors and outside vehicles are not admitted.
+- **Summary (ZH)**: 2026年12月10日至2027年4月25日，当杰村神秘树林冬歇。游览、拍照、露营、场地租赁全部暂停，游客和外来车辆均不接待。
+- **Actionable steps**:
+  - Check the village and dates and choose a different site during closure.
+  - Stay outside the forest and verify reopening before rescheduling.
+- **Pitfalls / warnings**:
+  - 闭园截止日不构成次日开园保证。
+- **Sources**:
+  - [S1] 林周之窗（西藏自治区文化和旅游厅）: https://wlt.xizang.gov.cn/xwzx_69/tzgg/202612/t20261203_571905.html
+
+### Can day visitors drive into Guoguotang during the winter waiver? (果果塘冬游免费，自驾车可以直接开进核心区吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.medog-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-16
+- **Cities**: medog
+- **Summary (EN)**: From 15 October 2026 to 15 March 2027 entry is free. Ordinary day visitors park outside at the designated lot and transfer to the free direct shuttle.
+- **Summary (ZH)**: 2026年10月15日至2027年3月15日免门票。普通自驾游客将车停到指定外围停车场，统一换乘免费直通车入园。
+- **Actionable steps**:
+  - Check the designated outer parking area and same-day access.
+  - Take the park shuttle and keep private cars out of the core visitor area.
+- **Pitfalls / warnings**:
+  - 仅说明景区内接驳。住宿车辆有单独登记流程，不据此推定其他通行资格。
+- **Sources**:
+  - [S1] 墨脱喜路莲花旅游发展有限公司（西藏自治区文化和旅游厅）: https://wlt.xizang.gov.cn/xccx/lytg/202610/t20261015_562561.html
+
+### Is the Tashi Island sightseeing bus included in the Namtso winter waiver? (纳木错扎西岛免门票，观光车也免费吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.namtso-island` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-16
+- **Cities**: lhasa
+- **Summary (EN)**: Tashi Island at Namtso lists free entry and a separate CNY 85 sightseeing bus fare per person from 1 November 2026 through 15 March 2027. The October fare no longer applies.
+- **Summary (ZH)**: 拉萨纳木错扎西岛2026年11月1日至2027年3月15日免门票，观光车85元每人。此前10月的车票标准不能套到这段日期。
+- **Actionable steps**:
+  - Confirm 扎西岛 and check operations that day.
+  - Verify the named ticket at the official mini program or counter and budget separately for the bus.
+- **Pitfalls / warnings**:
+  - 仅限该景区票务，不能据此推断圣象天门开放或车辆当日运行。
+- **Sources**:
+  - [S1] 拉萨纳木错景区保护开发有限公司（西藏自治区文化和旅游厅）: https://wlt.xizang.gov.cn/xccx/lytg/202610/t20261015_562557.html
+
+### Which December notice applies to Holy Elephant Gate at Namtso? (纳木错圣象天门12月的雪后闭园通知还适用吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.namtso-reopen` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
+- **Cities**: nagqu
+- **Summary (EN)**: Snow and ice prompted closure from 14 December 2026. A later notice on 19 December announced reopening on 20 December. The penalty-free refund provision was tied to that closure.
+- **Summary (ZH)**: 景区因积雪结冰自2026年12月14日暂停入内，12月19日又公告12月20日恢复开园。旧闭园公告的无损退票说明针对当次闭园。
+- **Actionable steps**:
+  - Match the specific site and use the latest dated notice.
+  - Confirm the site’s service account and road notices before departure.
+- **Pitfalls / warnings**:
+  - 不能据恢复通知保证今天道路畅通或承诺后来订单无条件退票。
+- **Sources**:
+  - [S1] 纳木错圣象天门景区（西藏自治区文化和旅游厅）: https://wlt.xizang.gov.cn/xccx/lytg/202612/t20261219_574197.html
+  - [S1] 纳木错圣象天门景区（西藏自治区文化和旅游厅）: https://wlt.xizang.gov.cn/xwzx_69/tzgg/202612/t20261214_573183.html
+
+### Does the last Nanmen–Baoyang sailing change on 7 January? (崇明南门至宝杨，1月6日和7日末班一样吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.nanmen-solstice` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-01
+- **Cities**: shanghai
+- **Summary (EN)**: In both directions between Nanmen and Baoyang, the scheduled last fast ferry is 16:15 from 1 December 2026 through 6 January 2027 and 16:30 from 7 January through 28 February.
+- **Summary (ZH)**: 南门与宝杨双向高速船，2026年12月1日至2027年1月6日冬至计划末班16:15。1月7日至2月28日冬季计划末班16:30。
+- **Actionable steps**:
+  - Choose the timetable by sailing date.
+  - Check same-day operations with 上海客轮 before leaving.
+- **Pitfalls / warnings**:
+  - 只列计划，不代表当日开航，也不适用于堡镇。
+- **Sources**:
+  - [S1] 上海发布（上海客轮公司）: https://www.shanghai.gov.cn/nw17239/20261116/f653ea0aae774687a9326601821c041d.html
+  - [S1] 上海市崇明区人民政府: https://www.shcm.gov.cn/xwzx/002008/20261224/ce92fa0e-8f8c-43cb-b55d-07c657fc6215.html
+
+### Does the January cable car closure include Ngong Ping Village? (昂坪缆车1月检修，市集和缆车探知馆也关吗？)
+- **ID**: `cdx_a11.winter_ski_and_outdoor.ngong-ping-maintenance` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-16
+- **Cities**: hongkong
+- **Summary (EN)**: Ngong Ping 360 will suspend the cable car for maintenance on 12–15 January 2027. Ngong Ping Village and indoor attractions including the Cable Car Discovery Centre remain open under the notice.
+- **Summary (ZH)**: 运营方公告，2027年1月12日至15日缆车暂停检修。昂坪市集和包括缆车探知馆在内的室内景点仍开放。
+- **Actionable steps**:
+  - For the ride itself choose a different date and check reopening.
+  - For the village, check alternative transport both ways and individual attraction hours.
+- **Pitfalls / warnings**:
+  - 未公布在此期间可用的替代班次，不保证检修结束次日实际复运。
+- **Sources**:
+  - [S1] 昂坪360: https://www.np360.com.hk/en/general/ngong-ping-cable-car-to-carry-out-scheduled-maintenance
+
+### What if Aqua Luna cancels for bad weather? (Aqua Luna因恶劣天气取消后如何办？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.aqua-luna-storm` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: The operator lists Signal 3 or a red rainstorm warning or higher as cancellation triggers and offers rescheduling or a full refund.
+- **Summary (ZH)**: 运营方将三号风球或红色暴雨警告及以上列为取消条件，可协助改期或全额退款。
+- **Actionable steps**:
+  - Verify the warning and sailing notice.
+  - Email the operator your confirmation number and preferred remedy.
+- **Pitfalls / warnings**:
+  - 普通阵雨或自行不去不能套用。
+- **Sources**:
+  - [S1] Aqua Luna: https://www.aqualuna.com.hk/faq
+
+### Can I get a difference refund on a standard cabin return? (昂坪回程想改坐标准车厢，算停运退差价吗？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.crystal-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Crystal round-trip holders may choose a standard cabin back to Tung Chung without a fare-difference refund. Rainstorms or thunderstorms can interrupt service.
+- **Summary (ZH)**: 水晶车厢往返票返东涌可选标准车厢，自选降档不退差价。暴雨或雷暴时缆车可能暂停，须另核实。
+- **Actionable steps**:
+  - Check service status with Ngong Ping 360.
+  - For suspended service after the outbound leg, ask customer service about the unused return.
+- **Pitfalls / warnings**:
+  - 不能保证已使用去程者有固定退款比例。
+- **Sources**:
+  - [S1] 昂坪360: https://www.np360.com.hk/en/visitor-information/faqs
+
+### Why are boats visible during a Daming Lake suspension? (大明湖停航提示和湖面仍有船，应该信哪个？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.daming-wind` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: Wind on shore may differ from the lake. Earlier boats can still be returning after departures stop. Visible boats are not evidence of a restart.
+- **Summary (ZH)**: 岸上风感与湖面条件可能不同，已开出的船可能正在收船。看见船不能证明后续航次复航。
+- **Actionable steps**:
+  - Follow the current pier suspension notice.
+  - Confirm with the operator once conditions stabilise.
+- **Pitfalls / warnings**:
+  - 问答中的天气示例不代表当前停航。
+- **Sources**:
+  - [S1] 济南市人民政府: https://www.jinan.gov.cn/col/col118356/art/2026/art_59cc186e16804473ae87dfd122bb24b6.html
+
+### Does Dujiangyan closure guidance cover tickets already used? (都江堰遇闭园，没进门和已进门退票一样吗？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.dujiangyan-closed` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dujiangyan
+- **Summary (EN)**: The closure and capacity rule covers visitors who have not entered. For unused tickets in the official WeChat process, cancel before 23:59 on the day after the last visit date.
+- **Summary (ZH)**: 限流或闭园条款明确未入园者可申请退票。按官微未用票流程须在游览截止日次日23:59前自行取消。
+- **Actionable steps**:
+  - Check redemption status and the original booking channel.
+  - For eligible WeChat orders use 悦游都江堰 → 我的订单.
+- **Pitfalls / warnings**:
+  - 不保证已入园者或单个项目暂停可退全票。
+- **Sources**:
+  - [S1] 青城山都江堰景区: https://www.djy517.com/online.html?channelCode=mpyd
+
+### Is unused Dukling sailing time compensated after a weather turnback? (鸭灵号出航后遇雨提前回码头，剩余时长能索赔吗？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.dukling-early-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: During a voyage the captain can return early in poor weather such as an amber rainstorm warning. The unused time is not compensated under the terms.
+- **Summary (ZH)**: 航程中出现恶劣天气如黄色暴雨警告，船长可决定提前回港。条款写明不补偿剩余未用时间。
+- **Actionable steps**:
+  - Follow crew instructions on where to disembark.
+  - Check the underway terms separately from pre-departure cancellation.
+- **Pitfalls / warnings**:
+  - 不代表黄色暴雨一律提前返航。
+- **Sources**:
+  - [S1] Dukling: https://dukling.com.hk/en/order/
+
+### Is a Dukling trip cancelled if the sails stay down? (鸭灵号没升帆就是停航吗？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.dukling-sails` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: A sailing may operate without raised sails, with no refund for that alone. Signal 3 or above and red or black rain warnings are cancellation conditions.
+- **Summary (ZH)**: 因天气无法扬帆仍可照常航行，不因此退赔。三号或以上风球、红色或黑色暴雨警告则属停航条件。
+- **Actionable steps**:
+  - Check Dukling’s weather notice for actual cancellation.
+  - If cancelled, ask about available rebooking or refund options.
+- **Pitfalls / warnings**:
+  - 改期或退款须核实，不能保证全退。
+- **Sources**:
+  - [S1] Dukling: https://dukling.com.hk/en/weather/
+
+### Does rain automatically cancel Hengqin’s indoor shows? (珠海长隆下雨，晚间剧场也自动停演吗？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.hengqin-rain` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhuhai
+- **Summary (EN)**: Chimelong Theatre and Kaka Theatre are indoor venues. Ordinary rain generally does not prevent performances, but severe weather can change arrangements.
+- **Summary (ZH)**: 珠海横琴长隆剧院和长隆卡卡剧场均为室内场馆，通常下雨不影响，极特殊恶劣天气可能调整。
+- **Actionable steps**:
+  - Check the exact theatre and session.
+  - Check the latest Chimelong notice and consult the original ticket terms if affected.
+- **Pitfalls / warnings**:
+  - 不能由户外项目暂停推断室内演出退款。
+- **Sources**:
+  - [S1] 珠海长隆度假区: https://www.chimelong.com/zh/question/?open=4034
+
+### Does daytime ticketing guarantee a Jinan moat night cruise? (济南护城河白天售票，晚上就一定开船吗？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.jinan-night-water` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: Moat tickets are released in batches on the visit day, normally from 08:30 if conditions permit. Night sailings depend on water level.
+- **Summary (ZH)**: 护城河游船仅当日分时放票。无特殊天气及水位影响时通常08:30开始；夜航依水位动态调整。
+- **Actionable steps**:
+  - Check notices in 第一泉景区 that day.
+  - Confirm a night sailing before arranging your evening.
+- **Pitfalls / warnings**:
+  - 白天可售不代表夜航或退款资格。
+- **Sources**:
+  - [S1] 济南市人民政府: https://www.jinan.gov.cn/col/col118356/art/2026/art_59cc186e16804473ae87dfd122bb24b6.html
+
+### Should I wait until the Jinji Lake boarding cutoff to cancel? (苏州金鸡湖起雾，怕赶不上船要等到检票截止才退吗？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.jinji-missed` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: The timed-cruise guide calls for a cancellation request 30 minutes before departure. Checks end ten minutes before. Personal no-shows are not refundable. Wind, rain or fog may affect departures.
+- **Summary (ZH)**: 景区分时预约指引列明，个人退订应在开船前30分钟申请，提前10分钟停止检票，个人误船不退。风雨雾可能影响发船。
+- **Actionable steps**:
+  - Verify these terms apply and ask whether the sailing is officially suspended.
+  - For voluntary cancellation apply early through the booking channel.
+- **Pitfalls / warnings**:
+  - 指引没有给出天气停航统一退款金额。
+- **Sources**:
+  - [S1] 金鸡湖景区: https://jinjilake.sipac.gov.cn/zuixinzixun_article-342-4235.html
+
+### Does a weather cancellation at Po Pin Chau count as absence? (香港破边洲段因天气自动取消，还会记缺席吗？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.trail-auto-cancel` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Automatic weather cancellations do not count as no-shows. For emergencies preventing timely cancellation and attendance, seek review within seven working days from the reserved visit date.
+- **Summary (ZH)**: 系统因恶劣天气自动取消的预约不记缺席。若突发事故导致来不及提前24小时取消且未能到场，可从原到访日起7个工作天内向平台申请覆核。
+- **Actionable steps**:
+  - Check whether the system actually cancelled the slot.
+  - Use platform support for review and wait for the decision.
+- **Pitfalls / warnings**:
+  - 个人判断有雨不等于系统取消，覆核非保证豁免。
+- **Sources**:
+  - [S1] 香港渔农自然护理署: https://www.hiking.gov.hk/ppcbooking
+
+### When does the water sports refund deadline start? (香港水上活动中心取消一节课，从哪天算退款期限？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.water-centre-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: After weather cancellation, check rescheduling or make-up arrangements first. If neither is available, apply to the organising centre for a full or partial refund within 30 days after the entire activity ends.
+- **Summary (ZH)**: 恶劣天气取消后，中心先通知改期或补课安排。无法安排时，可在整项活动结束后30天内向主办中心申请全部或部分退款。
+- **Actionable steps**:
+  - Keep the notice and check for replacement sessions.
+  - Use the full programme end date when applying.
+- **Pitfalls / warnings**:
+  - 不按单节取消日推算，不承诺全退。
+- **Sources**:
+  - [S1] 香港康乐及文化事务署: https://www.lcsd.gov.hk/en/watersport/common/doc/wsc_users_guide_c.pdf#page=1
+
+### Does Signal 3 cancel the rest of a multi-day course? (香港水上课遇三号风球，后面的课全取消吗？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.water-centre-warnings` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Under the centre guide, Signal 3 or higher, black rain or extreme conditions at 07:00 cancel that day’s session of a multi-day course. Remaining sessions stay scheduled.
+- **Summary (ZH)**: 按康文署水上活动中心指引，上午7时三号或以上热带气旋警告、黑雨或极端情况生效，多日班取消当天课程，余下课程照原期安排。
+- **Actionable steps**:
+  - Check the warning in force at 07:00 local time.
+  - Follow centre instructions and confirm before the next class.
+- **Pitfalls / warnings**:
+  - 不套到私人旅行团或航运班表。
+- **Sources**:
+  - [S1] 香港康乐及文化事务署: https://www.lcsd.gov.hk/en/watersport/common/doc/wsc_users_guide_c.pdf#page=1
+
+### Is a weather-cancelled Wetland Adventure tour automatically moved? (香港湿地探索遇暴雨，会自动改期吗？)
+- **ID**: `cdx_a15.winter_ski_and_outdoor.wetland-warning` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: A red or black rain warning or Signal 8 or above issued within two hours before the activity cancels the tour without further notice. No postponement or replacement is provided.
+- **Summary (ZH)**: 活动前两小时内发出红雨、黑雨或八号及以上热带气旋警告，活动取消且不另通知。因天气取消不改期、不补办。
+- **Actionable steps**:
+  - Check the Observatory warning time.
+  - Check admission ticket arrangements and future tours separately.
+- **Pitfalls / warnings**:
+  - 导赏取消不证明公园全闭或门票自动退。
+- **Sources**:
+  - [S1] 香港湿地公园: https://wetlandpark.gov.hk/tc/education/wetland-adventure
+
+### Is hiring a guide enough for Cibagou? (慈巴沟有向导就能自由活动吗？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.cibagou-plan` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zayu
+- **Summary (EN)**: The reserve notice requires approval for entry. Even approved visits and climbs need an activity plan and coordinated arrangements.
+- **Summary (ZH)**: 管理部门公告要求进入保护区须获批准。获准的登山或旅游等活动仍应提交计划、接受统一安排。
+- **Actionable steps**:
+  - Verify permission with the reserve authority.
+  - Stay out unless approved and follow the authorised scope.
+- **Pitfalls / warnings**:
+  - 管理要求不构成开放邀约。
+- **Sources**:
+  - [S1] 察隅县林业和草原局（西藏自治区文旅厅）: https://wlt.xizang.gov.cn/xccx/lytg/202610/t20261004_561482.html
+
+### May I walk onto the ice from the Karo La viewing area? (卡若拉冰川能从观景区走上冰面拍照吗？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.karola-viewpoint` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shigatse
+- **Summary (EN)**: In the Gyantse section, use only designated public viewpoints. Unauthorised core and ice-margin access, walking on ice and camping on it are prohibited.
+- **Summary (ZH)**: 江孜县管控片区只允许在公开指定观景区观赏，禁止进入未划为游览区域的冰川核心及冰缘地带，禁止冰面行走和露营。
+- **Actionable steps**:
+  - Identify the officially designated area.
+  - Stay within open boundaries and ignore informal tracks.
+- **Pitfalls / warnings**:
+  - 不提供其他辖区通行判断。
+- **Sources**:
+  - [S1] 江孜县自然资源和林业草原局（西藏自治区文旅厅）: https://wlt.xizang.gov.cn/xwzx_69/tzgg/202612/t20261210_572762.html
+
+### Can I assume a return ferry after the Kongtong winter show? (烟台崆峒胜境冬季看完瑶池秀还有船吗？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.kongtong-show` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yantai
+- **Summary (EN)**: The winter notice from 10 November 2026 lists first inbound sailing at 10:20, the show at 17:00 subject to local updates and park closing at 17:30. No final outbound sailing is stated.
+- **Summary (ZH)**: 2026年11月10日起冬季安排，最早进岛10:20，《瑶池秀》暂列17:00，17:30闭园。未列末班离岛船。
+- **Actionable steps**:
+  - Check return boarding and departure first.
+  - Decide on the show only after confirming the return.
+- **Pitfalls / warnings**:
+  - 闭园不等于末班。
+- **Sources**:
+  - [S1] 烟台崆峒胜境景区（烟台市文化和旅游局）: https://whlyj.yantai.gov.cn/col/col42216/art/2026/art_ed8a251c3af24aada6aef823811d1603.html
+
+### Which way does the last Liugong Island ferry run? (刘公岛末班船进岛和出岛看哪列？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.liugong-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: weihai
+- **Summary (EN)**: The operator’s 11 May 2026 table lists 16:00 inbound and 17:30 outbound. Check island postings on the day, particularly in bad weather.
+- **Summary (ZH)**: 码头公司2026年5月11日表中，进岛末班16:00、出岛17:30。乘船规则要求留意岛内当日末班，特殊天气另查。
+- **Actionable steps**:
+  - Check the official 刘公岛景区 account.
+  - If stranded ask pier staff for help. Do not assume an extra sailing.
+- **Pitfalls / warnings**:
+  - 这不是冬季实时承诺。
+- **Sources**:
+  - [S1] 威海市旅游码头有限责任公司: https://qsyxxgk.weihai.gov.cn/art/2026/5/11/art_85585_2871001.html
+  - [S1] 威海市旅游码头有限责任公司: https://qsyxxgk.weihai.gov.cn/art/2026/4/20/art_85585_2871758.html
+
+### Does Luquan’s sightseeing day pass run into the evening? (石家庄嗨游鹿泉一日通票能坐到晚上吗？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.luquan-bus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-07
+- **Cities**: shijiazhuang
+- **Summary (EN)**: The launch notice for 31 December 2026 lists route 1 from 09:00 to a final departure at 17:00 and route 2 from 09:30 to 17:30. Unlimited rides do not extend hours.
+- **Summary (ZH)**: 2026年12月31日开通预告列1路09:00首班、17:00末班，2路09:30首班、17:30末班。通票不限次不等于不限时。
+- **Actionable steps**:
+  - Confirm the service has started as announced.
+  - Check the last pickup for your stop and look for other transit if late.
+- **Pitfalls / warnings**:
+  - 仅为首末班公布值，非各站时刻。
+- **Sources**:
+  - [S1] 鹿泉发布（石家庄市文化广电和旅游局）: https://wglj.sjz.gov.cn/columns/4bccb071-c987-46a8-9718-77801cb4eb16/202612/28/078380fb-ff4f-43a2-97e9-6c3c077d796e.html
+
+### Can I climb trails 3–5 until closing time? (西藏南山公园3至5号栈道冬季还能走到19时吗？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.nanshan-boardwalks` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: lhasa
+- **Summary (EN)**: Winter park hours are 09:00–19:00. Uphill movement on trails 3–5 stops at 17:30. Wind or snow can trigger earlier clearance or closures.
+- **Summary (ZH)**: 冬季09:00至19:00是公园整体时段，3至5号栈道17:30禁止上攀。大风、降雪时可提前清场或封步道。
+- **Actionable steps**:
+  - Check trail numbers and current notices.
+  - Descend at the applicable cutoff.
+- **Pitfalls / warnings**:
+  - 禁攀时间不表示固定允许登至该刻。
+- **Sources**:
+  - [S1] 西藏南山公园管理服务有限公司（自治区文旅厅）: https://wlt.xizang.gov.cn/xccx/lytg/202610/t20261015_562721.html
+
+### Do the glass platform and summit clear together? (南山公园玻璃台和山顶下撤时间相同吗？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.nanshan-lookouts` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: lhasa
+- **Summary (EN)**: On winter trails 1 and 2 the glass platform clears at 17:00, mid-mountain platform 2 at 17:30 and the summit at 18:30. Stop climbing and descend at the relevant cutoff.
+- **Summary (ZH)**: 冬季1、2号栈道上，玻璃观景台17:00、半山2号平台17:30、山顶主平台18:30清场。到点停止登高并下撤。
+- **Actionable steps**:
+  - Identify the platform first.
+  - Allow descent time and do not linger for sunset.
+- **Pitfalls / warnings**:
+  - 现场可提前清场。
+- **Sources**:
+  - [S1] 西藏南山公园管理服务有限公司（自治区文旅厅）: https://wlt.xizang.gov.cn/xccx/lytg/202610/t20261015_562721.html
+
+### Can I stay on the Chengdu shuttle after missing Swan Lake? (熊猫基地错过天鹅湖站，坐到终点能原车返回吗？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.panda-direction` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: Swan Lake is served only from West Gate toward South Gate. The next stop is the South Gate terminus. Get off and queue for ticket validation if riding again. The reverse service does not stop at Swan Lake.
+- **Summary (ZH)**: 天鹅湖是西大门往南大门方向的单向站。坐过后下一站即南大门终点，不能留在车上等回程。再次乘车须重新排队验票，南往西方向不经天鹅湖。
+- **Actionable steps**:
+  - Check direction and next stop.
+  - At the terminus ask about remaining rides and rejoin the queue.
+- **Pitfalls / warnings**:
+  - 不能承诺冬季停运前完成换乘。
+- **Sources**:
+  - [S1] 成都大熊猫繁育研究基地: https://www.panda.org.cn/cn/service/sightseeingbus/
+
+### Can I buy a Chengdu Panda Base shuttle ticket at 17:10 in winter? (成都熊猫基地冬天17:10能再买观光车票吗？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.panda-last-ride` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: From November through February sales run 08:00–17:00. Service ends at 17:30. Stops require walking from exhibits.
+- **Summary (ZH)**: 11月至次年2月售票08:00至17:00，17:30停止运营。站点和场馆之间仍需步行。
+- **Actionable steps**:
+  - Plan around the sales cutoff and walk.
+  - If late, ask stop staff about exits. Extra rides are not confirmed.
+- **Pitfalls / warnings**:
+  - 17:30不是各站保证上车时间。
+- **Sources**:
+  - [S1] 成都大熊猫繁育研究基地: https://www.panda.org.cn/cn/service/sightseeingbus/
+
+### Is the Qilian experimental zone open to casual hiking? (祁连山保护区实验区等于自由徒步区吗？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.qilian-zone` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhangye
+- **Summary (EN)**: Zhangye’s notice requires approval for tourism in the experimental zone and bars unauthorised crossings or camping in the buffer zone.
+- **Summary (ZH)**: 张掖公安公告明确，甘肃祁连山保护区实验区未经批准不得进入游览；缓冲区不能擅自穿越露营。
+- **Actionable steps**:
+  - Check official boundary markers.
+  - Stay out unless access is confirmed.
+- **Pitfalls / warnings**:
+  - 不外推整个山系。
+- **Sources**:
+  - [S1] 张掖市公安局: https://www.zhangye.gov.cn/sgaj/gzdt/tzgg/202610/t20261008_1592704.html
+
+### Do the last two Tung Lung departures serve the same destination? (东龙岛离岛两班末船能互换吗？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.tung-lung` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: The weekend and public holiday SKW6 service to Sai Wan Ho lists a final 17:30 sailing, except on the first two days of Lunar New Year. SKW7 to Sam Ka Tsuen is run separately and lists a 17:40 final departure.
+- **Summary (ZH)**: 普通周末及公众假期，东龙岛往西湾河SKW6末班列17:30，农历年初一、初二除外。往三家村SKW7由另一营办商经营，表列末班17:40。
+- **Actionable steps**:
+  - SKW7 uses Tung Lung Chau Public Pier. The operator requires a return ticket to be bought with the outward ticket.
+  - Ask the operator whether you can obtain a ticket. Do not rely on cross-acceptance or making the connection.
+- **Pitfalls / warnings**:
+  - 票务互认未证实。
+- **Sources**:
+  - [S1] 香港运输署: https://www.td.gov.hk/tc/transport_in_hong_kong/public_transport/ferries/kaito_services_map/service_details/index.html
+
+### Is a Saturday afternoon ferry enough for the Tung Ping Chau loop? (周六下午才从马料水去东平洲，来得及环岛吗？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.tung-ping-chau` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: On Saturdays the 15:30 sailing from Ma Liu Shui takes about 1 hour 40 minutes, putting arrival near 17:10. The listed 17:15 return leaves too little time for either the 6 km loop (5 hours) or the 2.5 km short walk (2 hours).
+- **Summary (ZH)**: 周六表列15:30从马料水开船，航程约1小时40分，预计17:10才到东平洲。回程表列17:15开船，来不及完成建议5小时的6公里环岛径或建议2小时的2.5公里短线。
+- **Actionable steps**:
+  - Check the listed 09:00 departure instead.
+  - Allow sailing and queue time and verify the current schedule.
+- **Pitfalls / warnings**:
+  - 不保证临时加船。
+- **Sources**:
+  - [S1] 香港运输署: https://www.td.gov.hk/tc/transport_in_hong_kong/public_transport/ferries/kaito_services_map/service_details/index.html
+  - [S1] 香港地质公园: https://www.geopark.gov.hk/sites/default/files/web/inline-files/TungPingChau_routemap_202605.pdf#page=1
+
+### Can photographers visit Xiaoshanghai during winter closure? (乌恰小尚亥草原冬歇能只去摄影吗？)
+- **ID**: `cdx_a18.winter_ski_and_outdoor.wuqia-closure` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuqia
+- **Summary (EN)**: The area closed on 8 October 2026, including photography, hiking and camping. A 2027 reopening needs a separate notice following assessment.
+- **Summary (ZH)**: 2026年10月8日起全域闭园，徒步、摄影和露营均在限制内。2027年重开将按气候及安全评估另行通知。
+- **Actionable steps**:
+  - Drop the stop during closure.
+  - Check the county notice before rescheduling.
+- **Pitfalls / warnings**:
+  - 未公布复开日期。
+- **Sources**:
+  - [S1] 乌恰县文化体育广播电视和旅游局: https://www.xjwqx.gov.cn/xjwqx/c103097/202610/7aa04fd65a8e47dbb26a3d9cdde2022c.shtml
+
+### Dukling route and landing changes (鸭灵号恶劣天气下的靠岸点变化)
+- **ID**: `cdx_a21.winter_ski_and_outdoor.dukling-route` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: For safety the captain can change course, use another berth or suspend service. Wait until securely berthed and follow the crew when disembarking.
+- **Summary (ZH)**: 为保障安全，船长有权选择替代航线、改变靠泊位置或暂停服务。船靠妥后才可按船员指示下船。
+- **Actionable steps**:
+  - Confirm the berth with the crew.
+  - Update your pickup contact afterwards.
+- **Pitfalls / warnings**:
+  - 不承诺固定靠泊点或乘客自选改道。
+- **Sources**:
+  - [S1] Dukling: https://dukling.com.hk/en/order/
+
+### Can I catch another shuttle at Jiuzhaigou’s Seasonal Lakes? (则查洼沟赶车时能在季节海换车吗？)
+- **ID**: `cdx_a21.winter_ski_and_outdoor.jiuzhai-lakes` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiuzhaigou
+- **Summary (EN)**: The official guide lists no bus stops at Upper or Lower Seasonal Lake and notes the long walk. Stay on open boardwalks even in snow.
+- **Summary (ZH)**: 官网路线说明上、下季节海都不停观光车，步行距离远。雨雪天也应留在开放栈道。
+- **Actionable steps**:
+  - Drop transfers that depend on those lakes.
+  - Ask about remaining rides at your current stop.
+- **Pitfalls / warnings**:
+  - 不保证攻略推荐景点冬季开放。
+- **Sources**:
+  - [S1] 九寨沟风景名胜区管理局: https://www.jiuzhai.com/intelligent-service/way-of-play
+  - [S1] 九寨沟风景名胜区管理局: https://www.jiuzhai.com/news/notice/11429-2026-09-29-08-10-14
+
+### Which Jiuzhaigou transport desk handles a missed connection? (九寨沟雪天错过车，分清沟内与高铁直通车)
+- **ID**: `cdx_a21.winter_ski_and_outdoor.jiuzhai-shuttle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiuzhaigou
+- **Summary (EN)**: The notice for 16 November 2026 to 31 March 2027 lists 0837-7766016 for park buses and 0837-7241000 for the rail link coach. Some sights and boardwalks are closed.
+- **Summary (ZH)**: 九寨沟2026年11月16日至2027年3月31日淡季公告列景区观光车服务0837-7766016、高铁直通车服务0837-7241000。部分景点和栈道关闭。
+- **Actionable steps**:
+  - Give your stop and direction to park staff.
+  - Check the rail transfer separately.
+- **Pitfalls / warnings**:
+  - 无加开车辆或免费改签保证。
+- **Sources**:
+  - [S1] 九寨沟风景名胜区管理局: https://www.jiuzhai.com/news/notice/11554-2026-11-10-00-53-01
+
+### Choosing a Luquan loop with limited time (嗨游鹿泉临近末班时怎样比较两线？)
+- **ID**: `cdx_a21.winter_ski_and_outdoor.luquan-loops` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shijiazhuang
+- **Summary (EN)**: The 31 December 2026 launch notice lists a 60-minute trip and 30-minute average interval for line 1. Line 2 links Beiguo Outlets and Jinfeng Industrial Park, with a 30-minute ride and 40-minute average interval.
+- **Summary (ZH)**: 鹿泉2026年12月31日开通预告列1路单程60分钟、平均间隔30分钟，2路单程30分钟、平均间隔40分钟。2路串联北国奥莱和金凤工业园。
+- **Actionable steps**:
+  - Check the stops for your destination.
+  - Verify the next departure and return before switching.
+- **Pitfalls / warnings**:
+  - 均为预告参考，平均间隔不能推算末班后的加车。
+- **Sources**:
+  - [S1] 石家庄市文化广电和旅游局: https://wglj.sjz.gov.cn/columns/4bccb071-c987-46a8-9718-77801cb4eb16/202612/28/078380fb-ff4f-43a2-97e9-6c3c077d796e.html
+
+### An overland option for Mui Wo (梅窝渡轮暂停后的陆路起点)
+- **ID**: `cdx_a21.winter_ski_and_outdoor.mui-wo` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: The Mui Wo ferry uses Central Pier 6. The 3M bus starts elsewhere, at Tung Chung Station Bus Terminus.
+- **Summary (ZH)**: 中环6号码头有梅窝航线，陆路备选是从东涌站巴士总站乘3M。
+- **Actionable steps**:
+  - Check the ferry notice.
+  - Confirm the 3M schedule before heading to Tung Chung.
+- **Pitfalls / warnings**:
+  - 不承诺码头有接驳车或风雨中巴士照常。
+- **Sources**:
+  - [S1] 香港运输署: https://www.td.gov.hk/tc/transport_in_hong_kong/trts/ntwis/index.html
+
+### Getting to Ngong Ping during a cable car suspension (东涌至昂坪缆车停运后的巴士选择)
+- **ID**: `cdx_a21.winter_ski_and_outdoor.ngong-bus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Route 23 links Tung Chung Tat Tung Road Bus Terminus with Ngong Ping. Storms may suspend the cable car. Check the bus separately.
+- **Summary (ZH)**: 运输署另列屿巴23号从东涌达东路巴士总站往昂坪。暴雨或雷暴时缆车可能暂停，巴士需另查。
+- **Actionable steps**:
+  - Check the cable car notice.
+  - Confirm route 23 is operating before leaving.
+- **Pitfalls / warnings**:
+  - 不承诺巴士正常、票通用或免费转乘。
+- **Sources**:
+  - [S1] 香港运输署: https://www.td.gov.hk/tc/transport_in_hong_kong/trts/ntwis/index.html
+  - [S1] 昂坪360: https://www.np360.com.hk/en/visitor-information/faqs
+
+### Unused Chengdu panda shuttle tickets near closing (熊猫基地来不及乘车的退费截止)
+- **ID**: `cdx_a21.winter_ski_and_outdoor.panda-unused` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: Apply through the original channel before 17:30 on the visit day for unused shuttle tickets. Used tickets cannot be refunded. Automatic redemption occurs after 14 days.
+- **Summary (ZH)**: 观光车票未使用须在参观当天17:30前向原渠道申请退款。已乘用不退，14天后自动核销。
+- **Actionable steps**:
+  - Check whether you used any leg.
+  - Request a refund on the unused order promptly.
+- **Pitfalls / warnings**:
+  - 自动核销不代表有14天退票期。
+- **Sources**:
+  - [S1] 成都大熊猫繁育研究基地: https://m.panda.org.cn/yd/service/sightseeingbus/
+
+### Which lightning reports affect Po Pin Chau? (破边洲雷暴要看哪个区域？)
+- **ID**: `cdx_a21.winter_ski_and_outdoor.po-pin-lightning` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: A thunderstorm warning naming the eastern New Territories or a lightning report within 10 km of Sai Kung East Country Park cancels the affected slot.
+- **Summary (ZH)**: 雷暴警告点名新界东，或指定服务报告西贡东郊野公园十公里内闪电，均触发该时段取消。
+- **Actionable steps**:
+  - Check the Observatory’s location alerts.
+  - Wait until triggers clear and staff allow entry.
+- **Pitfalls / warnings**:
+  - 不能以所在地没雨或市区天气判断可入。
+- **Sources**:
+  - [S1] 香港渔农自然护理署: https://www.hiking.gov.hk/ppcbooking
+
+### Po Pin Chau after signal No. 3 (破边洲三号风球解除后的进段条件)
+- **ID**: `cdx_a21.winter_ski_and_outdoor.po-pin-three` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Signal No. 3 cancels the affected slot. Entry may resume within three hours of clearance if conditions allow. If still in force at noon, later bookings that day are cancelled too.
+- **Summary (ZH)**: 三号风球取消对应时段。解除后现场许可才会在三小时内安排进入。中午12时仍生效则当天后续预约也自动取消。
+- **Actionable steps**:
+  - Check the signal at noon.
+  - Wait for staff clearance.
+- **Pitfalls / warnings**:
+  - 不保证原预约自动恢复或即时放行。
+- **Sources**:
+  - [S1] 香港渔农自然护理署: https://www.hiking.gov.hk/ppcbooking
+
+### Two different bus origins for Tai O (大澳渡轮受阻后别混淆两处巴士站)
+- **ID**: `cdx_a21.winter_ski_and_outdoor.tai-o` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: If the Tuen Mun ferry via Tung Chung and Sha Lo Wan is disrupted, check bus 11 at Tung Chung Station or X11R at the Sheraton in Tung Chung East for Tai O.
+- **Summary (ZH)**: 屯门经东涌、沙螺湾至大澳的航线受阻时，可另查东涌站巴士总站的11号或东涌东世茂喜来登的X11R。
+- **Actionable steps**:
+  - Identify your part of Tung Chung.
+  - Confirm which services run on your date and time.
+- **Pitfalls / warnings**:
+  - 两站不能混用，X11R不保证每日开出。
+- **Sources**:
+  - [S1] 香港运输署: https://www.td.gov.hk/tc/transport_in_hong_kong/trts/ntwis/index.html
+
+### A different landing after the weekday Tap Mun sailing (塔门工作日错过马料水方向后的另一条船)
+- **ID**: `cdx_a21.winter_ski_and_outdoor.tap-mun` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: On a regular weekday the timetable lists 17:30 from Tap Mun toward Ma Liu Shui and 18:00 toward Wong Shek Pier. They land in different places.
+- **Summary (ZH)**: 普通周一至五塔门往马料水表列17:30，另往黄石码头有18:00班。改乘将改变上岸位置。
+- **Actionable steps**:
+  - Confirm departures with the operator.
+  - Rearrange pickup at Wong Shek if switching.
+- **Pitfalls / warnings**:
+  - 停航时不能按常规表保证离岛或互换票。
+- **Sources**:
+  - [S1] 香港运输署: https://www.td.gov.hk/tc/transport_in_hong_kong/public_transport/ferries/kaito_services_map/service_details/index.html
 
 ### Ask about ski delivery from Changchun Longjia Airport (长春龙嘉机场落地，雪具能直接送到雪场吗)
 - **ID**: `cdx_r2.winter_ski_and_outdoor.cgq-ski-direct-delivery` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28

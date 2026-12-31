@@ -1,0 +1,1236 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave16-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f17.food_and_allergens.xindu-beef-coating",
+      "tags": [
+        "重庆市九龙坡区政府·新都餐饮指南",
+        "Xindu, Chengdu",
+        "陈记蒸牛肉的粉",
+        "Chen Ji steamed beef"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_district_guide",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "陈记蒸牛肉总店｜陈记蒸牛肉的粉",
+      "title_en": "Chen Ji Steamed Beef · Chen Ji steamed beef",
+      "summary_zh": "新都指南写到粉蒸牛肉用米粉吸收肉汁。这里的粉是蒸肉用料。调味料和米粉是否混入其他粉类，资料未展开。",
+      "summary_en": "The Xindu description identifies rice powder carrying meat juices. It does not give the full seasoning or flour blend.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "重庆市九龙坡区政府·新都餐饮指南 · 陈记蒸牛肉的粉",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "仅限圣谕亭巷陈记的介绍，不代表无麸质。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“蒸肉米粉是纯米做的吗？可以查一下调料和粉包里有没有小麦吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this pure rice powder? Could you check the seasoning and powder for wheat?”",
+        "Show staff in Chinese: \"蒸肉米粉是纯米做的吗？可以查一下调料和粉包里有没有小麦吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限圣谕亭巷陈记的介绍，不代表无麸质。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "陈记蒸牛肉总店",
+        "venue_or_area_en": "Chen Ji Steamed Beef",
+        "source_scope": "district_guide",
+        "item_zh": "陈记蒸牛肉的粉",
+        "item_en": "Chen Ji steamed beef",
+        "documented_components_zh": [
+          "指南明确蒸肉用米粉",
+          "是否混粉及调味用麦待核"
+        ],
+        "show_staff_zh": "蒸肉米粉是纯米做的吗？可以查一下调料和粉包里有没有小麦吗？",
+        "staff_question_en": "Is this pure rice powder? Could you check the seasoning and powder for wheat?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "蒸肉米粉是纯米做的吗",
+          "可以查一下调料和粉包里有没有小麦吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_chengdu_w15f_chen_zheng",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://www.cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html",
+          "tier": "S1",
+          "publisher": "重庆市九龙坡区政府·新都餐饮指南",
+          "excerpt": "指南明确蒸肉用米粉，是否混粉及调味用麦待核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.wu-potato-boil",
+      "tags": [
+        "重庆市九龙坡区政府·新都餐饮指南",
+        "Xindu, Chengdu",
+        "巫嬢土豆可问哪种做法",
+        "Fried or boiled potatoes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_district_guide",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "巫道珍土豆（巫嬢土豆）｜巫嬢土豆可问哪种做法",
+      "title_en": "Wu Dao Zhen Potatoes · Fried or boiled potatoes",
+      "summary_zh": "公园路巫道珍土豆的资料分别列油炸耙土豆和煮土豆。想少油可先询问煮的版本，再问拌料是否另放。",
+      "summary_en": "The Gongyuan Road guide distinguishes fried and boiled potatoes. Ask whether the boiled version receives an oil dressing after cooking.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "重庆市九龙坡区政府·新都餐饮指南 · 巫嬢土豆可问哪种做法",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "煮不代表全程无油或纯素。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问能点煮土豆吗？煮好后拌什么油？调料能另放吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “May I order boiled potatoes? What oil is added afterward? Can the dressing come separately?”",
+        "Show staff in Chinese: \"请问能点煮土豆吗？煮好后拌什么油？调料能另放吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "煮不代表全程无油或纯素。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "巫道珍土豆（巫嬢土豆）",
+        "venue_or_area_en": "Wu Dao Zhen Potatoes",
+        "source_scope": "district_guide",
+        "item_zh": "巫嬢土豆可问哪种做法",
+        "item_en": "Fried or boiled potatoes",
+        "documented_components_zh": [
+          "该店另列煮土豆",
+          "煮后拌油、分装尚未确认"
+        ],
+        "show_staff_zh": "请问能点煮土豆吗？煮好后拌什么油？调料能另放吗？",
+        "staff_question_en": "May I order boiled potatoes? What oil is added afterward? Can the dressing come separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请问能点煮土豆吗",
+          "煮好后拌什么油",
+          "调料能另放吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_chengdu_w15f_wu_potato",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://www.cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html",
+          "tier": "S1",
+          "publisher": "重庆市九龙坡区政府·新都餐饮指南",
+          "excerpt": "该店另列煮土豆，煮后拌油、分装尚未确认。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.tu-filling",
+      "tags": [
+        "重庆市九龙坡区政府·新都餐饮指南",
+        "Xindu, Chengdu",
+        "涂记叶儿粑绿色能判断馅吗？",
+        "Tu Ji leaf cakes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_district_guide",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "涂记叶儿粑｜涂记叶儿粑绿色能判断馅吗？",
+      "title_en": "Tu Ji Ye’er Ba · Tu Ji leaf cakes",
+      "summary_zh": "正东街涂记列艾草汁和蔬菜汁叶儿粑，并描述甜咸馅。没有注明哪种外皮固定对应哪种馅，也没列油脂。",
+      "summary_en": "Tu Ji lists mugwort and vegetable juice cakes and mentions sweet and savory fillings. The wrapper color does not identify the filling or fat.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "重庆市九龙坡区政府·新都餐饮指南 · 涂记叶儿粑绿色能判断馅吗？",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "仅作点单识别，当批内馅未核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这只是艾草汁还是蔬菜汁的？里面是甜馅还是咸馅？用什么油？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which juice is used? What filling and cooking fat are inside?”",
+        "Show staff in Chinese: \"这只是艾草汁还是蔬菜汁的？里面是甜馅还是咸馅？用什么油？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅作点单识别，当批内馅未核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "涂记叶儿粑",
+        "venue_or_area_en": "Tu Ji Ye’er Ba",
+        "source_scope": "district_guide",
+        "item_zh": "涂记叶儿粑绿色能判断馅吗？",
+        "item_en": "Tu Ji leaf cakes",
+        "documented_components_zh": [
+          "汁液种类与甜咸馅分开核实",
+          "不能由绿色判素"
+        ],
+        "show_staff_zh": "这只是艾草汁还是蔬菜汁的？里面是甜馅还是咸馅？用什么油？",
+        "staff_question_en": "Which juice is used? What filling and cooking fat are inside?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这只是艾草汁还是蔬菜汁的",
+          "里面是甜馅还是咸馅",
+          "用什么油"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_chengdu_w15f_tu_yerba",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://www.cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html",
+          "tier": "S1",
+          "publisher": "重庆市九龙坡区政府·新都餐饮指南",
+          "excerpt": "汁液种类与甜咸馅分开核实，不能由绿色判素。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.qin-white-soup",
+      "tags": [
+        "重庆市九龙坡区政府·新都餐饮指南",
+        "Xindu, Chengdu",
+        "秦蹄花奶白汤色能说明加奶吗？",
+        "Qin Ti Hua broth color"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_district_guide",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "秦蹄花｜秦蹄花奶白汤色能说明加奶吗？",
+      "title_en": "Qin Ti Hua · Qin Ti Hua broth color",
+      "summary_zh": "资料用奶白形容蹄花汤色，另提秘制蘸碟，未列牛奶成分。汤底与蘸碟要分开查，不能由颜色判断。",
+      "summary_en": "The guide describes a milky color and a separate dipping sauce. It does not establish whether milk is added to either.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "重庆市九龙坡区政府·新都餐饮指南 · 秦蹄花奶白汤色能说明加奶吗？",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "不能据此确认含奶或无奶。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“奶白只是颜色吗？请查汤底和蘸碟里有没有奶粉、奶油或其他乳制品好吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is milky just the color? Could you check the broth and dip for dairy ingredients?”",
+        "Show staff in Chinese: \"奶白只是颜色吗？请查汤底和蘸碟里有没有奶粉、奶油或其他乳制品好吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据此确认含奶或无奶。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "秦蹄花",
+        "venue_or_area_en": "Qin Ti Hua",
+        "source_scope": "district_guide",
+        "item_zh": "秦蹄花奶白汤色能说明加奶吗？",
+        "item_en": "Qin Ti Hua broth color",
+        "documented_components_zh": [
+          "奶白是颜色描述",
+          "汤与蘸碟乳成分均未知"
+        ],
+        "show_staff_zh": "奶白只是颜色吗？请查汤底和蘸碟里有没有奶粉、奶油或其他乳制品好吗？",
+        "staff_question_en": "Is milky just the color? Could you check the broth and dip for dairy ingredients?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "奶白只是颜色吗",
+          "请查汤底和蘸碟里有没有奶粉、奶油或其他乳制品好吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_chengdu_w15f_qin_tihua",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://www.cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html",
+          "tier": "S1",
+          "publisher": "重庆市九龙坡区政府·新都餐饮指南",
+          "excerpt": "奶白是颜色描述，汤与蘸碟乳成分均未知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.diaomei-toppings",
+      "tags": [
+        "重庆市九龙坡区政府",
+        "Jiulongpo, Chongqing",
+        "刁妹米线换风味还是换配菜",
+        "Diao Mei toppings"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_district_guide",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "刁妹砂锅米线｜刁妹米线换风味还是换配菜",
+      "title_en": "Diao Mei Clay Pot Rice Noodles · Diao Mei toppings",
+      "summary_zh": "资料将红油、椒麻和香油风味与肥肠、牛肉、鱿鱼等可选配菜分开列。去掉鱿鱼不说明汤底或汤勺与海鲜分开。",
+      "summary_en": "Flavour options are separate from toppings including squid, beef and intestine. Choosing beef does not establish separation of stock or ladles.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "重庆市九龙坡区政府 · 刁妹米线换风味还是换配菜",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "未确认可单独起锅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能只加牛肉吗？汤底和汤勺是否也用于鱿鱼米线？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I choose beef only? Are the broth and ladles also used for squid orders?”",
+        "Show staff in Chinese: \"能只加牛肉吗？汤底和汤勺是否也用于鱿鱼米线？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认可单独起锅。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "刁妹砂锅米线",
+        "venue_or_area_en": "Diao Mei Clay Pot Rice Noodles",
+        "source_scope": "district_guide",
+        "item_zh": "刁妹米线换风味还是换配菜",
+        "item_en": "Diao Mei toppings",
+        "documented_components_zh": [
+          "风味与加料分开选择",
+          "鱿鱼和共汤共勺情况要核实"
+        ],
+        "show_staff_zh": "能只加牛肉吗？汤底和汤勺是否也用于鱿鱼米线？",
+        "staff_question_en": "Can I choose beef only? Are the broth and ladles also used for squid orders?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能只加牛肉吗",
+          "汤底和汤勺是否也用于鱿鱼米线"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_chongqing_w15f_diaomei",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://www.cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html",
+          "tier": "S1",
+          "publisher": "重庆市九龙坡区政府",
+          "excerpt": "风味与加料分开选择，鱿鱼和共汤共勺情况要核实。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.tilapia-stage",
+      "tags": [
+        "重庆市九龙坡区政府",
+        "Jiulongpo, Chongqing",
+        "石坪桥渔遭殃的鱼能临上桌去辣吗？",
+        "Shipingqiao spicy tilapia"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_district_guide",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "渔遭殃（石坪桥店）｜石坪桥渔遭殃的鱼能临上桌去辣吗？",
+      "title_en": "Yu Zaoyang (Shipingqiao) · Shipingqiao spicy tilapia",
+      "summary_zh": "该店介绍为鱼块裹薄淀粉，以菜籽油炸后入麻辣汤底焖煮。调味在盛盘之前，去掉表面辣椒不能逆转这一步。",
+      "summary_en": "The Shipingqiao method coats tilapia with starch, fries it in rapeseed oil and then simmers it in spicy broth. Removing visible chilli comes too late.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "重庆市九龙坡区政府 · 石坪桥渔遭殃的鱼能临上桌去辣吗？",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "未列淀粉种类及定制承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“鱼已经下麻辣汤了吗？能在这一步前分开做吗？淀粉是哪种？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Has it gone into the spicy broth yet? Can it be split before that step? Which starch is used?”",
+        "Show staff in Chinese: \"鱼已经下麻辣汤了吗？能在这一步前分开做吗？淀粉是哪种？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未列淀粉种类及定制承诺。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "渔遭殃（石坪桥店）",
+        "venue_or_area_en": "Yu Zaoyang (Shipingqiao)",
+        "source_scope": "district_guide",
+        "item_zh": "石坪桥渔遭殃的鱼能临上桌去辣吗？",
+        "item_en": "Shipingqiao spicy tilapia",
+        "documented_components_zh": [
+          "先裹淀粉炸再入麻辣汤",
+          "临上桌去辣不等于改汤底"
+        ],
+        "show_staff_zh": "鱼已经下麻辣汤了吗？能在这一步前分开做吗？淀粉是哪种？",
+        "staff_question_en": "Has it gone into the spicy broth yet? Can it be split before that step? Which starch is used?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "鱼已经下麻辣汤了吗",
+          "能在这一步前分开做吗",
+          "淀粉是哪种"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_chongqing_w15f_yu_shiqiaoping",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://www.cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html",
+          "tier": "S1",
+          "publisher": "重庆市九龙坡区政府",
+          "excerpt": "先裹淀粉炸再入麻辣汤，临上桌去辣不等于改汤底。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.qingyazhai-dip",
+      "tags": [
+        "西安清雅斋",
+        "Qingyazhai",
+        "清雅斋涮锅蘸料",
+        "Hotpot dipping mixture"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "清雅斋饭庄（劳动路店）｜清雅斋涮锅蘸料",
+      "title_en": "Qingyazhai (Laodong Road) · Hotpot dipping mixture",
+      "summary_zh": "商务部品牌档案介绍清雅斋涮料有麻酱、韭花和秦椒，未核实劳动路店当前配方。需避芝麻时先问麻酱是否已预调，不辣不代表无芝麻。",
+      "summary_en": "Qingyazhai’s brand archive lists sesame paste, chive blossom and chilli in the dip. It does not establish the current recipe at the Laodong Road branch. Ask whether sesame is already mixed in, even for a mild order.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "西安清雅斋 · 清雅斋涮锅蘸料",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "历史做法不证明劳动路店今天可拆分。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“蘸料已经加麻酱调好了吗？可以分别拿没拌过的原料吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is sesame paste already mixed in? Can you offer unmixed components?”",
+        "Show staff in Chinese: \"蘸料已经加麻酱调好了吗？可以分别拿没拌过的原料吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "历史做法不证明劳动路店今天可拆分。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "清雅斋饭庄（劳动路店）",
+        "venue_or_area_en": "Qingyazhai (Laodong Road)",
+        "source_scope": "heritage",
+        "item_zh": "清雅斋涮锅蘸料",
+        "item_en": "Hotpot dipping mixture",
+        "documented_components_zh": [
+          "涮料另列麻酱、韭花和秦椒",
+          "不辣不能代替避芝麻"
+        ],
+        "show_staff_zh": "蘸料已经加麻酱调好了吗？可以分别拿没拌过的原料吗？",
+        "staff_question_en": "Is sesame paste already mixed in? Can you offer unmixed components?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "蘸料已经加麻酱调好了吗",
+          "可以分别拿没拌过的原料吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_xian_w15f_qingyazhai_laodong",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/1dcf1c6892814226b15feeca9fb9281c",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "涮料另列麻酱、韭花和秦椒，不辣不能代替避芝麻。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.quanzhou-thick-soup",
+      "tags": [
+        "泉州市政府美食专题",
+        "Quanzhou food guide",
+        "泉州牛肉羹调味示例",
+        "Quanzhou thick beef soup"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "好成财牛排（涂门街店）｜点牛肉羹时为什么要问下锅前的调味",
+      "title_en": "Hao Cheng Cai (Tumen Street) · Quanzhou thick beef soup",
+      "summary_zh": "泉州专题在介绍好成财时列举一种当地牛肉羹做法，料酒在牛肉入水前调入，然后加地瓜粉。这是地方示例，不能直接认定涂门街当批做法。",
+      "summary_en": "The city guide describes a regional method using cooking wine before adding sweet potato starch and boiling. It does not verify today’s batch at Hao Cheng Cai.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "泉州市政府资料中的地方牛肉羹做法举例，不能代表好成财当批配方。"
+        ],
+        "limitations": [
+          "不要将做法套给同店牛排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天的牛肉羹里，牛肉下锅前用过料酒吗？地瓜粉有混别的粉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Was wine used before boiling? Is sweet potato starch mixed with another flour?”",
+        "Show staff in Chinese: \"今天的牛肉羹里，牛肉下锅前用过料酒吗？地瓜粉有混别的粉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不要将做法套给同店牛排。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "好成财牛排（涂门街店）",
+        "venue_or_area_en": "Hao Cheng Cai (Tumen Street)",
+        "source_scope": "regional_example",
+        "item_zh": "泉州牛肉羹调味示例",
+        "item_en": "Quanzhou thick beef soup",
+        "documented_components_zh": [
+          "地方示例有预先用酒及地瓜粉",
+          "好成财当批需另问"
+        ],
+        "show_staff_zh": "今天的牛肉羹里，牛肉下锅前用过料酒吗？地瓜粉有混别的粉吗？",
+        "staff_question_en": "Was wine used before boiling? Is sweet potato starch mixed with another flour?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天的牛肉羹里，牛肉下锅前用过料酒吗",
+          "地瓜粉有混别的粉吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_quanzhou_w15f_haochengcai",
+        "scope_note": "门店关联仅说明点餐场景。用酒及地瓜粉的顺序是地区做法举例，不能推断该店或该批次一定使用。"
+      },
+      "sources": [
+        {
+          "url": "https://quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126951.htm",
+          "tier": "S1",
+          "publisher": "泉州市政府美食专题",
+          "excerpt": "地方示例有预先用酒及地瓜粉，好成财当批需另问。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.liyun-wrapper",
+      "tags": [
+        "泉州市政府美食专题",
+        "Quanzhou food guide",
+        "丽云肉燕的皮和馅",
+        "Liyun rouyan components"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_shop_profile",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽云肉燕（承天巷）｜丽云肉燕的皮和馅",
+      "title_en": "Liyun Rouyan (Chengtian Lane) · Liyun rouyan components",
+      "summary_zh": "泉州介绍的肉馅用猪肉，燕皮从福州采购。问外皮时要另外看供应方资料。该店介绍为只卖生肉燕。",
+      "summary_en": "The profile names pork in the filling and separately sourced wrappers from Fuzhou. It describes a raw takeaway product. Ask for the wrapper supplier’s label.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "泉州市政府美食专题 · 丽云肉燕的皮和馅",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "不能用肉馅说明替代皮的标签。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“燕皮供应商的配料表能看吗？里面用什么粉、什么肉？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I see the wrapper supplier’s ingredients, including starch and any meat?”",
+        "Show staff in Chinese: \"燕皮供应商的配料表能看吗？里面用什么粉、什么肉？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能用肉馅说明替代皮的标签。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽云肉燕（承天巷）",
+        "venue_or_area_en": "Liyun Rouyan (Chengtian Lane)",
+        "source_scope": "shop_profile",
+        "item_zh": "丽云肉燕的皮和馅",
+        "item_en": "Liyun rouyan components",
+        "documented_components_zh": [
+          "馅明确为猪肉",
+          "燕皮外购自福州，具体配方另核"
+        ],
+        "show_staff_zh": "燕皮供应商的配料表能看吗？里面用什么粉、什么肉？",
+        "staff_question_en": "Can I see the wrapper supplier’s ingredients, including starch and any meat?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "燕皮供应商的配料表能看吗",
+          "里面用什么粉、什么肉"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_quanzhou_w15f_liyun",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126962.htm",
+          "tier": "S1",
+          "publisher": "泉州市政府美食专题",
+          "excerpt": "馅明确为猪肉，燕皮外购自福州，具体配方另核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.lion-head-stock",
+      "tags": [
+        "深圳福田香格里拉香乐园",
+        "Shang Garden, Shenzhen",
+        "清炖淮扬狮子头的清汤",
+        "Huaiyang meatball broth"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_restaurant_menu",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳福田香格里拉香乐园｜清炖淮扬狮子头的清汤",
+      "title_en": "Shang Garden, Futian Shangri-La, Shenzhen · Huaiyang meatball broth",
+      "summary_zh": "深圳福田香乐园写明用五花肉制作，底汤是清鸡汤。只翻译成肉丸会遗漏汤底的禽类。",
+      "summary_en": "Shang Garden identifies pork belly in the meatball and clear chicken stock underneath. A translation of meatball alone misses the poultry.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "深圳福田香格里拉香乐园 · 清炖淮扬狮子头的清汤",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "不能仅靠不盛汤去除烹制时接触。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“狮子头是用鸡汤炖好的吗？能否在炖之前单独处理？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Has the meatball been cooked in chicken stock already? Can it be prepared separately before braising?”",
+        "Show staff in Chinese: \"狮子头是用鸡汤炖好的吗？能否在炖之前单独处理？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能仅靠不盛汤去除烹制时接触。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "深圳福田香格里拉香乐园",
+        "venue_or_area_en": "Shang Garden, Futian Shangri-La, Shenzhen",
+        "source_scope": "restaurant_menu",
+        "item_zh": "清炖淮扬狮子头的清汤",
+        "item_en": "Huaiyang meatball broth",
+        "documented_components_zh": [
+          "肉丸用五花肉",
+          "底汤为清鸡汤"
+        ],
+        "show_staff_zh": "狮子头是用鸡汤炖好的吗？能否在炖之前单独处理？",
+        "staff_question_en": "Has the meatball been cooked in chicken stock already? Can it be prepared separately before braising?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "狮子头是用鸡汤炖好的吗",
+          "能否在炖之前单独处理"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_shenzhen_w15f_shang_garden",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/shenzhen/futianshangrila/dining/restaurants/shang-garden/",
+          "tier": "S1",
+          "publisher": "深圳福田香格里拉香乐园",
+          "excerpt": "肉丸用五花肉，底汤为清鸡汤。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.buddha-fish",
+      "tags": [
+        "深圳福田香格里拉香乐园",
+        "Shang Garden, Shenzhen",
+        "鱼头佛跳墙只含鱼吗？",
+        "Fish head with other seafood"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_restaurant_menu",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳福田香格里拉香乐园｜鱼头佛跳墙只含鱼吗？",
+      "title_en": "Shang Garden, Futian Shangri-La, Shenzhen · Fish head with other seafood",
+      "summary_zh": "香乐园的介绍把鲢鱼头与葱烧海参、鲍鱼搭配。若能吃鱼但避开鲍鱼，不能只认鱼头二字。",
+      "summary_en": "The hotel pairs silver carp head with sea cucumber and abalone. Check the braising liquid even if only the fish will be served.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "深圳福田香格里拉香乐园 · 鱼头佛跳墙只含鱼吗？",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "未核实是否用鲍汁或能分锅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“鱼头与鲍鱼同锅吗？酱汁中还有鲍汁吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Do you cook the fish with abalone, and is there abalone sauce in the liquid?”",
+        "Show staff in Chinese: \"鱼头与鲍鱼同锅吗？酱汁中还有鲍汁吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实是否用鲍汁或能分锅。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "深圳福田香格里拉香乐园",
+        "venue_or_area_en": "Shang Garden, Futian Shangri-La, Shenzhen",
+        "source_scope": "restaurant_menu",
+        "item_zh": "鱼头佛跳墙只含鱼吗？",
+        "item_en": "Fish head with other seafood",
+        "documented_components_zh": [
+          "主料介绍为鲢鱼头",
+          "另有海参和鲍鱼"
+        ],
+        "show_staff_zh": "鱼头与鲍鱼同锅吗？酱汁中还有鲍汁吗？",
+        "staff_question_en": "Do you cook the fish with abalone, and is there abalone sauce in the liquid?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "鱼头与鲍鱼同锅吗",
+          "酱汁中还有鲍汁吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_shenzhen_w15f_shang_garden",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/shenzhen/futianshangrila/dining/restaurants/shang-garden/",
+          "tier": "S1",
+          "publisher": "深圳福田香格里拉香乐园",
+          "excerpt": "主料介绍为鲢鱼头，另有海参和鲍鱼。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.bean-roll-p14",
+      "tags": [
+        "深圳福田香格里拉香乐园",
+        "Shang Garden, Shenzhen",
+        "马兰头松子百叶卷的百叶",
+        "What wraps the greens?"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_restaurant_menu",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳福田香格里拉香乐园｜马兰头松子百叶卷的百叶",
+      "title_en": "Shang Garden, Futian Shangri-La, Shenzhen · What wraps the greens?",
+      "summary_zh": "深圳香乐园英文把此处百叶写作豆皮，卷中还列马兰头和松子。不能误当牛百叶，也不能只看蔬菜就忽略松子。",
+      "summary_en": "Here the English description identifies bean curd skin, greens and pine nuts. It does not describe beef tripe or identify the dressing.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "深圳福田香格里拉香乐园 · 马兰头松子百叶卷的百叶",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "不能由菜名推出整卷纯素。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“百叶是豆制品吗？松子已经和马兰头拌好了吗？调味汁用什么？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the wrapper made from tofu? Are the pine nuts already mixed in, and what dressing is used?”",
+        "Show staff in Chinese: \"百叶是豆制品吗？松子已经和马兰头拌好了吗？调味汁用什么？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能由菜名推出整卷纯素。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "深圳福田香格里拉香乐园",
+        "venue_or_area_en": "Shang Garden, Futian Shangri-La, Shenzhen",
+        "source_scope": "restaurant_menu",
+        "item_zh": "马兰头松子百叶卷的百叶",
+        "item_en": "What wraps the greens?",
+        "documented_components_zh": [
+          "英文说明百叶为豆皮",
+          "中英均列松子，调味汁未核"
+        ],
+        "show_staff_zh": "百叶是豆制品吗？松子已经和马兰头拌好了吗？调味汁用什么？",
+        "staff_question_en": "Is the wrapper made from tofu? Are the pine nuts already mixed in, and what dressing is used?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "百叶是豆制品吗",
+          "松子已经和马兰头拌好了吗",
+          "调味汁用什么"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 14,
+        "related_place_id": "pl_cdx_shenzhen_w15f_shang_garden",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/shenzhen_futianshangrila/dining/restaurants/shang-garden/260121_SLFT_SGMenu.pdf",
+          "tier": "S1",
+          "publisher": "深圳福田香格里拉香乐园",
+          "excerpt": "PDF 第14页。英文说明百叶为豆皮，中英均列松子，调味汁未核。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/shenzhen/futianshangrila/dining/restaurants/shang-garden/",
+          "tier": "S1",
+          "publisher": "深圳福田香格里拉香乐园",
+          "excerpt": "酒店香乐园页链接该餐厅菜单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.puning-lettuce-p27",
+      "tags": [
+        "深圳福田香格里拉香乐园",
+        "Shang Garden, Shenzhen",
+        "时蔬页生炒与普宁豆酱",
+        "Plain wok-fry versus Puning bean paste"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_restaurant_menu",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳福田香格里拉香乐园｜时蔬页生炒与普宁豆酱",
+      "title_en": "Shang Garden, Futian Shangri-La, Shenzhen · Plain wok-fry versus Puning bean paste",
+      "summary_zh": "时蔬栏分别有生炒生菜心和普宁豆酱炒油麦菜。后者英文也明列豆酱。前者没有列全调料，需另问油、汤和酱。",
+      "summary_en": "The menu distinguishes wok-fried lettuce hearts from lettuce with Puning bean paste. The shorter entry does not disclose every seasoning. Ask about stock and sauces.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "深圳福田香格里拉香乐园 · 时蔬页生炒与普宁豆酱",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "没有指定供应商或独立炒锅的证明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我想避开豆酱。生炒生菜心用什么油、汤和酱？可以分别核对吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “I avoid bean paste. Can you check the oil, stock and sauces for the lettuce hearts?”",
+        "Show staff in Chinese: \"我想避开豆酱。生炒生菜心用什么油、汤和酱？可以分别核对吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "没有指定供应商或独立炒锅的证明。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "深圳福田香格里拉香乐园",
+        "venue_or_area_en": "Shang Garden, Futian Shangri-La, Shenzhen",
+        "source_scope": "restaurant_menu",
+        "item_zh": "时蔬页生炒与普宁豆酱",
+        "item_en": "Plain wok-fry versus Puning bean paste",
+        "documented_components_zh": [
+          "油麦菜款列普宁豆酱",
+          "生炒生菜心没有完整配料，不等于无豆"
+        ],
+        "show_staff_zh": "我想避开豆酱。生炒生菜心用什么油、汤和酱？可以分别核对吗？",
+        "staff_question_en": "I avoid bean paste. Can you check the oil, stock and sauces for the lettuce hearts?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "我想避开豆酱。生炒生菜心用什么油、汤和酱",
+          "可以分别核对吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 27,
+        "related_place_id": "pl_cdx_shenzhen_w15f_shang_garden",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/shenzhen_futianshangrila/dining/restaurants/shang-garden/260121_SLFT_SGMenu.pdf",
+          "tier": "S1",
+          "publisher": "深圳福田香格里拉香乐园",
+          "excerpt": "PDF 第27页。油麦菜款列普宁豆酱，生炒生菜心没有完整配料，不等于无豆。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/shenzhen/futianshangrila/dining/restaurants/shang-garden/",
+          "tier": "S1",
+          "publisher": "深圳福田香格里拉香乐园",
+          "excerpt": "酒店香乐园页链接该餐厅菜单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f17.food_and_allergens.ginger-dessert-p32",
+      "tags": [
+        "深圳福田香格里拉香乐园",
+        "Shang Garden, Shenzhen",
+        "姜汁甜品有哪两种丸子？",
+        "Two components in the ginger dessert"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_restaurant_menu",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳福田香格里拉香乐园｜姜汁甜品有哪两种丸子？",
+      "title_en": "Shang Garden, Futian Shangri-La, Shenzhen · Two components in the ginger dessert",
+      "summary_zh": "香乐园的红糖姜汁甜品同时列黑芝麻汤圆和藕粉丸子。只要求不加表面芝麻，仍没有处理汤圆本身。",
+      "summary_en": "Shang Garden lists black sesame glutinous dumplings alongside lotus root starch pearls in ginger syrup. Leaving out a garnish does not address the dumplings.",
+      "applicability": {
+        "who": "需要核对饮食限制的访客",
+        "when": "下单前",
+        "conditions": [
+          "深圳福田香格里拉香乐园 · 姜汁甜品有哪两种丸子？",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "不保证能分做或汤汁无接触。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能单点藕粉丸子吗？和芝麻汤圆是不是同锅煮、共用勺？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I order just the lotus starch pearls? Are the pot and ladle shared with sesame dumplings?”",
+        "Show staff in Chinese: \"能单点藕粉丸子吗？和芝麻汤圆是不是同锅煮、共用勺？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证能分做或汤汁无接触。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "深圳福田香格里拉香乐园",
+        "venue_or_area_en": "Shang Garden, Futian Shangri-La, Shenzhen",
+        "source_scope": "restaurant_menu",
+        "item_zh": "姜汁甜品有哪两种丸子？",
+        "item_en": "Two components in the ginger dessert",
+        "documented_components_zh": [
+          "一款甜品有黑芝麻汤圆和藕粉丸子",
+          "单点及共煮情况待核"
+        ],
+        "show_staff_zh": "能单点藕粉丸子吗？和芝麻汤圆是不是同锅煮、共用勺？",
+        "staff_question_en": "Can I order just the lotus starch pearls? Are the pot and ladle shared with sesame dumplings?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能单点藕粉丸子吗",
+          "和芝麻汤圆是不是同锅煮、共用勺"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 32,
+        "related_place_id": "pl_cdx_shenzhen_w15f_shang_garden",
+        "scope_note": "仅限所引公开资料；到店核对当前菜单、供应商及改配可行性。"
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/shenzhen_futianshangrila/dining/restaurants/shang-garden/260121_SLFT_SGMenu.pdf",
+          "tier": "S1",
+          "publisher": "深圳福田香格里拉香乐园",
+          "excerpt": "PDF 第32页。一款甜品有黑芝麻汤圆和藕粉丸子，单点及共煮情况待核。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/shenzhen/futianshangrila/dining/restaurants/shang-garden/",
+          "tier": "S1",
+          "publisher": "深圳福田香格里拉香乐园",
+          "excerpt": "酒店香乐园页链接该餐厅菜单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

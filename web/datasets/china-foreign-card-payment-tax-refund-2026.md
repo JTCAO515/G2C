@@ -8,7 +8,7 @@
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Canonical attribution**: Go2China Open Datasets (https://go2china.space/datasets)
 - **Last verified**: 2026-12-29
-- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
 - **Evidence counts**: 26 official_fact · 2 community_experience
 
 ## Key verified payment & departure tax refund thresholds (2026)

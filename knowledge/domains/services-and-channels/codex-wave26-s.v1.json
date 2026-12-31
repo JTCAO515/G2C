@@ -1,0 +1,793 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave26-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s27.services_channels.post-roll",
+      "domain": "services_channels",
+      "subtopic": "post_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "寄法国的画筒能走中邮门户跟踪小包吗",
+      "title_en": "A tube to France via China Post’s tracked packet portal",
+      "summary_zh": "门户产品限重2公斤。圆卷长加两倍直径上限1040毫米，长度上限900毫米。下限分别为170及100毫米，另看页面公差。",
+      "summary_en": "For the portal product the weight cap is 2 kg. Length plus twice the diameter must be 170–1040 mm and length 100–900 mm, subject to listed tolerances. Branch products differ.",
+      "applicability": {
+        "who": "从大陆寄画卷等轻小物品的旅客",
+        "when": "从中国大陆安排个人物品寄递及跟进目的地清关时",
+        "conditions": [
+          "只适用该门户交寄的中国邮政国际跟踪小包，法国在通达表内"
+        ],
+        "limitations": [
+          "不含营业网点小包或EMS。尺寸合格不保证品类、个人账户或路向可受理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "量成品筒长和直径并称重",
+        "向承运方核实画作性质、寄件资格和当期路向"
+      ],
+      "actionable_steps_en": [
+        "Measure and weigh the packed tube",
+        "Confirm artwork eligibility, sender access and current routing"
+      ],
+      "pitfalls_or_warnings": [
+        "不含营业网点小包或EMS。尺寸合格不保证品类、个人账户或路向可受理。"
+      ],
+      "structured_facts": {
+        "service": "国际跟踪小包门户",
+        "weight_kg": 2,
+        "roll_length_mm": [
+          100,
+          900
+        ],
+        "length_plus_twice_diameter_mm": [
+          170,
+          1040
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://my.ems.com.cn/pcp-web/intl/shipping/product/product_7.html",
+          "publisher": "中国邮政集团国际寄递门户",
+          "tier": "S1",
+          "excerpt": "门户列法国等路向，国际跟踪小包2kg，圆卷两倍直径加长度最大1040毫米，长度上限900毫米，排除网点小包。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service",
+        "weight_kg",
+        "roll_length_mm",
+        "length_plus_twice_diameter_mm"
+      ],
+      "tags": [
+        "国际跟踪小包",
+        "卷筒",
+        "China Post"
+      ]
+    },
+    {
+      "id": "cdx_s27.services_channels.dhl-volume",
+      "domain": "services_channels",
+      "subtopic": "dhl_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "DHL 寄轻泡礼物为何比秤上重",
+      "title_en": "Why a light box can cost more with DHL Express",
+      "summary_zh": "包裹长、宽、高以厘米相乘除以5000得到公斤体积重，与实重取较大者。用最终外箱尺寸在5iDHL查运费时效。",
+      "summary_en": "Multiply packed dimensions in centimetres and divide by 5,000 for volumetric kilograms. DHL Express uses the larger of actual and volumetric weight. Check 5iDHL with final measurements.",
+      "applicability": {
+        "who": "想寄轻而蓬松礼物减轻行李的旅客",
+        "when": "从中国大陆安排个人物品寄递及跟进目的地清关时",
+        "conditions": [
+          "按DHL快递中国报价指南估算"
+        ],
+        "limitations": [
+          "不适用其他承运商或其他产品，不含具体附加费及税费结论。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "测量包装后尺寸并称重",
+        "在运费时效输入起讫地、申报价值和测量值"
+      ],
+      "actionable_steps_en": [
+        "Measure and weigh after packing",
+        "Enter origin, destination, declared value and measurements for a quote"
+      ],
+      "pitfalls_or_warnings": [
+        "不适用其他承运商或其他产品，不含具体附加费及税费结论。"
+      ],
+      "structured_facts": {
+        "formula": "长×宽×高(cm)/5000",
+        "basis": "实重与体积重较大者",
+        "tool": "5iDHL 运费时效"
+      },
+      "sources": [
+        {
+          "url": "https://www.dhl.com/discover/zh-cn/ship-with-dhl/services/get-a-rate-quote-and-transit-time",
+          "publisher": "DHL 快递中国",
+          "tier": "S1",
+          "excerpt": "5iDHL运费时效按厘米长宽高乘积除5000得公斤数，体积重与实重取大。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "formula",
+        "basis",
+        "tool"
+      ],
+      "tags": [
+        "DHL Express",
+        "5iDHL",
+        "体积重"
+      ]
+    },
+    {
+      "id": "cdx_s27.services_channels.ups-double",
+      "domain": "services_channels",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "UPS 双箱寄瓷碗要留多大缓冲空间",
+      "title_en": "UPS double-box spacing for fragile ceramics",
+      "summary_zh": "UPS建议易碎品用双箱。外箱长宽高分别比内箱约大15厘米，内箱四周填约7.6厘米缓冲材料。",
+      "summary_en": "UPS recommends double boxing fragile goods. Use an outer box about 15 cm larger in each dimension and about 7.6 cm of cushioning around the inner box.",
+      "applicability": {
+        "who": "拟从中国寄易碎陶瓷礼物的旅客",
+        "when": "从中国大陆安排个人物品寄递及跟进目的地清关时",
+        "conditions": [
+          "按UPS中国大陆包装建议，物品可收寄另核"
+        ],
+        "limitations": [
+          "属于包装指南，不保证承运、赔付或完好。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "填好内箱空隙，减少移动",
+        "核外箱三边及四周缓冲，交寄前确认收件条件"
+      ],
+      "actionable_steps_en": [
+        "Fill inner voids to limit movement",
+        "Check spacing and confirm acceptance before dispatch"
+      ],
+      "pitfalls_or_warnings": [
+        "属于包装指南，不保证承运、赔付或完好。"
+      ],
+      "structured_facts": {
+        "outer_extra_each_dimension_cm": 15,
+        "padding_cm": 7.6
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/cn/zh/support/shipping-support/packaging-tips",
+          "publisher": "UPS 中国大陆",
+          "tier": "S1",
+          "excerpt": "易碎物适用双箱，外箱各维度比内箱大约15厘米，四周缓冲约7.6厘米。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "outer_extra_each_dimension_cm",
+        "padding_cm"
+      ],
+      "tags": [
+        "UPS",
+        "双箱包装",
+        "double boxing"
+      ]
+    },
+    {
+      "id": "cdx_s27.services_channels.ups-reuse",
+      "domain": "services_channels",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "UPS 用旧箱寄东西，地址备份放哪",
+      "title_en": "Reusing a box for UPS and backing up the address",
+      "summary_zh": "去除旧寄件标签和旧标记，封好接缝，把本次 UPS 标签牢贴箱面。箱内再放同样的地址标签，列完整递送和回邮信息。",
+      "summary_en": "Remove old shipment labels, seal the seams and attach the current UPS label securely outside. Put a matching address label inside with full delivery and return details.",
+      "applicability": {
+        "who": "使用酒店旧纸箱寄普通礼物的旅客",
+        "when": "从中国大陆安排个人物品寄递及跟进目的地清关时",
+        "conditions": [
+          "仅讨论普通可收寄物品，纸箱坚固且承重足够"
+        ],
+        "limitations": [
+          "不得遮盖当前货件依法所需标识。国际单证另备。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核箱底承重，清旧面单",
+        "内放地址备份，外贴新单"
+      ],
+      "actionable_steps_en": [
+        "Check the box rating and remove old labels",
+        "Place the address copy inside and current shipping label outside"
+      ],
+      "pitfalls_or_warnings": [
+        "不得遮盖当前货件依法所需标识。国际单证另备。"
+      ],
+      "structured_facts": {
+        "outside": "当前寄件标签",
+        "inside": "完整收件及回邮地址副本"
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/cn/zh/support/shipping-support/packaging-tips",
+          "publisher": "UPS 中国大陆",
+          "tier": "S1",
+          "excerpt": "清除旧寄件标签，外贴UPS寄件标签，箱内放相同地址标签含收件及回邮信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "outside",
+        "inside"
+      ],
+      "tags": [
+        "UPS",
+        "旧纸箱",
+        "return address"
+      ]
+    },
+    {
+      "id": "cdx_s27.services_channels.japan-mark",
+      "domain": "services_channels",
+      "subtopic": "japan_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "店家帮寄日本别送品，收件人和外箱怎么写",
+      "title_en": "Marking shop-sent unaccompanied articles for Japan",
+      "summary_zh": "按日本海关要求写本人作收件人，在包裹、海关通知及发票注明 unaccompanied baggage。商店代寄也请店员在外箱标明。",
+      "summary_en": "Name yourself as recipient. Mark the parcel, customs notice and invoice “unaccompanied baggage”. Ask a shop dispatching it for you to mark the package too.",
+      "applicability": {
+        "who": "从中国寄纪念品给自己、随后入境日本的旅客",
+        "when": "从中国大陆安排个人物品寄递及跟进目的地清关时",
+        "conditions": [
+          "拟依日本别送品制度申报，含商店代寄"
+        ],
+        "limitations": [
+          "商业或高价货可能走普通进口程序，写字样不能自动免税。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "交寄前核本人姓名和标注",
+        "入境另办别送品申报"
+      ],
+      "actionable_steps_en": [
+        "Check your name and the marking before dispatch",
+        "Declare unaccompanied items separately on arrival"
+      ],
+      "pitfalls_or_warnings": [
+        "商业或高价货可能走普通进口程序，写字样不能自动免税。"
+      ],
+      "structured_facts": {
+        "destination": "日本",
+        "addressee": "旅客本人",
+        "mark": "unaccompanied baggage",
+        "where": [
+          "包裹",
+          "海关通知",
+          "发票"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7103_e.htm",
+          "publisher": "日本海关 Japan Customs",
+          "tier": "S1",
+          "excerpt": "日本海关7103，分运行李以本人为收件人，包裹、海关通知及发票注明unaccompanied baggage。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "destination",
+        "addressee",
+        "mark",
+        "where"
+      ],
+      "tags": [
+        "日本别送品",
+        "別送品",
+        "unaccompanied baggage"
+      ]
+    },
+    {
+      "id": "cdx_s27.services_channels.japan-arrival",
+      "domain": "services_channels",
+      "subtopic": "japan_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "寄回日本的箱子还没到，入境时要交什么",
+      "title_en": "Landing in Japan before separately shipped belongings arrive",
+      "summary_zh": "抵日机场向海关提交两份携带品及别送品申报单。保留返还的盖章原件，漏办或丢失不能重办。原则上入境后六个月内完成清关。",
+      "summary_en": "Submit two copies of the accompanied and unaccompanied articles declaration at arrival customs. Keep the stamped original. The process cannot be redone if missed or lost. Clearance is generally due within six months of entry.",
+      "applicability": {
+        "who": "已从大陆分寄个人行李、即将飞抵日本的旅客",
+        "when": "从中国大陆安排个人物品寄递及跟进目的地清关时",
+        "conditions": [
+          "按日本海关7103机场申报流程"
+        ],
+        "limitations": [
+          "六个月原则针对清关，不能理解成到期前才补做入境手续。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入境时主动申报分运行李",
+        "保存盖章原件用于到货清关"
+      ],
+      "actionable_steps_en": [
+        "Declare the shipment on arrival",
+        "Keep the stamped original for later clearance"
+      ],
+      "pitfalls_or_warnings": [
+        "六个月原则针对清关，不能理解成到期前才补做入境手续。"
+      ],
+      "structured_facts": {
+        "destination": "日本",
+        "copies": 2,
+        "retain": "盖章原件",
+        "clearance_months": 6
+      },
+      "sources": [
+        {
+          "url": "https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7103_e.htm",
+          "publisher": "日本海关 Japan Customs",
+          "tier": "S1",
+          "excerpt": "抵日向海关交两份申报表，保留盖章原件，不能补办，原则上入境后六个月内清关。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "destination",
+        "copies",
+        "retain",
+        "clearance_months"
+      ],
+      "tags": [
+        "日本海关",
+        "別送品申告",
+        "Japan Customs 7103"
+      ]
+    },
+    {
+      "id": "cdx_s27.services_channels.japan-notice",
+      "domain": "services_channels",
+      "subtopic": "japan_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "日本别送邮件收到海关明信片要寄给谁",
+      "title_en": "Responding to a Japan Customs postcard for mailed belongings",
+      "summary_zh": "收到国际邮件清关通知，将盖章申报单寄交或递交发通知的海关支署。若外箱漏标导致收到课税通知，付款前先向发文支署核实适用性。",
+      "summary_en": "Send or deliver the stamped declaration to the customs branch that issued the mail clearance postcard. If missing parcel markings led to a tax assessment, check with that branch before payment. Relief may be unavailable afterwards.",
+      "applicability": {
+        "who": "从中国邮寄日本别送品后收到海关通知的旅客",
+        "when": "从中国大陆安排个人物品寄递及跟进目的地清关时",
+        "conditions": [
+          "国际邮政邮件，已办日本入境别送申报"
+        ],
+        "limitations": [
+          "不把邮政明信片流程套到商业快递或货运，不保证事后免税。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分清关通知与课税通知",
+        "按通知联系发文支署，保留提交记录"
+      ],
+      "actionable_steps_en": [
+        "Distinguish clearance from assessment notices",
+        "Contact the issuing branch and keep a submission record"
+      ],
+      "pitfalls_or_warnings": [
+        "不把邮政明信片流程套到商业快递或货运，不保证事后免税。"
+      ],
+      "structured_facts": {
+        "destination": "日本",
+        "channel": "国际邮件",
+        "recipient": "发通知的海关支署",
+        "methods": [
+          "邮寄",
+          "直接递交"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7103_e.htm",
+          "publisher": "日本海关 Japan Customs",
+          "tier": "S1",
+          "excerpt": "国际邮件由通知海关支署收盖章申报单，可邮寄或递交，漏标导致征税通知先向发文支署查询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "destination",
+        "channel",
+        "recipient",
+        "methods"
+      ],
+      "tags": [
+        "日本别送品",
+        "国際郵便",
+        "郵便物"
+      ]
+    },
+    {
+      "id": "cdx_s27.services_channels.au-bamboo",
+      "domain": "services_channels",
+      "subtopic": "au_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "木雕改寄澳大利亚还要申报吗",
+      "title_en": "Mailing wood or bamboo souvenirs to Australia",
+      "summary_zh": "个人竹木制品走邮件、快递也受澳方进口条件约束。寄前查 BICON，检查树皮、虫害、土等污染，邮寄需清楚标明实际内容。",
+      "summary_en": "Australia applies import conditions to personal wood and bamboo by mail or courier. Check BICON for the product and look for bark, insects or soil. Clearly describe mailed contents.",
+      "applicability": {
+        "who": "从中国寄竹扇、木雕等个人纪念品去澳大利亚的旅客",
+        "when": "从中国大陆安排个人物品寄递及跟进目的地清关时",
+        "conditions": [
+          "非商业用途，按实际材质和加工状态核具体产品"
+        ],
+        "limitations": [
+          "寄件不豁免生物安全条件，不能凭成品或外观承诺放行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按材质和加工类型核 BICON",
+        "检查并如实标明内容，再核承运人能否收件"
+      ],
+      "actionable_steps_en": [
+        "Check BICON by material and processing",
+        "Inspect, label accurately and verify carrier acceptance"
+      ],
+      "pitfalls_or_warnings": [
+        "寄件不豁免生物安全条件，不能凭成品或外观承诺放行。"
+      ],
+      "structured_facts": {
+        "destination": "澳大利亚",
+        "system": "BICON",
+        "checks": [
+          "树皮",
+          "虫害",
+          "泥土"
+        ],
+        "postal": "明确标注内容物"
+      },
+      "sources": [
+        {
+          "url": "https://www.agriculture.gov.au/biosecurity-trade/import/goods/timber/personal_imports_of_timber_and_wooden_related_articles",
+          "publisher": "澳大利亚农业、渔业和林业部 DAFF",
+          "tier": "S1",
+          "excerpt": "个人竹木制品邮寄或快递也受BICON条件约束，须清洁无树皮虫土，邮寄明确标示内容物。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "destination",
+        "system",
+        "checks",
+        "postal"
+      ],
+      "tags": [
+        "澳大利亚",
+        "BICON",
+        "竹木制品"
+      ]
+    },
+    {
+      "id": "cdx_s27.services_channels.sg-importer",
+      "domain": "services_channels",
+      "subtopic": "sg_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "寄新加坡的邮包，谁是进口人",
+      "title_en": "Who imports a postal parcel sent to Singapore?",
+      "summary_zh": "邮包上的收件人视为进口人。请寄方外附写明货值的发票、确认单或邮政申报单。同机抵达同一进口人的邮包不得为计税而拆分。",
+      "summary_en": "Singapore treats the postal addressee as importer. Attach an invoice, confirmation or postal convention note showing value outside the parcel. Shipments for one importer on the same flight cannot be split for tax assessment.",
+      "applicability": {
+        "who": "从中国经邮政给新加坡亲友寄物的游客",
+        "when": "从中国大陆安排个人物品寄递及跟进目的地清关时",
+        "conditions": [
+          "新加坡邮政进口含Speedpost，非vPost或商业快递"
+        ],
+        "limitations": [
+          "不得将普通邮政流程套给所有快递或承诺免税。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认收件人能配合补件",
+        "核外附价值单据与实物相符"
+      ],
+      "actionable_steps_en": [
+        "Confirm the recipient can handle document requests",
+        "Match the external value documentation to the contents"
+      ],
+      "pitfalls_or_warnings": [
+        "不得将普通邮政流程套给所有快递或承诺免税。"
+      ],
+      "structured_facts": {
+        "destination": "新加坡",
+        "importer": "邮包收件人",
+        "value_documents": [
+          "发票",
+          "确认单",
+          "邮政申报单"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.customs.gov.sg/personal-shipment/buying-from-overseas/courier-postal-procedures/",
+          "publisher": "新加坡海关 Singapore Customs",
+          "tier": "S1",
+          "excerpt": "海外邮包收件人为进口人，外附价值凭证，同机同进口人不得为评税拆包。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "destination",
+        "importer",
+        "value_documents"
+      ],
+      "tags": [
+        "SingPost",
+        "Speedpost",
+        "新加坡邮包"
+      ]
+    },
+    {
+      "id": "cdx_s27.services_channels.sg-missing",
+      "domain": "services_channels",
+      "subtopic": "sg_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新加坡邮包缺发票被留，交材料给谁",
+      "title_en": "Missing invoice on a postal parcel held in Singapore",
+      "summary_zh": "该类邮包会由 SingPost 留存，按通知信向 SingPost 补发票和证明文件，再转交 ICA 验证。核税后按正式通知处理。",
+      "summary_en": "For ordinary non-dutiable, non-controlled postal goods above S$400 CIF without an attached commercial invoice, SingPost holds the parcel. Submit invoices and evidence to SingPost as instructed for ICA validation.",
+      "applicability": {
+        "who": "从中国寄回新加坡的普通邮包收件人",
+        "when": "从中国大陆安排个人物品寄递及跟进目的地清关时",
+        "conditions": [
+          "非关税品、非受控品，CIF超过400新元，未随附商业发票，适用邮政普通流程"
+        ],
+        "limitations": [
+          "不覆盖特殊计划、vPost或商业快递；非关税品仍可能涉及GST。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对通知与邮包号",
+        "按 SingPost 通知提交价值证明及支持材料"
+      ],
+      "actionable_steps_en": [
+        "Match the notice to the parcel",
+        "Supply invoices and supporting records to SingPost as instructed"
+      ],
+      "pitfalls_or_warnings": [
+        "不覆盖特殊计划、vPost或商业快递；非关税品仍可能涉及GST。"
+      ],
+      "structured_facts": {
+        "destination": "新加坡",
+        "cif_sgd": "大于400",
+        "recipient": "SingPost",
+        "validation": "ICA"
+      },
+      "sources": [
+        {
+          "url": "https://www.customs.gov.sg/personal-shipment/buying-from-overseas/courier-postal-procedures/",
+          "publisher": "新加坡海关 Singapore Customs",
+          "tier": "S1",
+          "excerpt": "普通非应税非管制货CIF超过400新元且未附商业发票时邮政留存，通知向SingPost补件转ICA验证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "destination",
+        "cif_sgd",
+        "recipient",
+        "validation"
+      ],
+      "tags": [
+        "SingPost",
+        "新加坡海关",
+        "CIF"
+      ]
+    },
+    {
+      "id": "cdx_s27.services_channels.uk-hold",
+      "domain": "services_channels",
+      "subtopic": "uk_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "英国收件人暂时不在，待缴费包裹能放多久",
+      "title_en": "How long a UK parcel may wait for charges",
+      "summary_zh": "若有待缴费用，Royal Mail、Parcelforce 或承运快递会发列明费用的账单。通常保管约三周，届时未付会退回寄件人。",
+      "summary_en": "Where charges are due, Royal Mail, Parcelforce or the courier sends a bill. Parcels are normally kept for about three weeks and returned to sender if unpaid by then.",
+      "applicability": {
+        "who": "将物品从中国寄往英国的旅客或收件人",
+        "when": "从中国大陆安排个人物品寄递及跟进目的地清关时",
+        "conditions": [
+          "收件前确有相关税款或投递费用待付"
+        ],
+        "limitations": [
+          "约三周是通常保管期，须查实际账单时间，不判断应纳税额。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从承运方正式渠道核实账单",
+        "请收件人核到期日及退回安排"
+      ],
+      "actionable_steps_en": [
+        "Verify the bill through the carrier’s official channels",
+        "Have the recipient confirm the due date and return arrangements"
+      ],
+      "pitfalls_or_warnings": [
+        "约三周是通常保管期，须查实际账单时间，不判断应纳税额。"
+      ],
+      "structured_facts": {
+        "destination": "英国",
+        "typical_hold": "约3周",
+        "unpaid": "退寄件人"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/goods-sent-from-abroad/tax-and-duty",
+          "publisher": "英国政府 GOV.UK",
+          "tier": "S1",
+          "excerpt": "如需支付税费或投递费用由Royal Mail、Parcelforce或快递方通知，通常留约三周后未付退回。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "destination",
+        "typical_hold",
+        "unpaid"
+      ],
+      "tags": [
+        "Royal Mail",
+        "Parcelforce",
+        "delivery charges"
+      ]
+    },
+    {
+      "id": "cdx_s27.services_channels.uk-forms",
+      "domain": "services_channels",
+      "subtopic": "uk_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "英国进口税退款，先核是哪家投递",
+      "title_en": "UK import tax refund forms depend on delivery operator",
+      "summary_zh": "Royal Mail 或 Parcelforce 投递的，英国指引列 BOR 286。其他快递或货运公司投递的列 C285。退货或认为税被多收时可按对应入口核实。",
+      "summary_en": "For returns or suspected VAT or duty overcharges, UK guidance lists BOR 286 for Royal Mail or Parcelforce deliveries and C285 for other courier or freight deliveries.",
+      "applicability": {
+        "who": "英国收到从中国寄去物品后需核进口税退款的人",
+        "when": "从中国大陆安排个人物品寄递及跟进目的地清关时",
+        "conditions": [
+          "退货或认为英国进口增值税、关税被多收，按政府境外寄件指引"
+        ],
+        "limitations": [
+          "不适用于中国购物离境退税、商家退款或快递服务费争议。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实英国实际投递方及所缴税种",
+        "从英国政府页面进入对应表格核实申请条件"
+      ],
+      "actionable_steps_en": [
+        "Check the UK delivery operator and type of charge",
+        "Use the corresponding GOV.UK form to verify requirements"
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于中国购物离境退税、商家退款或快递服务费争议。"
+      ],
+      "structured_facts": {
+        "destination": "英国",
+        "postal": "Royal Mail或Parcelforce → BOR 286",
+        "other": "其他快递或货运 → C285"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/goods-sent-from-abroad/tax-and-duty",
+          "publisher": "英国政府 GOV.UK",
+          "tier": "S1",
+          "excerpt": "因退货或认为税额过高申请退还进口增值税或关税，Royal Mail及Parcelforce用BOR 286，其他快递货代用C285。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "destination",
+        "postal",
+        "other"
+      ],
+      "tags": [
+        "BOR 286",
+        "C285",
+        "英国进口税退款"
+      ]
+    }
+  ]
+}

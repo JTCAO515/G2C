@@ -1,0 +1,954 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave26-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h27.living_and_expat_ops.nb-park-hyatt-dongqian-manager-english",
+      "domain": "living_and_expat_ops",
+      "subtopic": "manager_english",
+      "cities": [
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "宁波柏悦酒店｜办理入住时可找谁用英语沟通",
+      "title_en": "Park Hyatt Ningbo Resort and Spa — Whom to ask for check-in in English",
+      "summary_zh": "分店明确前台等一线部门主管及值班经理能用英语办理入住、介绍服务及解答预订问题。需要完整英语支持可要求部门经理协助。",
+      "summary_en": "The FAQ identifies front desk supervisors and duty managers among staff proficient in English for check-in and booking enquiries. Department managers can provide fuller English help on request.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "宁波柏悦酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "岗位说明不代表每名前台或指定夜班均可立即接待。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "办理时说明要英语协助。",
+        "遇套餐细节请主管或值班经理核对。"
+      ],
+      "actionable_steps_en": [
+        "Request English help at check-in.",
+        "Ask a supervisor or duty manager to confirm package terms."
+      ],
+      "pitfalls_or_warnings": [
+        "岗位说明不代表每名前台或指定夜班均可立即接待。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_nb_park_hyatt_dongqian",
+        "name_zh": "宁波柏悦酒店",
+        "name_en": "Park Hyatt Ningbo Resort and Spa",
+        "scope": "property",
+        "evidence_scope": "front desk supervisors and duty managers",
+        "language": "English",
+        "tasks": [
+          "check-in",
+          "booking enquiries"
+        ],
+        "escalation": "department managers"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/en-US/ninph-park-hyatt-ningbo-resort-and-spa/faqs",
+          "tier": "S1",
+          "publisher": "Hyatt",
+          "excerpt": "分店明确前台等一线部门主管及值班经理能用英语办理入住、介绍服务及解答预订问题。需要完整英语支持可要求部门经理协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "evidence_scope",
+        "language",
+        "tasks",
+        "escalation"
+      ],
+      "tags": [
+        "宁波柏悦酒店",
+        "Park Hyatt Ningbo Resort and Spa"
+      ]
+    },
+    {
+      "id": "cdx_h27.living_and_expat_ops.lz-hyatt-regency-translation-help",
+      "domain": "living_and_expat_ops",
+      "subtopic": "translation_help",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "兰州凯悦酒店｜英语翻译协助和直接英语接待有何区别",
+      "title_en": "Hyatt Regency Lanzhou — Requesting English translation assistance",
+      "summary_zh": "分店说多数员工用普通话，另有英语翻译协助。提前寄件可在包裹注明预订姓名和日期。",
+      "summary_en": "Most staff communicate in Mandarin. English translation assistance is available. For pre-arrival parcels, the FAQ asks for the booking name and date.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "兰州凯悦酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未明示全体前台能直接说英语或翻译方式和时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "准备预订姓名和日期。",
+        "需核对收件时明确要求英语翻译协助。"
+      ],
+      "actionable_steps_en": [
+        "Keep the reservation name and date ready.",
+        "Ask specifically for English translation help with receipt questions."
+      ],
+      "pitfalls_or_warnings": [
+        "未明示全体前台能直接说英语或翻译方式和时段。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_lz_hyatt_regency",
+        "name_zh": "兰州凯悦酒店",
+        "name_en": "Hyatt Regency Lanzhou",
+        "scope": "property",
+        "evidence_scope": "translation assistance",
+        "language": "English",
+        "majority": "Mandarin",
+        "parcel_label": [
+          "name",
+          "date"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/lhwrl-hyatt-regency-lanzhou/faqs",
+          "tier": "S1",
+          "publisher": "Hyatt",
+          "excerpt": "分店说多数员工用普通话，另有英语翻译协助。提前寄件可在包裹注明预订姓名和日期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "evidence_scope",
+        "language",
+        "majority",
+        "parcel_label"
+      ],
+      "tags": [
+        "兰州凯悦酒店",
+        "Hyatt Regency Lanzhou"
+      ]
+    },
+    {
+      "id": "cdx_h27.living_and_expat_ops.hk-grand-hyatt-hong-kong-advance-language",
+      "domain": "living_and_expat_ops",
+      "subtopic": "advance_language",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港君悦酒店｜用粤语或其他语言向礼宾查件",
+      "title_en": "Grand Hyatt Hong Kong — Cantonese and requests for other languages",
+      "summary_zh": "团队列英语、粤语及普通话，其他语种请提前告知，酒店尽力安排。代收登记住客的抵店前包裹需写姓名、预订号、入住日期。",
+      "summary_en": "The team lists English, Cantonese and Mandarin. Give advance notice for other languages on a best-effort basis. Pre-arrival parcels for registered guests need the name, booking number and check-in date.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "香港君悦酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不承诺其他语种、翻译资质或夜间即时回复。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "寄件前与礼宾确认。",
+        "如需其他语言，提前说明日期与事项。"
+      ],
+      "actionable_steps_en": [
+        "Confirm with the concierge before shipping.",
+        "Request any other language in advance with the date and task."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺其他语种、翻译资质或夜间即时回复。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hk_grand_hyatt_hong_kong",
+        "name_zh": "香港君悦酒店",
+        "name_en": "Grand Hyatt Hong Kong",
+        "scope": "property",
+        "languages": [
+          "English",
+          "Cantonese",
+          "Mandarin"
+        ],
+        "others": "advance notice, best effort",
+        "parcel_label": [
+          "name",
+          "booking number",
+          "check-in date"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/grand-hyatt/en-US/hkggh-grand-hyatt-hong-kong/faqs",
+          "tier": "S1",
+          "publisher": "Hyatt",
+          "excerpt": "团队列英语、粤语及普通话，其他语种请提前告知，酒店尽力安排。代收登记住客的抵店前包裹需写姓名、预订号、入住日期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "languages",
+        "others",
+        "parcel_label"
+      ],
+      "tags": [
+        "香港君悦酒店",
+        "Grand Hyatt Hong Kong"
+      ]
+    },
+    {
+      "id": "cdx_h27.living_and_expat_ops.fz-intercontinental-german-japanese",
+      "domain": "living_and_expat_ops",
+      "subtopic": "german_japanese",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "福州世茂洲际酒店｜需要德语或日语协助联系哪一端",
+      "title_en": "InterContinental Fuzhou — German or Japanese assistance before arrival",
+      "summary_zh": "分店语言栏列中、英、德、日语。前台号码为 +86-591-86128888，酒店另列 info@icfuzhou.com。办理入住最低年龄18岁。",
+      "summary_en": "The property lists Chinese, English, German and Japanese, front desk +86-591-86128888 and info@icfuzhou.com. The minimum check-in age is 18.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "福州世茂洲际酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "语种列在酒店层级，不保证接线员会德语或日语。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "办理入住最低年龄为18岁，17岁不能按该规则独自办理。先与酒店确认符合年龄的办理人及陪同要求。",
+        "联系分店申请日语协助，确认当班人员。"
+      ],
+      "actionable_steps_en": [
+        "The listed minimum check-in age is 18. A 17-year-old does not meet it for solo check-in. Ask the hotel about an eligible guest and any accompaniment requirements.",
+        "Request Japanese assistance directly and check staff availability."
+      ],
+      "pitfalls_or_warnings": [
+        "语种列在酒店层级，不保证接线员会德语或日语。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_fz_intercontinental",
+        "name_zh": "福州世茂洲际酒店",
+        "name_en": "InterContinental Fuzhou",
+        "scope": "property",
+        "languages": [
+          "Chinese",
+          "English",
+          "German",
+          "Japanese"
+        ],
+        "evidence_scope": "hotel",
+        "front_desk": "+86-591-86128888",
+        "minimum_age": 18
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/fuzhou/focha/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "分店语言栏列中、英、德、日语。前台号码为 +86-591-86128888，酒店另列 info@icfuzhou.com。办理入住最低年龄18岁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "languages",
+        "evidence_scope",
+        "front_desk",
+        "minimum_age"
+      ],
+      "tags": [
+        "福州世茂洲际酒店",
+        "InterContinental Fuzhou"
+      ]
+    },
+    {
+      "id": "cdx_h27.living_and_expat_ops.nantong-intercontinental-russian-access",
+      "domain": "living_and_expat_ops",
+      "subtopic": "russian_access",
+      "cities": [
+        "nantong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南通滨江洲际酒店｜请俄语人员核对无障碍房",
+      "title_en": "InterContinental Nantong — Requesting Russian help with accessible rooms",
+      "summary_zh": "分店列俄语、英语和中文，无障碍房配置量4间。前台 +86-513-80565555，预订邮箱 reservation@icnantong.com。",
+      "summary_en": "The hotel lists Russian, English and Chinese and four accessible rooms. The front desk number is +86-513-80565555 and bookings contact is reservation@icnantong.com.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "南通滨江洲际酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "四间不是当日余量，语言栏不保证接线语种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向分店申请俄语协助。酒店列四间无障碍房，少于所需五间。",
+        "请核实实际可订房型、设施和其他可行安排。"
+      ],
+      "actionable_steps_en": [
+        "Request Russian assistance. The hotel lists four accessible rooms, fewer than the five needed.",
+        "Check availability, room features and alternatives directly with the property."
+      ],
+      "pitfalls_or_warnings": [
+        "四间不是当日余量，语言栏不保证接线语种。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_nantong_intercontinental",
+        "name_zh": "南通滨江洲际酒店",
+        "name_en": "InterContinental Nantong",
+        "scope": "property",
+        "languages": [
+          "Russian",
+          "English",
+          "Chinese"
+        ],
+        "accessible_rooms": 4,
+        "front_desk": "+86-513-80565555"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/nantong/ntgha/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "分店列俄语、英语和中文，无障碍房配置量4间。前台 +86-513-80565555，预订邮箱 reservation@icnantong.com。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "languages",
+        "accessible_rooms",
+        "front_desk"
+      ],
+      "tags": [
+        "南通滨江洲际酒店",
+        "InterContinental Nantong"
+      ]
+    },
+    {
+      "id": "cdx_h27.living_and_expat_ops.nb-marriott-italian-hearing",
+      "domain": "living_and_expat_ops",
+      "subtopic": "italian_hearing",
+      "cities": [
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "宁波万豪酒店｜用意大利语核对听障辅助配置",
+      "title_en": "Ningbo Marriott Hotel — Italian communication and hearing equipment",
+      "summary_zh": "酒店员工语言列中、英、日、意、韩语。无障碍清单列听障适配房及／或设备包、闪光敲门提醒，专项电话 +86 574-87108888。",
+      "summary_en": "Staff languages include Chinese, English, Japanese, Italian and Korean. Hearing-accessible rooms and/or kits and flashing door knockers are listed. The accessibility enquiry number is +86 574-87108888.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "宁波万豪酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "语言清单不证明有手语服务或对应语种专线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先说明所需语言和书面沟通方式。",
+        "核实提供专房、设备包还是两者，并确认闪光提醒。"
+      ],
+      "actionable_steps_en": [
+        "State the preferred language and written contact method.",
+        "Ask whether a room, kit or both are available and confirm visual alerts."
+      ],
+      "pitfalls_or_warnings": [
+        "语言清单不证明有手语服务或对应语种专线。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_nb_marriott",
+        "name_zh": "宁波万豪酒店",
+        "name_en": "Ningbo Marriott Hotel",
+        "scope": "property",
+        "languages": [
+          "Chinese",
+          "English",
+          "Japanese",
+          "Italian",
+          "Korean"
+        ],
+        "hearing_support": "room and/or kit",
+        "visual_knock": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ngbmc-ningbo-marriott-hotel/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "酒店员工语言列中、英、日、意、韩语。无障碍清单列听障适配房及／或设备包、闪光敲门提醒，专项电话 +86 574-87108888。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "languages",
+        "hearing_support",
+        "visual_knock"
+      ],
+      "tags": [
+        "宁波万豪酒店",
+        "Ningbo Marriott Hotel"
+      ]
+    },
+    {
+      "id": "cdx_h27.living_and_expat_ops.xa-westin-xian-korean-reach",
+      "domain": "living_and_expat_ops",
+      "subtopic": "korean_reach",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西安威斯汀大饭店｜韩语住客怎么确认低位设备",
+      "title_en": "The Westin Xi'an — Confirming lower fittings with Korean assistance",
+      "summary_zh": "员工语言列中、英、韩语。客房设施列低位插座、低位门镜和浴室防滑扶手。无障碍事项可问 +86 29-65686568。",
+      "summary_en": "Staff languages include Chinese, English and Korean. Listed features include lowered outlets, lower door viewers and bathroom grab rails. Call +86 29-65686568 about access.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "西安威斯汀大饭店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "电话非明示韩语专线，不保证设备在同一间房。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提出韩语沟通需求。",
+        "说明坐姿可及高度并核实具体房间。"
+      ],
+      "actionable_steps_en": [
+        "Request Korean assistance.",
+        "Give seated reach requirements and verify the assigned room."
+      ],
+      "pitfalls_or_warnings": [
+        "电话非明示韩语专线，不保证设备在同一间房。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xa_westin_xian",
+        "name_zh": "西安威斯汀大饭店",
+        "name_en": "The Westin Xi'an",
+        "scope": "property",
+        "languages": [
+          "Chinese",
+          "English",
+          "Korean"
+        ],
+        "lowered": [
+          "outlets",
+          "viewports"
+        ],
+        "bathroom_rails": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/xiywi-the-westin-xian/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "员工语言列中、英、韩语。客房设施列低位插座、低位门镜和浴室防滑扶手。无障碍事项可问 +86 29-65686568。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "languages",
+        "lowered",
+        "bathroom_rails"
+      ],
+      "tags": [
+        "西安威斯汀大饭店",
+        "The Westin Xi'an"
+      ]
+    },
+    {
+      "id": "cdx_h27.living_and_expat_ops.sy-park-hyatt-sunny-bay-russian-gate",
+      "domain": "living_and_expat_ops",
+      "subtopic": "russian_gate",
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "三亚太阳湾柏悦酒店｜请俄语人员确认车辆入湾",
+      "title_en": "Park Hyatt Sanya Sunny Bay Resort — Russian assistance before entering Sunny Bay",
+      "summary_zh": "团队列普通话、英语和俄语。住店客人及餐厅顾客进入度假区要出示有效预订确认，并请提前提供车牌和同行人数。",
+      "summary_en": "The team lists Mandarin, English and Russian. Hotel and restaurant guests need valid booking confirmation for resort access and are asked for the plate and party size beforehand.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "三亚太阳湾柏悦酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未承诺入口岗会俄语，语言支持不能代替预订凭证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过分店渠道核对车辆和同行安排。",
+        "需要俄语协助请事先提出，随身备确认单。"
+      ],
+      "actionable_steps_en": [
+        "Check vehicle and party details directly with the hotel.",
+        "Request Russian support and keep the confirmation ready."
+      ],
+      "pitfalls_or_warnings": [
+        "未承诺入口岗会俄语，语言支持不能代替预订凭证。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sy_park_hyatt_sunny_bay",
+        "name_zh": "三亚太阳湾柏悦酒店",
+        "name_en": "Park Hyatt Sanya Sunny Bay Resort",
+        "scope": "property",
+        "languages": [
+          "Mandarin",
+          "English",
+          "Russian"
+        ],
+        "entry": "valid reservation",
+        "advance_details": [
+          "plate",
+          "party size"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/en-US/sanph-park-hyatt-sanya/faqs",
+          "tier": "S1",
+          "publisher": "Hyatt",
+          "excerpt": "团队列普通话、英语和俄语。住店客人及餐厅顾客进入度假区要出示有效预订确认，并请提前提供车牌和同行人数。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "languages",
+        "entry",
+        "advance_details"
+      ],
+      "tags": [
+        "三亚太阳湾柏悦酒店",
+        "Park Hyatt Sanya Sunny Bay Resort"
+      ]
+    },
+    {
+      "id": "cdx_h27.living_and_expat_ops.wangjing-korean",
+      "domain": "living_and_expat_ops",
+      "subtopic": "wangjing_korean",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京望京凯悦酒店｜韩语和西班牙语查件",
+      "title_en": "Hyatt Regency Beijing Wangjing — Help in Korean or Spanish with a delivery",
+      "summary_zh": "多数团队成员说普通话和英语，另有同事可用韩语或西班牙语协助。多数快件在入口外柜自取，部分承运商可由礼宾代收。",
+      "summary_en": "Most staff speak Mandarin and English. Some colleagues can assist in Korean or Spanish. Most parcels go to lockers outside the entrance, while the concierge may receive certain deliveries.",
+      "applicability": {
+        "who": "需跨语言沟通的住客",
+        "when": "预订前及抵店时",
+        "conditions": [
+          "北京望京凯悦酒店分店FAQ"
+        ],
+        "limitations": [
+          "未保证每班有人说韩语或西语，也不能一律寄给前台。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "寄件写全名、住宿日期和酒店确认号。",
+        "提前核对承运人和语言支持。"
+      ],
+      "actionable_steps_en": [
+        "Label with full name, stay dates and hotel confirmation number.",
+        "Check carrier and language support ahead."
+      ],
+      "pitfalls_or_warnings": [
+        "未保证每班有人说韩语或西语，也不能一律寄给前台。"
+      ],
+      "structured_facts": {
+        "name_zh": "北京望京凯悦酒店",
+        "name_en": "Hyatt Regency Beijing Wangjing",
+        "scope": "property",
+        "additional_assistance": [
+          "Korean",
+          "Spanish"
+        ],
+        "usual_delivery": "lockers outside entrance"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/nayrw-hyatt-regency-beijing-wangjing/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "团队用语、门外快递柜及部分代收例外。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/zh-CN/nayrw-hyatt-regency-beijing-wangjing",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名及地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "additional_assistance",
+        "usual_delivery"
+      ],
+      "tags": [
+        "北京望京凯悦酒店",
+        "Hyatt Regency Beijing Wangjing"
+      ]
+    },
+    {
+      "id": "cdx_h27.living_and_expat_ops.shiyuan-basic",
+      "domain": "living_and_expat_ops",
+      "subtopic": "shiyuan_basic",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京世园凯悦嘉轩酒店｜基础英语能否安排儿童照护",
+      "title_en": "Hyatt Place Beijing Shiyuan — Basic English and a childcare enquiry",
+      "summary_zh": "仅部分员工可用基础英语沟通。分店不提供儿童看护，礼宾可建议当地服务机构。",
+      "summary_en": "Only some staff speak basic English. There is no in-house childcare. The concierge may suggest local providers.",
+      "applicability": {
+        "who": "需跨语言沟通的住客",
+        "when": "预订前及抵店时",
+        "conditions": [
+          "北京世园凯悦嘉轩酒店分店FAQ"
+        ],
+        "limitations": [
+          "推荐不等于门店承担照护或提供英语保姆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "用简短文字说明需求。",
+        "核实推荐方的服务能力、语言和费用。"
+      ],
+      "actionable_steps_en": [
+        "Put the request in simple writing.",
+        "Verify any provider’s services, language and fees separately."
+      ],
+      "pitfalls_or_warnings": [
+        "推荐不等于门店承担照护或提供英语保姆。"
+      ],
+      "structured_facts": {
+        "name_zh": "北京世园凯悦嘉轩酒店",
+        "name_en": "Hyatt Place Beijing Shiyuan",
+        "scope": "property",
+        "english": "basic, some team members",
+        "childcare": false,
+        "concierge": "local suggestions"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-place/en-US/pekzs-hyatt-place-beijing-shiyuan/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "基础英语范围和外部看护建议。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-place/zh-CN/pekzs-hyatt-place-beijing-shiyuan",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名及地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "english",
+        "childcare",
+        "concierge"
+      ],
+      "tags": [
+        "北京世园凯悦嘉轩酒店",
+        "Hyatt Place Beijing Shiyuan"
+      ]
+    },
+    {
+      "id": "cdx_h27.living_and_expat_ops.gaoxin-tools",
+      "domain": "living_and_expat_ops",
+      "subtopic": "gaoxin_tools",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西安高新凯悦尚萃酒店｜英语之外能否安排真人翻译",
+      "title_en": "Hyatt Centric Gaoxin Xi’an — Assistance beyond Mandarin and English",
+      "summary_zh": "团队列普通话和英语，其他语言可能借助翻译工具或可用帮助。提前寄件须写姓名和预计到店日期，超大或特殊快件建议先联系酒店。",
+      "summary_en": "The team lists Mandarin and English. Other languages may be supported by translation tools or available assistance. Label advance parcels with the guest’s name and expected arrival date. Contact the hotel first for oversized or special deliveries.",
+      "applicability": {
+        "who": "需跨语言沟通的住客",
+        "when": "预订前及抵店时",
+        "conditions": [
+          "西安高新凯悦尚萃酒店分店FAQ"
+        ],
+        "limitations": [
+          "不能把工具辅助当作特定语种的真人前台。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先发文字说明尺寸和所需语种。",
+        "获确认后标明姓名和预计到店日期。"
+      ],
+      "actionable_steps_en": [
+        "Send dimensions and language needs in writing.",
+        "Once confirmed, label with name and expected arrival date."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把工具辅助当作特定语种的真人前台。"
+      ],
+      "structured_facts": {
+        "name_zh": "西安高新凯悦尚萃酒店",
+        "name_en": "Hyatt Centric Gaoxin Xi’an",
+        "scope": "property",
+        "languages": [
+          "Mandarin",
+          "English"
+        ],
+        "other_support": "possible tools",
+        "oversized": "contact first"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-centric/en-US/xiyct-hyatt-centric-xian-gaoxin/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "其他语言仅尽可能协助，特殊寄件需提前沟通。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-centric/zh-CN/xiyct-hyatt-centric-xian-gaoxin",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名及地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "languages",
+        "other_support",
+        "oversized"
+      ],
+      "tags": [
+        "西安高新凯悦尚萃酒店",
+        "Hyatt Centric Gaoxin Xi’an"
+      ]
+    },
+    {
+      "id": "cdx_h27.living_and_expat_ops.yw-shangri-la-circle-phone",
+      "domain": "living_and_expat_ops",
+      "subtopic": "circle_phone",
+      "cities": [
+        "yiwu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "义乌香格里拉大酒店｜集团全天订房与行政房酒廊权益",
+      "title_en": "Shangri-La Yiwu — Central reservations and Horizon Club benefits",
+      "summary_zh": "集团列中国内地24小时订房电话400 1866 888。义乌Horizon Executive Room列酒廊每日早餐及晚间鸡尾酒和小食，未列韩语翻译服务。",
+      "summary_en": "Shangri-La lists 400 1866 888 for 24-hour reservations in mainland China. The Yiwu Horizon Executive Room lists daily lounge breakfast and evening cocktails and canapés. Korean interpretation is not listed.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "义乌香格里拉大酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "预订热线不证明门店提供全天翻译，未列可译语种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单的豪华阁权益。",
+        "如需韩语翻译，先联系分店确认能否安排及服务时间。"
+      ],
+      "actionable_steps_en": [
+        "Check the Horizon Club benefits for your booking.",
+        "Ask the property directly whether Korean interpretation can be arranged at the required time."
+      ],
+      "pitfalls_or_warnings": [
+        "预订热线不证明门店提供全天翻译，未列可译语种。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yw_shangri_la",
+        "name_zh": "义乌香格里拉大酒店",
+        "name_en": "Shangri-La Yiwu",
+        "scope": "property",
+        "group_reservations": "400 1866 888",
+        "group_hours": "24 h",
+        "room": "Horizon Executive Room",
+        "club_breakfast": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/en/corporate/shangrilacircle/worldwide-tollfree-numbers/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "集团全天订房名录的中国内地号码。"
+        },
+        {
+          "url": "https://www.shangri-la.com/yiwu/shangrila/rooms-suites/horizon-club/horizon-executive-room/",
+          "publisher": "Shangri-La Yiwu",
+          "tier": "S1",
+          "excerpt": "义乌Horizon Executive Room页面列酒廊每日早餐及晚间鸡尾酒和小食，未列翻译服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "group_reservations",
+        "group_hours",
+        "room",
+        "club_breakfast"
+      ]
+    },
+    {
+      "id": "cdx_h27.living_and_expat_ops.hak-intercontinental-seaview-ihg-mobile",
+      "domain": "living_and_expat_ops",
+      "subtopic": "ihg_mobile",
+      "cities": [
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "海口华彩洲际酒店｜自驾登记车牌该找预订热线还是分店",
+      "title_en": "InterContinental Haikou Seaview — Hotel front desk versus the IHG mobile booking line",
+      "summary_zh": "IHG全球订房名录对中国手机用户列400 88 23 880。海口分店另列前台 +86-898-36303333及中英语种。住店客人地下停车免费，入住时向前台报车牌。",
+      "summary_en": "IHG lists 400 88 23 880 for mobile reservations in China. The property lists +86-898-36303333 for reception and Chinese and English as hotel languages. Guests give the desk their plate at check-in for free underground parking.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "海口华彩洲际酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "集团网站语言选项不证明接线或当夜前台语种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "订房问题可问集团。",
+        "到店车牌和当班语言安排直接向分店核实。"
+      ],
+      "actionable_steps_en": [
+        "Use central reservations for bookings.",
+        "Check plate registration and language coverage with the property."
+      ],
+      "pitfalls_or_warnings": [
+        "集团网站语言选项不证明接线或当夜前台语种。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hak_intercontinental_seaview",
+        "name_zh": "海口华彩洲际酒店",
+        "name_en": "InterContinental Haikou Seaview",
+        "scope": "property",
+        "group_mobile": "400 88 23 880",
+        "front_desk": "+86-898-36303333",
+        "languages": [
+          "Chinese",
+          "English"
+        ],
+        "parking": "guest plate at check-in"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/content/us/en/support/global-directory",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "中国手机用户全球订房号码。"
+        },
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/haikou/hakul/hoteldetail/amenities",
+          "publisher": "InterContinental Haikou",
+          "tier": "S1",
+          "excerpt": "门店前台号码、语种及车牌要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "group_mobile",
+        "front_desk",
+        "languages",
+        "parking"
+      ]
+    }
+  ]
+}

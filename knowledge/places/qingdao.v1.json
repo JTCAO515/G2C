@@ -1742,6 +1742,293 @@
       }
     },
     {
+      "id": "pl_qd_qingdao_w11r_municipal_icqd",
+      "city": "qingdao",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "青岛市市立医院东院国际门诊",
+      "name_en": "Qingdao Municipal Hospital International Clinic, East Campus",
+      "aliases_zh": [
+        "青岛市市立医院国际门诊"
+      ],
+      "aliases_en": [
+        "ICQD"
+      ],
+      "address_zh": "青岛市东海中路5号，东院B楼二楼",
+      "address_en": "Floor 2, Building B, 5 Donghai Middle Road, Qingdao",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.qdslyy.cn/room_view.aspx?id=307"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.qdslyy.cn/room_view.aspx?id=307",
+        "https://www.qdslyy.cn/menzhenxuzhi_view.aspx?id=95879",
+        "https://qdslyy.cn/yiyuangaikuang.aspx"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东院B楼二楼办理国际门诊挂号、缴费或协议记账。",
+      "intro_short_en": "Register and pay at the international clinic on floor 2 of Building B.",
+      "intro_long_zh": "东院B楼二楼办理国际门诊挂号、缴费或协议记账。可凭外国护照信息预约，按时带登记证件。院方说明有英语沟通服务，协议记账须核资格。",
+      "intro_long_en": "Register and pay at the international clinic on floor 2 of Building B. Have passport details ready and bring the ID used for booking. English support is listed. Confirm contract billing eligibility.",
+      "services_zh": "东院B楼二楼办理国际门诊挂号、缴费或协议记账。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qd_qingdao_w11r_qdu_international",
+      "city": "qingdao",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "青岛大学附属医院本部国际门诊",
+      "name_en": "Affiliated Hospital of Qingdao University International Outpatient Department",
+      "aliases_zh": [
+        "青医附院江苏路国际门诊"
+      ],
+      "aliases_en": [],
+      "address_zh": "青岛市江苏路16号，门诊楼五楼",
+      "address_en": "Outpatient building, floor 5, 16 Jiangsu Road, Qingdao",
+      "address_source": "official",
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.qduh.cn/outpatient",
+        "https://www.qduh.cn/jiuyizhinan/yiyuanweizhi",
+        "https://www.qduh.cn/rencaizhaopin/10-rencaizhaopin/8317-2026"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "江苏路本部门诊楼五楼，院方英文页列提前预约方式。",
+      "intro_short_en": "The university hospital’s international desk is on outpatient floor 5.",
+      "intro_long_zh": "江苏路本部门诊楼五楼，院方英文页列提前预约方式。医院列出预约咨询电话0532-82912071。先核号源和语种，勿与市立医院东院混淆。",
+      "intro_long_en": "The university hospital’s international desk is on outpatient floor 5. Call 0532-82912071 to check availability and language. This is separate from Municipal Hospital’s East Campus.",
+      "services_zh": "江苏路本部门诊楼五楼，院方英文页列提前预约方式。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qd_qingdao_w11r_work_residence",
+      "city": "qingdao",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "青岛市民中心外国人工作居留办理窗口",
+      "name_en": "Qingdao Citizen Center Work and Residence Permit Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "青岛市市南区福州南路17、27号，市民中心三楼",
+      "address_en": "Floor 3, Qingdao Citizen Center, 17 and 27 Fuzhou South Road, Shinan",
+      "address_source": "official",
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://qdstc.qingdao.gov.cn/ztxm/wgrlhgzxk/tzgg/202110/t20211018_3649962.shtml",
+        "https://qdstc.qingdao.gov.cn/ztxm/wgrlhgzxk/zcfh/202412/t20241212_8689385.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可咨询外国人工作许可和工作类居留许可联办范围。",
+      "intro_short_en": "Ask about joint applications for work and work-related residence permits.",
+      "intro_long_zh": "可咨询外国人工作许可和工作类居留许可联办范围。联办政策说明列符合条件的A、B类申请人。先核当前范围及窗口，不能推定游客都可办理。",
+      "intro_long_en": "Ask about joint applications for work and work-related residence permits. The published policy describes eligible category A and B applicants. Check current scope and desk assignment before going.",
+      "services_zh": "可咨询外国人工作许可和工作类居留许可联办范围。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qd_qingdao_w21s_rimowa_hisense",
+      "city": "qingdao",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "RIMOWA 青岛海信店",
+      "name_en": "RIMOWA Qingdao Hisense Plaza",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "青岛市市南区澳门路117号青岛海信广场二层2163号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.rimowa.com/cn/zh/storedetails/qingdao/qingdao-%E2%80%93%20hisense%20plaza-1031441"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luggage_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海信广场二层2163号，可问行李牌烫印。",
+      "intro_short_en": "Ask about luggage tag hot stamping at unit 2163 on level two.",
+      "intro_long_zh": "海信广场二层2163号，可问行李牌烫印。官网列店内定制及烫印。箱轮维修须另行咨询。",
+      "intro_long_en": "Ask about luggage tag hot stamping at unit 2163 on level two. The store lists customisation and hot stamping. Ask separately about wheel repairs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qd_qingdao_w7h_jiaodong_metro_help",
+      "city": "qingdao",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "青岛地铁胶东机场站服务台",
+      "name_en": "Jiaodong Airport Metro Station Service Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "青岛地铁胶东机场站内",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.qd-metro.com/news/view.php?id=5519"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "转地铁行动不便或行李多，可问站内服务台如何接应。",
+      "intro_short_en": "Ask the metro service desk for assistance transferring with limited mobility or bags.",
+      "intro_long_zh": "转地铁行动不便或行李多，可问站内服务台如何接应。青岛地铁2022年春运资料列胶东机场站“耐冬热线”和站内服务台，具体接应安排先向地铁核实。此处不是国际到达综合服务中心。",
+      "intro_long_en": "Ask the metro service desk for help with mobility or heavy bags. The assistance hotline was listed for Spring Festival travel in 2022. Check current arrangements with the metro. This desk is separate from airport arrivals services.",
+      "services_zh": "转地铁行动不便或行李多，可问站内服务台如何接应。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qd_qingdao_w7h_north_tourism",
+      "city": "qingdao",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "青岛北站文旅服务点",
+      "name_en": "Qingdao North Railway Station Tourism Information Point",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "青岛火车北站内",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/xzsp/gkml/gwfg/202609/t20260909_10726233.shtml",
+        "https://www.sdxc.gov.cn/sy/xcdt/202605/t20260520_17750346.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在青岛北站可向文旅服务点询问路线及纸质旅游手册。",
+      "intro_short_en": "Ask for route guidance or a printed visitor guide at Qingdao North station.",
+      "intro_long_zh": "在青岛北站可向文旅服务点询问路线及纸质旅游手册。市级文件列有旅游手册线下领取服务。请按文旅服务点标识询问，不能保证手册余量或特定楼层。",
+      "intro_long_en": "Ask for route guidance or a printed visitor guide at Qingdao North station. The city lists this as a guide collection point. Ask station staff for its location and check whether copies remain.",
+      "services_zh": "在青岛北站可向文旅服务点询问路线及纸质旅游手册。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_qd_qingdao_west_railway",
       "city": "qingdao",
       "category": "hub",

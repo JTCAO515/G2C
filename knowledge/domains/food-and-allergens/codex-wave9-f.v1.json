@@ -1,0 +1,1328 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave9-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f10.food_and_allergens.wuhan-bun-mismatch",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu_ingredients",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉香格里拉香宫（建设大道700号）｜港式蜜汁叉烧包的英文为何写虾饺？",
+      "title_en": "Shang Palace, Shangri-La Wuhan · Conflicting bun and shrimp dumpling labels",
+      "summary_zh": "这份菜单第12页的六件点心中文写叉烧包，旁有含猪肉标识，英文却指向红米虾饺。第13页另有红米脆皮虾饺。不能靠其中一行判定实际出品。",
+      "summary_en": "On page 12 the Chinese name says barbecue pork buns with a pork icon, while the English line describes shrimp dumplings. Red rice shrimp dumplings appear separately on page 13. Check the order with staff before choosing.",
+      "applicability": {
+        "who": "避开猪肉或虾的客人",
+        "when": "点餐前",
+        "conditions": [
+          "武汉香格里拉香宫（建设大道700号） · 港式蜜汁叉烧包的英文为何写虾饺？",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "未确认是排版问题、翻译问题还是实际配方差异。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请核对第12页这份六件点心的出品和内馅。到底是叉烧包还是虾饺？猪肉和虾分别有没有？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Could you check which six-piece dish this is and whether it contains pork or shrimp?”",
+        "Show staff in Chinese: \"请核对第12页这份六件点心的出品和内馅。到底是叉烧包还是虾饺？猪肉和虾分别有没有？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认是排版问题、翻译问题还是实际配方差异。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉香格里拉香宫（建设大道700号）",
+        "venue_or_area_en": "Shang Palace, Shangri-La Wuhan",
+        "source_scope": "bilingual_menu",
+        "item_zh": "港式蜜汁叉烧包的英文为何写虾饺？",
+        "item_en": "Conflicting bun and shrimp dumpling labels",
+        "documented_components_zh": [
+          "中文为叉烧包并有猪肉图标",
+          "英文指虾饺",
+          "下一页另有虾饺"
+        ],
+        "show_staff_zh": "请核对第12页这份六件点心的出品和内馅。到底是叉烧包还是虾饺？猪肉和虾分别有没有？",
+        "staff_question_en": "Could you check which six-piece dish this is and whether it contains pork or shrimp?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请核对第12页这份六件点心的出品和内馅。到底是叉烧包还是虾饺",
+          "猪肉和虾分别有没有"
+        ],
+        "document_discrepancy": "中文叉烧包与英文虾饺不符，图标不能消除冲突。",
+        "pdf_page": 12
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/wuhan_shangrila/dining/restaurants/shang-palace/240510_Shang-Palace-Meun.pdf",
+          "tier": "S1",
+          "publisher": "武汉香格里拉香宫（建设大道700号）",
+          "excerpt": "PDF第12页，六件叉烧包与英文虾饺同列，另见第13页。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/wuhan/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "武汉香格里拉",
+          "excerpt": "武汉香格里拉香宫（建设大道700号）的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [
+        "中文叉烧包与英文虾饺不符，图标不能消除冲突。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.wuhan-prawns-cashews",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu_ingredients",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉香格里拉香宫（建设大道700号）｜宫爆汁大明虾的果仁",
+      "title_en": "Shang Palace, Shangri-La Wuhan · Cashews in the prawn dish",
+      "summary_zh": "中文菜名“四川宫爆汁炒渤海湾大明虾”没写出果仁种类，英文明确点名腰果。该项旁有辣椒图标，不能只靠图标排除果仁。",
+      "summary_en": "The English description of the Bohai prawns explicitly lists cashews. The Chinese name highlights the sauce and prawns. The chilli icon alone misses the nut information.",
+      "applicability": {
+        "who": "能吃虾但避开腰果的客人",
+        "when": "点餐前",
+        "conditions": [
+          "武汉香格里拉香宫（建设大道700号） · 宫爆汁大明虾的果仁",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "不要把其他宫保菜常见果仁套用到这道菜。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请查这份大明虾的腰果是拌进酱里还是最后撒的？共用炒锅吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the cashews in the sauce or added at the end? Is the wok shared?”",
+        "Show staff in Chinese: \"请查这份大明虾的腰果是拌进酱里还是最后撒的？共用炒锅吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不要把其他宫保菜常见果仁套用到这道菜。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉香格里拉香宫（建设大道700号）",
+        "venue_or_area_en": "Shang Palace, Shangri-La Wuhan",
+        "source_scope": "bilingual_menu",
+        "item_zh": "宫爆汁大明虾的果仁",
+        "item_en": "Cashews in the prawn dish",
+        "documented_components_zh": [
+          "英文列腰果",
+          "中文标题未写果仁种类"
+        ],
+        "show_staff_zh": "请查这份大明虾的腰果是拌进酱里还是最后撒的？共用炒锅吗？",
+        "staff_question_en": "Are the cashews in the sauce or added at the end? Is the wok shared?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请查这份大明虾的腰果是拌进酱里还是最后撒的",
+          "共用炒锅吗"
+        ],
+        "pdf_page": 7
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/wuhan_shangrila/dining/restaurants/shang-palace/240510_Shang-Palace-Meun.pdf",
+          "tier": "S1",
+          "publisher": "武汉香格里拉香宫（建设大道700号）",
+          "excerpt": "PDF第7页，该大明虾英文说明有腰果和甜辣汁。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/wuhan/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "武汉香格里拉",
+          "excerpt": "武汉香格里拉香宫（建设大道700号）的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.wuhan-greens-broth",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu_ingredients",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉香格里拉香宫（建设大道700号）｜时蔬的 Broth 图标",
+      "title_en": "Shang Palace, Shangri-La Wuhan · Broth on the vegetable page",
+      "summary_zh": "武汉这份菜单的时蔬页把上汤译为 Broth，旁边是含猪肉标记。清炒、蒜蓉及白灼旁另有素食标记。上汤的具体猪肉成分没有展开。",
+      "summary_en": "On the seasonal vegetable page, Broth carries the pork icon. The plain sauté, garlic and boiled options carry vegetarian symbols. The menu does not say which pork component the broth uses.",
+      "applicability": {
+        "who": "想避开猪肉及动物油的客人",
+        "when": "点餐前",
+        "conditions": [
+          "武汉香格里拉香宫（建设大道700号） · 时蔬的 Broth 图标",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "不能把猪肉图标具体化为猪油，更不能据素食图标认证纯素。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“上汤里用的是猪骨、猪油还是其他猪肉原料？清炒可以只用植物油吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What pork ingredient is in the broth? Can you stir-fry the greens with vegetable oil only?”",
+        "Show staff in Chinese: \"上汤里用的是猪骨、猪油还是其他猪肉原料？清炒可以只用植物油吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把猪肉图标具体化为猪油，更不能据素食图标认证纯素。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉香格里拉香宫（建设大道700号）",
+        "venue_or_area_en": "Shang Palace, Shangri-La Wuhan",
+        "source_scope": "bilingual_menu",
+        "item_zh": "时蔬的 Broth 图标",
+        "item_en": "Broth on the vegetable page",
+        "documented_components_zh": [
+          "上汤标含猪肉",
+          "清炒、蒜蓉及白灼标素食"
+        ],
+        "show_staff_zh": "上汤里用的是猪骨、猪油还是其他猪肉原料？清炒可以只用植物油吗？",
+        "staff_question_en": "What pork ingredient is in the broth? Can you stir-fry the greens with vegetable oil only?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "上汤里用的是猪骨、猪油还是其他猪肉原料",
+          "清炒可以只用植物油吗"
+        ],
+        "pdf_page": 11
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/wuhan_shangrila/dining/restaurants/shang-palace/240510_Shang-Palace-Meun.pdf",
+          "tier": "S1",
+          "publisher": "武汉香格里拉香宫（建设大道700号）",
+          "excerpt": "PDF第11页，上汤图标与页底含猪肉图例相符，其他做法另列素食标记。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/wuhan/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "武汉香格里拉",
+          "excerpt": "武汉香格里拉香宫（建设大道700号）的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.wuhan-durian-pork-icon",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu_ingredients",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉香格里拉香宫（建设大道700号）｜荷塘莲藕榴莲酥的猪肉标识",
+      "title_en": "Shang Palace, Shangri-La Wuhan · Pork icon on the durian pastry",
+      "summary_zh": "英文名只突出莲藕和榴莲，中文品名也未写肉，但菜单在这份酥点旁标了含猪肉。要确认的是酥皮和馅料分别用了什么。",
+      "summary_en": "Both names highlight lotus root and durian. The pork symbol beside the pastry adds information that neither title gives. Ask which part of the pastry it concerns.",
+      "applicability": {
+        "who": "避开猪油的点心顾客",
+        "when": "点餐前",
+        "conditions": [
+          "武汉香格里拉香宫（建设大道700号） · 荷塘莲藕榴莲酥的猪肉标识",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "图标不能证明是哪种猪肉原料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这个猪肉标记是指酥皮用了猪油，还是馅里有猪肉？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the symbol refer to lard in the pastry or pork in the filling?”",
+        "Show staff in Chinese: \"这个猪肉标记是指酥皮用了猪油，还是馅里有猪肉？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "图标不能证明是哪种猪肉原料。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉香格里拉香宫（建设大道700号）",
+        "venue_or_area_en": "Shang Palace, Shangri-La Wuhan",
+        "source_scope": "bilingual_menu",
+        "item_zh": "荷塘莲藕榴莲酥的猪肉标识",
+        "item_en": "Pork icon on the durian pastry",
+        "documented_components_zh": [
+          "点心标猪肉",
+          "部位与油脂未说明"
+        ],
+        "show_staff_zh": "这个猪肉标记是指酥皮用了猪油，还是馅里有猪肉？",
+        "staff_question_en": "Does the symbol refer to lard in the pastry or pork in the filling?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这个猪肉标记是指酥皮用了猪油，还是馅里有猪肉"
+        ],
+        "pdf_page": 13
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/wuhan_shangrila/dining/restaurants/shang-palace/240510_Shang-Palace-Meun.pdf",
+          "tier": "S1",
+          "publisher": "武汉香格里拉香宫（建设大道700号）",
+          "excerpt": "PDF第13页，榴莲酥旁有含猪肉图例对应的标记。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/wuhan/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "武汉香格里拉",
+          "excerpt": "武汉香格里拉香宫（建设大道700号）的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.harbin-butter-lettuce",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu_ingredients",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨香格里拉香宫（友谊路555号）｜奶油生菜里的虾酱与虾干",
+      "title_en": "Shang Palace, Shangri-La Harbin · Butter lettuce with two shrimp ingredients",
+      "summary_zh": "店方把“奶油生菜”译为 butter lettuce，并明确写了虾干和虾酱。英文里的 butter 跟着菜名出现，不能单凭这个词判断是否用了乳制黄油。",
+      "summary_en": "The listing names butter lettuce, dried shrimp and shrimp sauce. The word butter in the lettuce name does not settle which cooking fat was used. The two shrimp components are explicit.",
+      "applicability": {
+        "who": "分别避乳或甲壳类的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "哈尔滨香格里拉香宫（友谊路555号） · 奶油生菜里的虾酱与虾干",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "只捡去虾干无法排除酱料中的虾；乳成分另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这道菜除了虾干还有虾酱，对吗？炒制用的是乳制黄油还是其他油？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does it use shrimp sauce as well as dried shrimp? What fat do you cook it in?”",
+        "Show staff in Chinese: \"这道菜除了虾干还有虾酱，对吗？炒制用的是乳制黄油还是其他油？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "只捡去虾干无法排除酱料中的虾；乳成分另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "哈尔滨香格里拉香宫（友谊路555号）",
+        "venue_or_area_en": "Shang Palace, Shangri-La Harbin",
+        "source_scope": "bilingual_menu",
+        "item_zh": "奶油生菜里的虾酱与虾干",
+        "item_en": "Butter lettuce with two shrimp ingredients",
+        "documented_components_zh": [
+          "虾酱和虾干都列明",
+          "实际用油未列"
+        ],
+        "show_staff_zh": "这道菜除了虾干还有虾酱，对吗？炒制用的是乳制黄油还是其他油？",
+        "staff_question_en": "Does it use shrimp sauce as well as dried shrimp? What fat do you cook it in?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这道菜除了虾干还有虾酱，对吗",
+          "炒制用的是乳制黄油还是其他油"
+        ],
+        "pdf_page": 20
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/harbin_shangrila/dining/restaurants/shang-palace/260812_SHAR_ShangPalaceMenu.pdf",
+          "tier": "S1",
+          "publisher": "哈尔滨香格里拉香宫（友谊路555号）",
+          "excerpt": "PDF第20页，虾酱虾干啫啫奶油生菜中英均列两种虾原料。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/harbin/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "哈尔滨香格里拉",
+          "excerpt": "哈尔滨香格里拉香宫（友谊路555号）的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.harbin-potato-noodle-icons",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu_ingredients",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨香格里拉香宫（友谊路555号）｜麻酱拉皮的三个标记",
+      "title_en": "Shang Palace, Shangri-La Harbin · Symbols on the potato noodles",
+      "summary_zh": "英文将拉皮写成土豆粉条配黄瓜和芝麻酱。该项标 G、N、V，按本页图例分别是含麸质、含果仁、素食。仅从土豆或芝麻不能知道具体来源。",
+      "summary_en": "The potato noodles with cucumber and sesame sauce carry G, N and V. This page defines them as gluten, nuts and vegetarian. It does not identify the specific nut or source of gluten.",
+      "applicability": {
+        "who": "同时核对坚果及麸质的客人",
+        "when": "点餐前",
+        "conditions": [
+          "哈尔滨香格里拉香宫（友谊路555号） · 麻酱拉皮的三个标记",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "不把 N 自动解释为花生或芝麻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请帮我查一下麻酱拉皮的果仁是哪一种，含麸质的配料在粉条里还是调味汁里？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which nuts are used? Is the gluten-containing ingredient in the noodles or dressing?”",
+        "Show staff in Chinese: \"请帮我查一下麻酱拉皮的果仁是哪一种，含麸质的配料在粉条里还是调味汁里？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不把 N 自动解释为花生或芝麻。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "哈尔滨香格里拉香宫（友谊路555号）",
+        "venue_or_area_en": "Shang Palace, Shangri-La Harbin",
+        "source_scope": "bilingual_menu",
+        "item_zh": "麻酱拉皮的三个标记",
+        "item_en": "Symbols on the potato noodles",
+        "documented_components_zh": [
+          "G含麸质",
+          "N含果仁",
+          "V素食",
+          "英文列芝麻酱"
+        ],
+        "show_staff_zh": "请帮我查一下麻酱拉皮的果仁是哪一种，含麸质的配料在粉条里还是调味汁里？",
+        "staff_question_en": "Which nuts are used? Is the gluten-containing ingredient in the noodles or dressing?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请帮我查一下麻酱拉皮的果仁是哪一种，含麸质的配料在粉条里还是调味汁里"
+        ],
+        "pdf_page": 11
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/harbin_shangrila/dining/restaurants/shang-palace/260812_SHAR_ShangPalaceMenu.pdf",
+          "tier": "S1",
+          "publisher": "哈尔滨香格里拉香宫（友谊路555号）",
+          "excerpt": "PDF第11页，麻酱拉皮旁列G、N、V，图例逐一说明。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/harbin/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "哈尔滨香格里拉",
+          "excerpt": "哈尔滨香格里拉香宫（友谊路555号）的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.dalian-crab-huadiao",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu_ingredients",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "大连香格里拉香宫（人民路66号）｜珍宝蟹的花雕芙蓉蒸",
+      "title_en": "Shang Palace, Shangri-La Dalian · Huadiao in a steamed crab option",
+      "summary_zh": "大连香宫把珍宝蟹的姜葱炒和花雕芙蓉蒸列为不同做法。英文蒸法保留 Huadiao 音译，不能仅看 steamed 就认为没有用酒。",
+      "summary_en": "The Dalian menu offers Dungeness crab stir-fried with ginger and scallion or steamed with Huadiao. The transliteration refers to wine in this option. Ask separately about cooking wine in the stir-fry.",
+      "applicability": {
+        "who": "希望不加酒的客人",
+        "when": "点餐前",
+        "conditions": [
+          "大连香格里拉香宫（人民路66号） · 珍宝蟹的花雕芙蓉蒸",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "未确认另一做法无酒或成菜残留量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“花雕芙蓉蒸用花雕酒吗？姜葱炒的腌料和锅里也会加酒吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the steamed option use Huadiao wine? Is wine added to the marinade or wok for the other option?”",
+        "Show staff in Chinese: \"花雕芙蓉蒸用花雕酒吗？姜葱炒的腌料和锅里也会加酒吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认另一做法无酒或成菜残留量。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "大连香格里拉香宫（人民路66号）",
+        "venue_or_area_en": "Shang Palace, Shangri-La Dalian",
+        "source_scope": "bilingual_menu",
+        "item_zh": "珍宝蟹的花雕芙蓉蒸",
+        "item_en": "Huadiao in a steamed crab option",
+        "documented_components_zh": [
+          "同一珍宝蟹列姜葱炒及花雕芙蓉蒸",
+          "英文保留Huadiao"
+        ],
+        "show_staff_zh": "花雕芙蓉蒸用花雕酒吗？姜葱炒的腌料和锅里也会加酒吗？",
+        "staff_question_en": "Does the steamed option use Huadiao wine? Is wine added to the marinade or wok for the other option?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "花雕芙蓉蒸用花雕酒吗",
+          "姜葱炒的腌料和锅里也会加酒吗"
+        ],
+        "pdf_page": 17
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/dalian_shangrila/dining/restaurants/Shang-Palace/Shang-Palace-Menu-B.pdf",
+          "tier": "S1",
+          "publisher": "大连香格里拉香宫（人民路66号）",
+          "excerpt": "PDF第17页，海鲜菜单B珍宝蟹行列两种做法，蒸法有花雕。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/dalian/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "大连香格里拉",
+          "excerpt": "大连香格里拉香宫（人民路66号）的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.dalian-butter-char-siu",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu_ingredients",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "大连香格里拉香宫（人民路66号）｜黄油酥皮叉烧包",
+      "title_en": "Shang Palace, Shangri-La Dalian · Butter pastry and barbecue pork",
+      "summary_zh": "这款点心的中文明确把黄油写在酥皮上，英文说明叉烧为猪肉。只换或去掉肉馅不能解决酥皮的黄油问题。",
+      "summary_en": "The Chinese name puts butter in the pastry. The English description identifies the barbecued meat as pork. Removing the filling would not address butter in the crust.",
+      "applicability": {
+        "who": "避开乳品或猪肉的顾客",
+        "when": "点餐前",
+        "conditions": [
+          "大连香格里拉香宫（人民路66号） · 黄油酥皮叉烧包",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "具体油脂配方要查当批原料，不能代替标签。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款酥皮用的是乳制黄油吗？有其他不加黄油和猪肉的点心吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the pastry made with dairy butter? Are other dim sum options made without butter and pork?”",
+        "Show staff in Chinese: \"这款酥皮用的是乳制黄油吗？有其他不加黄油和猪肉的点心吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "具体油脂配方要查当批原料，不能代替标签。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "大连香格里拉香宫（人民路66号）",
+        "venue_or_area_en": "Shang Palace, Shangri-La Dalian",
+        "source_scope": "bilingual_menu",
+        "item_zh": "黄油酥皮叉烧包",
+        "item_en": "Butter pastry and barbecue pork",
+        "documented_components_zh": [
+          "中文列黄油酥皮",
+          "英文明确猪肉"
+        ],
+        "show_staff_zh": "这款酥皮用的是乳制黄油吗？有其他不加黄油和猪肉的点心吗？",
+        "staff_question_en": "Is the pastry made with dairy butter? Are other dim sum options made without butter and pork?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款酥皮用的是乳制黄油吗",
+          "有其他不加黄油和猪肉的点心吗"
+        ],
+        "pdf_page": 8
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/dalian_shangrila/dining/restaurants/Shang-Palace/Shang-Palace-Menu-D.pdf",
+          "tier": "S1",
+          "publisher": "大连香格里拉香宫（人民路66号）",
+          "excerpt": "PDF第8页，菜单D的酥皮叉烧包中英文分别标示黄油酥皮及烤猪肉。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/dalian/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "大连香格里拉",
+          "excerpt": "大连香格里拉香宫（人民路66号）的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.changchun-satay-pair",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu_ingredients",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "长春香格里拉香宫（西安大路569号）｜沙爹鸡肉串的配食",
+      "title_en": "Shang Palace, Shangri-La Changchun · Chicken satay and its side",
+      "summary_zh": "长春香宫的中英文菜单都写鸡肉串配虾片。沙爹一词未交代这份酱的花生配方，所以要把虾片、酱料和炸油分别问清。",
+      "summary_en": "The Changchun listing pairs chicken satay with shrimp slices. It does not specify whether the satay sauce contains peanuts. Check the side, sauce and frying oil separately.",
+      "applicability": {
+        "who": "避开虾或花生的顾客",
+        "when": "点餐前",
+        "conditions": [
+          "长春香格里拉香宫（西安大路569号） · 沙爹鸡肉串的配食",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "虾片的具体原料和花生使用均须按现场标签确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“虾片是什么原料？沙爹酱有花生吗？炸油是否共用？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What are the shrimp slices made from? Are there peanuts in the satay sauce, and is the frying oil shared?”",
+        "Show staff in Chinese: \"虾片是什么原料？沙爹酱有花生吗？炸油是否共用？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "虾片的具体原料和花生使用均须按现场标签确认。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "长春香格里拉香宫（西安大路569号）",
+        "venue_or_area_en": "Shang Palace, Shangri-La Changchun",
+        "source_scope": "bilingual_menu",
+        "item_zh": "沙爹鸡肉串的配食",
+        "item_en": "Chicken satay and its side",
+        "documented_components_zh": [
+          "中英文写配虾片",
+          "沙爹酱未列完整配料"
+        ],
+        "show_staff_zh": "虾片是什么原料？沙爹酱有花生吗？炸油是否共用？",
+        "staff_question_en": "What are the shrimp slices made from? Are there peanuts in the satay sauce, and is the frying oil shared?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "虾片是什么原料",
+          "沙爹酱有花生吗",
+          "炸油是否共用"
+        ],
+        "pdf_page": 2
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shang-palace/251128_Shang_Palace_2025_new_menu.pdf",
+          "tier": "S1",
+          "publisher": "长春香格里拉香宫（西安大路569号）",
+          "excerpt": "PDF第2页，手工点心菜单南洋风味栏将虾片列为配食。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/changchun/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "长春香格里拉",
+          "excerpt": "长春香格里拉香宫（西安大路569号）的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.wuhan-chicken-fish-maw",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu_ingredients",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉香格里拉香宫（建设大道700号）｜松茸花胶炖竹丝鸡的两层提示",
+      "title_en": "Shang Palace, Shangri-La Wuhan · Chicken soup with fish maw and a pork icon",
+      "summary_zh": "武汉香宫这款鸡汤的英文明确有 fish maw，对应花胶。旁边还有含猪肉图标，汤名没有说明猪肉具体用在哪一步。",
+      "summary_en": "This Wuhan chicken soup lists fish maw, the English counterpart to 花胶. A pork icon adds a separate warning without identifying which component uses pork.",
+      "applicability": {
+        "who": "避开鱼类或猪肉的客人",
+        "when": "点餐前",
+        "conditions": [
+          "武汉香格里拉香宫（建设大道700号） · 松茸花胶炖竹丝鸡的两层提示",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "不能把猪肉标识具体化为猪骨、火腿或猪油。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“花胶和鸡汤一起炖吗？猪肉标记对应哪种原料？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the fish maw simmered in the same broth? Which ingredient accounts for the pork icon?”",
+        "Show staff in Chinese: \"花胶和鸡汤一起炖吗？猪肉标记对应哪种原料？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把猪肉标识具体化为猪骨、火腿或猪油。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉香格里拉香宫（建设大道700号）",
+        "venue_or_area_en": "Shang Palace, Shangri-La Wuhan",
+        "source_scope": "bilingual_menu",
+        "item_zh": "松茸花胶炖竹丝鸡的两层提示",
+        "item_en": "Chicken soup with fish maw and a pork icon",
+        "documented_components_zh": [
+          "花胶对应fish maw",
+          "另标含猪肉"
+        ],
+        "show_staff_zh": "花胶和鸡汤一起炖吗？猪肉标记对应哪种原料？",
+        "staff_question_en": "Is the fish maw simmered in the same broth? Which ingredient accounts for the pork icon?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "花胶和鸡汤一起炖吗",
+          "猪肉标记对应哪种原料"
+        ],
+        "pdf_page": 3
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/wuhan_shangrila/dining/restaurants/shang-palace/240510_Shang-Palace-Meun.pdf",
+          "tier": "S1",
+          "publisher": "武汉香格里拉香宫（建设大道700号）",
+          "excerpt": "PDF第3页，鸡汤的英文列鱼肚，菜旁图例标有猪肉。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/wuhan/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "武汉香格里拉",
+          "excerpt": "武汉香格里拉香宫（建设大道700号）的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.lijiang-rubing",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu_ingredients",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江金茂隐逸酒店滇香馆｜腊肉夹乳饼里的 dairy cake",
+      "title_en": "Dian Xiang Guan, Jinmao Purelax Lijiang · What the menu means by dairy cake",
+      "summary_zh": "丽江滇香馆把黑松露诺邓腊肉夹乳饼中的乳饼写作 dairy cake，同页中文注释说明是云南大理白族制作的一种奶酪。这里的 cake 不能按普通糕点理解。",
+      "summary_en": "In this truffle and cured meat dish, the English “dairy cake” is 乳饼. The Chinese note describes a cheese made by the Bai people in Dali. It does not name the source animal for the milk.",
+      "applicability": {
+        "who": "需要避开奶酪的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "丽江金茂隐逸酒店滇香馆 · 腊肉夹乳饼里的 dairy cake",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "未列奶源物种，不按云南地区其他菜品推定羊奶。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这里的乳饼用的是什么奶？腊肉和乳饼已经叠好一起蒸了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which milk is used for the cheese? Is it already layered and steamed with the cured meat?”",
+        "Show staff in Chinese: \"这里的乳饼用的是什么奶？腊肉和乳饼已经叠好一起蒸了吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未列奶源物种，不按云南地区其他菜品推定羊奶。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江金茂隐逸酒店滇香馆",
+        "venue_or_area_en": "Dian Xiang Guan, Jinmao Purelax Lijiang",
+        "source_scope": "bilingual_menu",
+        "item_zh": "腊肉夹乳饼里的 dairy cake",
+        "item_en": "What the menu means by dairy cake",
+        "documented_components_zh": [
+          "乳饼为奶酪",
+          "与腊肉、黑松露同列"
+        ],
+        "show_staff_zh": "这里的乳饼用的是什么奶？腊肉和乳饼已经叠好一起蒸了吗？",
+        "staff_question_en": "Which milk is used for the cheese? Is it already layered and steamed with the cured meat?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这里的乳饼用的是什么奶",
+          "腊肉和乳饼已经叠好一起蒸了吗"
+        ],
+        "pdf_page": 6
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店滇香馆",
+          "excerpt": "PDF第6页，乳饼英译为 dairy cake，中文注释说明属于奶酪。"
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店",
+          "excerpt": "丽江金茂隐逸酒店滇香馆的中英文菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.honghe-lamb-chops",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu_ingredients",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江金茂隐逸酒店滇香馆｜红河椒香手抓羊排",
+      "title_en": "Dian Xiang Guan, Jinmao Purelax Lijiang · Peanuts on the pepper lamb chops",
+      "summary_zh": "丽江滇香馆的英文标题突出羊排与椒香，中文旁有 N 标记。真正点明种类的是两种语言的配料行，均列花生碎。",
+      "summary_en": "The short English title emphasizes lamb chops and pepper. The N icon is broad, but both ingredient lines specify chopped peanuts. Check the seasoning before placing an order.",
+      "applicability": {
+        "who": "避开花生的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "丽江金茂隐逸酒店滇香馆 · 红河椒香手抓羊排",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "未核实可否另调或共用调料容器。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“花生碎已经和辣椒、姜蒜拌好了吗？能不能核实另一款的调料？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the peanuts already mixed into the chilli, ginger and garlic? Can you check the seasoning for another dish?”",
+        "Show staff in Chinese: \"花生碎已经和辣椒、姜蒜拌好了吗？能不能核实另一款的调料？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实可否另调或共用调料容器。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江金茂隐逸酒店滇香馆",
+        "venue_or_area_en": "Dian Xiang Guan, Jinmao Purelax Lijiang",
+        "source_scope": "bilingual_menu",
+        "item_zh": "红河椒香手抓羊排",
+        "item_en": "Peanuts on the pepper lamb chops",
+        "documented_components_zh": [
+          "N标记",
+          "中英配料列花生碎"
+        ],
+        "show_staff_zh": "花生碎已经和辣椒、姜蒜拌好了吗？能不能核实另一款的调料？",
+        "staff_question_en": "Are the peanuts already mixed into the chilli, ginger and garlic? Can you check the seasoning for another dish?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "花生碎已经和辣椒、姜蒜拌好了吗",
+          "能不能核实另一款的调料"
+        ],
+        "pdf_page": 9
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店滇香馆",
+          "excerpt": "PDF第9页，手抓羊排的两个配料行均列碎花生。"
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店",
+          "excerpt": "丽江金茂隐逸酒店滇香馆的中英文菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.xian-youcha",
+      "domain": "food_and_allergens",
+      "subtopic": "heritage_ingredients",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "陕西德富祥｜德富祥油茶",
+      "title_en": "Defuxiang, Shaanxi · What is in Shaanxi oil tea?",
+      "summary_zh": "如把油茶直译为 oil tea，容易漏掉干料。德富祥档案的原料举例有小麦粉、花生仁、核桃仁、杏仁和芝麻。无法凭饮品外观区分。",
+      "summary_en": "The gloss “oil tea” misses the dry ingredients in Defuxiang’s archive. It lists wheat flour, peanuts, walnuts, 杏仁 and sesame. Check the exact mix on sale.",
+      "applicability": {
+        "who": "避开小麦、花生或坚果的客人",
+        "when": "点餐前",
+        "conditions": [
+          "陕西德富祥 · 德富祥油茶",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "历史品牌资料不覆盖全部规格或桂林油茶。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“可以看这款油茶粉的包装吗？花生和核桃是磨在粉里还是另加的？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “May I see this mix’s label? Are peanuts and walnuts ground in or added separately?”",
+        "Show staff in Chinese: \"可以看这款油茶粉的包装吗？花生和核桃是磨在粉里还是另加的？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "历史品牌资料不覆盖全部规格或桂林油茶。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "陕西德富祥",
+        "venue_or_area_en": "Defuxiang, Shaanxi",
+        "source_scope": "heritage",
+        "item_zh": "德富祥油茶",
+        "item_en": "What is in Shaanxi oil tea?",
+        "documented_components_zh": [
+          "档案列小麦粉、花生仁、核桃仁、杏仁及芝麻"
+        ],
+        "show_staff_zh": "可以看这款油茶粉的包装吗？花生和核桃是磨在粉里还是另加的？",
+        "staff_question_en": "May I see this mix’s label? Are peanuts and walnuts ground in or added separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "可以看这款油茶粉的包装吗",
+          "花生和核桃是磨在粉里还是另加的"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/28b5cebb6da54824a8f5749d4a5c2975",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "油茶制作工艺的用料段列面粉、花生、核桃及芝麻等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.jiangjin-oil-change",
+      "domain": "food_and_allergens",
+      "subtopic": "heritage_ingredients",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "重庆江津荷花牌｜荷花牌米花糖的旧配方与换油",
+      "title_en": "Hehua, Jiangjin, Chongqing · Jiangjin rice candy and a change of fat",
+      "summary_zh": "重庆江津荷花牌档案说，早期江津米花糖使用熟猪油，后来企业试验用棕榈油替代。两种说法有历史先后，米花糖的英文简称无法识别你手上是哪一版。",
+      "summary_en": "The Hehua profile describes rendered lard in earlier Jiangjin rice candy and a later switch to palm oil by the company. Neither historical statement identifies the fat in a specific packet today.",
+      "applicability": {
+        "who": "避猪油并看到不同年代介绍的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "重庆江津荷花牌 · 荷花牌米花糖的旧配方与换油",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "不按历史换油记录承诺现售各款或其他江津品牌无猪油。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能看一下我手上这包米花糖的配料和生产商吗？这批还有猪油吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “May I check the manufacturer and ingredients on this pack? Does this batch use lard?”",
+        "Show staff in Chinese: \"能看一下我手上这包米花糖的配料和生产商吗？这批还有猪油吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不按历史换油记录承诺现售各款或其他江津品牌无猪油。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "重庆江津荷花牌",
+        "venue_or_area_en": "Hehua, Jiangjin, Chongqing",
+        "source_scope": "heritage",
+        "item_zh": "荷花牌米花糖的旧配方与换油",
+        "item_en": "Jiangjin rice candy and a change of fat",
+        "documented_components_zh": [
+          "早期用熟猪油",
+          "品牌后来以棕榈油替代"
+        ],
+        "show_staff_zh": "能看一下我手上这包米花糖的配料和生产商吗？这批还有猪油吗？",
+        "staff_question_en": "May I check the manufacturer and ingredients on this pack? Does this batch use lard?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能看一下我手上这包米花糖的配料和生产商吗",
+          "这批还有猪油吗"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f18829066a5d4fd2a39c8fe4df7c4948",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "荷花牌历史记录说明以棕榈油替换早期熟猪油。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.zhengzhou-dumpling-wine",
+      "domain": "food_and_allergens",
+      "subtopic": "heritage_ingredients",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "郑州老蔡记｜蔡记蒸饺的料酒加在哪一步？",
+      "title_en": "Lao Cai Ji, Zhengzhou · Cooking wine in the dumpling filling",
+      "summary_zh": "郑州老蔡记的传统做法把料酒与剁好的后腿肉等拌成汤馅，再包制蒸熟。英文只说 steamed dumplings 时，无法看出酒在馅里。",
+      "summary_en": "The Zhengzhou Lao Cai Ji archive places cooking wine in the minced filling before wrapping and steaming. Skipping a dipping sauce does not address that step.",
+      "applicability": {
+        "who": "避酒并准备不蘸汁的顾客",
+        "when": "点餐前",
+        "conditions": [
+          "郑州老蔡记 · 蔡记蒸饺的料酒加在哪一步？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "未测成品酒精，也没有核实其他馅料做法。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天这款馅里拌了料酒吗？有没有单独调的无酒馅？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does today’s filling use cooking wine? Is there a separately prepared filling without wine?”",
+        "Show staff in Chinese: \"今天这款馅里拌了料酒吗？有没有单独调的无酒馅？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未测成品酒精，也没有核实其他馅料做法。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "郑州老蔡记",
+        "venue_or_area_en": "Lao Cai Ji, Zhengzhou",
+        "source_scope": "heritage",
+        "item_zh": "蔡记蒸饺的料酒加在哪一步？",
+        "item_en": "Cooking wine in the dumpling filling",
+        "documented_components_zh": [
+          "档案制馅时加料酒",
+          "包制后蒸熟"
+        ],
+        "show_staff_zh": "今天这款馅里拌了料酒吗？有没有单独调的无酒馅？",
+        "staff_question_en": "Does today’s filling use cooking wine? Is there a separately prepared filling without wine?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天这款馅里拌了料酒吗",
+          "有没有单独调的无酒馅"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/65226b2823624371bf4cc1e9dbee98be",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "蔡记蒸饺制馅段将料酒列为拌馅原料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f10.food_and_allergens.changsha-tofu-brine",
+      "domain": "food_and_allergens",
+      "subtopic": "heritage_ingredients",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "长沙火宫殿｜火宫殿臭豆腐的酒在蘸水里吗？",
+      "title_en": "Huogongdian, Changsha · Where does liquor enter the stinky tofu process?",
+      "summary_zh": "长沙火宫殿档案的制卤环节在发酵前加入曲酒，豆腐随后浸卤、炸制。去掉桌上的辣汁无法改变之前的卤制过程。",
+      "summary_en": "Huogongdian’s archived method adds liquor to the brine before fermentation. The tofu is later soaked and fried. Declining the tableside sauce would not change the earlier soak.",
+      "applicability": {
+        "who": "需要避开制作用酒的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "长沙火宫殿 · 火宫殿臭豆腐的酒在蘸水里吗？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "只说明传统工艺，不能给出现售产品酒精浓度。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天这批臭豆腐用的卤水加过曲酒吗？从哪一步开始用的？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Was liquor used in the brine for this batch? At what stage was it added?”",
+        "Show staff in Chinese: \"今天这批臭豆腐用的卤水加过曲酒吗？从哪一步开始用的？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "只说明传统工艺，不能给出现售产品酒精浓度。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "长沙火宫殿",
+        "venue_or_area_en": "Huogongdian, Changsha",
+        "source_scope": "heritage",
+        "item_zh": "火宫殿臭豆腐的酒在蘸水里吗？",
+        "item_en": "Where does liquor enter the stinky tofu process?",
+        "documented_components_zh": [
+          "曲酒用于制卤",
+          "豆腐先浸卤再炸制"
+        ],
+        "show_staff_zh": "今天这批臭豆腐用的卤水加过曲酒吗？从哪一步开始用的？",
+        "staff_question_en": "Was liquor used in the brine for this batch? At what stage was it added?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天这批臭豆腐用的卤水加过曲酒吗",
+          "从哪一步开始用的"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/1d4ee9a486224861bab1199e81d1c4a2",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "臭豆腐制作说明列制卤加曲酒，再浸泡与炸制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

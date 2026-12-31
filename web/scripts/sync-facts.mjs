@@ -1,6 +1,6 @@
 // Syncs verified official facts from backend/fact/cj_fact/, knowledge/visitor/,
-// knowledge/places/*.v1.json (all 100 cities / 1,920 official places), and
-// knowledge/domains/*/*.v1.json (all 16 vertical domains / 122 packs / 1,918 entries)
+// knowledge/places/*.v1.json (all 100 cities / 2,525 official places), and
+// knowledge/domains/*/*.v1.json (all 16 vertical domains / 216 packs / 3,142 entries)
 // into web/src/data/facts/*.snapshot.json with strict whitelist sanitization
 // (ADR-0018, ADR-0020, AMap §3.4, zero OSM ODbL contamination, zero unverified_lead,
 // zero search-engine URLs, zero non-HTTPS URLs) so Vercel builds (Root Directory = web/)
@@ -277,6 +277,8 @@ const LEGIT_S123_PROSE_PATTERNS = [
   /,\s*and\s+S3\b/g,
   /Metro\s+1\/3\/S1\/S3/g,
   /Metro\s+S1/g,
+  /未列\s*S1/g,
+  /\bS1\s+is\s+not\s+on\s+the\s+extended/gi,
   /^\s*S[123]\s*$/g,
   /Z\/Q1\/X1\/S1/g,
   /Z、Q1、X1、S1、J1/g,
@@ -460,7 +462,10 @@ function sanitizePublicText(raw) {
     'confirm on the live official channel',
   );
   text = text.replace(/\bfor\s+(?:in-app\s+|live\s+)?recheck\b/gi, 'for live official confirmation');
-  text = text.replace(/\brecheck\b(?!\s+(?:bag|luggage|your\s+bag))/gi, 'confirm');
+  text = text.replace(
+    /(?<!(?:bag|bags|baggage|luggage|routine|reclaim,|reclaim\s+and)\s)\brecheck\b(?!\s+(?:bag|luggage|your\s+bag))/gi,
+    (m) => (m[0] === m[0].toUpperCase() ? 'Confirm' : 'confirm'),
+  );
 
   // 4. Strip internal S1/S2/S3 evidence-tier jargon from traveler prose while protecting
   //    legitimate transit lines (S1/S2/S3), PVG satellite concourses (S1/S2), and China S1 visas.
@@ -549,7 +554,7 @@ function sanitizePublicText(raw) {
     .replace(/\bofficial\s+official\b/gi, 'official')
     .replace(/([，,；;。])\s*[，,；;]+/g, '$1')
     .replace(/\s{2,}/g, ' ')
-    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/\s+([,.;:?]|!(?!=))/g, '$1')
     .replace(/^[，,；;]+\s*/g, '')
     .replace(/[，,；;]+\s*$/g, '')
     .trim();

@@ -1,0 +1,1208 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave12-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s13.payments_tax_shopping.dongan-scan",
+      "domain": "payments_tax_shopping",
+      "subtopic": "refund_application",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京东安市场的退税机扫哪个码，英文界面怎么办",
+      "title_en": "Which code does the Dong’an Market refund kiosk scan?",
+      "summary_zh": "东城区介绍的机器在三层收款台旁，可选英文、繁体中文或俄文等界面。现场识别护照、核信息、填入境日期、扫购物发票二维码，再签字确认生成离境退税申请单。",
+      "summary_en": "The kiosk beside the third-floor cashier offers English, Traditional Chinese and Russian among its languages. Scan the passport, verify the details, enter the arrival date, scan the purchase invoice QR and sign to generate the application.",
+      "applicability": {
+        "who": "在东安市场购物且持护照的境外旅客",
+        "when": "购物后缺离境退税申请单时",
+        "conditions": [
+          "原店确认该笔购物支持此设备"
+        ],
+        "limitations": [
+          "机器生成申请单不等于收到款项。未实测设备或确认其他商场发票可扫码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选熟悉的语言，找到购物发票上的二维码，不要出示个人收付款码。",
+        "核对信息后确认，识别失败请东安市场导购或收款台协助。"
+      ],
+      "actionable_steps_en": [
+        "Choose a language and locate the QR on the invoice. Keep your personal payment code private.",
+        "Review before signing. Ask the store’s floor staff or cashier if recognition fails."
+      ],
+      "pitfalls_or_warnings": [
+        "机器生成申请单不等于收到款项。未实测设备或确认其他商场发票可扫码。"
+      ],
+      "structured_facts": {
+        "source_date": "2026-04-08",
+        "location": "王府井东安市场三层收款台旁",
+        "input": "护照、入境日期、发票二维码",
+        "output": "离境退税申请单",
+        "languages_documented": [
+          "英语",
+          "俄语",
+          "繁体中文"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.bjdch.gov.cn/ywdt/dcyw/202604/t20260408_4576956.html",
+          "publisher": "北京市东城区人民政府",
+          "tier": "S1",
+          "excerpt": "东城介绍设备位置、七种界面语言、扫描及签名步骤和人员培训。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/ywdt/gqrd/202506/t20250606_4108066.html",
+          "publisher": "北京市东城区政府（首都之窗）",
+          "tier": "S1",
+          "excerpt": "东安睿锦导购可陪同前往收银台协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "source_date",
+        "location",
+        "input",
+        "output",
+        "languages_documented"
+      ],
+      "tags": [
+        "东安市场",
+        "东安睿锦",
+        "王府井",
+        "Dong’an Market",
+        "invoice QR",
+        "退税开单机"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.wangfujing-roles",
+      "domain": "payments_tax_shopping",
+      "subtopic": "central_desk_scope",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "王府井有不同店的退税单，百货大楼和王府中环怎么选",
+      "title_en": "Beijing Department Store or WF CENTRAL for forms from several shops?",
+      "summary_zh": "百货大楼一层总台有宣传册，四层会员中心可办离境退税业务。东城区另明确王府中环是面向北京全市退税商店的集中退付点。外店单据应先核对后者。",
+      "summary_en": "The department store lists leaflets on level 1 and refund assistance at the level 4 membership center. Dongcheng explicitly identifies WF CENTRAL as a citywide counter for participating Beijing shops. Check there for forms from other stores.",
+      "applicability": {
+        "who": "在北京多店消费、尚未取得预付金的境外旅客",
+        "when": "在王府井安排市内退付时",
+        "conditions": [
+          "单据来自合资格北京退税商店"
+        ],
+        "limitations": [
+          "不推定四层能办全市单，也不把外省购物纳入北京首次预付。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "只有发票时，先找原商店核对并取得申请单。",
+        "多家北京门店的单据交王府中环核对，先说明哪些交易已预领。"
+      ],
+      "actionable_steps_en": [
+        "If you only have an invoice, get the application from the original store first.",
+        "Ask WF CENTRAL to check the Beijing forms. Identify any purchases already advanced."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定四层能办全市单，也不把外省购物纳入北京首次预付。"
+      ],
+      "structured_facts": {
+        "local_service": "百货大楼四层会员中心",
+        "citywide": "王府中环",
+        "scope": "北京市退税商店",
+        "citywide_report": "2026-04-08"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/ywdt/gqrd/202506/t20250606_4108066.html",
+          "publisher": "北京市东城区政府（首都之窗）",
+          "tier": "S1",
+          "excerpt": "东城区列百货大楼资料与受理楼层。"
+        },
+        {
+          "url": "https://www.bjdch.gov.cn/ywdt/dcyw/202604/t20260408_4576956.html",
+          "publisher": "北京市东城区人民政府",
+          "tier": "S1",
+          "excerpt": "王府中环可办理北京市其他退税商店购物。"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202504/27/527846/article.html",
+          "publisher": "国家税务总局2025年第11号公告所附办法",
+          "tier": "S1",
+          "excerpt": "第八条向原退税商店索取申请单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local_service",
+        "citywide",
+        "scope",
+        "citywide_report"
+      ],
+      "tags": [
+        "北京市百货大楼",
+        "王府中环",
+        "王府中環",
+        "WF CENTRAL",
+        "Beijing Department Store",
+        "会员中心"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.beijing-smart-versus-form",
+      "domain": "payments_tax_shopping",
+      "subtopic": "refund_application",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京东安的开单机和国贸的支付宝一键退税有什么区别",
+      "title_en": "Dong’an’s form kiosk versus Beijing’s Alipay instant service",
+      "summary_zh": "北京税务局公布的首批智能退税场景包括国贸大疆等店。通过支持门店的支付宝国际版扫码流程，可采集信息、开票、开退税单和申请即买即退。东安市场的设备说明只明确到开申请单。",
+      "summary_en": "Beijing’s published launch sites include DJI at China World. The supported Alipay international flow combines information capture, invoicing, form issuance and an instant-refund application. Dong’an’s kiosk description confirms form issuance only.",
+      "applicability": {
+        "who": "在两种渠道之间选择的境外旅客",
+        "when": "北京购物现场看到扫码退税标识时",
+        "conditions": [
+          "以实际门店和交易支持的服务为准"
+        ],
+        "limitations": [
+          "首批案例不保证任意网点或设备都支持全流程，最快用时不代表承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请店员确认是自助开单还是一键智能退税，使用店方指示的正式入口。",
+        "查看资金退付状态，已领预付金仍须完成离境环节。"
+      ],
+      "actionable_steps_en": [
+        "Ask whether the service issues a form or also handles an advance. Use the official in-store route.",
+        "Check payout status. Complete exit procedures even after an advance."
+      ],
+      "pitfalls_or_warnings": [
+        "首批案例不保证任意网点或设备都支持全流程，最快用时不代表承诺。"
+      ],
+      "structured_facts": {
+        "launch_notice": "2026-04-17",
+        "city_update": "2026-12-29",
+        "partner": "中国银行北京分行与支付宝国际版",
+        "kiosk_output": "东安市场开申请单",
+        "example": "国贸大疆"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202604/t20260417_4589796.html",
+          "publisher": "国家税务总局北京市税务局",
+          "tier": "S1",
+          "excerpt": "北京市税务局公布首批门店与支付宝国际版办理环节。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261229_5025469.html",
+          "publisher": "北京发布·北京市税务局答记者问",
+          "tier": "S1",
+          "excerpt": "12月发布会确认智能退税和统一服务码，点位仍在扩展。"
+        },
+        {
+          "url": "https://www.bjdch.gov.cn/ywdt/dcyw/202604/t20260408_4576956.html",
+          "publisher": "北京市东城区人民政府",
+          "tier": "S1",
+          "excerpt": "东安市场设备说明以开单为结果。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局税总货劳发〔2026〕37号",
+          "tier": "S1",
+          "excerpt": "服务码可查资金退付与办结进度。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "launch_notice",
+        "city_update",
+        "partner",
+        "kiosk_output",
+        "example"
+      ],
+      "tags": [
+        "一键智能退税",
+        "支付宝国际版",
+        "Alipay",
+        "北京坊",
+        "国贸大疆",
+        "东安市场"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.tianjin-outlet-air",
+      "domain": "payments_tax_shopping",
+      "subtopic": "outlet_to_airport",
+      "cities": [
+        "tianjin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天津新燕莎预领后飞滨海出境，手机码能替代哪些材料",
+      "title_en": "From New Yansha Town to departure at Tianjin Binhai",
+      "summary_zh": "天津滨海机场自2026年7月1日起可凭退税码查电子资料。按每张申请单的退税销售额，低于1万元随机抽检，达到或超过1万元逐单实物验核。请备好证件与商品，不凭退税码判断免检。",
+      "summary_en": "At Tianjin Binhai Airport from 1 July 2026, a refund code links to electronic records. Physical checks are random below CNY 10,000 in qualifying sales per application and mandatory at or above that amount. Keep your ID and goods ready.",
+      "applicability": {
+        "who": "在天津新燕莎完成预领、从滨海实际离境的旅客",
+        "when": "航班出发前核对电子资料时",
+        "conditions": [
+          "本人已开单并完成预授权"
+        ],
+        "limitations": [
+          "不能据首单推定整个奥莱均受理。电子资料不保证免验，也不能只凭支付截图办理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前查服务码内的申请单与销售发票，缺资料联系原店。",
+        "按海关提示验核，向天津口岸中行代理确认办结。其公告代理期至2027年9月30日。"
+      ],
+      "actionable_steps_en": [
+        "Review the application and invoice linked to the code. Ask the shop about missing records.",
+        "Follow Customs prompts. Check completion with the Tianjin Bank of China agent, whose published term ends September 30, 2027."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据首单推定整个奥莱均受理。电子资料不保证免验，也不能只凭支付截图办理。"
+      ],
+      "structured_facts": {
+        "outlet_case": "2025-06-01",
+        "airport_paperless_from": "2026-07-01",
+        "records": [
+          "电子申请单",
+          "电子销售发票"
+        ],
+        "agent_term_end": "2027-09-30",
+        "inspection_from": "2026-07-01",
+        "inspection_basis": "退税申请单退税销售额",
+        "mandatory_inspection_from_cny": 10000,
+        "below_threshold": "random physical checks"
+      },
+      "sources": [
+        {
+          "url": "https://tianjin.chinatax.gov.cn/11253000000/0200/020001/20250611102246185.shtml",
+          "publisher": "天津市税务局",
+          "tier": "S1",
+          "excerpt": "市税务局记录新燕莎首笔预付及办理条件。"
+        },
+        {
+          "url": "https://www.tjftz.gov.cn/contents/7152/380859.html",
+          "publisher": "天津港保税区",
+          "tier": "S1",
+          "excerpt": "保税区确认滨海机场启用手机浏览器退税码及按比例抽检。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局税总货劳发〔2026〕37号",
+          "tier": "S1",
+          "excerpt": "线上验核资料及代理身份核对。"
+        },
+        {
+          "url": "https://tianjin.chinatax.gov.cn/11200000000/0100/010003/20250929145252941.shtml",
+          "publisher": "天津市税务局2025年第7号通告",
+          "tier": "S1",
+          "excerpt": "天津中行代理期限。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100013/c5249785/content.html",
+          "publisher": "国家税务总局政策法规库 · 商消费发〔2026〕74号",
+          "tier": "S1",
+          "excerpt": "第二条规定按每张退税申请单退税销售额区分抽检和逐单实物验核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "outlet_case",
+        "airport_paperless_from",
+        "records",
+        "agent_term_end"
+      ],
+      "tags": [
+        "天津新燕莎奥特莱斯",
+        "新燕莎小镇",
+        "天津滨海国际机场",
+        "Tianjin Binhai",
+        "New Yansha Town"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.dream-multi",
+      "domain": "payments_tax_shopping",
+      "subtopic": "central_desk_scope",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉几家店分开购物，能一起拿到武商梦时代办理吗",
+      "title_en": "Taking several Wuhan forms to Dream Plaza",
+      "summary_zh": "武汉税务明确集中点可以受理本市一般退税商店及即买即退商店开出的申请单。武商梦时代在武昌区武珞路598号一楼A区服务台，可先咨询 027-87490675。",
+      "summary_en": "Central counters can review forms from both ordinary and instant-refund stores in Wuhan. Dream Plaza lists its Zone A service desk on level 1, 598 Wuluo Road, Wuchang. The published contact is 027-87490675.",
+      "applicability": {
+        "who": "在武汉多家退税商店购物、尚未预领的旅客",
+        "when": "准备集中申领预付款时",
+        "conditions": [
+          "各笔交易已有本市合资格退税商店开具的申请单"
+        ],
+        "limitations": [
+          "集中受理不把多店消费合成一笔达到开单条件，未确认湖北其他城市单据可办。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按店备齐申请单和发票，携本人有效出入境证件及可预授权信用卡。",
+        "先向A区核对单据是否可受理，已预领的交易不要再申请。"
+      ],
+      "actionable_steps_en": [
+        "Group forms and invoices by seller. Bring your travel document and personal credit card supporting preauthorization.",
+        "Ask the Zone A desk to check each form and exclude transactions already advanced."
+      ],
+      "pitfalls_or_warnings": [
+        "集中受理不把多店消费合成一笔达到开单条件，未确认湖北其他城市单据可办。"
+      ],
+      "structured_facts": {
+        "directory_date": "2025-11-18",
+        "network_relisted": "2026-10-08",
+        "desk": "武珞路598号1楼A区",
+        "contact": "027-87490675",
+        "eligible_forms": "武汉市一般及即买即退商店申请单"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202511/W020251118349257656623_ORIGIN.png",
+          "publisher": "武汉税务（武汉市商务局发布的中英退付点表）",
+          "tier": "S1",
+          "excerpt": "中英表列五处办理区域和电话。"
+        },
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202511/t20251118_2679306.shtml",
+          "publisher": "武汉税务（武汉市商务局发布）",
+          "tier": "S1",
+          "excerpt": "武汉税务列本人有效证件、发票和申请单，并明确集中受理本市退税商店开单。"
+        },
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261008_2857383.shtml",
+          "publisher": "武汉市商务局",
+          "tier": "S1",
+          "excerpt": "2026年10月仍列五处集中点，出行前请核实实际门店及材料。"
+        },
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202507/t20250722_2623131.shtml",
+          "publisher": "武汉市商务局即买即退指南",
+          "tier": "S1",
+          "excerpt": "仅取本人可预授权信用卡条件，不采用旧期限。"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202504/27/527846/article.html",
+          "publisher": "国家税务总局2025年第11号公告所附办法",
+          "tier": "S1",
+          "excerpt": "商店开单条件按对应购物交易核对。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "directory_date",
+        "network_relisted",
+        "desk",
+        "contact",
+        "eligible_forms"
+      ],
+      "tags": [
+        "武商梦时代",
+        "Dream Plaza",
+        "Zone A",
+        "跨店退税",
+        "Wuluo Road"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.skp-floor",
+      "domain": "payments_tax_shopping",
+      "subtopic": "desk_verification",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉 SKP 的 GF 是地下一层吗，找不到柜台问谁",
+      "title_en": "Finding Wuhan SKP’s GF counter when the floor labels differ",
+      "summary_zh": "武汉税务表写沙湖大道18号 GF 层服务台，英文同一栏同时出现 GF 和 Basement floor。用 GF 原标识问路，先拨表列 027-59615888 转 5801 核实。",
+      "summary_en": "The Wuhan listing says GF service desk at 18 Shahu Avenue. Its English line mentions both GF and basement. Ask for GF by name and verify via the listed 027-59615888, extension 5801.",
+      "applicability": {
+        "who": "在武汉SKP寻找集中退付点的境外旅客",
+        "when": "楼层导视与英文指引不一致时",
+        "conditions": [
+          "持武汉参与商户单据，需核对营业及服务范围"
+        ],
+        "limitations": [
+          "电话与楼层据2025年11月表。2026年10月再次列名并未逐一更新楼层或电话。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向服务人员出示「GF层服务台·即买即退集中退付点」，别自行改写成B1。",
+        "若打算改去硚口，可先问京汉大道668号武汉恒隆广场一楼，表列 027-59868388。"
+      ],
+      "actionable_steps_en": [
+        "Show staff GF层服务台·即买即退集中退付点 without converting it to B1.",
+        "For an alternative in Qiaokou, first call 027-59868388 about level 1 at Heartland 66, 668 Jinghan Avenue."
+      ],
+      "pitfalls_or_warnings": [
+        "电话与楼层据2025年11月表。2026年10月再次列名并未逐一更新楼层或电话。"
+      ],
+      "structured_facts": {
+        "table_date": "2025-11-18",
+        "skp": "沙湖大道18号GF层服务台",
+        "skp_phone": "027-59615888-5801",
+        "alternative": "京汉大道668号武汉恒隆广场一楼",
+        "alternative_phone": "027-59868388"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202511/W020251118349257656623_ORIGIN.png",
+          "publisher": "武汉税务（武汉市商务局发布的中英退付点表）",
+          "tier": "S1",
+          "excerpt": "中英表列五处办理区域和电话。"
+        },
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202511/t20251118_2679306.shtml",
+          "publisher": "武汉税务（武汉市商务局发布）",
+          "tier": "S1",
+          "excerpt": "武汉税务列本人有效证件、发票和申请单，并明确集中受理本市退税商店开单。"
+        },
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261008_2857383.shtml",
+          "publisher": "武汉市商务局",
+          "tier": "S1",
+          "excerpt": "2026年10月仍列五处集中点，出行前请核实实际门店及材料。"
+        }
+      ],
+      "conflicts": [
+        "武汉税务表中文写GF，英文并列GF与Basement floor，以原标识问现场。"
+      ],
+      "needs_recheck_fields": [
+        "table_date",
+        "skp",
+        "skp_phone",
+        "alternative",
+        "alternative_phone"
+      ],
+      "tags": [
+        "武汉SKP",
+        "沙湖大道",
+        "GF Customer Service Counter",
+        "武汉恒隆广场",
+        "Heartland 66"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.wushang-branches",
+      "domain": "payments_tax_shopping",
+      "subtopic": "desk_verification",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉退付点写 C 座一楼，究竟是哪家武商",
+      "title_en": "Two Wuhan refund counters say Building C, level 1. Which one?",
+      "summary_zh": "武商 MALL 和武商城市奥莱在税务表里都写 C 座一楼。江汉区武商 MALL 在解放大道690号，青山区武商城市奥莱在和平大道959号。",
+      "summary_en": "Both Wushang MALL and Wushang City Outlets list level 1 of Building C. The mall is at 690 Jiefang Avenue in Jianghan. The outlets are at 959 Heping Avenue in Qingshan.",
+      "applicability": {
+        "who": "已拿武汉购物申请单的境外旅客",
+        "when": "按商场简称或楼层找集中点时",
+        "conditions": [
+          "武汉税务2025年11月公布位置，武汉商务2026年10月仍列两个点"
+        ],
+        "limitations": [
+          "两处均不是武商梦时代A区，未确认实时开放或同品牌任意收银台均可办理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查路名和区名，别仅凭「武商」或C座一楼上车。",
+        "江汉点可核对 027-85717216 转89224，青山点 027-86851486。确认后携本人证件、发票与申请单前往。"
+      ],
+      "actionable_steps_en": [
+        "Match district and street before traveling. Building C alone is ambiguous.",
+        "Check Jianghan at 027-85717216 ext. 89224 or Qingshan at 027-86851486. Bring ID, invoices and forms."
+      ],
+      "pitfalls_or_warnings": [
+        "两处均不是武商梦时代A区，未确认实时开放或同品牌任意收银台均可办理。"
+      ],
+      "structured_facts": {
+        "directory_date": "2025-11-18",
+        "jianghan": [
+          "解放大道690号C座1楼",
+          "027-85717216-89224"
+        ],
+        "qingshan": [
+          "和平大道959号C座1楼",
+          "027-86851486"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202511/W020251118349257656623_ORIGIN.png",
+          "publisher": "武汉税务（武汉市商务局发布的中英退付点表）",
+          "tier": "S1",
+          "excerpt": "中英表列五处办理区域和电话。"
+        },
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202511/t20251118_2679306.shtml",
+          "publisher": "武汉税务（武汉市商务局发布）",
+          "tier": "S1",
+          "excerpt": "武汉税务列本人有效证件、发票和申请单，并明确集中受理本市退税商店开单。"
+        },
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261008_2857383.shtml",
+          "publisher": "武汉市商务局",
+          "tier": "S1",
+          "excerpt": "2026年10月仍列五处集中点，出行前请核实实际门店及材料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "directory_date",
+        "jianghan",
+        "qingshan"
+      ],
+      "tags": [
+        "武商MALL",
+        "武商城市奥莱",
+        "Wushang City Outlets",
+        "解放大道",
+        "和平大道"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.wuhan-old-guide",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cross_region_update",
+      "cities": [
+        "wuhan",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉旧指南写17天且须天河离境，改到北京怎么核实",
+      "title_en": "Checking an old Wuhan departure restriction after a change to Beijing",
+      "summary_zh": "武汉2025年指南的17天和天河示例不能直接当现行限制。2026年六部门措施统一将即买即退离境期限延至28天，并允许异地办结。9月1日起，符合协作条件时开单地可线上审核，实际离境地核验身份办结。",
+      "summary_en": "The 2025 Wuhan guide predates the national 28-day period and cross-region completion. Since September 1, 2026 participating agents may review the claim at origin and verify identity at the actual exit under the cooperation rules.",
+      "applicability": {
+        "who": "在武汉恒隆等点已获预付、拟改从北京离境的旅客",
+        "when": "在现行措施下重新安排行程时",
+        "conditions": [
+          "本人按协议携物离境，实际口岸有相应服务"
+        ],
+        "limitations": [
+          "不能据新规自行认定原协议已变更、所有机场都受理或延误自动展期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按本人申请单及协议核算期限，向原预付点说明新日期和具体机场。",
+        "向离境代理确认支持该单，保留商品及申请资料，按海关和代理提示办结。"
+      ],
+      "actionable_steps_en": [
+        "Check the form and agreement dates. Give the original advance desk the revised date and exact airport.",
+        "Verify acceptance with the exit agent. Keep the goods and claim records available for Customs and agent checks."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据新规自行认定原协议已变更、所有机场都受理或延误自动展期。"
+      ],
+      "structured_facts": {
+        "old_guide_date": "2025-07-22",
+        "current_days": 28,
+        "coordinated_process_from": "2026-09-01",
+        "origin": "武汉",
+        "proposed_exit": "北京"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202507/t20250722_2623131.shtml",
+          "publisher": "武汉市商务局即买即退指南",
+          "tier": "S1",
+          "excerpt": "仅用于辨认旧指南中的17天及天河示例。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100013/c5249785/content.html",
+          "publisher": "商务部等六部门商消费发〔2026〕74号",
+          "tier": "S1",
+          "excerpt": "第三条明确28天及异地口岸办结。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局税总货劳发〔2026〕37号",
+          "tier": "S1",
+          "excerpt": "第二部分列9月1日协同审核条件与分工。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261229_5025469.html",
+          "publisher": "北京发布·北京市税务局答记者问",
+          "tier": "S1",
+          "excerpt": "12月北京发布会说明异地互认及北京离境实例。"
+        }
+      ],
+      "conflicts": [
+        "旧地方期限及口岸限制按2026年后续全国文件更新，具体协议需核实。"
+      ],
+      "needs_recheck_fields": [
+        "old_guide_date",
+        "current_days",
+        "coordinated_process_from",
+        "origin",
+        "proposed_exit"
+      ],
+      "tags": [
+        "武汉天河国际机场",
+        "武汉恒隆广场",
+        "Wuhan Tianhe",
+        "预授权",
+        "跨口岸互认"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.jinan-directory",
+      "domain": "payments_tax_shopping",
+      "subtopic": "verification_channel",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南银座的旧名单和门店说法不一致，去哪查",
+      "title_en": "When an old Jinan Inzone listing disagrees with the shop",
+      "summary_zh": "济南政务服务网个人服务的境外旅客购物离境退税「一件事」分设退税商店、即买即退集中退付点、退税代理机构三个查询项。查开单资格和查退付位置应选不同入口。",
+      "summary_en": "Jinan’s personal government services directory separates refund stores, centralized advance desks and refund agencies. Choose the category for the step you need instead of relying on an old list.",
+      "applicability": {
+        "who": "在济南看到历史名单、现场无法开单的境外旅客",
+        "when": "决定是否继续购物或前往其他网点前",
+        "conditions": [
+          "仅核验政府页面显示的入口，实际受理取决于具体经营方"
+        ],
+        "limitations": [
+          "泺源大街银座一楼有历史办理实例，不证明所有银座分店或每个商品都能预付。未实测查询结果和登录。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在「退税商店查询」核对发票销售单位和具体地址。泺源大街66号与经十路19288号玉函店分列。",
+        "已有单据想预领，查「即买即退集中退付点」并确认受理范围。离境找代理时另查「退税代理机构」。"
+      ],
+      "actionable_steps_en": [
+        "Use 退税商店查询 for the seller and address. Distinguish 66 Luoyuan Street from the Yuhan branch at 19288 Jingshi Road.",
+        "With forms ready, look up 即买即退集中退付点 and verify scope. For final processing use 退税代理机构."
+      ],
+      "pitfalls_or_warnings": [
+        "泺源大街银座一楼有历史办理实例，不证明所有银座分店或每个商品都能预付。未实测查询结果和登录。"
+      ],
+      "structured_facts": {
+        "portal": "境外旅客购物离境退税一件事",
+        "queries": [
+          "退税商店查询",
+          "即买即退集中退付点查询",
+          "退税代理机构查询"
+        ],
+        "reference_store_list": "2025-12-20",
+        "service_example_report": "2026-04-01"
+      },
+      "sources": [
+        {
+          "url": "https://zwfw.jinan.gov.cn/col/col114004/index.html?areaCode=370114000000",
+          "publisher": "济南政务服务网",
+          "tier": "S1",
+          "excerpt": "个人服务页分别展示三个查询事项。"
+        },
+        {
+          "url": "https://zwfw.jinan.gov.cn/col127765/art/2025/art_127765_4799628.html",
+          "publisher": "济南政务服务网市税务局名单",
+          "tier": "S1",
+          "excerpt": "济南市税务局表第37、38项分列两处银座网点。"
+        },
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5248613/content.html",
+          "publisher": "国家税务总局山东省税务局",
+          "tier": "S1",
+          "excerpt": "银座商城一楼服务台有预退实例。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "portal",
+        "queries",
+        "reference_store_list",
+        "service_example_report"
+      ],
+      "tags": [
+        "济南政务服务网",
+        "离境退税一件事",
+        "Inzone",
+        "银座商城",
+        "Jinan tax refund stores"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.jinan-invoice-route",
+      "domain": "payments_tax_shopping",
+      "subtopic": "refund_document_gap",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南买手机只有发票，最近的同品牌店能代开退税单吗",
+      "title_en": "Only an invoice in Jinan: can the nearest branch issue the form?",
+      "summary_zh": "退税申请单应向购买商品的退税商店索取。济南税务表把京东五星北园大街451号4幢与泉城路264号分列，泉城路188号恒隆302/303又是小米之家济南第一分公司。按发票找销售方。",
+      "summary_en": "Ask the refund store that sold the goods for the form. Jinan lists JD Five Star at 451 Beiyuan Street, Building 4, separately from 264 Quancheng Road. Units 302/303 at 188 Quancheng Road are a Xiaomi Home branch.",
+      "applicability": {
+        "who": "在济南实体店购买设备、离境前发现缺申请单的旅客",
+        "when": "手中仅有销售发票时",
+        "conditions": [
+          "核实本人有效证件及对应增值税普通发票或电子普通发票"
+        ],
+        "limitations": [
+          "不以品牌、相同产品或附近门店代替原卖家，未承诺远程补办或现时资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "比对纳税人名称、分店及地址，先向实际销售店询问开单资格。",
+        "带本人有效证件及对应发票在离境前办理，核对申请记录中的商品和发票号码。"
+      ],
+      "actionable_steps_en": [
+        "Match taxpayer name, branch and address. Ask the actual seller about issuing a form.",
+        "Before departure present your valid ID and relevant invoice. Check goods and invoice number on the record."
+      ],
+      "pitfalls_or_warnings": [
+        "不以品牌、相同产品或附近门店代替原卖家，未承诺远程补办或现时资格。"
+      ],
+      "structured_facts": {
+        "directory_date": "2025-12-20",
+        "seller_locations": [
+          "北园大街451号4幢",
+          "泉城路264号",
+          "泉城路188号恒隆302/303"
+        ],
+        "documents": [
+          "本人有效身份证件",
+          "对应普通发票或电子普通发票"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://zwfw.jinan.gov.cn/col127765/art/2025/art_127765_4799628.html",
+          "publisher": "济南政务服务网市税务局名单",
+          "tier": "S1",
+          "excerpt": "名单第25、26、29项分列主体及地址。"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202504/27/527846/article.html",
+          "publisher": "国家税务总局2025年第11号公告所附办法",
+          "tier": "S1",
+          "excerpt": "第八、九条规定由退税商店开单及发票、商品匹配要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "directory_date",
+        "seller_locations",
+        "documents"
+      ],
+      "tags": [
+        "京东五星电器",
+        "北园大街",
+        "泉城路",
+        "JD Five Star",
+        "济南恒隆广场",
+        "Xiaomi Home"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.hongqiao-a05-hours",
+      "domain": "payments_tax_shopping",
+      "subtopic": "counter_requirements",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "虹桥绿谷 A05 午间能办吗，带哪些原物和票据",
+      "title_en": "Does Hongqiao Green Valley A05 accept lunchtime visits?",
+      "summary_zh": "上海虹桥公告列甬虹路69号虹桥绿谷G幢一楼 A05，周一至周五法定节假日除外，09:00–11:30、13:30–16:30。清单包括本人有效证件、未用未拆商品、退税申请单、发票和本人可预授权信用卡。",
+      "summary_en": "The listed hours at A05, 1F, Building G, 69 Yonghong Road, are weekdays 09:00–11:30 and 13:30–16:30 excluding public holidays. Bring valid ID, unused unopened goods, application, invoice and your own credit card supporting preauthorization.",
+      "applicability": {
+        "who": "在上海退税商店购物，拟去闵行办理预付的旅客",
+        "when": "安排工作日前往虹桥国际人才服务中心时",
+        "conditions": [
+          "以2026年4月23日公布的窗口要求为依据，行前核实调整"
+        ],
+        "limitations": [
+          "只引用A05本地清单与时间，不将旧纸质投递流程套到所有口岸。未核实当日排队和临时调整。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "避开中午和法定节假日，按G幢1楼A05定位，非机场登机口。",
+        "携带清单要求的商品和资料，确认本人协议及预授权。离境按最新系统提示办理。"
+      ],
+      "actionable_steps_en": [
+        "Avoid lunch and public holidays. Find A05 in Building G, not an airport gate.",
+        "Take the goods and documents, confirm the agreement and card hold, then follow current exit instructions."
+      ],
+      "pitfalls_or_warnings": [
+        "只引用A05本地清单与时间，不将旧纸质投递流程套到所有口岸。未核实当日排队和临时调整。"
+      ],
+      "structured_facts": {
+        "desk_notice": "2026-04-23",
+        "window": "虹桥绿谷G幢1楼A05",
+        "weekday_hours": [
+          "09:00–11:30",
+          "13:30–16:30"
+        ],
+        "closed": "法定节假日",
+        "documents": [
+          "有效身份证件",
+          "未用未拆商品",
+          "退税申请单",
+          "购物发票",
+          "本人可预授权信用卡"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.shhqcbd.gov.cn/ywdt/mtjj/797776975790149.html",
+          "publisher": "上海虹桥国际中央商务区管委会公共服务处",
+          "tier": "S1",
+          "excerpt": "现场办理指南明确地址、分段时刻、材料和本人信用卡。"
+        },
+        {
+          "url": "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/jmjt/202507/W020261123620035851569.xls",
+          "publisher": "上海市税务局2026年10月全市退付点表",
+          "tier": "S1",
+          "excerpt": "上海税务10月表仍列A05。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局税总货劳发〔2026〕37号",
+          "tier": "S1",
+          "excerpt": "离境阶段依现行无纸化指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "desk_notice",
+        "window",
+        "weekday_hours",
+        "closed",
+        "documents"
+      ],
+      "tags": [
+        "虹桥国际人才服务中心",
+        "虹桥绿谷",
+        "Hongqiao Green Valley",
+        "A05",
+        "Yonghong Road"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.grand-hotel-cross-shop",
+      "domain": "payments_tax_shopping",
+      "subtopic": "central_desk_scope",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "住在别处，能带浦东门店的单到九江路酒店办退税吗",
+      "title_en": "Checking a Pudong purchase at the Jiujiang Road hotel counter",
+      "summary_zh": "上海大酒店商务中心为全市退付点，上海税务说明覆盖本市退税商店。2026年10月表列九江路505号，电话 021-53538888。若非住客，先问能否进入及当天办理条件。",
+      "summary_en": "The hotel business center at 505 Jiujiang Road is listed for participating shops across Shanghai, including Pudong. The October 2026 directory gives 021-53538888. Non-guests should check access and service first.",
+      "applicability": {
+        "who": "在沪不同区购物、希望在黄浦预领的旅客",
+        "when": "前往酒店前核对材料和准入时",
+        "conditions": [
+          "有上海参与门店开具的申请单，未重复预领"
+        ],
+        "limitations": [
+          "全市通办描述的是购物来源，未明确非住客进场条件或承诺受理外省首次预付。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "致电表列号码，说明不是住客，核实商务中心当班和单据要求。",
+        "备好本人护照、退税申请单、购物发票和可预授权信用卡，确认申请状态。"
+      ],
+      "actionable_steps_en": [
+        "Call the listed number, explain you are not staying there and check desk availability and documents.",
+        "Have your passport, refund form, invoice and credit card capable of preauthorization ready. Check your application status."
+      ],
+      "pitfalls_or_warnings": [
+        "全市通办描述的是购物来源，未明确非住客进场条件或承诺受理外省首次预付。"
+      ],
+      "structured_facts": {
+        "as_of": "2026-10",
+        "address": "黄浦区九江路505号上海大酒店商务中心",
+        "contact": "021-53538888",
+        "scope": "上海市退税商店",
+        "non_guest_access_confirmed": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5247520/content.html",
+          "publisher": "国家税务总局上海市税务局",
+          "tier": "S1",
+          "excerpt": "市税务局列酒店商务中心、全市购物来源、护照等及预授权流程。"
+        },
+        {
+          "url": "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/jmjt/202507/W020261123620035851569.xls",
+          "publisher": "上海市税务局2026年10月全市退付点表",
+          "tier": "S1",
+          "excerpt": "全市退付点表列九江路505号与联系电话。"
+        },
+        {
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/rdwd/202608/t481206.html",
+          "publisher": "国家税务总局上海市税务局",
+          "tier": "S1",
+          "excerpt": "仅引用申请单、发票及本人预授权信用卡条件，不沿用旧口岸限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "as_of",
+        "address",
+        "contact",
+        "scope",
+        "non_guest_access_confirmed"
+      ],
+      "tags": [
+        "上海大酒店",
+        "九江路505号",
+        "Shanghai Grand Hotel",
+        "商务中心",
+        "citywide refund"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.necc-temporary-counter",
+      "domain": "payments_tax_shopping",
+      "subtopic": "counter_requirements",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "展期外去上海国展中心找退税点，能用进博会的机器吗",
+      "title_en": "Looking for a refund counter at NECC Shanghai outside CIIE dates",
+      "summary_zh": "第九届进博会现场布设的自助机和服务点是展期信息。上海税务局另列中行虹桥会展中心支行，中文表写青浦区涞港路77号、17号口进、C栋101室。先拨 021-69721353 核实。",
+      "summary_en": "The ninth CIIE kiosks were reported for the fair period. A separate citywide listing names Bank of China’s Hongqiao Exhibition branch at 77 Laigang Road, Gate 17, Building C, Room 101. Call 021-69721353 before visiting.",
+      "applicability": {
+        "who": "在国家会展中心周边办理购物预退的旅客",
+        "when": "非第九届进博会期间或参加其他展会时",
+        "conditions": [
+          "以税务局全市退付点表的银行网点为核实对象"
+        ],
+        "limitations": [
+          "英文表为101–102室，中文列101室。不保证当前活动允许从17号口进入、102室受理或会期设备保留。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先给支行核对当天人员、入口、柜台房号和你的单据是否可办。",
+        "现场若有展会管控，按场馆安排通行，不能入内时另查全市退付点。"
+      ],
+      "actionable_steps_en": [
+        "Confirm staffing, entrance, room and eligible forms with the branch.",
+        "Follow event access controls. If access is restricted, check the citywide list for another counter."
+      ],
+      "pitfalls_or_warnings": [
+        "英文表为101–102室，中文列101室。不保证当前活动允许从17号口进入、102室受理或会期设备保留。"
+      ],
+      "structured_facts": {
+        "directory_as_of": "2026-10",
+        "event": "第九届进博会期间",
+        "listed_entrance": "涞港路77号17号口C栋",
+        "room_cn": "101室",
+        "room_en": "101–102",
+        "phone": "021-69721353",
+        "current_event_kiosks": null
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw31406/20261111/b30572ec7aea48a19a86ed2680a0a8ce.html",
+          "publisher": "上海虹桥管委会",
+          "tier": "S1",
+          "excerpt": "虹桥管委会说明进博会展馆内布设自助机及集中点。"
+        },
+        {
+          "url": "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/jmjt/202507/W020261123620035851569.xls",
+          "publisher": "上海市税务局2026年10月全市退付点表",
+          "tier": "S1",
+          "excerpt": "税务表列中行支行地址和电话，中英文房号范围不同。"
+        },
+        {
+          "url": "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/jmjt/202507/t477056.html",
+          "publisher": "上海市税务局全市退付点公示",
+          "tier": "S1",
+          "excerpt": "2026年11月23日发布10月全市退付点表。"
+        }
+      ],
+      "conflicts": [
+        "中英文房号范围不完全一致。进博会期间点位不作固定常设依据。"
+      ],
+      "needs_recheck_fields": [
+        "directory_as_of",
+        "event",
+        "listed_entrance",
+        "room_cn",
+        "room_en",
+        "phone",
+        "current_event_kiosks"
+      ],
+      "tags": [
+        "国家会展中心上海",
+        "虹桥会展中心支行",
+        "NECC Shanghai",
+        "进博会",
+        "临时退税点",
+        "Gate 17"
+      ]
+    },
+    {
+      "id": "cdx_s13.payments_tax_shopping.shanghai-foreign-tax-help",
+      "domain": "payments_tax_shopping",
+      "subtopic": "verification_channel",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海退税窗口没办成，不会中文能找谁问政策",
+      "title_en": "Multilingual help with a failed Shanghai refund application",
+      "summary_zh": "上海税务局外语指引列 021-12366，先按 2 进入外语服务，再按 1 选英语、按 2 选韩语，其他语言听提示。也可在上海税务局网站使用 Foreign Language Service 文本咨询。",
+      "summary_en": "Shanghai tax guidance lists 021-12366. Press 2 for foreign languages, then 1 for English or 2 for Korean. Listen for other options. The Shanghai Municipal Tax Service website also offers Foreign Language Service text inquiries.",
+      "applicability": {
+        "who": "在上海大酒店或虹桥等退付点遇到政策问题的境外旅客",
+        "when": "需核实材料、适用条件或办理路径时",
+        "conditions": [
+          "上海市税务咨询，外语指引2026年5月13日更新"
+        ],
+        "limitations": [
+          "热线提供政策咨询，不能据此确认柜台开放、交易获批或银行到账。按实际语音菜单操作。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记下网点、遇到的流程和一般性报错，咨询时先说明是商店开单、市内预退还是口岸审核。",
+        "电话不通可在税务局官网选择外语服务，以支持的语言提问。"
+      ],
+      "actionable_steps_en": [
+        "Note the location and error. Say whether the issue concerns store paperwork, an advance or a departure review.",
+        "If you cannot call, use the tax bureau’s online language service in a supported language."
+      ],
+      "pitfalls_or_warnings": [
+        "热线提供政策咨询，不能据此确认柜台开放、交易获批或银行到账。按实际语音菜单操作。"
+      ],
+      "structured_facts": {
+        "guide_updated": "2026-05-13",
+        "phone": "021-12366",
+        "menu": {
+          "foreign": 2,
+          "english": 1,
+          "korean": 2
+        },
+        "online": "Foreign Language Service",
+        "languages": [
+          "en",
+          "fr",
+          "de",
+          "ja",
+          "ko",
+          "ru",
+          "es",
+          "pt",
+          "ar"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Tax/20240808/0d6afce8aa7a49efaf09a97b14b703e4.html",
+          "publisher": "上海市税务局（上海国际服务门户）",
+          "tier": "S1",
+          "excerpt": "上海市税务局外语热线、分层按键、九种语言与网页文字咨询指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "guide_updated",
+        "phone",
+        "menu",
+        "online",
+        "languages"
+      ],
+      "tags": [
+        "上海12366",
+        "021-12366",
+        "Foreign Language Service",
+        "韩语咨询",
+        "Shanghai tax hotline",
+        "虹桥A05"
+      ]
+    }
+  ]
+}

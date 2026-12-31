@@ -1,0 +1,1061 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave9-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a10.booking_rules.henan-passport",
+      "domain": "booking_rules",
+      "subtopic": "passport_check",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆用护照预约后能直接扫码吗？",
+      "title_en": "Can I scan straight in with a passport booking at Henan’s science museum?",
+      "summary_zh": "外籍散客用本人护照信息预约，检票时先人工核验证件，再扫预约二维码。普通儿童也须实名预约。",
+      "summary_en": "Foreign visitors book with their own passport details. Staff verify the document before scanning the booking QR code. Children also need named bookings.",
+      "applicability": {
+        "who": "按常规预约的外籍家庭",
+        "when": "预约场次入馆时",
+        "conditions": [
+          "郑州河南省科技馆散客入馆票"
+        ],
+        "limitations": [
+          "不同于河南博物院，也不能用附加项目码替代入馆预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在河南省科技馆官方预约端逐人核对信息和场次。",
+        "带预约护照到人工核验处，准备好预约二维码。"
+      ],
+      "actionable_steps_en": [
+        "Check each visitor and session in the official 河南省科技馆 booking service.",
+        "Bring the matching passport for the staff check and have the reservation code ready."
+      ],
+      "pitfalls_or_warnings": [
+        "不同于河南博物院，也不能用附加项目码替代入馆预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "郑州河南省科技馆散客入馆票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "document": "本人护照",
+        "verification_order": [
+          "人工核验",
+          "扫预约二维码"
+        ],
+        "child_booking": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "持其他有效证件者须人工核验后扫预约二维码检票进馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.henan-green-counter",
+      "domain": "booking_rules",
+      "subtopic": "counter_scope",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆老人免约，同行人和电影票怎么算？",
+      "title_en": "Does Henan’s science museum senior exemption cover a companion or films?",
+      "summary_zh": "60岁及以上老人可持有效证件原件走绿色通道。按老人陪同条款，满80岁才可带一名成年人免预约同行。优待观众如需电影或收费展厅票，可到东门内窗口购票。",
+      "summary_en": "Visitors aged 60+ can use the green lane with original valid ID. The senior companion rule covers one adult from age 80. Eligible visitors can buy film or paid-gallery tickets inside the east gate.",
+      "applicability": {
+        "who": "符合老年优待条件的个人观众",
+        "when": "开放日抵达时",
+        "conditions": [
+          "老人绿色通道及收费项目窗口"
+        ],
+        "limitations": [
+          "60至79岁老人的普通陪同人员仍须自行预约，项目余票未知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认年龄与证明文件，陪同者另核预约资格。",
+        "附加项目去东门（1号门）内票务窗口问余票。"
+      ],
+      "actionable_steps_en": [
+        "Check proof of age and the companion’s booking eligibility.",
+        "Ask about remaining project tickets inside 东门（1号门）."
+      ],
+      "pitfalls_or_warnings": [
+        "60至79岁老人的普通陪同人员仍须自行预约，项目余票未知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "老人绿色通道及收费项目窗口",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "senior_age_min": 60,
+        "senior_companion_threshold": 80,
+        "adult_companions": 1,
+        "counter": "东门（1号门）内"
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "请至东门（1号门）内票务窗口现场购票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.henan-dream-session",
+      "domain": "booking_rules",
+      "subtopic": "paid_gallery",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆童梦乐园能从上午玩到下午吗？",
+      "title_en": "Can a morning Tongmeng Playland ticket be used after lunch?",
+      "summary_zh": "主馆午间不清场，童梦乐园13:00至13:30清场。上午票12:30停检，下午票16:30停检，两场不通用。",
+      "summary_en": "The main museum stays open at lunch. Tongmeng Playland clears visitors from 13:00 to 13:30. Morning checks end at 12:30, afternoon checks at 16:30. Tickets are session-specific.",
+      "applicability": {
+        "who": "计划在线预约的亲子散客",
+        "when": "选择展厅场次时",
+        "conditions": [
+          "河南省科技馆童梦乐园展厅票"
+        ],
+        "limitations": [
+          "普通入馆预约不包含该厅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先预约同日入馆票，再进“票务预约—展厅票”给孩子实名预约。",
+        "核对场次，下午进厅须有下午票。"
+      ],
+      "actionable_steps_en": [
+        "Reserve same-day museum entry first, then use 展厅票 and register the child.",
+        "Check the session. Afternoon entry requires an afternoon ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "普通入馆预约不包含该厅。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆童梦乐园展厅票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "clearance": [
+          "13:00",
+          "13:30"
+        ],
+        "last_checks": [
+          "12:30",
+          "16:30"
+        ],
+        "sessions_interchangeable": false,
+        "same_date_admission_first": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "中间清场30分钟，请根据个人参观时间安排预约相应时段，上下午场次展厅票不通用"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.henan-return-stamp",
+      "domain": "booking_rules",
+      "subtopic": "reentry",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆外出午餐，回来还要什么凭证？",
+      "title_en": "How do I leave Henan’s science museum for lunch and return?",
+      "summary_zh": "临时离馆前须在东门闸机南侧“二次返还”通道盖章。返回时出示印记核验，限当日场次。",
+      "summary_en": "Before leaving, get a stamp at the 二次返还 lane south of the east gate turnstiles. Show the mark for verification on return. It applies only to the same day’s session.",
+      "applicability": {
+        "who": "已核验入馆的散客",
+        "when": "临时外出前",
+        "conditions": [
+          "河南省科技馆主馆临时离馆"
+        ],
+        "limitations": [
+          "不能推断仅凭初次预约码可返场或跨场进入收费展厅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先找东门闸机南侧的返场通道，盖章再出馆。",
+        "返回时主动出示印记，按客流指引等候。"
+      ],
+      "actionable_steps_en": [
+        "Find the return lane south of the east turnstiles and get stamped before exiting.",
+        "Show the stamp on return and follow any queue controls."
+      ],
+      "pitfalls_or_warnings": [
+        "不能推断仅凭初次预约码可返场或跨场进入收费展厅。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆主馆临时离馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "reentry_proof": "返场印记",
+        "stamp_before_exit": true,
+        "stamp_desk": "东门闸机南侧二次返还通道"
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "请于东门闸机南侧“二次返还”通道盖章留下印记"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.craft-weekend",
+      "domain": "booking_rules",
+      "subtopic": "foreign_visitor",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国工艺美术馆周末能现场补约吗？",
+      "title_en": "Can I register at the crafts museum on a weekend?",
+      "summary_zh": "馆方免费开放，但周末和节假日只接受线上预约。外籍观众通过官网或公众号预约，凭成功二维码和有效证件参观。",
+      "summary_en": "Admission is free. Weekends and holidays require online reservations. Foreign visitors book through the official site or WeChat and bring valid ID with the successful reservation code.",
+      "applicability": {
+        "who": "外籍个人游客",
+        "when": "计划周末或节假日到馆时",
+        "conditions": [
+          "北京中国工艺美术馆、中国非物质文化遗产馆"
+        ],
+        "limitations": [
+          "普通开放日余票现场一体核验写明使用身份证，不能据此承诺护照现场补约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从官网“我要观展”或官微进入实名预约。",
+        "核对成功订单，携有效证件和二维码到入口。"
+      ],
+      "actionable_steps_en": [
+        "Select 我要观展 on the museum website or book through its official WeChat account.",
+        "Verify the order and bring both the document and QR code."
+      ],
+      "pitfalls_or_warnings": [
+        "普通开放日余票现场一体核验写明使用身份证，不能据此承诺护照现场补约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国工艺美术馆 中国非物质文化遗产馆",
+        "venue_en": "China National Arts and Crafts Museum and China Intangible Cultural Heritage Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京中国工艺美术馆、中国非物质文化遗产馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "weekends_online_only": true,
+        "holidays_online_only": true,
+        "foreign_visitor_proof": [
+          "有效证件",
+          "成功预约二维码"
+        ],
+        "passport_walk_in": null
+      },
+      "sources": [
+        {
+          "url": "https://gmfyg.org.cn/service/nav",
+          "publisher": "中国工艺美术馆 中国非物质文化遗产馆",
+          "tier": "S1",
+          "excerpt": "周末和节假日参观只接受线上预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.craft-cancel",
+      "domain": "booking_rules",
+      "subtopic": "cancellation",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国工艺美术馆改行程，上午票和下午票何时取消？",
+      "title_en": "When should I cancel a morning or afternoon crafts museum booking?",
+      "summary_zh": "馆方要求上午场当日07:00前取消，下午场11:00前取消。未及时取消记一次爽约，账号累计三次后60天无法预约。",
+      "summary_en": "Cancel before 07:00 for a morning slot or 11:00 for an afternoon slot on the visit date. Late cancellations count as no-shows. Three accumulated no-shows restrict the account for 60 days.",
+      "applicability": {
+        "who": "已预约且不能按时到馆的散客",
+        "when": "预约日之前或当天",
+        "conditions": [
+          "中国工艺美术馆、中国非物质文化遗产馆个人预约"
+        ],
+        "limitations": [
+          "不能把闭馆时间当作取消截止。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先辨认上午场或下午场。",
+        "在“我的订单”选择“取消预约”，核对结果。"
+      ],
+      "actionable_steps_en": [
+        "Check which session is on your order.",
+        "Go to 我的订单, choose 取消预约 and verify the result."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把闭馆时间当作取消截止。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国工艺美术馆 中国非物质文化遗产馆",
+        "venue_en": "China National Arts and Crafts Museum and China Intangible Cultural Heritage Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国工艺美术馆、中国非物质文化遗产馆个人预约",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "cancel_before": {
+          "morning": "07:00",
+          "afternoon": "11:00"
+        },
+        "no_shows": 3,
+        "restriction_days": 60
+      },
+      "sources": [
+        {
+          "url": "https://gmfyg.org.cn/service/nav",
+          "publisher": "中国工艺美术馆 中国非物质文化遗产馆",
+          "tier": "S1",
+          "excerpt": "累计爽约3次，则60天内无法进行预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.great-wall-trial",
+      "domain": "booking_rules",
+      "subtopic": "capacity",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国长城博物馆免预约，到了会不会满？",
+      "title_en": "Can the China Great Wall Museum fill up without reservations?",
+      "summary_zh": "2026年10月24日起的试运行安排为免费免预约，每日4000人，满额即止。持居民身份证以外的有效证件者须登记身份信息。",
+      "summary_en": "Under trial arrangements from 24 October 2026, free walk-in admission ends at 4,000 visitors per day. Visitors with valid documents other than a mainland resident ID must register their identity.",
+      "applicability": {
+        "who": "延庆八达岭附近的博物馆访客",
+        "when": "仅在馆方试运行规则仍有效时",
+        "conditions": [
+          "中国长城博物馆展厅"
+        ],
+        "limitations": [
+          "仅限馆内，不涵盖长城登城票。正式运行后的容量另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认试运行安排是否仍适用，普通周二闭馆，法定节假日例外。",
+        "带有效证件，14岁及以下须有成人陪同。满额时改日参观。"
+      ],
+      "actionable_steps_en": [
+        "Verify the trial is still in effect. Regular Tuesdays are closed except statutory holidays.",
+        "Carry valid ID. Visitors aged 14 or younger need an adult. Choose another day if full."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限馆内，不涵盖长城登城票。正式运行后的容量另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国长城博物馆",
+        "venue_en": "China Great Wall Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国长城博物馆展厅",
+        "notice_date": "2026-11-02",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-02",
+            "page_date": "2026-11-02"
+          }
+        ],
+        "trial_from": "2026-10-24",
+        "trial_end": null,
+        "daily_cap_trial": 4000,
+        "adult_required_age_lte": 14
+      },
+      "sources": [
+        {
+          "url": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1730488/1730490/1730492/744152883/index.html",
+          "publisher": "北京市文物局",
+          "tier": "S1",
+          "excerpt": "试运行期间采取免预约限流的开放模式，每日限流4000人"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "trial_end",
+        "daily_cap_trial"
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.fahai-murals",
+      "domain": "booking_rules",
+      "subtopic": "original_art",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "法海寺现场普通票能看壁画真迹吗？",
+      "title_en": "Does a walk-up Fahai Temple ticket include the original murals?",
+      "summary_zh": "普通参观现场购票可看三进院、四进院的复制品和视频。明代壁画真迹须实名分时预约7日内场次，凭预约和有效证件购票。真迹票含普通参观。",
+      "summary_en": "General walk-up tickets cover reproductions and video in the third and fourth courtyards. Original Ming murals require a named reservation within seven days and purchase with valid ID. That ticket includes general admission.",
+      "applicability": {
+        "who": "想看壁画的游客",
+        "when": "选展时",
+        "conditions": [
+          "石景山法海寺真迹与普通参观"
+        ],
+        "limitations": [
+          "普通票不能保证进入真迹保护区。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从“石景山文旅”官微或“石景山文E”约真迹场次。",
+        "提前20分钟到售票处，带有效证件和预约信息。"
+      ],
+      "actionable_steps_en": [
+        "Choose a timed slot via 石景山文旅 or 石景山文E.",
+        "Bring ID and confirmation to the counter 20 minutes early."
+      ],
+      "pitfalls_or_warnings": [
+        "普通票不能保证进入真迹保护区。"
+      ],
+      "structured_facts": {
+        "venue_zh": "法海寺",
+        "venue_en": "Fahai Temple",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "石景山法海寺真迹与普通参观",
+        "notice_date": "2026-01-04",
+        "source_dates": [
+          {
+            "notice_date": "2026-01-04",
+            "page_date": "2026-01-04"
+          }
+        ],
+        "originals_timed": true,
+        "lead_minutes": 20,
+        "general_included": true
+      },
+      "sources": [
+        {
+          "url": "https://www.bjsjs.gov.cn/sjsfc/sjswwjd/202502/t20250206_475968.shtml",
+          "publisher": "北京市石景山区人民政府",
+          "tier": "S1",
+          "excerpt": "预约场次前20分钟到达售票处购票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.ucca-clay-counter",
+      "domain": "booking_rules",
+      "subtopic": "branch_counter",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜兴UCCA陶美术馆现场票在哪买？",
+      "title_en": "Where can I buy an in-person UCCA Clay ticket?",
+      "summary_zh": "陶美术馆现场购票去宜兴丁蜀镇陶二厂西门陶馆前台。北京主馆前台列的是北京馆票。",
+      "summary_en": "Visit the UCCA Clay desk at the west gate of Ceramics Factory No. 2 in Dingshu, Yixing. The Beijing main desk is listed for Beijing tickets.",
+      "applicability": {
+        "who": "到宜兴看展的个人游客",
+        "when": "出发前或抵达时",
+        "conditions": [
+          "UCCA陶美术馆展览票"
+        ],
+        "limitations": [
+          "不保证北京前台代售陶馆票或两馆通用，票价随展览变化。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先从UCCA官方微信平台核对陶馆当期展览。",
+        "现场到陶馆前台询问余票，常规17:30停止入场。"
+      ],
+      "actionable_steps_en": [
+        "Check the current UCCA陶美术馆 exhibition on official WeChat.",
+        "Ask the Clay front desk about availability before the regular 17:30 cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证北京前台代售陶馆票或两馆通用，票价随展览变化。"
+      ],
+      "structured_facts": {
+        "venue_zh": "UCCA陶美术馆",
+        "venue_en": "UCCA Clay",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "UCCA陶美术馆展览票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "counter": "陶美术馆前台",
+        "site": "丁蜀镇陶二厂西门",
+        "regular_last_entry": "17:30",
+        "cross_branch_validity": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ucca.org.cn/visit/",
+          "publisher": "UCCA尤伦斯当代艺术中心",
+          "tier": "S1",
+          "excerpt": "于UCCA陶美术馆前台购买UCCA陶美术馆门票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.hk-art-tour",
+      "domain": "booking_rules",
+      "subtopic": "tour_quota",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港艺术馆免费公众导赏，到了就能参加吗？",
+      "title_en": "Does free public guiding at Hong Kong Museum of Art guarantee a place?",
+      "summary_zh": "个人公众导赏通常免预约、先到先得，常规名额30。展厅外集合点提前30分钟领筹，提前10分钟领设备。",
+      "summary_en": "Free tours usually take walk-ins in arrival order, normally up to 30. Register outside the gallery 30 minutes before the tour and collect the device 10 minutes before.",
+      "applicability": {
+        "who": "个人观众",
+        "when": "已查到当日导赏场次时",
+        "conditions": [
+          "香港艺术馆公众导赏"
+        ],
+        "limitations": [
+          "特展可有不同名额和票务要求，导赏可能变更。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对目标展览门票、讲解语言和当天导赏表。",
+        "到展厅外领筹再领设备，特展按专页名额。"
+      ],
+      "actionable_steps_en": [
+        "Check gallery admission, language and the day’s schedule.",
+        "Collect a token and device outside the gallery. Check exceptions for special exhibitions."
+      ],
+      "pitfalls_or_warnings": [
+        "特展可有不同名额和票务要求，导赏可能变更。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港艺术馆",
+        "venue_en": "Hong Kong Museum of Art",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港艺术馆公众导赏",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "regular_quota": 30,
+        "token_lead_minutes": 30,
+        "device_lead_minutes": 10
+      },
+      "sources": [
+        {
+          "url": "https://hk.art.museum/en/web/ma/visit/guided-tour-for-public.html",
+          "publisher": "香港艺术馆",
+          "tier": "S1",
+          "excerpt": "get a token at the meeting point outside the gallery"
+        },
+        {
+          "url": "https://hk.art.museum/en/web/ma/visit/opening-hours-and-admission.html",
+          "publisher": "香港艺术馆",
+          "tier": "S1",
+          "excerpt": "Free admission (except special exhibitions)"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.hk-science-student",
+      "domain": "booking_rules",
+      "subtopic": "student_proof",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港科学馆学生八达通能证明免费资格吗？",
+      "title_en": "Is a student Octopus enough for free entry to Hong Kong Science Museum?",
+      "summary_zh": "全日制学生免费参观常设展，个人八达通的学生身份不能作证明。文件未显示当前全日制状态时可能要求补充材料。",
+      "summary_en": "Full-time students get free permanent exhibition entry. A student Octopus is not proof. Staff may request further evidence of current full-time status.",
+      "applicability": {
+        "who": "申请学生优待的散客",
+        "when": "核验资格时",
+        "conditions": [
+          "香港科学馆常设展"
+        ],
+        "limitations": [
+          "周三常设展免费不代表特展免费，仍可限流或临时闭展。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带可证明当前全日制身份的有效文件。",
+        "特展另查收费和开馆公告。"
+      ],
+      "actionable_steps_en": [
+        "Bring proof of current full-time study.",
+        "Check special exhibition charges and any crowd controls separately."
+      ],
+      "pitfalls_or_warnings": [
+        "周三常设展免费不代表特展免费，仍可限流或临时闭展。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港科学馆",
+        "venue_en": "Hong Kong Science Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港科学馆常设展",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "student_octopus_accepted": false,
+        "wednesday_free_permanent": true,
+        "capacity_controls_possible": true
+      },
+      "sources": [
+        {
+          "url": "https://hk.science.museum/en/web/scm/visit.html",
+          "publisher": "香港科学馆",
+          "tier": "S1",
+          "excerpt": "Personalized Octopus card with \"Student Status\" is not accepted."
+        },
+        {
+          "url": "https://hk.science.museum/en/web/scm/visit/visiting_guidelines.html",
+          "publisher": "香港科学馆",
+          "tier": "S1",
+          "excerpt": "limit the number of visitors"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.space-children",
+      "domain": "booking_rules",
+      "subtopic": "child_admission",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港太空馆周三能带两岁孩子进天象厅吗？",
+      "title_en": "Does free Wednesday entry cover the Space Theatre for a toddler?",
+      "summary_zh": "展览厅周三免费，未满4岁儿童由持票成人陪同也可免费参观展览厅。天象厅另列票务条件，未满3岁不能入场。",
+      "summary_en": "Exhibition halls are free on Wednesdays. Children under four also enter those halls free with a ticketed adult. Space Theatre ticketing is separate and children under three cannot enter.",
+      "applicability": {
+        "who": "带幼儿的家庭",
+        "when": "选场时",
+        "conditions": [
+          "香港太空馆展览厅与天象厅"
+        ],
+        "limitations": [
+          "不能把陪同或展览厅免票当作天象厅豁免。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按孩子实际年龄核对项目。",
+        "要看天象电影另查排期和票种。"
+      ],
+      "actionable_steps_en": [
+        "Check age against each venue.",
+        "Check screening schedules and tickets separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把陪同或展览厅免票当作天象厅豁免。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港太空馆",
+        "venue_en": "Hong Kong Space Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港太空馆展览厅与天象厅",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "theatre_min_age": 3,
+        "halls_free_child_under_with_adult": 4,
+        "free_halls_weekday": "Wednesday"
+      },
+      "sources": [
+        {
+          "url": "https://hk.space.museum/en/web/spm/visit-and-facilities.html",
+          "publisher": "香港太空馆",
+          "tier": "S1",
+          "excerpt": "children under 3 years old will not be admitted"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.space-collection",
+      "domain": "booking_rules",
+      "subtopic": "ticket_collection",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港太空馆网购票能在别处取吗？",
+      "title_en": "Can I collect Hong Kong Space Museum tickets elsewhere?",
+      "summary_zh": "天象厅和展览厅可订当天及之后六天。需领实体票可到开放中的馆内票房或自助机，也可在其他城市售票网票房或自助机领取。",
+      "summary_en": "Bookings cover today plus six days for the Space Theatre and exhibition halls. Collect physical tickets at museum counters or kiosks during opening hours, or another URBTIX counter or kiosk.",
+      "applicability": {
+        "who": "需领票的散客",
+        "when": "选择参观日和取票点时",
+        "conditions": [
+          "香港太空馆网上购票取票"
+        ],
+        "limitations": [
+          "其他取票点营业时间和订单核验材料另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把今天算作第一天，核对项目和日期。",
+        "选方便的城市售票网地点，按订单要求领票。"
+      ],
+      "actionable_steps_en": [
+        "Count today as day one and check the date.",
+        "Use a convenient URBTIX location and follow the order instructions."
+      ],
+      "pitfalls_or_warnings": [
+        "其他取票点营业时间和订单核验材料另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港太空馆",
+        "venue_en": "Hong Kong Space Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港太空馆网上购票取票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "calendar_days_including_today": 7,
+        "offsite_urbtix_collection": true
+      },
+      "sources": [
+        {
+          "url": "https://hk.space.museum/en/web/spm/about-us/faq.html",
+          "publisher": "香港太空馆",
+          "tier": "S1",
+          "excerpt": "including on-the-day and the following six days"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.grand-prix-counter",
+      "domain": "booking_rules",
+      "subtopic": "same_day_ticket",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门大赛车博物馆窗口能买明天的票吗？",
+      "title_en": "Can the Macao Grand Prix Museum counter sell tomorrow’s ticket?",
+      "summary_zh": "现场只售当天票。官网可订当天及未来30日内的票。与机构合作的折扣只限现场售票处交易。",
+      "summary_en": "The counter sells same-day tickets only. Official online sales cover today and the next 30 days. Institutional discounts apply only to counter transactions.",
+      "applicability": {
+        "who": "提前买票或使用折扣的散客",
+        "when": "选购渠道时",
+        "conditions": [
+          "澳门大赛车博物馆散客购票"
+        ],
+        "limitations": [
+          "不保证当期有折扣或余票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预约未来日期用馆方官网选择参观日。",
+        "有折扣资格先核实，再到现场确认。"
+      ],
+      "actionable_steps_en": [
+        "Select future dates on the museum website.",
+        "Verify eligibility before relying on a same-day offer."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当期有折扣或余票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "澳门大赛车博物馆",
+        "venue_en": "Macao Grand Prix Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "澳门大赛车博物馆散客购票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "counter_today_only": true,
+        "online_future_days": 30,
+        "institutional_discount_counter_only": true
+      },
+      "sources": [
+        {
+          "url": "https://mgpm.macaotourism.gov.mo/zh-hans/about/ticketing",
+          "publisher": "澳门大赛车博物馆",
+          "tier": "S1",
+          "excerpt": "只售卖即日门票"
+        },
+        {
+          "url": "https://mgpm.macaotourism.gov.mo/en/about/ticketing",
+          "publisher": "澳门大赛车博物馆",
+          "tier": "S1",
+          "excerpt": "On-the-day tickets only"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a10.booking_rules.grand-prix-qr",
+      "domain": "booking_rules",
+      "subtopic": "ticket_exchange",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门大赛车博物馆邮件二维码能重复过闸吗？",
+      "title_en": "Can I reuse a Macao Grand Prix Museum email code for re-entry?",
+      "summary_zh": "官网预订二维码用于参观日到现场售票处或自助机领票。门票当日仅可进出一次，12岁及以下须成人陪同。",
+      "summary_en": "Use your booking QR code to collect tickets at the counter or kiosk on the visit date. Each ticket allows one visit that day. Children aged 12 or under need an adult.",
+      "applicability": {
+        "who": "官网购票家庭",
+        "when": "入馆前及计划外出时",
+        "conditions": [
+          "澳门大赛车博物馆取票和核验"
+        ],
+        "limitations": [
+          "二维码并非多次进出凭证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开订单或邮件二维码，先到售票处或自助机取票。",
+        "进馆前安排用餐和陪同，常规17:30最后入场。"
+      ],
+      "actionable_steps_en": [
+        "Show the order or email code at a counter or kiosk to collect tickets.",
+        "Plan meals and supervision before entry. Regular last admission is 17:30."
+      ],
+      "pitfalls_or_warnings": [
+        "二维码并非多次进出凭证。"
+      ],
+      "structured_facts": {
+        "venue_zh": "澳门大赛车博物馆",
+        "venue_en": "Macao Grand Prix Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "澳门大赛车博物馆取票和核验",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "qr_for_collection": true,
+        "reentry": false,
+        "adult_required_age_lte": 12,
+        "last_entry": "17:30"
+      },
+      "sources": [
+        {
+          "url": "https://mgpm.macaotourism.gov.mo/zh-hans/about/ticketing",
+          "publisher": "澳门大赛车博物馆",
+          "tier": "S1",
+          "excerpt": "凭二维码于参观日当天到现场售票处或自助售票机领取门票"
+        },
+        {
+          "url": "https://mgpm.macaotourism.gov.mo/zh-hans/about/visit-notes",
+          "publisher": "澳门大赛车博物馆",
+          "tier": "S1",
+          "excerpt": "12岁或以下儿童须在成人陪同下才可进入博物馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

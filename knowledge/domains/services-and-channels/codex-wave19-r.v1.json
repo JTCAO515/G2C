@@ -1,0 +1,763 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave19-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r20.services_channels.gz-stay",
+      "domain": "services_channels",
+      "subtopic": "出入境咨询",
+      "tags": [
+        "出入境咨询",
+        "赣州外籍旅客",
+        "停居留证件",
+        "Ganzhou PSB"
+      ],
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "赣州问外国人停居留证件打哪个电话",
+      "title_en": "Finding the right Ganzhou contact for foreign stay documents",
+      "summary_zh": "赣州公安出入境业务本地号码8292932包括外国人在华停居留证件。移民局列市公安出入境接待大厅在章贡区长征大道29号。",
+      "summary_en": "Ganzhou police list local number 8292932 for exit-entry matters including foreigners' stay and residence documents. The city hall for these services is at 29 Changzheng Avenue, Zhanggong.",
+      "applicability": {
+        "who": "赣州外籍旅客",
+        "when": "赣州问外国人停居留证件打哪个电话",
+        "conditions": [
+          "赣州公安出入境业务本地号码8292932包括外国人在华停居留证件"
+        ],
+        "limitations": [
+          "号码按本地公布方式保留，未核实语言或即时受理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认受理地点，别误走户籍居住证窗口。",
+        "「我是外籍旅客，请问停留证件在哪个窗口办？」"
+      ],
+      "actionable_steps_en": [
+        "Check where to apply before joining the household registration line.",
+        "“Which desk handles a foreign visitor's stay document?”"
+      ],
+      "pitfalls_or_warnings": [
+        "号码按本地公布方式保留，未核实语言或即时受理。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "赣州出入境本地8292932",
+        "procedure": "市厅在章贡区长征大道29号"
+      },
+      "sources": [
+        {
+          "url": "https://gaj.ganzhou.gov.cn/gszgaj/c102809/202610/cb8385aefbc749b4a40899860d0f82f8.shtml",
+          "publisher": "赣州市公安局",
+          "tier": "S1",
+          "excerpt": "公安联系人按业务分列，外国人停居留证件属出入境。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n167/n262/index.html",
+          "publisher": "国家移民管理局英文网",
+          "tier": "S1",
+          "excerpt": "列章贡区长征大道29号接待大厅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r20.services_channels.gz-library-night",
+      "domain": "services_channels",
+      "subtopic": "公共阅读",
+      "tags": [
+        "公共阅读",
+        "赣州图书馆访客",
+        "新馆",
+        "自修区"
+      ],
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "赣州市图书馆晚上还有人工窗口吗",
+      "title_en": "Staffed services versus evening study at Ganzhou Library",
+      "summary_zh": "东江源大道50号新馆常规8:30–21:30，人工窗口一般17:30结束，夜间主要自助。周五下午及晚上闭馆整理。",
+      "summary_en": "At 50 Dongjiangyuan Avenue usual opening is 08:30–21:30. Desks generally close at 17:30 and evenings are mostly self-service. Closed Friday afternoon and evening.",
+      "applicability": {
+        "who": "赣州图书馆访客相关旅客",
+        "when": "赣州市图书馆晚上还有人工窗口吗",
+        "conditions": [
+          "东江源大道50号新馆常规8:30–21:30，人工窗口一般17:30结束，夜间主要自助"
+        ],
+        "limitations": [
+          "不推断晚间可办证或护照可自助。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "需人员协助先问0797-8403126。",
+        "「请问哪天有人能帮我办读者手续？」"
+      ],
+      "actionable_steps_en": [
+        "Call 0797-8403126 for staffed service.",
+        "“When can someone help me with reader registration?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断晚间可办证或护照可自助。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "周五下午及晚上闭馆",
+        "procedure": "平常人工窗口一般17:30结束"
+      },
+      "sources": [
+        {
+          "url": "https://www.ganzhou.gov.cn/zfxxgk/c144210/202612/e103d73009a84ce08ca407f5077c547c.shtml",
+          "publisher": "赣州市人民政府",
+          "tier": "S1",
+          "excerpt": "图书馆新馆列自助与人工服务时段和周五例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r20.services_channels.gz-art-split",
+      "domain": "services_channels",
+      "subtopic": "展馆咨询",
+      "tags": [
+        "展馆咨询",
+        "赣州旅客",
+        "美术馆主馆",
+        "博物馆新馆"
+      ],
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "赣州周五去美术馆还是博物馆",
+      "title_en": "Choosing the correct Ganzhou venue on Friday",
+      "summary_zh": "美术馆主馆在市图书馆三楼，周五全天闭馆，0797-8200998。市博物馆新馆在赣康路21号，周二至周日实名入馆，常规16:30停止入馆。",
+      "summary_en": "The main art museum on Floor 3 of the city library closes Fridays, phone 0797-8200998. The city museum at 21 Gankang Road normally admits registered visitors Tuesday to Sunday until 16:30.",
+      "applicability": {
+        "who": "赣州旅客",
+        "when": "赣州周五去美术馆还是博物馆",
+        "conditions": [
+          "美术馆主馆在市图书馆三楼，周五全天闭馆，0797-8200998"
+        ],
+        "limitations": [
+          "暑期有延时安排，不能把常规截止时间套至全年。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向博物馆0797-8681285确认护照登记及当日截止时间。",
+        "「我带的是外国护照，怎么实名入馆？」"
+      ],
+      "actionable_steps_en": [
+        "Ask 0797-8681285 about passport registration and today's cutoff.",
+        "“How should I register with a foreign passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "暑期有延时安排，不能把常规截止时间套至全年。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "美术馆主馆周五闭馆",
+        "procedure": "博物馆赣康路21号实名，护照问0797-8681285"
+      },
+      "sources": [
+        {
+          "url": "https://www.ganzhou.gov.cn/zfxxgk/c144210/202612/e103d73009a84ce08ca407f5077c547c.shtml",
+          "publisher": "赣州市人民政府",
+          "tier": "S1",
+          "excerpt": "赣州美术馆主馆与博物馆新馆地点、闭馆日和电话不同。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r20.services_channels.zy-two-halls",
+      "domain": "services_channels",
+      "subtopic": "出入境大厅",
+      "tags": [
+        "出入境大厅",
+        "遵义外籍旅客",
+        "播州",
+        "红花岗"
+      ],
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "遵义如何区分红花岗和播州出入境受理点",
+      "title_en": "Distinguishing two exit-entry offices in Zunyi",
+      "summary_zh": "国家移民管理局英文目录把红花岗分局列在共青大道城投大厦一层。播州分局另列在播南街道商贸城一带的Liuyan Road。",
+      "summary_en": "NIA lists Honghuagang's office on Floor 1 of Chengtou Mansion, Gongqing Avenue. The Bozhou office is on Liuyan Road in Shangmaocheng, Bonan Subdistrict.",
+      "applicability": {
+        "who": "遵义外籍旅客",
+        "when": "遵义如何区分红花岗和播州出入境受理点",
+        "conditions": [
+          "国家移民管理局英文目录把红花岗分局列在共青大道城投大厦一层"
+        ],
+        "limitations": [
+          "英文地址区名写法与厅名不一致，按厅名查，不能推断两厅通办或设英语席。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "用移民局政务服务平台办证机构查询确认可办事项、时间和电话。",
+        "「这个窗口受理外国人的停留证件吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the NIA office finder for the right service, hours and contact.",
+        "“Does this desk accept foreign stay document applications?”"
+      ],
+      "pitfalls_or_warnings": [
+        "英文地址区名写法与厅名不一致，按厅名查，不能推断两厅通办或设英语席。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "红花岗共青大道城投大厦一层，播州另址",
+        "procedure": "移民局机构查询复核办事范围和时间"
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n167/n262/index.html",
+          "publisher": "国家移民管理局英文网",
+          "tier": "S1",
+          "excerpt": "英文目录列红花岗分局共青大道城投大厦一层和播州分局Liuyan Road。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1598761/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "办证机构查询可核实受理地址时间电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r20.services_channels.zy-air-help",
+      "domain": "services_channels",
+      "subtopic": "机场问询",
+      "tags": [
+        "机场问询",
+        "遵义新舟机场旅客",
+        "国航",
+        "ZYI"
+      ],
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "遵义新舟机场先问票还是直接排托运",
+      "title_en": "Where to ask about a ticket at Zunyi Xinzhou Airport",
+      "summary_zh": "国航遵义指南将售票、问询列在航站楼一楼左边，值机和托运行李在一楼正中。",
+      "summary_en": "Air China's Zunyi guide puts ticket sales and enquiries on the left of Floor 1 and check-in and bag drop in the middle of that floor.",
+      "applicability": {
+        "who": "遵义新舟机场旅客",
+        "when": "遵义新舟机场先问票还是直接排托运",
+        "conditions": [
+          "国航遵义指南将售票、问询列在航站楼一楼左边，值机和托运行李在一楼正中"
+        ],
+        "limitations": [
+          "旧版航司指南，现场布局优先，未确认专属外语柜台或当日开放状态。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看当天航班指示，票务有疑问先问询再排队。",
+        "「请帮我确认这班飞机的值机柜台。」"
+      ],
+      "actionable_steps_en": [
+        "Check the day's signs and ask before queuing.",
+        "“Could you confirm the check-in counter for my flight?”"
+      ],
+      "pitfalls_or_warnings": [
+        "旧版航司指南，现场布局优先，未确认专属外语柜台或当日开放状态。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "国航指南问询在一楼左边",
+        "procedure": "一楼正中为值机托运，按现场复核"
+      },
+      "sources": [
+        {
+          "url": "https://m.airchina.com.cn/c/invoke/bdgl/zyi%40pgzhcn",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国航遵义乘机指南把售票问询与值机托运分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r20.services_channels.wh-bus",
+      "domain": "services_channels",
+      "subtopic": "交通咨询",
+      "tags": [
+        "交通咨询",
+        "威海旅客",
+        "公交集团",
+        "汽车站",
+        "12328"
+      ],
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "威海长途车站和市内公交问哪一边",
+      "title_en": "Choosing the right bus contact in Weihai",
+      "summary_zh": "威海交通局列威海汽车站本地电话5969369，威海公交集团5230950，交通运输服务监督热线12328。",
+      "summary_en": "Weihai lists local number 5969369 for the coach station and 5230950 for the city bus group. Transport service oversight uses 12328.",
+      "applicability": {
+        "who": "威海旅客",
+        "when": "威海长途车站和市内公交问哪一边",
+        "conditions": [
+          "威海交通局列威海汽车站本地电话5969369，威海公交集团5230950，交通运输服务监督热线12328"
+        ],
+        "limitations": [
+          "未确认韩语、实时余票或代售功能。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先分清长途与市内，提供站名、日期和方向。",
+        "「我要问长途客车发车站，请问找谁？」"
+      ],
+      "actionable_steps_en": [
+        "Identify coach or city service and give stop, date and direction.",
+        "“Whom do I ask about the coach departure station?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认韩语、实时余票或代售功能。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "威海汽车站本地5969369",
+        "procedure": "公交集团本地5230950"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.weihai.gov.cn/col/col14892/index.html",
+          "publisher": "威海市交通运输局",
+          "tier": "S1",
+          "excerpt": "交通局分别列汽车站、公交集团、交通运输服务监督。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r20.services_channels.wh-ferry",
+      "domain": "services_channels",
+      "subtopic": "客运电话",
+      "tags": [
+        "客运电话",
+        "威海船客",
+        "威东航运",
+        "海大客运"
+      ],
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "威海船票改动先分清承运公司",
+      "title_en": "Checking the operator before calling about a Weihai sailing",
+      "summary_zh": "威海交通局列威东航运本地电话5287268，海大客运本地电话5217469、5217468。",
+      "summary_en": "The city transport directory lists local number 5287268 for Weidong Shipping and 5217469 or 5217468 for Haida Passenger Transport.",
+      "applicability": {
+        "who": "威海船客相关旅客",
+        "when": "威海船票改动先分清承运公司",
+        "conditions": [
+          "威海交通局列威东航运本地电话5287268，海大客运本地电话5217469、5217468"
+        ],
+        "limitations": [
+          "不推定互办退票、当日开航或韩语接听。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "以票面公司名匹配，报日期和航次询问调整。",
+        "「票上是威东航运，今天去哪个柜台确认变更？」"
+      ],
+      "actionable_steps_en": [
+        "Match the printed operator and give sailing date and number.",
+        "“My ticket says Weidong. Where do I check a change today?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定互办退票、当日开航或韩语接听。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "威东航运本地5287268",
+        "procedure": "海大为另一单位5217469或5217468"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.weihai.gov.cn/col/col14892/index.html",
+          "publisher": "威海市交通运输局",
+          "tier": "S1",
+          "excerpt": "市交通局公开两家客运单位的不同服务电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r20.services_channels.wh-local-culture",
+      "domain": "services_channels",
+      "subtopic": "文旅分区",
+      "tags": [
+        "文旅分区",
+        "威海旅客",
+        "荣成",
+        "环翠",
+        "公共服务"
+      ],
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "威海市区与荣成的文旅咨询如何分流",
+      "title_en": "Tourism contacts for Weihai city and Rongcheng",
+      "summary_zh": "威海文化和旅游公共服务中心列0631-5312303。属地文旅局办公室另列荣成0631-7563000、环翠0631-5188309。",
+      "summary_en": "Weihai lists 0631-5312303 for its culture and tourism public service centre. District contacts are 0631-7563000 for Rongcheng and 0631-5188309 for Huancui.",
+      "applicability": {
+        "who": "威海旅客",
+        "when": "威海市区与荣成的文旅咨询如何分流",
+        "conditions": [
+          "威海文化和旅游公共服务中心列0631-5312303"
+        ],
+        "limitations": [
+          "官方通讯录为2023年公布，出行前请核实当前号码，不保证外语、售票或投诉立案。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报活动所在区市，请转具体主办方。",
+        "「活动在荣成，能帮我核实主办方的联系方式吗？」"
+      ],
+      "actionable_steps_en": [
+        "Give the event locality and request the organiser's contact.",
+        "“The event is in Rongcheng. Can you confirm the organiser's contact details?”"
+      ],
+      "pitfalls_or_warnings": [
+        "官方通讯录为2023年公布，出行前请核实当前号码，不保证外语、售票或投诉立案。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "荣成文旅局办公室0631-7563000",
+        "procedure": "威海公共服务中心0631-5312303"
+      },
+      "sources": [
+        {
+          "url": "https://wlj.weihai.gov.cn/art/2023/11/6/art_64053_424543.html",
+          "publisher": "威海市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "威海市文旅局列市级公共服务中心和荣成、环翠文旅局办公室。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r20.services_channels.sx-passport-card",
+      "domain": "services_channels",
+      "subtopic": "图书馆办证",
+      "tags": [
+        "图书馆办证",
+        "外籍读者",
+        "绍兴图书馆",
+        "passport"
+      ],
+      "cities": [
+        "shaoxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "绍兴图书馆用护照办读者证",
+      "title_en": "Applying with a passport at Shaoxing Library",
+      "summary_zh": "外籍读者可凭本人护照到一楼大厅总服务台申请，每人限一张。办证8:30–17:00，周一休息。",
+      "summary_en": "Foreign readers may apply with their own passport at the main desk on Floor 1. One card per person. Card service runs 08:30–17:00 except Monday.",
+      "applicability": {
+        "who": "外籍读者相关旅客",
+        "when": "绍兴图书馆用护照办读者证",
+        "conditions": [
+          "外籍读者可凭本人护照到一楼大厅总服务台申请，每人限一张"
+        ],
+        "limitations": [
+          "不把市民卡或信用免押条件推广到护照。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "特殊日期或押金先问0575-88338211。",
+        "「我只有护照，申请读者证需要押金吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check holiday opening or deposit terms at 0575-88338211.",
+        "“I have a passport. Is a deposit required for my card?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不把市民卡或信用免押条件推广到护照。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "本人护照可到一楼总服务台申请",
+        "procedure": "8:30至17:00，周一休息"
+      },
+      "sources": [
+        {
+          "url": "https://www.sxlib.com/sxlibjybzzn/index.htm",
+          "publisher": "绍兴图书馆",
+          "tier": "S1",
+          "excerpt": "外籍人士可持本人护照办证，每人一张，总服务台周一休。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r20.services_channels.sx-renew",
+      "domain": "services_channels",
+      "subtopic": "图书续借",
+      "tags": [
+        "图书续借",
+        "绍兴图书馆读者",
+        "借期",
+        "续借"
+      ],
+      "cities": [
+        "shaoxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "离开绍兴前提前续借从哪天算",
+      "title_en": "When an early renewal starts at Shaoxing Library",
+      "summary_zh": "绍兴图书馆图书借期30天，到期前可续一次，新的30天从办理日算。逾期未还会暂停借阅，归还超期书后恢复。",
+      "summary_en": "Shaoxing Library loans run 30 days. Renew once before expiry for 30 days from renewal. Overdue books suspend borrowing until returned.",
+      "applicability": {
+        "who": "绍兴图书馆读者相关旅客",
+        "when": "离开绍兴前提前续借从哪天算",
+        "conditions": [
+          "绍兴图书馆图书借期30天，到期前可续一次，新的30天从办理日算"
+        ],
+        "limitations": [
+          "不推定可以连续续借或从原到期日叠加。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在市馆续借后查看新日期，异地馆藏依当地馆规则。",
+        "「能帮我确认续借后的到期日吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the new due date. Other local libraries have their own lending rules.",
+        "“Can you confirm my new due date?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定可以连续续借或从原到期日叠加。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "期限前可续一次，自办理日起30天",
+        "procedure": "逾期暂停借阅至归还"
+      },
+      "sources": [
+        {
+          "url": "https://www.sxlib.com/sxlibjybzzn/index.htm",
+          "publisher": "绍兴图书馆",
+          "tier": "S1",
+          "excerpt": "到期前一次续借，自办理日算30天，超期暂停借阅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r20.services_channels.sx-loss",
+      "domain": "services_channels",
+      "subtopic": "读者证遗失",
+      "tags": [
+        "读者证遗失",
+        "绍兴图书馆读者",
+        "挂失",
+        "补证"
+      ],
+      "cities": [
+        "shaoxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "绍兴遗失用护照申请的读者证",
+      "title_en": "Losing a passport-based Shaoxing Library card",
+      "summary_zh": "到办证咨询处或登录图书馆网站挂失。挂失一周后可申请补证，先归还图书并结清超期费。",
+      "summary_en": "Report loss at the registration enquiry desk or via the library website. Replacement can be requested a week later after returning books and settling overdue fees.",
+      "applicability": {
+        "who": "绍兴图书馆读者相关旅客",
+        "when": "绍兴遗失用护照申请的读者证",
+        "conditions": [
+          "到办证咨询处或登录图书馆网站挂失"
+        ],
+        "limitations": [
+          "首次办证接受护照不证明补证材料相同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "补证栏列身份证或户口本原件及复印件，护照持有人先问0575-88338211。",
+        "「我原来用护照办证，补证要准备什么？」"
+      ],
+      "actionable_steps_en": [
+        "The replacement list names ID card or household register with copies. Passport users should call 0575-88338211.",
+        "“I registered with my passport. What do I need for replacement?”"
+      ],
+      "pitfalls_or_warnings": [
+        "首次办证接受护照不证明补证材料相同。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "官网或咨询处挂失，一周后可补",
+        "procedure": "先还清书及费用，护照补证材料另核"
+      },
+      "sources": [
+        {
+          "url": "https://www.sxlib.com/sxlibjybzzn/index.htm",
+          "publisher": "绍兴图书馆",
+          "tier": "S1",
+          "excerpt": "咨询处或官网挂失，一周后可补，需还清图书结清费用，补证材料未列护照。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r20.services_channels.gz-traffic-paper",
+      "domain": "services_channels",
+      "subtopic": "事故文书",
+      "tags": [
+        "事故文书",
+        "赣州旅客",
+        "事故认定书",
+        "交通管理"
+      ],
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "赣州离城前查询事故认定书领取",
+      "title_en": "Asking about an accident determination before leaving Ganzhou",
+      "summary_zh": "赣州公安将事故认定书领取和轻微事故快速理赔列入事故处理业务，本地电话8150239。车驾管8100163另管驾驶证和车辆事项。",
+      "summary_en": "Ganzhou lists local number 8150239 for accident determination collection and minor accident claim enquiries. Licence and vehicle matters use 8100163.",
+      "applicability": {
+        "who": "赣州旅客",
+        "when": "赣州离城前查询事故认定书领取",
+        "conditions": [
+          "赣州公安将事故认定书领取和轻微事故快速理赔列入事故处理业务，本地电话8150239"
+        ],
+        "limitations": [
+          "不可用于替代紧急报警，不保证办结或保险认赔。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "已处理的事故先问取件地点与本人证件要求。",
+        "「我很快要离开赣州，能确认事故认定书怎么领取吗？」"
+      ],
+      "actionable_steps_en": [
+        "For an existing case check collection location and ID requirements.",
+        "“I am leaving Ganzhou soon. How do I collect the determination?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不可用于替代紧急报警，不保证办结或保险认赔。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "认定书领取属事故处理8150239",
+        "procedure": "车驾管8100163不对应此事"
+      },
+      "sources": [
+        {
+          "url": "https://gaj.ganzhou.gov.cn/gszgaj/c102809/202610/cb8385aefbc749b4a40899860d0f82f8.shtml",
+          "publisher": "赣州市公安局",
+          "tier": "S1",
+          "excerpt": "事故处理和车驾管业务单列，事故认定书领取及轻微事故快速理赔在事故处理项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

@@ -7,12 +7,225 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/experiences-nightlife-family.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `08c508f22f88539a19e4c23567c059a01f3a2f3be89a1845387b70f80d332b62`
-- **Entries**: 93 (7 packs · 77 official_fact · 16 community_experience · S1=71, S2=6, S3=16)
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
+- **Domain SHA-256**: `35f46670ef688ed01e57ba07c7a5f0033fe6a22ddc58b9db7c83f8e16b0b23db`
+- **Entries**: 159 (12 packs · 143 official_fact · 16 community_experience · S1=137, S2=6, S3=16)
 - **Latest checked**: 2026-12-30
 
-## Entries (93)
+## Entries (159)
+
+### Where can I ask about coats and baby care at Macao Cultural Centre? (澳门文化中心带孩子和外套，入场前找哪些设施？)
+- **ID**: `cdx_a13.experiences_nightlife_family.ccm-foyer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: macau
+- **Summary (EN)**: The building has a cloakroom and nursing room. Arrive 15 minutes early as recommended. If leaving to care for a child, keep the ticket and follow staff instructions for readmission.
+- **Summary (ZH)**: 中心大楼设衣帽间和育婴室，建议提前15分钟到达。中途照护孩子时带好票并听从回场安排。
+- **Actionable steps**:
+  - Ask the cloakroom which items it can accept.
+  - Confirm nursing-room directions and when re-entry is possible.
+- **Pitfalls / warnings**:
+  - 未公布可收行李箱尺寸、收费或余位。育婴室不代表演出接待婴儿。
+- **Sources**:
+  - [S1] 澳门文化中心: https://www.ccm.gov.mo/visitingInfo
+
+### Does the Galaxy Arena backpack limit allow small suitcases? (银河综艺馆小登机箱能按背包尺寸进场吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.galaxy-luggage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: macau
+- **Summary (EN)**: Galaxy Arena bars suitcases of any size and baby strollers. Bags, backpacks and briefcases over 50 × 50 × 25 cm are also prohibited.
+- **Summary (ZH)**: 任何尺寸行李箱和婴儿车均在禁止清单内。手袋、背包、公文包超过50×50×25厘米也不允许携入。
+- **Actionable steps**:
+  - Identify the item type before measuring the bag.
+  - Arrange separate storage for a suitcase or stroller before travelling.
+- **Pitfalls / warnings**:
+  - 尺寸内的包仍须安检，未确认现场寄存能力。
+- **Sources**:
+  - [S1] 澳门银河: https://www.galaxymacau.com/galaxy-arena-guest-rules-and-regulations/
+
+### Can I collect Galaxy Arena tickets without the purchaser’s original ID? (澳门银河票房取票，没有购票人证件原件怎么办？)
+- **ID**: `cdx_a13.experiences_nightlife_family.galaxy-original` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: macau
+- **Summary (EN)**: For Galaxy Ticketing box-office pickup the purchaser must present original ID and may need photo identification. Orders placed as QR tickets appear in My Tickets in the booking account.
+- **Summary (ZH)**: 选择银河票房取票时，购票人须出示身份证明原件，可能另查带照片的身份证明。选择二维码电子票的订单在购票账户“My Tickets”查看。
+- **Actionable steps**:
+  - Check the delivery method and event-specific box office hours.
+  - Without original ID, ask official support. Do not assume a counter order can switch to a QR ticket.
+- **Pitfalls / warnings**:
+  - 未列明可用证件照片代验或保证可换取票方式。
+- **Sources**:
+  - [S1] 澳门银河: https://www.galaxymacau.com/galaxy-arena-terms-and-conditions-sale/?noRedirect=1
+  - [S1] 澳门银河: https://www.galaxymacau.com/ticketing-and-venue-ticket-sales/
+
+### How does a temporary exit affect Galaxy Arena readmission? (银河综艺馆临时出去，回场前还要扫票吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.galaxy-reentry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: macau
+- **Summary (EN)**: Some events prohibit re-entry. Where allowed, use the designated exit or scan procedure before leaving. Tickets are verified again on return. If a required re-entry scan is not completed correctly, readmission is refused without a refund.
+- **Summary (ZH)**: 有些活动不准再次入场。允许回场时也须离场前走指定出口或按规定扫码，返回时再核票。场次要求扫码而未正确完成时，不允许再入场，也不退款。
+- **Actionable steps**:
+  - Check permission before leaving.
+  - Keep each ticket and follow the staff-directed exit procedure.
+- **Pitfalls / warnings**:
+  - 仅指非紧急离场，活动方可能另有限制。
+- **Sources**:
+  - [S1] 澳门银河: https://www.galaxymacau.com/galaxy-arena-guest-rules-and-regulations/
+
+### Does a Galaxy Arena ticket override age limits or student checks? (银河综艺馆儿童有票就能进吗？学生票要带什么？)
+- **ID**: `cdx_a13.experiences_nightlife_family.galaxy-underage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: macau
+- **Summary (EN)**: Every guest needs a ticket and individual events may impose age limits. Discount tickets can require ID and evidence of age or student status. Underage refusal does not qualify for a refund under the terms.
+- **Summary (ZH)**: 无论年龄每人都要票，具体活动可另限年龄。优惠票可能核验身份和学生或年龄等资格。因低龄被拒，票务条款不予退款。
+- **Actionable steps**:
+  - Check the event’s age rules before buying for each guest.
+  - Bring accepted ID and supporting concession documents.
+- **Pitfalls / warnings**:
+  - 未发布适用于所有演出的统一最低年龄。
+- **Sources**:
+  - [S1] 澳门银河: https://www.galaxymacau.com/galaxy-arena-guest-rules-and-regulations/
+  - [S1] 澳门银河: https://www.galaxymacau.com/galaxy-arena-terms-and-conditions-sale/?noRedirect=1
+
+### Five minutes late in Zhengzhou: flying theatre or dome cinema? (河南省科技馆晚到五分钟，飞行影院和球幕影院一样吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.henan-cinema-gates` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: The flying theatre on north tower B1 checks tickets from ten minutes before showtime until the start. The dome on level 2 of the atrium sphere checks from 15 minutes before until ten minutes after the start.
+- **Summary (ZH)**: 飞行影院在北塔负一层，提前10分钟检票，开场停检。球幕影院在中庭球体二层，提前15分钟检票，开场后10分钟停检。
+- **Actionable steps**:
+  - Check the exact cinema before heading to the atrium or north tower.
+  - Present the correct film QR code and follow staff directions.
+- **Pitfalls / warnings**:
+  - 晚五分钟只有球幕尚在公告检票窗口，不能拿错场票互换。
+- **Sources**:
+  - [S1] 河南省科技馆: https://www.hstm.org.cn/cinema/introduce/index.html
+  - [S1] 河南省科技馆: https://www.hstm.org.cn/cinema/index.html?id=148
+
+### Can six visitors book one Henan science museum film in one WeChat account? (河南省科技馆约了入馆，家庭六人能一次订电影吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.henan-cinema-order` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: An online film booking requires same-day museum admission first. A WeChat account can buy five tickets per screening, one per ID. Children need named tickets too. Sales stop at showtime.
+- **Summary (ZH)**: 在线预约特效电影先要同日入馆预约。一个微信账号每场最多五张，每个证件同场限一张，儿童也须实名购票，开场停售。
+- **Actionable steps**:
+  - Check admission and attraction requirements for each person.
+  - For a larger party ask the museum about permitted arrangements before paying.
+- **Pitfalls / warnings**:
+  - 不把优待观众的现场窗口安排套用给所有人，也不保证六人有同场票。
+- **Sources**:
+  - [S1] 河南省科技馆: https://www.hstm.org.cn/cinema/introduce/index.html
+
+### Can I exchange an HK Phil ticket for the same programme at another venue? (港乐票买错日子，可以去另一场地换同一节目吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.hkphil-exchange` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Take an intact URBTIX ticket to an outlet to request another performance of the same programme at the same venue, subject to availability. The same or higher tier is possible with a per-ticket fee and any price difference.
+- **Summary (ZH)**: 城市售票网购入的港乐票可凭完整票券到售票点申请换至同场地同节目另一场，须有余票。可换同价或较高票档，较高票档须补差价，另有逐票手续费。
+- **Actionable steps**:
+  - Check for another date at the same venue and an eligible seat tier.
+  - Take the intact ticket to an outlet to check availability and fees.
+- **Pitfalls / warnings**:
+  - 不能保证跨场地、降价换票或其他售票渠道也适用。
+- **Sources**:
+  - [S1] 香港管弦乐团: https://www.hkphil.org/what-s-on/tickets/order-now
+  - [S1] 香港管弦乐团: https://www.hkphil.org/tc/what-s-on/tickets/order-now
+
+### What if my HK Phil venue has no ticket outlet or kiosk? (港乐演出场地没有售票点，能临开场才买和取吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.hkphil-kiosk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Where the venue lacks URBTIX counter or kiosk service, HK Phil lists a one-hour advance sales cutoff. Web, app or phone orders can use outlet or kiosk collection. Kiosks follow host venue hours.
+- **Summary (ZH)**: 演出场地没有城市售票网售票处或自助机时，港乐门票发售至演前一小时。网购、应用或电话订单可选城市售票网售票点或自助机领取，机器随所在场馆开放。
+- **Actionable steps**:
+  - Check the venue facilities and buy at least an hour ahead if service is unavailable.
+  - Check collection hours and allow travel time.
+- **Pitfalls / warnings**:
+  - 停售时间并非已购票领取期限。不能保证每个表演场地均能现场打印。
+- **Sources**:
+  - [S1] 香港管弦乐团: https://www.hkphil.org/tc/what-s-on/tickets/order-now
+  - [S1] 香港管弦乐团: https://www.hkphil.org/what-s-on/tickets/order-now
+
+### Can I wait until showtime to report a lost HK Phil ticket? (港乐城市售票网门票丢了，临开场才去票房来得及吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.hkphil-lost` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: For a lost URBTIX ticket, report the loss to police and apply to URBTIX customer service for a confirmation letter at least three working days before the concert.
+- **Summary (ZH)**: 港乐要求城市售票网购票者遗失门票后向警方报失，并至少于演出前三个工作天联系城市售票网客服申请报失确认信。
+- **Actionable steps**:
+  - Report the loss and count remaining working days.
+  - Contact URBTIX promptly for the letter and verify admission arrangements.
+- **Pitfalls / warnings**:
+  - 少于三个工作天的申请不受理，不保证凭支付截图入场。
+- **Sources**:
+  - [S1] 香港管弦乐团: https://www.hkphil.org/tc/what-s-on/tickets/order-now
+
+### Can a two-year-old sit on a lap without a Hubei science museum cinema ticket? (湖北省科技馆两岁孩子坐家长腿上能免影票吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.hubei-child-ticket` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: The paid special-effects cinemas require one ticket each, explicitly including children aged one and older. A guardian must accompany children. The venue advises caution for under-threes.
+- **Summary (ZH)**: 湖北省科技馆收费特效影院一人一票，明确包含1岁及以上儿童。儿童须由监护人陪同。馆方提示未满3岁谨慎选择。
+- **Actionable steps**:
+  - Check suitability for the specific cinema before buying seats.
+  - Show the order code at the cinema checkpoint ten minutes before the film.
+- **Pitfalls / warnings**:
+  - 不推断未满1岁免票或可入场，购票也不能替代项目适用条件。
+- **Sources**:
+  - [S1] 湖北省科技馆: https://www.hbstm.org.cn/webart/WebArtInfo/3691/?p=72
+
+### Can a Hubei science museum screening be rescheduled? (湖北省科技馆选错电影场次，可以直接改签吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.hubei-film-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: Tickets are tied to one cinema, film and session. No exchanges. For voluntary refunds, apply through the original channel at least five minutes before showtime with an unused ticket. The cinema handles cancellations or changes caused by maintenance separately.
+- **Summary (ZH)**: 影票限指定影院、影片和场次，不能改签。自愿退票须未使用，最迟在开场前5分钟按原渠道申请。因设备维护等导致停运、取消或调整放映，影院另办退票。
+- **Actionable steps**:
+  - Check whether the venue changed the session and keep its notice.
+  - If you chose the wrong time, request the refund early and check other available shows.
+- **Pitfalls / warnings**:
+  - 已核销票及已过开场时间的未核销票不适用普通退票，不保证下一场余票。
+- **Sources**:
+  - [S1] 湖北省科技馆: https://www.hbstm.org.cn/webart/WebArtInfo/3691/?p=72
+
+### Does a Hubei science museum film ticket cover the children’s gallery? (武汉湖北省科技馆影票能进馆吗？儿童展厅也包含吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.hubei-film-gallery` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: From 1 August 2026 a special-effects cinema ticket allows a museum visit on the same date without a separate general booking. The children’s gallery still needs its own reservation.
+- **Summary (ZH)**: 2026年8月1日起，已购特效影票可在观影当天进馆参观，不用另约普通入馆票。儿童展厅仍需单独预约。
+- **Actionable steps**:
+  - Use 特效影院入口 for your film and validate at the correct cinema.
+  - For the galleries show the purchase QR code at 团队通道 as directed. Reserve the children’s area separately.
+- **Pitfalls / warnings**:
+  - 这是武汉湖北省科技馆的规则，与郑州河南省科技馆不同。
+- **Sources**:
+  - [S1] 湖北省科技馆: https://www.hbstm.org.cn/webart/WebArtInfo/3691/?p=72
+
+### Is 120 cm a strict minimum at Huzhou Grand Theatre? (湖州大剧院身高不足1.2米一定不能入场吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.huzhou-child` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: huzhou
+- **Summary (EN)**: The house guide discourages attendance below 120 cm, with children’s plays excepted from that advice. The one-ticket-per-person rule still applies.
+- **Summary (ZH)**: 剧院的一般须知对低于1.2米的儿童用的是“不建议入场”，儿童剧除外。另有一人一票要求，儿童剧例外不能理解为免票。
+- **Actionable steps**:
+  - Confirm whether it is a children’s play and check its age and height terms.
+  - Prepare one valid ticket per person.
+- **Pitfalls / warnings**:
+  - 具体节目可能另有限制，不能由一般建议保证入场。
+- **Sources**:
+  - [S1] 湖州大剧院管理中心: https://hzdjy.huzhou.gov.cn/tpxw/20241129/i3967924.html
+
+### Can latecomers go straight to their assigned seats in Huzhou? (湖州大剧院迟到还能直接走到原座吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.huzhou-interval` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: huzhou
+- **Summary (EN)**: Latecomers should wait for a break between acts and use a nearby seat. Keep the ticket during intermission or a temporary exit.
+- **Summary (ZH)**: 迟到者应等幕间进场并就近入座。中场休息或需暂离剧院时须带好票券。
+- **Actionable steps**:
+  - Ask the usher when late seating is possible.
+  - Keep the ticket and confirm re-entry before leaving.
+- **Pitfalls / warnings**:
+  - 未承诺无幕间的演出设补入点，持票不保证随时再进。
+- **Sources**:
+  - [S1] 湖州大剧院管理中心: https://hzdjy.huzhou.gov.cn/tpxw/20241129/i3967924.html
+
+### Can a child use a screenshot for a Ningxia dome screening? (宁夏科技馆看穹幕电影，孩子要约座吗？截图能验票吗？)
+- **ID**: `cdx_a13.experiences_nightlife_family.ningxia-cinema-code` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yinchuan
+- **Summary (EN)**: Ningxia’s 4D and dome cinemas require a booking for each seat, including children. Use the official WeChat account 30 minutes before the film and present the QR code 10 minutes before it starts. Screenshots are invalid.
+- **Summary (ZH)**: 宁夏科技馆4D和穹幕影院一人一座，儿童须预约。馆方指引为开场前30分钟通过官微预约，开场前10分钟凭二维码观影，截图无效。
+- **Actionable steps**:
+  - Reserve each viewer’s seat in 宁夏科技馆 on WeChat.
+  - Open the booking code itself at check-in.
+- **Pitfalls / warnings**:
+  - 入馆预约不保证有影片名额，排片须另查。
+- **Sources**:
+  - [S1] 宁夏回族自治区科学技术协会: https://www.nxdzkj.org.cn/kxpjxb/xqmkxszxd/kpcg/202506/t20250617_1011284.html
 
 ### Collecting tickets for an evening show at Beijing Performing Arts Centre (北京艺术中心晚场取票，别把取票处当演出地址)
 - **ID**: `cdx_a2.experiences_nightlife_family.bpac-ticket-collection` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
@@ -174,6 +387,318 @@
   - 不表示仍可购买早鸟票，有码不保证当天有名额。
 - **Sources**:
   - [S1] 上海博物馆: https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00005037
+
+### English audio equipment at Shanghai Museum East (上博东馆英文智能语音机含特展吗？)
+- **ID**: `cdx_a23.experiences_nightlife_family.east-audio` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Foreign-language audio sets for permanent displays cost CNY 40 each. Special exhibitions cost extra. Rent without a deposit at a staffed or self-service point. Headphones and a lanyard are included.
+- **Summary (ZH)**: 常设展外文智能语音机每套40元，特展另收费。可人工或自助免押租用，附耳机和挂绳。
+- **Actionable steps**:
+  - Foreign-language audio sets for permanent displays cost CNY 40 each. Special exhibitions cost extra.
+  - Rent without a deposit at a staffed or self-service point. Headphones and a lanyard are included.
+- **Pitfalls / warnings**:
+  - 不适用于AR眼镜或智慧导览柜。
+- **Sources**:
+  - [S1] 上海博物馆: https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east
+
+### Passport only at a Shanghai Museum East smart guide locker (上博东馆智慧导览柜只带护照怎么办？)
+- **ID**: `cdx_a23.experiences_nightlife_family.east-smart` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The smart guide locker lists a Chinese ID card for deposit-free rental. Passport support is unconfirmed. For selected permanent exhibits use the free East guide on the museum’s WeChat account.
+- **Summary (ZH)**: 智慧导览柜自助免押租用列明凭身份证，护照适配未确认。可用上博微信公众号的东馆导览免费听常设展重点展品。
+- **Actionable steps**:
+  - The smart guide locker lists a Chinese ID card for deposit-free rental. Passport support is unconfirmed.
+  - For selected permanent exhibits use the free East guide on the museum’s WeChat account.
+- **Pitfalls / warnings**:
+  - 免费内容不覆盖全部展品。
+- **Sources**:
+  - [S1] 上海博物馆: https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east
+
+### First-time organisational bookings in Henan (河南省科技馆首次团体预约要留几步？)
+- **ID**: `cdx_a23.experiences_nightlife_family.group-account` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: Register the organisation on the official site and wait for approval. Apply online up to seven days ahead and await confirmation for each visit. No on-site group bookings.
+- **Summary (ZH)**: 首次用机构信息在官网注册并通过审核。每次最早提前7日在线申请并等确认，现场不受理。
+- **Actionable steps**:
+  - Register the organisation on the official site and wait for approval.
+  - Apply online up to seven days ahead and await confirmation for each visit. No on-site group bookings.
+- **Pitfalls / warnings**:
+  - 注册成功不等于入馆确认。
+- **Sources**:
+  - [S1] 河南省科技馆: https://www.hstm.org.cn/audienceService/tickets/index.html
+
+### How do Henan museum groups check in? (河南省科技馆团队如何通过入口？)
+- **ID**: `cdx_a23.experiences_nightlife_family.group-check` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: Enter together at the confirmed time and entrance. General instructions require the leader’s ID and booking QR code. The group rules also require the original ID and a stamped group undertaking. Use East Gate 1 unless notified otherwise.
+- **Summary (ZH)**: 河南省科技馆团队须按确认时段和通道整团入馆。一般入馆说明要求核验领队身份证并扫领队预约码。团队须知另要求领队携身份证原件及加盖公章的《团队参观承诺书》，通常从东1号门进馆。
+- **Actionable steps**:
+  - Meet at the confirmed time and entrance, normally East Gate 1.
+  - The leader should bring the original ID, booking code and stamped group undertaking. Enter together as directed.
+- **Pitfalls / warnings**:
+  - 外国领队替代证件未说明。
+- **Sources**:
+  - [S1] 河南省科技馆: https://www.hstm.org.cn/audienceService/tickets/index.html
+
+### Missed a Tongmeng play session in Henan? (河南省科技馆童梦乐园没赶上如何取消？)
+- **ID**: `cdx_a23.experiences_nightlife_family.hall-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: Request a hall ticket refund before 20:00 on the visit date. A late request counts as a no-show. Three no-shows block reservations for 90 days. Film deadlines differ.
+- **Summary (ZH)**: 展厅票请在参观日20:00前申请退票，逾期计失约。累计失约三次将有90天无法预约，勿套用电影退票时限。
+- **Actionable steps**:
+  - Request a hall ticket refund before 20:00 on the visit date. A late request counts as a no-show.
+  - Three no-shows block reservations for 90 days. Film deadlines differ.
+- **Pitfalls / warnings**:
+  - 不能据此承诺现场换到下午场。
+- **Sources**:
+  - [S1] 河南省科技馆: https://www.hstm.org.cn/audienceService/tickets/index.html
+
+### Beijing Planetarium group registration (北京天文馆团体门槛及登记)
+- **ID**: `cdx_a23.experiences_nightlife_family.planet-group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Group tickets start at 30 people. Complete registration at least three days in advance. Leave a request under group reservations on the planetarium ticketing service account.
+- **Summary (ZH)**: 团体票须30人起，至少提前3天完成预约登记。可在北京天文馆票务平台服务号的团体预约栏留言。
+- **Actionable steps**:
+  - Group tickets start at 30 people. Complete registration at least three days in advance.
+  - Leave a request under group reservations on the planetarium ticketing service account.
+- **Pitfalls / warnings**:
+  - 留言不保证锁位。
+- **Sources**:
+  - [S1] 北京天文馆: https://www.bjp.org.cn/xwzx/gndt/4028c1369dd5b6c5019dd807c1260019.shtml
+
+### Booking a Beijing Planetarium public lecture (北京天文馆公益讲座怎样报名？)
+- **ID**: `cdx_a23.experiences_nightlife_family.planet-talk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Reserve free talks through the homepage under Activity Registration and Public Activities. Check the official account for irregular programme updates.
+- **Summary (ZH)**: 免费公益讲座需要预约，首页进入活动报名再选公益活动。讲座不定期更新，先看公众号推送。
+- **Actionable steps**:
+  - Reserve free talks through the homepage under Activity Registration and Public Activities.
+  - Check the official account for irregular programme updates.
+- **Pitfalls / warnings**:
+  - 不保证展厅票自动留座。
+- **Sources**:
+  - [S1] 北京天文馆: https://www.bjp.org.cn/xwzx/gndt/4028c1369dd5b6c5019dd807c1260019.shtml
+
+### Suzhou Museum group receiver deposits (苏博本馆团队助手接收器如何归还？)
+- **ID**: `cdx_a23.experiences_nightlife_family.team-device` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Leave an identity credential on deposit for the group listening system. Return the receiver and reclaim your credential after the tour. Loss or damage requires compensation.
+- **Summary (ZH)**: 使用团队助手设备需押存身份凭证。参观结束归还接收器并领回凭证，遗失损坏照价赔偿。
+- **Actionable steps**:
+  - Leave an identity credential on deposit for the group listening system.
+  - Return the receiver and reclaim your credential after the tour. Loss or damage requires compensation.
+- **Pitfalls / warnings**:
+  - 不指定必须押护照，也不套用AR机规则。
+- **Sources**:
+  - [S1] 苏州博物馆: https://www.szmuseum.com/News/Index/OpenGuide
+
+### Can one person queue for Suzhou Museum volunteer receivers? (苏博本馆志愿讲解领设备能代排吗？)
+- **ID**: `cdx_a23.experiences_nightlife_family.volunteer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: For a scheduled volunteer tour, queue and register in person. Each person collects one device. Proxy collection is not allowed.
+- **Summary (ZH)**: 定时义务讲解需本人排队、登记个人信息。每人领取一台，不能代领。
+- **Actionable steps**:
+  - For a scheduled volunteer tour, queue and register in person.
+  - Each person collects one device. Proxy collection is not allowed.
+- **Pitfalls / warnings**:
+  - 不承诺设备余量。
+- **Sources**:
+  - [S1] 苏州博物馆: https://www.szmuseum.com/News/Index/OpenGuide
+
+### Collecting tickets for a confirmed Wetland Adventure group (香港湿地探索确认书能当门票吗？)
+- **ID**: `cdx_a23.experiences_nightlife_family.wet-confirm` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Confirmed groups have reserved park tickets and need no separate online or fax reservation. Bring the confirmation to the park ticket office on the day to collect and pay.
+- **Summary (ZH)**: 确认团体获预留公园门票，无需另网上或传真预订。活动当天带确认书到公园票务处取票及付款。
+- **Actionable steps**:
+  - Confirmed groups have reserved park tickets and need no separate online or fax reservation.
+  - Bring the confirmation to the park ticket office on the day to collect and pay.
+- **Pitfalls / warnings**:
+  - 确认书不代表免入场费。
+- **Sources**:
+  - [S1] 香港渔农自然护理署: https://wetlandpark.gov.hk/tc/education/wetland-adventure
+
+### Wetland Adventure after a group shrinks (香港湿地探索临时减员后还能成团吗？)
+- **ID**: `cdx_a23.experiences_nightlife_family.wet-size` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Each Wetland Adventure tour requires 15 to 40 people, including at least one accompanying leader or staff member aged 18 or over. Each organisation gets one slot per day. An existing booking may be cancelled if numbers fall outside the range. Check with the park.
+- **Summary (ZH)**: 湿地探索每团须15至40人，至少包括一名年满18岁的随行领队或职员。同一团体每天只安排一个导赏时段。人数不符可能取消已预约服务，及时向公园核实。
+- **Actionable steps**:
+  - Check the headcount and confirm at least one accompanying leader or staff member is 18 or over.
+  - Contact the park promptly if numbers fall short. Confirmed tours may be cancelled.
+- **Pitfalls / warnings**:
+  - 不保证补位或拆团获批。
+- **Sources**:
+  - [S1] 香港渔农自然护理署: https://wetlandpark.gov.hk/tc/education/wetland-adventure
+
+### Museum entry after a Xianghu lecture (河南省科技馆象湖科学讲坛和参观预约)
+- **ID**: `cdx_a23.experiences_nightlife_family.xianghu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: Book the lecture under activity tickets and use the assigned entrance. After the event you can visit without a separate admission reservation.
+- **Summary (ZH)**: 在票务预约的活动票栏预约讲坛，走指定通道。结束后可免预约进馆参观。
+- **Actionable steps**:
+  - Book the lecture under activity tickets and use the assigned entrance.
+  - After the event you can visit without a separate admission reservation.
+- **Pitfalls / warnings**:
+  - 不包含付费电影及其他展厅。
+- **Sources**:
+  - [S1] 河南省科技馆: https://www.hstm.org.cn/audienceService/tickets/index.html
+
+### Collecting Beijing Performing Arts Centre tickets without a working phone (北京艺术中心手机没电如何自取？)
+- **ID**: `cdx_a25.experiences_nightlife_family.bpac-counter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Give the counter your order number or the booking phone number. For named shows present the original booking ID and show ticket together.
+- **Summary (ZH)**: 自取可向窗口提供订单号或订票人手机号。实名制观演还需出示购票所用身份证件原件和演出票。
+- **Actionable steps**:
+  - Give the counter your order number or the booking phone number.
+  - For named shows present the original booking ID and show ticket together.
+- **Pitfalls / warnings**:
+  - 订单号不代替实名证件，不承诺仅凭护照可用自助机。
+- **Sources**:
+  - [S1] 北京艺术中心: https://bpac.chncpa.org/cjwt/
+
+### Early arrival for opera in Beijing’s sub-centre (北京艺术中心歌剧院提前到达选哪个厅？)
+- **ID**: `cdx_a25.experiences_nightlife_family.bpac-opera` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Opera guests may use either hall. The east checkpoint opens 90 minutes before curtain and the west one at 10:00. The general FAQ also lists ticket checks from 90 minutes before curtain. Confirm early access with staff.
+- **Summary (ZH)**: 歌剧院观众可走东厅或西厅。东厅检票口演前90分钟开放，西厅检票口10时开放。通用问答另列演前90分钟开始检票，提前抵达请向现场确认。
+- **Actionable steps**:
+  - Check the performance time and hall.
+  - The west checkpoint opens at 10:00. Ask staff when ticket checks and seating begin for your performance.
+- **Pitfalls / warnings**:
+  - 不保证10时可以进入观众席。
+- **Sources**:
+  - [S1] 北京艺术中心: https://bpac.chncpa.org/cjwt/
+
+### West garage access to Beijing Performing Arts Centre (北京艺术中心西侧H区停车后怎样走？)
+- **ID**: `cdx_a25.experiences_nightlife_family.bpac-west` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: West B1 zone H has no direct indoor connection. Take the lift to street level and enter West Hall from outside. For an indoor approach go down to B2 zone A for the drama, small theatre and opera venues.
+- **Summary (ZH)**: 西侧B1的H区无法室内直达，可乘直梯上地面从室外进西厅。想全程室内可下B2到A区，该区直通戏剧场、小剧场和歌剧院方向。
+- **Actionable steps**:
+  - West B1 zone H has no direct indoor connection. Take the lift to street level and enter West Hall from outside.
+  - For an indoor approach go down to B2 zone A for the drama, small theatre and opera venues.
+- **Pitfalls / warnings**:
+  - 不把G区演出日开放当成每天通道。
+- **Sources**:
+  - [S1] 北京艺术中心: https://bpac.chncpa.org/cjwt/
+
+### Changing a single-use Universal Express date the night before (单日单次环球优速通明天用，今晚能改吗？)
+- **ID**: `cdx_a25.experiences_nightlife_family.express-date` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: For a regular standalone single-use Express pass, changes stop at midnight two days before the visit and refunds remain free through 23:59 the night before. No refund or change is available on the visit date. Trial and bundle rules differ.
+- **Summary (ZH)**: 普通单日单次环球优速通单品在到访日前两天零时起至前夜23:59不能改期，仍可免费退款。到访当天不可退改。试运行产品和组合票另有规则。
+- **Actionable steps**:
+  - From 00:00 two days ahead through 23:59 the night before, date changes stop but refunds are free.
+  - Check new stock first. No refund or change is available on the visit date.
+- **Pitfalls / warnings**:
+  - 不适用试运行优速通、入园票或组合产品。
+- **Sources**:
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/content/tc
+
+### Show access with Beijing’s single-use Universal Express (单日单次环球优速通包含哪些演出权益？)
+- **ID**: `cdx_a25.experiences_nightlife_family.express-seat` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Only listed attractions have this lane. Each listed show offers one priority seating opportunity. Arrange park admission and parking separately.
+- **Summary (ZH)**: 仅指定项目有独立通道，所列演出各有一次优先就座机会。另备主题公园门票，停车也不包含。
+- **Actionable steps**:
+  - Only listed attractions have this lane. Each listed show offers one priority seating opportunity.
+  - Arrange park admission and parking separately.
+- **Pitfalls / warnings**:
+  - 不保证指定座位或全部演出通用。
+- **Sources**:
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/content/tc
+
+### Can a friend use the rest of my Beijing Universal Express pass? (北京环球优速通可以把剩余项目给同行者吗？)
+- **ID**: `cdx_a25.experiences_nightlife_family.express-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Universal Express is tied to a date and your own ID. It cannot be transferred. Use eligible benefits that day without a separate time reservation.
+- **Summary (ZH)**: 优速通指定入园日，登记本人证件，不可转让。适用范围内当日使用，无需另约具体时刻。
+- **Actionable steps**:
+  - Universal Express is tied to a date and your own ID. It cannot be transferred.
+  - Use eligible benefits that day without a separate time reservation.
+- **Pitfalls / warnings**:
+  - 不表示每个项目可重复使用。
+- **Sources**:
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/contact/faq
+
+### Accessible and minder seats at Galaxy Arena (银河综艺馆陪护席和无障碍席可当普通连座买吗？)
+- **ID**: `cdx_a25.experiences_nightlife_family.galaxy-minder` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: macau
+- **Summary (EN)**: Accessible and minder places are reserved for wheelchair users and their accompanying carers. Use the seat on your ticket unless the event specifies free seating.
+- **Summary (ZH)**: 无障碍席和陪护席指定给依靠轮椅行动的观众及其陪护。除自由入座场次外按票面指定座位入座。
+- **Actionable steps**:
+  - Accessible and minder places are reserved for wheelchair users and their accompanying carers.
+  - Use the seat on your ticket unless the event specifies free seating.
+- **Pitfalls / warnings**:
+  - 不推断普通观众可占用空出的陪护席。
+- **Sources**:
+  - [S1] 澳门银河: https://www.galaxymacau.com/galaxy-arena-guest-rules-and-regulations/
+
+### Manual entry checks at Universal Beijing (北京环球不使用人像比对怎样入园？)
+- **ID**: `cdx_a25.experiences_nightlife_family.manual-check` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: For covered ticket products ask Guest Services to opt out of facial comparison. Show your identity document for manual eligibility verification.
+- **Summary (ZH)**: 涉及人像比对的特定门票，可到游客服务处选择不用该程序。出示身份证件，由工作人员人工核验入园资格。
+- **Actionable steps**:
+  - For covered ticket products ask Guest Services to opt out of facial comparison.
+  - Show your identity document for manual eligibility verification.
+- **Pitfalls / warnings**:
+  - 仍需有效票证，不能免核验。
+- **Sources**:
+  - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/photo-validation2
+
+### When a phone cannot display an M+ event ticket (M+活动电子票打不开怎么办？)
+- **ID**: `cdx_a25.experiences_nightlife_family.mplus-offline` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Staff can scan the mobile ticket or confirmation email. Printing is optional. If you cannot access the original at the museum, ask the Ground Floor Information Desk.
+- **Summary (ZH)**: 正常检票可扫手机电子票或确认邮件，无需打印。到馆无法打开原票，前往地面层（G层）咨询处求助。
+- **Actionable steps**:
+  - Staff can scan the mobile ticket or confirmation email. Printing is optional.
+  - If you cannot access the original at the museum, ask the Ground Floor Information Desk.
+- **Pitfalls / warnings**:
+  - 不承诺凭姓名放行或补发。
+- **Sources**:
+  - [S1] M+: https://www.mplus.org.hk/en/frequently-asked-questions/
+
+### Can M+ change assigned seats? (M+活动主办方可以临时调整座位吗？)
+- **ID**: `cdx_a25.experiences_nightlife_family.mplus-seating` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: M+ or its event partners may substitute seats if reasonably required for staging. Check the ticket value. Replacement seats must be worth at least that amount.
+- **Summary (ZH)**: 活动舞台布置合理需要时，场方或活动伙伴可提供替代座。替代座价值不得低于票载价值，现场核对票面。
+- **Actionable steps**:
+  - M+ or its event partners may substitute seats if reasonably required for staging.
+  - Check the ticket value. Replacement seats must be worth at least that amount.
+- **Pitfalls / warnings**:
+  - 不允许自行换区或保证相同排数。
+- **Sources**:
+  - [S1] M+: https://www.mplus.org.hk/en/terms-and-conditions/
+
+### Returning after leaving an HK Phil concert (港乐中途离席还能回原座吗？)
+- **ID**: `cdx_a25.experiences_nightlife_family.phil-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Late arrivals wait for intermission or a suitable pause. HK Phil may deny late entry or readmission after leaving. Ask the usher about return arrangements before stepping out.
+- **Summary (ZH)**: 迟到须等中场或适当停顿，港乐可拒绝迟到及中途离席者入场。离席前先向带位员确认回场安排。
+- **Actionable steps**:
+  - Late arrivals wait for intermission or a suitable pause. HK Phil may deny late entry or readmission after leaving.
+  - Ask the usher about return arrangements before stepping out.
+- **Pitfalls / warnings**:
+  - 手持原票也不保证回场。
+- **Sources**:
+  - [S1] 香港管弦乐团: https://www.hkphil.org/what-s-on/tickets/order-now
+
+### HK Phil electronic subscription swaps (港乐电子套票换场的免费次数与期限)
+- **ID**: `cdx_a25.experiences_nightlife_family.phil-sub-swap` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: One free swap per subscription ticket is available for another performance of the same programme at the same venue if seats remain. Apply at least five working days before the concert.
+- **Summary (ZH)**: 每张电子套票可免费换一次，仅同节目同场地其他场次有余票时适用。至少在音乐会前五个工作日提交申请。
+- **Actionable steps**:
+  - One free swap per subscription ticket is available for another performance of the same programme at the same venue if seats remain.
+  - Apply at least five working days before the concert.
+- **Pitfalls / warnings**:
+  - 不套用城市售票网散票规则。
+- **Sources**:
+  - [S1] 香港管弦乐团: https://www.hkphil.org/what-s-on/tickets/ticketing-services/ticketing-service-for-subscription-electronic-tickets
 
 ### Are the two January Changsha Symphony concerts at the same venue? (长沙交响乐团1月8日和9日演出在同一地点吗？)
 - **ID**: `cdx_a5.experiences_nightlife_family.changsha-january-venues` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-10
@@ -351,6 +876,361 @@
   - 此座位规则不适用于主秀，也不证明附加节目每晚演出。
 - **Sources**:
   - [S1] 宋城演艺: https://songcn.com/park/8
+
+### Which Beijing Performing Arts Centre activities suit a 110 cm child? (北京艺术中心身高110厘米能看演出、艺术活动还是参观？)
+- **ID**: `cdx_a9.experiences_nightlife_family.bpac-height-by-product` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Standard shows exclude children 120 cm or shorter. Arts activities exclude those 100 cm or shorter. At 110 cm the child clears the arts-activity height rule. These height limits do not apply to sightseeing.
+- **Summary (ZH)**: 通常演出不接待1.2米及以下儿童，艺术活动不接待1米及以下儿童。110厘米符合艺术活动的一般身高条件，普通参观没有这两条身高限制。
+- **Actionable steps**:
+  - Check whether the listing is 演出, 艺术活动 or 参观.
+  - Check event exceptions and reservation requirements before deciding.
+- **Pitfalls / warnings**:
+  - 有特别说明按场次执行，参观无身高限制不代表免预约。
+- **Sources**:
+  - [S1] 北京艺术中心: https://bpac.chncpa.org/cjwt/
+
+### Can I cancel a Beijing Performing Arts Centre order for the wrong date? (北京艺术中心选错场次，未支付和已支付怎么办？)
+- **ID**: `cdx_a9.experiences_nightlife_family.bpac-unpaid-order` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The centre’s FAQ permits cancellation of unpaid orders and automatic cancellation after 20 minutes without payment. The same process cannot cancel a successfully paid order.
+- **Summary (ZH)**: 按中心官网问答，未支付订单可自行取消，提交20分钟未付会自动取消。已支付成功的订单不可按此流程取消。
+- **Actionable steps**:
+  - Check 我的订单 under 我的大剧院 for payment status.
+  - Cancel an unpaid order before reselecting. For a paid ticket, check the event terms with the box office.
+- **Pitfalls / warnings**:
+  - 不适用于另有公告的停演或延期处理，未保证重新下单仍有原座。
+- **Sources**:
+  - [S1] 北京艺术中心: https://bpac.chncpa.org/cjwt/
+
+### Does a 110 cm child meet the January 2027 Year of the Goat concert limit? (广州大剧院2027年1月羊年音乐会，身高110厘米能进吗？)
+- **ID**: `cdx_a9.experiences_nightlife_family.guangzhou-child-exception` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-17
+- **Cities**: guangzhou
+- **Summary (EN)**: For the 19:30 音你而喜 concerts on 15 and 16 January 2027 at the Opera Hall, the event page excludes children below 100 cm. A 110 cm child meets the height condition and needs a full ticket.
+- **Summary (ZH)**: 歌剧厅1月15、16日19:30的“音你而喜”专页写明，低于1米不能入场，所有观众含儿童一人一票、儿童全票。110厘米符合该场身高条件。
+- **Actionable steps**:
+  - Match the title, date and Opera Hall to the booking.
+  - Arrange a separate ticket for the child and arrive 30 minutes early.
+- **Pitfalls / warnings**:
+  - 这两场按专页，不把1米标准推广到全院。
+- **Sources**:
+  - [S1] 广州大剧院: https://www.gzdjy.org/piao/4/24250.html
+  - [S1] 广州大剧院: https://www.gzdjy.org/index.html
+
+### Can my family change levels inside Guangzhou Opera House? (广州大剧院歌剧厅能跨楼层和家人坐一起吗？)
+- **ID**: `cdx_a9.experiences_nightlife_family.guangzhou-floor` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Use the level and seat on your ticket. The orchestra pit and first two rows of section A are flat. Front railings on levels 2 and 3 or side and rear seating can affect sightlines, including surtitles.
+- **Summary (ZH)**: 观众只能进入票面楼层并对号入座。歌剧厅乐池及A区前两排无阶梯，二、三楼前排有栏杆，边后座也可能影响字幕视线。
+- **Actionable steps**:
+  - Choose the same level and check seat numbers before paying.
+  - Check the language and sightline for that production with the theatre.
+- **Pitfalls / warnings**:
+  - 视线提示不表示该场一定有外语字幕。
+- **Sources**:
+  - [S1] 广州大剧院: https://www.gzdjy.org/index.html
+
+### How long are selected seats held for Guangzhou’s January 2027 family concert? (广州羊年音乐会选座后能一直留座到开演吗？)
+- **ID**: `cdx_a9.experiences_nightlife_family.guangzhou-online-cutoff` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-17
+- **Cities**: guangzhou
+- **Summary (EN)**: For the 19:30 concerts on 15 and 16 January 2027, pay within 15 minutes to retain selected seats. Online sales end one hour before the show. Coupons cannot be redeemed offline under the listing.
+- **Summary (ZH)**: 2027年1月15、16日19:30羊年音乐会选座后须15分钟内完成支付，线上提前1小时停售。线下暂不能核销优惠券。
+- **Actionable steps**:
+  - Check both deadlines. Seat selection alone does not confirm a purchase.
+  - For collection at the theatre ticket centre, enter the collector’s name and contact details in the order.
+- **Pitfalls / warnings**:
+  - 线上停售、保留座位和取票是三件事。未公布自取证件清单。
+- **Sources**:
+  - [S1] 广州大剧院: https://www.gzdjy.org/piao/4/24250.html
+
+### Can a payment record replace a lost Guangzhou Opera House ticket stub? (广州大剧院纸票副券丢了，能用付款记录补办吗？)
+- **ID**: `cdx_a9.experiences_nightlife_family.guangzhou-stub` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: The theatre requires the performance ticket. A ticket lost or damaged by the holder, or missing its stub, cannot be used for admission. Standard rules offer no replacement.
+- **Summary (ZH)**: 剧院通用须知要求持演出票入场。个人原因丢失、损毁票券或遗失副券无法进场，常规规则不提供挂失补办。
+- **Actionable steps**:
+  - Keep the ticket and stub intact, or make sure the electronic ticket opens.
+  - Ask the box office about damage before queuing. Do not rely on a payment screenshot.
+- **Pitfalls / warnings**:
+  - 不能保证付款截图、订单号或身份证件可替代票券。
+- **Sources**:
+  - [S1] 广州大剧院: https://www.gzdjy.org/index.html
+
+### Where can I leave bulky items before a Hong Kong Cultural Centre show? (香港文化中心开场前，带大件物品去哪儿？)
+- **ID**: `cdx_a9.experiences_nightlife_family.hkcc-cloakroom` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Ask at the cloakroom in the centre foyer about large items. The venue recommends arriving 10–15 minutes before the start. Latecomers wait for an appropriate break or interval.
+- **Summary (ZH)**: 文化中心大堂设衣帽间，可查询大件物品寄存。场方建议提前10至15分钟到场，迟到须等待合适间隙或中场。
+- **Actionable steps**:
+  - Ask the foyer cloakroom whether it accepts your item. Allow extra queueing time.
+  - If late, wait for an usher. Specific shows may have stricter rules.
+- **Pitfalls / warnings**:
+  - 未核实收费、箱子尺寸和余位。特别节目另看主办方迟到限制。
+- **Sources**:
+  - [S1] 香港康乐及文化事务署（香港文化中心）: https://www.lcsd.gov.hk/en/hkcc/aboutus/attendingaperformance.html
+  - [S1] 香港康乐及文化事务署（香港文化中心）: https://www.lcsd.gov.hk/sc/hkcc/aboutus/attendingaperformance.html
+
+### Does my ticket guarantee re-entry at Hong Kong Cultural Centre? (香港文化中心演出中途出去，拿着票就能回来吗？)
+- **ID**: `cdx_a9.experiences_nightlife_family.hkcc-reentry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: For a routine exit wait for a suitable break. Venue management decides whether to readmit you, so a ticket does not guarantee immediate return.
+- **Summary (ZH)**: 非紧急情况需要暂离时，应等节目段落结束再离席。是否安排再次入场由场地方决定，持票不保证立即返回。
+- **Actionable steps**:
+  - Ask an usher about readmission and timing before leaving.
+  - Step out at a suitable break and follow staff directions when you return.
+- **Pitfalls / warnings**:
+  - 不适用于紧急疏散，也不承诺具体节目一定有中场。
+- **Sources**:
+  - [S1] 香港康乐及文化事务署（香港文化中心）: https://www.lcsd.gov.hk/en/hkcc/aboutus/attendingaperformance.html
+
+### Can I buy at the Jiangxi Art Center counter in the evening? (南昌江西艺术中心晚上还能现场买票吗？)
+- **ID**: `cdx_a9.experiences_nightlife_family.jiangxi-counter-hours` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanchang
+- **Summary (EN)**: The box office and telephone booking line list 09:00–20:00 on performance days and 09:00–18:00 on days without performances.
+- **Summary (ZH)**: 售票大厅与电话预订列出的服务时间相同。有演出日09:00至20:00，无演出日09:00至18:00。
+- **Actionable steps**:
+  - Check whether anything is scheduled on the day you visit the counter.
+  - Go to 江西艺术中心售票大厅 at 1978 Gaoxin Avenue and verify the hall and date.
+- **Pitfalls / warnings**:
+  - 看的是去买票当天是否有演出，不是所购演出的日期。服务时间不保证余票。
+- **Sources**:
+  - [S1] 江西艺术中心剧院管理有限责任公司: https://www.jxsac.cn/ycgp/1649796130658291712.html
+
+### Does every child need a ticket at Jiangxi Art Center? (江西艺术中心六人带孩子，能只给成人下单吗？)
+- **ID**: `cdx_a9.experiences_nightlife_family.jiangxi-family-order` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanchang
+- **Summary (EN)**: Children need tickets. The general purchase guide limits each order to six tickets and does not offer standard returns or exchanges.
+- **Summary (ZH)**: 中心购票指南规定儿童也须凭票入场，每笔订单最多6张，常规票不支持退换。
+- **Actionable steps**:
+  - Count the children. For more than six people ask the box office about availability and adjacent seats.
+  - Verify the programme’s child restrictions, venue and date before paying.
+- **Pitfalls / warnings**:
+  - 未列统一身高、儿童折扣或最低年龄，须另查所选演出。
+- **Sources**:
+  - [S1] 江西艺术中心剧院管理有限责任公司: https://www.jxsac.cn/ycgp/1649796130658291712.html
+
+### Can I collect tomorrow’s NCPA ticket at the counter at 18:30? (国家大剧院18:30去窗口取明天的演出票可以吗？)
+- **ID**: `cdx_a9.experiences_nightlife_family.ncpa-evening-counter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The official order page lists collection from 09:00 to 19:30. From 18:00 to 19:30 counters only issue tickets for that day. Counter verification options include the order number or booking phone number.
+- **Summary (ZH)**: 官方订单页列现场取票09:00至19:30，但18:00至19:30售票窗口只取当日演出票。窗口可核验订单号、购票手机号等。
+- **Actionable steps**:
+  - For a future date, arrive before 18:00 and check your collection location.
+  - Use a collection QR code at the kiosk. ID-card collection requires the ID details to have been supplied at purchase.
+- **Pitfalls / warnings**:
+  - 晚间限制明确针对售票窗口，未说明机器同期是否能取次日票。
+- **Sources**:
+  - [S1] 国家大剧院: https://wticket.chncpa.org/orderDetail.html
+
+### Can I take luggage or drinks into an NCPA performance? (国家大剧院看演出，大行李和饮料怎么处理？)
+- **ID**: `cdx_a9.experiences_nightlife_family.ncpa-luggage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Keep food, drinks and large bags out of the auditorium. The theatre’s visitor rules exclude food and drinks from storage. Ask staff if your case is accepted. The cloakroom is free for permitted items. Collect them when leaving.
+- **Summary (ZH)**: 食品、饮料和大件行李不要带进剧场。剧院购票及观演须知明确不寄存食品和饮料。先向工作人员确认箱子能否接收，符合要求的物品可在衣帽间免费寄存，离场时取回。
+- **Actionable steps**:
+  - Allow time for collection, screening and storage.
+  - Ask whether your case is accepted and collect it on departure.
+- **Pitfalls / warnings**:
+  - 不把普通物品寄存指引延伸至禁限物，未确认尺寸上限、余位和过夜服务。
+- **Sources**:
+  - [S1] 国家大剧院: https://www.chncpa.org/zxdtxlm/jyxw_2994/202507/t20250724_277706.shtml
+  - [S1] 国家大剧院: https://www.chncpa.org/gywm0118/bzzx/gkyc_398/202203/t20220314_241196.shtml
+
+### Does an NCPA sightseeing ticket cover an evening performance in a public space? (国家大剧院参观票可以留到晚上看空间演出吗？)
+- **ID**: `cdx_a9.experiences_nightlife_family.ncpa-visitor-ticket` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Regular sightseeing ends at 17:00. Space performances after 18:00 require an evening performance ticket for that date. Printing a visitor ticket does not change its scope.
+- **Summary (ZH)**: 常规参观17:00截止。18:00后空间演出须持当日晚间演出票。补打参观票仍是参观凭证。
+- **Actionable steps**:
+  - Use your ID or booking QR code. The east ticket counter in the lobby can print that day’s visitor ticket.
+  - Check the evening programme and the date on the required performance ticket.
+- **Pitfalls / warnings**:
+  - 不推定每天都有晚间演出或17:00至18:00可留场。
+- **Sources**:
+  - [S1] 国家大剧院: https://www.chncpa.org/cgyl_278/cggp/?kfType=3
+
+### Can I collect a URBTIX ticket by presenting a virtual card? (香港城市售票网用虚拟卡订票，可以直接刷卡取票吗？)
+- **ID**: `cdx_a9.experiences_nightlife_family.urbtix-claim-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: For web and app bookings, virtual cards are excluded from card-based collection. If the order uses claim-ID collection, you need both the system-generated claim ID and its password.
+- **Summary (ZH)**: 官网和手机应用的实体取票指引排除虚拟卡直接验卡。按取票编号方式领取时，需要系统购票时生成的取票编号与密码。
+- **Actionable steps**:
+  - Check your order for the chosen method, either the original physical credit card or claim credentials.
+  - Use the official kiosk or outlet. Never share the collection password in chat.
+- **Pitfalls / warnings**:
+  - 不推定每单可临时切换取票方式，不适用于其他平台。
+- **Sources**:
+  - [S1] 香港康乐及文化事务署: https://www.lcsd.gov.hk/en/ticket/mobile_booking.html
+  - [S1] 香港康乐及文化事务署: https://www2.lcsd.gov.hk/en/ticket/ticket.html
+
+### Enchanted Garden · Holiday eve dinner (香港迪士尼翠乐庭餐厅｜翠乐庭节日前夕晚餐)
+- **ID**: `cdx_f25.experiences_nightlife_family.garden-holiday-dinner` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: The Enchanted Garden table effective 29 March 2025 lists full seating from 17:30 to 22:00. Ages 3–11 start at HK$438 Monday to Thursday and HK$508 on public holiday eves, plus 10% service. Verify the actual date and session.
+- **Summary (ZH)**: 翠乐庭2025年3月29日起的价表列周一至周四全段17:30至22:00，3至11岁438港元起。公众假期前夕同段508港元起，另加10%服务费。按日期确认。
+- **Actionable steps**:
+  - Ask “Is this priced as a regular Thursday or a public holiday eve? Is it a full seating?”
+  - Show staff in Chinese: "这天按普通周四还是公众假期前夕收费？订的是全段吗？"
+  - Check the date, party size and specific booking terms with the venue before committing.
+- **Pitfalls / warnings**:
+  - 日期条件重叠须确认，普通工作日价格不能锁定。
+- **Sources**:
+  - [S1] 香港迪士尼乐园度假区: https://secure.cdn1.wdpromedia.com/media/hkdl/dining/enchanted-garden-buffet-times-prices-en.pdf
+
+### Dragon Wind · Dragon Wind and Enchanted Garden breakfast (香港迪士尼云龙轩｜云龙轩和翠乐庭早餐)
+- **ID**: `cdx_f25.experiences_nightlife_family.hotel-breakfast-comparison` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: The April 2025 tables list child prices for ages 3–11. Dragon Wind runs 07:30–11:00 daily from HK$228. Enchanted Garden runs 07:30–09:00 and 09:30–11:00 from HK$248. Both add 10% service. At 09:15 Enchanted Garden is between sessions. Check the chosen date.
+- **Summary (ZH)**: 2025年4月起的价表列两店3至11岁儿童价。云龙轩每日07:30至11:00，228港元起。翠乐庭07:30至09:00及09:30至11:00，248港元起。均另加10%服务费。09:15不在翠乐庭列出的场次内，按日期核实。
+- **Actionable steps**:
+  - Ask “Can we be seated at 09:15? Please confirm the session and child price including service.”
+  - Show staff in Chinese: "九点一刻能入座吗？能确认场次和含服务费的儿童价吗？"
+  - Check the date, party size and specific booking terms with the venue before committing.
+- **Pitfalls / warnings**:
+  - 时段不保证随时可入座，未说明两岁以下收费。
+- **Sources**:
+  - [S1] 香港迪士尼乐园度假区: https://secure.cdn1.wdpromedia.com/media/hkdl/dining/dragon-wind-buffet-times-prices-en.pdf
+  - [S1] 香港迪士尼乐园度假区: https://secure.cdn1.wdpromedia.com/media/hkdl/dining/enchanted-garden-buffet-times-prices-en.pdf
+
+### Shangri-La Dalian iCafé · Non-resident member dining (大连香格里拉 iCafé｜非住店会员儿童餐)
+- **ID**: `cdx_f25.experiences_nightlife_family.icafe-walk-in` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: dalian
+- **Summary (EN)**: At iCafé the Circle plan gives walk-in members’ children under 12 half-price buffets. Breakfast runs from 06:00 until 10:00 weekdays or 10:30 weekends.
+- **Summary (ZH)**: 非住店香格里拉会会员未满12岁儿童自助半价。早餐周一至周五06:00–10:00，周末至10:30。
+- **Actionable steps**:
+  - Ask “We're walk-in members with a five-year-old. How do you verify Saturday breakfast eligibility?”
+  - Show staff in Chinese: "我们是非住店会员，孩子五岁，周六早餐如何核会员价？"
+  - Check the date, party size and specific booking terms with the venue before committing.
+- **Pitfalls / warnings**:
+  - 未确认非会员、客房送餐或折扣叠加。
+- **Sources**:
+  - [S1] 大连香格里拉 iCafé: https://www.shangri-la.com/dalian/shangrila/dining/restaurants/icafe/
+
+### Chimelong Penguin Hotel · Emperor Penguin buffet and Food Street (珠海长隆企鹅酒店｜帝企鹅自助餐厅与食街)
+- **ID**: `cdx_f25.experiences_nightlife_family.penguin-kitchen` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhuhai
+- **Summary (EN)**: On level one the buffet schedules breakfast 07:00–10:30 and lunch 10:30–14:00. The children's kitchen is listed at Food Street, serving lunch and dinner 11:00–21:30.
+- **Summary (ZH)**: 酒店一层帝企鹅自助餐厅早餐07:00–10:30、午餐10:30–14:00。乐乐大厨的儿童厨房在食街，食街午晚餐11:00–21:30。
+- **Actionable steps**:
+  - Ask “Is the children's kitchen at Food Street? Which restaurant takes my breakfast voucher?”
+  - Show staff in Chinese: "儿童厨房是在食街吗？我的早餐券能用在哪个餐厅？"
+  - Check the date, party size and specific booking terms with the venue before committing.
+- **Pitfalls / warnings**:
+  - 未证实餐券互通或儿童厨房随早餐开放。
+- **Sources**:
+  - [S1] 珠海长隆企鹅酒店: https://www.chimelong.com/zh/Penguinhotel/food/?positionIndex=446
+
+### China World Hotel Scene a Café · Child buffet dinner offer (北京中国大饭店咖啡苑｜儿童单人自助晚餐)
+- **ID**: `cdx_f25.experiences_nightlife_family.scene-child-disagreement` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: beijing
+- **Summary (EN)**: The offer for children under 12 lists Wednesday through Saturday dinners. The restaurant page lists the CNY 199 child rate for Friday and Saturday dinners only. Verify the exact voucher and date before paying for Wednesday or Thursday.
+- **Summary (ZH)**: 未满12岁单人优惠页列周三至周六晚餐。餐厅总页儿童价199元的晚餐只列周五、周六。周三、周四先按券名和日期确认再付款。
+- **Actionable steps**:
+  - Ask “Is this child voucher valid for Thursday dinner?”
+  - Show staff in Chinese: "这张儿童单人券周四晚能用吗？"
+  - Check the date, party size and specific booking terms with the venue before committing.
+- **Pitfalls / warnings**:
+  - 产品口径可能不同，不能擅自裁定。
+- **Sources**:
+  - [S1] 北京中国大饭店: https://www.shangri-la.com/cn/beijing/chinaworld/offer-detail/dining/children-buffet/
+  - [S1] 北京中国大饭店: https://www.shangri-la.com/cn/restaurants-bars/beijing/chinaworld/scene-a-cafe/
+
+### China World Hotel Scene a Café · Buffet for two adults and a child (北京中国大饭店咖啡苑｜两大一小自助)
+- **ID**: `cdx_f25.experiences_nightlife_family.scene-family-set` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: beijing
+- **Summary (EN)**: The CNY 995 family listing covers daily lunch but only Friday and Saturday dinners. Weekend lunch runs 11:30–14:30. Check holidays and event dates separately.
+- **Summary (ZH)**: 两大一小995元，午餐每日，晚餐周五六。周末午餐11:30–14:30。节假日与特殊活动另询。
+- **Actionable steps**:
+  - Ask “Is the family package valid that day? What age qualifies?”
+  - Show staff in Chinese: "这天两大一小套餐能用吗？小孩年龄怎么核？"
+  - Check the date, party size and specific booking terms with the venue before committing.
+- **Pitfalls / warnings**:
+  - 不将单人券年龄条件套用家庭套餐。
+- **Sources**:
+  - [S1] 北京中国大饭店: https://www.shangri-la.com/cn/restaurants-bars/beijing/chinaworld/scene-a-cafe/
+
+### Shang Market, Shougang Park · Weekend and holiday buffet (北京首钢园香格里拉香景庭｜香景庭周末与假期)
+- **ID**: `cdx_f25.experiences_nightlife_family.shang-market-weekend` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: beijing
+- **Summary (EN)**: Weekend and public holiday lunch and dinner buffets require advance booking. Normal weekend hours are 12:00–15:00 and 17:30–21:00. Verify holiday hours.
+- **Summary (ZH)**: 周末及公众假期有午晚自助，要求提前预订。正常周末午餐12:00–15:00，晚餐17:30–21:00，假期另核。
+- **Actionable steps**:
+  - Ask “When does the holiday lunch buffet start? Can I reserve ahead?”
+  - Show staff in Chinese: "这天是公众假期，午餐自助几点开始，能先订位吗？"
+  - Check the date, party size and specific booking terms with the venue before committing.
+- **Pitfalls / warnings**:
+  - 不将周末价或时段自动套到工作日遇假期。
+- **Sources**:
+  - [S1] 北京首钢园香格里拉香景庭: https://www.shangri-la.com/cn/restaurants-bars/beijing/shangrilashougangpark/shang-market/
+
+### Café Song, Songbei Harbin · Lunch cutoff and child age (哈尔滨松北香格里拉 Café Song｜Café Song 午餐)
+- **ID**: `cdx_f25.experiences_nightlife_family.song-lunch-age` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: harbin
+- **Summary (EN)**: Café Song lunch runs from 11:30 to 14:00 weekdays or 14:30 weekends. The Circle child half-price provision excludes children who have turned 12.
+- **Summary (ZH)**: 午餐11:30开始，平日至14:00，周六日至14:30。会员儿童半价档不含已满12岁者。
+- **Actionable steps**:
+  - Ask “Our child just turned twelve. What is the lunch rate and last seating on Friday?”
+  - Show staff in Chinese: "孩子刚满十二岁，午餐怎么收费？周五最晚几点能入座？"
+  - Check the date, party size and specific booking terms with the venue before committing.
+- **Pitfalls / warnings**:
+  - 餐期结束时间与最后入座时间需区分。
+- **Sources**:
+  - [S1] 哈尔滨松北香格里拉 Café Song: https://www.shangri-la.com/restaurants-bars/harbin/songbeishangrila/cafe-song/
+
+### Udatsu Sushi Hong Kong · Child admission and dietary restrictions (香港 Udatsu Sushi｜儿童入座与饮食限制)
+- **ID**: `cdx_f25.experiences_nightlife_family.udatsu-children-p2` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Guests aged five and up are welcome. Disclose restrictions when booking. The venue says it cannot accommodate vegetarians or diners unable to eat raw fish, shellfish or rice.
+- **Summary (ZH)**: 餐厅欢迎五岁及以上儿童。预订时须说清限制，店方明确无法接待素食者或不能吃生鱼、贝甲类海鲜或米饭的客人。
+- **Actionable steps**:
+  - A five-year-old meets the age requirement, but the restaurant says it cannot accommodate diners unable to eat raw fish. Consider a venue that can meet this restriction.
+  - Before booking, ask “Our child is five and cannot eat raw fish. Please confirm your dietary policy.”
+- **Pitfalls / warnings**:
+  - 年龄符合不表示供应熟食儿童套餐。
+- **Sources**:
+  - [S1] 香港 Udatsu Sushi: https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf
+
+### Udatsu Sushi Hong Kong · Card hold versus refund (香港 Udatsu Sushi｜信用卡预授权与退款)
+- **ID**: `cdx_f25.experiences_nightlife_family.udatsu-hold-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: For 1–6 guests a card hold covers 50% of the course price. Timely successful cancellation voids the hold. For a charged deposit refunded to the cardholder the terms specify a Stripe fee of HK$150 per person.
+- **Summary (ZH)**: 1–6人订位须按套餐价50%做信用卡预授权。按时成功取消会撤销预授权；若已扣款再退，条款列每人150港元的Stripe处理费。
+- **Actionable steps**:
+  - Ask “Is this a hold or a captured charge? Will it be voided or refunded?”
+  - Show staff in Chinese: "这是预授权还是已经扣款？取消后是撤销还是退款？"
+  - Check the date, party size and specific booking terms with the venue before committing.
+- **Pitfalls / warnings**:
+  - 未承诺银行入账时间，不套用到大团银行转账。
+- **Sources**:
+  - [S1] 香港 Udatsu Sushi: https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf
+
+### Udatsu Sushi Hong Kong · Late arrival and missed courses (香港 Udatsu Sushi｜迟到与漏餐)
+- **ID**: `cdx_f25.experiences_nightlife_family.udatsu-late-arrival-p2` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Service starts at booking time. More than 30 minutes late means skipped courses. At 60 minutes or more there is no service and the credit card hold is charged under the policy.
+- **Summary (ZH)**: 餐叙按预约时间开始。迟到超过30分钟会跳过部分菜，达到60分钟不再提供服务并按规定扣信用卡预授权。
+- **Actionable steps**:
+  - Ask “We may be forty minutes late. What will be skipped, and what happens at an hour?”
+  - Show staff in Chinese: "我们可能迟到四十分钟，哪些菜会跳过？如果满一小时怎样处理？"
+  - Check the date, party size and specific booking terms with the venue before committing.
+- **Pitfalls / warnings**:
+  - 限该店有预授权的订单，未列具体漏菜内容。
+- **Sources**:
+  - [S1] 香港 Udatsu Sushi: https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf
+
+### Udatsu Sushi Hong Kong · Party size and cancellation deadline (香港 Udatsu Sushi｜人数与免费退改期限)
+- **ID**: `cdx_f25.experiences_nightlife_family.udatsu-party-size-p1` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: For 1–6 guests book on the website with a 50% card hold and give 48 hours’ notice for penalty-free changes or cancellation. For 7 or more contact the restaurant directly, pay a 50% deposit by bank transfer with proof and give one week’s notice. Confirm the new terms before changing the party size.
+- **Summary (ZH)**: 1至6人仅官网预订，套餐价50%信用卡预授权，免罚退改须提前48小时。7人起直接联系餐厅，按50%银行转账订金并提供凭证，免罚退改须提前一周。改人数前核实新安排。
+- **Actionable steps**:
+  - Ask “We may go from six to seven. Which booking method and deadline apply?”
+  - Show staff in Chinese: "人数从六人改成七人，订位渠道和免罚截止点怎么变？"
+  - Check the date, party size and specific booking terms with the venue before committing.
+- **Pitfalls / warnings**:
+  - 免罚不代表已扣款退款无手续费，按确认单核实。
+- **Sources**:
+  - [S1] 香港 Udatsu Sushi: https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf
 
 ### Universal Beijing · Does breakfast included mean a character meal? (北京环球酒店订了含早房，就有角色互动吗？)
 - **ID**: `cdx_f7.experiences_nightlife_family.beijing-character-meal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
@@ -840,7 +1720,7 @@
 - **Summary (ZH)**: 外籍家长带娃游中国最容易踩坑的是“身高制”与“年龄制”并存的票务差异：高铁 12306、上海迪士尼和北京环球影城已全面实行**纯年龄制**（看护照出生日期，不论孩子多高）；而公立博物馆、熊猫基地与部分传统景区多实行**年龄与身高双轨就宽原则**（如 6岁以下或 1.3m 以下免票，中国科技馆宽至 8岁或 1.3m 以下）。此外，几乎所有实名制场馆即使对幼童免票，也要求**提前预约 0 元票并随身携带孩子本人的实体护照原件**。
 - **Actionable steps**:
   - Reference key official tiers: China Railway 12306 (<6 free lap-child must be declared, 6–13 discount, 14+ adult); Shanghai Disney & Universal Beijing (<3 free, 3–11 child ticket); Chengdu Panda Base/Valley & Shanghai Natural History/Astronomy (<=6 yrs or <=1.3m free); Beijing CSTM Main Hall (<=8 yrs or <=1.3m free); Chimelong (<1.0m or <3 free, 1.0–1.5m or 3–11 child, transitioning to age verification from Jan 4, 2027).
-  - Remember 'Free!= No Reservation': Shanghai Natural History Museum, Shanghai Astronomy Museum, Beijing CSTM, and Shanghai Disney still require advance 0-RMB passport registration for free toddlers.
+  - Remember 'Free != No Reservation': Shanghai Natural History Museum, Shanghai Astronomy Museum, Beijing CSTM, and Shanghai Disney still require advance 0-RMB passport registration for free toddlers.
   - Benefit for tall young kids: at age-based or 'age OR height' venues, showing your child's passport birthdate guarantees the age-eligible tier even if they exceed the Chinese height bar.
   - Keep every family member's physical passport in your daypack every day—never leave kids' passports in the hotel safe.
 - **Pitfalls / warnings**:

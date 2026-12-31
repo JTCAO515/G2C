@@ -1009,6 +1009,96 @@
       }
     },
     {
+      "id": "pl_ly_luoyang_w11h_ancient_tombs_service",
+      "city": "luoyang",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "洛阳古墓博物馆游客服务中心服务台",
+      "name_en": "Visitor Centre Desk at Luoyang Ancient Tombs Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "洛阳市老城区机场路6号洛阳古墓博物馆入口西10米",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gumumuseum.com/guide",
+        "https://www.gumumuseum.com/detail/509"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "入馆后向入口西侧服务台问轮椅、寄存或广播寻人。",
+      "intro_short_en": "Inside the museum, ask west of the entrance for wheelchairs, storage or paging.",
+      "intro_long_zh": "入馆后向入口西侧服务台问轮椅、寄存或广播寻人。按馆方指引入馆后使用。服务台位于入口西10米，轮椅当日免租，须有效证件及300元押金。",
+      "intro_long_en": "Inside the museum, ask west of the entrance for wheelchairs, storage or paging. Enter the museum first. The desk is 10 m west of the entrance. A same-day wheelchair loan requires valid ID and a refundable CNY 300 deposit.",
+      "services_zh": "入馆后向入口西侧服务台问轮椅、寄存或广播寻人。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_ly_luoyang_w25s_erlitou_post",
+      "city": "luoyang",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "二里头文化主题邮局",
+      "name_en": "Erlitou Culture Post Office",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "洛阳市偃师区二里头夏都遗址博物馆内",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "偃师区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cpac.chinapost.com.cn/gg/report/2407/14690-1.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "运营方或市政府公开介绍有地点及商品信息，非实时门店目录。请行前复核。",
+      "subcategory": "museum_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "二里头夏都遗址博物馆内，可找馆藏主题文创与集戳。",
+      "intro_short_en": "Museum collections inspire souvenirs at this post office inside Erlitou Museum.",
+      "intro_long_zh": "二里头夏都遗址博物馆内，可找馆藏主题文创与集戳。邮政介绍列有绿松石龙形器等元素及书签、行李牌等品类。",
+      "intro_long_en": "Museum collections inspire souvenirs at this post office inside Erlitou Museum. China Post mentions the turquoise dragon motif and products such as bookmarks and bag tags.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_ly_luoyang_wangfujing_xigong",
       "city": "luoyang",
       "category": "shopping",

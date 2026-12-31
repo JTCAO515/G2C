@@ -435,6 +435,431 @@
       }
     },
     {
+      "id": "pl_sx_shaoxing_china_textile_city",
+      "city": "shaoxing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "中国轻纺城（柯桥）",
+      "name_en": "China Textile City (Keqiao)",
+      "aliases_zh": [
+        "柯桥轻纺城",
+        "中国轻纺城面料市场"
+      ],
+      "aliases_en": [
+        "Keqiao Textile Market",
+        "China Textile City Shaoxing"
+      ],
+      "address_zh": "浙江省绍兴市柯桥区柯桥街道轻纺城核心交易区",
+      "address_en": "China Textile City Core Trading Area, Keqiao Subdistrict, Keqiao District, Shaoxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "柯桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.eqfc.cn/",
+      "sources": [
+        "https://zlzx.zjamr.zj.gov.cn/news/330600104/17389.html",
+        "https://www.news.cn/fashion/20250106/407f045ad6f54e018f6607feb0533e18/c.html",
+        "https://www.eqfc.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "各交易区地址按片区表述。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "全球最大纺织品集散中心，年成交额超4400亿元",
+      "intro_short_en": "World's largest textile trading hub in Keqiao with over RMB 440B annual volume.",
+      "intro_long_zh": "中国轻纺城位于绍兴市柯桥区，是全球规模最大、经营品种最全的纺织品集散中心，每年全球约四分之一的面料在此交易，销售网络覆盖206个国家和地区。2025年市场总成交额达4413.86亿元，涵盖面料、家纺、窗帘与国风马面裙布艺等丰富品类。",
+      "intro_long_en": "Located in Keqiao District, China Textile City is the world's largest textile trading hub, handling roughly one-quarter of global fabric trade across networks reaching 206 countries and regions. With 2025 turnover reaching RMB 441.39 billion, its halls span apparel fabrics, home textiles, curtains, and traditional Chinese brocades.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_shaoxing_china_textile_city); 浙江省市监局平台、新华网及网上轻纺城官网S1/S2核实；未核单一门牌号与统一营业时间留空"
+      }
+    },
+    {
+      "id": "pl_sx_shaoxing_grand_theatre",
+      "city": "shaoxing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "绍兴大剧院",
+      "name_en": "Shaoxing Grand Theatre",
+      "aliases_zh": [
+        "绍兴市大剧院"
+      ],
+      "aliases_en": [
+        "Shaoxing Grand Theater"
+      ],
+      "address_zh": "浙江省绍兴市越城区解放北路城市广场片区（绍兴大剧院）",
+      "address_en": "City Square Area, Jiefang North Road, Yuecheng District, Shaoxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "越城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/zsdw/gjysjj/201911/t20191115_848894.html",
+        "https://zjnews.zjol.com.cn/zjnews/202605/t20260508_31649124.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "越剧故乡核心专业剧院，常演精品越剧、话剧与音乐会",
+      "intro_short_en": "Shaoxing's flagship municipal theatre staging Yue Opera, drama, and concerts.",
+      "intro_long_zh": "绍兴大剧院是越剧故乡绍兴的重要公共演艺殿堂，长期承接国家艺术基金资助越剧《鉴湖风云》首演以及中国越剧艺术节等国家级戏曲展演、交响音乐会与话剧演出，为游客提供区别于景区实景演出的专业室内剧场观演体验。",
+      "intro_long_en": "Shaoxing Grand Theatre is the city's flagship indoor performing arts venue in the homeland of Yue Opera. Hosting premieres of National Arts Fund Yue Opera productions alongside China Yue Opera Festival showcases, drama, and concerts, it offers a formal theatre alternative to outdoor garden shows.",
+      "booking": "recommended",
+      "booking_channel_zh": "绍兴大剧院官方票务平台及主流实名票务渠道购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_shaoxing_grand_theatre); 文化和旅游部国家艺术基金管理中心S1页面及浙江在线2026年第六届中国越剧艺术节报道核实；未核门牌与票价留空"
+      }
+    },
+    {
+      "id": "pl_sx_shaoxing_ich_hall",
+      "city": "shaoxing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "绍兴市非物质文化遗产馆（传统技艺展示与体验）",
+      "name_en": "Shaoxing Intangible Cultural Heritage Hall",
+      "aliases_zh": [
+        "绍兴市非遗馆",
+        "绍兴非遗展示馆"
+      ],
+      "aliases_en": [
+        "Shaoxing ICH Exhibition Hall"
+      ],
+      "address_zh": "浙江省绍兴市越城区人民西路26号",
+      "address_en": "No. 26 Renmin West Road, Yuecheng District, Shaoxing, Zhejiang",
+      "address_source": "official",
+      "district_zh": "越城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ihchina.cn/news_1_details/9426.html",
+      "sources": [
+        "https://www.ihchina.cn/news_1_details/9426.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "集中展示越窑青瓷、绍兴铜雕等47项非遗的官方传习馆",
+      "intro_short_en": "Official Shaoxing ICH hall showcasing 47 crafts like Yue celadon & bronze.",
+      "intro_long_zh": "位于越城区人民西路26号，建筑面积4300余平方米，分设展览区、非遗展演区、手工技艺传习教室、船模专题展示馆及沿街传统技艺展示区等十大功能区。馆内系统呈现越窑青瓷烧制技艺、绍兴铜雕、嵊州根雕、紫砂烧制与水乡社戏等47项代表性非遗项目。",
+      "intro_long_en": "Located at 26 Renmin West Road and spanning over 4,300 sqm, Shaoxing's official ICH Hall features ten zones including craft classrooms, a boat-model gallery, a mini theatre, and street-facing craft showcases covering 47 representative traditions such as Yue Kiln celadon, bronze carving, and Shengzhou root carving.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_shaoxing_ich_hall); 中国非物质文化遗产网S1官方专题直接核实人民西路26号地址与十大展陈功能区；未核当前开放时段留 null"
+      }
+    },
+    {
+      "id": "pl_sx_shaoxing_north_metro_luggage",
+      "city": "shaoxing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "地铁绍兴北站智能行李寄存与寄递服务",
+      "name_en": "Shaoxing North Metro Station Smart Luggage Lockers",
+      "aliases_zh": [
+        "绍兴北站地铁行李寄存柜",
+        "绍兴北站智能寄递柜"
+      ],
+      "aliases_en": [
+        "Shaoxing North Station Metro Luggage Storage"
+      ],
+      "address_zh": "浙江省绍兴市越城区绍兴地铁1号线支线绍兴北站站厅（近A、B出入口）",
+      "address_en": "Concourse (near Exits A & B), Shaoxing North Railway Station, Shaoxing Metro Line 1 Branch, Yuecheng District, Shaoxing",
+      "address_source": null,
+      "district_zh": "越城区",
+      "nearest_metro": {
+        "station_zh": "绍兴北站",
+        "station_en": "Shaoxing North Railway Station",
+        "line": "Line 1 Branch",
+        "exit": "A/B"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://tidenews.com.cn/news.html?id=3235359",
+        "https://www.news.cn/20240818/f3c933838dd74b2c8cefa5e2710a655c/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "地铁绍兴北站站厅24小时智能行李寄存与顺丰寄递柜",
+      "intro_short_en": "24-hour smart luggage lockers and courier drop-off at Shaoxing North Metro.",
+      "intro_long_zh": "由绍兴市公路港航与运输管理中心联合京越地铁、顺丰快递在地铁绍兴北站站厅（靠近A、B出入口）布设智能寄递柜，配备中号及可容纳大件行李箱的超大格口，支持24小时自助行李寄存及快递寄送服务，便于高铁旅客轻装进城。",
+      "intro_long_en": "Jointly deployed by Shaoxing's transport center, Metro operator, and SF Express near Exits A and B inside Shaoxing North Metro Station concourse, these smart lockers offer medium and large compartments for 24-hour luggage storage and parcel shipping—letting HSR arrivals explore Shaoxing hands-free.",
+      "services_zh": "地铁绍兴北站站厅中号/大号智能柜24小时自助行李寄存及快递寄送服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_shaoxing_north_metro_luggage); 潮新闻（浙江日报报业集团）及新华网核实；与绍兴北站hub条目严格分工，未核实时费率留空"
+      }
+    },
+    {
+      "id": "pl_sx_shaoxing_oriental_neverland",
+      "city": "shaoxing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "绍兴东方山水乐园",
+      "name_en": "Shaoxing Oriental Neverland",
+      "aliases_zh": [
+        "东方山水国际旅游度假区",
+        "柯桥东方山水乐园"
+      ],
+      "aliases_en": [
+        "Oriental Neverland Shaoxing",
+        "Keqiao Oriental Neverland"
+      ],
+      "address_zh": "浙江省绍兴市柯桥区柯岩街道柯南大道与独山路片区",
+      "address_en": "Kenan Ave & Dushan Rd Area, Keyan Subdistrict, Keqiao District, Shaoxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "柯桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://lib.zjsru.edu.cn/info/1767/44736.htm",
+        "https://tidenews.com.cn/news.html?id=3358302"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "柯桥大型全天候恒温室内主题乐园，雨天亲子游佳选",
+      "intro_short_en": "Large all-weather climate-controlled indoor theme park in Keqiao, Shaoxing.",
+      "intro_long_zh": "位于绍兴市柯桥区柯岩街道，北通独山路、南接柯南大道，占地390亩、建筑面积54.7万平方米，依托4A级度假资源打造全天候全恒温室内狂欢乐园。园内涵盖近万平方米实景地下水晶溶洞、珍宝馆、德国MACK自旋过山车及节庆夜场活动。",
+      "intro_long_en": "Spanning 547,000 sqm in Keqiao's Keyan Subdistrict between Dushan Road and Kenan Avenue, Oriental Neverland is a large climate-controlled all-weather theme park resort. Highlights include a nearly 10,000-sqm indoor crystal cavern, treasure gallery, MACK spinning coaster, water attractions, and holiday night events.",
+      "booking": "recommended",
+      "booking_channel_zh": "东方山水乐园官方微信小程序及景区售票窗口购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_shaoxing_oriental_neverland); 浙江树人学院图书馆（转载绍兴市文广旅游局）与潮新闻核实；未核门牌与实时票价留 null"
+      }
+    },
+    {
+      "id": "pl_sx_shaoxing_peoples_hospital",
+      "city": "shaoxing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "绍兴市人民医院（三甲公立医院急救导航）",
+      "name_en": "Shaoxing People's Hospital (Grade-3A Navigation)",
+      "aliases_zh": [
+        "浙江大学绍兴医院",
+        "绍兴人民医院"
+      ],
+      "aliases_en": [
+        "Zhejiang University Shaoxing Hospital"
+      ],
+      "address_zh": "浙江省绍兴市越城区中兴北路片区（绍兴市人民医院）",
+      "address_en": "Zhongxing North Road Area, Yuecheng District, Shaoxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "越城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2247/site/attach/0/3ec601466b2d4e91bd69cdba2d045ef3.pdf",
+        "https://tz.zjol.com.cn/tzxw/202106/t20210621_22702123.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "绍兴市属三甲公立综合医院应急与就医导航（急救120）",
+      "intro_short_en": "Grade-3A public hospital navigation in Shaoxing; dial 120 for emergencies.",
+      "intro_long_zh": "绍兴市人民医院入选浙江省第四周期首批通过评审的三级甲等综合医院名单，系绍兴主城区核心公立综合医院，承担临床医疗与突发公共事件医疗救治任务。外籍旅客前往挂号就诊须携带护照原件，遇紧急医疗情况请优先拨打120急救电话。",
+      "intro_long_en": "Shaoxing People's Hospital is a verified Grade-3A public general hospital in central Yuecheng District under Zhejiang's 4th-cycle accreditation, providing comprehensive inpatient care and public emergency medical response. Foreign visitors should bring their passport for registration and dial 120 immediately in any emergency.",
+      "services_zh": "三级甲等公立综合医院常规与急诊就医导航；危急情况请直拨120急救电话",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_shaoxing_peoples_hospital); 浙江省政府公开决算PDF及浙江在线转载浙江发布第四周期三甲首批名单核实三甲资质；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_sx_shaoxing_shanxiahu_pearl_market",
+      "city": "shaoxing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "诸暨山下湖淡水珍珠交易中心（离境退税片区）",
+      "name_en": "Zhuji Shanxiahu Freshwater Pearl Hub (Tax-Refund Zone)",
+      "aliases_zh": [
+        "山下湖珍珠市场",
+        "诸暨华东国际珠宝城"
+      ],
+      "aliases_en": [
+        "Shanxiahu Pearl Market",
+        "East China International Jewelry City"
+      ],
+      "address_zh": "浙江省绍兴市诸暨市山下湖镇珍珠产业交易区",
+      "address_en": "Pearl Trading Zone, Shanxiahu Town, Zhuji, Shaoxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "诸暨市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html",
+          "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+        ]
+      },
+      "official_url": "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html",
+      "sources": [
+        "https://www.news.cn/20240710/be39d2df027b4aaa896bd981be1cd088/c.html",
+        "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "全球最大淡水珍珠集散交易区，支持查询备案退税商户",
+      "intro_short_en": "World's largest freshwater pearl trading hub with tax-refund store options.",
+      "intro_long_zh": "绍兴诸暨市山下湖镇面积不足43平方千米，淡水珍珠产销量占全国80%以上、全球73%以上，是享誉海内外的“中国珍珠之都”与全球最大淡水珍珠交易中心。伴随国家全面推广离境退税“即买即退”，境外旅客可在片区备案退税商店选购淡水珍珠饰品。",
+      "intro_long_en": "Shanxiahu Town in Zhuji, Shaoxing accounts for over 80% of China's and 73% of the world's freshwater pearl production and sales, making it the global freshwater pearl trading hub. Under China's nationwide instant departure tax-refund rollout, overseas visitors can verify registered tax-free shops via MOFCOM's portal before shopping.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_shaoxing_shanxiahu_pearl_market); 新华网、国家税务总局2025年第9号公告及商务部全国离境退税平台核实；未核单一门牌号与营业时间留空"
+      }
+    },
+    {
+      "id": "pl_sx_shaoxing_shengzhou_yue_opera_night",
+      "city": "shaoxing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "嵊州越剧夜游演艺空间（剡溪大舞台与越剧艺校）",
+      "name_en": "Shengzhou Yue Opera Night Shows (Shanxi Stage & School)",
+      "aliases_zh": [
+        "剡溪大舞台越剧夜游",
+        "嵊州越剧艺术学校沉浸式越剧"
+      ],
+      "aliases_en": [
+        "Shengzhou Shanxi Yue Opera Night Tour",
+        "Yue Opera Birthplace Night Shows"
+      ],
+      "address_zh": "浙江省绍兴市嵊州市三江街道剡溪滨江景观带及越剧艺术学校片区",
+      "address_en": "Shanxi Riverfront Landscape Belt (Sanjiang Subdistrict) & Shengzhou Yue Opera Art School, Shaoxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "嵊州市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zjnews.zjol.com.cn/zjnews/202612/t20261224_32107736.shtml",
+        "https://zjnews.zjol.com.cn/zjnews/202605/t20260508_31649124.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "越剧发源地嵊州夜间沉浸越剧与剡溪滨江惠民戏台",
+      "intro_short_en": "Evening Yue Opera shows and waterfront stages in Shengzhou, Yue Opera's birthplace.",
+      "intro_long_zh": "嵊州是中国越剧发源地。2026年适逢越剧诞生120周年，嵊州全市越剧夜间演出累计超600场：嵊州越剧艺术学校每周五上演沉浸式越剧《梦回大观园》，三江街道“剡溪大舞台”常态化举办惠民越剧专场，甘霖镇苍岩村更推出竹筏水上越剧。",
+      "intro_long_en": "Shengzhou, the birthplace of Yue Opera, celebrated the art form's 120th anniversary in 2026 with over 600 evening performances. Visitors can catch the Friday immersive Yue Opera Dream of the Red Chamber at Shengzhou Yue Opera Art School, riverside shows at Shanxi Grand Stage, or bamboo-raft opera in Cangyan Village.",
+      "booking": "recommended",
+      "booking_channel_zh": "嵊州文旅官方公告渠道及剧目预约平台查询",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_shaoxing_shengzhou_yue_opera_night); 浙江在线2026年5月及12月两篇报道核实第六届越剧艺术节闭幕地与越剧夜游常态化场次；未核门牌与票价留 null"
+      }
+    },
+    {
       "id": "pl_sx_xunbaoji",
       "city": "shaoxing",
       "category": "food",

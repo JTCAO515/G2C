@@ -764,7 +764,7 @@ def test_batch4_100_cities_server_sync_zero_app_bundle_bloat_and_community_isola
                     assert not re.search(r'\bNo\.?\s*[A-Za-z]?\d', entry['address_en'], re.I), (
                         f'unverified door number in address_en: {city}/{entry["id"]}: {entry["address_en"]}'
                     )
-    assert len(official_ids) == 1920
+    assert len(official_ids) == 2525
     # P1-1: dujiangyan/yangshuo physical duplicates removed in favor of existing chengdu/guilin records.
     for dup_id in (
         'pl_djy_irrigation_system', 'pl_djy_guanxian_ancient_town',
@@ -822,15 +822,15 @@ def test_batch5_codex_115_official_places_46_isolated_and_374_wikidata_cc0_wgs84
     zero ODbL/OSM leakage, zero GCJ-02 impersonation, and 0-diff LioPlaces.v1.json (694 entries)."""
     docs = {doc['city']: doc for doc in validate.validate()[0]}
     all_places = [p for doc in docs.values() for p in doc['places']]
-    assert len(all_places) == 1920
+    assert len(all_places) == 2525
 
     gcj_verified = [p for p in all_places if placelib.coord_status(p) == 'verified']
     wgs84_refs = [p for p in all_places if placelib.has_wgs84_reference_coords(p)]
     null_locs = [p for p in all_places if p['location'] is None]
     assert len(gcj_verified) == 636
     assert len(wgs84_refs) == 592
-    assert len(null_locs) == 692
-    assert len(gcj_verified) + len(wgs84_refs) + len(null_locs) == 1920
+    assert len(null_locs) == 1297
+    assert len(gcj_verified) + len(wgs84_refs) + len(null_locs) == 2525
 
     # Every WGS-84 coordinate must be pure CC0 Wikidata, never ODbL/OSM, and never enable GCJ-02 taxi routing.
     for p in wgs84_refs:
@@ -959,7 +959,7 @@ def test_batch6_wave2_176_official_places_4_isolated_and_218_wikidata_cc0_wgs84(
     docs = {doc['city']: doc for doc in validate.validate()[0]}
     all_places = [p for doc in docs.values() for p in doc['places']]
     by_id = {p['id']: p for p in all_places}
-    assert len(all_places) == 1920
+    assert len(all_places) == 2525
 
     # Global QID uniqueness across all 592 CC0 Wikidata WGS-84 reference points (374 Batch-5 + 218 Wave-2).
     wgs84_refs = [p for p in all_places if placelib.has_wgs84_reference_coords(p)]
@@ -1026,8 +1026,9 @@ def test_batch6_wave2_176_official_places_4_isolated_and_218_wikidata_cc0_wgs84(
         if p['address_source'] is None and p['address_en']:
             assert not re.search(r'\bNo\.?\s*[A-Za-z]?\d', p['address_en'], re.I), p['id']
 
-    # All 12 Wave-2 flagship-city shopping additions are locked in APP_EXCLUDED_IDS so LioPlaces.v1.json stays 694.
-    assert len(generate.APP_EXCLUDED_IDS) == 46
+    # All Wave-2 (12) + Batch-5 (34) + Wave-3 Codex R7 (72) flagship-city food/shopping additions are locked in
+    # APP_EXCLUDED_IDS so LioPlaces.v1.json stays frozen at 694 entries (0-diff).
+    assert len(generate.APP_EXCLUDED_IDS) == 118
     app_doc = json.loads(generate.LAYOUT.app_path.read_text(encoding='utf-8'))
     assert len(app_doc['places']) == 694
     assert generate.APP_EXCLUDED_IDS.isdisjoint({p['id'] for p in app_doc['places']})
@@ -1043,5 +1044,43 @@ def test_batch6_wave2_176_official_places_4_isolated_and_218_wikidata_cc0_wgs84(
         'pl_yz_yangzhou_airport_service',
     }
     assert b6_archived_ids.isdisjoint({p['id'] for p in all_places})
+
+
+def test_batch7_wave3_605_official_places_zero_odbl_zero_app_bloat_and_yantai_dedup():
+    """Batch 7 / Wave-3 (#2740): 406 Codex R7 places (64 cities) + 199 KB39 25-city places (1 Yantai duplicate
+    isolated), growing server library 1,920 -> 2,525 with 0 fabricated coordinates and 0-diff LioPlaces.v1.json (694)."""
+    docs = {doc['city']: doc for doc in validate.validate()[0]}
+    all_places = [p for doc in docs.values() for p in doc['places']]
+    assert len(all_places) == 2525
+
+    r7_places = [p for p in all_places if p['review']['reviewer'] == 'kb-ingest-codex-r7-batch7']
+    w3_places = [p for p in all_places if p['review']['reviewer'] == 'kb-ingest-wave3-batch7']
+    assert len(r7_places) == 406
+    assert len({p['city'] for p in r7_places}) == 64
+    assert len(w3_places) == 199
+    assert len({p['city'] for p in w3_places}) == 25
+
+    import re
+    internal_notes_re = re.compile(r'(codex|continuation-07|pl_[a-z]|official_url|price_cny|留\s*null|已入库|引证|主库)', re.I)
+    for p in (*r7_places, *w3_places):
+        assert p['location'] is None, f'{p["id"]}: Wave-3 batch must not fabricate coordinates'
+        assert any(u.startswith('https://') for u in p['sources']), f'{p["id"]}: missing https source'
+        assert not internal_notes_re.search(p['notes'] or ''), f'internal jargon in notes on {p["id"]}: {p["notes"]}'
+        all_urls = [u for u in [*p['sources'], p['official_url'], p['hours_source']] if u]
+        for u in all_urls:
+            low_u = u.lower()
+            for bad in ('http://', 'gtb/index.jsp', 'ddtab=', '&type='):
+                assert bad not in low_u, f'forbidden URL token {bad!r} in {p["id"]}: {u}'
+        if p['address_source'] is None and p['address_en']:
+            assert not re.search(r'\bNo\.?\s*[A-Za-z]?\d', p['address_en'], re.I), p['id']
+
+    # Batch-7 archive cleanly isolates the 1 Yantai Tourist Distribution Center entry superseded by Codex R7 split branches.
+    b7_archive = json.loads((placelib.PLACES_DIR / 'community' / 'batch7-wave3-community-places.v1.json').read_text(encoding='utf-8'))
+    assert b7_archive['count'] == len(b7_archive['places']) == 1
+    assert b7_archive['places'][0]['draft_id'] == 'pl_w3_yantai_tourist_distribution_center'
+    by_id = {p['id']: p for p in all_places}
+    assert 'pl_yt_yantai_w25t_main_coach_center' in by_id
+    assert 'pl_yt_yantai_w25t_north_tour_coach' in by_id
+    assert 'pl_yt_yantai_tourist_distribution_center' not in by_id
 
 

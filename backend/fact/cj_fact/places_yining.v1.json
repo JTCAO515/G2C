@@ -460,6 +460,52 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_yn_yining_w25r_notary",
+      "city": "yining",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "伊宁市公证处中原国际办公点",
+      "name_en": "Yining City Notary Office at Zhongyuan International",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "伊宁市中原国际B楼4层（伊宁市行政服务中心旁）",
+      "address_en": "Floor 4, Building B, Zhongyuan International, beside Yining City Administrative Service Centre",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.yining.gov.cn/yining/flfw/202303/434a1fd6e61140d883a8295913777ab4.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市公证处办理涉外公证，可咨询委托或声明文件。",
+      "intro_short_en": "City notary handling foreign-related matters such as powers of attorney.",
+      "intro_long_zh": "市公证处办理涉外公证，可咨询委托或声明文件。还列新华东路1号办公点，致电0999-8029803核对业务分配。",
+      "intro_long_en": "City notary handling foreign-related matters such as powers of attorney. Another office is at 1 Xinhua East Road. Confirm routing on 0999-8029803.",
+      "services_zh": "市公证处办理涉外公证，可咨询委托或声明文件。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
     }
   ]
 }

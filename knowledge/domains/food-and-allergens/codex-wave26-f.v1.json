@@ -1,0 +1,1193 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave26-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f27.food_and_allergens.fuling-oil-laozao",
+      "tags": [
+        "重庆涪陵",
+        "Fuling, Chongqing",
+        "涪陵油醪糟",
+        "Fuling oil-fried fermented rice"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "重庆涪陵｜涪陵油醪糟",
+      "title_en": "Fuling, Chongqing · Fuling oil-fried fermented rice",
+      "summary_zh": "涪陵地方志所记传统做法先发酵蒸熟的糯米，再把花生、核桃、黑芝麻碎和醪糟等放入猪油同炒。坚果并非只在最后撒上。",
+      "summary_en": "In the Fuling account steamed sticky rice is fermented, then fried in lard with peanuts, walnuts and black sesame. Removing a garnish does not undo this step.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "重庆涪陵 · 涪陵油醪糟",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不能推及新配方或推算酒精量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“底料用猪油炒过吗？花生和核桃是不是早就一起炒进去了？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Was the base fried in lard with peanuts and walnuts already mixed in?”",
+        "Show staff in Chinese: \"底料用猪油炒过吗？花生和核桃是不是早就一起炒进去了？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能推及新配方或推算酒精量。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "重庆涪陵",
+        "venue_or_area_en": "Fuling, Chongqing",
+        "source_scope": "regional_example",
+        "item_zh": "涪陵油醪糟",
+        "item_en": "Fuling oil-fried fermented rice",
+        "documented_components_zh": [
+          "糯米蒸熟后加曲发酵",
+          "传统版花生核桃黑芝麻和醪糟用猪油同炒"
+        ],
+        "show_staff_zh": "底料用猪油炒过吗？花生和核桃是不是早就一起炒进去了？",
+        "staff_question_en": "Was the base fried in lard with peanuts and walnuts already mixed in?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "底料用猪油炒过吗",
+          "花生和核桃是不是早就一起炒进去了"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202404/t20240410_13119557.html",
+          "tier": "S1",
+          "publisher": "重庆市地方志办公室",
+          "excerpt": "糯米蒸熟后加曲发酵，传统版花生核桃黑芝麻和醪糟用猪油同炒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.wansheng-miao-ciba",
+      "tags": [
+        "重庆万盛",
+        "Wansheng, Chongqing",
+        "苗族糍粑",
+        "Miao ciba"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "重庆万盛｜苗族糍粑",
+      "title_en": "Wansheng, Chongqing · Miao ciba",
+      "summary_zh": "万盛这份做法把糯米蒸熟捶打，馅料制作提到花生、猪肉丁、萝卜干和糖，蒸后外裹黄豆粉。不同场合口味会变。",
+      "summary_en": "In this Wansheng account, pounded sticky rice encloses a filling prepared with peanuts, diced pork, dried radish and sugar. Soybean flour coats the finished cakes. Versions vary by occasion.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "重庆万盛 · 苗族糍粑",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不推及所有苗族糍粑。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“外面是黄豆粉吗？里面包的是花生、猪肉还是其他馅？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is that soybean flour outside? Are peanuts, pork or other fillings inside?”",
+        "Show staff in Chinese: \"外面是黄豆粉吗？里面包的是花生、猪肉还是其他馅？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推及所有苗族糍粑。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "重庆万盛",
+        "venue_or_area_en": "Wansheng, Chongqing",
+        "source_scope": "regional_example",
+        "item_zh": "苗族糍粑",
+        "item_en": "Miao ciba",
+        "documented_components_zh": [
+          "糯米捶打后包馅，馅料示例列花生猪肉等",
+          "蒸后裹黄豆粉"
+        ],
+        "show_staff_zh": "外面是黄豆粉吗？里面包的是花生、猪肉还是其他馅？",
+        "staff_question_en": "Is that soybean flour outside? Are peanuts, pork or other fillings inside?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "外面是黄豆粉吗",
+          "里面包的是花生、猪肉还是其他馅"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202407/t20240717_13379708.html",
+          "tier": "S1",
+          "publisher": "重庆市地方志办公室",
+          "excerpt": "糯米捶打后包馅，馅料示例列花生猪肉等，蒸后裹黄豆粉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.kunshan-jiuniangbing",
+      "tags": [
+        "苏州昆山红英糕团店",
+        "Hongying, Kunshan",
+        "酒酿饼",
+        "Kunshan fermented rice wine pastry"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "苏州昆山红英糕团店｜酒酿饼",
+      "title_en": "Hongying, Kunshan · Kunshan fermented rice wine pastry",
+      "summary_zh": "2026年春昆山红英糕团店的报道中，自酿米酒拌在面团里。玫瑰豆沙馅用猪油提香，当季另提坚果。换馅还要问饼皮。",
+      "summary_en": "In the spring 2026 Hongying account rice wine goes into the dough. The rose and bean paste filling uses lard, and nuts were mentioned for that season. Changing the filling leaves the dough to check.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "苏州昆山红英糕团店 · 酒酿饼",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "仅为清明前后报道中的配方，不代表现售或下一季配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这批面团也加米酒吗？豆沙里有没有猪油和坚果？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this batch use rice wine in the dough? Is there lard or any nut in the bean paste?”",
+        "Show staff in Chinese: \"这批面团也加米酒吗？豆沙里有没有猪油和坚果？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅为清明前后报道中的配方，不代表现售或下一季配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "苏州昆山红英糕团店",
+        "venue_or_area_en": "Hongying, Kunshan",
+        "source_scope": "published_dish",
+        "item_zh": "酒酿饼",
+        "item_en": "Kunshan fermented rice wine pastry",
+        "documented_components_zh": [
+          "米酒拌入面团醒发",
+          "玫瑰豆沙加猪油，2026年春另提坚果"
+        ],
+        "show_staff_zh": "这批面团也加米酒吗？豆沙里有没有猪油和坚果？",
+        "staff_question_en": "Does this batch use rice wine in the dough? Is there lard or any nut in the bean paste?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这批面团也加米酒吗",
+          "豆沙里有没有猪油和坚果"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/wtly/202603/d639b50febe449f280165009b6f5ee57.shtml",
+          "tier": "S1",
+          "publisher": "苏州市政府（昆山市政府供稿）",
+          "excerpt": "米酒拌入面团醒发，玫瑰豆沙加猪油，2026年春另提坚果。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.kashgar-cut-cake",
+      "tags": [
+        "喀什",
+        "Kashgar",
+        "麻仁糖与切糕",
+        "Maren candy or qiegao"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "kashgar"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "喀什｜麻仁糖与切糕",
+      "title_en": "Kashgar · Maren candy or qiegao",
+      "summary_zh": "喀什资料把麻仁糖也称切糕，列举核桃、巴旦木、芝麻等不同品种。早期做法提到玉米、小麦面粉，不能由旧配方判定今天的糖块。",
+      "summary_en": "In Kashgar the profile also calls maren candy qiegao and mentions walnut, almond and sesame varieties. Corn and wheat flour belong to its historical account. Check the block in front of you.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "喀什 · 麻仁糖与切糕",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不能把不同品种合成一张现售配料表。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这块用哪些坚果或芝麻？现在还加小麦粉吗？切刀共用吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which nuts or sesame are in this block? Does it use wheat flour now? Is the knife shared?”",
+        "Show staff in Chinese: \"这块用哪些坚果或芝麻？现在还加小麦粉吗？切刀共用吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把不同品种合成一张现售配料表。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "喀什",
+        "venue_or_area_en": "Kashgar",
+        "source_scope": "regional_example",
+        "item_zh": "麻仁糖与切糕",
+        "item_en": "Maren candy or qiegao",
+        "documented_components_zh": [
+          "喀什切糕亦称麻仁糖，列核桃巴旦木芝麻等品种",
+          "玉米小麦粉出自历史描述，当批另核"
+        ],
+        "show_staff_zh": "这块用哪些坚果或芝麻？现在还加小麦粉吗？切刀共用吗？",
+        "staff_question_en": "Which nuts or sesame are in this block? Does it use wheat flour now? Is the knife shared?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这块用哪些坚果或芝麻",
+          "现在还加小麦粉吗",
+          "切刀共用吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.kashi.gov.cn/ksdqxzgs/c106710/202111/993af35c7c9049b0bde57bcb0171ff05.shtml",
+          "tier": "S1",
+          "publisher": "喀什地区行政公署",
+          "excerpt": "喀什切糕亦称麻仁糖，列核桃巴旦木芝麻等品种，玉米小麦粉出自历史描述，当批另核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.huangting-plum-cake",
+      "tags": [
+        "无锡皇亭旧时小吃",
+        "Historic Huangting snacks, Wuxi",
+        "梅花糕",
+        "Plum blossom cakes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "无锡皇亭旧时小吃｜梅花糕",
+      "title_en": "Historic Huangting snacks, Wuxi · Plum blossom cakes",
+      "summary_zh": "无锡皇亭回忆文章列过鲜肉、菜猪油、豆沙和猪油白糖四种馅。英文花名看不出荤素，尤其要问蔬菜和糖馅的油脂。",
+      "summary_en": "A historical Wuxi account lists meat, vegetables with lard, bean paste and sugar with lard. The flower name does not identify the filling or fat.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "无锡皇亭旧时小吃 · 梅花糕",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "旧摊回忆不能证明今天的营业地点或馅料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天的菜馅和白糖馅用什么油？豆沙是怎么炒的？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What fat is in today's vegetable and sugar fillings? How is the bean paste cooked?”",
+        "Show staff in Chinese: \"今天的菜馅和白糖馅用什么油？豆沙是怎么炒的？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "旧摊回忆不能证明今天的营业地点或馅料。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "无锡皇亭旧时小吃",
+        "venue_or_area_en": "Historic Huangting snacks, Wuxi",
+        "source_scope": "regional_example",
+        "item_zh": "梅花糕",
+        "item_en": "Plum blossom cakes",
+        "documented_components_zh": [
+          "历史例列鲜肉和豆沙",
+          "菜猪油与猪油白糖也是两种馅"
+        ],
+        "show_staff_zh": "今天的菜馅和白糖馅用什么油？豆沙是怎么炒的？",
+        "staff_question_en": "What fat is in today's vegetable and sugar fillings? How is the bean paste cooked?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天的菜馅和白糖馅用什么油",
+          "豆沙是怎么炒的"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://daj.wuxi.gov.cn/doc/2013/03/18/2424896.shtml",
+          "tier": "S1",
+          "publisher": "无锡市党史方志办公室",
+          "excerpt": "历史例列鲜肉和豆沙，菜猪油与猪油白糖也是两种馅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.huangting-tofu-ball",
+      "tags": [
+        "无锡皇亭旧时小吃",
+        "Historic Huangting snacks, Wuxi",
+        "豆腐圆",
+        "Huangting tofu balls"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "无锡皇亭旧时小吃｜豆腐圆",
+      "title_en": "Historic Huangting snacks, Wuxi · Huangting tofu balls",
+      "summary_zh": "皇亭旧例的豆腐圆先将调味肉馅搓成圆，再浇浓豆浆裹住肉圆，食用时另蘸辣酱油。改蘸料并不改内馅。",
+      "summary_en": "In this historical version seasoned meat balls are coated with hot soy milk and served with a spicy dipping sauce. Changing the dip does not change the centre.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "无锡皇亭旧时小吃 · 豆腐圆",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "未指明肉种，也不代表所有现代豆腐圆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这里的豆腐圆是豆腐做的实心丸，还是豆浆裹肉？蘸料另放吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this solid tofu or meat coated with soy milk? Is the dip served separately?”",
+        "Show staff in Chinese: \"这里的豆腐圆是豆腐做的实心丸，还是豆浆裹肉？蘸料另放吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未指明肉种，也不代表所有现代豆腐圆。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "无锡皇亭旧时小吃",
+        "venue_or_area_en": "Historic Huangting snacks, Wuxi",
+        "source_scope": "regional_example",
+        "item_zh": "豆腐圆",
+        "item_en": "Huangting tofu balls",
+        "documented_components_zh": [
+          "皇亭旧例用肉圆作芯",
+          "浓豆浆包外层，另蘸辣酱油"
+        ],
+        "show_staff_zh": "这里的豆腐圆是豆腐做的实心丸，还是豆浆裹肉？蘸料另放吗？",
+        "staff_question_en": "Is this solid tofu or meat coated with soy milk? Is the dip served separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这里的豆腐圆是豆腐做的实心丸，还是豆浆裹肉",
+          "蘸料另放吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://daj.wuxi.gov.cn/doc/2013/03/18/2424896.shtml",
+          "tier": "S1",
+          "publisher": "无锡市党史方志办公室",
+          "excerpt": "皇亭旧例用肉圆作芯，浓豆浆包外层，另蘸辣酱油。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.eight-treasure-lard",
+      "tags": [
+        "上海静安",
+        "Jing’an, Shanghai",
+        "八宝饭",
+        "Eight-treasure rice"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海静安｜八宝饭",
+      "title_en": "Jing’an, Shanghai · Eight-treasure rice",
+      "summary_zh": "静安区报道的上海年饭例用猪油拌白糯米，表面点缀核桃仁、红枣、葡萄干等。移除表面核桃不改变米饭用油。",
+      "summary_en": "The Shanghai example mixes white glutinous rice with lard and puts walnuts, dates and raisins on top. Removing the nuts would not change the fat in the rice.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "上海静安 · 八宝饭",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "年饭做法示例不代表品牌全系列。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“白糯米里拌的什么油？果仁只在表面还是里面也有？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What fat is mixed into the rice? Are the nuts only on top or inside as well?”",
+        "Show staff in Chinese: \"白糯米里拌的什么油？果仁只在表面还是里面也有？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "年饭做法示例不代表品牌全系列。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海静安",
+        "venue_or_area_en": "Jing’an, Shanghai",
+        "source_scope": "regional_example",
+        "item_zh": "八宝饭",
+        "item_en": "Eight-treasure rice",
+        "documented_components_zh": [
+          "猪油拌白糯米",
+          "表面例列核桃仁、红枣和葡萄干"
+        ],
+        "show_staff_zh": "白糯米里拌的什么油？果仁只在表面还是里面也有？",
+        "staff_question_en": "What fat is mixed into the rice? Are the nuts only on top or inside as well?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "白糯米里拌的什么油",
+          "果仁只在表面还是里面也有"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.jingan.gov.cn/rmtzx/003008/003008004/20250108/f510d447-eb46-4e12-8f53-bec75f27a339.html",
+          "tier": "S1",
+          "publisher": "上海市静安区政府",
+          "excerpt": "猪油拌白糯米，表面例列核桃仁、红枣和葡萄干。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.lanzhou-egg-laozao",
+      "tags": [
+        "兰州",
+        "Lanzhou",
+        "牛奶鸡蛋醪糟",
+        "Milk and egg laozao"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "兰州｜牛奶鸡蛋醪糟",
+      "title_en": "Lanzhou · Milk and egg laozao",
+      "summary_zh": "兰州夜市示例在牛奶鸡蛋醪糟上撒芝麻、花生。另一篇文旅介绍还提到坚果、果干，配料不固定。",
+      "summary_en": "One Lanzhou night market account mentions sesame and peanut toppings on milk and egg laozao. Another mentions nuts and dried fruit. Ask about the actual mix.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "兰州 · 牛奶鸡蛋醪糟",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "未列完整坚果种类或酒精残留量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“芝麻花生是最后撒的，还是和果干预拌？能看配料盒和勺子吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are sesame and peanuts sprinkled on separately or premixed with fruit? May I see the topping bins and spoons?”",
+        "Show staff in Chinese: \"芝麻花生是最后撒的，还是和果干预拌？能看配料盒和勺子吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未列完整坚果种类或酒精残留量。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "兰州",
+        "venue_or_area_en": "Lanzhou",
+        "source_scope": "regional_example",
+        "item_zh": "牛奶鸡蛋醪糟",
+        "item_en": "Milk and egg laozao",
+        "documented_components_zh": [
+          "兰州示例另撒芝麻花生",
+          "另一介绍提到坚果果干，须查实际组合"
+        ],
+        "show_staff_zh": "芝麻花生是最后撒的，还是和果干预拌？能看配料盒和勺子吗？",
+        "staff_question_en": "Are sesame and peanuts sprinkled on separately or premixed with fruit? May I see the topping bins and spoons?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "芝麻花生是最后撒的，还是和果干预拌",
+          "能看配料盒和勺子吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2026/01/09/27207.html",
+          "tier": "S1",
+          "publisher": "丝绸之路（敦煌）国际文化博览会·甘肃文旅",
+          "excerpt": "文旅资料描述夜市牛奶鸡蛋醪糟出锅时撒芝麻花生。"
+        },
+        {
+          "url": "https://www.gswbj.gov.cn/a/2026/06/10/28550.html",
+          "tier": "S1",
+          "publisher": "丝绸之路（敦煌）国际文化博览会·甘肃文旅",
+          "excerpt": "兰州牛奶鸡蛋醪糟另见坚果、果干搭配示例。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.fuzhou-yuni",
+      "tags": [
+        "福州鼓楼",
+        "Gulou, Fuzhou",
+        "太极芋泥与八宝芋泥",
+        "Fuzhou taro paste"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "福州鼓楼｜太极芋泥与八宝芋泥",
+      "title_en": "Gulou, Fuzhou · Fuzhou taro paste",
+      "summary_zh": "鼓楼介绍以槟榔芋煮熟捣泥，加熟猪油、瓜子仁、冬瓜糖等。资料列太极芋泥和八宝芋泥，并提醒外观看似冷食，实际可能很热。",
+      "summary_en": "The Gulou account mixes mashed taro with lard, melon seeds and candied winter melon. It names Taiji and Eight-Treasure styles and notes the dessert may look cold while served hot.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "福州鼓楼 · 太极芋泥与八宝芋泥",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不能确定酒店的具体配方或上桌温度。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款芋泥里拌了猪油吗？是刚蒸热的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is lard mixed into this taro paste? Has it just been heated?”",
+        "Show staff in Chinese: \"这款芋泥里拌了猪油吗？是刚蒸热的吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能确定酒店的具体配方或上桌温度。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "福州鼓楼",
+        "venue_or_area_en": "Gulou, Fuzhou",
+        "source_scope": "regional_example",
+        "item_zh": "太极芋泥与八宝芋泥",
+        "item_en": "Fuzhou taro paste",
+        "documented_components_zh": [
+          "配料例有熟猪油、瓜子仁和冬瓜糖",
+          "外观像冷食也可能热上桌"
+        ],
+        "show_staff_zh": "这款芋泥里拌了猪油吗？是刚蒸热的吗？",
+        "staff_question_en": "Is lard mixed into this taro paste? Has it just been heated?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款芋泥里拌了猪油吗",
+          "是刚蒸热的吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.gl.gov.cn/xjwz/rw/czgl/201601/t20160104_1841017.htm",
+          "tier": "S1",
+          "publisher": "福州市鼓楼区政府",
+          "excerpt": "配料例有熟猪油、瓜子仁和冬瓜糖，外观像冷食也可能热上桌。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.cicheng-walnut",
+      "tags": [
+        "宁波",
+        "Ningbo",
+        "慈城酒糟核桃羹",
+        "Cicheng walnut soup with fermented rice"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "宁波｜慈城酒糟核桃羹",
+      "title_en": "Ningbo · Cicheng walnut soup with fermented rice",
+      "summary_zh": "慈城示例把熟糯米与红曲米混合发酵制酒糟，羹中再加核桃肉。即使未撒核桃也要确认羹底是否用了酒糟。",
+      "summary_en": "This Cicheng version ferments cooked sticky rice with red yeast rice to make the lees, then adds walnuts to the soup. Check the base even before the walnuts go on.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "宁波 · 慈城酒糟核桃羹",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "未给酒精含量或无核桃版本资料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“红色的羹底用红曲酒糟了吗？核桃已经拌进去了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the red soup use fermented red rice lees? Have walnuts already been mixed in?”",
+        "Show staff in Chinese: \"红色的羹底用红曲酒糟了吗？核桃已经拌进去了吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未给酒精含量或无核桃版本资料。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "宁波",
+        "venue_or_area_en": "Ningbo",
+        "source_scope": "regional_example",
+        "item_zh": "慈城酒糟核桃羹",
+        "item_en": "Cicheng walnut soup with fermented rice",
+        "documented_components_zh": [
+          "酒糟用熟糯米与红曲米发酵制成",
+          "核桃肉另加到羹中"
+        ],
+        "show_staff_zh": "红色的羹底用红曲酒糟了吗？核桃已经拌进去了吗？",
+        "staff_question_en": "Does the red soup use fermented red rice lees? Have walnuts already been mixed in?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "红色的羹底用红曲酒糟了吗",
+          "核桃已经拌进去了吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.zjzx.gov.cn/zxyw/content_98102",
+          "tier": "S1",
+          "publisher": "浙江省政协",
+          "excerpt": "酒糟用熟糯米与红曲米发酵制成，核桃肉另加到羹中。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.ningbo-sesame-tangyuan",
+      "tags": [
+        "宁波",
+        "Ningbo",
+        "黑芝麻汤圆",
+        "Ningbo sesame tangyuan"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "宁波｜黑芝麻汤圆",
+      "title_en": "Ningbo · Ningbo sesame tangyuan",
+      "summary_zh": "宁波传统例外层是糯米粉，黑芝麻、猪板油和白砂糖调在馅里。因此换成清水煮不一定符合避猪油要求。",
+      "summary_en": "This Ningbo example wraps black sesame, pork leaf fat and sugar in glutinous rice dough. Changing the cooking liquid would not change the filling.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "宁波 · 黑芝麻汤圆",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "地方例不能代替速冻品牌包装或其他馅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“黑芝麻馅用猪板油调的吗？能查这包馅料的油脂来源吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the sesame filling use pork fat? Can you check the source of fat in this batch?”",
+        "Show staff in Chinese: \"黑芝麻馅用猪板油调的吗？能查这包馅料的油脂来源吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "地方例不能代替速冻品牌包装或其他馅。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "宁波",
+        "venue_or_area_en": "Ningbo",
+        "source_scope": "regional_example",
+        "item_zh": "黑芝麻汤圆",
+        "item_en": "Ningbo sesame tangyuan",
+        "documented_components_zh": [
+          "外层用糯米粉",
+          "黑芝麻馅另有猪板油和白砂糖"
+        ],
+        "show_staff_zh": "黑芝麻馅用猪板油调的吗？能查这包馅料的油脂来源吗？",
+        "staff_question_en": "Does the sesame filling use pork fat? Can you check the source of fat in this batch?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "黑芝麻馅用猪板油调的吗",
+          "能查这包馅料的油脂来源吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.zjzx.gov.cn/zxyw/content_98102",
+          "tier": "S1",
+          "publisher": "浙江省政协",
+          "excerpt": "外层用糯米粉，黑芝麻馅另有猪板油和白砂糖。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.datong-yougao",
+      "tags": [
+        "大同",
+        "Datong",
+        "大同炸油糕",
+        "Datong fried millet cakes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "大同｜大同炸油糕",
+      "title_en": "Datong · Datong fried millet cakes",
+      "summary_zh": "大同市介绍将黄米列作油糕原料，并说明这是当地节庆等场合的炸制食品。叫米糕不能直接认作糯稻米，也看不出炸油来源。",
+      "summary_en": "Datong describes a festive fried cake made with yellow millet. A translation such as rice cake cannot establish sticky rice or identify the frying fat.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "大同 · 大同炸油糕",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不推定单一谷物、无麸质或使用植物油。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天的糕皮用黄米还是混合粉？馅和炸油各是什么？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the shell yellow millet or a flour blend? What filling and frying oil do you use?”",
+        "Show staff in Chinese: \"今天的糕皮用黄米还是混合粉？馅和炸油各是什么？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定单一谷物、无麸质或使用植物油。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "大同",
+        "venue_or_area_en": "Datong",
+        "source_scope": "regional_example",
+        "item_zh": "大同炸油糕",
+        "item_en": "Datong fried millet cakes",
+        "documented_components_zh": [
+          "地方资料指黄米为原料",
+          "为炸制节庆食品，炸油和内馅未明"
+        ],
+        "show_staff_zh": "今天的糕皮用黄米还是混合粉？馅和炸油各是什么？",
+        "staff_question_en": "Is the shell yellow millet or a flour blend? What filling and frying oil do you use?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天的糕皮用黄米还是混合粉",
+          "馅和炸油各是什么"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dtszf/whzctm/202508/88b4b50498c245559e5b492af38b85ec.shtml",
+          "tier": "S1",
+          "publisher": "大同市政府",
+          "excerpt": "地方资料指黄米为原料，为炸制节庆食品，炸油和内馅未明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.wuhan-sanxian-doupi-p4",
+      "tags": [
+        "武汉",
+        "Wuhan",
+        "三鲜豆皮",
+        "Sanxian doupi"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉｜三鲜豆皮",
+      "title_en": "Wuhan · Sanxian doupi",
+      "summary_zh": "武汉双语指南将三鲜豆皮译作武汉式糯米糕，原料列糯米、绿豆、鸡蛋、猪肉、香菇、香干和笋等。仅看豆皮或米糕均会漏项。",
+      "summary_en": "Wuhan’s guide translates doupi as glutinous rice cakes. It lists mung beans and sticky rice alongside egg, pork, mushrooms, dried tofu and bamboo shoots.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "武汉 · 三鲜豆皮",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "市级菜例，不能据此认定特定门店每款配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这份三鲜豆皮用鸡蛋和猪肉吗？馅是预先拌好的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this doupi contain egg and pork? Is the filling premixed?”",
+        "Show staff in Chinese: \"这份三鲜豆皮用鸡蛋和猪肉吗？馅是预先拌好的吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "市级菜例，不能据此认定特定门店每款配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉",
+        "venue_or_area_en": "Wuhan",
+        "source_scope": "regional_example",
+        "item_zh": "三鲜豆皮",
+        "item_en": "Sanxian doupi",
+        "documented_components_zh": [
+          "指南用糯米和绿豆等",
+          "另列鸡蛋、猪肉、香干等"
+        ],
+        "show_staff_zh": "这份三鲜豆皮用鸡蛋和猪肉吗？馅是预先拌好的吗？",
+        "staff_question_en": "Does this doupi contain egg and pork? Is the filling premixed?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这份三鲜豆皮用鸡蛋和猪肉吗",
+          "馅是预先拌好的吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 4
+      },
+      "sources": [
+        {
+          "url": "https://www.wuhan.gov.cn/wwwz/ywwz_1/H_1/NWP/202506/P020250626403473866731.pdf",
+          "tier": "S1",
+          "publisher": "武汉市政府双语小吃指南",
+          "excerpt": "PDF 第3–4页。武汉式糯米糕条目列糯米、绿豆、鸡蛋、猪肉、香菇、香干和笋等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f27.food_and_allergens.wuhan-nuomiji-p13",
+      "tags": [
+        "武汉",
+        "Wuhan",
+        "武汉糯米鸡",
+        "Wuhan nuomiji"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉｜武汉糯米鸡",
+      "title_en": "Wuhan · Wuhan nuomiji",
+      "summary_zh": "武汉指南说名称来自表面似鸡皮的金黄凹凸，英译为油炸糯米团。示例列糯米、香菇、笋、干子、鸡蛋等，不能凭名称或清单遗漏判断鸡肉有无。",
+      "summary_en": "The Wuhan guide names these fried sticky rice balls after their dimpled, chicken-skin-like surface. It lists mushrooms, bamboo shoots, dried tofu and egg among the ingredients. Confirm meat separately.",
+      "applicability": {
+        "who": "核对地方主食或甜点用料的旅客",
+        "when": "下单前",
+        "conditions": [
+          "武汉 · 武汉糯米鸡",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不能套用广式荷叶糯米鸡或凭不完全清单认定素食。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这份武汉糯米鸡有鸡肉或其他肉吗？用了鸡蛋吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this Wuhan nuomiji contain chicken or other meat? Is there egg?”",
+        "Show staff in Chinese: \"这份武汉糯米鸡有鸡肉或其他肉吗？用了鸡蛋吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能套用广式荷叶糯米鸡或凭不完全清单认定素食。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉",
+        "venue_or_area_en": "Wuhan",
+        "source_scope": "regional_example",
+        "item_zh": "武汉糯米鸡",
+        "item_en": "Wuhan nuomiji",
+        "documented_components_zh": [
+          "武汉版是炸糯米团，名字来自表面像鸡皮",
+          "例列干子、鸡蛋、笋等，不能断定无肉"
+        ],
+        "show_staff_zh": "这份武汉糯米鸡有鸡肉或其他肉吗？用了鸡蛋吗？",
+        "staff_question_en": "Does this Wuhan nuomiji contain chicken or other meat? Is there egg?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这份武汉糯米鸡有鸡肉或其他肉吗",
+          "用了鸡蛋吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 13
+      },
+      "sources": [
+        {
+          "url": "https://www.wuhan.gov.cn/wwwz/ywwz_1/H_1/NWP/202506/P020250626403473866731.pdf",
+          "tier": "S1",
+          "publisher": "武汉市政府双语小吃指南",
+          "excerpt": "PDF 第13页。武汉版是炸糯米团，名字来自表面像鸡皮，例列干子、鸡蛋、笋等，不能断定无肉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

@@ -447,6 +447,54 @@
       }
     },
     {
+      "id": "pl_jyg_jiayuguan_w25r_contactdesk",
+      "city": "jiayuguan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "嘉峪关市公安局办证服务大厅出入境电话查询窗口",
+      "name_en": "Jiayuguan Police Service Hall Exit-Entry Directory Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "嘉峪关市五一南路1645号市公安局办证服务大厅一楼1号、2号窗口",
+      "address_en": "Counters 1 and 2, Floor 1, 1645 Wuyi South Road, Jiayuguan",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zwfw.gansu.gov.cn/szgs/bszn/index.do?taskCode=11620200013908237G3622009062000&taskHandleItem=11620200013908237G362200906200001",
+        "https://zwfw.gansu.gov.cn/szgs/bszn/index.do?taskCode=11620200013908237G3622009063000&taskHandleItem=11620200013908237G362200906300001",
+        "https://en.nia.gov.cn/n167/n262/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "出入境电话查询在1、2号，派出所电话查询另在8号。",
+      "intro_short_en": "Counters 1–2 locate exit-entry contacts. Counter 8 lists police stations.",
+      "intro_long_zh": "出入境电话查询在1、2号，派出所电话查询另在8号。移民局英文目录将出入境接待大厅列在体育大道3号，实际办证先拨0937-5906658核实。",
+      "intro_long_en": "Counters 1–2 provide exit-entry contact numbers. Counter 8 provides police station numbers. The NIA directory lists an exit-entry reception hall at 3 Tiyu Avenue. Confirm where to apply on 0937-5906658.",
+      "services_zh": "出入境电话查询在1、2号，派出所电话查询另在8号。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_jyg_overhanging_wall",
       "city": "jiayuguan",
       "category": "attraction",

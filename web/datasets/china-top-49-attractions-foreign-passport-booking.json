@@ -7,7 +7,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_url": "https://go2china.space/datasets/china-top-49-attractions-foreign-passport-booking",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
+  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
   "checked_on": "2026-12-30",
   "evidence_counts": {
     "official_fact": 49,
@@ -18,7 +18,7 @@
     "total_attractions": 49,
     "official_only_zero_commission": 30,
     "official_primary_optional_partner": 19,
-    "companion_domain_entries": 199
+    "companion_domain_entries": 277
   },
   "official_sources": [
     "https://ticket.dpm.org.cn/",

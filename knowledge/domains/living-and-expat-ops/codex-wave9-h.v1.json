@@ -1,0 +1,1091 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave9-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h10.living_and_expat_ops.jn-shangrila-outbound-shuttle",
+      "domain": "living_and_expat_ops",
+      "subtopic": "outbound_shuttle",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南香格里拉大酒店｜酒店门口的机场车能否反向接机",
+      "title_en": "Shangri-La Jinan — Can the airport bus at the hotel pick me up",
+      "summary_zh": "酒店门口的付费机场车只送机。机场到店另有市区机场巴士 1 号线，分店指引为在终点下车后向西步行约 580 米。礼宾车接机须至少提前两天订。",
+      "summary_en": "The paid shuttle at the entrance runs only from the hotel to the airport. For arrivals, the hotel describes city airport bus line 1 followed by a walk of about 580 metres west from the last stop. Limousine pickup requires at least two days’ notice.",
+      "applicability": {
+        "who": "携大箱抵达济南遥墙机场的住客",
+        "when": "选择接机方式时",
+        "conditions": [
+          "仅对应济南香格里拉的交通说明。"
+        ],
+        "limitations": [
+          "送机不能反向使用。机场巴士班次和终点位置要按当日运营确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若不便拖箱步行，至少提前两天向酒店提供航班和预计抵达时间。",
+        "若搭巴士，先核实终点站和最后一段步行条件。"
+      ],
+      "actionable_steps_en": [
+        "If the walk is unsuitable, send the flight and arrival time to the hotel at least two days ahead.",
+        "For the bus, verify the current terminus and final walking route."
+      ],
+      "pitfalls_or_warnings": [
+        "送机不能反向使用。机场巴士班次和终点位置要按当日运营确认。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_jn_shangrila",
+        "name_zh": "济南香格里拉大酒店",
+        "name_en": "Shangri-La Jinan",
+        "scope": "property",
+        "hotel_shuttle_direction": "hotel to airport only",
+        "hotel_shuttle_paid": true,
+        "city_airport_bus": "1",
+        "walk_from_terminus_m_approx": 580,
+        "walk_direction": "west",
+        "limousine_notice_days_min": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/jinan/shangrila/about/map-directions/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "酒店交通页区分单向付费送机、机场巴士终点向西步行路段及提前两天预约的礼宾车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hotel_shuttle_direction",
+        "hotel_shuttle_paid",
+        "city_airport_bus",
+        "walk_from_terminus_m_approx",
+        "walk_direction",
+        "limousine_notice_days_min"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.jn-sheraton-requested-car",
+      "domain": "living_and_expat_ops",
+      "subtopic": "requested_car",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南喜来登酒店｜免费接机字样是否等于落地就有班车",
+      "title_en": "Sheraton Jinan Hotel — Does a free transfer listing mean a shuttle will be waiting",
+      "summary_zh": "交通页注明不提供遥墙机场班车，同时在替代交通下列出按要求安排、标为免费的私人用车。",
+      "summary_en": "The hotel lists no shuttle for Yaoqiang Airport. A separate private car option is marked complimentary and on request.",
+      "applicability": {
+        "who": "看到免费交通选项的住客",
+        "when": "抵达济南前",
+        "conditions": [
+          "仅指本店交通栏列出的私人用车。"
+        ],
+        "limitations": [
+          "未列适用房价和可订时段，没有派车确认就不能当作已安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报房价方案、航班和行李量，请酒店确认免费资格。",
+        "取得接人点和车辆安排回复后再依赖该服务。"
+      ],
+      "actionable_steps_en": [
+        "Send the rate plan, flight and bag count and verify eligibility.",
+        "Get the pickup point and car assignment confirmed before relying on it."
+      ],
+      "pitfalls_or_warnings": [
+        "未列适用房价和可订时段，没有派车确认就不能当作已安排。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_jn_sheraton",
+        "name_zh": "济南喜来登酒店",
+        "name_en": "Sheraton Jinan Hotel",
+        "scope": "property",
+        "airport": "TNA",
+        "shuttle": false,
+        "private_car": "on request",
+        "listed_as_complimentary": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/tnajs-sheraton-jinan-hotel/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "班车栏为无，替代交通私人用车列为按要求提供且标价免费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport",
+        "shuttle",
+        "private_car",
+        "listed_as_complimentary"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.fs-shunde-marriott-airport-express",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_express",
+      "cities": [
+        "foshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "佛山顺德美的万豪酒店｜白云机场的两档接送价格分别指什么",
+      "title_en": "Shunde Marriott Hotel — Understanding two prices for Baiyun Airport",
+      "summary_zh": "广州白云机场栏将酒店接驳与定班 Airport Express 分开，前者单程标价 800 元、往返 1,600 元，后者单程标价 70 元。深圳宝安和香港机场均无本店班车。",
+      "summary_en": "For Guangzhou Baiyun, the hotel lists a shuttle at CNY 800 one way or 1,600 return and a separate scheduled Airport Express at CNY 70 one way. It lists no shuttle for Shenzhen Bao’an or Hong Kong airports.",
+      "applicability": {
+        "who": "从不同机场前往顺德的旅客",
+        "when": "比较机场交通时",
+        "conditions": [
+          "两档报价仅对应白云机场栏目。"
+        ],
+        "limitations": [
+          "价格单位、具体停靠点和当日班次需确认，不能认定快线送到客房楼下。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对机票机场代码。",
+        "向酒店分别问清按人或按车计费、会合点和末班时间。"
+      ],
+      "actionable_steps_en": [
+        "Check your airport code.",
+        "Verify whether each fare is per person or vehicle and confirm stops and last service."
+      ],
+      "pitfalls_or_warnings": [
+        "价格单位、具体停靠点和当日班次需确认，不能认定快线送到客房楼下。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_fs_shunde_marriott",
+        "name_zh": "佛山顺德美的万豪酒店",
+        "name_en": "Shunde Marriott Hotel",
+        "scope": "property",
+        "airport": "CAN",
+        "shuttle_one_way_cny": 800,
+        "shuttle_return_cny": 1600,
+        "scheduled_express_one_way_cny": 70,
+        "no_shuttle": [
+          "SZX",
+          "HKG"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/cansm-shunde-marriott-hotel/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "酒店区分白云机场接驳与定班快线，并列香港、深圳机场无酒店班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport",
+        "shuttle_one_way_cny",
+        "shuttle_return_cny",
+        "scheduled_express_one_way_cny",
+        "no_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.czh-changzhou-marriott-benniu-car",
+      "domain": "living_and_expat_ops",
+      "subtopic": "benniu_car",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常州万豪酒店｜改降硕放还能用奔牛接机报价吗",
+      "title_en": "Changzhou Marriott Hotel — Does the Benniu quote apply to Shuofang",
+      "summary_zh": "常州奔牛与苏南硕放均无酒店班车。酒店仅在奔牛机场栏列出需预约的礼宾车，单程 400 元、往返 800 元。",
+      "summary_en": "Neither Changzhou Benniu nor Sunan Shuofang has a hotel shuttle. A limousine requiring a reservation is listed under Benniu at CNY 400 one way or 800 return.",
+      "applicability": {
+        "who": "改签落地机场的住客",
+        "when": "航班变更后",
+        "conditions": [
+          "报价适用于常州万豪官网奔牛机场栏目。"
+        ],
+        "limitations": [
+          "未证实可从硕放按同价接机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实实际落地机场，更新抵达信息。",
+        "若改降硕放，重新询问可用车和总价。"
+      ],
+      "actionable_steps_en": [
+        "Verify the actual airport and update the arrival details.",
+        "For Shuofang, request a separate quote and confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "未证实可从硕放按同价接机。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_czh_changzhou_marriott",
+        "name_zh": "常州万豪酒店",
+        "name_en": "Changzhou Marriott Hotel",
+        "scope": "property",
+        "no_shuttle": [
+          "Changzhou Benniu",
+          "Sunan Shuofang"
+        ],
+        "benniu_reservation_required": true,
+        "benniu_one_way_cny": 400,
+        "benniu_return_cny": 800
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/czxmc-changzhou-marriott-hotel/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "两机场均标无班车，奔牛另列礼宾车预约及单程、往返价格。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "no_shuttle",
+        "benniu_reservation_required",
+        "benniu_one_way_cny",
+        "benniu_return_cny"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.yz-shangri-la-airport-choice",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_choice",
+      "cities": [
+        "yangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "扬州香格里拉｜两座机场到店的出租车预算差多少",
+      "title_en": "Shangri-La Yangzhou — Comparing taxi estimates from two airports",
+      "summary_zh": "酒店估算从扬州泰州机场打车约 150–200 元，从南京禄口机场约 350–400 元。另订酒店礼宾车接机须至少提前一天。",
+      "summary_en": "The hotel estimates CNY 150–200 by taxi from Yangzhou Taizhou Airport and CNY 350–400 from Nanjing Lukou. Reserve a hotel limousine at least one day ahead.",
+      "applicability": {
+        "who": "机票价接近、考虑地面成本的住客",
+        "when": "比较落地机场时",
+        "conditions": [
+          "出租车估价仅用于到扬州香格里拉的预算。"
+        ],
+        "limitations": [
+          "不是固定车费，礼宾车另询价。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将机票与对应机场的打车估价合并比较。",
+        "如需礼宾车，至少提前一天发送航班和预计到达时间。"
+      ],
+      "actionable_steps_en": [
+        "Compare airfare plus the relevant taxi estimate.",
+        "For a limousine send flight details and arrival time at least a day ahead and request a quote."
+      ],
+      "pitfalls_or_warnings": [
+        "不是固定车费，礼宾车另询价。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yz_shangri_la",
+        "name_zh": "扬州香格里拉",
+        "name_en": "Shangri-La Yangzhou",
+        "scope": "property",
+        "taxi_estimates_cny": {
+          "YTY": [
+            150,
+            200
+          ],
+          "NKG": [
+            350,
+            400
+          ]
+        },
+        "limousine_min_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/yangzhou/shangrila/about/map-directions/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "官网按两座机场给出出租车估算，另列礼宾车接机预约提前量。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "taxi_estimates_cny",
+        "limousine_min_days"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.hhht-sheraton-bags-and-cleaning",
+      "domain": "living_and_expat_ops",
+      "subtopic": "bags_and_cleaning",
+      "cities": [
+        "hohhot"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "呼和浩特喜来登酒店｜行李要寄存，正装当天能否送洗",
+      "title_en": "Sheraton Hohhot Hotel — Storing bags and arranging same-day dry cleaning",
+      "summary_zh": "本店列有安保监控的行李寄存、当日干洗和邮件包裹服务。正常入住起始为 15:00，主登记人至少 18 岁。",
+      "summary_en": "The hotel lists monitored luggage storage, same-day dry cleaning and mail and package service. Standard check-in starts at 3 pm and the minimum check-in age is 18.",
+      "applicability": {
+        "who": "早到且当天需要正装的住客",
+        "when": "送衣及寄存前",
+        "conditions": [
+          "仅限呼和浩特喜来登。"
+        ],
+        "limitations": [
+          "没有说明早到必收行李或快递可提前多日送达，当日干洗有无截单需核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报到店时间和预计取箱时间，先确认寄存。",
+        "另报衣物和最迟穿用时间，确认干洗费和收件截止。"
+      ],
+      "actionable_steps_en": [
+        "Confirm storage for your arrival and retrieval times.",
+        "Tell the hotel when you need the clothes back and check the cutoff and charges."
+      ],
+      "pitfalls_or_warnings": [
+        "没有说明早到必收行李或快递可提前多日送达，当日干洗有无截单需核实。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hhht_sheraton",
+        "name_zh": "呼和浩特喜来登酒店",
+        "name_en": "Sheraton Hohhot Hotel",
+        "scope": "property",
+        "monitored_storage": true,
+        "same_day_dry_cleaning": true,
+        "mail_package_service": true,
+        "standard_check_in": "15:00",
+        "minimum_check_in_age": 18
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/hetsi-sheraton-hohhot-hotel/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "服务页列监控寄存、当日干洗及邮件包裹服务，酒店信息列入住时间及年龄。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "monitored_storage",
+        "same_day_dry_cleaning",
+        "mail_package_service",
+        "standard_check_in",
+        "minimum_check_in_age"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.jx-marriott-early-drive",
+      "domain": "living_and_expat_ops",
+      "subtopic": "early_drive",
+      "cities": [
+        "jiaxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "嘉兴万豪酒店｜自驾早到能否先停好车再存包",
+      "title_en": "Jiaxing Marriott Hotel — Parking and bag drop before the room is ready",
+      "summary_zh": "酒店列有免费店内停车、电动车充电站和有安保监控的行李寄存。常规入住从 15:00 起，退房为 12:00。",
+      "summary_en": "The hotel lists free on-site parking, an EV charging station and security-monitored bag storage. Regular check-in starts at 3 pm and checkout is at noon.",
+      "applicability": {
+        "who": "自驾早到嘉兴的住客",
+        "when": "规划停车与寄取行李时",
+        "conditions": [
+          "限嘉兴万豪。"
+        ],
+        "limitations": [
+          "未承诺早到即可停车寄存，不能推断充电免费或一定有空位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先询问停车授权起始时间、充电价格及余位。",
+        "报寄取时间确认能否进房前先存包。"
+      ],
+      "actionable_steps_en": [
+        "Check parking eligibility before check-in, charger cost and availability.",
+        "Ask whether the hotel can hold bags for your proposed times."
+      ],
+      "pitfalls_or_warnings": [
+        "未承诺早到即可停车寄存，不能推断充电免费或一定有空位。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_jx_marriott",
+        "name_zh": "嘉兴万豪酒店",
+        "name_en": "Jiaxing Marriott Hotel",
+        "scope": "property",
+        "onsite_parking_free": true,
+        "ev_charging_station": true,
+        "monitored_storage": true,
+        "check_in": "15:00",
+        "check_out": "12:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/hghjx-jiaxing-marriott-hotel/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "分店列免费停车、电动车充电设施、受监控行李寄存及常规入住退房时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "onsite_parking_free",
+        "ev_charging_station",
+        "monitored_storage",
+        "check_in",
+        "check_out"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.zz-le-meridien-second-car",
+      "domain": "living_and_expat_ops",
+      "subtopic": "second_car",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "郑州建业艾美酒店｜同住一间房的两辆车都免停车费吗",
+      "title_en": "Le Méridien Zhengzhou — Parking two cars on one room booking",
+      "summary_zh": "店内停车一般标价每小时 10 元、每天 65 元，另注明住店客人每间房最多一辆车免费。酒店还列有监控行李寄存和全天客房送餐。",
+      "summary_en": "Posted parking rates are CNY 10 hourly or 65 daily. In-house guests get free parking for at most one car per room. Monitored bag storage and 24-hour room service are listed.",
+      "applicability": {
+        "who": "两车同行的家庭或同事",
+        "when": "登记车牌前",
+        "conditions": [
+          "仅限郑州建业艾美住店客人的停车待遇。"
+        ],
+        "limitations": [
+          "第二辆车实际计费和入场时间需核实。全天送餐不能证明可凌晨入住。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先约定哪辆车使用住房免费名额。",
+        "请前台确认另一辆车的计费周期和离场办法。"
+      ],
+      "actionable_steps_en": [
+        "Choose which vehicle will use the room allowance.",
+        "Verify the billing period and exit procedure for the other car."
+      ],
+      "pitfalls_or_warnings": [
+        "第二辆车实际计费和入场时间需核实。全天送餐不能证明可凌晨入住。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_zz_le_meridien",
+        "name_zh": "郑州建业艾美酒店",
+        "name_en": "Le Méridien Zhengzhou",
+        "scope": "property",
+        "free_cars_per_room_max": 1,
+        "posted_hourly_cny": 10,
+        "posted_daily_cny": 65,
+        "monitored_storage": true,
+        "room_service_hours": "24 hours"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/cgomd-le-meridien-zhengzhou/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "停车栏目把住客每房限免一车与一般时、日价分列，另列行李寄存及全天客房送餐。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "free_cars_per_room_max",
+        "posted_hourly_cny",
+        "posted_daily_cny",
+        "monitored_storage",
+        "room_service_hours"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.anshun-doubletree-hilton-infant-limit",
+      "domain": "living_and_expat_ops",
+      "subtopic": "infant_limit",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "安顺百灵希尔顿逸林酒店｜有儿童菜单是否也能借婴儿床",
+      "title_en": "DoubleTree by Hilton Anshun — Does a children’s menu mean cribs are available",
+      "summary_zh": "儿童服务列有儿童菜单，婴儿床、儿童看护及确认连通房服务均列为不可用。酒店也不提供安顺黄果树或贵阳机场班车。",
+      "summary_en": "The hotel lists a children’s menu but no cribs, childcare or confirmed connecting room service. Neither Anshun Huangguoshu nor Guiyang airport has a hotel shuttle.",
+      "applicability": {
+        "who": "带婴儿且需要分房的家庭",
+        "when": "比较家庭设施和接机时",
+        "conditions": [
+          "安顺百灵希尔顿逸林单店信息。"
+        ],
+        "limitations": [
+          "不能因有儿童菜单就假设有儿童床具或看护。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如必须有婴儿床，付款前确认合适的住宿安排。",
+        "自行落实机场交通及同行照护。"
+      ],
+      "actionable_steps_en": [
+        "If a crib is essential, settle sleeping arrangements before paying.",
+        "Plan airport transport and supervision separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不能因有儿童菜单就假设有儿童床具或看护。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_anshun_doubletree_hilton",
+        "name_zh": "安顺百灵希尔顿逸林酒店",
+        "name_en": "DoubleTree by Hilton Anshun",
+        "scope": "property",
+        "kids_menu": true,
+        "cribs": false,
+        "childcare": false,
+        "confirmed_connecting_rooms": false,
+        "no_shuttle": [
+          "Anshun Huangguoshu",
+          "Guiyang"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/avahsdi-doubletree-anshun/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "儿童项目和机场服务两栏分别注明支持与不支持的项目。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "kids_menu",
+        "cribs",
+        "childcare",
+        "confirmed_connecting_rooms",
+        "no_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.cde-hilton-garden-inn-resort-connected-family",
+      "domain": "living_and_expat_ops",
+      "subtopic": "connected_family",
+      "cities": [
+        "chengde"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "承德避暑山庄希尔顿花园酒店｜连通房、婴儿床和看护能否一起订",
+      "title_en": "Hilton Garden Inn Chengde Mountain Resort — Which family facilities can be arranged together",
+      "summary_zh": "酒店列有婴儿床和确认连通房服务，不提供儿童看护或儿童菜单。自助早餐收费，承德普宁机场及北京首都机场均无酒店班车。",
+      "summary_en": "Cribs and a confirmed connecting room option are listed. Childcare and a children’s menu are unavailable. Buffet breakfast costs extra. No hotel shuttle serves Chengde Puning or Beijing Capital airport.",
+      "applicability": {
+        "who": "带小孩住两间房的家庭",
+        "when": "选房价和交通时",
+        "conditions": [
+          "适用承德避暑山庄希尔顿花园酒店。"
+        ],
+        "limitations": [
+          "列有确认服务不代表普通双房订单已相通，不能推定儿童免餐费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认订单注明连通房和婴儿床并核对含早人数。",
+        "另安排接机和看护。"
+      ],
+      "actionable_steps_en": [
+        "Verify the connection and crib on the booking and check breakfast coverage.",
+        "Arrange childcare and airport transport separately."
+      ],
+      "pitfalls_or_warnings": [
+        "列有确认服务不代表普通双房订单已相通，不能推定儿童免餐费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cde_hilton_garden_inn_resort",
+        "name_zh": "承德避暑山庄希尔顿花园酒店",
+        "name_en": "Hilton Garden Inn Chengde Mountain Resort",
+        "scope": "property",
+        "cribs": true,
+        "confirmed_connecting_option": true,
+        "childcare": false,
+        "kids_menu": false,
+        "buffet_for_fee": true,
+        "no_shuttle": [
+          "Chengde Puning",
+          "Beijing Capital"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/cdegigi-hilton-garden-inn-chengde-mountain-resort/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "酒店列连通房确认及婴儿床，儿童看护和菜单不可用，另列收费自助餐和两机场无班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cribs",
+        "confirmed_connecting_option",
+        "childcare",
+        "kids_menu",
+        "buffet_for_fee",
+        "no_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.dt-holiday-inn-datong-charging-spaces",
+      "domain": "living_and_expat_ops",
+      "subtopic": "charging_spaces",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "大同假日酒店｜住客免费停车是否包括充电",
+      "title_en": "Holiday Inn Datong — Does free parking include EV charging",
+      "summary_zh": "本店地上、地下停车区合计 100 个车位，住客停车免费。另列 4 个付费充电车位和 2 个无障碍车位，下客点靠近入口。",
+      "summary_en": "The hotel reports 100 parking spaces above and below ground with free guest parking. It lists four paid charging spaces, two accessible spaces and a drop-off beside the entrance.",
+      "applicability": {
+        "who": "开电动车或需无障碍车位的住客",
+        "when": "到店停车前",
+        "conditions": [
+          "限大同假日酒店公布的停车设施。"
+        ],
+        "limitations": [
+          "不能把两类车位相加推算总量，未确认是否有兼具两种功能的车位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若同时需要充电及无障碍车位，先核实是否兼容。",
+        "问清充电费用，行动不便者可先核实入口旁下客位置。"
+      ],
+      "actionable_steps_en": [
+        "Check whether any bay meets both charging and accessibility needs.",
+        "Confirm charging costs and directions to the entrance drop-off."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把两类车位相加推算总量，未确认是否有兼具两种功能的车位。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_dt_holiday_inn_datong",
+        "name_zh": "大同假日酒店",
+        "name_en": "Holiday Inn Datong",
+        "scope": "property",
+        "total_spaces": 100,
+        "guest_parking_free": true,
+        "paid_charging_spaces": 4,
+        "accessible_spaces": 2,
+        "drop_off": "by entrance"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/holidayinn/hotels/us/en/datong/datso/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "停车说明列住客免费、四个付费充电位、两个无障碍位及入口旁下客点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "total_spaces",
+        "guest_parking_free",
+        "paid_charging_spaces",
+        "accessible_spaces",
+        "drop_off"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.tp-hie-turpan-parking-registration",
+      "domain": "living_and_expat_ops",
+      "subtopic": "parking_registration",
+      "cities": [
+        "turpan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "吐鲁番智选假日酒店｜连住两天怎样登记车辆和找充电桩",
+      "title_en": "Holiday Inn Express Turpan — Registering a car for a multi-night stay",
+      "summary_zh": "酒店提供免费地面及地下停车。入住时应告知前台车牌，官网说明每次入场有效期为 24 小时。六个扫码充电桩全部在地面停车区。",
+      "summary_en": "Ground and underground parking are free. Give reception the plate number at check-in. The hotel lists a 24-hour validity period per entry. All six scan-to-use chargers are above ground.",
+      "applicability": {
+        "who": "连住或开电动车到店的住客",
+        "when": "第一次进场和超过一天停车前",
+        "conditions": [
+          "仅指吐鲁番智选假日酒店。"
+        ],
+        "limitations": [
+          "未说明过夜超时后如何续期，也未承诺充电免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入住报车牌，问清连续停放超过 24 小时怎样处理。",
+        "需要充电先找地面区，核实扫码及收费方式。"
+      ],
+      "actionable_steps_en": [
+        "Register your plate and ask how to extend parking beyond 24 hours.",
+        "For charging use the ground lot and verify access and fees."
+      ],
+      "pitfalls_or_warnings": [
+        "未说明过夜超时后如何续期，也未承诺充电免费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_tp_hie_turpan",
+        "name_zh": "吐鲁番智选假日酒店",
+        "name_en": "Holiday Inn Express Turpan",
+        "scope": "property",
+        "plate_at_check_in": true,
+        "entry_valid_hours": 24,
+        "free_lots": [
+          "ground",
+          "underground"
+        ],
+        "charging_count": 6,
+        "charging_lot": "ground"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/turpan/tlqpn/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "分店停车说明要求入住报车牌，每次入场有效二十四小时，六个扫码桩设于地面。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "plate_at_check_in",
+        "entry_valid_hours",
+        "free_lots",
+        "charging_count",
+        "charging_lot"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.qf-jw-marriott-qufu-family-stop",
+      "domain": "living_and_expat_ops",
+      "subtopic": "family_stop",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "曲阜绿发JW万豪酒店｜开房车带孩子到店，停车与儿童活动有什么限制",
+      "title_en": "JW Marriott Hotel Qufu — RV parking and the kids’ club",
+      "summary_zh": "分店列有免费儿童俱乐部和行李寄存。户外及地下停车免费，停车说明列 2 米限高，不提供房车停车或代客泊车。",
+      "summary_en": "The hotel lists a complimentary kids’ club and luggage storage. Outdoor and underground parking are free. Its parking note lists a 2-metre clearance limit and excludes RV and valet parking.",
+      "applicability": {
+        "who": "开高车或房车的家庭",
+        "when": "决定到店方式前",
+        "conditions": [
+          "仅指曲阜绿发 JW 万豪酒店。"
+        ],
+        "limitations": [
+          "免费车位不包括房车。儿童俱乐部未注明可无人陪同或每时段都有空位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "房车另找停车点，其他高车先核对实际入口净高。",
+        "向酒店确认儿童年龄、陪同规则和寄存时间。"
+      ],
+      "actionable_steps_en": [
+        "Arrange different parking for an RV. For tall vehicles confirm actual clearance.",
+        "Ask about club ages, supervision and bag storage hours."
+      ],
+      "pitfalls_or_warnings": [
+        "免费车位不包括房车。儿童俱乐部未注明可无人陪同或每时段都有空位。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_qf_jw_marriott_qufu",
+        "name_zh": "曲阜绿发JW万豪酒店",
+        "name_en": "JW Marriott Hotel Qufu",
+        "scope": "property",
+        "kids_club_free": true,
+        "luggage_storage": true,
+        "parking_free": [
+          "outdoor",
+          "underground"
+        ],
+        "posted_limit_m": 2,
+        "rv_parking": false,
+        "valet": false
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/jngjw-jw-marriott-hotel-qufu/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "儿童俱乐部标注免费，另列行李寄存，停车说明有两米限制及不接待房车和代泊。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "kids_club_free",
+        "luggage_storage",
+        "parking_free",
+        "posted_limit_m",
+        "rv_parking",
+        "valet"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.rkz-hilton-hotel-smoking-charge",
+      "domain": "living_and_expat_ops",
+      "subtopic": "smoking_charge",
+      "cities": [
+        "shigatse"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "日喀则希尔顿酒店｜带孩子要连通禁烟房，哪些要求需确认",
+      "title_en": "Hilton Shigatse — Requesting connecting non-smoking rooms with children",
+      "summary_zh": "酒店有吸烟房，吸烟只限指定房内，在禁烟房吸烟将收 600 元。家庭服务列有婴儿床、儿童看护、儿童菜单和确认连通房选项。",
+      "summary_en": "The hotel has smoking rooms. Smoking is restricted to those rooms and incurs a CNY 600 charge in a non-smoking room. Cribs, childcare, a kids’ menu and confirmed connecting rooms are listed.",
+      "applicability": {
+        "who": "不同吸烟偏好的多人家庭",
+        "when": "分配房间时",
+        "conditions": [
+          "限日喀则希尔顿的房间政策。"
+        ],
+        "limitations": [
+          "未保证两间均禁烟且连通，不能将违规收费当作允许在禁烟房吸烟。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "同时说明要禁烟和连通，要求酒店确认具体组合。",
+        "另核实婴儿床及儿童看护的时段和费用。"
+      ],
+      "actionable_steps_en": [
+        "Request both non-smoking status and a connecting layout, then verify the combination.",
+        "Check crib and childcare arrangements separately."
+      ],
+      "pitfalls_or_warnings": [
+        "未保证两间均禁烟且连通，不能将违规收费当作允许在禁烟房吸烟。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_rkz_hilton_hotel",
+        "name_zh": "日喀则希尔顿酒店",
+        "name_en": "Hilton Shigatse",
+        "scope": "property",
+        "smoking_rooms_available": true,
+        "non_smoking_room_violation_cny": 600,
+        "cribs": true,
+        "childcare": true,
+        "kids_menu": true,
+        "confirmed_connecting_option": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/rkzrchi-hilton-shigatse/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "吸烟政策列禁烟房内吸烟收费六百元，家庭栏另列看护、婴儿床、菜单和确认连通房。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "smoking_rooms_available",
+        "non_smoking_room_violation_cny",
+        "cribs",
+        "childcare",
+        "kids_menu",
+        "confirmed_connecting_option"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.khg-hie-downtown-self-laundry",
+      "domain": "living_and_expat_ops",
+      "subtopic": "self_laundry",
+      "cities": [
+        "kashgar"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "喀什市中心智选假日酒店｜落地后想自助洗衣，是否能等酒店班车",
+      "title_en": "Holiday Inn Express Kashgar Downtown — Getting to the hotel and using self-service laundry",
+      "summary_zh": "本店不提供喀什徕宁机场班车或本地班车。列有店内自助洗衣，客房清洁标为有限服务。自驾可用免费自助停车，停车场共 30 个车位。",
+      "summary_en": "There is no shuttle from Kashi Laining Airport or around the local area. The hotel lists self-service laundry and limited housekeeping. Guest self-parking is complimentary in a facility with 30 spaces.",
+      "applicability": {
+        "who": "轻装长途旅行或自驾住客",
+        "when": "安排接机和多晚住宿时",
+        "conditions": [
+          "适用喀什市中心智选假日酒店。"
+        ],
+        "limitations": [
+          "未给出洗衣时间和费用，有限客房清洁不能理解为承诺每日全面打扫。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预先安排到店交通，自驾先问停车余位。",
+        "到店问洗衣机开放时段、费用与客房清洁频率。"
+      ],
+      "actionable_steps_en": [
+        "Arrange transport or check parking space before arrival.",
+        "Confirm laundry hours, costs and housekeeping frequency."
+      ],
+      "pitfalls_or_warnings": [
+        "未给出洗衣时间和费用，有限客房清洁不能理解为承诺每日全面打扫。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_khg_hie_downtown",
+        "name_zh": "喀什市中心智选假日酒店",
+        "name_en": "Holiday Inn Express Kashgar Downtown",
+        "scope": "property",
+        "airport_shuttle_KHG": false,
+        "local_shuttle": false,
+        "self_laundry": true,
+        "housekeeping": "limited",
+        "guest_self_parking_free": true,
+        "parking_total": 30
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/kashgar/akukg/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "服务页区分自助洗衣及有限清洁，另列三十个停车位、住客免费自停和无班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_shuttle_KHG",
+        "local_shuttle",
+        "self_laundry",
+        "housekeeping",
+        "guest_self_parking_free",
+        "parking_total"
+      ]
+    },
+    {
+      "id": "cdx_h10.living_and_expat_ops.yn-intercontinental-yining-outdoor-children",
+      "domain": "living_and_expat_ops",
+      "subtopic": "outdoor_children",
+      "cities": [
+        "yining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "伊宁绿发洲际酒店｜室外儿童区能否直接免费玩",
+      "title_en": "InterContinental Yining — Is the outdoor children’s area free",
+      "summary_zh": "儿童活动栏在室外游乐区介绍旁注明需要登记费。酒店另列连通客房及可提供轮椅，停车区列有两个无障碍车位。",
+      "summary_en": "The hotel’s outdoor children’s recreation listing notes a registration fee. It separately lists connecting rooms, wheelchairs and two accessible parking spaces.",
+      "applicability": {
+        "who": "带孩子和使用轮椅的家人到店的住客",
+        "when": "核算活动费用和安排停车时",
+        "conditions": [
+          "仅按伊宁绿发洲际的活动及设施栏。"
+        ],
+        "limitations": [
+          "未列登记费金额、收费对象或适用时段。不能承诺入住含免费托管。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问登记费适用哪项活动、每次费用和家长陪同要求。",
+        "另确认无障碍车位、轮椅和连通房的可用性。"
+      ],
+      "actionable_steps_en": [
+        "Ask which activity the fee covers, its amount and supervision requirements.",
+        "Check accessible parking, wheelchair and connecting room availability separately."
+      ],
+      "pitfalls_or_warnings": [
+        "未列登记费金额、收费对象或适用时段。不能承诺入住含免费托管。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yn_intercontinental_yining",
+        "name_zh": "伊宁绿发洲际酒店",
+        "name_en": "InterContinental Yining",
+        "scope": "property",
+        "outdoor_recreation_listed": true,
+        "registration_fee_note": true,
+        "connecting_room_option": true,
+        "wheelchair_listed": true,
+        "accessible_parking_count": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/yining/yinng/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "室外儿童活动栏有登记费提示，另列连通房、轮椅和两个无障碍车位。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "outdoor_recreation_listed",
+        "registration_fee_note",
+        "connecting_room_option",
+        "wheelchair_listed",
+        "accessible_parking_count"
+      ]
+    }
+  ]
+}

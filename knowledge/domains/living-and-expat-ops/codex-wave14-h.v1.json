@@ -1,0 +1,860 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave14-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h15.living_and_expat_ops.guaph-cross-date",
+      "domain": "living_and_expat_ops",
+      "subtopic": "guaph_cross_date",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州柏悦凌晨到店该订哪一晚",
+      "title_en": "Choosing a room night for a dawn arrival at Park Hyatt Guangzhou",
+      "summary_zh": "常规15:00入住。需保证提前进房应预订前一晚。已担保客房保留至计划抵达日次日中午，之后可能释放，未到店收费依房价而异。",
+      "summary_en": "Check-in starts at 15:00. Reserve the preceding night for guaranteed earlier access. Guaranteed rooms are held until noon the day after scheduled arrival and may then be released. No-show charges depend on rate.",
+      "applicability": {
+        "who": "凌晨抵达的住客",
+        "when": "下单或航班延误时",
+        "conditions": [
+          "广州柏悦担保订单"
+        ],
+        "limitations": [
+          "不能把次日下午的订单提前至当天凌晨使用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按当地日期确认房晚和担保有效性。",
+        "延误后告诉酒店新时间及是否跨过次日中午。"
+      ],
+      "actionable_steps_en": [
+        "Verify the local dates and guarantee.",
+        "Report the revised arrival and ask about the noon cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把次日下午的订单提前至当天凌晨使用。"
+      ],
+      "structured_facts": {
+        "hotel": "Park Hyatt Guangzhou",
+        "check_in": "15:00",
+        "guaranteed_hold_until": "noon next day",
+        "early_guarantee": "reserve preceding night"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/en-US/guaph-park-hyatt-guangzhou/policies",
+          "publisher": "Park Hyatt Guangzhou",
+          "tier": "S1",
+          "excerpt": "入住及未到店条款分别列前夜预订和担保房次日中午释放界限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hotel",
+        "check_in",
+        "guaranteed_hold_until",
+        "early_guarantee"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.guaph-named-guest",
+      "domain": "living_and_expat_ops",
+      "subtopic": "guaph_named_guest",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州柏悦主住客缺席，能否把房间留给朋友",
+      "title_en": "Can a friend take over a Park Hyatt Guangzhou booking",
+      "summary_zh": "分店规定订单不可转让，预订列明的主住客必须入住。所有过夜人员须登记并出示认可的政府身份证明或旅行证件，不接受驾驶证登记。",
+      "summary_en": "Bookings are non-transferable. The named primary guest must stay. All overnight guests must register with accepted government ID or travel documents. Driving licences are not accepted.",
+      "applicability": {
+        "who": "代订人或同行人",
+        "when": "主住客不再同行时",
+        "conditions": [
+          "广州柏悦分店政策"
+        ],
+        "limitations": [
+          "付款人、主住客和访客身份须分清，不能用付款记录替代登记。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "主住客不能来时先找原渠道和酒店核实处理方式。",
+        "另订前核算取消费用和新价格。"
+      ],
+      "actionable_steps_en": [
+        "Contact the original channel and hotel if the primary guest cannot stay.",
+        "Check cancellation costs and new pricing before rebooking."
+      ],
+      "pitfalls_or_warnings": [
+        "付款人、主住客和访客身份须分清，不能用付款记录替代登记。"
+      ],
+      "structured_facts": {
+        "hotel": "Park Hyatt Guangzhou",
+        "transferable": false,
+        "primary_guest_must_stay": true,
+        "driving_licence_for_registration": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/en-US/guaph-park-hyatt-guangzhou/policies",
+          "publisher": "Park Hyatt Guangzhou",
+          "tier": "S1",
+          "excerpt": "变更和登记条款明确主客须入住、不可转让及驾驶证不适用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hotel",
+        "transferable",
+        "primary_guest_must_stay",
+        "driving_licence_for_registration"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.guaph-incidentals",
+      "domain": "living_and_expat_ops",
+      "subtopic": "guaph_incidentals",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州柏悦预付后还要留多少额度",
+      "title_en": "Planning the incidental hold at Park Hyatt Guangzhou",
+      "summary_zh": "分店列杂费每房每晚1,000元，每次入住上限5,000元。预付或获准直接结算可影响房费收取，杂费仍另计。未用余额或授权在结清后释放。",
+      "summary_en": "Incidentals are listed at CNY 1,000 per room per night, capped at CNY 5,000 per stay. Prepayment or approved direct billing affects room charges separately. Unused funds or authorisations are released after settlement.",
+      "applicability": {
+        "who": "预付住客",
+        "when": "准备入住额度时",
+        "conditions": [
+          "广州柏悦杂费担保"
+        ],
+        "limitations": [
+          "长期入住可能分期结账，不保证银行即时到账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按房数和晚数预估，向酒店核实多房订单的封顶方式。",
+        "退房核对结清凭证和发卡行状态。"
+      ],
+      "actionable_steps_en": [
+        "Estimate by rooms and nights. Confirm how the cap applies to multi-room bookings.",
+        "Check settlement and bank status at checkout."
+      ],
+      "pitfalls_or_warnings": [
+        "长期入住可能分期结账，不保证银行即时到账。"
+      ],
+      "structured_facts": {
+        "hotel": "Park Hyatt Guangzhou",
+        "per_room_night_cny": 1000,
+        "stay_cap_cny": 5000,
+        "release": "after settlement"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/en-US/guaph-park-hyatt-guangzhou/policies",
+          "publisher": "Park Hyatt Guangzhou",
+          "tier": "S1",
+          "excerpt": "押金及结算条款明确逐房晚额度、每次入住上限和结清后释放。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hotel",
+        "per_room_night_cny",
+        "stay_cap_cny",
+        "release"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.guaph-unused-nights",
+      "domain": "living_and_expat_ops",
+      "subtopic": "guaph_unused_nights",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州柏悦入住后少住几晚如何计费",
+      "title_en": "Shortening a stay at Park Hyatt Guangzhou",
+      "summary_zh": "入住后缩短住宿，提前离店费按剩余未用房晚原房价的50%计。不可退款房价按100%计，未住房晚不算合资格会员房晚。",
+      "summary_en": "After check-in the early departure charge is 50% of the original room rate for remaining unused nights, or 100% for non-refundable rates. Unused nights do not earn eligible night credit.",
+      "applicability": {
+        "who": "已入住客人",
+        "when": "计划提前结束住宿时",
+        "conditions": [
+          "仅广州柏悦入住后的缩短住宿"
+        ],
+        "limitations": [
+          "不能替代入住前的取消政策。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入住时重申离店日。",
+        "行程再变先让前台逐晚列出费用。"
+      ],
+      "actionable_steps_en": [
+        "Reconfirm the departure date at arrival.",
+        "Request an itemised quote before shortening the stay."
+      ],
+      "pitfalls_or_warnings": [
+        "不能替代入住前的取消政策。"
+      ],
+      "structured_facts": {
+        "hotel": "Park Hyatt Guangzhou",
+        "unused_night_percent": 50,
+        "nonrefundable_percent": 100,
+        "eligible_nights_for_unused": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/en-US/guaph-park-hyatt-guangzhou/policies",
+          "publisher": "Park Hyatt Guangzhou",
+          "tier": "S1",
+          "excerpt": "提前离店按未用房晚计算，不可退款房价不同。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hotel",
+        "unused_night_percent",
+        "nonrefundable_percent",
+        "eligible_nights_for_unused"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.four-seasons-gap",
+      "domain": "living_and_expat_ops",
+      "subtopic": "four_seasons_gap",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州四季早到不多订一晚，能在哪里等",
+      "title_en": "Early arrival alternatives at Four Seasons Guangzhou",
+      "summary_zh": "常规15:00入住、12:00退房。早到要立即进房，酒店建议订前一晚。不加订时可寄存行李并使用健身设施梳洗。",
+      "summary_en": "Standard hours are 15:00 check-in and noon checkout. The hotel recommends booking the prior night for immediate morning access. Without the extra night it offers bag storage and fitness facilities for freshening up.",
+      "applicability": {
+        "who": "红眼航班家庭",
+        "when": "早到时",
+        "conditions": [
+          "广州四季住宿页"
+        ],
+        "limitations": [
+          "健身设施不等于私人客房，不推断具体时段或免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认抵达时能否使用设施。",
+        "如必须直接用房，再核实前夜的预订与留房。"
+      ],
+      "actionable_steps_en": [
+        "Verify access to facilities at your arrival time.",
+        "If immediate room access is essential, confirm the preceding night and room hold."
+      ],
+      "pitfalls_or_warnings": [
+        "健身设施不等于私人客房，不推断具体时段或免费。"
+      ],
+      "structured_facts": {
+        "hotel": "Four Seasons Hotel Guangzhou",
+        "standard_check_in": "15:00",
+        "check_out": "12:00",
+        "alternatives": [
+          "bag storage",
+          "fitness facilities"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/guangzhou/accommodations/",
+          "publisher": "Four Seasons Hotel Guangzhou",
+          "tier": "S1",
+          "excerpt": "早到条款给出前夜预订或行李和健身设施两个选择。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hotel",
+        "standard_check_in",
+        "check_out",
+        "alternatives"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.ihg-first-night",
+      "domain": "living_and_expat_ops",
+      "subtopic": "ihg_first_night",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "IHG 迟到一整晚，余下房晚是否还在",
+      "title_en": "Missing night one on an IHG booking",
+      "summary_zh": "到店跨到下一日或错过首晚要再次联系酒店。IHG 说明常见未到店处理为收首晚房费及税并取消余下房晚，实际以分店和房价为准。",
+      "summary_en": "Contact the hotel again if you cross into the next day or miss night one. A typical no-show outcome is a first-night charge plus tax and cancellation of remaining nights. Property and rate rules vary.",
+      "applicability": {
+        "who": "多晚预订旅客",
+        "when": "首夜可能无法抵达",
+        "conditions": [
+          "IHG渠道说明"
+        ],
+        "limitations": [
+          "已担保不代表余下房晚必然保留。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提供新抵达日期与当地时间，请分店逐晚确认。",
+        "第三方单同时联系预订方核对订单条款。"
+      ],
+      "actionable_steps_en": [
+        "Give the new local arrival date and time and verify each night.",
+        "For third-party bookings also check with the provider."
+      ],
+      "pitfalls_or_warnings": [
+        "已担保不代表余下房晚必然保留。"
+      ],
+      "structured_facts": {
+        "channel": "IHG",
+        "missed_night": "contact hotel again",
+        "typical_penalty": "night one plus tax",
+        "later_nights_at_risk": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/content/us/en/customer-care/main/planning/late-arrival",
+          "publisher": "IHG Customer Care",
+          "tier": "S1",
+          "excerpt": "跨到下一日需再次确认首夜和余夜，第三方订单两边联系。"
+        },
+        {
+          "url": "https://www.ihg.com/content/us/en/customer-care/main/billing/cancellation-deadlines-penalties",
+          "publisher": "IHG Customer Care",
+          "tier": "S1",
+          "excerpt": "常见未到店处罚包含首晚及税，余夜可能被取消，依房价而定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "missed_night",
+        "typical_penalty",
+        "later_nights_at_risk"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.ihg-second-guest",
+      "domain": "living_and_expat_ops",
+      "subtopic": "ihg_second_guest",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "IHG 同行人先到，加名字就能领卡吗",
+      "title_en": "An IHG second guest arrives first",
+      "summary_zh": "成年第二住客可提前登记全名，但加名不会自动授权入住或使用原付款卡。酒店可要求相符证件、付款方式或主客及持卡人授权。",
+      "summary_en": "Listing an adult second guest does not automatically authorise check-in or use of the original card. Matching ID, payment and authorisation from the primary guest or cardholder may be required.",
+      "applicability": {
+        "who": "分开抵达的同行人",
+        "when": "较早一人出发前",
+        "conditions": [
+          "IHG第二住客，依当地要求及订单"
+        ],
+        "limitations": [
+          "不能由加名推定可替换主住客。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第三方订单先找渠道更新。",
+        "再向酒店确认记录可见、房价资格及所需授权。"
+      ],
+      "actionable_steps_en": [
+        "Ask the booking provider to update its record.",
+        "Confirm visibility, rate eligibility and authorisation with the property."
+      ],
+      "pitfalls_or_warnings": [
+        "不能由加名推定可替换主住客。"
+      ],
+      "structured_facts": {
+        "channel": "IHG",
+        "adult_name_required": true,
+        "name_alone_authorises": false,
+        "payment_authority_separate": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/content/us/en/customer-care/main/planning/second-guest-check-in",
+          "publisher": "IHG Customer Care",
+          "tier": "S1",
+          "excerpt": "第二住客姓名、证件、授权、付款和房价资格分别核实。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "adult_name_required",
+        "name_alone_authorises",
+        "payment_authority_separate"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.ihg-pending",
+      "domain": "living_and_expat_ops",
+      "subtopic": "ihg_pending",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "IHG 预授权久未恢复先找谁",
+      "title_en": "Following up an IHG authorisation hold",
+      "summary_zh": "IHG 提示预授权可能需多达30个工作日才从可用额度解除。先联系发卡机构，超过该参考期且银行确认仍关联该住宿，再联系 IHG 客服。",
+      "summary_en": "IHG says a hold may take up to 30 business days to drop off. Contact the issuer first. If it still links the hold to the stay after that period, approach IHG Customer Care.",
+      "applicability": {
+        "who": "退房后仍有冻结的旅客",
+        "when": "查询预授权时",
+        "conditions": [
+          "IHG预授权而非已付押金退款"
+        ],
+        "limitations": [
+          "30个工作日非保证，酒店不能强迫银行提前释放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对是待处理授权还是已结算扣款。",
+        "已入账请酒店查账，待处理则按发卡行答复继续追踪。"
+      ],
+      "actionable_steps_en": [
+        "Distinguish pending from posted.",
+        "Ask the hotel about a posted charge and the issuer about a pending hold."
+      ],
+      "pitfalls_or_warnings": [
+        "30个工作日非保证，酒店不能强迫银行提前释放。"
+      ],
+      "structured_facts": {
+        "channel": "IHG",
+        "reference_business_days": 30,
+        "pending_contact": "issuer",
+        "posted_contact": "hotel"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/content/us/en/customer-care/main/billing/authorization-hold-release",
+          "publisher": "IHG Customer Care",
+          "tier": "S1",
+          "excerpt": "预授权先向银行查，超过三十个工作日再按银行核实结果联系集团。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "reference_business_days",
+        "pending_contact",
+        "posted_contact"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.ihg-refund",
+      "domain": "living_and_expat_ops",
+      "subtopic": "ihg_refund",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "IHG 已取消但没有退款记录",
+      "title_en": "Tracing an approved IHG refund",
+      "summary_zh": "IHG 直收款的退款可能需最多两个账单周期才在账单反映。若原扣款由第三方平台处理，须直接找该平台。",
+      "summary_en": "For directly billed IHG bookings a refund may take up to two billing cycles to appear. If a third-party platform billed you, contact that provider directly.",
+      "applicability": {
+        "who": "已获退款资格的住客",
+        "when": "取消后查询",
+        "conditions": [
+          "IHG现金或卡支付退款"
+        ],
+        "limitations": [
+          "不是预授权解除时限，不能承诺每单退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对取消已处理、退款资格及实际收款方。",
+        "直收款过两个周期仍未见退款，备确认号找官方客服。"
+      ],
+      "actionable_steps_en": [
+        "Verify cancellation, refund eligibility and who billed you.",
+        "For direct billing still missing after two cycles, contact IHG with the confirmation number."
+      ],
+      "pitfalls_or_warnings": [
+        "不是预授权解除时限，不能承诺每单退款。"
+      ],
+      "structured_facts": {
+        "channel": "IHG",
+        "direct_reference_billing_cycles": 2,
+        "third_party_billing": "original provider"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/content/us/en/customer-care/main/billing/refund-timing",
+          "publisher": "IHG Customer Care",
+          "tier": "S1",
+          "excerpt": "退款说明区分直订收款的账单周期和第三方原收款渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "direct_reference_billing_cycles",
+        "third_party_billing"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.ihg-points-cash",
+      "domain": "living_and_expat_ops",
+      "subtopic": "ihg_points_cash",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "积分加现金取消，为什么现金部分没原路退",
+      "title_en": "Cancelling an IHG Points & Cash stay",
+      "summary_zh": "积分加现金奖励住宿中用于购买积分的现金不退，积分按奖励住宿取消条件返还。逾期取消仍可能从预订信用卡收取取消费。",
+      "summary_en": "The cash used to buy points for a Points & Cash stay is non-refundable. Points follow Reward Night cancellation rules. A late cancellation fee may still be charged to the card.",
+      "applicability": {
+        "who": "IHG积分加现金住客",
+        "when": "决定取消前",
+        "conditions": [
+          "限 Points & Cash 中用于购分的现金"
+        ],
+        "limitations": [
+          "不能推断全部款项退款或退分后不罚款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分开核对购买积分的现金、返还积分及取消费。",
+        "查会员账户活动和具体房价截止时间。"
+      ],
+      "actionable_steps_en": [
+        "Separate purchased points, restored points and cancellation fees.",
+        "Check account activity and the property deadline."
+      ],
+      "pitfalls_or_warnings": [
+        "不能推断全部款项退款或退分后不罚款。"
+      ],
+      "structured_facts": {
+        "channel": "IHG Points & Cash",
+        "cash_to_buy_points_refundable": false,
+        "late_fee_possible": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/content/us/en/customer-care/main/billing/refund-timing",
+          "publisher": "IHG Customer Care",
+          "tier": "S1",
+          "excerpt": "积分加现金条款将购分现金列为不可退，晚取消可能另收费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "cash_to_buy_points_refundable",
+        "late_fee_possible"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.ihg-elite-time",
+      "domain": "living_and_expat_ops",
+      "subtopic": "ihg_elite_time",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "IHG 会员能直接留到下午两点吗",
+      "title_en": "Can an IHG member stay until 2 pm without approval",
+      "summary_zh": "会员可申请最晚至14:00退房，视房态和条款而定。IHG 建议于离店前一天询问前台，精英会员检查订单是否显示会员号和等级。",
+      "summary_en": "Members can request checkout up to 14:00 subject to availability and terms. Ask the day before departure. Elite guests should check that number and tier appear on the booking.",
+      "applicability": {
+        "who": "IHG One Rewards会员",
+        "when": "离店前一天",
+        "conditions": [
+          "适用会员订单"
+        ],
+        "limitations": [
+          "不是自动延退或所有酒店免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前向前台申请并等待明确时间。",
+        "未获确认就问其他时段及费用。"
+      ],
+      "actionable_steps_en": [
+        "Request approval from the desk.",
+        "Ask about alternative times and cost if not approved."
+      ],
+      "pitfalls_or_warnings": [
+        "不是自动延退或所有酒店免费。"
+      ],
+      "structured_facts": {
+        "channel": "IHG One Rewards",
+        "request_until": "14:00",
+        "ask": "day before departure",
+        "subject_to_availability": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/content/us/en/customer-care/main/planning/early-check-in-late-checkout",
+          "publisher": "IHG Customer Care",
+          "tier": "S1",
+          "excerpt": "延退须申请且要等确认，受房态和会员条款影响。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "request_until",
+        "ask",
+        "subject_to_availability"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.hilton-key-sharing",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hilton_key_sharing",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "希尔顿代订人不住，能否发数字钥匙",
+      "title_en": "Can an absent Hilton booker share a Digital Key",
+      "summary_zh": "分享人须在参与酒店登记、付款并实际住宿，最多分享给四名额外同行人。接收者须是会员并登录 Hilton Honors 应用完成验证。",
+      "summary_en": "The sharing member must be registered, paying and staying at a participating hotel. Up to four additional companions can receive keys. Recipients must sign in as Hilton Honors members and complete verification.",
+      "applicability": {
+        "who": "同行人分批抵店",
+        "when": "发送数字钥匙前",
+        "conditions": [
+          "限参与数字钥匙分享的酒店"
+        ],
+        "limitations": [
+          "四个分享名额不是房型人数上限，不免登记。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "代订人不住时向分店另核入住授权。",
+        "符合条件者由本人通过应用邀请，接收方等钥匙送达确认。"
+      ],
+      "actionable_steps_en": [
+        "If the booker is absent check guest authorisation directly.",
+        "Eligible members can invite companions through the app. Wait for key delivery confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "四个分享名额不是房型人数上限，不免登记。"
+      ],
+      "structured_facts": {
+        "channel": "Hilton Honors Digital Key",
+        "max_extra_guests": 4,
+        "sharer_must_stay": true,
+        "member_login_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/help-center/check-in-and-check-out/digital-key-sharing/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "实际登记付费入住的会员才可分享，接收者需登录并验证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "max_extra_guests",
+        "sharer_must_stay",
+        "member_login_required"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.hilton-change",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hilton_change",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "希尔顿应用查得到订单为何改不了日期",
+      "title_en": "Why a Hilton booking may need another change channel",
+      "summary_zh": "希尔顿直订可在应用 Stays 的 Stay details 内找 Change Reservation。第三方订单须找原平台。改日期可能改变房价。",
+      "summary_en": "Direct reservations can be changed via Stays, Stay details, then Change Reservation. Third-party bookings must be changed through the original provider. New dates may change the price.",
+      "applicability": {
+        "who": "行程改期住客",
+        "when": "调整日期时",
+        "conditions": [
+          "希尔顿直订与第三方渠道"
+        ],
+        "limitations": [
+          "可见订单不等于能在酒店应用改动。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先辨认出票或确认渠道。",
+        "比较新总价与取消条款，保留更新确认。"
+      ],
+      "actionable_steps_en": [
+        "Identify the confirmation source.",
+        "Review new totals and cancellation terms and save the updated confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "可见订单不等于能在酒店应用改动。"
+      ],
+      "structured_facts": {
+        "channel": "Hilton",
+        "app_path": [
+          "Stays",
+          "Stay details",
+          "Change Reservation"
+        ],
+        "third_party": "original provider",
+        "repricing_possible": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/help-center/reservations/how-to-change-your-reservation/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "应用操作路径只适用直订，第三方需回原平台并留意改价。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "app_path",
+        "third_party",
+        "repricing_possible"
+      ]
+    },
+    {
+      "id": "cdx_h15.living_and_expat_ops.hilton-incidental",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hilton_incidental",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "希尔顿已付房费，为何还有不同金额待处理",
+      "title_en": "A Hilton pending amount differs from the prepaid price",
+      "summary_zh": "希尔顿说明入住时预授权可能包含预计餐饮、停车等杂费。帮助页列退房结算后72小时内释放，并注明受发卡方影响可更长。",
+      "summary_en": "Hilton may authorise estimated extras such as food and parking at arrival. Its FAQ describes release within 72 hours after checkout settlement but says the issuer may take longer.",
+      "applicability": {
+        "who": "预付希尔顿住宿的住客",
+        "when": "退房核账时",
+        "conditions": [
+          "希尔顿公开帮助口径"
+        ],
+        "limitations": [
+          "不把72小时当银行到账保证或其他集团时限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将账单与待处理金额分开核对。",
+        "若显示已入账的重复费用，请分店查明，未解冻部分问发卡行。"
+      ],
+      "actionable_steps_en": [
+        "Compare the final bill with pending amounts.",
+        "Ask the hotel about posted duplicates and the issuer about pending funds."
+      ],
+      "pitfalls_or_warnings": [
+        "不把72小时当银行到账保证或其他集团时限。"
+      ],
+      "structured_facts": {
+        "channel": "Hilton",
+        "reference_hours": 72,
+        "issuer_delay_possible": true,
+        "incidentals": [
+          "food",
+          "parking"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hilton-honors/payment-security/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "入住仍可预授权杂费，七十二小时参考口径含发卡方延迟例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "reference_hours",
+        "issuer_delay_possible",
+        "incidentals"
+      ]
+    }
+  ]
+}

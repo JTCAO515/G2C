@@ -76,6 +76,317 @@
       }
     },
     {
+      "id": "pl_gy_guiyang_grand_theatre_colorful_guizhou",
+      "city": "guiyang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "贵阳大剧院（《多彩贵州风》驻场演艺与交响音乐厅）",
+      "name_en": "Guiyang Grand Theatre (Colorful Guizhou Wind & Symphony)",
+      "aliases_zh": [
+        "贵阳大剧院",
+        "多彩贵州风演出剧场"
+      ],
+      "aliases_en": [
+        "Colorful Guizhou Wind Theatre",
+        "Guiyang Symphony Orchestra Hall"
+      ],
+      "address_zh": "贵州省贵阳市南明区市南路265号贵阳大剧院",
+      "address_en": "Guiyang Grand Theatre, No. 265 Shinan Road, Nanming District, Guiyang, Guizhou",
+      "address_source": "official",
+      "district_zh": "南明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gyso.cn/wap/Default.aspx",
+      "sources": [
+        "https://www.news.cn/culture/20230607/fbbf843a3793446f9320e82d9e7ac25d/c.html",
+        "https://www.gyso.cn/wap/Default.aspx",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/gz/201202/t20120207_790921.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "贵阳交响乐团官网直接核实市南路265号地址、0851-85509898电话及2026-2027音乐季运营，新华网核实《多彩贵州风》驻演第5000场。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市南路核心剧场，驻演《多彩贵州风》与贵阳交响乐季",
+      "intro_short_en": "Flagship theatre staging Colorful Guizhou Wind and Guiyang Symphony concerts.",
+      "intro_long_zh": "坐落于贵阳市南明区市南路265号，是贵州文旅名片大型民族歌舞《多彩贵州风》（2006年首演、巡演全球40个国家和地区、2023年迎第5000场）的常态化驻演剧场，同时为贵阳交响乐团（贵阳爱乐乐团）主场音乐厅，咨询电话0851-85509898。",
+      "intro_long_en": "Located at 265 Shinan Road in Nanming District (tel: 0851-85509898), Guiyang Grand Theatre is the resident stage for Colorful Guizhou Wind—an ethnic song-and-dance epic performed over 5,000 times since 2006—and the home concert hall of the Guiyang Symphony Orchestra.",
+      "booking": "required",
+      "booking_channel_zh": "《多彩贵州风》官方渠道或贵阳交响乐团/贵阳大剧院官方票务购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_guiyang_grand_theatre_colorful_guizhou); 贵阳交响乐团官网核实市南路265号与0851-85509898，新华网及文旅部核实《多彩贵州风》驻演5000场与国际巡演"
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_guizhou_ich_expo_hall",
+      "city": "guiyang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "贵州省非物质文化遗产博览馆（非遗文创集市与工坊）",
+      "name_en": "Guizhou Intangible Cultural Heritage Hall & Craft Market",
+      "aliases_zh": [
+        "贵州省非遗馆",
+        "多彩贵州风景眼文创园非遗馆"
+      ],
+      "aliases_en": [
+        "Guizhou Provincial ICH Expo Hall"
+      ],
+      "address_zh": "贵州省贵阳市南明区兴业街3号（多彩贵州风景眼文创园景区内）",
+      "address_en": "No. 3 Xingye Street, Colorful Guizhou Cultural & Creative Park, Nanming District, Guiyang, Guizhou",
+      "address_source": "official",
+      "district_zh": "南明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://mus.museum.cn/museum/38ede314-1680-42d6-a9ee-2fca8ff4aac5",
+      "sources": [
+        "https://mus.museum.cn/museum/38ede314-1680-42d6-a9ee-2fca8ff4aac5",
+        "https://www.ihchina.cn/project_details/9787.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "全国博物馆平台公示咨询电话0851-85518192。",
+      "subcategory": "heritage_craft",
+      "hours_zh": "周二至周日 09:00-17:00（每周一闭馆，周末及法定节假日正常开馆，春节除外）",
+      "hours_source": null,
+      "intro_short_zh": "全国首座省级综合非遗馆，设传承人工坊与非遗文创集市",
+      "intro_short_en": "China's first provincial ICH hall with live artisan workshops & craft market.",
+      "intro_long_zh": "由贵州省文化和旅游厅举办，位于南明区兴业街3号多彩贵州风景眼文创园内（临近机场方向），展厅面积5000平方米，2015年开馆，为全国首座省级综合类非遗馆。内设十大类别非遗展厅、长期驻馆传承人非遗工坊及非遗文创集市，免费开放。",
+      "intro_long_en": "Run by the Guizhou Department of Culture and Tourism at 3 Xingye Street in Colorful Guizhou Park, China's first provincial comprehensive ICH hall (5,000 sqm, free admission, closed Mondays) features 2,600+ artifacts, resident artisan workshops, and an authentic craft market.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_guiyang_guizhou_ich_expo_hall); 全国博物馆平台、中国非物质文化遗产网及文旅部官网核实兴业街3号、09:00-17:00周一闭馆、0851-85518192、5000㎡展厅与非遗文创集市"
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_guizhou_provincial_hospital",
+      "city": "guiyang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "贵州省人民医院（急诊与就医导航）",
+      "name_en": "Guizhou Provincial People's Hospital (ER & Care Guide)",
+      "aliases_zh": [
+        "贵州省医",
+        "省人民医院南明总院"
+      ],
+      "aliases_en": [
+        "Guizhou Provincial People's Hospital Main Campus"
+      ],
+      "address_zh": "贵州省贵阳市南明区中山东路83号",
+      "address_en": "No. 83 East Zhongshan Road, Nanming District, Guiyang, Guizhou",
+      "address_source": "official",
+      "district_zh": "南明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gz5055.com/gzb/gzsrmyy_gzb_c1048/",
+      "sources": [
+        "https://www.gz5055.com/gzb/gzsrmyy_gzb_c1048/",
+        "https://www.gz5055.com/gzb/",
+        "https://www.news.cn/globe/20250319/7fba99ab091f4affa5d11a93125d4343/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；门诊挂号可通过医院官方微信公众号办理，危急重症请优先直拨120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "贵阳市中心省属三甲公立综合医院就医导航（急救120）",
+      "intro_short_en": "Central Guiyang Grade-3A provincial public hospital guide; dial 120 in crisis.",
+      "intro_long_zh": "贵州省人民医院始建于1947年，位于贵阳市南明区中山东路83号，是贵州省政府举办的三级甲等大型综合性公立医院，设64个临床及医技科室，拥有急诊内科、呼吸、心内等11个国家临床重点专科，咨询电话0851-85937094；紧急情况请直拨120。",
+      "intro_long_en": "Founded in 1947 at 83 East Zhongshan Road in downtown Nanming District (info tel: 0851-85937094), Guizhou Provincial People's Hospital is a Grade-3A public general hospital with 64 clinical departments and 11 national key specialties including emergency medicine. Dial 120 in emergencies.",
+      "services_zh": "省属三甲公立医院主城区地址与咨询导航（中山东路83号，0851-85937094）；急救请直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_guiyang_guizhou_provincial_hospital); 贵州省人民医院官网医院简介及公众版主页直接核实1947年建院、三级甲等、中山东路83号地址与0851-85937094咨询电话；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_longdongbao_tax_refund",
+      "city": "guiyang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "贵阳龙洞堡国际机场T3离境退税口岸与代理退付点",
+      "name_en": "Guiyang Longdongbao Airport T3 Departure Tax Refund",
+      "aliases_zh": [
+        "贵阳机场T3离境退税点",
+        "龙洞堡机场中国银行退税代理点"
+      ],
+      "aliases_en": [
+        "KWE Terminal 3 Departure Tax Refund Agency Desk"
+      ],
+      "address_zh": "贵州省贵阳市南明区贵阳龙洞堡国际机场T3航站楼国际出境登机必经通道退税代理点",
+      "address_en": "Terminal 3 Int'l Departures Boarding Corridor Tax Refund Desk, Guiyang Longdongbao Int'l Airport, Nanming District, Guiyang",
+      "address_source": null,
+      "district_zh": "南明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://cn.chinadaily.com.cn/a/202510/15/WS68ef4ef5a310c4deea5ec6a7.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202510/15/WS68ef4ef5a310c4deea5ec6a7.html",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "龙洞堡机场T3离境退税口岸（中行唯一代理，200元起退）",
+      "intro_short_en": "KWE T3 departure tax-refund desk (Bank of China sole agency, 200 CNY threshold).",
+      "intro_long_zh": "贵州省自2025年10月1日起实施离境退税政策，中国银行贵州省分行为全省唯一退税代理机构，代理点设于贵阳龙洞堡国际机场T3航站楼旅客前往登机口必经之路。满足同日同店满200元退税条件的境外旅客经海关验核后即可在此办理退付。",
+      "intro_long_en": "Launched on October 1, 2025 alongside Guiyang's 240-hour visa-free transit and airport duty-free, Bank of China Guizhou Branch—the province's sole tax-refund agency—operates the KWE Terminal 3 outbound boarding-corridor desk for customs-verified tax refunds (200 CNY minimum).",
+      "services_zh": "离境退税海关验核衔接、中国银行贵州省分行T3航站楼代理退税办理（同日同店满200元起退）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_guiyang_longdongbao_tax_refund); 中国日报网2025-10-15首笔业务报道及商务部全国离境退税平台核实T3航站楼中行唯一代理点、200元起退与海关验核流程；严格区别于支付服务中心"
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_metro_luggage",
+      "city": "guiyang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "贵阳地铁大客流站点与景区便民行李寄存服务",
+      "name_en": "Guiyang Metro & Scenic Area Luggage Storage Service",
+      "aliases_zh": [
+        "贵阳地铁14站行李寄存",
+        "贵阳景区免费行李寄存点"
+      ],
+      "aliases_en": [
+        "Guiyang Metro 14-Station Luggage Drop"
+      ],
+      "address_zh": "贵州省贵阳市14座大客流地铁站及黔灵山公园、民生路、太平路等片区便民寄存点",
+      "address_en": "14 high-traffic Guiyang Metro stations plus luggage drop points near Qianlingshan Park, Minsheng Rd & Taiping Rd",
+      "address_source": null,
+      "district_zh": "云岩区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/ci/20251113/b17729e8d61d49678d266e254d3daa48/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "贵重物品请随身保管。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "贵阳14座大客流地铁站及主城热门片区便民行李寄存服务",
+      "intro_short_en": "Traveler luggage storage across 14 busy Guiyang Metro stations & downtown spots.",
+      "intro_long_zh": "贵阳市围绕游客轻装出行需求推出多点位便民行李寄存服务：全市14个客流量较大的地铁站均提供行李寄存服务，同时在黔灵山公园、民生路、太平路等热门景区与街区同步提供免费寄存点，减少中转及退房日携带大件行李的不便。",
+      "intro_long_en": "To help visitors explore hands-free before check-in or after check-out, Guiyang provides luggage storage across 14 high-traffic Metro stations along with free luggage drop points serving major downtown visitor areas including Qianlingshan Park, Minsheng Road, and Taiping Road.",
+      "services_zh": "14座大客流地铁站行李寄存、主城热门景区与街区免费便民寄存服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_guiyang_metro_luggage); 新华网2025-11-13贵州文旅专题报道核实贵阳14个大客流地铁站行李寄存及主城热门片区免费寄存服务"
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_mixc",
+      "city": "guiyang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "贵阳万象城",
+      "name_en": "The MixC Guiyang",
+      "aliases_zh": [
+        "华润贵阳万象城"
+      ],
+      "aliases_en": [
+        "Guiyang MixC"
+      ],
+      "address_zh": "贵州省贵阳市南明区主城核心商圈（贵阳万象城）",
+      "address_en": "Central Commercial Core, Nanming District, Guiyang, Guizhou",
+      "address_source": null,
+      "district_zh": "南明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202607/17/WS6a5a0ab1a310d709c2fbe340.html",
+        "https://cn.chinadaily.com.cn/a/202510/01/WS68dcca53a310c4deea5eafb1.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南明区潮流商业地标，举办世界咖啡赛联动市集与精酿活动",
+      "intro_short_en": "Flagship Nanming lifestyle mall hosting Guiyang's specialty coffee & craft festivals.",
+      "intro_long_zh": "位于贵阳南明区核心商圈的大型潮流购物中心，汇聚时尚零售、城市首店与特色餐饮。2025至2026年持续承办精酿市集及联动世界咖啡冲煮大赛中国区总决赛的“超级引力咖啡节”（集结60余家国内外头部咖啡品牌，含30余家贵阳首进）。",
+      "intro_long_en": "A flagship modern mall in Guiyang's Nanming District uniting fashion retail, first-to-city lifestyle brands, and major cultural events—including craft beer markets and the 2026 Super Gravity Coffee Festival featuring 60+ top coffee brands alongside the China WBrC finals.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_guiyang_mixc); 中国日报网2025-10及2026-07两篇报道核实贵阳万象城活跃运营、精酿市集及60+品牌咖啡节活动"
+      }
+    },
+    {
       "id": "pl_gy_guiyang_north_station",
       "city": "guiyang",
       "category": "hub",
@@ -151,6 +462,244 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_red_ribbon_digital_art",
+      "city": "guiyang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "贵州长征文化数字艺术馆（红飘带）",
+      "name_en": "Guizhou Long March Digital Art Museum (Red Ribbon)",
+      "aliases_zh": [
+        "贵阳红飘带",
+        "红飘带数字科技艺术馆"
+      ],
+      "aliases_en": [
+        "Red Ribbon Digital Art Venue Guiyang"
+      ],
+      "address_zh": "贵州省贵阳市南明区多彩贵州城片区（贵州长征文化数字艺术馆“红飘带”）",
+      "address_en": "Colorful Guizhou City Area, Nanming District, Guiyang, Guizhou",
+      "address_source": null,
+      "district_zh": "南明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gz/202411/t20241101_956001.html",
+        "https://www.gzxw.gov.cn/wmxf/21762"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与周边贵州省非遗博览馆可同片区串联。",
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "全国首个长征全域行浸数字演艺馆与8K球幕《多彩飞越》",
+      "intro_short_en": "Immersive AI/hologram Long March theatre and 8K LED dome flight over Guizhou.",
+      "intro_long_zh": "长征国家文化公园重点项目（2024年10月正式运营），由全域行浸数字演艺《红飘带·伟大征程》和《红飘带·多彩飞越》组成。前者以AI交互、全息影像与三维声场呈现六大篇章；后者为贵州首个8K电影级20米直径LED球幕飞行影院，全景飞越贵州19个著名景点。",
+      "intro_long_en": "Officially inaugurated in October 2024 near the airport corridor, this national digital art landmark pairs Great Journey—a six-chapter walk-through AI and holographic show—with Colorful Flight, Guizhou's first 8K 20-meter LED dome flying cinema soaring over 19 iconic scenic spots.",
+      "booking": "recommended",
+      "booking_channel_zh": "贵州红飘带官方小程序实名分时预约购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_guiyang_red_ribbon_digital_art); 文化和旅游部2024-11正式运营报道及贵州省远程教育网核实两大数字演艺项目、8K 20米球幕与19个景点"
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_sasseur_outlets",
+      "city": "guiyang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "砂之船（贵阳）奥特莱斯",
+      "name_en": "Sasseur Outlets Guiyang",
+      "aliases_zh": [
+        "贵阳砂之船奥莱",
+        "砂之船奥莱贵阳"
+      ],
+      "aliases_en": [
+        "Guiyang Sasseur Super Outlets"
+      ],
+      "address_zh": "贵州省贵阳市双龙航空港经济区（砂之船贵阳奥特莱斯）",
+      "address_en": "Guizhou Shuanglong Airport Economic Zone, Guiyang, Guizhou",
+      "address_source": null,
+      "district_zh": "南明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202510/01/WS68dcca53a310c4deea5eafb1.html",
+        "https://cn.chinadaily.com.cn/a/202609/10/WS6aa295bae4b09a165c789468.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "靠近双龙航空港及多彩贵州城片区。",
+      "subcategory": "outlet",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "临近机场片区大型奥特莱斯，承办贵阳国际时装周与购物季",
+      "intro_short_en": "Major airport-corridor outlet mall hosting Guiyang Fashion Week & shopping seasons.",
+      "intro_long_zh": "位于贵州双龙航空港经济区（临近贵阳龙洞堡国际机场方向），是贵阳核心大型品牌折扣奥特莱斯综合体。2025至2026年先后上演贵阳国际时装周，并作为“爽爽贵阳金秋购物季”重点商圈推出多元时尚与贵州好物促销活动。",
+      "intro_long_en": "Situated in Guizhou Shuanglong Airport Economic Zone along the corridor to Longdongbao Airport, Sasseur Outlets Guiyang is a premier discount shopping destination hosting Guiyang International Fashion Week and flagship seasonal retail promotions.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_guiyang_sasseur_outlets); 中国日报网2025-10及2026-09报道核实砂之船（贵阳）奥特莱斯承办2025贵阳国际时装周及2026金秋购物季"
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_w21s_nikon_jilin",
+      "city": "guiyang",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康贵阳特约维修店（贵州霁林宏达科技有限公司）",
+      "name_en": "Nikon authorised repair shop in Guiyang",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "贵阳市花果园国际金融街1号楼7楼11号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "camera_service",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "花果园国际金融街1号楼的尼康特约维修店。",
+      "intro_short_en": "Nikon repair partner in Building 1, Huaguoyuan International Financial Street.",
+      "intro_long_zh": "花果园国际金融街1号楼的尼康特约维修店。上7楼找11号，先核所持相机型号能否送检。",
+      "intro_long_en": "Nikon repair partner in Building 1, Huaguoyuan International Financial Street. Find unit 11 on floor 7. Check the camera model before taking it in.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_w25r_guizhouoffice",
+      "city": "guiyang",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "贵州外办涉外文书受理点",
+      "name_en": "Guizhou Foreign Affairs Office Document Services",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "贵州省贵阳市观山湖区观山西路172号",
+      "address_en": "172 Guanshan West Road, Guanshanhu, Guiyang",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cs.mfa.gov.cn/lh/lsrz_149494/zzg/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "受理范围限本辖区文书，按目的地询问认证或附加证明书。",
+      "intro_short_en": "Ask which certification applies to locally issued documents going abroad.",
+      "intro_long_zh": "受理范围限本辖区文书，按目的地询问认证或附加证明书。在贵阳停留不代表外省文书可在本地办理。先拨0851-86611599。",
+      "intro_long_en": "Ask which certification applies to locally issued documents going abroad. Presence in Guiyang alone does not qualify out-of-province papers. Call 0851-86611599.",
+      "services_zh": "受理范围限本辖区文书，按目的地询问认证或附加证明书。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_w7r_longdongbao_payment",
+      "city": "guiyang",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "贵阳龙洞堡国际机场支付服务中心",
+      "name_en": "Guiyang Longdongbao Airport Payment Service Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "贵阳龙洞堡国际机场内",
+      "address_en": "Guiyang Longdongbao International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.safe.gov.cn/guizhou/2024/0420/1503.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可向机场支付服务中心询问现金、外卡和兑换设施位置。",
+      "intro_short_en": "Ask the airport payment center where to find cash, card and exchange services.",
+      "intro_long_zh": "可向机场支付服务中心询问现金、外卡和兑换设施位置。贵州外汇局2024年确认中心启用，未列具体楼层。机场整体能力不能当作该柜台逐项承诺。",
+      "intro_long_en": "Ask the airport payment center where to find cash, card and exchange services. The 2024 launch notice names the airport but gives no floor. Check the current desk location and whether a separate bank counter is needed.",
+      "services_zh": "可向机场支付服务中心询问现金、外卡和兑换设施位置。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
       }
     },
     {

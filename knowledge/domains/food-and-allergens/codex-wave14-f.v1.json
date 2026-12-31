@@ -1,0 +1,1139 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave14-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f15.food_and_allergens.sichuan-window",
+      "tags": [
+        "四川航空",
+        "Sichuan Airlines",
+        "川航线上关闭后还能申请吗？",
+        "Chengdu and Chongqing timing"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_carrier",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "四川航空｜川航线上关闭后还能申请吗？",
+      "title_en": "Sichuan Airlines · Chengdu and Chongqing timing",
+      "summary_zh": "符合正餐标准的川航实际承运航班，计划起飞前10日开放，线上提前48小时截止。成都双流、天府及重庆出港可联系95378或在线客服，延至提前24小时。",
+      "summary_en": "Online booking opens ten days before scheduled departure and closes 48 hours ahead on eligible Sichuan-operated meal flights. From Chengdu CTU or TFU and Chongqing, contact 95378 or online support up to the 24-hour cutoff.",
+      "applicability": {
+        "who": "有订餐或变更需求的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "四川航空 · 川航线上关闭后还能申请吗？",
+          "仅限川航实际承运、符合供餐标准的航段，按出港地确认可供餐种。"
+        ],
+        "limitations": [
+          "仅出港例外，不按到达地判断。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是天府出港，能人工核实特餐余量吗？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Could you check special meal availability from Tianfu?”",
+        "Show staff in Chinese: \"这是天府出港，能人工核实特餐余量吗？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "仅出港例外，不按到达地判断。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "四川航空",
+        "venue_or_area_en": "Sichuan Airlines",
+        "source_scope": "carrier",
+        "item_zh": "川航线上关闭后还能申请吗？",
+        "item_en": "Chengdu and Chongqing timing",
+        "documented_components_zh": [
+          "线上提前48小时截止",
+          "成都两机场及重庆出港可找客服至提前24小时"
+        ],
+        "show_staff_zh": "这是天府出港，能人工核实特餐余量吗？",
+        "staff_question_en": "Could you check special meal availability from Tianfu?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这是天府出港，能人工核实特餐余量吗"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "仅限川航实际承运、符合供餐标准的航段，按出港地确认可供餐种。",
+        "online_opens_days": 10,
+        "online_cutoff_hours": 48,
+        "customer_service_exception_hours": 24,
+        "eligible_origins_zh": [
+          "成都双流",
+          "成都天府",
+          "重庆"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://serviceapp.sichuanair.com/views/staticinfo/staticb3cb3c438bc847e48d98414d75b24d9a.html",
+          "tier": "S1",
+          "publisher": "四川航空",
+          "excerpt": "线上提前48小时截止，成都两机场及重庆出港可找客服至提前24小时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f15.food_and_allergens.sichuan-connection",
+      "tags": [
+        "四川航空",
+        "Sichuan Airlines",
+        "川航联程的配餐如何分段",
+        "Separate legs and Beijing time"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_carrier",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "四川航空｜川航联程的配餐如何分段",
+      "title_en": "Sichuan Airlines · Separate legs and Beijing time",
+      "summary_zh": "川航实际承运联程逐段计算、逐段点选。境外起飞须换算北京日期和时间，只有小食品、干点或不配餐的航班不提供特餐。",
+      "summary_en": "Select each Sichuan-operated leg separately. Convert overseas departure dates and times to Beijing time. Snack-only and no-meal legs do not qualify.",
+      "applicability": {
+        "who": "有订餐或变更需求的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "四川航空 · 川航联程的配餐如何分段",
+          "仅限川航实际承运、符合供餐标准的航段，按出港地确认可供餐种。"
+        ],
+        "limitations": [
+          "不能按总飞行时长推定两段都有餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请按北京时间帮我核对两段各自的配餐标准好吗？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Could you check each leg’s catering using Beijing time?”",
+        "Show staff in Chinese: \"请按北京时间帮我核对两段各自的配餐标准好吗？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "不能按总飞行时长推定两段都有餐。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "四川航空",
+        "venue_or_area_en": "Sichuan Airlines",
+        "source_scope": "carrier",
+        "item_zh": "川航联程的配餐如何分段",
+        "item_en": "Separate legs and Beijing time",
+        "documented_components_zh": [
+          "联程逐段选择",
+          "境外起飞换算北京日期时间",
+          "干点或无餐段不能订"
+        ],
+        "show_staff_zh": "请按北京时间帮我核对两段各自的配餐标准好吗？",
+        "staff_question_en": "Could you check each leg’s catering using Beijing time?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请按北京时间帮我核对两段各自的配餐标准好吗"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "仅限川航实际承运、符合供餐标准的航段，按出港地确认可供餐种。"
+      },
+      "sources": [
+        {
+          "url": "https://serviceapp.sichuanair.com/views/staticinfo/staticb3cb3c438bc847e48d98414d75b24d9a.html",
+          "tier": "S1",
+          "publisher": "四川航空",
+          "excerpt": "联程逐段选择，境外起飞换算北京日期时间，干点或无餐段不能订。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f15.food_and_allergens.sichuan-change",
+      "tags": [
+        "四川航空",
+        "Sichuan Airlines",
+        "川航改签后重订与主动退餐",
+        "Changed flight versus canceling a meal"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_carrier",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "四川航空｜川航改签后重订与主动退餐",
+      "title_en": "Sichuan Airlines · Changed flight versus canceling a meal",
+      "summary_zh": "行程变更或改签会自动取消原特餐。新票符合条件可在川航 App 重订。单独退餐需在计划起飞前48小时以外到我的订单办理，无法操作联系95378或在线客服。",
+      "summary_en": "A ticket change cancels the original request. Rebook in the Sichuan Airlines app if eligible. For a meal-only cancellation, use My Orders more than 48 hours ahead or contact 95378 or online support.",
+      "applicability": {
+        "who": "有订餐或变更需求的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "四川航空 · 川航改签后重订与主动退餐",
+          "仅限川航实际承运、符合供餐标准的航段，按出港地确认可供餐种。"
+        ],
+        "limitations": [
+          "成都重庆晚订例外不能套用于退订。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“新票上的特餐已重新确认了吗？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the meal confirmed again on my new ticket?”",
+        "Show staff in Chinese: \"新票上的特餐已重新确认了吗？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "成都重庆晚订例外不能套用于退订。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "四川航空",
+        "venue_or_area_en": "Sichuan Airlines",
+        "source_scope": "carrier",
+        "item_zh": "川航改签后重订与主动退餐",
+        "item_en": "Changed flight versus canceling a meal",
+        "documented_components_zh": [
+          "改签自动取消原餐，新票另订",
+          "单独退订须在48小时以外"
+        ],
+        "show_staff_zh": "新票上的特餐已重新确认了吗？",
+        "staff_question_en": "Is the meal confirmed again on my new ticket?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "新票上的特餐已重新确认了吗"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "仅限川航实际承运、符合供餐标准的航段，按出港地确认可供餐种。"
+      },
+      "sources": [
+        {
+          "url": "https://serviceapp.sichuanair.com/views/staticinfo/staticb3cb3c438bc847e48d98414d75b24d9a.html",
+          "tier": "S1",
+          "publisher": "四川航空",
+          "excerpt": "改签自动取消原餐，新票另订，单独退订须在48小时以外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f15.food_and_allergens.sichuan-stack",
+      "tags": [
+        "四川航空",
+        "Sichuan Airlines",
+        "川航付费餐与特餐能叠加吗？",
+        "Combining meal services"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_carrier",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "四川航空｜川航付费餐与特餐能叠加吗？",
+      "title_en": "Sichuan Airlines · Combining meal services",
+      "summary_zh": "川航每位旅客每个航班限一份。绿色飞行、更换餐食、付费点餐、特殊餐食不能叠加。特餐办成后不保留标配，婴儿旅客不适用此服务。",
+      "summary_en": "One meal per passenger per flight. Green flight, meal replacement, paid orders and special meals cannot be combined. A confirmed special meal replaces the standard one. Infants are excluded from this service.",
+      "applicability": {
+        "who": "有订餐或变更需求的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "四川航空 · 川航付费餐与特餐能叠加吗？",
+          "仅限川航实际承运、符合供餐标准的航段，按出港地确认可供餐种。"
+        ],
+        "limitations": [
+          "未说明付费餐必能退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我已有付费餐，改特餐前需要怎么处理原订单？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “How should I handle my paid order before requesting a special meal?”",
+        "Show staff in Chinese: \"我已有付费餐，改特餐前需要怎么处理原订单？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "未说明付费餐必能退款。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "四川航空",
+        "venue_or_area_en": "Sichuan Airlines",
+        "source_scope": "carrier",
+        "item_zh": "川航付费餐与特餐能叠加吗？",
+        "item_en": "Combining meal services",
+        "documented_components_zh": [
+          "各类餐食服务不叠加",
+          "特餐成功不留标配，每人每班一份"
+        ],
+        "show_staff_zh": "我已有付费餐，改特餐前需要怎么处理原订单？",
+        "staff_question_en": "How should I handle my paid order before requesting a special meal?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "我已有付费餐，改特餐前需要怎么处理原订单"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "仅限川航实际承运、符合供餐标准的航段，按出港地确认可供餐种。"
+      },
+      "sources": [
+        {
+          "url": "https://serviceapp.sichuanair.com/views/staticinfo/staticb3cb3c438bc847e48d98414d75b24d9a.html",
+          "tier": "S1",
+          "publisher": "四川航空",
+          "excerpt": "各类餐食服务不叠加，特餐成功不留标配，每人每班一份。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f15.food_and_allergens.zh-duration",
+      "tags": [
+        "深圳航空",
+        "Shenzhen Airlines",
+        "深航两小时和经停航班",
+        "Duration and intermediate stops"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_carrier",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳航空｜深航两小时和经停航班",
+      "title_en": "Shenzhen Airlines · Duration and intermediate stops",
+      "summary_zh": "深航这项特餐服务面向因宗教信仰或医疗原因有需要的旅客。航班须挂深航航班号、由深航实际承运、飞行超过两小时且跨过早午晚餐时段之一。经停航班暂不支持。",
+      "summary_en": "This Shenzhen Airlines service covers special meals for religious or medical needs. Flights must be marketed and operated by Shenzhen Airlines, last more than two hours and span a meal period. Flights with an intermediate stop are excluded.",
+      "applicability": {
+        "who": "因宗教信仰或医疗原因需要特殊餐食的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "深圳航空 · 深航两小时和经停航班",
+          "深航该协议面向因宗教信仰或医疗原因需要特殊餐食的乘客，限深航航班号且深航实际承运、飞行超过两小时且跨正餐时段的非经停航班。"
+        ],
+        "limitations": [
+          "整两小时不满足超过两小时。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是经停航班吗？实际飞行时间和餐段符合吗？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this a through flight with a stop, and do duration and meal period qualify?”",
+        "Show staff in Chinese: \"这是经停航班吗？实际飞行时间和餐段符合吗？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "整两小时不满足超过两小时。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "深圳航空",
+        "venue_or_area_en": "Shenzhen Airlines",
+        "source_scope": "carrier",
+        "item_zh": "深航两小时和经停航班",
+        "item_en": "Duration and intermediate stops",
+        "documented_components_zh": [
+          "须深航航班号和实际承运",
+          "超过两小时且跨餐段，经停不支持"
+        ],
+        "show_staff_zh": "这是经停航班吗？实际飞行时间和餐段符合吗？",
+        "staff_question_en": "Is this a through flight with a stop, and do duration and meal period qualify?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这是经停航班吗",
+          "实际飞行时间和餐段符合吗"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "深航该协议面向因宗教信仰或医疗原因需要特殊餐食的乘客，限深航航班号且深航实际承运、飞行超过两小时且跨正餐时段的非经停航班。"
+      },
+      "sources": [
+        {
+          "url": "https://mobile.shenzhenair.com/file/tscs.html",
+          "tier": "S1",
+          "publisher": "深圳航空",
+          "excerpt": "协议面向因宗教或医疗原因有特餐需求的旅客。须深航航班号和实际承运，超过两小时且跨餐段，经停不支持。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f15.food_and_allergens.zh-checkin",
+      "tags": [
+        "深圳航空",
+        "Shenzhen Airlines",
+        "深航值机后申请特餐",
+        "Check-in blocks meal booking"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_carrier",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳航空｜深航值机后申请特餐",
+      "title_en": "Shenzhen Airlines · Check-in blocks meal booking",
+      "summary_zh": "深航符合条件的票，预订、修改、取消均须至少提前24小时。已值机不能订，协议要求先取消值机。先向航司确认可否操作及对座位的影响。",
+      "summary_en": "This agreement covers special meals for religious or medical needs on eligible Shenzhen Airlines flights. Requests, changes and cancellations require at least 24 hours’ notice. If already checked in, ask the airline about reversing check-in and any effect on the seat before requesting a meal.",
+      "applicability": {
+        "who": "因宗教信仰或医疗原因需要特殊餐食的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "深圳航空 · 深航值机后申请特餐",
+          "深航该协议面向因宗教信仰或医疗原因需要特殊餐食的乘客，限深航航班号且深航实际承运、飞行超过两小时且跨正餐时段的非经停航班。"
+        ],
+        "limitations": [
+          "不能代撤值机，不能保证保留座位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请先解释取消值机对座位的影响，我还来得及申请特餐吗？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What would reversing check-in mean for my seat and meal deadline?”",
+        "Show staff in Chinese: \"请先解释取消值机对座位的影响，我还来得及申请特餐吗？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "不能代撤值机，不能保证保留座位。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "深圳航空",
+        "venue_or_area_en": "Shenzhen Airlines",
+        "source_scope": "carrier",
+        "item_zh": "深航值机后申请特餐",
+        "item_en": "Check-in blocks meal booking",
+        "documented_components_zh": [
+          "已值机须先撤销值机才可订",
+          "仍要满足至少提前24小时"
+        ],
+        "show_staff_zh": "请先解释取消值机对座位的影响，我还来得及申请特餐吗？",
+        "staff_question_en": "What would reversing check-in mean for my seat and meal deadline?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请先解释取消值机对座位的影响，我还来得及申请特餐吗"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "深航该协议面向因宗教信仰或医疗原因需要特殊餐食的乘客，限深航航班号且深航实际承运、飞行超过两小时且跨正餐时段的非经停航班。"
+      },
+      "sources": [
+        {
+          "url": "https://mobile.shenzhenair.com/file/tscs.html",
+          "tier": "S1",
+          "publisher": "深圳航空",
+          "excerpt": "协议面向因宗教或医疗原因有特餐需求的旅客。已值机须先撤销值机才可订，仍要满足至少提前24小时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f15.food_and_allergens.zh-retain",
+      "tags": [
+        "深圳航空",
+        "Shenzhen Airlines",
+        "深航哪种加购保留原餐？",
+        "Which add-on keeps the original meal?"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_carrier",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳航空｜深航哪种加购保留原餐？",
+      "title_en": "Shenzhen Airlines · Which add-on keeps the original meal?",
+      "summary_zh": "深航 App 或微信小程序列云享星厨为付费加购，保留原餐。心享升级和特殊餐不保留原餐，绿色餐食是取消用餐。",
+      "summary_en": "In the Shenzhen Airlines app or WeChat mini program, 云享星厨 is an extra paid meal that keeps the original. 心享升级 and special meals replace it. Green dining opts out of food.",
+      "applicability": {
+        "who": "有订餐或变更需求的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "深圳航空 · 深航哪种加购保留原餐？",
+          "深航哪种加购保留原餐？"
+        ],
+        "limitations": [
+          "仅解释产品分类，不表示任一本班可选。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请确认我选的是加购还是替换，原餐还保留吗？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this an extra or replacement, and will the original remain?”",
+        "Show staff in Chinese: \"请确认我选的是加购还是替换，原餐还保留吗？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "仅解释产品分类，不表示任一本班可选。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "深圳航空",
+        "venue_or_area_en": "Shenzhen Airlines",
+        "source_scope": "carrier",
+        "item_zh": "深航哪种加购保留原餐？",
+        "item_en": "Which add-on keeps the original meal?",
+        "documented_components_zh": [
+          "云享星厨保留原餐",
+          "心享升级及特殊餐替换，绿色餐取消供餐"
+        ],
+        "show_staff_zh": "请确认我选的是加购还是替换，原餐还保留吗？",
+        "staff_question_en": "Is this an extra or replacement, and will the original remain?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请确认我选的是加购还是替换，原餐还保留吗"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "深航哪种加购保留原餐？"
+      },
+      "sources": [
+        {
+          "url": "https://www.shenzhenair.com/szair_B2C/specialmeal/meal_init.action",
+          "tier": "S1",
+          "publisher": "深圳航空",
+          "excerpt": "云享星厨保留原餐，心享升级及特殊餐替换，绿色餐取消供餐。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f15.food_and_allergens.hx-online",
+      "tags": [
+        "香港航空",
+        "Hong Kong Airlines",
+        "香港航空申请表和客服的时限",
+        "Form versus agent deadlines"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_carrier",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港航空｜香港航空申请表和客服的时限",
+      "title_en": "Hong Kong Airlines · Form versus agent deadlines",
+      "summary_zh": "香港航空一般可在起飞至少24小时前经客服或旅行社申请。英文页的申请表要求距出发超过72小时。已经网上值机应联系香港航空客服。",
+      "summary_en": "Contact Hong Kong Airlines or your travel agent at least 24 hours before departure. The form is for departures more than 72 hours away. After online check-in contact airline customer service directly.",
+      "applicability": {
+        "who": "有订餐或变更需求的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "香港航空 · 香港航空申请表和客服的时限",
+          "仅适用香港航空营运的合资格航班，排除特殊、包机、联运、代码共享。"
+        ],
+        "limitations": [
+          "只限符合条件的香港航空营运航班。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“已辦網上預辦登機，請問客服能確認我的特別餐膳申請嗎？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can customer service check my request after online check-in?”",
+        "Show staff in Chinese: \"已辦網上預辦登機，請問客服能確認我的特別餐膳申請嗎？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "只限符合条件的香港航空营运航班。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港航空",
+        "venue_or_area_en": "Hong Kong Airlines",
+        "source_scope": "carrier",
+        "item_zh": "香港航空申请表和客服的时限",
+        "item_en": "Form versus agent deadlines",
+        "documented_components_zh": [
+          "申请表须超过72小时",
+          "通常至少提前24小时，网上值机后找航司客服"
+        ],
+        "show_staff_zh": "已辦網上預辦登機，請問客服能確認我的特別餐膳申請嗎？",
+        "staff_question_en": "Can customer service check my request after online check-in?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "已辦網上預辦登機，請問客服能確認我的特別餐膳申請嗎"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "仅适用香港航空营运的合资格航班，排除特殊、包机、联运、代码共享。",
+        "online_form_more_than_hours": 72,
+        "request_min_hours": 24
+      },
+      "sources": [
+        {
+          "url": "https://content.hongkongairlines.com/en_HK/fly-with-us/inflight-services/Special_Meals_Service",
+          "tier": "S1",
+          "publisher": "香港航空",
+          "excerpt": "申请表须超过72小时，通常至少提前24小时，网上值机后找航司客服。"
+        },
+        {
+          "url": "https://content.hongkongairlines.com/zh_HK/fly-with-us/inflight-services/Special_Meals_Service",
+          "tier": "S1",
+          "publisher": "香港航空",
+          "excerpt": "香港航空说明仅限适用的实际承运航班，特殊航班、包机、联运及代码共享不适用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f15.food_and_allergens.hx-infant",
+      "tags": [
+        "香港航空",
+        "Hong Kong Airlines",
+        "香港航空婴儿与儿童餐代码",
+        "Infant and child meal codes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_carrier",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港航空｜香港航空婴儿与儿童餐代码",
+      "title_en": "Hong Kong Airlines · Infant and child meal codes",
+      "summary_zh": "香港航空对不占座婴儿仅列 BBML，官网将这款餐描述为适合6个月至2岁。CHML 适合2至12岁儿童，不提供给婴儿。请至少提前24小时申请，按月龄、航线和舱位向航司核实。",
+      "summary_en": "Hong Kong Airlines lists only BBML for infants travelling without a seat and describes that meal as suitable for ages 6 months to 2 years. CHML is for children aged 2–12 and is unavailable to infants. Apply at least 24 hours ahead and confirm age, route and cabin with the airline.",
+      "applicability": {
+        "who": "有订餐或变更需求的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "香港航空 · 香港航空婴儿与儿童餐代码",
+          "仅适用香港航空营运的合资格航班，排除特殊、包机、联运、代码共享。"
+        ],
+        "limitations": [
+          "不外推给其他航司或未核票种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能分別查一下嬰兒餐和兒童餐的確認狀態嗎？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you check the baby and child meals separately?”",
+        "Show staff in Chinese: \"能分別查一下嬰兒餐和兒童餐的確認狀態嗎？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "不外推给其他航司或未核票种。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港航空",
+        "venue_or_area_en": "Hong Kong Airlines",
+        "source_scope": "carrier",
+        "item_zh": "香港航空婴儿与儿童餐代码",
+        "item_en": "Infant and child meal codes",
+        "documented_components_zh": [
+          "不占座婴儿仅列BBML，航司标示适用年龄为6个月至2岁",
+          "CHML适用2至12岁且不供婴儿"
+        ],
+        "show_staff_zh": "能分別查一下嬰兒餐和兒童餐的確認狀態嗎？",
+        "staff_question_en": "Can you check the baby and child meals separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能分別查一下嬰兒餐和兒童餐的確認狀態嗎"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "仅适用香港航空营运的合资格航班，排除特殊、包机、联运、代码共享。"
+      },
+      "sources": [
+        {
+          "url": "https://content.hongkongairlines.com/en_HK/fly-with-us/inflight-services/Special_Meals_Service",
+          "tier": "S1",
+          "publisher": "香港航空",
+          "excerpt": "不占座婴儿仅列BBML，产品说明为6个月至2岁。CHML供2至12岁儿童，婴儿不适用。"
+        },
+        {
+          "url": "https://content.hongkongairlines.com/zh_HK/fly-with-us/inflight-services/Special_Meals_Service",
+          "tier": "S1",
+          "publisher": "香港航空",
+          "excerpt": "香港航空说明仅限适用的实际承运航班，特殊航班、包机、联运及代码共享不适用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f15.food_and_allergens.hx-codeshare",
+      "tags": [
+        "香港航空",
+        "Hong Kong Airlines",
+        "香港航空联运与改期规则",
+        "Codeshares and rescheduling"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_carrier",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港航空｜香港航空联运与改期规则",
+      "title_en": "Hong Kong Airlines · Codeshares and rescheduling",
+      "summary_zh": "该服务限香港航空营运，排除特殊、包机、联运及代码共享航班。客票更改或重排后已确认特餐取消，须按新航班重新申请。",
+      "summary_en": "Special meals are for eligible HX-operated flights, excluding special, charter, interline and codeshare flights. A changed or rescheduled ticket cancels the confirmed meal. Reapply if eligible.",
+      "applicability": {
+        "who": "有订餐或变更需求的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "香港航空 · 香港航空联运与改期规则",
+          "仅适用香港航空营运的合资格航班，排除特殊、包机、联运、代码共享。"
+        ],
+        "limitations": [
+          "不凭售票方推断实际承运。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“改期後這一段是否屬於代碼共享？特餐需要重新申請嗎？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the new leg a codeshare, and do I need a fresh request?”",
+        "Show staff in Chinese: \"改期後這一段是否屬於代碼共享？特餐需要重新申請嗎？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "不凭售票方推断实际承运。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港航空",
+        "venue_or_area_en": "Hong Kong Airlines",
+        "source_scope": "carrier",
+        "item_zh": "香港航空联运与改期规则",
+        "item_en": "Codeshares and rescheduling",
+        "documented_components_zh": [
+          "排除代码共享、联运等",
+          "改期原特餐取消，符合条件才重订"
+        ],
+        "show_staff_zh": "改期後這一段是否屬於代碼共享？特餐需要重新申請嗎？",
+        "staff_question_en": "Is the new leg a codeshare, and do I need a fresh request?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "改期後這一段是否屬於代碼共享",
+          "特餐需要重新申請嗎"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "仅适用香港航空营运的合资格航班，排除特殊、包机、联运、代码共享。"
+      },
+      "sources": [
+        {
+          "url": "https://content.hongkongairlines.com/en_HK/fly-with-us/inflight-services/Special_Meals_Service",
+          "tier": "S1",
+          "publisher": "香港航空",
+          "excerpt": "排除代码共享、联运等，改期原特餐取消，符合条件才重订。"
+        },
+        {
+          "url": "https://content.hongkongairlines.com/zh_HK/fly-with-us/inflight-services/Special_Meals_Service",
+          "tier": "S1",
+          "publisher": "香港航空",
+          "excerpt": "香港航空说明仅限适用的实际承运航班，特殊航班、包机、联运及代码共享不适用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f15.food_and_allergens.mu-premium",
+      "tags": [
+        "中国东方航空",
+        "China Eastern",
+        "东航头等公务舱正餐预选",
+        "Premium cabin entrée selection"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_carrier",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "中国东方航空｜东航头等公务舱正餐预选",
+      "title_en": "China Eastern · Premium cabin entrée selection",
+      "summary_zh": "此页面限东航官网或 App 购买的东航客票及东航承运的头等、公务舱。从计划起飞前一个月至48小时前预订，一人一份正餐。儿童和婴儿等特餐另走95530或官网对应入口。",
+      "summary_en": "This entrée service is for first or business class on China Eastern-operated flights with tickets bought through its site or app. Book one main meal per person from one month to 48 hours before departure. Use 95530 or the special meal channel for child or baby meals.",
+      "applicability": {
+        "who": "有订餐或变更需求的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "中国东方航空 · 东航头等公务舱正餐预选",
+          "限东航承运、东航官网或 App 购票的头等或公务舱正餐预选。"
+        ],
+        "limitations": [
+          "航班变更后原预选失效，不套用到所有特殊餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我的票符合正餐预选吗？儿童餐在哪个入口申请？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is my ticket eligible for entrée selection, and where do I request a child meal?”",
+        "Show staff in Chinese: \"我的票符合正餐预选吗？儿童餐在哪个入口申请？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "航班变更后原预选失效，不套用到所有特殊餐。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "中国东方航空",
+        "venue_or_area_en": "China Eastern",
+        "source_scope": "carrier",
+        "item_zh": "东航头等公务舱正餐预选",
+        "item_en": "Premium cabin entrée selection",
+        "documented_components_zh": [
+          "票源、承运人和舱等有限制",
+          "一个月至48小时前，儿童餐另走特餐渠道"
+        ],
+        "show_staff_zh": "我的票符合正餐预选吗？儿童餐在哪个入口申请？",
+        "staff_question_en": "Is my ticket eligible for entrée selection, and where do I request a child meal?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "我的票符合正餐预选吗",
+          "儿童餐在哪个入口申请"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "限东航承运、东航官网或 App 购票的头等或公务舱正餐预选。"
+      },
+      "sources": [
+        {
+          "url": "https://eb.ceair.com/Food/booking_meal.aspx",
+          "tier": "S1",
+          "publisher": "中国东方航空",
+          "excerpt": "票源、承运人和舱等有限制，一个月至48小时前，儿童餐另走特餐渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f15.food_and_allergens.hkia-preorder",
+      "tags": [
+        "香港国际机场",
+        "Hong Kong International Airport",
+        "香港机场预点餐的南北取餐区",
+        "Two airside food courts"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airport_preorder",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港国际机场｜香港机场预点餐的南北取餐区",
+      "title_en": "Hong Kong International Airport · Two airside food courts",
+      "summary_zh": "机场列 Duddell’s 在一号客运大楼离港层 L7 南侧，Tasty Congee 在同层北侧，均为禁区。两页都有 My HKG 或手机浏览器预点餐说明。",
+      "summary_en": "Duddell’s is in the south food court and Tasty Congee in the north, both in restricted T1 departures L7. Both listings offer pre-ordering through My HKG or a mobile browser.",
+      "applicability": {
+        "who": "有订餐或变更需求的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "香港国际机场 · 香港机场预点餐的南北取餐区",
+          "香港机场预点餐的南北取餐区"
+        ],
+        "limitations": [
+          "预点不授予通行权限，营业及订单状态另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我還在非禁區，請問訂單指定的是南邊還是北邊的店？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “I am landside. Which side is the selected outlet on?”",
+        "Show staff in Chinese: \"我還在非禁區，請問訂單指定的是南邊還是北邊的店？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "预点不授予通行权限，营业及订单状态另查。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港国际机场",
+        "venue_or_area_en": "Hong Kong International Airport",
+        "source_scope": "airport_preorder",
+        "item_zh": "香港机场预点餐的南北取餐区",
+        "item_en": "Two airside food courts",
+        "documented_components_zh": [
+          "T1离港L7南侧Duddell’s、北侧Tasty均在禁区",
+          "My HKG或手机浏览器预点"
+        ],
+        "show_staff_zh": "我還在非禁區，請問訂單指定的是南邊還是北邊的店？",
+        "staff_question_en": "I am landside. Which side is the selected outlet on?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "我還在非禁區，請問訂單指定的是南邊還是北邊的店"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "香港机场预点餐的南北取餐区"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/shop-dine/dining/duddells",
+          "tier": "S1",
+          "publisher": "香港国际机场",
+          "excerpt": "Duddell’s 机场分店在T1离港南侧美食区，页面列手机预点渠道。"
+        },
+        {
+          "url": "https://www.hongkongairport.com/en/shop-dine/dining/tasty-congee-noodle-wantun-shop",
+          "tier": "S1",
+          "publisher": "香港国际机场",
+          "excerpt": "机场 T1 离港北侧禁区餐厅页列 My HKG 与手机浏览器预点餐。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f15.food_and_allergens.rail-preorder-receipts",
+      "tags": [
+        "铁路12306",
+        "Railway 12306",
+        "餐费与配送费的开票入口",
+        "Food and delivery receipts"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_train_preorder",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "铁路12306｜餐费与配送费的开票入口",
+      "title_en": "Railway 12306 · Food and delivery receipts",
+      "summary_zh": "12306预订时选择开票并填资料。社会商家开餐食票据，配送费由平台开电子发票，提取码发至邮箱。列车自营餐无配送费，餐费票据向列车配送人员索取。",
+      "summary_en": "Request invoicing at checkout. The merchant issues the food invoice and the platform emails a retrieval code for its delivery invoice. Train-operated meals have no delivery fee. Ask onboard delivery staff for their invoice.",
+      "applicability": {
+        "who": "有订餐或变更需求的乘客",
+        "when": "预订或变更行程前",
+        "conditions": [
+          "铁路12306 · 餐费与配送费的开票入口",
+          "餐费与配送费的开票入口"
+        ],
+        "limitations": [
+          "与铁路电子客票分开，不保证发票语言。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问这份餐是列车自营还是沿线商家？配送费票据怎么取？”",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is it train-operated or from a vendor? Where can I retrieve the delivery invoice?”",
+        "Show staff in Chinese: \"请问这份餐是列车自营还是沿线商家？配送费票据怎么取？\"",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "与铁路电子客票分开，不保证发票语言。",
+        "配餐环境可能存在交叉接触，不能保证过敏原隔离。",
+        "Special requests do not guarantee protection from cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "铁路12306",
+        "venue_or_area_en": "Railway 12306",
+        "source_scope": "train_preorder",
+        "item_zh": "餐费与配送费的开票入口",
+        "item_en": "Food and delivery receipts",
+        "documented_components_zh": [
+          "预订时填开票资料，餐费商家开，配送费平台发邮箱提取码",
+          "列车自营无配送费，车上索票"
+        ],
+        "show_staff_zh": "请问这份餐是列车自营还是沿线商家？配送费票据怎么取？",
+        "staff_question_en": "Is it train-operated or from a vendor? Where can I retrieve the delivery invoice?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请问这份餐是列车自营还是沿线商家",
+          "配送费票据怎么取"
+        ],
+        "when_zh": "预订或变更行程前",
+        "valid_for": "餐费与配送费的开票入口"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/excater.html",
+          "tier": "S1",
+          "publisher": "铁路12306",
+          "excerpt": "预订时填开票资料，餐费商家开，配送费平台发邮箱提取码，列车自营无配送费，车上索票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

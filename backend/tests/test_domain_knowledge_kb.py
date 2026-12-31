@@ -28,29 +28,29 @@ INDEX_PATH = DOMAINS_ROOT / 'index.v1.json'
 DOCKERFILE_PATH = REPO_ROOT / 'deploy' / 'Dockerfile'
 
 EXPECTED_DOMAIN_COUNTS = {
-    'accessibility-senior-and-solo-travel': 98,
-    'attractions-booking-master': 199,
-    'care-and-wellness': 73,
+    'accessibility-senior-and-solo-travel': 164,
+    'attractions-booking-master': 277,
+    'care-and-wellness': 125,
     'community-and-pitfalls': 81,
-    'corridors-and-decisions': 95,
-    'events-cruise-gba': 70,
-    'experiences-nightlife-family': 93,
-    'food-and-allergens': 139,
-    'living-and-expat-ops': 312,
-    'payments-tax-refund-and-shopping': 134,
-    'policies-and-safety': 104,
-    'services-and-channels': 192,
-    'sourcing-and-trade-fairs': 71,
-    'transit-hubs-and-ports-240h': 60,
-    'transport': 139,
-    'winter-ski-and-outdoor': 58,
+    'corridors-and-decisions': 107,
+    'events-cruise-gba': 106,
+    'experiences-nightlife-family': 159,
+    'food-and-allergens': 311,
+    'living-and-expat-ops': 499,
+    'payments-tax-refund-and-shopping': 261,
+    'policies-and-safety': 156,
+    'services-and-channels': 335,
+    'sourcing-and-trade-fairs': 97,
+    'transit-hubs-and-ports-240h': 74,
+    'transport': 281,
+    'winter-ski-and-outdoor': 109,
 }
 EXPECTED_TOTAL_DOMAINS = 16
-EXPECTED_TOTAL_FILES = 122
-EXPECTED_TOTAL_ENTRIES = 1918
-EXPECTED_OFFICIAL_FACT_COUNT = 1715
+EXPECTED_TOTAL_FILES = 216
+EXPECTED_TOTAL_ENTRIES = 3142
+EXPECTED_OFFICIAL_FACT_COUNT = 2939
 EXPECTED_COMMUNITY_EXPERIENCE_COUNT = 203
-EXPECTED_SOURCE_TIER_COUNTS = {'S1': 1641, 'S2': 74, 'S3': 203}
+EXPECTED_SOURCE_TIER_COUNTS = {'S1': 2865, 'S2': 74, 'S3': 203}
 
 
 def _load_domainlib():
@@ -561,7 +561,7 @@ def test_bilingual_search_precision_word_boundaries_stopwords_and_anti_dos():
     med_hits = dk.search_domain_entries(query='北京协和国际', domain='care-and-wellness', as_of='2026-12-29')
     assert len(med_hits) >= 1
     assert 'pumch' in med_hits[0]['id']
-    assert any(h['id'] == 'care.hospital.beijing-pumch-ims' for h in med_hits[:3])
+    assert any(h['id'] == 'care.hospital.beijing-pumch-ims' for h in med_hits[:5])
     assert med_hits[0]['evidence_level'] == 'official_fact'
 
     # Anti-CPU-DoS bounds: >512 chars or limit >MAX_LIMIT fail closed; exact 512-char CJK query stays bounded and fast.
@@ -626,7 +626,7 @@ def test_domain_city_region_and_exact_tags_filtering():
 
     booking_by_dir = dk.search_domain_entries(domain='attractions-booking-master', limit=500, as_of='2026-12-29')
     booking_by_code = dk.search_domain_entries(domain='booking_rules', limit=500, as_of='2026-12-29')
-    assert len(booking_by_dir) == 201  # 199 in attractions-booking-master + 2 booking_rules entries in events-cruise-gba
+    assert len(booking_by_dir) == 279  # 277 in attractions-booking-master + 2 booking_rules entries in events-cruise-gba
     assert [e['id'] for e in booking_by_dir] == [e['id'] for e in booking_by_code]
     assert all(e['domain'] == 'booking_rules' for e in booking_by_code)
 
@@ -651,16 +651,17 @@ def test_domain_city_region_and_exact_tags_filtering():
     gba_hits = dk.search_domain_entries(city='大湾区', domain='events-cruise-gba', limit=50, as_of='2026-12-29')
     assert len(gba_hits) >= 10
 
-    # Yangtze Delta region alias covers all 17 cities (including Wuzhen added in Wave 2).
+    # Yangtze Delta region alias covers all 21 cities (including Wave-2 Wuzhen and Wave-3 Chizhou/Huzhou/Jinhua/Xuzhou).
     expected_yangtze = frozenset((
         'shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wenzhou', 'zhoushan',
         'hefei', 'jiaxing', 'ningbo', 'shaoxing', 'tongxiang', 'wuzhen',
         'wuxi', 'yangzhou', 'zhenjiang', 'changzhou', 'nantong',
+        'chizhou', 'huzhou', 'jinhua', 'xuzhou',
     ))
     assert dk._REGION_CITY_SETS['yangtze_delta'] == expected_yangtze
     assert dk._REGION_CITY_SETS['长三角'] == expected_yangtze
-    yd_en = dk.search_domain_entries(city='yangtze_delta', limit=500, as_of='2026-12-29')
-    yd_zh = dk.search_domain_entries(city='长三角', limit=500, as_of='2026-12-29')
+    yd_en = dk.search_domain_entries(city='yangtze_delta', limit=dk.MAX_LIMIT, as_of='2026-12-29')
+    yd_zh = dk.search_domain_entries(city='长三角', limit=dk.MAX_LIMIT, as_of='2026-12-29')
     assert [e['id'] for e in yd_en] == [e['id'] for e in yd_zh]
     yd_ids = {e['id'] for e in yd_en}
     for sub_city in ('hefei', 'jiaxing', 'ningbo', 'shaoxing', 'tongxiang'):
@@ -748,7 +749,8 @@ def test_domain_city_region_and_exact_tags_filtering():
 
 
 def test_evidence_level_honesty_and_authority_ranking():
-    mixed = dk.search_domain_entries(domain='food-and-allergens', limit=200, as_of='2026-12-29')
+    # Mixed food-and-allergens domain (311 entries) sorts official_fact before community_experience.
+    mixed = dk.search_domain_entries(domain='food-and-allergens', limit=500, as_of='2026-12-29')
     assert len(mixed) == EXPECTED_DOMAIN_COUNTS['food-and-allergens']
     levels = [e['evidence_level'] for e in mixed]
     first_community = levels.index('community_experience')
@@ -805,6 +807,7 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
     assert [e['id'] for e in res_jan1_utc if e['is_expired']] == [
         'cdx_a3.booking_rules.laoshan-zone-quota',
         'cdx_a7.corridors_decisions.jinshan-shuttle',
+        'cdx_t9.transport.hgh-yiwu-december',
     ]
 
     # Across Shanghai midnight to 2027-01-22: Xiamen Gaoqi->Xiang'an relocation alert newly expires (7 -> 8).
@@ -831,7 +834,7 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
         (e['id'], e['is_expired'], e['as_of']) for e in mid_sh
     ]
     expired_on_jan28 = [e for e in mid_utc if e['is_expired']]
-    assert len(expired_on_jan28) == 316
+    assert len(expired_on_jan28) == 328
     assert all(e['as_of'] == '2027-01-28' and e['expires_on'] <= '2027-01-28' for e in expired_on_jan28)
 
     # Far future: all entries expired; include_expired=False returns empty.

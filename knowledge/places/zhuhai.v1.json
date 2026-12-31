@@ -1294,6 +1294,147 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_zuh_zhuhai_w7a_jinwan_art",
+      "city": "zhuhai",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "金湾艺术中心",
+      "name_en": "Jinwan Art Center",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Jinwan Art Centre"
+      ],
+      "address_zh": "珠海市金湾区航空新城中心湖",
+      "address_en": "Jinwan Art Center, Jinfan Road, Jinwan District, Zhuhai City",
+      "address_source": null,
+      "district_zh": "金湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jinwan.gov.cn/jinwan/qygk/lyxx/dxzh/content/post_3938742.html",
+        "https://www.sz.gov.cn/en_szgov/aboutsz/whatson/content/post_12404748.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "中文为区政府公布的区域定位，英文另列市府英文导览的道路信息，不将任一子馆门牌套给全中心。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "金湾航空新城中心湖上的综合艺术场馆。",
+      "intro_short_en": "A multi-venue arts complex on the central lake of Aviation New Town.",
+      "intro_long_zh": "金湾航空新城中心湖上的综合艺术场馆。大剧院、多功能厅、艺术馆和X空间同属一个中心。同行会合前核票面馆名。",
+      "intro_long_en": "A multi-venue arts complex on the central lake of Aviation New Town. The grand theatre, multifunction theatre, gallery and X-space share a complex. Agree on a specific venue before meeting.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zuh_zhuhai_w7s_jiarong_ponto",
+      "city": "zhuhai",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "嘉荣超市（励骏庞都广场店）",
+      "name_en": "嘉荣超市 · Legend Ponto Square",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "横琴粤澳深度合作区琴政路38号励骏庞都广场",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3927076.html",
+        "https://www.hengqin.gov.cn/invest-hengqin/cyfx/wl/shangmao_shangquan/content/post_3743442.html",
+        "https://www.hengqin.gov.cn/macao_en/xwbb/content/post_3921103.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "保留中文店招和官网英文广场名，没有补写品牌英文译名。",
+      "subcategory": "tax_refund_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "横琴公布的退税商店中包括这家嘉荣超市。",
+      "intro_short_en": "The Hengqin refund list names 嘉荣超市 at Legend Ponto Square.",
+      "intro_long_zh": "横琴公布的退税商店中包括这家嘉荣超市。核对门店店招及销售主体。超市在名单上不代表购物篮内每件物品都可退。",
+      "intro_long_en": "The Hengqin refund list names 嘉荣超市 at Legend Ponto Square. Check the storefront and seller on the invoice. Listing the supermarket does not qualify every item in a basket.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zuh_zhuhai_w7s_xiaomi_ponto",
+      "city": "zhuhai",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "小米之家（励骏庞都广场店）",
+      "name_en": "小米之家 · Legend Ponto Square",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "横琴粤澳深度合作区琴政路38号励骏庞都广场",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3927076.html",
+        "https://www.hengqin.gov.cn/invest-hengqin/cyfx/wl/shangmao_shangquan/content/post_3743442.html",
+        "https://www.hengqin.gov.cn/macao_en/xwbb/content/post_3921103.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "无独立英文分店名，保留中文店招及官方英文广场名。",
+      "subcategory": "tax_refund_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "横琴首批退税商店中的小米之家励骏庞都广场店。",
+      "intro_short_en": "Hengqin’s first refund-store list includes 小米之家 at Legend Ponto Square.",
+      "intro_long_zh": "横琴首批退税商店中的小米之家励骏庞都广场店。进店先核实具体设备能否开离境退税申请单。商店办理开单，口岸手续另办。",
+      "intro_long_en": "Hengqin’s first refund-store list includes 小米之家 at Legend Ponto Square. Check the item’s eligibility and ask for the form before paying. Exit formalities are separate.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
     }
   ]
 }

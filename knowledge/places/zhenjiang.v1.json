@@ -617,6 +617,428 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_zhenjiang_zhenjiang_art_theatre",
+      "city": "zhenjiang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "镇江市艺术剧院与示范小剧场演艺",
+      "name_en": "Zhenjiang Art Theatre & Small-Theatre Performances",
+      "aliases_zh": [
+        "镇江市艺术剧院",
+        "镇江市文化馆文心剧场"
+      ],
+      "aliases_en": [
+        "Zhenjiang Municipal Art Theatre"
+      ],
+      "address_zh": "江苏省镇江市润州区（镇江市艺术剧院及市级示范小剧场演艺空间）",
+      "address_en": "Runzhou District (Zhenjiang Art Theatre & Municipal Pilot Small Theatres), Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "润州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jsw.com.cn/2026/1011/1970940.shtml",
+        "https://www.jsw.com.cn/2024/0503/1846150.shtml",
+        "https://news.jschina.com.cn/scroll/szyw/202312/t20231217_3334673.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "镇江专业艺术院团与示范小剧场，上演扬剧与沉浸剧",
+      "intro_short_en": "Zhenjiang's municipal art theatre & pilot small theatres staging immersive shows.",
+      "intro_long_zh": "镇江市艺术剧院是镇江核心专业舞台艺术力量，近年来创排原创音乐剧《大田》（连续三年亮相紫金文化艺术节）并推出融入镇江诗词、非遗与市井风味的沉浸式小剧场演出《一眼千年》。全市另设镇江市文化馆文心剧场等10家试点小剧场常态化惠民演出。",
+      "intro_long_en": "Zhenjiang Art Theatre leads the city's performing arts scene with original musicals such as Datian (featured at the 2026 Zijin Culture & Arts Festival) and the immersive poetry-and-heritage show A Glance Across a Millennium, complemented by 10 municipal pilot small theatres like Wenxin Theatre.",
+      "booking": "recommended",
+      "booking_channel_zh": "镇江市艺术剧院/镇江市文化馆官方微信公众号预约或购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhenjiang_art_theatre); 金山网2024及2026年10月报道与中国江苏网小剧场专题核实；未核门牌与实时票价留 null"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_zhenjiang_danyang_optical_city",
+      "city": "zhenjiang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "中国丹阳眼镜城（丹阳国际眼镜城）",
+      "name_en": "China Danyang Optical City (International Eyewear Hub)",
+      "aliases_zh": [
+        "丹阳眼镜城",
+        "中国丹阳国际眼镜城"
+      ],
+      "aliases_en": [
+        "Danyang International Glasses City"
+      ],
+      "address_zh": "江苏省镇江市丹阳市高铁丹阳站南侧（一路之隔）",
+      "address_en": "Directly south across the street from Danyang HSR Station, Danyang, Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "丹阳市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/photo/20240716/52b7c27e6a32479dbd322ea8be32007b/c.html",
+        "https://www.xhby.net/content/s6aab2cc3e4b0fca8829fd9c3.html",
+        "https://www.jsw.com.cn/2026/0225/1951281.shtml",
+        "https://finance.people.com.cn/n1/2024/0716/c1004-40278847.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "高铁丹阳站出站即达的全球镜片之都与配镜专业市场",
+      "intro_short_en": "China's largest optical market steps from Danyang HSR Station.",
+      "intro_long_zh": "中国丹阳眼镜城与中国丹阳国际眼镜城紧邻高铁丹阳站南出站口，步行数分钟即达，为国家AAA级旅游景区。丹阳年产镜片4亿余副，约占全国总产量四分之三、全球一半；丹阳国际眼镜城2025年交易额超70亿元，2026年春节9天迎客近15万人次。",
+      "intro_long_en": "Just steps south of Danyang HSR Station, China Danyang Optical City is a National 3A shopping attraction in the world's largest lens manufacturing hub (producing 400M+ lenses annually—half of global output). With over RMB 7 billion in 2025 turnover, visitors can get eye exams and custom glasses on-site.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhenjiang_danyang_optical_city); 新华网、人民网、新华报业网2026年9月及金山网2026年2月报道交叉核实位置、产能与2026在营热度"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_zhenjiang_jinshan_lake_cruise",
+      "city": "zhenjiang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "镇江金山湖画舫游船（“三山一渡”三大码头联动）",
+      "name_en": "Zhenjiang Jinshan Lake Painted-Boat Cruise",
+      "aliases_zh": [
+        "金山湖游船",
+        "镇江三山一渡水上画舫"
+      ],
+      "aliases_en": [
+        "Jinshan Lake Boat Tour Zhenjiang"
+      ],
+      "address_zh": "江苏省镇江市润州区金山湖水域（金山、西津渡、北固湾三大游船码头）",
+      "address_en": "Jinshan Lake Piers (Jinshan, Xijindu & Beiguwan), Runzhou District, Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "润州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jsw.com.cn/2026/1225/1978080.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "boat_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "乘画舫水路串联金山、西津渡与北固湾三大码头",
+      "intro_short_en": "Painted-boat lake cruise linking Jinshan, Xijindu, and Beiguwan piers.",
+      "intro_long_zh": "镇江金山湖画舫游船联动金山、西津渡与北固湾三大码头，让游客从水面视角一览“三山一渡”湖山天际线。2026年末至2027年冬春期间推出新春吉庆专线、限定纪念船票三大码头集章、船娘小调民俗互动以及“景区门票+画舫船票”联票。",
+      "intro_long_en": "Linking Jinshan, Xijindu, and Beiguwan piers across Jinshan Lake, Zhenjiang's painted-boat cruises offer waterside views of the city's iconic hills and historic waterfront. Seasonal specials feature folk-singing boatwomen, pier stamp collections, and combined scenic-ticket-and-cruise passes.",
+      "booking": "recommended",
+      "booking_channel_zh": "金山/西津渡/北固湾游船码头售票处及官方线上联票渠道",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhenjiang_jinshan_lake_cruise); 金山网2026年12月25日最新报道核实三大码头联动、新春专线与联票信息；未核固定船票价留 null"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_zhenjiang_qianhua_ancient_village",
+      "city": "zhenjiang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "句容宝华山千华古村（明清古村与民俗演艺）",
+      "name_en": "Baohuashan Qianhua Ancient Village (Ming-Qing Shows)",
+      "aliases_zh": [
+        "千华古村",
+        "宝华山千华古村"
+      ],
+      "aliases_en": [
+        "Qianhua Ancient Village Jurong"
+      ],
+      "address_zh": "江苏省镇江市句容市宝华山国家森林公园北大门",
+      "address_en": "North Gate of Baohuashan National Forest Park, Jurong, Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "句容市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jsw.com.cn/2026/1016/1971345.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "句容宝华山北门明清市井古村，设古戏台与民俗演艺",
+      "intro_short_en": "Ming-Qing folk village at Baohuashan with historic opera stages & teahouses.",
+      "intro_long_zh": "千华古村位于句容市宝华山国家森林公园北大门，前身为明清杨柳泉村。古村依山复建近4万平方米明清风格仿古建筑群，涵盖茶楼、酒馆、戏台、镖局、钱庄与客栈，重现三百年前江南市井生活与传统民俗演艺氛围，适合半日游览与夜赏古村风情。",
+      "intro_long_en": "Nestled at the north gate of Baohuashan National Forest Park in Jurong, Qianhua Ancient Village recreates nearly 40,000 sqm of Ming-and-Qing street life across teahouses, taverns, inns, escort agencies, and traditional opera stages—distinct from Jurong's Maoshan Mountain scenic area.",
+      "booking": "recommended",
+      "booking_channel_zh": "宝华山景区及千华古村官方售票渠道购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhenjiang_qianhua_ancient_village); 金山网/镇江日报2026年10月报道核实北大门位置、明清街区规模与戏台业态；未核实时票价留 null"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_zhenjiang_station_luggage_delivery",
+      "city": "zhenjiang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "镇江站/镇江南站与景区“行李直送”智能寄存服务",
+      "name_en": "Zhenjiang Rail & Scenic Smart Luggage Lockers & Delivery",
+      "aliases_zh": [
+        "镇江行李直送服务",
+        "镇江站智能行李寄存柜"
+      ],
+      "aliases_en": [
+        "Zhenjiang Station & Scenic Luggage Storage and Transfer"
+      ],
+      "address_zh": "江苏省镇江市铁路镇江站、镇江南站及金山、焦山、北固山、南山、西津渡、茅山景区智能寄存柜点",
+      "address_en": "Smart Locker Sites at Zhenjiang & Zhenjiang South Railway Stations and 6 Major Scenic Areas, Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "润州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jsw.com.cn/2025/0430/1897538.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "铁路两站与六大景区13组智能寄存柜及一键行李直送",
+      "intro_short_en": "13 smart locker banks at rail hubs & 6 sights with hotel luggage delivery.",
+      "intro_long_zh": "镇江推出“行李直送+无感通行”旅游便民服务，在铁路镇江站、镇江南站及金山、焦山、北固山、南山、西津渡、茅山风景区布设13组智能行李寄存柜、上千个格口。游客既可临时静态寄存，也可通过小程序一键将行李动态转运至酒店或车站。",
+      "intro_long_en": "Zhenjiang's 'Luggage Direct' service installs 13 smart locker banks (over 1,000 compartments) across Zhenjiang Station, Zhenjiang South Station, and six major attractions including Jinshan, Jiaoshan, Beigu, Nanshan, Xijindu, and Maoshan—offering both storage and mini-program delivery to hotels or stations.",
+      "services_zh": "镇江站/镇江南站及六大景区13组智能柜静态寄存与手机下单“一键转运”至酒店/车站",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhenjiang_station_luggage_delivery); 金山网2025年4月30日镇江旅游服务指南报道核实13组寄存柜、上千格口及行李直送转运模式"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_zhenjiang_ujs_affiliated_hospital",
+      "city": "zhenjiang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "江苏大学附属医院（江滨医院·三甲与国际紧急救援医院导航）",
+      "name_en": "Affiliated Hospital of Jiangsu Univ (Grade-3A Navigation)",
+      "aliases_zh": [
+        "镇江市江滨医院",
+        "江大附院"
+      ],
+      "aliases_en": [
+        "Jiangbin Hospital Zhenjiang",
+        "Affiliated Hospital of Jiangsu University"
+      ],
+      "address_zh": "江苏省镇江市京口区解放路438号",
+      "address_en": "No. 438 Jiefang Road, Jingkou District, Zhenjiang, Jiangsu",
+      "address_source": "official",
+      "district_zh": "京口区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://oec.ujs.edu.cn/info/1130/1082.htm",
+          "https://www.jsw.com.cn/2019/1016/1511140.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://oec.ujs.edu.cn/info/1130/1082.htm",
+        "https://www.jsw.com.cn/2019/1016/1511140.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "镇江三甲公立及国际紧急救援医院导航（急救120）",
+      "intro_short_en": "Grade-3A hospital & International Rescue network member in Zhenjiang; dial 120.",
+      "intro_long_zh": "江苏大学附属医院（镇江市江滨医院）位于解放路438号，1995年首批获评三级甲等医院，系江苏省卫健委直管医院、国际紧急救援医院及国家级胸痛中心。服务台电话0511-85026079、挂号室0511-85026871；外籍旅客就诊须持护照，急救直拨120。",
+      "intro_long_en": "Located at 438 Jiefang Road, the Affiliated Hospital of Jiangsu University (Jiangbin Hospital) is a Grade-3A public hospital accredited in 1995, a designated International Emergency Rescue hospital, and a primary hospital listed by Jiangsu University's Overseas Education College (desk: 0511-85026079). Dial 120 for emergencies.",
+      "services_zh": "三级甲等公立及国际紧急救援医院就医导航（服务台0511-85026079）；急救直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhenjiang_ujs_affiliated_hospital); 江苏大学海外教育学院外籍就医指南S1页面与金山网70年医疗专题核实解放路438号地址、热线与三甲资质；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_zhenjiang_wanda_plaza",
+      "city": "zhenjiang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "镇江万达广场",
+      "name_en": "Zhenjiang Wanda Plaza",
+      "aliases_zh": [
+        "润州万达广场"
+      ],
+      "aliases_en": [
+        "Wanda Plaza Zhenjiang"
+      ],
+      "address_zh": "江苏省镇江市润州区核心商圈（镇江万达广场）",
+      "address_en": "Runzhou Core Commercial Area (Zhenjiang Wanda Plaza), Runzhou District, Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "润州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.jsw.com.cn/2024/0418/1846408.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jsw.com.cn/2026/1108/1973035.shtml",
+        "https://www.jsw.com.cn/2024/0418/1846408.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "镇江润州区大型综合购物中心，集零售、快闪与餐饮",
+      "intro_short_en": "Major Runzhou shopping mall for retail, pop-ups, dining, and foreign cards.",
+      "intro_long_zh": "镇江万达广场位列镇江四大核心商圈，坐落于润州区，临近铁路镇江站与西津渡片区，集时尚百货、数码潮品、美妆饰品、餐饮美食与IP主题快闪空间于一体。镇江大型商圈重点商户外卡受理网络持续完善，便利抵镇旅客一站式购物与休闲补给。",
+      "intro_long_en": "One of Zhenjiang's four flagship commercial hubs in Runzhou District, Zhenjiang Wanda Plaza brings together fashion, electronics, beauty, dining, and seasonal IP pop-up spaces. Backed by Zhenjiang's citywide foreign-card upgrade across major shopping districts, it is a convenient one-stop retail stop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhenjiang_wanda_plaza); 金山网2026年11月四大商圈报道及2024年4月外卡便利化报道核实；未核门牌与营业时间留空"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_zhenjiang_yaohan_tax_refund",
+      "city": "zhenjiang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "镇江八佰伴（镇江首张离境退税商店）",
+      "name_en": "Zhenjiang Yaohan (First Departure Tax-Refund Mall)",
+      "aliases_zh": [
+        "八佰伴镇江店",
+        "京口区八佰伴"
+      ],
+      "aliases_en": [
+        "Yaohan Shopping Center Zhenjiang"
+      ],
+      "address_zh": "江苏省镇江市京口区大市口商圈（镇江八佰伴）",
+      "address_en": "Dashikou Commercial Area (Zhenjiang Yaohan), Jingkou District, Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "京口区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://jiangsu.chinatax.gov.cn/art/2026/7/17/art_8955_1762742.html",
+          "https://www.jsw.com.cn/2024/0418/1846408.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://jiangsu.chinatax.gov.cn/art/2026/7/17/art_8955_1762742.html",
+        "https://www.jsw.com.cn/2026/0918/1969180.shtml",
+        "https://service.doc.jiangsu.gov.cn/ljtsyjs/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "镇江大市口主力购物中心，开出全市首张离境退税单",
+      "intro_short_en": "Flagship Dashikou mall that issued Zhenjiang's first departure tax refund.",
+      "intro_long_zh": "镇江八佰伴位于京口区大市口核心商圈，2026年推进调改转型3.0，1至8月引进32家品牌首店并落地小象超市江苏首家线下旗舰店。2026年6月16日，该商场为印度尼西亚旅客办结离境退税手续，成功开出镇江市首张离境退税申请单。",
+      "intro_long_en": "Anchoring Dashikou CBD in Jingkou District, Zhenjiang Yaohan underwent a major 2026 retail upgrade adding 32 regional first stores. On June 16, 2026, it issued Zhenjiang's very first departure tax-refund application form for an Indonesian visitor, marking a milestone for inbound shopping.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhenjiang_yaohan_tax_refund); 国家税务总局江苏省税务局2026年7月公告、金山网2026年9月报道及江苏政务服务网S1核实；未核门牌与营业时间留空"
+      }
     }
   ]
 }

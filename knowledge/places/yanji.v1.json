@@ -269,6 +269,54 @@
       }
     },
     {
+      "id": "pl_yj_yanji_w25r_jibianli",
+      "city": "yanji",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "延吉朝阳川国际机场吉便利出入境综合服务窗口",
+      "name_en": "Yanji Chaoyangchuan Airport Ji Bian Li Service Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "延吉朝阳川国际机场口岸吉便利出入境综合服务窗口",
+      "address_en": "Ji Bian Li counter at Yanji Chaoyangchuan International Airport port of entry",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jl.gov.cn/szfzt/szjl/gzcg/202610/t20261012_3677856.html",
+        "https://www.jl.gov.cn/szfzt/xwfb/xwfbh/2026/jlsdzyjglbf_201612/index.html",
+        "https://jl.gov.cn/yaowen/202612/t20261225_3697697.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "外籍旅客入境后可问通信、交通等综合服务。",
+      "intro_short_en": "An airport contact for arrival needs such as telecom and transport enquiries.",
+      "intro_long_zh": "外籍旅客入境后可问通信、交通等综合服务。具体楼层未核，赛事专窗权益不推及普通旅客。",
+      "intro_long_en": "An airport contact for arrival needs such as telecom and transport enquiries. Floor unconfirmed. Event-specific services do not extend to ordinary arrivals by default.",
+      "services_zh": "外籍旅客入境后可问通信、交通等综合服务。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_yj_yanji_west_station",
       "city": "yanji",
       "category": "hub",

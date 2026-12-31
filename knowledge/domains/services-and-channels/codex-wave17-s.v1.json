@@ -1,0 +1,794 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave17-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s18.services_channels.ups-worn",
+      "domain": "services_channels",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "穿过的衣服能按新衬衫指南直接寄吗",
+      "title_en": "Can used travel clothes go as new apparel with UPS?",
+      "summary_zh": "UPS 将二手私人用品列为限制品，可能仅按特定合同承运。新衬衫可参考塑料袋加邮寄袋的方式，不代表旧衣可按新品申报。",
+      "summary_en": "UPS restricts used personal effects and may require a special contract. A new shirt may be bagged inside a mailer. That guidance does not cover declaring worn clothes as new.",
+      "applicability": {
+        "who": "行李超额拟从中国内地改寄物品的旅客",
+        "when": "准备国际寄件清单和交运前",
+        "conditions": [
+          "UPS中国大陆寄出普通衣物"
+        ],
+        "limitations": [
+          "包装说明不构成线路准入或普通散客合同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按新旧和用途分列。",
+        "向UPS确认散客资格和目的地限制后再打包。"
+      ],
+      "actionable_steps_en": [
+        "List each item by condition and use.",
+        "Check sender eligibility and destination restrictions before packing."
+      ],
+      "pitfalls_or_warnings": [
+        "包装说明不构成线路准入或普通散客合同。"
+      ],
+      "structured_facts": {
+        "used_effects": "限制品",
+        "new_shirts": "内袋加邮寄袋"
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/cn/zh/support/shipping-support/shipping-special-care-regulated-items/prohibited-items",
+          "publisher": "UPS 中国大陆禁限运清单",
+          "tier": "S1",
+          "excerpt": "UPS中国大陆明确区分禁运与需特定合同条件的限制品。"
+        },
+        {
+          "url": "https://www.ups.com/cn/zh/support/shipping-support/shipping-special-care-regulated-items/prohibited-items/clothes",
+          "publisher": "UPS 中国大陆服装寄送指引",
+          "tier": "S1",
+          "excerpt": "服装指引分列新衬衫和长裤包装。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "used_effects",
+        "new_shirts"
+      ],
+      "tags": [
+        "UPS",
+        "二手私人用品",
+        "used personal effects"
+      ]
+    },
+    {
+      "id": "cdx_s18.services_channels.ups-watch",
+      "domain": "services_channels",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "高价腕表和黄金饰品能塞进UPS衣物箱吗",
+      "title_en": "Watches and gold jewelry in a UPS clothing parcel",
+      "summary_zh": "UPS大陆限制品示例含价值超过500美元的手表、黄金及其他贵金属。普通包裹报价不证明承运人接受。",
+      "summary_en": "UPS mainland lists watches worth over USD 500 and gold or other precious metals as restricted. A parcel quote does not confirm acceptance.",
+      "applicability": {
+        "who": "行李超额拟从中国内地改寄物品的旅客",
+        "when": "准备国际寄件清单和交运前",
+        "conditions": [
+          "手表或贵金属礼品"
+        ],
+        "limitations": [
+          "金额低于某个门槛不保证可寄，其他限制独立适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别核实实际价值和材质。",
+        "寄前让UPS确认合同及目的地限制。"
+      ],
+      "actionable_steps_en": [
+        "Check actual value and materials separately.",
+        "Confirm contract and destination conditions with UPS."
+      ],
+      "pitfalls_or_warnings": [
+        "金额低于某个门槛不保证可寄，其他限制独立适用。"
+      ],
+      "structured_facts": {
+        "watch_usd_gt": 500,
+        "restricted": [
+          "黄金",
+          "其他贵金属"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/cn/zh/support/shipping-support/shipping-special-care-regulated-items/prohibited-items",
+          "publisher": "UPS 中国大陆禁限运清单",
+          "tier": "S1",
+          "excerpt": "UPS中国大陆明确区分禁运与需特定合同条件的限制品。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "watch_usd_gt",
+        "restricted"
+      ],
+      "tags": [
+        "UPS",
+        "watch",
+        "贵金属"
+      ]
+    },
+    {
+      "id": "cdx_s18.services_channels.ups-collector",
+      "domain": "services_channels",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "收藏邮票能夹在纪念册中走UPS吗",
+      "title_en": "Can collectible postage stamps go inside a UPS album?",
+      "summary_zh": "UPS中国大陆禁运示例包括邮票。其禁运物品费不是购买承运许可，付费不解除禁令。",
+      "summary_en": "UPS mainland lists postage stamps among prohibited items. A prohibited-item fee is not a permit to ship them.",
+      "applicability": {
+        "who": "行李超额拟从中国内地改寄物品的旅客",
+        "when": "准备国际寄件清单和交运前",
+        "conditions": [
+          "准备把集邮商品当包裹内件寄送"
+        ],
+        "limitations": [
+          "只讨论UPS清单中的内件，不推断其他运营商规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐页检查纪念册和信封夹层。",
+        "不要交寄含邮票的包裹，其余商品另核。"
+      ],
+      "actionable_steps_en": [
+        "Check the album and envelope pockets.",
+        "Do not tender a parcel containing stamps. Check other contents separately."
+      ],
+      "pitfalls_or_warnings": [
+        "只讨论UPS清单中的内件，不推断其他运营商规则。"
+      ],
+      "structured_facts": {
+        "prohibited_contents": "邮票",
+        "fee_waives_ban": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/cn/zh/support/shipping-support/shipping-special-care-regulated-items/prohibited-items",
+          "publisher": "UPS 中国大陆禁限运清单",
+          "tier": "S1",
+          "excerpt": "UPS中国大陆明确区分禁运与需特定合同条件的限制品。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "prohibited_contents",
+        "fee_waives_ban"
+      ],
+      "tags": [
+        "UPS",
+        "邮票",
+        "collectible stamps"
+      ]
+    },
+    {
+      "id": "cdx_s18.services_channels.ups-evidence",
+      "domain": "services_channels",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "门店买的、网购的和亲友送的，怎么分别证明价值",
+      "title_en": "Value evidence for purchases and gifts sent by UPS",
+      "summary_zh": "在 UPS 个人物品价格证明清单中，实体店购买用小票，网上购买用订单截图和付款凭证，亲友馈赠可提供官网或大型购物网站相同货品截图。所有截图都要包含网址。",
+      "summary_en": "For personal-item value evidence, UPS lists a shop receipt for an in-store purchase, an order screenshot and proof of payment for an online purchase, or the same item on the official or a major shopping website for a gift. Include the URL in every screenshot.",
+      "applicability": {
+        "who": "行李超额拟从中国内地改寄物品的旅客",
+        "when": "准备国际寄件清单和交运前",
+        "conditions": [
+          "UPS已确认可按B类个人物品处理"
+        ],
+        "limitations": [
+          "个人物品清关资料不代替分运行李或货物申报。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按来源匹配真实凭证。",
+        "多件在发票分列品名、数量和重量。"
+      ],
+      "actionable_steps_en": [
+        "Match each item to its evidence.",
+        "Itemize names, quantities and weights on the invoice."
+      ],
+      "pitfalls_or_warnings": [
+        "个人物品清关资料不代替分运行李或货物申报。"
+      ],
+      "structured_facts": {
+        "shop": "购物小票",
+        "online": "订单截图及付款凭证，所有截图均含网址",
+        "gift": "同货带网址截图"
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/assets/resources/webcontent/zh_CN/Requirement_doc_for_ABCD_and_luggage.pdf#page=3",
+          "publisher": "UPS 中国大陆清关单证表",
+          "tier": "S1",
+          "excerpt": "第3页区分店购、网购与赠品的价格证明，所有截屏均须含网址，多项货品还需分列明细。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shop",
+        "online",
+        "gift"
+      ],
+      "tags": [
+        "UPS",
+        "B类快件",
+        "proof of value"
+      ]
+    },
+    {
+      "id": "cdx_s18.services_channels.ups-id",
+      "domain": "services_channels",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "UPS 个人物品和分运行李的身份材料一样吗",
+      "title_en": "Do UPS parcels and unaccompanied luggage use the same ID list?",
+      "summary_zh": "UPS个人物品材料表列外籍人士护照照片页、签证页及最近入境记录等信息。分运行李有独立资料表，包含与进境有关的项目。",
+      "summary_en": "UPS’s personal-items list refers to passport photo and visa pages and recent entry records for foreigners. A separate luggage list includes inbound-specific items.",
+      "applicability": {
+        "who": "行李超额拟从中国内地改寄物品的旅客",
+        "when": "准备国际寄件清单和交运前",
+        "conditions": [
+          "中国内地外籍个人寄件，先由UPS核定类别"
+        ],
+        "limitations": [
+          "免签、无纸质入境章和分运行李材料须单独确认，不能照搬进境清单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向UPS说明本人离境时间和寄件用途。",
+        "按其指定的安全渠道核实本人适用材料。"
+      ],
+      "actionable_steps_en": [
+        "Tell UPS the exit date and purpose.",
+        "Check the applicable documents through the carrier’s official secure channel."
+      ],
+      "pitfalls_or_warnings": [
+        "免签、无纸质入境章和分运行李材料须单独确认，不能照搬进境清单。"
+      ],
+      "structured_facts": {
+        "classification": [
+          "个人自用物品",
+          "分运行李"
+        ],
+        "visa_free_substitute": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/assets/resources/webcontent/zh_CN/Requirement_doc_for_ABCD_and_luggage.pdf#page=3",
+          "publisher": "UPS 中国大陆清关单证表",
+          "tier": "S1",
+          "excerpt": "个人物品与分运行李分别列出证件资料及不同适用情形。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "classification",
+        "visa_free_substitute"
+      ],
+      "tags": [
+        "UPS",
+        "外国护照",
+        "分运行李"
+      ]
+    },
+    {
+      "id": "cdx_s18.services_channels.ups-bare-suitcase",
+      "domain": "services_channels",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "行李箱不装纸箱只贴面单会怎样",
+      "title_en": "UPS and a suitcase without a shipping carton",
+      "summary_zh": "UPS把未用标准全封闭瓦楞纸箱的包裹列为不规则件，可能需要特殊处理和额外费用。量尺寸要考虑外接长方体。",
+      "summary_en": "Without a fully enclosed standard corrugated box UPS treats the parcel as irregular. Special handling may cost extra. Measure its outer bounding box.",
+      "applicability": {
+        "who": "行李超额拟从中国内地改寄物品的旅客",
+        "when": "准备国际寄件清单和交运前",
+        "conditions": [
+          "物品已确认可以承运，核对外包装"
+        ],
+        "limitations": [
+          "尺寸符合不证明内件符合，未核具体运价。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按轮子和把手等最外端量尺寸。",
+        "请UPS核实包装要求和处理费。"
+      ],
+      "actionable_steps_en": [
+        "Measure to the furthest points including protruding wheels or handles.",
+        "Verify packaging and extra charges with UPS."
+      ],
+      "pitfalls_or_warnings": [
+        "尺寸符合不证明内件符合，未核具体运价。"
+      ],
+      "structured_facts": {
+        "measure": "外接长方体",
+        "unboxed": "不规则件"
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/cn/zh/support/shipping-support/shipping-dimensions-weight",
+          "publisher": "UPS 中国大陆尺寸重量指引",
+          "tier": "S1",
+          "excerpt": "异形件按外接长方体极值测量。"
+        },
+        {
+          "url": "https://www.ups.com/cn/zh/support/shipping-support/packaging-tips",
+          "publisher": "UPS 中国大陆包装提示",
+          "tier": "S1",
+          "excerpt": "未用全封闭标准瓦楞箱属不规则件，可能另计费用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "measure",
+        "unboxed"
+      ],
+      "tags": [
+        "UPS",
+        "行李箱",
+        "irregular package"
+      ]
+    },
+    {
+      "id": "cdx_s18.services_channels.ems-asia-size",
+      "domain": "services_channels",
+      "subtopic": "ems_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同一个23公斤箱子，寄澳大利亚和日本有什么不同",
+      "title_en": "Comparing a 23 kg EMS box for Australia and Japan",
+      "summary_zh": "澳大利亚限20公斤、单边不超1.05米，日本限30公斤、单边不超1.5米。两地长度加最大横周上限都是3米。",
+      "summary_en": "Australia lists 20 kg and 1.05 m per side. Japan lists 30 kg and 1.5 m per side. Both cap length plus maximum girth at 3 m.",
+      "applicability": {
+        "who": "行李超额拟从中国内地改寄物品的旅客",
+        "when": "准备国际寄件清单和交运前",
+        "conditions": [
+          "中国邮政内地发往澳大利亚或日本的国际EMS"
+        ],
+        "limitations": [
+          "产品规格不代表线路当前开放、内件准入或一定通关。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "称最终包装重量并量外箱。",
+        "向邮政确认实际寄达国和内件标准。"
+      ],
+      "actionable_steps_en": [
+        "Weigh and measure after packing.",
+        "Confirm route and contents with China Post."
+      ],
+      "pitfalls_or_warnings": [
+        "产品规格不代表线路当前开放、内件准入或一定通关。"
+      ],
+      "structured_facts": {
+        "australia": [
+          20,
+          1.05
+        ],
+        "japan": [
+          30,
+          1.5
+        ],
+        "units": [
+          "kg",
+          "m"
+        ],
+        "length_plus_girth_m": 3
+      },
+      "sources": [
+        {
+          "url": "https://my.ems.com.cn/intl/shipping/product/product_1.html",
+          "publisher": "中国邮政国际及港澳台EMS产品说明",
+          "tier": "S1",
+          "excerpt": "中国邮政国际EMS目的地表和最大尺寸标准1、3、4。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "australia",
+        "japan",
+        "units",
+        "length_plus_girth_m"
+      ],
+      "tags": [
+        "国际EMS",
+        "Australia",
+        "Japan"
+      ]
+    },
+    {
+      "id": "cdx_s18.services_channels.ems-hk-macau",
+      "domain": "services_channels",
+      "subtopic": "ems_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港澳 EMS 长箱和重箱适用同一规格吗",
+      "title_en": "Different EMS limits for Hong Kong and Macao",
+      "summary_zh": "香港限30公斤，单边1.5米，长加最大横周3米。澳门限31.5公斤，单边1.05米，长加最大横周2.5米。",
+      "summary_en": "Hong Kong lists 30 kg, 1.5 m per side and 3 m combined length and girth. Macao allows 31.5 kg but only 1.05 m per side and 2.5 m combined.",
+      "applicability": {
+        "who": "行李超额拟从中国内地改寄物品的旅客",
+        "when": "准备国际寄件清单和交运前",
+        "conditions": [
+          "中国内地发往香港或澳门的EMS"
+        ],
+        "limitations": [
+          "产品规格不代表线路当前开放、内件准入或一定通关。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不要只比较公斤数。",
+        "分别按寄达地量外包装和横周。"
+      ],
+      "actionable_steps_en": [
+        "Check more than the weight.",
+        "Measure the packed sides and girth against the specific destination."
+      ],
+      "pitfalls_or_warnings": [
+        "产品规格不代表线路当前开放、内件准入或一定通关。"
+      ],
+      "structured_facts": {
+        "dimensions": [
+          "kg",
+          "单边m",
+          "长加围m"
+        ],
+        "hk": [
+          30,
+          1.5,
+          3
+        ],
+        "macau": [
+          31.5,
+          1.05,
+          2.5
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://my.ems.com.cn/intl/shipping/product/product_1.html",
+          "publisher": "中国邮政国际及港澳台EMS产品说明",
+          "tier": "S1",
+          "excerpt": "中国邮政国际EMS目的地表和最大尺寸标准1、3、4。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "dimensions",
+        "hk",
+        "macau"
+      ],
+      "tags": [
+        "港澳EMS",
+        "Macau",
+        "Hong Kong"
+      ]
+    },
+    {
+      "id": "cdx_s18.services_channels.ems-refused",
+      "domain": "services_channels",
+      "subtopic": "ems_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "收件人拒付费用，EMS能原地保管到我回去吗",
+      "title_en": "When an EMS recipient declines charges",
+      "summary_zh": "收件人拒收或拒付费用、无法找到收件人、目的地海关拒绝等都可能导致退回，产生费用由寄件人承担。",
+      "summary_en": "Refusal of delivery or charges, an unreachable recipient or destination Customs refusal can cause return. The sender bears resulting return costs under these terms.",
+      "applicability": {
+        "who": "行李超额拟从中国内地改寄物品的旅客",
+        "when": "准备国际寄件清单和交运前",
+        "conditions": [
+          "适用中国邮政协议客户门户的跨境寄件"
+        ],
+        "limitations": [
+          "未确认普通柜台合同、退回路线、具体收费和退运时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离开酒店前核实退件联络地址。",
+        "与收件人确认可收件及支付相关费用，异常先找邮政。"
+      ],
+      "actionable_steps_en": [
+        "Confirm return contact details before leaving the hotel.",
+        "Verify recipient availability and charge arrangements. Ask the postal operator about exceptions."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认普通柜台合同、退回路线、具体收费和退运时间。"
+      ],
+      "structured_facts": {
+        "return_costs": "寄件人",
+        "triggers": [
+          "拒收",
+          "拒付费用",
+          "查无收件人",
+          "海关拒绝"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://my.ems.com.cn/pcp-web/static/pcp/html/register_protocol.html",
+          "publisher": "中国邮政协议客户门户用户须知",
+          "tier": "S1",
+          "excerpt": "用户须知列退回情形及寄件人费用责任。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "return_costs",
+        "triggers"
+      ],
+      "tags": [
+        "国际EMS",
+        "退回",
+        "return to sender"
+      ]
+    },
+    {
+      "id": "cdx_s18.services_channels.dhl-tax-payer",
+      "domain": "services_channels",
+      "subtopic": "dhl_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "我付了国际运费，收件人还要付税吗",
+      "title_en": "Does paying DHL freight cover import charges?",
+      "summary_zh": "DHL说明未选关税预付DTP时由收件人承担关税税费。无特殊标注默认关税到付DTU。",
+      "summary_en": "DHL describes recipient payment of duties and taxes by default under DTU unless the DTP prepayment service is chosen.",
+      "applicability": {
+        "who": "行李超额拟从中国内地改寄物品的旅客",
+        "when": "准备国际寄件清单和交运前",
+        "conditions": [
+          "DHL中国国际航空运单，目的地可能计税"
+        ],
+        "limitations": [
+          "是否产生税款及其数额不由运费付款决定，未确认所有线路可选预付。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对航空运单税费承担方。",
+        "与收件人确认接受安排，再向承运人核实目的地条件。"
+      ],
+      "actionable_steps_en": [
+        "Check the duty payer on the air waybill.",
+        "Confirm consent and destination arrangements with the recipient and carrier."
+      ],
+      "pitfalls_or_warnings": [
+        "是否产生税款及其数额不由运费付款决定，未确认所有线路可选预付。"
+      ],
+      "structured_facts": {
+        "default": "DTU",
+        "prepaid_service": "DTP"
+      },
+      "sources": [
+        {
+          "url": "https://www.dhl.com/discover/zh-cn/logistics-advice/essential-guides/prepare-your-package-for-international-shipping",
+          "publisher": "DHL Express 中国国际包装贴标与单证指引",
+          "tier": "S1",
+          "excerpt": "DHL中国指南列装箱验视、面单、多个包裹、清关单据和税费支付。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "default",
+        "prepaid_service"
+      ],
+      "tags": [
+        "DHL Express",
+        "DTP",
+        "DTU"
+      ]
+    },
+    {
+      "id": "cdx_s18.services_channels.dhl-inspection",
+      "domain": "services_channels",
+      "subtopic": "dhl_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "DHL上门前能把多件易碎礼物封死吗",
+      "title_en": "Packing several fragile gifts for DHL pickup",
+      "summary_zh": "非企业账户寄件人应等快递员查验内件后再封箱。物品各自包裹、彼此分开，放箱中央，距箱壁和角落至少留6厘米缓冲。",
+      "summary_en": "Without a corporate account wait for inspection before sealing. Wrap items separately, keep them apart and center them with at least 6 cm of cushioning from walls and corners.",
+      "applicability": {
+        "who": "行李超额拟从中国内地改寄物品的旅客",
+        "when": "准备国际寄件清单和交运前",
+        "conditions": [
+          "未注册DHL快递企业账户的国际寄件人"
+        ],
+        "limitations": [
+          "仅针对可寄普通物品，缓冲与封箱不能替代验视。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预先放好缓冲材料，保持可查验。",
+        "验视后沿中缝和两端用H形封箱。"
+      ],
+      "actionable_steps_en": [
+        "Pack cushioning but leave contents accessible.",
+        "After inspection seal the center and both ends in an H pattern."
+      ],
+      "pitfalls_or_warnings": [
+        "仅针对可寄普通物品，缓冲与封箱不能替代验视。"
+      ],
+      "structured_facts": {
+        "clearance_cm": 6,
+        "seal": "验视后H型"
+      },
+      "sources": [
+        {
+          "url": "https://www.dhl.com/discover/zh-cn/logistics-advice/essential-guides/prepare-your-package-for-international-shipping",
+          "publisher": "DHL Express 中国国际包装贴标与单证指引",
+          "tier": "S1",
+          "excerpt": "DHL中国指南列装箱验视、面单、多个包裹、清关单据和税费支付。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "clearance_cm",
+        "seal"
+      ],
+      "tags": [
+        "DHL Express",
+        "H型封箱",
+        "fragile gifts"
+      ]
+    },
+    {
+      "id": "cdx_s18.services_channels.dhl-multi-piece",
+      "domain": "services_channels",
+      "subtopic": "dhl_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "一张DHL运单下有三箱，只贴第一箱吗",
+      "title_en": "Labeling three DHL boxes under one waybill",
+      "summary_zh": "同一运单下，一件贴航空运单原件，其余贴副本。每箱分别标明件序与总数，例如1/3、2/3、3/3。",
+      "summary_en": "Place the air waybill original on one piece and copies on the others. Mark each with its sequence and the total, such as 1/3, 2/3 and 3/3.",
+      "applicability": {
+        "who": "行李超额拟从中国内地改寄物品的旅客",
+        "when": "准备国际寄件清单和交运前",
+        "conditions": [
+          "DHL已确认同一运单下多件包裹"
+        ],
+        "limitations": [
+          "不能自行将不同运单或收件人的箱子混为同票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "清除旧标签，在顶部单一平面贴单，不压接缝。",
+        "逐箱核对编号与单据，内放备用标签。"
+      ],
+      "actionable_steps_en": [
+        "Remove old labels and apply each new one flat on top away from seams.",
+        "Check numbering and place a spare label inside."
+      ],
+      "pitfalls_or_warnings": [
+        "不能自行将不同运单或收件人的箱子混为同票。"
+      ],
+      "structured_facts": {
+        "original_count": 1,
+        "others": "副本",
+        "numbering": "序号/总数"
+      },
+      "sources": [
+        {
+          "url": "https://www.dhl.com/discover/zh-cn/logistics-advice/essential-guides/prepare-your-package-for-international-shipping",
+          "publisher": "DHL Express 中国国际包装贴标与单证指引",
+          "tier": "S1",
+          "excerpt": "DHL中国指南列装箱验视、面单、多个包裹、清关单据和税费支付。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "original_count",
+        "others",
+        "numbering"
+      ],
+      "tags": [
+        "DHL",
+        "multi-piece",
+        "AWB"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,844 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-wave22-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a23.experiences_nightlife_family.xianghu",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "xianghu",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆象湖科学讲坛和参观预约",
+      "title_en": "Museum entry after a Xianghu lecture",
+      "summary_zh": "在票务预约的活动票栏预约讲坛，走指定通道。结束后可免预约进馆参观。",
+      "summary_en": "Book the lecture under activity tickets and use the assigned entrance. After the event you can visit without a separate admission reservation.",
+      "applicability": {
+        "who": "讲坛观众",
+        "when": "预订活动时",
+        "conditions": [
+          "河南省科技馆象湖科学讲坛和参观预约"
+        ],
+        "limitations": [
+          "不包含付费电影及其他展厅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在票务预约的活动票栏预约讲坛，走指定通道。",
+        "结束后可免预约进馆参观。"
+      ],
+      "actionable_steps_en": [
+        "Book the lecture under activity tickets and use the assigned entrance.",
+        "After the event you can visit without a separate admission reservation."
+      ],
+      "pitfalls_or_warnings": [
+        "不包含付费电影及其他展厅。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆新馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆象湖科学讲坛和参观预约",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "post_event_booking": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "按指定入馆通道进馆，活动结束后可免预约进馆参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "河南省科技馆新馆",
+        "Henan Science and Technology Museum"
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.group-check",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "group-check",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆团队如何通过入口？",
+      "title_en": "How do Henan museum groups check in?",
+      "summary_zh": "河南省科技馆团队须按确认时段和通道整团入馆。一般入馆说明要求核验领队身份证并扫领队预约码。团队须知另要求领队携身份证原件及加盖公章的《团队参观承诺书》，通常从东1号门进馆。",
+      "summary_en": "Enter together at the confirmed time and entrance. General instructions require the leader’s ID and booking QR code. The group rules also require the original ID and a stamped group undertaking. Use East Gate 1 unless notified otherwise.",
+      "applicability": {
+        "who": "已确认团队",
+        "when": "检票前",
+        "conditions": [
+          "河南省科技馆团队如何通过入口？"
+        ],
+        "limitations": [
+          "外国领队替代证件未说明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按预约时段和馆方确认的通道集合，通常走东1号门。",
+        "领队携身份证原件、预约码和盖章的《团队参观承诺书》，按现场指引整团检票。"
+      ],
+      "actionable_steps_en": [
+        "Meet at the confirmed time and entrance, normally East Gate 1.",
+        "The leader should bring the original ID, booking code and stamped group undertaking. Enter together as directed."
+      ],
+      "pitfalls_or_warnings": [
+        "外国领队替代证件未说明。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆新馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆团队如何通过入口？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "group_entry": true,
+        "foreign_leader_id": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "核验领队身份证并扫领队预约二维码后整体有序进馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "foreign_leader_id"
+      ],
+      "tags": [
+        "河南省科技馆新馆",
+        "Henan Science and Technology Museum"
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.hall-return",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "hall-return",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆童梦乐园没赶上如何取消？",
+      "title_en": "Missed a Tongmeng play session in Henan?",
+      "summary_zh": "展厅票请在参观日20:00前申请退票，逾期计失约。累计失约三次将有90天无法预约，勿套用电影退票时限。",
+      "summary_en": "Request a hall ticket refund before 20:00 on the visit date. A late request counts as a no-show. Three no-shows block reservations for 90 days. Film deadlines differ.",
+      "applicability": {
+        "who": "童梦乐园购票者",
+        "when": "未核销时",
+        "conditions": [
+          "河南省科技馆童梦乐园没赶上如何取消？"
+        ],
+        "limitations": [
+          "不能据此承诺现场换到下午场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "展厅票请在参观日20:00前申请退票，逾期计失约。",
+        "累计失约三次将有90天无法预约，勿套用电影退票时限。"
+      ],
+      "actionable_steps_en": [
+        "Request a hall ticket refund before 20:00 on the visit date. A late request counts as a no-show.",
+        "Three no-shows block reservations for 90 days. Film deadlines differ."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据此承诺现场换到下午场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆新馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆童梦乐园没赶上如何取消？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "deadline": "20:00",
+        "no_show_limit": 3,
+        "block_days": 90
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "展厅票请于参观日20:00前申请退票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "河南省科技馆新馆",
+        "Henan Science and Technology Museum"
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.group-account",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "group-account",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆首次团体预约要留几步？",
+      "title_en": "First-time organisational bookings in Henan",
+      "summary_zh": "首次用机构信息在官网注册并通过审核。每次最早提前7日在线申请并等确认，现场不受理。",
+      "summary_en": "Register the organisation on the official site and wait for approval. Apply online up to seven days ahead and await confirmation for each visit. No on-site group bookings.",
+      "applicability": {
+        "who": "机构领队",
+        "when": "首次申请",
+        "conditions": [
+          "河南省科技馆首次团体预约要留几步？"
+        ],
+        "limitations": [
+          "注册成功不等于入馆确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "首次用机构信息在官网注册并通过审核。",
+        "每次最早提前7日在线申请并等确认，现场不受理。"
+      ],
+      "actionable_steps_en": [
+        "Register the organisation on the official site and wait for approval.",
+        "Apply online up to seven days ahead and await confirmation for each visit. No on-site group bookings."
+      ],
+      "pitfalls_or_warnings": [
+        "注册成功不等于入馆确认。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆新馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆首次团体预约要留几步？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "advance_days": 7,
+        "walkup": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "所有团队均须通过线上预约，现场不接受预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "河南省科技馆新馆",
+        "Henan Science and Technology Museum"
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.planet-group",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "planet-group",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天文馆团体门槛及登记",
+      "title_en": "Beijing Planetarium group registration",
+      "summary_zh": "团体票须30人起，至少提前3天完成预约登记。可在北京天文馆票务平台服务号的团体预约栏留言。",
+      "summary_en": "Group tickets start at 30 people. Complete registration at least three days in advance. Leave a request under group reservations on the planetarium ticketing service account.",
+      "applicability": {
+        "who": "组团游客",
+        "when": "计划参观时",
+        "conditions": [
+          "北京天文馆团体门槛及登记"
+        ],
+        "limitations": [
+          "留言不保证锁位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "团体票须30人起，至少提前3天完成预约登记。",
+        "可在北京天文馆票务平台服务号的团体预约栏留言。"
+      ],
+      "actionable_steps_en": [
+        "Group tickets start at 30 people. Complete registration at least three days in advance.",
+        "Leave a request under group reservations on the planetarium ticketing service account."
+      ],
+      "pitfalls_or_warnings": [
+        "留言不保证锁位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京天文馆",
+        "venue_en": "Beijing Planetarium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京天文馆团体门槛及登记",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          }
+        ],
+        "minimum": 30,
+        "lead_days": 3
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/xwzx/gndt/4028c1369dd5b6c5019dd807c1260019.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "团体票需30人（含）以上"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京天文馆",
+        "Beijing Planetarium"
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.planet-talk",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "planet-talk",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天文馆公益讲座怎样报名？",
+      "title_en": "Booking a Beijing Planetarium public lecture",
+      "summary_zh": "免费公益讲座需要预约，首页进入活动报名再选公益活动。讲座不定期更新，先看公众号推送。",
+      "summary_en": "Reserve free talks through the homepage under Activity Registration and Public Activities. Check the official account for irregular programme updates.",
+      "applicability": {
+        "who": "讲座听众",
+        "when": "报名时",
+        "conditions": [
+          "北京天文馆公益讲座怎样报名？"
+        ],
+        "limitations": [
+          "不保证展厅票自动留座。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "免费公益讲座需要预约，首页进入活动报名再选公益活动。",
+        "讲座不定期更新，先看公众号推送。"
+      ],
+      "actionable_steps_en": [
+        "Reserve free talks through the homepage under Activity Registration and Public Activities.",
+        "Check the official account for irregular programme updates."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证展厅票自动留座。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京天文馆",
+        "venue_en": "Beijing Planetarium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京天文馆公益讲座怎样报名？",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          }
+        ],
+        "free": true,
+        "reservation": true
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/xwzx/gndt/4028c1369dd5b6c5019dd807c1260019.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "「首页」→「活动报名」→「公益活动」"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京天文馆",
+        "Beijing Planetarium"
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.volunteer",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "volunteer",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏博本馆志愿讲解领设备能代排吗？",
+      "title_en": "Can one person queue for Suzhou Museum volunteer receivers?",
+      "summary_zh": "定时义务讲解需本人排队、登记个人信息。每人领取一台，不能代领。",
+      "summary_en": "For a scheduled volunteer tour, queue and register in person. Each person collects one device. Proxy collection is not allowed.",
+      "applicability": {
+        "who": "散客",
+        "when": "义务讲解前",
+        "conditions": [
+          "苏博本馆志愿讲解领设备能代排吗？"
+        ],
+        "limitations": [
+          "不承诺设备余量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "定时义务讲解需本人排队、登记个人信息。",
+        "每人领取一台，不能代领。"
+      ],
+      "actionable_steps_en": [
+        "For a scheduled volunteer tour, queue and register in person.",
+        "Each person collects one device. Proxy collection is not allowed."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺设备余量。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏博本馆志愿讲解领设备能代排吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "devices_per_person": 1,
+        "proxy": false
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "登记个人信息后，每人可领取一台设备，不得代领代排队"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州博物馆本馆",
+        "Suzhou Museum main site"
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.team-device",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "team-device",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏博本馆团队助手接收器如何归还？",
+      "title_en": "Suzhou Museum group receiver deposits",
+      "summary_zh": "使用团队助手设备需押存身份凭证。参观结束归还接收器并领回凭证，遗失损坏照价赔偿。",
+      "summary_en": "Leave an identity credential on deposit for the group listening system. Return the receiver and reclaim your credential after the tour. Loss or damage requires compensation.",
+      "applicability": {
+        "who": "团队游客",
+        "when": "使用团队助手时",
+        "conditions": [
+          "苏博本馆团队助手接收器如何归还？"
+        ],
+        "limitations": [
+          "不指定必须押护照，也不套用AR机规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "使用团队助手设备需押存身份凭证。",
+        "参观结束归还接收器并领回凭证，遗失损坏照价赔偿。"
+      ],
+      "actionable_steps_en": [
+        "Leave an identity credential on deposit for the group listening system.",
+        "Return the receiver and reclaim your credential after the tour. Loss or damage requires compensation."
+      ],
+      "pitfalls_or_warnings": [
+        "不指定必须押护照，也不套用AR机规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏博本馆团队助手接收器如何归还？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "credential_deposit": true,
+        "passport_required": null
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "观众使用团队助手设备时需押存身份凭证"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passport_required"
+      ],
+      "tags": [
+        "苏州博物馆本馆",
+        "Suzhou Museum main site"
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.east-audio",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "east-audio",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上博东馆英文智能语音机含特展吗？",
+      "title_en": "English audio equipment at Shanghai Museum East",
+      "summary_zh": "常设展外文智能语音机每套40元，特展另收费。可人工或自助免押租用，附耳机和挂绳。",
+      "summary_en": "Foreign-language audio sets for permanent displays cost CNY 40 each. Special exhibitions cost extra. Rent without a deposit at a staffed or self-service point. Headphones and a lanyard are included.",
+      "applicability": {
+        "who": "散客",
+        "when": "租智能语音导览时",
+        "conditions": [
+          "上博东馆英文智能语音机含特展吗？"
+        ],
+        "limitations": [
+          "不适用于AR眼镜或智慧导览柜。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "常设展外文智能语音机每套40元，特展另收费。",
+        "可人工或自助免押租用，附耳机和挂绳。"
+      ],
+      "actionable_steps_en": [
+        "Foreign-language audio sets for permanent displays cost CNY 40 each. Special exhibitions cost extra.",
+        "Rent without a deposit at a staffed or self-service point. Headphones and a lanyard are included."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于AR眼镜或智慧导览柜。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆东馆",
+        "venue_en": "Shanghai Museum East",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "上博东馆英文智能语音机含特展吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "foreign_cny": 40,
+        "deposit": false,
+        "special_extra": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "租借费：常设展 中文20元/套，外文40元/套，特展另行收费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "上海博物馆东馆",
+        "Shanghai Museum East"
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.east-smart",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "east-smart",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上博东馆智慧导览柜只带护照怎么办？",
+      "title_en": "Passport only at a Shanghai Museum East smart guide locker",
+      "summary_zh": "智慧导览柜自助免押租用列明凭身份证，护照适配未确认。可用上博微信公众号的东馆导览免费听常设展重点展品。",
+      "summary_en": "The smart guide locker lists a Chinese ID card for deposit-free rental. Passport support is unconfirmed. For selected permanent exhibits use the free East guide on the museum’s WeChat account.",
+      "applicability": {
+        "who": "护照游客",
+        "when": "无居民身份证时",
+        "conditions": [
+          "上博东馆智慧导览柜只带护照怎么办？"
+        ],
+        "limitations": [
+          "免费内容不覆盖全部展品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "智慧导览柜自助免押租用列明凭身份证，护照适配未确认。",
+        "可用上博微信公众号的东馆导览免费听常设展重点展品。"
+      ],
+      "actionable_steps_en": [
+        "The smart guide locker lists a Chinese ID card for deposit-free rental. Passport support is unconfirmed.",
+        "For selected permanent exhibits use the free East guide on the museum’s WeChat account."
+      ],
+      "pitfalls_or_warnings": [
+        "免费内容不覆盖全部展品。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆东馆",
+        "venue_en": "Shanghai Museum East",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "上博东馆智慧导览柜只带护照怎么办？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "locker_passport": null,
+        "wechat_highlights_free": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "通过智慧导览租借柜凭身份证自助租借，无需押金"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "locker_passport"
+      ],
+      "tags": [
+        "上海博物馆东馆",
+        "Shanghai Museum East"
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.wet-confirm",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "wet-confirm",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港湿地探索确认书能当门票吗？",
+      "title_en": "Collecting tickets for a confirmed Wetland Adventure group",
+      "summary_zh": "确认团体获预留公园门票，无需另网上或传真预订。活动当天带确认书到公园票务处取票及付款。",
+      "summary_en": "Confirmed groups have reserved park tickets and need no separate online or fax reservation. Bring the confirmation to the park ticket office on the day to collect and pay.",
+      "applicability": {
+        "who": "已确认团体",
+        "when": "活动当天",
+        "conditions": [
+          "香港湿地探索确认书能当门票吗？"
+        ],
+        "limitations": [
+          "确认书不代表免入场费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认团体获预留公园门票，无需另网上或传真预订。",
+        "活动当天带确认书到公园票务处取票及付款。"
+      ],
+      "actionable_steps_en": [
+        "Confirmed groups have reserved park tickets and need no separate online or fax reservation.",
+        "Bring the confirmation to the park ticket office on the day to collect and pay."
+      ],
+      "pitfalls_or_warnings": [
+        "确认书不代表免入场费。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港湿地公园",
+        "venue_en": "Hong Kong Wetland Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港湿地探索确认书能当门票吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "reserved": true,
+        "pay_at": "ticket office"
+      },
+      "sources": [
+        {
+          "url": "https://wetlandpark.gov.hk/tc/education/wetland-adventure",
+          "publisher": "香港渔农自然护理署",
+          "tier": "S1",
+          "excerpt": "申請團體請在活動當天攜同該確認書到公園票務處取票及付款"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港湿地公园",
+        "Hong Kong Wetland Park"
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.wet-size",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "wet-size",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港湿地探索临时减员后还能成团吗？",
+      "title_en": "Wetland Adventure after a group shrinks",
+      "summary_zh": "湿地探索每团须15至40人，至少包括一名年满18岁的随行领队或职员。同一团体每天只安排一个导赏时段。人数不符可能取消已预约服务，及时向公园核实。",
+      "summary_en": "Each Wetland Adventure tour requires 15 to 40 people, including at least one accompanying leader or staff member aged 18 or over. Each organisation gets one slot per day. An existing booking may be cancelled if numbers fall outside the range. Check with the park.",
+      "applicability": {
+        "who": "团体负责人",
+        "when": "人数变化后",
+        "conditions": [
+          "香港湿地探索临时减员后还能成团吗？"
+        ],
+        "limitations": [
+          "不保证补位或拆团获批。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对总人数和年满18岁的随行领队或职员。",
+        "人数不足时及时联系公园，已预约服务也可能取消。"
+      ],
+      "actionable_steps_en": [
+        "Check the headcount and confirm at least one accompanying leader or staff member is 18 or over.",
+        "Contact the park promptly if numbers fall short. Confirmed tours may be cancelled."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证补位或拆团获批。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港湿地公园",
+        "venue_en": "Hong Kong Wetland Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港湿地探索临时减员后还能成团吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "min": 15,
+        "max": 40,
+        "slots_daily": 1
+      },
+      "sources": [
+        {
+          "url": "https://wetlandpark.gov.hk/tc/education/wetland-adventure",
+          "publisher": "香港渔农自然护理署",
+          "tier": "S1",
+          "excerpt": "每個團體每天只會獲安排一個導賞時段，而每個導賞團的參加人數最少為15人，最多為40人"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港湿地公园",
+        "Hong Kong Wetland Park"
+      ]
+    }
+  ]
+}

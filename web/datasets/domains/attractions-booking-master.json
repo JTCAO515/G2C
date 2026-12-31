@@ -8,17 +8,17 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
-  "domain_sha256": "54dd82c71670d376d17d3a9d41a6434b83d67b10b0fb666f34a5ff823f1ec688",
-  "pack_count": 10,
-  "entry_count": 199,
+  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
+  "domain_sha256": "4a7259933a59002c0e3b33bb29996ee64e7ceef7f9063478973fba9ddffcebac",
+  "pack_count": 16,
+  "entry_count": 277,
   "latest_checked_on": "2026-12-30",
   "evidence_counts": {
-    "official_fact": 199,
+    "official_fact": 277,
     "community_experience": 0
   },
   "source_tier_counts": {
-    "S1": 172,
+    "S1": 250,
     "S2": 27,
     "S3": 0
   },
@@ -10343,7 +10343,7 @@
       "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "洛阳博物馆 2026年10月19日起全域闭馆改造约一年 官方 停开公告、6大官方替代博物馆与恢复复核策略",
-      "title_en": "Luoyang Museum Full Closure for ~1-Year Renovation (From Oct 19, 2026), 6 Official Alternative Museums & Reopening confirm Policy",
+      "title_en": "Luoyang Museum Full Closure for ~1-Year Renovation (From Oct 19, 2026), 6 Official Alternative Museums & Reopening Confirm Policy",
       "summary_zh": "【当前闭馆停开警报】据河南省文化和旅游厅官网2026年10月13日刊发的《洛阳博物馆暂停对外开放的公告》：为更新基础设施与文物保护展示设备、优化展陈体系，自2026年10月19日起，洛阳博物馆所有区域暂停对外开放，预计闭馆改造周期一年左右（预计持续至2027年秋季前后，具体恢复时间及新预约规则由馆方官方平台另行公布）。闭馆期间切勿前往跑空，亦严防任何“洛博代约/付费入馆”骗局。河南省文旅厅官方同期推荐6家正常开放的洛阳顶级替代博物馆：二里头夏都遗址博物馆、汉魏洛阳故城遗址博物馆、洛阳古墓博物馆、隋唐大运河文化博物馆、周王城天子驾六博物馆、洛阳民俗博物馆。",
       "summary_en": "[CURRENTLY CLOSED FOR RENOVATION] Per the Henan Provincial Dept. of Culture & Tourism official notice (Oct 13, 2026), ALL areas of Luoyang Museum closed to the public on Oct 19, 2026 for a comprehensive infrastructure and exhibition upgrade lasting approximately one year (expected through ~autumn 2027; exact reopening date and new booking rules TBA via official channels). Do not travel to the museum during closure, and beware of scam paid ticket/tour offers. Officials recommend 6 open Luoyang alternatives: Erlitou Site Museum of the Xia Capital, Han-Wei Luoyang Ancient City Site Museum, Luoyang Ancient Art (Tombs) Museum, Sui & Tang Dynasties Grand Canal Culture Museum, Museum of Luoyang Eastern Zhou Royal Horse and Chariot Pits, and Luoyang Folk Museum.",
       "applicability": {
@@ -10794,7 +10794,7 @@
       "expires_on": "2027-01-29",
       "update_cadence": "seasonal",
       "title_zh": "武夷山主景区免大门票政策实名预约与九曲溪竹筏独立抢票规则",
-      "title_en": "Mount Wuyi Free Main Park Admission Real-Name Booking & Independent Jiuqu Stream Bamboo Raft Rules (2027 Renewal confirm)",
+      "title_en": "Mount Wuyi Free Main Park Admission Real-Name Booking & Independent Jiuqu Stream Bamboo Raft Rules (2027 Renewal Confirm)",
       "summary_zh": "武夷山主景区近年持续面向海内外游客实行免首道大门票优惠政策（东南网转福建发布2025-07-03官方通告证实2025全年免大门票，不含观光车与九曲溪竹筏；2026年末及2027年免票政策延续细则须以官方小程序最新公告为准）。免票不等于免预约，游客须提前通过微信小程序「中国武夷山」实名预约0元门票，并单独购买园内观光车及名额极紧俏的九曲溪竹筏漂流票。因官方原文未固定竹筏每日放票时刻与提前天数，请以官方渠道实时核实。",
       "summary_en": "Mount Wuyi Scenic Area has offered free main-park admission to domestic and international visitors (confirmed through Dec 31, 2025 by Fujian Release via FJSEN; 2027 continuation requires live verification in the official mini-program). Free entry excludes mandatory sightseeing buses and Jiuqu Stream bamboo rafting, and still requires advance real-name booking via the '中国武夷山' WeChat mini-program. Because neither primary nor secondary official notices confirm a single fixed daily release time or advance window for bamboo raft tickets, those details should be confirmed live on the official channel.",
       "applicability": {
@@ -14778,6 +14778,5138 @@
           "publisher": "智化寺（北京市人民政府门户网站）",
           "tier": "S1",
           "excerpt": "集合地点：智化门前。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.craft-cancel",
+      "domain": "booking_rules",
+      "subtopic": "cancellation",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国工艺美术馆改行程，上午票和下午票何时取消？",
+      "title_en": "When should I cancel a morning or afternoon crafts museum booking?",
+      "summary_zh": "馆方要求上午场当日07:00前取消，下午场11:00前取消。未及时取消记一次爽约，账号累计三次后60天无法预约。",
+      "summary_en": "Cancel before 07:00 for a morning slot or 11:00 for an afternoon slot on the visit date. Late cancellations count as no-shows. Three accumulated no-shows restrict the account for 60 days.",
+      "applicability": {
+        "who": "已预约且不能按时到馆的散客",
+        "when": "预约日之前或当天",
+        "conditions": [
+          "中国工艺美术馆、中国非物质文化遗产馆个人预约"
+        ],
+        "limitations": [
+          "不能把闭馆时间当作取消截止。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先辨认上午场或下午场。",
+        "在“我的订单”选择“取消预约”，核对结果。"
+      ],
+      "actionable_steps_en": [
+        "Check which session is on your order.",
+        "Go to 我的订单, choose 取消预约 and verify the result."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把闭馆时间当作取消截止。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国工艺美术馆 中国非物质文化遗产馆",
+        "venue_en": "China National Arts and Crafts Museum and China Intangible Cultural Heritage Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国工艺美术馆、中国非物质文化遗产馆个人预约",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "cancel_before": {
+          "morning": "07:00",
+          "afternoon": "11:00"
+        },
+        "no_shows": 3,
+        "restriction_days": 60
+      },
+      "sources": [
+        {
+          "url": "https://gmfyg.org.cn/service/nav",
+          "publisher": "中国工艺美术馆 中国非物质文化遗产馆",
+          "tier": "S1",
+          "excerpt": "累计爽约3次，则60天内无法进行预约"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.craft-weekend",
+      "domain": "booking_rules",
+      "subtopic": "foreign_visitor",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国工艺美术馆周末能现场补约吗？",
+      "title_en": "Can I register at the crafts museum on a weekend?",
+      "summary_zh": "馆方免费开放，但周末和节假日只接受线上预约。外籍观众通过官网或公众号预约，凭成功二维码和有效证件参观。",
+      "summary_en": "Admission is free. Weekends and holidays require online reservations. Foreign visitors book through the official site or WeChat and bring valid ID with the successful reservation code.",
+      "applicability": {
+        "who": "外籍个人游客",
+        "when": "计划周末或节假日到馆时",
+        "conditions": [
+          "北京中国工艺美术馆、中国非物质文化遗产馆"
+        ],
+        "limitations": [
+          "普通开放日余票现场一体核验写明使用身份证，不能据此承诺护照现场补约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从官网“我要观展”或官微进入实名预约。",
+        "核对成功订单，携有效证件和二维码到入口。"
+      ],
+      "actionable_steps_en": [
+        "Select 我要观展 on the museum website or book through its official WeChat account.",
+        "Verify the order and bring both the document and QR code."
+      ],
+      "pitfalls_or_warnings": [
+        "普通开放日余票现场一体核验写明使用身份证，不能据此承诺护照现场补约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国工艺美术馆 中国非物质文化遗产馆",
+        "venue_en": "China National Arts and Crafts Museum and China Intangible Cultural Heritage Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京中国工艺美术馆、中国非物质文化遗产馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "weekends_online_only": true,
+        "holidays_online_only": true,
+        "foreign_visitor_proof": [
+          "有效证件",
+          "成功预约二维码"
+        ],
+        "passport_walk_in": null
+      },
+      "sources": [
+        {
+          "url": "https://gmfyg.org.cn/service/nav",
+          "publisher": "中国工艺美术馆 中国非物质文化遗产馆",
+          "tier": "S1",
+          "excerpt": "周末和节假日参观只接受线上预约"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.fahai-murals",
+      "domain": "booking_rules",
+      "subtopic": "original_art",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "法海寺现场普通票能看壁画真迹吗？",
+      "title_en": "Does a walk-up Fahai Temple ticket include the original murals?",
+      "summary_zh": "普通参观现场购票可看三进院、四进院的复制品和视频。明代壁画真迹须实名分时预约7日内场次，凭预约和有效证件购票。真迹票含普通参观。",
+      "summary_en": "General walk-up tickets cover reproductions and video in the third and fourth courtyards. Original Ming murals require a named reservation within seven days and purchase with valid ID. That ticket includes general admission.",
+      "applicability": {
+        "who": "想看壁画的游客",
+        "when": "选展时",
+        "conditions": [
+          "石景山法海寺真迹与普通参观"
+        ],
+        "limitations": [
+          "普通票不能保证进入真迹保护区。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从“石景山文旅”官微或“石景山文E”约真迹场次。",
+        "提前20分钟到售票处，带有效证件和预约信息。"
+      ],
+      "actionable_steps_en": [
+        "Choose a timed slot via 石景山文旅 or 石景山文E.",
+        "Bring ID and confirmation to the counter 20 minutes early."
+      ],
+      "pitfalls_or_warnings": [
+        "普通票不能保证进入真迹保护区。"
+      ],
+      "structured_facts": {
+        "venue_zh": "法海寺",
+        "venue_en": "Fahai Temple",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "石景山法海寺真迹与普通参观",
+        "notice_date": "2026-01-04",
+        "source_dates": [
+          {
+            "notice_date": "2026-01-04",
+            "page_date": "2026-01-04"
+          }
+        ],
+        "originals_timed": true,
+        "lead_minutes": 20,
+        "general_included": true
+      },
+      "sources": [
+        {
+          "url": "https://www.bjsjs.gov.cn/sjsfc/sjswwjd/202502/t20250206_475968.shtml",
+          "publisher": "北京市石景山区人民政府",
+          "tier": "S1",
+          "excerpt": "预约场次前20分钟到达售票处购票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.grand-prix-counter",
+      "domain": "booking_rules",
+      "subtopic": "same_day_ticket",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门大赛车博物馆窗口能买明天的票吗？",
+      "title_en": "Can the Macao Grand Prix Museum counter sell tomorrow’s ticket?",
+      "summary_zh": "现场只售当天票。官网可订当天及未来30日内的票。与机构合作的折扣只限现场售票处交易。",
+      "summary_en": "The counter sells same-day tickets only. Official online sales cover today and the next 30 days. Institutional discounts apply only to counter transactions.",
+      "applicability": {
+        "who": "提前买票或使用折扣的散客",
+        "when": "选购渠道时",
+        "conditions": [
+          "澳门大赛车博物馆散客购票"
+        ],
+        "limitations": [
+          "不保证当期有折扣或余票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预约未来日期用馆方官网选择参观日。",
+        "有折扣资格先核实，再到现场确认。"
+      ],
+      "actionable_steps_en": [
+        "Select future dates on the museum website.",
+        "Verify eligibility before relying on a same-day offer."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当期有折扣或余票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "澳门大赛车博物馆",
+        "venue_en": "Macao Grand Prix Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "澳门大赛车博物馆散客购票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "counter_today_only": true,
+        "online_future_days": 30,
+        "institutional_discount_counter_only": true
+      },
+      "sources": [
+        {
+          "url": "https://mgpm.macaotourism.gov.mo/zh-hans/about/ticketing",
+          "publisher": "澳门大赛车博物馆",
+          "tier": "S1",
+          "excerpt": "只售卖即日门票"
+        },
+        {
+          "url": "https://mgpm.macaotourism.gov.mo/en/about/ticketing",
+          "publisher": "澳门大赛车博物馆",
+          "tier": "S1",
+          "excerpt": "On-the-day tickets only"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.grand-prix-qr",
+      "domain": "booking_rules",
+      "subtopic": "ticket_exchange",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门大赛车博物馆邮件二维码能重复过闸吗？",
+      "title_en": "Can I reuse a Macao Grand Prix Museum email code for re-entry?",
+      "summary_zh": "官网预订二维码用于参观日到现场售票处或自助机领票。门票当日仅可进出一次，12岁及以下须成人陪同。",
+      "summary_en": "Use your booking QR code to collect tickets at the counter or kiosk on the visit date. Each ticket allows one visit that day. Children aged 12 or under need an adult.",
+      "applicability": {
+        "who": "官网购票家庭",
+        "when": "入馆前及计划外出时",
+        "conditions": [
+          "澳门大赛车博物馆取票和核验"
+        ],
+        "limitations": [
+          "二维码并非多次进出凭证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开订单或邮件二维码，先到售票处或自助机取票。",
+        "进馆前安排用餐和陪同，常规17:30最后入场。"
+      ],
+      "actionable_steps_en": [
+        "Show the order or email code at a counter or kiosk to collect tickets.",
+        "Plan meals and supervision before entry. Regular last admission is 17:30."
+      ],
+      "pitfalls_or_warnings": [
+        "二维码并非多次进出凭证。"
+      ],
+      "structured_facts": {
+        "venue_zh": "澳门大赛车博物馆",
+        "venue_en": "Macao Grand Prix Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "澳门大赛车博物馆取票和核验",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "qr_for_collection": true,
+        "reentry": false,
+        "adult_required_age_lte": 12,
+        "last_entry": "17:30"
+      },
+      "sources": [
+        {
+          "url": "https://mgpm.macaotourism.gov.mo/zh-hans/about/ticketing",
+          "publisher": "澳门大赛车博物馆",
+          "tier": "S1",
+          "excerpt": "凭二维码于参观日当天到现场售票处或自助售票机领取门票"
+        },
+        {
+          "url": "https://mgpm.macaotourism.gov.mo/zh-hans/about/visit-notes",
+          "publisher": "澳门大赛车博物馆",
+          "tier": "S1",
+          "excerpt": "12岁或以下儿童须在成人陪同下才可进入博物馆"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.great-wall-trial",
+      "domain": "booking_rules",
+      "subtopic": "capacity",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国长城博物馆免预约，到了会不会满？",
+      "title_en": "Can the China Great Wall Museum fill up without reservations?",
+      "summary_zh": "2026年10月24日起的试运行安排为免费免预约，每日4000人，满额即止。持居民身份证以外的有效证件者须登记身份信息。",
+      "summary_en": "Under trial arrangements from 24 October 2026, free walk-in admission ends at 4,000 visitors per day. Visitors with valid documents other than a mainland resident ID must register their identity.",
+      "applicability": {
+        "who": "延庆八达岭附近的博物馆访客",
+        "when": "仅在馆方试运行规则仍有效时",
+        "conditions": [
+          "中国长城博物馆展厅"
+        ],
+        "limitations": [
+          "仅限馆内，不涵盖长城登城票。正式运行后的容量另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认试运行安排是否仍适用，普通周二闭馆，法定节假日例外。",
+        "带有效证件，14岁及以下须有成人陪同。满额时改日参观。"
+      ],
+      "actionable_steps_en": [
+        "Verify the trial is still in effect. Regular Tuesdays are closed except statutory holidays.",
+        "Carry valid ID. Visitors aged 14 or younger need an adult. Choose another day if full."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限馆内，不涵盖长城登城票。正式运行后的容量另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国长城博物馆",
+        "venue_en": "China Great Wall Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国长城博物馆展厅",
+        "notice_date": "2026-11-02",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-02",
+            "page_date": "2026-11-02"
+          }
+        ],
+        "trial_from": "2026-10-24",
+        "trial_end": null,
+        "daily_cap_trial": 4000,
+        "adult_required_age_lte": 14
+      },
+      "sources": [
+        {
+          "url": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1730488/1730490/1730492/744152883/index.html",
+          "publisher": "北京市文物局",
+          "tier": "S1",
+          "excerpt": "试运行期间采取免预约限流的开放模式，每日限流4000人"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.henan-dream-session",
+      "domain": "booking_rules",
+      "subtopic": "paid_gallery",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆童梦乐园能从上午玩到下午吗？",
+      "title_en": "Can a morning Tongmeng Playland ticket be used after lunch?",
+      "summary_zh": "主馆午间不清场，童梦乐园13:00至13:30清场。上午票12:30停检，下午票16:30停检，两场不通用。",
+      "summary_en": "The main museum stays open at lunch. Tongmeng Playland clears visitors from 13:00 to 13:30. Morning checks end at 12:30, afternoon checks at 16:30. Tickets are session-specific.",
+      "applicability": {
+        "who": "计划在线预约的亲子散客",
+        "when": "选择展厅场次时",
+        "conditions": [
+          "河南省科技馆童梦乐园展厅票"
+        ],
+        "limitations": [
+          "普通入馆预约不包含该厅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先预约同日入馆票，再进“票务预约—展厅票”给孩子实名预约。",
+        "核对场次，下午进厅须有下午票。"
+      ],
+      "actionable_steps_en": [
+        "Reserve same-day museum entry first, then use 展厅票 and register the child.",
+        "Check the session. Afternoon entry requires an afternoon ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "普通入馆预约不包含该厅。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆童梦乐园展厅票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "clearance": [
+          "13:00",
+          "13:30"
+        ],
+        "last_checks": [
+          "12:30",
+          "16:30"
+        ],
+        "sessions_interchangeable": false,
+        "same_date_admission_first": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "中间清场30分钟，请根据个人参观时间安排预约相应时段，上下午场次展厅票不通用"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.henan-green-counter",
+      "domain": "booking_rules",
+      "subtopic": "counter_scope",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆老人免约，同行人和电影票怎么算？",
+      "title_en": "Does Henan’s science museum senior exemption cover a companion or films?",
+      "summary_zh": "60岁及以上老人可持有效证件原件走绿色通道。按老人陪同条款，满80岁才可带一名成年人免预约同行。优待观众如需电影或收费展厅票，可到东门内窗口购票。",
+      "summary_en": "Visitors aged 60+ can use the green lane with original valid ID. The senior companion rule covers one adult from age 80. Eligible visitors can buy film or paid-gallery tickets inside the east gate.",
+      "applicability": {
+        "who": "符合老年优待条件的个人观众",
+        "when": "开放日抵达时",
+        "conditions": [
+          "老人绿色通道及收费项目窗口"
+        ],
+        "limitations": [
+          "60至79岁老人的普通陪同人员仍须自行预约，项目余票未知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认年龄与证明文件，陪同者另核预约资格。",
+        "附加项目去东门（1号门）内票务窗口问余票。"
+      ],
+      "actionable_steps_en": [
+        "Check proof of age and the companion’s booking eligibility.",
+        "Ask about remaining project tickets inside 东门（1号门）."
+      ],
+      "pitfalls_or_warnings": [
+        "60至79岁老人的普通陪同人员仍须自行预约，项目余票未知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "老人绿色通道及收费项目窗口",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "senior_age_min": 60,
+        "senior_companion_threshold": 80,
+        "adult_companions": 1,
+        "counter": "东门（1号门）内"
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "请至东门（1号门）内票务窗口现场购票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.henan-passport",
+      "domain": "booking_rules",
+      "subtopic": "passport_check",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆用护照预约后能直接扫码吗？",
+      "title_en": "Can I scan straight in with a passport booking at Henan’s science museum?",
+      "summary_zh": "外籍散客用本人护照信息预约，检票时先人工核验证件，再扫预约二维码。普通儿童也须实名预约。",
+      "summary_en": "Foreign visitors book with their own passport details. Staff verify the document before scanning the booking QR code. Children also need named bookings.",
+      "applicability": {
+        "who": "按常规预约的外籍家庭",
+        "when": "预约场次入馆时",
+        "conditions": [
+          "郑州河南省科技馆散客入馆票"
+        ],
+        "limitations": [
+          "不同于河南博物院，也不能用附加项目码替代入馆预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在河南省科技馆官方预约端逐人核对信息和场次。",
+        "带预约护照到人工核验处，准备好预约二维码。"
+      ],
+      "actionable_steps_en": [
+        "Check each visitor and session in the official 河南省科技馆 booking service.",
+        "Bring the matching passport for the staff check and have the reservation code ready."
+      ],
+      "pitfalls_or_warnings": [
+        "不同于河南博物院，也不能用附加项目码替代入馆预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "郑州河南省科技馆散客入馆票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "document": "本人护照",
+        "verification_order": [
+          "人工核验",
+          "扫预约二维码"
+        ],
+        "child_booking": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "持其他有效证件者须人工核验后扫预约二维码检票进馆"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.henan-return-stamp",
+      "domain": "booking_rules",
+      "subtopic": "reentry",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆外出午餐，回来还要什么凭证？",
+      "title_en": "How do I leave Henan’s science museum for lunch and return?",
+      "summary_zh": "临时离馆前须在东门闸机南侧“二次返还”通道盖章。返回时出示印记核验，限当日场次。",
+      "summary_en": "Before leaving, get a stamp at the 二次返还 lane south of the east gate turnstiles. Show the mark for verification on return. It applies only to the same day’s session.",
+      "applicability": {
+        "who": "已核验入馆的散客",
+        "when": "临时外出前",
+        "conditions": [
+          "河南省科技馆主馆临时离馆"
+        ],
+        "limitations": [
+          "不能推断仅凭初次预约码可返场或跨场进入收费展厅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先找东门闸机南侧的返场通道，盖章再出馆。",
+        "返回时主动出示印记，按客流指引等候。"
+      ],
+      "actionable_steps_en": [
+        "Find the return lane south of the east turnstiles and get stamped before exiting.",
+        "Show the stamp on return and follow any queue controls."
+      ],
+      "pitfalls_or_warnings": [
+        "不能推断仅凭初次预约码可返场或跨场进入收费展厅。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆主馆临时离馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "reentry_proof": "返场印记",
+        "stamp_before_exit": true,
+        "stamp_desk": "东门闸机南侧二次返还通道"
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "请于东门闸机南侧“二次返还”通道盖章留下印记"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.hk-art-tour",
+      "domain": "booking_rules",
+      "subtopic": "tour_quota",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港艺术馆免费公众导赏，到了就能参加吗？",
+      "title_en": "Does free public guiding at Hong Kong Museum of Art guarantee a place?",
+      "summary_zh": "个人公众导赏通常免预约、先到先得，常规名额30。展厅外集合点提前30分钟领筹，提前10分钟领设备。",
+      "summary_en": "Free tours usually take walk-ins in arrival order, normally up to 30. Register outside the gallery 30 minutes before the tour and collect the device 10 minutes before.",
+      "applicability": {
+        "who": "个人观众",
+        "when": "已查到当日导赏场次时",
+        "conditions": [
+          "香港艺术馆公众导赏"
+        ],
+        "limitations": [
+          "特展可有不同名额和票务要求，导赏可能变更。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对目标展览门票、讲解语言和当天导赏表。",
+        "到展厅外领筹再领设备，特展按专页名额。"
+      ],
+      "actionable_steps_en": [
+        "Check gallery admission, language and the day’s schedule.",
+        "Collect a token and device outside the gallery. Check exceptions for special exhibitions."
+      ],
+      "pitfalls_or_warnings": [
+        "特展可有不同名额和票务要求，导赏可能变更。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港艺术馆",
+        "venue_en": "Hong Kong Museum of Art",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港艺术馆公众导赏",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "regular_quota": 30,
+        "token_lead_minutes": 30,
+        "device_lead_minutes": 10
+      },
+      "sources": [
+        {
+          "url": "https://hk.art.museum/en/web/ma/visit/guided-tour-for-public.html",
+          "publisher": "香港艺术馆",
+          "tier": "S1",
+          "excerpt": "get a token at the meeting point outside the gallery"
+        },
+        {
+          "url": "https://hk.art.museum/en/web/ma/visit/opening-hours-and-admission.html",
+          "publisher": "香港艺术馆",
+          "tier": "S1",
+          "excerpt": "Free admission (except special exhibitions)"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.hk-science-student",
+      "domain": "booking_rules",
+      "subtopic": "student_proof",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港科学馆学生八达通能证明免费资格吗？",
+      "title_en": "Is a student Octopus enough for free entry to Hong Kong Science Museum?",
+      "summary_zh": "全日制学生免费参观常设展，个人八达通的学生身份不能作证明。文件未显示当前全日制状态时可能要求补充材料。",
+      "summary_en": "Full-time students get free permanent exhibition entry. A student Octopus is not proof. Staff may request further evidence of current full-time status.",
+      "applicability": {
+        "who": "申请学生优待的散客",
+        "when": "核验资格时",
+        "conditions": [
+          "香港科学馆常设展"
+        ],
+        "limitations": [
+          "周三常设展免费不代表特展免费，仍可限流或临时闭展。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带可证明当前全日制身份的有效文件。",
+        "特展另查收费和开馆公告。"
+      ],
+      "actionable_steps_en": [
+        "Bring proof of current full-time study.",
+        "Check special exhibition charges and any crowd controls separately."
+      ],
+      "pitfalls_or_warnings": [
+        "周三常设展免费不代表特展免费，仍可限流或临时闭展。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港科学馆",
+        "venue_en": "Hong Kong Science Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港科学馆常设展",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "student_octopus_accepted": false,
+        "wednesday_free_permanent": true,
+        "capacity_controls_possible": true
+      },
+      "sources": [
+        {
+          "url": "https://hk.science.museum/en/web/scm/visit.html",
+          "publisher": "香港科学馆",
+          "tier": "S1",
+          "excerpt": "Personalized Octopus card with \"Student Status\" is not accepted."
+        },
+        {
+          "url": "https://hk.science.museum/en/web/scm/visit/visiting_guidelines.html",
+          "publisher": "香港科学馆",
+          "tier": "S1",
+          "excerpt": "limit the number of visitors"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.space-children",
+      "domain": "booking_rules",
+      "subtopic": "child_admission",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港太空馆周三能带两岁孩子进天象厅吗？",
+      "title_en": "Does free Wednesday entry cover the Space Theatre for a toddler?",
+      "summary_zh": "展览厅周三免费，未满4岁儿童由持票成人陪同也可免费参观展览厅。天象厅另列票务条件，未满3岁不能入场。",
+      "summary_en": "Exhibition halls are free on Wednesdays. Children under four also enter those halls free with a ticketed adult. Space Theatre ticketing is separate and children under three cannot enter.",
+      "applicability": {
+        "who": "带幼儿的家庭",
+        "when": "选场时",
+        "conditions": [
+          "香港太空馆展览厅与天象厅"
+        ],
+        "limitations": [
+          "不能把陪同或展览厅免票当作天象厅豁免。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按孩子实际年龄核对项目。",
+        "要看天象电影另查排期和票种。"
+      ],
+      "actionable_steps_en": [
+        "Check age against each venue.",
+        "Check screening schedules and tickets separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把陪同或展览厅免票当作天象厅豁免。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港太空馆",
+        "venue_en": "Hong Kong Space Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港太空馆展览厅与天象厅",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "theatre_min_age": 3,
+        "halls_free_child_under_with_adult": 4,
+        "free_halls_weekday": "Wednesday"
+      },
+      "sources": [
+        {
+          "url": "https://hk.space.museum/en/web/spm/visit-and-facilities.html",
+          "publisher": "香港太空馆",
+          "tier": "S1",
+          "excerpt": "children under 3 years old will not be admitted"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.space-collection",
+      "domain": "booking_rules",
+      "subtopic": "ticket_collection",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港太空馆网购票能在别处取吗？",
+      "title_en": "Can I collect Hong Kong Space Museum tickets elsewhere?",
+      "summary_zh": "天象厅和展览厅可订当天及之后六天。需领实体票可到开放中的馆内票房或自助机，也可在其他城市售票网票房或自助机领取。",
+      "summary_en": "Bookings cover today plus six days for the Space Theatre and exhibition halls. Collect physical tickets at museum counters or kiosks during opening hours, or another URBTIX counter or kiosk.",
+      "applicability": {
+        "who": "需领票的散客",
+        "when": "选择参观日和取票点时",
+        "conditions": [
+          "香港太空馆网上购票取票"
+        ],
+        "limitations": [
+          "其他取票点营业时间和订单核验材料另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把今天算作第一天，核对项目和日期。",
+        "选方便的城市售票网地点，按订单要求领票。"
+      ],
+      "actionable_steps_en": [
+        "Count today as day one and check the date.",
+        "Use a convenient URBTIX location and follow the order instructions."
+      ],
+      "pitfalls_or_warnings": [
+        "其他取票点营业时间和订单核验材料另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港太空馆",
+        "venue_en": "Hong Kong Space Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港太空馆网上购票取票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "calendar_days_including_today": 7,
+        "offsite_urbtix_collection": true
+      },
+      "sources": [
+        {
+          "url": "https://hk.space.museum/en/web/spm/about-us/faq.html",
+          "publisher": "香港太空馆",
+          "tier": "S1",
+          "excerpt": "including on-the-day and the following six days"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a10.booking_rules.ucca-clay-counter",
+      "domain": "booking_rules",
+      "subtopic": "branch_counter",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜兴UCCA陶美术馆现场票在哪买？",
+      "title_en": "Where can I buy an in-person UCCA Clay ticket?",
+      "summary_zh": "陶美术馆现场购票去宜兴丁蜀镇陶二厂西门陶馆前台。北京主馆前台列的是北京馆票。",
+      "summary_en": "Visit the UCCA Clay desk at the west gate of Ceramics Factory No. 2 in Dingshu, Yixing. The Beijing main desk is listed for Beijing tickets.",
+      "applicability": {
+        "who": "到宜兴看展的个人游客",
+        "when": "出发前或抵达时",
+        "conditions": [
+          "UCCA陶美术馆展览票"
+        ],
+        "limitations": [
+          "不保证北京前台代售陶馆票或两馆通用，票价随展览变化。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先从UCCA官方微信平台核对陶馆当期展览。",
+        "现场到陶馆前台询问余票，常规17:30停止入场。"
+      ],
+      "actionable_steps_en": [
+        "Check the current UCCA陶美术馆 exhibition on official WeChat.",
+        "Ask the Clay front desk about availability before the regular 17:30 cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证北京前台代售陶馆票或两馆通用，票价随展览变化。"
+      ],
+      "structured_facts": {
+        "venue_zh": "UCCA陶美术馆",
+        "venue_en": "UCCA Clay",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "UCCA陶美术馆展览票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "counter": "陶美术馆前台",
+        "site": "丁蜀镇陶二厂西门",
+        "regular_last_entry": "17:30",
+        "cross_branch_validity": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ucca.org.cn/visit/",
+          "publisher": "UCCA尤伦斯当代艺术中心",
+          "tier": "S1",
+          "excerpt": "于UCCA陶美术馆前台购买UCCA陶美术馆门票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.eastern-middle-name",
+      "domain": "booking_rules",
+      "subtopic": "name_evidence",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东航未用票补中间名，需要什么依据？",
+      "title_en": "What supports a missing middle name on an unused China Eastern ticket?",
+      "summary_zh": "东上航合理错购规则列有添加中间名或冠夫姓，需提供能关联新旧姓名的证明。姓名和证件信息同时错误不按此项处理。",
+      "summary_en": "For eligible unused tickets, adding a middle name or married surname requires evidence linking the names. Simultaneous errors in name and document details fall outside this correction rule.",
+      "applicability": {
+        "who": "原乘机人",
+        "when": "发现姓名遗漏后",
+        "conditions": [
+          "东航、上航未使用客票姓名更正"
+        ],
+        "limitations": [
+          "不能换人，部分已使用的票不适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对客票未使用且仅姓名需改。",
+        "通过东航直属售票处或客服申请一次更正，证明交由官方核验。"
+      ],
+      "actionable_steps_en": [
+        "Check the ticket is unused and only the name differs.",
+        "Ask a direct ticket office or customer service about a one-time correction and submit proof there."
+      ],
+      "pitfalls_or_warnings": [
+        "不能换人，部分已使用的票不适用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国东方航空",
+        "venue_en": "China Eastern Airlines",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "东航、上航未使用客票姓名更正",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "unused_only": true,
+        "proof_linking_names": true,
+        "simultaneous_document_error": false
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/ScheduledGuidelines/passengerNotice/SpecialRefundChangeRequire/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "曾用名、冠夫姓、中间名的添加"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.legco-tour-late",
+      "domain": "booking_rules",
+      "subtopic": "guided_tour_late",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "立法会综合大楼团体导赏迟到怎么办？",
+      "title_en": "Late for a Legislative Council Complex group tour?",
+      "summary_zh": "立法会综合大楼导赏团迟到者会获安排参加下一班有余位的团。公众导赏团可在预约系统更改日期或时间，临近出发也可在办公时间联系导赏团办事处。",
+      "summary_en": "Late visitors are assigned to the next tour with available places. Public tour bookings can be amended in the booking system. For a visit coming up soon, contact the Guided Tour Office during office hours.",
+      "applicability": {
+        "who": "团体参加者",
+        "when": "迟到时",
+        "conditions": [
+          "香港立法会综合大楼团体导赏"
+        ],
+        "limitations": [
+          "无余位不能承诺即刻或同日补入。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看确认单的导赏团类别。公众团可在系统申请改期，参观前7天内也可在办公时间联系导赏团办事处。",
+        "若已迟到，向工作人员报到，按下一班余位安排，不保证可赶上紧接的一团。"
+      ],
+      "actionable_steps_en": [
+        "Check the tour type on your confirmation. Public tour applicants can change the date in the system. Within seven days of the tour, they may also contact the tour office during office hours.",
+        "If you arrive late, report to staff. A full group cannot be counted on to take you."
+      ],
+      "pitfalls_or_warnings": [
+        "无余位不能承诺即刻或同日补入。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港立法会综合大楼",
+        "venue_en": "Legislative Council Complex",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港立法会综合大楼团体导赏",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "late_arrangement": "下一有余位导赏团",
+        "same_day_guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.legco.gov.hk/tc/visiting/legislative-council-complex/guided-tour.html",
+          "publisher": "香港立法会秘书处",
+          "tier": "S1",
+          "excerpt": "参观守则按余位处理迟到，公众团预约另列系统更改及临近参观的联络方式。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.longchi-code",
+      "domain": "booking_rules",
+      "subtopic": "missed_slot",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜兴龙池山体验馆迟到还能刷原核销码吗？",
+      "title_en": "Is a late Longchishan gallery code still usable?",
+      "summary_zh": "体验馆凭核销码在预约时段入场。未约或错过时段无法核验。",
+      "summary_en": "The experience hall validates codes during the reserved period. No booking or a missed slot prevents validation.",
+      "applicability": {
+        "who": "个人游客",
+        "when": "预约日",
+        "conditions": [
+          "龙池山生物多样性体验馆"
+        ],
+        "limitations": [
+          "不推断整个龙池山限流，未确认现场补录。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对日期、时段和核销码。",
+        "错过后查官方入口其他时段，不沿用原码。"
+      ],
+      "actionable_steps_en": [
+        "Check date, session and code.",
+        "Check for another opening rather than relying on an expired code."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断整个龙池山限流，未确认现场补录。"
+      ],
+      "structured_facts": {
+        "venue_zh": "龙池山生物多样性体验馆",
+        "venue_en": "Longchishan Biodiversity Experience Hall",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "龙池山生物多样性体验馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": "2025-08-27"
+          }
+        ],
+        "late_code": false,
+        "walk_in_override": null
+      },
+      "sources": [
+        {
+          "url": "https://www.yixing.gov.cn/doc/2025/08/27/1351074.shtml",
+          "publisher": "宜兴市人民政府",
+          "tier": "S1",
+          "excerpt": "错过预约时段的游客将无法核验入馆"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.opark-cancel",
+      "domain": "booking_rules",
+      "subtopic": "cancel_window",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "O·PARK1个人和团体取消期限相同吗？",
+      "title_en": "Do O · PARK1 cancellation deadlines differ by party?",
+      "summary_zh": "个人最少提前4天网上或电邮取消，团体最少提前8天电邮取消。逾期取消按缺席。",
+      "summary_en": "Individuals cancel online or by email at least four days ahead. Groups cancel by email at least eight days ahead. Late cancellation counts as absence.",
+      "applicability": {
+        "who": "取消者",
+        "when": "出行前",
+        "conditions": [
+          "O·PARK1个人及团体申请"
+        ],
+        "limitations": [
+          "不从缺席推断具体罚期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按原订单类型倒推截止日期。",
+        "按指定渠道取消并保存结果。"
+      ],
+      "actionable_steps_en": [
+        "Use the original booking type to calculate the cutoff.",
+        "Cancel through the listed channel and retain confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "不从缺席推断具体罚期。"
+      ],
+      "structured_facts": {
+        "venue_zh": "有机资源回收中心一期",
+        "venue_en": "O · PARK1",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "O·PARK1个人及团体申请",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "individual_days": 4,
+        "group_days": 8
+      },
+      "sources": [
+        {
+          "url": "https://www.opark.gov.hk/tc/tour.php",
+          "publisher": "香港环境保护署 O · PARK1",
+          "tier": "S1",
+          "excerpt": "逾期取消預約將視作缺席處理"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.opark-correction",
+      "domain": "booking_rules",
+      "subtopic": "identity_correction",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "O·PARK1 把名字拼错或漏报婴儿怎么办？",
+      "title_en": "O · PARK1: typo or a missing infant?",
+      "summary_zh": "个人资料有误可按官网联系方式申请更新。婴儿也要预约，增加人数需要重新提交申请。",
+      "summary_en": "Contact the park to correct personal data. Infants need a reservation too. Increasing the party size requires a new application.",
+      "applicability": {
+        "who": "已预约个人",
+        "when": "发现资料错误时",
+        "conditions": [
+          "O·PARK1个人参观"
+        ],
+        "limitations": [
+          "资料更正不表示可换人或保证原时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拼写有误走官网访客问答的电话或邮件更正渠道。",
+        "人数增加则重新申请并等确认。"
+      ],
+      "actionable_steps_en": [
+        "Use the official phone or email route for spelling errors.",
+        "For extra visitors submit a new request and wait for confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "资料更正不表示可换人或保证原时段。"
+      ],
+      "structured_facts": {
+        "venue_zh": "有机资源回收中心一期",
+        "venue_en": "O · PARK1",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "O·PARK1个人参观",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "typo_contact": "官网电话或电邮",
+        "infant_requires_booking": true,
+        "increase_reapply": true
+      },
+      "sources": [
+        {
+          "url": "https://www.opark.gov.hk/tc/tour.php",
+          "publisher": "香港环境保护署 O · PARK1",
+          "tier": "S1",
+          "excerpt": "如個人資料有誤，請致電"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.panda-bus-refund",
+      "domain": "booking_rules",
+      "subtopic": "unused_shuttle",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都熊猫基地观光车没坐，票过期还能申请退款吗？",
+      "title_en": "What if I never used my Chengdu Panda Base shuttle ticket?",
+      "summary_zh": "2026年8月27日起的规则允许未使用的当日车票从参观日17:00起30天内按原渠道申请退款，已用不退。",
+      "summary_en": "Under the rule from 27 August 2026 an unused day ride ticket can be submitted for refund through the purchase channel within 30 days from 17:00 on the visit date. Used tickets are excluded.",
+      "applicability": {
+        "who": "普通日票游客",
+        "when": "2026-08-27起",
+        "conditions": [
+          "成都大熊猫繁育研究基地观光车当日票"
+        ],
+        "limitations": [
+          "不溯及既往，不能隔天使用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先区分观光车票与基地门票。",
+        "在期限内主动申请，超期自动核销。"
+      ],
+      "actionable_steps_en": [
+        "Separate the shuttle order from admission.",
+        "Apply within the window before automatic validation."
+      ],
+      "pitfalls_or_warnings": [
+        "不溯及既往，不能隔天使用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "成都大熊猫繁育研究基地",
+        "venue_en": "Chengdu Research Base of Giant Panda Breeding",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "成都大熊猫繁育研究基地观光车当日票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "effective_from": "2026-08-27",
+        "refund_window_days": 30,
+        "starts_local": "17:00"
+      },
+      "sources": [
+        {
+          "url": "https://m.panda.org.cn/cn/service/sightseeingbus/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "当日下午17:00起30天内自行通过原订票渠道退款"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.rail-passport-spaces",
+      "domain": "booking_rules",
+      "subtopic": "passport_spelling",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "铁路12306外国护照复姓与长名怎样录入？",
+      "title_en": "How should I enter a long or compound passport name on 12306?",
+      "summary_zh": "按有效护照姓名顺序完整填写英文名。姓与名之间用空格，姓或名内部原有空格也要保留。",
+      "summary_en": "Enter the full English name in passport order. Separate family and given names with a space and preserve spaces within them.",
+      "applicability": {
+        "who": "外籍旅客",
+        "when": "添加乘车人时",
+        "conditions": [
+          "铁路12306外国护照英文姓名"
+        ],
+        "limitations": [
+          "不外推至其他系统。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照证件原件逐段检查。",
+        "遇长名先查英文名规则，不按汉字截断规则处理。"
+      ],
+      "actionable_steps_en": [
+        "Compare each part against the original document.",
+        "For long names follow the English-name rule, not the Chinese truncation rule."
+      ],
+      "pitfalls_or_warnings": [
+        "不外推至其他系统。"
+      ],
+      "structured_facts": {
+        "venue_zh": "铁路12306",
+        "venue_en": "China Railway 12306",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "铁路12306外国护照英文姓名",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "preserve_internal_spaces": true,
+        "full_english_name": true
+      },
+      "sources": [
+        {
+          "url": "https://help.12306.cn/cms/answer/h5/00161036901445258898448a5bdbefe0",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "外国护照按姓名顺序填写英文姓名"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/view/passenger_edit.html?type=add",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "姓和名之间也应使用空格分隔"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.suzhou-late",
+      "domain": "booking_rules",
+      "subtopic": "late_check",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏博本馆快迟到，哪些时限要同时看？",
+      "title_en": "Which deadlines apply if I am late at Suzhou Museum?",
+      "summary_zh": "个人须在预约时段前后30分钟允许范围内到馆。普通日16:00停入，当天余票预约15:40截止。",
+      "summary_en": "Arrive within the 30-minute margin around the slot. On regular days entry ends at 16:00 and same-day reservations close at 15:40.",
+      "applicability": {
+        "who": "本馆散客",
+        "when": "常规白天",
+        "conditions": [
+          "苏博本馆迟到和退约"
+        ],
+        "limitations": [
+          "取消截止不随宽限顺延，夜间安排另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对个人时段和全馆停入时间。",
+        "若去不了，须在原时段结束前取消。"
+      ],
+      "actionable_steps_en": [
+        "Check both the personal slot and museum cutoff.",
+        "If unable to attend, cancel before the booked period ends."
+      ],
+      "pitfalls_or_warnings": [
+        "取消截止不随宽限顺延，夜间安排另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum, main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏博本馆迟到和退约",
+        "notice_date": "2025-01-08",
+        "source_dates": [
+          {
+            "notice_date": "2025-01-08",
+            "page_date": "2025-01-08"
+          }
+        ],
+        "margin_minutes": 30,
+        "same_day_close": "15:40",
+        "entry_close": "16:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "若未在预约时段正负30分钟内到馆，视为无效"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.suzhou-slot",
+      "domain": "booking_rules",
+      "subtopic": "same_day_change",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏博本馆上午预约能挪到下午吗？",
+      "title_en": "Can a Suzhou Museum booking move to the afternoon?",
+      "summary_zh": "本馆个人票可改一次，只能换原日仍有余票的时段。姓名、有效证件信息不符不能入馆。",
+      "summary_en": "Individual tickets allow one change to an available slot on the original date. Visitor names and ID details must match.",
+      "applicability": {
+        "who": "已约散客",
+        "when": "行程变更时",
+        "conditions": [
+          "东北街204号本馆个人票"
+        ],
+        "limitations": [
+          "不含西馆、团队及改人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从官方预约入口查原日余票。",
+        "核对改签结果和证件，跨日另查新日期。"
+      ],
+      "actionable_steps_en": [
+        "Check availability for that date in the official booking service.",
+        "Check the revised slot and ID. For another day check fresh availability."
+      ],
+      "pitfalls_or_warnings": [
+        "不含西馆、团队及改人。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum, main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "东北街204号本馆个人票",
+        "notice_date": "2025-01-08",
+        "source_dates": [
+          {
+            "notice_date": "2025-01-08",
+            "page_date": "2025-01-08"
+          }
+        ],
+        "changes": 1,
+        "same_day_only": true,
+        "availability_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "每张票仅可改签一次"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.tsinghua-unused",
+      "domain": "booking_rules",
+      "subtopic": "refund",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "清华艺博网站预售票，参观当天还可退吗？",
+      "title_en": "Can unused Tsinghua Art Museum presales be returned on the visit date?",
+      "summary_zh": "网站未使用预售票可在参观日结束前通过原平台申请退票。每用户每月累计可申请三次；超过次数不能再申请，并限制预约购票30天。",
+      "summary_en": "Unused web presales may be returned through the platform through the visit date. Each user can apply three times per month. Exceeding that limit blocks further requests and restricts booking for 30 days.",
+      "applicability": {
+        "who": "官网预售用户",
+        "when": "取消参观时",
+        "conditions": [
+          "清华艺博网站预售票"
+        ],
+        "limitations": [
+          "不适用于已验票或现场票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对是否已验票和月内申请次数。",
+        "未用且符合条件时在原平台申请并核对结果。"
+      ],
+      "actionable_steps_en": [
+        "Check validation status and monthly requests.",
+        "Apply on the original platform and verify the result."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于已验票或现场票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "清华大学艺术博物馆",
+        "venue_en": "Tsinghua University Art Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "清华艺博网站预售票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "per_month": 3,
+        "restriction_days": 30,
+        "used_refundable": false
+      },
+      "sources": [
+        {
+          "url": "https://www.artmuseum.tsinghua.edu.cn/cgfw/wsgp/",
+          "publisher": "清华大学艺术博物馆",
+          "tier": "S1",
+          "excerpt": "超过该次数后系统将不能再申请退票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.water-centre-reschedule",
+      "domain": "booking_rules",
+      "subtopic": "date_change",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港水知园多带一人能直接改订单吗？",
+      "title_en": "Can I add one person to H₂OPE Centre?",
+      "summary_zh": "个人确认后不能直接改人数或时段，须取消再申请。机构团体应联系办事处。",
+      "summary_en": "Individuals cancel and reapply for a larger party or another time. Organisations must contact the office.",
+      "applicability": {
+        "who": "预约人",
+        "when": "变更时",
+        "conditions": [
+          "水知园预约变更"
+        ],
+        "limitations": [
+          "不保证保留原位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实订单是个人还是机构。",
+        "重订前检查可选时段，等新确认。"
+      ],
+      "actionable_steps_en": [
+        "Check whether this is an individual or organisation order.",
+        "Check other slots before cancelling and wait for new confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证保留原位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "水知园",
+        "venue_en": "H₂OPE Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "水知园预约变更",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "individual_amend": false,
+        "organisation_contact": true
+      },
+      "sources": [
+        {
+          "url": "https://www.h2opecentre.gov.hk/filemanager/common/Terms-and-Conditions-for-H2OPE-CENTRE.pdf?d=1694411733",
+          "publisher": "香港水务署",
+          "tier": "S1",
+          "excerpt": "個人預約不能更改"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.west-kowloon-id",
+      "domain": "booking_rules",
+      "subtopic": "passport_replacement",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "跨境高铁出票后换护照，能改原票证件号吗？",
+      "title_en": "Can I edit a cross-boundary train ticket after renewing my passport?",
+      "summary_zh": "港铁跨境票问答明确，购票后不能修改旅客姓名或身份证明文件号码。该条没有承诺换发新护照后凭两本护照即可通行。",
+      "summary_en": "MTR says passenger names and document numbers cannot be edited after purchase. This does not confirm that presenting old and new passports will suffice.",
+      "applicability": {
+        "who": "换发护照的旅客",
+        "when": "跨境票已出后",
+        "conditions": [
+          "香港西九龙跨境高铁实名车票"
+        ],
+        "limitations": [
+          "不代表必须重买或可免费退票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照原订单与新证件的号码。",
+        "如不符出发前向港铁票务柜位核实原票及退订处理。"
+      ],
+      "actionable_steps_en": [
+        "Compare the booked document number with your new one.",
+        "Ask MTR ticketing about the original booking and cancellation options before travelling."
+      ],
+      "pitfalls_or_warnings": [
+        "不代表必须重买或可免费退票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "港铁高速铁路",
+        "venue_en": "MTR High Speed Rail",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港西九龙跨境高铁实名车票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "name_edit": false,
+        "number_edit": false,
+        "two_passports_accepted": null
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/tc/main/cross-boundary-ticket-purchase.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "購票後不能更改姓名及身份證明文件號碼"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.wetland-group",
+      "domain": "booking_rules",
+      "subtopic": "guided_tour_change",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港湿地探索团迟到或改时间能保留服务吗？",
+      "title_en": "Can a confirmed Wetland Adventure group shift its time?",
+      "summary_zh": "确认后换日期或时间须重新申请。团体迟到超过30分钟可能被取消导赏。",
+      "summary_en": "A new application is required to change a confirmed date or time. A group over 30 minutes late may lose its tour.",
+      "applicability": {
+        "who": "已确认团体",
+        "when": "需改期或迟到时",
+        "conditions": [
+          "香港湿地公园湿地探索团体导赏"
+        ],
+        "limitations": [
+          "不用于个人入园，也不保证30分钟内一定补足时长。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "改期先核对90至14天前的申请窗口。",
+        "临近迟到先联系园方，未获确认不能自行换团。"
+      ],
+      "actionable_steps_en": [
+        "Check the application window of 90 to 14 days before the visit.",
+        "Contact park staff if delayed. Do not assume reassignment."
+      ],
+      "pitfalls_or_warnings": [
+        "不用于个人入园，也不保证30分钟内一定补足时长。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港湿地公园",
+        "venue_en": "Hong Kong Wetland Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港湿地公园湿地探索团体导赏",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "new_application": true,
+        "cancellation_possible_after_minutes": 30
+      },
+      "sources": [
+        {
+          "url": "https://wetlandpark.gov.hk/tc/education/wetland-adventure",
+          "publisher": "香港湿地公园",
+          "tier": "S1",
+          "excerpt": "必須重新遞交申請"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.anmin-hours",
+      "domain": "booking_rules",
+      "subtopic": "same_address",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "安民巷文化馆周一开放，非遗厅也开吗？",
+      "title_en": "Does the Anmin Lane heritage hall follow the cultural centre’s Monday hours?",
+      "summary_zh": "区名录列文化馆每日09:00–21:00，互动厅常规周二至周日09:00–19:00，周一整修，法定节假日除外。",
+      "summary_en": "The cultural centre lists daily 09:00–21:00. The interactive hall lists Tuesday–Sunday 09:00–19:00 and Monday maintenance except statutory holidays.",
+      "applicability": {
+        "who": "散客",
+        "when": "常规开放周",
+        "conditions": [
+          "鼓楼区非遗互动厅"
+        ],
+        "limitations": [
+          "节假日例外未给具体时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认目的地是安民巷12号互动厅。",
+        "周一或晚间先核对厅方通知。"
+      ],
+      "actionable_steps_en": [
+        "Specify the interactive hall at 12 Anmin Lane.",
+        "Check hall notices for Monday or evening visits."
+      ],
+      "pitfalls_or_warnings": [
+        "节假日例外未给具体时段。"
+      ],
+      "structured_facts": {
+        "venue_zh": "鼓楼区非物质文化互动体验厅",
+        "venue_en": "Gulou Intangible Heritage Experience Hall",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "鼓楼区非遗互动厅",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": "2026-07-21"
+          }
+        ],
+        "regular_closed": "Monday",
+        "regular_end": "19:00",
+        "holiday_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gl.gov.cn/xjwz/zwgkml/zdlyxxgk/ggwhty/ggwhtyss/202607/t20260721_5348790.htm",
+          "publisher": "福州市鼓楼区人民政府",
+          "tier": "S1",
+          "excerpt": "场馆逢周一闭馆整修"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.beijing-planetarium-rental",
+      "domain": "booking_rules",
+      "subtopic": "audio_deposit",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天文馆语音导览机的押金是不是租金？",
+      "title_en": "Which part of the Beijing Planetarium audio payment is refundable?",
+      "summary_zh": "B馆服务台两侧可自助租借，微信或支付宝支付。租金20元，押金200元，归还时押金自动退回。",
+      "summary_en": "Self-service rental is available beside the Hall B service desk via WeChat or Alipay. The CNY 20 rental is separate from the CNY 200 deposit automatically returned on device return.",
+      "applicability": {
+        "who": "租用者",
+        "when": "当日入馆后",
+        "conditions": [
+          "北京天文馆语音导览"
+        ],
+        "limitations": [
+          "不承诺支付机构即时入账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在B馆确认租金与押金。",
+        "离馆前自助归还，保留付款记录核对退押。"
+      ],
+      "actionable_steps_en": [
+        "Confirm both amounts at Hall B.",
+        "Return the unit before leaving and check the deposit transaction."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺支付机构即时入账。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京天文馆",
+        "venue_en": "Beijing Planetarium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京天文馆语音导览",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "rental_cny": 20,
+        "deposit_cny": 200,
+        "return_before_exit": true
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/cgzn/ykfw/index.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "归还设备时押金自动退回"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.grand-prix-guide",
+      "domain": "booking_rules",
+      "subtopic": "guided_capacity",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门大赛车博物馆英文导赏是否含游戏时间？",
+      "title_en": "Does the Macao Grand Prix Museum English tour include gaming time?",
+      "summary_zh": "常规11:30栏列葡语或英语。公众导赏先到先得，每团最多30人，约45分钟不含互动或游戏。",
+      "summary_en": "The regular 11:30 slot lists Portuguese or English. Public tours are first come, first served for up to 30. Around 45 minutes excludes games and interactive activities.",
+      "applicability": {
+        "who": "个人观众",
+        "when": "常规开放日",
+        "conditions": [
+          "澳门大赛车博物馆公众导赏"
+        ],
+        "limitations": [
+          "不承诺11:30两种语言同时开团。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "开馆日先确认当天语言和名额。",
+        "导赏设备用毕归还，再另留游戏时间。"
+      ],
+      "actionable_steps_en": [
+        "Check the day’s language and remaining capacity.",
+        "Return the loan device and allow separate time for games."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺11:30两种语言同时开团。"
+      ],
+      "structured_facts": {
+        "venue_zh": "澳门大赛车博物馆",
+        "venue_en": "Macao Grand Prix Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "澳门大赛车博物馆公众导赏",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "languages_at_1130": [
+          "pt",
+          "en"
+        ],
+        "quota": 30,
+        "duration_min_approx": 45,
+        "games_included": false
+      },
+      "sources": [
+        {
+          "url": "https://mgpm.macaotourism.gov.mo/zh-hans/about/tours",
+          "publisher": "澳门大赛车博物馆",
+          "tier": "S1",
+          "excerpt": "每团导赏名额上限为30人"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.hkmoa-self-guide",
+      "domain": "booking_rules",
+      "subtopic": "phone_audio",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港艺术馆公众导赏额满，有手机语音替代吗？",
+      "title_en": "What can I use if a Hong Kong Museum of Art public tour fills up?",
+      "summary_zh": "部分展览可从馆方语音导赏页点展名收听，现场也可扫展厅入口二维码。耳机自备。",
+      "summary_en": "Selected exhibitions have audio tracks on the museum site or via QR codes at gallery entrances. Bring your own earphones.",
+      "applicability": {
+        "who": "散客",
+        "when": "不参加团体导赏时",
+        "conditions": [
+          "香港艺术馆手机语音导赏"
+        ],
+        "limitations": [
+          "不保证每个展览及每种语言均有。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到馆前先看所选展览是否在列表。",
+        "现场扫入口码，戴耳机收听。"
+      ],
+      "actionable_steps_en": [
+        "Check for your exhibition before visiting.",
+        "Scan at the gallery and listen on earphones."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每个展览及每种语言均有。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港艺术馆",
+        "venue_en": "Hong Kong Museum of Art",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港艺术馆手机语音导赏",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "personal_headphones": true,
+        "qr_location": "展厅入口"
+      },
+      "sources": [
+        {
+          "url": "https://hk.art.museum/en/web/ma/visit/audio-guide-tour.html",
+          "publisher": "香港艺术馆",
+          "tier": "S1",
+          "excerpt": "bring your own earphones"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.hubei-lecture-stamp",
+      "domain": "booking_rules",
+      "subtopic": "reentry",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "湖北省科技馆去科普报告厅后还想回馆，在哪一步办手续？",
+      "title_en": "How do I return after a Hubei science lecture?",
+      "summary_zh": "已预约科普报告厅活动者要先出闸再前往报告厅。需要二次入馆时须在出闸前加盖隐形章。",
+      "summary_en": "Visitors booked for the lecture hall must pass the exit gates to reach it. Get an invisible stamp before exiting if you plan to return.",
+      "applicability": {
+        "who": "已约报告厅观众",
+        "when": "2026-08-01起按公告执行",
+        "conditions": [
+          "湖北省科技馆科普报告厅动线"
+        ],
+        "limitations": [
+          "未确认补盖或返馆最晚时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到出口前向工作人员说明还要返馆。",
+        "确认盖章，再出闸往报告厅。"
+      ],
+      "actionable_steps_en": [
+        "Tell staff before exiting that you plan to return.",
+        "Get the stamp, then exit for the lecture hall."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认补盖或返馆最晚时刻。"
+      ],
+      "structured_facts": {
+        "venue_zh": "湖北省科技馆",
+        "venue_en": "Hubei Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "湖北省科技馆科普报告厅动线",
+        "notice_date": "2026-07-31",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-31",
+            "page_date": "2026-07-30"
+          }
+        ],
+        "stamp_before_exit": true,
+        "reentry_cutoff": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hbstm.org.cn/webart/WebArtInfo/3691/?p=72",
+          "publisher": "湖北省科技馆",
+          "tier": "S1",
+          "excerpt": "如需二次进馆，请提前加盖隐形章"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.nanxiang-reserve",
+      "domain": "booking_rules",
+      "subtopic": "workshop_booking",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南翔小笼体验课到了再排队吗？",
+      "title_en": "How do I check a Nanxiang dumpling workshop?",
+      "summary_zh": "嘉定区指南为生产街134号的体验馆列出电话预约，上海本地号码69120286。公布的开放时间不能代替上课确认。",
+      "summary_en": "The Jiading guide lists phone reservations at local number 69120286 for the workshop at 134 Shengchan Street. Opening hours alone do not confirm a class.",
+      "applicability": {
+        "who": "家庭散客",
+        "when": "计划小笼制作时",
+        "conditions": [
+          "嘉定南翔制作体验"
+        ],
+        "limitations": [
+          "未核实电话英语服务、现场余位或课程费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向体验馆询问当天名额和儿童要求。",
+        "确认开始时间后再前往生产街。"
+      ],
+      "actionable_steps_en": [
+        "Call the workshop to check availability and child requirements.",
+        "Confirm the start time before travelling."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实电话英语服务、现场余位或课程费用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "南翔小笼馒头文化体验馆",
+        "venue_en": "Nanxiang Xiaolongbao Culture Workshop",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉定南翔制作体验",
+        "notice_date": "2026-07-26",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-26",
+            "page_date": "2026-07-26"
+          }
+        ],
+        "local_booking_phone": "69120286",
+        "walk_in_guaranteed": false,
+        "english_phone": null
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20260727/454face729fa44d99197e79b00b5af69.html",
+          "publisher": "嘉定区人民政府（上海市政府）",
+          "tier": "S1",
+          "excerpt": "６９１２０２８６（电话预约）"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.panda-device",
+      "domain": "booking_rules",
+      "subtopic": "device_return",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都熊猫基地可以换个门还讲解器吗？",
+      "title_en": "Must I return a Chengdu Panda Base audio guide to its original locker?",
+      "summary_zh": "自助讲解器可在基地内任一对应柜机的空仓归还。全园和博物馆设备租费分别为每天每台30元和20元。",
+      "summary_en": "Use any compatible kiosk with a free slot inside the base. Daily rentals cost CNY 30 for the full park or 20 for the museum.",
+      "applicability": {
+        "who": "自助机用户",
+        "when": "园内参观时",
+        "conditions": [
+          "成都熊猫基地自助讲解器"
+        ],
+        "limitations": [
+          "不保证每个门口都有可用空仓。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "微信或支付宝扫码，选语种和设备，按提示免押授权。",
+        "离园前插入基地内空仓确认归还。"
+      ],
+      "actionable_steps_en": [
+        "Scan with WeChat or Alipay and follow the authorisation prompts.",
+        "Insert the unit into an empty slot before leaving and confirm return."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每个门口都有可用空仓。"
+      ],
+      "structured_facts": {
+        "venue_zh": "成都大熊猫繁育研究基地",
+        "venue_en": "Chengdu Research Base of Giant Panda Breeding",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "成都熊猫基地自助讲解器",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "park_cny": 30,
+        "museum_cny": 20,
+        "any_inpark_kiosk": true
+      },
+      "sources": [
+        {
+          "url": "https://m.panda.org.cn/cn/service/explain/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "在熊猫基地内任意一自助讲解器柜机皆可归还设备"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.planetarium-language",
+      "domain": "booking_rules",
+      "subtopic": "audio_language",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天文馆俄语导览能覆盖全部影片吗？",
+      "title_en": "Does Russian audio at Beijing Planetarium cover every film?",
+      "summary_zh": "设备列中、英、日、韩、俄、德、法、西班牙语八种。仅部分节目如《奇妙的星空》《奔向月球》列有影音同步。",
+      "summary_en": "Devices list Chinese, English, Japanese, Korean, Russian, German, French and Spanish. Only selected programmes such as 奇妙的星空 and 奔向月球 list synchronised audio.",
+      "applicability": {
+        "who": "外语游客",
+        "when": "租机前",
+        "conditions": [
+          "北京天文馆自助语音机"
+        ],
+        "limitations": [
+          "不保证每片都有八语版本。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向服务台核对所选影片和语种。",
+        "持剧场票入场佩戴耳机收听。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the film and language at the desk.",
+        "Use headphones inside with a valid show ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每片都有八语版本。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京天文馆",
+        "venue_en": "Beijing Planetarium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京天文馆自助语音机",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "languages": [
+          "zh",
+          "en",
+          "ja",
+          "ko",
+          "ru",
+          "de",
+          "fr",
+          "es"
+        ],
+        "all_films": false
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/cgzn/ykfw/index.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "部分科普节目《奇妙的星空》"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.planetarium-screening",
+      "domain": "booking_rules",
+      "subtopic": "show_ticket",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天文馆免费展厅票能进剧场或换下一场吗？",
+      "title_en": "Does free gallery entry include a Beijing Planetarium show?",
+      "summary_zh": "免费展厅票不含电影，当日剧场票含展厅。剧场场次不互通；未核验剧场票普通退票须至少提前30分钟申请。",
+      "summary_en": "Free gallery admission excludes screenings. Same-day show tickets include the galleries. Sessions are not interchangeable. Request refunds for unvalidated show tickets at least 30 minutes early.",
+      "applicability": {
+        "who": "个人游客",
+        "when": "购票或退票时",
+        "conditions": [
+          "北京天文馆剧场票"
+        ],
+        "limitations": [
+          "不承诺过时退款或预售天数。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对剧场和场次。",
+        "未核验且距开场至少30分钟时可从原订单申请退票，再查其他场次。逾时请票务核实，不要持原票去下一场。"
+      ],
+      "actionable_steps_en": [
+        "Check the theatre and session.",
+        "If your ticket is unused and at least 30 minutes remain, request a refund through the order and check other screenings. After the cutoff ask the box office. The ticket cannot be used for another session."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺过时退款或预售天数。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京天文馆",
+        "venue_en": "Beijing Planetarium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京天文馆剧场票",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "gallery_included": true,
+        "interchangeable": false,
+        "refund_lead_minutes": 30
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/xwzx/gndt/4028c1369dd5b6c5019dd807c1260019.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "剧场票包含展厅票"
+        },
+        {
+          "url": "https://www.bjp.org.cn/cgzn/pwxx/index.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "剧场票和活动票，请在开场前30分钟以上申请"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.suzhou-device",
+      "domain": "booking_rules",
+      "subtopic": "device_return",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏博本馆语音机与AR设备在哪里借还？",
+      "title_en": "Where do Suzhou Museum guide rentals start and end?",
+      "summary_zh": "中英语音机在大厅东侧咨询租用，AR设备在安检室左侧或大厅服务台。两者使用时效均为4小时，须到馆内租借处归还。",
+      "summary_en": "Ask on the lobby’s east side for Chinese or English audio. AR units are by the left of security or at the lobby desk. Both last four hours and go back to an indoor rental point.",
+      "applicability": {
+        "who": "本馆设备租用者",
+        "when": "参观当日",
+        "conditions": [
+          "苏博本馆语音与AR"
+        ],
+        "limitations": [
+          "不外推至西馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先选语音或AR，记下借出时间。",
+        "出馆前归还，误带出按官网对应设备联系方式处理。"
+      ],
+      "actionable_steps_en": [
+        "Choose a device and note the start time.",
+        "Return before exit. For accidental removal contact the listed device team."
+      ],
+      "pitfalls_or_warnings": [
+        "不外推至西馆。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏博本馆语音与AR",
+        "notice_date": "2025-01-08",
+        "source_dates": [
+          {
+            "notice_date": "2025-01-08",
+            "page_date": "2025-01-08"
+          }
+        ],
+        "duration_hours": 4,
+        "audio": "大厅东侧",
+        "ar": [
+          "安检室左侧",
+          "大厅服务台"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "语音导览和AR导览设备使用时效均为4小时"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.suzhou-team-guide",
+      "domain": "booking_rules",
+      "subtopic": "group_guidance",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏博本馆英文团队讲解默认包含特展吗？",
+      "title_en": "Does Suzhou Museum’s English group tour include a special exhibition?",
+      "summary_zh": "本馆全程团队讲解分不含特展至少60分钟、含一个特展至少90分钟，每批至多30人。团队助手设备需押存身份凭证。",
+      "summary_en": "Full tours offer at least 60 minutes without special exhibitions or 90 with one. Groups are capped at 30 per batch. An identity credential is held for the receiver system.",
+      "applicability": {
+        "who": "预约团队",
+        "when": "安排导览前",
+        "conditions": [
+          "苏博本馆专职人工讲解"
+        ],
+        "limitations": [
+          "不保证英语余位或所有证件均可押存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "明确是否含特展，超员先问分批安排。",
+        "结束后还接收器并领回凭证。"
+      ],
+      "actionable_steps_en": [
+        "Specify exhibition coverage and ask about splitting larger groups.",
+        "Return receivers and reclaim the credential."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证英语余位或所有证件均可押存。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏博本馆专职人工讲解",
+        "notice_date": "2025-01-08",
+        "source_dates": [
+          {
+            "notice_date": "2025-01-08",
+            "page_date": "2025-01-08"
+          }
+        ],
+        "batch_max": 30,
+        "minutes_min": [
+          60,
+          90
+        ],
+        "credential_deposit": true
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "观众使用团队助手设备时需押存身份凭证"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.wetland-groups",
+      "domain": "booking_rules",
+      "subtopic": "same_day_group",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港湿地公园网上团体额度已满，还有现场票吗？",
+      "title_en": "If Wetland Park group booking is full, can we ask at the counter?",
+      "summary_zh": "网上或传真团体预约满额后，若当天未超过公园人数上限，可在售票处买即日团体票。已约团体新增人员需一并付款才适用相应优惠。",
+      "summary_en": "When online or fax group quotas are full, same-day group tickets may still be sold below park capacity. Pay together for additional members to receive the group discount.",
+      "applicability": {
+        "who": "团体负责人",
+        "when": "到访日",
+        "conditions": [
+          "湿地公园团体入场票"
+        ],
+        "limitations": [
+          "不保证现场有票或有导赏。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对团体资格并询问当天容量。",
+        "合并人数及付款，导赏另核。"
+      ],
+      "actionable_steps_en": [
+        "Check eligibility and capacity with the counter.",
+        "Confirm headcount and pay together. Check guided tours separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证现场有票或有导赏。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港湿地公园",
+        "venue_en": "Hong Kong Wetland Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "湿地公园团体入场票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "conditional_counter": true,
+        "extra_members_single_payment": true
+      },
+      "sources": [
+        {
+          "url": "https://sc.afcd.gov.hk/b5/wetlandpark.gov.hk/tc/faq",
+          "publisher": "香港渔农自然护理署",
+          "tier": "S1",
+          "excerpt": "團體仍可以購買即日團體票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a17.booking_rules.wetland-return",
+      "domain": "booking_rules",
+      "subtopic": "reentry",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港湿地公园当天出去吃饭再回来要留什么？",
+      "title_en": "How do day-ticket holders return to Hong Kong Wetland Park?",
+      "summary_zh": "离开访客中心闸口前到询问处盖手背水印，当天再入出示票尾和盖印。",
+      "summary_en": "Get a hand stamp at the enquiry counter before leaving the visitor centre gates. Show the ticket stub and stamp to return the same day.",
+      "applicability": {
+        "who": "即日票观众",
+        "when": "临时离场前",
+        "conditions": [
+          "香港湿地公园即日入场证"
+        ],
+        "limitations": [
+          "不保证出闸后补盖或隔天有效。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先盖印再出闸。",
+        "保存票尾并与印记一起出示。"
+      ],
+      "actionable_steps_en": [
+        "Get stamped before exiting.",
+        "Keep the stub and show both on return."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证出闸后补盖或隔天有效。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港湿地公园",
+        "venue_en": "Hong Kong Wetland Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港湿地公园即日入场证",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "before_exit": true,
+        "proof": [
+          "票尾",
+          "手背水印"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://sc.afcd.gov.hk/b5/wetlandpark.gov.hk/tc/faq",
+          "publisher": "香港渔农自然护理署",
+          "tier": "S1",
+          "excerpt": "出閘離開訪客中心前須到詢問處於手背蓋上水印"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.bell-residency",
+      "domain": "booking_rules",
+      "subtopic": "foreign_senior",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京两处60岁免费规则对外国游客一样吗？",
+      "title_en": "Do the same senior rules apply at the bell museum and Zhengyangmen?",
+      "summary_zh": "大钟寺古钟博物馆60岁起免票明列获永久居留权的外国人。正阳门城楼60岁起明列外籍人士，仍须预约、带有效证件原件。",
+      "summary_en": "The bell museum explicitly includes foreign permanent residents from age 60. Zhengyangmen Gate Tower lists foreign visitors from 60 with a booking and original valid ID.",
+      "applicability": {
+        "who": "年满60岁的外国旅客",
+        "when": "比较博物馆与城楼时",
+        "conditions": [
+          "古钟博物馆与正阳门城楼普通参观"
+        ],
+        "limitations": [
+          "古钟馆未明确普通外国护照单独适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "短期游客向古钟馆核实，别仅凭年龄断定。",
+        "城楼用预约证件原件核验。"
+      ],
+      "actionable_steps_en": [
+        "Short-stay visitors should verify eligibility with the bell museum.",
+        "Present the original booking ID at the tower."
+      ],
+      "pitfalls_or_warnings": [
+        "古钟馆未明确普通外国护照单独适用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "大钟寺古钟博物馆",
+        "venue_en": "Dazhong Temple Ancient Bell Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "古钟博物馆与正阳门城楼普通参观",
+        "notice_date": "2025-08-20",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-20",
+            "page_date": "2025-08-20"
+          },
+          {
+            "notice_date": "2026-07-27",
+            "page_date": "2026-07-27"
+          }
+        ],
+        "bell_permanent_resident": true,
+        "bell_passport_only": null,
+        "tower_foreign_senior": true
+      },
+      "sources": [
+        {
+          "url": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1729028/1729037/1729027/743736573/index.html",
+          "publisher": "北京市文物局",
+          "tier": "S1",
+          "excerpt": "含港澳台居民及获得永久居留权的外国人"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html",
+          "publisher": "北京市政府（北京发布）",
+          "tier": "S1",
+          "excerpt": "60周岁（含）以上观众"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.hkpm-carer",
+      "domain": "booking_rules",
+      "subtopic": "international_proof",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港故宫境外残障证明和陪同者优惠怎么办？",
+      "title_en": "Does HKPM list overseas disability documentation and companion concessions?",
+      "summary_zh": "馆方列明可核验原居国签发的同等国际文件。优惠覆盖符合条件的访客及一名随行照顾者，陪同者须与其同行。",
+      "summary_en": "The museum accepts equivalent international documents issued by the home country. A concession also covers one accompanying carer attending with the eligible visitor.",
+      "applicability": {
+        "who": "携境外证明的家庭",
+        "when": "入馆前",
+        "conditions": [
+          "香港故宫残障及陪同优惠"
+        ],
+        "limitations": [
+          "不是全家免票，不能推断任何文件都符合。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向馆方确认文件等效性。",
+        "一起到场核验，其他人按自身资格购票。"
+      ],
+      "actionable_steps_en": [
+        "Check document equivalence with the museum.",
+        "Arrive together. Extra companions need independent eligibility."
+      ],
+      "pitfalls_or_warnings": [
+        "不是全家免票，不能推断任何文件都符合。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫残障及陪同优惠",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "max_companion": 1,
+        "attend_together": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/en/faqs",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "equivalent international documents issued by home country"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.hkpm-senior",
+      "domain": "booking_rules",
+      "subtopic": "foreign_senior",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港故宫文化博物馆长者优惠接受境外证件吗？",
+      "title_en": "What can overseas seniors show at the Hong Kong Palace Museum?",
+      "summary_zh": "长者优惠从60岁起，馆方列境外原居国长者证及其他旅行证件等为证明途径。优惠并非免票。",
+      "summary_en": "Concession eligibility starts at 60. The museum lists home-country senior cards and other travel documents as evidence. This is discounted admission.",
+      "applicability": {
+        "who": "境外长者",
+        "when": "购票与入馆时",
+        "conditions": [
+          "香港故宫长者票"
+        ],
+        "limitations": [
+          "不推定免票或其他场馆同样认可。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选择目标展览的优惠类别。",
+        "携有效证件供核验。"
+      ],
+      "actionable_steps_en": [
+        "Check the concession category for the exhibition.",
+        "Bring valid proof for inspection."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定免票或其他场馆同样认可。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫长者票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "senior_from": 60,
+        "home_country_card": true,
+        "other_travel_documents": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/en/faqs",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "Senior Citizen Card (issued by home country if any)"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.hkpm-students",
+      "domain": "booking_rules",
+      "subtopic": "student_proof",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同一张海外学生证能用于香港故宫和港乐吗？",
+      "title_en": "Does the same overseas student card work at HKPM and HK Phil?",
+      "summary_zh": "香港故宫全日制学生优惠接受本地、非本地学生证或同等证明，证明表还列有身份证或旅行证件。港乐普通学生票核验本地全日制身份，未能证明须补全票价及手续费。",
+      "summary_en": "For full-time students, HKPM lists local or non-local student cards or equivalent proof, alongside identity or travel documents. HK Phil requires proof of local full-time study. Without it, full price and handling charges apply.",
+      "applicability": {
+        "who": "境外在读学生",
+        "when": "安排同城参观和观演时",
+        "conditions": [
+          "香港故宫及港乐普通学生票"
+        ],
+        "limitations": [
+          "不能凭国籍代替就读地或在读身份。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实全日制身份和就读地。",
+        "香港故宫备学生证或同等证明及身份证明或旅行证件。港乐另按本地全日制条件核票。"
+      ],
+      "actionable_steps_en": [
+        "Check enrolment status and place of study.",
+        "Bring student credentials and ID or a travel document to HKPM. Check local full-time eligibility separately for HK Phil."
+      ],
+      "pitfalls_or_warnings": [
+        "不能凭国籍代替就读地或在读身份。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫及港乐普通学生票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "museum_nonlocal_student_proof": true,
+        "concert_local_fulltime": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/en/faqs",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "Local and non-local Student Card (or equivalent)"
+        },
+        {
+          "url": "https://www.hkphil.org/what-s-on/tickets/order-now",
+          "publisher": "香港管弦乐团",
+          "tier": "S1",
+          "excerpt": "local full-time students"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.joyyou-visitor",
+      "domain": "booking_rules",
+      "subtopic": "local_transport",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港逛馆长者优惠可直接延伸到交通吗？",
+      "title_en": "Does a Hong Kong museum concession qualify me for senior transport fares?",
+      "summary_zh": "2026年4月3日起的政府长者交通优惠要求年满60岁香港居民使用乐悠咭，普通外国游客不能只凭护照年龄享受此计划。",
+      "summary_en": "The government transport scheme from 3 April 2026 requires Hong Kong residents aged 60+ to use a JoyYou Card. A foreign visitor’s age alone does not qualify.",
+      "applicability": {
+        "who": "长者家庭",
+        "when": "2026-04-03起",
+        "conditions": [
+          "香港政府长者公共交通计划"
+        ],
+        "limitations": [
+          "不判断各营办商独立票种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实香港居民身份和持卡条件。",
+        "核对具体路线是否参加，机场A及NA线路属所列例外。"
+      ],
+      "actionable_steps_en": [
+        "Verify residency and card requirements.",
+        "Check the route. Airport A and NA routes are listed exceptions."
+      ],
+      "pitfalls_or_warnings": [
+        "不判断各营办商独立票种。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港公共交通长者优惠",
+        "venue_en": "JoyYou Card",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港政府长者公共交通计划",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "age_min": 60,
+        "hk_resident": true,
+        "joyyou": true,
+        "excluded": [
+          "A",
+          "NA"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/filemanager/en/content_4712/TD-leaflet-website-Eng.pdf#page=1",
+          "publisher": "香港运输署",
+          "tier": "S1",
+          "excerpt": "Hong Kong residents aged 60 or above must use a JoyYou Card"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.liugong-child",
+      "domain": "booking_rules",
+      "subtopic": "child_ferry",
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "刘公岛外籍儿童只看身高还是也看年龄？",
+      "title_en": "Is height the only child test at Liugong Island?",
+      "summary_zh": "公布规则中，6岁及以下或身高不超过1.2米可免往返船票与景点门票。外籍游客需在售票窗口核验证件后现场预约购票。",
+      "summary_en": "Published criteria waive both the ferry and site ticket for children aged six or under or no taller than 120 cm. Foreign visitors use the ticket window for document checks and booking.",
+      "applicability": {
+        "who": "外籍家庭",
+        "when": "乘船前",
+        "conditions": [
+          "刘公岛儿童优待"
+        ],
+        "limitations": [
+          "不承诺单靠护照照片或线上免票码放行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按年龄和身高分别核对。",
+        "携带儿童有效证件到窗口确认适用票种。"
+      ],
+      "actionable_steps_en": [
+        "Check both age and height.",
+        "Bring the child’s valid ID to the counter to confirm eligibility."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺单靠护照照片或线上免票码放行。"
+      ],
+      "structured_facts": {
+        "venue_zh": "刘公岛景区",
+        "venue_en": "Liugong Island",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "刘公岛儿童优待",
+        "notice_date": "2026-04-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-20",
+            "page_date": "2026-04-20"
+          }
+        ],
+        "free_age_lte": 6,
+        "free_height_cm_lte": 120,
+        "logic": "OR",
+        "foreign_counter": true
+      },
+      "sources": [
+        {
+          "url": "https://qsyxxgk.weihai.gov.cn/art/2026/4/20/art_85585_2871057.html",
+          "publisher": "威海市旅游码头有限责任公司",
+          "tier": "S1",
+          "excerpt": "免往返船票和景点门票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.liugong-senior",
+      "domain": "booking_rules",
+      "subtopic": "senior_ferry",
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "刘公岛老人免景点票还需付船费吗？",
+      "title_en": "Does the Liugong Island senior waiver include the ferry?",
+      "summary_zh": "公告将60周岁以上老人列入免景点门票、进出岛船票31元的类别。外籍及港澳台游客需现场核验证件后预约购票。",
+      "summary_en": "The listed senior category (60周岁以上) waives site admission and charges CNY 31 for the round-trip ferry. Foreign visitors and travellers from Hong Kong, Macao and Taiwan should have their documents and eligibility checked at the ticket window.",
+      "applicability": {
+        "who": "年长游客",
+        "when": "登岛前",
+        "conditions": [
+          "刘公岛船票与景点票"
+        ],
+        "limitations": [
+          "公告没有保证任何外籍证件都可直接享受。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先到售票窗口核实证件和优惠资格。",
+        "符合条件也须单列船费。"
+      ],
+      "actionable_steps_en": [
+        "Verify your documents and eligibility at the counter.",
+        "Budget for the ferry even when site entry is waived."
+      ],
+      "pitfalls_or_warnings": [
+        "公告没有保证任何外籍证件都可直接享受。"
+      ],
+      "structured_facts": {
+        "venue_zh": "刘公岛景区",
+        "venue_en": "Liugong Island",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "刘公岛船票与景点票",
+        "notice_date": "2026-04-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-20",
+            "page_date": "2026-04-20"
+          }
+        ],
+        "site_fee_if_eligible": 0,
+        "ferry_cny_if_eligible": 31,
+        "foreign_automatic": null
+      },
+      "sources": [
+        {
+          "url": "https://qsyxxgk.weihai.gov.cn/art/2026/4/20/art_85585_2871057.html",
+          "publisher": "威海市旅游码头有限责任公司",
+          "tier": "S1",
+          "excerpt": "免景点门票，进出岛船票31元"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.macao-age",
+      "domain": "booking_rules",
+      "subtopic": "museum_waiver",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门博物馆免票年龄和本地居民资格怎样区分？",
+      "title_en": "How do Macao Museum age waivers differ from resident entry?",
+      "summary_zh": "大炮台澳门博物馆名录将12岁及以下、65岁及以上与持澳门居民身份证者分别列为免费类别。没有写明外籍年龄核验的具体文件。",
+      "summary_en": "The museum at Mount Fortress lists ages 12 and under, ages 65 and over, and Macao resident ID holders as separate free categories. The directory does not specify foreign proof of age.",
+      "applicability": {
+        "who": "家庭游客",
+        "when": "参观前",
+        "conditions": [
+          "大炮台澳门博物馆"
+        ],
+        "limitations": [
+          "不套用澳门大赛车博物馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对馆址为澳门博物馆前地112号。",
+        "带年龄证明向馆方确认。"
+      ],
+      "actionable_steps_en": [
+        "Check for 112 Praceta do Museu de Macau.",
+        "Ask staff to check acceptable proof of age."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用澳门大赛车博物馆。"
+      ],
+      "structured_facts": {
+        "venue_zh": "澳门博物馆",
+        "venue_en": "Macao Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "大炮台澳门博物馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "free_lte": 12,
+        "free_gte": 65,
+        "foreign_proof": null
+      },
+      "sources": [
+        {
+          "url": "https://www.museums.gov.mo/chis/museums.html",
+          "publisher": "澳门的博物馆官方名录",
+          "tier": "S1",
+          "excerpt": "12岁或以下儿童、65岁或以上长者"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.ngong-family",
+      "domain": "booking_rules",
+      "subtopic": "child_escort",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "昂坪缆车，14岁哥哥可以带11岁弟弟吗？",
+      "title_en": "Can a 14-year-old accompany an 11-year-old on Ngong Ping?",
+      "summary_zh": "0至2岁免费，3至11岁适用儿童价。未满12岁须有年满15岁的人陪同，工作人员可要求年龄证明。",
+      "summary_en": "Ages 0–2 ride free and ages 3–11 qualify for child fares. Under-12s need someone aged at least 15. Age evidence may be requested.",
+      "applicability": {
+        "who": "家庭游客",
+        "when": "乘车前",
+        "conditions": [
+          "昂坪普通客票"
+        ],
+        "limitations": [
+          "不承诺任意形式证明、包厢票价相同条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按乘车日年龄确认票种。",
+        "安排符合年龄的陪同人并准备年龄证明。"
+      ],
+      "actionable_steps_en": [
+        "Check age on the ride date.",
+        "Arrange an eligible companion and bring age evidence."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺任意形式证明、包厢票价相同条件。"
+      ],
+      "structured_facts": {
+        "venue_zh": "昂坪360",
+        "venue_en": "Ngong Ping 360",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "昂坪普通客票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "child": [
+          3,
+          11
+        ],
+        "escort_min": 15
+      },
+      "sources": [
+        {
+          "url": "https://www.np360.com.hk/en/tickets-promotions/tickets-tours/cable-car-tickets",
+          "publisher": "昂坪360",
+          "tier": "S1",
+          "excerpt": "children under 12 years of age must be accompanied"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.ngong-senior",
+      "domain": "booking_rules",
+      "subtopic": "residency",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "昂坪360普通长者票只看护照年龄吗？",
+      "title_en": "Is a passport showing age sufficient for the Ngong Ping senior fare?",
+      "summary_zh": "常规长者票限香港居民，须持有效乐悠咭或香港长者咭。外国游客仅凭护照年龄不能据此使用。",
+      "summary_en": "The standard senior fare requires Hong Kong residency and a valid JoyYou Card or Hong Kong Senior Citizen Card. A tourist passport by itself does not qualify.",
+      "applicability": {
+        "who": "长者",
+        "when": "购票前",
+        "conditions": [
+          "昂坪360常规缆车长者票"
+        ],
+        "limitations": [
+          "不沿用限时促销证明条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查常规票还是特别促销。",
+        "无指定证明按普通票预算。"
+      ],
+      "actionable_steps_en": [
+        "Distinguish regular fares from promotions.",
+        "Plan for regular pricing without the listed proof."
+      ],
+      "pitfalls_or_warnings": [
+        "不沿用限时促销证明条件。"
+      ],
+      "structured_facts": {
+        "venue_zh": "昂坪360",
+        "venue_en": "Ngong Ping 360",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "昂坪360常规缆车长者票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "hk_resident": true,
+        "proof": [
+          "乐悠咭",
+          "香港长者咭"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.np360.com.hk/en/tickets-promotions/tickets-tours/cable-car-tickets",
+          "publisher": "昂坪360",
+          "tier": "S1",
+          "excerpt": "Senior fare is only applicable to Hong Kong residents"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.shenzhen-senior",
+      "domain": "booking_rules",
+      "subtopic": "resident_scope",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳外籍长者住在当地就能免费乘地铁吗？",
+      "title_en": "Does living in Shenzhen make a foreign senior eligible for free metro rides?",
+      "summary_zh": "深圳民政答复说明，所列敬老优待覆盖在深居住的符合条件老人，包括港澳台老人，外籍老人暂不适用该项政策。",
+      "summary_en": "Shenzhen Civil Affairs includes eligible residents from Hong Kong, Macao and Taiwan but says this scheme does not currently cover foreign seniors.",
+      "applicability": {
+        "who": "外国长者",
+        "when": "家庭出行前",
+        "conditions": [
+          "深圳市敬老乘车优待"
+        ],
+        "limitations": [
+          "仅指这项市级优待，景区另有规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分外国护照和港澳台居民居住证。",
+        "没有其他有效优待时准备常规车费。"
+      ],
+      "actionable_steps_en": [
+        "Distinguish a foreign passport from a residence card for Hong Kong, Macao or Taiwan residents.",
+        "Budget the normal fare unless separately eligible."
+      ],
+      "pitfalls_or_warnings": [
+        "仅指这项市级优待，景区另有规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "深圳敬老优待",
+        "venue_en": "Shenzhen senior concessions",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "深圳市敬老乘车优待",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": "2025-07-11"
+          }
+        ],
+        "foreign_eligible": false,
+        "automatic_by_residence": false
+      },
+      "sources": [
+        {
+          "url": "https://mzj.sz.gov.cn/szmz/pc/zmhd/ywzsk/sbgc/content/post_12274248.html",
+          "publisher": "深圳市民政局",
+          "tier": "S1",
+          "excerpt": "外籍老人暂时无法享受我市敬老优惠待遇"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.stone-wednesday",
+      "domain": "booking_rules",
+      "subtopic": "student_fallback",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "留学生参观北京石刻馆，周三免费票怎么拿？",
+      "title_en": "How can an international student try for Wednesday admission at Beijing’s stone museum?",
+      "summary_zh": "石刻馆学生票排除留学生。周三200个免费名额从上周三17:00开始预约；古钟馆的周三前200名按现场售票处取票顺序。",
+      "summary_en": "The stone museum excludes international students from student pricing. Its 200 Wednesday places open the previous Wednesday at 17:00. The bell museum instead counts the first 200 tickets collected on site.",
+      "applicability": {
+        "who": "成年留学生",
+        "when": "周三参观",
+        "conditions": [
+          "石刻馆学生与周三名额"
+        ],
+        "limitations": [
+          "两馆额度独立，未明确护照在线录入方式。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在石刻馆官微查周三票。",
+        "售完链接不显示，另查普通票。"
+      ],
+      "actionable_steps_en": [
+        "Check the stone museum’s official WeChat for Wednesday tickets.",
+        "If the link has gone after sellout, check standard tickets."
+      ],
+      "pitfalls_or_warnings": [
+        "两馆额度独立，未明确护照在线录入方式。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京石刻艺术博物馆",
+        "venue_en": "Beijing Stone Carving Art Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "石刻馆学生与周三名额",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": "2025-08-20",
+            "page_date": "2025-08-20"
+          }
+        ],
+        "quota": 200,
+        "release": "上周三17:00",
+        "student_excludes_international": true
+      },
+      "sources": [
+        {
+          "url": "https://www.bjstoneartmuseum.org.cn/CN/service/canguanmenpiao/",
+          "publisher": "北京石刻艺术博物馆",
+          "tier": "S1",
+          "excerpt": "每周三200名观众免费参观"
+        },
+        {
+          "url": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1729028/1729037/1729027/743736573/index.html",
+          "publisher": "北京市文物局",
+          "tier": "S1",
+          "excerpt": "每周三前200名观众免费参观"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a19.booking_rules.tower-family",
+      "domain": "booking_rules",
+      "subtopic": "foreign_child",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "正阳门城楼外国儿童免费，家长还要约吗？",
+      "title_en": "Do parents need reservations with a foreign child at Zhengyangmen?",
+      "summary_zh": "未满18岁含外籍人士预约后可凭有效证件原件免费参观。未满14岁须成人陪同，两人均须按规定预约。",
+      "summary_en": "Under-18s including foreign visitors enter free with a reservation and original valid ID. Under-14s need an adult. Both must book.",
+      "applicability": {
+        "who": "外籍家庭",
+        "when": "按预约时段",
+        "conditions": [
+          "正阳门城楼"
+        ],
+        "limitations": [
+          "成人票资格单独判断，箭楼另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "非内地游客可用护照实名预约。",
+        "带原证件、凭证按时段到城楼西门。"
+      ],
+      "actionable_steps_en": [
+        "Book each non-mainland visitor with an accepted ID such as a passport.",
+        "Take the original ID and booking proof to the west entrance."
+      ],
+      "pitfalls_or_warnings": [
+        "成人票资格单独判断，箭楼另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "正阳门城楼",
+        "venue_en": "Zhengyangmen Gate Tower",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "正阳门城楼",
+        "notice_date": "2026-07-27",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-27",
+            "page_date": "2026-07-27"
+          }
+        ],
+        "free_under": 18,
+        "adult_under": 14,
+        "passport": true
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html",
+          "publisher": "北京市政府（北京发布）",
+          "tier": "S1",
+          "excerpt": "含港澳台居民及外籍人士"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.huangling-activation",
+      "domain": "booking_rules",
+      "subtopic": "huangling-activation",
+      "cities": [
+        "wuyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "篁岭门票激活后能退或再进吗？",
+      "title_en": "Can I leave Huangling and use the same ticket again?",
+      "summary_zh": "官网这款票限当日当次使用，激活后不可退票。",
+      "summary_en": "This website ticket covers a single visit on the day and becomes non-refundable once activated.",
+      "applicability": {
+        "who": "散客",
+        "when": "入园或离场前",
+        "conditions": [
+          "篁岭官网单次票"
+        ],
+        "limitations": [
+          "不承诺激活前无条件退款，不推断激活节点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认同行者和游览安排。",
+        "离场前向检票口确认下一次入园需要的票。"
+      ],
+      "actionable_steps_en": [
+        "Settle your plans before activation.",
+        "Ask the gate what you need for another visit before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺激活前无条件退款，不推断激活节点。"
+      ],
+      "structured_facts": {
+        "venue_zh": "婺源篁岭",
+        "venue_en": "Huangling Village",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "篁岭官网单次票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "uses": 1,
+        "refundable_after_activation": false
+      },
+      "sources": [
+        {
+          "url": "https://www.wyhl.cc/site/wyhl/zxyy/pwyd/detail2026-07-28-2.html",
+          "publisher": "婺源篁岭",
+          "tier": "S1",
+          "excerpt": "门票当日当次有效，一经激活不可退票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.huangling-drift",
+      "domain": "booking_rules",
+      "subtopic": "huangling-drift",
+      "cities": [
+        "wuyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "篁岭漂流和冒险森林能顺路玩吗？",
+      "title_en": "Where are Huangling’s rafting slide and forest course?",
+      "summary_zh": "两项都列在古村索道出站口，滑道漂流和冒险森林穿越各标为收费体验。",
+      "summary_en": "Both activities are listed by the Ancient Village cable car exit. The rafting slide and the forest course are each listed as paid activities.",
+      "applicability": {
+        "who": "携儿童散客",
+        "when": "选体验项目前",
+        "conditions": [
+          "滑道漂流与冒险森林"
+        ],
+        "limitations": [
+          "未公布本日开放、身高或套票减免。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "认准古村索道出口。",
+        "逐项问开放状态、费用和儿童条件。"
+      ],
+      "actionable_steps_en": [
+        "Find the Ancient Village exit.",
+        "Check availability, fees and child eligibility for each activity."
+      ],
+      "pitfalls_or_warnings": [
+        "未公布本日开放、身高或套票减免。"
+      ],
+      "structured_facts": {
+        "venue_zh": "婺源篁岭",
+        "venue_en": "Huangling Village",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "滑道漂流与冒险森林",
+        "notice_date": "2023-08-16",
+        "source_dates": [
+          {
+            "notice_date": "2023-08-16",
+            "page_date": "2023-08-16"
+          },
+          {
+            "notice_date": "2023-08-16",
+            "page_date": "2023-08-16"
+          }
+        ],
+        "paid": [
+          "滑道漂流",
+          "冒险森林"
+        ],
+        "height_limit": null
+      },
+      "sources": [
+        {
+          "url": "https://wyhl.cc/wzhl/xxyl/detail2023-08-16-45.html",
+          "publisher": "婺源篁岭",
+          "tier": "S1",
+          "excerpt": "漂流体验（收费项目）"
+        },
+        {
+          "url": "https://wyhl.cc/wzhl/xxyl/detail2023-08-16-46.html",
+          "publisher": "婺源篁岭",
+          "tier": "S1",
+          "excerpt": "体验项目：从林穿越（收费项目）"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.huangling-paper",
+      "domain": "booking_rules",
+      "subtopic": "huangling-paper",
+      "cities": [
+        "wuyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "篁岭官网购票后到哪换票？",
+      "title_en": "How do I redeem a Huangling website order?",
+      "summary_zh": "此商品要求本人用实名手机号到现场购票窗口换纸质票，再检票入园。",
+      "summary_en": "This website product requires your own registered mobile number to exchange the order for a paper ticket at the on-site ticket window.",
+      "applicability": {
+        "who": "官网购票人",
+        "when": "入园前",
+        "conditions": [
+          "官网篁岭景区门票"
+        ],
+        "limitations": [
+          "境外号码、护照代换和截图直入未获确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对订单手机号。",
+        "无法提供时先咨询窗口再排检票队。"
+      ],
+      "actionable_steps_en": [
+        "Check the phone number on your order.",
+        "If you cannot supply it, ask the ticket window before joining the entrance queue."
+      ],
+      "pitfalls_or_warnings": [
+        "境外号码、护照代换和截图直入未获确认。"
+      ],
+      "structured_facts": {
+        "venue_zh": "婺源篁岭",
+        "venue_en": "Huangling Village",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "官网篁岭景区门票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "paper_exchange": true,
+        "foreign_mobile_accepted": null
+      },
+      "sources": [
+        {
+          "url": "https://www.wyhl.cc/site/wyhl/zxyy/pwyd/detail2026-07-28-2.html",
+          "publisher": "婺源篁岭",
+          "tier": "S1",
+          "excerpt": "线上购买门票后需凭本人实名手机号到现场购票窗口兑换纸质票检票入园"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.huangling-zip",
+      "domain": "booking_rules",
+      "subtopic": "huangling-zip",
+      "cities": [
+        "wuyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "篁岭极速溜索从哪里参加？",
+      "title_en": "Where should I look for Huangling’s zip line?",
+      "summary_zh": "官网把极速溜索列为垒心桥头的收费体验。不要把往返索道当作溜索凭证。",
+      "summary_en": "Huangling lists the zip line as a paid experience at the end of Leixin Bridge. A cable car return ticket alone does not establish eligibility.",
+      "applicability": {
+        "who": "体验游客",
+        "when": "现场选项目时",
+        "conditions": [
+          "极速溜索"
+        ],
+        "limitations": [
+          "未确认桥哪一侧、即时开放或年龄体重门槛。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找垒心桥头的项目标识。",
+        "先查运行和参与限制再付费。"
+      ],
+      "actionable_steps_en": [
+        "Look for the activity sign at Leixin Bridge.",
+        "Confirm operation and eligibility before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认桥哪一侧、即时开放或年龄体重门槛。"
+      ],
+      "structured_facts": {
+        "venue_zh": "婺源篁岭",
+        "venue_en": "Huangling Village",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "极速溜索",
+        "notice_date": "2023-08-16",
+        "source_dates": [
+          {
+            "notice_date": "2023-08-16",
+            "page_date": "2023-08-16"
+          }
+        ],
+        "paid": true,
+        "access_zh": "垒心桥头"
+      },
+      "sources": [
+        {
+          "url": "https://wyhl.cc/wzhl/xxyl/detail2023-08-16-47.html",
+          "publisher": "婺源篁岭",
+          "tier": "S1",
+          "excerpt": "位置：垒心桥头"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.jiuhua-bus",
+      "domain": "booking_rules",
+      "subtopic": "jiuhua-bus",
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "九华山下山客流积压时去哪里确认调车？",
+      "title_en": "Where are extra downhill buses staged at Mount Jiuhua?",
+      "summary_zh": "九华山2019年高峰客流预案规定，下山游客积压时车辆调至迎仙桥停车场载客下山。",
+      "summary_en": "Jiuhua’s 2019 crowd plan directs vehicles to Yingxian Bridge car park to take visitors down when downhill queues build up.",
+      "applicability": {
+        "who": "滞留下山乘客",
+        "when": "启动高峰预案并发生下山积压",
+        "conditions": [
+          "九华山应急下山车"
+        ],
+        "limitations": [
+          "不作日常固定站点或保底末班车承诺。",
+          "先确认现场是否仍按2019年预案执行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认是否实施集中调车。",
+        "听从现场指引到指定队列。"
+      ],
+      "actionable_steps_en": [
+        "Ask if the emergency transfer is active.",
+        "Follow staff to the assigned queue."
+      ],
+      "pitfalls_or_warnings": [
+        "不作日常固定站点或保底末班车承诺。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九华山风景区",
+        "venue_en": "Mount Jiuhua",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "九华山应急下山车",
+        "notice_date": "2019-01-31",
+        "source_dates": [
+          {
+            "notice_date": "2019-01-31",
+            "page_date": "2019-01-31"
+          }
+        ],
+        "staging_zh": "迎仙桥停车场",
+        "departure_time": null
+      },
+      "sources": [
+        {
+          "url": "https://www.jiuhuashan.gov.cn/file_cz/54/202408/2024082315d1705236474c17a057c01236386f34.pdf#page=13",
+          "publisher": "九华山风景区管理委员会",
+          "tier": "S1",
+          "excerpt": "车辆调配至迎仙桥停车场，载客下山"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.jiuhua-emergency-refund",
+      "domain": "booking_rules",
+      "subtopic": "jiuhua-emergency-refund",
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "九华山应急改走步道，索道票怎么办？",
+      "title_en": "Can I recover an unused Jiuhua lift fare after an emergency diversion?",
+      "summary_zh": "九华山2019年高峰客流预案要求，已买索道票、因紧急情况改为步行上下山的，由索道或缆车公司及时退票。",
+      "summary_en": "Jiuhua’s 2019 crowd plan requires the lift operator to refund tickets promptly when an emergency forces a ticket holder to walk up or down.",
+      "applicability": {
+        "who": "已购索道票游客",
+        "when": "应急分流实际发生后",
+        "conditions": [
+          "紧急改步行的索道票"
+        ],
+        "limitations": [
+          "未说明自愿改行退费、到账时间或大门票退款。",
+          "先确认现场是否仍按2019年预案执行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留原票和分流通知。",
+        "向运营方说明未乘区段。"
+      ],
+      "actionable_steps_en": [
+        "Keep the ticket and diversion notice.",
+        "Show the operator which leg you missed."
+      ],
+      "pitfalls_or_warnings": [
+        "未说明自愿改行退费、到账时间或大门票退款。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九华山风景区",
+        "venue_en": "Mount Jiuhua",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紧急改步行的索道票",
+        "notice_date": "2019-01-31",
+        "source_dates": [
+          {
+            "notice_date": "2019-01-31",
+            "page_date": "2019-01-31"
+          }
+        ],
+        "emergency_walk_refund": true,
+        "settlement_time": null
+      },
+      "sources": [
+        {
+          "url": "https://www.jiuhuashan.gov.cn/file_cz/54/202408/2024082315d1705236474c17a057c01236386f34.pdf#page=13",
+          "publisher": "九华山风景区管理委员会",
+          "tier": "S1",
+          "excerpt": "对已购买索道票因紧急情况而步行上、下山的"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.jiuhua-red",
+      "domain": "booking_rules",
+      "subtopic": "jiuhua-red",
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "九华山红色预警时还能买核心区票吗？",
+      "title_en": "Where can I go during a Jiuhua red alert?",
+      "summary_zh": "九华山2019年高峰客流预案规定，一级红色预警时核心区停卖门票，分流方向包括地藏圣像和花台。",
+      "summary_en": "Jiuhua’s 2019 crowd plan suspends core ticket sales under a level-one red alert and directs visitors to the Ksitigarbha statue area and Huatai.",
+      "applicability": {
+        "who": "现场购票者",
+        "when": "一级客流预警期间",
+        "conditions": [
+          "九华山核心区门票"
+        ],
+        "limitations": [
+          "不能推断分流景区免费、原票通用或有余位。",
+          "先确认现场是否仍按2019年预案执行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看景区是否解除预警。",
+        "改去花台前另查开放与票种。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the alert has been lifted.",
+        "Check Huatai access and tickets separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不能推断分流景区免费、原票通用或有余位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九华山风景区",
+        "venue_en": "Mount Jiuhua",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "九华山核心区门票",
+        "notice_date": "2019-01-31",
+        "source_dates": [
+          {
+            "notice_date": "2019-01-31",
+            "page_date": "2019-01-31"
+          }
+        ],
+        "level": 1,
+        "core_sales": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jiuhuashan.gov.cn/file_cz/54/202408/2024082315d1705236474c17a057c01236386f34.pdf#page=11",
+          "publisher": "九华山风景区管理委员会",
+          "tier": "S1",
+          "excerpt": "核心景区暂停售票，欢迎到地藏圣像景区和花台景区"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.raft-piers",
+      "domain": "booking_rules",
+      "subtopic": "raft-piers",
+      "cities": [
+        "wuyishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "九曲溪竹筏接送车怎样定上下客点？",
+      "title_en": "Where should a driver drop me off and collect me for a Nine Bend raft?",
+      "summary_zh": "省发改委列明的单次竹筏运输方向为星村码头至武夷宫码头，乘坐自愿、单独售票。",
+      "summary_en": "The published raft service runs from Xingcun Pier to Wuyi Palace Pier. It is optional and sold separately.",
+      "applicability": {
+        "who": "竹筏乘客",
+        "when": "预约接送前",
+        "conditions": [
+          "九曲溪竹筏运输"
+        ],
+        "limitations": [
+          "不能推断反向发筏或私车可直达码头。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去程按星村码头核对筏票。",
+        "约接人前再查武夷宫码头的车辆通行范围。"
+      ],
+      "actionable_steps_en": [
+        "Verify Xingcun Pier on the rafting order.",
+        "Check vehicle access around Wuyi Palace Pier before arranging collection."
+      ],
+      "pitfalls_or_warnings": [
+        "不能推断反向发筏或私车可直达码头。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九曲溪竹筏",
+        "venue_en": "Nine Bend Stream bamboo raft",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "九曲溪竹筏运输",
+        "notice_date": "2021-10-09",
+        "source_dates": [
+          {
+            "notice_date": "2021-10-09",
+            "page_date": "2021-10-11"
+          }
+        ],
+        "from_zh": "星村码头",
+        "to_zh": "武夷宫码头",
+        "standalone_sale": true
+      },
+      "sources": [
+        {
+          "url": "https://fgw.fj.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202110/t20211011_5702240.htm",
+          "publisher": "福建省发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "从星村码头至武夷宫码头，含资源有偿使用费"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.reserve-sampling",
+      "domain": "booking_rules",
+      "subtopic": "reserve-sampling",
+      "cities": [
+        "wuyishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武夷山研学团能采标本或临停拍野生动物吗？",
+      "title_en": "Can my Wuyishan field trip collect specimens or stop for wildlife?",
+      "summary_zh": "保护区内采标本需先获允许。行车见野生动物不可在道路上随意停车，应保持距离。",
+      "summary_en": "Collecting specimens in the reserve requires permission. Drivers should keep their distance and avoid stopping on the road for wildlife.",
+      "applicability": {
+        "who": "研学团队",
+        "when": "行前排活动时",
+        "conditions": [
+          "保护区自然观察"
+        ],
+        "limitations": [
+          "门票不能代替采集许可，不承诺可获取许可。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前核实采集许可。",
+        "改作不干扰动物的观察记录。"
+      ],
+      "actionable_steps_en": [
+        "Verify collection permission before the trip.",
+        "Observe without disturbing wildlife."
+      ],
+      "pitfalls_or_warnings": [
+        "门票不能代替采集许可，不承诺可获取许可。"
+      ],
+      "structured_facts": {
+        "venue_zh": "武夷山国家公园",
+        "venue_en": "Wuyishan National Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "保护区自然观察",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "sampling_permission": true,
+        "arbitrary_road_stops": false
+      },
+      "sources": [
+        {
+          "url": "https://wysgjgy.fj.gov.cn/aqxz/ykaq/",
+          "publisher": "武夷山国家公园管理局",
+          "tier": "S1",
+          "excerpt": "未经允许不能在保护区内采集标本"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.reserve-stream",
+      "domain": "booking_rules",
+      "subtopic": "reserve-stream",
+      "cities": [
+        "wuyishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武夷山保护区可加溪钓或涉水过溪吗？",
+      "title_en": "Can I add fishing and stream crossings in the Wuyishan reserve?",
+      "summary_zh": "保护区游客须知要求不钓鱼、不涉水或横跨溪流。",
+      "summary_en": "The reserve asks visitors to refrain from fishing, wading and crossing streams.",
+      "applicability": {
+        "who": "亲子户外游客",
+        "when": "设计行程时",
+        "conditions": [
+          "自然保护区溪流体验"
+        ],
+        "limitations": [
+          "不外推到区外经营场所或核准竹筏项目。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "删去野钓环节。",
+        "向管理人员确认无需涉水的开放路线。"
+      ],
+      "actionable_steps_en": [
+        "Drop the fishing stop.",
+        "Ask staff for an open route without stream crossings."
+      ],
+      "pitfalls_or_warnings": [
+        "不外推到区外经营场所或核准竹筏项目。"
+      ],
+      "structured_facts": {
+        "venue_zh": "武夷山国家公园",
+        "venue_en": "Wuyishan National Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "自然保护区溪流体验",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "fishing": false,
+        "wading": false
+      },
+      "sources": [
+        {
+          "url": "https://wysgjgy.fj.gov.cn/aqxz/ykaq/",
+          "publisher": "武夷山国家公园管理局",
+          "tier": "S1",
+          "excerpt": "请勿在保护区内钓鱼, 涉水或横跨溪流"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.tiantai-capacity",
+      "domain": "booking_rules",
+      "subtopic": "tiantai-capacity",
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天台或百岁宫人满时，上下行如何调整？",
+      "title_en": "Does a lift ticket guarantee an ascent at Tiantai or Baisui Palace?",
+      "summary_zh": "九华山2019年高峰客流预案要求，百岁宫或天台达到瞬时容量上限即停上行载客。下行积压时工作人员会引导步行下撤。",
+      "summary_en": "Under Jiuhua’s 2019 crowd plan, at instantaneous capacity, uphill rides stop at the affected Baisui Palace or Tiantai area. Staff may direct passengers downhill on foot if descent queues build up.",
+      "applicability": {
+        "who": "索道或缆车乘客",
+        "when": "高峰管控生效时",
+        "conditions": [
+          "百岁宫或天台运载"
+        ],
+        "limitations": [
+          "不自行走封闭步道，不外推到花台。",
+          "先确认现场是否仍按2019年预案执行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认所在线路和方向。",
+        "行动不便者先向站方说明。"
+      ],
+      "actionable_steps_en": [
+        "Check the line and direction.",
+        "Tell station staff about any mobility needs before moving."
+      ],
+      "pitfalls_or_warnings": [
+        "不自行走封闭步道，不外推到花台。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九华山风景区",
+        "venue_en": "Mount Jiuhua",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "百岁宫或天台运载",
+        "notice_date": "2019-01-31",
+        "source_dates": [
+          {
+            "notice_date": "2019-01-31",
+            "page_date": "2019-01-31"
+          }
+        ],
+        "capacity_stops_ascent": true
+      },
+      "sources": [
+        {
+          "url": "https://www.jiuhuashan.gov.cn/file_cz/54/202408/2024082315d1705236474c17a057c01236386f34.pdf#page=13",
+          "publisher": "九华山风景区管理委员会",
+          "tier": "S1",
+          "excerpt": "当百岁宫或天台景区游客量达到最大瞬时承载量时，应立即"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.tongmu-stay",
+      "domain": "booking_rules",
+      "subtopic": "tongmu-stay",
+      "cities": [
+        "wuyishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "桐木过夜可以直接睡在停车场吗？",
+      "title_en": "Can I stay overnight at a Tongmu parking area?",
+      "summary_zh": "管理局没有对外露营场所，停车场、野餐场地和路边停车带不能露营或停放车辆过夜。访客中心可受理桐木三港小区住宿预订。",
+      "summary_en": "The park authority offers no public campsites. Overnight parking and camping are barred at car parks, picnic areas and roadside bays. The visitor centre takes lodging enquiries for Sangang in Tongmu.",
+      "applicability": {
+        "who": "自驾游客",
+        "when": "留宿前",
+        "conditions": [
+          "武夷山保护区桐木住宿"
+        ],
+        "limitations": [
+          "住宿预订不能证明获准入区，余房未知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向访客中心询问三港住宿。",
+        "另外确认入区资格和交通。"
+      ],
+      "actionable_steps_en": [
+        "Ask the visitor centre for Sangang lodging.",
+        "Check access and transport separately."
+      ],
+      "pitfalls_or_warnings": [
+        "住宿预订不能证明获准入区，余房未知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "武夷山国家公园",
+        "venue_en": "Wuyishan National Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "武夷山保护区桐木住宿",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "stay_zh": "三港小区",
+        "overnight_parking": false
+      },
+      "sources": [
+        {
+          "url": "https://wysgjgy.fj.gov.cn/aqxz/ykaq/",
+          "publisher": "武夷山国家公园管理局",
+          "tier": "S1",
+          "excerpt": "可通过武夷山国家公园访客中心（0599－5272021）预订三港小区的住宿"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.bell-combo",
+      "domain": "booking_rules",
+      "subtopic": "bell-combo",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京钟楼和鼓楼有单楼票吗？",
+      "title_en": "Separate Bell and Drum Tower tickets in Beijing",
+      "summary_zh": "北京市英文网列钟楼单票10元、鼓楼单票20元，两楼联票30元。用北京钟鼓楼公众号核对要登的楼和票种。",
+      "summary_en": "Beijing lists CNY 10 for the Bell Tower, 20 for the Drum Tower and 30 for both. Check the selected towers on the 北京钟鼓楼 WeChat account.",
+      "applicability": {
+        "who": "散客",
+        "when": "选择两楼票种时",
+        "conditions": [
+          "北京钟楼和鼓楼有单楼票吗？"
+        ],
+        "limitations": [
+          "单楼票不可推断覆盖另一楼。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京市英文网列钟楼单票10元、鼓楼单票20元，两楼联票30元。",
+        "用北京钟鼓楼公众号核对要登的楼和票种。"
+      ],
+      "actionable_steps_en": [
+        "Beijing lists CNY 10 for the Bell Tower, 20 for the Drum Tower and 30 for both.",
+        "Check the selected towers on the 北京钟鼓楼 WeChat account."
+      ],
+      "pitfalls_or_warnings": [
+        "单楼票不可推断覆盖另一楼。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京钟鼓楼",
+        "venue_en": "Beijing Bell and Drum Towers",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京钟楼和鼓楼有单楼票吗？",
+        "notice_date": "2026-07-28",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-28",
+            "page_date": "2026-07-28"
+          }
+        ],
+        "bell": 10,
+        "drum": 20,
+        "both": 30,
+        "currency": "CNY"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/travellinginbeijing/events/202607/t20260728_4794062.html",
+          "publisher": "北京市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "Joint ticket for the Bell and Drum Towers"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.brewery-works",
+      "domain": "booking_rules",
+      "subtopic": "brewery-works",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛啤酒博物馆冬季改造与馆外店铺",
+      "title_en": "Tsingtao Beer Museum renovation and street shops",
+      "summary_zh": "公告计划2026年12月1日闭馆改造，登州路馆外1903面包坊、文创店照常营业。预计2027年2月21日先开放部分区域，6月下旬整体开放，须等后续公告。",
+      "summary_en": "The closure notice starts renovations on 1 December 2026. The 1903 bakery and souvenir shop outside on Dengzhou Road remain in business. Partial reopening is projected for 21 February 2027 and full access for late June. Verify the next notice.",
+      "applicability": {
+        "who": "参观者",
+        "when": "2026年12月起改造期",
+        "conditions": [
+          "青岛啤酒博物馆冬季改造与馆外店铺"
+        ],
+        "limitations": [
+          "预计日期不可作为保证，店铺营业不代表可参观展馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "公告计划2026年12月1日闭馆改造，登州路馆外1903面包坊、文创店照常营业。",
+        "预计2027年2月21日先开放部分区域，6月下旬整体开放，须等后续公告。"
+      ],
+      "actionable_steps_en": [
+        "The closure notice starts renovations on 1 December 2026. The 1903 bakery and souvenir shop outside on Dengzhou Road remain in business.",
+        "Partial reopening is projected for 21 February 2027 and full access for late June. Verify the next notice."
+      ],
+      "pitfalls_or_warnings": [
+        "预计日期不可作为保证，店铺营业不代表可参观展馆。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛啤酒博物馆",
+        "venue_en": "Tsingtao Beer Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青岛啤酒博物馆冬季改造与馆外店铺",
+        "notice_date": "2026-11-15",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-15",
+            "page_date": "2026-11-15"
+          }
+        ],
+        "closure_start": "2026-12-01",
+        "partial_estimate": "2027-02-21",
+        "full_estimate": "2027-06-late"
+      },
+      "sources": [
+        {
+          "url": "https://www.tsingtaomuseum.com/articleTitleCus/2122502967174803458?viewName=newDetail",
+          "publisher": "青岛啤酒博物馆",
+          "tier": "S1",
+          "excerpt": "预计2027年2月21日部分区域先行恢复开放，2027年6月下旬整体对外开放"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.fireboat-sign",
+      "domain": "booking_rules",
+      "subtopic": "fireboat-sign",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "葛量洪号灭火轮听障团体预约",
+      "title_en": "Fireboat tours with sign interpretation",
+      "summary_zh": "听障人士手语传译导赏每月两场，每场约一小时。每场20人先到先得，向馆方预约专线3580 6770确认。",
+      "summary_en": "Two interpreted tours per month serve visitors with hearing impairments. Each lasts about an hour. Each fits 20 in booking order. Check with the gallery on 3580 6770.",
+      "applicability": {
+        "who": "听障参观团体",
+        "when": "预约特别导赏时",
+        "conditions": [
+          "葛量洪号灭火轮听障团体预约"
+        ],
+        "limitations": [
+          "未确认具体手语语种，不推断每场均可传译。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "听障人士手语传译导赏每月两场，每场约一小时。",
+        "每场20人先到先得，向馆方预约专线3580 6770确认。"
+      ],
+      "actionable_steps_en": [
+        "Two interpreted tours per month serve visitors with hearing impairments. Each lasts about an hour.",
+        "Each fits 20 in booking order. Check with the gallery on 3580 6770."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认具体手语语种，不推断每场均可传译。"
+      ],
+      "structured_facts": {
+        "venue_zh": "葛量洪号灭火轮展览馆",
+        "venue_en": "Fireboat Alexander Grantham Exhibition Gallery",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "葛量洪号灭火轮听障团体预约",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "per_month": 2,
+        "capacity": 20,
+        "sign_language": null
+      },
+      "sources": [
+        {
+          "url": "https://hk.history.museum/en/web/mh/about-us/fireboat-alexander-grantham-exhibition-gallery.html",
+          "publisher": "香港历史博物馆",
+          "tier": "S1",
+          "excerpt": "Sign Interpretation Guided Tours (Two sessions per month)"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.fireboat-weekend",
+      "domain": "booking_rules",
+      "subtopic": "fireboat-weekend",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "葛量洪号灭火轮散客免费导赏名额",
+      "title_en": "Walk-in tours aboard the Fireboat Alexander Grantham",
+      "summary_zh": "周六、周日及公众假期免费散客导赏只用粤语，列14:30和16:00。每场约一小时，20人先到先得，出发前核实有无变动。",
+      "summary_en": "Free public tours are in Cantonese only at 14:30 and 16:00 on weekends and public holidays. Each lasts about an hour and admits the first 20 visitors. Check for changes.",
+      "applicability": {
+        "who": "散客",
+        "when": "周末及公众假期",
+        "conditions": [
+          "葛量洪号灭火轮散客免费导赏名额"
+        ],
+        "limitations": [
+          "免费入场不等于预留导赏，可能无预告取消。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认可参加粤语导赏。",
+        "按公布时段提前到场，每场20人先到先得。"
+      ],
+      "actionable_steps_en": [
+        "Check that a Cantonese-only tour suits you.",
+        "Arrive early for the listed session. The first 20 visitors can join."
+      ],
+      "pitfalls_or_warnings": [
+        "免费入场不等于预留导赏，可能无预告取消。"
+      ],
+      "structured_facts": {
+        "venue_zh": "葛量洪号灭火轮展览馆",
+        "venue_en": "Fireboat Alexander Grantham Exhibition Gallery",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "葛量洪号灭火轮散客免费导赏名额",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "capacity": 20,
+        "sessions": [
+          "14:30",
+          "16:00"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://hk.history.museum/en/web/mh/about-us/fireboat-alexander-grantham-exhibition-gallery.html",
+          "publisher": "香港历史博物馆",
+          "tier": "S1",
+          "excerpt": "can accommodate 20 participants on a first-come, first served basis"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.hkpm-icom",
+      "domain": "booking_rules",
+      "subtopic": "hkpm-icom",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港故宫ICOM会员证可看哪些展？",
+      "title_en": "ICOM access at the Hong Kong Palace Museum",
+      "summary_zh": "持国际博物馆协会会员证可免费参观专题展览。特别展览另购票，可到地下G/F服务柜台咨询。",
+      "summary_en": "ICOM cardholders can see thematic displays free of charge. Buy a separate ticket for special exhibitions. Ask at the G/F service counter.",
+      "applicability": {
+        "who": "ICOM会员",
+        "when": "到馆验票时",
+        "conditions": [
+          "香港故宫ICOM会员证可看哪些展？"
+        ],
+        "limitations": [
+          "不推断所有展厅免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "持国际博物馆协会会员证可免费参观专题展览。",
+        "特别展览另购票，可到地下G/F服务柜台咨询。"
+      ],
+      "actionable_steps_en": [
+        "ICOM cardholders can see thematic displays free of charge.",
+        "Buy a separate ticket for special exhibitions. Ask at the G/F service counter."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断所有展厅免费。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫ICOM会员证可看哪些展？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "thematic_free": true,
+        "special_extra": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/sc/faqs",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "持有国际博物馆协会会员证之访客可免费参观香港故宫文化博物馆专题展览"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.pure-draft",
+      "domain": "booking_rules",
+      "subtopic": "pure-draft",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青啤闭馆时另去哪儿参观生产主题项目？",
+      "title_en": "Alternative industrial tour during the brewery museum closure",
+      "summary_zh": "馆方另列台柳路的青岛啤酒纯生之旅工业旅游。闭馆期间该项目实行线上预约，先确认名额再改目的地。",
+      "summary_en": "The museum identifies a separate Pure Draft industrial tour on Tailiu Road. It uses online reservations during the closure. Confirm a slot before changing destinations.",
+      "applicability": {
+        "who": "工业游游客",
+        "when": "博物馆改造期间",
+        "conditions": [
+          "青啤闭馆时另去哪儿参观生产主题项目？"
+        ],
+        "limitations": [
+          "没有原馆门票转用或现场放行承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "馆方另列台柳路的青岛啤酒纯生之旅工业旅游。",
+        "闭馆期间该项目实行线上预约，先确认名额再改目的地。"
+      ],
+      "actionable_steps_en": [
+        "The museum identifies a separate Pure Draft industrial tour on Tailiu Road.",
+        "It uses online reservations during the closure. Confirm a slot before changing destinations."
+      ],
+      "pitfalls_or_warnings": [
+        "没有原馆门票转用或现场放行承诺。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛啤酒博物馆",
+        "venue_en": "Tsingtao Beer Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青啤闭馆时另去哪儿参观生产主题项目？",
+        "notice_date": "2026-11-15",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-15",
+            "page_date": "2026-11-15"
+          }
+        ],
+        "road": "台柳路",
+        "online_booking": true,
+        "ticket_transfer": null
+      },
+      "sources": [
+        {
+          "url": "https://www.tsingtaomuseum.com/articleTitleCus/2122502967174803458?viewName=newDetail",
+          "publisher": "青岛啤酒博物馆",
+          "tier": "S1",
+          "excerpt": "青岛啤酒纯生之旅工业旅游〗正常对外开放，实施线上预约制参观"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.rail-holiday",
+      "domain": "booking_rules",
+      "subtopic": "rail-holiday",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港铁路博物馆旧站常设展的除夕和新年安排",
+      "title_en": "Lunar New Year at Hong Kong Railway Museum",
+      "summary_zh": "旧站常设展免费，农历除夕列10时至17时，初一初二闭馆。另核周二休馆规则，公众假期周二除外。",
+      "summary_en": "The old station exhibition is free. Lunar New Year’s Eve is listed as 10:00–17:00. It closes on lunar days one and two. Check the Tuesday closure too. Public-holiday Tuesdays are excepted.",
+      "applicability": {
+        "who": "亲子游客",
+        "when": "农历新年前后",
+        "conditions": [
+          "香港铁路博物馆旧站常设展的除夕和新年安排"
+        ],
+        "limitations": [
+          "假期临时通知优先。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "旧站常设展免费，农历除夕列10时至17时，初一初二闭馆。",
+        "另核周二休馆规则，公众假期周二除外。"
+      ],
+      "actionable_steps_en": [
+        "The old station exhibition is free. Lunar New Year’s Eve is listed as 10:00–17:00. It closes on lunar days one and two.",
+        "Check the Tuesday closure too. Public-holiday Tuesdays are excepted."
+      ],
+      "pitfalls_or_warnings": [
+        "假期临时通知优先。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港铁路博物馆",
+        "venue_en": "Hong Kong Railway Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港铁路博物馆旧站常设展的除夕和新年安排",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "lunar_days_closed": [
+          1,
+          2
+        ],
+        "eve_close": "17:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.heritagemuseum.gov.hk/en/branch_museum/railway.html",
+          "publisher": "香港文化博物馆",
+          "tier": "S1",
+          "excerpt": "Closed on Tuesdays (except public holidays) and the first two days of Chinese New Year"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.silk-family",
+      "domain": "booking_rules",
+      "subtopic": "silk-family",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "香港故宫云光万里三人亲子票的年龄与同行",
+      "title_en": "Silk Roads family trio at the Hong Kong Palace Museum",
+      "summary_zh": "云光万里三人同行组合限两名成人与一名7至11岁小童，须同时入馆。只含1至7厅和8厅。9厅暂停开放至2027年1月17日，之后另核票种及开放安排。",
+      "summary_en": "The Silk Roads trio admits two adults and one child aged 7–11 together. It covers galleries 1–7 and 8. Gallery 9 is closed through 17 January 2027. Check availability and tickets separately for later visits.",
+      "applicability": {
+        "who": "亲子组合购票者",
+        "when": "2026-12-11至2027-05-05",
+        "conditions": [
+          "香港故宫云光万里三人亲子票的年龄与同行"
+        ],
+        "limitations": [
+          "不能拆分入场或套用两个孩子一成人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "三人到齐后一起入馆。",
+        "本票只含1至8厅。9厅暂停开放至2027年1月17日，之后另核票种。"
+      ],
+      "actionable_steps_en": [
+        "Enter together once all three arrive.",
+        "Your ticket covers galleries 1–8 only. Gallery 9 is closed through 17 January 2027. Check tickets separately for later visits."
+      ],
+      "pitfalls_or_warnings": [
+        "不能拆分入场或套用两个孩子一成人。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫云光万里三人亲子票的年龄与同行",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "effective_from": "2026-12-11",
+        "effective_through": "2027-05-05",
+        "age": [
+          7,
+          11
+        ],
+        "adults": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/sc/visit/ticket",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "三人必须同时入场"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.ticket-change",
+      "domain": "booking_rules",
+      "subtopic": "ticket-change",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港故宫临时换人或退票的限制",
+      "title_en": "Changing plans with a Hong Kong Palace Museum ticket",
+      "summary_zh": "一般入场须知不允许转让、交换、退款或转售，涂改即失效。先查看对应产品或突发闭馆专门安排，再向馆方核实。",
+      "summary_en": "General conditions bar transfer, exchange, refunds and resale. Alteration voids a ticket. Check any specific product or closure notice with the museum.",
+      "applicability": {
+        "who": "普通门票持有人",
+        "when": "个人行程变动时",
+        "conditions": [
+          "香港故宫临时换人或退票的限制"
+        ],
+        "limitations": [
+          "不覆盖特定闭馆补救公告。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "一般入场须知不允许转让、交换、退款或转售，涂改即失效。",
+        "先查看对应产品或突发闭馆专门安排，再向馆方核实。"
+      ],
+      "actionable_steps_en": [
+        "General conditions bar transfer, exchange, refunds and resale. Alteration voids a ticket.",
+        "Check any specific product or closure notice with the museum."
+      ],
+      "pitfalls_or_warnings": [
+        "不覆盖特定闭馆补救公告。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫临时换人或退票的限制",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "transfer": false,
+        "personal_refund": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/sc/visit/plan-your-visit",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "门票及其他权利不可转让、交换、退款或转售"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.tower-quota",
+      "domain": "booking_rules",
+      "subtopic": "tower-quota",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "正阳门城楼六人同行能用一个账号预约吗？",
+      "title_en": "A party of six at Zhengyangmen Tower",
+      "summary_zh": "一个实名账号同日最多约5人，有效订单最多3单。暂不开放团体预约，另核每个证件每天只约一次。",
+      "summary_en": "One registered account can cover five people per visit day and hold three active orders. Group booking is suspended. Check the one-booking-per-ID daily limit too.",
+      "applicability": {
+        "who": "多人散客",
+        "when": "预约前",
+        "conditions": [
+          "正阳门城楼六人同行能用一个账号预约吗？"
+        ],
+        "limitations": [
+          "不能保证同行同场，不重复占位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "一个实名账号同日最多约5人，有效订单最多3单。",
+        "暂不开放团体预约，另核每个证件每天只约一次。"
+      ],
+      "actionable_steps_en": [
+        "One registered account can cover five people per visit day and hold three active orders.",
+        "Group booking is suspended. Check the one-booking-per-ID daily limit too."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证同行同场，不重复占位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "正阳门城楼",
+        "venue_en": "Zhengyangmen Gate Tower",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "正阳门城楼六人同行能用一个账号预约吗？",
+        "notice_date": "2026-07-27",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-27",
+            "page_date": "2026-07-27"
+          }
+        ],
+        "people_daily": 5,
+        "orders": 3,
+        "per_id_daily": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html",
+          "publisher": "北京市政府（北京发布）",
+          "tier": "S1",
+          "excerpt": "每个账号每个参观日至多预约5人。每个账号有效预约订单最多为3单。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.tower-tour",
+      "domain": "booking_rules",
+      "subtopic": "tower-tour",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "正阳门城楼下午公益讲解集合点",
+      "title_en": "Afternoon tours at Zhengyangmen Tower",
+      "summary_zh": "正阳门城楼下午定时讲解列13:30和15:30。集合点在城楼展厅入口处，给广场安检和入楼留时间。",
+      "summary_en": "Afternoon talks are listed at 13:30 and 15:30. Meet at the tower exhibition hall entrance. Allow time for square security and tower access.",
+      "applicability": {
+        "who": "预约访客",
+        "when": "下午听讲解时",
+        "conditions": [
+          "正阳门城楼下午公益讲解集合点"
+        ],
+        "limitations": [
+          "不承诺语种、余位或迟到补讲。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "正阳门城楼下午定时讲解列13:30和15:30。",
+        "集合点在城楼展厅入口处，给广场安检和入楼留时间。"
+      ],
+      "actionable_steps_en": [
+        "Afternoon talks are listed at 13:30 and 15:30.",
+        "Meet at the tower exhibition hall entrance. Allow time for square security and tower access."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺语种、余位或迟到补讲。"
+      ],
+      "structured_facts": {
+        "venue_zh": "正阳门城楼",
+        "venue_en": "Zhengyangmen Gate Tower",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "正阳门城楼下午公益讲解集合点",
+        "notice_date": "2026-07-27",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-27",
+            "page_date": "2026-07-27"
+          }
+        ],
+        "meeting": "城楼展厅入口处",
+        "pm": [
+          "13:30",
+          "15:30"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html",
+          "publisher": "北京市政府（北京发布）",
+          "tier": "S1",
+          "excerpt": "讲解集合地点：正阳门城楼展厅入口处"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.tower-unused",
+      "domain": "booking_rules",
+      "subtopic": "tower-unused",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "正阳门城楼未参观订单如何退款？",
+      "title_en": "Refunds for unused Zhengyangmen Tower tickets",
+      "summary_zh": "未参观可在公众号退票，或等系统于参观日24时前自动退。核对原支付账户，退款免手续费，期限为15个自然日。",
+      "summary_en": "Request a refund through the official account or await automatic processing by midnight on the visit date. Check the original payment account. Refunds are fee-free within 15 calendar days.",
+      "applicability": {
+        "who": "持未用票游客",
+        "when": "未参观时",
+        "conditions": [
+          "正阳门城楼未参观订单如何退款？"
+        ],
+        "limitations": [
+          "自动退票时间不等于到账时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "未参观可在公众号退票，或等系统于参观日24时前自动退。",
+        "核对原支付账户，退款免手续费，期限为15个自然日。"
+      ],
+      "actionable_steps_en": [
+        "Request a refund through the official account or await automatic processing by midnight on the visit date.",
+        "Check the original payment account. Refunds are fee-free within 15 calendar days."
+      ],
+      "pitfalls_or_warnings": [
+        "自动退票时间不等于到账时间。"
+      ],
+      "structured_facts": {
+        "venue_zh": "正阳门城楼",
+        "venue_en": "Zhengyangmen Gate Tower",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "正阳门城楼未参观订单如何退款？",
+        "notice_date": "2026-07-27",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-27",
+            "page_date": "2026-07-27"
+          }
+        ],
+        "refund_days": 15,
+        "fee": 0
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html",
+          "publisher": "北京市政府（北京发布）",
+          "tier": "S1",
+          "excerpt": "退款将在15个自然日内退回原支付账户,不收取任何手续费"
         }
       ]
     },

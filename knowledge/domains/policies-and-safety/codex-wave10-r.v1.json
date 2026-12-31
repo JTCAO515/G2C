@@ -1,0 +1,1043 @@
+{
+  "version": 1,
+  "domain": "policies_safety",
+  "pack_id": "codex-wave10-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r11.policies_safety.pe-child-proxy",
+      "domain": "policies_safety",
+      "subtopic": "minor_emergency_documents",
+      "cities": [
+        "shanghai",
+        "hangzhou",
+        "nanjing",
+        "hefei",
+        "nanchang",
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "秘鲁儿童在福建丢护照，亲属陪办需要什么",
+      "title_en": "Peruvian child in Fujian with a relative after passport loss",
+      "summary_zh": "福建属秘鲁驻上海总领馆领区。申请 Salvoconducto 时孩子须由父母一方或获授权代表陪同。代表须带明确授权该事项的委托文件及本人身份证明原件。",
+      "summary_en": "Fujian falls under Peru’s Shanghai consulate. A child applying for a Salvoconducto attends with one parent or an authorized representative. The representative needs an instrument expressly authorizing this task and original ID.",
+      "applicability": {
+        "who": "秘鲁籍未成年人及陪同者",
+        "when": "护照失窃、遗失或损坏需要紧急返程",
+        "conditions": [
+          "上海、浙江、江苏、江西、安徽、福建领区"
+        ],
+        "limitations": [
+          "紧急证件供返回秘鲁或居住地，不能保证第三地接受或中方放行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官网备儿童 DNI 或号码，未办 DNI 时核对秘鲁出生证要求。未在秘鲁登记系统或领馆登记出生时，另问经认证的外国出生记录及父母国籍证明。",
+        "「孩子由亲属陪同，授权书要写明什么？」上海总机 +86 21 5298 5900，紧急电话 +86 13636364049。"
+      ],
+      "actionable_steps_en": [
+        "Check the child’s DNI or number. If none, check the Peruvian birth record requirement. For unregistered births ask about a certified foreign birth record showing a Peruvian parent.",
+        "“What must the relative’s authorization specify?” Shanghai main line +86 21 5298 5900, emergency +86 13636364049."
+      ],
+      "pitfalls_or_warnings": [
+        "紧急证件供返回秘鲁或居住地，不能保证第三地接受或中方放行。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nationality": "PE",
+        "mission": "Shanghai",
+        "district": [
+          "Shanghai",
+          "Zhejiang",
+          "Jiangsu",
+          "Jiangxi",
+          "Anhui",
+          "Fujian"
+        ],
+        "accompaniment": [
+          "one parent",
+          "specifically authorized representative"
+        ],
+        "emergency": "+8613636364049"
+      },
+      "sources": [
+        {
+          "url": "https://www.consulado.pe/es/shanghai/tramite/paginas/Salvoconducto.aspx",
+          "publisher": "秘鲁驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "上海馆Salvoconducto未成年人申请及代理人要求，列出生登记例外和返程范围。"
+        },
+        {
+          "url": "https://www.consulado.pe/es/shanghai/Paginas/Preguntas-Frecuentes.aspx",
+          "publisher": "秘鲁驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "上海馆领区含上海、浙江、江苏、江西、安徽、福建。"
+        },
+        {
+          "url": "https://www.consulado.pe/es/shanghai/Paginas/Contactenos.aspx",
+          "publisher": "秘鲁驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "联系页分别列出总机和紧急手机。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.hr-putni-list",
+      "domain": "policies_safety",
+      "subtopic": "return_document_scope",
+      "cities": [
+        "beijing",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "克罗地亚 Putni list 能否用来继续多国旅行",
+      "title_en": "Can a Croatian Putni list cover the rest of a tour",
+      "summary_zh": "克罗地亚公民在国外没有有效护照或身份证时，可向克方询问 Putni list。它只供返回克罗地亚，最长有效 30 天。另向中方和经停地确认出境及转机文件。",
+      "summary_en": "Croatians abroad without a valid passport or ID card can ask about a Putni list. It is for return to Croatia only and valid for at most 30 days. Check Chinese exit and transit requirements separately.",
+      "applicability": {
+        "who": "克罗地亚公民",
+        "when": "在华丢证或证件已不能使用",
+        "conditions": [
+          "北京领事处接待信息，其他城市先问管辖"
+        ],
+        "limitations": [
+          "有效期不是额外停留期。领事接待时间和使馆总体办公时间不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "丢证先取得警方记录，准备两张30×35毫米照片。若为过期或损坏，带上原护照核对。",
+        "北京领事接待为工作日09:00–12:00，节假日另查。咨询 crocons.beijing@mvep.hr，值班手机 +86 185 1112 5463。"
+      ],
+      "actionable_steps_en": [
+        "For a loss obtain a police record and prepare two 30 × 35 mm photos. Bring the old passport if expired or unusable.",
+        "Beijing consular reception is listed for working days 09:00–12:00, subject to holidays. Enquiries: crocons.beijing@mvep.hr. Duty mobile: +86 185 1112 5463."
+      ],
+      "pitfalls_or_warnings": [
+        "有效期不是额外停留期。领事接待时间和使馆总体办公时间不同。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nationality": "HR",
+        "document": "Putni list",
+        "destination": "Croatia only",
+        "max_validity_days": 30,
+        "duty_mobile": "+8618511125463"
+      },
+      "sources": [
+        {
+          "url": "https://mvep.gov.hr/konzularne-informacije-99074/nestanak-putovnice-ili-osobne-iskaznice/99099?big=0",
+          "publisher": "克罗地亚外交与欧洲事务部",
+          "tier": "S1",
+          "excerpt": "克方旅行文件遗失说明6.1，Putni list限返克、最长30天，区分遗失和原证失效。"
+        },
+        {
+          "url": "https://mvep.gov.hr/veleposlanstvo-124958/kontakt-i-radno-vrijeme-124959/124959",
+          "publisher": "克罗地亚驻华大使馆",
+          "tier": "S1",
+          "excerpt": "驻北京使馆领事接待时间、邮箱及值班手机。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.si-return-residence",
+      "domain": "policies_safety",
+      "subtopic": "return_document_scope",
+      "cities": [
+        "beijing",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "斯洛文尼亚公民回登记居住国，先报失还是直接领证",
+      "title_en": "Slovenian return passport for a registered residence abroad",
+      "summary_zh": "先向当地警方等主管机关报失，向斯洛文尼亚领事机关交证明、如实声明。申请返程护照另需报失证明原件和照片。用途限返回登记常住或临时居住地，不能用于继续余下旅游。",
+      "summary_en": "Report locally and present the certificate and statement to the Slovenian mission. For a return passport prepare the original loss certificate and a photo. It covers return to a registered permanent or temporary residence, not the rest of a holiday.",
+      "applicability": {
+        "who": "斯洛文尼亚公民",
+        "when": "证件遗失后需返回登记居住地",
+        "conditions": [
+          "北京使馆公布领事服务，目的地须由馆方核实"
+        ],
+        "limitations": [
+          "免费报失不代表制证免费。向中国及转机国主管机关另核签证和通行条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京领事处电话 +86 10 8532 1753，电话咨询列周二、周四14:00–16:00。现场接待列周二至周四10:00–15:00，先核闭馆日。",
+        "「我住在另一个国家。请核实返回登记住址的路线，哪些中转地要另查签证？」"
+      ],
+      "actionable_steps_en": [
+        "Beijing lists +86 10 8532 1753 for consular matters. Phone hours are Tuesday and Thursday 14:00–16:00. Visits are listed Tuesday to Thursday 10:00–15:00. Check closures first.",
+        "“I reside in another country. Can you check the return route and tell me which transit requirements to verify?”"
+      ],
+      "pitfalls_or_warnings": [
+        "免费报失不代表制证免费。向中国及转机国主管机关另核签证和通行条件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nationality": "SI",
+        "local_loss_certificate_original": true,
+        "return_only": true,
+        "phone": "+861085321753",
+        "phone_days": [
+          "Tuesday",
+          "Thursday"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.si/en/representations/embassy-beijing/consular-information/",
+          "publisher": "斯洛文尼亚驻北京大使馆",
+          "tier": "S1",
+          "excerpt": "北京馆区分免费报失和申请返程护照，列原始报失证明、照片、居住地限制、过境签证核查和电话时段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.ee-infant-etd",
+      "domain": "policies_safety",
+      "subtopic": "minor_emergency_documents",
+      "cities": [
+        "beijing",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "爱沙尼亚家庭在中国出生的婴儿没有旧护照，能否问 ETD",
+      "title_en": "Estonian family seeking a first emergency document for an infant",
+      "summary_zh": "爱沙尼亚驻华使馆将境外出生且未满一岁的孩子列入可询问紧急旅行证件的情形。通常用于返爱沙尼亚或返回另一欧盟成员国的居住地，其他目的地须另审。",
+      "summary_en": "Estonia’s Beijing mission lists a child born abroad under one year old as a possible ETD case. The usual purpose is return to Estonia or a residence in another EU member state. Other destinations require exceptional consideration.",
+      "applicability": {
+        "who": "为婴儿向爱沙尼亚主管机关核实资格的家长",
+        "when": "在中国出生、未满一岁且需返程",
+        "conditions": [
+          "须先由爱方确认身份和资格，不根据父母身份推断婴儿国籍"
+        ],
+        "limitations": [
+          "ETD 不能用于继续旅游，不能替代中国境内登记或过境地要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请使馆核实出生、身份和监护材料。孩子若属在华出生外国婴儿，另向公安出入境核对登记。",
+        "「孩子从未领过护照。这条回居住国的行程可否申请 ETD？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the mission what birth, identity and guardianship evidence it needs. For a foreign infant born in China, check local Exit-Entry registration separately.",
+        "“Our child has never held a passport. Can we request an ETD for this return to our country of residence?”"
+      ],
+      "pitfalls_or_warnings": [
+        "ETD 不能用于继续旅游，不能替代中国境内登记或过境地要求。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "authority": "Estonia",
+        "born_abroad": true,
+        "age_under_years": 1,
+        "eligible_purpose": "return subject to mission verification"
+      },
+      "sources": [
+        {
+          "url": "https://beijing.mfa.ee/et/viisa-ja-konsulaarinfo/kui-vajad-voorsil-abi/",
+          "publisher": "爱沙尼亚驻华大使馆",
+          "tier": "S1",
+          "excerpt": "爱沙尼亚驻华使馆将境外出生未满一岁婴儿列为ETD申请情形，并限制返程方向。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n794014/n1050181/n1050479/c1013311/content.html",
+          "publisher": "国家移民管理局·中华人民共和国出境入境管理法",
+          "tier": "S1",
+          "excerpt": "第四十条，在华出生外国婴儿另有停留或居留登记。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.nl-teen-alone",
+      "domain": "policies_safety",
+      "subtopic": "minor_emergency_documents",
+      "cities": [
+        "beijing",
+        "guangzhou",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荷兰未成年人独自在华，父母能从荷兰寄同意书扫描件吗",
+      "title_en": "Dutch minor in China with parents in the Netherlands",
+      "summary_zh": "未满18岁申请荷方紧急旅行证件需父母或监护人同意。若他们在荷兰，同意表扫描件可用。还需各人的护照或身份证复印件。孩子可自行到场提交，父母或监护人不必到场。",
+      "summary_en": "Dutch applicants under 18 need parental or guardian consent. When those adults are in the Netherlands a scanned consent form is sufficient. Include each adult’s passport or ID copy. The minor can submit in person without the adults attending.",
+      "applicability": {
+        "who": "未满18岁的荷兰籍旅客",
+        "when": "遗失旅行证件且家长在荷兰",
+        "conditions": [
+          "按荷兰驻华紧急旅行证件申请，仍须准备其他申请材料"
+        ],
+        "limitations": [
+          "馆方受理不代表未成年人可独立登机。单方面免签入境后换证的离境核验与再次入境不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官网指定邮箱提交预审附件，等候本人到馆安排。",
+        "「家长都在荷兰。同意书扫描件和双方身份证明副本已备好，孩子到场还需什么？」"
+      ],
+      "actionable_steps_en": [
+        "Use the mission email on the official page for review and wait for the in-person appointment.",
+        "“Both parents are in the Netherlands. What should the child bring besides scanned consent and ID copies?”"
+      ],
+      "pitfalls_or_warnings": [
+        "馆方受理不代表未成年人可独立登机。单方面免签入境后换证的离境核验与再次入境不同。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nationality": "NL",
+        "under_age": 18,
+        "consenting_adults_in": "Netherlands",
+        "scanned_consent_allowed": true,
+        "minor_attends": true
+      },
+      "sources": [
+        {
+          "url": "https://www.netherlandsworldwide.nl/passport-id-card/emergency-document/apply-china",
+          "publisher": "荷兰外交部 NetherlandsWorldwide",
+          "tier": "S1",
+          "excerpt": "荷兰驻华办证页Minors段列监护人证件复印件、同意书、荷兰境内父母扫描件和孩子本人提交。"
+        },
+        {
+          "url": "https://nl.china-embassy.gov.cn/ls/202612/t20261203_12072245.htm",
+          "publisher": "中国驻荷兰大使馆",
+          "tier": "S1",
+          "excerpt": "中方单方面免签问答区分持紧急证件入境与免签入境后换证离境。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.sg-shaanxi-duty",
+      "domain": "policies_safety",
+      "subtopic": "consular_contact",
+      "cities": [
+        "xian",
+        "chengdu",
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新加坡公民在西安紧急求助属于哪个领区",
+      "title_en": "Singaporean in Xi’an seeking the correct duty line",
+      "summary_zh": "新加坡驻成都总领馆负责陕西、四川、重庆。紧急领事协助拨 +86 13908073562。普通咨询拨 +86 28 8652 7222。",
+      "summary_en": "Singapore’s Chengdu consulate covers Shaanxi, Sichuan and Chongqing. Urgent consular assistance uses +86 13908073562. General enquiries use +86 28 8652 7222.",
+      "applicability": {
+        "who": "新加坡公民",
+        "when": "在陕西等地联系领馆",
+        "conditions": [
+          "西安所在的陕西为 Shaanxi，勿与山西混用"
+        ],
+        "limitations": [
+          "紧急电话不处理常规预约，也不替代本地救援。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通办公列周一至周五08:30–12:00、13:00–17:00，另查假期。",
+        "「我在陕西西安，需要紧急领事帮助。可以联系哪位值班人员？」"
+      ],
+      "actionable_steps_en": [
+        "Listed hours are weekdays 08:30–12:00 and 13:00–17:00. Check holiday closures.",
+        "“I’m in Xi’an, Shaanxi. Who covers this area for urgent consular assistance?”"
+      ],
+      "pitfalls_or_warnings": [
+        "紧急电话不处理常规预约，也不替代本地救援。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nationality": "SG",
+        "district": [
+          "Shaanxi",
+          "Sichuan",
+          "Chongqing"
+        ],
+        "duty": "+8613908073562",
+        "general": "+862886527222"
+      },
+      "sources": [
+        {
+          "url": "https://chengdu.mfa.gov.sg/contact-details-of-missions-in-china/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "驻华名录将陕西、四川和重庆列入成都馆，分列工作时段和紧急联系人。"
+        },
+        {
+          "url": "https://chengdu.mfa.gov.sg/consular-services/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "成都领事服务页重列紧急电话并排除一般查询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.au-hk-validity",
+      "domain": "policies_safety",
+      "subtopic": "return_document_scope",
+      "cities": [
+        "hongkong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳洲护照有效期短，在港澳能用急照加快续期吗",
+      "title_en": "Australian passport short of validity in Hong Kong or Macao",
+      "summary_zh": "澳大利亚驻港总领馆兼辖澳门。忘记续照或没检查目的地六个月有效期要求，通常不构成急照理由。急需出行且护照被盗、遗失或损坏可请馆方评估。",
+      "summary_en": "Australia’s Hong Kong consulate covers Macao too. Overlooking renewal or a six-month validity requirement generally does not qualify. For urgent travel after theft, loss or damage ask for an assessment.",
+      "applicability": {
+        "who": "澳大利亚护照持有人",
+        "when": "在港澳需紧急出行",
+        "conditions": [
+          "按驻香港总领馆指引"
+        ],
+        "limitations": [
+          "急照无电子芯片，部分国家不接受。不能推断能离境或过境。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拨 +852 2827 8881 询问。普通领事服务列周一至周五09:00–17:00，护照申请须预约。",
+        "「请先核对我的资格，我还要向转机地和目的地确认是否接受无芯片证件。」"
+      ],
+      "actionable_steps_en": [
+        "Call +852 2827 8881. General consular hours are listed as weekdays 09:00–17:00. Passport applications require appointments.",
+        "“Please check my eligibility. I’ll verify acceptance of a non-chip document with the transit and destination authorities.”"
+      ],
+      "pitfalls_or_warnings": [
+        "急照无电子芯片，部分国家不接受。不能推断能离境或过境。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nationality": "AU",
+        "mission": "Hong Kong, also accredited to Macao",
+        "chip": false,
+        "phone": "+85228278881",
+        "appointment": true
+      },
+      "sources": [
+        {
+          "url": "https://hongkong.consulate.gov.au/hkng/SRVAU_EmgPp.html",
+          "publisher": "澳大利亚驻香港总领事馆",
+          "tier": "S1",
+          "excerpt": "急照条件区分失窃损毁与忘记续期，列无芯片及部分国家不接受。"
+        },
+        {
+          "url": "https://hongkong.consulate.gov.au/hkng/contact-us.html",
+          "publisher": "澳大利亚驻香港总领事馆",
+          "tier": "S1",
+          "excerpt": "驻港馆兼辖澳门，护照申请预约制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.mo-hk-resident-ferry",
+      "domain": "policies_safety",
+      "subtopic": "regional_document_loss",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港居民在澳门遗失入境证件，能在码头报失吗",
+      "title_en": "Hong Kong resident losing an entry document before a Macao ferry",
+      "summary_zh": "香港居民单纯遗失适用香港入境证件，持有效船票且能在三小时内离澳，可向外港或氹仔客运码头边检站申请同时报失与出境。大桥口岸另有办理安排。",
+      "summary_en": "For simple loss of a covered Hong Kong document, residents holding a valid ticket to leave Macao by ferry within three hours can request combined reporting and clearance at Outer Harbour or Taipa. The bridge checkpoint is another listed option.",
+      "applicability": {
+        "who": "在澳门的香港居民",
+        "when": "无其他离境证件且不受法定限制",
+        "conditions": [
+          "限相应香港证件及离澳口岸"
+        ],
+        "limitations": [
+          "盗抢或同时丢失其他财物须先亲赴警方报案取证明。其他旅客不可套用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不符合码头条件请向治安警察局出入境事务大楼确认手续。",
+        "「我是香港居民，船票是这个时间。能在这里同时报失和办理离境吗？」"
+      ],
+      "actionable_steps_en": [
+        "If the ferry conditions are unmet, ask at the Public Security Police Immigration Building.",
+        "“I’m a Hong Kong resident. Here is my ferry time. Can I report the loss and request clearance here?”"
+      ],
+      "pitfalls_or_warnings": [
+        "盗抢或同时丢失其他财物须先亲赴警方报案取证明。其他旅客不可套用。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "region": "Macao",
+        "status": "Hong Kong resident",
+        "ferry_within_hours": 3,
+        "checkpoints": [
+          "Outer Harbour",
+          "Taipa"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.mo/en/services/ps-1475/ps-1475a/",
+          "publisher": "澳门特区政府·治安警察局",
+          "tier": "S1",
+          "excerpt": "香港居民专页列单独遗失与涉案分流，码头同办须有三小时内离澳有效船票。"
+        },
+        {
+          "url": "https://www.gov.mo/en/services/ps-1475/",
+          "publisher": "澳门特区政府·治安警察局",
+          "tier": "S1",
+          "excerpt": "申请条件包括无其他证件离境及无法定限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.mo-other-night-theft",
+      "domain": "policies_safety",
+      "subtopic": "regional_document_loss",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "在澳门夜间连包带护照被偷，先去哪里",
+      "title_en": "Bag and passport stolen at night in Macao",
+      "summary_zh": "澳门「其他非居民」若遭盗抢或同时丢失其他财物，应先亲赴警方报案取报案证明或投诉通知，再向治安警察局出入境事务大楼申请离境文件。单独丢失入境证件可直接向该大楼办理。",
+      "summary_en": "Under Macao’s other non-residents procedure, theft or additional property loss requires an in-person police report and report testimonial or complaint notification before applying for a departure document at the PSP Immigration Building. Simple entry-document loss can go directly there.",
+      "applicability": {
+        "who": "澳门其他非居民类别的外国访客",
+        "when": "无其他可用离境证件且无法定限制",
+        "conditions": [
+          "按澳门非居民报失服务分类"
+        ],
+        "limitations": [
+          "不能套用香港居民码头特例。逾期个案另处理，不能保证赶上航班。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "非办公时间先拨 +853 2872 5488 确认受理地点及材料。",
+        "「护照和行李一同被偷，已报警。今晚该到哪个部门申请离境文件？」"
+      ],
+      "actionable_steps_en": [
+        "Before applying after hours, call +853 2872 5488 to confirm location and paperwork.",
+        "“My passport and luggage were stolen together. I reported it. Which office can handle a departure document tonight?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能套用香港居民码头特例。逾期个案另处理，不能保证赶上航班。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "region": "Macao",
+        "after_hours_call": "+85328725488",
+        "police_first": [
+          "theft",
+          "robbery",
+          "additional loss"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.mo/en/services/ps-1475/ps-1475b/",
+          "publisher": "澳门特区政府·治安警察局",
+          "tier": "S1",
+          "excerpt": "其他非居民单独遗失和同时遗失财物或涉案流程有别。非办公时间须先联系。"
+        },
+        {
+          "url": "https://www.gov.mo/en/services/ps-1475/",
+          "publisher": "澳门特区政府·治安警察局",
+          "tier": "S1",
+          "excerpt": "无其他离境证件且无法定限制者的适用条件和逾期个案分流。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.mo-ph-two-expiries",
+      "domain": "policies_safety",
+      "subtopic": "return_document_scope",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "菲律宾旅客在澳门拿到离境文件，返程证件还在等",
+      "title_en": "Philippine traveller waiting for a return document in Macao",
+      "summary_zh": "在澳门本地补证的菲律宾护照失主，可向菲律宾驻澳门总领馆问返程证件。澳门离境文件和返程证件各有有效期。取得两者后，须在较早到期日前离澳并同时出示。",
+      "summary_en": "For local replacement Macao directs Philippine passport holders to the Philippine consulate in Macao. Present the local departure document and the return document together on leaving. Depart before whichever expires first.",
+      "applicability": {
+        "who": "已获澳门离境文件的菲律宾护照失主",
+        "when": "返程证件尚在办理",
+        "conditions": [
+          "限选择在澳门当地补办的流程"
+        ],
+        "limitations": [
+          "澳门文件不能代替返程证件。第三地和航司接受情况另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若来不及，须在离境文件到期前向原受理部门办理延长。",
+        "「返程证还没办好，离境文件即将到期，在哪里办延期？」"
+      ],
+      "actionable_steps_en": [
+        "If issuance is delayed, request an extension before the departure document expires.",
+        "“My return document is pending and the departure document expires soon. Where do I request an extension?”"
+      ],
+      "pitfalls_or_warnings": [
+        "澳门文件不能代替返程证件。第三地和航司接受情况另核。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "passport": "Philippines",
+        "region": "Macao",
+        "present_both": true,
+        "depart_before": "earlier expiry"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.mo/en/services/ps-1475/ps-1475b/",
+          "publisher": "澳门特区政府·治安警察局",
+          "tier": "S1",
+          "excerpt": "其他非居民在澳门办理返程文件的菲律宾护照示例及两证到期先后、延期与出示规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.cn-infant-stay-registration",
+      "domain": "policies_safety",
+      "subtopic": "infant_registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "在中国内地出生的外国婴儿，登记和申请停留证件材料有什么不同",
+      "title_en": "Registering a foreign infant born in mainland China versus seeking a stay permit",
+      "summary_zh": "父母或代理人须在外国婴儿出生六十日内持出生证明，到父母停留居留地县级以上公安出入境机构办理停留或居留登记。需要继续停留并申请停留证件时，另备婴儿护照和父母双方护照。",
+      "summary_en": "Within 60 days of birth, parents or an agent must register the foreign infant’s stay or residence with county-level or higher public security Exit-Entry where the parents stay or reside, with the birth certificate. For a stay permit also prepare the baby’s passport and both parents’ passports.",
+      "applicability": {
+        "who": "在中国内地出生且外国国籍已确定的婴儿家庭",
+        "when": "出生登记及后续停留证件申请",
+        "conditions": [
+          "仅指中国内地公安出入境登记"
+        ],
+        "limitations": [
+          "不判定国籍，出生证明或领馆登记不能代替旅行证件。未获护照时及时询问登记手续。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不要等补照完成才询问登记期限。分别联系父母所在地出入境和所属国领馆。",
+        "「孩子的护照还在办。我们先完成哪种登记，后续申请停留证件还需补什么？」"
+      ],
+      "actionable_steps_en": [
+        "Ask about the registration deadline while awaiting the passport. Contact local Exit-Entry and the national mission separately.",
+        "“The baby’s passport is pending. Which registration comes first and what must we add for the permit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不判定国籍，出生证明或领馆登记不能代替旅行证件。未获护照时及时询问登记手续。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "jurisdiction": "China mainland",
+        "registration_days_from_birth": 60,
+        "registration": "birth certificate",
+        "stay_permit_additional": [
+          "infant passport",
+          "passports of both parents"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n794014/n1050181/n1050479/c1013311/content.html",
+          "publisher": "国家移民管理局·中华人民共和国出境入境管理法",
+          "tier": "S1",
+          "excerpt": "出境入境管理法第四十条规定在华出生外国婴儿登记办理人、时限及机关。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792656/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "停留证件指南列出生证明、婴儿护照及父母双方护照，签发由机关决定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.cn-under16-proxy",
+      "domain": "policies_safety",
+      "subtopic": "visa_application_support",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "孩子十五岁，中国签证补发能由家长代申请吗",
+      "title_en": "Can a parent apply for mainland visa reissue for a 15-year-old",
+      "summary_zh": "内地普通签证延期、换发或补发原则上本人办理。未满16周岁是允许亲属、邀请单位或个人、有关专门服务机构代申请的情形之一，仍须配合核查。",
+      "summary_en": "Mainland ordinary visa extension, change or reissue normally requires personal application. For a child under 16, relatives, inviters or qualified service agencies may submit on the child’s behalf. Verification still applies.",
+      "applicability": {
+        "who": "持普通签证的未满16周岁外国人家庭",
+        "when": "准备向内地公安出入境申请",
+        "conditions": [
+          "年龄例外仅用于相关签证流程"
+        ],
+        "limitations": [
+          "不等于免面谈，不适用于本国护照申请。已满16岁不能单靠这一年龄例外。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向受理机关核实亲属材料及孩子是否需到场。如通知面谈按指定时间配合。",
+        "「我能代十五岁的孩子交签证补发材料吗？如果要面谈，孩子什么时候来？」"
+      ],
+      "actionable_steps_en": [
+        "Confirm relationship documents and attendance with Exit-Entry. Comply with interview notices.",
+        "“Can I submit the visa reissue request for my 15-year-old? When must the child attend if interviewed?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不等于免面谈，不适用于本国护照申请。已满16岁不能单靠这一年龄例外。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "age_exception_under": 16,
+        "interview_waived_by_proxy": false,
+        "scope": "ordinary visa extension, change or reissue"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1791261/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "普通签证延期、换发、补发指南列未满16周岁可由亲属等代申请，仍须配合核查和面谈。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.cn-group-separation-urgent",
+      "domain": "policies_safety",
+      "subtopic": "visa_application_support",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "持中国团体签证急需提前离团回国，什么材料能说明紧迫性",
+      "title_en": "Leaving a mainland visa group early for urgent travel",
+      "summary_zh": "持团体签证入境、急需办理分团离境的旅客，向接待旅行社索取说明函，并备日期和座位已确定的机、车或船票，向公安出入境申请及时受理审查。",
+      "summary_en": "If you entered on a group visa and urgently need separate departure, request an explanation letter from the receiving travel agency. Present a transport ticket with confirmed date and seat to public security Exit-Entry for urgent examination.",
+      "applicability": {
+        "who": "因客观原因需提前离境的团体签证旅客",
+        "when": "离境计划与原团不一致",
+        "conditions": [
+          "仅适用于团体签证，区别于团体免签"
+        ],
+        "limitations": [
+          "加急受理不等于当日获准。不得自行脱团后再补手续。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示原团签信息，先让接待社与受理机关核实分团手续和所需文件。",
+        "「我必须提前离境。请问接待社说明函和已确认座位的票还需配哪些材料？」"
+      ],
+      "actionable_steps_en": [
+        "Have the receiving agency check the separation procedure and required documents with the authority first.",
+        "“I have to leave early. What else should accompany the agency’s explanation and my confirmed ticket?”"
+      ],
+      "pitfalls_or_warnings": [
+        "加急受理不等于当日获准。不得自行脱团后再补手续。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "entry": "group visa",
+        "urgency_evidence": [
+          "receiving agency explanation",
+          "confirmed date and seat"
+        ],
+        "same_day_approval_guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1791261/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "持团体签证因客观原因需分团停留，应提交接待旅行社证明函件等。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n147715/c158249/content.html",
+          "publisher": "国家移民管理局英文网",
+          "tier": "S1",
+          "excerpt": "移民局加急便利条目列急需分团离境者的接待社说明及已定妥日期座位的离境票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r11.policies_safety.cn-group-paper-lost",
+      "domain": "policies_safety",
+      "subtopic": "visa_application_support",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "全团仍同行但团体签证原件丢了，谁提供证明",
+      "title_en": "The tour group is intact but its group visa is missing",
+      "summary_zh": "团体签证遗失、被盗抢或损毁时，国家移民管理局补发指南列有当地接待旅行社的证明函件和团体签证复印件。由接待社先核实存档材料。",
+      "summary_en": "For a lost, stolen or damaged group visa, China’s immigration guide lists a letter from the local receiving travel agency and a copy of the group visa for reissue. Ask the receiving agency to check its records.",
+      "applicability": {
+        "who": "持团体签证在中国内地旅行的团队",
+        "when": "签证文件丢失，成员仍随团",
+        "conditions": [
+          "原签证补发而非分团"
+        ],
+        "limitations": [
+          "复印件是申请材料，不能代替获准离境。无副本须由主管机关明确所需替代材料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系当地接待社和公安出入境，说明是否还有人员证件同时丢失。",
+        "「全团继续同行，丢的是团体签证。请帮忙查档案中的复印件并开证明函。」"
+      ],
+      "actionable_steps_en": [
+        "Contact the local receiving agency and Exit-Entry. Explain whether any personal documents are missing too.",
+        "“We’re staying together. It’s the group visa that is missing. Can you locate the copy on file and issue a supporting letter?”"
+      ],
+      "pitfalls_or_warnings": [
+        "复印件是申请材料，不能代替获准离境。无副本须由主管机关明确所需替代材料。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "entry": "group visa",
+        "case": "reissue",
+        "documents": [
+          "local receiving agency letter",
+          "group visa copy"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1791261/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "团体签证遗失、被盗抢或损毁补发材料含当地接待旅行社证明函和团体签证复印件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.cn-old-book-retained",
+      "domain": "policies_safety",
+      "subtopic": "visa_application_support",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "换新护照时领馆收走旧本，中国签证换发用什么证明",
+      "title_en": "Consulate kept the old passport during renewal in China",
+      "summary_zh": "因护照将到期或签证页用完换新本，申请内地普通签证换发时可提交本次入境用的护照。原件已被收回时，可用所属国驻华使领馆出具的收回证明。",
+      "summary_en": "When renewal was due to impending expiry or full visa pages, submit the passport used for this entry when requesting a mainland visa change. If retained, provide a certificate from your country’s mission in China confirming collection of that passport.",
+      "applicability": {
+        "who": "在华正常换发护照的持签旅客",
+        "when": "旧护照由本国使领馆收回",
+        "conditions": [
+          "限正常换本事由，非遗失报案"
+        ],
+        "limitations": [
+          "按原签证剩余有效入境次数办理，不自动增加次数、延长停留或保证获批。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请馆方明确证明收回的是本次入境使用的旧护照，再向公安出入境核实换发材料。",
+        "「旧护照被领馆收回了。这份收回证明能否用于签证换发？还剩几次有效入境？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the mission to identify the retained passport used for this entry. Confirm other documents with Exit-Entry.",
+        "“The consulate retained my old passport. Can this letter support a visa change? How many entries remain?”"
+      ],
+      "pitfalls_or_warnings": [
+        "按原签证剩余有效入境次数办理，不自动增加次数、延长停留或保证获批。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "reason": [
+          "expiring passport",
+          "visa pages used up"
+        ],
+        "alternative_evidence": "official mission retention certificate",
+        "entries": "remaining valid entries"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1791261/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "因护照即将到期或签证页用完换发新护照，原入境护照被收回可交使领馆证明，签证按原剩余次数换发。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r11.policies_safety.cn-temporary-retrieval",
+      "domain": "policies_safety",
+      "subtopic": "visa_application_support",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "护照由出入境收存，临时需要原件怎样申请",
+      "title_en": "Request temporary return of a passport held by Exit-Entry",
+      "summary_zh": "签证证件申请期间护照由公安出入境收存，有正当理由可向该机关申请临时取回。取回后应在受理回执有效期内交还，以免影响办证。",
+      "summary_en": "If public security Exit-Entry holds your passport during an application, you may request temporary return for a justified reason. Return it within the acceptance receipt’s validity so processing can continue.",
+      "applicability": {
+        "who": "持有效受理回执且原件被收存的外国旅客",
+        "when": "需要出示护照原件或行程突然变动",
+        "conditions": [
+          "限申请受理机关依法收存证件"
+        ],
+        "limitations": [
+          "受理回执用于相应境内停居留证明，不能推断可凭其出境或带原件离境后再寄回。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向原受理机关说明用途，核对回执有效期、归还地点和行程冲突。",
+        "「我有正当用途需要原件。可否申请临时取回？若马上离境，当前申请应如何处理？」"
+      ],
+      "actionable_steps_en": [
+        "Explain the need to the original office. Check the receipt deadline, return location and any conflict with travel.",
+        "“I need the original for a specific purpose. Can I temporarily retrieve it? What happens to my pending application if I leave soon?”"
+      ],
+      "pitfalls_or_warnings": [
+        "受理回执用于相应境内停居留证明，不能推断可凭其出境或带原件离境后再寄回。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "authority": "original Exit-Entry office",
+        "return_deadline": "within receipt validity",
+        "receipt_alone_confirms_exit": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356497/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "受理回执条款明确有正当理由可申请临时取回原件，须在回执有效期内交还。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n794014/n1050181/n1050479/c1013311/content.html",
+          "publisher": "国家移民管理局·中华人民共和国出境入境管理法",
+          "tier": "S1",
+          "excerpt": "第二十七条规定外国人出境需交验护照等出入境证件并获查验准许。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

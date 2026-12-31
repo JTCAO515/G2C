@@ -314,6 +314,581 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_yc_yinchuan_bairuiyuan_goji",
+      "city": "yinchuan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "百瑞源枸杞（宁夏离境退税“即买即退”首单品牌）",
+      "name_en": "Bairuiyuan Goji (Ningxia First Instant Tax-Refund Store)",
+      "aliases_zh": [
+        "百瑞源枸杞股份有限公司",
+        "百瑞源中国枸杞馆"
+      ],
+      "aliases_en": [
+        "Bairuiyuan Wolfberry Yinchuan",
+        "China Goji Berry Museum Store"
+      ],
+      "address_zh": "宁夏回族自治区银川市金凤区与德胜片区百瑞源官方直营退税门店",
+      "address_en": "Bairuiyuan Official Direct Tax-Refund Flagship Stores, Jinfeng & Desheng Areas, Yinchuan, Ningxia",
+      "address_source": null,
+      "district_zh": "金凤区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://cn.chinadaily.com.cn/a/202507/05/WS6868bf88a3106af2b3c72922.html",
+          "https://www.yidaiyilu.gov.cn/p/22995.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202507/05/WS6868bf88a3106af2b3c72922.html",
+        "https://www.yidaiyilu.gov.cn/p/22995.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "不同直营店及中国枸杞馆营业时段以品牌当日公示为准；出境随身携带农产品请注意目的地入境检疫规定。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "宁夏枸杞代表品牌与全区首单离境退税“即买即退”门店",
+      "intro_short_en": "Flagship Ningxia goji brand & the region's first instant tax-refund store.",
+      "intro_long_zh": "百瑞源为宁夏枸杞特色旅游商品骨干企业，自2017年入选宁夏首批离境退税定点商店，并于2025年6月28日成功办结宁夏首单境外旅客“即买即退”业务，主营锁鲜枸杞、枸杞原浆及八宝茶等伴手礼。",
+      "intro_long_en": "A flagship Ningxia specialty enterprise and among the region's inaugural departure tax-refund merchants since 2017, Bairuiyuan completed Ningxia's very first refund-upon-purchase transaction on June 28, 2025—ideal for certified Ningxia goji berries, puree, and eight-treasure tea gifts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_yinchuan_bairuiyuan_goji); 中国一带一路网（gov.cn）与中国日报网2025年7月报道交叉核实首批退税商店资质及2025年6月28日全区首单即买即退"
+      }
+    },
+    {
+      "id": "pl_yc_yinchuan_hedong_airport_tax_refund",
+      "city": "yinchuan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "银川河东国际机场离境退税口岸验核与退付服务",
+      "name_en": "Yinchuan Hedong Airport Departure Tax Refund Verification",
+      "aliases_zh": [
+        "河东机场离境退税口岸",
+        "宁夏航空口岸离境退税点"
+      ],
+      "aliases_en": [
+        "INC Airport Departure Tax Refund Desk"
+      ],
+      "address_zh": "宁夏回族自治区银川市灵武市银川河东国际机场国际出发海关验核区与退税代理点",
+      "address_en": "Int'l Departures Customs Verification & Tax Refund Agency Desk, Yinchuan Hedong Int'l Airport",
+      "address_source": null,
+      "district_zh": "灵武市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.yidaiyilu.gov.cn/p/22995.html",
+          "https://cn.chinadaily.com.cn/a/202507/05/WS6868bf88a3106af2b3c72922.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.yidaiyilu.gov.cn/p/22995.html",
+        "https://cn.chinadaily.com.cn/a/202507/05/WS6868bf88a3106af2b3c72922.html",
+        "https://district.ce.cn/zg/201708/05/t20170805_24825394.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "退税窗口开放时间随国际航班时刻动态保障。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "宁夏离境退税航空口岸海关验核与中行代理退付服务",
+      "intro_short_en": "INC international departures customs verification & Bank of China VAT refund.",
+      "intro_long_zh": "宁夏自2017年8月起实施境外旅客购物离境退税政策，并于2025年6月全面落地“即买即退”。境外旅客自银川河东国际机场出境时，须携护照、退税申请单与未启用商品办理海关验核及中国银行宁夏分行代理退付或核销。",
+      "intro_long_en": "Ningxia has operated departure VAT refunds since Aug 2017 and launched refund-upon-purchase citywide in June 2025. International passengers departing Yinchuan Hedong Airport present passports, refund forms, and unused goods for customs verification and Bank of China Ningxia payout or clearance.",
+      "services_zh": "国际出境离境退税海关验核、中国银行宁夏分行代理退付、“即买即退”离境核销",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_yinchuan_hedong_airport_tax_refund); 中国一带一路网（gov.cn）、中国经济网及中国日报网2025年7月报道核实宁夏离境退税政策、中国银行宁夏分行代理资质与即买即退落地"
+      }
+    },
+    {
+      "id": "pl_yc_yinchuan_manpu_helan_town",
+      "city": "yinchuan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "漫葡·看见贺兰沉浸式演艺小镇",
+      "name_en": "Manpu Seeing Helan Immersive Performing Arts Town",
+      "aliases_zh": [
+        "贺兰山·漫葡小镇",
+        "漫葡小镇"
+      ],
+      "aliases_en": [
+        "Helan Mountain Manpu Town",
+        "Seeing Helan Immersive Town"
+      ],
+      "address_zh": "宁夏回族自治区银川市西夏区贺兰山东麓片区（漫葡·看见贺兰小镇）",
+      "address_en": "Eastern Foothills of Helan Mountain, Xixia District, Yinchuan, Ningxia",
+      "address_source": null,
+      "district_zh": "西夏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/culture/20241127/b6bdf0ec3c1a40ee9caae26e24d9b7be/c.html",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/nx/202111/t20211118_929070.html",
+        "https://www.chinanews.com.cn/sh/2026/05-06/10616343.shtml",
+        "https://www.chinanews.com.cn/sh/2025/08-25/10471027.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体夜场时段与实景演艺场次受淡旺季及天气影响。",
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "贺兰山下国家级夜游集聚区，主打行浸式实景演艺",
+      "intro_short_en": "National night-tourism cluster at Helan foothills featuring immersive shows.",
+      "intro_long_zh": "位于银川市西夏区贺兰山东麓，入选第一批国家级夜间文化和旅游消费集聚区与2025年宁夏十大文旅优秀案例。小镇将贺兰山文化、葡萄酒风情与行浸式实景演艺、街区巡游及康养度假融为一体。",
+      "intro_long_en": "Situated in Xixia District at the foot of Helan Mountain, Manpu Seeing Helan Town is a national-level night cultural consumption cluster and 2025 Ningxia top-10 tourism case, weaving Helan heritage, wine culture, roving live street theatre, and leisure resort stays.",
+      "booking": "recommended",
+      "booking_channel_zh": "漫葡·看见贺兰官方小程序或景区窗口实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_yinchuan_manpu_helan_town); 新华网、文旅部官网及中新网2025-2026年报道核实西夏区位置、国家级夜消费集聚区与行浸式实景演艺定位"
+      }
+    },
+    {
+      "id": "pl_yc_yinchuan_nxmu_general_hospital",
+      "city": "yinchuan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "宁夏医科大学总医院（三级甲等公立医院导航）",
+      "name_en": "General Hospital of Ningxia Medical University (Grade-3A)",
+      "aliases_zh": [
+        "宁医大总院",
+        "宁夏医科大学附属医院"
+      ],
+      "aliases_en": [
+        "NXMU General Hospital Yinchuan"
+      ],
+      "address_zh": "宁夏回族自治区银川市兴庆区胜利南街804号",
+      "address_en": "No. 804 Shengli South Street, Xingqing District, Yinchuan, Ningxia",
+      "address_source": "official",
+      "district_zh": "兴庆区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.nyfy.com.cn/"
+        ]
+      },
+      "official_url": "https://www.nyfy.com.cn/",
+      "sources": [
+        "https://www.nyfy.com.cn/gaikuang/detail/388.html",
+        "https://www.nyfy.com.cn/reservation_g7yU_30.html",
+        "https://www.nyfy.com.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；官网公示途经公交含15、23、37、38、45、102、103路。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "宁夏核心三甲综合公立医院就医导航（急救直拨120）",
+      "intro_short_en": "Ningxia's leading Grade-3A public hospital navigation; dial 120 in crisis.",
+      "intro_long_zh": "宁夏医科大学总医院始建于1935年，位于银川市兴庆区胜利南街804号，为宁夏大型综合性三级甲等公立医院，编制床位3500张，总值班电话0951-6744457，官网提供英文页面；危急情况请直拨120。",
+      "intro_long_en": "Founded in 1935 at No. 804 Shengli South Street in Xingqing District, the General Hospital of Ningxia Medical University is Ningxia's premier Grade-3A public general hospital (3,500 beds; duty line 0951-6744457; English web portal available). Dial 120 for emergencies.",
+      "services_zh": "三级甲等综合公立医院门急诊就医导航与交通指引（总值班电话0951-6744457）；危急情况直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_yinchuan_nxmu_general_hospital); 宁夏医科大学总医院官网简介与交通指南页直接核实三级甲等、胜利南街804号门牌、0951-6744457总值班电话与英文版网站；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_yc_yinchuan_phoenix_fantasy_city",
+      "city": "yinchuan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "银川文化城·凤凰幻城",
+      "name_en": "Yinchuan Cultural City: Phoenix Fantasy City",
+      "aliases_zh": [
+        "凤凰幻城",
+        "银川文化城凤凰幻城"
+      ],
+      "aliases_en": [
+        "Phoenix Fantasy City Yinchuan"
+      ],
+      "address_zh": "宁夏回族自治区银川市金凤区银川文化城片区（凤凰幻城）",
+      "address_en": "Yinchuan Cultural City Area, Jinfeng District, Yinchuan, Ningxia",
+      "address_source": null,
+      "district_zh": "金凤区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202309/27/WS65139727a310936092f23e18.html",
+        "https://www.chinanews.com.cn/gn/2025/12-15/10533750.shtml",
+        "https://www.chinanews.com.cn/sh/2026/05-06/10616343.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "2026年五一假期单节接待游客超25万人次；演艺排期随季节和天气调整。",
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "56栋仿明清建筑群打造的银川沉浸式光影夜游街区",
+      "intro_short_en": "56 Ming-Qing-style pavilions staging night light shows and live theatre.",
+      "intro_long_zh": "由银川文化城改造升级而成的凤凰幻城占地280亩，由56栋仿明清建筑及迎凤广场、烟火集、葡萄酒文化广场等七大板块组成，夜间上演核心实景演艺《回到凤凰城》、古风互动与水上光影秀。",
+      "intro_long_en": "Transformed from Yinchuan Cultural City across 280 mu with 56 Ming-Qing-style buildings and seven themed zones—including a wine plaza and night market—Phoenix Fantasy City hosts the signature 'Return to Phoenix City' live show and evening waterfront light displays.",
+      "booking": "recommended",
+      "booking_channel_zh": "现场或景区官方票务渠道查询当晚演艺场次",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_yinchuan_phoenix_fantasy_city); 中国日报网及中新网2025-2026年报道核实56栋建筑、七大板块、《回到凤凰城》演艺及常态化运营；标注S2"
+      }
+    },
+    {
+      "id": "pl_yc_yinchuan_theatre",
+      "city": "yinchuan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "银川剧院",
+      "name_en": "Yinchuan Theatre",
+      "aliases_zh": [
+        "银川大剧院",
+        "银川艺术剧院演出主阵地"
+      ],
+      "aliases_en": [
+        "Yinchuan Grand Theater"
+      ],
+      "address_zh": "宁夏回族自治区银川市金凤区建发大阅城南侧片区（银川剧院）",
+      "address_en": "South of Jianfa Dayuecheng, Jinfeng District, Yinchuan, Ningxia",
+      "address_source": null,
+      "district_zh": "金凤区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/sh/2025/10-02/10493260.shtml",
+        "https://www.chinanews.com.cn/cul/2025/07-29/10455553.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体排期与外广场市集开放安排以剧院当季公告为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "银川主力演艺剧场，首演葡萄酒主题诗剧《举杯贺兰山》",
+      "intro_short_en": "Yinchuan's premier theatre staging Helan wine dance-drama & immersive plays.",
+      "intro_long_zh": "银川剧院为银川重点专业表演艺术场馆，内设主剧场与小剧场。2025年在此首演大型葡萄酒主题乐舞诗剧《举杯贺兰山》及银川艺术剧院沉浸式话剧《归途》，演出期间外广场常联动开设贺兰山东麓葡萄酒主题市集。",
+      "intro_long_en": "Featuring both a main stage and studio theatre, Yinchuan Theatre premiered China's first wine-themed dance-drama 'Toast to Helan Mountain' (Oct 2025) and the immersive play 'The Way Home', often paired with outdoor Helan Mountain wine-tasting markets on its plaza.",
+      "booking": "required",
+      "booking_channel_zh": "银川剧院官方票务渠道按演出档期实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_yinchuan_theatre); 中新网2025年7月及10月两篇报道核实《归途》小剧场演出与《举杯贺兰山》首演及葡萄酒市集；标注S2"
+      }
+    },
+    {
+      "id": "pl_yc_yinchuan_w11a_geology",
+      "city": "yinchuan",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "宁夏回族自治区地质博物馆",
+      "name_en": "Ningxia Geological Museum",
+      "aliases_zh": [
+        "宁夏地质博物馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "银川市金凤区人民广场东街301号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "金凤区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nxdzkj.org.cn/kxpjxb/xqmkxszxd/kpjyjd/202411/t20241129_950377.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "有地质标本和青少年地学活动的专题馆。",
+      "intro_short_en": "A geology museum with specimens and youth earth-science programmes.",
+      "intro_long_zh": "有地质标本和青少年地学活动的专题馆。小小讲解员和地学科普夏令营属于活动项目，普通参观不能保证参加。",
+      "intro_long_en": "A geology museum with specimens and youth earth-science programmes. Junior guiding and earth-science camps are programmes. A regular visit does not guarantee participation.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_yc_yinchuan_w11a_ningxia_science",
+      "city": "yinchuan",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "宁夏科技馆",
+      "name_en": "Ningxia Science and Technology Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "银川市金凤区人民广场西街4号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "金凤区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nxdzkj.org.cn/kxpjxb/xqmkxszxd/kpcg/202506/t20250617_1011284.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "人民广场西街的科技馆含常设展厅、穹幕及4D影院。",
+      "intro_short_en": "Permanent galleries, a dome cinema and a 4D cinema share the same complex.",
+      "intro_long_zh": "人民广场西街的科技馆含常设展厅、穹幕及4D影院。参观预约和影片预约分开核对，儿童也要查对应场次。",
+      "intro_long_en": "Permanent galleries, a dome cinema and a 4D cinema share the same complex. Check the exhibition and film reservations separately, including the seats for children.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_yc_yinchuan_w7r_hedong_payment",
+      "city": "yinchuan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "银川河东国际机场境外来宾支付服务站",
+      "name_en": "Yinchuan Hedong Airport Visitor Payment Service Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "银川河东国际机场出发厅宁夏银行网点",
+      "address_en": "Bank of Ningxia, departures hall, Yinchuan Hedong International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.safe.gov.cn/ningxia/2024/0528/2336.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "出发厅银行网点设支付服务站，可问外币和小额人民币兑换。",
+      "intro_short_en": "The departures desk offers guidance on currency exchange and small RMB notes.",
+      "intro_long_zh": "出发厅银行网点设支付服务站，可问外币和小额人民币兑换。外汇局2024年介绍列有中英文支付资料。到达厅有引导信息，不等同于服务站柜台。",
+      "intro_long_en": "The departures desk offers guidance on currency exchange and small RMB notes. The 2024 notice describes English and Chinese payment guides. Arrivals information points visitors towards services. Confirm current hours and currencies.",
+      "services_zh": "出发厅银行网点设支付服务站，可问外币和小额人民币兑换。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_yc_yinchuan_wangfujing_outlets",
+      "city": "yinchuan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "银川王府井奥特莱斯（离境退税商店）",
+      "name_en": "Wangfujing Outlets Yinchuan (Departure Tax Refund Store)",
+      "aliases_zh": [
+        "银川王府井奥莱",
+        "银川王府井奥特莱斯商业有限公司"
+      ],
+      "aliases_en": [
+        "Yinchuan Wangfujing Outlets"
+      ],
+      "address_zh": "宁夏回族自治区银川市金凤区正源北街建发大阅城内（王府井奥特莱斯）",
+      "address_en": "Inside Jianfa Dayuecheng, Zhengyuan North St, Jinfeng District, Yinchuan, Ningxia",
+      "address_source": null,
+      "district_zh": "金凤区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://cn.chinadaily.com.cn/a/202507/05/WS6868bf88a3106af2b3c72922.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202507/05/WS6868bf88a3106af2b3c72922.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "营业时间与支持退税品牌清单以场内退税标识及服务台当日指引为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "2025年获批授牌的宁夏离境退税品牌奥特莱斯商场",
+      "intro_short_en": "Yinchuan's indoor Wangfujing Outlets mall, approved for departure tax refunds.",
+      "intro_long_zh": "银川王府井奥特莱斯位于银川市金凤区核心商圈，集结国内外服饰运动品牌折扣业态，于2025年7月4日正式获批并授牌成为宁夏第7家离境退税商店，为入境游客提供高性价比品牌购物与退税服务。",
+      "intro_long_en": "Located in Yinchuan's Jinfeng commercial hub, Wangfujing Outlets Yinchuan brings together discounted domestic and international fashion and sportswear brands. Officially licensed as Ningxia's seventh departure tax-refund store on July 4, 2025, it serves inbound shoppers with VAT-refund receipts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_yinchuan_wangfujing_outlets); 中国日报网2025年7月5日报道核实银川王府井奥特莱斯商业有限公司7月4日授牌宁夏第7家离境退税商店；标注S2，未写未核门牌号"
+      }
+    },
+    {
+      "id": "pl_yc_yinchuan_yuecaicheng",
+      "city": "yinchuan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "银川建发阅彩城（自治区级旅游休闲街区）",
+      "name_en": "Jianfa Yuecaicheng (Dayuecheng Shopping & Night District)",
+      "aliases_zh": [
+        "建发大阅城",
+        "阅彩城中街"
+      ],
+      "aliases_en": [
+        "Yinchuan Dayuecheng",
+        "Yuecaicheng Pedestrian Street"
+      ],
+      "address_zh": "宁夏回族自治区银川市金凤区阅彩城核心商圈",
+      "address_en": "Yuecaicheng Core Commercial Area, Jinfeng District, Yinchuan, Ningxia",
+      "address_source": null,
+      "district_zh": "金凤区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/nx/202111/t20211118_929070.html",
+        "https://www.news.cn/photo/2023-05/03/c_1129586407_2.htm",
+        "https://www.chinanews.com.cn/sh/2025/08-25/10471027.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "金凤区大型文商旅综合体，宁夏十大夜间文旅集聚区",
+      "intro_short_en": "Major Jinfeng shopping & leisure hub among Ningxia's top night districts.",
+      "intro_long_zh": "银川建发阅彩城（建发大阅城）位于银川市金凤区，涵盖阅彩城中街、主题商业街区、潮流零售与文娱配套，先后获评宁夏首批自治区级旅游休闲街区及2025年宁夏十大夜间文化和旅游消费集聚区。",
+      "intro_long_en": "Situated in Jinfeng District, Jianfa Yuecaicheng (Dayuecheng) pairs an indoor-outdoor retail center and Middle Street promenade with dining, non-heritage boutiques, and leisure venues—named among Ningxia's inaugural autonomous-region leisure blocks and 2025 top-10 night tourism clusters.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_yinchuan_yuecaicheng); 文化和旅游部官网、新华网及中新网2025年8月报道三源核实金凤区位置及自治区级旅游休闲街区/十大夜消费集聚区资质"
+      }
     }
   ]
 }

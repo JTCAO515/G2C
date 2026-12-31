@@ -914,6 +914,144 @@
       }
     },
     {
+      "id": "pl_sy_sanya_w11t_syx_t1_lost",
+      "city": "sanya",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "三亚凤凰机场T1失物招领处",
+      "name_en": "Sanya Phoenix T1 Lost and Found",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "三亚凤凰国际机场T1航站楼到达厅一楼7号门西侧",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.sanyaairport.com/swrl.jhtml",
+      "sources": [
+        "https://www.sanyaairport.com/swrl.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "T1到达厅7号门西侧受理机场失物认领咨询。",
+      "intro_short_en": "At T1 arrivals, look west of door 7 on level 1 for lost property enquiries.",
+      "intro_long_zh": "T1到达厅7号门西侧受理机场失物认领咨询。先确认失物是否移交。普通失物、充电宝和离岛免税品的保管或领取方式不同。",
+      "intro_long_en": "At T1 arrivals, look west of door 7 on level 1 for lost property enquiries. Confirm the handover first. Ordinary property, power banks and duty-free items follow different procedures.",
+      "services_zh": "T1到达厅7号门西侧受理机场失物认领咨询。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_sy_sanya_w11t_syx_t3_lost",
+      "city": "sanya",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "三亚凤凰机场T3失物招领处",
+      "name_en": "Sanya Phoenix T3 Lost and Found",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "三亚凤凰国际机场T3航站楼二楼东侧行李寄存处",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.sanyaairport.com/swrl.jhtml",
+      "sources": [
+        "https://www.sanyaairport.com/swrl.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "T3失物认领地点设在二楼东侧行李寄存处。",
+      "intro_short_en": "In T3, lost property claims are handled at the east-side storage desk on level 2.",
+      "intro_long_zh": "T3失物认领地点设在二楼东侧行李寄存处。询问失物时说明所在楼。离岛免税品移交免税店保管，不能按普通寄存领取。",
+      "intro_long_en": "In T3, lost property claims are handled at the east-side storage desk on level 2. Mention the terminal when reporting an item. Lost offshore duty-free goods go to the duty-free store for safekeeping.",
+      "services_zh": "T3失物认领地点设在二楼东侧行李寄存处。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_sy_sanya_w7s_lv_haitang",
+      "city": "sanya",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "路易威登三亚海棠北路店",
+      "name_en": "Louis Vuitton Sanya Swire Store",
+      "aliases_zh": [
+        "路易威登（中国）商业销售有限公司三亚海棠北路店"
+      ],
+      "aliases_en": [],
+      "address_zh": "三亚市海棠北路118号三亚国际免税城二期二层201–202单元及三层301单元",
+      "address_en": "Units 201 and 202 on level 2 and unit 301 on level 3, Phase II of Sanya International Duty Free City (Yunjie Island), 118 Haitang North Road, Sanya",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.louisvuitton.cn/zhs-cn/legal-privacy",
+        "https://sg.louisvuitton.com/eng-sg/point-of-sale/china/louis-vuitton-sanya-swire-store"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "中英文官网对项目使用不同名称，核对门牌118号和订单，未自行统一单元号。",
+      "subcategory": "store_pickup",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海棠北路118号的路易威登店取点，先查订单交付方式。",
+      "intro_short_en": "Check the pickup method for Louis Vuitton at 118 Haitang North Road.",
+      "intro_long_zh": "海棠北路118号的路易威登店取点，先查订单交付方式。官网专卖店取货按通知找门店。地址含免税城，不能据此把普通网单当成机场离岛免税提货单。",
+      "intro_long_en": "Check the pickup method for Louis Vuitton at 118 Haitang North Road. Use the store named on the ready notice. A store address in a duty-free complex does not establish airport collection or duty-free terms.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_sy_syx",
       "city": "sanya",
       "category": "hub",

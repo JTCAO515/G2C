@@ -1,0 +1,1097 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave12-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "tags": [
+        "故宫博物院",
+        "神武门",
+        "东华门",
+        "Palace Museum",
+        "luggage collection"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.palace-collection-exits",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "palace_collection_exits",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "故宫冬天出东华门，还能取到行李吗",
+      "title_en": "Choosing the right Palace Museum bag collection exit",
+      "summary_zh": "院方列神武门外广场东侧、东华门外广场北侧两个领取处。11 月至次年 3 月寄存 08:30–15:30、领取 09:30–16:40。4 至 10 月寄存 08:30–16:00、领取 09:30–17:10。",
+      "summary_en": "Collection points are on the east side of the square outside Shenwu Gate and the north side of the square outside Donghua Gate. November–March drop-off is 08:30–15:30 and pickup 09:30–16:40. April–October drop-off is 08:30–16:00 and pickup 09:30–17:10.",
+      "applicability": {
+        "who": "已预约且要转运行李的访客",
+        "when": "交存时及选择离院出口前",
+        "conditions": [
+          "端门广场西侧交存合规物品，须持取件凭证当日领回。"
+        ],
+        "limitations": [
+          "不能自行认定两处都可取同一件行李。闭馆和临时调整另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "交存时让工作人员明确该件领取门和最迟时间。",
+        "和同行人约好门外广场的具体一侧，预留取件时间。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the assigned exit and deadline for your bag at drop-off.",
+        "Agree on the correct side of the square and bring your receipt for same-day pickup."
+      ],
+      "pitfalls_or_warnings": [
+        "不能自行认定两处都可取同一件行李。闭馆和临时调整另核。"
+      ],
+      "structured_facts": {
+        "collection_zh": [
+          "神武门外广场东侧",
+          "东华门外广场北侧"
+        ],
+        "nov_mar": {
+          "drop": "08:30-15:30",
+          "collect": "09:30-16:40"
+        },
+        "apr_oct": {
+          "drop": "08:30-16:00",
+          "collect": "09:30-17:10"
+        },
+        "same_day": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dpm.org.cn/singles_detail/259831.html",
+          "publisher": "故宫博物院",
+          "tier": "S1",
+          "excerpt": "参观须知寄存部分分季列出交存、领取窗口，两处出口外领取方位和凭证要求。"
+        }
+      ],
+      "conflicts": [
+        "原增量只写神武门。现行参观须知另列东华门，实际按交存时分配取件。"
+      ],
+      "needs_recheck_fields": [
+        "collection_zh",
+        "nov_mar",
+        "apr_oct",
+        "same_day"
+      ]
+    },
+    {
+      "tags": [
+        "国博",
+        "艺术长廊",
+        "National Museum of China",
+        "wheelchair loan"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.nmc-green-and-loans",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "nmc_green_and_loans",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "国博绿色通道和借轮椅的柜台在同一侧吗",
+      "title_en": "Finding the green lane and wheelchair desk at the National Museum",
+      "summary_zh": "60 周岁及以上老人和残障人士等在预约时段持预约证件原件、成功信息及优待证件，走北门绿色通道。馆内艺术长廊北入口西侧为服务咨询台，可借轮椅或婴儿车，东侧为研学导览台。借车当日免费，需有效证件及 500 元押金。",
+      "summary_en": "Visitors aged 60 or over and visitors with disabilities can use the north green lane in their booked slot with original booking ID, confirmation and eligibility documents. Inside, wheelchair and stroller loans are at the west side of the Art Corridor north entrance, opposite the study tour desk. Same-day use is free with valid ID and a CNY 500 deposit.",
+      "applicability": {
+        "who": "需要优先核验和借用辅具的观众",
+        "when": "到北门前及进入艺术长廊时",
+        "conditions": [
+          "仅限中国国家博物馆，证件适用性及库存现场核实。"
+        ],
+        "limitations": [
+          "绿色通道不能替代预约。馆内借车不能解决到馆前的移动。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对预约、证件及押金方式，大箱先到北门外东侧存包。",
+        "进馆后找北入口西侧服务台，先问归还要求。"
+      ],
+      "actionable_steps_en": [
+        "Check admission documents and deposit methods. Leave bulky bags outside on the east side of the north gate.",
+        "Inside, use the west information desk and verify returns."
+      ],
+      "pitfalls_or_warnings": [
+        "绿色通道不能替代预约。馆内借车不能解决到馆前的移动。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_bj_guojia_bowuguan",
+        "green_lane": "north gate",
+        "age_from": 60,
+        "booking_required": true,
+        "loan_desk": "west of Art Corridor north entrance",
+        "study_tour_desk": "east",
+        "deposit_cny": 500,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmuseum.cn/zx/gbxw/202609/t20260923_282658.shtml",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "参观攻略区分馆外北门东侧存包、艺术长廊北入口西侧综合服务与东侧导览。"
+        },
+        {
+          "url": "https://www.chnmuseum.cn/cg/",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "服务页列北门绿色通道对象和所需凭证；轮椅童车当日使用免租，需证件和五百元押金。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "green_lane",
+        "age_from",
+        "booking_required",
+        "loan_desk",
+        "study_tour_desk",
+        "deposit_cny"
+      ]
+    },
+    {
+      "tags": [
+        "国博",
+        "智能存包柜",
+        "NMC",
+        "locker retrieval"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.nmc-locker-reopen",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "nmc_locker_reopen",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "国博中途取衣服，应回原柜还是去最近的柜子",
+      "title_en": "Reopening the original museum locker during a visit",
+      "summary_zh": "一层艺术长廊北区及三层东侧长廊设智能柜。临时取物须回原柜扫码，选“取包—再次开门—确认开箱”，关门后继续用。全部取完才选“结束使用”。",
+      "summary_en": "Smart lockers are in the north section of the level 1 Art Corridor and the east corridor on level 3. For temporary access, scan at the original locker, choose 取包, 再次开门, then 确认开箱. Close it to continue. Choose 结束使用 only for final collection.",
+      "applicability": {
+        "who": "需要中途拿取衣物的馆内观众",
+        "when": "决定是否跨楼层和离馆前",
+        "conditions": [
+          "限国博馆内按时段收费智能柜。"
+        ],
+        "limitations": [
+          "不支持由此推断异柜取物或取一件就自动停止计费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记录楼层及柜身字母编号，返回原柜后核对屏幕。",
+        "最终取件时确认结束并清空柜格，异常请找馆员。"
+      ],
+      "actionable_steps_en": [
+        "Note the level and letter code and match the display at the original unit.",
+        "For final collection end the session and empty the locker. Ask staff if the display differs."
+      ],
+      "pitfalls_or_warnings": [
+        "不支持由此推断异柜取物或取一件就自动停止计费。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_beijing_w11h_nmc_east_rest",
+        "locations": [
+          "L1 Art Corridor north",
+          "L3 east corridor"
+        ],
+        "reopen": [
+          "取包",
+          "再次开门",
+          "确认开箱"
+        ],
+        "finish": "结束使用",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmuseum.cn/zx/gbxw/202501/t20250127_271011.shtml",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "操作指引区分中途再次开门与结束使用，要求核对原柜编号。"
+        },
+        {
+          "url": "https://www.chnmuseum.cn/cg/",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "服务页列艺术长廊和三层分时计费柜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "locations",
+        "reopen",
+        "finish"
+      ]
+    },
+    {
+      "tags": [
+        "国博",
+        "休息区",
+        "母婴室",
+        "visitor rest area"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.nmc-rest-meeting",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "nmc_rest_meeting",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "国博看累了，三层哪里适合与家人会合",
+      "title_en": "Meeting for a rest inside the National Museum",
+      "summary_zh": "三层公共空间有休息区和直饮水，南区及北区三层分别有咨询台。要用母婴室应找艺术长廊南侧。",
+      "summary_en": "The level 3 public area has seating and drinking water. Separate information desks serve the north and south areas on that level. The nursing room is on the south side of the Art Corridor.",
+      "applicability": {
+        "who": "分头观展、需要坐下休息的家庭",
+        "when": "进馆后约定会合点时",
+        "conditions": [
+          "只指国博馆内设施。"
+        ],
+        "limitations": [
+          "三层有两个咨询区域，仅说在咨询台见面可能走错。未确认座位余量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "约定三层南区或北区咨询台作为地标。",
+        "在公共区找座位和水，需母婴室再按馆内屏幕找艺术长廊南侧。"
+      ],
+      "actionable_steps_en": [
+        "Agree on the north or south level 3 desk as a landmark.",
+        "Look for seating and water in the public area. For the nursing room check signs for the south side of the Art Corridor."
+      ],
+      "pitfalls_or_warnings": [
+        "三层有两个咨询区域，仅说在咨询台见面可能走错。未确认座位余量。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_bj_guojia_bowuguan",
+        "level_3": [
+          "north desk",
+          "south desk",
+          "rest area",
+          "drinking water"
+        ],
+        "nursing_room": "Art Corridor south",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmuseum.cn/zx/gbxw/202609/t20260923_282658.shtml",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "馆方列两处三层咨询台、三层公共区域休憩饮水点及艺术长廊南侧母婴室。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "level_3",
+        "nursing_room"
+      ]
+    },
+    {
+      "tags": [
+        "河南博物院",
+        "Henan Museum",
+        "停车场",
+        "parking"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.henan-car-gate",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "henan_car_gate",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "河南博物院有晚场预约，能否直接开车进院",
+      "title_en": "Does a later Henan Museum booking guarantee parking access",
+      "summary_zh": "停车说明要求驾乘人员全部已预约，停车场免费但 16:00 后停止进车。高峰期若人群排队聚集，可暂停开放停车场。借轮椅须另向主展馆入口值班室咨询。",
+      "summary_en": "The free car park requires reservations for everyone in the car and stops admitting vehicles after 16:00. Queues can trigger earlier suspension. Wheelchair enquiries go separately to the duty room at the main exhibition building entrance.",
+      "applicability": {
+        "who": "带长者自驾参观的家庭",
+        "when": "规划驾车时间时",
+        "conditions": [
+          "停车条件单独适用，不能依据人员免约或展馆时段推定车辆可进。"
+        ],
+        "limitations": [
+          "不保证车位、轮椅余量或停车区到展馆无台阶。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对全车人员预约情况，有免约成员先向馆方问清停车资格。",
+        "预计 16:00 后到达时另备交通并确认步行入口。"
+      ],
+      "actionable_steps_en": [
+        "Verify every occupant’s booking and ask about any admission exemptions separately.",
+        "If arriving after 16:00 plan another way to reach the pedestrian entrance."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证车位、轮椅余量或停车区到展馆无台阶。"
+      ],
+      "structured_facts": {
+        "parking_free": true,
+        "all_occupants_booked": true,
+        "vehicle_cutoff": "16:00",
+        "queue_closure_possible": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmus.net/ch/service/index.html?active=2",
+          "publisher": "河南博物院",
+          "tier": "S1",
+          "excerpt": "便民服务停车部分规定全车预约、十六时后停进及高峰暂停安排，辅具咨询另在主展馆入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "parking_free",
+        "all_occupants_booked",
+        "vehicle_cutoff",
+        "queue_closure_possible"
+      ]
+    },
+    {
+      "tags": [
+        "洛阳古墓博物馆",
+        "邙岭站",
+        "Luoyang Ancient Tombs Museum",
+        "bus 83"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.luoyang-companion",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "luoyang_companion",
+      "cities": [
+        "luoyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "洛阳古墓博物馆：优先入馆能代替陪同吗",
+      "title_en": "Does priority entry replace a companion at Luoyang Ancient Tombs Museum",
+      "summary_zh": "馆方要求高龄老人、行动不便者有亲友陪同。高龄老人、残疾人及体弱者等可优先入馆。乘地铁 2 号线可在邙岭站转 83 路公交，不能把地铁站当作博物馆入口。",
+      "summary_en": "The museum requires older visitors of advanced age and people with limited mobility to come with a relative or friend. Priority entry is offered to specified groups. The museum lists a transfer from metro line 2 at Mangling to bus 83, not a direct metro entrance.",
+      "applicability": {
+        "who": "需要陪同或转车的参观者",
+        "when": "约人及出发前",
+        "conditions": [
+          "仅指老城区机场路的洛阳古墓博物馆。"
+        ],
+        "limitations": [
+          "未列高龄具体岁数，不把免约年龄当作陪同年龄，不保证公交无障碍。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前确认陪同要求及当前公交安排。",
+        "先约亲友在馆区外会合，借车需求另问入馆后的游客中心。"
+      ],
+      "actionable_steps_en": [
+        "Confirm accompaniment and current bus arrangements before leaving.",
+        "Meet your companion outside. Ask the visitor centre separately about loans after admission."
+      ],
+      "pitfalls_or_warnings": [
+        "未列高龄具体岁数，不把免约年龄当作陪同年龄，不保证公交无障碍。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_luoyang_w11h_ancient_tombs_service",
+        "companion_groups": [
+          "advanced age",
+          "limited mobility"
+        ],
+        "metro_line": 2,
+        "transfer_station": "邙岭",
+        "bus": "83",
+        "priority_does_not_waive_companion": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.gumumuseum.com/guide/",
+          "publisher": "洛阳古墓博物馆",
+          "tier": "S1",
+          "excerpt": "指南分列需要亲友陪同的群体、优先参观群体和邙岭站换乘83路。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "companion_groups",
+        "metro_line",
+        "transfer_station",
+        "bus",
+        "priority_does_not_waive_companion"
+      ]
+    },
+    {
+      "tags": [
+        "湖北省博物馆",
+        "省博湖北日报站",
+        "黄鹂路",
+        "Hubei Provincial Museum"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.hubei-metro-vs-desk",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "hubei_metro_vs_desk",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "湖北省博物馆从地铁到北门近，借轮椅也在北门吗",
+      "title_en": "Hubei Provincial Museum north entrance versus the wheelchair desk",
+      "summary_zh": "馆方列地铁 8 号线省博湖北日报站 A 口或黄鹂路人行通道出口前往北门。南北门均可进出，轮椅及婴儿车借还是在南馆大厅咨询服务台。",
+      "summary_en": "The museum lists exit A or the Huangli Road pedestrian passage at Hubei Provincial Museum & Hubei Daily station on metro line 8 for the north gate. Both gates allow entry and exit, but wheelchairs and strollers are borrowed and returned at the south lobby desk.",
+      "applicability": {
+        "who": "从地铁抵达并需要辅具的观众",
+        "when": "选入口和散场会合点前",
+        "conditions": [
+          "按馆方双向参观安排与预约须知区分入口和借还处。"
+        ],
+        "limitations": [
+          "A 口是到馆指引，并不证明该出口设有可用直梯，馆内借车不能带到地铁。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问站员哪一处可无台阶出站，确认当日开放入口。",
+        "在南馆办理借还，返还后另安排到站协助。"
+      ],
+      "actionable_steps_en": [
+        "Verify the step-free exit with station staff and check today's gate arrangements.",
+        "Plan the south lobby return before leaving. Arrange assistance back to the station separately."
+      ],
+      "pitfalls_or_warnings": [
+        "A 口是到馆指引，并不证明该出口设有可用直梯，馆内借车不能带到地铁。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_wuhan_w11h_province_south_loan",
+        "metro_line": 8,
+        "station_zh": "省博湖北日报",
+        "north_approaches": [
+          "A",
+          "黄鹂路人行通道"
+        ],
+        "entry_exit": [
+          "north",
+          "south"
+        ],
+        "equipment_return": "south lobby desk",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hbww.org.cn/yyxz/p/9085.html",
+          "publisher": "湖北省博物馆",
+          "tier": "S1",
+          "excerpt": "预约须知列北门地铁到达方式和辅具在南馆大厅凭证登记、仅限馆内及归还要求。"
+        },
+        {
+          "url": "https://hbww.org.cn/xwdt/p/10501.html",
+          "publisher": "湖北省博物馆",
+          "tier": "S1",
+          "excerpt": "馆方说明自2024年12月31日起南北两门均可入馆、离馆。"
+        }
+      ],
+      "conflicts": [
+        "旧服务页把北门写作出口，后续动线公告改为两进两出。按当天通知核实。"
+      ],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "metro_line",
+        "station_zh",
+        "north_approaches",
+        "entry_exit",
+        "equipment_return"
+      ]
+    },
+    {
+      "tags": [
+        "湖北省博物馆",
+        "西南门",
+        "coach parking"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.hubei-vehicle-gate",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "hubei_vehicle_gate",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "湖北省博物馆自驾停车和步行入口为何不同",
+      "title_en": "Choosing a vehicle entrance at Hubei Provincial Museum",
+      "summary_zh": "博物馆把西南门列为车辆入口。小型燃油车和新能源车停南停车场地下指定位置，大型车停西南门内或南馆西侧划线位。车辆与人员须在参观结束后一起离场。",
+      "summary_en": "The museum lists the southwest gate for vehicles. Cars including EVs use assigned underground spaces in the south car park. Large vehicles use marked bays inside the southwest gate or west of the south building. Visitors and vehicles should leave together after visiting.",
+      "applicability": {
+        "who": "自驾送长者入馆的家庭",
+        "when": "驾驶车辆到馆前",
+        "conditions": [
+          "只说明馆方停车动线，非网约车临停许可。"
+        ],
+        "limitations": [
+          "不能把北门大件寄存处当车行入口，也不能据此把车辆留到游览其他景点之后。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按车型确认西南门通行和车位，不导航到步行寄存点。",
+        "如需在别处落客，请馆方确认车辆权限与接回位置。"
+      ],
+      "actionable_steps_en": [
+        "Verify southwest vehicle access and parking for your vehicle type.",
+        "Check separate drop-off permission and reunion arrangements with staff."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把北门大件寄存处当车行入口，也不能据此把车辆留到游览其他景点之后。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_wh_hubei_provincial_museum",
+        "vehicle_gate": "southwest",
+        "cars": "south underground car park",
+        "coaches": [
+          "inside southwest gate",
+          "west of south building"
+        ],
+        "leave_together": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hbww.org.cn/yyxz/p/9085.html",
+          "publisher": "湖北省博物馆",
+          "tier": "S1",
+          "excerpt": "车辆管理项区分小车和客车停放区域及参观后人车同时离场。"
+        },
+        {
+          "url": "https://www.hbww.org.cn/fuwu/index.html",
+          "publisher": "湖北省博物馆",
+          "tier": "S1",
+          "excerpt": "服务页明确西南门为旅游车、自助游小型车辆入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "vehicle_gate",
+        "cars",
+        "coaches",
+        "leave_together"
+      ]
+    },
+    {
+      "tags": [
+        "湖北省博物馆",
+        "候场区域",
+        "severe weather"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.hubei-weather-assembly",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "hubei_weather_assembly",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "湖北省博物馆遇暴雨，带长者在哪等候",
+      "title_en": "Where to wait at Hubei Provincial Museum during severe weather",
+      "summary_zh": "馆方极端天气办法在场馆开放并启动安排时，可提前 10–30 分钟进入室内候场。北门按客流分至安检房、大件寄存处或北馆大厅；南门安排南馆大厅。暴雨等情况下，西南门团队车可按指引在南馆西侧门下客安检并原地接回。",
+      "summary_en": "If the museum is open and activates its severe-weather plan, indoor waiting may start 10–30 minutes early. North arrivals may be directed to security, large-bag storage or the north lobby. South arrivals wait in the south lobby. In heavy rain groups may be directed from the southwest to the south building’s west door for coach drop-off and pickup.",
+      "applicability": {
+        "who": "与长者同行的散客或大巴团队",
+        "when": "高温或暴雨橙色及以上预警等情况",
+        "conditions": [
+          "仅在馆方启动应对措施时使用，其他严重气象灾害由馆方研判。"
+        ],
+        "limitations": [
+          "普通雨天不保证启动，提前候场不代表提前看展或可以跳过安检。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查开馆公告和现场是否启动分流，向同行人发送实际等候区。",
+        "团队听从工作人员确认下客与离馆接车位置。"
+      ],
+      "actionable_steps_en": [
+        "Check opening notices and the actual waiting assignment before sharing a meeting point.",
+        "Coach parties should confirm where to return. Early shelter is not early gallery access."
+      ],
+      "pitfalls_or_warnings": [
+        "普通雨天不保证启动，提前候场不代表提前看展或可以跳过安检。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_wh_hubei_provincial_museum",
+        "published_on": "2025-08-08",
+        "trigger_examples": "heat or heavy rain warning orange or higher, plan activated while open",
+        "early_wait_minutes": [
+          10,
+          30
+        ],
+        "north_options": [
+          "security",
+          "large-bag desk",
+          "north lobby"
+        ],
+        "south": "south lobby",
+        "group_contingency": "west door of south building",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hbww.org.cn/xwdt/p/11041.html",
+          "publisher": "湖北省博物馆",
+          "tier": "S1",
+          "excerpt": "极端天气管理办法列明预警门槛、提前候场时长、按门分流及团队车辆特殊接送办法。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "trigger_examples",
+        "early_wait_minutes",
+        "north_options",
+        "south",
+        "group_contingency"
+      ]
+    },
+    {
+      "tags": [
+        "尖東站",
+        "尖东站",
+        "East Tsim Sha Tsui",
+        "Hong Kong Cultural Centre"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.east-tst-hall-exits",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "east_tst_hall_exits",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "去香港文化中心，尖东站普通出口和升降机出口有何区别",
+      "title_en": "East Tsim Sha Tsui exits for Hong Kong Cultural Centre",
+      "summary_zh": "文化中心位置页列尖东 L6 隧道或 J3 等公共交通走法。港铁尖东站设施表则列 J 口斜道，K、L4、N1、P1、P2、P3 有闸外升降机，N4 为非港铁管理。无障碍洗手间在闸内。",
+      "summary_en": "The Cultural Centre directions list L6 via the subway or J3 at East Tsim Sha Tsui. MTR lists a ramp at J, outside-gate lifts at K, L4, N1, P1, P2 and P3, and an externally managed lift at N4. The accessible toilet is inside the gates.",
+      "applicability": {
+        "who": "需无台阶路线观演的乘客",
+        "when": "尚未离开尖东站付费区时",
+        "conditions": [
+          "尖东站指引，不套用尖沙咀站 A1。"
+        ],
+        "limitations": [
+          "一般路线不保证全程无台阶，J 口斜道不证明 J3 有直梯，须核对出口到场馆的连续通路。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在闸内先使用所需设施，再问站员哪部可用升降机通往适合的街面。",
+        "向文化中心确认从该落点到演艺大楼入口的走法。"
+      ],
+      "actionable_steps_en": [
+        "Before tapping out, use the accessible toilet if needed and ask which lift reaches a suitable street exit.",
+        "Confirm the onward route to the foyer with the venue."
+      ],
+      "pitfalls_or_warnings": [
+        "一般路线不保证全程无台阶，J 口斜道不证明 J3 有直梯，须核对出口到场馆的连续通路。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hk_hongkong_cultural_centre",
+        "station": "East Tsim Sha Tsui",
+        "regular_directions": [
+          "L6",
+          "J3"
+        ],
+        "ramp": "J",
+        "outside_lifts": [
+          "K",
+          "L4",
+          "N1",
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "external_lift": "N4",
+        "accessible_toilet": "paid area",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/ch/customer/services/free_search.php?query_type=search&station=80",
+          "publisher": "港铁公司",
+          "tier": "S1",
+          "excerpt": "尖东设施表区分斜道、闸外直梯、外部管理直梯及付费区洗手间。"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/tc/hkcc/aboutus/location.html",
+          "publisher": "香港文化中心",
+          "tier": "S1",
+          "excerpt": "位置页另列尖东站L6隧道及J3等一般公共交通路线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "station",
+        "regular_directions",
+        "ramp",
+        "outside_lifts",
+        "external_lift",
+        "accessible_toilet"
+      ]
+    },
+    {
+      "tags": [
+        "九龍站",
+        "九龙站",
+        "Kowloon Station",
+        "Airport Express"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.kowloon-same-level",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "kowloon_same_level",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "港铁九龙站平层会合与搭升降机分别看哪个出口",
+      "title_en": "Level access versus a lift at Kowloon Station",
+      "summary_zh": "港铁九龙站把 A、B 列在同层出入口，C 为闸外升降机出口。付费区有升降机，公众无障碍洗手间列在闸外。",
+      "summary_en": "MTR lists A and B as same-level exits at Kowloon Station and C as an outside-gate lift exit. There is a lift in the paid area. The public accessible toilet is listed outside the gates.",
+      "applicability": {
+        "who": "带轮椅或行李在九龙站会合的乘客",
+        "when": "向接站人发送出口前",
+        "conditions": [
+          "限港铁九龙站，不是香港西九龙高铁站。"
+        ],
+        "limitations": [
+          "同层出入口与有直梯不是一个标记，未确认所有后续路段都平坦。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告知同行人确切站名、闸内外及出口字母。",
+        "若需搭升降机确认 C 口运行状态，洗手间预留出闸时间。"
+      ],
+      "actionable_steps_en": [
+        "Share the exact station name, gate side and exit letter.",
+        "Check the C lift before relying on it. Allow time to tap out for the toilet."
+      ],
+      "pitfalls_or_warnings": [
+        "同层出入口与有直梯不是一个标记，未确认所有后续路段都平坦。"
+      ],
+      "structured_facts": {
+        "station": "Kowloon",
+        "same_level": [
+          "A",
+          "B"
+        ],
+        "outside_lift": "C",
+        "paid_lift": true,
+        "public_accessible_toilet": "outside fare gates",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/ch/customer/services/free_search.php?station=40",
+          "publisher": "港铁公司",
+          "tier": "S1",
+          "excerpt": "九龙站列同层出入口A、B，闸外电梯C及闸外无障碍卫生间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "station",
+        "same_level",
+        "outside_lift",
+        "paid_lift",
+        "public_accessible_toilet"
+      ]
+    },
+    {
+      "tags": [
+        "展城馆",
+        "展城館",
+        "City Gallery",
+        "Edinburgh Place"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.city-gallery-works",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "city_gallery_works",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-14",
+      "update_cadence": "event_driven",
+      "title_zh": "香港展城馆改造期间约车别只发正门定位",
+      "title_en": "Meeting at City Gallery during phased works",
+      "summary_zh": "展城馆公告的分期工程自 2026 年 7 月 27 日至预计 2027 年 2 月初，正门临时关闭。临时入口朝向大会堂，侧门设升降机及楼梯，接待柜台暂移至侧门楼梯附近。",
+      "summary_en": "City Gallery’s notice covers phased works from 27 July 2026 to an estimated early February 2027. The main entrance is temporarily closed. Use the side facing City Hall, with a lift and stairs. Reception is temporarily near the side staircase.",
+      "applicability": {
+        "who": "改造期需轮椅入口或接送的访客",
+        "when": "公告工程期内，到场前复核",
+        "conditions": [
+          "只适用于分期工程临时安排。"
+        ],
+        "limitations": [
+          "一般说明中的正门康复巴士上下客点不能视为施工期间可用。未保证侧门可停车，完工日期可能变动。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先致电 +852 3102 1242 确认当日入口和下客许可。",
+        "给同行人发送中环爱丁堡广场 3 号及面向大会堂侧门，核实电梯和开放楼层。"
+      ],
+      "actionable_steps_en": [
+        "Call +852 3102 1242 to verify access and authorised drop-off.",
+        "Share 3 Edinburgh Place, Central, and the City Hall side entrance. Recheck lift and open floors."
+      ],
+      "pitfalls_or_warnings": [
+        "一般说明中的正门康复巴士上下客点不能视为施工期间可用。未保证侧门可停车，完工日期可能变动。"
+      ],
+      "structured_facts": {
+        "venue": "City Gallery",
+        "address": "3 Edinburgh Place, Central",
+        "works_start": "2026-07-27",
+        "estimated_end": "early February 2027",
+        "temporary_entrance": "side facing City Hall",
+        "reception": "near side staircase",
+        "contact": "+852 3102 1242",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.citygallery.gov.hk/en/planning/",
+          "publisher": "香港展城馆",
+          "tier": "S1",
+          "excerpt": "顶部临时通知列工程期、正门关闭、侧门电梯与搬迁柜台。一般段落另列常态正门下客。"
+        }
+      ],
+      "conflicts": [
+        "工程期按临时入口公告执行，不能套用同页常态正门下客说明。"
+      ],
+      "needs_recheck_fields": [
+        "venue",
+        "address",
+        "works_start",
+        "estimated_end",
+        "temporary_entrance",
+        "reception",
+        "contact"
+      ]
+    },
+    {
+      "tags": [
+        "香港文物探知馆",
+        "Hong Kong Heritage Discovery Centre",
+        "lecture hall"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.heritage-discovery-foyer",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "heritage_discovery_foyer",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "香港文物探知馆从正门到演讲厅怎样找到协助",
+      "title_en": "From the main entrance to the lecture hall at Hong Kong Heritage Discovery Centre",
+      "summary_zh": "正门有无障碍斜道，大堂有触觉引路径、摸读平面图和无障碍洗手间。询问处与演讲厅均有助听系统，演讲厅另设适合轮椅的位置。",
+      "summary_en": "A ramp serves the main entrance. The foyer has tactile guidance, a tactile floor plan and an accessible toilet. Both the information counter and lecture hall have assistive listening systems. There are dedicated wheelchair spaces in the hall.",
+      "applicability": {
+        "who": "需视觉、听觉引导或轮椅席的观众",
+        "when": "到馆及预约讲座时",
+        "conditions": [
+          "香港文物探知馆，不是香港文化博物馆。"
+        ],
+        "limitations": [
+          "轮椅位置并非已预留，未说明陪同票或设备兼容性。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在大堂询问处确认助听系统及入厅路线。",
+        "周一到周五 10:00–18:00 可拨 +852 2208 4488，非办公时段另询值班经理 +852 2730 6913。"
+      ],
+      "actionable_steps_en": [
+        "At the foyer counter ask for the listening system and route to the hall.",
+        "Call +852 2208 4488 weekdays 10:00–18:00 or the duty manager on +852 2730 6913 outside office hours."
+      ],
+      "pitfalls_or_warnings": [
+        "轮椅位置并非已预留，未说明陪同票或设备兼容性。"
+      ],
+      "structured_facts": {
+        "venue": "Hong Kong Heritage Discovery Centre",
+        "main_entrance": "ramp",
+        "foyer": [
+          "tactile path",
+          "tactile map",
+          "accessible toilet"
+        ],
+        "listening_systems": [
+          "counter",
+          "lecture hall"
+        ],
+        "office_hours": "Mon–Fri 10:00–18:00",
+        "office_contact": "+852 2208 4488",
+        "duty_contact": "+852 2730 6913",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.amo.gov.hk/en/visitor-centre/heritage-discovery-centre/barrier-free/index.html",
+          "publisher": "香港古物古迹办事处",
+          "tier": "S1",
+          "excerpt": "无障碍设施页分列入口、大堂、询问处及演讲厅，并列办公与非办公时段联系方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "venue",
+        "main_entrance",
+        "foyer",
+        "listening_systems",
+        "office_hours",
+        "office_contact",
+        "duty_contact"
+      ]
+    },
+    {
+      "tags": [
+        "食环署",
+        "熟食市场",
+        "FEHD",
+        "cooked food market"
+      ],
+      "id": "cdx_h13.accessibility_senior_solo.market-lift-exceptions",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "market_lift_exceptions",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-15",
+      "update_cadence": "quarterly",
+      "title_zh": "香港街市写有无障碍入口，是否都能乘梯上楼",
+      "title_en": "Accessible entrances and lift exceptions at Hong Kong markets",
+      "summary_zh": "食环署在公众街市和熟食中心设施表中另列四处无障碍升降机例外，分别是吉胜街熟食市场、南朗山道熟食市场、观塘码头熟食市场和香车街街市。",
+      "summary_en": "Hong Kong’s FEHD lists four exceptions to accessible lift provision for public markets and cooked food venues. They are Kut Shing Street, Nam Long Shan Road and Kwun Tong Ferry Concourse cooked food markets, plus Heung Che Street Market.",
+      "applicability": {
+        "who": "同行人不能使用楼梯、需前往指定摊位的旅客",
+        "when": "决定在哪个入口下车前",
+        "conditions": [
+          "仅为食环署设施表的升降机例外，不能当作整个市场不可进入的结论。"
+        ],
+        "limitations": [
+          "有无障碍出入口不等于所有楼层可达，未核实临时替代路线或摊位迁移。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向市场确认目标摊位楼层和是否有同层入口。",
+        "若必须换层，询问连续无台阶路线，未确认前不要只按最近入口约车。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the stall level and any same-level entrance with the market.",
+        "If changing floors, verify a continuous step-free route before choosing a drop-off."
+      ],
+      "pitfalls_or_warnings": [
+        "有无障碍出入口不等于所有楼层可达，未核实临时替代路线或摊位迁移。"
+      ],
+      "structured_facts": {
+        "operator": "FEHD",
+        "lift_exceptions_zh": [
+          "吉胜街熟食市场",
+          "南朗山道熟食市场",
+          "观塘码头熟食市场",
+          "香车街街市"
+        ],
+        "exception_type": "accessible lift",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fehd.gov.hk/english/map/barrier-free_facilities.html",
+          "publisher": "香港食物环境卫生署",
+          "tier": "S1",
+          "excerpt": "公众街市及熟食市场条目将四个受场地限制的市场列为无障碍升降机例外。"
+        },
+        {
+          "url": "https://www.fehd.gov.hk/tc_chi/map/barrier-free_facilities.html",
+          "publisher": "香港食物环境卫生署",
+          "tier": "S1",
+          "excerpt": "中文设施表核对四处市场正式中文名称及例外范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "operator",
+        "lift_exceptions_zh",
+        "exception_type"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,758 @@
+{
+  "version": 1,
+  "domain": "policies_safety",
+  "pack_id": "codex-wave20-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r21.policies_safety.zj-english-desk",
+      "domain": "policies_safety",
+      "subtopic": "政务外语",
+      "tags": [
+        "政务外语",
+        "浙江外籍旅客",
+        "浙江12345",
+        "English"
+      ],
+      "cities": [
+        "hangzhou",
+        "jinhua",
+        "ningbo",
+        "shaoxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "浙江12345英语专岗什么时候能问旅游消费纠纷",
+      "title_en": "When to seek English help with a visitor dispute in Zhejiang",
+      "summary_zh": "浙江省级12345英语专岗公布服务时段为工作日8:30–17:30，已有旅游消费及租房纠纷求助案例。",
+      "summary_en": "Zhejiang's provincial 12345 lists English desks on working days from 08:30 to 17:30 and reports handling tourism and rental disputes.",
+      "applicability": {
+        "who": "浙江外籍旅客",
+        "when": "浙江12345英语专岗什么时候能问旅游消费纠纷",
+        "conditions": [
+          "浙江省级12345英语专岗公布服务时段为工作日8:30–17:30，已有旅游消费及租房纠纷求助案例"
+        ],
+        "limitations": [
+          "不保证各市同等排班、周末英语或退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明所在城市、商户与诉求，要求英语协助。",
+        "「我需要用英语说明这笔旅游消费争议。」"
+      ],
+      "actionable_steps_en": [
+        "Give city, business and request. Ask for English help.",
+        "“I need to describe a tourism purchase dispute in English.”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证各市同等排班、周末英语或退款。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "省级12345英语岗工作日8:30至17:30",
+        "procedure": "有旅游消费纠纷求助先例，周六不保证"
+      },
+      "sources": [
+        {
+          "url": "https://www.ezhejiang.gov.cn/jinhua/2026-09/02/c_1210624.htm",
+          "publisher": "金华市政府新闻办英文网",
+          "tier": "S1",
+          "excerpt": "省级热线英语专岗工作日8:30至17:30，处理过旅游消费和租房纠纷求助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r21.policies_safety.sy-remote-japanese",
+      "domain": "policies_safety",
+      "subtopic": "政务外语",
+      "tags": [
+        "政务外语",
+        "三亚旅客",
+        "三亚12345",
+        "日本語"
+      ],
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "三亚想用日语咨询政务该先打电话还是到场",
+      "title_en": "Choosing Japanese assistance in Sanya",
+      "summary_zh": "三亚12345公布英、韩、俄、日语专席。市政务服务中心外语服务专区列英语、俄语、韩语人员及翻译设备，未列日语专员。",
+      "summary_en": "Sanya's 12345 lists English, Korean, Russian and Japanese desks. The municipal service centre's language zone lists English, Russian and Korean staff plus devices, without confirming a Japanese officer.",
+      "applicability": {
+        "who": "三亚旅客",
+        "when": "三亚想用日语咨询政务该先打电话还是到场",
+        "conditions": [
+          "三亚12345公布英、韩、俄、日语专席"
+        ],
+        "limitations": [
+          "不承诺即时接通或线下日语。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "要求日语先拨12345，确认具体事项和窗口。",
+        "「可以转日语专席，帮我问办事地点吗？」"
+      ],
+      "actionable_steps_en": [
+        "Call 12345 first for Japanese and confirm the correct desk.",
+        "“Could the Japanese desk help me find the right counter?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺即时接通或线下日语。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "三亚12345列日语专席",
+        "procedure": "市政务中心专区列英俄韩，未证实日语专员"
+      },
+      "sources": [
+        {
+          "url": "https://www.sanya.gov.cn/sanyasite/syyw/202606/10d91de5c3b8412582759babdc395baa.shtml",
+          "publisher": "三亚市人民政府",
+          "tier": "S1",
+          "excerpt": "三亚热线有英韩俄日专席。"
+        },
+        {
+          "url": "https://english.sanya.gov.cn/syen/SanyaTourismEfforts/202502/6e5462e777b14ecdb68050898c6698d9.shtml",
+          "publisher": "三亚市政府英文网",
+          "tier": "S1",
+          "excerpt": "市英文网列热线四语和线下专区三语。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r21.policies_safety.qz-one-stop",
+      "domain": "policies_safety",
+      "subtopic": "办事分流",
+      "tags": [
+        "办事分流",
+        "泉州外籍人士",
+        "国际服务站",
+        "出入境大厅"
+      ],
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "泉州国际服务站能办证还是只能指路",
+      "title_en": "What the Quanzhou international service desk handles",
+      "summary_zh": "市政务服务中心三楼出入境大厅国际服务站公布出入境咨询受理、来华工作许可和居留许可一窗通办。医社保和外商企业设立等为帮办导办。",
+      "summary_en": "The international desk in the third-floor exit-entry hall of Quanzhou's municipal service centre lists immigration enquiries and intake plus a joint work and residence permit window. Insurance and foreign business registration receive guidance.",
+      "applicability": {
+        "who": "泉州外籍人士相关旅客",
+        "when": "泉州国际服务站能办证还是只能指路",
+        "conditions": [
+          "市政务服务中心三楼出入境大厅国际服务站公布出入境咨询受理、来华工作许可和居留许可一窗通办"
+        ],
+        "limitations": [
+          "启用报道不保证现场审批、五分钟办结或特定语种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先说明具体事项，核实资格和当日受理。",
+        "「这项是这里收材料，还是需要去另一个窗口？」"
+      ],
+      "actionable_steps_en": [
+        "State the service and verify eligibility and current intake.",
+        "“Will you take the documents here or direct me elsewhere?”"
+      ],
+      "pitfalls_or_warnings": [
+        "启用报道不保证现场审批、五分钟办结或特定语种。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "三楼国际站工作和居留许可列一窗通办",
+        "procedure": "社保仅证实帮办导办"
+      },
+      "sources": [
+        {
+          "url": "https://fgw.fj.gov.cn/ztzl/fjys/fjys/202507/t20250707_6962718.htm",
+          "publisher": "福建省发展改革委",
+          "tier": "S1",
+          "excerpt": "政务服务中心三楼国际服务站区分出入境咨询受理、工作居留许可一窗与医社保等导办。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r21.policies_safety.gz-check-registration",
+      "domain": "policies_safety",
+      "subtopic": "住宿核验",
+      "tags": [
+        "住宿核验",
+        "广州外籍旅客",
+        "支付宝",
+        "广州外国人服务平台"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州住朋友家后在支付宝哪里核对登记",
+      "title_en": "Checking a private stay registration in Guangzhou via Alipay",
+      "summary_zh": "广州指引列支付宝「广州外国人服务平台」的移民管理专区。完成注册认证后，在外国人服务的住宿登记模块找登记记录查询。",
+      "summary_en": "In Alipay find 广州外国人服务平台 and its 移民管理 section. After registration and verification use 外国人服务 → 住宿登记 → 登记记录查询.",
+      "applicability": {
+        "who": "广州外籍旅客",
+        "when": "广州住朋友家后在支付宝哪里核对登记",
+        "conditions": [
+          "广州指引列支付宝「广州外国人服务平台」的移民管理专区"
+        ],
+        "limitations": [
+          "查询或咨询不算登记，非旅馆入住后24小时要求不因查询延长。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若查不到，问12367或到居住地出入境对外窗口、属地派出所求助。",
+        "「这里没有记录，能帮我核对是否登记成功吗？」"
+      ],
+      "actionable_steps_en": [
+        "If missing ask 12367, local exit-entry staff or the local police station.",
+        "“Can you check whether my registration went through?”"
+      ],
+      "pitfalls_or_warnings": [
+        "查询或咨询不算登记，非旅馆入住后24小时要求不因查询延长。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "广州外国人服务平台移民管理专区有登记记录查询",
+        "procedure": "可问12367或找属地公安窗口"
+      },
+      "sources": [
+        {
+          "url": "https://zsj.gz.gov.cn/zwfw/zwfwdt/zwfwxx/content/post_11095698.html",
+          "publisher": "广州市政务服务和数据管理局（市公安局供稿）",
+          "tier": "S1",
+          "excerpt": "支付宝本地平台移民管理专区可查登记记录，障碍可找12367或公安窗口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r21.policies_safety.nia-help-child",
+      "domain": "policies_safety",
+      "subtopic": "亲友帮办",
+      "tags": [
+        "亲友帮办",
+        "外籍儿童家属",
+        "移民局12367",
+        "签证预约"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "外国孩子不会操作手机能否请亲友帮查办证进度",
+      "title_en": "Helping a foreign child check an immigration application",
+      "summary_zh": "国家移民管理局政务服务平台支持中外用户通过亲友帮办，将操作不便的外国老人、儿童等添加为业务办理人。",
+      "summary_en": "Chinese and foreign users of the NIA platform can use family and friend assistance to add a foreign child or older person who has trouble using mobile services as the applicant.",
+      "applicability": {
+        "who": "外籍儿童家属相关旅客",
+        "when": "外国孩子不会操作手机能否请亲友帮查办证进度",
+        "conditions": [
+          "国家移民管理局政务服务平台支持中外用户通过亲友帮办，将操作不便的外国老人、儿童等添加为业务办理人"
+        ],
+        "limitations": [
+          "不表示免到场或免监护材料，不共享验证码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按平台核验后协助预约或查询证件进度、信息。",
+        "「请问怎样添加孩子为实际办理人？」"
+      ],
+      "actionable_steps_en": [
+        "Complete the required checks to help book or check status and document details.",
+        "“How can I add the child as the actual applicant?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不表示免到场或免监护材料，不共享验证码。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "中外用户均可使用亲友帮办添加孩子为办理人",
+        "procedure": "可协助查进度或预约，非免核验"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1598761/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "中外用户可添加操作不便的老人儿童等为办理人，协助预约查进度等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r21.policies_safety.nia-link-passport",
+      "domain": "policies_safety",
+      "subtopic": "证件关联",
+      "tags": [
+        "证件关联",
+        "在华永久居留外国人",
+        "五星卡",
+        "电子签章"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "永久居留证与护照需要关联证明时如何查询",
+      "title_en": "Linking a permanent residence card and passport for service checks",
+      "summary_zh": "在华永久居留外国人可在国家移民管理局政务服务平台查询本人所持护照信息，生成带移民局电子签章的电子文件，用于关联查询。",
+      "summary_en": "Foreign permanent residents can query their passport on the NIA platform and generate an electronically sealed file linking the passport and permanent residence ID.",
+      "applicability": {
+        "who": "在华永久居留外国人",
+        "when": "永久居留证与护照需要关联证明时如何查询",
+        "conditions": [
+          "在华永久居留外国人可在国家移民管理局政务服务平台查询本人所持护照信息，生成带移民局电子签章的电子文件，用于关联查询"
+        ],
+        "limitations": [
+          "不适用于普通短期签证持有人，不等于更新证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "办理电信等业务前先问柜台能否接受该文件。",
+        "「我有移民局电子签章的关联文件，还需要哪些原件？」"
+      ],
+      "actionable_steps_en": [
+        "Check acceptance with the telecom or other provider first.",
+        "“I have the NIA sealed file. Which originals do you still require?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于普通短期签证持有人，不等于更新证件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "永居外国人可查询本人护照关联信息",
+        "procedure": "能生成移民局电子签章文件，接收方另核"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1598761/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "永久居留外国人查询本人护照，可生成移民局电子签章关联文件，用于电信等社会事务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r21.policies_safety.nia-pending",
+      "domain": "policies_safety",
+      "subtopic": "办证进度",
+      "tags": [
+        "办证进度",
+        "外籍申请人",
+        "停留证件",
+        "移民局12367"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "在公安窗口申请延期后应查进度还是证件信息",
+      "title_en": "Checking a pending extension versus an issued document",
+      "summary_zh": "公安出入境已受理本人的签证延期、换补发或停居留证件申请，先查「办理进度」。已办妥要核对内容则查本人「签证证件信息」。",
+      "summary_en": "Use the NIA progress enquiry for your visa extension, replacement or stay or residence application at public security exit-entry. Use the visa document information enquiry to check issued details.",
+      "applicability": {
+        "who": "外籍申请人",
+        "when": "在公安窗口申请延期后应查进度还是证件信息",
+        "conditions": [
+          "公安出入境已受理本人的签证延期、换补发或停居留证件申请，先查「办理进度」"
+        ],
+        "limitations": [
+          "仅针对公安出入境办理的本人业务，查到进度不代表获批。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "可先用移民局12367中英双语应用，状态不明问受理机关。",
+        "「能确认我的申请是否已办完吗？」"
+      ],
+      "actionable_steps_en": [
+        "Try the bilingual NIA 12367 app and ask the receiving office about unclear status.",
+        "“Can you confirm whether processing is complete?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅针对公安出入境办理的本人业务，查到进度不代表获批。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "未定结果先查本人办理进度",
+        "procedure": "证件信息用于已办资料，查询不等于批准"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1598761/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "区分本人公安出入境在办进度和已办证件信息，另有办事指南。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147413/c194788/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "移民局线上渠道提供中英文。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r21.policies_safety.yj-text",
+      "domain": "policies_safety",
+      "subtopic": "非电话渠道",
+      "tags": [
+        "非电话渠道",
+        "阳江旅客",
+        "阳江12345",
+        "粤省事"
+      ],
+      "cities": [
+        "yangjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阳江不方便打电话怎样提交政务诉求",
+      "title_en": "Submitting a Yangjiang request without speaking by phone",
+      "summary_zh": "阳江公布12345电话、阳江12345微信小程序「即接即办」及粤省事阳江专区等渠道，全天受理。",
+      "summary_en": "Yangjiang accepts requests around the clock by 12345, the 阳江12345 WeChat mini-program or the Yangjiang section of 粤省事.",
+      "applicability": {
+        "who": "阳江旅客",
+        "when": "阳江不方便打电话怎样提交政务诉求",
+        "conditions": [
+          "阳江公布12345电话、阳江12345微信小程序「即接即办」及粤省事阳江专区等渠道，全天受理"
+        ],
+        "limitations": [
+          "未确认护照登录或外语服务，受理不等于当场解决。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留工单信息，按平台提示自查进度。",
+        "「请问在哪里查询我刚提交的工单？」"
+      ],
+      "actionable_steps_en": [
+        "Keep the case reference and use progress tracking.",
+        "“Where can I track the request I just submitted?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认护照登录或外语服务，受理不等于当场解决。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "阳江12345微信小程序或粤省事阳江专区全天受理",
+        "procedure": "有进度自查，未证实外语或护照登录"
+      },
+      "sources": [
+        {
+          "url": "https://www.yangjiang.gov.cn/yj/zwgk/zfwj/sfbh/content/post_975008.html",
+          "publisher": "阳江市人民政府办公室",
+          "tier": "S1",
+          "excerpt": "第二条列电话、小程序和粤省事阳江专区，第二十条为进度自查。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r21.policies_safety.yj-remit",
+      "domain": "policies_safety",
+      "subtopic": "政务边界",
+      "tags": [
+        "政务边界",
+        "阳江旅客",
+        "12345",
+        "仲裁"
+      ],
+      "cities": [
+        "yangjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "已经仲裁的合同争议能转阳江12345重判吗",
+      "title_en": "Can Yangjiang 12345 decide a dispute already in arbitration?",
+      "summary_zh": "阳江12345不受理已进入或须经仲裁、诉讼等法定程序解决的事项。超出本市管辖或涉及个人隐私等亦有排除。",
+      "summary_en": "Yangjiang 12345 excludes cases already in or requiring arbitration or litigation. Matters beyond city powers or involving personal privacy are also excluded.",
+      "applicability": {
+        "who": "阳江旅客",
+        "when": "已经仲裁的合同争议能转阳江12345重判吗",
+        "conditions": [
+          "阳江12345不受理已进入或须经仲裁、诉讼等法定程序解决的事项"
+        ],
+        "limitations": [
+          "不得用热线代替法定程序或承诺裁定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请话务员告知法定途径或解释原因。",
+        "「如果不受理，能说明我应走哪个渠道吗？」"
+      ],
+      "actionable_steps_en": [
+        "Request an explanation or direction to the proper procedure.",
+        "“If this is outside your remit, where should I go?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不得用热线代替法定程序或承诺裁定。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "已进入仲裁的事项不受理",
+        "procedure": "应指引法定渠道或解释"
+      },
+      "sources": [
+        {
+          "url": "https://www.yangjiang.gov.cn/yj/zwgk/zfwj/sfbh/content/post_975008.html",
+          "publisher": "阳江市人民政府办公室",
+          "tier": "S1",
+          "excerpt": "列管辖外、仲裁等法定事项及涉隐私排除，须说明或指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r21.policies_safety.yj-clock",
+      "domain": "policies_safety",
+      "subtopic": "工单时限",
+      "tags": [
+        "工单时限",
+        "阳江个人旅客",
+        "12345",
+        "工作日"
+      ],
+      "cities": [
+        "yangjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阳江普通民生咨询与投诉的办理时间怎么数",
+      "title_en": "Counting Yangjiang service days for routine citizen requests",
+      "summary_zh": "阳江12345普通民生工单按承办单位收单计，咨询表扬2个、求助反映和意见建议10个、投诉举报15个工作日。",
+      "summary_en": "For ordinary citizen cases in Yangjiang, enquiries and praise get two working days, help and suggestions ten, complaints and reports fifteen from receipt by the responsible office.",
+      "applicability": {
+        "who": "阳江个人旅客",
+        "when": "阳江普通民生咨询与投诉的办理时间怎么数",
+        "conditions": [
+          "阳江12345普通民生工单按承办单位收单计，咨询表扬2个、求助反映和意见建议10个、投诉举报15个工作日"
+        ],
+        "limitations": [
+          "不套用企业或紧急类，可能延期或退回转派，不代表退款时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "开始当日不计，从下一工作日起算。先问分类、收单及有无延期。",
+        "「请问承办单位何时收到，归哪类？」"
+      ],
+      "actionable_steps_en": [
+        "Exclude the starting day. Check category, office receipt date and any extension.",
+        "“When did the office receive it and how was it classified?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不套用企业或紧急类，可能延期或退回转派，不代表退款时间。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "普通民生咨询2个工作日，投诉15个工作日",
+        "procedure": "承办收单当日不计，注意延期"
+      },
+      "sources": [
+        {
+          "url": "https://www.yangjiang.gov.cn/yj/zwgk/zfwj/sfbh/content/post_975008.html",
+          "publisher": "阳江市人民政府办公室",
+          "tier": "S1",
+          "excerpt": "民生工单咨询2、求助10、投诉15个工作日，工作日不算开始当天，存在延期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r21.policies_safety.yj-amend",
+      "domain": "policies_safety",
+      "subtopic": "工单补充",
+      "tags": [
+        "工单补充",
+        "阳江旅客",
+        "12345",
+        "追加工单"
+      ],
+      "cities": [
+        "yangjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阳江12345补上遗漏事实会重新计时吗",
+      "title_en": "Adding missing facts to a Yangjiang 12345 case",
+      "summary_zh": "办理中单纯催办只记原单。承办单位收单起3个自然日内修改或新增内容，追加工单沿用原时限。超过3个自然日或办结后再补，登记新工单重新计时。",
+      "summary_en": "A reminder during processing is logged on the existing ticket. Changes within three calendar days of office receipt keep the original deadline. Later changes or additions after closure start a new ticket and a new time limit.",
+      "applicability": {
+        "who": "阳江旅客",
+        "when": "阳江12345补上遗漏事实会重新计时吗",
+        "conditions": [
+          "办理期内单纯催办只在原单记录"
+        ],
+        "limitations": [
+          "自然日不能按工作日算，催办不保证加速。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "超过3个自然日或已办结后再补，按新工单重新计时。",
+        "「我有新情况要补充，请帮我核对收单日期。」"
+      ],
+      "actionable_steps_en": [
+        "After three calendar days or after closure, new content starts a new ticket and clock.",
+        "“I have new facts. Can you check the receipt date?”"
+      ],
+      "pitfalls_or_warnings": [
+        "自然日不能按工作日算，催办不保证加速。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "超过3自然日新增按新工单重新计时",
+        "procedure": "办理中催办只记录不重复转办"
+      },
+      "sources": [
+        {
+          "url": "https://www.yangjiang.gov.cn/yj/zwgk/zfwj/sfbh/content/post_975008.html",
+          "publisher": "阳江市人民政府办公室",
+          "tier": "S1",
+          "excerpt": "第十七条区分催办、三自然日内补充和之后或办结后补充。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r21.policies_safety.yj-rate",
+      "domain": "policies_safety",
+      "subtopic": "办结评价",
+      "tags": [
+        "办结评价",
+        "阳江旅客",
+        "12345",
+        "不满意"
+      ],
+      "cities": [
+        "yangjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阳江12345办结后不满意可以重办几次",
+      "title_en": "Requesting another review after a Yangjiang case closes",
+      "summary_zh": "办结后阳江12345推送评价短信，可在24小时内评价。经确认有效的不满意评价退回原单位重办一次，时限与原单一致。",
+      "summary_en": "Yangjiang sends a rating text after closure. Rate within 24 hours. Validated dissatisfaction can send the case back once with the original time allowance.",
+      "applicability": {
+        "who": "阳江旅客",
+        "when": "阳江12345办结后不满意可以重办几次",
+        "conditions": [
+          "办结后阳江12345推送评价短信，可在24小时内评价"
+        ],
+        "limitations": [
+          "不承诺评价即重办，建议表扬等亦不适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明具体遗漏，已明确法律政策依据却无新事实理由的情形不适用。",
+        "「回复遗漏了这一项，请问是否符合重办条件？」"
+      ],
+      "actionable_steps_en": [
+        "Explain omissions. Where legal or policy grounds were given and there is no new fact or reason, this route does not apply.",
+        "“The reply missed this point. Can it be reviewed?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺评价即重办，建议表扬等亦不适用。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "办结评价短信24小时内评价",
+        "procedure": "有效不满意重办一次，无新事实理由等存在限制"
+      },
+      "sources": [
+        {
+          "url": "https://www.yangjiang.gov.cn/yj/zwgk/zfwj/sfbh/content/post_975008.html",
+          "publisher": "阳江市人民政府办公室",
+          "tier": "S1",
+          "excerpt": "第二十六至二十七条规定评价短信24小时，确认有效不满意后重办一次及排除。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

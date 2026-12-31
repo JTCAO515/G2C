@@ -1,0 +1,939 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave9-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t10.transport.rail-wrong-train-keep-going",
+      "domain": "transport",
+      "subtopic": "rail_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上错车但也到目的地，能直接坐下去吗",
+      "title_en": "Wrong train, same destination. Can I stay aboard?",
+      "summary_zh": "发现误乘先向列车工作人员说明。若要搭误乘的这班车直达原票到站，票价更高须补差，较低不退差。不能自行认定原票有效。",
+      "summary_en": "Tell the crew as soon as you realize you boarded the wrong train. If you ask to continue on it to your original destination, a higher fare requires paying the difference. A lower fare does not generate a refund.",
+      "applicability": {
+        "who": "已在错误列车上的旅客",
+        "when": "尚未出站",
+        "conditions": [
+          "国铁集团境内适用列车，2026-06-01起施行。列车确实到原票到站，按铁路人员查验处理。"
+        ],
+        "limitations": [
+          "拒绝铁路安排可能按实乘区间补收，未使用部分不退。出站后再提误乘不予受理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向列车员出示订单，确认本车实际停站。",
+        "说明想继续还是接受车站送回安排，让工作人员办手续后再乘。"
+      ],
+      "actionable_steps_en": [
+        "Show the booking to the crew and confirm the actual stops.",
+        "Ask staff to arrange continuation or an official return before leaving the station. Do not assume the ticket transfers automatically."
+      ],
+      "pitfalls_or_warnings": [
+        "拒绝铁路安排可能按实乘区间补收，未使用部分不退。出站后再提误乘不予受理。"
+      ],
+      "structured_facts": {
+        "article": 37,
+        "higher_fare": "补差",
+        "lower_fare": "不退差",
+        "report_before_exit": true,
+        "terms_effective": "2026-06-01"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306·国铁集团铁路旅客运输规程",
+          "tier": "S1",
+          "excerpt": "第37条区分误乘后继续本车、指定送回和拒绝安排的后果。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "article",
+        "higher_fare",
+        "lower_fare",
+        "report_before_exit",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.rail-return-no-stopover",
+      "domain": "transport",
+      "subtopic": "rail_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "车站安排免费送回，能中途下车或换高等级座吗",
+      "title_en": "On an official return after a rail mistake, can I stop off or upgrade?",
+      "summary_zh": "误乘、误降后铁路安排免费送回的区间不得中途下车。中途下车将按返程列车等级分别核收免费区间往返票款。要求更高票价席别要重新支付该席别票款。",
+      "summary_en": "On a free return arranged after a boarding or alighting mistake, do not break the trip. Leaving early triggers charges for both directions of the free section at the return train’s grade. A requested higher-priced class requires payment of its fare.",
+      "applicability": {
+        "who": "已获铁路指定送回的旅客",
+        "when": "准备中途变更计划时",
+        "conditions": [
+          "国铁集团境内适用列车，2026-06-01起施行。仅铁路安排的免费送回区间。"
+        ],
+        "limitations": [
+          "不是自由选择区间的通票，也不能按一般补差规则自行升级。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按指定列车和席别乘坐。",
+        "若要改变计划，先请列车员核清需要另付的区间和席别费用。"
+      ],
+      "actionable_steps_en": [
+        "Use the train and class assigned by staff.",
+        "Ask the crew to explain any new fares before changing plans."
+      ],
+      "pitfalls_or_warnings": [
+        "不是自由选择区间的通票，也不能按一般补差规则自行升级。"
+      ],
+      "structured_facts": {
+        "article": 38,
+        "stopover": false,
+        "early_exit_charge": "免费区间往返票款",
+        "upgrade": "重新支付高票价席别票款",
+        "terms_effective": "2026-06-01"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306·国铁集团铁路旅客运输规程",
+          "tier": "S1",
+          "excerpt": "第38条限定免费送回的中途下车和席别选择。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "article",
+        "stopover",
+        "early_exit_charge",
+        "upgrade",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.rail-midway-stoppage",
+      "domain": "transport",
+      "subtopic": "rail_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "列车半路停运，怎么申请中途退票和书面证明",
+      "title_en": "Train terminated en route, request a refund and written evidence",
+      "summary_zh": "列车无法继续运行时，铁路可安排返回发站、中途退票或绕道。符合不能正常运输条件并在中途站退票，退未乘区间、不收退票费。受影响旅客可向车站索要文字证明。",
+      "summary_en": "If a train cannot continue, the railway can arrange return, a midway refund or rerouting. For a qualifying transport interruption, a refund at an intermediate station covers the unused section without a refund fee. Ask the station for written evidence.",
+      "applicability": {
+        "who": "已乘坐部分行程的旅客",
+        "when": "铁路通知无法继续运行时",
+        "conditions": [
+          "国铁集团境内适用列车，2026-06-01起施行。适用第50条异常运输原因。"
+        ],
+        "limitations": [
+          "自行放弃普通行程不能照搬，证明不保证保险理赔。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问站车人员如何安置以及哪段尚未乘坐。",
+        "选中途退票时请车站核算未乘区间，并明确提出开具中断证明。"
+      ],
+      "actionable_steps_en": [
+        "Ask staff about the official arrangements and the untraveled section.",
+        "For a midway refund ask the station to calculate that section and issue written evidence. Insurance remains separate."
+      ],
+      "pitfalls_or_warnings": [
+        "自行放弃普通行程不能照搬，证明不保证保险理赔。"
+      ],
+      "structured_facts": {
+        "articles": [
+          50,
+          92,
+          94
+        ],
+        "midway_refund": "未乘区间",
+        "proof": "车站文字证明",
+        "options": [
+          "返回发站",
+          "中途退票",
+          "绕道"
+        ],
+        "terms_effective": "2026-06-01"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306·国铁集团铁路旅客运输规程",
+          "tier": "S1",
+          "excerpt": "第50条规定中途站退款范围，第92、94条列安置和文字证明。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/trafficSuspension.html",
+          "publisher": "中国铁路12306·运输中断答疑",
+          "tier": "S1",
+          "excerpt": "12306明确因运行中断受影响的旅客提出要求时车站应开具文字证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "articles",
+        "midway_refund",
+        "proof",
+        "options",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.rail-original-train-detour",
+      "domain": "transport",
+      "subtopic": "rail_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "原车绕路，能提前下车再持原票续乘吗",
+      "title_en": "If my original train is rerouted, can I stop and resume later?",
+      "summary_zh": "铁路组织原列车绕道时，原票不补不退。旅客在绕道途中下车，铁路运输合同即终止。计划自行下车前先问清是否属于铁路统一安排。",
+      "summary_en": "When the railway reroutes the original train, the fare stays unchanged. If you get off en route under this provision the transport contract ends. Check instructions before deciding to leave.",
+      "applicability": {
+        "who": "收到原车绕行通知的人",
+        "when": "考虑自行中途结束行程时",
+        "conditions": [
+          "国铁集团境内适用列车，2026-06-01起施行。原列车由铁路组织绕行。"
+        ],
+        "limitations": [
+          "不适用于铁路另行安排的下车换乘，不能推断车票可留到明天。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认列车继续绕行还是铁路要求换车。",
+        "自愿下车前核对新行程、车票和托运行李安排。"
+      ],
+      "actionable_steps_en": [
+        "Confirm whether your train is continuing or staff require a transfer.",
+        "Before voluntarily leaving, check replacement travel, ticket validity and checked baggage arrangements."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于铁路另行安排的下车换乘，不能推断车票可留到明天。"
+      ],
+      "structured_facts": {
+        "article": 93,
+        "reroute": "原列车",
+        "fare_adjustment": false,
+        "voluntary_stop": "运输合同终止",
+        "terms_effective": "2026-06-01"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306·国铁集团铁路旅客运输规程",
+          "tier": "S1",
+          "excerpt": "第93条规定原车绕道的票款处理及中途下车后果。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "article",
+        "reroute",
+        "fare_adjustment",
+        "voluntary_stop",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.rail-baggage-interruption",
+      "domain": "transport",
+      "subtopic": "rail_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "铁路中断时，已经办托运的箱子怎么处理",
+      "title_en": "Checked rail baggage during an interruption",
+      "summary_zh": "已承运的铁路行李如由铁路安排绕道，运费不补不退。途中在有行李业务的车站要求领取，未运部分可按起码运费规则退还。若取消托运并要求运回发站，先核实是否已运到终点。",
+      "summary_en": "When the railway reroutes accepted checked baggage, freight charges stay unchanged. At an intermediate baggage station, ask about a refund for the untransported section subject to the minimum charge. Check if the bag has reached its destination before requesting return.",
+      "applicability": {
+        "who": "办理了国铁行李托运的人",
+        "when": "客运中断后处理行李时",
+        "conditions": [
+          "国铁集团境内适用列车，2026-06-01起施行。已由铁路承运行李，非随身行李或第三方快递。"
+        ],
+        "limitations": [
+          "客票退款和行李退款不同。行李已到站时不能直接用取消托运的全退条款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "让行李办理站查实际位置和可领取车站。",
+        "按第96条取消托运运回发站可退全程运费。若客票已退且行李已到终点，再运回发站或中途站按第97条不补不退。"
+      ],
+      "actionable_steps_en": [
+        "Ask a baggage station to locate the bag and confirm collection options.",
+        "Article 96 provides for a full freight refund on cancellation and return to origin. If the travel ticket was refunded and the bag already reached destination, article 97 leaves charges unchanged for return to origin or an intermediate station."
+      ],
+      "pitfalls_or_warnings": [
+        "客票退款和行李退款不同。行李已到站时不能直接用取消托运的全退条款。"
+      ],
+      "structured_facts": {
+        "articles": [
+          95,
+          96,
+          97
+        ],
+        "collection_at": "行李办理站",
+        "status_check": "是否已运至到站",
+        "already_arrived_return": "已退客票时运费不补不退",
+        "terms_effective": "2026-06-01"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306·国铁集团铁路旅客运输规程",
+          "tier": "S1",
+          "excerpt": "第95至97条区分绕道、中途领取、取消托运和行李已运至终点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "articles",
+        "collection_at",
+        "status_check",
+        "already_arrived_return",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.mass-delay-night-bus",
+      "domain": "transport",
+      "subtopic": "flight_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "机场大面积延误到深夜，怎么确认加开的接驳车",
+      "title_en": "Airport-wide disruption after midnight, how to check for extended buses",
+      "summary_zh": "机场管理机构确定大面积航班延误并发布处置情况。夜间大面积延误期间，机场应协调延长机场巴士运营时间。单个航班晚点不能据此确定某条线有车。",
+      "summary_en": "The airport determines and reports a large-scale disruption. During one at night it must coordinate extended airport bus operations. A late flight alone does not establish that a particular route will run.",
+      "applicability": {
+        "who": "因多航班异常滞留的到达旅客",
+        "when": "夜间地面交通快收班时",
+        "conditions": [
+          "内地机场适用客运航班，2017-01-01起施行。适用航班正常管理规定，机场已确认大面积延误。"
+        ],
+        "limitations": [
+          "协调延长不等于全线通宵、免费或提供指定目的地车辆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看机场官方处置公告，跨零点注明实际到达日。",
+        "到交通柜台逐项核对线路、站位和最后一班，未确认时查询其他正规交通。"
+      ],
+      "actionable_steps_en": [
+        "Check the airport notice using the actual arrival date after midnight.",
+        "Ask the transport desk for the route, bay and last departure. Confirm another licensed option if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "协调延长不等于全线通宵、免费或提供指定目的地车辆。"
+      ],
+      "structured_facts": {
+        "articles": [
+          3,
+          39,
+          41
+        ],
+        "trigger": "机场确定的夜间大面积航班延误",
+        "measure": "协调延长机场巴士运营时间",
+        "specific_last_bus": null,
+        "terms_effective": "2017-01-01"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202006/t20200623_3307796.html",
+          "publisher": "交通运输部·航班正常管理规定",
+          "tier": "S1",
+          "excerpt": "大面积延误由机场判断，夜间启动服务协调时涉及延长机场巴士运营时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "articles",
+        "trigger",
+        "measure",
+        "specific_last_bus",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.onboard-ground-delay",
+      "domain": "transport",
+      "subtopic": "flight_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "关舱后在地面等了几小时，能向机组问什么",
+      "title_en": "Long ground delay after doors close, what can I ask the crew?",
+      "summary_zh": "符合机上延误定义时，承运人每 30 分钟通报动态，满 2 小时应提供饮用水和食品。满 3 小时且无明确起飞时间，在不违反航空安全、安保规定下安排下机等待。",
+      "summary_en": "For a qualifying onboard delay, updates are due every 30 minutes and water and food at two hours. At three hours with no clear takeoff time the carrier arranges deplaning to wait, subject to safety and security requirements.",
+      "applicability": {
+        "who": "已关舱仍在地面等待起飞的旅客",
+        "when": "机上延误持续时",
+        "conditions": [
+          "内地机场适用客运航班，2017-01-01起施行。机上等待超过机场规定的地面滑行时间，由承运方核对计时。"
+        ],
+        "limitations": [
+          "候机楼等待不能算进机上延误。下机由机组安排，不等于旅客可自行离机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向机组询问计时、预计起飞和餐饮安排。",
+        "达到条件后问下机等待及再次登机流程，遵从机组指令。"
+      ],
+      "actionable_steps_en": [
+        "Ask the crew how the delay is being counted and when the next update and refreshments are due.",
+        "Ask about supervised deplaning and reboarding if applicable. Follow crew directions."
+      ],
+      "pitfalls_or_warnings": [
+        "候机楼等待不能算进机上延误。下机由机组安排，不等于旅客可自行离机。"
+      ],
+      "structured_facts": {
+        "articles": [
+          3,
+          33,
+          34,
+          35
+        ],
+        "update_minutes": 30,
+        "water_food_hours": 2,
+        "deplane_hours": 3,
+        "extra_conditions": [
+          "无明确起飞时间",
+          "符合航空安全及安保规定"
+        ],
+        "terms_effective": "2017-01-01"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202006/t20200623_3307796.html",
+          "publisher": "交通运输部·航班正常管理规定",
+          "tier": "S1",
+          "excerpt": "机上延误处置按通报、餐饮及有条件下机三个环节规定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "articles",
+        "update_minutes",
+        "water_food_hours",
+        "deplane_hours",
+        "extra_conditions",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.origin-or-diversion",
+      "domain": "transport",
+      "subtopic": "flight_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同一场暴雨，始发、经停和备降的食宿处理一样吗",
+      "title_en": "Storm disruption, does the airport where you are stranded matter?",
+      "summary_zh": "始发地出港因天气等非承运人原因延误或取消，承运人协助安排食宿，费用自理。国内航班在经停地延误或取消，或发生备降，不论原因均应向相应旅客提供餐食或住宿服务。",
+      "summary_en": "At origin, weather-related departure disruption calls for airline help arranging meals and lodging at your expense. On a domestic flight delayed or cancelled at a scheduled intermediate stop, or diverted, the carrier must provide meal or lodging services regardless of cause.",
+      "applicability": {
+        "who": "内地国内航班受天气影响的乘客",
+        "when": "需要安排过夜或用餐时",
+        "conditions": [
+          "内地机场适用客运航班，2017-01-01起施行。区分本航班始发、经停和备降。"
+        ],
+        "limitations": [
+          "另买的下一段在换乘地始发，不因行程中转就成为原航班经停。未承诺自行订房报销。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说清当前航班号、实际停靠地点及延误原因。",
+        "向承运人或地服询问统一安排，先确认承担范围再自费预订。"
+      ],
+      "actionable_steps_en": [
+        "Give the flight number and explain whether this is the origin, an intermediate stop or diversion.",
+        "Ask airline or ground staff what they will arrange before booking independently. Do not assume reimbursement."
+      ],
+      "pitfalls_or_warnings": [
+        "另买的下一段在换乘地始发，不因行程中转就成为原航班经停。未承诺自行订房报销。"
+      ],
+      "structured_facts": {
+        "article": 29,
+        "weather_at_origin": "协助安排，自理费用",
+        "domestic_stop_or_diversion": "不论原因提供餐食或住宿",
+        "terms_effective": "2017-01-01"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202006/t20200623_3307796.html",
+          "publisher": "交通运输部·航班正常管理规定",
+          "tier": "S1",
+          "excerpt": "第29条按始发地原因和国内经停、备降分列服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "article",
+        "weather_at_origin",
+        "domestic_stop_or_diversion",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.cz-784-split-party",
+      "domain": "transport",
+      "subtopic": "china_southern_rebooking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南航改班后同行人被拆散，还能再调一次吗",
+      "title_en": "China Southern split our group after rebooking. Can we ask again?",
+      "summary_zh": "南航 784 票非自愿变更后，若同行儿童和旅客被拆到不同航班，或同一购票订单的人被拆开，可向南航申请免费第二次变更到同一班。",
+      "summary_en": "After an involuntary change on a China Southern 784 ticket, a traveler separated from an accompanying child or passengers split within one purchase order can request a second free change to reunite on the same flight.",
+      "applicability": {
+        "who": "被航司调整到不同航班的同行人",
+        "when": "已办过一次非自愿变更",
+        "conditions": [
+          "适用南航该版运输条件的客票，2024-12-28起施行。按南航问答确认784开头的国内或国际票，核实购票时适用条款。"
+        ],
+        "limitations": [
+          "不同订单的同行成人不能仅凭结伴出行主张该例外，座位以实际安排为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留原同单记录和分开的新航班通知。",
+        "联系南航直属销售单位或南航客服申请同班，不要自行买两张替代票后假设可报销。"
+      ],
+      "actionable_steps_en": [
+        "Keep the original order and the different reassignment notices.",
+        "Ask a China Southern sales office or its customer service to reunite the party. Do not assume reimbursement for replacements."
+      ],
+      "pitfalls_or_warnings": [
+        "不同订单的同行成人不能仅凭结伴出行主张该例外，座位以实际安排为准。"
+      ],
+      "structured_facts": {
+        "article": "8.3.3 a/b",
+        "ticket_prefix": "784",
+        "qualifying_split": [
+          "同行儿童",
+          "同一订单"
+        ],
+        "channel": "南航直属销售单位或客服",
+        "terms_effective": "2024-12-28"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/newh5/cn/tourguide/booking/orders/order/gnysztj/",
+          "publisher": "中国南方航空·旅客行李运输总条件",
+          "tier": "S1",
+          "excerpt": "第8.3.3项规定儿童或同单旅客被分开后的同班安排。"
+        },
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/reserve/refund-and-change.shtml",
+          "publisher": "中国南方航空·退票与变更常见问题",
+          "tier": "S1",
+          "excerpt": "问答第2项列784票证范围及二次变更受理渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "article",
+        "ticket_prefix",
+        "qualifying_split",
+        "channel",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.cz-784-long-transfer",
+      "domain": "transport",
+      "subtopic": "china_southern_rebooking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南航联程改成四小时转机，刚好够二次改签吗",
+      "title_en": "China Southern, is exactly four hours enough for another change?",
+      "summary_zh": "784 联程票非自愿变更后，若航班无法衔接，或新的衔接时间超过 240 分钟，可申请免费第二次变更。恰好 240 分钟不满足超时这一项。",
+      "summary_en": "After involuntary rebooking of a 784 connecting ticket, China Southern lists a second free change if the flights no longer connect or the new connection exceeds 240 minutes. Exactly 240 minutes does not meet the duration test.",
+      "applicability": {
+        "who": "南航联程保护方案过长或过短的人",
+        "when": "收到替代航班后",
+        "conditions": [
+          "适用南航该版运输条件的客票，2024-12-28起施行。按购票版本核实南航784联程订单。"
+        ],
+        "limitations": [
+          "衔接失败和时间过长是两种条件，不能把个人偏好当作无法衔接。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按新航班当地到达、出发日期和时间重算间隔。",
+        "把两段信息交南航直属销售或客服，分别核验实际可衔接性及超时条件。"
+      ],
+      "actionable_steps_en": [
+        "Calculate the gap using both revised local dates and times.",
+        "Ask China Southern sales or customer service to check feasibility and duration separately."
+      ],
+      "pitfalls_or_warnings": [
+        "衔接失败和时间过长是两种条件，不能把个人偏好当作无法衔接。"
+      ],
+      "structured_facts": {
+        "article": "8.3.3 c",
+        "ticket_prefix": "784",
+        "greater_than_minutes": 240,
+        "alternative": "变更后无法衔接",
+        "terms_effective": "2024-12-28"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/newh5/cn/tourguide/booking/orders/order/gnysztj/",
+          "publisher": "中国南方航空·旅客行李运输总条件",
+          "tier": "S1",
+          "excerpt": "第8.3.3项列无法衔接或超过240分钟两项独立条件。"
+        },
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/reserve/refund-and-change.shtml",
+          "publisher": "中国南方航空·退票与变更常见问题",
+          "tier": "S1",
+          "excerpt": "问答列二次变更条件及南航直属销售、客服受理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "article",
+        "ticket_prefix",
+        "greater_than_minutes",
+        "alternative",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.cz-separate-contracts",
+      "domain": "transport",
+      "subtopic": "china_southern_rebooking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "首班晚到，分别购买的下一张机票能跟着退吗",
+      "title_en": "Late arrival, can I refund a separately issued onward flight?",
+      "summary_zh": "南航同一客票单一运输合同内，首段晚到让后续衔接低于机场最短衔接要求，可请航司核实后续联程的非自愿退票。分开出票即使同航司也要另问关联客票处理。",
+      "summary_en": "For flights on one ticket under one transport contract, a late arrival that cuts the connection below the airport minimum can support a China Southern involuntary refund request for the onward flight. Separate tickets require an associated-ticket review even with the same airline.",
+      "applicability": {
+        "who": "前一段已经乘坐的南航旅客",
+        "when": "发现下一程接不上时",
+        "conditions": [
+          "适用南航该版运输条件的客票，2024-12-28起施行。按实际合同和承运方核实，不以同一支付记录代替。"
+        ],
+        "limitations": [
+          "两张票不能一概认定受保护，也不能一概判定不可关联。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对是否同一运输合同，保留实际到达记录。",
+        "联程联系南航或原渠道，分票交南航直属售票处或客服审核关联条件。"
+      ],
+      "actionable_steps_en": [
+        "Check the ticket contract and keep the actual arrival record.",
+        "For a through ticket contact China Southern or the original seller. For separate tickets ask China Southern’s own sales or service staff to review linkage."
+      ],
+      "pitfalls_or_warnings": [
+        "两张票不能一概认定受保护，也不能一概判定不可关联。"
+      ],
+      "structured_facts": {
+        "condition": "实际衔接低于最短衔接时间",
+        "through": "同一客票单一运输合同",
+        "separate": "需审核关联客票",
+        "channel": "南航或原购票渠道",
+        "terms_effective": "2024-12-28"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/newh5/cn/tourguide/booking/orders/order/gnysztj/",
+          "publisher": "中国南方航空·旅客行李运输总条件",
+          "tier": "S1",
+          "excerpt": "第8.3项涉及首航段晚到导致小于最短衔接时间的联程处理。"
+        },
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/reserve/refund-and-change.shtml",
+          "publisher": "中国南方航空·退票与变更常见问题",
+          "tier": "S1",
+          "excerpt": "问答第5、14项分别说明联程退票和分票关联审核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "condition",
+        "through",
+        "separate",
+        "channel",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.cz-vs-mu-date-windows",
+      "domain": "transport",
+      "subtopic": "china_southern_rebooking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "航班取消想晚五天飞，南航国内和东航国内规则一样吗",
+      "title_en": "Cancelled flight, can I move five days later on either airline?",
+      "summary_zh": "合资格的首次非自愿变更，南航国内常规窗口为原旅行日前后 7 天，东航国内为原航班前后 3 天。各自窗口内没有可用航班或座位时，可询问最近可用航班的例外。",
+      "summary_en": "For an eligible first involuntary change, China Southern’s ordinary domestic window is seven days either side of the original date. China Eastern’s is three. If the applicable window has no available flight or seat, ask about the nearest available option.",
+      "applicability": {
+        "who": "比较两家航司国内普通票的人",
+        "when": "原航班取消且未接受其他变更时",
+        "conditions": [
+          "适用南航该版运输条件的客票，2024-12-28起施行。东航部分按2026-01-20版国内条件，分别核实出票时适用版本。"
+        ],
+        "limitations": [
+          "没有合意的时刻不等于没有可用座位。超窗自行选日可能按自愿变更处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按原票日期计算，不从通知日算。",
+        "先让相应航司或销售代理核实可用班次、一次免费变更资格及超窗费用。"
+      ],
+      "actionable_steps_en": [
+        "Count from the original flight date, not the notification date.",
+        "Ask the carrier or agent about availability, one free change and any out-of-window charge before accepting."
+      ],
+      "pitfalls_or_warnings": [
+        "没有合意的时刻不等于没有可用座位。超窗自行选日可能按自愿变更处理。"
+      ],
+      "structured_facts": {
+        "cz_domestic_days_each_side": 7,
+        "mu_domestic_days_each_side": 3,
+        "mu_effective": "2026-01-20",
+        "ordinary_limit": 1,
+        "exception": "窗口内无可用航班或座位时核最近可用班次",
+        "terms_effective": "2024-12-28"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/newh5/cn/tourguide/booking/orders/order/gnysztj/",
+          "publisher": "中国南方航空·旅客行李运输总条件",
+          "tier": "S1",
+          "excerpt": "南航第8.3.2项列国内前后7天、限一次及无可用航班例外。"
+        },
+        {
+          "url": "https://ecresource.ceair.com/oss-addservices/addserviceadmin/2026/1/19/66e1eb9438474d6d9ec2096b2a988bba.pdf#page=11",
+          "publisher": "中国东方航空·2026年1月版旅客行李运输条件",
+          "tier": "S1",
+          "excerpt": "东航2026年1月版第4.1.3及14条列国内前后3日、无位例外和生效时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cz_domestic_days_each_side",
+        "mu_domestic_days_each_side",
+        "mu_effective",
+        "ordinary_limit",
+        "exception",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.mu-before-announcement",
+      "domain": "transport",
+      "subtopic": "china_eastern_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "担心台风先自愿改了东航票，后来取消能追回手续费吗",
+      "title_en": "Voluntary change before China Eastern announced cancellation",
+      "summary_zh": "按东航 2026 年 1 月版条件，航司发布异常信息前已按自愿退改规定办理变更，除另有规定外，已付的变更、退票手续费不退。原来的天气预报不等同航司正式公告。",
+      "summary_en": "Under China Eastern’s January 2026 terms, fees already paid for voluntary changes before its disruption notice generally are not returned unless another rule applies. A weather forecast is not the airline’s announcement.",
+      "applicability": {
+        "who": "已自行处理东航普通国内票的人",
+        "when": "收到晚于自愿操作的正式通知时",
+        "conditions": [
+          "适用东航2026年1月版条件的国内普通客票，2026-01-20起施行。核对出票时适用版本及专项政策。"
+        ],
+        "limitations": [
+          "已付手续费和现有剩余票联的处理要分开核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存操作时间、收费明细和航司公告发布时间。",
+        "向原渠道核实是否有专项豁免，再确认新票是否受影响。"
+      ],
+      "actionable_steps_en": [
+        "Keep the transaction time, charges and notice timestamp.",
+        "Ask the original seller about specific waivers and check separately whether the replacement ticket is affected."
+      ],
+      "pitfalls_or_warnings": [
+        "已付手续费和现有剩余票联的处理要分开核实。"
+      ],
+      "structured_facts": {
+        "article": "9.2.1.2",
+        "trigger": "东航异常通知前已自愿办理",
+        "fees": "除另有规定外不退",
+        "terms_effective": "2026-01-20"
+      },
+      "sources": [
+        {
+          "url": "https://ecresource.ceair.com/oss-addservices/addserviceadmin/2026/1/19/66e1eb9438474d6d9ec2096b2a988bba.pdf#page=11",
+          "publisher": "中国东方航空·2026年1月版旅客行李运输条件",
+          "tier": "S1",
+          "excerpt": "第9.2.1.2项区分正式发布前主动处理的已付费用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "article",
+        "trigger",
+        "fees",
+        "terms_effective"
+      ]
+    },
+    {
+      "id": "cdx_t10.transport.mu-part-used-agent",
+      "domain": "transport",
+      "subtopic": "china_eastern_disruption",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "代理买的东航联程已经飞了一段，后段取消如何核账",
+      "title_en": "Partly flown China Eastern ticket bought through an agent",
+      "summary_zh": "向缔约承运人或其销售代理确认后，通过原购票渠道办理。符合非自愿退票的部分已用票，核退未用航段相应票价、可退税费及燃油附加费。已收的变更手续费及政府规定不可退的税费不退。",
+      "summary_en": "Confirm with the contracting carrier or its agent and use the original sales channel. For an eligible involuntary refund on a partly used ticket, ask for unused flight value, refundable taxes and fuel surcharge. Earlier change fees and nonrefundable government charges are excluded.",
+      "applicability": {
+        "who": "通过代理购买东航国内普通票的人",
+        "when": "首段已用，后段被取消时",
+        "conditions": [
+          "适用东航2026年1月版条件的国内普通客票，2026-01-20起施行。核实剩余票联状态与适用运价。"
+        ],
+        "limitations": [
+          "免退票手续费不代表原订单全额退。一般需一次办理全部未用航段，保留后段前先问清。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "让原售票方列明所有未用票联，确认是否仍需保留其他航段。",
+        "要求按非自愿规则列退款明细，核对后再提交。"
+      ],
+      "actionable_steps_en": [
+        "Ask the original agent to list every unused segment. Check before proceeding if you need to retain one, as unused segments are normally refunded together.",
+        "Review the involuntary refund breakdown before submitting."
+      ],
+      "pitfalls_or_warnings": [
+        "免退票手续费不代表原订单全额退。一般需一次办理全部未用航段，保留后段前先问清。"
+      ],
+      "structured_facts": {
+        "articles": [
+          "4.2.1",
+          "4.2.4.3"
+        ],
+        "channel": "原购票渠道",
+        "scope": "未用航段相应票价、可退税费及燃油附加费",
+        "excluded": [
+          "已收变更手续费",
+          "不可退税费"
+        ],
+        "terms_effective": "2026-01-20"
+      },
+      "sources": [
+        {
+          "url": "https://ecresource.ceair.com/oss-addservices/addserviceadmin/2026/1/19/66e1eb9438474d6d9ec2096b2a988bba.pdf#page=11",
+          "publisher": "中国东方航空·2026年1月版旅客行李运输条件",
+          "tier": "S1",
+          "excerpt": "东航第4.2条列办理渠道、未用航段及部分使用后的核退范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "articles",
+        "channel",
+        "scope",
+        "excluded",
+        "terms_effective"
+      ]
+    }
+  ]
+}

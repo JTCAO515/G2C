@@ -169,6 +169,617 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_xn_xining_caojiabao_airport_tax_refund",
+      "city": "xining",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "西宁曹家堡国际机场离境退税口岸与T3航站楼旅客服务",
+      "name_en": "Xining Caojiabao Airport Departure Tax Refund & T3 Services",
+      "aliases_zh": [
+        "西宁机场离境退税口岸",
+        "西宁曹家堡机场T3航站楼"
+      ],
+      "aliases_en": [
+        "XNN Airport Departure Tax Refund Port & T3 Terminal"
+      ],
+      "address_zh": "青海省海东市平安区西宁曹家堡国际机场T1国际航站楼离境退税区及T3国内航站楼综合交通中心",
+      "address_en": "T1 Int'l Departures Tax Refund Zone & T3 Domestic Terminal GTC, Xining Caojiabao Int'l Airport",
+      "address_source": null,
+      "district_zh": "平安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xncd.gov.cn/suitable/dzdt/106818.html",
+          "https://www.qh.chinanews.com.cn/cj/news/2025/1224/141101.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xncd.gov.cn/suitable/dzdt/106818.html",
+        "https://www.qh.chinanews.com.cn/cj/news/2025/1224/141101.html",
+        "https://www.xining.gov.cn/xwdt/jdtp/202508/t20250807_217861.html",
+        "https://cn.chinadaily.com.cn/a/202508/07/WS68946dc7a310ebef36290e43.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "离境退税须携护照、退税申请单及未启用商品经海关验核后办理。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "青海唯一离境退税航空口岸与T3/T1航站楼分工服务",
+      "intro_short_en": "Qinghai's sole departure tax-refund port & T3/T1 terminal service guide.",
+      "intro_long_zh": "西宁曹家堡国际机场为青海省2026年1月1日实施离境退税政策确定的唯一离境退税口岸，由中国银行青海省分行独家代理退付。2025年8月7日起新建T3航站楼投运承接全部国内航班，T2暂停使用，国际航班仍于T1运营。",
+      "intro_long_en": "Designated Qinghai's sole departure tax-refund port under the Jan 2026 policy (with Bank of China Qinghai as sole refund agency), XNN also transitioned all domestic flights to its new 158,000-sqm Terminal 3 in Aug 2025 (T2 closed; international departures remain at Terminal 1).",
+      "services_zh": "境外旅客离境退税海关验核与中国银行代理退付、T3国内/T1国际航站楼旅客引导与综合交通中心接驳",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xining_caojiabao_airport_tax_refund); 西宁市政府官网、城东区政府、中新网青海及中国日报网核实2025-08-07 T3投运航站楼分工与2026-01-01唯一离境退税口岸"
+      }
+    },
+    {
+      "id": "pl_xn_xining_qinghai_grand_theatre",
+      "city": "xining",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "青海大剧院",
+      "name_en": "Qinghai Grand Theatre",
+      "aliases_zh": [
+        "西宁青海大剧院"
+      ],
+      "aliases_en": [
+        "Qinghai Grand Theater Xining"
+      ],
+      "address_zh": "青海省西宁市城西区海湖新区核心区（青海大剧院）",
+      "address_en": "Central Haihu New Area, Chengxi District, Xining, Qinghai",
+      "address_source": null,
+      "district_zh": "城西区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/qh/201210/t20121010_792875.htm",
+        "https://www.xining.gov.cn/xwdt/jdtp/202512/t20251229_222079.html",
+        "https://whlygdj.xining.gov.cn/sy/dtyw/202602/t20260225_232283.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "开放时段随演出排期变动。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海湖新区省级艺术殿堂，常演河湟主题舞剧与音乐会",
+      "intro_short_en": "Qinghai's flagship performing arts theatre hosting dance dramas and concerts.",
+      "intro_long_zh": "坐落于西宁海湖新区，总建筑面积3.6万平方米，内设1200座大剧场、800座音乐厅和300座多功能厅，为中演院线直营剧院。常年上演舞蹈诗剧《河湟》、大型民族歌剧、交响乐与互动演艺。",
+      "intro_long_en": "Located in Xining's Haihu New Area, Qinghai Grand Theatre spans 36,000 sqm with a 1,200-seat main theatre, an 800-seat concert hall, and a 300-seat studio theatre managed by CPAA Theatres. It stages signature Hehuang dance dramas, operas, and symphonies.",
+      "booking": "required",
+      "booking_channel_zh": "青海大剧院官方票务渠道按演出档期实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xining_qinghai_grand_theatre); 文化和旅游部官网核实3.6万㎡及三厅座位数与中演院线运营，西宁市政府与市文旅广电局2025-2026年动态核实常态演出"
+      }
+    },
+    {
+      "id": "pl_xn_xining_qinghai_provincial_hospital",
+      "city": "xining",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "青海省人民医院（三级甲等公立医院导航）",
+      "name_en": "Qinghai Provincial People's Hospital (Grade-3A Navigation)",
+      "aliases_zh": [
+        "青海省人民医院急救中心",
+        "青海省医院"
+      ],
+      "aliases_en": [
+        "Qinghai Provincial Hospital Xining"
+      ],
+      "address_zh": "青海省西宁市城东区共和路2号",
+      "address_en": "No. 2 Gonghe Road, Chengdong District, Xining, Qinghai",
+      "address_source": "official",
+      "district_zh": "城东区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qhsrmyy.cn/index.php?c=show&id=734",
+      "sources": [
+        "https://www.qhsrmyy.cn/index.php?c=show&id=734",
+        "https://www.qhsrmyy.cn/index.php?c=category&id=21"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；高海拔旅行如感严重不适或遇突发急症，请立即拨打120呼叫急救。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "青海省级三甲综合公立医院与120急救中心就医导航",
+      "intro_short_en": "Qinghai's Grade-3A public hospital & 120 emergency hub navigation in Xining.",
+      "intro_long_zh": "青海省人民医院位于西宁市城东区共和路2号，为省级大型三级甲等综合医院（联系电话0971-8177911）。院内附设青海省医疗紧急救援中心及急诊科，对接“120”院前院内急救体系，紧急情况请直拨120。",
+      "intro_long_en": "Located at No. 2 Gonghe Road in Chengdong District, Qinghai Provincial People's Hospital is a Grade-3A public general hospital (tel: 0971-8177911) housing the Qinghai Medical Emergency Rescue Center linked to the 120 dispatch network. Dial 120 immediately in emergencies.",
+      "services_zh": "省级三级甲等综合公立医院门急诊导航与院前院内急救指引（总机0971-8177911）；危急情况直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xining_qinghai_provincial_hospital); 青海省人民医院官网直接核实共和路2号地址、三级甲等资质、0971-8177911总机及附设120急救中心；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_xn_xining_railway_plaza_service_station",
+      "city": "xining",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "西宁火车站广场旅客便民服务驿站",
+      "name_en": "Xining Railway Station Plaza Visitor Service Post",
+      "aliases_zh": [
+        "西宁站城管服务驿站",
+        "西宁火车站广场便民驿站"
+      ],
+      "aliases_en": [
+        "Xining Station Square Tourist Assistance Post"
+      ],
+      "address_zh": "青海省西宁市城东区西宁火车站广场（靠近客运中心一侧）",
+      "address_en": "Xining Railway Station Square (east side near bus hub), Chengdong District, Xining, Qinghai",
+      "address_source": null,
+      "district_zh": "城东区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.qh.chinanews.com.cn/yw/news/2025/1005/139016.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "如需旅游咨询或投诉可拨打西宁12345。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "西宁火车站广场官方公益驿站，提供候车休憩与便民借用",
+      "intro_short_en": "Public assistance post at Xining Station Square with rest, water & aid items.",
+      "intro_long_zh": "位于西宁火车站广场的公益城市管理服务驿站于2025年完成提档升级，分设休息区、便民区与服务台，配备沙发座椅、冷热饮水机、暖风空调、应急药箱、轮椅与雨伞等便民设施，日均服务旅客约370人次。",
+      "intro_long_en": "Upgraded in 2025 by Chengdong District authorities on Xining Railway Station Square, this public visitor post offers dedicated rest seating, hot/cold drinking water, climate control, first-aid kits, wheelchair/umbrella loans, and orientation help for arriving and departing travelers.",
+      "services_zh": "公益候车休憩、冷热饮水、应急药箱、轮椅与雨伞借用、旅客问询指引",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_xining_railway_plaza_service_station); 中新网青海2025年10月报道核实2025年提档升级、设施清单与日均370人次接待规模，标注S2"
+      }
+    },
+    {
+      "id": "pl_xn_xining_shengyuan_tibetan_carpet",
+      "city": "xining",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "青海圣源地毯集团（加牙藏毯非遗传承与定制展厅）",
+      "name_en": "Qinghai Shengyuan Carpet Group (Jiaya Tibetan Carpet Hall)",
+      "aliases_zh": [
+        "圣源地毯",
+        "圣源藏毯展示中心"
+      ],
+      "aliases_en": [
+        "Shengyuan Tibetan Carpet Xining"
+      ],
+      "address_zh": "青海省西宁市城中区南川工业园区同安路片区（圣源地毯集团）",
+      "address_en": "Tong'an Road Area, Nanchuan Industrial Park, Chengzhong District, Xining, Qinghai",
+      "address_source": null,
+      "district_zh": "城中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.sygcarpet.com/",
+      "sources": [
+        "https://www.qstheory.cn/20250724/c5583d1ecb89403e85593bbc6bd57dd1/c.html",
+        "https://www.sygcarpet.com/",
+        "https://www.xining.gov.cn/zwgk/fdzdgknr/zcwj/szfwj_35/201912/t20191219_139411.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "官网标注服务热线400-669-0669；工业园区展厅及车间参观请提前联系确认开放时段。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家级非遗加牙藏毯龙头企业，支持工坊观摩与定制",
+      "intro_short_en": "Flagship Jiaya Tibetan carpet enterprise offering craft viewing & custom rugs.",
+      "intro_long_zh": "圣源地毯集团创立于2007年，占地300余亩，汇聚加牙藏毯技艺国家级非遗代表性传承人杨永良等匠人，形成手工编织、手工枪刺与机织三大工艺体系，展出青海湖水鸟、雪豹纹样等艺术挂毯并提供订制收藏。",
+      "intro_long_en": "Founded in 2007 across 300+ mu in Xining, Shengyuan Carpet Group unites national-level Jiaya Tibetan carpet inheritors with hand-knotted, hand-tufted, and machine-woven production. Visitors can view artisanal tapestries of Qinghai wildlife and commission authentic heirloom rugs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xining_shengyuan_tibetan_carpet); 求是网转载新华社2025年7月调研报道、圣源地毯官网及西宁市政府表彰文件交叉核实；未核精确门牌号不硬写"
+      }
+    },
+    {
+      "id": "pl_xn_xining_tangdao_637",
+      "city": "xining",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "唐道·637（商业文化综合体与夜间消费示范街区）",
+      "name_en": "Tangdao 637 Cultural Shopping Complex & Night District",
+      "aliases_zh": [
+        "唐道637",
+        "唐道6·37休闲文旅步行街"
+      ],
+      "aliases_en": [
+        "Tangdao 637 Xining",
+        "Tangdao 637 Pedestrian Street"
+      ],
+      "address_zh": "青海省西宁市城西区海湖新区唐道·637商圈",
+      "address_en": "Tangdao 637 Commercial Area, Haihu New Area, Chengxi District, Xining, Qinghai",
+      "address_source": null,
+      "district_zh": "城西区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xining.gov.cn/zwgk/fdzdgknr/tayabljg/202512/t20251222_221957.html",
+        "https://whlygdj.xining.gov.cn/sy/dtyw/202602/t20260225_232283.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "17万方现代商业文化广场与西宁夜间消费示范街区",
+      "intro_short_en": "170,000-sqm cultural retail complex & flagship Xining night-consumption zone.",
+      "intro_long_zh": "唐道·637位于西宁市城西区，经营面积达17万平方米、入驻百余家商户，集现代零售、特色餐饮、文创书店与休闲娱乐于一体，入选西宁重点夜间消费聚集示范街区，常年推出非遗刺绣展与老字号市集。",
+      "intro_long_en": "Covering 170,000 sqm with over 110 merchants in Chengxi District, Tangdao 637 blends modern retail, restaurants, creative bookstores, and leisure venues. Designated one of Xining's demonstration night-consumption streets, it regularly hosts intangible heritage fairs and festivals.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xining_tangdao_637); 西宁市政府官网商务局复函及市文旅广电局2026年动态核实170000㎡面积、119家商户与示范街区定位"
+      }
+    },
+    {
+      "id": "pl_xn_xining_w11a_qinghai_science",
+      "city": "xining",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "青海省科学技术馆",
+      "name_en": "Qinghai Science and Technology Museum",
+      "aliases_zh": [
+        "青海省科技馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "西宁市城西区五四西路74号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "城西区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qhskjg.org.cn/",
+      "sources": [
+        "https://www.qhskjg.org.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "西宁五四西路的互动科技馆，主题包括生态和航天。",
+      "intro_short_en": "Hands-on science exhibits cover ecology and space on Wusi West Road.",
+      "intro_long_zh": "西宁五四西路的互动科技馆，主题包括生态和航天。馆方介绍有七个主题展区，亲子游可先选主题再查当天开放情况。",
+      "intro_long_en": "Hands-on science exhibits cover ecology and space on Wusi West Road. The museum describes seven themed areas. Choose a theme and check daily availability.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_xn_xining_w15s_nikon_shengli",
+      "city": "xining",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康西宁特约维修店（西宁城西索诚）",
+      "name_en": "Nikon Authorized Repair, Xining Shengli Road",
+      "aliases_zh": [
+        "西宁城西索诚电子产品维修部"
+      ],
+      "aliases_en": [],
+      "address_zh": "西宁市胜利路22号1层2号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "camera_aftercare",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "西宁城西索诚电子产品维修部在胜利路22号一层2号。",
+      "intro_short_en": "The Xining repair listing is at unit 2, level 1, 22 Shengli Road.",
+      "intro_long_zh": "西宁城西索诚电子产品维修部在胜利路22号一层2号。向维修部核对送修机型和预计时间，再决定是否在离城前送检。",
+      "intro_long_en": "The Xining repair listing is at unit 2, level 1, 22 Shengli Road. Confirm the model and turnaround with the repairer before leaving equipment there.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_xn_xining_w25r_qinghaifao",
+      "city": "xining",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "青海外办涉外文书受理点",
+      "name_en": "Qinghai Foreign Affairs Office Document Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "青海省西宁市解放路14号",
+      "address_en": "14 Jiefang Road, Xining, Qinghai",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cs.mfa.gov.cn/lh/lsrz_149494/zzg/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "青海辖区文书可询附加证明书，目录标注需转送办理。",
+      "intro_short_en": "For Qinghai documents the MFA directory flags onward routing for apostilles.",
+      "intro_long_zh": "青海辖区文书可询附加证明书，目录标注需转送办理。先核实使用地和文书范围。转送可能延长办理时间。",
+      "intro_long_en": "For Qinghai documents the MFA directory flags onward routing for apostilles. Confirm the destination and scope. Forwarding may add processing time.",
+      "services_zh": "青海辖区文书可询附加证明书，目录标注需转送办理。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_xn_xining_w25t_plaza_station",
+      "city": "xining",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "西宁火车站广场城市管理服务驿站",
+      "name_en": "Xining Railway Station Square Service Post",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西宁火车站广场城市管理服务驿站",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qhjgdj.gov.cn/content.jsp?contentId=47952",
+      "sources": [
+        "https://www.qhjgdj.gov.cn/content.jsp?contentId=47952"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "广场驿站有行李寄存柜，也提供路线指引。",
+      "intro_short_en": "Find lockers and directions at the station square service post.",
+      "intro_long_zh": "广场驿站有行李寄存柜，也提供路线指引。可问失物招领和饮水，未核实寄存柜收费与空位。",
+      "intro_long_en": "Find lockers and directions at the station square service post. Ask here for lost property or drinking water. Check locker prices and availability locally.",
+      "services_zh": "广场驿站有行李寄存柜，也提供路线指引。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_xn_xining_wangfujing_daxiangcheng",
+      "city": "xining",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "西宁王府井大象城（离境退税商店）",
+      "name_en": "Wangfujing Daxiangcheng Xining (Tax Refund Mall)",
+      "aliases_zh": [
+        "王府井购物中心大象城",
+        "西宁王府井海湖购物中心"
+      ],
+      "aliases_en": [
+        "Xining Wangfujing Elephant City",
+        "Wangfujing Haihu Shopping Center"
+      ],
+      "address_zh": "青海省西宁市城西区海湖新区核心商圈（王府井购物中心大象城）",
+      "address_en": "Haihu New Area Core Commercial District, Chengxi District, Xining, Qinghai",
+      "address_source": null,
+      "district_zh": "城西区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qh.chinanews.com.cn/cj/news/2025/1224/141101.html",
+          "https://www.xncd.gov.cn/suitable/dzdt/106818.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xining.gov.cn/zwgk/fdzdgknr/tayabljg/202512/t20251222_221957.html",
+        "https://www.xining.gov.cn/xwdt/jdtp/202612/t20261228_267255.html",
+        "https://www.xncd.gov.cn/suitable/dzdt/106818.html",
+        "https://www.qh.chinanews.com.cn/cj/news/2025/1224/141101.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "营业时间与退税专柜实时指引以商场客服台公示为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "城西区大型综合购物中心，青海首批离境退税商店",
+      "intro_short_en": "Flagship Chengxi mall & Qinghai's first departure tax-refund retail store.",
+      "intro_long_zh": "位于西宁市城西区海湖新区商圈，经营面积约6.5万平方米、汇聚440余家商户，涵盖时尚零售、餐饮与文娱业态。作为青海首批备案离境退税商店，常年承办“青海好物进商圈”青绣与高原特产展销活动。",
+      "intro_long_en": "Spanning 65,000 sqm with over 440 merchants in Xining's Chengxi Haihu area, Wangfujing Daxiangcheng combines retail, dining, and leisure. Registered among Qinghai's inaugural departure tax-refund stores (policy active Jan 2026), it also hosts Qinghai specialty and embroidery showcases.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xining_wangfujing_daxiangcheng); 西宁市政府官网复函核实65000㎡/443家商户及青海好物展销，城东区政府与中新网青海核实2026年青海离境退税政策及首批备案资质"
+      }
+    },
+    {
+      "id": "pl_xn_xining_xicheng_wangshi",
+      "city": "xining",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "力盟商业步行街·西城往事沉浸式演艺街区",
+      "name_en": "Limeng Pedestrian Street: Xicheng Wangshi Immersive Show",
+      "aliases_zh": [
+        "西宁西城往事·民国市井长卷",
+        "力盟商业步行街演艺街区"
+      ],
+      "aliases_en": [
+        "Xicheng Wangshi Immersive District Xining"
+      ],
+      "address_zh": "青海省西宁市城西区力盟商业步行街片区（西城往事互动街区）",
+      "address_en": "Limeng Commercial Pedestrian Street Area, Chengxi District, Xining, Qinghai",
+      "address_source": null,
+      "district_zh": "城西区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xining.gov.cn/zjxn/cyxn/x/202611/t20261110_265729.html",
+        "https://www.xining.gov.cn/zwgk/fdzdgknr/tayabljg/202512/t20251222_221957.html",
+        "https://whlygdj.xining.gov.cn/sy/dtyw/202602/t20260225_232283.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "演艺语言以中文为主，适合结伴体验或观赏复古街景与夜间街区巡游。",
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "力盟步行街民国市井沉浸式演艺与实景剧本互动街区",
+      "intro_short_en": "Republican-era immersive street theatre and live mystery show in Limeng.",
+      "intro_long_zh": "依托西宁城西区力盟商业步行街打造的“西宁西城往事·民国市井长卷”文商旅沉浸式互动街区，推出《破晓青海》实景揭秘体验与多元街区巡游，入选西宁市2026年官方精品演艺休闲旅游线路。",
+      "intro_long_en": "Set inside Chengxi District's Limeng Pedestrian Street, Xicheng Wangshi recreates a Republican-era Xining streetscape for live theatrical interaction and the real-scene mystery game 'Dawn of Qinghai', featured in Xining's 2026 official cultural itineraries.",
+      "booking": "recommended",
+      "booking_channel_zh": "现场售票处或景区官方票务渠道预约场次",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xining_xicheng_wangshi); 西宁市政府2026年11月12条旅游精品线路公告、商务局复函及市文旅广电局动态三源S1核实"
+      }
     }
   ]
 }

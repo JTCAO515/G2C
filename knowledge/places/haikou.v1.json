@@ -638,6 +638,94 @@
       }
     },
     {
+      "id": "pl_hak_haikou_w7s_meilan_t1",
+      "city": "haikou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "海口美兰国际机场T1离岛免税提货点",
+      "name_en": "Haikou Meilan International Airport · Terminal 1 offshore duty-free pick-up",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "海口市美兰区美兰国际机场T1隔离区",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "美兰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://swj.sanya.gov.cn/swjsite/hygq/202606/3ef17c60965f48c3b65623999233a5ba.shtml",
+        "https://en.hainan.gov.cn/englishsite/mr7/202506/e67669918ab34ce7be0ac7ee943ae975.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "官方列明航站楼与隔离区，未核具体登机口。",
+      "subcategory": "duty_free_pickup",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "美兰机场T1隔离区的离岛免税订单提货点。",
+      "intro_short_en": "Offshore duty-free collection inside Meilan Airport’s T1 restricted area.",
+      "intro_long_zh": "美兰机场T1隔离区的离岛免税订单提货点。订单写T1时按票面核对航站楼。换到T2的航班要先问原店，别直接去另一栋取货。",
+      "intro_long_en": "Offshore duty-free collection inside Meilan Airport’s T1 restricted area. Match the pickup terminal to the flight. Ask the seller about a terminal change before heading to T2.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hak_haikou_w7s_meilan_t2",
+      "city": "haikou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "海口美兰国际机场T2离岛免税提货点",
+      "name_en": "Haikou Meilan International Airport · Terminal 2 offshore duty-free pick-up",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "海口市美兰区美兰国际机场T2隔离区",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "美兰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://swj.sanya.gov.cn/swjsite/hygq/202606/3ef17c60965f48c3b65623999233a5ba.shtml",
+        "https://en.hainan.gov.cn/englishsite/mr7/202506/e67669918ab34ce7be0ac7ee943ae975.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "仅核实T2隔离区，不推定所有国内、国际动线互通。",
+      "subcategory": "duty_free_pickup",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "美兰机场T2隔离区内，按离岛免税订单提货。",
+      "intro_short_en": "Use this T2 restricted-area desk for eligible Meilan duty-free pickup orders.",
+      "intro_long_zh": "美兰机场T2隔离区内，按离岛免税订单提货。旅客需核对订单提货方式和实际出发区域。未核实该点能办理普通购物离境退税。",
+      "intro_long_en": "Use this T2 restricted-area desk for eligible Meilan duty-free pickup orders. Confirm the pickup method and your departure route. This listing covers collection only, not departure VAT refunds.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_hak_haikou_xinhai_port_passenger_center",
       "city": "haikou",
       "category": "service",

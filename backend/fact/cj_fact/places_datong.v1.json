@@ -148,6 +148,49 @@
       }
     },
     {
+      "id": "pl_dt_datong_w25s_yungang_post",
+      "city": "datong",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "云冈邮驿主题邮局",
+      "name_en": "Yungang Post at the Grottoes",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大同市云冈石窟景区内出口处",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinapost.com.cn/cn/report/2401/59068-1.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "运营方或市政府公开介绍有地点及商品信息，非实时门店目录。请行前复核。",
+      "subcategory": "heritage_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "景区内出口处的主题邮局，曾售大同煤雕灵感明信片。",
+      "intro_short_en": "A post office by the exit with postcards inspired by Datong coal carving.",
+      "intro_long_zh": "景区内出口处的主题邮局，曾售大同煤雕灵感明信片。认准云冈邮驿，手绘点画明信片的灵感来自煤雕，另有文创品。",
+      "intro_long_en": "A post office by the exit with postcards inspired by Datong coal carving. Look for 云冈邮驿. Its illustrated cards use dot drawing inspired by the craft.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_dt_four_points_pingcheng",
       "city": "datong",
       "category": "hotel",

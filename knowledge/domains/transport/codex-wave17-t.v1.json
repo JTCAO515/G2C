@@ -1,0 +1,732 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave17-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t18.transport.rail_chair",
+      "domain": "transport",
+      "subtopic": "special_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "铁路轮椅托运的每票和每件限额",
+      "title_en": "Rail wheelchair limits per ticket and piece",
+      "summary_zh": "国铁乘车区间行李办理站间凭有效车票及购票证件托运一次，含旅行用轮椅时每票75公斤，超出部分按双倍行李运费计。每件仍限50公斤，三边和60至200厘米。",
+      "summary_en": "Check once between baggage stations on your route with your ticket and purchase ID. With a mobility wheelchair the ticket covers 75 kg at the standard rate, excess at double rate. Each piece is still capped at 50 kg and 60–200 cm combined.",
+      "applicability": {
+        "who": "行动不便旅客",
+        "when": "办理正式托运前",
+        "conditions": [
+          "国铁乘车区间行李办理站间凭有效车票及购票证件托运一次，含旅行用轮椅时每票75公斤，超出部分按双倍行李运费计"
+        ],
+        "limitations": [
+          "不代表随身额度或所有高铁站均办理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核两站业务",
+        "分别称重测量"
+      ],
+      "actionable_steps_en": [
+        "Check both stations",
+        "Weigh and measure each item"
+      ],
+      "pitfalls_or_warnings": [
+        "不代表随身额度或所有高铁站均办理"
+      ],
+      "structured_facts": {
+        "scope": "国铁乘车区间行李办理站间凭有效车票及购票证件托运一次，含旅行用轮椅时每票75公斤，超出部分按双倍行李运费计",
+        "rule": "每件仍限50公斤，三边和60至200厘米"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "国铁乘车区间行李办理站间凭有效车票及购票证件托运一次，含旅行用轮椅时每票75公斤，超出部分按双倍行李运费计。每件仍限50公斤，三边和60至200厘米。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "中国铁路",
+        "轮椅托运"
+      ]
+    },
+    {
+      "id": "cdx_t18.transport.ca_aid",
+      "domain": "transport",
+      "subtopic": "special_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国航手动轮椅之外还能带辅助设备吗",
+      "title_en": "A second mobility aid on Air China",
+      "summary_zh": "国航实际承运航班的残疾、伤病旅客可免费托运一件可放入客舱的小型辅助设备或一件手动轮椅，另可免费运输一件合资格辅助设备，如电动轮椅。这两项不占普通免费行李额，电池和装载条件另核。",
+      "summary_en": "On Air China operated flights, passengers with a disability, injury or illness may check one small cabin-sized aid or one manual wheelchair free, plus transport one additional eligible aid such as a powered chair. These do not use the ordinary baggage allowance. Confirm battery and loading requirements separately.",
+      "applicability": {
+        "who": "残疾、伤病旅客",
+        "when": "申请辅助设备运输时",
+        "conditions": [
+          "国航实际承运的收费表列免费托运一件可入客舱的小型辅助设备或一件手动轮椅"
+        ],
+        "limitations": [
+          "费用表不代替电池和装载审核"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报两件设备规格",
+        "另核电池与预约"
+      ],
+      "actionable_steps_en": [
+        "Give both specifications",
+        "Check battery and booking requirements separately"
+      ],
+      "pitfalls_or_warnings": [
+        "费用表不代替电池和装载审核"
+      ],
+      "structured_facts": {
+        "scope": "国航实际承运的收费表列免费托运一件可入客舱的小型辅助设备或一件手动轮椅",
+        "rule": "还可免费运输一件辅助设备，列举含电动轮椅"
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/airchinacms/upload/materials/file/2024/06/18/e3e097dc79d8161b2a2448f6c0930a8b081cd013.pdf#page=1",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国航实际承运的收费表列免费托运一件可入客舱的小型辅助设备或一件手动轮椅。还可免费运输一件辅助设备，列举含电动轮椅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国航",
+        "Air China",
+        "辅助设备"
+      ]
+    },
+    {
+      "id": "cdx_t18.transport.ca_baby",
+      "domain": "transport",
+      "subtopic": "special_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国航婴儿车与安全座椅能否同时额外免费",
+      "title_en": "Stroller and car seat on an Air China infant ticket",
+      "summary_zh": "国航实际承运航班婴儿旅客不限舱位可免费托运一件折叠婴儿车、摇篮或婴儿汽车安全座椅，三选一。非婴儿旅客托运这些用品计入免费行李额。",
+      "summary_en": "An infant on an Air China operated flight gets one free checked item in any cabin. Choose a folding stroller, bassinet or infant car seat. A non-infant passenger uses normal allowance for these items.",
+      "applicability": {
+        "who": "带婴儿旅客",
+        "when": "选托运件时",
+        "conditions": [
+          "国航实际承运航班婴儿旅客不限舱位可免费托运一件折叠婴儿车、摇篮或婴儿汽车安全座椅，三选一"
+        ],
+        "limitations": [
+          "不保证登机口交付或随身"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指定免费的一件",
+        "核另一件余量"
+      ],
+      "actionable_steps_en": [
+        "Select one infant item",
+        "Check remaining allowance for the other"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证登机口交付或随身"
+      ],
+      "structured_facts": {
+        "scope": "国航实际承运航班婴儿旅客不限舱位可免费托运一件折叠婴儿车、摇篮或婴儿汽车安全座椅，三选一",
+        "rule": "非婴儿旅客托运这些用品计入免费行李额"
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/airchinacms/upload/materials/file/2024/06/18/e3e097dc79d8161b2a2448f6c0930a8b081cd013.pdf#page=1",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国航实际承运航班婴儿旅客不限舱位可免费托运一件折叠婴儿车、摇篮或婴儿汽车安全座椅，三选一。非婴儿旅客托运这些用品计入免费行李额。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国航",
+        "婴儿车",
+        "婴儿安全座椅"
+      ]
+    },
+    {
+      "id": "cdx_t18.transport.cz_segments",
+      "domain": "transport",
+      "subtopic": "special_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航联程预付特殊行李怎么买",
+      "title_en": "Prepaying China Southern special bags across flights",
+      "summary_zh": "南航特殊行李产品限已订妥座位的784国内票、CZ航班号且南航实际承运。联程每段单买，官网销售截至计划起飞前1小时。",
+      "summary_en": "For the prepaid product, each confirmed domestic 784 segment needs a CZ number and China Southern operation. Buy separately for each leg. Online sales close one hour before scheduled departure.",
+      "applicability": {
+        "who": "持784国内票者",
+        "when": "预购时",
+        "conditions": [
+          "南航特殊行李产品限已订妥座位的784国内票、CZ航班号且南航实际承运"
+        ],
+        "limitations": [
+          "不等于机场收运截止"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实各段承运人",
+        "分别查可售状态"
+      ],
+      "actionable_steps_en": [
+        "Verify operators",
+        "Check sales for each leg"
+      ],
+      "pitfalls_or_warnings": [
+        "不等于机场收运截止"
+      ],
+      "structured_facts": {
+        "scope": "南航特殊行李产品限已订妥座位的784国内票、CZ航班号且南航实际承运",
+        "rule": "联程每段单买，官网销售截至计划起飞前1小时"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/booking/orders/product/tsxlys/index.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航特殊行李产品限已订妥座位的784国内票、CZ航班号且南航实际承运。联程每段单买，官网销售截至计划起飞前1小时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航",
+        "特殊行李运输"
+      ]
+    },
+    {
+      "id": "cdx_t18.transport.cz_reissue",
+      "domain": "transport",
+      "subtopic": "special_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航换票号后原雪具订单还有效吗",
+      "title_en": "Special baggage after a China Southern reissue",
+      "summary_zh": "南航国内特殊行李产品遇新票号即使航班未变也不能沿用，亦不可签转他航。购买日起12个月内完全未使用可经南航App或小程序免手续费退订后重购。",
+      "summary_en": "A new ticket number invalidates the domestic China Southern add-on even on the same flight. It cannot transfer to another airline. Cancel an entirely unused product in the app or mini program within 12 months of purchase without a fee, then repurchase.",
+      "applicability": {
+        "who": "已购国内特殊行李产品者",
+        "when": "票号变化后",
+        "conditions": [
+          "南航国内特殊行李产品遇新票号即使航班未变也不能沿用，亦不可签转他航"
+        ],
+        "limitations": [
+          "不承诺原价"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先比对票号",
+        "查新票可售条件并处理旧单"
+      ],
+      "actionable_steps_en": [
+        "Compare ticket numbers privately",
+        "Check availability and cancel the unused order"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺原价"
+      ],
+      "structured_facts": {
+        "scope": "南航国内特殊行李产品遇新票号即使航班未变也不能沿用，亦不可签转他航",
+        "rule": "购买日起12个月内完全未使用可经南航App或小程序免手续费退订后重购"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/booking/orders/product/tsxlys/index.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航国内特殊行李产品遇新票号即使航班未变也不能沿用，亦不可签转他航。购买日起12个月内完全未使用可经南航App或小程序免手续费退订后重购。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航",
+        "特殊行李退订"
+      ]
+    },
+    {
+      "id": "cdx_t18.transport.cz_bike",
+      "domain": "transport",
+      "subtopic": "special_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航国内特殊行李的自行车装箱准备",
+      "title_en": "Packing a bicycle for China Southern domestic service",
+      "summary_zh": "南航国内特殊行李产品仅收非电动自行车，轮胎放气，折叠车折好绑牢。非折叠车车把旋转90度固定，拆脚踏和车轮，车轮绑牢在车身。",
+      "summary_en": "Only non-electric bikes qualify. Deflate tyres and secure folding bikes folded. For a rigid bike secure the bars turned 90 degrees, remove pedals and wheels and fasten wheels to the frame.",
+      "applicability": {
+        "who": "预购国内特殊行李者",
+        "when": "交车前",
+        "conditions": [
+          "南航国内特殊行李产品仅收非电动自行车，轮胎放气，折叠车折好绑牢"
+        ],
+        "limitations": [
+          "包装合格仍须核实机型容量"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认车种",
+        "核装箱尺寸"
+      ],
+      "actionable_steps_en": [
+        "Identify bike type",
+        "Confirm packed dimensions"
+      ],
+      "pitfalls_or_warnings": [
+        "包装合格仍须核实机型容量"
+      ],
+      "structured_facts": {
+        "scope": "南航国内特殊行李产品仅收非电动自行车，轮胎放气，折叠车折好绑牢",
+        "rule": "非折叠车车把旋转90度固定，拆脚踏和车轮，车轮绑牢在车身"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/booking/orders/product/tsxlys/index.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航国内特殊行李产品仅收非电动自行车，轮胎放气，折叠车折好绑牢。非折叠车车把旋转90度固定，拆脚踏和车轮，车轮绑牢在车身。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航",
+        "自行车托运"
+      ]
+    },
+    {
+      "id": "cdx_t18.transport.cz_ski",
+      "domain": "transport",
+      "subtopic": "special_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航预订一套双板能否装两人的器材",
+      "title_en": "Sharing one China Southern ski set",
+      "summary_zh": "南航国内特殊行李产品一套滑雪用具最多一对雪板、两根杖和一双靴，合计不超过50公斤。须有耐压外包装，超过70×90×170厘米有无法运输风险，按机型和现场确认。",
+      "summary_en": "For this China Southern domestic product one set covers at most a pair of skis, two poles and a pair of boots within 50 kg. Use pressure-resistant packaging. Beyond 70 × 90 × 170 cm carriage depends on aircraft and may be refused.",
+      "applicability": {
+        "who": "国内特殊行李产品用户",
+        "when": "打包前",
+        "conditions": [
+          "南航国内特殊行李产品一套滑雪用具最多一对雪板、两根杖和一双靴，合计不超过50公斤"
+        ],
+        "limitations": [
+          "不是免费额"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分套清点",
+        "报包装尺寸核舱位"
+      ],
+      "actionable_steps_en": [
+        "Count each set",
+        "Check dimensions with the airline"
+      ],
+      "pitfalls_or_warnings": [
+        "不是免费额"
+      ],
+      "structured_facts": {
+        "scope": "南航国内特殊行李产品一套滑雪用具最多一对雪板、两根杖和一双靴，合计不超过50公斤",
+        "rule": "须有耐压外包装，超过70×90×170厘米有无法运输风险，按机型和现场确认"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/booking/orders/product/tsxlys/index.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航国内特殊行李产品一套滑雪用具最多一对雪板、两根杖和一双靴，合计不超过50公斤。须有耐压外包装，超过70×90×170厘米有无法运输风险，按机型和现场确认。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航",
+        "滑雪用具"
+      ]
+    },
+    {
+      "id": "cdx_t18.transport.cz_surf",
+      "domain": "transport",
+      "subtopic": "special_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航国内托运冲浪板的固定尾鳍怎么办",
+      "title_en": "Fixed fins on a China Southern surfboard",
+      "summary_zh": "南航国内冲浪板托运应拆鳍，不可拆时用聚苯乙烯泡沫牢固包裹。头尾用气泡膜或氯丁橡胶泡保护，两侧加纸板，再用带填充的冲浪袋和耐压外包装。",
+      "summary_en": "Remove fins or firmly protect fixed fins with polystyrene foam. Pad nose and tail with bubble wrap or neoprene, protect rails with cardboard and use a padded surf bag with pressure-resistant outer packing.",
+      "applicability": {
+        "who": "国内特殊行李产品用户",
+        "when": "装袋时",
+        "conditions": [
+          "南航国内冲浪板托运应拆鳍，不可拆时用聚苯乙烯泡沫牢固包裹"
+        ],
+        "limitations": [
+          "不保证软袋单独可收"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实尾鳍结构",
+        "交运前检查各侧防护"
+      ],
+      "actionable_steps_en": [
+        "Check fin type",
+        "Inspect all padding before drop-off"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证软袋单独可收"
+      ],
+      "structured_facts": {
+        "scope": "南航国内冲浪板托运应拆鳍，不可拆时用聚苯乙烯泡沫牢固包裹",
+        "rule": "头尾用气泡膜或氯丁橡胶泡保护，两侧加纸板，再用带填充的冲浪袋和耐压外包装"
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/booking/orders/product/tsxlys/index.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航国内冲浪板托运应拆鳍，不可拆时用聚苯乙烯泡沫牢固包裹。头尾用气泡膜或氯丁橡胶泡保护，两侧加纸板，再用带填充的冲浪袋和耐压外包装。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航",
+        "冲浪板"
+      ]
+    },
+    {
+      "id": "cdx_t18.transport.hu_bike",
+      "domain": "transport",
+      "subtopic": "special_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "海航自行车超出行李重量上限走哪里",
+      "title_en": "Heavy bicycles on Hainan Airlines",
+      "summary_zh": "海航非机动旅游、比赛或双人自行车作行李须事先征得同意，受机型载重限制。32公斤以内含上限可申请，超过32公斤走货运。",
+      "summary_en": "Hainan requires prior consent for a non-motorised touring, racing or tandem bike, subject to aircraft and load. Up to 32 kg may be requested as baggage. Heavier bikes go as freight.",
+      "applicability": {
+        "who": "非机动自行车旅客",
+        "when": "确认运输方式时",
+        "conditions": [
+          "海航非机动旅游、比赛或双人自行车作行李须事先征得同意，受机型载重限制"
+        ],
+        "limitations": [
+          "不等于免行李费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先称重",
+        "超限问货运部门"
+      ],
+      "actionable_steps_en": [
+        "Weigh the bike",
+        "Ask cargo about overweight bikes"
+      ],
+      "pitfalls_or_warnings": [
+        "不等于免行李费"
+      ],
+      "structured_facts": {
+        "scope": "海航非机动旅游、比赛或双人自行车作行李须事先征得同意，受机型载重限制",
+        "rule": "32公斤以内含上限可申请，超过32公斤走货运"
+      },
+      "sources": [
+        {
+          "url": "https://www.hainanairlines.com/HUPortal/dyn/portal/DisplayPage?COUNTRY_SITE=RS&LANGUAGE=CN&PAGE=SBAG&SITE=CBHZCBHZ",
+          "publisher": "海南航空",
+          "tier": "S1",
+          "excerpt": "海航非机动旅游、比赛或双人自行车作行李须事先征得同意，受机型载重限制。32公斤以内含上限可申请，超过32公斤走货运。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "海南航空",
+        "自行车",
+        "海航货运"
+      ]
+    },
+    {
+      "id": "cdx_t18.transport.hu_board",
+      "domain": "transport",
+      "subtopic": "special_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "海航单板套装与雪橇分开判断",
+      "title_en": "A snowboard set versus a sled on Hainan",
+      "summary_zh": "海航单板套装含一块单板、一个头盔和一双靴，只能托运。国际及地区航线上最多一件符合23公斤以内且三边和不超过203厘米的滑雪套装占用免费额，雪橇不计入免费额。",
+      "summary_en": "Check a snowboard with one helmet and one pair of boots. On international and regional routes one eligible set up to 23 kg and 203 cm combined uses existing allowance. Sleds do not qualify.",
+      "applicability": {
+        "who": "国际及地区航班旅客",
+        "when": "配行李额度时",
+        "conditions": [
+          "海航单板套装含一块单板、一个头盔和一双靴，只能托运"
+        ],
+        "limitations": [
+          "不额外赠送一件"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认装备类别",
+        "核票面剩余额度"
+      ],
+      "actionable_steps_en": [
+        "Identify the equipment",
+        "Check remaining allowance"
+      ],
+      "pitfalls_or_warnings": [
+        "不额外赠送一件"
+      ],
+      "structured_facts": {
+        "scope": "海航单板套装含一块单板、一个头盔和一双靴，只能托运",
+        "rule": "国际及地区航线上最多一件符合23公斤以内且三边和不超过203厘米的滑雪套装占用免费额，雪橇不计入免费额"
+      },
+      "sources": [
+        {
+          "url": "https://www.hainanairlines.com/HUPortal/dyn/portal/DisplayPage?COUNTRY_SITE=RS&LANGUAGE=CN&PAGE=SBAG&SITE=CBHZCBHZ",
+          "publisher": "海南航空",
+          "tier": "S1",
+          "excerpt": "海航单板套装含一块单板、一个头盔和一双靴，只能托运。国际及地区航线上最多一件符合23公斤以内且三边和不超过203厘米的滑雪套装占用免费额，雪橇不计入免费额。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "海航",
+        "单板滑雪"
+      ]
+    },
+    {
+      "id": "cdx_t18.transport.hu_cello",
+      "domain": "transport",
+      "subtopic": "special_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "海航大提琴占座要量琴还是量箱",
+      "title_en": "Measuring a cello for a cabin seat on Hainan",
+      "summary_zh": "海航占座行李须订座时申请并经售票处同意，每人只可购买一个行李座。超大乐器含包装各边不超145×50×30厘米且每件不超75公斤，行李座不带免费行李额。",
+      "summary_en": "Request approval at booking. One baggage seat per passenger, with no baggage allowance of its own. Oversize instruments including the case must fit 145 × 50 × 30 cm and weigh no more than 75 kg.",
+      "applicability": {
+        "who": "携超大乐器者",
+        "when": "订座时",
+        "conditions": [
+          "海航占座行李须订座时申请并经售票处同意，每人只可购买一个行李座"
+        ],
+        "limitations": [
+          "不可直接当普通旅客票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "量琴箱各边",
+        "申请专用座位"
+      ],
+      "actionable_steps_en": [
+        "Measure the case",
+        "Apply for a baggage seat"
+      ],
+      "pitfalls_or_warnings": [
+        "不可直接当普通旅客票"
+      ],
+      "structured_facts": {
+        "scope": "海航占座行李须订座时申请并经售票处同意，每人只可购买一个行李座",
+        "rule": "超大乐器含包装各边不超145×50×30厘米且每件不超75公斤，行李座不带免费行李额"
+      },
+      "sources": [
+        {
+          "url": "https://www.hainanairlines.com/HUPortal/dyn/portal/DisplayPage?COUNTRY_SITE=RS&LANGUAGE=CN&PAGE=SBAG&SITE=CBHZCBHZ",
+          "publisher": "海南航空",
+          "tier": "S1",
+          "excerpt": "海航占座行李须订座时申请并经售票处同意，每人只可购买一个行李座。超大乐器含包装各边不超145×50×30厘米且每件不超75公斤，行李座不带免费行李额。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "海南航空",
+        "占座行李",
+        "乐器"
+      ]
+    },
+    {
+      "id": "cdx_t18.transport.hu_surf",
+      "domain": "transport",
+      "subtopic": "special_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "海航冲浪板软包对声明价值的影响",
+      "title_en": "Soft surfboard bags and declared value on Hainan",
+      "summary_zh": "海航冲浪板要求专用坚固硬壳容器。未按此包装将挂免责行李条，航司说明不赔该行李且不能购买行李声明价值。",
+      "summary_en": "Hainan requires a rigid purpose-built surfboard case. Without it, the airline specifies a limited-release tag, no compensation for that baggage and no declared-value purchase.",
+      "applicability": {
+        "who": "海航冲浪旅客",
+        "when": "选择容器时",
+        "conditions": [
+          "海航冲浪板要求专用坚固硬壳容器"
+        ],
+        "limitations": [
+          "仅陈述航司包装条款，不裁断争议"
+        ]
+      },
+      "actionable_steps_zh": [
+        "换专用硬壳箱",
+        "值机前核实声明价值条件"
+      ],
+      "actionable_steps_en": [
+        "Use a hard transport case",
+        "Confirm declaration options before check-in"
+      ],
+      "pitfalls_or_warnings": [
+        "仅陈述航司包装条款，不裁断争议"
+      ],
+      "structured_facts": {
+        "scope": "海航冲浪板要求专用坚固硬壳容器",
+        "rule": "未按此包装将挂免责行李条，航司说明不赔该行李且不能购买行李声明价值"
+      },
+      "sources": [
+        {
+          "url": "https://www.hainanairlines.com/HUPortal/dyn/portal/DisplayPage?COUNTRY_SITE=RS&LANGUAGE=CN&PAGE=SBAG&SITE=CBHZCBHZ",
+          "publisher": "海南航空",
+          "tier": "S1",
+          "excerpt": "海航冲浪板要求专用坚固硬壳容器。未按此包装将挂免责行李条，航司说明不赔该行李且不能购买行李声明价值。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "海南航空",
+        "冲浪板托运"
+      ]
+    }
+  ]
+}

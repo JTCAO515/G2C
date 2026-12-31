@@ -420,6 +420,60 @@
       }
     },
     {
+      "id": "pl_xg_shangrila_w7f_anis_kitchen",
+      "city": "shangrila",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "香格里拉大酒店阿姨家厨",
+      "name_en": "Ani's Kitchen, Shangri-La Resort, Shangri-La",
+      "aliases_zh": [
+        "阿姨家厨"
+      ],
+      "aliases_en": [
+        "Ani's Kitchen"
+      ],
+      "address_zh": "香格里拉市建塘镇池慈卡1号香格里拉大酒店1楼",
+      "address_en": "Lobby Level, No. 1 Chicika Street, Jiantang Town, Shangri-La, Diqing Tibetan Autonomous Prefecture",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.shangri-la.com/cn/restaurants-bars/yunnan/shangrila/anis-kitchen/",
+      "sources": [
+        "https://www.shangri-la.com/cn/restaurants-bars/yunnan/shangrila/anis-kitchen/",
+        "https://www.shangri-la.com/restaurants-bars/yunnan/shangrila/anis-kitchen/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店推荐牦牛火锅、酥油茶、青稞饼和过桥米线。",
+      "intro_short_en": "The hotel highlights yak hot pot, butter tea, barley cake and crossing-the-bridge noodles.",
+      "intro_long_zh": "酒店推荐牦牛火锅、酥油茶、青稞饼和过桥米线。此处香格里拉是云南的城市。主题自助晚餐随季节变化。",
+      "intro_long_en": "The hotel highlights yak hot pot, butter tea, barley cake and crossing-the-bridge noodles. This location is in Yunnan’s Shangri-La city. The themed buffet dinner is seasonal.",
+      "cuisine_zh": "藏式及云南风味",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_xg_songtsam_linka",
       "city": "shangrila",
       "category": "hotel",

@@ -1,0 +1,1069 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave8-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s9.payments_tax_shopping.luohu-apple-names",
+      "domain": "payments_tax_shopping",
+      "subtopic": "pickup_identity",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Apple 深圳万象城自提，付款后可以让朋友拿订单号去吗",
+      "title_en": "Can a friend collect an Apple MixC Shenzhen order with its number?",
+      "summary_zh": "大陆 Apple 在线店要求取货联系人和购买人同名，只有订单取货人能提取。带订单号、政府颁发的有效证件及通知邮件要求的文件，证件姓名须一致。",
+      "summary_en": "Apple’s mainland online store requires the pickup contact to match the buyer. Only the named collector can collect. Bring the order number, matching government ID and documents specified in the email.",
+      "applicability": {
+        "who": "在深圳罗湖万象城一期B1自提的境外买家",
+        "when": "出发前核对取货资格时",
+        "conditions": [
+          "订单已指定这家 Apple Store 并收到可取通知"
+        ],
+        "limitations": [
+          "外国护照按订单要求核验。若已录证件号码需带对应原件，不能把大陆公民证件要求套给外国人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对下单人、取货联系人和本人证件姓名，若不一致先找 Apple 订单支持。",
+        "本人按邮件指定期限到店，逾期商家有权取消并按原方式退款。"
+      ],
+      "actionable_steps_en": [
+        "Check the buyer, pickup contact and ID names. Ask Apple order support about any mismatch.",
+        "Collect in person by the emailed deadline. Apple may cancel an uncollected order and refund the original payment method."
+      ],
+      "pitfalls_or_warnings": [
+        "外国护照按订单要求核验。若已录证件号码需带对应原件，不能把大陆公民证件要求套给外国人。"
+      ],
+      "structured_facts": {
+        "branch": "深圳万象城一期B1",
+        "same_buyer_and_collector": true,
+        "proof": [
+          "订单号",
+          "同名政府证件",
+          "通知指定文件"
+        ],
+        "late_pickup": "可取消并原路退款"
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/retail/mixcshenzhen/",
+          "publisher": "Apple 深圳万象城",
+          "tier": "S1",
+          "excerpt": "深圳万象城一期B1提供网购店取。"
+        },
+        {
+          "url": "https://www.apple.com.cn/shop/help/shipping_delivery",
+          "publisher": "Apple 中国大陆发货与交货帮助",
+          "tier": "S1",
+          "excerpt": "取货联系人与买家须同名，凭订单号和有效证件本人提取。"
+        },
+        {
+          "url": "https://www.apple.com.cn/cn/shop/help/viewing_changing_orders",
+          "publisher": "Apple 中国大陆订单与销售条款",
+          "tier": "S1",
+          "excerpt": "已录证号须带对应证件，逾期可取消及原支付方式退款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "branch",
+        "same_buyer_and_collector",
+        "proof",
+        "late_pickup"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.apple-reissue",
+      "domain": "payments_tax_shopping",
+      "subtopic": "invoice_correction",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Apple 网购发票抬头与原订单不符，在哪里改",
+      "title_en": "Correcting an Apple online invoice that differs from the order",
+      "summary_zh": "大陆 Apple 在线订单未发货时可登录账号编辑发票信息。收到发票后发现抬头、类型、内容或金额与所填信息不符，应联系订单服务专家。换开仅限一次。",
+      "summary_en": "Before shipment you can edit invoice details in the mainland Apple online account. If an issued invoice differs from the submitted name, type, content or amount, contact order support. Reissue is limited to once.",
+      "applicability": {
+        "who": "在深圳旅行期间从大陆 Apple 在线商店订货的旅客",
+        "when": "普通线上订单发货前或收到错误发票后",
+        "conditions": [
+          "普通非补贴订单，有真实订单记录"
+        ],
+        "limitations": [
+          "原始发票是增值税专用发票或纸质普通发票时须按指引寄回。不能把个人教育商店订单改成企业采购。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "发货前先看账户能否编辑。已收票时逐项对照原填信息。",
+        "在官网订单页点「开始交流」，或在 Apple 微信公众号输入「发票」，一次列齐差错。"
+      ],
+      "actionable_steps_en": [
+        "Check account editing before shipment. After issue, compare the invoice with the submitted details.",
+        "Use 开始交流 on the official order page or enter 发票 in Apple’s WeChat account. List all discrepancies together."
+      ],
+      "pitfalls_or_warnings": [
+        "原始发票是增值税专用发票或纸质普通发票时须按指引寄回。不能把个人教育商店订单改成企业采购。"
+      ],
+      "structured_facts": {
+        "reissue_limit": 1,
+        "contact": [
+          "订单页面开始交流",
+          "Apple公众号输入发票"
+        ],
+        "original_return_required": [
+          "增值税专用发票",
+          "纸质普通发票"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/shop/help/invoice",
+          "publisher": "Apple 中国大陆发票帮助",
+          "tier": "S1",
+          "excerpt": "换开发票与编辑发票两节列一次限制、寄回条件及联系方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "reissue_limit",
+        "contact",
+        "original_return_required"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.apple-partial-credit",
+      "domain": "payments_tax_shopping",
+      "subtopic": "invoice_correction",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Apple 部分退货后原发票还有效吗",
+      "title_en": "Which Apple invoice survives a partial return?",
+      "summary_zh": "Apple 中国大陆在线订单退货完成后原发票失效。部分退货后，保留商品的发票会发到电子邮箱或用于 iMessage 的电话号码。已确认用途或认证抵扣的企业电子发票还涉及红字确认。",
+      "summary_en": "The original invoice becomes invalid when a mainland Apple online return completes. For a partial return, the invoice for retained items goes to email or the phone number used for iMessage. A company invoice already confirmed for use or deduction needs an additional credit-note step.",
+      "applicability": {
+        "who": "退回部分商品、需留存真实凭证的买家",
+        "when": "深圳 Apple 在线订单部分退货后",
+        "conditions": [
+          "大陆在线商店，非其他经销商"
+        ],
+        "limitations": [
+          "企业确认环节仅适用于相关已确认用途或认证抵扣的企业电子发票。未据此判定离境退税资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "退货完成后查看邮箱或 iMessage 收件号码，核对新票只对应保留商品。",
+        "若企业已确认用途或抵扣，Apple 发起红字通知单后让公司财务在电子税务局配合确认。"
+      ],
+      "actionable_steps_en": [
+        "Check email or iMessage after the return and match the new invoice to retained goods.",
+        "For an affected company invoice, have finance confirm in the electronic tax system after Apple initiates the credit notice."
+      ],
+      "pitfalls_or_warnings": [
+        "企业确认环节仅适用于相关已确认用途或认证抵扣的企业电子发票。未据此判定离境退税资格。"
+      ],
+      "structured_facts": {
+        "original_valid_after_return": false,
+        "retained_goods_invoice": [
+          "电子邮件",
+          "iMessage号码"
+        ],
+        "company_action": "已确认用途或认证抵扣时配合红字确认"
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/shop/help/returns_refund",
+          "publisher": "Apple 中国大陆退货与退款帮助",
+          "tier": "S1",
+          "excerpt": "发票处理说明原票失效、保留商品发票发送方式及企业红字流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "original_valid_after_return",
+        "retained_goods_invoice",
+        "company_action"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.apple-card-wallet-time",
+      "domain": "payments_tax_shopping",
+      "subtopic": "merchant_refund_timing",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳 Apple 网单，外卡直付和 Apple Pay 退款时限一样吗",
+      "title_en": "Apple China refunds by international credit card versus Apple Pay",
+      "summary_zh": "Apple 大陆在线商店对国际信用卡直付列两周完成退款操作。Apple Pay、支付宝、微信支付均列五个工作日。商家操作与银行或钱包实际入账分开。",
+      "summary_en": "Apple’s mainland online shop lists two weeks to process an international credit-card refund and five business days for Apple Pay, Alipay or WeChat Pay. Issuer or wallet posting is separate.",
+      "applicability": {
+        "who": "原订单在大陆 Apple 在线商店付款的旅客",
+        "when": "取消获确认或退货中心收货且验收无误后",
+        "conditions": [
+          "按原订单支付方式分类，不按钱包绑定卡的卡面猜测"
+        ],
+        "limitations": [
+          "快送服务费不包含在退款内。官网同时说明只支持国内退款，不承诺转至境外新账户。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从订单记录核实支付方式和取消或验收结果。",
+        "余额支付查对应钱包余额，卡入账向发卡行查询，不要从寄出日直接推算到账。"
+      ],
+      "actionable_steps_en": [
+        "Check the original payment method and the cancellation or return acceptance record.",
+        "For balance payments check the wallet. Ask the issuer about card posting. Do not count from the mailing date."
+      ],
+      "pitfalls_or_warnings": [
+        "快送服务费不包含在退款内。官网同时说明只支持国内退款，不承诺转至境外新账户。"
+      ],
+      "structured_facts": {
+        "international_credit_processing_weeks": 2,
+        "apple_pay_business_days": 5,
+        "alipay_wechat_business_days": 5,
+        "trigger": "确认取消或收货验收通过",
+        "express_service_refunded": false
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/shop/help/returns_refund",
+          "publisher": "Apple 中国大陆退货与退款帮助",
+          "tier": "S1",
+          "excerpt": "退款段分列国际信用卡和钱包处理期、快送费排除及查询渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "international_credit_processing_weeks",
+        "apple_pay_business_days",
+        "alipay_wechat_business_days",
+        "trigger",
+        "express_service_refunded"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.lv-account",
+      "domain": "payments_tax_shopping",
+      "subtopic": "merchant_payment_conditions",
+      "cities": [
+        "guangzhou",
+        "shenzhen",
+        "nanning",
+        "kunming",
+        "sanya",
+        "xiamen",
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "短期游客在路易威登中国官网下单，能请朋友代付吗",
+      "title_en": "Can a friend pay for a mainland Louis Vuitton online order?",
+      "summary_zh": "官网条款要求付款账户持有人与下单人同名。列明的支付宝、微信支付和银行转账附有合法持有及定居大陆条件。须人民币付款，不接受国际银行转账或现金支付。",
+      "summary_en": "The payment account holder must match the person placing the order. The listed Alipay, WeChat Pay and bank transfer methods require lawful account ownership and mainland residence. Payment is in RMB. International bank transfers and cash are excluded.",
+      "applicability": {
+        "who": "想用中国大陆官网下单再到门店取货的短期访客",
+        "when": "确定是否能完成线上支付前",
+        "conditions": [
+          "年满18岁，适用中国官网网络销售条款"
+        ],
+        "limitations": [
+          "仅据网络条款，不能推断实体店收银方式或所有外卡均可用。代领安排不能替代付款身份要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对居住条件和付款账户姓名，短期访客不要默认可使用同伴钱包。",
+        "官网其他支付方式看实际结账页，品牌微信小程序条款仅列微信支付。"
+      ],
+      "actionable_steps_en": [
+        "Check the residence condition and account name. Do not assume a companion’s wallet qualifies.",
+        "Check the live website checkout for alternatives. The terms list WeChat Pay only for the brand’s WeChat mini program."
+      ],
+      "pitfalls_or_warnings": [
+        "仅据网络条款，不能推断实体店收银方式或所有外卡均可用。代领安排不能替代付款身份要求。"
+      ],
+      "structured_facts": {
+        "currency": "CNY",
+        "same_account_name": true,
+        "listed_methods_residence": "定居中国大陆",
+        "mini_program": "微信支付",
+        "excluded": [
+          "国际银行转账",
+          "现金"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.louisvuitton.cn/zhs-cn/legal-privacy",
+          "publisher": "路易威登中国网络销售条款",
+          "tier": "S1",
+          "excerpt": "第1.3及第4条规定年龄、同名、居住与人民币付款条件，区分网站和微信小程序。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "currency",
+        "same_account_name",
+        "listed_methods_residence",
+        "mini_program",
+        "excluded"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.lv-collection-exchange",
+      "domain": "payments_tax_shopping",
+      "subtopic": "exchange_exclusion",
+      "cities": [
+        "guangzhou",
+        "shenzhen",
+        "nanning",
+        "kunming",
+        "sanya",
+        "xiamen",
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "昆明或三亚路易威登官网自提，能按普通网购政策换同价包吗",
+      "title_en": "Does the usual online exchange policy cover LV pickups in Kunming or Sanya?",
+      "summary_zh": "中国官网第 6.10 条名单包括昆明东风东路店和三亚海棠北路店。选择这些列名店自提的订单不适用第 9 条一般换货政策，由提货店开具发票和销售单据。",
+      "summary_en": "Section 6.10 lists Kunming East Dongfeng Road and Sanya Haitang North Road. Website orders collected at listed stores are excluded from the general Section 9 exchange policy. The pickup store issues the invoice and sales record.",
+      "applicability": {
+        "who": "已通过中国官网在列名店领取普通包袋的旅客",
+        "when": "想改款、改色或换同价商品时",
+        "conditions": [
+          "订单明确使用第6.10条列名店的线上购买专卖店取货"
+        ],
+        "limitations": [
+          "换货例外不能直接否定第8条适格订单取消权或瑕疵权利。不能把实体店直接购买视为这类网单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单的交付渠道与开票主体，保留取货店单据。",
+        "联系顾客服务中心区分一般换货、合资格取消和瑕疵处理，再决定是否寄回。"
+      ],
+      "actionable_steps_en": [
+        "Check fulfillment and the invoice issuer. Keep the pickup store paperwork.",
+        "Before returning anything, ask customer service whether the options are exchange, cancellation or a defect claim."
+      ],
+      "pitfalls_or_warnings": [
+        "换货例外不能直接否定第8条适格订单取消权或瑕疵权利。不能把实体店直接购买视为这类网单。"
+      ],
+      "structured_facts": {
+        "excluded_policy": "网络销售条款第9条",
+        "scope": "第6.10条列名门店自提订单",
+        "issuer": "提货专卖店",
+        "examples": [
+          "昆明东风东路店",
+          "三亚海棠北路店"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.louisvuitton.cn/zhs-cn/legal-privacy",
+          "publisher": "路易威登中国网络销售条款",
+          "tier": "S1",
+          "excerpt": "条款6.10列店取开票主体与第9条排除，第8条另列取消及瑕疵权利。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "excluded_policy",
+        "scope",
+        "issuer",
+        "examples"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.lv-two-invoice-clocks",
+      "domain": "payments_tax_shopping",
+      "subtopic": "invoice_correction",
+      "cities": [
+        "guangzhou",
+        "shenzhen",
+        "nanning",
+        "kunming",
+        "sanya",
+        "xiamen",
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "路易威登网购后找不到发票，两个60天各从哪天起算",
+      "title_en": "Two different 60-day periods for Louis Vuitton China invoices",
+      "summary_zh": "普通官网订单申请电子发票后，MyLV 查阅下载有效期为 60 天。若送货到府订单由专卖店发货，收货后 60 天内按销售单据二维码向发货店申请开票。",
+      "summary_en": "For eligible website orders the MyLV download window runs for 60 days after the invoice request. If a boutique dispatched the delivery, use the sales document QR code to request the store’s invoice within 60 days of receipt.",
+      "applicability": {
+        "who": "从大陆官网订购并选择配送的旅客",
+        "when": "收货后核对开票人及下载期限时",
+        "conditions": [
+          "普通网站配送或专卖店配送，先确认履约方"
+        ],
+        "limitations": [
+          "专卖店自提按取货店规则。普通官网路径不泛化到小程序订单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实是仓配还是专卖店发货，保存发货通知和销售单据。",
+        "按对应起算日申请或下载。专卖店二维码无法开票时联系品牌客服。"
+      ],
+      "actionable_steps_en": [
+        "Check who dispatched the order and keep the shipping notice and sales record.",
+        "Use the applicable request or download window. Contact the brand if the boutique invoice QR fails."
+      ],
+      "pitfalls_or_warnings": [
+        "专卖店自提按取货店规则。普通官网路径不泛化到小程序订单。"
+      ],
+      "structured_facts": {
+        "mylv_download_anchor": "提交电子发票申请后",
+        "boutique_delivery_request_anchor": "收到产品后",
+        "days": 60,
+        "store_invoice_channel": "销售单据二维码"
+      },
+      "sources": [
+        {
+          "url": "https://www.louisvuitton.cn/zhs-cn/legal-privacy",
+          "publisher": "路易威登中国网络销售条款",
+          "tier": "S1",
+          "excerpt": "第5.1及5.2条对一般官网电子发票下载与专卖店配送后申请开票规定不同起算点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "mylv_download_anchor",
+        "boutique_delivery_request_anchor",
+        "days",
+        "store_invoice_channel"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.lv-hotel-undelivered",
+      "domain": "payments_tax_shopping",
+      "subtopic": "delivery_return",
+      "cities": [
+        "guangzhou",
+        "shenzhen",
+        "nanning",
+        "kunming",
+        "sanya",
+        "xiamen",
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "路易威登中国官网包裹送到酒店无人签收，何时取消",
+      "title_en": "Missed an LV China delivery after leaving your hotel?",
+      "summary_zh": "送货到府时地址无人接收，需联系顾客服务中心另约。自通知已发运当日起含当天 30 天内无法联系或投递失败，订单取消，未交付产品金额按原付款方式退回。",
+      "summary_en": "When nobody can receive the shipment, contact customer service to reschedule. If contact or delivery remains unsuccessful within 30 days including the dispatch notification date, the order is canceled and undelivered items are refunded to the original method.",
+      "applicability": {
+        "who": "从大陆官网订购实物配送到酒店的旅客",
+        "when": "已发运但离开原酒店时",
+        "conditions": [
+          "中国大陆送货到府，未交付"
+        ],
+        "limitations": [
+          "不等于快递会保管30天，不能承诺更改收件城市、改寄港澳或银行入账日期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实发运通知日期并尽快联系品牌客服另约可接收日期。",
+        "若始终未投递，按原支付方式核对未交付部分的退款。"
+      ],
+      "actionable_steps_en": [
+        "Check the dispatch notice date and promptly contact the brand to arrange a delivery date.",
+        "For a failed delivery, check the original payment channel for the undelivered items."
+      ],
+      "pitfalls_or_warnings": [
+        "不等于快递会保管30天，不能承诺更改收件城市、改寄港澳或银行入账日期。"
+      ],
+      "structured_facts": {
+        "anchor": "发运通知当日计入",
+        "undelivered_days": 30,
+        "scope": "未交付商品",
+        "route": "原付款方式"
+      },
+      "sources": [
+        {
+          "url": "https://www.louisvuitton.cn/zhs-cn/legal-privacy",
+          "publisher": "路易威登中国网络销售条款",
+          "tier": "S1",
+          "excerpt": "配送条款6.1、6.2载明配送范围、无人签收另约和未交付取消退款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "anchor",
+        "undelivered_days",
+        "scope",
+        "route"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.nanning-advance-cap",
+      "domain": "payments_tax_shopping",
+      "subtopic": "instant_refund_conditions",
+      "cities": [
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南宁万象城两家店购物，即买即退按家算上限吗",
+      "title_en": "Do separate Nanning MixC stores have separate instant-refund ceilings?",
+      "summary_zh": "广西税务局 2026 年第 4 号通告按同一旅客同一日申请即买即退的退税物品金额累计，不能超过 22 万元。本人还须持能办理预授权担保的信用卡，并承诺开单后 28 天内离境。",
+      "summary_en": "Guangxi caps the total value of goods submitted for instant refunds by the same traveler on the same day at CNY 220,000 across applications. You need your own credit card supporting preauthorization and must commit to exit within 28 days of the form being issued.",
+      "applicability": {
+        "who": "在南宁多家备案商户购买实物的境外旅客",
+        "when": "计划合计多笔即买即退申请时",
+        "conditions": [
+          "广西2026年第4号通告自发布日起施行，针对即买即退"
+        ],
+        "limitations": [
+          "上限针对所申请商品金额，不是旅客可收现金金额。信用卡作担保不能推出退款账户要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把当日拟申请即买即退的各笔商品金额合计，向受理点说明之前已申请部分。",
+        "核实本人信用卡的预授权能力和离境日期。超过条件时先问能否按普通流程办理。"
+      ],
+      "actionable_steps_en": [
+        "Add the goods values for the day and disclose any earlier instant applications to the desk.",
+        "Check your card’s preauthorization capability and departure date. If outside the conditions, ask about ordinary processing."
+      ],
+      "pitfalls_or_warnings": [
+        "上限针对所申请商品金额，不是旅客可收现金金额。信用卡作担保不能推出退款账户要求。"
+      ],
+      "structured_facts": {
+        "notice": "广西税务局2026年第4号",
+        "published": "2026-08-07",
+        "daily_goods_cny_lte": 220000,
+        "aggregation": "同人同日",
+        "guarantee": "本人可预授权信用卡",
+        "departure_days_from_form": 28
+      },
+      "sources": [
+        {
+          "url": "https://guangxi.chinatax.gov.cn/zcwj/zxwj/202608/t20260807_438100.html",
+          "publisher": "广西壮族自治区税务局2026年第4号通告",
+          "tier": "S1",
+          "excerpt": "第三部分列同人同日累计金额、本人预授权信用卡及承诺期限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "notice",
+        "published",
+        "daily_goods_cny_lte",
+        "aggregation",
+        "guarantee",
+        "departure_days_from_form"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.nanning-counter-vs-store",
+      "domain": "payments_tax_shopping",
+      "subtopic": "instant_refund_conditions",
+      "cities": [
+        "nanning",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "在南宁万象城能把广州和南宁两张单一起首次预退吗",
+      "title_en": "Can the Nanning MixC desk advance refunds for purchases in Guangzhou too?",
+      "summary_zh": "广西集中退付要求购物店属于广西离境退税商店、受理点属于广西集中退付点。南宁税务名单列民族大道 136 号万象城 L1 服务台。跨省口岸办结与在外省首次预领是两件事。",
+      "summary_en": "For a Guangxi central advance, both the participating seller and the central desk must be in Guangxi. Nanning’s list names the L1 service desk at MixC, 136 Minzu Avenue. Cross-region exit processing does not extend local advance coverage.",
+      "applicability": {
+        "who": "携有多省购物凭证、尚未领取预付金的旅客",
+        "when": "选择首次办理预付款的地点时",
+        "conditions": [
+          "限广西规则及境内商品，现场确认当前门店名单"
+        ],
+        "limitations": [
+          "圣罗兰南宁第一分公司和杰尼亚南宁万象城店在历史普通名单，不能由此承诺柜台直接付现或受理广州购物。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按销售方分开两地申请，在 L1 核对广西单据与当前受理条件。",
+        "广州交易另问原退税商店，已经预领的只核实后续离境办结手续。"
+      ],
+      "actionable_steps_en": [
+        "Separate applications by seller. Ask the L1 desk to verify the Guangxi records and current eligibility.",
+        "Ask the Guangzhou seller about its transaction. For existing advances check only the remaining departure procedures."
+      ],
+      "pitfalls_or_warnings": [
+        "圣罗兰南宁第一分公司和杰尼亚南宁万象城店在历史普通名单，不能由此承诺柜台直接付现或受理广州购物。"
+      ],
+      "structured_facts": {
+        "scope": "广西退税商店及广西集中退付点",
+        "desk": "南宁万象城L1服务台",
+        "store_list_as_of": "2025-11-14",
+        "cross_agent_review_from": "2026-09-01"
+      },
+      "sources": [
+        {
+          "url": "https://guangxi.chinatax.gov.cn/zcwj/zxwj/202608/t20260807_438100.html",
+          "publisher": "广西壮族自治区税务局2026年第4号通告",
+          "tier": "S1",
+          "excerpt": "广西通告明确集中办理时商店及受理点的区域条件。"
+        },
+        {
+          "url": "https://guangxi.chinatax.gov.cn/nanning/tzgg/sjtzgg/202601/t20260108_427704.html",
+          "publisher": "南宁市税务局第五期退税商店表及集中点表",
+          "tier": "S1",
+          "excerpt": "集中点在万象城一层，附件列历史商户主体。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局税总货劳发〔2026〕37号",
+          "tier": "S1",
+          "excerpt": "异地审核涉及开单地和离境地的代理分工。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "desk",
+        "store_list_as_of",
+        "cross_agent_review_from"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.luohu-boc-payout",
+      "domain": "payments_tax_shopping",
+      "subtopic": "refund_card_network",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "罗湖口岸和宝安机场中行自助退税，境外卡能收款吗",
+      "title_en": "Receiving a refund on a foreign card at Luohu or Shenzhen airport",
+      "summary_zh": "中行 2026 年 4 月公布这两处自助机支持境内外银行卡，列出银联、Visa、万事达、JCB 和大来。另列支付宝、AlipayHK、微信和数字人民币硬钱包。",
+      "summary_en": "Bank of China lists UnionPay, Visa, Mastercard, JCB and Diners Club for domestic and overseas card payouts at its Luohu and Bao’an Airport machines. Other listed routes include Alipay, AlipayHK, WeChat and an e-CNY hardware wallet. The notice does not say whether the original payment card is required.",
+      "applicability": {
+        "who": "在深圳罗湖口岸或宝安国际机场办理离境退税的旅客",
+        "when": "完成所需海关环节后选择中行自助收款方式时",
+        "conditions": [
+          "仅限中国银行公布的这两处设备和符合条件的退税业务"
+        ],
+        "limitations": [
+          "未确认每张卡可用、收款卡必须同原支付卡或可用他人卡。自助设备服务不代表口岸全天通行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在机器上完成身份及单据核对，按当次显示选本人可用的收款渠道。",
+        "若卡组织不在名单，先问现场代理。核对钱包币种，境外钱包可能按当地币种收款。"
+      ],
+      "actionable_steps_en": [
+        "Verify identity and forms at the machine and select an available personal payout option.",
+        "If your network is absent, ask the agent. Check the currency, as an overseas wallet may receive its local currency."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认每张卡可用、收款卡必须同原支付卡或可用他人卡。自助设备服务不代表口岸全天通行。"
+      ],
+      "structured_facts": {
+        "operator": "中国银行",
+        "published": "2026-04-02",
+        "ports": [
+          "罗湖口岸",
+          "深圳宝安国际机场"
+        ],
+        "card_networks": [
+          "UnionPay",
+          "Visa",
+          "Mastercard",
+          "JCB",
+          "Diners Club"
+        ],
+        "other": [
+          "支付宝",
+          "AlipayHK",
+          "微信",
+          "数字人民币硬钱包"
+        ],
+        "same_original_card_required": null
+      },
+      "sources": [
+        {
+          "url": "https://www.bankofchina.com/aboutboc/bi1/202604/t20260402_25658187.html",
+          "publisher": "中国银行深圳退税自助机公告",
+          "tier": "S1",
+          "excerpt": "中行列明两处设备、五种卡组织、第三方钱包、硬钱包和币种差异。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "operator",
+        "published",
+        "ports",
+        "card_networks",
+        "other",
+        "same_original_card_required"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.hengqin-xiaomi-after-sales",
+      "domain": "payments_tax_shopping",
+      "subtopic": "merchant_return_route",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "横琴小米之家线下买手机，能按小米网七日无理由退吗",
+      "title_en": "Does Xiaomi’s online change-of-mind rule cover an in-store Hengqin phone?",
+      "summary_zh": "小米手机帮助把渠道分开。小米网购买列收货起七日内无理由退货，实体营业店栏目列收货起七日内因产品质量问题退货。其他电商交易找原销售商。",
+      "summary_en": "Xiaomi’s phone support page distinguishes its website’s seven-day change-of-mind return from a seven-day quality-related return listed for physical stores. Other platforms direct buyers to the original seller. Check any additional return promise with the shop.",
+      "applicability": {
+        "who": "在横琴励骏庞都广场核对小米手机售后的旅客",
+        "when": "收货后想退手机时",
+        "conditions": [
+          "限小米手机及核实的实际购买渠道"
+        ],
+        "limitations": [
+          "实体店是否额外接受改变主意退货，须看原店承诺。该店退税商店身份不决定退货政策，未核实跨境寄回。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看销售凭证区分小米网订单和门店现场购买，向原店确认商品状态和原因。",
+        "小米网或商城 App 可从订单申请，其他渠道走售后申请时准备产品唯一识别码和购买凭证。"
+      ],
+      "actionable_steps_en": [
+        "Use the receipt to distinguish an online order from a store sale. Confirm condition and reason with the seller.",
+        "For Xiaomi web or app orders start from the order. For other channels have the product identifier and proof ready for the service application."
+      ],
+      "pitfalls_or_warnings": [
+        "实体店是否额外接受改变主意退货，须看原店承诺。该店退税商店身份不决定退货政策，未核实跨境寄回。"
+      ],
+      "structured_facts": {
+        "product": "小米手机",
+        "website": "收货日起7日内无理由",
+        "physical_store_listed_reason": "收货日起7日内质量问题",
+        "other_channel_proof": [
+          "产品唯一识别码",
+          "购买凭证"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mi.com/c/service/miphone/aftermarket",
+          "publisher": "小米手机售后服务",
+          "tier": "S1",
+          "excerpt": "渠道分栏分别写明小米网、实体营业店、其他电商手机退货。"
+        },
+        {
+          "url": "https://www.mi.com/service/aftersale/front",
+          "publisher": "小米商城申请售后服务",
+          "tier": "S1",
+          "excerpt": "线上订单入口与其他渠道的凭证要求。"
+        },
+        {
+          "url": "https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3927076.html",
+          "publisher": "横琴粤澳深度合作区行政法务局",
+          "tier": "S1",
+          "excerpt": "合作区列出励骏庞都广场小米之家分店。"
+        }
+      ],
+      "conflicts": [
+        "小米手机帮助页顶部有泛称，按其渠道细分段落表述，具体型号和原店条款仍须复核。"
+      ],
+      "needs_recheck_fields": [
+        "product",
+        "website",
+        "physical_store_listed_reason",
+        "other_channel_proof"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.meilan-bond-mismatch",
+      "domain": "payments_tax_shopping",
+      "subtopic": "offshore_guarantee",
+      "cities": [
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "美兰机场担保即提验核，同行人能拿我的票据代办吗",
+      "title_en": "Can a companion present my Hainan guaranteed-pickup purchase at Meilan?",
+      "summary_zh": "已办担保即提的旅客须本人主动向海关申请实物验核。若实际商品与凭证不一致、交验人和购买人不一致，或免税品已启用消费，海关不予验核签章。",
+      "summary_en": "For Pick-up upon Guarantee, the buyer must request Customs inspection in person. A mismatch between goods and proof or buyer and presenter, or use of the goods, prevents Customs endorsement.",
+      "applicability": {
+        "who": "从海口美兰飞往中国内地的成年境外旅客",
+        "when": "使用实体免税店担保即提，准备离岛退还担保时",
+        "conditions": [
+          "本人已提交担保并现场提货，离岛不离境"
+        ],
+        "limitations": [
+          "直接离岛且离境另按指定区域提货，不套用此模式。未主动申请、未通过验核或购物后超过30天未离岛，担保转为税款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按离岛安排向美兰对应航站楼验核点出示未使用商品、购物凭证和本人有效证件。",
+        "核对实物信息有误时先联系原店和海关，验核通过且本人实际离岛后才退还担保。"
+      ],
+      "actionable_steps_en": [
+        "At the designated Meilan terminal verification point, present the unused goods, receipt and your own valid travel document.",
+        "Flag discrepancies with the shop and Customs. Release requires successful inspection and the buyer’s actual departure from Hainan."
+      ],
+      "pitfalls_or_warnings": [
+        "直接离岛且离境另按指定区域提货，不套用此模式。未主动申请、未通过验核或购物后超过30天未离岛，担保转为税款。"
+      ],
+      "structured_facts": {
+        "guarantee_scheme_from": "2023-04-01",
+        "direct_overseas_rule_from": "2025-11-01",
+        "verification": "本人主动申请",
+        "denial_reasons": [
+          "已使用或消费",
+          "实物不符",
+          "交验人不符"
+        ],
+        "non_departure_conversion_after_days": 30
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2023/art_67db7ea462b646aeb83772ea8e90e857.html",
+          "publisher": "海关总署、财政部、税务总局2023年第25号公告",
+          "tier": "S1",
+          "excerpt": "第25号公告第二部分规定本人交验、不予签章及担保转税条件。"
+        },
+        {
+          "url": "https://swj.sanya.gov.cn/swjsite/hygq/202606/3ef17c60965f48c3b65623999233a5ba.shtml",
+          "publisher": "三亚市商务局",
+          "tier": "S1",
+          "excerpt": "美兰T1、T2提货点设担保即提验核点。"
+        },
+        {
+          "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202510/t20251016_3974333.htm",
+          "publisher": "财政部、海关总署、税务总局2025年第9号公告",
+          "tier": "S1",
+          "excerpt": "直接离岛且离境另适用指定区域提货。"
+        },
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2026/art_785eb222452b46c8857d039926ffcbb5.html",
+          "publisher": "海关总署2025年第204号公告（商务部发布）",
+          "tier": "S1",
+          "excerpt": "现行海南监管办法含担保即提。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "guarantee_scheme_from",
+        "direct_overseas_rule_from",
+        "verification",
+        "denial_reasons",
+        "non_departure_conversion_after_days"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.hainan-paid-tax-return",
+      "domain": "payments_tax_shopping",
+      "subtopic": "offshore_tax_return",
+      "cities": [
+        "haikou",
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "海南免税品提货后退货，已缴的超额税款找谁退",
+      "title_en": "Reclaiming tax paid on excess Hainan goods after a return",
+      "summary_zh": "退货由原离岛免税店办理重新入库。若退货还需要退还已经缴纳的税款，可在缴税之日起一年内委托离岛免税店向海关申请，经核准后办理退税。",
+      "summary_en": "The duty-free store processes the returned goods back into inventory. If a return requires repayment of tax already paid, the traveler may authorize the store to apply to Customs within one year of tax payment. Customs approval is required.",
+      "applicability": {
+        "who": "已在海口或三亚提货、对超额部分实际缴税的旅客",
+        "when": "原店受理退货后核对税款时",
+        "conditions": [
+          "确有已缴税款且退货涉及该笔税，适用海南离岛免税监管办法"
+        ],
+        "limitations": [
+          "一年是缴税后委托申请的期限，不是商品退货期或银行到账期。未核实自动恢复额度、退款至特定卡或跨境收货。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存购物凭证及缴税日期，先通过原免税店售后渠道申请退货。",
+        "确认退货涉及的税额和委托资料，再请店方向海关申请，分别跟进货款和税款。"
+      ],
+      "actionable_steps_en": [
+        "Keep the purchase record and tax payment date. Start the return with the original duty-free store.",
+        "Confirm what tax the return affects and the authorization needed. Ask the store to file with Customs and track the two amounts separately."
+      ],
+      "pitfalls_or_warnings": [
+        "一年是缴税后委托申请的期限，不是商品退货期或银行到账期。未核实自动恢复额度、退款至特定卡或跨境收货。"
+      ],
+      "structured_facts": {
+        "effective_from": "2025-11-01",
+        "request_period_years": 1,
+        "anchor": "缴税日",
+        "filing_agent": "受委托的离岛免税商店",
+        "approval": "海关",
+        "payment_card": null
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2026/art_785eb222452b46c8857d039926ffcbb5.html",
+          "publisher": "海关总署2025年第204号公告（商务部发布）",
+          "tier": "S1",
+          "excerpt": "第七、十四条涉及超额征税和提货后退货、入库及一年内委托退税。"
+        },
+        {
+          "url": "https://swj.sanya.gov.cn/swjsite/hygq/202606/3ef17c60965f48c3b65623999233a5ba.shtml",
+          "publisher": "三亚市商务局",
+          "tier": "S1",
+          "excerpt": "可通过免税店售后热线或小程序申请退货。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective_from",
+        "request_period_years",
+        "anchor",
+        "filing_agent",
+        "approval",
+        "payment_card"
+      ]
+    },
+    {
+      "id": "cdx_s9.payments_tax_shopping.hengqin-form-identity",
+      "domain": "payments_tax_shopping",
+      "subtopic": "refund_document_gap",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "横琴购物后发现退税单是同行人的名字，过关能直接换人吗",
+      "title_en": "Wrong traveler on a Hengqin departure refund form",
+      "summary_zh": "开单店要核验购物旅客的证件并记录商品及对应发票号。口岸代理还要核对申请单上的旅客与申请人有效证件一致，且与系统比对一致。持有实物或付款记录不能消除姓名错配。",
+      "summary_en": "The issuing store checks the buyer’s ID and records the goods and invoice number. The exit agent checks that the traveler on the form matches the applicant’s valid ID and the system record. Holding the goods or payment record does not fix a mismatch.",
+      "applicability": {
+        "who": "在横琴励骏庞都广场退税商店实际购物的旅客",
+        "when": "离开购物地后或赴澳门前发现姓名或单号不一致时",
+        "conditions": [
+          "按真实购物人处理原单错误，保留原销售资料"
+        ],
+        "limitations": [
+          "未核实口岸有现场改名权限或商店一定可重开，不承诺电子单自动纠错。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把本人证件、原发票号和申请单交原开单店核对，询问正式更正办法。",
+        "出境时按系统和海关提示处理，再由退税代理核对一致性。若未解决，如实说明差错。"
+      ],
+      "actionable_steps_en": [
+        "Ask the issuing store to compare your ID, original invoice number and form and advise on formal correction.",
+        "Follow the system and Customs instructions, then have the agent verify the record. Disclose any unresolved discrepancy."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实口岸有现场改名权限或商店一定可重开，不承诺电子单自动纠错。"
+      ],
+      "structured_facts": {
+        "purpose": "本人购物离境退税",
+        "store_checks": [
+          "本人证件",
+          "商品",
+          "发票号码"
+        ],
+        "agent_checks": [
+          "申请人与证件一致",
+          "申请单与系统一致"
+        ],
+        "on_site_name_change_confirmed": null
+      },
+      "sources": [
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202504/27/527846/article.html",
+          "publisher": "国家税务总局2025年第11号公告",
+          "tier": "S1",
+          "excerpt": "管理办法第九及二十条要求开单采集与代理核对身份、系统信息。"
+        },
+        {
+          "url": "https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3927076.html",
+          "publisher": "横琴粤澳深度合作区行政法务局",
+          "tier": "S1",
+          "excerpt": "横琴指南列两家励骏庞都广场门店及申请、验核和代理流程。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局税总货劳发〔2026〕37号",
+          "tier": "S1",
+          "excerpt": "纸质或电子资料按现行验核和代理审核要求处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "purpose",
+        "store_checks",
+        "agent_checks",
+        "on_site_name_change_confirmed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,791 @@
+{
+  "version": 1,
+  "domain": "sourcing_and_trade_fairs",
+  "pack_id": "codex-wave20-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.yiwu-face",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "yiwu_service",
+      "cities": [
+        "yiwu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "义博会刷脸失败后去哪个通道",
+      "title_en": "Failed face check at Yiwu Fair",
+      "summary_zh": "可持本人采购商证改走人工通道，由工作人员扫码核对信息。现场流程强调本人证件及人像相符，不能借证。",
+      "summary_en": "Take your own buyer badge to the staffed lane for a scan and identity check. A mismatch can prevent entry. Confirm photo requirements on the live registration form.",
+      "applicability": {
+        "who": "持本人义博会采购商证的境外访客",
+        "when": "义博会入场前，使用官方现行流程时",
+        "conditions": [
+          "义博会现场使用该报到流程且人脸识别失败"
+        ],
+        "limitations": [
+          "同页对上传照片与自动采像说明不一致，按当届报名界面核实。未给当届日期，不适用商贸城日常入场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "准备本人证件和采购商证",
+        "请工作人员在人工通道扫码比对"
+      ],
+      "actionable_steps_en": [
+        "Have your identity document and buyer badge ready",
+        "Ask staff in the manual lane to scan the badge"
+      ],
+      "pitfalls_or_warnings": [
+        "同页对上传照片与自动采像说明不一致，按当届报名界面核实。未给当届日期，不适用商贸城日常入场。"
+      ],
+      "structured_facts": {
+        "event": "义博会",
+        "fallback": "人工通道扫码比对",
+        "photo": "同页提示不同，查当届报名界面"
+      },
+      "sources": [
+        {
+          "url": "https://www.yiwufair.com/attend/djyh/cgsbdlc/jwksbdlc/",
+          "publisher": "义博会主办服务网站（义乌中国小商品城展览股份有限公司）",
+          "tier": "S1",
+          "excerpt": "境外采购商人脸识别失败后可持证走人工通道，工作人员扫码比对。照片上传与自动采像说明并列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "event",
+        "fallback",
+        "photo"
+      ],
+      "tags": [
+        "义博会",
+        "Yiwu Fair",
+        "人工通道",
+        "buyer badge"
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.hometextile-registration",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "hometextile_service",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "春季家纺展当天登记能进吗",
+      "title_en": "Same-day registration at Shanghai’s spring home textiles fair",
+      "summary_zh": "主办方要求至少提前一天预登记。现场登记只管次日。领证流程还列现场填表、出示名片，不能指望末日临时补登。",
+      "summary_en": "For 10–12 March 2027, pre-register at least one day ahead. On-site registration works only for the following day. The badge instructions also list a form and business card. Daily quotas apply.",
+      "applicability": {
+        "who": "上海春季家纺展专业观众",
+        "when": "2027年3月10日至12日春季展前及展期",
+        "conditions": [
+          "2027年3月10日至12日国家会展中心（上海）场次"
+        ],
+        "limitations": [
+          "仅限年满18岁的专业观众，受每日名额限制；末日现场登记无本届次日可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到访前完成预登记并带名片",
+        "当天未登记先核次日名额与闭展日"
+      ],
+      "actionable_steps_en": [
+        "Pre-register and bring a business card",
+        "Check remaining dates and quota before relying on next-day entry"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限年满18岁的专业观众，受每日名额限制；末日现场登记无本届次日可用。"
+      ],
+      "structured_facts": {
+        "dates": [
+          "2027-03-10",
+          "2027-03-12"
+        ],
+        "advance_days": 1,
+        "onsite": "次日",
+        "age_min": 18
+      },
+      "sources": [
+        {
+          "url": "https://intertextile-shanghai-hometextiles-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html",
+          "publisher": "Messe Frankfurt · Intertextile Shanghai Home Textiles Spring",
+          "tier": "S1",
+          "excerpt": "2027年3月10至12日春季家纺展要求至少提前一天登记，现场登记仅次日有效，按日限额。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "dates",
+        "advance_days",
+        "onsite",
+        "age_min"
+      ],
+      "tags": [
+        "上海春季家纺展",
+        "Intertextile Shanghai Home Textiles",
+        "NECC"
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.yarn-delegation",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "yarn_service",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "秋季纱线展团员要不要自己登记",
+      "title_en": "Individual registration for a Yarn Expo Autumn group",
+      "summary_zh": "主办方要求所有参会者至少提前一天在线预登记，现场出示有效旅行证件。团体胸卡和快速通道由采购团另行确认。",
+      "summary_en": "All participants must pre-register online at least one day ahead and present valid travel documents on site. Check group badge and fast-track arrangements separately with the Yarn Expo team.",
+      "applicability": {
+        "who": "赴上海秋季纱线展的海外采购团",
+        "when": "2027年9月1日至3日秋季展前及展期",
+        "conditions": [
+          "2027年9月1日至3日，国家会展中心（上海）"
+        ],
+        "limitations": [
+          "采购团页面列出预制胸卡及快速入场机会，未免除个人登记或证件要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐人确认在线登记状态",
+        "带有效旅行证件，向组团方确认领证方式"
+      ],
+      "actionable_steps_en": [
+        "Check online registration for each participant",
+        "Bring valid travel documents and confirm badge collection with the group"
+      ],
+      "pitfalls_or_warnings": [
+        "采购团页面列出预制胸卡及快速入场机会，未免除个人登记或证件要求。"
+      ],
+      "structured_facts": {
+        "dates": [
+          "2027-09-01",
+          "2027-09-03"
+        ],
+        "advance_days": 1,
+        "document": "有效旅行证件",
+        "scope": "全体参加者"
+      },
+      "sources": [
+        {
+          "url": "https://yarn-expo-autumn.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html",
+          "publisher": "Messe Frankfurt · Yarn Expo Autumn",
+          "tier": "S1",
+          "excerpt": "2027年9月1至3日上海秋季纱线展要求所有参加者至少提前一天网上登记并出示有效旅行证件。采购团安排另询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "dates",
+        "advance_days",
+        "document",
+        "scope"
+      ],
+      "tags": [
+        "Yarn Expo Autumn",
+        "中国国际纺织纱线展览会",
+        "buyer delegation"
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.entity-branch",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "entity_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "商贸城签单先辨分公司与子公司",
+      "title_en": "Is the market seller a branch or a subsidiary?",
+      "summary_zh": "按中国公司法，子公司有法人资格，依法独立承担民事责任。分公司没有法人资格，其民事责任由公司承担。",
+      "summary_en": "Under China’s Company Law a subsidiary has legal personality and bears civil liability independently. A branch has no separate legal personality and its company bears its civil liability.",
+      "applicability": {
+        "who": "在商贸市场向中国公司订货的采购商",
+        "when": "核对市场采购合同主体时",
+        "conditions": [
+          "卖家称与另一公司同属集团，拟按中国公司法核主体"
+        ],
+        "limitations": [
+          "集团标志不证明担保、代理关系或款项归属。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照登记名称分辨分支关系",
+        "将实际订约方写进订单，另核担保或授权"
+      ],
+      "actionable_steps_en": [
+        "Check the registered relationship",
+        "Record the contracting party and verify any guarantee or authority separately"
+      ],
+      "pitfalls_or_warnings": [
+        "集团标志不证明担保、代理关系或款项归属。"
+      ],
+      "structured_facts": {
+        "basis": "公司法第13条",
+        "subsidiary": "独立承担民事责任",
+        "branch": "由公司承担民事责任"
+      },
+      "sources": [
+        {
+          "url": "https://www.jiangyan.gov.cn/zwzl/yhyshjzt/zcjjd/art/2024/art_7bcd87b98c2848d8bd798ab99f7c3e35.html",
+          "publisher": "泰州市姜堰区人民政府",
+          "tier": "S1",
+          "excerpt": "公司法第十三条区分具有法人资格的子公司与民事责任归属于公司的分公司。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "basis",
+        "subsidiary",
+        "branch"
+      ],
+      "tags": [
+        "分公司",
+        "子公司",
+        "branch",
+        "subsidiary"
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.entity-licence",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "entity_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "电子营业执照能核对合同哪些信息",
+      "title_en": "Match a draft order to a Chinese electronic business licence",
+      "summary_zh": "登记机关颁发的电子营业执照与纸质执照法律效力相同。可核公司名称、住所、法定代表人、注册资本和经营范围。",
+      "summary_en": "An electronic business licence issued by the registration authority has the same legal effect as paper. Compare company name, domicile, legal representative, registered capital and business scope.",
+      "applicability": {
+        "who": "核查中国公司执照的买家",
+        "when": "核对中国公司身份时",
+        "conditions": [
+          "对方展示公司登记机关签发的电子营业执照"
+        ],
+        "limitations": [
+          "聊天截图的真实性仍需独立核实，执照也不能证明摊位人员有签约权。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请对方展示可核验的登记机关电子执照",
+        "逐项比对合同抬头、住所和法定代表人，另核签字人权限"
+      ],
+      "actionable_steps_en": [
+        "Request a verifiable authority-issued electronic licence",
+        "Match the name, domicile and representative, then check the signer’s authority"
+      ],
+      "pitfalls_or_warnings": [
+        "聊天截图的真实性仍需独立核实，执照也不能证明摊位人员有签约权。"
+      ],
+      "structured_facts": {
+        "basis": "公司法第33条",
+        "fields": [
+          "名称",
+          "住所",
+          "法定代表人",
+          "注册资本",
+          "经营范围"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.jiangyan.gov.cn/zwzl/yhyshjzt/zcjjd/art/2024/art_7bcd87b98c2848d8bd798ab99f7c3e35.html",
+          "publisher": "泰州市姜堰区人民政府",
+          "tier": "S1",
+          "excerpt": "公司法第三十三条列公司执照记载事项，登记机关发给的电子执照与纸质同效。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "basis",
+        "fields"
+      ],
+      "tags": [
+        "电子营业执照",
+        "公司名称",
+        "electronic business licence"
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.entity-mandate",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "entity_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "翻译代签采购单先核书面授权范围",
+      "title_en": "Check a market interpreter’s written mandate",
+      "summary_zh": "授权委托书应载明代理人姓名或名称、代理事项、权限和期限，由被代理人签名或者盖章。核对代签是否在授权内。",
+      "summary_en": "For a written mandate under China’s Civil Code, check the agent’s identity, task, powers and term. The principal signs or seals it. Check that signing this order falls within scope.",
+      "applicability": {
+        "who": "让市场代理代签的采购商",
+        "when": "办理书面授权时",
+        "conditions": [
+          "适用中国民法典且委托代理授权采用书面形式"
+        ],
+        "limitations": [
+          "本条未要求一切代理均书面，也不能据此认定翻译有权代签或收款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对委托人签名或盖章及代理人身份",
+        "逐项比对拟签事项、权限和期限"
+      ],
+      "actionable_steps_en": [
+        "Check the principal’s signature or seal and the agent’s identity",
+        "Compare the order to the authorised task, powers and dates"
+      ],
+      "pitfalls_or_warnings": [
+        "本条未要求一切代理均书面，也不能据此认定翻译有权代签或收款。"
+      ],
+      "structured_facts": {
+        "basis": "民法典第165条",
+        "mandate": [
+          "代理人",
+          "代理事项",
+          "权限",
+          "期限"
+        ],
+        "execution": "被代理人签名或盖章"
+      },
+      "sources": [
+        {
+          "url": "https://www.court.gov.cn/zixun/xiangqing/233181.html",
+          "publisher": "最高人民法院",
+          "tier": "S1",
+          "excerpt": "民法典第一百六十五条列明书面委托代理的事项、权限、期限和签名或盖章要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "basis",
+        "mandate",
+        "execution"
+      ],
+      "tags": [
+        "代理人",
+        "授权委托书",
+        "power of attorney"
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.sample-hidden",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "sample_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大货和样品有同一隐蔽问题怎么核",
+      "title_en": "When an order reproduces a hidden defect in the sample",
+      "summary_zh": "凭样品买卖应封存样品，可对质量作说明。买方不知样品存在隐蔽瑕疵时，即便大货相同，仍应符合同种物通常标准。",
+      "summary_en": "Under China’s Civil Code, preserve the sample under seal and document its quality. If a hidden defect was unknown to the buyer, matching the sample still requires the usual standard for such goods.",
+      "applicability": {
+        "who": "按市场样品采购大货的买家",
+        "when": "封样和验货时",
+        "conditions": [
+          "适用中国民法典凭样品买卖条款，买受人不知道样品的隐蔽瑕疵"
+        ],
+        "limitations": [
+          "仅指未知隐蔽瑕疵，不预判检测、责任或退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存封样及质量说明",
+        "记录发现时间和检测依据，向卖家提出具体差异"
+      ],
+      "actionable_steps_en": [
+        "Preserve the sealed sample and description",
+        "Record discovery and testing evidence and notify the seller"
+      ],
+      "pitfalls_or_warnings": [
+        "仅指未知隐蔽瑕疵，不预判检测、责任或退款。"
+      ],
+      "structured_facts": {
+        "basis": "民法典第635、636条",
+        "condition": "买方不知样品隐蔽瑕疵",
+        "benchmark": "同种物通常标准"
+      },
+      "sources": [
+        {
+          "url": "https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm",
+          "publisher": "中央网信办",
+          "tier": "S1",
+          "excerpt": "民法典第六百三十五、六百三十六条规定凭样品买卖的封样、质量一致和未知隐蔽瑕疵例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "basis",
+        "condition",
+        "benchmark"
+      ],
+      "tags": [
+        "凭样品买卖",
+        "隐蔽瑕疵",
+        "sale by sample"
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.sample-warehouse",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "sample_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "集货仓验货单与采购合同标准不同",
+      "title_en": "When a consolidation warehouse uses a different inspection standard",
+      "summary_zh": "卖方按买方指示向第三人交货，两套检验标准不一致时，以买卖双方约定的检验标准为准。仓库另签的清单要提前对齐。",
+      "summary_en": "Under China’s Civil Code, where delivery to a third party was directed by the buyer, the buyer–seller inspection standard prevails over a conflicting buyer–warehouse standard.",
+      "applicability": {
+        "who": "安排市场商户送货到集货仓的买方",
+        "when": "集货仓代收前",
+        "conditions": [
+          "适用中国民法典，卖方依买家指示交给第三人，两份检验标准不一致"
+        ],
+        "limitations": [
+          "只处理两套检验标准冲突，不判断仓库自己的服务责任。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对采购合同检验条款",
+        "发货前把一致的标准交给收货仓并留存确认"
+      ],
+      "actionable_steps_en": [
+        "Check the purchase inspection terms",
+        "Give the warehouse a matching checklist and retain confirmation before dispatch"
+      ],
+      "pitfalls_or_warnings": [
+        "只处理两套检验标准冲突，不判断仓库自己的服务责任。"
+      ],
+      "structured_facts": {
+        "basis": "民法典第624条",
+        "trigger": "买方指示交第三人且标准冲突",
+        "benchmark": "买卖双方约定"
+      },
+      "sources": [
+        {
+          "url": "https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm",
+          "publisher": "中央网信办",
+          "tier": "S1",
+          "excerpt": "民法典第六百二十四条明确按买家指示向第三人交货时，买卖双方标准与另约标准冲突的处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "basis",
+        "trigger",
+        "benchmark"
+      ],
+      "tags": [
+        "集货仓",
+        "第三人收货",
+        "warehouse inspection"
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.sample-trial",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "sample_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "试用样机到期前要不要表态",
+      "title_en": "Silence at the end of a trial sale",
+      "summary_zh": "试用期内买方可购买或拒购，到期未表示视为购买。试用期内已付部分价款等情形也视为同意购买。",
+      "summary_en": "In a trial sale under China’s Civil Code the buyer can accept or decline during the trial. Silence at expiry counts as purchase, and paying part of the price during the trial also counts as acceptance.",
+      "applicability": {
+        "who": "在商贸市场以试用买卖取得样机的买家",
+        "when": "试用期届满前",
+        "conditions": [
+          "适用中国民法典且双方明确为试用买卖"
+        ],
+        "limitations": [
+          "普通赠样、租赁、展示机借用不能直接套用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实交易类型、期限和款项性质",
+        "期满前明确通知决定并保存送达记录"
+      ],
+      "actionable_steps_en": [
+        "Confirm the arrangement, deadline and payment type",
+        "Communicate a clear decision before expiry and retain delivery evidence"
+      ],
+      "pitfalls_or_warnings": [
+        "普通赠样、租赁、展示机借用不能直接套用。"
+      ],
+      "structured_facts": {
+        "basis": "民法典第638条",
+        "expiry_silence": "视为购买",
+        "part_price": "试用期内已付部分价款视为同意购买"
+      },
+      "sources": [
+        {
+          "url": "https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm",
+          "publisher": "中央网信办",
+          "tier": "S1",
+          "excerpt": "民法典第六百三十八条规定试用买卖期满未表态和试用期间支付部分价款等情形。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "basis",
+        "expiry_silence",
+        "part_price"
+      ],
+      "tags": [
+        "试用买卖",
+        "试用期",
+        "sale on trial"
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.ups-swatch",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "免费布样只放装箱单够吗",
+      "title_en": "Can a packing list cover free fabric samples?",
+      "summary_zh": "UPS将无商业价值文件列为发票例外。实物样品作为货物寄送须备商业或形式发票，装箱单不能替代。",
+      "summary_en": "UPS exempts documents of no commercial value. Physical swatches shipped as goods need a commercial or pro forma invoice. A packing list cannot replace it.",
+      "applicability": {
+        "who": "从市场向海外寄实物样卡的采购商",
+        "when": "样品交寄前",
+        "conditions": [
+          "按UPS货物包裹办理的跨境寄件"
+        ],
+        "limitations": [
+          "仅不具商业价值的文件有该豁免。免费实物是否可收及目的地要求另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按实物说明品名和用途并核实可寄性",
+        "备妥发票，另查目的地单证"
+      ],
+      "actionable_steps_en": [
+        "Describe the actual goods and use and check acceptance",
+        "Prepare the invoice and check destination requirements"
+      ],
+      "pitfalls_or_warnings": [
+        "仅不具商业价值的文件有该豁免。免费实物是否可收及目的地要求另核。"
+      ],
+      "structured_facts": {
+        "carrier": "UPS",
+        "goods": [
+          "商业发票或形式发票"
+        ],
+        "excluded_substitute": "装箱单"
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/cn/zh/support/international-tools-resources/international-forms-certificates",
+          "publisher": "UPS 中国大陆",
+          "tier": "S1",
+          "excerpt": "UPS国际文件页区分无商业价值文件与包裹，装箱单不能替代商业或形式发票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "carrier",
+        "goods",
+        "excluded_substitute"
+      ],
+      "tags": [
+        "UPS",
+        "样卡",
+        "形式发票",
+        "pro forma invoice"
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.ups-multipiece",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "UPS 样品分箱时标签和纸质发票怎么放",
+      "title_en": "Labels and paper invoices for a multi-piece UPS shipment",
+      "summary_zh": "每个包裹都贴自己的寄件标签。寄给同一收件人的这票多件包裹，只在其中一件放商业发票一式三份。",
+      "summary_en": "Label every parcel. For one multi-piece shipment to the same recipient, include three paper copies of the commercial invoice with just one parcel.",
+      "applicability": {
+        "who": "将一票样品分箱寄给同一收件人的采购商",
+        "when": "打印UPS纸质发票和标签时",
+        "conditions": [
+          "按UPS纸质商业发票流程，多个包裹同一票、同一个收件人"
+        ],
+        "limitations": [
+          "独立运单、不同收件人和无纸化流程须另核，目的地额外单证仍适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认同票同收件人及纸质流程",
+        "逐箱贴标并记下随附三份商业发票的箱号"
+      ],
+      "actionable_steps_en": [
+        "Confirm a single shipment, one recipient and paper handling",
+        "Label each parcel and note which carries all three copies"
+      ],
+      "pitfalls_or_warnings": [
+        "独立运单、不同收件人和无纸化流程须另核，目的地额外单证仍适用。"
+      ],
+      "structured_facts": {
+        "labels": "每个包裹",
+        "invoice_copies": 3,
+        "invoice_parcels": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/cn/zh/support/international-tools-resources/international-forms-certificates",
+          "publisher": "UPS 中国大陆",
+          "tier": "S1",
+          "excerpt": "同一收件人的多个包裹各贴寄件标签，纸质商业发票一式三份放其中一个包裹。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "labels",
+        "invoice_copies",
+        "invoice_parcels"
+      ],
+      "tags": [
+        "UPS",
+        "一票多件",
+        "multi-piece shipment"
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.ups-agent",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "UPS 正式报关时两种委托文件怎么分",
+      "title_en": "Two agency documents for a UPS formal goods shipment",
+      "summary_zh": "UPS D类清单列代理报关委托书。若收发货公司委托进出口代理公司进出口，还列代理协议。另备运单、清关信息确认函或报关单草单、商业发票、装箱单和合同或协议。",
+      "summary_en": "The UPS China category D list includes a customs declaration authorisation and a separate agreement when a trading agent handles import or export. Also prepare the waybill, clearance confirmation or draft declaration, invoice, packing list and contract or agreement.",
+      "applicability": {
+        "who": "通过进出口代理公司发运商业样品的企业买家",
+        "when": "企业正式申报前",
+        "conditions": [
+          "承运商已确认按UPS中国D类普通货物正式申报，收发货公司委托进出口代理"
+        ],
+        "limitations": [
+          "承运商材料清单用于备件核实，实际申报类别和增补材料由承运商及海关确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向发货方核实报关代理与进出口代理分别是谁",
+        "对照D类清单分别备授权、协议和贸易单据"
+      ],
+      "actionable_steps_en": [
+        "Identify the declarant and import/export agent separately",
+        "Check the authorisation, agent agreement and trade documents against the category D list"
+      ],
+      "pitfalls_or_warnings": [
+        "承运商材料清单用于备件核实，实际申报类别和增补材料由承运商及海关确认。"
+      ],
+      "structured_facts": {
+        "carrier": "UPS",
+        "category": "D",
+        "broker": "代理报关委托书",
+        "trade_agent": "委托进出口代理公司时另列代理协议"
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/assets/resources/webcontent/zh_CN/Requirement_doc_for_ABCD_and_luggage.pdf",
+          "publisher": "UPS 中国大陆",
+          "tier": "S1",
+          "excerpt": "UPS第6页普通货物D类清单列清关确认函或报关单草单、发票、装箱单、合同、报关委托书及适用的代理协议。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "carrier",
+        "category",
+        "broker",
+        "trade_agent"
+      ],
+      "tags": [
+        "UPS",
+        "D类快件",
+        "代理报关委托书",
+        "customs broker"
+      ]
+    }
+  ]
+}

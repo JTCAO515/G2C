@@ -1,0 +1,1416 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave12-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f13.food_and_allergens.xiandelai-soy-stages",
+      "tags": [
+        "上海鲜得来",
+        "Xian De Lai, Shanghai",
+        "鲜得来",
+        "排骨年糕",
+        "pork chop with rice cakes",
+        "辣酱油"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海鲜得来｜排骨年糕只去辣酱油够吗？",
+      "title_en": "Xian De Lai, Shanghai · Pork chop and rice cakes",
+      "summary_zh": "鲜得来的档案分三处写调味。大排先浸浆后炸，装盘浇辣酱油。年糕虽然以大米制成，另在含酱油的汤料里煮软。",
+      "summary_en": "The archived method soaks the chop in a mixture before frying and adds spicy sauce at plating. The rice cakes are simmered separately in a liquid containing soy sauce. Skipping the finishing sauce changes only one step.",
+      "applicability": {
+        "who": "避酱油或需核实小麦的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "上海鲜得来 · 排骨年糕只去辣酱油够吗？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "未列浆料粉种及酱料小麦信息，须按门店当天用料核对。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“排骨浆料用什么粉？年糕已经用酱油汤煮过了吗？能查两种酱料的标签吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What flour or starch is in the coating? Were the rice cakes cooked with soy sauce? Could you check both sauce labels?”",
+        "Show staff in Chinese: \"排骨浆料用什么粉？年糕已经用酱油汤煮过了吗？能查两种酱料的标签吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未列浆料粉种及酱料小麦信息，须按门店当天用料核对。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海鲜得来",
+        "venue_or_area_en": "Xian De Lai, Shanghai",
+        "source_scope": "heritage",
+        "item_zh": "排骨年糕只去辣酱油够吗？",
+        "item_en": "Pork chop and rice cakes",
+        "documented_components_zh": [
+          "炸前浸浆",
+          "装盘淋辣酱油",
+          "年糕在含酱油汤料中煮软"
+        ],
+        "show_staff_zh": "排骨浆料用什么粉？年糕已经用酱油汤煮过了吗？能查两种酱料的标签吗？",
+        "staff_question_en": "What flour or starch is in the coating? Were the rice cakes cooked with soy sauce? Could you check both sauce labels?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "排骨浆料用什么粉",
+          "年糕已经用酱油汤煮过了吗",
+          "能查两种酱料的标签吗"
+        ],
+        "related_place_id": "pl_cdx_shanghai_w11f_xiandelai"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/7d76e6bb6b924f1b984c58fdd1a6ec80",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "制作工艺分别说明去膘大排浸浆、复炸调味及大米年糕的调味汤料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.kaorouwan-marinade",
+      "tags": [
+        "北京烤肉宛",
+        "Kaorouwan, Beijing",
+        "炙子烤肉",
+        "Beijing barbecue",
+        "烤肉汁"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京烤肉宛｜炙子烤肉不蘸汁，肉片预先调味了吗？",
+      "title_en": "Kaorouwan, Beijing · Marinade before the grill",
+      "summary_zh": "烤肉宛的工艺将调烤肉汁、腌肉列为烤制前的环节。即使自己在炙子上烤，也要在拿肉前问腌料。档案没有展开汁料成分。",
+      "summary_en": "Kaorouwan’s documented method marinates the sliced meat before grilling. Cooking it yourself or skipping a table dip leaves the marinade unresolved. The archive does not give its full composition.",
+      "applicability": {
+        "who": "避开制作用酒或特定酱料的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "北京烤肉宛 · 炙子烤肉不蘸汁，肉片预先调味了吗？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "所问酒、酱油及芝麻均未被资料证实；不保证能提供未腌肉。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“肉端上来之前腌过了吗？烤肉汁里有料酒、酱油或芝麻吗？能查原料吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the meat pre-marinated? Could you check the marinade for cooking wine, soy sauce or sesame?”",
+        "Show staff in Chinese: \"肉端上来之前腌过了吗？烤肉汁里有料酒、酱油或芝麻吗？能查原料吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "所问酒、酱油及芝麻均未被资料证实；不保证能提供未腌肉。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京烤肉宛",
+        "venue_or_area_en": "Kaorouwan, Beijing",
+        "source_scope": "heritage",
+        "item_zh": "炙子烤肉不蘸汁，肉片预先调味了吗？",
+        "item_en": "Marinade before the grill",
+        "documented_components_zh": [
+          "肉片先腌后烤",
+          "烤肉汁配方未列"
+        ],
+        "show_staff_zh": "肉端上来之前腌过了吗？烤肉汁里有料酒、酱油或芝麻吗？能查原料吗？",
+        "staff_question_en": "Is the meat pre-marinated? Could you check the marinade for cooking wine, soy sauce or sesame?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "肉端上来之前腌过了吗",
+          "烤肉汁里有料酒、酱油或芝麻吗",
+          "能查原料吗"
+        ],
+        "related_place_id": "pl_cdx_beijing_w11f_kaorouwan"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/71673dbb4a794fa6925e128015704770",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "品牌资料记载切片腌渍后炙烤，制作步骤提到烤肉汁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.shaguoju-white-meat",
+      "tags": [
+        "北京砂锅居",
+        "Shaguoju, Beijing",
+        "砂锅白肉",
+        "boiled pork in casserole",
+        "缸瓦市"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京砂锅居｜砂锅白肉的 white meat 是禽肉吗？",
+      "title_en": "Shaguoju, Beijing · What does white meat mean in this casserole?",
+      "summary_zh": "北京砂锅居的白肉与禽肉无关。老字号资料把白煮猪肉与招牌白肉联系起来，市政府英文餐饮页直接写的是砂锅煮猪肉。",
+      "summary_en": "At Shaguoju in Beijing, the city’s English guide identifies the casserole as boiled pork. A literal translation of 白肉 as white meat can misleadingly suggest poultry.",
+      "applicability": {
+        "who": "不吃猪肉的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "北京砂锅居 · 砂锅白肉的 white meat 是禽肉吗？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "仅核该店招牌菜，不外推其他餐厅所有叫白肉的菜。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“砂锅白肉是猪肉吧？如果换别的菜，汤底也会用这锅肉汤吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this pork? If I choose another dish, will it use the same meat stock?”",
+        "Show staff in Chinese: \"砂锅白肉是猪肉吧？如果换别的菜，汤底也会用这锅肉汤吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅核该店招牌菜，不外推其他餐厅所有叫白肉的菜。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京砂锅居",
+        "venue_or_area_en": "Shaguoju, Beijing",
+        "source_scope": "heritage",
+        "item_zh": "砂锅白肉的 white meat 是禽肉吗？",
+        "item_en": "What does white meat mean in this casserole?",
+        "documented_components_zh": [
+          "砂锅白肉对应煮猪肉",
+          "其他菜汤底未核"
+        ],
+        "show_staff_zh": "砂锅白肉是猪肉吧？如果换别的菜，汤底也会用这锅肉汤吗？",
+        "staff_question_en": "Is this pork? If I choose another dish, will it use the same meat stock?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "砂锅白肉是猪肉吧",
+          "如果换别的菜，汤底也会用这锅肉汤吗"
+        ],
+        "related_place_id": "pl_cdx_beijing_w11f_shaguoju"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/af40b7b3a5144ab2ac3191aff44623b1",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "档案列砂锅白肉及以白煮等手法处理猪肉的传统。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908367.html",
+          "tier": "S1",
+          "publisher": "北京市政府英文网站",
+          "excerpt": "西城区餐厅指南将缸瓦市店砂锅白肉列为煮猪肉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.suzhou-filled-candy",
+      "tags": [
+        "苏州采芝斋",
+        "Cai Zhi Zhai, Suzhou",
+        "脆性糖",
+        "脆糖",
+        "brittle candy"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "苏州采芝斋｜采芝斋脆糖外壳透明，能排除果仁吗？",
+      "title_en": "Cai Zhi Zhai, Suzhou · Clear candy and hidden fillings",
+      "summary_zh": "苏州采芝斋档案将脆性糖分成透明型、填果仁型和夹心型。这个分类说明“脆糖”一词不足以确定内馅，不能仅按外壳颜色或礼盒名选择。",
+      "summary_en": "Suzhou Cai Zhi Zhai describes clear, nut-filled and center-filled varieties in its brittle candy family. The category name alone does not tell you what is inside an individual piece.",
+      "applicability": {
+        "who": "买苏州糖果、需要区分果仁的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "苏州采芝斋 · 采芝斋脆糖外壳透明，能排除果仁吗？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "指苏州采芝斋，不代替上海同名品牌或当前礼盒的标签。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能按这盒里各小袋核一下吗？哪些是填果仁的，夹心又是什么？有没有共线提示？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Could we check each wrapper for nut fillings, other centers and any shared-line notices?”",
+        "Show staff in Chinese: \"能按这盒里各小袋核一下吗？哪些是填果仁的，夹心又是什么？有没有共线提示？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "指苏州采芝斋，不代替上海同名品牌或当前礼盒的标签。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "苏州采芝斋",
+        "venue_or_area_en": "Cai Zhi Zhai, Suzhou",
+        "source_scope": "heritage",
+        "item_zh": "采芝斋脆糖外壳透明，能排除果仁吗？",
+        "item_en": "Clear candy and hidden fillings",
+        "documented_components_zh": [
+          "脆性糖分透明、填果仁、夹心三类",
+          "未列具体礼盒配方"
+        ],
+        "show_staff_zh": "能按这盒里各小袋核一下吗？哪些是填果仁的，夹心又是什么？有没有共线提示？",
+        "staff_question_en": "Could we check each wrapper for nut fillings, other centers and any shared-line notices?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能按这盒里各小袋核一下吗",
+          "哪些是填果仁的，夹心又是什么",
+          "有没有共线提示"
+        ],
+        "related_place_id": "pl_cdx_suzhou_w11f_caizhizhai"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f79621b8d4e94d06864b35e829dfb997",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "苏州企业工艺资料将脆性糖按加工方式细分为三类。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.huangtianyuan-colors",
+      "tags": [
+        "苏州市公共信用信息中心",
+        "Credit Suzhou",
+        "苏式糕团",
+        "黄天源",
+        "Suzhou rice cakes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_city_archive",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "苏州黄天源｜黄色糕团只是南瓜上色吗？",
+      "title_en": "Huang Tian Yuan, Suzhou · Color cues in rice cakes",
+      "summary_zh": "苏州官方2015年介绍的黄天源糕团中，黄色举例包括鸡蛋黄和南瓜，黑色举例有芝麻和豆沙。颜色可以提示追问方向，无法识别眼前这一批。",
+      "summary_en": "A 2015 Suzhou profile mentions egg yolk and pumpkin in yellow cakes, and sesame and bean paste in black ones. Use color to decide what to ask, not to identify a current recipe.",
+      "applicability": {
+        "who": "避开鸡蛋或芝麻的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "苏州市公共信用信息中心 · 黄天源糕团的黄色只是南瓜吗？",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "历史介绍不能证明当前任何特定颜色一定含有或不含某成分。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天这款黄糕加蛋黄了吗？黑色这款是豆沙、芝麻还是两种都有？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does today’s yellow cake use yolk? Does the black one use bean paste, sesame or both?”",
+        "Show staff in Chinese: \"今天这款黄糕加蛋黄了吗？黑色这款是豆沙、芝麻还是两种都有？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "历史介绍不能证明当前任何特定颜色一定含有或不含某成分。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "苏州黄天源",
+        "venue_or_area_en": "Huang Tian Yuan, Suzhou",
+        "source_scope": "city_archive",
+        "item_zh": "黄天源糕团的黄色只是南瓜吗？",
+        "item_en": "Color cues in Suzhou rice cakes",
+        "documented_components_zh": [
+          "旧工艺举例黄色用蛋黄和南瓜",
+          "黑色举例芝麻和豆沙"
+        ],
+        "show_staff_zh": "今天这款黄糕加蛋黄了吗？黑色这款是豆沙、芝麻还是两种都有？",
+        "staff_question_en": "Does today’s yellow cake use yolk? Does the black one use bean paste, sesame or both?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天这款黄糕加蛋黄了吗",
+          "黑色这款是豆沙、芝麻还是两种都有"
+        ],
+        "related_place_id": "pl_cdx_suzhou_w11f_huangtianyuan",
+        "archive_year": 2015
+      },
+      "sources": [
+        {
+          "url": "https://credit.suzhou.gov.cn/news/show/20662.html",
+          "tier": "S1",
+          "publisher": "苏州市公共信用信息中心",
+          "excerpt": "信用苏州2015年9月介绍糕团颜色及举例用料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.duyichu-wrapper",
+      "tags": [
+        "北京前门都一处",
+        "Duyichu, Beijing",
+        "烧麦",
+        "烧卖",
+        "shaomai",
+        "siu mai"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京前门都一处｜烧麦花边皮是米皮吗？",
+      "title_en": "Duyichu, Beijing · The pleated shaomai wrapper",
+      "summary_zh": "北京前门都一处的工艺写明烧卖皮首选高筋粉，还说明小麦选料及压花时撒面叠皮。改换馅料不改变所用的面皮。",
+      "summary_en": "The Qianmen Duyichu archive describes high-gluten wheat flour for the dough and flour dusting during pleating. Switching fillings alone does not change the wrapper.",
+      "applicability": {
+        "who": "需要避开小麦的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "北京前门都一处 · 烧麦花边皮是米皮吗？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "档案没有给出眼前批次撒粉的具体粉种或其他门店的配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这笼烧麦的皮和压花时撒的粉都是小麦粉吗？可以核对粉袋吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Do the wrapper and the dusting flour both use wheat? Could you check the flour bag?”",
+        "Show staff in Chinese: \"这笼烧麦的皮和压花时撒的粉都是小麦粉吗？可以核对粉袋吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "档案没有给出眼前批次撒粉的具体粉种或其他门店的配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京前门都一处",
+        "venue_or_area_en": "Duyichu, Beijing",
+        "source_scope": "heritage",
+        "item_zh": "烧麦花边皮是米皮吗？",
+        "item_en": "The pleated shaomai wrapper",
+        "documented_components_zh": [
+          "烧卖皮档案列小麦高筋粉",
+          "压花时另有撒面步骤"
+        ],
+        "show_staff_zh": "这笼烧麦的皮和压花时撒的粉都是小麦粉吗？可以核对粉袋吗？",
+        "staff_question_en": "Do the wrapper and the dusting flour both use wheat? Could you check the flour bag?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这笼烧麦的皮和压花时撒的粉都是小麦粉吗",
+          "可以核对粉袋吗"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/2353fbb174d2440d93e867813c10a3e8",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "制作工艺列选高筋粉及小麦条件，压花步骤另记撒面。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.changchun-crab-patty",
+      "tags": [
+        "长春香格里拉香宫",
+        "Shang Palace, Changchun",
+        "农家肉饼蒸膏蟹",
+        "Hele crab",
+        "steamed crab"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_menu",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "长春香格里拉香宫｜农家肉饼蒸膏蟹的肉饼用什么肉？",
+      "title_en": "Shang Palace, Changchun · What is under the steamed crab?",
+      "summary_zh": "长春店中文写手打肉饼，英文明确列猪肉末和马蹄。中文介绍还说蒸蟹的汁会进入肉饼，不能把它当作两份分开制作的菜。",
+      "summary_en": "At the Changchun restaurant the English listing identifies minced pork and water chestnut. The Chinese description says juices from the steamed crab seep into the patty. The components cook together.",
+      "applicability": {
+        "who": "吃蟹但避开猪肉的顾客",
+        "when": "点餐前",
+        "conditions": [
+          "长春香格里拉香宫 · 农家肉饼蒸膏蟹的肉饼用什么肉？",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "未证实可以分蒸或替换，不外推同品牌其他香宫。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“蟹和猪肉饼已经一起蒸了吗？能否另做一份完全不配肉饼的？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the crab and pork patty steamed together? Can the crab be made separately from the start?”",
+        "Show staff in Chinese: \"蟹和猪肉饼已经一起蒸了吗？能否另做一份完全不配肉饼的？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未证实可以分蒸或替换，不外推同品牌其他香宫。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "长春香格里拉香宫",
+        "venue_or_area_en": "Shang Palace, Changchun",
+        "source_scope": "bilingual_menu",
+        "item_zh": "农家肉饼蒸膏蟹的肉饼用什么肉？",
+        "item_en": "What is under the steamed crab?",
+        "documented_components_zh": [
+          "英文列猪肉末和马蹄",
+          "中文说明蟹汁进入肉饼"
+        ],
+        "show_staff_zh": "蟹和猪肉饼已经一起蒸了吗？能否另做一份完全不配肉饼的？",
+        "staff_question_en": "Are the crab and pork patty steamed together? Can the crab be made separately from the start?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "蟹和猪肉饼已经一起蒸了吗",
+          "能否另做一份完全不配肉饼的"
+        ],
+        "related_place_id": "pl_cdx_changchun_w11f_shang_palace"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/changchun/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "长春香格里拉香宫",
+          "excerpt": "中文农家肉饼蒸膏蟹说明蟹汁渗入手打肉饼。"
+        },
+        {
+          "url": "https://www.shangri-la.com/changchun/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "Shangri-La Changchun",
+          "excerpt": "英文对应菜名列 minced pork 和 water chestnut。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.dalian-dual-lobster",
+      "tags": [
+        "大连香格里拉香宫",
+        "Shang Palace, Dalian",
+        "乾坤双味小红龙",
+        "Little Lobster with Two Flavors",
+        "芙蓉底"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_menu",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "大连香格里拉香宫｜乾坤双味小红龙的芙蓉底是什么？",
+      "title_en": "Shang Palace, Dalian · What is in the second lobster preparation?",
+      "summary_zh": "大连香宫中文列避风塘风味和龙虾汤芙蓉底。英文把后者的蛋清写了出来。即使只想吃避风塘那一部分，也要先问同盘摆放和备餐方式。",
+      "summary_en": "Shang Palace Dalian pairs typhoon-shelter style lobster with a second preparation. Its English description specifies egg white in the lobster base. Check how the two portions are cooked and plated.",
+      "applicability": {
+        "who": "避蛋的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "大连香格里拉香宫 · 乾坤双味小红龙的芙蓉底是什么？",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "未确认另一种做法的裹粉或能否单点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“芙蓉底是不是用蛋清做的？能只做避风塘那款，并核对它的裹粉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the base made with egg white? Could you make just the other style and check its coating?”",
+        "Show staff in Chinese: \"芙蓉底是不是用蛋清做的？能只做避风塘那款，并核对它的裹粉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认另一种做法的裹粉或能否单点。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "大连香格里拉香宫",
+        "venue_or_area_en": "Shang Palace, Dalian",
+        "source_scope": "bilingual_menu",
+        "item_zh": "乾坤双味小红龙的芙蓉底是什么？",
+        "item_en": "What is in the second lobster preparation?",
+        "documented_components_zh": [
+          "双味小红龙有两种做法",
+          "英文列蛋清底"
+        ],
+        "show_staff_zh": "芙蓉底是不是用蛋清做的？能只做避风塘那款，并核对它的裹粉吗？",
+        "staff_question_en": "Is the base made with egg white? Could you make just the other style and check its coating?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "芙蓉底是不是用蛋清做的",
+          "能只做避风塘那款，并核对它的裹粉吗"
+        ],
+        "related_place_id": "pl_cdx_dalian_w11f_shang_palace"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/dalian/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "大连香格里拉香宫",
+          "excerpt": "中文列乾坤双味小红龙的避风塘与龙虾汤芙蓉底。"
+        },
+        {
+          "url": "https://www.shangri-la.com/dalian/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "Shangri-La Dalian",
+          "excerpt": "英文对应第二种做法说明 lobster-egg white base。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.changchun-iced-toast",
+      "tags": [
+        "长春香格里拉香宫（西安大路569号）",
+        "Shang Palace, Shangri-La Changchun",
+        "朱古力冰淇凌漏奶",
+        "朱古力",
+        "chocolate ice cream"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_menu",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "长春香格里拉香宫（西安大路569号）｜朱古力冰淇凌漏奶的英文里还有什么？",
+      "title_en": "Shang Palace, Shangri-La Changchun · Toast in the chocolate ice cream dessert",
+      "summary_zh": "长春香宫手工点心菜单中，这道甜品的英文说明列有炸吐司、冰淇淋和牛奶。不能按饮料理解，避麦需向店员核实吐司用粉。",
+      "summary_en": "The English description lists fried toast, ice cream and milk. This is more than a drink. Ask staff what flour the toast contains if you avoid wheat.",
+      "applicability": {
+        "who": "避牛奶或需要核实小麦的客人",
+        "when": "点餐前",
+        "conditions": [
+          "长春香格里拉香宫（西安大路569号） · 朱古力冰淇凌漏奶的英文里还有什么？",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "粉种及蛋液是待核问题。英文未写巧克力也不能推断没有。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款漏奶甜品里有炸吐司吗？能看面包配料表，确认面粉种类、是否含小麦及裹液是否含蛋吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this dessert include fried toast? Could you check the flour and whether the coating contains egg?”",
+        "Show staff in Chinese: \"这款漏奶甜品里有炸吐司吗？能看面包配料表，确认面粉种类、是否含小麦及裹液是否含蛋吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "粉种及蛋液是待核问题。英文未写巧克力也不能推断没有。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "长春香格里拉香宫（西安大路569号）",
+        "venue_or_area_en": "Shang Palace, Shangri-La Changchun",
+        "source_scope": "bilingual_menu",
+        "item_zh": "朱古力冰淇凌漏奶",
+        "item_en": "Toast in the chocolate ice cream dessert",
+        "documented_components_zh": [
+          "中文菜名提及朱古力、冰淇凌",
+          "英文说明列炸吐司、冰淇淋和牛奶"
+        ],
+        "show_staff_zh": "这款漏奶甜品里有炸吐司吗？能看面包配料表，确认面粉种类、是否含小麦及裹液是否含蛋吗？",
+        "staff_question_en": "Does this dessert include fried toast? Could you check the flour and whether the coating contains egg?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款漏奶甜品里有炸吐司吗",
+          "能看面包配料表，确认面粉种类、是否含小麦及裹液是否含蛋吗"
+        ],
+        "document_discrepancy": "中文标题与英文描述对朱古力、吐司的表述各有省略，须复核现售版本。",
+        "pdf_page": 2,
+        "related_place_id": "pl_cdx_changchun_w11f_shang_palace"
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shang-palace/251128_Shang_Palace_2025_new_menu.pdf",
+          "tier": "S1",
+          "publisher": "长春香格里拉香宫（西安大路569号）",
+          "excerpt": "PDF第2页，甜品栏的中文名称与英文吐司说明信息不同。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/changchun/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "长春香格里拉香宫",
+          "excerpt": "长春香格里拉香宫（西安大路569号）的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [
+        "中文标题与英文描述对朱古力、吐司的表述各有省略，须复核现售版本。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.shenyang-lobster-sauce",
+      "tags": [
+        "沈阳香格里拉夏宫",
+        "Summer Palace, Shenyang",
+        "波士顿龙虾",
+        "Boston lobster",
+        "鲜韵"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_menu",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "沈阳香格里拉夏宫｜波士顿龙虾的芝士和汤底选项",
+      "title_en": "Summer Palace, Shenyang · Boston lobster preparation choices",
+      "summary_zh": "沈阳夏宫菜单把芝士伊面焗和去壳虾汤蒸列为不同的龙虾做法，英文也分别列芝士和虾汤。点龙虾时需要指定做法，不能只说不要芝士。",
+      "summary_en": "Summer Palace in Shenyang lists a cheese and noodle preparation and a separate shelled lobster option steamed with shrimp soup. Check the cooking method as well as the main seafood.",
+      "applicability": {
+        "who": "能吃龙虾但避乳或另需核实虾的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "沈阳香格里拉夏宫 · 波士顿龙虾的芝士和汤底选项",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "未说明其他做法是否无奶或不含虾类调味。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问芝士伊面焗和虾汤蒸是分开的选项吗？其他做法用黄油、奶或虾汤吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are baked lobster with cheese noodles and shelled lobster steamed with shrimp soup separate options? Do the other methods use butter, milk or shrimp broth?”",
+        "Show staff in Chinese: \"请问芝士伊面焗和虾汤蒸是分开的选项吗？其他做法用黄油、奶或虾汤吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未说明其他做法是否无奶或不含虾类调味。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "沈阳香格里拉夏宫",
+        "venue_or_area_en": "Summer Palace, Shenyang",
+        "source_scope": "bilingual_menu",
+        "item_zh": "波士顿龙虾的芝士和汤底选项",
+        "item_en": "Boston lobster preparation choices",
+        "documented_components_zh": [
+          "芝士伊面焗为一项",
+          "去壳虾汤蒸另列"
+        ],
+        "show_staff_zh": "请问芝士伊面焗和虾汤蒸是分开的选项吗？其他做法用黄油、奶或虾汤吗？",
+        "staff_question_en": "Are baked lobster with cheese noodles and shelled lobster steamed with shrimp soup separate options? Do the other methods use butter, milk or shrimp broth?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请问芝士伊面焗和虾汤蒸是分开的选项吗",
+          "其他做法用黄油、奶或虾汤吗"
+        ],
+        "pdf_page": 7,
+        "related_place_id": "pl_cdx_shenyang_w11f_summer_palace"
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/shenyang_shangrila/dining/restaurants/summer-palace/20260314_Sp-menu.pdf",
+          "tier": "S1",
+          "publisher": "沈阳香格里拉夏宫",
+          "excerpt": "PDF第7页，波士顿龙虾行分列芝士伊面与虾汤做法。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/shenyang/shangrila/dining/restaurants/summer-palace/",
+          "tier": "S1",
+          "publisher": "沈阳香格里拉",
+          "excerpt": "沈阳香格里拉夏宫的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.guishunzhai-assortment",
+      "tags": [
+        "天津桂顺斋",
+        "Guishunzhai, Tianjin",
+        "桂顺斋",
+        "京八件",
+        "Jingbajian"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "tianjin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "天津桂顺斋｜京八件换馅能避开花生油吗？",
+      "title_en": "Guishunzhai, Tianjin · Jingbajian beyond the five-kernel filling",
+      "summary_zh": "天津桂顺斋档案把花生油、香油、大豆油、面粉和蛋列在京八件整体配方的主要原料中。八类馅料另列。换成豆沙或枣泥不能证明所用油脂发生变化。",
+      "summary_en": "Guishunzhai lists peanut oil, sesame oil, soybean oil, flour and egg for its pastry assortment. It describes fillings separately. Choosing red bean or date paste does not establish which oil was used in an individual piece.",
+      "applicability": {
+        "who": "在天津买什锦点心、避花生或蛋的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "天津桂顺斋 · 京八件避开五仁馅，花生油也能避开吗？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "档案未逐款说明花生油在饼皮还是馅、也没说每一块均有花生油。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能按单个口味核对面皮和馅料吗？花生油具体用在哪里？面皮有没有蛋？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you check the dough and filling for each flavor? Where is peanut oil used, and does the dough contain egg?”",
+        "Show staff in Chinese: \"能按单个口味核对面皮和馅料吗？花生油具体用在哪里？面皮有没有蛋？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "档案未逐款说明花生油在饼皮还是馅、也没说每一块均有花生油。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "天津桂顺斋",
+        "venue_or_area_en": "Guishunzhai, Tianjin",
+        "source_scope": "heritage",
+        "item_zh": "京八件避开五仁馅，花生油也能避开吗？",
+        "item_en": "Jingbajian beyond the five-kernel filling",
+        "documented_components_zh": [
+          "京八件配方列花生油、面粉和蛋等",
+          "另列多种馅料"
+        ],
+        "show_staff_zh": "能按单个口味核对面皮和馅料吗？花生油具体用在哪里？面皮有没有蛋？",
+        "staff_question_en": "Can you check the dough and filling for each flavor? Where is peanut oil used, and does the dough contain egg?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能按单个口味核对面皮和馅料吗",
+          "花生油具体用在哪里",
+          "面皮有没有蛋"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/31a8c7e1b7e74830b1bdc00670c3fab1",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "桂顺斋制作工艺第2项分别列京八件用油、面粉、蛋及八类馅料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.qingdao-dengta-wheat",
+      "tags": [
+        "青岛灯塔",
+        "Dengta, Qingdao",
+        "灯塔酱油",
+        "Dengta soy sauce",
+        "青岛灯塔酿造"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "青岛灯塔｜灯塔酱油中的小麦是在哪一步加入的？",
+      "title_en": "Dengta, Qingdao · Wheat in Dengta soy sauce",
+      "summary_zh": "青岛灯塔的档案工艺是把处理过的脱脂大豆和焙炒破碎的熟小麦粉混合后制曲。菜单可能只写酱油，需先确认后厨用的品牌与规格。",
+      "summary_en": "The Qingdao Dengta profile describes mixing processed soybeans with roasted wheat flour before starter production. If the menu just says soy sauce, identify the actual bottle and formulation.",
+      "applicability": {
+        "who": "在青岛核对餐馆调味品的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "青岛灯塔 · 灯塔酱油中的小麦是在哪一步加入的？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "不能据品牌工艺推断每个产品或餐馆都用同一款，更不能推算成品麸质含量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“厨房用的是哪款酱油？能看瓶身配料里的小麦和过敏提示吗？腌料里也用了它吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which soy sauce do you use? Can I check the bottle for wheat and allergen statements? Is it in the marinade too?”",
+        "Show staff in Chinese: \"厨房用的是哪款酱油？能看瓶身配料里的小麦和过敏提示吗？腌料里也用了它吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据品牌工艺推断每个产品或餐馆都用同一款，更不能推算成品麸质含量。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "青岛灯塔",
+        "venue_or_area_en": "Dengta, Qingdao",
+        "source_scope": "heritage",
+        "item_zh": "灯塔酱油中的小麦是在哪一步加入的？",
+        "item_en": "Wheat in Dengta soy sauce",
+        "documented_components_zh": [
+          "制曲前混合脱脂大豆和熟小麦粉",
+          "餐厅品牌及具体规格待核"
+        ],
+        "show_staff_zh": "厨房用的是哪款酱油？能看瓶身配料里的小麦和过敏提示吗？腌料里也用了它吗？",
+        "staff_question_en": "Which soy sauce do you use? Can I check the bottle for wheat and allergen statements? Is it in the marinade too?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "厨房用的是哪款酱油",
+          "能看瓶身配料里的小麦和过敏提示吗",
+          "腌料里也用了它吗"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/e76f8369564142b7afd377d0050546d5",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "灯塔酱油制作段说明混合脱脂大豆与熟小麦粉后制曲。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.shanghai-river-shrimp-sauce",
+      "tags": [
+        "上海老饭店",
+        "Shanghai Lao Fan Dian",
+        "油爆鲜河虾",
+        "油爆虾",
+        "river shrimp"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海老饭店｜油爆鲜河虾的炸油和收汁如何分开查？",
+      "title_en": "Shanghai Lao Fan Dian · Frying oil versus glaze on river shrimp",
+      "summary_zh": "上海老饭店的工艺示例先用花生油爆虾，再以绍酒、姜汁、酱油等调汁，最后还用麻油。档案又介绍了改用多种酱油与糖类的版本，当前做法要分步问。",
+      "summary_en": "Shanghai Lao Fan Dian’s account describes peanut oil for frying, Shaoxing wine and soy sauce in the glaze, and sesame oil at the finish. It also describes later seasoning changes. Verify the current preparation stage by stage.",
+      "applicability": {
+        "who": "需要避开花生油或烹调用酒的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "上海老饭店 · 油爆鲜河虾的炸油和收汁如何分开查？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "品牌改良说明不确认今日炸油及酒精残留，不能用去汁代替核实炸油。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天爆虾用什么油？调汁放绍酒吗？最后还会淋麻油吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What oil is used for frying today? Does the glaze use Shaoxing wine? Is sesame oil added at the end?”",
+        "Show staff in Chinese: \"今天爆虾用什么油？调汁放绍酒吗？最后还会淋麻油吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "品牌改良说明不确认今日炸油及酒精残留，不能用去汁代替核实炸油。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海老饭店",
+        "venue_or_area_en": "Shanghai Lao Fan Dian",
+        "source_scope": "heritage",
+        "item_zh": "油爆鲜河虾的炸油和收汁如何分开查？",
+        "item_en": "Frying oil versus glaze on river shrimp",
+        "documented_components_zh": [
+          "旧法花生油爆虾",
+          "调汁用绍酒和酱油",
+          "后加入麻油"
+        ],
+        "show_staff_zh": "今天爆虾用什么油？调汁放绍酒吗？最后还会淋麻油吗？",
+        "staff_question_en": "What oil is used for frying today? Does the glaze use Shaoxing wine? Is sesame oil added at the end?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天爆虾用什么油",
+          "调汁放绍酒吗",
+          "最后还会淋麻油吗"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/333e2763c37040669cb7022d1893106c",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "档案油爆鲜河虾段分列油炸、绍酒调汁及麻油，另述酱油与甜味料调整。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.shanghai-sea-cucumber-soak",
+      "tags": [
+        "上海老饭店",
+        "Shanghai Lao Fan Dian",
+        "虾籽大乌参",
+        "sea cucumber",
+        "大乌参"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海老饭店｜虾籽大乌参看不到肉也要问哪几步？",
+      "title_en": "Shanghai Lao Fan Dian · Braised sea cucumber beyond the seafood",
+      "summary_zh": "上海老饭店的虾籽大乌参工艺先把乌参浸在红烧肉卤中，另以猪油做葱油。后续还列肉清汤、绍酒和干虾籽。只去表面葱油无法改变前面的浸泡。",
+      "summary_en": "The restaurant’s documented method soaks sea cucumber in a meat braising liquid and uses lard to make scallion oil. Meat stock, Shaoxing wine and dried shrimp roe also appear. Skipping the final oil leaves the earlier soak unresolved.",
+      "applicability": {
+        "who": "食用海鲜但不吃猪肉制品的客人",
+        "when": "点餐前",
+        "conditions": [
+          "上海老饭店 · 虾籽大乌参看不到肉也要问哪几步？",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "仅限上海老饭店所载工艺，不套用到其他海参菜。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“乌参是不是已经浸过红烧肉卤？葱油是用猪油熬的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Has the sea cucumber already soaked in the meat braising liquid? Is the scallion oil made with lard?”",
+        "Show staff in Chinese: \"乌参是不是已经浸过红烧肉卤？葱油是用猪油熬的吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限上海老饭店所载工艺，不套用到其他海参菜。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海老饭店",
+        "venue_or_area_en": "Shanghai Lao Fan Dian",
+        "source_scope": "heritage",
+        "item_zh": "虾籽大乌参看不到肉也要问哪几步？",
+        "item_en": "Braised sea cucumber beyond the seafood",
+        "documented_components_zh": [
+          "红烧肉卤浸泡",
+          "猪油熬葱油",
+          "另列肉清汤、绍酒、干虾籽"
+        ],
+        "show_staff_zh": "乌参是不是已经浸过红烧肉卤？葱油是用猪油熬的吗？",
+        "staff_question_en": "Has the sea cucumber already soaked in the meat braising liquid? Is the scallion oil made with lard?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "乌参是不是已经浸过红烧肉卤",
+          "葱油是用猪油熬的吗"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/333e2763c37040669cb7022d1893106c",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "虾籽大乌参工艺分别记录浸卤、用猪油制葱油及后续焖烧。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.shaowansheng-snails",
+      "tags": [
+        "上海邵万生",
+        "Shao Wan Sheng, Shanghai",
+        "邵万生",
+        "黄泥螺",
+        "mud snails"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海邵万生｜邵万生黄泥螺的卤汁与黄酒",
+      "title_en": "Shao Wan Sheng, Shanghai · Yellow rice wine in preserved mud snails",
+      "summary_zh": "邵万生老字号档案列食盐、黄酒和秘制卤汁。黄泥螺的简称本身没有写“醉”，但传统制作已经用酒。若购买包装款，需看对应标签。",
+      "summary_en": "Shao Wan Sheng’s archived process uses salt, yellow rice wine and a proprietary brine. The short name 黄泥螺 does not spell out the wine. Check the exact pack or deli batch.",
+      "applicability": {
+        "who": "上海买糟醉食品、避开酒类调味的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "上海邵万生 · 邵万生黄泥螺的卤汁与黄酒",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "不能据历史工艺推算成品酒精含量，未核实任何无酒版本。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这批黄泥螺在腌制时用了黄酒吗？能核对这瓶卤汁的配料吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Was this batch cured with yellow rice wine? Could you check the brine ingredients for this jar?”",
+        "Show staff in Chinese: \"这批黄泥螺在腌制时用了黄酒吗？能核对这瓶卤汁的配料吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据历史工艺推算成品酒精含量，未核实任何无酒版本。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海邵万生",
+        "venue_or_area_en": "Shao Wan Sheng, Shanghai",
+        "source_scope": "heritage",
+        "item_zh": "邵万生黄泥螺的卤汁与黄酒",
+        "item_en": "Yellow rice wine in preserved mud snails",
+        "documented_components_zh": [
+          "历史工艺列黄酒、食盐和秘制卤汁"
+        ],
+        "show_staff_zh": "这批黄泥螺在腌制时用了黄酒吗？能核对这瓶卤汁的配料吗？",
+        "staff_question_en": "Was this batch cured with yellow rice wine? Could you check the brine ingredients for this jar?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这批黄泥螺在腌制时用了黄酒吗",
+          "能核对这瓶卤汁的配料吗"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/fcdb8f05af3d47beae29fa903a688a59",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "邵万生黄泥螺工艺明确列黄酒和卤汁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f13.food_and_allergens.changchun-seasonal-greens",
+      "tags": [
+        "长春香格里拉香宫（西安大路569号）",
+        "Shang Palace, Shangri-La Changchun",
+        "白灼时令蔬菜",
+        "poached seasonal vegetables",
+        "白灼"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_menu",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "长春香格里拉香宫（西安大路569号）｜白灼时令蔬菜的英文多写了什么？",
+      "title_en": "Shang Palace, Shangri-La Changchun · Sauce on poached seasonal greens",
+      "summary_zh": "长春香宫的手工点心菜单把白灼时令蔬菜配文写为自制豉油。白灼描述烹调方式，没有交代最后的调味。英文没有列酱料内的全部成分。",
+      "summary_en": "The Changchun dim sum menu pairs poached seasonal vegetables with homemade soy sauce. Poaching describes the cooking method. Ask about the finish and check any base sauce labels for wheat.",
+      "applicability": {
+        "who": "需要避开大豆或核对小麦的客人",
+        "when": "点餐前",
+        "conditions": [
+          "长春香格里拉香宫（西安大路569号） · 白灼时令蔬菜的英文多写了什么？",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "未核实酱料品牌、是否含小麦或能否单独盛放。不能套用其他酿造企业的档案。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“白灼蔬菜会淋自制豉油吗？可以先不淋吗？能看调汁用的酱油原包装吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is homemade soy sauce poured over the vegetables? Can it be left off? Could I check the original soy sauce container?”",
+        "Show staff in Chinese: \"白灼蔬菜会淋自制豉油吗？可以先不淋吗？能看调汁用的酱油原包装吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实酱料品牌、是否含小麦或能否单独盛放。不能套用其他酿造企业的档案。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "长春香格里拉香宫（西安大路569号）",
+        "venue_or_area_en": "Shang Palace, Shangri-La Changchun",
+        "source_scope": "bilingual_menu",
+        "item_zh": "白灼时令蔬菜的英文多写了什么？",
+        "item_en": "Sauce on poached seasonal greens",
+        "documented_components_zh": [
+          "英文另列自制豉油",
+          "未列酱汁复合配料"
+        ],
+        "show_staff_zh": "白灼蔬菜会淋自制豉油吗？可以先不淋吗？能看调汁用的酱油原包装吗？",
+        "staff_question_en": "Is homemade soy sauce poured over the vegetables? Can it be left off? Could I check the original soy sauce container?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "白灼蔬菜会淋自制豉油吗",
+          "可以先不淋吗",
+          "能看调汁用的酱油原包装吗"
+        ],
+        "pdf_page": 2,
+        "related_place_id": "pl_cdx_changchun_w11f_shang_palace"
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shang-palace/251128_Shang_Palace_2025_new_menu.pdf",
+          "tier": "S1",
+          "publisher": "长春香格里拉香宫（西安大路569号）",
+          "excerpt": "PDF第2页，手工点心菜单白灼时令蔬菜的英文行列 Homemade Soya Sauce。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/changchun/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "长春香格里拉香宫",
+          "excerpt": "长春香格里拉香宫（西安大路569号）的餐厅介绍及官网菜单入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}
