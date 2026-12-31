@@ -1143,7 +1143,7 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
         elif url and title and len(blocks) < 8:
             norm_url = str(url).strip()
             safe_label = _sanitize_ab2_text(title)[:96]
-            if safe_label and norm_url not in seen_source_urls:
+            if norm_url.startswith('https://') and safe_label and norm_url not in seen_source_urls:
                 seen_source_urls.add(norm_url)
                 blocks.append(build_verified_link_card_block(
                     block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'source:{seed}:{s_idx}')),

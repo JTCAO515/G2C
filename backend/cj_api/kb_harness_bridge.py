@@ -81,6 +81,10 @@ _MULTI_CITY_CLUSTERS: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
      ('beijing', 'tianjin')),
     (re.compile(r'\bbeijing[-/\s]+tianjin\b', re.IGNORECASE),
      ('beijing', 'tianjin')),
+    (re.compile(r'京沪|\bbeijing[-/\s]+shanghai\b', re.IGNORECASE),
+     ('beijing', 'shanghai')),
+    (re.compile(r'京广|\bbeijing[-/\s]+guangzhou\b', re.IGNORECASE),
+     ('beijing', 'guangzhou')),
     (re.compile(r'成渝|川渝|\bchengdu[-/\s]+chongqing\b', re.IGNORECASE),
      ('chengdu', 'chongqing')),
     (re.compile(r'沪杭|\bshanghai[-/\s]+hangzhou\b', re.IGNORECASE),
@@ -151,6 +155,26 @@ _FREE_TEXT_SKIP_ALIASES: frozenset[str] = frozenset((
     'car', 'air', 'sin', 'con', 'por', 'sol', 'mar', 'pan', 'paz', 'luz', 'red', 'sur',
     'dos', 'mes', 'dia', 'una', 'las', 'los', 'del', 'ili', 'aba',
 ))
+
+# Generic single-word / ambiguous venue tokens from `top60_venues` that MUST NEVER register as
+# standalone venue triggers (prevents cross-city false positives & wrong AnswerBlock.v2 cards).
+_GENERIC_VENUE_STOPWORDS: frozenset[str] = frozenset((
+    'airport', 'station', 'terminal', 'railway', 'hsr', 'south', 'north', 'west', 'east',
+    'lake', 'garden', 'tower', 'peak', 'tram', 'pearl', 'oriental', 'resort', 'studios',
+    'universal', 'capital', 'disneyland', 'yu', 'hong', 'kong', 'victoria', 'colocation',
+    'museum', 'park', 'palace', 'temple', 'square', 'bridge', 'island', 'ferry', 'gate',
+    'hall', 'center', 'centre', 'city', 'river', 'mountain', 'hill', 'wall', 'cableway',
+    'zoo', 'market', 'street', 'road', 'metro', 'subway', 'train', 'bus', 'port', 'pier',
+    'wharf', 'cruise', 'walk', 'tour', 'show', 'cave', 'caves', 'ruins', 'mausoleum',
+    'memorial', 'university', 'campus', 'canton', 'kowloon', 'tianfu', 'baiyun', 'baoan',
+))
+
+# Non-Hangzhou homonymous West Lakes that must NOT match Hangzhou's bare "西湖" / "West Lake".
+_NON_HANGZHOU_WEST_LAKE_RE = re.compile(
+    r'(?:惠州|福州|颍州|扬州|许昌|潮州|汝南|雷州|桂林|大理)西湖|瘦西湖|'
+    r'\b(?:slender|huizhou|fuzhou|yangzhou|yingzhou)\s+west\s+lake\b',
+    re.IGNORECASE,
+)
 
 # 8-language deictic / local-reference cues that allow Priority ③ fallback to `state.city`.
 # Strictly excludes bare "there" ("Is there WiFi...") and bare "local" ("buy a local SIM") to prevent cross-city leaks.
@@ -355,8 +379,15 @@ def _load_geo_lexicon_tables() -> _GeoLexiconTables:
                         names.append(val.strip())
             for nm in names:
                 nf = unicodedata.normalize('NFC', nm).casefold()
-                if len(nf) >= 2 and nf not in blocked_all:
-                    venue_map.setdefault(nf, (kb_slug, pid, rid))
+                if (
+                    len(nf) < 2
+                    or nf in blocked_all
+                    or nf in _GENERIC_VENUE_STOPWORDS
+                    or nf in alias_to_kb
+                    or (nf.isascii() and len(nf) <= 2)
+                ):
+                    continue
+                venue_map.setdefault(nf, (kb_slug, pid, rid))
 
     # 4. Also index the 49 booking rules for venue -> (city, rule_id) lookup
     try:
@@ -368,7 +399,13 @@ def _load_geo_lexicon_tables() -> _GeoLexiconTables:
             for nm in (rule['name'].get('zh', ''), rule['name'].get('en', ''), *(rule.get('aliases') or ())):
                 if isinstance(nm, str) and len(nm.strip()) >= 2:
                     nf = unicodedata.normalize('NFC', nm.strip()).casefold()
-                    if nf not in venue_map and nf not in blocked_all:
+                    if (
+                        nf not in venue_map
+                        and nf not in blocked_all
+                        and nf not in _GENERIC_VENUE_STOPWORDS
+                        and nf not in alias_to_kb
+                        and not (nf.isascii() and len(nf) <= 2)
+                    ):
                         venue_map[nf] = (kb_slug, None, rid)
     except Exception:
         pass
@@ -588,7 +625,9 @@ def _scan_known_venues(text: str) -> list[tuple[str, str | None, str | None]]:
     if _TAIWAN_GUARD_RE.search(cleaned):
         return []
 
-    folded = cleaned.casefold().replace('’', "'")
+    # Mask non-Hangzhou homonymous West Lakes (e.g. 惠州西湖, 福州西湖, 瘦西湖) so bare 西湖 never misfires.
+    masked_cleaned = _NON_HANGZHOU_WEST_LAKE_RE.sub(' ', cleaned)
+    folded = masked_cleaned.casefold().replace('’', "'")
     tables = _load_geo_lexicon_tables()
     found: list[tuple[str, str | None, str | None]] = []
     seen_keys: set[tuple[str, str | None, str | None]] = set()
@@ -1387,45 +1426,67 @@ def _scan_pref_blob(blob: str, diet_out: list[str], access_out: list[str], hub_o
 def extract_preference_signals(state: Any) -> PreferenceSignals:
     """Extract authorized zero-PII preference tags from `TurnState` for deterministic KB reranking.
 
-    STRICT PRIVACY BOUNDARY:
-    - When `state.memory in ('not_granted', 'withheld')`: immediately returns an empty
-      `PreferenceSignals(permission_state=mem, memory_blocked=True)` with ZERO reads of
-      `state.traveler`, `state.safety_profile`, `state.memory_items`, `state.service_prefs`,
-      `state.planning_slots`, or `state.trip`.
+    STRICT ALLOWLIST PRIVACY BOUNDARY (fail-closed):
+    - ONLY `state.memory == 'given'` may read traveler/safety_profile/memory/trip fields.
+    - `state.memory == 'empty'` may ONLY read current-turn explicit `safety_profile` constraints
+      with `source == 'turn'` (never `file` / `history` / `message`, and never `traveler` or `trip`);
+      when none exist, returns `memory_blocked=True`.
+    - `state.memory is None`, `''`, `'not_granted'`, `'withheld'`, `'revoked'`, `'denied'`,
+      or ANY other value fails closed immediately with `memory_blocked=True` and ZERO reads.
     """
     if state is None:
-        return PreferenceSignals()
-    mem_state = str(getattr(state, 'memory', '') or '').strip().lower()
-    if mem_state in _MEMORY_BLOCKED_STATES:
-        return PreferenceSignals(permission_state=mem_state, memory_blocked=True)
+        return PreferenceSignals(permission_state='none', memory_blocked=True)
+    raw_mem = getattr(state, 'memory', None)
+    if not isinstance(raw_mem, str):
+        return PreferenceSignals(permission_state='none', memory_blocked=True)
+    mem_state = raw_mem.strip().lower()
+    if mem_state not in ('given', 'empty'):
+        return PreferenceSignals(permission_state=mem_state or 'none', memory_blocked=True)
 
     diet_tags: list[str] = []
     access_tags: list[str] = []
     hub_codes: list[str] = []
 
-    memory_filtered = bool(getattr(state, 'memory_filtered', False))
-    allow_file_sources = mem_state in ('given', '')
+    if mem_state == 'empty':
+        # Only current-turn explicit `source == 'turn'` constraints may be consumed; zero file/history/trip reads.
+        prof = getattr(state, 'safety_profile', None)
+        if prof is not None:
+            for stated in getattr(prof, 'constraints', ()) or ():
+                if getattr(stated, 'source', '') != 'turn':
+                    continue
+                key = str(getattr(stated, 'key', '') or '')
+                if key:
+                    _scan_pref_blob(key, diet_tags, access_tags, hub_codes)
+        if not (diet_tags or access_tags or hub_codes):
+            return PreferenceSignals(permission_state='empty', memory_blocked=True)
+        return PreferenceSignals(
+            dietary_tags=tuple(diet_tags),
+            accessibility_tags=tuple(access_tags),
+            hub_codes=tuple(hub_codes),
+            permission_state='empty',
+            memory_blocked=False,
+        )
 
-    # 1. `state.safety_profile` (skip file-sourced entries when memory == 'empty')
+    # mem_state == 'given' (explicitly authorized)
+    memory_filtered = bool(getattr(state, 'memory_filtered', False))
+
+    # 1. `state.safety_profile`
     prof = getattr(state, 'safety_profile', None)
     if prof is not None:
         for stated in getattr(prof, 'constraints', ()) or ():
-            src = getattr(stated, 'source', '')
-            if src == 'file' and not allow_file_sources:
-                continue
             key = str(getattr(stated, 'key', '') or '')
             if key:
                 _scan_pref_blob(key, diet_tags, access_tags, hub_codes)
 
-    # 2. Authorized `state.traveler.entries` (only when memory is 'given' or host has no memory gate '')
-    if allow_file_sources and not memory_filtered:
+    # 2. Authorized `state.traveler.entries`
+    if not memory_filtered:
         traveler = getattr(state, 'traveler', None)
         for entry in getattr(traveler, 'entries', ()) or ():
             blob = f"{getattr(entry, 'key', '')} {getattr(entry, 'text', '')}"
             _scan_pref_blob(blob, diet_tags, access_tags, hub_codes)
 
-    # 3. Authorized `memory_items` / `service_prefs` / `planning_slots` (strictly when memory == 'given')
-    if mem_state == 'given' and not memory_filtered:
+    # 3. Authorized `memory_items` / `service_prefs` / `planning_slots`
+    if not memory_filtered:
         for item in getattr(state, 'memory_items', ()) or ():
             if isinstance(item, Mapping):
                 blob = f"{item.get('key', '')} {item.get('category', '')} {item.get('value', '')} {item.get('text', '')}"
@@ -1445,21 +1506,20 @@ def extract_preference_signals(state: Any) -> PreferenceSignals:
                 _scan_pref_blob(blob, diet_tags, access_tags, hub_codes)
 
     # 4. Authorized `state.trip` arrival hub codes (saved / preview lines)
-    if allow_file_sources:
-        trip = getattr(state, 'trip', None)
-        if trip is not None:
-            for line in (*(getattr(trip, 'saved', ()) or ()), *(getattr(trip, 'preview', ()) or ())):
-                if isinstance(line, str) and line:
-                    for m in _IATA_RE.finditer(line):
-                        code = m.group(0)
-                        if code not in hub_codes:
-                            hub_codes.append(code)
+    trip = getattr(state, 'trip', None)
+    if trip is not None:
+        for line in (*(getattr(trip, 'saved', ()) or ()), *(getattr(trip, 'preview', ()) or ())):
+            if isinstance(line, str) and line:
+                for m in _IATA_RE.finditer(line):
+                    code = m.group(0)
+                    if code not in hub_codes:
+                        hub_codes.append(code)
 
     return PreferenceSignals(
         dietary_tags=tuple(diet_tags),
         accessibility_tags=tuple(access_tags),
         hub_codes=tuple(hub_codes),
-        permission_state=mem_state or 'none',
+        permission_state='given',
         memory_blocked=False,
     )
 
@@ -2083,13 +2143,33 @@ def _collect_hit_ids(
     turn_cities: tuple[str, ...],
     blocks: Sequence[dk_grounding.DomainGroundingBlock],
 ) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]:
-    """Collect structured `(place_ids, rule_ids, audio_route_ids)` in < 1 ms for PR 2 projection."""
+    """Collect structured `(place_ids, rule_ids, audio_route_ids)` in < 1 ms for PR 2 projection.
+
+    When `turn_cities` is non-empty, strictly filters out any out-of-city `place_id` / `rule_id`
+    to prevent cross-city card leaks.
+    """
     place_ids: list[str] = []
     rule_ids: list[str] = []
     audio_route_ids: list[str] = []
+    allowed_cities: frozenset[str] = frozenset(turn_cities)
+
+    def _city_allowed(v_city: str, pid: str | None) -> bool:
+        if not allowed_cities:
+            return True
+        if v_city and v_city not in allowed_cities:
+            return False
+        if pid:
+            raw_place = resolve_place_by_id(pid)
+            if raw_place is not None:
+                p_city = normalize_kb_city_slug(raw_place.get('city'))
+                if p_city and p_city not in allowed_cities:
+                    return False
+        return True
 
     # 1. Venues directly named in request_text (covers 8 languages via top60_venues + 49 booking rules)
-    for _, pid, rid in _scan_known_venues(request_text):
+    for v_city, pid, rid in _scan_known_venues(request_text):
+        if not _city_allowed(v_city, pid):
+            continue
         if pid and pid not in place_ids:
             place_ids.append(pid)
         if rid and rid not in rule_ids:
@@ -2097,8 +2177,10 @@ def _collect_hit_ids(
 
     # 2. Venues referenced by matched Domain KB blocks
     for blk in blocks:
-        if blk.domain in ('booking-rules-and-tickets', 'experiences-and-culture') or blk.official_only:
-            for _, pid, rid in _scan_known_venues(blk.title):
+        if blk.domain in ('booking-rules-and-tickets', 'attractions-booking-master', 'experiences-nightlife-family', 'experiences-and-culture') or blk.official_only:
+            for v_city, pid, rid in _scan_known_venues(blk.title):
+                if not _city_allowed(v_city, pid):
+                    continue
                 if pid and pid not in place_ids:
                     place_ids.append(pid)
                 if rid and rid not in rule_ids:

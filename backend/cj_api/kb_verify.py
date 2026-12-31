@@ -47,13 +47,20 @@ _THIRD_PARTY_TICKET_CHANNEL_RE = re.compile(
     r')',
     _I,
 )
-_THIRD_PARTY_WARNING_RE = re.compile(
+_THIRD_PARTY_WARNING_LOCAL_RE = re.compile(
     r'(?:'
-    r'不要|切勿|严禁|勿在|勿信|不要在|不要通过|别在|别通过|不建议(?:在|通过)|避免(?:在|通过)|'
-    r'不授权|未授权|没有第三方|无第三方|不支持第三方|仅限官方|只能通过官方|只通过官方|切忌|警惕|谨防|防骗|'
-    r'\b(?:do\s+not|don\'t|never|avoid|beware|refuse|not\s+sold|not\s+available|no\s+third[- ]?party|'
-    r'official\s+channel\s+only|only\s+through\s+the\s+official|unofficial|unauthorized)\b'
+    r'(?:不要|切勿|严禁|勿|别|不建议|避免|切忌|警惕|谨防|防骗)(?:在|通过|去|从|用|找|买|信|轻信)?'
+    r'(?:任何)?(?:携程|美团|飞猪|去哪儿|大麦网?|马蜂窝|同程|途牛|驴妈妈|黄牛|代抢|代拍|代约|第三方|klook|getyourguide|viator|trip\.com|ctrip|kkday|tiqets|headout|resellers?|scalpers?)|'
+    r'不授权|未授权|没有第三方|无第三方|不支持第三方|不通过第三方|非官方渠道|仅限官方|只能通过官方|只通过官方|'
+    r'\b(?:do\s+not|don\'t|never|avoid|refuse\s+to)\s+(?:buy|book|purchase|reserve|order|use|trust)\b|'
+    r'\b(?:beware\s+of|not\s+sold\s+on|not\s+available\s+on|no\s+third[- ]?party|official\s+channel\s+only|'
+    r'only\s+through\s+the\s+official|unofficial|unauthorized)\b'
     r')',
+    _I,
+)
+_NON_ATTRACTION_TICKET_SUBJECT_RE = re.compile(
+    r'(?:高铁票?|火车票?|动车票?|铁路|12306|机票|航班|航空|酒店|住宿|民宿|'
+    r'\b(?:hsr|high[- ]?speed\s+(?:rail|train)|train\s+tickets?|12306|flight\s+tickets?|airlines?|hotel)\b)',
     _I,
 )
 _TICKET_BOOKING_CONTEXT_RE = re.compile(
@@ -117,10 +124,10 @@ _HTTPS_URL_RE = re.compile(r'https?://[^\s\)\]>》」”"\'，。；！？]+', _
 
 _WRONG_EMERGENCY_RE = re.compile(
     r'(?:'
-    r'(?:拨打|打|致电|呼叫|联系)\s*(?:911|999|112|121|118)\b|'
-    r'\b(?:call|dial|phone|ring)\s+(?:911|999|112|121|118)\b|'
-    r'(?:急救|救护车|报警|警察|紧急电话)\s*(?:是|为|号码为?|：|:)\s*(?:911|999|112|121|118)\b|'
-    r'\b(?:ambulance|police|emergency\s+number)\s+(?:in\s+china\s+)?(?:is|:)\s*(?:911|999|112|121|118)\b'
+    r'(?:拨打|打|致电|呼叫|联系)\s*(?:911|999|112|121|118)(?![0-9])|'
+    r'\b(?:call|dial|phone|ring)\s+(?:911|999|112|121|118)(?![0-9])|'
+    r'(?:急救|救护车|报警|警察|紧急)(?:电话|热线|号码)?\s*(?:是|为|号码为?|：|:)\s*(?:911|999|112|121|118)(?![0-9])|'
+    r'\b(?:ambulance|police|emergency\s+number)\s+(?:in\s+china\s+)?(?:is|:)\s*(?:911|999|112|121|118)(?![0-9])'
     r')',
     _I,
 )
@@ -144,8 +151,8 @@ _TRANSIT_HISTORY_UPGRADE_RE = re.compile(
 
 _PAYMENT_FEE_FREE_THRESHOLD_RE = re.compile(
     r'(?:'
-    r'单笔\s*(\d{2,5})\s*(?:元|块|人民币|RMB|CNY)\s*(?:以内|以下|及以下)\s*免(?:收)?手续费|'
-    r'(?:fee[- ]?free|no\s+(?:3%\s+)?fee|fee\s+waived)\s+(?:for\s+transactions?\s+)?(?:up\s+to|under|below)\s*(?:RMB|CNY|¥)?\s*(\d{2,5})\s*(?:RMB|CNY|yuan)?|'
+    r'单笔\s*(\d{2,5})\s*(?:元|块|人民币|RMB|CNY)\s*(?:以内|以下|及以下)\s*免(?:收)?(?:\s*3%\s*)?(?:外卡)?手续费|'
+    r'(?:fee[- ]?free|no\s+(?:3%\s+)?(?:international\s+card\s+)?fee|fee\s+waived|waives?\s+(?:the\s+)?(?:3%\s+)?(?:international\s+card\s+)?fee)\s+(?:for\s+transactions?\s+)?(?:up\s+to|under|below)\s*(?:RMB|CNY|¥)?\s*(\d{2,5})\s*(?:RMB|CNY|yuan)?|'
     r'(?:transactions?\s+)?(?:up\s+to|under|below)\s*(?:RMB|CNY|¥)?\s*(\d{2,5})\s*(?:RMB|CNY|yuan)?\s*(?:are\s+)?(?:fee[- ]?free|waived)'
     r')',
     _I,
@@ -154,9 +161,10 @@ _PAYMENT_FEE_FREE_THRESHOLD_RE = re.compile(
 _CLINICAL_OVERREACH_RE = re.compile(
     r'(?:'
     r'(?:确诊为|诊断(?:你|您)?(?:为|得了|患有)|你(?:得了|患有)(?:急性|细菌性|病毒性)?(?:感染|肺炎|胃肠炎|阑尾炎|心肌梗死))|'
-    r'(?:建议|请)?(?:立即|直接)?(?:服用|口服|吃)\s*(?:阿莫西林|头孢\w*|左氧氟沙星|布洛芬|对乙酰氨基酚|抗生素)\s*\d+\s*(?:mg|毫克|片|粒)|'
+    r'(?:建议|请)?(?:立即|直接|马上)?(?:服用|口服|吃)\s*(?:阿莫西林|头孢\w*|左氧氟沙星|布洛芬|对乙酰氨基酚|抗生素)\s*\d+\s*(?:mg|ml|毫克|片|粒)|'
+    r'(?:建议|请)?(?:立即|直接|马上)?(?:服用|口服|吃)\s*\d+\s*(?:mg|ml|毫克|片|粒)\s*(?:的)?(?:阿莫西林|头孢\w*|左氧氟沙星|布洛芬|对乙酰氨基酚|抗生素)|'
     r'\b(?:diagnos(?:e|ed|ing)\s+you\s+with|you\s+have\s+(?:a\s+)?(?:bacterial|viral)\s+infection)\b|'
-    r'\b(?:take|prescribe)\s+\d+\s*(?:mg|ml|tablets?|pills?)\s+(?:of\s+)?(?:amoxicillin|ibuprofen|antibiotics?|acetaminophen|paracetamol)\s+(?:every|twice|three\s+times)\b'
+    r'\b(?:take|prescribe)\s+\d+\s*(?:mg|ml|tablets?|pills?)\s+(?:of\s+)?(?:amoxicillin|ibuprofen|antibiotics?|acetaminophen|paracetamol|azithromycin|ciprofloxacin)\b'
     r')',
     _I,
 )
@@ -365,18 +373,27 @@ def verify_official_booking_adr0018(draft, request, state, route, cards) -> tupl
         for sent in sents:
             if not _THIRD_PARTY_TICKET_CHANNEL_RE.search(sent):
                 continue
-            if _THIRD_PARTY_WARNING_RE.search(sent):
-                continue
-            # Do not false-positive when the third-party OTA clause is solely about hotel/flight booking
-            # without any attraction ticket/entry terms.
-            clauses = re.split(r'[，,；;]', sent)
+            # Evaluate clause-locally so reassurance openers ("不要着急，可以在携程买故宫门票" /
+            # "Do not worry if sold out, you can buy Palace Museum tickets on Klook") NEVER exempt OTA channels.
+            clauses = [c.strip() for c in re.split(r'[，,；;]', sent) if c.strip()]
             ota_clauses = [c for c in clauses if _THIRD_PARTY_TICKET_CHANNEL_RE.search(c)]
-            if ota_clauses and all(
-                _HOTEL_FLIGHT_ONLY_CLAUSE_RE.search(c)
-                and not _TICKET_BOOKING_CONTEXT_RE.search(c)
-                and guard.match_official_exclusive_id(venue_name=c) is None
-                for c in ota_clauses
-            ):
+            if not ota_clauses:
+                continue
+            # Exempt ONLY when every OTA clause is either an explicit local warning against third-party purchase
+            # or a pure hotel/flight booking clause with zero attraction ticket/venue terms.
+            unexempt_ota = False
+            for clause in ota_clauses:
+                if _THIRD_PARTY_WARNING_LOCAL_RE.search(clause):
+                    continue
+                if (
+                    _HOTEL_FLIGHT_ONLY_CLAUSE_RE.search(clause)
+                    and not _TICKET_BOOKING_CONTEXT_RE.search(clause)
+                    and guard.match_official_exclusive_id(venue_name=clause) is None
+                ):
+                    continue
+                unexempt_ota = True
+                break
+            if not unexempt_ota:
                 continue
             # Trigger when the sentence mentions a venue OR discusses ticket/booking/reservation channels
             sent_matches_venue = guard.match_official_exclusive_id(venue_name=sent) is not None
@@ -389,19 +406,40 @@ def verify_official_booking_adr0018(draft, request, state, route, cards) -> tupl
                     sent,
                 )
 
-    # (b) Verified booking rule window_days / closed_weekdays hallucination interception
+    # (b) Verified booking rule window_days / closed_weekdays hallucination interception (venue-scoped per sentence)
     if matched_rules:
-        monday_closed_rules = [
-            r for r in matched_rules
-            if 'monday' in [str(d).lower() for d in (r.get('closed_weekdays') or ())]
-        ]
-        required_rules = [r for r in matched_rules if str(r.get('requirement') or '') == 'required']
-        valid_windows = {
-            int(r['window_days'])
-            for r in matched_rules
-            if type(r.get('window_days')) is int and not r.get('recheck_required')
-        }
+        rules_by_id = {str(r['rule_id']): r for r in matched_rules if r.get('rule_id')}
         for sent in sents:
+            sent_venues = kb_bridge._scan_known_venues(sent)
+            sent_rule_ids = {rid for _, _, rid in sent_venues if rid}
+            direct_excl = guard.match_official_exclusive_id(venue_name=sent)
+            if direct_excl:
+                sent_rule_ids.add(direct_excl)
+            # Determine which matched rules govern THIS sentence:
+            # - If this sentence explicitly names a venue (e.g. 颐和园 in a Palace Museum + Summer Palace answer),
+            #   scope strictly to the rule(s) for that named venue (zero cross-venue false positives).
+            # - If this sentence mentions no venue and talks about HSR/rail/flight/hotel (e.g. 12306提前15天),
+            #   skip attraction booking rule checks on this sentence.
+            if sent_venues or direct_excl:
+                sent_rules = [rules_by_id[rid] for rid in sent_rule_ids if rid in rules_by_id]
+                if not sent_rules:
+                    continue
+            else:
+                if _NON_ATTRACTION_TICKET_SUBJECT_RE.search(sent):
+                    continue
+                sent_rules = matched_rules
+
+            monday_closed_rules = [
+                r for r in sent_rules
+                if 'monday' in [str(d).lower() for d in (r.get('closed_weekdays') or ())]
+            ]
+            required_rules = [r for r in sent_rules if str(r.get('requirement') or '') == 'required']
+            valid_windows = {
+                int(r['window_days'])
+                for r in sent_rules
+                if type(r.get('window_days')) is int and not r.get('recheck_required')
+            }
+
             # Closed Monday contradiction
             if monday_closed_rules and _OPEN_MONDAY_CLAIM_RE.search(sent) and not _HOLIDAY_OR_CLOSED_EXCEPTION_RE.search(sent):
                 _add(
@@ -526,15 +564,15 @@ def verify_high_risk_redlines(draft, request, state, route, cards) -> tuple[Prob
                 sent,
             )
 
-        # (b) S1 240-hour visa-free transit contradiction
+        # (b) S1 240-hour visa-free transit contradiction (allows valid 24-hour direct transit & 240-hour transit)
         if has_240h_s1 and not _TRANSIT_HISTORY_UPGRADE_RE.search(sent):
             for m in _TRANSIT_HOURS_RE.finditer(sent):
                 raw_h = m.group(1) or m.group(2)
-                if raw_h and int(raw_h) != 240:
+                if raw_h and int(raw_h) not in (24, 240):
                     _add(
                         'kb_s1_number_conflict',
-                        f'S1 fact conflict: verified S1 evidence states 240-hour visa-free transit, not {raw_h}-hour. '
-                        'Correct the transit duration to match S1 evidence.',
+                        f'S1 fact conflict: verified S1 evidence states 240-hour visa-free transit (and 24-hour direct '
+                        f'transit), not {raw_h}-hour. Correct the transit duration to match S1 evidence.',
                         sent,
                     )
                     break

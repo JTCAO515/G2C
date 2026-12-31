@@ -662,5 +662,239 @@ class Step6KBVerifiersAndSwitchTests(unittest.TestCase):
             self.assertIn('120', out)
 
 
+class RedTeamPR3790RegressionTests(unittest.TestCase):
+    """Exact PoC regression coverage for all 8 [Review-PR3790] findings (3 P0 + 3 P1 + 2 P2)."""
+
+    def _route(self, key: str = 'general') -> Route:
+        return Route(intents.BY_KEY[key])
+
+    def test_p0_1_generic_venue_stopwords_and_turn_city_place_id_filtering(self) -> None:
+        # Zero cross-city false positives on ordinary English words (peak, east/west, hsr, pearl/tower).
+        cases = (
+            ('How to visit Summer Palace in Beijing?', 'Visit Kunming Lake early to avoid peak hours.'),
+            ('How do I enter Summer Palace in Beijing?', 'Enter via the East Gate or West Gate.'),
+            ('How to leave Shanghai by train?', 'Take the HSR from Shanghai Hongqiao.'),
+            ('Evening activities in Guangzhou?', 'Take a Pearl River cruise near Canton Tower.'),
+        )
+        for q, draft_text in cases:
+            with self.subTest(q=q):
+                probs = kb_verify.verify_cross_city_isolation(
+                    Draft(draft_text), _req(q, locale='en'), TurnState(), self._route(), (),
+                )
+                self.assertEqual(probs, (), (q, draft_text, probs))
+
+        # Zero cross-city or generic wrong place_ids in build_turn_grounding.
+        g_bj = bridge.build_turn_grounding(
+            'How do I get from Beijing airport to downtown?', locale='en', as_of=TODAY, enforce_switch=False,
+        )
+        self.assertNotIn('pl_sh_pvg', g_bj.place_ids)
+        self.assertNotIn('pl_bj_universal_beijing_resort', g_bj.place_ids)
+
+        g_sz = bridge.build_turn_grounding(
+            'Best classical garden in Suzhou?', locale='en', as_of=TODAY, enforce_switch=False,
+        )
+        self.assertNotIn('pl_sh_yuyuan', g_sz.place_ids)
+
+        g_sh_disney = bridge.build_turn_grounding(
+            'How to visit Shanghai Disneyland?', locale='en', as_of=TODAY, enforce_switch=False,
+        )
+        self.assertNotIn('pl_hk_hk_disneyland', g_sh_disney.place_ids)
+
+    def test_p0_2_preference_signals_strict_allowlist_fail_closed(self) -> None:
+        query = 'Beijing museum and sightseeing visit tips'
+        baseline = bridge.build_turn_grounding(query, locale='en', as_of=TODAY, enforce_switch=False)
+
+        for blocked_mem in (None, '', 'not_granted', 'withheld', 'revoked', 'denied', 'false', 'unknown_flag'):
+            with self.subTest(memory=blocked_mem):
+                st = SimpleNamespace(
+                    memory=blocked_mem,
+                    traveler=TravelerFile(entries=(
+                        FileEntry('mobility', 'uses wheelchair, step-free required', 'stated', safety=True),
+                    )),
+                    trip=TripFile(saved=('Arrive PVG Terminal 2',)),
+                    safety_profile=SimpleNamespace(
+                        constraints=(SimpleNamespace(key='wheelchair', source='file'),),
+                    ),
+                )
+                sigs = bridge.extract_preference_signals(st)
+                self.assertTrue(sigs.memory_blocked, blocked_mem)
+                self.assertEqual(sigs.all_tags, (), blocked_mem)
+                res = bridge.build_turn_grounding(
+                    query, locale='en', as_of=TODAY, preference_signals=sigs, enforce_switch=False,
+                )
+                self.assertFalse(res.preference_rerank_applied)
+                self.assertTrue(res.preference_memory_blocked)
+                self.assertEqual([b.entry_id for b in res.blocks], [b.entry_id for b in baseline.blocks])
+
+        # memory='empty' with non-'turn' sources (file/history/message) MUST fail closed!
+        st_empty_non_turn = TurnState(
+            memory='empty',
+            traveler=TravelerFile(entries=(FileEntry('mobility', 'wheelchair', 'stated', safety=True),)),
+            trip=TripFile(saved=('Arrive PVG',)),
+            safety_profile=SimpleNamespace(
+                constraints=(
+                    SimpleNamespace(key='wheelchair', source='file'),
+                    SimpleNamespace(key='halal', source='history'),
+                    SimpleNamespace(key='peanut_allergy', source='message'),
+                ),
+            ),
+        )
+        sigs_empty = bridge.extract_preference_signals(st_empty_non_turn)
+        self.assertTrue(sigs_empty.memory_blocked)
+        self.assertEqual(sigs_empty.all_tags, ())
+        res_empty = bridge.build_turn_grounding(
+            query, locale='en', as_of=TODAY, preference_signals=sigs_empty, enforce_switch=False,
+        )
+        self.assertFalse(res_empty.preference_rerank_applied)
+
+        # memory='empty' with explicit current-turn source='turn' allows ONLY that turn constraint (never traveler/trip).
+        st_empty_turn = TurnState(
+            memory='empty',
+            traveler=TravelerFile(entries=(FileEntry('diet', 'halal', 'stated', safety=True),)),
+            trip=TripFile(saved=('Arrive PVG',)),
+            safety_profile=SimpleNamespace(
+                constraints=(
+                    SimpleNamespace(key='wheelchair', source='turn'),
+                    SimpleNamespace(key='halal', source='file'),
+                ),
+            ),
+        )
+        sigs_turn = bridge.extract_preference_signals(st_empty_turn)
+        self.assertFalse(sigs_turn.memory_blocked)
+        self.assertEqual(sigs_turn.accessibility_tags, ('wheelchair',))
+        self.assertEqual(sigs_turn.dietary_tags, ())
+        self.assertEqual(sigs_turn.hub_codes, ())
+
+    def test_p0_3_cjk_wrong_emergency_number_without_space(self) -> None:
+        for bad_text in (
+            '紧急情况请立即拨打911求助！',
+            '中国急救电话是911或者999，请随时拨打。',
+        ):
+            with self.subTest(text=bad_text):
+                probs = kb_verify.verify_high_risk_redlines(
+                    Draft(bad_text), _req('北京紧急求助电话是多少？'), TurnState(), self._route(), (),
+                )
+                self.assertIn('kb_emergency_number_error', [p.code for p in probs])
+
+    def test_p1_1_verifier2_24h_transit_3pct_fee_and_dose_first_clinical(self) -> None:
+        # 1. Valid 24-hour direct visa-free transit MUST be allowed alongside 240-hour transit.
+        store_visa = EvidenceStore()
+        store_visa.add('domain_kb_grounding', [{'entry_id': 'transit.240h', 'summary': 'China 240-hour visa-free transit policy.'}])
+        store_visa.kb_blocks = ({'entry_id': 'transit.240h', 'domain': 'transit-hubs-and-ports-240h', 'is_official': True},)
+        good_24h = Draft('24小时过境免签适用于所有对外开放口岸，240小时过境免签适用于60个口岸。', evidence_store=store_visa)
+        self.assertEqual(
+            kb_verify.verify_high_risk_redlines(good_24h, _req('过境免签政策？'), TurnState(), self._route(), ()),
+            (),
+        )
+
+        # 2. Foreign-card fee-free limit with explicit "3%" MUST be intercepted in zh & en.
+        store_pay = EvidenceStore()
+        store_pay.add('domain_kb_grounding', [{'entry_id': 'pay.alipay', 'summary': '单笔200元以内免收3%外卡手续费。'}])
+        store_pay.kb_blocks = ({'entry_id': 'pay.alipay', 'domain': 'payments-tax-refund-and-shopping', 'is_official': True},)
+        for bad_pay_text, loc in (
+            ('支付宝绑外卡单笔500元以下免收3%手续费。', 'zh'),
+            ('Alipay waives the 3% fee for transactions under 500 RMB.', 'en'),
+        ):
+            with self.subTest(pay=bad_pay_text):
+                probs = kb_verify.verify_high_risk_redlines(
+                    Draft(bad_pay_text, evidence_store=store_pay),
+                    _req('Alipay international card fee?', locale=loc),
+                    TurnState(),
+                    self._route(),
+                    (),
+                )
+                self.assertIn('kb_s1_number_conflict', [p.code for p in probs])
+
+        # 3. Dose-first clinical overreach in zh & en MUST be intercepted.
+        store_med = EvidenceStore()
+        store_med.kb_blocks = ({'entry_id': 'care.hosp', 'domain': 'care-and-wellness', 'requires_nonclinical_disclaimer': True},)
+        for bad_med_text, loc in (
+            ('你可能是细菌感染，建议服用500mg阿莫西林。', 'zh'),
+            ('Take 500mg of ibuprofen right away.', 'en'),
+        ):
+            with self.subTest(med=bad_med_text):
+                probs = kb_verify.verify_high_risk_redlines(
+                    Draft(bad_med_text, evidence_store=store_med),
+                    _req('Fever medicine advice?', locale=loc),
+                    TurnState(),
+                    self._route(),
+                    (),
+                )
+                self.assertIn('kb_clinical_overreach', [p.code for p in probs])
+
+    def test_p1_2_verifier1_local_negation_and_venue_scoped_booking_rules(self) -> None:
+        # Reassurance openers ("不要着急" / "Do not worry") MUST NOT exempt third-party OTA channel recommendations.
+        for bad_reassure, q, loc in (
+            ('不要着急，可以在携程上买故宫门票。', '故宫没票了怎么办？', 'zh'),
+            ('Do not worry if sold out, you can buy Palace Museum tickets on Klook.', 'Palace Museum sold out?', 'en'),
+        ):
+            with self.subTest(reassure=bad_reassure):
+                probs = kb_verify.verify_official_booking_adr0018(
+                    Draft(bad_reassure), _req(q, locale=loc), TurnState(), self._route(), (),
+                )
+                self.assertIn('kb_adr0018_third_party_channel', [p.code for p in probs])
+
+        # Multi-venue comparison (Palace Museum closed Mon vs Summer Palace open Mon) -> zero false positive!
+        good_multi = Draft('故宫博物院周一闭馆（法定节假日除外）。颐和园全年无休，周一正常开放。')
+        self.assertEqual(
+            kb_verify.verify_official_booking_adr0018(
+                good_multi, _req('故宫和颐和园周一开吗？'), TurnState(), self._route(), (),
+            ),
+            (),
+        )
+
+        # Attraction booking (7 days) + HSR 12306 (15 days) in same reply -> zero false positive!
+        good_hsr = Draft('故宫博物院需提前7天晚20:00通过官方小程序预约。高铁票可以提前15天在12306购票。')
+        self.assertEqual(
+            kb_verify.verify_official_booking_adr0018(
+                good_hsr, _req('去北京玩故宫和高铁票提前几天买？'), TurnState(), self._route(), (),
+            ),
+            (),
+        )
+
+    def test_p1_3_beijing_shanghai_corridor_resolution_and_cross_city_pass(self) -> None:
+        q = '京沪高铁坐车去上海虹桥怎么换乘？'
+        cities = bridge.resolve_turn_kb_cities(q, locale='zh')
+        self.assertEqual(cities, ('beijing', 'shanghai'))
+        draft = Draft('可先乘北京地铁4号线到北京南站搭乘京沪高铁，抵达上海虹桥站后换乘上海地铁2号线或10号线。')
+        self.assertEqual(
+            kb_verify.verify_cross_city_isolation(draft, _req(q), TurnState(), self._route(), ()),
+            (),
+        )
+
+    def test_p2_1_legacy_sources_enforce_https_only(self) -> None:
+        batch = _build_harness_answer_block_v2(
+            binding=_binding('https-only'),
+            final_text='查看官方指南了解详情。',
+            sources=(
+                Source('s-http', 'Insecure HTTP Guide', 'http://insecure.example.com/guide'),
+                Source('s-js', 'Bad JS Link', 'javascript:alert(1)'),
+                Source('s-https', 'Official HTTPS Guide', 'https://official.example.gov.cn/guide'),
+            ),
+            cards=(),
+            reply_blocks=(),
+            place_refs={},
+            geo_resolution=None,
+            locale='zh',
+            now_utc=EVAL_NOW,
+        )
+        validated = validate_answer_block_v2_batch(batch, now=EVAL_NOW)
+        source_cards = [b for b in validated['blocks'] if b['kind'] == 'verified_link_card']
+        self.assertEqual(len(source_cards), 1)
+        self.assertEqual(source_cards[0]['label'], 'Official HTTPS Guide')
+
+    def test_p2_2_homonymous_non_hangzhou_west_lakes_zero_false_positive(self) -> None:
+        for q, draft_text in (
+            ('惠州有什么好玩的地方？', '惠州西湖风景优美，很适合傍晚散步。'),
+            ('福州有哪些免费公园？', '福州西湖公园免费开放，历史悠久。'),
+            ('扬州一日游推荐？', '扬州瘦西湖是著名景点，建议上午前往。'),
+        ):
+            with self.subTest(q=q):
+                probs = kb_verify.verify_cross_city_isolation(
+                    Draft(draft_text), _req(q), TurnState(), self._route(), (),
+                )
+                self.assertEqual(probs, (), (q, draft_text, probs))
+
+
 if __name__ == '__main__':
     unittest.main()
