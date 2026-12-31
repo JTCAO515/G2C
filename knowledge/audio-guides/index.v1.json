@@ -4,14 +4,14 @@
   "target_engine": "B114",
   "checked_on": "2026-12-30",
   "expires_on": "2027-06-30",
-  "total_cities": 15,
-  "total_tours": 39,
-  "total_waypoints": 336,
-  "total_audio_sec": 36989,
-  "total_audio_min": 616.5,
-  "total_wikidata_cc0_coords": 165,
-  "corpus_sha256": "40bf464fbd822a6e96fc48a20751577895150f77bbfb721cdcb341f9b5ca4b01",
-  "i18n_sha256": "d20cebb6191775da52e0093491dede093c104fbad440b3842cad6b133079e1f1",
+  "total_cities": 17,
+  "total_tours": 41,
+  "total_waypoints": 351,
+  "total_audio_sec": 38489,
+  "total_audio_min": 641.5,
+  "total_wikidata_cc0_coords": 174,
+  "corpus_sha256": "66e3d55fc7c403fbd521616ee7c2d6d7874f5c9741038856d81ddcbe8370b0da",
+  "i18n_sha256": "7cb0f8483e706f241ad44bf0c6aa91d1675ab0c72bb9a34e2b42dea21dfe8e00",
   "flagship_8lang_tours": [
     "tour_bj_forbidden_city",
     "tour_sh_bund",
@@ -27,7 +27,9 @@
     "tour_nj_zijinshan_ming_republic",
     "tour_zjj_yuanjiajie_tianzishan",
     "tour_lj_dayan_unesco_mufu",
-    "tour_hrb_central_street_sophia"
+    "tour_hrb_central_street_sophia",
+    "tour_qd_old_town_coast",
+    "tour_sy_tropical_coast_culture"
   ],
   "compliance": {
     "adr_0018_compliant": true,
@@ -275,6 +277,36 @@
       "official_only_tours": [],
       "total_audio_sec": 1996,
       "wikidata_cc0_coords": 7,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "qingdao",
+      "city_en": "Qingdao",
+      "city_zh": "青岛",
+      "pack_id": "kb33-audio-guide-qingdao",
+      "file": "qingdao-audio-guide.v1.json",
+      "sha256": "40e4169bb055d07b975c8d462b7e26b958e725ec42387525f21897b6920253ca",
+      "tours": 1,
+      "waypoints": 8,
+      "official_only_tours": [],
+      "total_audio_sec": 800,
+      "wikidata_cc0_coords": 3,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "sanya",
+      "city_en": "Sanya",
+      "city_zh": "三亚",
+      "pack_id": "kb33-audio-guide-sanya",
+      "file": "sanya-audio-guide.v1.json",
+      "sha256": "bb8265e23e63a6a1486fea11e8640c7d7acc9f41e610cae06686900ddb979469",
+      "tours": 1,
+      "waypoints": 7,
+      "official_only_tours": [],
+      "total_audio_sec": 700,
+      "wikidata_cc0_coords": 6,
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30"
     }
@@ -655,6 +687,102 @@
         "tour_hrb_central_street_sophia"
       ],
       "waypoints": 36,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "group": "audio-waved2-qdsy",
+      "language": "de",
+      "language_native_name": "Deutsch",
+      "tts_locale": "de-DE",
+      "pack_id": "kb49-audio-waved2-qdsy-de",
+      "file": "audio-waved2-qdsy.de.v1.json",
+      "sha256": "ed22b1cbb64c4024cd91b42f05dc2693444dc7de4543fe53ae93c042ae43283f",
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
+      "waypoints": 15,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "group": "audio-waved2-qdsy",
+      "language": "es",
+      "language_native_name": "Español",
+      "tts_locale": "es-ES",
+      "pack_id": "kb49-audio-waved2-qdsy-es",
+      "file": "audio-waved2-qdsy.es.v1.json",
+      "sha256": "e7c6c0fc0c4071c00808a9fe9ea32d8a1e6ccc54d5d974f133dd54a53a468505",
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
+      "waypoints": 15,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "group": "audio-waved2-qdsy",
+      "language": "fr",
+      "language_native_name": "Français",
+      "tts_locale": "fr-FR",
+      "pack_id": "kb49-audio-waved2-qdsy-fr",
+      "file": "audio-waved2-qdsy.fr.v1.json",
+      "sha256": "280957220fff3187c2000a836127f37d80bd2e3b31fcac3b945d93ff52b0b51c",
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
+      "waypoints": 15,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "group": "audio-waved2-qdsy",
+      "language": "ja",
+      "language_native_name": "日本語",
+      "tts_locale": "ja-JP",
+      "pack_id": "kb49-audio-waved2-qdsy-ja",
+      "file": "audio-waved2-qdsy.ja.v1.json",
+      "sha256": "a83fc665f7cf2aa7797c02fbadbc902eb50cd27b5bc9ddb74f8ea9bea2036ed3",
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
+      "waypoints": 15,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "group": "audio-waved2-qdsy",
+      "language": "ko",
+      "language_native_name": "한국어",
+      "tts_locale": "ko-KR",
+      "pack_id": "kb49-audio-waved2-qdsy-ko",
+      "file": "audio-waved2-qdsy.ko.v1.json",
+      "sha256": "2cff22b5d2909477512964a73874dbe9353c5eea09715101e707cb5fea6a7327",
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
+      "waypoints": 15,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "group": "audio-waved2-qdsy",
+      "language": "ru",
+      "language_native_name": "Русский",
+      "tts_locale": "ru-RU",
+      "pack_id": "kb49-audio-waved2-qdsy-ru",
+      "file": "audio-waved2-qdsy.ru.v1.json",
+      "sha256": "08bca9e89781f8009567fc4e361f66716cfd94844dd46351717e5e867ffc9306",
+      "tours": [
+        "tour_qd_old_town_coast",
+        "tour_sy_tropical_coast_culture"
+      ],
+      "waypoints": 15,
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30"
     }

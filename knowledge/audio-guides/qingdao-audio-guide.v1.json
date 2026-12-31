@@ -1,0 +1,568 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb33-audio-guide-qingdao",
+  "city": "qingdao",
+  "city_zh": "青岛",
+  "city_en": "Qingdao",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide created for Go2China. Venue admission tickets, museum entry fees, and Laoshan park shuttle fares are NOT included, and zero third-party partner or commission links appear in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含任何景区门票、博物馆门票或崂山观光车票，严格遵守商业中立原则，零合作返佣及第三方购票外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_qd_old_town_coast",
+      "city": "qingdao",
+      "title_zh": "青岛老城红瓦绿树与山海啤酒线：栈桥、圣弥厄尔教堂、八大关至崂山",
+      "title_en": "Qingdao Old Town, Red Roofs, Brewing Heritage & Laoshan Coast",
+      "subtitle_zh": "从百年栈桥回澜阁与圣弥厄尔教堂出发，登信号山俯瞰红瓦绿树，探访德国总督楼旧址、鲁迅公园礁石岸线、八大关万国建筑、登州路青岛啤酒博物馆，远望海上名山崂山",
+      "subtitle_en": "Trace Qingdao from century-old Zhanqiao Pier and St. Michael's Cathedral over Signal Hill and the Former German Governor's Residence to Lu Xun Park, Badaguan villas, Tsingtao Beer Museum, and coastal Laoshan.",
+      "primary_place_id": "pl_qd_st_michaels_cathedral",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含圣弥厄尔教堂室内参观、信号山旋转观景楼、德国总督楼旧址博物馆、青岛啤酒博物馆及崂山风景区门票与观光车票。栈桥、鲁迅公园与八大关街区免费开放；付费场馆请通过官方渠道实名购票并携带护照原件。",
+      "ticket_notice_en": "Independent GPS audio guide only — admissions for St. Michael's Cathedral interior, Signal Hill viewing tower, Former German Governor's Residence Museum, Tsingtao Beer Museum, and Laoshan Scenic Area are NOT included, with zero reseller links. Zhanqiao Pier, Lu Xun Park, and Badaguan streets are free public spaces; bring your original passport for ticketed venues.",
+      "recommended_duration_min": 240,
+      "walking_distance_km": 6.8,
+      "mobility_mode": "walking_plus_transit",
+      "difficulty": "moderate",
+      "waypoint_count": 8,
+      "total_audio_sec": 800,
+      "start_point_zh": "青岛栈桥南端回澜阁广场（近青岛站地铁口）",
+      "start_point_en": "Zhanqiao Pier & Huilan Pavilion Promenade (near Qingdao Railway Station Metro)",
+      "end_point_zh": "崂山风景区海岸山岳观景点（可乘地铁蓝谷快线接驳）",
+      "end_point_en": "Laoshan Scenic Area Coastal Mountain Overlook (reachable via Qingdao Metro Line 11 / transit)",
+      "official_sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728219.shtml",
+        "https://www.qingdao.gov.cn/yfqd/",
+        "https://www.tsingtaomuseum.com/",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.qingdao.old_town_coast.01_zhanqiao_pier",
+      "waypoint_id": "wp_qd_otc_01",
+      "tour_id": "tour_qd_old_town_coast",
+      "domain": "audio_guides",
+      "subtopic": "zhanqiao_pier_huilan_pavilion",
+      "city": "qingdao",
+      "cities": [
+        "qingdao"
+      ],
+      "order": 1,
+      "place_id": "pl_qd_zhanqiao",
+      "candidate_place_id": null,
+      "title_zh": "青岛栈桥与回澜阁：百年海堤与碧海蓝天的城市起点",
+      "title_en": "Zhanqiao Pier & Huilan Pavilion: Qingdao's Century-Old Seafront Icon",
+      "summary_zh": "站在伸入青岛湾四百四十米的百年栈桥上，解读清末军用码头如何蜕变为青岛城市徽章，并在回澜阁听涛远眺小青岛灯塔。",
+      "summary_en": "Walk out along the 440-meter Zhanqiao Pier into Qingdao Bay to learn how a late-Qing military jetty evolved into Qingdao's signature seafront landmark capped by the octagonal Huilan Pavilion.",
+      "coordinates": null,
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "从青岛火车站南行至太平路海滨，步入伸向海面的栈桥石堤，面向八角双檐的回澜阁收听。",
+      "walking_cue_en": "Walk south from Qingdao Railway Station to Taiping Road seafront and step onto Zhanqiao Pier facing the octagonal Huilan Pavilion.",
+      "script_en": "Welcome to Zhanqiao Pier, the unmistakable four-hundred-forty-meter stone jetty that stretches straight into the crisp blue waters of Qingdao Bay. Built in 1892 during the late Qing Dynasty, this structure did not begin as a leisure promenade at all. It was Qingdao's very first dedicated military supply pier, constructed to land artillery and provisions for coastal garrisons guarding Jiaozhou Bay. Over the decades that followed, storms battered the trestle and successive city administrations widened and reinforced it in granite, culminating in the early 1930s addition of Huilan Pavilion at the southern tip. Look closely at that gleaming octagonal pavilion: its double-tiered yellow glazed eaves and crimson pillars bring classic Chinese architectural symmetry right out into the Yellow Sea swells. If you visit between November and April, thousands of migratory black-headed gulls wheel right above the railings, turning the jetty into a living theater of wings and salt spray. Pause at the lotus-shaped lamps lining the walkway and gaze back toward the shoreline. You can immediately read Qingdao's urban DNA: granite seawalls, red terracotta roofs climbing terraced hillsides, and the twin spires of St. Michael's Cathedral rising just behind the old railway district. Take a deep breath of sea air, then head north along Zhongshan Road toward the cathedral plaza.",
+      "script_zh": "欢迎来到青岛最具辨识度的城市起点——青岛栈桥！脚下这道向青岛湾深处笔直延伸四百四十米的花岗岩长堤，始建于清光绪十八年，也就是公元一八九二年。它最初并非游人如织的观海步道，而是清政府在胶澳驻军时期修建的第一座专用军用装卸码头，用来运送海防炮台物资与军需补给。此后百余年间，栈桥历经风浪洗礼与多次拓宽加固，并于二十世纪三十年代初在南端增建了如今我们眼前这座八角重檐的“回澜阁”。仔细看回澜阁金黄色的琉璃瓦与朱红立柱，中国传统亭阁的典雅对称与黄海涌动的浪涛融为一体，成就了老青岛十景之首“飞阁回澜”。如果是在每年十一月至次年四月到访，成千上万只西伯利亚红嘴鸥会在桥栏上空盘旋起舞，与阵阵海风构成最鲜活的冬春画卷。站在莲花灯柱旁回望北岸，红瓦绿树顺着山势层层叠叠，远方圣弥厄尔教堂的双塔尖顶清晰可见。深吸一口清冽的海风，让我们沿中山路北行，走近老城的天际线地标。",
+      "insider_fact_or_story_en": "Zhanqiao Pier's silhouette with Huilan Pavilion has appeared on the iconic green-and-gold label of Tsingtao Beer for decades, making it one of China's most globally recognized coastal landmarks.",
+      "family_kid_hook_en": "Count the eight corners of Huilan Pavilion and see if you can spot the white lighthouse on Little Qingdao island twinkling across the bay to the east.",
+      "photo_spot_tip_en": "Step onto the sandy beach just east of the pier entrance at low tide to frame the entire 440-meter jetty leading cleanly to Huilan Pavilion.",
+      "applicability": {
+        "who": "All travelers starting a coastal heritage walk in old Qingdao",
+        "when": "Year-round; early morning offers calm light, while November to April brings flocks of migratory gulls",
+        "conditions": [
+          "Free public seafront promenade near Qingdao Railway Station Metro Lines 1 and 3",
+          "Sea breeze can be brisk even in spring and autumn"
+        ],
+        "limitations": [
+          "Huilan Pavilion interior hours vary by season and may close during high winds or storm surges",
+          "Audio guide only; no paid services included"
+        ]
+      },
+      "official_sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728219.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728219.shtml",
+          "publisher": "Qingdao Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official Qingdao municipal tourism briefing covering Zhanqiao Pier history, Huilan Pavilion, and public seafront access."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.qingdao.old_town_coast.02_st_michaels_cathedral",
+      "waypoint_id": "wp_qd_otc_02",
+      "tour_id": "tour_qd_old_town_coast",
+      "domain": "audio_guides",
+      "subtopic": "st_michaels_cathedral_zhejiang_road",
+      "city": "qingdao",
+      "cities": [
+        "qingdao"
+      ],
+      "order": 2,
+      "place_id": "pl_qd_st_michaels_cathedral",
+      "candidate_place_id": null,
+      "title_zh": "圣弥厄尔教堂：花岗岩双塔与老城波浪石板广场",
+      "title_en": "St. Michael's Cathedral: Granite Twin Spires Above Old Qingdao",
+      "summary_zh": "步入浙江路北端高坡广场，仰望一九三四年落成的哥特与罗马风融合花岗岩大教堂，了解其建筑工艺与老城街巷格局。",
+      "summary_en": "Climb the cobblestone slope of Zhejiang Road to stand before St. Michael's Cathedral, completed in 1934 from local granite in a striking Gothic-Romanesque synthesis.",
+      "coordinates": {
+        "lat": 36.06776,
+        "lng": 120.31536,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q2942408"
+      },
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "沿浙江路缓坡北行至肥城路交汇处，站在圣弥厄尔教堂南侧波浪形石板广场仰望双钟楼时收听。",
+      "walking_cue_en": "Walk uphill along Zhejiang Road to the open cobblestone plaza in front of St. Michael's Cathedral and look up at the twin bell towers.",
+      "script_en": "As you climb the gentle slope of Zhejiang Road, the narrow old-town lanes suddenly open onto a sunlit stone plaza dominated by St. Michael's Cathedral. Completed in 1934 and designed by German architect Alfred Fräbel, this monumental church is built primarily from local Laoshan granite and reinforced concrete, blending Romanesque solidity with soaring Gothic verticality. Look up at the twin bell towers rising fifty-six meters above the cobblestones, each crowned with a slender four-and-a-half-meter cross that once served as a daytime navigation reference for ships entering Qingdao Bay. Notice the warm cream plaster walls contrasting with the reddish-brown tiled roofs and the large circular rose window centered above the triple arched portals. Inside, soaring vaulted ceilings, tall clerestory windows, and vivid frescoes create a serene acoustic hall that still hosts regular services and choral music. Step back across the wave-patterned stone paving outside and observe how the plaza functions as old Qingdao's living room: wedding photographers, local sketch artists, and coffee drinkers gather around the surrounding courtyard lanes known as Liyuan, Qingdao's historic two-story residential compounds that fused Shandong courtyard living with European street facades. From here, wind east up the hillside toward Signal Hill Park.",
+      "script_zh": "沿着浙江路缓缓向上，原本紧凑的老城街巷豁然开朗，一座气势恢宏的花岗岩双塔建筑映入眼帘——这便是俗称“浙江路天主教堂”的圣弥厄尔教堂。教堂由德国建筑师毕娄哈设计，于一九三四年正式落成，主体采用青岛本地出产的崂山花岗岩与钢筋混凝土筑造，将罗马风的厚重石墙与哥特式高耸向上的线条巧妙融合。抬头仰望两座高达五十六米的对称钟楼，塔顶各自矗立着四点五米高的十字架，当年曾是驶入青岛湾商船最醒目的陆上航标。再看正立面米黄色墙面与红褐色屋瓦的温暖对比，以及三座半圆券门正上方精美的圆形玫瑰花窗。若购票入内参观，高挑的穹顶、彩绘玻璃与宽阔的中厅声场令人瞬间沉静。退后几步站在广场波浪纹石板上环顾四周，你会发现这里也是青岛老城最生动的公共客厅，周边保留着极具地方特色的“里院”街区——将山东传统合院生活与欧式临街立面融为一体。欣赏完双塔轮廓，我们向东攀登信号山公园。",
+      "insider_fact_or_story_en": "Built with local granite quarried near Laoshan, the cathedral's 56-meter twin towers remained the tallest man-made structure in Qingdao for decades after 1934.",
+      "family_kid_hook_en": "Look closely at the big circular rose window above the main doors—how many petal-like stone segments can you count?",
+      "photo_spot_tip_en": "Stand at the lower southern edge of the cobblestone square along Zhejiang Road to capture both 56-meter spires completely framed by the historic street.",
+      "applicability": {
+        "who": "Architecture lovers, photographers, and cultural walkers exploring old Qingdao",
+        "when": "Morning light illuminates the southern facade cleanly; outdoor plaza is open 24 hours",
+        "conditions": [
+          "Outdoor cobblestone plaza is free to visit",
+          "Interior entry requires a small on-site or official ticket and respectful quiet attire"
+        ],
+        "limitations": [
+          "Interior visiting hours pause during scheduled religious services",
+          "Audio guide only; cathedral admission is NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.qingdao.gov.cn/yfqd/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.qingdao.gov.cn/yfqd/",
+          "publisher": "Qingdao Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official Qingdao heritage guide covering St. Michael's Cathedral on Zhejiang Road and the historic old-town district."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.qingdao.old_town_coast.03_signal_hill_park",
+      "waypoint_id": "wp_qd_otc_03",
+      "tour_id": "tour_qd_old_town_coast",
+      "domain": "audio_guides",
+      "subtopic": "signal_hill_panoramic_red_roofs",
+      "city": "qingdao",
+      "cities": [
+        "qingdao"
+      ],
+      "order": 3,
+      "place_id": "pl_qd_xinhaoshan",
+      "candidate_place_id": null,
+      "title_zh": "信号山公园：三座红蘑菇楼与“红瓦绿树、碧海蓝天”全景",
+      "title_en": "Signal Hill Park: 360-Degree Views of Qingdao's Red Roofs and Bay",
+      "summary_zh": "登上九十八米高的信号山，解读近代海上旗语通信历史，并在三座红色圆顶观景楼俯瞰青岛老城与胶州湾全景。",
+      "summary_en": "Ascend 98-meter Signal Hill to discover its maritime flag-signaling past and take in the sweeping 360-degree panorama of terracotta roofs, pine canopies, and Jiaozhou Bay.",
+      "coordinates": null,
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "沿龙山路步入信号山公园，拾级登上山顶三座红色圆顶观景楼周边平台时收听。",
+      "walking_cue_en": "Enter Signal Hill Park off Longshan Road and climb the shaded stone steps to the summit terrace beneath the three red-domed viewing pavilions.",
+      "script_en": "Catch your breath at the summit of Signal Hill, a compact granite knoll rising just ninety-eight meters above sea level yet commanding the most celebrated panoramic view in all of Qingdao. The hill earned its name in the late nineteenth century, when maritime authorities erected a signal station here to hoist colored flags and storm-warning balls visible to ships anchored across Jiaozhou Bay. Today, three unmistakable red-tiled domes—affectionately nicknamed the Three Red Mushrooms by locals—crown the hilltop, echoing the torches and signal beacons of old. Step onto the upper terrace or the slow-turning observation floor and sweep your gaze in a full circle. Below you unfolds the famous eight-character portrait of Qingdao: red tiles, green trees, azure sea, and blue sky. Look southwest to spot the twin granite spires of St. Michael's Cathedral you just left behind; turn slightly south to find the green-verdigris roof of the Former German Governor's Residence nestled among pines; and trace the curved coastline east toward Little Qingdao and the modern skyline beyond. Because Qingdao's historic preservation rules protect low-rise silhouettes in this core hillside zone, the view from Signal Hill feels remarkably intact. Descend the southern path now straight toward the Governor's Residence Museum.",
+      "script_zh": "登上这座海拔仅九十八米的花岗岩小山，你便占据了俯瞰青岛老城最经典的黄金视角——信号山公园。清末开埠以后，港务与气象部门曾在此设立旗语信号台，通过悬挂不同颜色的旗帜与风球，向胶州湾内往来船只传递潮汐、天气与进出港指令，“信号山”由此得名。如今山顶矗立着三座造型别致的红色圆顶建筑，当地人亲切地称它们为“三座红蘑菇楼”，设计灵感正源自古代烽火与航海信号灯。站在山顶平台或购票登上缓慢旋转的观景楼，三百六十度环视四周，康有为笔下“红瓦绿树、碧海蓝天”的青岛画卷瞬间铺陈在眼前：西南方是刚才造访的圣弥厄尔教堂双塔，正南松林间隐现德国总督楼旧址的绿色铜顶，顺着蜿蜒海岸向东望去，小青岛、汇泉湾与现代新城天际线依次展开。得益于青岛对历史城区天际线的严格保护，这片起伏错落的红瓦海洋至今依然完整动人。顺着南坡绿荫下行，下一站就是德国总督楼旧址博物馆。",
+      "insider_fact_or_story_en": "Signal Hill's central observation tower rotates a full 360 degrees in roughly twenty minutes, letting visitors view every bay and historic landmark without changing seats.",
+      "family_kid_hook_en": "Pretend you are a harbor lookout a century ago: can you spot the ocean bay, the twin church spires, and the red-roofed houses from the summit?",
+      "photo_spot_tip_en": "Visit in the late afternoon when warm side-light makes the terracotta rooftops glow vividly against the deep blue Yellow Sea.",
+      "applicability": {
+        "who": "Sightseers, photographers, and first-time visitors wanting an orientation view of Qingdao",
+        "when": "Clear mornings or late afternoons offer the sharpest coastal visibility",
+        "conditions": [
+          "Park grounds are free to enter (advance reservation may be requested during peak holidays)",
+          "The rotating observation dome requires a separate small official ticket"
+        ],
+        "limitations": [
+          "Involves stone staircases; wear comfortable walking shoes",
+          "Audio guide only; rotating tower admission is NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202601/t20260104_10431978.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202601/t20260104_10431978.shtml",
+          "publisher": "Qingdao Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official Qingdao tourism guide to Signal Hill Park, its maritime signaling heritage, and panoramic hilltop views."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.qingdao.old_town_coast.04_former_german_governors_residence",
+      "waypoint_id": "wp_qd_otc_04",
+      "tour_id": "tour_qd_old_town_coast",
+      "domain": "audio_guides",
+      "subtopic": "former_german_governors_residence_museum",
+      "city": "qingdao",
+      "cities": [
+        "qingdao"
+      ],
+      "order": 4,
+      "place_id": "pl_qd_diguo_zongdu",
+      "candidate_place_id": null,
+      "title_zh": "青岛德国总督楼旧址博物馆：花岗岩城堡与百年建筑工艺",
+      "title_en": "Former German Governor's Residence Museum: Granite Castle on the Slope",
+      "summary_zh": "步入龙山路二十六号，赏析一九〇七年落成的德式古堡建筑立面、不对称山墙与精细木作，读懂近代青岛的城市建设史。",
+      "summary_en": "Stand before this 1907 granite mansion on the southern slope of Signal Hill to examine its asymmetric gables, Jugendstil woodwork, and complex role in modern Qingdao's history.",
+      "coordinates": null,
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "沿龙山路行至二十六号院门前，仰望背依信号山、坐北朝南的黄色花岗岩古堡主楼时收听。",
+      "walking_cue_en": "Pause outside 26 Longshan Road in front of the stately yellow-and-granite hillside mansion backed by Signal Hill.",
+      "script_en": "Nestled against the forested southern slope of Signal Hill stands one of the most architecturally intricate historic residences in China: the Former German Governor's Residence, known locally as the Yingbin Guan, or State Guesthouse. Constructed between 1905 and 1907 to the designs of architect Werner Lazarowicz, the four-story mansion fuses German historicist castle motifs with Art Nouveau, or Jugendstil, detailing. Study the exterior carefully before stepping inside. Rather than symmetrical classical walls, the facade plays with rough-hewn local granite boulders at the base, warm ochre stucco above, steeply pitched gables, and a striking asymmetrical roofscape. Notice how no two sides of the building look quite the same, and how oversized granite quoins frame the corners like an alpine fortress overlooking the sea. Inside, thirty rooms preserve original century-old craftsmanship, including carved oak staircases, ceramic tile fireplaces, brass hardware, and a grand reception hall with coffered ceilings. Over the twentieth century, the building witnessed dramatic historical shifts—from colonial administration to municipal offices and later a state guesthouse hosting notable Chinese and international figures. Today it operates as a dedicated architectural heritage museum. After exploring its gardens, stroll downhill toward the rocky shoreline of Lu Xun Park.",
+      "script_zh": "背靠信号山葱郁松林、坐北朝南而建的这座四层古堡式宅邸，便是青岛极具代表性的近代建筑遗产——青岛德国总督楼旧址博物馆，老青岛人也习惯称它为“迎宾馆”。主楼始建于一九〇五年、落成于一九〇七年，由建筑师拉查鲁维茨设计，将德国威廉时代的古堡风格与新艺术运动细节大胆融合。步入馆前不妨先细看外立面：建筑摒弃了呆板的对称布局，底部以粗犷厚重的青岛本地花岗岩巨石砌筑，中上部饰以温暖的鹅黄色拉毛墙面，搭配高低错落的山墙与陡峭红瓦屋顶，从东、南、西、北四个方向观看，立面线条各不相同。室内三十余间展厅至今完好保存着百余年前的精良工艺，包括雕花橡木楼梯、彩色釉面壁炉、黄铜门窗五金以及气度非凡的木格穹顶大厅。一个多世纪以来，这座建筑先后历经殖民总督官邸、市政办公场所与国宾馆等角色变迁，如今作为建筑历史博物馆面向公众开放。参观完庭院，让我们一路向南走向鲁迅公园的礁石海岸。",
+      "insider_fact_or_story_en": "Built with granite cut directly from Qingdao's surrounding hills, the mansion cost 850,000 gold marks in 1907—an astronomical sum that reportedly sparked criticism back in Berlin.",
+      "family_kid_hook_en": "Look at the huge jagged stone blocks around the bottom of the house—they were shaped to make the mansion look like a storybook castle perched above the ocean.",
+      "photo_spot_tip_en": "Photograph the southern facade from the lower garden terrace so the granite archway, steep gables, and green pine backdrop align in one clean frame.",
+      "applicability": {
+        "who": "History and architecture enthusiasts exploring Qingdao's early 20th-century heritage",
+        "when": "Open Tuesday to Sunday (typically closed Mondays except public holidays); morning visits are quieter",
+        "conditions": [
+          "Official museum admission ticket required for interior rooms",
+          "Original passport recommended for ticket verification"
+        ],
+        "limitations": [
+          "Photography restrictions may apply in select interior exhibition rooms",
+          "Audio guide only; museum ticket is NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/jgxx/202112/t20211210_3982147.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/jgxx/202112/t20211210_3982147.shtml",
+          "publisher": "Qingdao Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official Qingdao museum directory entry for the Former German Governor's Residence Museum on Longshan Road."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.qingdao.old_town_coast.05_luxun_park_coast",
+      "waypoint_id": "wp_qd_otc_05",
+      "tour_id": "tour_qd_old_town_coast",
+      "domain": "audio_guides",
+      "subtopic": "luxun_park_red_reefs_black_pines",
+      "city": "qingdao",
+      "cities": [
+        "qingdao"
+      ],
+      "order": 5,
+      "place_id": "pl_qd_luxun_gongyuan",
+      "candidate_place_id": null,
+      "title_zh": "鲁迅公园与滨海红礁：黑松翠柏与小青岛琴屿飘灯",
+      "title_en": "Lu Xun Park & Red Reefs: Black Pines Along the Rocky Shore",
+      "summary_zh": "漫步莱阳路滨海栈道，欣赏赤褐色海蚀礁石、苍劲黑松与古典石亭，隔海远眺小青岛白色灯塔的典雅剪影。",
+      "summary_en": "Stroll the cliffside boardwalk of Lu Xun Park among wind-sculpted black pines and reddish-brown granite reefs while gazing across the water to Little Qingdao's white lighthouse.",
+      "coordinates": null,
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "从莱阳路步入鲁迅公园滨海木栈道，面向赤褐色礁石岸线与西侧小青岛灯塔时收听。",
+      "walking_cue_en": "Follow the coastal walkway along Laiyang Road into Lu Xun Park, pausing beside the reddish-brown sea reefs facing Little Qingdao island.",
+      "script_en": "Step down from the hillside onto the breezy coastal strip of Lu Xun Park, a kilometer-long ribbon of granite cliffs, gnarled Japanese black pines, and traditional stone pavilions hugging Huiquan Bay. Laid out in 1929 and renamed in 1950 to honor the great modern Chinese writer Lu Xun, this park showcases a completely different side of Qingdao from the European plazas uphill. Here, classic Chinese garden aesthetics meet raw maritime geology. Notice the striking reddish-brown boulders tumbling into the surf below the boardwalk: these are weathered granite reefs sculpted by millennia of Yellow Sea tides, creating natural tide pools where local children search for tiny crabs at low water. Follow the winding stone paths beneath twisted pine branches bent permanently inland by decades of sea gales. Look just across the narrow channel to the west and you will spot Little Qingdao—also called Qinyu, or Lute Island, because its silhouette resembles an ancient Chinese guqin zither. Its slender octagonal white marble lighthouse, built in 1904, still flashes across the bay at dusk. Pause on a stone bench to listen to the rhythmic crash of waves against the reefs, then continue east along the bay toward the leafy avenues of Badaguan.",
+      "script_zh": "顺着山势下行至莱阳路海滨，眼前这条绵延近一公里的礁石绿带便是青岛最富诗意的海滨公园——鲁迅公园。公园始建于一九二九年，一九五〇年为纪念现代文学巨匠鲁迅先生而更名。与老城山坡上的欧式建筑截然不同，这里展现了中国传统园林与海蚀地貌相融的独特意境：赤褐色的花岗岩礁石层层叠叠探入碧海，退潮时留下清澈的潮汐水洼；苍劲的黑松长年迎着海风生长，枝干自然向陆地方向倾斜，与掩映其间的琉璃瓦石亭构成一幅天然水墨长卷。沿着海滨栈道向西望去，隔水相望的便是形似古代七弦琴的“小青岛”，又称琴屿。岛上矗立着建于一九〇四年的白色八角形大理石灯塔，每当暮色四合，灯塔光影与海面波光交织，正是著名的“琴屿飘灯”。不妨在礁石旁的石凳小憩片刻，聆听海浪拍岸的节拍，随后继续向东漫步前往绿荫如盖的八大关。",
+      "insider_fact_or_story_en": "Lu Xun Park's cliffside boardwalk connects seamlessly with Qingdao's continuous coastal trail, allowing walkers to trace Huiquan Bay all the way toward Badaguan.",
+      "family_kid_hook_en": "At low tide, peer safely from the stone steps into the clear rock pools—you might spot tiny hermit crabs, sea snails, and darting minnows.",
+      "photo_spot_tip_en": "Frame the twisted dark-green black pine branches in the foreground with the reddish-brown reefs and Little Qingdao's white lighthouse behind.",
+      "applicability": {
+        "who": "Walkers, families, and coastal scenery lovers",
+        "when": "Open 24 hours; early morning and golden hour before sunset are most atmospheric",
+        "conditions": [
+          "Free public coastal park with paved walkways and stone steps",
+          "Adjacent to Huiquan Bay and Qingdao Underwater World"
+        ],
+        "limitations": [
+          "Reefs can be slippery when wet; stay on marked boardwalks during high tide or strong swells",
+          "Audio guide only; no paid services included"
+        ]
+      },
+      "official_sources": [
+        "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520363.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520363.shtml",
+          "publisher": "Qingdao Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official Qingdao parks directory entry for Lu Xun Park highlighting its coastal reefs, black pines, and free public access."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.qingdao.old_town_coast.06_badaguan_scenic_area",
+      "waypoint_id": "wp_qd_otc_06",
+      "tour_id": "tour_qd_old_town_coast",
+      "domain": "audio_guides",
+      "subtopic": "badaguan_villas_tree_lined_avenues",
+      "city": "qingdao",
+      "cities": [
+        "qingdao"
+      ],
+      "order": 6,
+      "place_id": "pl_qd_badaguan",
+      "candidate_place_id": null,
+      "title_zh": "八大关风景区：一关一树与“万国建筑博览馆”",
+      "title_en": "Badaguan Scenic Area: Tree-Lined Avenues & Garden Villas",
+      "summary_zh": "穿行以长城关隘命名的宁静林荫道，赏析花石楼、公主楼等多元风格花园洋房，感受四季变换的植物景观规划。",
+      "summary_en": "Wander the tranquil avenues named after historic Great Wall passes, where each street features its own signature tree species framing early 20th-century garden villas.",
+      "coordinates": null,
+      "trigger_radius_m": 70,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "步入八大关居庸关路或韶关路林荫道，在掩映于树影与石墙间的花园洋房区缓步前行时收听。",
+      "walking_cue_en": "Enter Badaguan along Juyongguan Road or Shaoguan Road, strolling beneath the overarching tree canopy past walled garden villas.",
+      "script_en": "Welcome to Badaguan, Qingdao's leafy garden-villa sanctuary often celebrated as an open-air museum of world architecture. The name literally means Eight Great Passes, referring to the historic Great Wall fortresses—such as Shanhaiguan, Jiayuguan, and Juyongguan—after which these quiet crisscrossing avenues were named in the 1930s. What makes Badaguan extraordinary is not just the architecture, but the botanical urban planning behind it. Landscape designers assigned each avenue its own signature tree so the entire district transforms with the seasons: Shaoguan Road bursts into pink peach blossoms in spring, Zhengyangguan Road glows with crape myrtle in summer, and Juyongguan Road turns into a golden tunnel of ginkgo leaves every autumn. Behind low granite garden walls stand more than two hundred historic villas blending European cottage, Nordic timber, Mediterranean stucco, and traditional Chinese courtyard touches. Down at the rocky cape by Second Bathing Beach stands the stone-turreted Huashi Lou, built in the early 1930s with Gothic and medieval castle details overlooking the surf. Because heavy commercial traffic is restricted here, you can hear birdsong and distant waves between the trees. From Badaguan, take a short metro or bus ride north to Dengzhou Road for Qingdao's world-famous brewing story.",
+      "script_zh": "欢迎步入被誉为“万国建筑博览馆”的八大关风景区。这片依山傍海的幽静街区兴建于二十世纪三十年代，因纵横交错的十条主要道路多以中国古代长城著名关隘命名——如山海关路、嘉峪关路、居庸关路与韶关路——而得名“八大关”。令八大关声名远播的，不仅是两百余座风格各异的历史花园洋房，更是精妙绝伦的“一关一树”植物景观规划：春日韶关路碧桃盛放，盛夏正阳关路紫薇如云，深秋居庸关路则化作满地碎金的银杏长廊，四季移步换景。低矮的花岗岩院墙之内，欧式坡顶、北欧木构、地中海拱廊与中国庭院细节和谐共存，临海岬角处的花石楼更以哥特式石砌塔楼直面第二海水浴场的碧波。由于街区限制大型商业车流，林荫道间常年回荡着鸟鸣与隐约潮声，是青岛最适合放慢脚步的城市绿洲。游览完八大关，让我们乘车或地铁北上登州路，探访闻名世界的青岛啤酒博物馆。",
+      "insider_fact_or_story_en": "Each main avenue in Badaguan was planted with a distinct ornamental tree species in the 1930s so that every season highlights a different street in full bloom or foliage.",
+      "family_kid_hook_en": "Play an architecture spy game as you walk: see how many different roof shapes—pointed turrets, round arches, or red tiled gables—you can spot over the garden walls.",
+      "photo_spot_tip_en": "Walk down Juyongguan Road in autumn for golden ginkgo canopies, or head to the coastal seawall below Huashi Lou for dramatic cliff-and-castle silhouettes.",
+      "applicability": {
+        "who": "All visitors, walkers, architecture fans, and families",
+        "when": "Year-round; spring blossoms (April) and autumn ginkgo foliage (November) are peak seasons",
+        "conditions": [
+          "Public tree-lined avenues and coastal paths are completely free to explore",
+          "Individual historic villas such as Huashi Lou or Princess House require separate small official tickets"
+        ],
+        "limitations": [
+          "Respect private residential courtyards marked as non-public",
+          "Audio guide only; villa interior tickets are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521991.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521991.shtml",
+          "publisher": "Qingdao Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official Qingdao heritage guide to Badaguan Scenic Area, its Great Wall pass street names, and seasonal botanical avenues."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.qingdao.old_town_coast.07_tsingtao_beer_museum",
+      "waypoint_id": "wp_qd_otc_07",
+      "tour_id": "tour_qd_old_town_coast",
+      "domain": "audio_guides",
+      "subtopic": "tsingtao_beer_museum_1903_brewery",
+      "city": "qingdao",
+      "cities": [
+        "qingdao"
+      ],
+      "order": 7,
+      "place_id": "pl_qd_tsingtao_beer_museum",
+      "candidate_place_id": null,
+      "title_zh": "青岛啤酒博物馆：一九〇三红砖老厂房与崂山泉水酿造史",
+      "title_en": "Tsingtao Beer Museum: 1903 Red-Brick Brewery & Laoshan Spring Craft",
+      "summary_zh": "走进登州路五十六号百年红砖厂房，探寻一九〇三年建厂至今的铜制糖化锅、百年电机与青岛街头鲜啤文化。",
+      "summary_en": "Step into the 1903 red-brick brewhouse at 56 Dengzhou Road to see vintage copper mash tuns, century-old Siemens motors, and the roots of Qingdao's iconic street-side beer culture.",
+      "coordinates": {
+        "lat": 36.07889,
+        "lng": 120.34139,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q15914948"
+      },
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "抵达登州路五十六号青岛啤酒博物馆红砖老厂门前广场，感受空气中淡淡的麦芽香气时收听。",
+      "walking_cue_en": "Arrive at the red-brick courtyard of Tsingtao Beer Museum at 56 Dengzhou Road, taking in the warm malt aroma drifting from the historic brewhouse.",
+      "script_en": "Follow the unmistakable warm aroma of roasted malt to 56 Dengzhou Road, the birthplace of Tsingtao Beer. Founded in 1903 as the Anglo-German Brewery Company, this red-brick industrial complex has been brewing continuously on the very same site for more than a century. Why did early brewers choose Qingdao? The secret lay in the hills just east of the city: pure, soft mineral spring water filtering down from Laoshan granite, paired with a cool maritime climate ideal for bottom-fermenting lager. Inside the museum's Hall A, original 1903 red-brick masonry and timber trusses house historic photographs, vintage bottle labels, and early brewing ledgers that trace how a coastal port brewery grew into a global icon. Cross into Hall B to see the museum's mechanical treasures: gleaming copper mash tuns, open fermentation vats, and a 1896 Siemens electric motor that still runs smoothly after more than a century of service. Just outside on Dengzhou Road, you will spot a uniquely Qingdao summer ritual—locals carrying home fresh draft beer in clear plastic bags straight from neighborhood taps to pair with stir-fried clams. After exploring the brewery, our final chapter looks east to the granite peaks that gave Qingdao both its stone and its water: Laoshan.",
+      "script_zh": "循着空气中隐约飘散的焦香麦芽气息，我们来到登州路五十六号——中国近代啤酒工业的活化石，青岛啤酒博物馆。这座红砖厂房始建于一九〇三年，由英德商人合资创立，历经一百二十余年风雨，至今仍在原址保留着生生不息的酿造血脉。当年的酿酒师之所以选址青岛，核心秘密在于城东崂山花岗岩深处渗出的清冽软质山泉水，再配合湿润凉爽的海洋性气候，成为酿造拉格啤酒的天然绝配。步入博物馆 A 馆，百年红砖墙与老木梁间陈列着珍贵的老商标、历史账簿与建厂影像；转入 B 馆，映入眼帘的是闪亮的百年铜制糖化锅、老式发酵池，以及一台产自一八九六年、至今仍能平稳运转的西门子古董电机。走出厂区步入登州路啤酒街，你还能见到极具烟火气的青岛日常——市民手提装满新鲜散啤的透明塑料袋，配上一盘辣炒蛤蜊。告别老厂房，最后一站让我们向东远望孕育了青岛山泉与花岗岩的海上名山——崂山。",
+      "insider_fact_or_story_en": "Tsingtao Beer won a gold medal at the Munich International Exposition in 1906—just three years after the Dengzhou Road brewery opened its doors.",
+      "family_kid_hook_en": "Inside the vintage workshop, look for the giant shiny copper kettles and the tilted 'Drunken House' room that tricks your sense of balance without a single drop of beer!",
+      "photo_spot_tip_en": "Capture the 1903 red-brick brewhouse facade with its classic arched windows from the main courtyard before entering Hall A.",
+      "applicability": {
+        "who": "Culture, industrial heritage, and culinary travelers (minors welcome with non-alcoholic museum experience)",
+        "when": "Open daily year-round; weekday mornings are less crowded than afternoon tour peaks",
+        "conditions": [
+          "Official museum admission ticket required via Tsingtao Beer Museum official channels",
+          "Accessible via Qingdao Metro Line 2 Lijin Road Station"
+        ],
+        "limitations": [
+          "Alcoholic tastings are strictly for legal-age adults (18+ in China)",
+          "Audio guide only; museum admission ticket is NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.tsingtaomuseum.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.tsingtaomuseum.com/",
+          "publisher": "Tsingtao Beer Museum",
+          "tier": "S1",
+          "excerpt": "Official Tsingtao Beer Museum portal detailing the 1903 historic brewery site at 56 Dengzhou Road, exhibition halls, and visitor information."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.qingdao.old_town_coast.08_laoshan_scenic_area",
+      "waypoint_id": "wp_qd_otc_08",
+      "tour_id": "tour_qd_old_town_coast",
+      "domain": "audio_guides",
+      "subtopic": "laoshan_coastal_granite_taoism",
+      "city": "qingdao",
+      "cities": [
+        "qingdao"
+      ],
+      "order": 8,
+      "place_id": "pl_qd_laoshan_scenic_area",
+      "candidate_place_id": null,
+      "title_zh": "崂山风景区：海上名山第一与道教祖庭山海画卷",
+      "title_en": "Laoshan Scenic Area: Granite Peaks Rising Straight from the Sea",
+      "summary_zh": "抵达青岛东部海岸的崂山风景区，领略海拔一一三二米巨峰拔海而起的雄奇地貌，了解全真道教历史与崂山绿茶文化。",
+      "summary_en": "Conclude your Qingdao journey at Laoshan, China's highest coastal mountain range, where 1,132-meter granite peaks plunge directly into the Yellow Sea amid ancient Taoist temples and terraced tea gardens.",
+      "coordinates": {
+        "lat": 36.17722,
+        "lng": 120.62667,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q29633370"
+      },
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "抵达崂山风景区游客服务中心或沿海观景步道，仰望拔海而起的花岗岩群峰与蔚蓝海湾时收听。",
+      "walking_cue_en": "Pause at the Laoshan Scenic Area coastal overlook or visitor plaza, gazing up where steep granite cliffs rise straight out of the Yellow Sea.",
+      "script_en": "Our Qingdao journey culminates where mountains and ocean collide in dramatic fashion: Laoshan Scenic Area, celebrated in classical Chinese travelogues as the First Famous Mountain on the Sea. Rising to one thousand one hundred thirty-two meters at its main Jufeng summit, Laoshan is the highest peak along China's entire continental coastline. Look at the pale, sculpted granite spires jutting through swirling sea mist—this is the very rock that built St. Michael's Cathedral and the Governor's Residence back in town, and the aquifer that feeds Qingdao's famous spring water. For more than two millennia, Laoshan has also been a premier cradle of Chinese Taoism. Along the southern coastal cliffs sits Taiqing Palace, whose origins trace back over two thousand years, sheltered beneath ancient camellias and cypresses facing the surf. In the misty valleys between the rocks, local farmers cultivate hardy Laoshan green tea, prized for its sweet, nutty aroma shaped by cool ocean fog and long winter dormancy. Whether you choose the dramatic coastal cliffs of Yangkou, the waterfalls of Jiushui, or the ancient courtyards of Taiqing, take a moment to absorb the scale of mountain and sea. Thank you for exploring Qingdao with us!",
+      "script_zh": "青岛山海之旅的压轴篇章，落在古人赞誉“海上名山第一”的崂山风景区。主峰巨峰海拔一千一百三十二点七米，是中国漫长大陆海岸线上拔海而起的最高山峰。抬头仰望云雾缭绕间如刀削斧劈的淡色花岗岩奇峰——刚才我们在老城见到的圣弥厄尔教堂石墙、德国总督楼基座，以及酿造青岛啤酒的清冽山泉，追根溯源都来自眼前这座雄奇大山。两千多年来，崂山更是中国道教文化的重要发祥地之一，面朝碧海的太清宫背山面水，院内古柏参天、耐冬花红，自古吸引着无数文人墨客与求道者踏浪寻幽。在山海雾气滋养的向阳坡谷间，茶农们还培育出叶片厚实、豆香馥郁的崂山绿茶，因越冬生长期长而风味格外甘醇。无论你接下来选择探访仰口的海天奇石、九水的清溪飞瀑，还是太清的千年古观，都请放慢脚步，尽情感受山海相拥的辽阔气度。感谢一路同行，祝你在青岛旅途愉快！",
+      "insider_fact_or_story_en": "Laoshan's Jufeng peak (1,132.7 meters) is the highest mountain rising directly along mainland China's coastline, creating a dramatic microclimate of sea fog and granite springs.",
+      "family_kid_hook_en": "Look up at the giant granite boulders stacked along the ridges—locals have given them playful names based on animals and legends. What shapes can you spot in the rocks?",
+      "photo_spot_tip_en": "Along the coastal road toward Taiqing or Yangkou, frame the winding shoreline cliffs with fishing villages below and misty granite peaks towering behind.",
+      "applicability": {
+        "who": "Nature lovers, hikers, and cultural travelers taking a half-day or full-day excursion from downtown Qingdao",
+        "when": "Year-round; spring blossoms, autumn clear skies, and misty summer mornings each offer distinct views",
+        "conditions": [
+          "Accessible via Qingdao Metro Line 4 (Dahedong) or Line 11 (Beijiushui) plus official scenic shuttle buses",
+          "Separate sub-routes (Jufeng, Taiqing, Yangkou, Jiushui) require official park tickets and shuttle passes"
+        ],
+        "limitations": [
+          "Mountain weather changes rapidly; bring a light windbreaker and sturdy shoes",
+          "Audio guide only; Laoshan scenic admission and shuttle tickets are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml",
+          "publisher": "Qingdao Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official Qingdao tourism information for Laoshan Scenic Area covering its coastal granite peaks, Taoist heritage, and visitor routes."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}
