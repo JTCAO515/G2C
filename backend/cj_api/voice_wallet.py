@@ -236,6 +236,10 @@ class VoiceWalletConflictError(VoiceWalletError):
     """Raised on conflicting idempotency replay or cross-account Apple transaction_id reuse."""
 
 
+class VoiceWalletExpiredGrantError(VoiceWalletError):
+    """Raised when attempting to credit an already-expired Trip Pass or historical StoreKit 2 top-up."""
+
+
 class InsufficientVoiceBalanceError(VoiceWalletError):
     """Raised when a strict voice debit exceeds available seconds (never blocks SOS/text)."""
 
@@ -249,6 +253,10 @@ class VoiceSessionNotFoundError(LookupError):
 
 class VoiceSessionStateError(VoiceWalletError):
     """Raised on invalid voice session state transition or non-monotonic counter update."""
+
+
+class VoiceSessionCapExceededError(VoiceSessionStateError):
+    """Raised when strict call billing exceeds the session's authorized `max_session_seconds` ceiling."""
 
 
 # ---------------------------------------------------------------------------
@@ -467,6 +475,23 @@ class VoiceLedgerEntry:
 
 
 @dataclass(frozen=True)
+class VoiceLotRecord:
+    lot_id: str
+    account_id: str
+    bucket: Literal['trip_pass', 'iap_topup']
+    source_type: Literal['trip_pass_grant', 'iap_topup_30m', 'iap_topup_120m']
+    source_ledger_id: str
+    apple_transaction_id: str | None
+    entitlement_id: str | None
+    initial_seconds: int
+    remaining_seconds: int
+    expires_at: datetime
+    revoked_at: datetime | None
+    created_at: datetime
+    updated_at: datetime
+
+
+@dataclass(frozen=True)
 class VoiceSessionRecord:
     session_id: str
     account_id: str
@@ -481,6 +506,7 @@ class VoiceSessionRecord:
     started_at: datetime
     ended_at: datetime | None
     updated_at: datetime
+    is_trial_only: bool = False
 
     def to_public_dict(self) -> dict[str, Any]:
         return {
@@ -492,6 +518,7 @@ class VoiceSessionRecord:
             'micro_usd_cost': self.micro_usd_cost,
             'status': self.status,
             'max_session_seconds': self.max_session_seconds,
+            'is_trial_only': self.is_trial_only,
             'end_reason': self.end_reason,
             'started_at': self.started_at.isoformat(),
             'ended_at': self.ended_at.isoformat() if self.ended_at else None,
@@ -686,6 +713,74 @@ def _compute_priority_debit(
     return next_wallet, target, d_free, d_pass, d_topup
 
 
+def _recompute_snapshot_from_lots(
+    *,
+    account_id: str,
+    free_seconds_remaining: int,
+    free_trial_granted_at: datetime | None,
+    lots: Sequence[VoiceLotRecord],
+    updated_at: datetime,
+    now: datetime,
+) -> VoiceWalletSnapshot:
+    pass_sec = 0
+    pass_exp: datetime | None = None
+    topup_sec = 0
+    topup_exp: datetime | None = None
+    for lot in lots:
+        if lot.revoked_at is not None or lot.remaining_seconds <= 0 or lot.expires_at <= now:
+            continue
+        if lot.bucket == 'trip_pass':
+            pass_sec += lot.remaining_seconds
+            if pass_exp is None or lot.expires_at > pass_exp:
+                pass_exp = lot.expires_at
+        elif lot.bucket == 'iap_topup':
+            topup_sec += lot.remaining_seconds
+            if topup_exp is None or lot.expires_at > topup_exp:
+                topup_exp = lot.expires_at
+    return VoiceWalletSnapshot(
+        account_id=account_id,
+        free_seconds_remaining=free_seconds_remaining,
+        free_trial_granted_at=free_trial_granted_at,
+        pass_seconds_remaining=pass_sec,
+        pass_expires_at=pass_exp if pass_sec > 0 else None,
+        topup_seconds_remaining=topup_sec,
+        topup_expires_at=topup_exp if topup_sec > 0 else None,
+        updated_at=updated_at,
+    )
+
+
+def _debit_lots_fifo(
+    lots: Sequence[VoiceLotRecord],
+    *,
+    bucket: Literal['trip_pass', 'iap_topup'],
+    needed: int,
+    now: datetime,
+) -> tuple[dict[str, VoiceLotRecord], int]:
+    """Consume earliest-expiring active lots first (FIFO), returning (updated_by_id, debited)."""
+    if needed <= 0:
+        return {}, 0
+    eligible = [
+        lot
+        for lot in lots
+        if lot.bucket == bucket
+        and lot.revoked_at is None
+        and lot.remaining_seconds > 0
+        and lot.expires_at > now
+    ]
+    eligible.sort(key=lambda l: (l.expires_at, l.created_at, l.lot_id))
+    rem = needed
+    updates: dict[str, VoiceLotRecord] = {}
+    debited = 0
+    for lot in eligible:
+        if rem <= 0:
+            break
+        take = min(rem, lot.remaining_seconds)
+        updates[lot.lot_id] = replace(lot, remaining_seconds=lot.remaining_seconds - take, updated_at=now)
+        rem -= take
+        debited += take
+    return updates, debited
+
+
 # ---------------------------------------------------------------------------
 # In-Memory Implementation (Offline Unit Test Fallback)
 # ---------------------------------------------------------------------------
@@ -706,7 +801,12 @@ class InMemoryVoiceWalletService:
         self._refund_by_apple_tx: dict[str, str] = {}
         self._grant_by_entitlement: dict[str, str] = {}
         self._reversal_by_orig_ledger: dict[str, str] = {}
+        self._lots_by_id: dict[str, VoiceLotRecord] = {}
+        self._lot_by_ledger_id: dict[str, str] = {}
         self._sessions: dict[str, VoiceSessionRecord] = {}
+
+    def _account_lots_locked(self, account_id: str) -> list[VoiceLotRecord]:
+        return [l for l in self._lots_by_id.values() if l.account_id == account_id]
 
     def _get_or_init_locked(self, account_id: str, now: datetime) -> VoiceWalletSnapshot:
         w = self._wallets.get(account_id)
@@ -722,7 +822,15 @@ class InMemoryVoiceWalletService:
                 updated_at=now,
             )
             self._wallets[account_id] = w
-        return w.effective_at(now)
+            return w
+        return _recompute_snapshot_from_lots(
+            account_id=account_id,
+            free_seconds_remaining=w.free_seconds_remaining,
+            free_trial_granted_at=w.free_trial_granted_at,
+            lots=self._account_lots_locked(account_id),
+            updated_at=w.updated_at,
+            now=now,
+        )
 
     def _append_ledger_locked(self, entry: VoiceLedgerEntry) -> None:
         self._ledger_by_id[entry.ledger_id] = entry
@@ -759,7 +867,14 @@ class InMemoryVoiceWalletService:
                     topup_expires_at=None,
                     updated_at=stamp,
                 )
-            return w.effective_at(stamp)
+            return _recompute_snapshot_from_lots(
+                account_id=clean_acc,
+                free_seconds_remaining=w.free_seconds_remaining,
+                free_trial_granted_at=w.free_trial_granted_at,
+                lots=self._account_lots_locked(clean_acc),
+                updated_at=w.updated_at,
+                now=stamp,
+            )
 
     def ensure_free_trial(
         self,
@@ -828,6 +943,21 @@ class InMemoryVoiceWalletService:
                     track=track,
                     wallet=wallet,
                 )
+            trial_only = wallet.is_trial_only
+            if trial_only:
+                has_active = any(
+                    s.account_id == clean_acc and s.status == 'active'
+                    for s in self._sessions.values()
+                )
+                if has_active:
+                    return CallAuthorizationResult(
+                        allowed=False,
+                        reason='trial_concurrent_session_active',
+                        session_id=None,
+                        max_session_seconds=0,
+                        track=track,
+                        wallet=wallet,
+                    )
             max_sec = wallet.max_next_session_seconds
             session = VoiceSessionRecord(
                 session_id=generate_safe_opaque_id('vs', 16),
@@ -843,6 +973,7 @@ class InMemoryVoiceWalletService:
                 started_at=stamp,
                 ended_at=None,
                 updated_at=stamp,
+                is_trial_only=trial_only,
             )
             self._sessions[session.session_id] = session
             return CallAuthorizationResult(
@@ -928,11 +1059,45 @@ class InMemoryVoiceWalletService:
             else:
                 delta_requested = max(0, total_billable - sess.billed_seconds)
 
+            remaining_cap = max(0, sess.max_session_seconds - sess.billed_seconds)
+            cap_clamped = False
+            if delta_requested > remaining_cap:
+                if not allow_partial_floor:
+                    raise VoiceSessionCapExceededError(
+                        f'voice session debit {delta_requested}s exceeds remaining max_session_seconds cap ({remaining_cap}s)'
+                    )
+                delta_requested = remaining_cap
+                cap_clamped = True
+
             wallet = self._get_or_init_locked(clean_acc, stamp)
-            next_wallet, debited, d_free, d_pass, d_topup = _compute_priority_debit(
-                wallet,
-                delta_requested,
-                allow_partial_floor=allow_partial_floor,
+            available = wallet.total_seconds_remaining
+            if delta_requested > available and not allow_partial_floor:
+                raise InsufficientVoiceBalanceError(
+                    f'insufficient voice wallet balance: need {delta_requested}s, available {available}s'
+                )
+            target = min(delta_requested, available) if allow_partial_floor else delta_requested
+
+            rem = target
+            d_free = min(rem, wallet.free_seconds_remaining)
+            rem -= d_free
+            acct_lots = self._account_lots_locked(clean_acc)
+            pass_updates, d_pass = _debit_lots_fifo(acct_lots, bucket='trip_pass', needed=rem, now=stamp)
+            rem -= d_pass
+            topup_updates, d_topup = _debit_lots_fifo(acct_lots, bucket='iap_topup', needed=rem, now=stamp)
+            rem -= d_topup
+            debited = d_free + d_pass + d_topup
+
+            for lid, updated_lot in pass_updates.items():
+                self._lots_by_id[lid] = updated_lot
+            for lid, updated_lot in topup_updates.items():
+                self._lots_by_id[lid] = updated_lot
+
+            next_wallet = _recompute_snapshot_from_lots(
+                account_id=clean_acc,
+                free_seconds_remaining=wallet.free_seconds_remaining - d_free,
+                free_trial_granted_at=wallet.free_trial_granted_at,
+                lots=self._account_lots_locked(clean_acc),
+                updated_at=stamp,
                 now=stamp,
             )
             entry = VoiceLedgerEntry(
@@ -952,9 +1117,19 @@ class InMemoryVoiceWalletService:
                 expires_at=None,
                 created_at=stamp,
             )
+            effective_finalize = finalize_session or cap_clamped
+            effective_end_reason: SessionEndReason | None = (
+                end_reason
+                if (effective_finalize and end_reason is not None)
+                else (
+                    ('trial_cap_120s' if sess.is_trial_only else 'budget_cap')
+                    if effective_finalize
+                    else None
+                )
+            )
             next_status: VoiceSessionStatus = (
-                'aborted' if (finalize_session and end_reason == 'client_aborted')
-                else ('settled' if finalize_session else 'active')
+                'aborted' if (effective_finalize and effective_end_reason == 'client_aborted')
+                else ('settled' if effective_finalize else 'active')
             )
             updated_sess = replace(
                 sess,
@@ -964,8 +1139,8 @@ class InMemoryVoiceWalletService:
                 track=next_track,
                 micro_usd_cost=micro_usd_cost,
                 status=next_status,
-                end_reason=end_reason if finalize_session else None,
-                ended_at=stamp if finalize_session else None,
+                end_reason=effective_end_reason,
+                ended_at=stamp if effective_finalize else None,
                 updated_at=stamp,
             )
             self._wallets[clean_acc] = next_wallet
@@ -1013,21 +1188,38 @@ class InMemoryVoiceWalletService:
                     raise VoiceWalletConflictError('trip_pass_grant already bound to another account or source')
                 return self._get_or_init_locked(clean_acc, stamp), existing, False
 
+            if exp_utc <= stamp:
+                raise VoiceWalletExpiredGrantError('cannot grant voice minutes for an already-expired Trip Pass')
+
             wallet = self._get_or_init_locked(clean_acc, stamp)
-            new_pass_sec = wallet.pass_seconds_remaining + seconds
-            new_pass_exp = (
-                max(wallet.pass_expires_at, exp_utc)
-                if wallet.pass_expires_at is not None and wallet.pass_seconds_remaining > 0
-                else exp_utc
-            )
-            next_w = replace(
-                wallet,
-                pass_seconds_remaining=new_pass_sec,
-                pass_expires_at=new_pass_exp,
+            ledger_id = generate_safe_opaque_id('vl', 16)
+            lot = VoiceLotRecord(
+                lot_id=generate_safe_opaque_id('vt', 16),
+                account_id=clean_acc,
+                bucket='trip_pass',
+                source_type='trip_pass_grant',
+                source_ledger_id=ledger_id,
+                apple_transaction_id=clean_tx,
+                entitlement_id=entitlement_id,
+                initial_seconds=seconds,
+                remaining_seconds=seconds,
+                expires_at=exp_utc,
+                revoked_at=None,
+                created_at=stamp,
                 updated_at=stamp,
             )
+            self._lots_by_id[lot.lot_id] = lot
+            self._lot_by_ledger_id[ledger_id] = lot.lot_id
+            next_w = _recompute_snapshot_from_lots(
+                account_id=clean_acc,
+                free_seconds_remaining=wallet.free_seconds_remaining,
+                free_trial_granted_at=wallet.free_trial_granted_at,
+                lots=self._account_lots_locked(clean_acc),
+                updated_at=stamp,
+                now=stamp,
+            )
             entry = VoiceLedgerEntry(
-                ledger_id=generate_safe_opaque_id('vl', 16),
+                ledger_id=ledger_id,
                 account_id=clean_acc,
                 source_type='trip_pass_grant',
                 idempotency_key=idem,
@@ -1083,21 +1275,38 @@ class InMemoryVoiceWalletService:
                     raise VoiceWalletConflictError('apple_transaction_id already claimed by another account or SKU')
                 return self._get_or_init_locked(clean_acc, stamp), existing, False
 
+            if exp_utc <= stamp:
+                raise VoiceWalletExpiredGrantError('cannot credit already-expired Apple Voice Pack transaction')
+
             wallet = self._get_or_init_locked(clean_acc, stamp)
-            new_topup_sec = wallet.topup_seconds_remaining + pack.seconds
-            new_topup_exp = (
-                max(wallet.topup_expires_at, exp_utc)
-                if wallet.topup_expires_at is not None and wallet.topup_seconds_remaining > 0
-                else exp_utc
-            )
-            next_w = replace(
-                wallet,
-                topup_seconds_remaining=new_topup_sec,
-                topup_expires_at=new_topup_exp,
+            ledger_id = generate_safe_opaque_id('vl', 16)
+            lot = VoiceLotRecord(
+                lot_id=generate_safe_opaque_id('vt', 16),
+                account_id=clean_acc,
+                bucket='iap_topup',
+                source_type=pack.source_type,
+                source_ledger_id=ledger_id,
+                apple_transaction_id=clean_tx,
+                entitlement_id=None,
+                initial_seconds=pack.seconds,
+                remaining_seconds=pack.seconds,
+                expires_at=exp_utc,
+                revoked_at=None,
+                created_at=stamp,
                 updated_at=stamp,
             )
+            self._lots_by_id[lot.lot_id] = lot
+            self._lot_by_ledger_id[ledger_id] = lot.lot_id
+            next_w = _recompute_snapshot_from_lots(
+                account_id=clean_acc,
+                free_seconds_remaining=wallet.free_seconds_remaining,
+                free_trial_granted_at=wallet.free_trial_granted_at,
+                lots=self._account_lots_locked(clean_acc),
+                updated_at=stamp,
+                now=stamp,
+            )
             entry = VoiceLedgerEntry(
-                ledger_id=generate_safe_opaque_id('vl', 16),
+                ledger_id=ledger_id,
                 account_id=clean_acc,
                 source_type=pack.source_type,
                 idempotency_key=idem,
@@ -1133,28 +1342,36 @@ class InMemoryVoiceWalletService:
             return self._get_or_init_locked(account_id, stamp), self._ledger_by_id[existing_rev_id], False
 
         wallet = self._get_or_init_locked(account_id, stamp)
-        if orig.source_type in ('iap_topup_30m', 'iap_topup_120m'):
-            clawback = min(orig.topup_seconds_delta, wallet.topup_seconds_remaining)
-            next_topup = wallet.topup_seconds_remaining - clawback
-            next_w = replace(
-                wallet,
-                topup_seconds_remaining=next_topup,
-                topup_expires_at=wallet.topup_expires_at if next_topup > 0 else None,
-                updated_at=stamp,
-            )
-            d_pass, d_topup = 0, -clawback
-        elif orig.source_type == 'trip_pass_grant':
-            clawback = min(orig.pass_seconds_delta, wallet.pass_seconds_remaining)
-            next_pass = wallet.pass_seconds_remaining - clawback
-            next_w = replace(
-                wallet,
-                pass_seconds_remaining=next_pass,
-                pass_expires_at=wallet.pass_expires_at if next_pass > 0 else None,
-                updated_at=stamp,
-            )
-            d_pass, d_topup = -clawback, 0
-        else:
+        if orig.source_type not in ('iap_topup_30m', 'iap_topup_120m', 'trip_pass_grant'):
             raise VoiceWalletConflictError(f'source_type {orig.source_type!r} cannot be refunded')
+
+        lot_id = self._lot_by_ledger_id.get(orig.ledger_id)
+        target_lot = self._lots_by_id.get(lot_id) if lot_id is not None else None
+        if target_lot is not None:
+            clawback = (
+                target_lot.remaining_seconds
+                if (target_lot.revoked_at is None and target_lot.expires_at > stamp)
+                else 0
+            )
+            self._lots_by_id[target_lot.lot_id] = replace(
+                target_lot,
+                remaining_seconds=0,
+                revoked_at=stamp,
+                updated_at=stamp,
+            )
+        else:
+            clawback = 0
+
+        next_w = _recompute_snapshot_from_lots(
+            account_id=account_id,
+            free_seconds_remaining=wallet.free_seconds_remaining,
+            free_trial_granted_at=wallet.free_trial_granted_at,
+            lots=self._account_lots_locked(account_id),
+            updated_at=stamp,
+            now=stamp,
+        )
+        d_pass = -clawback if orig.source_type == 'trip_pass_grant' else 0
+        d_topup = -clawback if orig.source_type in ('iap_topup_30m', 'iap_topup_120m') else 0
 
         entry = VoiceLedgerEntry(
             ledger_id=generate_safe_opaque_id('vl', 16),
@@ -1281,7 +1498,12 @@ _LEDGER_SELECT_COLS = (
 _SESSION_SELECT_COLS = (
     'session_id, account_id, active_seconds, standby_seconds, billed_seconds, '
     'track, micro_usd_cost, status, max_session_seconds, end_reason, '
-    'started_at, ended_at, updated_at'
+    'started_at, ended_at, updated_at, is_trial_only'
+)
+_LOT_INSERT_COLS = (
+    'lot_id, account_id, bucket, source_type, source_ledger_id, '
+    'apple_transaction_id, entitlement_id, initial_seconds, remaining_seconds, '
+    'expires_at, revoked_at, created_at, updated_at'
 )
 
 
@@ -1333,6 +1555,7 @@ def _row_to_session(row: tuple[Any, ...]) -> VoiceSessionRecord:
         started_at=row[10],
         ended_at=row[11],
         updated_at=row[12],
+        is_trial_only=bool(row[13]),
     )
 
 
@@ -1362,6 +1585,47 @@ class PostgresVoiceWalletService:
             conn.execute("SELECT pg_catalog.set_config('cj.message_scope', %s, true)", (account_id,))
             yield conn
 
+    def _recompute_wallet_from_lots(
+        self,
+        cur: Any,
+        *,
+        account_id: str,
+        free_seconds_remaining: int,
+        free_trial_granted_at: datetime | None,
+        updated_at: datetime,
+        now: datetime,
+    ) -> VoiceWalletSnapshot:
+        cur.execute(
+            'SELECT bucket, COALESCE(SUM(remaining_seconds), 0), MAX(expires_at) '
+            'FROM public.cj_voice_lots '
+            'WHERE account_id = %s AND remaining_seconds > 0 '
+            'AND revoked_at IS NULL AND expires_at > %s '
+            'GROUP BY bucket',
+            (account_id, now),
+        )
+        pass_sec = 0
+        pass_exp: datetime | None = None
+        topup_sec = 0
+        topup_exp: datetime | None = None
+        for bucket, total_sec, max_exp in cur.fetchall():
+            sec_int = int(total_sec)
+            if bucket == 'trip_pass' and sec_int > 0:
+                pass_sec = sec_int
+                pass_exp = max_exp
+            elif bucket == 'iap_topup' and sec_int > 0:
+                topup_sec = sec_int
+                topup_exp = max_exp
+        return VoiceWalletSnapshot(
+            account_id=account_id,
+            free_seconds_remaining=free_seconds_remaining,
+            free_trial_granted_at=free_trial_granted_at,
+            pass_seconds_remaining=pass_sec,
+            pass_expires_at=pass_exp,
+            topup_seconds_remaining=topup_sec,
+            topup_expires_at=topup_exp,
+            updated_at=updated_at,
+        )
+
     def _lock_or_create_wallet(self, cur: Any, account_id: str, now: datetime) -> VoiceWalletSnapshot:
         cur.execute(
             'INSERT INTO public.cj_voice_wallets ('
@@ -1380,7 +1644,85 @@ class PostgresVoiceWalletService:
         row = cur.fetchone()
         if row is None:
             raise VoiceWalletConflictError('voice wallet unavailable under active account scope')
-        return _row_to_wallet(row).effective_at(now)
+        raw = _row_to_wallet(row)
+        return self._recompute_wallet_from_lots(
+            cur,
+            account_id=raw.account_id,
+            free_seconds_remaining=raw.free_seconds_remaining,
+            free_trial_granted_at=raw.free_trial_granted_at,
+            updated_at=raw.updated_at,
+            now=now,
+        )
+
+    def _insert_lot_row(
+        self,
+        cur: Any,
+        *,
+        account_id: str,
+        bucket: Literal['trip_pass', 'iap_topup'],
+        source_type: Literal['trip_pass_grant', 'iap_topup_30m', 'iap_topup_120m'],
+        source_ledger_id: str,
+        apple_transaction_id: str | None,
+        entitlement_id: str | None,
+        seconds: int,
+        expires_at: datetime,
+        now: datetime,
+    ) -> str:
+        lot_id = generate_safe_opaque_id('vt', 16)
+        cur.execute(
+            f'INSERT INTO public.cj_voice_lots ({_LOT_INSERT_COLS}) VALUES ('
+            '%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NULL, %s, %s'
+            ') RETURNING lot_id',
+            (
+                lot_id,
+                account_id,
+                bucket,
+                source_type,
+                source_ledger_id,
+                apple_transaction_id,
+                entitlement_id,
+                seconds,
+                seconds,
+                expires_at,
+                now,
+                now,
+            ),
+        )
+        return cur.fetchone()[0]
+
+    def _debit_lots_fifo_sql(
+        self,
+        cur: Any,
+        *,
+        account_id: str,
+        bucket: Literal['trip_pass', 'iap_topup'],
+        needed: int,
+        now: datetime,
+    ) -> int:
+        if needed <= 0:
+            return 0
+        cur.execute(
+            'SELECT lot_id, remaining_seconds FROM public.cj_voice_lots '
+            'WHERE account_id = %s AND bucket = %s '
+            'AND remaining_seconds > 0 AND revoked_at IS NULL AND expires_at > %s '
+            'ORDER BY expires_at ASC, created_at ASC, lot_id ASC FOR UPDATE',
+            (account_id, bucket, now),
+        )
+        rem = needed
+        debited = 0
+        for lot_id, lot_rem in cur.fetchall():
+            if rem <= 0:
+                break
+            take = min(rem, int(lot_rem))
+            cur.execute(
+                'UPDATE public.cj_voice_lots '
+                'SET remaining_seconds = remaining_seconds - %s, updated_at = %s '
+                'WHERE lot_id = %s',
+                (take, now, lot_id),
+            )
+            rem -= take
+            debited += take
+        return debited
 
     def _persist_wallet(self, cur: Any, wallet: VoiceWalletSnapshot) -> VoiceWalletSnapshot:
         cur.execute(
@@ -1444,18 +1786,26 @@ class PostgresVoiceWalletService:
                     (clean_acc,),
                 )
                 row = cur.fetchone()
-        if row is None:
-            return VoiceWalletSnapshot(
-                account_id=clean_acc,
-                free_seconds_remaining=0,
-                free_trial_granted_at=None,
-                pass_seconds_remaining=0,
-                pass_expires_at=None,
-                topup_seconds_remaining=0,
-                topup_expires_at=None,
-                updated_at=stamp,
-            )
-        return _row_to_wallet(row).effective_at(stamp)
+                if row is None:
+                    return VoiceWalletSnapshot(
+                        account_id=clean_acc,
+                        free_seconds_remaining=0,
+                        free_trial_granted_at=None,
+                        pass_seconds_remaining=0,
+                        pass_expires_at=None,
+                        topup_seconds_remaining=0,
+                        topup_expires_at=None,
+                        updated_at=stamp,
+                    )
+                raw = _row_to_wallet(row)
+                return self._recompute_wallet_from_lots(
+                    cur,
+                    account_id=raw.account_id,
+                    free_seconds_remaining=raw.free_seconds_remaining,
+                    free_trial_granted_at=raw.free_trial_granted_at,
+                    updated_at=raw.updated_at,
+                    now=stamp,
+                )
 
     def _ensure_free_trial_with_cursor(
         self,
@@ -1549,13 +1899,29 @@ class PostgresVoiceWalletService:
                         track=track,
                         wallet=wallet,
                     )
+                trial_only = wallet.is_trial_only
+                if trial_only:
+                    cur.execute(
+                        'SELECT 1 FROM public.cj_voice_sessions '
+                        "WHERE account_id = %s AND status = 'active' LIMIT 1",
+                        (clean_acc,),
+                    )
+                    if cur.fetchone() is not None:
+                        return CallAuthorizationResult(
+                            allowed=False,
+                            reason='trial_concurrent_session_active',
+                            session_id=None,
+                            max_session_seconds=0,
+                            track=track,
+                            wallet=wallet,
+                        )
                 max_sec = wallet.max_next_session_seconds
                 session_id = generate_safe_opaque_id('vs', 16)
                 cur.execute(
                     f'INSERT INTO public.cj_voice_sessions ({_SESSION_SELECT_COLS}) VALUES ('
-                    '%s, %s, 0, 0, 0, %s, 0, %s, %s, NULL, %s, NULL, %s'
+                    '%s, %s, 0, 0, 0, %s, 0, %s, %s, NULL, %s, NULL, %s, %s'
                     f') RETURNING {_SESSION_SELECT_COLS}',
-                    (session_id, clean_acc, track, 'active', max_sec, stamp, stamp),
+                    (session_id, clean_acc, track, 'active', max_sec, stamp, stamp, trial_only),
                 )
                 created_sess = _row_to_session(cur.fetchone())
                 return CallAuthorizationResult(
@@ -1605,7 +1971,7 @@ class PostgresVoiceWalletService:
 
         with self._connection(clean_acc) as conn:
             with conn.cursor() as cur:
-                # Fixed lock order: cj_voice_wallets -> cj_voice_sessions.
+                # Fixed lock order: cj_voice_wallets -> cj_voice_sessions -> cj_voice_lots.
                 wallet = self._lock_or_create_wallet(cur, clean_acc, stamp)
 
                 cur.execute(
@@ -1660,10 +2026,50 @@ class PostgresVoiceWalletService:
                 else:
                     delta_requested = max(0, total_billable - sess.billed_seconds)
 
-                next_wallet, debited, d_free, d_pass, d_topup = _compute_priority_debit(
-                    wallet,
-                    delta_requested,
-                    allow_partial_floor=allow_partial_floor,
+                remaining_cap = max(0, sess.max_session_seconds - sess.billed_seconds)
+                cap_clamped = False
+                if delta_requested > remaining_cap:
+                    if not allow_partial_floor:
+                        raise VoiceSessionCapExceededError(
+                            f'voice session debit {delta_requested}s exceeds remaining max_session_seconds cap ({remaining_cap}s)'
+                        )
+                    delta_requested = remaining_cap
+                    cap_clamped = True
+
+                available = wallet.total_seconds_remaining
+                if delta_requested > available and not allow_partial_floor:
+                    raise InsufficientVoiceBalanceError(
+                        f'insufficient voice wallet balance: need {delta_requested}s, available {available}s'
+                    )
+                target = min(delta_requested, available) if allow_partial_floor else delta_requested
+
+                rem = target
+                d_free = min(rem, wallet.free_seconds_remaining)
+                rem -= d_free
+                d_pass = self._debit_lots_fifo_sql(
+                    cur,
+                    account_id=clean_acc,
+                    bucket='trip_pass',
+                    needed=rem,
+                    now=stamp,
+                )
+                rem -= d_pass
+                d_topup = self._debit_lots_fifo_sql(
+                    cur,
+                    account_id=clean_acc,
+                    bucket='iap_topup',
+                    needed=rem,
+                    now=stamp,
+                )
+                rem -= d_topup
+                debited = d_free + d_pass + d_topup
+
+                next_wallet = self._recompute_wallet_from_lots(
+                    cur,
+                    account_id=clean_acc,
+                    free_seconds_remaining=wallet.free_seconds_remaining - d_free,
+                    free_trial_granted_at=wallet.free_trial_granted_at,
+                    updated_at=stamp,
                     now=stamp,
                 )
                 candidate = VoiceLedgerEntry(
@@ -1688,9 +2094,19 @@ class PostgresVoiceWalletService:
                     raise VoiceWalletConflictError('idempotency_key already claimed outside visible scope')
 
                 saved_wallet = self._persist_wallet(cur, next_wallet)
+                effective_finalize = finalize_session or cap_clamped
+                effective_end_reason: SessionEndReason | None = (
+                    end_reason
+                    if (effective_finalize and end_reason is not None)
+                    else (
+                        ('trial_cap_120s' if sess.is_trial_only else 'budget_cap')
+                        if effective_finalize
+                        else None
+                    )
+                )
                 next_status: VoiceSessionStatus = (
-                    'aborted' if (finalize_session and end_reason == 'client_aborted')
-                    else ('settled' if finalize_session else 'active')
+                    'aborted' if (effective_finalize and effective_end_reason == 'client_aborted')
+                    else ('settled' if effective_finalize else 'active')
                 )
                 cur.execute(
                     'UPDATE public.cj_voice_sessions '
@@ -1705,8 +2121,8 @@ class PostgresVoiceWalletService:
                         next_track,
                         micro_usd_cost,
                         next_status,
-                        end_reason if finalize_session else None,
-                        stamp if finalize_session else None,
+                        effective_end_reason,
+                        stamp if effective_finalize else None,
                         stamp,
                         clean_sid,
                     ),
@@ -1768,18 +2184,9 @@ class PostgresVoiceWalletService:
                         raise VoiceWalletConflictError('trip_pass_grant conflict')
                     return wallet, existing, False
 
-                new_pass_sec = wallet.pass_seconds_remaining + seconds
-                new_pass_exp = (
-                    max(wallet.pass_expires_at, exp_utc)
-                    if wallet.pass_expires_at is not None and wallet.pass_seconds_remaining > 0
-                    else exp_utc
-                )
-                next_w = replace(
-                    wallet,
-                    pass_seconds_remaining=new_pass_sec,
-                    pass_expires_at=new_pass_exp,
-                    updated_at=stamp,
-                )
+                if exp_utc <= stamp:
+                    raise VoiceWalletExpiredGrantError('cannot grant voice minutes for an already-expired Trip Pass')
+
                 candidate = VoiceLedgerEntry(
                     ledger_id=generate_safe_opaque_id('vl', 16),
                     account_id=clean_acc,
@@ -1793,13 +2200,33 @@ class PostgresVoiceWalletService:
                     free_seconds_delta=0,
                     pass_seconds_delta=seconds,
                     topup_seconds_delta=0,
-                    balance_after_seconds=next_w.total_seconds_remaining,
+                    balance_after_seconds=wallet.total_seconds_remaining + seconds,
                     expires_at=exp_utc,
                     created_at=stamp,
                 )
                 inserted = self._insert_ledger_row(cur, candidate)
                 if inserted is None:
                     raise VoiceWalletConflictError('trip_pass_grant already claimed by another account')
+                self._insert_lot_row(
+                    cur,
+                    account_id=clean_acc,
+                    bucket='trip_pass',
+                    source_type='trip_pass_grant',
+                    source_ledger_id=inserted.ledger_id,
+                    apple_transaction_id=clean_tx,
+                    entitlement_id=entitlement_id,
+                    seconds=seconds,
+                    expires_at=exp_utc,
+                    now=stamp,
+                )
+                next_w = self._recompute_wallet_from_lots(
+                    cur,
+                    account_id=clean_acc,
+                    free_seconds_remaining=wallet.free_seconds_remaining,
+                    free_trial_granted_at=wallet.free_trial_granted_at,
+                    updated_at=stamp,
+                    now=stamp,
+                )
                 saved_w = self._persist_wallet(cur, next_w)
                 return saved_w, inserted, True
 
@@ -1856,18 +2283,9 @@ class PostgresVoiceWalletService:
                         raise VoiceWalletConflictError('apple_transaction_id already claimed with conflicting SKU')
                     return wallet, existing, False
 
-                new_topup_sec = wallet.topup_seconds_remaining + pack.seconds
-                new_topup_exp = (
-                    max(wallet.topup_expires_at, exp_utc)
-                    if wallet.topup_expires_at is not None and wallet.topup_seconds_remaining > 0
-                    else exp_utc
-                )
-                next_w = replace(
-                    wallet,
-                    topup_seconds_remaining=new_topup_sec,
-                    topup_expires_at=new_topup_exp,
-                    updated_at=stamp,
-                )
+                if exp_utc <= stamp:
+                    raise VoiceWalletExpiredGrantError('cannot credit already-expired Apple Voice Pack transaction')
+
                 candidate = VoiceLedgerEntry(
                     ledger_id=generate_safe_opaque_id('vl', 16),
                     account_id=clean_acc,
@@ -1881,13 +2299,33 @@ class PostgresVoiceWalletService:
                     free_seconds_delta=0,
                     pass_seconds_delta=0,
                     topup_seconds_delta=pack.seconds,
-                    balance_after_seconds=next_w.total_seconds_remaining,
+                    balance_after_seconds=wallet.total_seconds_remaining + pack.seconds,
                     expires_at=exp_utc,
                     created_at=stamp,
                 )
                 inserted = self._insert_ledger_row(cur, candidate)
                 if inserted is None:
                     raise VoiceWalletConflictError('apple_transaction_id already claimed by another account')
+                self._insert_lot_row(
+                    cur,
+                    account_id=clean_acc,
+                    bucket='iap_topup',
+                    source_type=pack.source_type,
+                    source_ledger_id=inserted.ledger_id,
+                    apple_transaction_id=clean_tx,
+                    entitlement_id=None,
+                    seconds=pack.seconds,
+                    expires_at=exp_utc,
+                    now=stamp,
+                )
+                next_w = self._recompute_wallet_from_lots(
+                    cur,
+                    account_id=clean_acc,
+                    free_seconds_remaining=wallet.free_seconds_remaining,
+                    free_trial_granted_at=wallet.free_trial_granted_at,
+                    updated_at=stamp,
+                    now=stamp,
+                )
                 saved_w = self._persist_wallet(cur, next_w)
                 return saved_w, inserted, True
 
@@ -1910,28 +2348,38 @@ class PostgresVoiceWalletService:
         if existing_rev is not None:
             return wallet, _row_to_ledger(existing_rev), False
 
-        if orig.source_type in ('iap_topup_30m', 'iap_topup_120m'):
-            clawback = min(orig.topup_seconds_delta, wallet.topup_seconds_remaining)
-            next_topup = wallet.topup_seconds_remaining - clawback
-            next_w = replace(
-                wallet,
-                topup_seconds_remaining=next_topup,
-                topup_expires_at=wallet.topup_expires_at if next_topup > 0 else None,
-                updated_at=stamp,
-            )
-            d_pass, d_topup = 0, -clawback
-        elif orig.source_type == 'trip_pass_grant':
-            clawback = min(orig.pass_seconds_delta, wallet.pass_seconds_remaining)
-            next_pass = wallet.pass_seconds_remaining - clawback
-            next_w = replace(
-                wallet,
-                pass_seconds_remaining=next_pass,
-                pass_expires_at=wallet.pass_expires_at if next_pass > 0 else None,
-                updated_at=stamp,
-            )
-            d_pass, d_topup = -clawback, 0
-        else:
+        if orig.source_type not in ('iap_topup_30m', 'iap_topup_120m', 'trip_pass_grant'):
             raise VoiceWalletConflictError(f'source_type {orig.source_type!r} cannot be refunded')
+
+        cur.execute(
+            'SELECT lot_id, remaining_seconds, expires_at, revoked_at '
+            'FROM public.cj_voice_lots '
+            'WHERE source_ledger_id = %s FOR UPDATE',
+            (orig.ledger_id,),
+        )
+        lot_row = cur.fetchone()
+        if lot_row is not None:
+            lot_id, lot_rem, lot_exp, lot_revoked = lot_row
+            clawback = int(lot_rem) if (lot_revoked is None and lot_exp > stamp) else 0
+            cur.execute(
+                'UPDATE public.cj_voice_lots '
+                'SET remaining_seconds = 0, revoked_at = COALESCE(revoked_at, %s), updated_at = %s '
+                'WHERE lot_id = %s',
+                (stamp, stamp, lot_id),
+            )
+        else:
+            clawback = 0
+
+        next_w = self._recompute_wallet_from_lots(
+            cur,
+            account_id=wallet.account_id,
+            free_seconds_remaining=wallet.free_seconds_remaining,
+            free_trial_granted_at=wallet.free_trial_granted_at,
+            updated_at=stamp,
+            now=stamp,
+        )
+        d_pass = -clawback if orig.source_type == 'trip_pass_grant' else 0
+        d_topup = -clawback if orig.source_type in ('iap_topup_30m', 'iap_topup_120m') else 0
 
         candidate = VoiceLedgerEntry(
             ledger_id=generate_safe_opaque_id('vl', 16),
@@ -2206,6 +2654,11 @@ def register_voice_wallet_routes(
         now = services.clock()
 
         target_account = caller.account_id
+        if body.account_id is not None:
+            if caller.is_admin:
+                target_account = body.account_id
+            elif body.account_id != caller.account_id:
+                raise HTTPException(status_code=403, detail='cross_account_refund_forbidden')
         tx_id: str | None = None
         if body.signed_transaction_info is not None:
             verifier = services.apple_jws_verifier or X5cAppleStoreKitJwsVerifier.from_env(
@@ -2216,15 +2669,17 @@ def register_voice_wallet_routes(
                 raise HTTPException(status_code=503, detail='apple_iap_verifier_not_configured')
             try:
                 verified_tx = verifier.verify_signed_transaction(body.signed_transaction_info, now=now)
+            except AppleIapVerifierNotConfiguredError as exc:
+                raise HTTPException(status_code=503, detail='apple_iap_verifier_not_configured') from exc
             except AppleIapVerificationError as exc:
                 raise HTTPException(status_code=400, detail='invalid_apple_jws_transaction') from exc
+            if verified_tx.product_id not in VOICE_PACK_APPLE_PRODUCT_IDS:
+                raise HTTPException(status_code=400, detail='invalid_voice_pack_product_id')
             if verified_tx.revocation_date is None:
                 raise HTTPException(status_code=400, detail='apple_jws_missing_revocation_date')
             tx_id = verified_tx.transaction_id
         elif caller.is_admin and body.apple_transaction_id:
             tx_id = body.apple_transaction_id
-            if body.account_id:
-                target_account = body.account_id
         else:
             raise HTTPException(status_code=403, detail='signed_revocation_jws_or_admin_required')
 

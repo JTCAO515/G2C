@@ -82,6 +82,14 @@ CREATE TABLE public.cj_commerce_entitlements (
     created_at timestamptz NOT NULL DEFAULT pg_catalog.clock_timestamp() CHECK (pg_catalog.isfinite(created_at)),
     updated_at timestamptz NOT NULL DEFAULT pg_catalog.clock_timestamp() CHECK (pg_catalog.isfinite(updated_at)),
     CONSTRAINT commerce_entitlements_channel_tx_unique UNIQUE (source_channel, external_transaction_ref),
+    CONSTRAINT commerce_entitlements_sku_apple_pair CHECK (
+        (sku_id = 'pass_sprint_7d' AND apple_product_id = 'space.go2china.app.pass.sprint7d')
+        OR (sku_id = 'pass_explorer_14d' AND apple_product_id = 'space.go2china.app.pass.explorer14d')
+        OR (sku_id = 'pass_explorer_30d' AND apple_product_id = 'space.go2china.app.pass.explorer30d')
+        OR (sku_id = 'pass_duo_14d' AND apple_product_id = 'space.go2china.app.pass.duo14d')
+        OR (sku_id = 'pass_guardian_14d' AND apple_product_id = 'space.go2china.app.pass.guardian14d')
+        OR (sku_id = 'pass_business_annual' AND apple_product_id = 'space.go2china.app.pass.business_annual')
+    ),
     CONSTRAINT commerce_entitlements_channel_domain_entity CHECK (
         (source_channel = 'apple_iap' AND ledger_domain = 'apple_iap_digital' AND legal_entity = 'CN_GZ')
         OR (
@@ -163,6 +171,9 @@ CREATE TABLE public.cj_commerce_coupons (
     erased_at timestamptz CHECK (erased_at IS NULL OR pg_catalog.isfinite(erased_at)),
     updated_at timestamptz NOT NULL DEFAULT pg_catalog.clock_timestamp() CHECK (pg_catalog.isfinite(updated_at)),
     CONSTRAINT commerce_coupons_issue_unique UNIQUE (entitlement_id, product_type, seat_index),
+    CONSTRAINT commerce_coupons_seat2_duo_only CHECK (
+        seat_index = 1 OR (sku_id = 'pass_duo_14d' AND product_type = 'esim')
+    ),
     CONSTRAINT commerce_coupons_redeemed_fields CHECK (
         status <> 'redeemed'
         OR (
@@ -466,6 +477,50 @@ CREATE INDEX idx_cj_voice_ledger_entitlement
     WHERE entitlement_id IS NOT NULL;
 
 -- ---------------------------------------------------------------------------
+-- 6b. public.cj_voice_lots (independent per-grant expiration & FIFO debit lots)
+-- ---------------------------------------------------------------------------
+CREATE TABLE public.cj_voice_lots (
+    lot_id text PRIMARY KEY CHECK (lot_id ~ '^vt_[0-9a-f]{32}$'),
+    account_id text NOT NULL CHECK (char_length(btrim(account_id)) BETWEEN 1 AND 256),
+    bucket text NOT NULL CHECK (bucket IN ('trip_pass', 'iap_topup')),
+    source_type text NOT NULL CHECK (
+        source_type IN ('trip_pass_grant', 'iap_topup_30m', 'iap_topup_120m')
+    ),
+    source_ledger_id text NOT NULL UNIQUE REFERENCES public.cj_voice_ledger(ledger_id) ON DELETE RESTRICT,
+    apple_transaction_id text CHECK (
+        apple_transaction_id IS NULL OR apple_transaction_id ~ '^[A-Za-z0-9_.:-]{1,128}$'
+    ),
+    entitlement_id text CHECK (
+        entitlement_id IS NULL OR entitlement_id ~ '^tp_[0-9a-f]{32}$'
+    ),
+    initial_seconds integer NOT NULL CHECK (initial_seconds > 0),
+    remaining_seconds integer NOT NULL CHECK (
+        remaining_seconds >= 0 AND remaining_seconds <= initial_seconds
+    ),
+    expires_at timestamptz NOT NULL CHECK (pg_catalog.isfinite(expires_at)),
+    revoked_at timestamptz CHECK (revoked_at IS NULL OR pg_catalog.isfinite(revoked_at)),
+    created_at timestamptz NOT NULL DEFAULT pg_catalog.clock_timestamp() CHECK (pg_catalog.isfinite(created_at)),
+    updated_at timestamptz NOT NULL DEFAULT pg_catalog.clock_timestamp() CHECK (pg_catalog.isfinite(updated_at)),
+    CONSTRAINT voice_lots_bucket_source_match CHECK (
+        (bucket = 'trip_pass' AND source_type = 'trip_pass_grant')
+        OR (bucket = 'iap_topup' AND source_type IN ('iap_topup_30m', 'iap_topup_120m'))
+    ),
+    CONSTRAINT voice_lots_revoked_zero CHECK (
+        revoked_at IS NULL OR remaining_seconds = 0
+    )
+);
+
+CREATE INDEX idx_cj_voice_lots_fifo
+    ON public.cj_voice_lots (account_id, bucket, expires_at ASC, created_at ASC, lot_id ASC)
+    WHERE remaining_seconds > 0 AND revoked_at IS NULL;
+CREATE INDEX idx_cj_voice_lots_apple_tx
+    ON public.cj_voice_lots (apple_transaction_id)
+    WHERE apple_transaction_id IS NOT NULL;
+CREATE INDEX idx_cj_voice_lots_entitlement
+    ON public.cj_voice_lots (entitlement_id)
+    WHERE entitlement_id IS NOT NULL;
+
+-- ---------------------------------------------------------------------------
 -- 7. public.cj_voice_sessions (zero-audio, zero-PII call billing audit)
 -- ---------------------------------------------------------------------------
 CREATE TABLE public.cj_voice_sessions (
@@ -478,6 +533,7 @@ CREATE TABLE public.cj_voice_sessions (
     micro_usd_cost bigint NOT NULL DEFAULT 0 CHECK (micro_usd_cost >= 0),
     status text NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'settled', 'aborted')),
     max_session_seconds integer NOT NULL CHECK (max_session_seconds BETWEEN 1 AND 7200),
+    is_trial_only boolean NOT NULL DEFAULT false,
     end_reason text CHECK (
         end_reason IS NULL
         OR end_reason IN (
@@ -501,6 +557,12 @@ CREATE TABLE public.cj_voice_sessions (
         (status = 'active' AND ended_at IS NULL AND end_reason IS NULL)
         OR (status IN ('settled', 'aborted') AND ended_at IS NOT NULL AND end_reason IS NOT NULL)
     ),
+    CONSTRAINT voice_sessions_billed_within_max CHECK (
+        billed_seconds <= max_session_seconds
+    ),
+    CONSTRAINT voice_sessions_trial_cap CHECK (
+        NOT is_trial_only OR max_session_seconds <= 120
+    ),
     CONSTRAINT voice_sessions_track3_zero_cost CHECK (
         track <> 'track3_on_device' OR micro_usd_cost = 0
     )
@@ -511,6 +573,9 @@ CREATE INDEX idx_cj_voice_sessions_account_started
 CREATE INDEX idx_cj_voice_sessions_active
     ON public.cj_voice_sessions (account_id)
     WHERE status = 'active';
+CREATE UNIQUE INDEX idx_cj_voice_sessions_single_active_trial
+    ON public.cj_voice_sessions (account_id)
+    WHERE status = 'active' AND is_trial_only = true;
 
 -- ---------------------------------------------------------------------------
 -- Integrity & Immutability Triggers (strictly SECURITY INVOKER SET search_path = '')
@@ -542,6 +607,9 @@ CREATE TRIGGER voice_wallets_no_truncate
     FOR EACH STATEMENT EXECUTE FUNCTION public.cj_b115_reject_truncate();
 CREATE TRIGGER voice_ledger_no_truncate
     BEFORE TRUNCATE ON public.cj_voice_ledger
+    FOR EACH STATEMENT EXECUTE FUNCTION public.cj_b115_reject_truncate();
+CREATE TRIGGER voice_lots_no_truncate
+    BEFORE TRUNCATE ON public.cj_voice_lots
     FOR EACH STATEMENT EXECUTE FUNCTION public.cj_b115_reject_truncate();
 CREATE TRIGGER voice_sessions_no_truncate
     BEFORE TRUNCATE ON public.cj_voice_sessions
@@ -734,6 +802,11 @@ BEGIN
                 ERRCODE = '42501',
                 MESSAGE = 'terminal web checkout status cannot be reverted';
         END IF;
+        IF OLD.status = 'confirmed' AND NEW.status IN ('created', 'payment_pending') THEN
+            RAISE EXCEPTION USING
+                ERRCODE = '42501',
+                MESSAGE = 'confirmed web checkout status cannot revert to created or payment_pending';
+        END IF;
     END IF;
     RETURN NEW;
 END $$;
@@ -847,6 +920,41 @@ CREATE TRIGGER voice_ledger_check_reversal
     BEFORE INSERT ON public.cj_voice_ledger
     FOR EACH ROW EXECUTE FUNCTION public.cj_voice_ledger_check_reversal();
 
+CREATE FUNCTION public.cj_voice_lots_guard_update() RETURNS trigger
+    LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $$
+BEGIN
+    IF NEW.lot_id IS DISTINCT FROM OLD.lot_id
+       OR NEW.account_id IS DISTINCT FROM OLD.account_id
+       OR NEW.bucket IS DISTINCT FROM OLD.bucket
+       OR NEW.source_type IS DISTINCT FROM OLD.source_type
+       OR NEW.source_ledger_id IS DISTINCT FROM OLD.source_ledger_id
+       OR NEW.apple_transaction_id IS DISTINCT FROM OLD.apple_transaction_id
+       OR NEW.entitlement_id IS DISTINCT FROM OLD.entitlement_id
+       OR NEW.initial_seconds IS DISTINCT FROM OLD.initial_seconds
+       OR NEW.expires_at IS DISTINCT FROM OLD.expires_at
+       OR NEW.created_at IS DISTINCT FROM OLD.created_at THEN
+        RAISE EXCEPTION USING
+            ERRCODE = '42501',
+            MESSAGE = 'immutable voice lot identity and expiration columns cannot be changed';
+    END IF;
+    IF NEW.remaining_seconds > OLD.remaining_seconds THEN
+        RAISE EXCEPTION USING
+            ERRCODE = '42501',
+            MESSAGE = 'voice lot remaining_seconds must be monotonic non-increasing';
+    END IF;
+    IF OLD.revoked_at IS NOT NULL AND NEW.revoked_at IS DISTINCT FROM OLD.revoked_at THEN
+        RAISE EXCEPTION USING
+            ERRCODE = '42501',
+            MESSAGE = 'revoked voice lot cannot be un-revoked';
+    END IF;
+    RETURN NEW;
+END $$;
+REVOKE EXECUTE ON FUNCTION public.cj_voice_lots_guard_update() FROM PUBLIC;
+
+CREATE TRIGGER voice_lots_guard_update
+    BEFORE UPDATE ON public.cj_voice_lots
+    FOR EACH ROW EXECUTE FUNCTION public.cj_voice_lots_guard_update();
+
 CREATE FUNCTION public.cj_voice_sessions_guard_update() RETURNS trigger
     LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $$
 BEGIN
@@ -858,7 +966,8 @@ BEGIN
     IF NEW.session_id IS DISTINCT FROM OLD.session_id
        OR NEW.account_id IS DISTINCT FROM OLD.account_id
        OR NEW.started_at IS DISTINCT FROM OLD.started_at
-       OR NEW.max_session_seconds IS DISTINCT FROM OLD.max_session_seconds THEN
+       OR NEW.max_session_seconds IS DISTINCT FROM OLD.max_session_seconds
+       OR NEW.is_trial_only IS DISTINCT FROM OLD.is_trial_only THEN
         RAISE EXCEPTION USING
             ERRCODE = '42501',
             MESSAGE = 'immutable voice session identity columns cannot be changed';
@@ -894,6 +1003,8 @@ ALTER TABLE public.cj_voice_wallets ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.cj_voice_wallets FORCE ROW LEVEL SECURITY;
 ALTER TABLE public.cj_voice_ledger ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.cj_voice_ledger FORCE ROW LEVEL SECURITY;
+ALTER TABLE public.cj_voice_lots ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.cj_voice_lots FORCE ROW LEVEL SECURITY;
 ALTER TABLE public.cj_voice_sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.cj_voice_sessions FORCE ROW LEVEL SECURITY;
 
@@ -903,6 +1014,7 @@ REVOKE ALL ON public.cj_commerce_entitlements,
               public.cj_commerce_web_checkouts,
               public.cj_voice_wallets,
               public.cj_voice_ledger,
+              public.cj_voice_lots,
               public.cj_voice_sessions
     FROM PUBLIC;
 
@@ -1113,6 +1225,15 @@ CREATE POLICY commerce_promo_ledger_runtime ON public.cj_commerce_promo_ledger T
               AND public.cj_account_scope_current(c.user_id)
         )
     );
+CREATE POLICY account_retired ON public.cj_commerce_promo_ledger AS RESTRICTIVE TO cj_m1_runtime
+    USING (
+        nullif(pg_catalog.current_setting('cj.message_scope', true), '') IS NOT NULL
+        AND public.cj_account_scope_current(nullif(pg_catalog.current_setting('cj.message_scope', true), ''))
+    )
+    WITH CHECK (
+        nullif(pg_catalog.current_setting('cj.message_scope', true), '') IS NOT NULL
+        AND public.cj_account_scope_current(nullif(pg_catalog.current_setting('cj.message_scope', true), ''))
+    );
 GRANT SELECT, INSERT ON public.cj_commerce_promo_ledger TO cj_m1_runtime;
 
 -- 4. cj_commerce_web_checkouts
@@ -1122,6 +1243,23 @@ CREATE POLICY commerce_web_checkouts_runtime_select ON public.cj_commerce_web_ch
         user_id IS NOT NULL
         AND user_id = nullif(pg_catalog.current_setting('cj.message_scope', true), '')
         AND erased_at IS NULL
+    );
+CREATE POLICY commerce_web_checkouts_runtime_webhook_lookup ON public.cj_commerce_web_checkouts
+    FOR SELECT TO cj_m1_runtime
+    USING (
+        erased_at IS NULL
+        AND nullif(pg_catalog.current_setting('cj.message_scope', true), '') IS NULL
+        AND pg_catalog.current_setting('cj.webhook_lookup_mode', true) = 'verified_payment_webhook'
+        AND (
+            (
+                nullif(pg_catalog.current_setting('cj.webhook_session_id', true), '') IS NOT NULL
+                AND session_id = nullif(pg_catalog.current_setting('cj.webhook_session_id', true), '')
+            )
+            OR (
+                nullif(pg_catalog.current_setting('cj.webhook_payment_intent_id', true), '') IS NOT NULL
+                AND payment_intent_id = nullif(pg_catalog.current_setting('cj.webhook_payment_intent_id', true), '')
+            )
+        )
     );
 CREATE POLICY commerce_web_checkouts_runtime_insert ON public.cj_commerce_web_checkouts
     FOR INSERT TO cj_m1_runtime
@@ -1312,6 +1450,68 @@ CREATE POLICY voice_ledger_cleanup_delink ON public.cj_voice_ledger
 GRANT SELECT ON public.cj_voice_ledger TO cj_local_cleanup;
 GRANT UPDATE (account_id, erased_at) ON public.cj_voice_ledger TO cj_local_cleanup;
 
+-- 6b. cj_voice_lots (runtime SELECT/INSERT/UPDATE own rows; physical DELETE reserved for cj_local_cleanup)
+CREATE POLICY voice_lots_runtime_select ON public.cj_voice_lots
+    FOR SELECT TO cj_m1_runtime
+    USING (account_id = nullif(pg_catalog.current_setting('cj.message_scope', true), ''));
+CREATE POLICY voice_lots_runtime_insert ON public.cj_voice_lots
+    FOR INSERT TO cj_m1_runtime
+    WITH CHECK (
+        account_id = nullif(pg_catalog.current_setting('cj.message_scope', true), '')
+        AND EXISTS (
+            SELECT 1 FROM public.cj_voice_ledger l
+            WHERE l.ledger_id = cj_voice_lots.source_ledger_id
+              AND l.account_id = cj_voice_lots.account_id
+              AND l.source_type = cj_voice_lots.source_type
+              AND l.erased_at IS NULL
+        )
+    );
+CREATE POLICY voice_lots_runtime_update ON public.cj_voice_lots
+    FOR UPDATE TO cj_m1_runtime
+    USING (account_id = nullif(pg_catalog.current_setting('cj.message_scope', true), ''))
+    WITH CHECK (account_id = nullif(pg_catalog.current_setting('cj.message_scope', true), ''));
+CREATE POLICY account_retired ON public.cj_voice_lots AS RESTRICTIVE TO cj_m1_runtime
+    USING (public.cj_account_scope_current(account_id))
+    WITH CHECK (public.cj_account_scope_current(account_id));
+
+GRANT SELECT ON public.cj_voice_lots TO cj_m1_runtime;
+GRANT INSERT (
+    lot_id, account_id, bucket, source_type, source_ledger_id,
+    apple_transaction_id, entitlement_id, initial_seconds, remaining_seconds,
+    expires_at, revoked_at, created_at, updated_at
+) ON public.cj_voice_lots TO cj_m1_runtime;
+GRANT UPDATE (
+    remaining_seconds, revoked_at, updated_at
+) ON public.cj_voice_lots TO cj_m1_runtime;
+
+CREATE POLICY voice_lots_cleanup_select ON public.cj_voice_lots
+    FOR SELECT TO cj_local_cleanup
+    USING (
+        account_id = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
+        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
+        AND EXISTS (
+            SELECT 1 FROM public.cj_cleanup_operation o
+            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
+              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
+              AND o.purpose = 'account'
+              AND NOT o.blocked
+        )
+    );
+CREATE POLICY voice_lots_cleanup_delete ON public.cj_voice_lots
+    FOR DELETE TO cj_local_cleanup
+    USING (
+        account_id = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
+        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
+        AND EXISTS (
+            SELECT 1 FROM public.cj_cleanup_operation o
+            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
+              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
+              AND o.purpose = 'account'
+              AND NOT o.blocked
+        )
+    );
+GRANT SELECT, DELETE ON public.cj_voice_lots TO cj_local_cleanup;
+
 -- 7. cj_voice_sessions (runtime SELECT/INSERT/UPDATE own rows; physical DELETE reserved for cj_local_cleanup)
 CREATE POLICY voice_sessions_runtime_select ON public.cj_voice_sessions
     FOR SELECT TO cj_m1_runtime
@@ -1330,8 +1530,8 @@ CREATE POLICY account_retired ON public.cj_voice_sessions AS RESTRICTIVE TO cj_m
 GRANT SELECT ON public.cj_voice_sessions TO cj_m1_runtime;
 GRANT INSERT (
     session_id, account_id, active_seconds, standby_seconds, billed_seconds,
-    track, micro_usd_cost, status, max_session_seconds, end_reason,
-    started_at, ended_at, updated_at
+    track, micro_usd_cost, status, max_session_seconds, is_trial_only,
+    end_reason, started_at, ended_at, updated_at
 ) ON public.cj_voice_sessions TO cj_m1_runtime;
 GRANT UPDATE (
     active_seconds, standby_seconds, billed_seconds, track, micro_usd_cost,

@@ -1,8 +1,11 @@
 -- local runtime only: refuse rollback while any 0088 commerce entitlement, coupon, promo ledger,
--- web checkout, voice wallet, voice ledger, or voice session row exists.
+-- web checkout, voice wallet, voice ledger, voice lot, or voice session row exists.
 DO $$ BEGIN
     IF pg_catalog.to_regclass('public.cj_voice_sessions') IS NOT NULL THEN
         LOCK TABLE public.cj_voice_sessions IN ACCESS EXCLUSIVE MODE;
+    END IF;
+    IF pg_catalog.to_regclass('public.cj_voice_lots') IS NOT NULL THEN
+        LOCK TABLE public.cj_voice_lots IN ACCESS EXCLUSIVE MODE;
     END IF;
     IF pg_catalog.to_regclass('public.cj_voice_ledger') IS NOT NULL THEN
         LOCK TABLE public.cj_voice_ledger IN ACCESS EXCLUSIVE MODE;
@@ -33,6 +36,15 @@ DO $$ BEGIN
         END IF;
         IF EXISTS (SELECT 1 FROM public.cj_voice_sessions) THEN
             RAISE EXCEPTION 'commerce_and_voice_ledger down refused: cj_voice_sessions data exists';
+        END IF;
+    END IF;
+
+    IF pg_catalog.to_regclass('public.cj_voice_lots') IS NOT NULL THEN
+        IF pg_catalog.row_security_active('public.cj_voice_lots') THEN
+            RAISE EXCEPTION '0088 down requires complete visibility and a fresh snapshot';
+        END IF;
+        IF EXISTS (SELECT 1 FROM public.cj_voice_lots) THEN
+            RAISE EXCEPTION 'commerce_and_voice_ledger down refused: cj_voice_lots data exists';
         END IF;
     END IF;
 
@@ -92,6 +104,7 @@ DO $$ BEGIN
 END $$;
 
 DROP TABLE IF EXISTS public.cj_voice_sessions;
+DROP TABLE IF EXISTS public.cj_voice_lots;
 DROP TABLE IF EXISTS public.cj_voice_ledger;
 DROP TABLE IF EXISTS public.cj_voice_wallets;
 DROP TABLE IF EXISTS public.cj_commerce_web_checkouts;
@@ -100,6 +113,7 @@ DROP TABLE IF EXISTS public.cj_commerce_coupons;
 DROP TABLE IF EXISTS public.cj_commerce_entitlements;
 
 DROP FUNCTION IF EXISTS public.cj_voice_sessions_guard_update();
+DROP FUNCTION IF EXISTS public.cj_voice_lots_guard_update();
 DROP FUNCTION IF EXISTS public.cj_voice_ledger_check_reversal();
 DROP FUNCTION IF EXISTS public.cj_voice_ledger_append_only();
 DROP FUNCTION IF EXISTS public.cj_voice_wallets_guard_update();

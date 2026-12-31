@@ -76,6 +76,9 @@ DELINK_VOICE_LEDGER_SQL = (
 )
 LINKED_VOICE_LEDGER_SQL = 'SELECT 1 FROM public.cj_voice_ledger WHERE account_id = %s LIMIT 1'
 
+DELETE_VOICE_LOTS_SQL = 'DELETE FROM public.cj_voice_lots WHERE account_id = %s'
+LINKED_VOICE_LOTS_SQL = 'SELECT 1 FROM public.cj_voice_lots WHERE account_id = %s LIMIT 1'
+
 DELETE_VOICE_SESSIONS_SQL = 'DELETE FROM public.cj_voice_sessions WHERE account_id = %s'
 LINKED_VOICE_SESSIONS_SQL = 'SELECT 1 FROM public.cj_voice_sessions WHERE account_id = %s LIMIT 1'
 
@@ -144,11 +147,12 @@ class CommerceOrdersHook:
             has_coupons = _table_exists(cur, 'public.cj_commerce_coupons')
             has_entitlements = _table_exists(cur, 'public.cj_commerce_entitlements')
             has_voice_ledger = _table_exists(cur, 'public.cj_voice_ledger')
+            has_voice_lots = _table_exists(cur, 'public.cj_voice_lots')
             has_voice_sessions = _table_exists(cur, 'public.cj_voice_sessions')
             has_voice_wallets = _table_exists(cur, 'public.cj_voice_wallets')
 
             # Fixed lock order: orders -> deposits -> receipts -> web_checkouts -> coupons ->
-            # entitlements -> voice_ledger -> voice_sessions -> voice_wallets.
+            # entitlements -> voice_lots -> voice_ledger -> voice_sessions -> voice_wallets.
             cur.execute(DELINK_ORDERS_SQL, (self.scope,))
             if has_deposits:
                 cur.execute(DELINK_DEPOSITS_SQL, (self.scope,))
@@ -161,6 +165,8 @@ class CommerceOrdersHook:
             if has_entitlements:
                 cur.execute(DELINK_ENTITLEMENTS_OWNER_SQL, (self.scope,))
                 cur.execute(DELINK_ENTITLEMENTS_COMPANION_SQL, (self.scope,))
+            if has_voice_lots:
+                cur.execute(DELETE_VOICE_LOTS_SQL, (self.scope,))
             if has_voice_ledger:
                 cur.execute(DELINK_VOICE_LEDGER_SQL, (self.scope,))
             if has_voice_sessions:
@@ -180,6 +186,8 @@ class CommerceOrdersHook:
                 raise Denied('commerce coupons cleanup unconfirmed')
             if has_entitlements and cur.execute(LINKED_ENTITLEMENTS_SQL, (self.scope, self.scope)).fetchone() is not None:
                 raise Denied('commerce entitlements cleanup unconfirmed')
+            if has_voice_lots and cur.execute(LINKED_VOICE_LOTS_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('voice lots cleanup unconfirmed')
             if has_voice_ledger and cur.execute(LINKED_VOICE_LEDGER_SQL, (self.scope,)).fetchone() is not None:
                 raise Denied('voice ledger cleanup unconfirmed')
             if has_voice_sessions and cur.execute(LINKED_VOICE_SESSIONS_SQL, (self.scope,)).fetchone() is not None:

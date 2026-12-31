@@ -81,6 +81,7 @@ MIGRATION_UNREGISTERED_ALLOWLIST: dict[str, str] = {
     'cj_commerce_web_checkouts': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
     'cj_voice_wallets': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
     'cj_voice_ledger': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
+    'cj_voice_lots': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
     'cj_voice_sessions': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
 }
 

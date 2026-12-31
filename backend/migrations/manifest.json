@@ -703,9 +703,9 @@
       "version": 88,
       "name": "commerce_and_voice_ledger",
       "file": "backend/migrations/0088_commerce_and_voice_ledger.sql",
-      "sha256": "f60e4ca34e17cb2f6eb3703ec908e33051725774524bec55975e941b78bf8c48",
+      "sha256": "2f80080cb4dba967dc3c5934755122f7b4e389f27e02f6ce16d8f63fad00c6ed",
       "down": "backend/migrations/down/0088_commerce_and_voice_ledger.down.sql",
-      "down_sha256": "8b858440f97021f10cc1e930c2cbd297d7b9208c2a3cf6bea230b9733e2494f4"
+      "down_sha256": "f07eea470c142b0319c6daebba2d70582b6df0ff49228efe59a941b625b8dbc1"
     }
   ]
 }

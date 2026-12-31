@@ -22,12 +22,14 @@ import base64
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import hashlib
+import hmac
 import json
 import os
 from pathlib import Path
 import re
 import sys
 import tempfile
+import threading
 import unittest
 
 from cryptography import x509
@@ -68,11 +70,18 @@ from cj_api.commerce.payments.airwallex_checkout import (  # noqa: E402
     ENV_AIRWALLEX_HK_WEBHOOK_SECRET,
     build_airwallex_webhook_headers,
 )
+from cj_api.commerce.payments.stripe_checkout import (  # noqa: E402
+    ENV_STRIPE_HK_SECRET_KEY,
+    ENV_STRIPE_HK_WEBHOOK_SECRET,
+    StripeCheckoutClient,
+)
 from cj_api.commerce.trip_pass import (  # noqa: E402
     APPLE_STOREKIT_LEAF_OID,
+    AppleIapVerifierNotConfiguredError,
     PostgresTripPassStore,
     TRIP_PASS_CATALOG,
     TripPassComplianceError,
+    VerifiedAppleTransaction,
     X5cAppleStoreKitJwsVerifier,
 )
 from cj_api.commerce.web_checkout import (  # noqa: E402
@@ -89,9 +98,11 @@ from cj_api.voice_wallet import (  # noqa: E402
     TRIP_PASS_VOICE_MINUTES,
     VOICE_PACK_APPLE_PRODUCT_IDS,
     VOICE_PACK_CATALOG,
+    VoiceSessionCapExceededError,
     VoiceWalletCaller,
     VoiceWalletComplianceError,
     VoiceWalletConflictError,
+    VoiceWalletExpiredGrantError,
     VoiceWalletHttpServices,
     VoiceWalletPort,
     assert_no_unlimited_claim,
@@ -250,6 +261,31 @@ def _make_airwallex_mock_client(env: dict[str, str]) -> AirwallexHKCheckoutClien
     return AirwallexHKCheckoutClient(env=env, http_client=httpx.Client(transport=httpx.MockTransport(handler)))
 
 
+def _make_stripe_mock_client(env: dict[str, str], *, prefix: str = 'pi_b115_hk') -> StripeCheckoutClient:
+    seq = [0]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == '/v1/payment_intents':
+            seq[0] += 1
+            return httpx.Response(
+                200,
+                json={
+                    'id': f'{prefix}_{seq[0]:03d}',
+                    'client_secret': f'{prefix}_{seq[0]:03d}_secret_test',
+                    'status': 'requires_payment_method',
+                },
+            )
+        return httpx.Response(404)
+
+    return StripeCheckoutClient(env=env, http_client=httpx.Client(transport=httpx.MockTransport(handler)))
+
+
+def _build_stripe_sig_header(payload: bytes, secret: str, ts: int) -> str:
+    signed = f'{ts}.'.encode('ascii') + payload
+    sig = hmac.new(secret.encode('utf-8'), signed, hashlib.sha256).hexdigest()
+    return f't={ts},v1={sig}'
+
+
 class TestMigration0088StaticAudit(unittest.TestCase):
     def test_0088_sql_security_redlines_and_manifest_integrity(self) -> None:
         up_path = REPO_ROOT / 'backend/migrations/0088_commerce_and_voice_ledger.sql'
@@ -261,7 +297,7 @@ class TestMigration0088StaticAudit(unittest.TestCase):
         self.assertNotIn('CREATE ROLE', code_only.upper())
 
         created_fns = re.findall(r'(?is)\bCREATE\s+FUNCTION\s+public\.([a-z0-9_]+)\s*\(', code_only)
-        self.assertEqual(len(created_fns), 10)
+        self.assertEqual(len(created_fns), 11)
         search_paths = re.findall(r"(?is)SECURITY\s+INVOKER\s+SET\s+search_path\s*=\s*''", code_only)
         self.assertEqual(len(search_paths), len(created_fns))
 
@@ -275,6 +311,7 @@ class TestMigration0088StaticAudit(unittest.TestCase):
                 'cj_commerce_web_checkouts',
                 'cj_voice_wallets',
                 'cj_voice_ledger',
+                'cj_voice_lots',
                 'cj_voice_sessions',
             ],
         )
@@ -282,6 +319,7 @@ class TestMigration0088StaticAudit(unittest.TestCase):
             self.assertIn(f'ALTER TABLE public.{tbl} ENABLE ROW LEVEL SECURITY;', code_only)
             self.assertIn(f'ALTER TABLE public.{tbl} FORCE ROW LEVEL SECURITY;', code_only)
             self.assertIn(f'BEFORE TRUNCATE ON public.{tbl}', code_only)
+            self.assertIn(f'CREATE POLICY account_retired ON public.{tbl} AS RESTRICTIVE TO cj_m1_runtime', code_only)
 
         # Verify manifest SHA-256 matches both up and down files.
         migrations = migrate.load()
@@ -367,23 +405,53 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
         self.assertEqual(e_top.source_type, 'iap_topup_30m')
         self.assertEqual(w_top.total_seconds_remaining, 300 + 1800 + 1800)
 
-        # 3. Waterfall debit across all 3 buckets: debit 2200s -> 300 free + 1800 pass + 100 topup!
+        # 3. Waterfall debit across all 3 buckets respecting per-session max_session_seconds (1800s):
+        #    Session A debits 1500s (300 free + 1200 pass), Session B debits 700s (600 pass + 100 topup) = 2200s!
         auth2 = svc.authorize_call_session(ALICE, now=NOW + timedelta(minutes=1))
         self.assertTrue(auth2.allowed)
-        self.assertGreater(auth2.max_session_seconds, FREE_TRIAL_MAX_SESSION_SECONDS)
-        res = svc.debit_call_usage(
+        self.assertEqual(auth2.max_session_seconds, 1800)
+        # Strict single-session overflow (> 1800s cap) MUST fail with VoiceSessionCapExceededError!
+        with self.assertRaises(VoiceSessionCapExceededError):
+            svc.debit_call_usage(
+                account_id=ALICE,
+                session_id=auth2.session_id,
+                idempotency_key='call-overflow-attempt',
+                active_seconds=1900,
+                standby_seconds=0,
+                allow_partial_floor=False,
+                now=NOW + timedelta(minutes=35),
+            )
+        res_a = svc.debit_call_usage(
             account_id=ALICE,
             session_id=auth2.session_id,
-            idempotency_key='call-waterfall-1',
-            active_seconds=2100,
-            standby_seconds=200,  # 200 // 2 = 100 -> 2200 billable
-            micro_usd_cost=12000,
+            idempotency_key='call-waterfall-1a',
+            active_seconds=1400,
+            standby_seconds=200,  # 1400 + 100 = 1500 billable
+            micro_usd_cost=8000,
             finalize_session=True,
             end_reason='user_hangup',
-            now=NOW + timedelta(minutes=40),
+            now=NOW + timedelta(minutes=30),
+        )
+        self.assertTrue(res_a.created)
+        self.assertEqual((res_a.free_debited, res_a.pass_debited, res_a.topup_debited), (300, 1200, 0))
+        self.assertEqual(res_a.wallet.free_seconds_remaining, 0)
+        self.assertEqual(res_a.wallet.pass_seconds_remaining, 600)
+
+        auth3 = svc.authorize_call_session(ALICE, now=NOW + timedelta(minutes=35))
+        self.assertTrue(auth3.allowed)
+        res = svc.debit_call_usage(
+            account_id=ALICE,
+            session_id=auth3.session_id,
+            idempotency_key='call-waterfall-1b',
+            active_seconds=700,
+            standby_seconds=0,
+            micro_usd_cost=4000,
+            finalize_session=True,
+            end_reason='user_hangup',
+            now=NOW + timedelta(minutes=47),
         )
         self.assertTrue(res.created)
-        self.assertEqual((res.free_debited, res.pass_debited, res.topup_debited), (300, 1800, 100))
+        self.assertEqual((res.free_debited, res.pass_debited, res.topup_debited), (0, 600, 100))
         self.assertEqual(res.wallet.free_seconds_remaining, 0)
         self.assertEqual(res.wallet.pass_seconds_remaining, 0)
         self.assertEqual(res.wallet.topup_seconds_remaining, 1700)
@@ -391,14 +459,14 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
         # Idempotent replay of exact same idempotency_key never double-debits!
         replay = svc.debit_call_usage(
             account_id=ALICE,
-            session_id=auth2.session_id,
-            idempotency_key='call-waterfall-1',
-            active_seconds=2100,
-            standby_seconds=200,
-            micro_usd_cost=12000,
+            session_id=auth3.session_id,
+            idempotency_key='call-waterfall-1b',
+            active_seconds=700,
+            standby_seconds=0,
+            micro_usd_cost=4000,
             finalize_session=True,
             end_reason='user_hangup',
-            now=NOW + timedelta(minutes=41),
+            now=NOW + timedelta(minutes=48),
         )
         self.assertFalse(replay.created)
         self.assertEqual(replay.wallet.topup_seconds_remaining, 1700)
@@ -527,6 +595,364 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
         self.assertTrue(r_rev.json()['created'])
         self.assertEqual(r_rev.json()['wallet']['topup_seconds_remaining'], 0)
 
+    def test_p0_1_lot_expiry_refund_attack_and_expired_jws_replay_inmemory(self) -> None:
+        """[P0-1] PoC: Day-364 buy+refund CANNOT extend Day-0 lot expiry; 2-year-old JWS rejected."""
+        svc = InMemoryVoiceWalletService()
+        day0 = NOW
+        day364 = NOW + timedelta(days=364)
+        day365 = NOW + timedelta(days=365)
+        day366 = NOW + timedelta(days=366)
+
+        tx_day0 = VerifiedAppleTransaction(
+            transaction_id='9100000000001',
+            original_transaction_id='9100000000001',
+            product_id='g2c.voice.pack.120m',
+            bundle_id='space.go2china.app',
+            environment='Production',
+            purchase_date=day0,
+            expires_date=None,
+            revocation_date=None,
+        )
+        w0, _, c0 = svc.credit_apple_topup_from_verified_jws(account_id=ALICE, verified_tx=tx_day0, now=day0)
+        self.assertTrue(c0)
+        self.assertEqual(w0.topup_seconds_remaining, 7200)
+        self.assertEqual(w0.topup_expires_at, day365)
+
+        # Day 364: buy 30m (exp Day 729)
+        tx_day364 = VerifiedAppleTransaction(
+            transaction_id='9100000000002',
+            original_transaction_id='9100000000002',
+            product_id='g2c.voice.pack.30m',
+            bundle_id='space.go2china.app',
+            environment='Production',
+            purchase_date=day364,
+            expires_date=None,
+            revocation_date=None,
+        )
+        w1, _, c1 = svc.credit_apple_topup_from_verified_jws(account_id=ALICE, verified_tx=tx_day364, now=day364)
+        self.assertTrue(c1)
+        self.assertEqual(w1.topup_seconds_remaining, 9000)
+        self.assertEqual(w1.topup_expires_at, day364 + timedelta(days=365))
+
+        # Even WITHOUT refund, on Day 366 the Day 0 lot MUST have expired independently (only 1800s survives)!
+        self.assertEqual(svc.get_wallet(ALICE, now=day366).topup_seconds_remaining, 1800)
+
+        # Day 364: refund the 30m pack -> topup_expires_at MUST revert to Day 365, and Day 366 MUST be 0s!
+        w_after_ref, rev, rev_c = svc.process_apple_refund_reversal(
+            account_id=ALICE,
+            apple_transaction_id='9100000000002',
+            now=day364 + timedelta(minutes=5),
+        )
+        self.assertTrue(rev_c)
+        self.assertEqual(rev.seconds_delta, -1800)
+        self.assertEqual(w_after_ref.topup_seconds_remaining, 7200)
+        self.assertEqual(w_after_ref.topup_expires_at, day365)
+        w_day366 = svc.get_wallet(ALICE, now=day366)
+        self.assertEqual(w_day366.topup_seconds_remaining, 0)
+        self.assertIsNone(w_day366.topup_expires_at)
+
+        # FIFO consumption + target-lot refund: Lot A (exp +100d, 1800s) + Lot B (exp +365d, 7200s).
+        tx_a = VerifiedAppleTransaction(
+            transaction_id='9100000000010',
+            original_transaction_id='9100000000010',
+            product_id='g2c.voice.pack.30m',
+            bundle_id='space.go2china.app',
+            environment='Production',
+            purchase_date=NOW - timedelta(days=265),  # expires NOW + 100d
+            expires_date=None,
+            revocation_date=None,
+        )
+        tx_b = VerifiedAppleTransaction(
+            transaction_id='9100000000011',
+            original_transaction_id='9100000000011',
+            product_id='g2c.voice.pack.120m',
+            bundle_id='space.go2china.app',
+            environment='Production',
+            purchase_date=NOW,  # expires NOW + 365d
+            expires_date=None,
+            revocation_date=None,
+        )
+        svc.credit_apple_topup_from_verified_jws(account_id=BOB, verified_tx=tx_a, now=NOW)
+        svc.credit_apple_topup_from_verified_jws(account_id=BOB, verified_tx=tx_b, now=NOW)
+        bob_auth = svc.authorize_call_session(BOB, auto_grant_free_trial=False, now=NOW)
+        svc.debit_call_usage(
+            account_id=BOB,
+            session_id=bob_auth.session_id,
+            idempotency_key='bob-fifo-1',
+            active_seconds=1000,
+            finalize_session=True,
+            end_reason='user_hangup',
+            now=NOW + timedelta(minutes=17),
+        )
+        # FIFO consumed 1000s from Lot A (leaving 800s in Lot A, 7200s untouched in Lot B).
+        # Refunding Lot A claws back ONLY 800s; Lot B remains 7200s!
+        w_bob_ref, rev_a, _ = svc.process_apple_refund_reversal(
+            account_id=BOB,
+            apple_transaction_id='9100000000010',
+            now=NOW + timedelta(minutes=20),
+        )
+        self.assertEqual(rev_a.seconds_delta, -800)
+        self.assertEqual(w_bob_ref.topup_seconds_remaining, 7200)
+        self.assertEqual(w_bob_ref.topup_expires_at, NOW + timedelta(days=365))
+
+        # Replaying a 2-year-old expired StoreKit 2 JWS or expired Trip Pass MUST be rejected!
+        tx_expired = VerifiedAppleTransaction(
+            transaction_id='9100000000099',
+            original_transaction_id='9100000000099',
+            product_id='g2c.voice.pack.120m',
+            bundle_id='space.go2china.app',
+            environment='Production',
+            purchase_date=NOW - timedelta(days=730),
+            expires_date=None,
+            revocation_date=None,
+        )
+        with self.assertRaises(VoiceWalletExpiredGrantError):
+            svc.credit_apple_topup_from_verified_jws(account_id=CAROL, verified_tx=tx_expired, now=NOW)
+        self.assertEqual(svc.get_wallet(CAROL, now=NOW).topup_seconds_remaining, 0)
+        with self.assertRaises(VoiceWalletExpiredGrantError):
+            svc.grant_trip_pass_minutes(
+                account_id=CAROL,
+                sku_id='pass_sprint_7d',
+                entitlement_id='tp_' + 'e9' * 16,
+                expires_at=NOW - timedelta(seconds=1),
+                now=NOW,
+            )
+
+    def test_p0_2_trial_single_active_session_and_120s_cap_inmemory(self) -> None:
+        """[P0-2] PoC: Trial-only accounts capped at 1 active session & <=120s billed per session."""
+        svc = InMemoryVoiceWalletService()
+        a1 = svc.authorize_call_session(ALICE, now=NOW)
+        self.assertTrue(a1.allowed)
+        self.assertEqual(a1.max_session_seconds, 120)
+
+        # Second concurrent session while first trial-only session is active MUST be refused!
+        a2 = svc.authorize_call_session(ALICE, now=NOW + timedelta(seconds=5))
+        self.assertFalse(a2.allowed)
+        self.assertEqual(a2.reason, 'trial_concurrent_session_active')
+        self.assertIsNone(a2.session_id)
+        self.assertTrue(a2.sos_always_free)
+
+        # Strict debit > 120s raises VoiceSessionCapExceededError without deducting!
+        with self.assertRaises(VoiceSessionCapExceededError):
+            svc.debit_call_usage(
+                account_id=ALICE,
+                session_id=a1.session_id,
+                idempotency_key='trial-strict-over',
+                active_seconds=180,
+                allow_partial_floor=False,
+                now=NOW + timedelta(minutes=3),
+            )
+        self.assertEqual(svc.get_wallet(ALICE, now=NOW).free_seconds_remaining, 300)
+
+        # Partial-floor debit > 120s clamps to 120s and auto-finalizes with trial_cap_120s!
+        clamped = svc.debit_call_usage(
+            account_id=ALICE,
+            session_id=a1.session_id,
+            idempotency_key='trial-clamped-180',
+            active_seconds=180,
+            allow_partial_floor=True,
+            now=NOW + timedelta(minutes=3),
+        )
+        self.assertEqual(clamped.debited_seconds, 120)
+        self.assertEqual(clamped.wallet.free_seconds_remaining, 180)
+        self.assertEqual(clamped.session.billed_seconds, 120)
+        self.assertEqual(clamped.session.status, 'settled')
+        self.assertEqual(clamped.session.end_reason, 'trial_cap_120s')
+
+        # Once session 1 is settled, session 2 IS allowed with 120s cap (180s remaining)!
+        a3 = svc.authorize_call_session(ALICE, now=NOW + timedelta(minutes=4))
+        self.assertTrue(a3.allowed)
+        self.assertEqual(a3.max_session_seconds, 120)
+
+    def test_p2_1_p2_3_refund_edge_cases_and_shared_default_voice_wallet(self) -> None:
+        """[P2-1] Refund 503/400/403/admin-JWS + [P2-3] shared default voice wallet across commerce routes."""
+        root_pem, sign_jws = _make_apple_x5c_chain()
+        pass_verifier = X5cAppleStoreKitJwsVerifier(
+            trusted_root_certs_pem=(root_pem,),
+            expected_bundle_id='space.go2china.app',
+            allowed_environments=('Production',),
+        )
+        pack_verifier = X5cAppleStoreKitJwsVerifier(
+            trusted_root_certs_pem=(root_pem,),
+            expected_bundle_id='space.go2china.app',
+            allowed_environments=('Production',),
+            allowed_product_ids=VOICE_PACK_APPLE_PRODUCT_IDS,
+        )
+        env = {
+            registry.SWITCH_ENABLED: 'on',
+            registry.SWITCH_TRIP_PASS_ENABLED: 'on',
+            SWITCH_VOICE_WALLET_ENABLED: 'on',
+        }
+
+        # [P2-3]: voice_wallet_service=None MUST share ONE default instance between Trip Pass sync & balance route!
+        commerce_app = create_commerce_app(
+            CommerceServices(
+                apple_jws_verifier=pass_verifier,
+                voice_pack_jws_verifier=pack_verifier,
+                env_provider=lambda: env,
+                auth_verifier=lambda req: (
+                    CallerIdentity(
+                        user_id=req.headers['X-Test-User'],
+                        is_admin=req.headers.get('X-Test-Admin') == '1',
+                    )
+                    if req.headers.get('X-Test-User')
+                    else None
+                ),
+                clock=lambda: NOW,
+            )
+        )
+        c_client = TestClient(commerce_app)
+        jws_pass = sign_jws({
+            'transactionId': '9200000000001',
+            'originalTransactionId': '9200000000001',
+            'productId': 'space.go2china.app.pass.explorer14d',
+            'bundleId': 'space.go2china.app',
+            'environment': 'Production',
+            'purchaseDate': int(NOW.timestamp() * 1000),
+        })
+        sync_res = c_client.post(
+            '/v1/commerce/trip-pass/apple-iap/sync',
+            headers={'X-Test-User': ALICE},
+            json={'signed_transaction_info': jws_pass},
+        )
+        self.assertEqual(sync_res.status_code, 200)
+        bal_res = c_client.get('/v1/voice/wallet/balance', headers={'X-Test-User': ALICE})
+        self.assertEqual(bal_res.status_code, 200)
+        self.assertEqual(bal_res.json()['wallet']['pass_seconds_remaining'], 3600)
+
+        # [P2-1a]: Expired Voice Pack JWS via HTTP sync -> 400!
+        jws_old_pack = sign_jws({
+            'transactionId': '9200000000099',
+            'originalTransactionId': '9200000000099',
+            'productId': 'g2c.voice.pack.30m',
+            'bundleId': 'space.go2china.app',
+            'environment': 'Production',
+            'purchaseDate': int((NOW - timedelta(days=400)).timestamp() * 1000),
+        })
+        r_old = c_client.post(
+            '/v1/voice/wallet/apple-iap/sync',
+            headers={'X-Test-User': ALICE},
+            json={'signed_transaction_info': jws_old_pack},
+        )
+        self.assertEqual(r_old.status_code, 400)
+
+        # [P2-1b]: Refund with signed JWS + admin account_id succeeds; non-admin cross-account -> 403!
+        jws_pack = sign_jws({
+            'transactionId': '9200000000030',
+            'originalTransactionId': '9200000000030',
+            'productId': 'g2c.voice.pack.30m',
+            'bundleId': 'space.go2china.app',
+            'environment': 'Production',
+            'purchaseDate': int(NOW.timestamp() * 1000),
+        })
+        self.assertEqual(
+            c_client.post(
+                '/v1/voice/wallet/apple-iap/sync',
+                headers={'X-Test-User': ALICE},
+                json={'signed_transaction_info': jws_pack},
+            ).status_code,
+            200,
+        )
+        jws_pack_rev = sign_jws({
+            'transactionId': '9200000000030',
+            'originalTransactionId': '9200000000030',
+            'productId': 'g2c.voice.pack.30m',
+            'bundleId': 'space.go2china.app',
+            'environment': 'Production',
+            'purchaseDate': int(NOW.timestamp() * 1000),
+            'revocationDate': int((NOW + timedelta(minutes=10)).timestamp() * 1000),
+        })
+        # Non-admin Bob cannot supply account_id=ALICE -> 403!
+        self.assertEqual(
+            c_client.post(
+                '/v1/voice/wallet/apple-iap/refund',
+                headers={'X-Test-User': BOB},
+                json={'signed_transaction_info': jws_pack_rev, 'account_id': ALICE},
+            ).status_code,
+            403,
+        )
+        # Admin forwarding Apple Server Notification JWS with account_id=ALICE -> 200 and claws back!
+        r_admin_rev = c_client.post(
+            '/v1/voice/wallet/apple-iap/refund',
+            headers={'X-Test-User': 'ops-admin', 'X-Test-Admin': '1'},
+            json={'signed_transaction_info': jws_pack_rev, 'account_id': ALICE},
+        )
+        self.assertEqual(r_admin_rev.status_code, 200)
+        self.assertEqual(r_admin_rev.json()['wallet']['topup_seconds_remaining'], 0)
+
+        # [P2-1c]: Verifier raising AppleIapVerifierNotConfiguredError -> 503; wrong product_id -> 400!
+        class _UnconfiguredVerifier:
+            def verify_signed_transaction(self, signed_jws: str, *, now: datetime | None = None):
+                raise AppleIapVerifierNotConfiguredError('missing roots')
+
+        class _WrongProductVerifier:
+            def verify_signed_transaction(self, signed_jws: str, *, now: datetime | None = None):
+                return VerifiedAppleTransaction(
+                    transaction_id='9200000000077',
+                    original_transaction_id='9200000000077',
+                    product_id='space.go2china.app.pass.sprint7d',
+                    bundle_id='space.go2china.app',
+                    environment='Production',
+                    purchase_date=NOW,
+                    expires_date=None,
+                    revocation_date=NOW + timedelta(minutes=1),
+                )
+
+        unconf_client = TestClient(
+            create_voice_wallet_app(
+                VoiceWalletHttpServices(
+                    wallet=InMemoryVoiceWalletService(),
+                    apple_jws_verifier=_UnconfiguredVerifier(),
+                    auth_verifier=lambda req: VoiceWalletCaller(account_id=ALICE),
+                    env_provider=lambda: {SWITCH_VOICE_WALLET_ENABLED: 'on'},
+                    clock=lambda: NOW,
+                )
+            )
+        )
+        self.assertEqual(
+            unconf_client.post(
+                '/v1/voice/wallet/apple-iap/refund',
+                json={'signed_transaction_info': 'x' * 40},
+            ).status_code,
+            503,
+        )
+        wrong_prod_client = TestClient(
+            create_voice_wallet_app(
+                VoiceWalletHttpServices(
+                    wallet=InMemoryVoiceWalletService(),
+                    apple_jws_verifier=_WrongProductVerifier(),
+                    auth_verifier=lambda req: VoiceWalletCaller(account_id=ALICE),
+                    env_provider=lambda: {SWITCH_VOICE_WALLET_ENABLED: 'on'},
+                    clock=lambda: NOW,
+                )
+            )
+        )
+        self.assertEqual(
+            wrong_prod_client.post(
+                '/v1/voice/wallet/apple-iap/refund',
+                json={'signed_transaction_info': 'x' * 40},
+            ).status_code,
+            400,
+        )
+
+        # [P1-2]: Multi-worker checks fail closed 503 if ANY store (coupon_engine / voice_wallet) is in-memory!
+        env_mw = dict(env, CJ_API_PROCESSES='4')
+        mw_client = TestClient(
+            create_commerce_app(
+                CommerceServices(
+                    apple_jws_verifier=pass_verifier,
+                    env_provider=lambda: env_mw,
+                    auth_verifier=lambda req: CallerIdentity(user_id=ALICE),
+                    clock=lambda: NOW,
+                )
+            )
+        )
+        self.assertEqual(mw_client.get('/v1/commerce/trip-pass/entitlement').status_code, 503)
+        self.assertEqual(
+            mw_client.post('/v1/commerce/trip-pass/apple-iap/sync', json={'signed_transaction_info': jws_pass}).status_code,
+            503,
+        )
+
 
 class TestB115APg17FullIntegration(unittest.TestCase):
     @unittest.skipUnless(_pg17_bindir() is not None, 'PostgreSQL 17 initdb binary unavailable')
@@ -566,6 +992,7 @@ class TestB115APg17FullIntegration(unittest.TestCase):
                 'cj_commerce_web_checkouts',
                 'cj_voice_wallets',
                 'cj_voice_ledger',
+                'cj_voice_lots',
                 'cj_voice_sessions',
             )
 
@@ -589,9 +1016,22 @@ class TestB115APg17FullIntegration(unittest.TestCase):
                     "WHERE n.nspname = 'public' AND c.relname = ANY(%s) ORDER BY c.relname",
                     (list(b115_tables),),
                 ).fetchall()
-                self.assertEqual(len(rls_rows), 7)
+                self.assertEqual(len(rls_rows), 8)
                 for name, rls, force_rls in rls_rows:
                     self.assertTrue(rls and force_rls, f'{name} missing ENABLE+FORCE RLS')
+
+                # [P0-3] ALL 8 tables MUST carry a RESTRICTIVE `account_retired` policy for cj_m1_runtime!
+                retired_tables = {
+                    r[0]
+                    for r in conn.execute(
+                        "SELECT tablename FROM pg_policies "
+                        "WHERE schemaname = 'public' AND tablename = ANY(%s) "
+                        "AND policyname = 'account_retired' AND permissive = 'RESTRICTIVE' "
+                        "AND 'cj_m1_runtime' = ANY(roles)",
+                        (list(b115_tables),),
+                    ).fetchall()
+                }
+                self.assertEqual(retired_tables, set(b115_tables))
 
                 # CRITICAL PG17 REDLINE: cj_m1_runtime has ZERO DELETE or TRUNCATE across entire database!
                 bad_runtime_grants = conn.execute(
@@ -633,6 +1073,7 @@ class TestB115APg17FullIntegration(unittest.TestCase):
                         'cj_commerce_web_checkouts',
                         'cj_voice_wallets',
                         'cj_voice_ledger',
+                        'cj_voice_lots',
                         'cj_voice_sessions',
                     },
                 )
@@ -677,19 +1118,31 @@ class TestB115APg17FullIntegration(unittest.TestCase):
                 ENV_AIRWALLEX_HK_CLIENT_ID: 'awx_client_b115',
                 ENV_AIRWALLEX_HK_API_KEY: 'awx_key_b115',
                 ENV_AIRWALLEX_HK_WEBHOOK_SECRET: 'awx_whsec_b115',
+                ENV_STRIPE_HK_SECRET_KEY: 'sk_test_b115hkvalidkey9999',
+                ENV_STRIPE_HK_WEBHOOK_SECRET: 'whsec_b115_stripe_hk',
                 ENV_WEB_HANDOFF_SECRET_B64: HANDOFF_SECRET_B64,
             }
 
             def build_pg_app():
-                tp_store = PostgresTripPassStore(connect_scoped=connect_scoped, connect_owner=owner_conn)
-                cp_engine = PostgresMemberCouponEngine(connect_scoped=connect_scoped, connect_owner=owner_conn)
-                wc_store = PostgresWebCheckoutSessionStore(connect_scoped=connect_scoped, connect_webhook=owner_conn)
+                # [P1-1]: Strictly non-superuser `cj_m1_runtime`-ONLY stores (ZERO owner_conn / ZERO BYPASSRLS)!
+                tp_store = PostgresTripPassStore(connect_scoped=connect_scoped)
+                cp_engine = PostgresMemberCouponEngine(connect_scoped=connect_scoped)
+                wc_store = PostgresWebCheckoutSessionStore(connect_scoped=connect_scoped)
                 vw_service = PostgresVoiceWalletService(connect_scoped=connect_scoped)
                 self.assertTrue(tp_store.is_persistent)
                 self.assertTrue(cp_engine.is_persistent)
                 self.assertTrue(wc_store.is_persistent)
                 self.assertTrue(vw_service.is_persistent)
                 self.assertIsInstance(vw_service, VoiceWalletPort)
+                # [P1-2]: WebCheckoutService.is_persistent MUST fail closed if voice_wallet_port is in-memory!
+                mixed_wc = WebCheckoutService(
+                    trip_pass_store=tp_store,
+                    coupon_engine=cp_engine,
+                    handoff_store=WebToAppHandoffStore(),
+                    session_store=wc_store,
+                    voice_wallet_port=InMemoryVoiceWalletService(),
+                )
+                self.assertFalse(mixed_wc.is_persistent)
                 services = CommerceServices(
                     order_repo=InMemoryOrderRepository(),
                     trip_pass_store=tp_store,
@@ -698,6 +1151,7 @@ class TestB115APg17FullIntegration(unittest.TestCase):
                     voice_wallet_service=vw_service,
                     handoff_store=WebToAppHandoffStore(),
                     airwallex_client=_make_airwallex_mock_client(env),
+                    stripe_client=_make_stripe_mock_client(env, prefix='pi_b115_hk'),
                     apple_jws_verifier=pass_verifier,
                     voice_pack_jws_verifier=pack_verifier,
                     env_provider=lambda: env,
@@ -861,6 +1315,170 @@ class TestB115APg17FullIntegration(unittest.TestCase):
             bob_wallet = vw_service.get_wallet(BOB, now=NOW)
             self.assertEqual(bob_wallet.pass_seconds_remaining, 3600)
 
+            # [P1-1] Stripe HK webhook for an unknown order_id on `cj_m1_runtime`-ONLY store MUST return 404 (NOT 500)!
+            now_ts = int(NOW.timestamp())
+            unknown_stripe_body = json.dumps({
+                'id': 'evt_stripe_unknown_01',
+                'type': 'payment_intent.succeeded',
+                'data': {
+                    'object': {
+                        'id': 'pi_unknown_0001',
+                        'amount_received': 1999,
+                        'currency': 'usd',
+                        'metadata': {'order_id': 'co_unknown_0001', 'legal_entity': 'HK'},
+                    }
+                },
+            }).encode('utf-8')
+            r_unknown_stripe = client.post(
+                '/v1/commerce/webhooks/stripe/HK',
+                content=unknown_stripe_body,
+                headers={'Stripe-Signature': _build_stripe_sig_header(unknown_stripe_body, 'whsec_b115_stripe_hk', now_ts)},
+            )
+            self.assertEqual(r_unknown_stripe.status_code, 404)
+
+            # [P1-1] End-to-end Stripe HK web checkout confirm + refund over HTTP using `cj_m1_runtime` ONLY!
+            grace = 'local:https://local.g2c.invalid:b115-grace-0007'
+            grace_wc = client.post(
+                '/v1/commerce/web-checkout/sessions',
+                headers={'X-Test-User': grace},
+                json={'client_request_id': 'b115-grace-stripe-1', 'sku_id': 'pass_sprint_7d', 'preferred_rail': 'stripe_hk'},
+            )
+            self.assertEqual(grace_wc.status_code, 201)
+            grace_sess = grace_wc.json()
+            stripe_ok_body = json.dumps({
+                'id': 'evt_stripe_grace_ok_01',
+                'type': 'payment_intent.succeeded',
+                'data': {
+                    'object': {
+                        'id': grace_sess['payment_intent_id'],
+                        'amount_received': grace_sess['net_amount_minor'],
+                        'currency': 'usd',
+                        'metadata': {'order_id': grace_sess['session_id'], 'legal_entity': 'HK'},
+                    }
+                },
+            }).encode('utf-8')
+            r_grace_ok = client.post(
+                '/v1/commerce/webhooks/stripe/HK',
+                content=stripe_ok_body,
+                headers={'Stripe-Signature': _build_stripe_sig_header(stripe_ok_body, 'whsec_b115_stripe_hk', now_ts)},
+            )
+            self.assertEqual(r_grace_ok.status_code, 200)
+            self.assertEqual(r_grace_ok.json()['status'], 'confirmed')
+            self.assertEqual(vw_service.get_wallet(grace, now=NOW).pass_seconds_remaining, 1800)
+            stripe_ref_body = json.dumps({
+                'id': 'evt_stripe_grace_ref_01',
+                'type': 'charge.refunded',
+                'data': {
+                    'object': {
+                        'id': 'ch_grace_01',
+                        'payment_intent': grace_sess['payment_intent_id'],
+                        'amount': grace_sess['net_amount_minor'],
+                        'amount_refunded': grace_sess['net_amount_minor'],
+                        'refunded': True,
+                        'currency': 'usd',
+                        'metadata': {'order_id': grace_sess['session_id'], 'legal_entity': 'HK'},
+                    }
+                },
+            }).encode('utf-8')
+            r_grace_ref = client.post(
+                '/v1/commerce/webhooks/stripe/HK',
+                content=stripe_ref_body,
+                headers={'Stripe-Signature': _build_stripe_sig_header(stripe_ref_body, 'whsec_b115_stripe_hk', now_ts)},
+            )
+            self.assertEqual(r_grace_ref.status_code, 200)
+            self.assertEqual(r_grace_ref.json()['status'], 'refunded')
+            self.assertIsNone(tp_store.active_entitlement_for_user(grace, now=NOW))
+            self.assertEqual(vw_service.get_wallet(grace, now=NOW).pass_seconds_remaining, 0)
+
+            # [P1-1] Verify webhook lookup RLS cannot enumerate rows without exact key and cannot bypass user scope!
+            with runtime_conn() as conn:
+                conn.execute("SELECT pg_catalog.set_config('cj.message_scope', '', true)")
+                conn.execute("SELECT pg_catalog.set_config('cj.webhook_lookup_mode', 'verified_payment_webhook', true)")
+                # No exact webhook_session_id or webhook_payment_intent_id -> 0 rows visible!
+                self.assertEqual(conn.execute('SELECT count(*) FROM public.cj_commerce_web_checkouts').fetchone()[0], 0)
+                conn.rollback()
+            with connect_scoped(ALICE) as conn:
+                # User-scoped session (cj.message_scope = ALICE) CANNOT read Bob's row even if setting webhook GUCs!
+                conn.execute("SELECT pg_catalog.set_config('cj.webhook_lookup_mode', 'verified_payment_webhook', true)")
+                conn.execute("SELECT pg_catalog.set_config('cj.webhook_session_id', %s, true)", (bob_sess['session_id'],))
+                self.assertEqual(
+                    conn.execute(
+                        'SELECT count(*) FROM public.cj_commerce_web_checkouts WHERE session_id = %s',
+                        (bob_sess['session_id'],),
+                    ).fetchone()[0],
+                    0,
+                )
+                conn.rollback()
+
+            # [P1-2] Real PG17 atomic multi-thread race: confirm_payment vs handle_refund_or_revocation!
+            # Across 6 barrier-synchronized races, ZERO orphan active Pass, coupons, or voice minutes may survive!
+            wc_race_svc = WebCheckoutService(
+                trip_pass_store=tp_store,
+                coupon_engine=cp_engine,
+                handoff_store=WebToAppHandoffStore(),
+                session_store=wc_store,
+                voice_wallet_port=vw_service,
+                airwallex_client=_make_airwallex_mock_client(env),
+                stripe_client=_make_stripe_mock_client(env, prefix='pi_b115_race'),
+            )
+            self.assertTrue(wc_race_svc.is_persistent)
+            for race_idx in range(6):
+                racer = f'local:https://local.g2c.invalid:b115-racer-{race_idx:04d}'
+                race_sess, _ = wc_race_svc.create_session(
+                    user_id=racer,
+                    client_request_id=f'race-req-{race_idx}',
+                    sku_id='pass_sprint_7d',
+                    preferred_rail='stripe_hk',
+                    env=env,
+                    now=NOW,
+                )
+                barrier = threading.Barrier(2)
+                race_errors: list[Exception] = []
+
+                def _run_confirm():
+                    try:
+                        barrier.wait()
+                        wc_race_svc.confirm_payment(
+                            session_id=race_sess.session_id,
+                            payment_intent_id=race_sess.payment_intent_id,
+                            expected_amount_minor=race_sess.net_amount_minor,
+                            expected_currency=race_sess.currency,
+                            expected_legal_entity='HK',
+                            now=NOW,
+                        )
+                    except Exception as exc:  # noqa: BLE001
+                        race_errors.append(exc)
+
+                def _run_refund():
+                    try:
+                        barrier.wait()
+                        wc_race_svc.handle_refund_or_revocation(
+                            session_id=race_sess.session_id,
+                            payment_intent_id=race_sess.payment_intent_id,
+                            target_status='refunded',
+                            reason='concurrent_refund_race',
+                            now=NOW + timedelta(seconds=1),
+                        )
+                    except Exception as exc:  # noqa: BLE001
+                        race_errors.append(exc)
+
+                t1 = threading.Thread(target=_run_confirm)
+                t2 = threading.Thread(target=_run_refund)
+                t1.start()
+                t2.start()
+                t1.join()
+                t2.join()
+                # Confirm may legitimately raise WebCheckoutValidationError if refund won Phase 1;
+                # NO DB trigger error or unhandled failure may leave orphan benefits!
+                final_sess = wc_store.get_by_session_id(race_sess.session_id, caller_user_id=racer)
+                self.assertEqual(final_sess.status, 'refunded', f'race {race_idx} errors={race_errors}')
+                self.assertIsNone(tp_store.active_entitlement_for_user(racer, now=NOW))
+                self.assertEqual(
+                    [c for c in cp_engine.list_for_user(racer) if c.status == 'available'],
+                    [],
+                )
+                self.assertEqual(vw_service.get_wallet(racer, now=NOW).pass_seconds_remaining, 0)
+
             # 5d. Alice buys Voice Pack 30m via StoreKit 2 JWS under 6 concurrent racing threads -> EXACTLY 1 credit!
             jws_pack30 = sign_jws({
                 'transactionId': '8800000000030',
@@ -955,32 +1573,165 @@ class TestB115APg17FullIntegration(unittest.TestCase):
             self.assertFalse(rev_dave_created2)
             self.assertEqual(rev_dave2.ledger_id, rev_dave.ledger_id)
 
-            # 6. Multi-thread concurrent double-debit protection (SELECT ... FOR UPDATE on real PG17)!
-            # Give Carol ONLY free_trial (300s), open 1 session, fire 8 concurrent 100s debits -> EXACTLY 3 succeed!
+            # 5g. [P0-1] Real PG17 Day-0 / Day-364 buy+refund lot expiry attack & expired JWS rejection!
+            frank = 'local:https://local.g2c.invalid:b115-frank-0006'
+            day364 = NOW + timedelta(days=364)
+            day365 = NOW + timedelta(days=365)
+            day366 = NOW + timedelta(days=366)
+            tx_f0 = VerifiedAppleTransaction(
+                transaction_id='8800000009001',
+                original_transaction_id='8800000009001',
+                product_id='g2c.voice.pack.120m',
+                bundle_id='space.go2china.app',
+                environment='Production',
+                purchase_date=NOW,
+                expires_date=None,
+                revocation_date=None,
+            )
+            tx_f364 = VerifiedAppleTransaction(
+                transaction_id='8800000009002',
+                original_transaction_id='8800000009002',
+                product_id='g2c.voice.pack.30m',
+                bundle_id='space.go2china.app',
+                environment='Production',
+                purchase_date=day364,
+                expires_date=None,
+                revocation_date=None,
+            )
+            vw_service.credit_apple_topup_from_verified_jws(account_id=frank, verified_tx=tx_f0, now=NOW)
+            vw_service.credit_apple_topup_from_verified_jws(account_id=frank, verified_tx=tx_f364, now=day364)
+            # Even before refund, Day 366 balance is ONLY 1800s (Day 0 lot expired independently)!
+            self.assertEqual(vw_service.get_wallet(frank, now=day366).topup_seconds_remaining, 1800)
+            # Refunding Day 364 pack reverts topup_expires_at to Day 365, and Day 366 drops to 0s!
+            w_f_ref, rev_f, _ = vw_service.process_apple_refund_reversal(
+                account_id=frank,
+                apple_transaction_id='8800000009002',
+                now=day364 + timedelta(minutes=2),
+            )
+            self.assertEqual(rev_f.seconds_delta, -1800)
+            self.assertEqual(w_f_ref.topup_seconds_remaining, 7200)
+            self.assertEqual(w_f_ref.topup_expires_at, day365)
+            self.assertEqual(vw_service.get_wallet(frank, now=day366).topup_seconds_remaining, 0)
+            self.assertIsNone(vw_service.get_wallet(frank, now=day366).topup_expires_at)
+            # Replaying an already-expired 2-year-old JWS on PG17 MUST fail with VoiceWalletExpiredGrantError!
+            with self.assertRaises(VoiceWalletExpiredGrantError):
+                vw_service.credit_apple_topup_from_verified_jws(
+                    account_id=frank,
+                    verified_tx=VerifiedAppleTransaction(
+                        transaction_id='8800000009099',
+                        original_transaction_id='8800000009099',
+                        product_id='g2c.voice.pack.120m',
+                        bundle_id='space.go2china.app',
+                        environment='Production',
+                        purchase_date=NOW - timedelta(days=730),
+                        expires_date=None,
+                        revocation_date=None,
+                    ),
+                    now=NOW,
+                )
+
+            # 6a. [P0-2] Real PG17 Trial-Only Single Active Session & <=120s Cap Enforcement on Carol!
             carol_auth = vw_service.authorize_call_session(CAROL, now=NOW)
             self.assertTrue(carol_auth.allowed)
             self.assertEqual(carol_auth.max_session_seconds, FREE_TRIAL_MAX_SESSION_SECONDS)
+            # Second concurrent trial-only session MUST be refused!
+            carol_auth_dup = vw_service.authorize_call_session(CAROL, now=NOW + timedelta(seconds=1))
+            self.assertFalse(carol_auth_dup.allowed)
+            self.assertEqual(carol_auth_dup.reason, 'trial_concurrent_session_active')
+            # Direct SQL inserting a second active trial-only session MUST fail with UniqueViolation!
+            with connect_scoped(CAROL) as conn:
+                with self.assertRaises(psycopg.errors.UniqueViolation):
+                    conn.execute(
+                        'INSERT INTO public.cj_voice_sessions ('
+                        'session_id, account_id, track, status, max_session_seconds, is_trial_only'
+                        ") VALUES (%s, %s, 'track1_qwen', 'active', 120, true)",
+                        ('vs_' + 'f1' * 16, CAROL),
+                    )
+                conn.rollback()
+            # Direct SQL exceeding billed_seconds > max_session_seconds MUST fail with CheckViolation!
+            with connect_scoped(CAROL) as conn:
+                with self.assertRaises(psycopg.errors.CheckViolation):
+                    conn.execute(
+                        'UPDATE public.cj_voice_sessions SET billed_seconds = 121 WHERE session_id = %s',
+                        (carol_auth.session_id,),
+                    )
+                conn.rollback()
+            # Strict debit > 120s raises VoiceSessionCapExceededError!
+            with self.assertRaises(VoiceSessionCapExceededError):
+                vw_service.debit_call_usage(
+                    account_id=CAROL,
+                    session_id=carol_auth.session_id,
+                    idempotency_key='carol-trial-over-strict',
+                    active_seconds=180,
+                    allow_partial_floor=False,
+                    now=NOW + timedelta(minutes=3),
+                )
+            # Partial-floor debit > 120s clamps to 120s and auto-finalizes with trial_cap_120s!
+            carol_clamped = vw_service.debit_call_usage(
+                account_id=CAROL,
+                session_id=carol_auth.session_id,
+                idempotency_key='carol-trial-clamped',
+                active_seconds=180,
+                allow_partial_floor=True,
+                now=NOW + timedelta(minutes=3),
+            )
+            self.assertEqual(carol_clamped.debited_seconds, 120)
+            self.assertEqual(carol_clamped.session.status, 'settled')
+            self.assertEqual(carol_clamped.session.end_reason, 'trial_cap_120s')
+            self.assertEqual(vw_service.get_wallet(CAROL, now=NOW).free_seconds_remaining, 180)
+
+            # 6b. Multi-thread concurrent double-debit protection (SELECT ... FOR UPDATE on real PG17)!
+            # Give Erin 30m paid top-up (1800s), spend 1500s leaving 300s paid balance, open a paid session
+            # (max_session_seconds = 300), and fire 8 concurrent 100s debits -> EXACTLY 3 succeed, 5 fail!
+            erin = 'local:https://local.g2c.invalid:b115-erin-0005'
+            vw_service.credit_apple_topup_from_verified_jws(
+                account_id=erin,
+                verified_tx=VerifiedAppleTransaction(
+                    transaction_id='8800000000830',
+                    original_transaction_id='8800000000830',
+                    product_id='g2c.voice.pack.30m',
+                    bundle_id='space.go2china.app',
+                    environment='Production',
+                    purchase_date=NOW,
+                    expires_date=None,
+                    revocation_date=None,
+                ),
+                now=NOW,
+            )
+            erin_prep = vw_service.authorize_call_session(erin, auto_grant_free_trial=False, now=NOW)
+            vw_service.debit_call_usage(
+                account_id=erin,
+                session_id=erin_prep.session_id,
+                idempotency_key='erin-prep-1500',
+                active_seconds=1500,
+                finalize_session=True,
+                end_reason='user_hangup',
+                now=NOW + timedelta(minutes=25),
+            )
+            erin_auth = vw_service.authorize_call_session(erin, auto_grant_free_trial=False, now=NOW + timedelta(minutes=26))
+            self.assertTrue(erin_auth.allowed)
+            self.assertEqual(erin_auth.max_session_seconds, 300)
 
             def _debit_worker(idx: int) -> str:
                 try:
                     vw_service.debit_call_usage(
-                        account_id=CAROL,
-                        session_id=carol_auth.session_id,
-                        idempotency_key=f'carol-race-{idx}',
+                        account_id=erin,
+                        session_id=erin_auth.session_id,
+                        idempotency_key=f'erin-race-{idx}',
                         active_seconds=100,
                         debit_seconds_override=100,
                         allow_partial_floor=False,
-                        now=NOW + timedelta(seconds=idx),
+                        now=NOW + timedelta(minutes=27, seconds=idx),
                     )
                     return 'ok'
-                except InsufficientVoiceBalanceError:
+                except (InsufficientVoiceBalanceError, VoiceSessionCapExceededError):
                     return 'insufficient'
 
             with ThreadPoolExecutor(max_workers=8) as pool:
                 race_outcomes = list(pool.map(_debit_worker, range(8)))
             self.assertEqual(race_outcomes.count('ok'), 3, race_outcomes)
             self.assertEqual(race_outcomes.count('insufficient'), 5, race_outcomes)
-            self.assertEqual(vw_service.get_wallet(CAROL, now=NOW).total_seconds_remaining, 0)
+            self.assertEqual(vw_service.get_wallet(erin, now=NOW).total_seconds_remaining, 0)
 
             # 7. DB CHECK & trigger negatives on real PG17 (fresh scoped tx per probe since rollback clears local GUC)!
             # Negative wallet balance rejected by CHECK (23514)
@@ -994,12 +1745,41 @@ class TestB115APg17FullIntegration(unittest.TestCase):
                     conn.execute('UPDATE public.cj_voice_wallets SET free_seconds_remaining = 300 WHERE account_id = %s', (CAROL,))
                 conn.rollback()
             # Free-text PII in cj_voice_sessions.end_reason rejected by closed enum CHECK (23514)
-            with connect_scoped(CAROL) as conn:
+            with connect_scoped(erin) as conn:
                 with self.assertRaises(psycopg.errors.CheckViolation):
                     conn.execute(
                         "UPDATE public.cj_voice_sessions SET status = 'settled', end_reason = 'user said passport E12345678', "
                         'ended_at = clock_timestamp() WHERE session_id = %s',
-                        (carol_auth.session_id,),
+                        (erin_auth.session_id,),
+                    )
+                conn.rollback()
+            # [P2-2] DB CHECKs: mismatched sku_id/apple_product_id, non-Duo seat_index=2, and confirmed->pending!
+            with connect_scoped(ALICE) as conn:
+                with self.assertRaises(psycopg.errors.CheckViolation):
+                    conn.execute(
+                        'INSERT INTO public.cj_commerce_entitlements ('
+                        'entitlement_id, user_id, sku_id, apple_product_id, source_channel, ledger_domain, '
+                        'legal_entity, external_transaction_ref, gross_amount_minor, currency, activated_at, expires_at'
+                        ") VALUES (%s, %s, 'pass_sprint_7d', 'space.go2china.app.pass.guardian14d', "
+                        "'apple_iap', 'apple_iap_digital', 'CN_GZ', 'bad-pair-tx-1', 1199, 'USD', %s, %s)",
+                        ('tp_' + 'd1' * 16, ALICE, NOW, NOW + timedelta(days=7)),
+                    )
+                conn.rollback()
+            with connect_scoped(ALICE) as conn:
+                with self.assertRaises(psycopg.errors.CheckViolation):
+                    conn.execute(
+                        'INSERT INTO public.cj_commerce_coupons ('
+                        'coupon_id, user_id, entitlement_id, sku_id, product_type, seat_index, discount_minor, '
+                        'currency, min_order_minor, status, issued_at, expires_at, ledger_domain'
+                        ") VALUES (%s, %s, %s, 'pass_sprint_7d', 'esim', 2, 500, 'USD', 1500, 'available', %s, %s, 'physical_service_promo')",
+                        ('cp_' + 'd2' * 16, ALICE, alice_ent_id, NOW, NOW + timedelta(days=7)),
+                    )
+                conn.rollback()
+            with connect_scoped(BOB) as conn:
+                with self.assertRaises(psycopg.errors.InsufficientPrivilege):
+                    conn.execute(
+                        "UPDATE public.cj_commerce_web_checkouts SET status = 'payment_pending' WHERE session_id = %s",
+                        (bob_sess['session_id'],),
                     )
                 conn.rollback()
             # Voice ledger UPDATE/DELETE refused for runtime (42501)
@@ -1013,7 +1793,7 @@ class TestB115APg17FullIntegration(unittest.TestCase):
                     conn.execute('DELETE FROM public.cj_voice_ledger WHERE account_id = %s', (CAROL,))
                 conn.rollback()
 
-            # 8. Cross-account RLS penetration check on ALL 7 tables!
+            # 8. Cross-account RLS penetration check on ALL 8 tables!
             with connect_scoped(BOB) as conn:
                 self.assertEqual(
                     conn.execute('SELECT count(*) FROM public.cj_commerce_entitlements WHERE user_id = %s', (ALICE,)).fetchone()[0],
@@ -1021,6 +1801,10 @@ class TestB115APg17FullIntegration(unittest.TestCase):
                 )
                 self.assertEqual(
                     conn.execute('SELECT count(*) FROM public.cj_commerce_coupons WHERE user_id = %s', (ALICE,)).fetchone()[0],
+                    0,
+                )
+                self.assertEqual(
+                    conn.execute('SELECT count(*) FROM public.cj_commerce_promo_ledger WHERE entitlement_id = %s', (alice_ent_id,)).fetchone()[0],
                     0,
                 )
                 self.assertEqual(
@@ -1033,6 +1817,10 @@ class TestB115APg17FullIntegration(unittest.TestCase):
                 )
                 self.assertEqual(
                     conn.execute('SELECT count(*) FROM public.cj_voice_ledger WHERE account_id = %s', (ALICE,)).fetchone()[0],
+                    0,
+                )
+                self.assertEqual(
+                    conn.execute('SELECT count(*) FROM public.cj_voice_lots WHERE account_id = %s', (ALICE,)).fetchone()[0],
                     0,
                 )
                 self.assertEqual(
@@ -1101,6 +1889,7 @@ class TestB115APg17FullIntegration(unittest.TestCase):
             # Carol's ledger de-linked, AND Alice's Duo Pass stays active with companion_user_id cleared & anti-rebind locked!
             with owner_conn() as conn:
                 self.assertEqual(conn.execute('SELECT count(*) FROM public.cj_voice_wallets WHERE account_id = %s', (CAROL,)).fetchone()[0], 0)
+                self.assertEqual(conn.execute('SELECT count(*) FROM public.cj_voice_lots WHERE account_id = %s', (CAROL,)).fetchone()[0], 0)
                 self.assertEqual(conn.execute('SELECT count(*) FROM public.cj_voice_sessions WHERE account_id = %s', (CAROL,)).fetchone()[0], 0)
                 self.assertEqual(conn.execute('SELECT count(*) FROM public.cj_voice_ledger WHERE account_id = %s', (CAROL,)).fetchone()[0], 0)
                 self.assertGreaterEqual(conn.execute('SELECT count(*) FROM public.cj_voice_ledger WHERE account_id IS NULL AND erased_at IS NOT NULL').fetchone()[0], 1)
@@ -1157,6 +1946,8 @@ class TestB115APg17FullIntegration(unittest.TestCase):
                 self.assertEqual(bob_wc_row[0], None)
                 self.assertEqual(bob_wc_row[1], '[ERASED]')
                 self.assertIsNotNone(bob_wc_row[2])
+                # Bob's voice lots physically deleted!
+                self.assertEqual(conn.execute('SELECT count(*) FROM public.cj_voice_lots WHERE account_id = %s', (BOB,)).fetchone()[0], 0)
                 # Erased web checkout cannot be re-linked (42501)!
                 with self.assertRaises(psycopg.errors.InsufficientPrivilege):
                     conn.execute(
@@ -1164,9 +1955,23 @@ class TestB115APg17FullIntegration(unittest.TestCase):
                         (BOB, bob_sess_id),
                     )
                 conn.rollback()
-                # Alice's wallet & entitlement are 100% preserved!
+                # Alice's wallet, lots & entitlement are 100% preserved!
                 self.assertEqual(conn.execute('SELECT count(*) FROM public.cj_voice_wallets WHERE account_id = %s', (ALICE,)).fetchone()[0], 1)
+                self.assertGreaterEqual(conn.execute('SELECT count(*) FROM public.cj_voice_lots WHERE account_id = %s', (ALICE,)).fetchone()[0], 2)
                 self.assertEqual(conn.execute('SELECT count(*) FROM public.cj_commerce_entitlements WHERE user_id = %s', (ALICE,)).fetchone()[0], 1)
+            # [P0-3]: Retired account Bob MUST be blocked by RESTRICTIVE account_retired on cj_commerce_promo_ledger!
+            with connect_scoped(BOB) as conn:
+                self.assertEqual(conn.execute('SELECT count(*) FROM public.cj_commerce_promo_ledger').fetchone()[0], 0)
+                with self.assertRaises(psycopg.errors.InsufficientPrivilege):
+                    conn.execute(
+                        'INSERT INTO public.cj_commerce_promo_ledger ('
+                        'entry_id, coupon_id, entitlement_id, order_id, legal_entity, product_type, '
+                        'payment_channel, direction, discount_delta_minor, currency, ledger_domain, accounting_bucket'
+                        ") VALUES (%s, %s, %s, 'co_retired_01', 'HK', 'esim', 'stripe_hk', 'redeem_contra', 500, 'USD', "
+                        "'physical_service_promo', 'marketing_promo_contra')",
+                        ('cl_' + 'b9' * 16, esim_cid, alice_ent_id),
+                    )
+                conn.rollback()
 
 
 if __name__ == '__main__':
