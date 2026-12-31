@@ -7,7 +7,7 @@
   "coordinate_policy": "wikidata_cc0_wgs84_only",
   "city_count": 125,
   "total_places": 3438,
-  "cc0_coordinates_count": 733,
+  "cc0_coordinates_count": 732,
   "cities": [
     {
       "slug": "beijing",
@@ -111280,7 +111280,7 @@
         "hub": 3,
         "experience": 8,
         "service": 5,
-        "cc0_coordinates": 17
+        "cc0_coordinates": 16
       },
       "places": [
         {
@@ -111993,15 +111993,7 @@
           "intro_short_zh": "免费免预约综合大馆，珍藏近4万件书画、宜兴紫砂、惠山泥人与工商文物。",
           "visit_minutes": 120,
           "best_time_zh": "周二至周五上午或雨天避暑/避雨最佳，可与临近的君来洲际、南长街串联",
-          "coordinates": {
-            "wgs84": {
-              "lat": 31.5665,
-              "lng": 120.265
-            },
-            "coord_source": "wikidata_cc0",
-            "license": "CC0-1.0",
-            "wikidata_qid": "Q8039396"
-          }
+          "coordinates": null
         },
         {
           "id": "pl_wx_wuxi_peoples_hospital",

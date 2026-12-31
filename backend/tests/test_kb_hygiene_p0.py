@@ -124,6 +124,15 @@ def test_top30_wikidata_cc0_coordinates_schema_and_bounds():
     assert wgs84_count > 270
     assert covered_places / total_places > 0.60
 
+    # Lock full 125-city library CC0 Wikidata WGS-84 total (677 baseline + 55 Wave A net verified additions = 732).
+    all_wgs84 = [
+        p
+        for path in placelib.city_files(REPO_ROOT / 'knowledge' / 'places')
+        for p in placelib.load_city(path)['places']
+        if placelib.has_wgs84_reference_coords(p)
+    ]
+    assert len(all_wgs84) == 732
+
 
 def test_five_volatile_s1_classes_never_auto_extended():
     """P1-2 regression: cross-domain museum closures, winter closures, CNY fairs, GBA permits, and 2027 trade fairs."""

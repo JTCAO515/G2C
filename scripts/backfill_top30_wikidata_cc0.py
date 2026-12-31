@@ -98,6 +98,7 @@ EXCLUDED_WIKIDATA_P31_CLASSES: tuple[str, ...] = (
 )
 EXCLUDED_WIKIDATA_QIDS: frozenset[str] = frozenset((
     'Q6112171',    # Beijing Central Axis (linear axis, not a single venue)
+    'Q8039396',    # Wuxi Museum (known drifted Wikidata coordinate reverted in Wave-2 R1)
 ))
 # Branch / campus / sub-location qualifiers: never blindly strip parentheticals or host suffixes.
 _BRANCH_OR_CAMPUS_QUALIFIER_RE = re.compile(
