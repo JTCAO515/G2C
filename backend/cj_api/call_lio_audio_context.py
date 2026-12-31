@@ -30,8 +30,8 @@ from .audio_guide import (
 )
 from .call_lio_config import (
     CallLioTrack,
-    assert_no_forbidden_call_lio_copy,
     redact_call_lio_pii,
+    sanitize_untrusted_transcript_text,
 )
 from .voice_lens_config import QWEN_AUDIO_4_LIVE_MODEL, build_voice_lens_aigc_provenance
 from .voice_lens_i18n import normalize_voice_lens_locale
@@ -224,15 +224,25 @@ def build_audio_guide_session_context(
             raise CallLioAudioContextError('unknown_place_id_in_audio_guides')
         tour, waypoint = found_pl
     elif tour is not None and clean_place_id is not None:
-        # Guard against cross-city place/tour confusion (e.g. Beijing place_id injected into Shanghai tour)
-        from cj_fact import places as cj_places
+        # Strict P2-2 validation: verify place_id belongs to tour OR exists in verified cj_fact.places for tour.city
+        tour_place_ids = {tour.primary_place_id} | {wp.place_id for wp in tour.waypoints if wp.place_id}
+        if clean_place_id not in tour_place_ids:
+            from cj_fact import places as cj_places
+            from cj_fact.policy import FactFailure
 
-        place_parts = clean_place_id.split('_')
-        if len(place_parts) >= 3:
+            place_parts = clean_place_id.split('_')
             prefix_map = {v: k for k, v in cj_places.CITIES.items()}
-            place_city = prefix_map.get(place_parts[1])
-            if place_city is not None and place_city != tour.city:
+            place_city = prefix_map.get(place_parts[1]) if len(place_parts) >= 3 else None
+            if place_city is None:
+                raise CallLioAudioContextError('unknown_place_id')
+            if place_city != tour.city:
                 raise CallLioAudioContextError('place_tour_city_mismatch')
+            try:
+                city_doc = cj_places.load_city(place_city)
+            except FactFailure as exc:
+                raise CallLioAudioContextError('unknown_place_id') from exc
+            if cj_places.by_id(city_doc, clean_place_id) is None:
+                raise CallLioAudioContextError('unknown_place_id')
 
     assert tour is not None
 
@@ -386,8 +396,8 @@ def build_call_summary_card(
     for item in confirmed_changes[:10]:
         if isinstance(item, Mapping):
             sanitized_confirmed.append({
-                'draft_id': _clean_text(str(item.get('draft_id') or ''), max_chars=64),
-                'title': _clean_text(redact_call_lio_pii(str(item.get('title') or '')), max_chars=120),
+                'draft_id': _clean_text(str(item.get('draft_id') or '')[:128], max_chars=64),
+                'title': _clean_text(redact_call_lio_pii(str(item.get('title') or '')[:300]), max_chars=120),
                 'day_index': int(item['day_index']) if isinstance(item.get('day_index'), int) and not isinstance(item.get('day_index'), bool) else None,
                 'status': 'confirmed',
             })
@@ -430,15 +440,14 @@ def build_call_summary_card(
 
     redacted_summary: str | None = None
     cleaned_turns = [
-        _clean_text(redact_call_lio_pii(turn), max_chars=180)
-        for turn in transcript_turns
-        if isinstance(turn, str) and turn.strip()
+        cleaned
+        for turn in list(transcript_turns)[-64:]
+        if isinstance(turn, str) and (cleaned := _clean_text(sanitize_untrusted_transcript_text(turn, max_chars=180), max_chars=180))
     ]
     if cleaned_turns:
         joined = ' · '.join(cleaned_turns[-6:])
         if len(joined) > MAX_TRANSCRIPT_SUMMARY_CHARS:
             joined = joined[: MAX_TRANSCRIPT_SUMMARY_CHARS - 1].rstrip() + '…'
-        assert_no_forbidden_call_lio_copy(joined, context='call_lio.summary_transcript')
         redacted_summary = joined
 
     resume_payload: dict[str, object] | None = None

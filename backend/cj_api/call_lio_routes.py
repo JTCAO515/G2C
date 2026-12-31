@@ -4,24 +4,26 @@ Control-plane ONLY — audio media streams NEVER transit or proxy through the HK
 (clients connect directly to DashScope ``qwen-audio-4-live`` WebRTC / ``/api-ws/v1/live`` or
 Google ``gemini-live-1`` Live Interactions ``v1beta`` WebRTC using short-lived ephemeral tokens).
 
-Endpoints:
-  - ``POST /v1/call-lio/session/start``: Mint ephemeral direct-media credentials + inject GPS context.
-  - ``POST /v1/call-lio/session/{session_id}/heartbeat``: 30s half-price standby / 60s auto-hangup / pause.
-  - ``POST /v1/call-lio/session/{session_id}/tool-call``: Allowlisted 5-tool Harness v4 callback bridge.
-  - ``POST /v1/call-lio/session/{session_id}/end``: Idempotent wallet settlement + collapsible Summary Card.
-  - ``GET /v1/call-lio/sos``: Permanently free static SOS card (110/120/consulates) — NEVER gated!
+Security & anti-DoS hardening:
+  - Strict 64 KiB body size cap on ALL Call Lio POST endpoints (HTTP 413 on oversized bodies).
+  - HTTP ``/heartbeat`` strictly rejects client-forged ``delta_seconds`` and client ``tool_wait_*``
+    (billing clock is strictly server-owned monotonic clock!).
+  - Bounded list sizes on ``/end`` (``confirmed_changes <= 20``, ``transcript_turns <= 64``).
+  - Permanently free ``GET /v1/call-lio/sos`` (110/120/consulates) NEVER gated by balance or switch.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 import os
-from typing import Callable, Mapping
+from typing import Any, Callable, Mapping
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from .call_lio_audio_context import CallLioAudioContextError
 from .call_lio_config import (
+    CALL_LIO_MAX_BODY_BYTES,
     CallLioComplianceError,
     CallLioDisabledError,
     is_call_lio_enabled,
@@ -43,6 +45,9 @@ from .voice_lens_config import VoiceLensComplianceError
 from .voice_lens_key_pool import CrossRegionFallbackError
 
 CallLioAuthResolver = Callable[[Request], tuple[str, UserTier] | None]
+
+_MAX_CONFIRMED_CHANGES_IN_BODY = 20
+_MAX_TRANSCRIPT_TURNS_IN_BODY = 64
 
 
 @dataclass
@@ -68,8 +73,11 @@ class CallLioRuntimeService:
         return os.environ if self.env is None else self.env
 
 
-def _json_response(payload: dict[str, object], *, status_code: int) -> JSONResponse:
-    return JSONResponse(payload, status_code=status_code, headers={'Cache-Control': 'no-store'})
+def _json_response(payload: dict[str, object], *, status_code: int, retry_after: int = 0) -> JSONResponse:
+    headers = {'Cache-Control': 'no-store'}
+    if retry_after > 0:
+        headers['Retry-After'] = str(retry_after)
+    return JSONResponse(payload, status_code=status_code, headers=headers)
 
 
 def _disabled_response(request: Request, *, locale: str = 'en', gateway: CallLioGateway) -> JSONResponse:
@@ -116,6 +124,28 @@ def _resolve_auth(request: Request, runtime: CallLioRuntimeService) -> tuple[str
     return None
 
 
+async def _read_bounded_json_dict(
+    request: Request,
+    *,
+    allow_empty: bool = False,
+) -> tuple[dict[str, Any] | None, JSONResponse | None]:
+    """P1-4: enforce 64 KiB body size limit BEFORE JSON parsing on every Call Lio POST endpoint."""
+    raw = await request.body()
+    if len(raw) > CALL_LIO_MAX_BODY_BYTES:
+        return None, _json_response({'ok': False, 'code': 'payload_too_large'}, status_code=413)
+    if not raw:
+        if allow_empty:
+            return {}, None
+        return None, _json_response({'ok': False, 'code': 'invalid_json'}, status_code=400)
+    try:
+        parsed = json.loads(raw.decode('utf-8'))
+        if not isinstance(parsed, dict):
+            raise ValueError('json object required')
+    except (ValueError, UnicodeDecodeError):
+        return None, _json_response({'ok': False, 'code': 'invalid_json'}, status_code=400)
+    return parsed, None
+
+
 def register_call_lio_routes(
     app: FastAPI,
     service: CallLioRuntimeService | None = None,
@@ -146,12 +176,9 @@ def register_call_lio_routes(
             return _unauthorized_response(request)
         account_id, tier = auth
 
-        try:
-            body = await request.json()
-            if not isinstance(body, dict):
-                raise ValueError('json object required')
-        except ValueError:
-            return _json_response({'ok': False, 'code': 'invalid_json'}, status_code=400)
+        body, err = await _read_bounded_json_dict(request)
+        if err is not None or body is None:
+            return err
 
         raw_ctx = body.get('audio_context')
         if raw_ctx is not None and not isinstance(raw_ctx, dict):
@@ -183,7 +210,11 @@ def register_call_lio_routes(
         except (CallLioAudioContextError, CallLioComplianceError, VoiceLensComplianceError, CrossRegionFallbackError, ValueError) as exc:
             return _json_response({'ok': False, 'code': str(exc)}, status_code=400)
 
-        return _json_response(result, status_code=int(result.get('status_code', 200)))
+        return _json_response(
+            result,
+            status_code=int(result.get('status_code', 200)),
+            retry_after=int(result.get('retry_after_seconds', 0)),
+        )
 
     @app.post('/v1/call-lio/session/{session_id}/heartbeat')
     async def call_lio_heartbeat(session_id: str, request: Request):
@@ -195,21 +226,25 @@ def register_call_lio_routes(
             return _unauthorized_response(request)
         account_id, _ = auth
 
-        try:
-            body = await request.json()
-            if not isinstance(body, dict):
-                raise ValueError('json object required')
-        except ValueError:
-            return _json_response({'ok': False, 'code': 'invalid_json'}, status_code=400)
+        body, err = await _read_bounded_json_dict(request)
+        if err is not None or body is None:
+            return err
+
+        # P0-1: NEVER accept client-supplied delta_seconds over HTTP (server monotonic clock ONLY!)
+        if 'delta_seconds' in body and body['delta_seconds'] is not None:
+            return _json_response({'ok': False, 'code': 'client_delta_seconds_forbidden'}, status_code=400)
+
+        raw_snippet = body.get('transcript_snippet')
+        if raw_snippet is not None and type(raw_snippet) is not str:
+            return _json_response({'ok': False, 'code': 'invalid_transcript_snippet'}, status_code=400)
 
         try:
             result = runtime.gateway.process_heartbeat(
                 session_id=session_id,
                 account_id=account_id,
                 event=str(body.get('event') or ''),  # type: ignore[arg-type]
-                delta_seconds=body.get('delta_seconds'),
                 noise_db=body.get('noise_db'),
-                transcript_snippet=body.get('transcript_snippet'),
+                transcript_snippet=raw_snippet,
             )
         except CallLioSessionNotFoundError:
             return _json_response({'ok': False, 'code': 'session_not_found'}, status_code=404)
@@ -228,12 +263,9 @@ def register_call_lio_routes(
             return _unauthorized_response(request)
         account_id, _ = auth
 
-        try:
-            body = await request.json()
-            if not isinstance(body, dict):
-                raise ValueError('json object required')
-        except ValueError:
-            return _json_response({'ok': False, 'code': 'invalid_json'}, status_code=400)
+        body, err = await _read_bounded_json_dict(request)
+        if err is not None or body is None:
+            return err
 
         try:
             result = runtime.gateway.execute_tool_call(
@@ -271,16 +303,9 @@ def register_call_lio_routes(
             return _unauthorized_response(request)
         account_id, _ = auth
 
-        body: dict[str, object] = {}
-        raw = await request.body()
-        if raw:
-            try:
-                parsed = await request.json()
-                if not isinstance(parsed, dict):
-                    raise ValueError('json object required')
-                body = parsed
-            except ValueError:
-                return _json_response({'ok': False, 'code': 'invalid_json'}, status_code=400)
+        body, err = await _read_bounded_json_dict(request, allow_empty=True)
+        if err is not None or body is None:
+            return err
 
         confirmed = body.get('confirmed_changes')
         if confirmed is not None and not isinstance(confirmed, list):
@@ -289,13 +314,17 @@ def register_call_lio_routes(
         if turns is not None and not isinstance(turns, list):
             return _json_response({'ok': False, 'code': 'transcript_turns_must_be_list'}, status_code=400)
 
+        # P1-4: strictly truncate incoming lists BEFORE handing off to gateway/sanitizer
+        bounded_confirmed = (confirmed or [])[:_MAX_CONFIRMED_CHANGES_IN_BODY]
+        bounded_turns = (turns or [])[:_MAX_TRANSCRIPT_TURNS_IN_BODY]
+
         try:
             result = runtime.gateway.end_session(
                 session_id=session_id,
                 account_id=account_id,
                 end_reason=str(body.get('end_reason') or 'user_hangup'),
-                confirmed_changes=confirmed or (),
-                transcript_turns=turns or (),
+                confirmed_changes=bounded_confirmed,
+                transcript_turns=bounded_turns,
             )
         except CallLioSessionNotFoundError:
             return _json_response({'ok': False, 'code': 'session_not_found'}, status_code=404)

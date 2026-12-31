@@ -24,8 +24,8 @@ import threading
 from types import MappingProxyType
 from typing import Literal, Mapping, Protocol, runtime_checkable
 
-from .commerce.orders.pii_guard import assert_no_sensitive_data, redact_for_log
-from .commerce.pharmacy.bilingual_meds import assert_no_medical_redline
+from .commerce.orders.pii_guard import SensitiveDataError, assert_no_sensitive_data, redact_for_log
+from .commerce.pharmacy.bilingual_meds import MedicalRedlineError, assert_no_medical_redline
 from .i18n_locales import SUPPORTED_LOCALES
 from .public_launch_guard import usd_to_micro_usd
 from .voice_lens_budget import CALL_LIO_PER_SESSION_CAP_MICRO_USD
@@ -68,6 +68,14 @@ CALL_LIO_DEFAULT_TOKEN_TTL_SECONDS: int = 300
 CALL_LIO_MIN_TOKEN_TTL_SECONDS: int = 60
 CALL_LIO_MAX_TOKEN_TTL_SECONDS: int = 600
 CALL_LIO_MAX_CONCURRENT_PER_ACCOUNT: int = 1
+CALL_LIO_MAX_BODY_BYTES: int = 65_536
+CALL_LIO_MAX_SINGLE_RECONNECT_PAUSE_SECONDS: float = 30.0
+CALL_LIO_MAX_TOTAL_RECONNECT_PAUSE_SECONDS: float = 60.0
+CALL_LIO_MAX_SINGLE_TOOL_PAUSE_SECONDS: float = 20.0
+CALL_LIO_MAX_TOTAL_TOOL_PAUSE_SECONDS: float = 60.0
+CALL_LIO_ZOMBIE_HEARTBEAT_TIMEOUT_SECONDS: float = 90.0
+CALL_LIO_IN_FLIGHT_START_TIMEOUT_SECONDS: float = 30.0
+CALL_LIO_MAX_RETAINED_ENDED_SESSIONS: int = 2_048
 
 CallLioTrack = Literal['track1_qwen_audio_4_live', 'track2_gemini_live_1', 'track3_offline_ios26']
 CallLioTransportMode = Literal['webrtc', 'ws_live']
@@ -190,6 +198,52 @@ _EMAIL_PII_RE = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
 _DATE_LIKE_RE = re.compile(r'^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$')
 _PHONE_PII_RE = re.compile(r'(?<!\d)(?:\+\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?)\d{3,4}[\s.-]?\d{4}(?!\d)')
 
+# Additive medical prescription / dosage frequency redlines (defense-in-depth over bilingual_meds)
+_CALL_LIO_MEDICAL_EXTRA_RE = re.compile(
+    r'(?i)(?:'
+    r'\bprescribe(?:\s+(?:me|us|him|her|some|a|an))?\b|'
+    r'\b(?:twice|three\s+times|four\s+times|\d+\s+times)\s+(?:a\s+day|daily|per\s+day)\b|'
+    r'\bevery\s+\d+\s+hours?\b.*\b(?:mg|mcg|ml|tablet|tablets|pill|pills|capsule|capsules|ibuprofen|amoxicillin|antibiotic|paracetamol|acetaminophen|aspirin)\b|'
+    r'\b(?:ibuprofen|amoxicillin|antibiotic|antibiotics|paracetamol|acetaminophen|aspirin|cephalosporin|azithromycin)\b.*\b\d+(?:\.\d+)?\s*(?:mg|mcg|ml|g)\b|'
+    r'\b\d+(?:\.\d+)?\s*(?:mg|mcg|ml)\b.*\b(?:twice|once|three\s+times|daily|a\s+day|tablet|pill|capsule|take|ibuprofen|amoxicillin)\b|'
+    r'(?:给我|帮我|请)?(?:开|买|拿|配)(?:一?些|点|盒|瓶|张)?(?:处方药?|药方|抗生素|消炎药|阿莫西林|头孢|布洛芬)|'
+    r'(?:处方药)(?:阿莫西林|头孢|布洛芬|抗生素)?|'
+    r'(?:每天|每日|一天|每\d+小时)(?:吃|服|服用|口服|喝|用)?(?:\d+|[一二三四五六七八九十两半]+)次|'
+    r'(?:每次|一次)(?:吃|服|服用|口服|喝|用)?(?:\d+|[一二三四五六七八九十两半]+)(?:片|粒|颗|丸|袋|包|毫升|毫克|克|ml|mg|g)'
+    r')'
+)
+
+
+def _contains_personal_phone(text: str) -> bool:
+    for match in _PHONE_PII_RE.finditer(text):
+        raw = match.group(0).strip()
+        if _DATE_LIKE_RE.fullmatch(raw):
+            continue
+        digits = ''.join(ch for ch in raw if ch.isdigit())
+        if len(digits) >= 8:
+            return True
+    return False
+
+
+def assert_no_call_lio_pii(value: object, *, context: str = 'call_lio') -> None:
+    """Recursively reject passports, CN IDs, Luhn cards, emails, and personal phone numbers."""
+    assert_no_sensitive_data(value, context=context)
+
+    def _walk(obj: object) -> None:
+        if isinstance(obj, str):
+            if _EMAIL_PII_RE.search(obj):
+                raise SensitiveDataError(f'{context}: email_pii_detected')
+            if _contains_personal_phone(obj):
+                raise SensitiveDataError(f'{context}: phone_pii_detected')
+        elif isinstance(obj, Mapping):
+            for v in obj.values():
+                _walk(v)
+        elif isinstance(obj, (list, tuple, set, frozenset)):
+            for item in obj:
+                _walk(item)
+
+    _walk(value)
+
 
 def redact_call_lio_pii(text: str) -> str:
     """Scrub passports, CN IDs, Luhn cards, emails, and personal phones while preserving public hotlines."""
@@ -210,6 +264,25 @@ def redact_call_lio_pii(text: str) -> str:
     return _PHONE_PII_RE.sub(_mask_phone, out)
 
 
+def sanitize_untrusted_transcript_text(text: str, *, max_chars: int = 180) -> str:
+    """Safely redact PII & scrub forbidden phrases from user transcripts WITHOUT throwing on teardown."""
+    if type(text) is not str or not text.strip():
+        return ''
+    bounded = text[:500]
+    cleaned = redact_call_lio_pii(bounded)
+    cleaned = _FORBIDDEN_UNLIMITED_RE.sub('[FILTERED]', cleaned)
+    cleaned = _FORBIDDEN_COMPANION_PROLONG_RE.sub('[FILTERED]', cleaned)
+    cleaned = _CALL_LIO_MEDICAL_EXTRA_RE.sub('[FILTERED]', cleaned)
+    try:
+        assert_no_medical_redline(cleaned, context='call_lio.transcript')
+    except MedicalRedlineError:
+        return ''
+    cleaned = ' '.join(cleaned.split())
+    if len(cleaned) > max_chars:
+        cleaned = cleaned[: max_chars - 1].rstrip() + '…'
+    return cleaned
+
+
 def assert_no_forbidden_call_lio_copy(text: str, *, context: str = 'call_lio') -> None:
     """Enforce zero medical diagnosis/dosage, zero unlimited claims, and zero companionship nudges."""
     if type(text) is not str:
@@ -218,6 +291,8 @@ def assert_no_forbidden_call_lio_copy(text: str, *, context: str = 'call_lio') -
         raise CallLioComplianceError(f'{context}: forbidden unlimited-duration claim detected')
     if _FORBIDDEN_COMPANION_PROLONG_RE.search(text):
         raise CallLioComplianceError(f'{context}: forbidden emotional-companionship or call-prolongation copy')
+    if _CALL_LIO_MEDICAL_EXTRA_RE.search(text):
+        raise MedicalRedlineError(f'{context}: forbidden prescription or dosage guidance detected')
     assert_no_medical_redline(text, context=context)
 
 

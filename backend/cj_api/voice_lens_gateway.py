@@ -518,8 +518,8 @@ class Track2GeminiPolicy:
         now: datetime | None = None,
     ) -> dict[str, object]:
         """Build ``POST /v1beta/interactions/{id}/auth_tokens`` payload with short ephemeral TTL."""
-        if type(ttl_seconds) is not int or not (60 <= ttl_seconds <= 1_800):
-            raise ValueError('auth_token ttl_seconds must be an int in [60, 1800]')
+        if type(ttl_seconds) is not int or not (1 <= ttl_seconds <= 1_800):
+            raise ValueError('auth_token ttl_seconds must be an int in [1, 1800]')
         base_now = datetime.now(timezone.utc) if now is None else now.astimezone(timezone.utc)
         expire_at = base_now + timedelta(seconds=ttl_seconds)
         return {

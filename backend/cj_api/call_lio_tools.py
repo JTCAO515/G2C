@@ -37,11 +37,11 @@ from .call_lio_config import (
     CALL_LIO_ALLOWED_TOOLS,
     CALL_LIO_ALLOWED_TOOLS_SET,
     CallLioComplianceError,
+    assert_no_call_lio_pii,
     assert_no_forbidden_call_lio_copy,
     redact_call_lio_pii,
 )
 from .commerce.affiliate.links import match_official_only
-from .commerce.orders.pii_guard import assert_no_sensitive_data
 from .commerce.pharmacy.bilingual_meds import MedicalRedlineError, assert_no_medical_redline
 from .lio_allergy_card import ALLERGENS as CLOSED_ALLERGENS, ZH as ALLERGY_CARD_ZH_TEMPLATE
 from .lio_harness.trip_edit import REPLIES_BY_LOCALE as TRIP_EDIT_REPLIES_BY_LOCALE
@@ -76,12 +76,16 @@ class CallLioToolValidationError(CallLioToolError):
 # ---------------------------------------------------------------------------
 
 _RAW_URL_RE = re.compile(
-    r'(?i)(?:https?://\S+|www\.\S+|mailto:\S+|tel:\S+|[a-z0-9.-]+\.(?:gov\.cn|org\.cn|com\.cn|cn|com|org|net)/\S*)'
+    r'(?i)(?:'
+    r'https?://\S+|www\.\S+|mailto:\S+|tel:\S+|'
+    r'\b(?:[a-z0-9-]+\.)+(?:gov\.cn|org\.cn|com\.cn|edu\.cn|cn|com|org|net|space|io|app)(?:/\S*)?\b'
+    r')'
 )
 _INTERNAL_ID_RE = re.compile(
     r'(?:'
     r'(?i:\b(?:pl|tour|wp|draft|vls|clio|med|kb\d+)_[a-z0-9_-]+\b)|'
     r'(?i:\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b)|'
+    r'\b[a-z0-9]+_[a-z0-9]+(?:_[a-z0-9]+)+\b|'
     r'\b[a-z][a-z0-9_-]{1,30}\.[a-z0-9_-]*(?:[_-][a-z0-9_-]+)+(?:\.[a-z0-9_-]+)*\b|'
     r'\b[a-z][a-z0-9_-]{1,30}\.[a-z][a-z0-9_-]{1,30}\.[a-z0-9_-]{1,40}\b'
     r')'
@@ -89,9 +93,10 @@ _INTERNAL_ID_RE = re.compile(
 _INTERNAL_AUDIT_WORD_RE = re.compile(
     r'(?i)(?:'
     r'\bADR[-_ ]?00\d{2}\b|'
-    r'\[(?:Official\s+Fact|Community\s+Experience|EXPIRED|Official-Only)[^\]]*\]|'
+    r'\[(?:Official\s+Fact|Community\s+Experience|EXPIRED|Official-Only|REDACTED|FILTERED)[^\]]*\]|'
+    r'\b(?:REDACTED|FILTERED)\b|'
     r'\b(?:S1|S2|S3)\b|'
-    r'\bKB\d+\b|'
+    r'\bKB[-_ ]?\d+\b|'
     r'\bBM25F?\b|'
     r'\bRecall@\d+\b|'
     r'\b(?:official_fact|community_experience|official_only(?:_venue)?|partner_links|'
@@ -100,7 +105,7 @@ _INTERNAL_AUDIT_WORD_RE = re.compile(
     r')'
 )
 _SENTENCE_SPLIT_RE = re.compile(
-    r'(?<!\bSt\.)(?<!\bMt\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bNo\.)(?<!\bMrs\.)(?<=[.!?。！？])\s+'
+    r'(?<!\bSt\.)(?<!\bMt\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bNo\.)(?<!\bMrs\.)(?:(?<=[.!?])\s+|(?<=[。！？])\s*)'
 )
 
 _SPOKEN_FALLBACK_I18N: Mapping[str, str] = MappingProxyType({
@@ -148,10 +153,11 @@ def sanitize_spoken_summary(raw_text: str, *, locale: str = 'en') -> str:
     if not text:
         return _SPOKEN_FALLBACK_I18N[loc]
 
-    # Keep at most 2 natural sentences
+    # Keep at most 2 natural sentences (preserve tight CJK spacing when joining CJK sentences)
     sentences = [s.strip() for s in _SENTENCE_SPLIT_RE.split(text) if s.strip()]
     if len(sentences) > 2:
-        text = ' '.join(sentences[:2])
+        joiner = '' if loc in ('zh', 'ja') else ' '
+        text = joiner.join(sentences[:2])
 
     max_len = 220 if loc in ('zh', 'ja', 'ko') else 320
     if len(text) > max_len:
@@ -990,8 +996,14 @@ class CallLioToolBridge:
         if type(card_type) is not str or card_type not in _SHOWCARD_TYPES:
             raise CallLioToolValidationError('invalid_showcard_type')
 
-        # Strict medical & PII check on all raw string arguments
-        assert_no_sensitive_data(args, context='call_lio.showcard_in')
+        # Strict P1-3 type validation: reject non-string values (e.g. list/dict) for string fields
+        for str_field in ('destination_zh', 'address_zh', 'place_id', 'chinese_text'):
+            raw_val = args.get(str_field)
+            if raw_val is not None and type(raw_val) is not str:
+                raise CallLioToolValidationError(f'invalid_{str_field}_type')
+
+        # Strict medical, compliance & PII check (including emails & phones!) on all raw arguments
+        assert_no_call_lio_pii(args, context='call_lio.showcard_in')
         for k, v in args.items():
             if isinstance(v, str):
                 assert_no_forbidden_call_lio_copy(v, context=f'call_lio.showcard_in.{k}')
@@ -1006,8 +1018,8 @@ class CallLioToolBridge:
         address_zh_out: str | None = None
 
         if card_type == 'taxi_driver':
-            dest_zh = _strip_controls(str(args.get('destination_zh') or ''))[:60]
-            addr_zh = _strip_controls(str(args.get('address_zh') or ''))[:100]
+            dest_zh = _strip_controls(args.get('destination_zh') or '')[:60]
+            addr_zh = _strip_controls(args.get('address_zh') or '')[:100]
             raw_pid = args.get('place_id')
             if isinstance(raw_pid, str) and raw_pid.strip():
                 found = _resolve_place_by_id(raw_pid.strip())
@@ -1061,7 +1073,7 @@ class CallLioToolBridge:
                     zh_names = '、'.join(_ALLERGEN_CODE_TO_INFO[c][0] for c in allergen_codes)
                     parts_zh.append(ALLERGY_CARD_ZH_TEMPLATE.format(zh_names))
                     safety_notices.append(ALLERGEN_CROSS_CONTAMINATION_I18N[loc])
-                req_zh = _strip_controls(str(args.get('chinese_text') or ''))[:100]
+                req_zh = _strip_controls(args.get('chinese_text') or '')[:100]
                 if req_zh:
                     parts_zh.append(req_zh.rstrip('谢谢！!。'))
                 if not parts_zh:
@@ -1070,7 +1082,7 @@ class CallLioToolBridge:
                 zh_large_text = f'您好，{body_zh}。谢谢！'
 
         else:  # custom_phrase
-            phrase = _strip_controls(str(args.get('chinese_text') or ''))[:140]
+            phrase = _strip_controls(args.get('chinese_text') or '')[:140]
             if not phrase:
                 raise CallLioToolValidationError('chinese_text_required')
             clean_phrase = phrase.replace('谢谢', '').strip(' ！!。')
@@ -1080,7 +1092,7 @@ class CallLioToolBridge:
 
         # Post-build medical/compliance/PII audit on generated ShowCard
         assert_no_forbidden_call_lio_copy(zh_large_text, context='call_lio.showcard_out')
-        assert_no_sensitive_data({'zh_large_text': zh_large_text}, context='call_lio.showcard_out')
+        assert_no_call_lio_pii({'zh_large_text': zh_large_text}, context='call_lio.showcard_out')
 
         card: dict[str, object] = {
             'block_kind': 'showcard',
@@ -1131,8 +1143,12 @@ class CallLioToolBridge:
             raise CallLioToolValidationError('replaces_confirmed_items_must_be_list')
         replaces_items = [_strip_controls(str(x))[:80] for x in replaces_raw if isinstance(x, str) and x.strip()][:10]
 
-        # Enforce zero PII / zero medical / zero forbidden copy on draft fields
-        assert_no_sensitive_data({'title': title, 'notes': notes or ''}, context='call_lio.trip_draft')
+        # Enforce zero PII (including email/phone) / zero medical / zero forbidden copy on draft fields
+        if raw_notes is not None and type(raw_notes) is not str:
+            raise CallLioToolValidationError('invalid_notes_type')
+        if raw_pid is not None and type(raw_pid) is not str:
+            raise CallLioToolValidationError('invalid_place_id_type')
+        assert_no_call_lio_pii({'title': title, 'notes': notes or ''}, context='call_lio.trip_draft')
         assert_no_forbidden_call_lio_copy(title, context='call_lio.trip_draft_title')
         if notes:
             assert_no_forbidden_call_lio_copy(notes, context='call_lio.trip_draft_notes')
