@@ -118,6 +118,9 @@
 <key>G2CLiveActivityEnabled</key><string>$(G2C_LIVE_ACTIVITY_ENABLED)</string>
 <key>G2CCommercePreviewModeEnabled</key><string>$(G2C_COMMERCE_PREVIEW_MODE_ENABLED)</string>
 <key>G2CTripPassStoreEnabled</key><string>$(G2C_TRIP_PASS_STORE_ENABLED)</string>
+<key>G2CVoiceLens2Enabled</key><string>$(G2C_VOICE_LENS_2_ENABLED)</string>
+<key>G2CVoiceRealtime2Enabled</key><string>$(G2C_VOICE_REALTIME_2_ENABLED)</string>
+<key>G2CVisualLiveLensEnabled</key><string>$(G2C_VISUAL_LIVE_LENS_ENABLED)</string>
 <key>LSApplicationQueriesSchemes</key><array><string>OneTravel</string></array>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 <key>UISupportedInterfaceOrientations</key><array>

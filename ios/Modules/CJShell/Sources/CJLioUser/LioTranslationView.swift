@@ -144,12 +144,17 @@ struct LioTextTranslationView: View {
         LioTranslationSurfaceGate.showsFaceToFace(
             flagEnabled: faceToFaceEnabled,
             hasRelay: relay != nil,
-            onPhoneOnly: onPhoneOnly
+            onPhoneOnly: onPhoneOnly,
+            voiceLens2Enabled: LioVoiceLensFeature.isEnabledInBuild
         )
     }
 
     private var showsScan: Bool {
-        scanBuilder != nil && !onPhoneOnly
+        LioVoiceLensSurfacePolicy.showsLiveLensScan(
+            hasScan: scanBuilder != nil,
+            onPhoneOnly: onPhoneOnly,
+            voiceLens2Enabled: LioVoiceLensFeature.isEnabledInBuild
+        )
     }
 
     private var availablePanes: [LioTranslationPane] {
@@ -157,7 +162,8 @@ struct LioTextTranslationView: View {
             faceToFaceEnabled: faceToFaceEnabled,
             hasRelay: relay != nil,
             onPhoneOnly: onPhoneOnly,
-            hasScan: scanBuilder != nil
+            hasScan: scanBuilder != nil,
+            voiceLens2Enabled: LioVoiceLensFeature.isEnabledInBuild
         )
     }
 
@@ -167,7 +173,8 @@ struct LioTextTranslationView: View {
             faceToFaceEnabled: faceToFaceEnabled,
             hasRelay: relay != nil,
             onPhoneOnly: onPhoneOnly,
-            hasScan: scanBuilder != nil
+            hasScan: scanBuilder != nil,
+            voiceLens2Enabled: LioVoiceLensFeature.isEnabledInBuild
         )
     }
 
@@ -947,9 +954,12 @@ struct LioTextTranslationView: View {
     /// #2854: with the offline switch on and no connection, text and photos are translated on this phone; nothing is
     /// sent. The check is made when the attempt starts, from the system's own network status.
     private var translatesOnPhone: Bool {
-        consent.allowsAIProcessing
+        let offlineSignal = LioVoiceLensFeature.isEnabledInBuild
+            ? LioNetworkStatus.shared.isOfflineSurvivalActive
+            : LioNetworkStatus.shared.isOffline
+        return consent.allowsAIProcessing
             && (onPhoneOnly || LioLocalTranslation.usesPhone(offlineMode: LioOfflineModeFeature.enabledInBuild,
-                                                            isOffline: LioNetworkStatus.shared.isOffline))
+                                                            isOffline: offlineSignal))
     }
 
     private func translateOnPhone(_ attempt: Attempt) async {
@@ -1162,17 +1172,23 @@ enum LioUnifiedTranslationPaneGate {
         faceToFaceEnabled: Bool,
         hasRelay: Bool,
         onPhoneOnly: Bool,
-        hasScan: Bool
+        hasScan: Bool,
+        voiceLens2Enabled: Bool = false
     ) -> [LioTranslationPane] {
         var panes: [LioTranslationPane] = [.translate]
         if LioTranslationSurfaceGate.showsFaceToFace(
             flagEnabled: faceToFaceEnabled,
             hasRelay: hasRelay,
-            onPhoneOnly: onPhoneOnly
+            onPhoneOnly: onPhoneOnly,
+            voiceLens2Enabled: voiceLens2Enabled
         ) {
             panes.append(.faceToFace)
         }
-        if hasScan && !onPhoneOnly {
+        if LioVoiceLensSurfacePolicy.showsLiveLensScan(
+            hasScan: hasScan,
+            onPhoneOnly: onPhoneOnly,
+            voiceLens2Enabled: voiceLens2Enabled
+        ) {
             panes.append(.scan)
         }
         return panes
@@ -1183,29 +1199,47 @@ enum LioUnifiedTranslationPaneGate {
         faceToFaceEnabled: Bool,
         hasRelay: Bool,
         onPhoneOnly: Bool,
-        hasScan: Bool
+        hasScan: Bool,
+        voiceLens2Enabled: Bool = false
     ) -> LioTranslationPane {
         let panes = availablePanes(
             faceToFaceEnabled: faceToFaceEnabled,
             hasRelay: hasRelay,
             onPhoneOnly: onPhoneOnly,
-            hasScan: hasScan
+            hasScan: hasScan,
+            voiceLens2Enabled: voiceLens2Enabled
         )
         return panes.contains(requested) ? requested : .translate
     }
 }
 
 enum LioTranslationSurfaceGate {
-    static func showsFaceToFace(flagEnabled: Bool, hasRelay: Bool, onPhoneOnly: Bool) -> Bool {
-        flagEnabled && hasRelay && !onPhoneOnly
+    static func showsFaceToFace(
+        flagEnabled: Bool,
+        hasRelay: Bool,
+        onPhoneOnly: Bool,
+        voiceLens2Enabled: Bool = false
+    ) -> Bool {
+        LioVoiceLensSurfacePolicy.showsFaceToFace(
+            flagEnabled: flagEnabled,
+            hasRelay: hasRelay,
+            onPhoneOnly: onPhoneOnly,
+            voiceLens2Enabled: voiceLens2Enabled
+        )
     }
 
     static func effectiveMode(
         _ requested: LioTranslationSurfaceMode,
         flagEnabled: Bool,
         hasRelay: Bool,
-        onPhoneOnly: Bool
+        onPhoneOnly: Bool,
+        voiceLens2Enabled: Bool = false
     ) -> LioTranslationSurfaceMode {
-        showsFaceToFace(flagEnabled: flagEnabled, hasRelay: hasRelay, onPhoneOnly: onPhoneOnly) ? requested : .translate
+        showsFaceToFace(
+            flagEnabled: flagEnabled,
+            hasRelay: hasRelay,
+            onPhoneOnly: onPhoneOnly,
+            voiceLens2Enabled: voiceLens2Enabled
+        ) ? requested : .translate
     }
 }
