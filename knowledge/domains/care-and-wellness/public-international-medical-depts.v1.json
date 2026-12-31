@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "北京协和医院国际医疗部（PUMCH IMS）公开预约与窗口导航",
       "title_en": "Peking Union Medical College Hospital (PUMCH) International Medical Services — Official Public Access Guide",
@@ -112,7 +112,15 @@
       "needs_recheck_fields": [
         "verified_consultation_fee_cny",
         "verified_weekend_hours"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.hospital.shanghai-huashan-imc",
@@ -125,7 +133,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "复旦大学附属华山医院国际医疗中心（Huashan IMC）公开预约与窗口导航",
       "title_en": "Huashan Hospital Affiliated to Fudan University — International Medical Center (IMC) Public Access Guide",
@@ -193,7 +201,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_consultation_fee_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.hospital.shanghai-ruijin-imc",
@@ -206,7 +222,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "上海交通大学医学院附属瑞金医院国际医疗部（Ruijin IMC）公开预约与窗口导航",
       "title_en": "Ruijin Hospital Affiliated to SJTU School of Medicine — International Medical Center (IMC) Public Access Guide",
@@ -272,7 +288,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_consultation_fee_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.hospital.guangzhou-fahsysu-ims",
@@ -285,7 +309,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "中山大学附属第一医院国际医疗部（中山一院）公开预约与双院区导航",
       "title_en": "The First Affiliated Hospital of Sun Yat-sen University (FAH-SYSU) — International Medical Services Public Guide",
@@ -371,7 +395,15 @@
       "needs_recheck_fields": [
         "verified_consultation_fee_cny",
         "verified_direct_billing_list"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.hospital.guangzhou-gyfyy-public-window",
@@ -384,7 +416,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "广州医科大学附属第一医院（广医一院）多院区公开窗口与预约导航",
       "title_en": "The First Affiliated Hospital of Guangzhou Medical University — Official Campuses & Public Appointment Navigation",
@@ -476,7 +508,15 @@
         "public_phones.dedicated_english_ims_line",
         "verified_consultation_fee_cny",
         "verified_direct_billing_list"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.hospital.guangzhou-gdhtcm-window",
@@ -489,7 +529,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "广东省中医院总院（大德路）公开预约、特需窗口及香港长者医疗券专窗导航",
       "title_en": "Guangdong Provincial Hospital of Traditional Chinese Medicine (Main Campus) — Official Public & GBA Voucher Window Guide",
@@ -562,7 +602,15 @@
         "public_phones.dedicated_english_line",
         "verified_consultation_fee_cny",
         "verified_direct_billing_list"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.hospital.chengdu-wchscu-special-ims",
@@ -575,7 +623,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "四川大学华西医院特需医疗中心/国际医疗部公开预约与院区导航",
       "title_en": "West China Hospital of Sichuan University — Special-Needs / International Medical Center Public Access Guide",
@@ -646,7 +694,15 @@
         "public_phones.dedicated_english_line",
         "verified_consultation_fee_cny",
         "verified_direct_billing_list"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.hospital.chengdu-hxkq-special-window",
@@ -659,7 +715,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "四川大学华西口腔医院特约门诊与公开咨询窗口导航",
       "title_en": "West China Hospital of Stomatology, Sichuan University — Official Special-Appointment & Public Access Guide",
@@ -725,7 +781,15 @@
         "public_phones.dedicated_english_line",
         "verified_consultation_fee_cny",
         "verified_direct_billing_list"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.hospital.shenzhen-hku-szh-imc",
@@ -738,7 +802,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "香港大学深圳医院国际医疗中心（HKU-SZH IMC）公开预约与窗口导航",
       "title_en": "The University of Hong Kong-Shenzhen Hospital (HKU-SZH) — International Medical Center (IMC) Public Access Guide",
@@ -809,7 +873,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_consultation_fee_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.hospital.hainan-boao-lecheng-official-window",
@@ -825,7 +897,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "海南博鳌乐城国际医疗旅游先行区官方管理局门户与公立入驻院区导航",
       "title_en": "Hainan Boao Lecheng International Medical Tourism Pilot Zone — Official Administration Portal & Public Hospital Navigation",
@@ -896,7 +968,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_unified_english_booking_hotline"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.hospital.beijing-114-english-public-portal",
@@ -909,7 +989,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "北京官方英文就医指南与“京通”114预约挂号英文试点导航",
       "title_en": "Beijing Official Expat Medical Guide & 'Jingtong' 114 English Appointment Pilot Portal",
@@ -980,7 +1060,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.hospital.shanghai-public-intl-medical-pilot-and-standard",
@@ -1060,7 +1148,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     }
   ]
 }

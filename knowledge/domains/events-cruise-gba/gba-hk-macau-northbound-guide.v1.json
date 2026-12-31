@@ -9,7 +9,7 @@
       "domain": "policies_safety",
       "subtopic": "gba_cross_border_permits",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "macau",
         "shenzhen",
         "guangzhou",
@@ -20,7 +20,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "非中国籍港澳永久性居民《港澳居民来往内地通行证（非中国籍）》官方政策",
       "title_en": "Mainland Travel Permit for Non-Chinese Hong Kong and Macao Permanent Residents",
@@ -84,14 +84,22 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "application_fee_hkd"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "gba.policy.240h-transit-5-gd-ports-nov2025",
       "domain": "policies_safety",
       "subtopic": "gba_visa_free_entry",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "macau",
         "shenzhen",
         "guangzhou",
@@ -180,21 +188,22 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "gba.border.hk-sz-land-ports-matrix",
       "domain": "transport",
       "subtopic": "hk_sz_border_crossings",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "shenzhen"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "深港主要陆路口岸通关开放时间与两地地铁接驳总表",
       "title_en": "Hong Kong–Shenzhen Land Border Control Points: Official Operating Hours & Metro Connections",
@@ -274,14 +283,22 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "gba.border.west-kowloon-hsr-colocation",
       "domain": "transport",
       "subtopic": "west_kowloon_hsr",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "shenzhen",
         "guangzhou"
       ],
@@ -289,7 +306,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "广深港高铁香港西九龙站“一地两检”通关与“灵活行”同日免费改签实操",
       "title_en": "Hong Kong West Kowloon High-Speed Rail: Co-Location Clearance & Same-Day 'Flexi-Trip' Changes",
@@ -360,21 +377,29 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "gba.border.shenzhen-bay-line13-transfer",
       "domain": "transport",
       "subtopic": "shenzhen_bay_crossing",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "shenzhen"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "深圳湾口岸“一地两检”与深圳地铁13号线直达南山实操",
       "title_en": "Shenzhen Bay Port Co-Location & Direct Shenzhen Metro Line 13 Access into Nanshan",
@@ -440,14 +465,22 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "gba.border.hzmb-golden-bus-24h",
       "domain": "transport",
       "subtopic": "hzmb_bridge_crossing",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "zhuhai",
         "macau"
       ],
@@ -455,7 +488,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "港珠澳大桥24小时通关与“金巴”穿梭巴士票价班次实操",
       "title_en": "Hong Kong–Zhuhai–Macao Bridge (HZMB): 24-Hour Clearance & 'Golden Bus' Shuttle Operations",
@@ -525,7 +558,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "gba.border.macau-zhuhai-ports-eligibility",
@@ -539,7 +580,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "澳门北上珠海四大口岸（横琴/拱北/青茂/港珠澳大桥）外籍适用与青茂避坑红线",
       "title_en": "Macao–Zhuhai Border Crossings (Hengqin, Gongbei, Qingmao, HZMB): Foreign Passport Eligibility & Qingmao Trap",
@@ -617,7 +658,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "gba.border.shenzhen-5-day-port-visa",
@@ -625,7 +674,7 @@
       "subtopic": "shenzhen_port_visa",
       "cities": [
         "shenzhen",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -706,14 +755,15 @@
       "needs_recheck_fields": [
         "current_fee_table_by_nationality_cny",
         "current_excluded_nationalities_list"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "gba.border.24h-overnight-return-fallback",
       "domain": "transport",
       "subtopic": "overnight_border_fallback",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "macau",
         "shenzhen",
         "zhuhai"
@@ -722,7 +772,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "深港及珠澳深夜24小时兜底通关路线（错过福田/罗湖/拱北闭关后实操）",
       "title_en": "24-Hour Overnight Border Fallback Routes When Futian, Lo Wu, Shenzhen Bay, or Gongbei Close",
@@ -782,7 +832,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "overnight_coach_fare_hkd"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "gba.transport.gz-zhuhai-foshan-intercity",
@@ -798,7 +856,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "广珠城际铁路与广佛地铁衔接：珠海/深圳高频北上广州、佛山、顺德实操",
       "title_en": "GBA Intercity Rail & Guangfo Metro: Connecting Zhuhai & Shenzhen to Guangzhou, Foshan & Shunde",
@@ -864,14 +922,22 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_intercity_fare_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "gba.payment.alipayhk-wechatpayhk-octopus-tunion",
       "domain": "services_channels",
       "subtopic": "hk_gba_cross_border_payments",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "macau",
         "shenzhen",
         "guangzhou",
@@ -882,7 +948,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "港澳高频北上三大工具官方分工：AlipayHK、WeChat Pay HK 与八达通-全国通卡",
       "title_en": "HK/GBA Frequent Northbound Payment Stack: AlipayHK, WeChat Pay HK & Octopus–China T-Union Card",
@@ -945,7 +1011,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_hk_wallet_annual_limit_hkd"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "gba.payment.gba-metro-contactless-foreign-cards",
@@ -960,7 +1034,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "深圳/广州/佛山地铁外卡“拍卡直过（Tap-to-Ride）”与乘车码实操",
       "title_en": "Shenzhen, Guangzhou & Foshan Metro: Contactless Foreign Bank Card Tap-to-Ride & Transit QR Guide",
@@ -1029,14 +1103,22 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "gba.policy.hk-macau-northbound-vehicles-and-customs",
       "domain": "policies_safety",
       "subtopic": "northbound_vehicles_and_hk_customs",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "macau",
         "shenzhen",
         "zhuhai",
@@ -1047,7 +1129,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "“港车北上”预约通行规则与深圳/大湾区扫货返港食品海关严禁红线",
       "title_en": "Northbound Travel for HK Vehicles (HZMB) & Hong Kong Customs Prohibition on Raw Meat / Eggs Returning from Mainland",
@@ -1114,14 +1196,22 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "gba.community.weekend-peak-avoidance-and-apps",
       "domain": "community_pitfalls",
       "subtopic": "gba_weekend_northbound_tips",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "shenzhen",
         "guangzhou",
         "zhuhai"
@@ -1130,7 +1220,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-04-28",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "周末与香港公众假期北上深圳避峰策略、商超物流与餐饮远程取号实操",
       "title_en": "Weekend & HK Public Holiday Northbound Survival: Beating Border Queues, Bulk Shopping & Restaurant Apps",
@@ -1197,7 +1287,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "sams_club_membership_current_cny"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-04-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     }
   ]
 }

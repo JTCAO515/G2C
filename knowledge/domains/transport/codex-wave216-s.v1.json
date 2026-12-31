@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "利川站去腾龙洞在哪换车",
       "title_en": "Lichuan station to Tenglong Cave",
@@ -65,7 +65,15 @@
       "tags": [
         "利川站去腾龙洞在哪换车",
         "Lichuan station to Tenglong Cave"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_s216.transport.canyon-road",
@@ -78,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "恩施大峡谷自驾遇S233拥堵",
       "title_en": "Driving to Enshi Grand Canyon on S233",
@@ -128,7 +136,15 @@
       "tags": [
         "恩施大峡谷自驾遇S233拥堵",
         "Driving to Enshi Grand Canyon on S233"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

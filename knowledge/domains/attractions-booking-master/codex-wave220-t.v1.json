@@ -71,7 +71,8 @@
         "三峡大坝",
         "实名预约",
         "Three Gorges Dam"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t220.booking_rules.museum_last",
@@ -134,7 +135,8 @@
         "宜昌博物馆",
         "Yichang Museum",
         "停止入馆"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t220.booking_rules.museum_cards",
@@ -197,7 +199,8 @@
         "宜昌市规划展览馆",
         "宜昌博物馆",
         "电子社保卡"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

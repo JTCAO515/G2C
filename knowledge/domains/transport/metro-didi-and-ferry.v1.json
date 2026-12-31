@@ -22,7 +22,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "支付宝与微信乘车码的城市开通和地铁进出站",
       "title_en": "City-specific metro ride codes in Alipay and Weixin",
@@ -86,7 +86,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.metro.beijing.foreign-card-tap-and-beijing-pass",
@@ -99,7 +107,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "北京地铁全网外卡“拍卡过闸”（Visa/MC/JCB/AmEx 全覆盖）与 BEIJING PASS 实体卡",
       "title_en": "Beijing Subway Network-Wide Foreign Card Tap-to-Ride (Visa/MC/JCB/AmEx) & BEIJING PASS",
@@ -167,7 +175,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.metro.shanghai.foreign-card-tap-and-shanghai-pass",
@@ -180,7 +196,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "上海地铁全网外卡“拍卡过闸”（含磁悬浮与市域机场线，须具备 ODA 功能）与 SHANGHAI PASS",
       "title_en": "Shanghai Metro Network-Wide Foreign Card Tap-to-Ride (Incl. Maglev & Airport Link; ODA Required) & SHANGHAI PASS",
@@ -251,7 +267,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.metro.other-tier1-cities.foreign-card-rollout-matrix",
@@ -267,7 +291,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "2025–2026 广州、深圳、成都、杭州地铁外卡“拍卡过闸”支持现状对照矩阵",
       "title_en": "2025–2026 Metro Foreign Card Tap-to-Ride Matrix: Guangzhou, Shenzhen, Chengdu vs Hangzhou",
@@ -372,7 +396,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.metro.nationwide.security-check-rules",
@@ -388,7 +420,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-04-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "seasonal",
       "title_zh": "【实操贴士】全国地铁必过安检（安检机/喝一口测水/禁带小刀）与高铁/航班安检尺度差异",
       "title_en": "[Practical Guide] China Metro Security Checks (X-Ray, Drink Sip Test, No Pocket Knives) vs HSR & Flights",
@@ -436,7 +468,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-04-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.ridehailing.didi.alipay-wechat-english-workflow",
@@ -456,7 +496,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "滴滴英文版 / 支付宝与微信小程序叫车实操：全英文界面、自动翻译聊天与外卡自动扣款",
       "title_en": "DiDi Ride-Hailing via Alipay & WeChat Mini-Programs: Full English UI, Auto-Translated Chat & Foreign Card Billing",
@@ -517,7 +557,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.ridehailing.didi.last-4-digits-verification-protocol",
@@ -530,7 +578,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-04-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "seasonal",
       "title_zh": "【必知暗号】滴滴上车司机问“手机尾号四位（后四位）”是什么意思？外籍手机号亮屏攻略",
       "title_en": "[Essential Code] Why DiDi Drivers Ask for the 'Last 4 Digits' (手机尾号四位) & How Foreigners Handle It",
@@ -584,7 +632,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-04-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.crossborder.hk-west-kowloon.hsr-colocation-and-flexitrip",
@@ -599,7 +655,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港西九龙站一地两检、实名核验与登车闸时间及灵活行",
       "title_en": "Hong Kong West Kowloon HSR: 'Co-Location' (一地两检) Immigration Flow, 30-Min Cutoff & Flexi-Trip Rules",
@@ -677,7 +733,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.crossborder.gba-ferries.shekou-skypier-and-tax-refund",
@@ -693,7 +757,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "粤港澳跨境高速客轮：蛇口/琶洲/澳门直达 HKIA 海天码头（上游值机 + HK$200 离境税网申退税）",
       "title_en": "GBA Cross-Border Ferries: Shekou/Pazhou/Macau to HKIA SkyPier (Upstream Check-In & HK$200 Online Tax Refund)",
@@ -783,7 +847,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.crossborder.hzmb.golden-bus-24h-guide",
@@ -798,7 +870,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "港珠澳大桥（HZMB）24小时“金巴”穿梭巴士全攻略：日夜票价锚点、频次与口岸接驳",
       "title_en": "Hong Kong–Zhuhai–Macao Bridge (HZMB) 24-Hour Golden Bus (金巴): Daytime/Nighttime Fares, Intervals & Access",
@@ -877,7 +949,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.crossborder.shenzhen-hk.land-ports-selection-matrix",
@@ -891,7 +971,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "深港 5 大陆路口岸官方通关时间与选型矩阵（皇岗 24 小时、罗湖/福田接港铁、深圳湾一地两检）",
       "title_en": "Shenzhen–Hong Kong 5 Major Land Ports: Official Hours & Best Checkpoint Selection Matrix",
@@ -986,7 +1066,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.crossborder-and-urban.reddit-pitfalls-alipay-didi-wkl",
@@ -1002,7 +1090,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-04-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "seasonal",
       "title_zh": "【社区实测避坑】支付宝乘车码偶发异常兜底、香港西九龙周末/免签排队与入境前数据准备",
       "title_en": "[Community Tips] Backup for Alipay Metro Glitches, West Kowloon Weekend/TWOV Queues & Pre-Arrival Data Prep",
@@ -1056,7 +1144,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-04-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

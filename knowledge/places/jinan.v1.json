@@ -167,7 +167,18 @@
       "intro_short_en": "Flagship Quancheng Road mall with 350 stores in Jinan's smart shopping zone.",
       "intro_long_zh": "坐落于济南市历下区泉城路188号的恒隆地产旗舰商场，总楼面面积逾17万平方米，汇聚350间国际名品、潮流服饰、环球美食与影院店铺，入选山东省级智慧商店试点，自2023年起全面采用可再生能源运营。",
       "intro_long_en": "Located at No. 188 Quancheng Road in Lixia District, Hang Lung's Parc 66 spans over 171,000 sqm with 350 international fashion, flagship, and dining outlets. Recognized as a Shandong smart-store pilot, it has operated on 100% renewable electricity since 2023.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.664244,
+          "lng": 117.024146
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q67932970",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -224,7 +235,18 @@
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.668,
+          "lng": 116.9028
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q139043167",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -328,7 +350,18 @@
       "services_zh": "国家三甲公立医院英语国际医疗部预约导航、多语种护理与国际商保直付指引；急救请直拨120",
       "needs_passport": true,
       "english_support": true,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.663074,
+          "lng": 117.120026
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30260742",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1232,7 +1265,18 @@
       "services_zh": "境外旅客离境退税海关验核、“即买即退”离境核销及口岸隔离区代理退付指引",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.857222,
+          "lng": 117.216111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1378003",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

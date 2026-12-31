@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "赣州安远｜安远三鲜粉",
       "title_en": "Anyuan · Anyuan sanxian noodles",
@@ -91,7 +91,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f43.food_and_allergens.fake-swallow",
@@ -110,7 +118,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "赣州安远｜假燕",
       "title_en": "Anyuan · Jia yan",
@@ -174,7 +182,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f43.food_and_allergens.niangban",
@@ -193,7 +209,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "赣州安远｜客家酿粄",
       "title_en": "Anyuan · Stuffed Hakka rice cakes",
@@ -258,7 +274,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f43.food_and_allergens.pearl",
@@ -277,7 +301,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "赣州安远｜圆粉",
       "title_en": "Anyuan · Pearl rice noodles",
@@ -342,7 +366,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f43.food_and_allergens.tangpi",
@@ -361,7 +393,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "赣州安远｜烫皮",
       "title_en": "Anyuan · Rice sheets",
@@ -426,7 +458,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f43.food_and_allergens.loach",
@@ -445,7 +485,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "赣州安远｜泥鳅粄",
       "title_en": "Anyuan · Loach-shaped rice snack",
@@ -510,7 +550,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f43.food_and_allergens.moon",
@@ -529,7 +577,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "兴国黄隆顺｜四星望月米粉鱼",
       "title_en": "Huanglongshun · Xingguo steamed fish",
@@ -594,7 +642,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f43.food_and_allergens.yilong",
@@ -613,7 +669,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "常州义隆｜义隆素火腿",
       "title_en": "Yilong · Yilong vegetarian ham",
@@ -677,7 +733,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f43.food_and_allergens.fried",
@@ -696,7 +760,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "赣南｜炸果子",
       "title_en": "Southern Jiangxi · Fried New Year snacks",
@@ -761,7 +825,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f43.food_and_allergens.cured",
@@ -780,7 +852,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "赣南｜赣南腊货",
       "title_en": "Southern Jiangxi · Cured foods",
@@ -845,7 +917,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     }
   ]
 }

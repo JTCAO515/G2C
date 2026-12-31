@@ -89,7 +89,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "experiences.tea.hangzhou-longjing-china-national-tea-museum",
@@ -102,7 +103,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "杭州西湖龙井茶文化：中国茶叶博物馆（双峰/龙井双馆区）、龙井村与梅家坞实操",
       "title_en": "Hangzhou West Lake Longjing Tea Culture: China National Tea Museum (Two Campuses), Longjing Village & Meijiawu",
@@ -182,7 +183,15 @@
         "china_national_tea_museum.last_entry",
         "longjing_village_entry_free",
         "meijiawu_address_zh"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.tea.chengdu-peoples-park-heming-teahouse",
@@ -195,7 +204,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "成都人民公园鹤鸣茶社：百年露天竹椅盖碗茶、明码茶价与采耳须知",
       "title_en": "Chengdu People's Park Heming Tea House: Century-Old Bamboo-Chair Gaiwan Culture, Prices & Ear-Cleaning Notes",
@@ -253,7 +262,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.tea.guangzhou-yum-cha-morning-tea-etiquette",
@@ -266,7 +283,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "广州早茶（叹茶）礼仪与老字号指南：叩指礼、烫碗、茶位费与三大西关老店",
       "title_en": "Guangzhou Yum Cha (Morning Tea) Etiquette & Historic Teahouses: Finger-Tap Thanks, Tea Charge & Xiguan Classics",
@@ -339,7 +356,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.tea.chaozhou-gongfu-tea-paifang-zaiyang",
@@ -352,7 +377,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "潮州工夫茶非遗体验：凤凰单丛、牌坊街骑楼与载阳茶馆潮剧戏曲",
       "title_en": "Chaozhou Gongfu Tea Heritage: Phoenix Dancong Oolong, Paifang Street & Zaiyang Tea House",
@@ -418,7 +443,15 @@
       "needs_recheck_fields": [
         "key_venue.hours",
         "key_venue.ticket_price_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.ich.suzhou-pingtan-teahouses-pingjiang",
@@ -431,7 +464,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "苏州评弹书场茶馆实操：平江路茶馆琵琶三弦弹唱与苏州评弹博物馆",
       "title_en": "Suzhou Pingtan Storytelling & Tea Houses: Pingjiang Road Performances & Suzhou Pingtan Museum",
@@ -496,7 +529,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "pingtan_museum.official_https_url"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.ich.suzhou-embroidery-silk-museum-zhenhu",
@@ -509,7 +550,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "苏绣与丝绸非遗体验：苏州丝绸博物馆（免费）与镇湖中国刺绣艺术馆/绣品街",
       "title_en": "Suzhou Embroidery (Su Embroidery) & Silk Heritage: Suzhou Silk Museum & Zhenhu Embroidery Street",
@@ -565,7 +606,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "zhenhu_embroidery.museum_ticket_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.ich.jingdezhen-pottery-wheel-throwing-shipping",
@@ -578,7 +627,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "景德镇拉坯与青花手绘手作实操：烧窑周期、费用透明度与跨国邮寄避坑",
       "title_en": "Jingdezhen Wheel-Throwing & Ceramic Painting Workshops: Kiln Firing Timelines & International Shipping",
@@ -639,7 +688,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.ich.beijing-national-ich-museum-cloisonne",
@@ -652,7 +709,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "北京正规非遗与工艺美术体验：中国非物质文化遗产馆（奥林匹克公园）与中国景泰蓝艺术博物馆",
       "title_en": "Beijing Official Intangible Cultural Heritage Venues: China Intangible Cultural Heritage Museum & Cloisonné Art Museum",
@@ -720,7 +777,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "cloisonne_art_museum.workshop_fee_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.ich.xian-shadow-puppetry-beilin-rubbing",
@@ -733,7 +798,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "西安正规非遗文化体验：高家大院华县皮影戏与西安碑林博物馆拓印/书院门书法",
       "title_en": "Xi'an Legitimate ICH Experiences: Gao's Grand Courtyard Shadow Puppetry & Beilin Museum Stele Rubbing",
@@ -790,7 +855,15 @@
       "needs_recheck_fields": [
         "beilin_museum.full_ticket_cny",
         "gaos_grand_courtyard.shadow_puppet_show_fee_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.tea.shanghai-huxinting-teahouse-yu-garden",
@@ -803,7 +876,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "上海豫园湖心亭茶楼：百年九曲桥水上亭阁品茶与明码消费策略",
       "title_en": "Shanghai Yu Garden Huxinting Teahouse: Historic Lake Pavilion Ritual & Transparent Menu Tips",
@@ -865,7 +938,15 @@
       "needs_recheck_fields": [
         "hours",
         "tea_set_price_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.tea.scam-prevention-tea-shill-redlines",
@@ -882,7 +963,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "陌生人邀约饮茶、酒吧或按摩时怎样防范高额收费？",
       "title_en": "Avoiding excessive charges after invitations to tea, bars or massages",
@@ -943,7 +1024,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.tea.buying-weights-liang-jin-customs-rules",
@@ -960,7 +1049,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "正规买中国散茶避坑（“两 50g”与“斤 500g”10倍价差）及干茶叶出入境海关须知",
       "title_en": "Buying Chinese Loose-Leaf Tea (50g Liang vs. 500g Jin Trap) & International Customs Rules for Tea Leaves",
@@ -1027,7 +1116,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     }
   ]
 }

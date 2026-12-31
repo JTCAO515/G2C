@@ -284,8 +284,8 @@ _CITY_ALIASES: dict[str, str] = {
     'yuxi': 'yuxi', '玉溪': 'yuxi',
     'zhongwei': 'zhongwei', '中卫': 'zhongwei',
     'zibo': 'zibo', '淄博': 'zibo',
-    'hong_kong': 'hong_kong', 'hongkong': 'hong_kong', 'hong kong': 'hong_kong',
-    'hk': 'hong_kong', '香港': 'hong_kong',
+    'hong_kong': 'hongkong', 'hongkong': 'hongkong', 'hong kong': 'hongkong',
+    'hk': 'hongkong', '香港': 'hongkong',
     'macau': 'macau', 'macao': 'macau', 'mo': 'macau', '澳门': 'macau', '澳門': 'macau',
     'nationwide': _NATIONWIDE_CANONICAL, 'national': _NATIONWIDE_CANONICAL,
     'china': _NATIONWIDE_CANONICAL, '全国': _NATIONWIDE_CANONICAL, '中国': _NATIONWIDE_CANONICAL,
@@ -293,19 +293,19 @@ _CITY_ALIASES: dict[str, str] = {
 
 _REGION_CITY_SETS: dict[str, frozenset[str]] = {
     'gba': frozenset((
-        'hong_kong', 'macau', 'guangzhou', 'shenzhen', 'zhuhai',
+        'hongkong', 'macau', 'guangzhou', 'shenzhen', 'zhuhai',
         'foshan', 'dongguan', 'zhongshan', 'huizhou', 'jiangmen', 'zhaoqing',
     )),
     'greater_bay_area': frozenset((
-        'hong_kong', 'macau', 'guangzhou', 'shenzhen', 'zhuhai',
+        'hongkong', 'macau', 'guangzhou', 'shenzhen', 'zhuhai',
         'foshan', 'dongguan', 'zhongshan', 'huizhou', 'jiangmen', 'zhaoqing',
     )),
     '大湾区': frozenset((
-        'hong_kong', 'macau', 'guangzhou', 'shenzhen', 'zhuhai',
+        'hongkong', 'macau', 'guangzhou', 'shenzhen', 'zhuhai',
         'foshan', 'dongguan', 'zhongshan', 'huizhou', 'jiangmen', 'zhaoqing',
     )),
     '粤港澳大湾区': frozenset((
-        'hong_kong', 'macau', 'guangzhou', 'shenzhen', 'zhuhai',
+        'hongkong', 'macau', 'guangzhou', 'shenzhen', 'zhuhai',
         'foshan', 'dongguan', 'zhongshan', 'huizhou', 'jiangmen', 'zhaoqing',
     )),
     'hubei': frozenset(('hubei', 'wuhan', 'ezhou')),

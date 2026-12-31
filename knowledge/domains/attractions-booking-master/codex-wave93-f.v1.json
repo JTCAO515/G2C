@@ -79,7 +79,8 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f94.booking_rules.palace-winter",
@@ -156,7 +157,8 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f94.booking_rules.war-winter",
@@ -233,7 +235,8 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f94.booking_rules.court",
@@ -310,7 +313,8 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f94.booking_rules.passport",
@@ -387,7 +391,8 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f94.booking_rules.events",
@@ -464,7 +469,8 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f94.booking_rules.mao",
@@ -541,7 +547,8 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f94.booking_rules.gate",
@@ -618,7 +625,8 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

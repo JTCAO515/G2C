@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "国家大剧院普通演出，刚好1.2米能进吗？",
       "title_en": "Can a child exactly 120 cm tall attend a regular NCPA performance?",
@@ -67,7 +67,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a2.experiences_nightlife_family.ncpa-single-piece",
@@ -80,7 +88,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "国家大剧院音乐会迟到，单曲场可能无法再进",
       "title_en": "Late arrival at an NCPA single-work concert",
@@ -129,7 +137,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a2.experiences_nightlife_family.bpac-ticket-collection",
@@ -142,7 +158,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "北京艺术中心晚场取票，别把取票处当演出地址",
       "title_en": "Collecting tickets for an evening show at Beijing Performing Arts Centre",
@@ -200,7 +216,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a2.experiences_nightlife_family.guangzhou-circus-infants",
@@ -213,7 +237,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "广州长隆国际大马戏，抱着婴儿也要票吗？",
       "title_en": "Does a baby need a ticket at Guangzhou’s Chimelong International Circus?",
@@ -263,7 +287,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a2.experiences_nightlife_family.universal-jurassic-thresholds",
@@ -276,7 +308,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "北京环球两项侏罗纪骑乘的身高线不同",
       "title_en": "Two Jurassic rides at Universal Beijing have different height rules",
@@ -337,7 +369,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a2.experiences_nightlife_family.universal-stroller-types",
@@ -350,7 +390,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "北京环球对童车看年龄、轮数和推行方式",
       "title_en": "Universal Beijing stroller rules cover age, wheels and use",
@@ -403,7 +443,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a2.experiences_nightlife_family.shmuseum-east-exploration",
@@ -416,7 +464,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "上博东馆免预约，孩子能直接进探索宫吗？",
       "title_en": "Does walk-in admission cover Shanghai Museum East’s exploration space?",
@@ -476,7 +524,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a2.experiences_nightlife_family.world-tree-child-limit",
@@ -489,7 +545,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "上博“世界树之巅”一名成人能带几名免票儿童？",
       "title_en": "How many young children can one adult bring free to Shanghai Museum’s Americas exhibition?",
@@ -537,7 +593,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a2.experiences_nightlife_family.world-tree-voucher",
@@ -550,7 +614,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "上博“世界树之巅”已有早鸟兑换码，能直接排队吗？",
       "title_en": "Redeem a Shanghai Museum Americas early-bird code before arrival",
@@ -599,7 +663,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a2.experiences_nightlife_family.world-tree-evening-cutoff",
@@ -612,7 +684,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "上博人民广场馆有夜场时，几点停止入场？",
       "title_en": "When does entry end on a Shanghai Museum People’s Square extended day?",
@@ -671,7 +743,15 @@
       "needs_recheck_fields": [
         "day_local.entry_cutoff",
         "combined_day_evening_local.entry_cutoff"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a2.experiences_nightlife_family.mplus-friday-evening",
@@ -684,7 +764,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "香港M+周五夜访，最晚几点进馆？",
       "title_en": "How late can families enter M+ on a regular Friday?",
@@ -735,7 +815,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a2.experiences_nightlife_family.hkpm-family-counter",
@@ -748,7 +836,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "香港故宫晚到，先核售票处时间和儿童陪同",
       "title_en": "Hong Kong Palace Museum evening visits with children",
@@ -800,7 +888,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     }
   ]
 }

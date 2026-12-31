@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "首都机场国际到达B口换零钱",
       "title_en": "Beijing Capital arrivals change desk",
@@ -65,7 +65,15 @@
       "tags": [
         "首都机场国际到达B口换零钱",
         "Beijing Capital arrivals change desk"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s241.payments_tax_shopping.pudong-cash",
@@ -78,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "浦东机场T2零钱包与自助取零钞",
       "title_en": "Pudong T2 small change",
@@ -128,7 +136,15 @@
       "tags": [
         "浦东机场T2零钱包与自助取零钞",
         "Pudong T2 small change"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     }
   ]
 }

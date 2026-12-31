@@ -1152,7 +1152,18 @@
       "services_zh": "在大连站出站口可问人工支付指引、取现及外币兑换。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.9225,
+          "lng": 121.62522
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10938169",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1254,7 +1265,18 @@
       "services_zh": "离境退税海关验核与隔离区代理审核、即买即退25天内口岸核销及航站楼行李寄存",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.965556,
+          "lng": 121.538333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q965083",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

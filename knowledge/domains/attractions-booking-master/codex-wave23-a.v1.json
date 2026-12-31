@@ -72,7 +72,8 @@
       "tags": [
         "青岛啤酒博物馆",
         "Tsingtao Beer Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a24.booking_rules.pure-draft",
@@ -144,7 +145,8 @@
       "tags": [
         "青岛啤酒博物馆",
         "Tsingtao Beer Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a24.booking_rules.fireboat-weekend",
@@ -216,7 +218,8 @@
       "tags": [
         "葛量洪号灭火轮展览馆",
         "Fireboat Alexander Grantham Exhibition Gallery"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a24.booking_rules.fireboat-sign",
@@ -288,7 +291,8 @@
       "tags": [
         "葛量洪号灭火轮展览馆",
         "Fireboat Alexander Grantham Exhibition Gallery"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a24.booking_rules.rail-holiday",
@@ -360,7 +364,8 @@
       "tags": [
         "香港铁路博物馆",
         "Hong Kong Railway Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a24.booking_rules.tower-quota",
@@ -430,7 +435,8 @@
       "tags": [
         "正阳门城楼",
         "Zhengyangmen Gate Tower"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a24.booking_rules.tower-unused",
@@ -499,7 +505,8 @@
       "tags": [
         "正阳门城楼",
         "Zhengyangmen Gate Tower"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a24.booking_rules.tower-tour",
@@ -571,7 +578,8 @@
       "tags": [
         "正阳门城楼",
         "Zhengyangmen Gate Tower"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a24.booking_rules.bell-combo",
@@ -659,7 +667,8 @@
       "tags": [
         "北京钟鼓楼",
         "Beijing Bell and Drum Towers"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a24.booking_rules.hkpm-icom",
@@ -728,7 +737,8 @@
       "tags": [
         "香港故宫文化博物馆",
         "Hong Kong Palace Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a24.booking_rules.silk-family",
@@ -802,7 +812,8 @@
       "tags": [
         "香港故宫文化博物馆",
         "Hong Kong Palace Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a24.booking_rules.ticket-change",
@@ -871,7 +882,8 @@
       "tags": [
         "香港故宫文化博物馆",
         "Hong Kong Palace Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

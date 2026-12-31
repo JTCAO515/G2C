@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "云丘山冰洞，夏季高温时能按普通时间入场吗",
       "title_en": "Yunqiu Mountain ice cave access in hot weather",
@@ -65,7 +65,15 @@
         "云丘山冰洞群",
         "高温",
         "Yunqiu Mountain"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+      }
     },
     {
       "id": "cdx_t235.winter_ski_and_outdoor.mountain_route",
@@ -78,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "云丘山高处与森林步道，怎样安排先后",
       "title_en": "Timing a Yunqiu Mountain hike",
@@ -134,7 +142,15 @@
         "乡宁云丘山",
         "玉皇顶",
         "神仙峪"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+      }
     },
     {
       "id": "cdx_t235.winter_ski_and_outdoor.trail_race",
@@ -147,7 +163,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "云丘山越野赛遇大风，能按全组停赛处理吗",
       "title_en": "Weather changes at the Yunqiu Mountain trail race",
@@ -197,7 +213,15 @@
         "云丘山越野赛",
         "大风预警",
         "trail race"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+      }
     }
   ]
 }

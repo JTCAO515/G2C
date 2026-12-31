@@ -16,7 +16,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "天安门、外滩附近有人邀我练英语喝茶",
       "title_en": "Tea and language practice near Tiananmen or the Bund",
@@ -62,7 +62,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.scams.art-students",
@@ -76,7 +84,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "北京和西安的学生画展邀约",
       "title_en": "An invitation to a student art show in Beijing or Xi’an",
@@ -135,7 +143,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.scams.forced-payment",
@@ -149,7 +165,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "被堵在酒吧里要求刷卡",
       "title_en": "A bar will not let you leave without paying",
@@ -203,7 +219,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.scams.fake-investigator",
@@ -216,7 +240,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "来电称你涉嫌洗钱，要求转账配合调查",
       "title_en": "A caller demands a transfer during a supposed investigation",
@@ -262,7 +286,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.scams.embassy-text",
@@ -275,7 +307,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "使馆号码发来要求补资料的链接",
       "title_en": "An unexpected link from a supposed consulate",
@@ -315,7 +347,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.scams.drink-offer",
@@ -328,7 +368,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "陌生人请喝已经开封的饮料",
       "title_en": "A stranger offers an open drink",
@@ -368,7 +408,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.scams.fake-driver",
@@ -381,7 +429,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "有人自称接我的网约车司机",
       "title_en": "A driver approaches you before pickup",
@@ -421,7 +469,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.scams.unmetered-cab",
@@ -434,7 +490,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "出站有人给出租车报一口价",
       "title_en": "A taxi tout quotes a flat fare outside the station",
@@ -480,7 +536,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.tours.xian-contract",
@@ -493,7 +557,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "西安东线一日游临时删掉丽山园",
       "title_en": "A stop disappears from a Xi’an day tour",
@@ -533,7 +597,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.tours.xian-optional-show",
@@ -546,7 +618,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "不参加西安自费演出要等多久",
       "title_en": "What if I skip an optional Xi’an show?",
@@ -586,7 +658,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.tours.guide-id",
@@ -599,7 +679,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "桂林有人自称持证导游，如何查证",
       "title_en": "Checking a guide’s credentials in Guilin",
@@ -645,7 +725,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.tours.guilin-low-price",
@@ -658,7 +746,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "桂林团费远低于其他报价",
       "title_en": "A suspiciously cheap Guilin package",
@@ -698,7 +786,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.tours.guilin-sales",
@@ -711,7 +807,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "桂林跟团进包厢被要求购物",
       "title_en": "Pressure to buy in a private sales room in Guilin",
@@ -757,7 +853,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.scams.temple-incense",
@@ -770,7 +874,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "寺门外有人说必须买高价香",
       "title_en": "A seller insists expensive incense is required",
@@ -810,7 +914,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.scams.fortune-payment",
@@ -823,7 +935,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "算命后对方不断要求转账消灾",
       "title_en": "Repeated requests for money after a reading",
@@ -863,7 +975,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.money.airport-exchange",
@@ -876,7 +996,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-12-29",
       "update_cadence": "monthly",
       "title_zh": "上海机场有人私下承诺优汇率",
       "title_en": "An unsolicited exchange offer at a Shanghai airport",
@@ -916,7 +1036,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.dining.tips",
@@ -929,7 +1057,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "服务员追出来还小费怎么办",
       "title_en": "A waiter returns the cash you left",
@@ -976,7 +1104,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.dining.table-code",
@@ -989,7 +1125,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "只有桌上二维码，怎么请人点菜",
       "title_en": "Ordering without using a table QR code",
@@ -1030,7 +1166,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.dining.shared-portions",
@@ -1043,7 +1187,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "两人吃合菜，怎么避免点太多",
       "title_en": "How much to order when sharing dishes",
@@ -1084,7 +1228,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.dining.read-menu",
@@ -1097,7 +1249,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "菜单上的炒、炸、蒸怎么读",
       "title_en": "Picking a cooking method from a Chinese menu",
@@ -1144,7 +1296,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.dining.serving-chopsticks",
@@ -1157,7 +1317,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "合餐想用公筷",
       "title_en": "Asking for serving chopsticks",
@@ -1198,7 +1358,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.dining.cantonese-rinse",
@@ -1212,7 +1380,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "粤菜馆餐前多出的空盆",
       "title_en": "An extra bowl on a Cantonese table",
@@ -1265,7 +1433,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.etiquette.restroom-map",
@@ -1278,7 +1454,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "上海附近哪个厕所开着",
       "title_en": "Finding an open restroom in Shanghai",
@@ -1318,7 +1494,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.etiquette.seated-toilet",
@@ -1331,7 +1515,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "需要坐便，公厕会有纸吗",
       "title_en": "Finding a seated toilet and toilet paper",
@@ -1372,7 +1556,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.etiquette.vaping",
@@ -1385,7 +1577,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "上海室内能用电子烟吗",
       "title_en": "Vaping indoors in Shanghai",
@@ -1425,7 +1617,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.etiquette.outdoor-smoking",
@@ -1438,7 +1638,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "在上海露天等公交时能抽烟吗",
       "title_en": "Smoking at outdoor bus stops in Shanghai",
@@ -1478,7 +1678,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.etiquette.market-price",
@@ -1491,7 +1699,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "怎么问摊主能否议价",
       "title_en": "Asking whether a stall price is negotiable",
@@ -1532,7 +1740,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.etiquette.gallery-camera",
@@ -1545,7 +1761,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "上博人民广场馆拍照前要关什么",
       "title_en": "Camera rules at Shanghai Museum on People’s Square",
@@ -1585,7 +1801,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.etiquette.sensitive-site",
@@ -1598,7 +1822,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "遇到敏感区域能否拍照",
       "title_en": "Taking photographs near sensitive areas",
@@ -1638,7 +1862,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.card.allergen",
@@ -1651,7 +1883,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "沟通卡 · 请厨房核对过敏原",
       "title_en": "Show this to the kitchen about an allergy",
@@ -1690,7 +1922,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.card.lost-on-train",
@@ -1703,7 +1943,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "沟通卡 · 刚下车发现丢包",
       "title_en": "Show this to railway staff after leaving a bag behind",
@@ -1742,7 +1982,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.card.taxi-route",
@@ -1755,7 +2003,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "沟通卡 · 出租车突然改道",
       "title_en": "Show this to a taxi driver about a route change",
@@ -1794,7 +2042,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     },
     {
       "id": "etiquette-scams-and-cultural-survival.card.room-repair",
@@ -1807,7 +2063,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "沟通卡 · 酒店空调失灵",
       "title_en": "Show this at reception for a room repair",
@@ -1846,7 +2102,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+      }
     }
   ]
 }

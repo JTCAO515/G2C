@@ -355,7 +355,18 @@
       "services_zh": "境外旅客离境退税海关验核签章、隔离区退税代理审核及福建全省“即买即退”口岸互认核销",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.935,
+          "lng": 119.663333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1350630",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -517,7 +528,18 @@
       "services_zh": "三级甲等公立医院综合门急诊导航与南院涉外国际体检部预约指引（0591-88619601）；急救直拨120",
       "needs_passport": true,
       "english_support": true,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.090278,
+          "lng": 119.302222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30280340",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

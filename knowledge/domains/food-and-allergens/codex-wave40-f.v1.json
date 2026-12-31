@@ -92,7 +92,8 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f41.food_and_allergens.festive-p2",
@@ -181,7 +182,8 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

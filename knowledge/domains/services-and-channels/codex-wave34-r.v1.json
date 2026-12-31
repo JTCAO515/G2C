@@ -20,7 +20,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳外籍申请人网上找不到无犯罪记录证明",
       "title_en": "Shenzhen police record enquiries for foreign residents",
@@ -68,7 +68,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r35.services_channels.sz-delivery",
@@ -86,7 +94,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳无犯罪记录证明寄到境外吗",
       "title_en": "Receiving a Shenzhen record certificate remotely",
@@ -128,7 +136,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r35.services_channels.sz-collect",
@@ -146,7 +162,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳无犯罪证明已受理后朋友代取",
       "title_en": "Proxy collection after Shenzhen intake",
@@ -188,7 +204,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r35.services_channels.sz-gap",
@@ -206,7 +230,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳住宿登记缺一段怎样核对证明范围",
       "title_en": "Gaps in Shenzhen accommodation registration",
@@ -251,7 +275,15 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r35.services_channels.sz-agent",
@@ -269,7 +301,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳外籍申请人委托朋友或亲属申办无犯罪记录证明",
       "title_en": "Shenzhen police certificates for foreign applicants using a representative",
@@ -320,7 +352,15 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r35.services_channels.sh-notarise",
@@ -338,7 +378,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海无犯罪记录公证为何还要旧护照",
       "title_en": "Old passports for a Shanghai notarisation",
@@ -380,7 +420,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r35.services_channels.sh-step",
@@ -398,7 +446,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海先找公证处还是公安取无犯罪记录证明",
       "title_en": "Police certificate before notarisation in Shanghai",
@@ -440,7 +488,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r35.services_channels.sh-trans",
@@ -458,7 +514,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海涉外公证自带译文能直接使用吗",
       "title_en": "Translation for Shanghai foreign-related notarisation",
@@ -500,7 +556,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r35.services_channels.mfa-post",
@@ -518,7 +582,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "外交部文书申请如何预约邮递",
       "title_en": "Arranging postal submission with China's MFA",
@@ -560,7 +624,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r35.services_channels.mfa-scan",
@@ -578,7 +650,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "涉外公证书扫描件能直接申请吗",
       "title_en": "Can a scanned notarised document be used?",
@@ -620,7 +692,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r35.services_channels.mfa-diploma",
@@ -638,7 +718,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "国内高校成绩单可以直接办附加证明书吗",
       "title_en": "Chinese transcripts for overseas use",
@@ -680,7 +760,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r35.services_channels.mfa-slip",
@@ -698,7 +786,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "外交部取证单和发票分别用来做什么",
       "title_en": "Keeping both MFA claim slip and invoice",
@@ -740,7 +828,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     }
   ]
 }

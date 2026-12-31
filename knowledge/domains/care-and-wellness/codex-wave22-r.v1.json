@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北医三院国际医疗部外籍商保预约后如何取号",
       "title_en": "Commercial cover and ID checks at Peking University Third Hospital",
@@ -73,7 +73,15 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "cdx_r23.care_and_wellness.puh-after-office",
@@ -92,7 +100,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北医三院下班后预约应选哪类号",
       "title_en": "Selecting an evening appointment at Peking University Third Hospital",
@@ -144,7 +152,15 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "cdx_r23.care_and_wellness.puh-no-slot",
@@ -163,7 +179,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北医三院国际部自助机没有目标号源怎么办",
       "title_en": "When an international clinic slot is missing at Peking University Third Hospital",
@@ -215,7 +231,15 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "cdx_r23.care_and_wellness.puh-admit-guarantee",
@@ -234,7 +258,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北医三院国际部门诊开了住院单后还要准备什么",
       "title_en": "After receiving an admission slip from the international department",
@@ -283,7 +307,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "cdx_r23.care_and_wellness.puh-claim-stamp",
@@ -302,7 +334,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北医三院门诊为保险索赔开证明能否事后盖复印件",
       "title_en": "Getting a certificate stamped for an insurance claim at PKU Third",
@@ -351,7 +383,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "cdx_r23.care_and_wellness.puh-discharge-replace",
@@ -370,7 +410,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北医三院丢了出院诊断证明应先到哪儿",
       "title_en": "Replacing a lost discharge certificate at PKU Third",
@@ -419,7 +459,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "cdx_r23.care_and_wellness.puh-itemized-copy",
@@ -438,7 +486,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北医三院请人补领住院费用明细",
       "title_en": "Sending someone for a replacement inpatient breakdown at PKU Third",
@@ -487,7 +535,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "cdx_r23.care_and_wellness.puh-lost-deposit",
@@ -506,7 +562,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北医三院结账前弄丢现金押金凭条",
       "title_en": "Lost a cash deposit slip before settling at PKU Third",
@@ -555,7 +611,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "cdx_r23.care_and_wellness.puh-no-notice",
@@ -574,7 +638,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北医三院出院后还没看到结算通知",
       "title_en": "Checking for a missing settlement notice at PKU Third",
@@ -623,7 +687,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "cdx_r23.care_and_wellness.puh-receipt-download",
@@ -642,7 +714,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北医三院收到邮寄明细后为什么还缺住院收据",
       "title_en": "Finding the inpatient receipt outside the PKU Third mail packet",
@@ -691,7 +763,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "cdx_r23.care_and_wellness.cover-medical-original",
@@ -710,7 +790,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "澳洲Cover-More上传中国医院票据后能丢原件吗",
       "title_en": "Keeping originals after a Cover-More Australia medical upload",
@@ -753,7 +833,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "cdx_r23.care_and_wellness.cover-change",
@@ -772,7 +860,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "澳洲Cover-More旅途中因健康原因改程需留哪些英文清单项目",
       "title_en": "Cover-More Australia's checklist for a health-related itinerary change",
@@ -815,7 +903,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "cdx_r23.care_and_wellness.fudan-family",
@@ -834,7 +930,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海复旦儿科国际部家属怎样请求结算语言协助",
       "title_en": "Language help for families settling bills at Children’s Hospital of Fudan University",
@@ -886,7 +982,15 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     }
   ]
 }

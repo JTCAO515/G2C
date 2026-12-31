@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "在北京丢护照，派出所给的报案记录够吗",
       "title_en": "Two different reports for a passport lost in Beijing",
@@ -63,7 +63,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.passport.beijing-child",
@@ -76,7 +84,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "孩子在北京丢了护照，家长带哪些材料",
       "title_en": "A child loses a passport in Beijing",
@@ -116,7 +124,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.passport.beijing-expiry",
@@ -129,7 +145,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "北京护照报失证明有效期与原停留期",
       "title_en": "A Beijing loss certificate and the original stay deadline",
@@ -175,7 +191,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.passport.shanghai-update",
@@ -188,7 +212,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "在上海补到新护照后还要做什么",
       "title_en": "After receiving a replacement passport in Shanghai",
@@ -230,7 +254,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.passport.guangzhou-chain",
@@ -243,7 +275,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "广州丢护照，拿到旅行证后就能走吗",
       "title_en": "A replacement document in Guangzhou and permission to leave",
@@ -291,7 +323,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.passport.visa-in-lost-book",
@@ -350,7 +390,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.passport.visa-free-replacement",
@@ -411,7 +452,8 @@
       "conflicts": [
         "一般持签证入境护照遗失四步/三步指引（safety.consular.embassy-assistance-and-passport-loss、policies_safety.emergency.lost-passport-3-step-replacement-and-exit-visa）要求补领新证后一律先到公安出入境管理部门补办停留/出境签证；本条仅适用于单方面免签入境且未超期无违法情形，不可直接套用于持签证、240小时过境免签、双边互免或超期停留情形，出境前须先向12367及承运人核实。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.passport.cannot-reissue",
@@ -424,7 +466,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "本国使领馆无法补发旅行证件怎么办",
       "title_en": "When the home mission cannot reissue a travel document",
@@ -470,7 +512,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.passport.hotline",
@@ -483,7 +533,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "在陌生城市找出入境窗口",
       "title_en": "Finding the right immigration office away from home",
@@ -523,7 +573,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.mission.us",
@@ -536,7 +594,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "美国公民｜报失后又找到旧护照",
       "title_en": "US citizens who find a passport after reporting it lost",
@@ -582,7 +640,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.mission.gb",
@@ -595,7 +661,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "英国公民｜孩子急需紧急旅行证件",
       "title_en": "British children needing emergency travel documents",
@@ -635,7 +701,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.mission.ca",
@@ -648,7 +722,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "加拿大公民｜护照服务还是紧急领事协助",
       "title_en": "Canadian passport service versus urgent assistance",
@@ -694,7 +768,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.mission.au",
@@ -709,7 +791,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "澳大利亚公民｜护照被盗先通知谁",
       "title_en": "Australian travellers reporting a stolen passport",
@@ -759,7 +841,15 @@
       ],
       "needs_recheck_fields": [
         "exit_document_requirements"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.mission.de",
@@ -772,7 +862,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "德国公民｜在上海急需回德国",
       "title_en": "German citizens needing an urgent return from Shanghai",
@@ -812,7 +902,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.mission.fr",
@@ -825,7 +923,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "法国公民｜回法国还是继续去第三国",
       "title_en": "French nationals returning home or continuing abroad",
@@ -871,7 +969,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.mission.jp",
@@ -884,7 +990,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "日本公民｜急需回国的渡航书",
       "title_en": "Japanese citizens seeking an urgent return document",
@@ -934,7 +1040,15 @@
       ],
       "needs_recheck_fields": [
         "exit_document_requirements"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.mission.kr",
@@ -1003,7 +1117,8 @@
       ],
       "needs_recheck_fields": [
         "exit_document_requirements"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.mission.sg",
@@ -1016,7 +1131,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "新加坡公民｜急返新加坡办理DOI",
       "title_en": "Singapore citizens seeking a Document of Identity",
@@ -1056,7 +1171,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.mission.my",
@@ -1069,7 +1192,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "马来西亚公民｜广州紧急证件与报案翻译",
       "title_en": "Malaysian applicants in Guangzhou needing an Emergency Certificate",
@@ -1109,7 +1232,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.mission.ru",
@@ -1122,7 +1253,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "俄罗斯公民｜联系驻华领事处申请返俄证件",
       "title_en": "Russian citizens seeking documentation for return to Russia",
@@ -1168,7 +1299,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.mission.es",
@@ -1181,7 +1320,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "西班牙公民｜临时护照和中西文证明",
       "title_en": "Spanish nationals requesting a provisional passport and bilingual certificate",
@@ -1221,7 +1360,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.ticket.rail-counter",
@@ -1234,7 +1381,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "没有护照，能拿报失证明买火车票吗",
       "title_en": "Using a passport loss confirmation at a railway ticket counter",
@@ -1280,7 +1427,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.ticket.rail-old-number",
@@ -1293,7 +1448,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "高铁票已经用旧护照买好，能直接刷新证吗",
       "title_en": "A train ticket booked with a lost passport number",
@@ -1345,7 +1500,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.ticket.flight-replacement",
@@ -1358,7 +1521,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "南航客票能直接换成新旅行证号码吗",
       "title_en": "A China Southern booking and a new travel document",
@@ -1398,7 +1561,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.lost.rail-match",
@@ -1411,7 +1582,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "在12306招领列表看见像我的包",
       "title_en": "A likely match on the 12306 lost-property list",
@@ -1451,7 +1622,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.lost.wuxi-metro",
@@ -1464,7 +1643,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "刚下无锡地铁发现东西落在车上",
       "title_en": "Just off a Wuxi Metro train with an item missing",
@@ -1504,7 +1683,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.lost.shenzhen-metro",
@@ -1517,7 +1704,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "几天后才发现东西落在深圳地铁",
       "title_en": "Checking a Shenzhen Metro loss several days later",
@@ -1557,7 +1744,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.lost.shanghai-airport",
@@ -1570,7 +1765,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "不确定丢在飞机上还是上海航站楼",
       "title_en": "Missing from a plane or terminal in Shanghai",
@@ -1610,7 +1805,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.lost.didi",
@@ -1623,7 +1826,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "网约车上落了手机，如何联系滴滴",
       "title_en": "Contacting DiDi after leaving a phone in a ride",
@@ -1669,7 +1872,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.card.icbc-retained",
@@ -1727,7 +1938,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.bank.declined",
@@ -1780,7 +1992,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.bank.wise-freeze",
@@ -1793,7 +2006,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "Wise卡找到了，却不能解除冻结",
       "title_en": "A Wise card cannot be unfrozen",
@@ -1833,7 +2046,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "embassies-lost-passport-and-crisis-playbooks.bank.visa-emergency",
@@ -1892,7 +2113,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "济南｜预申报后还要等上门吗",
       "title_en": "Jinan pre-registration and follow-up",
@@ -72,7 +72,15 @@
         "stage",
         "deadline_if_required",
         "policy_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h33.living_and_expat_ops.zhuhai-proof",
@@ -85,7 +93,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "珠海｜急需临时住宿证明",
       "title_en": "Urgent proof of stay in Zhuhai",
@@ -146,7 +154,15 @@
         "channel",
         "deadline_if_required",
         "policy_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h33.living_and_expat_ops.fuzhou-module",
@@ -159,7 +175,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "福州｜朋友家住宿登记找不到菜单",
       "title_en": "Finding the Fuzhou registration menu",
@@ -214,7 +230,15 @@
         "module",
         "deadline_if_required",
         "policy_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h33.living_and_expat_ops.burqin-family",
@@ -227,7 +251,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "布尔津县｜探亲住家用哪个本地入口",
       "title_en": "Family stays in Burqin County",
@@ -282,7 +306,15 @@
         "module",
         "deadline_if_required",
         "policy_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h33.living_and_expat_ops.shenyang-return",
@@ -295,7 +327,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "沈阳｜持居留证回到原长期租住处",
       "title_en": "Returning to a long-term rental in Shenyang",
@@ -352,7 +384,15 @@
         "same_document",
         "deadline_if_required",
         "policy_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h33.living_and_expat_ops.changzhou-owned",
@@ -365,7 +405,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "常州｜回配偶自有住所需要重登吗",
       "title_en": "Returning to a spouse’s home in Changzhou",
@@ -426,7 +466,15 @@
         "same_address",
         "deadline_if_required",
         "policy_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h33.living_and_expat_ops.dalian-host",
@@ -439,7 +487,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "大连｜外国朋友能否做留宿人",
       "title_en": "A foreign host in Dalian",
@@ -500,7 +548,15 @@
         "first",
         "deadline_if_required",
         "policy_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h33.living_and_expat_ops.wuhan-venue",
@@ -513,7 +569,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "武汉｜单位协助后怎样确认登记",
       "title_en": "Checking a Wuhan filing after help from an employer",
@@ -574,7 +630,15 @@
         "help",
         "deadline_if_required",
         "policy_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h33.living_and_expat_ops.host-address",
@@ -587,7 +651,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "留宿人｜选了地区仍无法提交",
       "title_en": "When a host has selected a district but cannot submit",
@@ -642,7 +706,15 @@
         "station",
         "deadline_if_required",
         "policy_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h33.living_and_expat_ops.host-id",
@@ -655,7 +727,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "留宿人｜证件识别错误怎样修改",
       "title_en": "Correcting a guest document scan",
@@ -710,7 +782,15 @@
         "host",
         "deadline_if_required",
         "policy_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h33.living_and_expat_ops.repeat-code",
@@ -723,7 +803,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "同址再次登记｜验证码发给谁",
       "title_en": "Verification codes for repeat registration",
@@ -778,7 +858,15 @@
         "owned",
         "deadline_if_required",
         "policy_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h33.living_and_expat_ops.repeat-dates",
@@ -791,7 +879,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "再次登记｜自动回填后还要改什么",
       "title_en": "Checking autofill on a repeat filing",
@@ -850,7 +938,15 @@
         "manual",
         "deadline_if_required",
         "policy_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     }
   ]
 }

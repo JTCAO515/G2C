@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "成都大熊猫繁育研究基地官方实操：上下午分时预约、儿童免票标准、观光车与推车坡道",
       "title_en": "Chengdu Research Base of Giant Panda Breeding: Timed Morning/Afternoon Booking, Child Policy, Shuttles & Strollers",
@@ -72,7 +72,15 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "dual_verified": true
+      "dual_verified": true,
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.family.dujiangyan-panda-valley-guide",
@@ -86,7 +94,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "都江堰熊猫谷：清幽林间替代之选、小熊猫散放区、犀浦城际高铁接驳与推车须知",
       "title_en": "Dujiangyan Panda Valley: Quieter Forested Alternative, Red Panda Walkthrough & HSR Transit from Chengdu",
@@ -141,7 +149,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "free_child_rule"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.family.wolong-shenshuping-panda-base",
@@ -155,7 +171,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "卧龙中华大熊猫苑（神树坪基地）：福宝家园、海拔 1,700 米山地环境与包车往返实操",
       "title_en": "Wolong Shenshuping Giant Panda Base (Home of Fu Bao): 1,700m Highland Setting & Chengdu Day-Trip Logistics",
@@ -215,7 +231,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "child_free_policy_exact"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.family.shanghai-natural-history-museum",
@@ -228,7 +252,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "上海自然博物馆：周二闭馆提醒、提前7天 09:30 实名抢票与免票儿童护照预约规则",
       "title_en": "Shanghai Natural History Museum: Tuesday Closure, 7-Day 09:30 Booking & Free Child Passport Registration",
@@ -290,7 +314,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.family.shanghai-astronomy-museum",
@@ -303,7 +335,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海天文馆（临港）开放时间、成人门票和地铁接驳",
       "title_en": "Shanghai Astronomy Museum: opening hours, adult admission and Metro Line 16",
@@ -373,7 +405,15 @@
         "free_child_rule",
         "dome_cinema_separate_ticket_cny",
         "onsite_sales"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.family.shanghai-disney-child-stroller-rules",
@@ -386,7 +426,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "上海迪士尼度假区亲子实操：按年龄购儿童票（3岁以下免/3–11岁儿童票）、推车尺寸禁令（禁露营车）、童车交换与母婴中心",
       "title_en": "Shanghai Disney Resort Family Guide: Age-Based Child Tickets, Stroller Limits (110×80cm, No Wagons), Rider Switch & Baby Care",
@@ -492,7 +532,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.family.universal-beijing-resort-family-guide",
@@ -505,7 +553,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京环球度假区亲子游：儿童票年龄、推车、交替照看与护照核验",
       "title_en": "Universal Beijing Resort: child tickets, strollers, child swap and passport checks",
@@ -609,7 +657,15 @@
       "needs_recheck_fields": [
         "passport_replacement_procedure",
         "stroller_rental_types"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.family.beijing-china-science-tech-museum",
@@ -622,7 +678,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京中国科学技术馆：提前7天18:00订票、主展厅免票资格与儿童科学乐园分场购票",
       "title_en": "China Science and Technology Museum: booking, Main Hall eligibility and Children’s Science Park sessions",
@@ -691,7 +747,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "onsite_cash_window"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.family.guangzhou-chimelong-safari-park",
@@ -704,7 +768,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "广州长隆野生动物世界：身高/年龄儿童票、推车及防走失牵引绳禁令、自带婴儿辅食特例",
       "title_en": "Guangzhou Chimelong Safari Park: Child Height/Age Rules, Stroller & Anti-Lost Leash Bans, Baby Food Exceptions",
@@ -764,7 +828,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "child_ticket_exact_2027_age_cutover_date"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.family.zhuhai-chimelong-ocean-kingdom-spaceship",
@@ -777,7 +849,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "珠海横琴长隆海洋王国与长隆飞船乐园：室内外雨热双配、110×80cm 推车红线与 2027 年龄票过渡",
       "title_en": "Zhuhai Chimelong Ocean Kingdom & Spaceship Park: Indoor/Outdoor Strategy, 110×80cm Stroller Rules & 2027 Age Transition",
@@ -863,7 +935,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "ticket_policy_update"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "experiences.family.china-child-ticket-height-vs-age-guide",
@@ -1026,7 +1106,8 @@
         "Chengdu Panda Base: exact age 6",
         "Shanghai Natural History Museum and Shanghai Astronomy Museum: child eligibility and booking",
         "Shanghai Disney: free-child entry process"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "experiences.family.stroller-metro-nursing-security-practical",
@@ -1103,7 +1184,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "experiences.family.china-railway-12306-child-tickets",
@@ -1116,7 +1198,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "中国高铁（12306）亲子儿童票官方年龄规则：6岁以下免票须申报、6–13岁优惠票与儿童护照人工检票",
       "title_en": "China High-Speed Rail (12306) Official Age-Based Child Ticket Rules & Foreign Passport Boarding",
@@ -1183,7 +1265,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     }
   ]
 }

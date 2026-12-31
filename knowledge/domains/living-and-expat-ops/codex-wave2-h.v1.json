@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "杭州柏悦酒店｜入住押金和提前寄到的包裹怎样办",
       "title_en": "Park Hyatt Hangzhou — Check-in deposit and parcels sent ahead",
@@ -69,7 +69,15 @@
         "pre_arrival_parcels",
         "parcel_label",
         "collection"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.su-park-hyatt-late-arrival",
@@ -82,7 +90,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "苏州柏悦酒店｜过午夜抵达要先通知谁",
       "title_en": "Park Hyatt Suzhou — How to notify the hotel of a post-midnight arrival",
@@ -138,7 +146,15 @@
         "advance_notice_channels",
         "standard_check_in",
         "pre_check_in_storage"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.hz-grand-hyatt-parcel-and-food",
@@ -151,7 +167,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "杭州君悦酒店｜快递和外卖应分别送到哪里",
       "title_en": "Grand Hyatt Hangzhou — Parcel labels and food delivery lockers",
@@ -205,7 +221,15 @@
         "parcel_label",
         "food_lockers",
         "outside_food_consumption"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.nj-andaz-hexi-parcel-restrictions",
@@ -218,7 +242,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "南京河西安达仕酒店｜能提前收快递，能否点外卖",
       "title_en": "Andaz Nanjing Hexi — Parcels, meal deliveries and early bag drop",
@@ -275,7 +299,15 @@
         "storage_before_and_after_stay",
         "peak_date_late_checkout",
         "standard_check_out"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.sz-nanshanwanhao-parcel-receiving",
@@ -288,7 +320,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "深圳中洲万豪酒店｜寄件前要先联系前台吗",
       "title_en": "Shenzhen Marriott Hotel Nanshan — Contacting reception before shipping a parcel",
@@ -339,7 +371,15 @@
         "advance_contact",
         "security_monitored_luggage_storage",
         "standard_check_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.cd-gaoxinwanhao-concierge-address",
@@ -352,7 +392,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "成都首座万豪酒店｜寄到酒店的包裹抬头写什么",
       "title_en": "Chengdu Marriott Hotel Financial Centre — Addressing a package to the concierge",
@@ -401,7 +441,15 @@
         "attention_line",
         "postal_address_en",
         "postal_code"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.km-grand-hyatt-accessible-room",
@@ -414,7 +462,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "昆明君悦酒店｜要带扶手的客房，怎样提前确认",
       "title_en": "Grand Hyatt Kunming — Confirming a room with grab bars",
@@ -468,7 +516,15 @@
         "accessible_inventory",
         "pre_arrival_parcels",
         "parcel_label"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.km-intercontinental-step-free-arrival",
@@ -481,7 +537,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "昆明洲际酒店｜从停车区到大门能否走平路",
       "title_en": "InterContinental Kunming — Getting from the parking area to the entrance",
@@ -534,7 +590,15 @@
         "signed_accessible_parking",
         "wheelchair_listed",
         "accessible_room_count"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.xm-hotel-indigo-harbour-accessible-timing",
@@ -547,7 +611,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "厦门海港英迪格酒店｜只有一间无障碍房，怎样衔接退房",
       "title_en": "Hotel Indigo Xiamen Harbour — Planning departure around one accessible room",
@@ -602,7 +666,15 @@
         "standard_check_in",
         "standard_check_out",
         "late_checkout_listed"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.nj-ritz-carlton-visual-alerts",
@@ -615,7 +687,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "南京丽思卡尔顿酒店｜需要闪光敲门提示和无障碍淋浴怎样选房",
       "title_en": "The Ritz-Carlton, Nanjing — Requesting visual door alerts and a roll-in shower",
@@ -667,7 +739,15 @@
         "visual_door_signal",
         "alarm_clock_telephone_ringers",
         "shower_options"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.qd-st-regis-accessible-van",
@@ -680,7 +760,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "青岛瑞吉酒店｜无障碍厢式车到店，停车和房门设施怎么核实",
       "title_en": "The St. Regis Qingdao — Arriving by accessible van and checking room controls",
@@ -733,7 +813,15 @@
         "van_accessible_parking",
         "accessible_main_entrance",
         "lowered_features"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.xa-sofitel-legend-xian-accessible-family-room",
@@ -746,7 +834,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "西安人民大厦索菲特传奇酒店｜哪种园景大床房可申请婴儿床",
       "title_en": "Sofitel Legend Peoples Grand Hotel Xi'an — A garden-view king room with accessible facilities and crib requests",
@@ -800,7 +888,15 @@
         "accessible_bathroom",
         "max_guests",
         "bedding_on_request"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.hz-four-seasons-westlake-babysitting-notice",
@@ -813,7 +909,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "杭州西子湖四季酒店｜儿童活动与按小时看护要提前多久订",
       "title_en": "Four Seasons Hotel Hangzhou at West Lake — Supervised activities and babysitting notice",
@@ -873,7 +969,15 @@
         "babysitting_notice_hours",
         "babysitting_billing",
         "short_notice"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.su-four-seasons-kids-centres",
@@ -886,7 +990,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "苏州四季酒店｜四岁和八岁的孩子去同一个活动中心吗",
       "title_en": "Four Seasons Hotel Suzhou — Which activity centre takes a four-year-old or an eight-year-old",
@@ -944,7 +1048,15 @@
         "program",
         "complimentary",
         "age_ranges_inclusive"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.qd-shangrila-child-buffet",
@@ -957,7 +1069,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "青岛香格里拉｜一品堂自助餐哪些孩子免费，哪些半价",
       "title_en": "Shangri-La Qingdao — Café Yum buffet rules for children",
@@ -1017,7 +1129,15 @@
         "max_free_children",
         "discount_percent",
         "discount_groups"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.gl-banyan-tree-yangshuo-extra-bed",
@@ -1030,7 +1150,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "阳朔悦榕庄｜儿童加床是否另收费，怎么提前订",
       "title_en": "Banyan Tree Yangshuo — Reserving a paid extra bed before arrival",
@@ -1081,7 +1201,15 @@
         "advance_contact_phone",
         "advance_contact_email",
         "family_class"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.wh-hyatt-optics-valley-rollaway-breakfast",
@@ -1094,7 +1222,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "武汉光谷凯悦酒店｜婴儿床和一米加床如何计费",
       "title_en": "Hyatt Regency Wuhan Optics Valley — Free cribs and the breakfast included with a rollaway",
@@ -1154,7 +1282,15 @@
         "pre_arrival_parcels",
         "parcel_label",
         "parcel_collection"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h3.living_and_expat_ops.sy-park-hyatt-sunny-bay-early-family-arrival",
@@ -1167,7 +1303,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "三亚太阳湾柏悦酒店｜带孩子早到能寄箱和借哪些用品",
       "title_en": "Park Hyatt Sanya Sunny Bay Resort — Early bag drop and family amenities",
@@ -1224,7 +1360,15 @@
         "complimentary_on_request",
         "family_pool_location",
         "family_pool_slide"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     }
   ]
 }

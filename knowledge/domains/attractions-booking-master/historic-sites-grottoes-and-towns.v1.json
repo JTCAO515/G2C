@@ -96,7 +96,8 @@
       "needs_recheck_fields": [
         "release_time",
         "holiday_10_day_advance_dates"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.longmen-grottoes",
@@ -189,7 +190,8 @@
       "needs_recheck_fields": [
         "two_day_reentry_policy",
         "night_tour_seasonal_schedule"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.yungang-grottoes",
@@ -281,7 +283,8 @@
         "release_time",
         "peak_offpeak_ticket_price_cny",
         "opening_hours_zh"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.leshan-giant-buddha",
@@ -376,7 +379,8 @@
       "needs_recheck_fields": [
         "release_time",
         "night_cruise_seasonal_hours_and_price"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.dujiangyan-irrigation-system",
@@ -475,7 +479,8 @@
       "needs_recheck_fields": [
         "opening_hours_zh",
         "release_time"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.shaolin-temple",
@@ -574,7 +579,8 @@
       "needs_recheck_fields": [
         "release_time",
         "shuttle_and_cableway_prices_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.pingyao-ancient-city",
@@ -670,7 +676,8 @@
       "needs_recheck_fields": [
         "summer_exact_closing_time",
         "shuanglin_zhenguo_renovation_status"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.gulangyu-ferry-foreign-passport",
@@ -776,7 +783,8 @@
       "needs_recheck_fields": [
         "ticket_price_cny_by_cabin_tier",
         "night_ferry_summer_winter_switch_time"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.chengde-mountain-resort",
@@ -871,7 +879,8 @@
         "release_time",
         "peak_offpeak_ticket_price_cny",
         "opening_hours_zh"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.qufu-three-confucian-sites",
@@ -971,7 +980,8 @@
       "needs_recheck_fields": [
         "combo_ticket_validity_2_vs_7_days",
         "opening_hours_zh"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.wuzhen-water-town",
@@ -1068,7 +1078,8 @@
       "needs_recheck_fields": [
         "opening_hours_zh",
         "world_internet_conference_annual_closure_dates"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.hongcun-ancient-village",
@@ -1164,7 +1175,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "exact_offpeak_online_vs_gate_price"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.jingdezhen-imperial-kiln-museum",
@@ -1269,7 +1281,8 @@
         "release_time",
         "passport_accepted",
         "ticket_price_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.tengwang-pavilion",
@@ -1363,7 +1376,8 @@
       "needs_recheck_fields": [
         "release_time",
         "recite_preface_free_entry_foreign_eligibility"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.dazu-rock-carvings",
@@ -1457,7 +1471,8 @@
         "release_time",
         "peak_offpeak_ticket_price_cny",
         "opening_hours_zh"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.heritage.maijishan-grottoes",
@@ -1560,7 +1575,8 @@
         "release_time",
         "opening_hours_zh",
         "shuttle_bus_price_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

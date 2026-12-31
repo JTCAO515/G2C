@@ -16,7 +16,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "烟台到大连，接船人该去大连港还是大连湾",
       "title_en": "Yantai to Dalian, should my pickup go to Dalian Port or Dalian Bay?",
@@ -72,7 +72,15 @@
         "zhifu_options",
         "arrival_options",
         "other_pair"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.cr-ferry-lushun-west",
@@ -86,7 +94,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "中铁轮渡的烟台北站、旅顺西站，在 12306 哪一栏找",
       "title_en": "Booking the Yantai North–Lüshun West ferry in 12306",
@@ -140,7 +148,15 @@
       "needs_recheck_fields": [
         "section",
         "ports"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.cr-bohai-passport-cutoffs",
@@ -154,7 +170,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "烟台北站坐中铁轮渡，护照购票和检票各看什么",
       "title_en": "Yantai North ferry, passport checks and three different cutoffs",
@@ -210,7 +226,15 @@
       "needs_recheck_fields": [
         "minutes_before_sailing",
         "original_id"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.cr-bohai-carrier-delay",
@@ -224,7 +248,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "中铁轮渡延误，先问清原因再选退还是改",
       "title_en": "Bohai rail ferry delay, confirm the cause before cancelling",
@@ -279,7 +303,15 @@
         "carrier_caused",
         "voluntary_individual_fee_pct",
         "excluded_locations"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.shekou-island-return-collection",
@@ -293,7 +325,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "从东澳、桂山或外伶仃回蛇口，网购返程票在哪里取",
       "title_en": "Where to collect an island return ticket to Shekou",
@@ -353,7 +385,15 @@
         "collection",
         "shekou_collection",
         "invoice"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.shekou-jiuzhou-domestic-gate",
@@ -367,7 +407,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "从蛇口坐船去珠海九洲港，用护照走哪里",
       "title_en": "Shekou to Zhuhai Jiuzhou Port with a passport",
@@ -430,7 +470,15 @@
         "departures",
         "minutes_before_sailing",
         "required_original"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.shekou-island-luggage",
@@ -444,7 +492,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "蛇口去海岛，箱子不到 20 公斤就一定免费吗",
       "title_en": "Shekou island ferries, does a suitcase under 20 kg always travel free?",
@@ -511,7 +559,15 @@
         "ordinary_carry_sum_cm",
         "ordinary_checked_sum_cm",
         "checked_bag_location"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.shekou-change-channel",
@@ -525,7 +581,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "蛇口买错出发时间、乘船人或海岛，哪些能改签",
       "title_en": "Shekou ferry changes, can I switch the passenger or island?",
@@ -600,7 +656,15 @@
         "fee_waiver_more_than_minutes_before",
         "change_fee_pct",
         "closed_at_minutes_after"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.shekou-weather-refund",
@@ -614,7 +678,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "海岛船因天气取消，平台买的票也能申请全退吗",
       "title_en": "Shekou island ferry cancelled by weather, what about a reseller ticket?",
@@ -671,7 +735,15 @@
         "calendar_days",
         "third_party_included",
         "refund"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.szx-guishan-symbols",
@@ -685,7 +757,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳机场码头去桂山岛，普通周六能坐井号班吗",
       "title_en": "Guishan Island from Shenzhen Airport Ferry Terminal, what does # mean?",
@@ -744,7 +816,15 @@
         "asterisk",
         "hash_mark",
         "live_channel"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.szx-shekou-different-piers",
@@ -758,7 +838,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳去九洲港或横琴，机场码头停航能拿原票去蛇口吗",
       "title_en": "Shenzhen to Jiuzhou or Hengqin, does a suspension cover Shekou too?",
@@ -813,7 +893,15 @@
       "needs_recheck_fields": [
         "suspension_from",
         "ticket_interchangeability"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.chongming-nanbao-solstice",
@@ -887,7 +975,8 @@
       "needs_recheck_fields": [
         "window_end",
         "both_directions_final_two"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t5.transport.dongchang-dongjin-dongfu",
@@ -900,7 +989,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "东昌路过江，东金线停了还能到金陵东路吗",
       "title_en": "From Dongchang Road, does the alternative ferry still land at East Jinling Road?",
@@ -954,7 +1043,15 @@
         "dongfu",
         "dongjin_pedestrians_only",
         "live_channel"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.wuhan-zhonghua-pier-work",
@@ -967,7 +1064,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "武汉关往返中华路，旧攻略说要在 3 号码头上船",
       "title_en": "Wuhan ferry, should I board at Zhonghua Road Pier 3?",
@@ -1028,7 +1125,15 @@
       "needs_recheck_fields": [
         "wuchang_reference",
         "route"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.guangzhou-waterbus-withdrawal",
@@ -1041,7 +1146,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "旧表有广州天字到中大水巴，为什么现场找不到",
       "title_en": "Why an old Guangzhou waterbus map shows Tianzi to Zhongda",
@@ -1112,7 +1217,15 @@
       ],
       "needs_recheck_fields": [
         "withdrawn_segments"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t5.transport.pengchang-changdao-ticket",
@@ -1125,7 +1238,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "蓬莱去长岛南北长山，船票和登岛前的车怎么安排",
       "title_en": "Penglai to Changdao, checking the sailing and where to leave a car",
@@ -1182,7 +1295,15 @@
         "parking",
         "outside_vehicle_access",
         "online_passport_support"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

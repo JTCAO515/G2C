@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "青洲坊图书馆｜晚上八点后还有馆员吗",
       "title_en": "Ilha Verde Library after 20:00",
@@ -64,7 +64,15 @@
         "service_point_id",
         "staffed_after_20",
         "children_area"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h31.accessibility_senior_solo.seac-code",
@@ -77,7 +85,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "石排湾图书馆｜储物柜密码遗失",
       "title_en": "Lost locker code at Seac Pai Van Library",
@@ -130,7 +138,15 @@
         "service_point_id",
         "lost_code",
         "joint_verification"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h31.accessibility_senior_solo.south-return",
@@ -143,7 +159,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "黑沙环公园黄营均图书馆｜离馆后可否回来拿包",
       "title_en": "Retrieving belongings at Areia Preta Park Library",
@@ -198,7 +214,15 @@
         "clear",
         "custody",
         "reclaim"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h31.accessibility_senior_solo.seac-loans",
@@ -211,7 +235,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "石排湾图书馆｜另一分馆借的书能否在这里还",
       "title_en": "Returning books at another Macau branch",
@@ -264,7 +288,15 @@
         "service_point_id",
         "cross_branch",
         "exception"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h31.accessibility_senior_solo.qingzhou-renew",
@@ -277,7 +309,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "青洲坊图书馆｜离开澳门前续借失败",
       "title_en": "Renewal before leaving Macau",
@@ -332,7 +364,15 @@
         "renewals",
         "days",
         "online_lead_advice"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h31.accessibility_senior_solo.e-porter",
@@ -345,7 +385,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港机场E行段｜下车后能否请人搬箱",
       "title_en": "Porter assistance at HKIA departures",
@@ -398,7 +438,15 @@
         "service_point_id",
         "porter",
         "route"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h31.accessibility_senior_solo.arrival-wheelchair",
@@ -411,7 +459,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港机场入境前｜接机人能代办轮椅吗",
       "title_en": "Wheelchair arrangements before immigration",
@@ -464,7 +512,15 @@
         "service_point_id",
         "free_channel",
         "paid"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h31.accessibility_senior_solo.arrival-bag-clock",
@@ -477,7 +533,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港机场抵港｜凌晨取箱要看哪个时段",
       "title_en": "Collecting bags late at HKIA",
@@ -530,7 +586,15 @@
         "location",
         "hours",
         "pay"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h31.accessibility_senior_solo.hkpm-clear",
@@ -543,7 +607,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港故宫｜闭馆后多久要清柜",
       "title_en": "Hong Kong Palace Museum locker collection",
@@ -588,7 +652,15 @@
       "needs_recheck_fields": [
         "deadline_after_closing_min",
         "overnight"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h31.accessibility_senior_solo.hkpm-borrow",
@@ -601,7 +673,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港故宫｜借来的轮椅能否推到街外",
       "title_en": "Wheelchairs and strollers at Hong Kong Palace Museum",
@@ -646,7 +718,15 @@
       "needs_recheck_fields": [
         "desk",
         "outside"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h31.accessibility_senior_solo.hkpm-hearing",
@@ -659,7 +739,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港故宫｜助听器使用者在哪层问路",
       "title_en": "Hearing assistance at Hong Kong Palace Museum",
@@ -707,7 +787,15 @@
       "needs_recheck_fields": [
         "loops",
         "lifts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h31.accessibility_senior_solo.chair-versus-airline",
@@ -720,7 +808,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "乌鲁木齐天山机场｜共享轮椅与南航陪护",
       "title_en": "Shared chairs and China Southern assistance at Urumqi",
@@ -773,7 +861,15 @@
         "service_point_id",
         "chair",
         "assistance"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     }
   ]
 }

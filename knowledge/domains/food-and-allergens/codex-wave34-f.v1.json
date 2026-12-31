@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "北京南站七鲜小厨｜七鲜小厨自提",
       "title_en": "Qixian Kitchen Beijing South · Qixian Kitchen pickup",
@@ -91,7 +91,15 @@
         "structured_facts.booking_conditions_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f35.food_and_allergens.qixian-sets",
@@ -110,7 +118,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "北京南站七鲜小厨｜七鲜小厨套餐人数",
       "title_en": "Qixian Kitchen Beijing South · Group meals",
@@ -174,7 +182,15 @@
         "structured_facts.booking_conditions_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f35.food_and_allergens.urumqi-vending",
@@ -193,7 +209,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "乌鲁木齐天山国际机场｜出发厅零售柜",
       "title_en": "Urumqi Tianshan Airport · Departure hall vending",
@@ -254,7 +270,15 @@
         "structured_facts.booking_conditions_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f35.food_and_allergens.master-hung",
@@ -273,7 +297,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "香港机场 Master Hung｜Master Hung 叉烧",
       "title_en": "Master Hung · Master Hung char siu",
@@ -337,7 +361,15 @@
         "structured_facts.booking_conditions_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f35.food_and_allergens.yung-kee",
@@ -356,7 +388,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "香港机场 Yung Kee｜Yung Kee 烧鹅",
       "title_en": "Yung Kee · Yung Kee roast goose",
@@ -420,7 +452,15 @@
         "structured_facts.booking_conditions_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f35.food_and_allergens.jade-north",
@@ -439,7 +479,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "香港机场 Jardin De Jade｜Jardin De Jade 北区",
       "title_en": "Jardin De Jade · Jardin De Jade north",
@@ -503,7 +543,15 @@
         "structured_facts.booking_conditions_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f35.food_and_allergens.burger-king-gate",
@@ -522,7 +570,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "香港机场 Burger King｜Burger King 近40至80号闸口",
       "title_en": "Burger King · Burger King gate area",
@@ -586,7 +634,15 @@
         "structured_facts.booking_conditions_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f35.food_and_allergens.lvdao-rice",
@@ -605,7 +661,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "泉州美食专题｜绿岛白萝卜饭",
       "title_en": "Quanzhou food guide · Lüdao radish rice",
@@ -670,7 +726,15 @@
         "structured_facts.booking_conditions_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f35.food_and_allergens.lvdao-chicken",
@@ -689,7 +753,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "泉州美食专题｜花雕酒醉河田鸡",
       "title_en": "Quanzhou food guide · Huadiao Hetian chicken",
@@ -754,7 +818,15 @@
         "structured_facts.booking_conditions_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f35.food_and_allergens.aqin-jelly",
@@ -773,7 +845,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "泉州美食专题｜水门啊琴姐蜜水石花膏",
       "title_en": "Quanzhou food guide · Aqin seaweed jelly",
@@ -838,7 +910,15 @@
         "structured_facts.booking_conditions_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f35.food_and_allergens.pangong-taro",
@@ -857,7 +937,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "泉州美食专题｜泮宫古早味八宝芋泥",
       "title_en": "Quanzhou food guide · Pangong taro paste",
@@ -921,7 +1001,15 @@
         "structured_facts.booking_conditions_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f35.food_and_allergens.zhao-shaomai",
@@ -940,7 +1028,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "武汉武昌｜赵师傅油饼包烧麦",
       "title_en": "Wuchang, Wuhan · Master Zhao stuffed flatbread",
@@ -1005,7 +1093,15 @@
         "structured_facts.booking_conditions_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     }
   ]
 }

@@ -74,7 +74,8 @@
       "tags": [
         "鼓楼区非物质文化互动体验厅",
         "Gulou Intangible Heritage Experience Hall"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a17.booking_rules.nanxiang-reserve",
@@ -146,7 +147,8 @@
       "tags": [
         "南翔小笼馒头文化体验馆",
         "Nanxiang Xiaolongbao Culture Workshop"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a17.booking_rules.suzhou-device",
@@ -219,7 +221,8 @@
       "tags": [
         "苏州博物馆本馆",
         "Suzhou Museum main site"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a17.booking_rules.suzhou-team-guide",
@@ -292,7 +295,8 @@
       "tags": [
         "苏州博物馆本馆",
         "Suzhou Museum main site"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a17.booking_rules.beijing-planetarium-rental",
@@ -362,7 +366,8 @@
       "tags": [
         "北京天文馆",
         "Beijing Planetarium"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a17.booking_rules.planetarium-screening",
@@ -442,7 +447,8 @@
       "tags": [
         "北京天文馆",
         "Beijing Planetarium"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a17.booking_rules.planetarium-language",
@@ -520,7 +526,8 @@
       "tags": [
         "北京天文馆",
         "Beijing Planetarium"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a17.booking_rules.panda-device",
@@ -590,7 +597,8 @@
       "tags": [
         "成都大熊猫繁育研究基地",
         "Chengdu Research Base of Giant Panda Breeding"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a17.booking_rules.wetland-return",
@@ -662,7 +670,8 @@
       "tags": [
         "香港湿地公园",
         "Hong Kong Wetland Park"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a17.booking_rules.wetland-groups",
@@ -731,7 +740,8 @@
       "tags": [
         "香港湿地公园",
         "Hong Kong Wetland Park"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a17.booking_rules.hkmoa-self-guide",
@@ -800,7 +810,8 @@
       "tags": [
         "香港艺术馆",
         "Hong Kong Museum of Art"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a17.booking_rules.grand-prix-guide",
@@ -874,7 +885,8 @@
       "tags": [
         "澳门大赛车博物馆",
         "Macao Grand Prix Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a17.booking_rules.hubei-lecture-stamp",
@@ -945,7 +957,8 @@
       "tags": [
         "湖北省科技馆",
         "Hubei Science and Technology Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

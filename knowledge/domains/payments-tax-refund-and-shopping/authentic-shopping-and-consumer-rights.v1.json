@@ -70,7 +70,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "average_12315_mediation_days"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "shopping.rights.12315-and-multilingual-12345-complaints",
@@ -144,7 +145,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "tier3_city_24h_english_12345_coverage"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "shopping.rights.fapiao-invoice-vs-receipt-verification",
@@ -210,7 +212,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "shopping.electronics.voltage-220v-plugs-ccc-and-flight-powerbank",
@@ -223,7 +226,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "在华选购数码家电电力与安全标准：220V/50Hz、A/I型插头、3C认证及民航充电宝禁令",
       "title_en": "Buying Electronics in China: 220V/50Hz Power, Type A/I Plugs (GB 1002), CCC Mark & CAAC Flight Power-Bank Rule",
@@ -278,7 +281,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "shopping.electronics.mainland-warranty-apple-dji-boundaries",
@@ -291,7 +302,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "在华采购国行数码电子产品保修边界（Apple/DJI区域联保限制）与硬件/系统规格差异核查",
       "title_en": "Mainland China ('Guohang') Electronics Warranty Limits (Apple/DJI Regional Rules) & Spec Checks",
@@ -346,7 +357,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "brand_specific_model_esim_and_band_matrix_2026"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "shopping.authentic.chinese-tea-gi-verification-and-weight-pricing",
@@ -426,7 +445,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "seasonal_spring_tea_market_price_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "shopping.authentic.silk-cashmere-gb5296-fiber-labels",
@@ -500,7 +520,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_avg_retail_price_per_scarf_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "shopping.authentic.jingdezhen-porcelain-gi-and-export-packaging",
@@ -576,7 +597,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "average_international_courier_fee_cny_per_kg"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "shopping.authentic.jade-jewelry-ngtc-and-anti-forced-shopping",
@@ -644,7 +666,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "shopping.compliance.zero-counterfeit-and-border-ip-risks",
@@ -723,7 +746,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "country_specific_fine_schedule_all_countries"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "shopping.safety.tea-bar-scam-formula-and-emergency-defense",
@@ -804,7 +828,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "annual_incident_count_official_stat"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "shopping.community.fixed-price-vs-bargaining-and-zhe-discounts",
@@ -817,7 +842,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "在华购物文化实操：一口价场所vs传统集市议价礼仪，以及极易看反的中国“折”折扣算法",
       "title_en": "Shopping Etiquette in China: Fixed-Price Retail vs. Market Bargaining & How Chinese 'Zhe (折)' Discounts Work",
@@ -886,7 +911,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "typical_market_bargaining_ratio_pct"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "铁路12306餐饮·特产预订平台｜餐食截止时间看哪一站",
       "title_en": "Railway 12306 food ordering · Which stop sets the ordering deadline?",
@@ -73,7 +73,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.rail-standing",
@@ -86,7 +94,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "铁路12306餐饮·特产预订平台｜无座票怎么取餐",
       "title_en": "Railway 12306 food ordering · Standing-ticket handoff",
@@ -144,7 +152,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.rail-ticket-change",
@@ -157,7 +173,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "铁路12306餐饮·特产预订平台｜改签车票后如何退餐",
       "title_en": "Railway 12306 food ordering · Meal orders after ticket changes",
@@ -214,7 +230,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.rail-pending",
@@ -227,7 +251,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "铁路12306餐饮·特产预订平台｜扣款后商家一直没确认",
       "title_en": "Railway 12306 food ordering · Paid but not accepted",
@@ -285,7 +309,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.rail-delayed",
@@ -298,7 +330,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "铁路12306餐饮·特产预订平台｜晚点半小时是否自动退餐",
       "title_en": "Railway 12306 food ordering · Delays at the delivery station",
@@ -356,7 +388,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.rail-dispute",
@@ -369,7 +409,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "铁路12306餐饮·特产预订平台｜封条完整但送错餐找谁",
       "title_en": "Railway 12306 food ordering · Wrong meal or delivery damage?",
@@ -426,7 +466,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.szx-gate",
@@ -439,7 +487,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳宝安国际机场｜深圳机场能送到哪个登机口？",
       "title_en": "Shenzhen Bao’an International Airport · Satellite concourse delivery",
@@ -496,7 +544,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.hbc-locker",
@@ -509,7 +565,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳市人民政府（龙华区）｜深圳北站附近的空投柜在站内吗？",
       "title_en": "Shenzhen North area · Huilong North Tower pickup versus train delivery",
@@ -572,7 +628,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.sz-park-locker",
@@ -585,7 +649,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "美团｜深圳中心公园与人才公园的取餐点",
       "title_en": "Meituan in Shenzhen · Two parks, two locker locations",
@@ -648,7 +712,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.sms-roaming",
@@ -661,7 +733,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海市政府英文网站｜没有大陆手机号能用美团注册吗？",
       "title_en": "International Services Shanghai · Overseas numbers and SMS verification",
@@ -724,7 +796,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.taobao-hotel-notes",
@@ -737,7 +817,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海市政府英文网站｜酒店名、房号和骑手备注分别填哪里？",
       "title_en": "International Services Shanghai · Taobao Flash Shopping hotel address fields",
@@ -794,7 +874,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.starbucks-now-cancel",
@@ -807,7 +895,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "星巴克中国啡快｜啡快已付款还能改饮品吗？",
       "title_en": "Starbucks Now China · Editing versus canceling a pickup order",
@@ -864,7 +952,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.starbucks-now-proxy",
@@ -877,7 +973,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "星巴克中国啡快｜赶不上啡快取餐能请朋友代拿吗？",
       "title_en": "Starbucks Now China · A friend collecting a Starbucks Now order",
@@ -934,7 +1030,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.delivers-hotel-phone",
@@ -947,7 +1051,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "星巴克中国专星送｜专星送酒店地址或联系电话填错了",
       "title_en": "Starbucks Delivers China · Wrong hotel address or contact number",
@@ -1004,7 +1108,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.delivers-seal",
@@ -1017,7 +1129,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "星巴克中国专星送｜专星送封口破损或少送怎么办？",
       "title_en": "Starbucks Delivers China · An opened bag versus a missing drink",
@@ -1074,7 +1186,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f11.services_channels.mcd-pickup-delay",
@@ -1087,7 +1207,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "麦当劳中国｜麦当劳取餐超过30分钟会自动退钱吗？",
       "title_en": "McDonald’s China · Late pickup at McDonald’s China",
@@ -1145,7 +1265,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     }
   ]
 }

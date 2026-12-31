@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "浦东晚点到凌晨，去虹桥看哪一晚的守航车",
       "title_en": "After midnight at Pudong, which night bus reaches Hongqiao?",
@@ -71,7 +71,15 @@
         "from_T1",
         "from_T2",
         "to"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.sha-pvg-fixed-overnight",
@@ -84,7 +92,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "虹桥转浦东，午夜后去东交通中心 2 号候车室",
       "title_en": "Hongqiao to Pudong after midnight, waiting room 2",
@@ -139,7 +147,15 @@
         "waiting_room",
         "departures_day_0",
         "departures_day_1"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.pvg-rail-four-seven",
@@ -152,7 +168,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "浦东去上海站或上海南站，先分清四线和七线",
       "title_en": "Pudong to Shanghai Railway Station or Shanghai South",
@@ -204,7 +220,15 @@
       "needs_recheck_fields": [
         "line_4",
         "line_7"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.sha-rail-south-square-or-bund",
@@ -217,7 +241,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "虹桥夜间换到上海站，别把 316 当作 941 的续班",
       "title_en": "Late from Hongqiao to Shanghai Railway Station, bus 941 or 316?",
@@ -270,7 +294,15 @@
         "waiting_room",
         "bus_941",
         "bus_316"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.szx-na2-north-west",
@@ -283,7 +315,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "深圳凌晨赶深圳北，NA2 下在西广场",
       "title_en": "Overnight to Shenzhen North, NA2 stops on the west side",
@@ -338,7 +370,15 @@
         "window",
         "stop",
         "ticket_counter_gate"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.szx-t308-east-stop",
@@ -351,7 +391,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "深圳东站是布吉夜班 T308 的中途站",
       "title_en": "Get off T308 before the terminus for Shenzhen East",
@@ -407,7 +447,15 @@
         "window",
         "stop",
         "ticket_counter_gate"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.szx-na1-luohu-gap",
@@ -420,7 +468,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "去罗湖的 NA1 到不到深圳站",
       "title_en": "Does the Luohu night bus stop at Shenzhen Railway Station?",
@@ -477,7 +525,15 @@
         "window",
         "stop",
         "ticket_counter_gate"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.szx-t302-airport-bound",
@@ -490,7 +546,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "深圳北下火车赶早班机，查 T302 回机场",
       "title_en": "Early flight after arriving at Shenzhen North, check T302",
@@ -540,7 +596,15 @@
         "origin",
         "window",
         "approx_interval_minutes"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.can-t3-intercity-lift",
@@ -553,7 +617,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "白云 T3 带婴儿车转城际，从哪里下楼",
       "title_en": "From Guangzhou T3 arrivals to intercity rail with a stroller",
@@ -600,7 +664,15 @@
       "needs_recheck_fields": [
         "entrance",
         "lift_ahead_m_approx"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.can-south-to-east",
@@ -613,7 +685,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "广州南站换飞机，T3 对应白云机场东站",
       "title_en": "Guangzhou South to Terminal 3 via Baiyun Airport East",
@@ -663,7 +735,15 @@
       "needs_recheck_fields": [
         "line",
         "exits"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.can-airport-north-ticket-shuttle",
@@ -676,7 +756,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "到机场北才发现要去 T3，先备好机票",
       "title_en": "At Airport North with a T3 flight, have your ticket ready",
@@ -724,7 +804,15 @@
         "proof",
         "shuttle_hours",
         "free"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.can-gaozeng-a",
@@ -737,7 +825,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "高增转白云 T3，按新指引走 A 口",
       "title_en": "At Gaozeng use exit A for the Guangzhou T3 shuttle",
@@ -787,7 +875,15 @@
       "needs_recheck_fields": [
         "exit",
         "free"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.pek-t2-beijing-service",
@@ -800,7 +896,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "首都机场 T2 到达，怎么去 T3 的北京服务柜台",
       "title_en": "From Capital Airport T2 to the Beijing Service counter in T3",
@@ -853,7 +949,15 @@
         "origin",
         "dropoff",
         "counter"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.pek-west-two-squares",
@@ -866,7 +970,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "凌晨首都机场去北京西站，两班车下在不同广场",
       "title_en": "Two different drop-offs at Beijing West after midnight from PEK",
@@ -912,7 +1016,15 @@
       "needs_recheck_fields": [
         "west_route_stop",
         "gongzhufen_night_stop"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.pek-pkx-via-t3",
@@ -925,7 +1037,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "首都机场 T2 落地转大兴，先查 T3 发车表",
       "title_en": "Landing at PEK T2 for a flight from Daxing",
@@ -977,7 +1089,15 @@
       "needs_recheck_fields": [
         "origin",
         "via"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.beijing-chaoyang-bay-ten",
@@ -990,7 +1110,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "北京朝阳站下火车，同一站台去两座机场",
       "title_en": "One bay for two airports at Beijing Chaoyang Railway Station",
@@ -1043,7 +1163,15 @@
         "bay",
         "PEK",
         "PKX"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.pkx-beijing-not-south",
@@ -1056,7 +1184,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "大兴机场凌晨去北京站，先核对车票有没有“南”字",
       "title_en": "Daxing after midnight, Beijing Railway Station or Beijing South?",
@@ -1107,7 +1235,15 @@
       "needs_recheck_fields": [
         "round_the_clock_route",
         "suspension_notice_route"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.ctu-tfu-midnight",
@@ -1120,7 +1256,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "双流晚点错过地铁，凌晨换天府查夜间 5 号线",
       "title_en": "Delayed at Shuangliu, night bus 5 to Tianfu",
@@ -1181,7 +1317,15 @@
         "interval_minutes_approx",
         "T1",
         "T2"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.ctu-chunxi-after-metro",
@@ -1194,7 +1338,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "双流去春熙路，别把回机场的末班当成进城车",
       "title_en": "Shuangliu to Chunxi Road after the metro closes",
@@ -1247,7 +1391,15 @@
         "from_CTU",
         "from_Chunxi",
         "T2_bay"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.ctu-airport-vs-west",
@@ -1260,7 +1412,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "双流落地接高铁，车票是双流机场还是双流西",
       "title_en": "Shuangliu Airport and Shuangliu West are separate rail stops",
@@ -1306,7 +1458,15 @@
       "needs_recheck_fields": [
         "passage",
         "airport_rail_station"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.ctu-shuttle-platforms",
@@ -1319,7 +1479,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "双流两楼换乘，3 号门和 9 号门在哪一侧",
       "title_en": "Shuangliu terminal shuttle, which side of doors 3 and 9?",
@@ -1367,7 +1527,15 @@
       "needs_recheck_fields": [
         "T1",
         "T2"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.ctu-line19-terminal-stop",
@@ -1380,7 +1548,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "双流转天府，19 号线坐到航站楼站还是机场北",
       "title_en": "Line 19 to Tianfu, get off before Airport North",
@@ -1434,7 +1602,15 @@
         "last",
         "alight",
         "alternative"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.ckg-airport-rail-levels",
@@ -1447,7 +1623,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "江北机场转东环铁路，负二层还没到候车厅",
       "title_en": "Chongqing airport railway, B2 is the interchange",
@@ -1496,7 +1672,15 @@
         "interchange",
         "waiting",
         "platform"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.ckg-domestic-meetup",
@@ -1509,7 +1693,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "江北机场国内航班停 T3B，接机人在哪等",
       "title_en": "Meeting a domestic arrival at Chongqing T3B",
@@ -1555,7 +1739,15 @@
       "needs_recheck_fields": [
         "meeting_point",
         "baggage_claim"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.chongqing-east-d620",
@@ -1568,7 +1760,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "重庆东站去江北机场，夜间疏运车会到机场吗",
       "title_en": "Chongqing East to the airport, check D620 before taking a night bus",
@@ -1619,7 +1811,15 @@
         "airport_route",
         "night_relief_terminus",
         "backup"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t.transport.ckg-west-via-north-south",
@@ -1632,7 +1832,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "江北机场去重庆西，10 号线在哪个北站广场换环线",
       "title_en": "From Jiangbei Airport to Chongqing West via North Station South Square",
@@ -1686,7 +1886,15 @@
       "needs_recheck_fields": [
         "interchange",
         "second_line"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

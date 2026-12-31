@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "2027 广州定制家居展，海外买家怎样找电子票",
       "title_en": "Electronic admission for overseas buyers at CCHF Guangzhou 2027",
@@ -74,7 +74,15 @@
         "address",
         "ticket_path",
         "advance_trade_admission"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.cchf-checkin",
@@ -87,7 +95,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州定制家居展展商到哪里领整队证件",
       "title_en": "Where CCHF 2027 exhibitors collect team badges",
@@ -152,7 +160,15 @@
         "cutoff_before",
         "counter",
         "allocation"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.cchf-lost",
@@ -165,7 +181,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州定制家居展展商证丢了，能暂用同事的吗",
       "title_en": "Lost an exhibitor badge at CCHF Guangzhou 2027?",
@@ -232,7 +248,15 @@
         "bring",
         "fee_cny",
         "temporary_badge_confirmed"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.cchf-work-pass",
@@ -245,7 +269,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州定制家居展搭展位与摆展品，短期工作人员办哪种证",
       "title_en": "Picking the right setup credential at CCHF Guangzhou 2027",
@@ -304,7 +328,15 @@
         "builder",
         "installer",
         "installer_deadline_before"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.cchf-release",
@@ -317,7 +349,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州定制家居展结束，打包好的家具样品怎么出馆",
       "title_en": "Taking display samples out after CCHF Guangzhou 2027",
@@ -384,7 +416,15 @@
         "issuer",
         "check",
         "moveout_clock"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.cchf-deposit-refund",
@@ -397,7 +437,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广州定制家居展特装施工押金，清走展品后还需什么",
       "title_en": "Reclaiming a custom booth deposit after CCHF 2027",
@@ -456,7 +496,15 @@
         "proof",
         "refund_arranged_before",
         "unremoved_waste"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-foreign-pickup",
@@ -469,7 +517,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 2027 境外观众登记早，胸卡会寄到酒店吗",
       "title_en": "Will SEMICON China 2027 mail an overseas visitor badge to a hotel?",
@@ -534,7 +582,15 @@
         "advance_mail_before",
         "international_method",
         "minimum_age"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-north-lobby",
@@ -547,7 +603,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 2027 展位工作人员，何时到哪领证",
       "title_en": "Where booth staff collect SEMICON China 2027 credentials",
@@ -614,7 +670,15 @@
         "credential",
         "exhibitor_entry",
         "visitor_open"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-badge-role",
@@ -627,7 +691,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 展商能给临时到访客户办展商胸牌吗",
       "title_en": "Can a SEMICON China 2027 booth give a visiting client a staff badge?",
@@ -688,7 +752,15 @@
         "visitor_as_exhibitor_allowed",
         "worker_pass_valid",
         "generic_temporary_visitor_pass"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-setup-deposit",
@@ -701,7 +773,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 2027 光地54平方米，押金属于哪档",
       "title_en": "Construction deposit for exactly 54 m² at SEMICON China 2027",
@@ -762,7 +834,15 @@
         "above_54_sqm_cny",
         "clearance_before",
         "scope"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-truck-clock",
@@ -775,7 +855,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 卸货区车证掉了，押金如何计算",
       "title_en": "Losing a vehicle pass or timing card at SEMICON China 2027",
@@ -840,7 +920,15 @@
         "timing_card_loss",
         "minutes",
         "per_started_half_hour_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-release-pass",
@@ -853,7 +941,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 闭展后16:10能直接提走展示设备吗",
       "title_en": "Can equipment leave SEMICON China 2027 at 16:10 on closing day?",
@@ -922,7 +1010,15 @@
         "stamp_after",
         "desk",
         "stamp_by"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s11.sourcing_and_trade_fairs.semi-return-crating",
@@ -935,7 +1031,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "SEMICON China 展后样机退运，纸箱能重复用吗",
       "title_en": "Repacking samples for return shipment after SEMICON China 2027",
@@ -998,7 +1094,15 @@
         "venue",
         "return_packaging",
         "recommended"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     }
   ]
 }

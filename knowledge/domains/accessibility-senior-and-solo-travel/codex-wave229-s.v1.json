@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "丹东机场行动不便旅客向哪里求助",
       "title_en": "Dandong airport mobility assistance",
@@ -65,7 +65,15 @@
       "tags": [
         "丹东机场行动不便旅客向哪里求助",
         "Dandong airport mobility assistance"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_s229.accessibility_senior_solo.senior-bus",
@@ -78,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "丹东老年人公交优惠看什么证件",
       "title_en": "Senior fare enquiries in Dandong",
@@ -128,7 +136,15 @@
       "tags": [
         "丹东老年人公交优惠看什么证件",
         "Senior fare enquiries in Dandong"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     }
   ]
 }

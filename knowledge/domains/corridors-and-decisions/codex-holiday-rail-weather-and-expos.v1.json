@@ -60,7 +60,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.holidays.spring-2027",
@@ -121,7 +122,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.holidays.qingming-2027",
@@ -179,7 +181,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.holidays.labor-2027",
@@ -239,7 +242,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.holidays.dragon-2027",
@@ -291,7 +295,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.holidays.midautumn-2027",
@@ -343,7 +348,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.holidays.national-2027",
@@ -404,7 +410,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.rush.chunyun-2027",
@@ -463,7 +470,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.rush.summer",
@@ -522,7 +530,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.rail.inclusive-window",
@@ -579,7 +588,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.rail.station-clock",
@@ -638,7 +648,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.rail.prefill",
@@ -697,7 +708,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.waitlist.priority",
@@ -756,7 +768,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.waitlist.extra-train",
@@ -815,7 +828,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.waitlist.cutoff",
@@ -871,7 +885,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.waitlist.prepayment",
@@ -924,7 +939,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.waitlist.refund-waves",
@@ -983,7 +999,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.waitlist.group-seats",
@@ -1036,7 +1053,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.crowds.gate-hold",
@@ -1089,7 +1107,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.crowds.jiuzhaigou-free",
@@ -1142,7 +1161,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.crowds.jiuzhaigou-wait",
@@ -1204,7 +1224,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.weather.plum-rain",
@@ -1260,7 +1281,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.weather.northern-dust",
@@ -1315,7 +1337,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.weather.qiongzhou",
@@ -1369,7 +1392,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.weather.fujian-storm",
@@ -1423,7 +1447,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.weather.tibet-rains",
@@ -1477,7 +1502,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.weather.hubei-closure",
@@ -1532,7 +1558,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.weather.kunyu-winter",
@@ -1585,7 +1612,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.fairs.canton-spring",
@@ -1654,7 +1682,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.fairs.canton-autumn",
@@ -1713,7 +1742,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.fairs.ciie-2027",
@@ -1770,7 +1800,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "holidays-crowds-and-weather-calendar.fairs.ciie-transfer",
@@ -1829,7 +1860,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "佳能大陆镜头带到香港或澳门，新品和翻新品都能保修吗",
       "title_en": "Does Canon cover a mainland lens in Hong Kong or Macao if it is refurbished?",
@@ -78,7 +78,15 @@
         "refurbished_service_regions",
         "repair_years",
         "documents"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.sony-proof",
@@ -91,7 +99,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "索尼耳机纸质保修卡丢了，订单截图能证明什么",
       "title_en": "What a Sony headphone order screenshot can prove",
@@ -138,7 +146,15 @@
         "date_evidence",
         "paper_card_reissued",
         "electronic_card"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.insta360-region",
@@ -151,7 +167,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "在大陆买影石相机，回国能免费送修吗",
       "title_en": "Getting an Insta360 camera serviced outside the purchase region",
@@ -198,7 +214,15 @@
         "outside_purchase_region",
         "cross_border_customs_costs",
         "service_plan_exception"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.rimowa-functional",
@@ -211,7 +235,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "RIMOWA 旅行箱终生质保也管表面划痕吗",
       "title_en": "Does RIMOWA’s lifetime suitcase guarantee cover cosmetic scratches?",
@@ -269,7 +293,15 @@
         "lifetime_scope",
         "cosmetic_only",
         "proof_options"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.rolex-guarantee",
@@ -282,7 +314,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "大陆买新劳力士，保用证要让店员完成什么",
       "title_en": "What to check on a new Rolex guarantee before leaving the store",
@@ -336,7 +368,15 @@
         "worldwide_years",
         "retailer_actions",
         "service_requires"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.longines-strap",
@@ -349,7 +389,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "浪琴机械表和单买的备用表带，全球保修一样长吗",
       "title_en": "Does a separately bought Longines strap share the mechanical watch warranty?",
@@ -398,7 +438,15 @@
         "separately_sold_strap_months",
         "accessory_scope",
         "excluded"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.ps5-mainland-controller",
@@ -411,7 +459,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "国行 PS5 主机和无线控制器保修到同一天吗",
       "title_en": "Do a mainland PS5 console and its wireless controller have the same warranty?",
@@ -460,7 +508,15 @@
         "console_years",
         "wireless_controller_years",
         "service_area"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.playstation-disc-region",
@@ -473,7 +529,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "买 PlayStation 实体光盘和兑换券前，分别看哪两个地区",
       "title_en": "Checking PlayStation disc add-ons and physical vouchers against your region",
@@ -520,7 +576,15 @@
         "addon_matches",
         "voucher_matches",
         "account_region_changeable"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.huawei-wearable-overseas",
@@ -533,7 +597,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "大陆买华为手表或手环，回国能配海外手机吗",
       "title_en": "Will a mainland Huawei wearable pair with a phone bought abroad?",
@@ -585,7 +649,15 @@
         "checks",
         "mainland_id_example",
         "unsupported_language"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.huawei-windows-display",
@@ -598,7 +670,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "华为笔记本预装 Windows 家庭中文版，装语言包能换英文吗",
       "title_en": "Can a mainland Huawei laptop switch to English with a language pack?",
@@ -651,7 +723,15 @@
         "language_pack_alone_sufficient",
         "check_path",
         "possible_paid_upgrade"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.hermes-sms",
@@ -664,7 +744,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海爱马仕自提，能把短信转给朋友代领吗",
       "title_en": "Can a friend collect a Hermès order in Shanghai with a forwarded text?",
@@ -719,7 +799,15 @@
         "proxy_allowed",
         "forwarded_sms_accepted",
         "rerouting_by_store"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.cartier-photo-id",
@@ -732,7 +820,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "卡地亚官网买礼物，能用收礼人护照取货吗",
       "title_en": "Can a gift recipient collect your Cartier China order with their passport?",
@@ -785,7 +873,15 @@
         "collector",
         "evidence",
         "excluded_delivery_regions"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.lv-shenzhen-mixc",
@@ -798,7 +894,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "路易威登深圳两家万象城，怎么认准自提点和代领规则",
       "title_en": "Which Shenzhen MixC is on my Louis Vuitton pickup order?",
@@ -856,7 +952,15 @@
         "proxy",
         "invoice_issuer",
         "missed_pickup"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.ikea-warehouse-collection",
@@ -869,7 +973,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "宜家自提能寄存到旅程最后一天吗",
       "title_en": "Can IKEA hold a pickup order until the last day of a trip?",
@@ -922,7 +1026,15 @@
         "after_notice_hours",
         "proof_options",
         "overdue"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.lv-perfume-seal",
@@ -935,7 +1047,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "路易威登网购香水还想保留退货选择，能拆外膜试闻吗",
       "title_en": "Can I unwrap Louis Vuitton perfume and still use the online change-of-mind policy?",
@@ -988,7 +1100,15 @@
         "perfume_seal",
         "cosmetics",
         "gift_cancellation_by"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s5.payments_tax_shopping.wuhan-pilot-sealed-bag",
@@ -1058,7 +1178,8 @@
         "extra_bag_fee_cny",
         "label",
         "damaged_bag"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -105,7 +105,8 @@
       "needs_recheck_fields": [
         "ticket_price_cny",
         "extended_hours_seasonal_dates"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.henan-museum",
@@ -228,7 +229,8 @@
         "extended_hours_release_time_1400_vs_1600",
         "extended_hours_permanent_status",
         "window_includes_today"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.hubei-provincial-museum",
@@ -325,7 +327,8 @@
       "needs_recheck_fields": [
         "chime_bell_performance_ticket_price_cny",
         "holiday_night_opening_schedule"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.hunan-museum",
@@ -435,7 +438,8 @@
       "needs_recheck_fields": [
         "window_days_5_vs_7_current_setting",
         "holiday_extended_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.nanjing-museum",
@@ -539,7 +543,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "no_show_penalty_exact_threshold"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.suzhou-museum-main",
@@ -636,7 +641,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.shaanxi-history-museum-qinhan",
@@ -739,7 +745,8 @@
       "needs_recheck_fields": [
         "current_holiday_reservation_mode",
         "opening_hours_seasonal_exact"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.luoyang-museum",
@@ -832,7 +839,8 @@
       "needs_recheck_fields": [
         "reopening_date_after_2026_renovation",
         "post_renovation_booking_rules"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.shanxi-museum",
@@ -929,7 +937,8 @@
       "needs_recheck_fields": [
         "release_time",
         "south_gate_foreign_walkin_policy_during_national_holidays"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.jiangxi-provincial-museum",
@@ -1023,7 +1032,8 @@
       "needs_recheck_fields": [
         "holiday_release_time_exact",
         "summer_extended_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.fujian-museum",
@@ -1120,7 +1130,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "special_exhibition_booking_notice"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.dunhuang-academy-grottoes",
@@ -1233,7 +1244,8 @@
       "needs_recheck_fields": [
         "yulin_and_xiqian_foreign_ticket_prices_cny",
         "special_cave_daily_availability"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.potala-palace",
@@ -1344,7 +1356,8 @@
         "passport_accepted",
         "passport_entry_mode",
         "permit_document_format"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.shanghai-museum",
@@ -1469,7 +1482,8 @@
         "peoples_square_special_exhibition_ticket_price_cny",
         "east_wing_digital_gallery_window_days",
         "east_wing_extension"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.zhejiang-provincial-museum",
@@ -1562,7 +1576,8 @@
       "needs_recheck_fields": [
         "weekend_advance_window_days",
         "weekend_release_time"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "booking_rules.museum.guangdong-museum",
@@ -1656,7 +1671,8 @@
       "needs_recheck_fields": [
         "friday_evening_extended_hours_seasonal",
         "foreign_passport_online_form_support"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

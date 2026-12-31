@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "拉萨香格里拉大酒店｜交通页写了接机，能直接等车吗",
       "title_en": "Shangri-La Lhasa — Checking a suspended airport pickup",
@@ -68,7 +68,15 @@
         "notice",
         "guest_services",
         "destination_zh"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.xsbn-sheraton-grand-xishuangbanna-transfer-options",
@@ -81,7 +89,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "西双版纳喜来登大酒店｜嘎洒机场接送两种报价怎么选",
       "title_en": "Sheraton Grand Xishuangbanna Hotel — Two pickup listings at Gasa Airport",
@@ -134,7 +142,15 @@
         "shuttle_round_trip_cny",
         "alternate_marked_complimentary",
         "both_require_reservation"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.xsbn-intercontinental-xishuangbanna-family-transport",
@@ -147,7 +163,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "西双版纳洲际度假酒店｜有儿童俱乐部，机场到店怎么走",
       "title_en": "InterContinental Xishuangbanna Resort — Getting to the kids’ club resort from the airport",
@@ -202,7 +218,15 @@
         "local_shuttle",
         "drop_off",
         "kids_club_examples"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.dh-jangala-dunhuang-car-arrival",
@@ -215,7 +239,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "敦煌碧玥酒店｜从机场抵达与自驾分别要准备什么",
       "title_en": "Jangala Dunhuang (SLH / Hilton) — Airport arrival versus driving",
@@ -270,7 +294,15 @@
         "ev_charging",
         "check_in",
         "check_out"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.urc-hilton-urumqi-child-rooms",
@@ -283,7 +315,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "乌鲁木齐希尔顿酒店｜带婴儿订两间房能锁定连通吗",
       "title_en": "Hilton Urumqi — Can two rooms be confirmed as connecting",
@@ -336,7 +368,15 @@
         "childcare",
         "confirmed_connecting_rooms",
         "buffet_breakfast_for_fee"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.urc-conrad-urumqi-room-floor",
@@ -349,7 +389,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "乌鲁木齐康莱德酒店｜家庭想避开吸烟楼层，怎样选房",
       "title_en": "Conrad Urumqi — Choosing a non-smoking floor for a family",
@@ -419,7 +459,15 @@
         "smoking_floors",
         "non_smoking_floors",
         "lounge_breakfast"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.lj-hotel-indigo-old-town-dropoff",
@@ -432,7 +480,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "丽江古城英迪格酒店｜带大箱进古城在哪下车",
       "title_en": "Hotel Indigo Lijiang Ancient Town — Where to unload bags near the old town",
@@ -485,7 +533,15 @@
         "drop_off",
         "airport_shuttle_LJG",
         "local_shuttle"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.hs-crowne-plaza-yucheng-connecting-accessible",
@@ -498,7 +554,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "黄山昱城皇冠假日酒店｜无障碍房和连通房能同时订到吗",
       "title_en": "Crowne Plaza Huangshan Yucheng — Combining accessible and connecting rooms",
@@ -551,7 +607,15 @@
         "connecting_rooms_listed",
         "standard_check_in",
         "airport_shuttle_TXN"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.cs-niccolo-arrival-and-hold",
@@ -564,7 +628,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "长沙尼依格罗酒店｜早到能否让同伴代办，押金何时解除",
       "title_en": "Niccolo Changsha — Proxy check-in and card hold timing",
@@ -627,7 +691,15 @@
         "deposit_due",
         "typical_release",
         "international_cards"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.gl-sheraton-private-transfer",
@@ -640,7 +712,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "桂林喜来登饭店｜机场没有班车，还能预订哪种车",
       "title_en": "Sheraton Guilin Hotel — Booking a private car instead of a shuttle",
@@ -691,7 +763,15 @@
         "private_car_reservation",
         "one_way_cny",
         "return_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.qd-intercontinental-family-supervision",
@@ -704,7 +784,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "青岛海尔洲际酒店｜需要看护和相通客房，分别问什么",
       "title_en": "InterContinental Qingdao — Arranging babysitting and connecting rooms",
@@ -757,7 +837,15 @@
         "connecting_rooms_listed",
         "wheelchair_listed",
         "drop_off"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.su-w-suzhou-two-airports",
@@ -770,7 +858,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "苏州W酒店｜虹桥和硕放接送报价是否不同",
       "title_en": "W Suzhou — Comparing Hongqiao and Shuofang transfers",
@@ -824,7 +912,15 @@
         "reservation_required",
         "one_way_cny",
         "return_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.bh-shangri-la-beihai-advance-pickup",
@@ -837,7 +933,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "北海香格里拉｜北海机场接机最晚何时约",
       "title_en": "Shangri-La Beihai — When to reserve an airport pickup in Beihai",
@@ -888,7 +984,15 @@
         "phone",
         "taxi_estimate_cny",
         "taxi_includes_tolls"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.cc-hyatt-regency-post-midnight",
@@ -901,7 +1005,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "长春凯悦酒店｜夜班机到店能登记吗",
       "title_en": "Hyatt Regency Changchun — Checking in after a late flight",
@@ -956,7 +1060,15 @@
         "standard_check_out",
         "storage_before_after",
         "airport_shuttle"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h6.living_and_expat_ops.jzg-banyan-tree-resort-distance",
@@ -969,7 +1081,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "九寨沟悦榕庄｜住九寨沟悦榕庄能步行赶景区开门吗",
       "title_en": "Banyan Tree Jiuzhaigou — Allowing travel time from the resort to Jiuzhaigou Valley",
@@ -1023,7 +1135,15 @@
         "includes_attraction",
         "transfer_provider",
         "airport_and_chauffeur_service"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     }
   ]
 }

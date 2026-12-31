@@ -73,7 +73,8 @@
         "sources",
         "applicability.conditions",
         "structured_facts.details"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f221.booking_rules.zhaoxing-shuttle",
@@ -144,7 +145,8 @@
         "sources",
         "applicability.conditions",
         "structured_facts.details"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f221.booking_rules.xijiang-ticket",
@@ -215,7 +217,8 @@
         "sources",
         "applicability.conditions",
         "structured_facts.details"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

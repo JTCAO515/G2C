@@ -79,7 +79,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "live_status"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.ngong-ping-maintenance",
@@ -149,7 +150,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.beijing-boat-season",
@@ -230,7 +232,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "restart"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.garden-conservation",
@@ -301,7 +304,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "confirmed_restart"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.nanmen-solstice",
@@ -380,7 +384,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.baozhen-direction",
@@ -468,7 +473,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.danxia-night",
@@ -543,7 +549,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.bayanbulak-winter",
@@ -614,7 +621,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "reopen_date"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.jiuzhai-winter-limits",
@@ -686,7 +694,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "closed_segments"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.linzhou-forest",
@@ -759,7 +768,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.medog-transfer",
@@ -829,7 +839,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.namtso-island",
@@ -898,7 +909,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.namtso-reopen",
@@ -979,7 +991,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "today_confirmed"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a11.winter_ski_and_outdoor.jiayuguan-family-bus",
@@ -1054,7 +1067,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "package_availability"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

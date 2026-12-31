@@ -65,7 +65,8 @@
       "tags": [
         "恩施州非遗馆免费开放与预约码",
         "Enshi heritage exhibition booking"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

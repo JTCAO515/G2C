@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "泰山｜长者免门票后还要买车票吗",
       "title_en": "Senior entry and bus fares at Mount Tai",
@@ -62,7 +62,15 @@
         "age",
         "entry",
         "bus"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h37.accessibility_senior_solo.child-seat",
@@ -75,7 +83,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "泰山｜幼儿免票还要看是否占座",
       "title_en": "Child admission and seat rules at Mount Tai",
@@ -120,7 +128,15 @@
       "needs_recheck_fields": [
         "entry",
         "bus"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h37.accessibility_senior_solo.tianwai-transfer",
@@ -133,7 +149,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "天外村｜少爬台阶从哪里换乘",
       "title_en": "Changing to the cableway at Tianwai Village",
@@ -178,7 +194,15 @@
       "needs_recheck_fields": [
         "transfer",
         "road_km"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h37.accessibility_senior_solo.taohuayu-stops",
@@ -191,7 +215,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "桃花峪｜入口和索道站相隔多远",
       "title_en": "Taohuayu entrance versus cableway station",
@@ -236,7 +260,15 @@
       "needs_recheck_fields": [
         "distance_km",
         "terminus"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h37.accessibility_senior_solo.tianping-choice",
@@ -249,7 +281,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "天平湖｜同行人去不同索道如何分车",
       "title_en": "Choosing a Tianping Lake shuttle",
@@ -296,7 +328,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "destinations"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h37.accessibility_senior_solo.rental-return",
@@ -309,7 +349,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "泰山｜登山杖租借后想换出口",
       "title_en": "Returning rented walking poles at another exit",
@@ -353,7 +393,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "return"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h37.accessibility_senior_solo.huatai-transfer",
@@ -366,7 +414,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "九华山花台｜从池州站需要换几次",
       "title_en": "Reaching Huatai from Chizhou station",
@@ -413,7 +461,15 @@
         "station",
         "distance_km",
         "transfer"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h37.accessibility_senior_solo.jiuhua-drive",
@@ -426,7 +482,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "九华山｜自驾会合点选游客服务中心",
       "title_en": "Meeting at Jiuhua Mountain Visitor Centre",
@@ -477,7 +533,15 @@
       "needs_recheck_fields": [
         "G50_km",
         "G3_km"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h37.accessibility_senior_solo.mobile-ramp",
@@ -490,7 +554,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "承德避暑山庄｜古建台阶可否用活动坡道",
       "title_en": "Mobile ramps at Chengde historic sites",
@@ -540,7 +604,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "ramp"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h37.accessibility_senior_solo.huashan-peaks",
@@ -553,7 +625,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "华山｜分开游览前先认清峰名",
       "title_en": "Planning a split visit to Mount Hua",
@@ -602,7 +674,15 @@
       "needs_recheck_fields": [
         "peaks",
         "terrain"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     }
   ]
 }

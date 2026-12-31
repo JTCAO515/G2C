@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港半岛酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "The Peninsula Hong Kong — Foreign Guest Arrival & Ops Card",
@@ -140,7 +140,15 @@
         "pet_policy",
         "airport_hsr_shuttle.fee_summary",
         "deposit_preauth_policy.arrival_incidental_hold"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.macau.grand-lisboa-palace",
@@ -153,7 +161,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "澳门上葡京综合度假村｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Grand Lisboa Palace Resort Macau — Foreign Guest Arrival & Ops Card",
@@ -262,7 +270,15 @@
         "connecting_rooms",
         "executive_lounge",
         "pet_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.macau.mandarin-oriental-macau",
@@ -275,7 +291,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "澳门文华东方酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Mandarin Oriental, Macau — Foreign Guest Arrival & Ops Card",
@@ -394,7 +410,15 @@
         "parking_policy",
         "pet_policy",
         "airport_hsr_shuttle.fee_summary"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.guilin.shangri-la-guilin",
@@ -407,7 +431,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "桂林香格里拉｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Shangri-La Guilin — Foreign Guest Arrival & Ops Card",
@@ -526,7 +550,15 @@
         "connecting_rooms",
         "pet_policy",
         "airport_hsr_shuttle.fee_summary"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.guilin.sheraton-guilin",
@@ -539,7 +571,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "桂林喜来登饭店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Sheraton Guilin Hotel — Foreign Guest Arrival & Ops Card",
@@ -652,7 +684,15 @@
         "free_luggage_storage",
         "family_extra_bed_policy",
         "connecting_rooms"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.guilin.yangshuo-sugar-house",
@@ -665,7 +705,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "阳朔糖舍酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Yangshuo Sugar House — Foreign Guest Arrival & Ops Card",
@@ -772,7 +812,15 @@
         "executive_lounge",
         "parking_policy",
         "pet_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.yangshuo.hilton-garden-inn-guilin-yangshuo",
@@ -785,7 +833,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "桂林阳朔腾昇希尔顿花园酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Hilton Garden Inn Guilin Yangshuo — Foreign Guest Arrival & Ops Card",
@@ -911,7 +959,15 @@
         "free_luggage_storage",
         "accessible_rooms",
         "executive_lounge"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.yangshuo.yangshuo-mountain-retreat",
@@ -924,7 +980,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "阳朔胜地酒店（遇龙河畔）｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Yangshuo Mountain Retreat — Foreign Guest Arrival & Ops Card",
@@ -1054,7 +1110,15 @@
         "connecting_rooms",
         "executive_lounge",
         "pet_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.zhuhai.chimelong-hengqin-bay",
@@ -1067,7 +1131,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "珠海长隆横琴湾酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Chimelong Hengqin Bay Hotel — Foreign Guest Arrival & Ops Card",
@@ -1185,7 +1249,15 @@
         "connecting_rooms",
         "english_service_signal",
         "family_extra_bed_policy.extra_bed_fee"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.zhuhai.hilton-zhuhai",
@@ -1198,7 +1270,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "珠海希尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Hilton Zhuhai — Foreign Guest Arrival & Ops Card",
@@ -1307,7 +1379,15 @@
         "free_luggage_storage",
         "late_checkout_tax",
         "english_service_signal"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.zhuhai.st-regis-zhuhai",
@@ -1320,7 +1400,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "珠海瑞吉酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "The St. Regis Zhuhai — Foreign Guest Arrival & Ops Card",
@@ -1435,7 +1515,15 @@
         "connecting_rooms",
         "executive_lounge",
         "airport_hsr_shuttle.fee_summary"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.haikou.hilton-haikou",
@@ -1448,7 +1536,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "海口希尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Hilton Haikou — Foreign Guest Arrival & Ops Card",
@@ -1556,7 +1644,15 @@
         "deposit_preauth_policy",
         "free_luggage_storage",
         "accessible_rooms"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.haikou.intercontinental-haikou-seaview",
@@ -1569,7 +1665,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "海口华彩洲际酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "InterContinental Haikou Seaview — Foreign Guest Arrival & Ops Card",
@@ -1678,7 +1774,15 @@
         "free_luggage_storage",
         "family_extra_bed_policy",
         "pet_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.haikou.ritz-carlton-haikou",
@@ -1691,7 +1795,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "海口丽思卡尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "The Ritz-Carlton, Haikou — Foreign Guest Arrival & Ops Card",
@@ -1798,7 +1902,15 @@
         "free_luggage_storage",
         "family_extra_bed_policy",
         "connecting_rooms"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.foshan.cordis-foshan-lingnan-tiandi",
@@ -1811,7 +1923,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "佛山岭南天地康得思酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Cordis, Foshan, Lingnan Tiandi — Foreign Guest Arrival & Ops Card",
@@ -1924,7 +2036,15 @@
         "connecting_rooms",
         "parking_policy",
         "pet_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.foshan.shunde-marriott",
@@ -1937,7 +2057,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "佛山顺德美的万豪酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Shunde Marriott Hotel — Foreign Guest Arrival & Ops Card",
@@ -2044,7 +2164,15 @@
         "free_luggage_storage",
         "family_extra_bed_policy",
         "connecting_rooms"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.nanning.nanning-marriott",
@@ -2057,7 +2185,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "南宁鑫伟万豪酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Nanning Marriott Hotel — Foreign Guest Arrival & Ops Card",
@@ -2162,7 +2290,15 @@
         "free_luggage_storage",
         "family_extra_bed_policy",
         "connecting_rooms"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.nanning.na-lotus-nanning",
@@ -2175,7 +2311,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "南宁龙光那莲豪华精选酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Na Lotus Hotel, a Luxury Collection Hotel, Nanning — Foreign Guest Arrival & Ops Card",
@@ -2280,7 +2416,15 @@
         "accessible_rooms",
         "connecting_rooms",
         "executive_lounge"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.nanning.shangri-la-nanning",
@@ -2293,7 +2437,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "南宁香格里拉大酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Shangri-La Nanning — Foreign Guest Arrival & Ops Card",
@@ -2398,7 +2542,15 @@
         "connecting_rooms",
         "pet_policy",
         "airport_hsr_shuttle.fee_summary"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.chaozhou.crowne-plaza-chaozhou-riverside",
@@ -2411,7 +2563,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "潮州腾瑞皇冠假日酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Crowne Plaza Chaozhou Riverside — Foreign Guest Arrival & Ops Card",
@@ -2539,7 +2691,15 @@
         "free_luggage_storage",
         "family_extra_bed_policy",
         "executive_lounge"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.chaozhou.hampton-chaozhou-fortune-center",
@@ -2552,7 +2712,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "潮州财富中心希尔顿欢朋酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Hampton by Hilton Chaozhou Fortune Center — Foreign Guest Arrival & Ops Card",
@@ -2661,7 +2821,15 @@
         "free_luggage_storage",
         "accessible_rooms",
         "executive_lounge"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.shantou.shantou-marriott",
@@ -2674,7 +2842,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "汕头国厦万豪酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Shantou Marriott Hotel — Foreign Guest Arrival & Ops Card",
@@ -2777,7 +2945,15 @@
         "breakfast_policy",
         "accessible_rooms",
         "connecting_rooms"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.shantou.sheraton-shantou",
@@ -2790,7 +2966,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "汕头龙光喜来登酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Sheraton Shantou Hotel — Foreign Guest Arrival & Ops Card",
@@ -2897,7 +3073,15 @@
         "family_extra_bed_policy",
         "breakfast_policy",
         "connecting_rooms"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.chongzuo.lux-chongzuo",
@@ -2910,7 +3094,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "广西崇左秘境丽世度假村｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "LUX* Chongzuo, Guangxi — Foreign Guest Arrival & Ops Card",
@@ -3038,7 +3222,15 @@
         "check_in_time",
         "check_out_time",
         "english_service_signal"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "hotel_ops.beihai.shangri-la-beihai",
@@ -3051,7 +3243,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "北海香格里拉｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Shangri-La Beihai — Foreign Guest Arrival & Ops Card",
@@ -3158,7 +3350,15 @@
         "executive_lounge",
         "pet_policy",
         "airport_hsr_shuttle.fee_summary"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     }
   ]
 }

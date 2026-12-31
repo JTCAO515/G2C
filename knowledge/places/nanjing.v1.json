@@ -1978,7 +1978,18 @@
       "intro_short_en": "Ming culture and craft designs at the museum shop at 1 Sifangcheng.",
       "intro_long_zh": "四方城1号的博物馆文创馆，展销明文化与非遗设计。管理局列明孝陵石象路守护神兽系列及雨花茶等。",
       "intro_long_en": "Ming culture and craft designs at the museum shop at 1 Sifangcheng. The site authority lists stone animal designs and Yuhua tea.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.04718,
+          "lng": 118.83809
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q18110012",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2111,7 +2122,18 @@
       "intro_short_en": "Plane tree avenue postcards at the mausoleum post office.",
       "intro_long_zh": "中山陵景区邮局有梧桐大道明信片。门口有墨绿邮筒和老式自行车。",
       "intro_long_en": "Plane tree avenue postcards at the mausoleum post office. Look for a green mailbox and vintage bicycle.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.064417,
+          "lng": 118.848269
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1338405",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2200,7 +2222,18 @@
       "services_zh": "黄册库咨询点对应文化展陈游线。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.0731,
+          "lng": 118.798
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7361660",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2246,7 +2279,18 @@
       "services_zh": "解放门咨询点可问湖城联动线路。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.0731,
+          "lng": 118.798
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7361660",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "全国高铁 12306 外籍护照核验、电子客票人工检票口与行李/充电宝安检红线",
       "title_en": "China HSR 12306 Foreign Passport Verification, Manual Gates, Cutoff Times & Luggage/Power Bank Rules",
@@ -102,7 +102,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.general.platform-color-markers-and-seat-lights",
@@ -115,7 +123,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "高铁站台地标和复兴号座位指示灯",
       "title_en": "High-speed train platform markers and Fuxing seat indicators",
@@ -169,7 +177,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.shanghai-hongqiao.layout-metro-and-airport-link",
@@ -182,7 +198,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "上海虹桥站（Shanghai Hongqiao）：外籍人工检票、B1地铁/市域机场线、SHA T2室内连廊与英文导航",
       "title_en": "Shanghai Hongqiao Railway Station: Foreigner Gates, Metro 2/10/17, Airport Link, SHA T2 Walkway & SH MaaS",
@@ -250,7 +266,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.beijing-south-and-west.metro-and-transfer",
@@ -263,7 +287,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "北京南站与北京西站：地铁 4/14 号线与 7/9 号线接驳、外卡拍卡换乘与网约车引导",
       "title_en": "Beijing South & Beijing West Railway Stations: Metro 4/14 & 7/9 Transfers, Foreign Card Tap & Pickup Guidance",
@@ -350,7 +374,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.beijing-chaoyang.line3-metro-and-transfer",
@@ -363,7 +395,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "北京朝阳站（Beijing Chaoyang）：地铁3号线已正式开通！彻底告别“无地铁打车难”旧陷阱",
       "title_en": "Beijing Chaoyang Railway Station: Subway Line 3 Officially Open (Ending the Historic No-Metro Trap)",
@@ -430,7 +462,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.guangzhou-south.layout-metro-and-hk-xrl",
@@ -443,7 +483,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "广州南站（Guangzhou South）：3F出发/1F到达/B1地铁四线换乘、免安检通道与广深港高铁",
       "title_en": "Guangzhou South Railway Station: 3F/1F/B1 Layout, 4-Line Metro (No-Security Transfer) & HK West Kowloon HSR",
@@ -515,7 +555,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.shenzhen-north.layout-metro-and-hk-xrl",
@@ -528,7 +576,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "深圳北站（Shenzhen North）：东西广场布局、高架/地下地铁 4/5/6 号线与18分钟抵香港西九龙",
       "title_en": "Shenzhen North Railway Station: East/West Plazas, Split Metro 4/5/6 Layout & 18-Min Hong Kong HSR",
@@ -602,7 +650,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.chengdu-east.squares-metro-and-storage",
@@ -615,7 +671,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "成都东站地铁2、7号线与东广场方向寄存",
       "title_en": "Chengdu East: Metro Lines 2 and 7 and luggage storage toward East Square",
@@ -688,7 +744,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.xian-north.squares-metro14-airport-link",
@@ -701,7 +765,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "西安北站南北广场与地铁2、4、14号线",
       "title_en": "Xi’an North: North and South squares and Metro Lines 2, 4 and 14",
@@ -766,7 +830,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.hangzhou-east.squares-line19-and-didi-zones",
@@ -779,7 +851,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "杭州东站地铁19号线与三处网约车上客区",
       "title_en": "Hangzhou East: Metro Line 19 and ride-hailing pickup areas",
@@ -850,7 +922,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.chongqing-north-and-west.squares-and-crt-transfer",
@@ -863,7 +943,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "重庆北站（南北广场）与重庆西站：轨道 3/4/5/10/环线分工与两站直连换乘指南",
       "title_en": "Chongqing North (North/South Squares) & Chongqing West Stations: CRT Lines 3/4/5/10/Loop & Inter-Station Transfers",
@@ -930,7 +1010,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.nanjing-south.tiers-metro-s1-and-storage",
@@ -943,7 +1031,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "南京南站五线换乘、禄口机场及地铁寄存",
       "title_en": "Nanjing South: five metro lines, airport connection and lockers",
@@ -1007,7 +1095,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.mega-stations.passport-gate-and-luggage-tips",
@@ -1020,7 +1116,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-04-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "seasonal",
       "title_zh": "【社区实操经验】外籍旅客过高铁护照闸机、抢大件行李架与站台寻色实战技巧",
       "title_en": "[Community Tips] Foreigner HSR Survival: Skipping Finicky Auto-Gates, Large Suitcase Racks & Boarding Order",
@@ -1070,7 +1166,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-04-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "transport.hsr.mega-stations.didi-pickup-vs-official-taxi",
@@ -1086,7 +1190,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-04-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "seasonal",
       "title_zh": "【社区避坑】广州南/北京南/杭州东等超级高铁站叫滴滴极易迷路：拍柱号照片或改走官方出租车队",
       "title_en": "[Community Tips] Mega HSR Station DiDi Chaos (Guangzhou South/Beijing South/Hangzhou East): Pillar Photos vs Official Taxi Queue",
@@ -1142,7 +1246,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-04-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

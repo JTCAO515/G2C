@@ -65,7 +65,8 @@
         "国航通程",
         "重庆江北",
         "Chongqing"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t238.transit_hubs_240h.cz_can_exit",
@@ -128,7 +129,8 @@
         "南航",
         "广州白云",
         "Baggage Service"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t238.transit_hubs_240h.ca_online",
@@ -191,7 +193,8 @@
         "国航网上值机",
         "中转",
         "Air China"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }
