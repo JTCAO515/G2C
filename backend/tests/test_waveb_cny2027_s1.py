@@ -28,7 +28,7 @@ def test_cny2027_packs_cover_top15_cities_and_are_active_on_launch_week():
         assert entry['source_tier'] == 'S1'
         assert entry['checked_on'] == '2027-01-01'
         assert entry['expires_on'] >= '2027-03-15'
-        assert 'hong_kong' not in entry['cities'], f'non-canonical slug in {entry["id"]}'
+        assert not ({'hong_kong', 'macao', 'national'} & set(entry['cities'])), f'non-canonical slug in {entry["id"]}'
         covered_cities.update(entry['cities'])
 
         # Active across the entire 2027 CNY Golden Week (Eve Feb 5 through Day 7 Feb 12)
@@ -47,6 +47,10 @@ def test_cny2027_packs_cover_top15_cities_and_are_active_on_launch_week():
 
     res_hk = dk.search_domain_entries(query='2027 Chinese New Year fireworks parade', city='hongkong', as_of='2027-02-06', limit=5)
     assert any(r['id'] == 'cny2027.city.hongkong-parade-fireworks-and-border' for r in res_hk)
+
+    # P1-2: Macau schedule status must honestly reflect tender-confirmed / exact-times-pending-late-Jan
+    macau = next(e for e in cities_pack['entries'] if e['id'] == 'cny2027.city.macau-float-parade-fireworks-and-cotai')
+    assert macau['structured_facts']['schedule_status'] == 'mgto_2027_tender_confirmed_exact_times_verify_late_jan'
 
 
 def test_volatile_s1_live_refresh_active_across_cny_launch_and_adr0018_intact():

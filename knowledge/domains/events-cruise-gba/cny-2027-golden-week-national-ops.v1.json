@@ -9,7 +9,7 @@
       "domain": "events_cruise_gba",
       "subtopic": "cny_2027_holiday_calendar",
       "cities": [
-        "national",
+        "nationwide",
         "beijing",
         "shanghai",
         "guangzhou",
@@ -94,7 +94,7 @@
       "domain": "events_cruise_gba",
       "subtopic": "cny_2027_chunyun_rail_air",
       "cities": [
-        "national",
+        "nationwide",
         "beijing",
         "shanghai",
         "guangzhou",
@@ -189,7 +189,7 @@
       "domain": "events_cruise_gba",
       "subtopic": "cny_2027_museum_hours_and_booking",
       "cities": [
-        "national",
+        "nationwide",
         "beijing",
         "shanghai",
         "nanjing",
@@ -272,7 +272,7 @@
       "domain": "events_cruise_gba",
       "subtopic": "cny_2027_dining_malls_pharmacies",
       "cities": [
-        "national",
+        "nationwide",
         "beijing",
         "shanghai",
         "guangzhou",
@@ -364,7 +364,7 @@
       "domain": "events_cruise_gba",
       "subtopic": "cny_2027_emergency_consular_medical",
       "cities": [
-        "national",
+        "nationwide",
         "beijing",
         "shanghai",
         "guangzhou",
@@ -465,7 +465,7 @@
       "domain": "events_cruise_gba",
       "subtopic": "cny_2027_crowd_pacing_and_anti_scalper",
       "cities": [
-        "national",
+        "nationwide",
         "beijing",
         "shanghai",
         "chengdu",

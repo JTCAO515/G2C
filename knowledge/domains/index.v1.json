@@ -4,7 +4,7 @@
   "total_domains": 16,
   "total_files": 443,
   "total_entries": 4698,
-  "corpus_sha256": "481381b4ac873edab27c5a49808565e39ddf1cb5adb481d2851446379ce8136b",
+  "corpus_sha256": "7110a12be298b9c01c2042683f0dfc185faf8d32a3e4f53181b86503f344df5b",
   "evidence_counts": {
     "official_fact": 4350,
     "community_experience": 348
@@ -1271,7 +1271,7 @@
             "official_fact": 6,
             "community_experience": 0
           },
-          "sha256": "2fe2f5766c5b371fe97dac7fda4f547382b4afb72042a2004a062ebb691ed8b5"
+          "sha256": "9457e15f110336d2a88be6fc6f08eb3075a392fa03bee29e8050663d48c3eddb"
         },
         {
           "path": "events-cruise-gba/cny-2027-top15-cities-guide.v1.json",
@@ -1283,7 +1283,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "d067e2f861a450336a2232c6e4f43163efb84b28913dea1df0eaea8607c9acd5"
+          "sha256": "61c7104b6dc8587d4bb383d9a5053178196b48c81b585e30093c683d9e436cf1"
         },
         {
           "path": "events-cruise-gba/codex-ext-t2.v1.json",
