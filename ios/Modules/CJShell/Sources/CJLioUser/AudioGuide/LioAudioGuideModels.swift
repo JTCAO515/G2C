@@ -40,7 +40,7 @@ public struct LioAudioGuideCopy: Equatable, Hashable, Sendable {
     }
 }
 
-/// Eleven heritage & destination cities in the GPS City Audio Guide corpus.
+/// Fifteen heritage & destination cities in the GPS City Audio Guide corpus.
 public enum LioAudioGuideCity: String, CaseIterable, Codable, Identifiable, Hashable, Sendable {
     case beijing
     case shanghai
@@ -53,6 +53,10 @@ public enum LioAudioGuideCity: String, CaseIterable, Codable, Identifiable, Hash
     case guilin
     case hongkong
     case macau
+    case nanjing
+    case zhangjiajie
+    case lijiang
+    case harbin
 
     public var id: String { rawValue }
 
@@ -70,6 +74,10 @@ public enum LioAudioGuideCity: String, CaseIterable, Codable, Identifiable, Hash
         case .guilin: "450300"
         case .hongkong: "810000"
         case .macau: "820000"
+        case .nanjing: "320100"
+        case .zhangjiajie: "430800"
+        case .lijiang: "530700"
+        case .harbin: "230100"
         }
     }
 
@@ -97,6 +105,14 @@ public enum LioAudioGuideCity: String, CaseIterable, Codable, Identifiable, Hash
             language.pick(en: "Hong Kong", zh: "香港", fr: "Hong Kong", ja: "香港", ru: "Гонконг", es: "Hong Kong", ko: "홍콩", de: "Hongkong")
         case .macau:
             language.pick(en: "Macau", zh: "澳门", fr: "Macao", ja: "マカオ", ru: "Макао", es: "Macao", ko: "마카오", de: "Macau")
+        case .nanjing:
+            language.pick(en: "Nanjing", zh: "南京", fr: "Nankin", ja: "南京", ru: "Нанкин", es: "Nankín", ko: "난징", de: "Nanjing")
+        case .zhangjiajie:
+            language.pick(en: "Zhangjiajie", zh: "张家界", fr: "Zhangjiajie", ja: "張家界", ru: "Чжанцзяцзе", es: "Zhangjiajie", ko: "장자제", de: "Zhangjiajie")
+        case .lijiang:
+            language.pick(en: "Lijiang", zh: "丽江", fr: "Lijiang", ja: "麗江", ru: "Лицзян", es: "Lijiang", ko: "리장", de: "Lijiang")
+        case .harbin:
+            language.pick(en: "Harbin", zh: "哈尔滨", fr: "Harbin", ja: "ハルビン", ru: "Харбин", es: "Harbin", ko: "하얼빈", de: "Harbin")
         }
     }
 }
@@ -186,13 +202,14 @@ public enum LioAudioGuidePackKind: String, Codable, Hashable, Sendable {
     case deepTour
 }
 
-/// Mobility mode metadata for curated deep city routes across all 11 cities.
+/// Mobility mode metadata for curated deep city routes across all 15 cities.
 public enum LioAudioGuideTourMobilityMode: String, Codable, CaseIterable, Hashable, Sendable {
     case walking
     case cycling
     case walkingPlusMetro = "walking_plus_metro"
     case walkingPlusShuttle = "walking_plus_shuttle"
     case walkingPlusTransit = "walking_plus_transit"
+    case walkingPlusCableway = "walking_plus_cableway"
     case ferryAndWalking = "ferry_and_walking"
     case riverCruise = "river_cruise"
 
@@ -252,6 +269,17 @@ public enum LioAudioGuideTourMobilityMode: String, Codable, CaseIterable, Hashab
                 es: "A pie + transporte",
                 ko: "도보 + 대중교통",
                 de: "Zu Fuß + ÖPNV"
+            )
+        case .walkingPlusCableway:
+            language.pick(
+                en: "Walking + Cableway",
+                zh: "步行 + 高山索道",
+                fr: "Marche + téléphérique",
+                ja: "徒歩＋ロープウェイ",
+                ru: "Пешком + канатная дорога",
+                es: "A pie + teleférico",
+                ko: "도보 + 케이블카",
+                de: "Zu Fuß + Seilbahn"
             )
         case .ferryAndWalking:
             language.pick(
@@ -668,6 +696,15 @@ public enum LioAudioGuideCompliance {
         "www.gohk.gov.hk",
         "www.wh.mo",
         "www.macaotourism.gov.mo",
+        // Wave 4 (Nanjing, Zhangjiajie, Lijiang, Harbin)
+        "zschina.nanjing.gov.cn",
+        "www.njiemuseum.com",
+        "www.zhangjiajieuggp.org.cn",
+        "www.zjjtms.com",
+        "www.ljgc517.com",
+        "www.lijiang.gov.cn",
+        "wlt.hlj.gov.cn",
+        "www.hrbicesnow.com",
     ]
 
     public static let verifiedOfficialSourceHosts: Set<String> = verifiedOfficialHosts.union([
@@ -732,6 +769,23 @@ public enum LioAudioGuideCompliance {
         "www.taipavillagemacau.com",
         "antoniomacau.com",
         "lordstow.com",
+        // Wave 4 additional S1/S2 official hosts
+        "english.nanjing.gov.cn",
+        "jw.nanjing.gov.cn",
+        "shuiwu.nanjing.gov.cn",
+        "wlj.nanjing.gov.cn",
+        "www.nanjing.gov.cn",
+        "www.njlyw.cn",
+        "www.enghunan.gov.cn",
+        "www.hunan.gov.cn",
+        "www.zjj.gov.cn",
+        "travel.cnr.cn",
+        "www.lijiang.cn",
+        "www.yn.gov.cn",
+        "ice.hrbicesnow.com",
+        "www.harbin.gov.cn",
+        "www.hlj.gov.cn",
+        "www.news.cn",
     ])
 
     public static let mandatoryOfficialOnlyTourIDs: Set<String> = [
@@ -747,7 +801,7 @@ public enum LioAudioGuideCompliance {
     ]
 
     private static let internalEngineeringCodeRegex = try! NSRegularExpression(
-        pattern: #"(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[12]\b(?![0-9])|合规红线|医疗红线|\(G2C\))"#,
+        pattern: #"(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[123]\b(?![0-9])|合规红线|医疗红线|\(G2C\)|\bCodex\b|主库|本卡|置信度|置\s*null|待复核)"#,
         options: [.caseInsensitive]
     )
 

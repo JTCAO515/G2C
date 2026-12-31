@@ -1,0 +1,1391 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb33-audio-guide-zhangjiajie",
+  "city": "zhangjiajie",
+  "city_zh": "张家界",
+  "city_en": "Zhangjiajie",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide created for Go2China. Wulingyuan 4-day park tickets, Bailong Elevator, Tianzi/Tianmen cableways, and trans-mountain escalator fees are NOT included, and zero third-party partner or commission links appear in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含武陵源四日门票、百龙天梯、天子山及天门山索道或穿山扶梯费用，严格遵守商业中立原则，零合作返佣及第三方代订外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_zjj_yuanjiajie_tianzishan",
+      "city": "zhangjiajie",
+      "title_zh": "武陵源袁家界与天子山：三亿八千万年石英砂岩峰林地质史与阿凡达奇峰",
+      "title_en": "Wulingyuan Yuanjiajie & Tianzi Mountain: Quartz-Sandstone Pillars & Avatar Peaks",
+      "subtitle_zh": "从武陵源标志门与百龙天梯垂直跃升，穿行袁家界迷魂台、乾坤柱（阿凡达哈利路亚山原型）与天下第一桥，再经杨家界峰墙登顶天子山御笔峰，俯仰十里画廊完整地质剖面",
+      "subtitle_en": "Ascend from Wulingyuan East Gate via Bailong Elevator across Yuanjiajie's Mihuntai, the Avatar Hallelujah Pillar, and First Bridge Under Heaven, continuing past Yangjiajie peak-walls to Tianzi Mountain's Imperial Brush Peaks and Ten-Mile Gallery.",
+      "primary_place_id": "pl_zjj_wulingyuan_park",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含武陵源核心景区四日有效门票及环保车票，亦不含百龙天梯、天子山索道或十里画廊观光小火车费用。外籍旅客须提前按选定入园门票站（如东门吴家峪标志门）实名分时预约，并携带护照原件核验入园。",
+      "ticket_notice_en": "Independent GPS audio guide only — Wulingyuan 4-day park admission, eco-buses, Bailong Elevator, and Tianzi Mountain cableway tickets are NOT included, with zero reseller links. Reserve your exact entry gate and time slot in advance via official channels and bring your original passport.",
+      "recommended_duration_min": 330,
+      "walking_distance_km": 6.8,
+      "mobility_mode": "walking_plus_shuttle",
+      "difficulty": "moderate",
+      "waypoint_count": 9,
+      "total_audio_sec": 999,
+      "start_point_zh": "武陵源东门（吴家峪门票站 / 标志门广场）",
+      "start_point_en": "Wulingyuan East Gate (Wujiayu / Landmark Gate Plaza)",
+      "end_point_zh": "天子山脚十里画廊峡谷步道（近东门出园环保车线）",
+      "end_point_en": "Ten-Mile Gallery Valley Trail below Tianzi Mountain",
+      "official_sources": [
+        "https://whc.unesco.org/en/list/640/",
+        "https://www.zhangjiajieuggp.org.cn/",
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html",
+        "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/"
+      ]
+    },
+    {
+      "tour_id": "tour_zjj_tianmen_skyway_999",
+      "city": "zhangjiajie",
+      "title_zh": "天门山高山索道与 999 级天梯：穿云工程、悬崖栈道与千年穿山溶洞",
+      "title_en": "Tianmen Mountain Cableway & 999-Step Stairway: Cliff Skywalks to Heaven's Gate",
+      "subtitle_zh": "自张家界市区下站乘 7455 米高山索道凌空飞越盘山公路，漫步海拔 1400 米西线玻璃栈道、鬼谷绝壁、天门山寺与云梦仙顶，经穿山扶梯直抵三国崩裂天门洞与 999 级上天梯",
+      "subtitle_en": "Soar 7,455 meters from downtown Zhangjiajie on the alpine cableway over curving mountain roads to 1,400-meter glass skywalks, Guigu Cliff Path, and Yunmeng Summit, descending through the mountain to Heaven's Gate Cave and the 999-step Stairway.",
+      "primary_place_id": "pl_zjj_tianmen_mountain",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含天门山国家森林公园 A/B/C 线分时门票、玻璃栈道鞋套费、山顶森林小缆车或下段代步扶梯费用。请提前通过天门山官方渠道实名选定 A/B/C 线路及时段，全程随身携带护照原件（本导览按最经典的 A 线索道上山、快线下山顺序编排，B 线可反向点播）。",
+      "ticket_notice_en": "Independent GPS audio guide only — Tianmen Mountain timed Route A/B/C tickets, glass-walk shoe covers, and optional lower escalators are NOT included, with zero partner links. Book your exact A/B/C route slot via official channels and carry your physical passport (ordered for classic Line A; tap reverse order if riding Line B).",
+      "recommended_duration_min": 270,
+      "walking_distance_km": 4.8,
+      "mobility_mode": "walking_plus_cableway",
+      "difficulty": "moderate",
+      "waypoint_count": 9,
+      "total_audio_sec": 994,
+      "start_point_zh": "永定区大庸路天门山索道市区下站",
+      "start_point_en": "Tianmen Mountain Cableway Downtown Lower Station (Dayong Road)",
+      "end_point_zh": "天门洞广场与 999 级上天梯底部（衔接快线索道回城）",
+      "end_point_en": "Tianmen Cave Square at the Base of the 999-Step Stairway",
+      "official_sources": [
+        "https://www.zjjtms.com/",
+        "https://www.zjjtms.com/gonglue.html",
+        "https://www.zjj.gov.cn/c212/",
+        "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.zhangjiajie.yuanjiajie_tianzishan.01_wulingyuan_quartz_sandstone_prelude",
+      "waypoint_id": "wp_zjj_wly_01",
+      "tour_id": "tour_zjj_yuanjiajie_tianzishan",
+      "domain": "audio_guides",
+      "subtopic": "wulingyuan_unesco_1992_zhangjiajie_quartz_sandstone_landform",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 1,
+      "place_id": "pl_zjj_wulingyuan_east_gate",
+      "candidate_place_id": null,
+      "title_zh": "武陵源标志门地质序幕：为什么这里不是喀斯特，而是“张家界地貌”？",
+      "title_en": "Wulingyuan Landmark Gate: Why These Pillars Are Quartz Sandstone, Not Karst",
+      "summary_zh": "在九层土家塔楼造型的武陵源东门（吴家峪标志门）启程，厘清全球游客最易误解的科学真相：武陵源三千奇峰并非桂林式石灰岩溶蚀喀斯特，而是三亿八千万年泥盆纪石英砂岩雕琢的“张家界地貌”。",
+      "summary_en": "Start at Wulingyuan's pagoda-crowned Landmark Gate to clear up China's biggest geological misconception: unlike Guilin's dissolved limestone karst, these 3,000 pillars are pure 380-million-year-old Devonian quartz sandstone.",
+      "coordinates": {
+        "lat": 29.345556,
+        "lng": 110.466667,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q4187"
+      },
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "在武陵源东门（吴家峪标志门）广场验护照入园、排队换乘景区环保车前往百龙天梯下站前收听本段地质总序。",
+      "walking_cue_en": "Listen at the Wulingyuan East Gate (Landmark Gate) plaza right before or just after scanning your passport to board the park eco-bus toward Bailong Elevator.",
+      "script_en": "Welcome to Wulingyuan—inscribed in 1992 among China's very first UNESCO World Natural Heritage sites and later crowned a founding UNESCO Global Geopark! As you gaze past the multi-tiered Tujia-style Landmark Gate toward jagged russet cliffs piercing the mist, let us unlock a scientific secret that surprises nine out of ten travelers. Many visitors assume Zhangjiajie's three thousand vertical stone pillars were dissolved out of limestone like Guilin's famous karst towers. They were NOT! Look closely at the reddish-gold rock ahead: it is remarkably pure quartz sandstone—often exceeding ninety to ninety-five percent hard silicon dioxide—laid down roughly three hundred eighty million years ago during the Devonian Period along the shallow sandy shoreline of an ancient sea! Unlike limestone, quartz barely dissolves in rainwater at all. So how on Earth did solid coastal sand beds turn into three thousand freestanding skyscrapers, over a thousand of which soar higher than two hundred meters? Starting around the Himalayan tectonic uplift two million years ago, this plateau rose slowly and evenly without tilting sideways, while crustal stress sliced the horizontal sandstone beds into a crisp checkerboard of vertical cracks called orthogonal joints. Rushing mountain streams, frost wedging, plant roots, and gravity collapse scoured down those vertical seams while the ultra-hard quartz resisted slumping—leaving razor-straight square pillars standing upright! In 2010, international geomorphologists officially named this phenomenon the Zhangjiajie Landform. Board the green eco-bus now toward the base of Bailong Elevator!",
+      "script_zh": "欢迎来到一九九二年便跻身中国首批联合国教科文组织《世界自然遗产》、并获评世界地质公园的奇幻秘境——张家界武陵源！站在气势恢宏的土家阁楼式东门（吴家峪标志门）仰望云雾间赤褐色的刀削绝壁，让我们先揭开一个令九成游客恍然大悟的地质真相：许多人以为武陵源三千奇峰和桂林山水一样，是被雨水溶解出来的石灰岩喀斯特地貌——其实完全不是！眼前这些拔地参天的石柱，是由距今约三亿八千万年前泥盆纪滨海浅滩沉积而成的超纯“石英砂岩”，二氧化硅含量高达百分之九十以上，质地坚硬极难被酸雨化学溶解！既然不溶于水，平坦的古海岸砂层又是如何变成上千座高逾两百米的摩天石柱呢？秘密在于三步大自然的鬼斧神工：首先，喜马拉雅造山运动将这片砂岩高原近乎水平地缓慢抬升而未发生剧烈倾倒；接着，地壳应力把水平岩层切割出纵横交错如棋盘般的垂直裂隙（正交节理）；最后，充沛山洪流水、冬夏冻融风化与重力崩塌顺着垂直裂缝不断向下掏蚀切割，而无比坚硬的石英砂岩撑住峰体不垮塌，终成三千奇峰拔地而起的旷世奇观！二零一〇年国际地貌学界正式将其命名为“张家界地貌”。现在请验护照换乘景区环保车前往百龙天梯下站！",
+      "insider_fact_or_story_en": "Composed of >90% silicon dioxide from 380-million-year-old Devonian marine beaches, Wulingyuan's pillars resist chemical dissolution; in 2010 international geologists officially named this physical joint-erosion landscape the 'Zhangjiajie Landform.'",
+      "family_kid_hook_en": "Tell kids to imagine a giant pan of super-hard baked brownies sliced straight down in crisp grid lines with a knife—then imagine giant waterfalls washing away the crumbs between the cuts until tall square towers stand in the clouds!",
+      "photo_spot_tip_en": "Snap your opening shot across the wide Landmark Gate square framing the nine-tiered Tujia timber tower against the misty quartz-sandstone cliffs rising behind Wulingyuan town.",
+      "applicability": {
+        "who": "All visitors entering Wulingyuan Scenic Area (Zhangjiajie National Forest Park) via the flagship East Gate",
+        "when": "Year-round; entering between 07:30 and 08:15 beats peak domestic tour-bus waves at the shuttles",
+        "conditions": [
+          "Bring your original physical passport matching your timed-entry reservation for Wujiayu East Gate",
+          "Once bound at the gate turnstile on Day 1, Wulingyuan's main park pass remains valid across 4 consecutive days"
+        ],
+        "limitations": [
+          "Audio guide only; Wulingyuan 4-day park admission and internal elevator/cableway tickets are NOT included",
+          "First-day entry must match the specific gate (East Gate vs South Gate) chosen on your reservation"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/640/",
+        "https://www.zhangjiajieuggp.org.cn/",
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/640/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage List #640 (inscribed 1992): Wulingyuan Scenic and Historic Interest Area, famous for more than 3,000 narrow quartzite sandstone pillars."
+        },
+        {
+          "url": "https://www.zhangjiajieuggp.org.cn/",
+          "publisher": "Zhangjiajie UNESCO Global Geopark Administration",
+          "tier": "S1",
+          "excerpt": "Official Zhangjiajie UNESCO Global Geopark scientific portal documenting Devonian quartz-sandstone stratigraphy and the internationally recognized Zhangjiajie Landform."
+        },
+        {
+          "url": "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html",
+          "publisher": "People's Government of Hunan Province",
+          "tier": "S1",
+          "excerpt": "Official Hunan Provincial Government notice on Wulingyuan 4-day unified park admission and Wujiayu Landmark Gate entry procedures."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.yuanjiajie_tianzishan.02_bailong_elevator_shenbing_juhui",
+      "waypoint_id": "wp_zjj_wly_02",
+      "tour_id": "tour_zjj_yuanjiajie_tianzishan",
+      "domain": "audio_guides",
+      "subtopic": "bailong_elevator_326m_vertical_cliff_engineering",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 2,
+      "place_id": "pl_zjj_wulingyuan_park",
+      "candidate_place_id": null,
+      "title_zh": "百龙天梯与神兵聚会：326 米悬崖垂直升空读懂水平岩层",
+      "title_en": "Bailong Elevator & Celestial Soldiers: Shooting 326 Meters Up Sheer Quartzite",
+      "summary_zh": "在百龙天梯下站至上站观景台，体验三百二十六米高差、穿山竖井结合外露钢架的双层玻璃电梯，透过玻璃直视“神兵聚会”四十八座石峰与三亿八千万年前古海岸波痕层理。",
+      "summary_en": "Ride or view the 326-meter double-deck Bailong Elevator bolted directly to a sheer quartz-sandstone cliff, watching forty-eight 'Celestial Soldier' spires burst into view out the glass cabin.",
+      "coordinates": {
+        "lat": 29.3515,
+        "lng": 110.4615,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q4848477"
+      },
+      "trigger_radius_m": 75,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "在百龙天梯下站观景平台排队候梯时（或出天梯上站走到正对峡谷的第一处栏杆处），面朝对面刀削斧劈的“神兵聚会”峰丛收听。",
+      "walking_cue_en": "Listen on the Bailong Elevator lower viewing terrace before boarding—or immediately upon stepping onto the upper cliffside deck—facing the dense cluster of forty-eight rock towers across the gorge.",
+      "script_en": "Look straight up the vertical red-gold cliff towering above the valley floor: bolted directly onto sheer Devonian bedrock stands the Bailong Elevator—Hundred Dragons Sky Lift—rising a breathtaking three hundred twenty-six meters in vertical height! Recognized by Guinness World Records as the world's tallest full-exposure outdoor elevator, its engineering splits into two dramatic halves: the lower one hundred fifty-four meters shoot silently up a vertical shaft bored inside solid mountain rock, before the double-deck glass cabin bursts suddenly into open sky for the upper one hundred seventy-two meters in just over one minute! Keep your eyes glued to the panoramic glass—or gaze straight across from the upper exit terrace—at the jaw-dropping cluster of forty-eight tightly packed sandstone towers standing at attention in the gorge opposite you! Locals call that formation Shenbing Juhui, the Gathering of Celestial Soldiers, named after folklore of Tujia peasant leader Xiang Dakun rallying his mountain warriors. Even better, riding vertically alongside this cliff gives you a textbook cross-section of Earth's deep past: look at the pancake-flat horizontal stripes—called bedding planes—running evenly across every single pillar from bottom to top! Geologists studying these exact layers have found fossilized ripple marks left by gentle ocean waves lapping a tropical beach three hundred eighty million years ago, now lifted more than a kilometer into the clouds! Hop the short upper shuttle bus three minutes west to Yuanjiajie's Enchanting Platform.",
+      "script_zh": "站在水绕四门峡谷抬头仰望眼前这面几乎呈九十度垂直耸立的赤金色绝壁：紧贴悬崖拔地而起的钢铁巨构，正是被吉尼斯世界纪录认证为“最高户外全暴露观光电梯”的百龙天梯，垂直升降高差达三百二十六米！它的工程设计极富戏剧张力：下方一百五十四米穿行在山体内部开凿的坚固竖井之中，当双层全景玻璃轿厢高速向上冲破山岩的一刹那，上方一百七十二米户外钢架视野骤然炸裂开来，全程仅需一分多钟便把原本数小时的险峻攀山路化作云端飞行！无论在轿厢玻璃窗前还是步出上站观景台，请立刻望向正对面幽深峡谷中攒动林立的四十八座独立石峰——那便是武陵源最震撼的秘境奇观之一“神兵聚会”，相传昔日土家族起义首领向王天子曾在此点兵聚将，四十八座巨峰恰似披甲执戟的威武军阵！更重要的是，这趟垂直升降恰好为你切开了一幅三亿八千万年的活体地质剖面：仔细看对面每座石峰侧壁，是不是都有一道道像千层糕一样笔直水平的横纹？那正是古海洋浅滩泥沙一层层沉积留下的“水平层理”，地质学家甚至在岩层表面发现了远古海浪拍打沙滩留下的波痕化石！现在请出上站乘接驳环保车前往袁家界迷魂台。",
+      "insider_fact_or_story_en": "Bailong Elevator ascends 154 meters inside a bored mountain shaft before bursting into open air for its top 172 meters—revealing horizontal Devonian sandstone strata that still preserve 380-million-year-old ocean wave ripples.",
+      "family_kid_hook_en": "Count down with kids inside the elevator right around the halfway mark: for thirty seconds you zoom through dark rock like a rocket tunnel, and then—WHOOSH!—the glass window explodes into floating mountain towers!",
+      "photo_spot_tip_en": "If the glass cabin is crowded during ascent, step thirty meters left onto the upper Bailong viewing deck right after exiting for a completely unobstructed wide-angle shot of the 48 Celestial Soldier pillars.",
+      "applicability": {
+        "who": "Visitors ascending from Wulingyuan's eastern valley floor up to the Yuanjiajie mesa",
+        "when": "Operates daily during Wulingyuan park hours; riding before 09:00 or after 15:00 minimizes elevator queue times",
+        "conditions": [
+          "Bailong Elevator requires a separate one-way or round-trip elevator ticket in addition to the 4-day Wulingyuan park pass",
+          "Free park eco-buses connect Bailong Upper Station directly to the Yuanjiajie Mihuntai trailhead"
+        ],
+        "limitations": [
+          "Audio guide only; Bailong Elevator fare is NOT included",
+          "Inside the lower 154m rock shaft GPS drops briefly—start playback on the lower plaza or right on the upper viewing deck"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/640/",
+        "https://www.zhangjiajieuggp.org.cn/",
+        "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/640/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #640 profile of Wulingyuan's deep ravines, 200m+ quartz-sandstone pillars, and cliff-edge plateau viewpoints."
+        },
+        {
+          "url": "https://www.zhangjiajieuggp.org.cn/",
+          "publisher": "Zhangjiajie UNESCO Global Geopark Administration",
+          "tier": "S1",
+          "excerpt": "Official UNESCO Global Geopark explanation of horizontal Devonian bedding planes, ripple-mark fossils, and vertical joint erosion across Yuanjiajie cliffs."
+        },
+        {
+          "url": "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/",
+          "publisher": "Hunan Provincial People's Government English Portal",
+          "tier": "S1",
+          "excerpt": "Official Hunan English tourism portal detailing Wulingyuan, Bailong Elevator access, and Yuanjiajie scenic routes."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.yuanjiajie_tianzishan.03_yuanjiajie_mihuntai",
+      "waypoint_id": "wp_zjj_wly_03",
+      "tour_id": "tour_zjj_yuanjiajie_tianzishan",
+      "domain": "audio_guides",
+      "subtopic": "yuanjiajie_mihuntai_cloud_sea_subtropical_ecology",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 3,
+      "place_id": "pl_zjj_wulingyuan_park",
+      "candidate_place_id": null,
+      "title_zh": "袁家界迷魂台：流云托起千座浮山与悬崖绝顶古松生态",
+      "title_en": "Yuanjiajie Mihuntai: The Enchanting Platform of Floating Cloud-Sea Spires",
+      "summary_zh": "踏上袁家界悬崖步道首站“迷魂台”，俯瞰幽谷水汽如何将百余座石英砂岩孤峰托举成悬浮云海的仙山，并探秘绝壁石缝间武陵松与猕猴共生的亚热带垂直生态（切勿喂猴）。",
+      "summary_en": "Step onto Yuanjiajie's Mihuntai ('Soul-Enchanting Platform') to see how valley convection mist makes hundreds of sandstone spires appear to float in midair, while hardy Wuling pines cling to bare rock 300 meters up.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "从迷魂台环保车站沿平缓步道走入悬崖边双层观景露台“迷魂台”，扶稳护栏俯瞰脚下百峰矗立的深谷收听（随身收好塑料袋与零食以防野生猕猴抢夺）。",
+      "walking_cue_en": "Walk from the Mihuntai bus stop onto the cantilevered cliffside viewing terrace of Mihuntai, holding the rail over the canyon amphitheater (zip all food and plastic bags out of sight of wild macaques).",
+      "script_en": "Step out to the stone railing of Mihuntai—literally the Soul-Enchanting Platform—because locals swear the panorama exploding beneath your feet is so surreal that travelers forget where they came from! You are standing atop the flat-topped sandstone mesa of Yuanjiajie at roughly one thousand seventy meters above sea level, peering straight down into a sunken amphitheater where hundreds of razor-thin rock needles sprout from a three-hundred-meter abyss. If you catch Yuanjiajie right after a mountain rain shower, watch pure physics perform magic: warm moisture trapped inside the dense subtropical forest floor condenses against cooler canyon cliffs into ribbons of white mist that wrap strictly around the lower bases of the pillars, hiding their roots completely so dozens of pine-crowned peaks appear to float weightlessly in midair! Look closely at the tops of those sheer pillars—how on Earth do gnarled green Wuling pines thrive atop solid quartz towers with almost zero soil? Over centuries, windblown dust and decaying lichen collect inside hairline rock cracks while pine roots secrete weak organic acids and wedge deep into vertical fractures, anchoring evergreen gardens high in the clouds while accelerating the rock-splitting cycle below! One vital wildlife safety reminder along Yuanjiajie's cliff boardwalk: wild Tibetan and Rhesus macaques roam these railings freely. Never carry rustling plastic bags in your hands, bare your teeth, or attempt to feed them—keep snacks zipped inside your daypack as we follow the cliff rim west toward the world-famous Avatar Pillar!",
+      "script_zh": "欢迎踏上袁家界悬崖游道的第一处核心观景台——“迷魂台”！之所以得此奇名，只因任何人第一次走到护栏边俯瞰脚下深达三百米的幽谷，都会被眼前上百座拔地攒动、如剑戟林立的石峰震慑得心神俱醉、浑忘归途！你此刻所站立的袁家界，其实是一整块尚未被完全切割碎裂、海拔约一千零七十米的石英砂岩高山方山台地，而台地边缘正处于向孤立峰林剧烈演化的前线。倘若你恰逢雨后初晴造访，更会亲眼目睹大自然最神奇的“浮山魔术”：谷底茂密亚热带原始次生林蒸腾的温润水汽遇冷山风凝结成乳白流云，恰好平铺缠绕在群峰腰际，将石柱底座彻底隐去，只留下一座座翠峰像失重般悬浮在浩瀚云海之上！请仔细端详对面光秃陡峭的峰顶：几乎寸土不存的坚硬石英岩顶上，为何能傲然生长着苍劲虬曲的“武陵松”？原来地衣苔藓率先在岩石微裂隙中扎根积攒微薄腐殖质，松树根系再顺着垂直节理深深楔入岩缝汲取云雾水汽，在云端撑起空中花园！沿悬崖栈道前行前请谨记一条安全铁律：袁家界野生猕猴活跃，请务必将所有食物与塑料袋收进拉链背包，切勿手提零食、直视挑逗或投喂猕猴。现在顺栈道西行前往乾坤柱！",
+      "insider_fact_or_story_en": "Yuanjiajie itself is a flat-topped quartz-sandstone mesa ('fangshan') whose outer cliff rim is actively fracturing along vertical joints into the isolated pillars filling the Mihuntai amphitheater below.",
+      "family_kid_hook_en": "Ask kids to look at the very tips of the thinnest rock needles across the canyon and spot tiny bonsai-like pine trees growing straight out of bare stone hundreds of meters in the sky—real-life sky islands!",
+      "photo_spot_tip_en": "Step down to the lower level of Mihuntai's two-tiered viewing balcony for a wider foreground-free sweep of the valley spires, especially dramatic when morning mist drifts through the middle gorge.",
+      "applicability": {
+        "who": "All visitors walking the classic 2-km Yuanjiajie cliff-rim boardwalk",
+        "when": "Year-round; post-rain mornings offer the highest chance of 'floating mountain' valley cloud seas",
+        "conditions": [
+          "Paved cliff-edge trail linking Mihuntai, Qiankunzhu (Avatar Pillar), and First Bridge Under Heaven is mostly gentle with short stair flights",
+          "Zip all food, fruit, and plastic bags securely inside backpacks before entering macaque zones"
+        ],
+        "limitations": [
+          "Dense mountain fog during active downpours can temporarily obscure canyon visibility—wait 15–20 minutes as clouds shift fast",
+          "Never feed, touch, or open snacks near wild macaques along the boardwalk"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/640/",
+        "https://www.zhangjiajieuggp.org.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/640/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #640 highlights Wulingyuan's lush subtropical forest cover crowning sheer quartzite pillars and rich wildlife habitats including macaques and rare flora."
+        },
+        {
+          "url": "https://www.zhangjiajieuggp.org.cn/",
+          "publisher": "Zhangjiajie UNESCO Global Geopark Administration",
+          "tier": "S1",
+          "excerpt": "Official Geopark documentation of the Yuanjiajie mesa-to-pillar evolutionary rim and Mihuntai peak-forest panorama."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.yuanjiajie_tianzishan.04_qiankunzhu_avatar_hallelujah_pillar",
+      "waypoint_id": "wp_zjj_wly_04",
+      "tour_id": "tour_zjj_yuanjiajie_tianzishan",
+      "domain": "audio_guides",
+      "subtopic": "qiankunzhu_southern_sky_column_avatar_hallelujah_mountain",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 4,
+      "place_id": "pl_zjj_wulingyuan_park",
+      "candidate_place_id": null,
+      "title_zh": "乾坤柱（南天一柱）：《阿凡达》悬浮“哈利路亚山”真实取景地",
+      "title_en": "Qiankunzhu (Southern Sky Column): The Real-Life Avatar Hallelujah Mountain",
+      "summary_zh": "直面垂直高度约 150 米、峰顶海拔 1074 米的独立石英砂岩孤柱“乾坤柱”，解析“上粗下细”悬浮视觉成因与 2008 年好莱坞《阿凡达》美术团队在此采风诞生潘多拉星球悬浮山的幕后故事。",
+      "summary_en": "Stand face-to-face with Qiankunzhu—a 150-meter freestanding quartz-sandstone monolith whose top-heavy profile inspired Hollywood production designers in 2008 to create Pandora's floating Hallelujah Mountains in Avatar.",
+      "coordinates": {
+        "lat": 29.345192,
+        "lng": 110.437217,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q15925953"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "沿袁家界栈道绕过峡湾走到悬空铁索桥/观景台前，正对眼前刀劈斧削、顶冠翠松而腰身微收的独立擎天石柱“乾坤柱”收听。",
+      "walking_cue_en": "Follow the cliff boardwalk around the ravine bend onto the viewing platform directly facing the solitary, top-heavy sandstone monolith of Qiankunzhu rising straight out of the chasm.",
+      "script_en": "There it stands right before your eyes, completely detached from the cliff wall on every side: Qiankunzhu, the Heaven-and-Earth Column—known historically as Southern Sky Pillar and famous around the globe as the real-life inspiration for the floating Hallelujah Mountains in James Cameron's blockbuster film Avatar! Rising roughly one hundred fifty meters in sheer vertical relief to a summit elevation of one thousand seventy-four meters, look closely at its extraordinary silhouette: why does the pillar look noticeably wider and bushier at its green pine-covered crown while tapering narrower down toward its shadowy base, as if gravity itself reversed? Geology wrote that optical script millions of years before Hollywood CGI! Upper quartz-sandstone beds here are cemented tightly by pure silica, making the summit cap stubbornly resistant to erosion, whereas slightly softer iron-rich siltstone seams lower down weather faster under swirling valley moisture—sculpting a dramatic top-heavy monolith that truly appears to hover whenever morning clouds swallow its base! In winter 2008, a Hollywood concept-art photographer spent days along this exact boardwalk shooting reference plates in swirling snow and mist; when Avatar premiered worldwide in late 2009, audiences gasped to learn that Pandora's gravity-defying spires were not pure computer fantasy, but real Earth geology standing right here in Hunan! Unlike movie graphics, this giant has balanced its own weight across three hundred eighty million years of deep time. Continue onward along the cliff trail toward nature's daring stone span: the First Bridge Under Heaven!",
+      "script_zh": "屏住呼吸望向眼前这座四壁凌空、与两侧悬崖彻底分离的擎天巨柱——这便是古称“南天一柱”的袁家界镇山之宝“乾坤柱”，也是风靡全球的科幻电影《阿凡达》中潘多拉星球悬浮“哈利路亚山”最核心的实景原型取景地！这座独立石英砂岩孤峰峰顶海拔一千零七十四米，垂直相对高差约一百五十米；请仔细观察它令人啧啧称奇的力学轮廓——整根石柱竟呈现出“上粗下细、头重脚轻”的倒锥态势，峰顶郁郁葱葱披满苍松灌木，中下段岩壁却如刀削般向内收窄，一旦峡谷白雾漫过柱脚，整座山峰便真的如同脱离地球引力悬浮在半空之中！早在好莱坞电脑特效诞生亿万年前，地质演化便写就了这一视觉奇迹：原来乾坤柱顶部的厚层石英砂岩由坚硬硅质胶结，抗风化能力极强，而中下部夹杂的薄层铁质粉砂岩质地略软，在漫长雨水冲刷与物理剥蚀下更快向内凹陷，才雕琢出如此惊心动魄的悬浮比例！二零〇八年冬，好莱坞《阿凡达》美术设计团队专程来到脚下这条栈道拍摄大量云雾雪景素材；当电影震撼全球观众时，世人才惊叹潘多拉的奇幻浮山并非凭空想象，而是真实矗立在中国湖南的地质杰作！欣赏完乾坤柱，请继续西行前往“天下第一桥”。",
+      "insider_fact_or_story_en": "Qiankunzhu's gravity-defying 'wider top, narrower waist' shape comes from differential physical weathering: an ultra-hard silica-cemented quartz cap resists erosion above softer siltstone interbeds below.",
+      "family_kid_hook_en": "Have kids squint at the bottom of the giant rock column and imagine white clouds covering its base—suddenly you are looking straight at a real floating mountain from Planet Pandora, no 3D glasses needed!",
+      "photo_spot_tip_en": "Move twenty meters past the first crowded sign plaque onto the second curve of the cliff railing to frame the entire 150-meter vertical drop of Qiankunzhu from pine crown down into the misty ravine.",
+      "applicability": {
+        "who": "All Wulingyuan visitors, cinema fans, and landscape photographers",
+        "when": "Open year-round; early morning or mid-afternoon angled light brings out the warm russet quartz textures",
+        "conditions": [
+          "Located midway along the paved one-way Yuanjiajie cliff-rim loop trail",
+          "Multiple viewing bays along the railing let you wait 2–3 minutes for tour groups to move on for clear solo photos"
+        ],
+        "limitations": [
+          "Viewing balcony rails overlook a sheer 300m drop—never lean over or extend unstrapped phones beyond the guardrail",
+          "Peak 10:30–13:30 hours bring brief photo queues at the primary nameplate viewpoint"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/640/",
+        "https://www.zhangjiajieuggp.org.cn/",
+        "https://www.zjj.gov.cn/c212/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/640/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #640 documents Wulingyuan's towering freestanding quartzite sandstone pillars rising over 200 meters above forested ravines."
+        },
+        {
+          "url": "https://www.zhangjiajieuggp.org.cn/",
+          "publisher": "Zhangjiajie UNESCO Global Geopark Administration",
+          "tier": "S1",
+          "excerpt": "Official Zhangjiajie UNESCO Global Geopark geological profile of Yuanjiajie's Qiankunzhu freestanding quartz-sandstone column."
+        },
+        {
+          "url": "https://www.zjj.gov.cn/c212/",
+          "publisher": "Zhangjiajie Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Zhangjiajie municipal portal highlighting Wulingyuan's iconic Qiankunzhu ('Avatar Hallelujah Mountain' filming inspiration)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.yuanjiajie_tianzishan.05_first_bridge_under_heaven",
+      "waypoint_id": "wp_zjj_wly_05",
+      "tour_id": "tour_zjj_yuanjiajie_tianzishan",
+      "domain": "audio_guides",
+      "subtopic": "tianxia_diyi_qiao_natural_357m_sandstone_sky_arch",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 5,
+      "place_id": "pl_zjj_wulingyuan_park",
+      "candidate_place_id": null,
+      "title_zh": "天下第一桥：横跨 357 米万丈深渊的天然石英砂岩飞虹",
+      "title_en": "First Bridge Under Heaven: Walking a Natural Rock Arch 357 Meters in the Sky",
+      "summary_zh": "先在侧翼观景台远观、再亲脚踏上厚约五米、宽仅两米多却高悬于 357 米深谷之上的天然砂岩天生桥，揭秘下层软岩崩塌掏空、上层坚硬石英层跨空留存的自然造桥奇迹。",
+      "summary_en": "View from the opposite cliff and then walk straight across a five-meter-thick natural quartz-sandstone slab bridging two twin peaks 357 meters above the canyon floor—among the highest natural rock bridges on Earth.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "先在主桥面之前的外侧悬崖远眺观景台看清天然石拱悬空全貌，随后踏上两侧护栏严密的“天下第一桥”天然岩石桥面收听。",
+      "walking_cue_en": "Stop first at the side cliff overlook BEFORE stepping onto the bridge itself—that is the only angle where you can see the open 357-meter void beneath the rock arch before walking across it!",
+      "script_en": "Stop at this side cliff overlook before walking any farther, because once your boots step onto the First Bridge Under Heaven just ahead, the forested guardrails are so secure you might never guess you are crossing three hundred fifty-seven meters of sheer empty air! Look across the chasm right now at that astonishing natural stone ribbon linking two towering twin peaks: the rock deck measures roughly five meters thick, barely two to three meters wide, and spans about twenty-five meters horizontally across a vertical drop deeper than Paris's Eiffel Tower is tall—making it one of the highest natural rock bridges anywhere on planet Earth! How did nature engineer a skybridge without chisels or mortar? Originally, those two twin peaks belonged to one solid wall of Devonian quartz sandstone. Millions of years ago, vertical joint fractures opened a narrow corridor through the lower rock mass while weaker shale-and-siltstone layers underneath weathered and collapsed away under gravity and rushing water; yet the top five-meter stratum consisted of exceptionally dense, monolithic quartz sandstone free of vertical cracks, so it held firm like a giant lintel beam spanning the abyss! When you walk across its stone surface in a moment, feel the solid three-hundred-eighty-million-year-old bedrock under your soles connecting Yuanjiajie's main mesa to a detached island peak ringed with sweeping 360-degree canyon views. After completing that dramatic loop, head to the Tianxia Diyi Qiao bus station to ride northwest past Yangjiajie toward Tianzi Mountain!",
+      "script_zh": "在真正迈步走上前方桥面之前，请务必先在这处侧翼观景台停步侧望——因为一旦踏上“天下第一桥”桥顶，两侧严密安全的石栏与繁茂苍松反而会让你浑然不觉脚下竟是深达三百五十七米的万丈悬空！从侧面看去，两座并肩耸立的奇峰之巅，赫然横架着一道浑然天成的赤褐色天然石梁：桥面仅宽两至三米、厚约五米、净跨度约二十五米，桥拱下方的垂直高差甚至比整座巴黎埃菲尔铁塔还要高出一截，是当今地球上垂直落差最惊人的天然石桥奇观之一！大自然究竟如何不用一砖一石在云端架起这座飞虹？原来亿万年前这两座山峰本是连为一体的石英砂岩峰墙，下部夹杂较软页岩与粉砂岩的岩层被垂直节理裂隙切穿后，在流水侵蚀与重力崩塌作用下不断剥落掏空，最终彻底贯通成深不见底的峡谷；唯独最顶端这五米厚的致密石英砂岩层内部毫无垂直裂缝、抗拉强度极高，竟像一根巨型过梁般顽强横跨两峰而不坠！待会儿亲自走过桥面，你便能登上对面四面临渊的孤峰环廊纵览群山。走完环线后，请前往天下第一桥环保车站乘车向西北进发，途经杨家界奔赴天子山！",
+      "insider_fact_or_story_en": "Spanning ~25 meters between two peaks 357 meters above the ravine floor, First Bridge Under Heaven formed when softer lower sandstone beds collapsed along vertical joints beneath an unfractured 5-meter silica-cemented cap.",
+      "family_kid_hook_en": "Make sure kids look from the side viewpoint FIRST so they see the 357-meter drop higher than the Eiffel Tower—then let them brag that they walked right across a 380-million-year-old skybridge in the clouds!",
+      "photo_spot_tip_en": "Capture the bridge exclusively from the opposite cliffside viewing deck before crossing; on the bridge itself you are standing on top of the arch and cannot see the void underneath.",
+      "applicability": {
+        "who": "All visitors finishing the Yuanjiajie cliff-rim loop",
+        "when": "Open year-round during park eco-bus hours",
+        "conditions": [
+          "Sturdy stone parapets line both sides of the natural rock bridge, making crossing safe even for mildly acrophobic walkers",
+          "Tianxia Diyi Qiao Eco-Bus Hub sits 5 minutes beyond the bridge exit for direct transfers toward Yangjiajie and Tianzi Mountain"
+        ],
+        "limitations": [
+          "Bridge walkway narrows to ~2 meters; maintain single-file flow on the right during midday peak hours",
+          "Avoid buying unofficial padlock trinkets along trailside stalls to keep heritage guardrails clean"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/640/",
+        "https://www.zhangjiajieuggp.org.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/640/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #640 cites Wulingyuan's natural quartzite sandstone bridges, arches, and deep gorges among its outstanding universal geological features."
+        },
+        {
+          "url": "https://www.zhangjiajieuggp.org.cn/",
+          "publisher": "Zhangjiajie UNESCO Global Geopark Administration",
+          "tier": "S1",
+          "excerpt": "Official Geopark scientific explanation of First Bridge Under Heaven (Tianxia Diyi Qiao) as a high-relief differential-erosion sandstone sky arch."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.yuanjiajie_tianzishan.06_yangjiajie_natural_peak_walls",
+      "waypoint_id": "wp_zjj_wly_06",
+      "tour_id": "tour_zjj_yuanjiajie_tianzishan",
+      "domain": "audio_guides",
+      "subtopic": "yangjiajie_peak_walls_evolutionary_missing_link",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 6,
+      "place_id": "pl_zjj_wulingyuan_park",
+      "candidate_place_id": null,
+      "title_zh": "杨家界天然峰墙奇观：揭秘“平顶方山→平行峰墙→独立峰柱”演化链",
+      "title_en": "Yangjiajie Natural Great Wall: The Missing Link That Creates Peak Forests",
+      "summary_zh": "在袁家界北上天子山途中的杨家界“天然长城”峰墙观景带，亲眼见证十余道平行排列如巨型城垣的砂岩“峰墙”，瞬间读懂张家界地貌幼年期、壮年期到老年期的完整演化三部曲。",
+      "summary_en": "Pause at Yangjiajie's 'Natural Great Wall' overlook between Yuanjiajie and Tianzi Mountain to see parallel rows of razor-straight sandstone walls—the crucial middle stage before walls fracture into solo pillars.",
+      "coordinates": null,
+      "trigger_radius_m": 90,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "乘环保车自袁家界北上途经杨家界路口（可下车步入天然长城峰墙观景台，或在环保车穿行峰墙山脊路段时收听），眺望一排排平行耸立如古代城墙的薄片石墙。",
+      "walking_cue_en": "Hop off briefly at the Yangjiajie Natural Great Wall viewing terrace—or listen along the mountain ridge eco-bus transfer toward Tianzi Mountain—gazing across parallel rows of sheer sandstone walls.",
+      "script_en": "As our mountain route climbs northwest between Yuanjiajie and Tianzi Mountain through Yangjiajie, look out across the ridges and notice something astonishingly different from the round isolated pillars you just saw! Instead of solitary columns, gigantic parallel blades of sheer quartz sandstone—hundreds of meters long, dozens of meters high, and razor-thin—march across the valley in neat formation like battlements built by titans, earning the nickname Natural Great Wall! Geologists prize Yangjiajie because it reveals the exact missing link in the three-stage life cycle of the Zhangjiajie Landform. Stage One—youth—is the flat-topped sandstone plateau or mesa, like the broad table of Yuanjiajie you stood on earlier. Next comes Stage Two—maturity—right here in Yangjiajie: when tectonic stress cracks a plateau predominantly along one dominant set of parallel fractures first, rushing streams carve deep parallel corridors while leaving long, thin stone curtains—called Fengqiang, or peak-walls—standing side by side! Finally comes Stage Three—magnificent maturity-to-old-age: cross-cutting perpendicular fractures slice right across those stone walls like bread knives, breaking every wall into row after row of freestanding square pillars like Qiankunzhu, until millions of years from now even the pillars weather down into low residual mounds! Standing here lets you watch all three geological chapters—plateau, peak-wall, and peak-forest—unfold simultaneously in a single 360-degree sweep! Continue north along the ridge road to our highest summit panorama at Tianzi Mountain.",
+      "script_zh": "乘环保车由袁家界向西北驶往天子山途中，在杨家界“天然长城”观景带向外眺望，你会发现眼前的山体形态骤然一变！这里不再是一根根孤立独处的石柱，而是一道道长数百米、高百余米、薄如刀刃的巨型平行石墙，一排接一排整齐横亘在苍茫群山之间，宛如大自然亲手筑起的巍峨边塞城垣！为什么全球地质学家都把杨家界视作无价瑰宝？因为它完美补齐了“张家界地貌”生命周期演化链条上最关键的中间一环！现在你只需一眼就能串起完整的三亿八千万年演化三部曲：第一阶段“幼年期”，是尚未被切碎的平顶砂岩“方山台地”（正如刚才脚踏的袁家界台面）；第二阶段“壮年早期”，正是眼前的杨家界“峰墙”——地壳主应力先沿同一方向拉出平行的纵向大裂隙，流水顺缝深切成排，留下一堵堵并肩耸立的平行石墙；第三阶段“壮年鼎盛期”，另一组垂直相交的横向裂隙像切面包一样把整堵石墙一段段截断掏空，石墙遂分裂为乾坤柱与御笔峰那样亭亭玉立的孤立“峰林”，再经千万年剥蚀渐渐化作低矮残丘！能在同一座国家森林公园里同时看齐方山、峰墙、峰林三代同堂，这正是武陵源冠绝天下的科学魅力！继续北行直登最高点天子山。",
+      "insider_fact_or_story_en": "Yangjiajie's parallel 'peak-walls' (fengqiang) preserve the intermediate evolutionary stage between flat sandstone mesas (Yuanjiajie) and cross-fractured isolated pillars (Tianzi Mountain).",
+      "family_kid_hook_en": "Compare the mountains here to giant dominoes lined up in parallel rows—over millions of years, rain and wind chop each long domino wall into separate standing blocks!",
+      "photo_spot_tip_en": "From the elevated Yangjiajie Natural Great Wall viewing deck, use side lighting to emphasize the repeating shadows between four or five parallel sandstone walls receding into blue mountain haze.",
+      "applicability": {
+        "who": "Curious travelers and geology fans riding the upper ridge corridor from Yuanjiajie to Tianzi Mountain",
+        "when": "Accessible daily via the upper plateau eco-bus line",
+        "conditions": [
+          "Natural Great Wall viewpoint sits a short 10-minute walk from the Yangjiajie upper bus junction (skip deep Wulongzhai steep ladders if keeping an easy half-day pace)",
+          "Direct eco-bus continuation runs every few minutes onward to Tianzi Mountain Helong Park"
+        ],
+        "limitations": [
+          "Optional deeper Yangjiajie trails like Wulongzhai involve very steep narrow rock squeezes—stick to the main峰墙 overlook for standard touring",
+          "Ridge winds are noticeably cooler than the valley floor; carry a light windbreaker"
+        ]
+      },
+      "official_sources": [
+        "https://www.zhangjiajieuggp.org.cn/",
+        "https://whc.unesco.org/en/list/640/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.zhangjiajieuggp.org.cn/",
+          "publisher": "Zhangjiajie UNESCO Global Geopark Administration",
+          "tier": "S1",
+          "excerpt": "Official Zhangjiajie UNESCO Global Geopark geoheritage explanation of Yangjiajie peak-walls as the evolutionary transition from sandstone platform to peak forest."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/640/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #640 recognizes Wulingyuan's complete suite of quartzite sandstone geomorphic formations across its interconnected nature reserves."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.yuanjiajie_tianzishan.07_tianzishan_helong_west_sea",
+      "waypoint_id": "wp_zjj_wly_07",
+      "tour_id": "tour_zjj_yuanjiajie_tianzishan",
+      "domain": "audio_guides",
+      "subtopic": "tianzi_mountain_monarch_of_peak_forests_west_sea_panorama",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 7,
+      "place_id": "pl_zjj_wulingyuan_park",
+      "candidate_place_id": null,
+      "title_zh": "天子山云青岩与西海峰林：“谁人识得天子面，归来不看天下山”",
+      "title_en": "Tianzi Mountain & West Sea Stone Forest: Monarch of the Peak Forests",
+      "summary_zh": "登临海拔逾 1200 米的天子山贺龙公园与云青岩观景台，俯瞰数千座石峰汇聚如沧海波涛的“西海峰林”，追溯明初土家首领“向王天子”传说与四季云涛、冬雪四大奇观。",
+      "summary_en": "Stand at over 1,200 meters atop Tianzi Mountain's Yunqingyan Overlook beside Helong Park to command a vast aerial sweep over thousands of West Sea sandstone spires.",
+      "coordinates": {
+        "lat": 29.39418,
+        "lng": 110.49478,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q7800262"
+      },
+      "trigger_radius_m": 70,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "在天子山贺龙公园站下车，走过六点五米高的贺龙元帅铜像，步下南侧“云青岩”弧形大观景台，凭栏俯瞰眼前浩瀚无边的“西海峰林”收听。",
+      "walking_cue_en": "Alight at Helong Park atop Tianzi Mountain, walk past the 6.5-meter bronze statue of Marshal He Long, and step onto the curved Yunqingyan terrace overlooking the endless West Sea Stone Forest.",
+      "script_en": "Welcome to the roof of Wulingyuan: Tianzi Mountain, rising to one thousand two hundred sixty-two point five meters at its highest Kunlun summit and celebrated across China by the saying, Once you have beheld the face of Tianzi Mountain, no other peaks under heaven can impress you! Notice first why this mountain is NOT named after an imperial dynasty's Son of Heaven in Beijing: Tianzi honors Xiang Dakun, a fourteenth-century Tujia ethnic chieftain who led local highlanders in resistance against late-Yuan and early-Ming oppression along these impregnable cliffs, revered by local Tujia villagers ever since as King Xiang Tianzi! Just behind you stands China's largest bronze statue of the past century, a six-point-five-meter likeness of Marshal He Long—born right near these Hunan hills—cast standing beside his warhorse gazing homeward. Now step right up to the stone parapet of Yunqingyan Overlook! Whereas Yuanjiajie placed you eye-to-eye beside giant individual columns, Tianzi Mountain's superior altitude lifts you ABOVE the entire forest of peaks! Stretching across the colossal basin before you lies Xihai Shilin—the West Sea Stone Forest—where thousands upon thousands of pointed sandstone pinnacles crowd horizon to horizon like petrified waves on a stormy ocean, changing mood across four famous seasonal spectacles: billowing summer cloud-cascades, glowing moonlit mists, fiery sunset rays, and crystalline winter snow! Walk five minutes east along the pine ridge path next to Wulingyuan's quintessential postcard icon: Imperial Brush Peaks!",
+      "script_zh": "欢迎登临素有“峰林之王”美誉的武陵源北部制高点——天子山！这里主峰昆仑峰海拔达一千二百六十二点五米，民间流传着一句豪迈赞语：“谁人识得天子面，归来不看天下山！”有趣的是，“天子山”之名并非源自中原紫禁城的皇帝，而是纪念元末明初在此率领土家族乡亲揭竿起义、据险抗争的首领向大坤——当地土家百姓世代尊称他为“向王天子”，山中至今处处流传着向王点兵、神堂湾战鼓的壮烈传说。在你身后的贺龙公园广场上，矗立着高六点五米、重逾九吨的贺龙元帅与战马青铜塑像，静静凝望他生于斯长于斯的湘西群山。现在请走到南侧“云青岩”悬崖观景台凭栏远眺：如果说刚才在袁家界我们是“平视”与巨柱并肩对话，那么海拔更高的天子山则赋予你帝王般“俯视万峰”的上帝视角！放眼脚下深邃辽阔的巨型盆地，数以千计的锥状与柱状石英砂岩奇峰密密麻麻铺向天际，那便是壮冠全园的“西海石林”——每逢云涛翻涌、月夜清辉、霞光万道或冬日瑞雪覆盖松针之时，万千石峰如浩瀚沧海中跃动的浪戟，气吞万里！接下来请向东漫步五分钟，打卡武陵源头号封面地标“御笔峰”。",
+      "insider_fact_or_story_en": "Tianzi Mountain takes its name not from an imperial emperor, but from 14th-century indigenous Tujia rebel leader Xiang Dakun ('King Xiang Tianzi'), whose mountain strongholds overlooked the West Sea Peak Forest.",
+      "family_kid_hook_en": "Challenge kids to try counting the rock spires down in the West Sea basin—nobody has ever finished because thousands of pointed stone towers stretch all the way into the distant clouds like a forest of stone trees!",
+      "photo_spot_tip_en": "Use the tiered corners of Yunqingyan Overlook to frame layered rows of West Sea spires fading from crisp dark pines in the foreground to pale ink-wash silhouettes on the horizon.",
+      "applicability": {
+        "who": "All visitors completing the upper Wulingyuan plateau traverse",
+        "when": "Open daily during park hours; late afternoon brings warm golden light across the West Sea basin",
+        "conditions": [
+          "Helong Park has indoor visitor rest areas, restrooms, and light food kiosks before descending via Tianzi Cableway",
+          "Flat 5-minute paved ridge walk connects Yunqingyan directly to Imperial Brush Peaks (Yubifeng)"
+        ],
+        "limitations": [
+          "At 1,200m+ elevation, temperatures run 4–6°C cooler than Wulingyuan town with brisk mountain winds",
+          "Winter frost or rare snow flurries can make stone viewing steps slippery—use handrails"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/640/",
+        "https://www.zhangjiajieuggp.org.cn/",
+        "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/640/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #640 encompasses Tianzi Mountain Nature Reserve as one of the four core zones of the Wulingyuan World Heritage property."
+        },
+        {
+          "url": "https://www.zhangjiajieuggp.org.cn/",
+          "publisher": "Zhangjiajie UNESCO Global Geopark Administration",
+          "tier": "S1",
+          "excerpt": "Official Geopark overview of Tianzi Mountain's high-elevation peak-forest amphitheater (West Sea Stone Forest)."
+        },
+        {
+          "url": "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/",
+          "publisher": "Hunan Provincial People's Government English Portal",
+          "tier": "S1",
+          "excerpt": "Official Hunan English guide featuring Tianzi Mountain, Helong Park, and West Sea Peak Forest."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.yuanjiajie_tianzishan.08_yubifeng_imperial_brush_peaks",
+      "waypoint_id": "wp_zjj_wly_08",
+      "tour_id": "tour_zjj_yuanjiajie_tianzishan",
+      "domain": "audio_guides",
+      "subtopic": "yubifeng_imperial_brushes_and_fairy_scattering_flowers",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 8,
+      "place_id": "pl_zjj_wulingyuan_park",
+      "candidate_place_id": null,
+      "title_zh": "御笔峰与仙女献花：中国邮票封面上的石英砂岩极致孤峰",
+      "title_en": "Imperial Brush Peaks & Fairy Offering Flowers: Postage-Stamp Pinnacle Perfection",
+      "summary_zh": "站在天子山最经典的双景观景台，左侧欣赏三座高低错落、峰尖各顶一丛翠松如倒插毛笔的“御笔峰”，右侧端详手捧山花凝望云海的“仙女献花”，领略张家界柱状砂岩节理的极致雕刻。",
+      "summary_en": "Stand at Tianzi Mountain's signature twin overlook: to one side rise the stepped, pine-tipped calligraphy brushes of Yubifeng, and to the other stands the sculpted silhouette of Fairy Offering Flowers.",
+      "coordinates": null,
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "沿贺龙公园东侧林荫步道走进“御笔峰”与“仙女献花”相连的双侧观景平台，先面向三根高低如笔架倒插毛笔的纤细石柱收听。",
+      "walking_cue_en": "Walk five minutes east from Helong Park onto the twin viewing terraces of Yubifeng, facing the trio of slender stepped rock needles each tipped with a tuft of green pine like calligraphy brushes.",
+      "script_en": "If you have ever seen a Chinese postage stamp, classical ink scroll, or UNESCO exhibition poster of Zhangjiajie, chances are you were looking at the exact view framed right in front of you: Yubifeng, the Imperial Brush Peaks! Look at those three slender, pencil-straight quartz-sandstone needles rising side by side in graduated heights out of the misty chasm, each square stone tip crowned delicately with a single tuft of emerald Wuling pine needles pointing skyward like Chinese calligraphy brushes dipped in green ink and resting upside down on a scholar's brush rack! Local Tujia legend whispers that these were the royal writing brushes King Xiang Tianzi cast into the valley before his final battle, petrified forever into stone. From a geologist's perspective, Yubifeng showcases the absolute pinnacle of late-stage vertical joint sculpture: intersecting ninety-degree rock fractures trimmed away every ounce of surrounding sandstone while leaving three impossibly narrow rectangular shafts—barely several meters thick yet dozens of meters tall—standing plumb-straight without toppling! Now walk twenty steps across to the adjacent right-hand balcony for its poetic companion: Xiannv Xianhua, the Fairy Offering Flowers! Look at the profile of that sculpted rock maiden with cascading stone hairpins holding a woven basket of evergreen shrubs out toward the clouds, waiting faithfully according to legend for King Xiang's return. Next, walk ten minutes to Tianzi Mountain Cableway Upper Station to glide gracefully down over the cliffs to our valley finale at Ten-Mile Gallery!",
+      "script_zh": "如果你曾在纪念邮票、国家地理画册或世界遗产海报上见过张家界的标志性剪影，十有八九正是眼前这幅天造地设的画面——“御笔峰”！请看深谷云雾间并排拔地而起的三座纤细方柱：高低错落、棱角分明，宛如书案笔架上倒插的三支毛笔，最妙不可言的是每一根石柱顶端都恰到好处地簇拥着一丛翠绿苍松，恰似饱蘸青绿山水墨汁的笔毫直指苍穹！土家传说这正是向王天子战败撤退前掷落山谷的三支御用神笔化石而成；而从地质力学眼光审视，御笔峰堪称石英砂岩柱状节理发育到极致的艺术孤品——两组近乎垂直相交的节理裂隙将周围岩体剥蚀殆尽，仅留下横截面不过数米、高差却逾百米的细长石针，历经千万年风雨地震依然笔直挺立！现在请向右移步二十米踏上相邻露台，欣赏与御笔峰隔谷相望的伴生奇观“仙女献花”：你看那尊侧影温婉的石峰，发髻高挽、眉眼低垂，怀中恰好托起一簇花木繁茂的平台，传说正是手捧山花在云海间苦苦守望向王归来的土家少女。饱览两处巅峰杰作后，请向东前往天子山索道上站乘缆车下山，进入谷底终章“十里画廊”！",
+      "insider_fact_or_story_en": "Featured on official Chinese postage stamps, Yubifeng's pencil-thin rectangular columns demonstrate how pure silica-cemented Devonian sandstone maintains vertical structural strength even at extreme height-to-width ratios.",
+      "family_kid_hook_en": "Ask kids to hold three fingers up at different heights in front of the view—the three stone towers match a giant's paintbrushes tipped with fluffy green pine-tree bristles!",
+      "photo_spot_tip_en": "Frame Yubifeng in vertical portrait orientation so the three graduated pine-tipped needles stand crisp against the distant layered ridges of Suoxiyu behind them.",
+      "applicability": {
+        "who": "All visitors to Tianzi Mountain",
+        "when": "Open daily; soft morning light or drifting cloud bands behind the three brush peaks create maximum depth separation",
+        "conditions": [
+          "Short stepped boardwalk connects Helong Park, Yubifeng, Fairy Offering Flowers, and the shuttle to Tianzi Cableway Upper Station",
+          "Riding Tianzi Mountain Cableway down saves ~2 hours of steep downhill stairs and delivers thrilling aerial gorge views"
+        ],
+        "limitations": [
+          "Audio guide only; optional Tianzi Mountain Cableway descent ticket is NOT included",
+          "Cableway operations may pause temporarily during severe lightning or high-wind alerts"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/640/",
+        "https://www.zhangjiajieuggp.org.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/640/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #640 celebrates Wulingyuan's dramatic visual beauty of narrow pine-crowned sandstone spires rising from misty gorges."
+        },
+        {
+          "url": "https://www.zhangjiajieuggp.org.cn/",
+          "publisher": "Zhangjiajie UNESCO Global Geopark Administration",
+          "tier": "S1",
+          "excerpt": "Official Geopark highlight of Yubifeng (Imperial Brush Peaks) and Fairy Offering Flowers on Tianzi Mountain as textbook late-stage quartz-sandstone pillars."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.yuanjiajie_tianzishan.09_ten_mile_gallery_valley_finale",
+      "waypoint_id": "wp_zjj_wly_09",
+      "tour_id": "tour_zjj_yuanjiajie_tianzishan",
+      "domain": "audio_guides",
+      "subtopic": "shili_hualang_ten_mile_gallery_bottom_up_cross_section",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 9,
+      "place_id": "pl_zjj_wulingyuan_park",
+      "candidate_place_id": null,
+      "title_zh": "十里画廊峡谷收官：采药老人、三姐妹峰与从谷底仰望的立体终章",
+      "title_en": "Ten-Mile Gallery Finale: Herb-Gatherer Peak & Looking Up from the Canyon Floor",
+      "summary_zh": "下抵天子山脚全长约五点八公里的“十里画廊”平坦峡谷步道，仰望神似李时珍背篓的“采药老人”与端庄秀丽的“三姐妹峰”，完成从云端俯视到谷底仰视的三维地质闭环。",
+      "summary_en": "Stroll the flat canyon floor of Ten-Mile Gallery beneath Tianzi Mountain, looking up at the uncanny Herb-Gathering Elder and Three Sisters Peaks to complete your top-to-bottom 3D tour of Wulingyuan.",
+      "coordinates": null,
+      "trigger_radius_m": 70,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "从天子山索道下站乘环保车抵达“十里画廊”谷口，沿平坦木栈道步行（或乘观光小电车）至“采药老人”与终点“三姐妹峰”仰望收听。",
+      "walking_cue_en": "Ride the eco-bus from Tianzi Cableway Lower Station to the Ten-Mile Gallery trailhead and walk the flat valley boardwalk (or ride the mini-tram) to look up at Herb-Gathering Elder and Three Sisters Peaks.",
+      "script_en": "Welcome back down to the cool, fragrant canyon floor at Shili Hualang—the Ten-Mile Gallery—winding roughly five point eight kilometers right along the foot of Tianzi Mountain! All morning and afternoon you stood a kilometer high in the clouds peering DOWN into Wulingyuan's abysses; walking this gentle, flat valley boardwalk completes the three-dimensional circle by letting you crane your neck straight UP from the very streambed that carved these giants! Look high up the right-hand cliff midway along the trail for the uncanny human silhouette of Caiyao Laoren, the Herb-Gathering Elder: an eighty-meter-tall stone figure wearing a headscarf and carrying a woven bamboo medicine basket squarely on his slightly stooped back—honoring traditional Tujia herbalists and Ming pharmacologist Li Shizhen exploring Wulingyuan's rich botanical treasury of over three thousand plant species! Then at the head of the valley stand the beloved Three Sisters Peaks: three graceful hundred-meter sandstone columns standing shoulder-to-shoulder—the eldest sister cradling a tiny stone infant at her chest, the second holding a child in her arms, and the youngest turning shyly slightly aside! Listen to wind rustling through valley bamboo and clear streams trickling over red quartz pebbles at your feet: every grain of sand washing downstream today is still sculpting tomorrow's pillars millimeter by millimeter! From the gallery entrance, green park eco-buses return you smoothly in fifteen minutes straight back to Wulingyuan Landmark East Gate—concluding an unforgettable journey through three hundred eighty million years of Earth artistry!",
+      "script_zh": "从天子山云端乘索道飘然落地，欢迎步入紧依天子山脚、全长约五点八公里的峡谷长卷——“十里画廊”！今天前半程我们始终站在千米高台之上俯瞰深渊，而此刻沿着平坦舒适的谷底木栈道漫步（亦可自愿选乘观光小火车），恰好让你切换至“谷底仰视”的第三维视角，站在亿万年来亲手切割出三千奇峰的溪流河床边，完成这场完美的立体地质闭环！行至画廊中段，请抬头向右侧绝壁仰望全场最惟妙惟肖的象形奇峰——“采药老人”：一座高约八十米的独立石柱宛如一位头缠布巾、身形微偻的老者，背上竟清晰背负着一只装满草药的竹篓，既酷似明代医圣李时珍深山采药的背影，也致敬着武陵源孕育三千余种高等植物的天然生物宝库！继续前行至画廊尽头，迎面并肩挺立着三座百米秀峰“三姐妹峰”：左侧大姐怀抱婴儿，中间二姐身携幼子，右侧小妹侧身含羞凝望群山，神态栩栩如生！静听脚边溪水淌过赤红色石英砾石的潺潺清音——直到今天这一秒，每一滴山涧流水仍在以毫米级的耐心继续雕琢未来的奇峰！游毕从十里画廊车站乘环保车，约十五分钟即可轻松返回武陵源东门标志门，圆满收官！",
+      "insider_fact_or_story_en": "Wulingyuan's sheltered quartz-sandstone gorges acted as Ice Age botanical refugia, preserving over 3,000 plant species including ancient ginkgo, dove trees (Davidia involucrata), and giant salamander streams.",
+      "family_kid_hook_en": "Play the rock-shape guessing game along the flat valley walk: spot the bent Grandpa carrying a backpack basket of herbs halfway down, and the Three Sisters standing together at the end of the canyon!",
+      "photo_spot_tip_en": "Walk one way on the wooden pedestrian boardwalk rather than riding the tram both ways so you can stop freely beneath Herb-Gathering Elder when afternoon light outlines his stone basket against blue sky.",
+      "applicability": {
+        "who": "All visitors finishing the Wulingyuan loop before returning to Wulingyuan East Gate",
+        "when": "Open daily during park eco-bus hours; flat valley walk takes ~40–50 minutes one-way on foot",
+        "conditions": [
+          "Completely flat wooden boardwalk suitable for tired legs at the end of a full mountain day; optional paid mini-tram runs parallel",
+          "Direct park eco-buses depart Ten-Mile Gallery back to Wujiayu East Gate (Landmark Gate)"
+        ],
+        "limitations": [
+          "Audio guide only; optional Ten-Mile Gallery mini-tram ticket is NOT included",
+          "Catch your return eco-bus before the posted late-afternoon last-shuttle time at the valley station"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/640/",
+        "https://www.zhangjiajieuggp.org.cn/",
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/640/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #640 documents Wulingyuan's exceptional botanical biodiversity (over 3,000 plant species) sheltered within its deep sandstone ravines."
+        },
+        {
+          "url": "https://www.zhangjiajieuggp.org.cn/",
+          "publisher": "Zhangjiajie UNESCO Global Geopark Administration",
+          "tier": "S1",
+          "excerpt": "Official Geopark trail profile of Ten-Mile Gallery (Shili Hualang), Herb-Gathering Elder, and Three Sisters Peaks."
+        },
+        {
+          "url": "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html",
+          "publisher": "People's Government of Hunan Province",
+          "tier": "S1",
+          "excerpt": "Official park admission and internal eco-bus shuttle coverage returning visitors to Wujiayu Landmark Gate."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.tianmen_skyway_999.01_downtown_cableway_launch",
+      "waypoint_id": "wp_zjj_tms_01",
+      "tour_id": "tour_zjj_tianmen_skyway_999",
+      "domain": "audio_guides",
+      "subtopic": "tianmen_cableway_7455m_urban_to_alpine_ascent",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 1,
+      "place_id": "pl_zjj_tianmen_mountain",
+      "candidate_place_id": null,
+      "title_zh": "天门山索道市区下站启航：7455 米从城市街道直飞云端的空中奇迹",
+      "title_en": "Tianmen Cableway Lower Station: Launching 7,455 Meters from City Streets to Clouds",
+      "summary_zh": "在张家界永定城区大庸路索道下站登舱，体验斜长 7455 米、高差 1279 米的世界级高山客运索道，从城市屋顶与火车轨道上空一路攀升直抵海拔千五百米的喀斯特云端台地。",
+      "summary_en": "Board your eight-seat cabin right inside downtown Zhangjiajie to glide 7,455 meters in length and 1,279 meters vertically—soaring straight over city rooftops, rail tracks, and farmland into 1,500-meter alpine clouds.",
+      "coordinates": {
+        "lat": 29.05058,
+        "lng": 110.47576,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q123506920"
+      },
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "在永定区大庸路天门山索道下站按预约时段验护照登舱（A 线），当缆车滑出站台飞越市区街道与农田上空时收听（若乘 B 线则在快线上山前提前收听了解全貌）。",
+      "walking_cue_en": "Scan your passport at the downtown Tianmen Mountain Cableway Lower Station (Line A) and hit play just as your glass cabin launches out over Zhangjiajie's city streets toward the towering southern massif.",
+      "script_en": "Hold onto your seat as the station doors glide open and your eight-passenger French Poma gondola sails straight out over downtown Zhangjiajie's apartment rooftops, busy avenues, railway tracks, and Lishui riverbanks! Almost nowhere else on planet Earth does an ultra-high alpine cableway launch directly out of a bustling city center without a long valley bus transfer first. Stretching an extraordinary seven thousand four hundred fifty-five meters across fifty-seven steel support towers from this downtown terminal all the way to the cloud-wrapped summit garden, Tianmen Mountain Cableway climbs one thousand two hundred seventy-nine vertical meters over roughly twenty-eight unforgettable minutes, reaching dramatic gradients as steep as thirty-seven degrees along its final cliff leap! As the urban street grid shrinks rapidly beneath your boots and emerald foothills rise to meet your window, notice a crucial geological contrast with Wulingyuan forty kilometers north! Whereas Wulingyuan's reddish pillars are three-hundred-eighty-million-year-old Devonian quartz sandstone, the massive grey-white fortress rising right ahead—Tianmen Mountain, revered for centuries as the sacred Soul Mountain of western Hunan—is composed of thick marine carbonate limestone! That limestone geology explains why instead of three thousand separated rock needles, Tianmen rises as one colossal flat-topped karst massif ringed on all four sides by sheer thousand-meter vertical precipices, honeycombed internally by underground karst caverns—including the giant natural mountain-piercing portal you will stand beneath later today! Settle back comfortably by the cabin glass as our steel cable angles upward toward the mountain's dramatic mid-slope gorge.",
+      "script_zh": "随着站台闸门轻巧滑开，八人座法国波马全景吊厢瞬间腾空飞出站房，脚下竟直接掠过张家界永定城区的街巷楼宇、铁道列车与澧水田园！放眼世界，极少有一条世界级高山巨型索道直接从繁华市中心拔地起飞：天门山大索道全长七千四百五十五米，垂直高差达一千二百七十九米，单程空中飞行约二十八分钟，末段冲刺绝壁的局部爬升仰角更陡达三十七度，宛如乘坐一架静音直升机从人间烟火直冲云霄仙境！当城市棋盘在脚下渐渐缩小、苍翠群峰迎面扑来时，不妨对比一下它与四十公里外武陵源的地质身世差异：武陵源是赤金色的三亿八千万年石英砂岩峰林，而眼前这座被湘西百姓世代尊奉为“武陵之魂”的灰白色巨型大山——天门山，却是一整块古老坚硬的海相碳酸盐石灰岩喀斯特台地！正因为岩性截然不同，天门山没有分裂成数千根纤细石针，而是四面绝壁如刀削般整体拔起千米、山顶平展如空中花园，山腹内部则在地下水溶蚀与重力崩塌共同雕琢下孕育出穿山溶洞奇观！请靠窗坐稳，前方即将飞临最震撼的高空俯瞰点——通天大道！",
+      "insider_fact_or_story_en": "Stretching 7,455 meters with a 1,279-meter vertical rise directly from downtown Zhangjiajie, Tianmen Mountain Cableway climbs steep gradients up to 37 degrees onto a sheer marine-limestone karst plateau.",
+      "family_kid_hook_en": "Look straight down through the cabin windows during the first five minutes—you glide right over real city streets, backyards, and green vegetable gardens before soaring higher than the eagles!",
+      "photo_spot_tip_en": "Sit on the uphill-facing or right-hand bench of the gondola so your lens points straight ahead toward the sheer grey limestone wall and the winding mountain road appearing below.",
+      "applicability": {
+        "who": "All Tianmen Mountain visitors (ideal for classic Line A ascending directly from downtown)",
+        "when": "Cableway operates daily ~08:00–16:00 entry windows; book the earliest 08:00–09:00 slot to minimize morning queues",
+        "conditions": [
+          "Timed-entry Route A, B, or C reservation with physical passport is strictly enforced at the turnstiles",
+          "Downtown cableway lower station is ~15 minutes by taxi from Hehua Airport (DYG) and offers nearby luggage storage"
+        ],
+        "limitations": [
+          "Audio guide only; Tianmen Mountain park/cableway admission ticket is NOT included",
+          "Line C tickets use the fast cableway both ways and do NOT ride this 7,455-meter downtown long cableway"
+        ]
+      },
+      "official_sources": [
+        "https://www.zjjtms.com/",
+        "https://www.zjjtms.com/gonglue.html",
+        "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.zjjtms.com/",
+          "publisher": "Tianmen Mountain National Forest Park Official Portal",
+          "tier": "S1",
+          "excerpt": "Official Tianmen Mountain Scenic Area portal detailing timed Route A/B/C ticketing and cableway operations."
+        },
+        {
+          "url": "https://www.zjjtms.com/gonglue.html",
+          "publisher": "Tianmen Mountain National Forest Park Official Guide",
+          "tier": "S1",
+          "excerpt": "Official Tianmen Mountain route guide covering the 7,455m downtown cableway ascent, summit loops, and fast-cableway return."
+        },
+        {
+          "url": "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/",
+          "publisher": "Hunan Provincial People's Government English Portal",
+          "tier": "S1",
+          "excerpt": "Official Hunan English tourism overview of Tianmen Mountain National Forest Park in Yongding District."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.tianmen_skyway_999.02_aerial_99_bends_tongtian_avenue",
+      "waypoint_id": "wp_zjj_tms_02",
+      "tour_id": "tour_zjj_tianmen_skyway_999",
+      "domain": "audio_guides",
+      "subtopic": "tongtian_avenue_99_hairpin_turns_aerial_panorama",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 2,
+      "place_id": "pl_zjj_tianmen_mountain",
+      "candidate_place_id": null,
+      "title_zh": "索道高空俯瞰通天大道：十一公里爬升千米的 99 道弯盘山奇观",
+      "title_en": "Aerial View of Tongtian Avenue: 99 Hairpin Switchbacks Coiling Like a Jade Dragon",
+      "summary_zh": "在索道跨越深谷冲刺绝壁的中上段空中，垂直俯瞰脚下宛如银白巨龙盘旋山谷的“通天大道”——不到十一公里公路从海拔两百米狂飙至一千三百米、折转九十九道急弯的筑路奇迹。",
+      "summary_en": "Peer straight down from your high-altitude cable cabin onto Tongtian Avenue—an 11-kilometer mountain ribbon twisting through 99 hairpin switchbacks as it climbs 1,100 meters up sheer limestone walls.",
+      "coordinates": null,
+      "trigger_radius_m": 120,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "当大索道驶过中站、跨越万丈峡谷向最高垂直岩壁拉升时，低头透过轿厢底窗俯瞰脚下层层折叠如玉带的盘山公路收听。",
+      "walking_cue_en": "Play this track during the thrilling upper half of the cableway ride right after clearing the middle tower, looking straight down into the gorge where white hairpin switchbacks stack atop one another.",
+      "script_en": "Look straight down through your gondola window into the dizzying green gorge hundreds of meters below your feet! Coiling up the canyon walls in stack after stack of white concrete ribbons is Tongtian Dadao—Heaven-Reaching Avenue—one of the most audacious mountain highway engineering feats ever carved into limestone! Built over seven grueling years between 1998 and 2005 across vertical cliffs where surveyors first had to dangle on climbing ropes just to mark blasting lines, this road stretches barely ten point seven seven kilometers in total length—yet within that short distance its elevation rockets from roughly two hundred meters at the valley gate to one thousand three hundred meters at Tianmen Cave Square! To conquer that one-thousand-one-hundred-meter vertical wall without exceeding safe vehicle grades, engineers folded the highway back upon itself through ninety-nine tight hairpin switchbacks—many turning a full one hundred eighty degrees on cantilevered concrete bridges bolted directly out over sheer air, matching the auspicious Chinese number nine symbolizing the nine levels of heaven! Today, for safety conservation and high-volume visitor efficiency, routine passenger shuttles have largely shifted onto the twin cableway and trans-mountain escalator loop rather than running daily tour buses up all ninety-nine turns—making this bird's-eye cable-car flyover the single best vantage point on Earth to admire the entire coiling dragon in one sweep! Watch ahead too as Heaven's Gate Cave flashes into view on the cliff face right before your cabin docks at the 1,400-meter summit station!",
+      "script_zh": "此刻请透过脚边全景玻璃垂直向下俯瞰万丈幽谷！你看苍翠峡谷深处那条层层盘绕、百转千回如银白游龙腾空而上的公路，正是被誉为“天下第一公路奇观”的通天大道！一九九八年至二零〇五年间，筑路工人在几乎无处落脚的陡峭石灰岩绝壁上腰系长绳悬空勘测，历时七年才凿通这条全长仅十点七七公里的天险山道。最不可思议的是它的垂直爬升率：在短短不到十一公里的里程内，路面海拔竟从山脚两百米一路狂飙至天门洞脚下的一千三百米，净爬升高逾一千一百米！为了在如此短的距离内消化千米落差，工程师将公路顺着峡谷褶皱连续折叠出整整“九十九道急弯”——许多一百八十度发卡弯甚至直接用钢筋混凝土悬挑梁凌空架在绝壁之外，弯弯相连、层层叠叠，既暗合中国传统文化里“九五之尊、九重霄汉”的吉祥寓意，又曾吸引全球顶尖赛车手与极限轮滑名将前来挑战！如今景区主力客流采用更加安全高效环保的双索道加穿山扶梯立体环线，正因如此，你此刻坐在高空索道吊厢里凌空俯瞰，反而拥有了将九十九道玉带盘龙与远方天门洞口尽收眼底的唯一上帝视角！吊厢即将抵达山顶上站，准备踏上西线悬崖！",
+      "insider_fact_or_story_en": "Carved between 1998 and 2005, Tongtian Avenue climbs ~1,100 vertical meters in just 10.77 km via 99 hairpin turns—many cantilevered on concrete pillars bolted straight into sheer limestone cliffs.",
+      "family_kid_hook_en": "Challenge kids to look straight down and count how many white zig-zag road loops stack right on top of each other like giant spaghetti ribbons wrapped around a green mountain!",
+      "photo_spot_tip_en": "Press your phone or camera lens flat against the gondola glass to eliminate interior cabin reflections while shooting straight down onto the stacked hairpin curves of Tongtian Avenue.",
+      "applicability": {
+        "who": "Passengers riding the upper section of the 7,455-meter Tianmen Mountain Cableway",
+        "when": "Clear mornings before midday valley clouds drift into the mid-slope gorge offer the sharpest downward visibility",
+        "conditions": [
+          "High-altitude cableway cabins pass several hundred meters above the gorge floor—remain seated steadily while photographing",
+          "Manual tap-to-play is ideal if fast cabin speed crosses the aerial trigger radius quickly"
+        ],
+        "limitations": [
+          "Thick cloud inversions occasionally veil the valley road below while leaving the upper summit basking in sunshine above the clouds",
+          "Tongtian Avenue itself is closed to private visitor cars and unauthorized pedestrians"
+        ]
+      },
+      "official_sources": [
+        "https://www.zjjtms.com/gonglue.html",
+        "https://www.zjj.gov.cn/c212/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.zjjtms.com/gonglue.html",
+          "publisher": "Tianmen Mountain National Forest Park Official Guide",
+          "tier": "S1",
+          "excerpt": "Official Tianmen Mountain visitor guide detailing the aerial cableway route over Tongtian Avenue's 99 bends and current twin-cableway circulation."
+        },
+        {
+          "url": "https://www.zjj.gov.cn/c212/",
+          "publisher": "Zhangjiajie Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Zhangjiajie municipal overview featuring Tianmen Mountain's 99-bend Tongtian Avenue and alpine cableway engineering."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.tianmen_skyway_999.03_west_line_glass_skywalk",
+      "waypoint_id": "wp_zjj_tms_03",
+      "tour_id": "tour_zjj_tianmen_skyway_999",
+      "domain": "audio_guides",
+      "subtopic": "tianmen_west_cliff_walk_1430m_tempered_glass_skywalk",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 3,
+      "place_id": "pl_zjj_tianmen_mountain",
+      "candidate_place_id": null,
+      "title_zh": "山顶西线与悬崖玻璃栈道：海拔 1430 米绝壁上的透明漫步",
+      "title_en": "West Cliff & Glass Skywalk: Walking on Crystal Air at 1,430 Meters",
+      "summary_zh": "步出索道上站向右踏入最经典的山顶“西线”凌霄台与悬崖玻璃栈道，穿上防刮鞋套踩在厚逾六厘米的三层钢化夹胶玻璃上，直视脚下一千四百米绝壁与飘荡流云。",
+      "summary_en": "Turn right out of the upper cableway station onto the classic West Line cliff rim and slip on protective shoe covers to step across triple-layered tempered glass cantilevered 1,430 meters high.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "从索道上站按“西线”指示牌经凌霄台走到西线玻璃栈道入口（领取防滑护鞋套处），在踏上全透明悬空玻璃路面之前或中途收听。",
+      "walking_cue_en": "Exit the upper cableway station following West Line signs past Lingxiao Overlook to the West Glass Skywalk shoe-cover booth, listening just before stepping onto the transparent cliff deck.",
+      "script_en": "Feel that crisp alpine breeze hitting your face at one thousand four hundred thirty meters above sea level! Exiting the upper cableway station, Tianmen Mountain's flat karst summit splits into an East Line loop and a West Line loop—and turning right onto the West Line immediately delivers the mountain's most heart-pounding cliff engineering: the West Line Glass Skywalk! After slipping soft fabric shoe covers over your soles at the booth—designed not just for traction, but to keep grit from scratching crystal-clear transparency—take one bold step away from the rock wall and look straight down between your sneakers! Beneath a sixty-meter-long, one-point-six-meter-wide ribbon of ultra-clear tempered laminated glass over six centimeters thick drops more than a kilometer of sheer vertical limestone face! Notice how even the guardrail beside your hand is made of transparent structural glass so nothing blocks the illusion of walking barefoot across open sky! How do builders anchor a sidewalk onto a ninety-degree cliff where no crane can ever reach? Crews drilled reinforced steel-and-concrete cantilever beams meters deep straight into solid marine limestone bedrock, testing every triple-laminated panel to support tons of load per square meter. Funny enough, watch your fellow travelers ahead: half hug the inner rock cliff inching sideways with eyes shut, while bold kids sit cross-legged right in the middle waving down at swirling clouds! If extreme heights make your knees wobble, an alternate solid-stone bypass path runs nearby—otherwise stride smoothly across into the legendary Guigu Cliffside Path!",
+      "script_zh": "步出索道上站，海拔一千四百三十米清冽沁脾的高山山风扑面而来！天门山顶台地分为西线与东线两大环游步道，向右踏上最经典的“西线”经凌霄台前行不远，迎面便是令无数中外游客既尖叫又欲罢不能的云端杰作——西线悬崖玻璃栈道！在入口处套上景区专用布质护鞋套（既防滑又避免砂砾磨花高透镜面）后，请鼓起勇气迈出第一步并低头看向双脚之间：脚下这条长约六十米、宽约一点六米的悬空走廊，连外侧护栏都全部采用透明钢化玻璃打造，透过厚逾六厘米的三层高强度夹胶玻璃，一千余米刀劈斧削的灰白石灰岩深渊与翻涌流云毫无遮挡地直撞眼底，真如凌虚御风漫步云端！在完全无法架设大型起重机的九十度悬崖绝壁上，工程师究竟如何悬挑出这条空中走廊？原来施工团队先在坚硬海相石灰岩山体深处钻孔锚入密集钢筋混凝土悬臂挑梁，每平方米多层钢化夹胶玻璃均经过数吨级静载安全测试。此刻观察栈道上的众生相最是有趣：有人紧贴内侧岩壁闭眼挪步，孩子们却常常兴奋地坐在透明玻璃正中央向下挥手！若同行伙伴严重恐高，旁边亦设有普通石板绕行道；穿过玻璃栈道，前方即入险峻奇诡的“鬼谷栈道”！",
+      "insider_fact_or_story_en": "Anchored by deep rock-bolted cantilever beams at ~1,430 meters elevation, Tianmen's West Glass Skywalk uses >6-cm triple-laminated tempered glass panels—even for its outer railings—to maximize the open-air illusion.",
+      "family_kid_hook_en": "Encourage brave kids to look straight through the glass floor between their fuzzy shoe covers and spot tiny birds actually flying BELOW their feet!",
+      "photo_spot_tip_en": "Have a travel partner shoot from five meters ahead crouching low so the transparent glass floor reflects blue sky and floating clouds right alongside the sheer limestone cliff drop.",
+      "applicability": {
+        "who": "Summit walkers exploring Tianmen Mountain's signature West Line cliff rim",
+        "when": "Open daily in dry weather; clear or lightly misty days create the famous 'walking on clouds' effect",
+        "conditions": [
+          "Protective shoe covers are required at the glass-walk booth (small nominal shoe-cover fee applies on site)",
+          "A solid-rock bypass trail allows severely acrophobic travelers to skip the glass deck without missing the West Line"
+        ],
+        "limitations": [
+          "Audio guide only; nominal glass-skywalk shoe-cover rental fee is NOT included",
+          "Heavy ice, snow, or torrential storms may temporarily close glass segments in favor of solid pathways for safety"
+        ]
+      },
+      "official_sources": [
+        "https://www.zjjtms.com/gonglue.html",
+        "https://www.zjjtms.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.zjjtms.com/gonglue.html",
+          "publisher": "Tianmen Mountain National Forest Park Official Guide",
+          "tier": "S1",
+          "excerpt": "Official Tianmen Mountain summit guide detailing the West Line route, Lingxiao Overlook, and West Cliff Glass Skywalk."
+        },
+        {
+          "url": "https://www.zjjtms.com/",
+          "publisher": "Tianmen Mountain National Forest Park Official Portal",
+          "tier": "S1",
+          "excerpt": "Official park operation notices covering glass-skywalk shoe-cover rules and weather safety adjustments."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.tianmen_skyway_999.04_guigu_cliff_path_suspension_bridge",
+      "waypoint_id": "wp_zjj_tms_04",
+      "tour_id": "tour_zjj_tianmen_skyway_999",
+      "domain": "audio_guides",
+      "subtopic": "guigu_zhandao_1600m_cliff_clinging_plankway_guiguzi_lore",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 4,
+      "place_id": "pl_zjj_tianmen_mountain",
+      "candidate_place_id": null,
+      "title_zh": "鬼谷栈道与悬索吊桥：1600 米绝壁腰间的纵横家隐逸传奇",
+      "title_en": "Guigu Cliffside Path: 1,600 Meters Clinging Halfway Up a Sheer Precipice",
+      "summary_zh": "穿行全长约 1600 米、既不在崖顶也不在谷底而是紧贴绝壁中腰蜿蜒的“鬼谷栈道”，探访战国纵横家鼻祖鬼谷子隐居传说，跨过横跨峡谷的百米高空索桥。",
+      "summary_en": "Follow the 1,600-meter Guigu Cliffside Path bolted midway along a vertical precipice—neither on the summit ridge nor on the valley floor—named after Warring States master strategist Guiguzi.",
+      "coordinates": null,
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "步入紧贴垂直灰白岩壁悬挑向前、全长一千六百米的混凝土仿木“鬼谷栈道”中段（或踏上横跨深涧的鬼谷天堑吊桥前）驻足收听。",
+      "walking_cue_en": "Pause midway along the winding 1,600-meter Guigu Cliffside Path where overhanging rock juts above your head and sheer drop-offs plunge below, just ahead of the gorge suspension bridge.",
+      "script_en": "Notice what makes the one-thousand-six-hundred-meter Guigu Cliffside Path utterly different from normal mountain trails! Most scenic walkways sit safely up on a ridge crest or down along a stream valley; every single meter of Guigu Zhandao hangs bolted halfway down a vertical thousand-meter limestone wall—with sheer rock overhanging your head above and yawning abysses dropping straight beneath your railing! Look across the curving cliff bays to see future bends of this concrete ribbon hugging every fold of stone like a grey belt cinched around a giant's waist. Why is this dramatic precipice called Guigu—Ghost Valley? Centuries-old western Hunan tradition holds that Wang Xu, better known to Chinese history as Guiguzi, the legendary fourth-century-BCE Warring States philosopher of diplomacy, military strategy, and Daoist seclusion, retreated into a sheer cave right beneath this cliff wall to meditate and practice breathing arts! Today, only trained cliff rappellers can even reach the mouth of Guigu Cave tucked eighty meters down the vertical rock face below your feet. Along the way, watch for a thrilling glass-bottomed outcrop jutting out from the path so you can snap photos looking back along the winding cliff wall, followed right ahead by a swaying one-hundred-sixty-meter steel-cable suspension bridge spanning two precipices high above forested ravines! Cross that exhilarating sky-bridge steadily—without bouncing—as our cliff trail loops gently back into cool alpine forest toward Tianmen Mountain Temple.",
+      "script_zh": "走上全长约一千六百米的“鬼谷栈道”，请立刻体会它与天下绝大多数登山步道最本质的不同：它既不铺在平缓的山脊顶上，也不落在踏实的溪谷底端，而是全线悬挑在海拔约一千四百米的万仞绝壁半腰之中——头顶是向外压顶探出的嶙峋石灰岩悬崖，栏杆外侧则是直落千丈的无底幽壑！顺着山崖褶皱向前远望，只见灰褐色的栈道紧贴九十度峭壁九曲回环，宛如系在巍峨大山腰间的一条飘带。这处险境为何得名“鬼谷”？湘西千年民间传说相传，战国时期纵横家鼻祖、精通兵法奇门与养生之道的奇人“鬼谷子”（王诩）曾看中此地云雾缭绕、人迹罕至，在栈道正下方绝壁半腰的一处天然溶洞“鬼谷洞”内隐居潜修；直到今天，那处悬在崖壁上的洞口唯有专业绳降探险者方能抵达！前行途中，栈道不仅设有一处向外悬挑的全透明玻璃观景台供你回拍绝壁长龙，紧接着更有一座长约一百六十米的高空钢索悬索吊桥横跨两座险峰天堑之间！走上吊桥感受轻微晃动与脚下松涛轰鸣时，切记文明稳步通行、切勿蓄意摇晃桥身；跨过天堑，山路便将转入幽静祥和的原始高山森林，直通天门山寺。",
+      "insider_fact_or_story_en": "Unlike ridge trails, all 1,600 meters of Guigu Cliffside Path hang cantilevered along the mid-cliff face above Guigu Cave—linked in local lore to Warring States strategist Guiguzi—ending at a 160-meter high-altitude suspension bridge.",
+      "family_kid_hook_en": "When you reach the 160-meter canyon suspension bridge ahead, tell kids they are crossing a real sky-bridge strung between two mountain cliffs like an adventure movie hero!",
+      "photo_spot_tip_en": "Stop at an outer curve of Guigu Path looking back along an inner cove so the camera captures the tiny walkway clinging halfway up a sheer vertical wall of grey karst rock.",
+      "applicability": {
+        "who": "All walkers continuing along Tianmen Mountain's flagship West Line loop",
+        "when": "Open daily during park hours; allow ~40–50 minutes of unhurried walking across the 1.6-km cliff section",
+        "conditions": [
+          "High concrete-and-timber-styled safety railings enclose the entire 1,600-meter cliff plankway",
+          "Connects directly across the suspension bridge toward Tianmen Mountain Temple at the south end of the plateau"
+        ],
+        "limitations": [
+          "Deliberately bouncing or running across the canyon suspension bridge is prohibited",
+          "Occasional water droplets seep from overhanging limestone ledges above—watch your footing on damp patches"
+        ]
+      },
+      "official_sources": [
+        "https://www.zjjtms.com/gonglue.html",
+        "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.zjjtms.com/gonglue.html",
+          "publisher": "Tianmen Mountain National Forest Park Official Guide",
+          "tier": "S1",
+          "excerpt": "Official Tianmen Mountain West Line itinerary covering the 1,600-meter Guigu Cliffside Path and high-altitude suspension bridge."
+        },
+        {
+          "url": "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/",
+          "publisher": "Hunan Provincial People's Government English Portal",
+          "tier": "S1",
+          "excerpt": "Official Hunan English tourism feature on Tianmen Mountain's cliff-clinging plank walks and alpine scenery."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.tianmen_skyway_999.05_tianmen_mountain_temple_dove_trees",
+      "waypoint_id": "wp_zjj_tms_05",
+      "tour_id": "tour_zjj_tianmen_skyway_999",
+      "domain": "audio_guides",
+      "subtopic": "tianmen_mountain_temple_tang_style_monastery_dove_tree_forest",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 5,
+      "place_id": "pl_zjj_tianmen_mountain",
+      "candidate_place_id": null,
+      "title_zh": "天门山寺与高山珙桐林：云端唐风佛刹与“中国鸽子树”活化石",
+      "title_en": "Tianmen Mountain Temple: Cloud-Top Tang Architecture & Rare Dove Trees",
+      "summary_zh": "走出险峻绝壁步入豁然开朗的山顶盆地“天门山寺”，欣赏官式清代重修与唐风气度兼具的高山佛寺建筑群，并认识四周原始次生林中第四纪冰川遗留的植物活化石——珙桐（鸽子树）。",
+      "summary_en": "Step off the sheer cliff into a serene alpine basin cradling Tianmen Mountain Temple—western Hunan's centuries-old Buddhist pilgrimage center—surrounded by rare Ice Age 'dove trees' (Davidia involucrata).",
+      "coordinates": null,
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "跨过索桥穿过森林步道抵达山顶南端开阔凹地里的“天门山寺”山门广场，在飞檐钟鼓楼与缭绕云雾间稍事休整时收听。",
+      "walking_cue_en": "Emerge from the cliff trail into the sheltered summit hollow outside Tianmen Mountain Temple's grand triple gate, pausing on the stone courtyard to rest your legs.",
+      "script_en": "After clinging to thousand-meter precipices for the past hour, notice how surreal it feels to step into a sheltered mountain hollow and discover a sprawling classical Buddhist monastery resting serenely in the clouds! First founded during the Tang Dynasty as the spiritual center of western Hunan and reconstructed on a grand three-axis courtyard scale in the early twenty-first century around surviving Ming-Qing stone relics, Tianmen Mountain Temple occupies a textbook feng-shui bowl: sheltered from gale-force cliff winds on three sides by wooded limestone knolls while opening southward across rolling seas of mountain mist! Walk through its sweeping upturned eaves—modeled on stately Qing imperial temple timberwork—linking the Hall of Heavenly Kings, Great Buddha Hall, Guanyin Pavilion, and a sacred Buddhist reliquary stupa pavilion. Even if you simply pause in the courtyard to catch your breath, look closely at the remarkable high-altitude subalpine broadleaf forest wrapping these temple walls! Because Tianmen's flat karst plateau towers over a kilometer above surrounding valleys like an isolated island in the sky, it shelters ancient botanical survivors from the Quaternary Ice Age—most famously a thriving wild grove of Gongtong, known in English as the Chinese Dove Tree, Davidia involucrata! Every late April and May, thousands of pure white paired bracts flutter from its branches precisely like flocks of white doves perched in the mist! From the temple plaza, you can either stroll up the forested East path or hop the open-air Forest Chairlift straight up to Tianmen's highest point: Yunmeng Fairy Summit!",
+      "script_zh": "刚刚还在万丈绝壁腰间贴崖疾行，转过一道林荫山坳，眼前竟豁然展开一片三面环山、藏风聚气的云端台地，重檐飞翘、晨钟暮鼓的宏大佛刹——“天门山寺”静静坐落于海拔千余米的云雾深处！天门山寺始建于唐代，千百年来一直是湘西武陵地区信众徒步朝山的核心圣地；现存建筑群在保留古寺遗址碑刻记忆的基础上，依传统中轴对称三进院落格局恢宏重修，串联起山门、天王殿、大雄宝殿、观音阁与安奉佛舍利的藏经阁，青瓦飞檐在高山流云穿堂而过时宛若天宫琼楼！在此歇脚补水之际，千万别忽视寺院四周这片极其珍贵的亚热带高山原始次生林：由于天门山顶四面皆被千米垂直绝壁与世隔绝，如同一座悬浮空中的生态方舟，完整庇护了第四纪冰川期幸存下来的珍稀植物“活化石”——野生珙桐群落！珙桐在西方植物学界大名鼎鼎，被称为“中国鸽子树（Dove Tree）”，每逢暮春四五月开花时节，满树洁白硕大的两片苞片随山风翩翩起舞，远远望去恰似万千白鸽栖息枝头！休整完毕后，你可从寺旁自愿选乘浪漫的双人敞篷森林观光缆车（或沿林间步道拾级而上），直登全山最高峰“云梦仙顶”！",
+      "insider_fact_or_story_en": "Tianmen Mountain's isolated 1,400-meter limestone plateau preserves wild groves of Davidia involucrata (the Quaternary Ice Age 'Chinese Dove Tree'), whose fluttering white spring bracts captivated 19th-century European plant hunters.",
+      "family_kid_hook_en": "Look into the green trees around the temple courtyard and tell kids about Tianmen's famous 'pigeon trees'—every spring, their white flowers look exactly like hundreds of white doves flapping their wings on the branches!",
+      "photo_spot_tip_en": "Wait for a ribbon of mountain mist to drift across the stone courtyard steps so the sweeping double-eave roof of Great Buddha Hall emerges dramatically out of soft white fog.",
+      "applicability": {
+        "who": "All visitors completing the West Line cliff walk and transitioning toward the summit peak and East Line",
+        "when": "Open daily during Tianmen Mountain operating hours; late April–May showcases blooming wild dove trees",
+        "conditions": [
+          "Temple plaza offers clean restrooms, benches, and warm snack kiosks midway through the mountain tour",
+          "Optional two-seat open-air Forest Chairlift departs right beside the temple directly up to Yunmeng Fairy Summit"
+        ],
+        "limitations": [
+          "Audio guide only; optional short summit Forest Chairlift fare (~25 CNY on site) is NOT included—walking path also connects free",
+          "Observe quiet respectful etiquette and indoor no-photography signs inside active Buddhist worship halls"
+        ]
+      },
+      "official_sources": [
+        "https://www.zjjtms.com/gonglue.html",
+        "https://www.zjj.gov.cn/c212/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.zjjtms.com/gonglue.html",
+          "publisher": "Tianmen Mountain National Forest Park Official Guide",
+          "tier": "S1",
+          "excerpt": "Official Tianmen Mountain summit route guide linking Guigu Cliffside Path to Tianmen Mountain Temple and the Forest Chairlift to Yunmeng Summit."
+        },
+        {
+          "url": "https://www.zjj.gov.cn/c212/",
+          "publisher": "Zhangjiajie Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal cultural and ecological overview of Tianmen Mountain National Forest Park and rare珙桐 (Davidia involucrata) flora."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.tianmen_skyway_999.06_yunmeng_fairy_summit_1518m",
+      "waypoint_id": "wp_zjj_tms_06",
+      "tour_id": "tour_zjj_tianmen_skyway_999",
+      "domain": "audio_guides",
+      "subtopic": "yunmeng_xianding_1518m_highest_peak_360_panorama",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 6,
+      "place_id": "pl_zjj_tianmen_mountain",
+      "candidate_place_id": null,
+      "title_zh": "云梦仙顶（海拔 1518.6 米）：天门之巅 360 度俯瞰澧水与武陵万峰",
+      "title_en": "Yunmeng Fairy Summit (1,518.6 m): 360-Degree Roof of Tianmen Mountain",
+      "summary_zh": "登临天门山绝顶“云梦仙顶”多边形观景阁，站在海拔 1518.6 米制高点环视三百六十度：北瞰张家界城市盆地与澧水如带、远眺武陵源山脉，读懂天门山“孤峰高耸临城”的地形奇观。",
+      "summary_en": "Climb the octagonal pavilion crowning Yunmeng Fairy Summit at 1,518.6 meters—Tianmen Mountain's absolute apex—commanding an unobstructed 360-degree sweep over the Lishui River basin and Wuling ranges.",
+      "coordinates": {
+        "lat": 29.0528,
+        "lng": 110.483,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q3861073"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "登上天门山最高峰“云梦仙顶”顶层古典重檐观景阁（海拔 1518.6 米标志处），环绕栏杆一周远眺张家界城区与四周层峦叠嶂时收听。",
+      "walking_cue_en": "Climb the steps of the multi-eaved pavilion atop Yunmeng Fairy Summit at 1,518.6 meters and walk a slow circle around the upper balcony.",
+      "script_en": "You are standing on the absolute roof of Tianmen Mountain: Yunmeng Xianding—Cloud-Dream Fairy Summit—at exactly one thousand five hundred eighteen point six meters above sea level! Walk a full circle around this classical octagonal stone-and-timber lookout tower because nowhere else in western Hunan hands you such a dramatic three-hundred-sixty-degree geography lesson! Look straight north first: more than one thousand three hundred vertical meters directly below your railing, the Lishui River winds like a silver ribbon right through downtown Zhangjiajie, with the runway of Hehua Airport and your downtown cableway terminal looking like miniature toy models! Now scan farther north and northeast across ruffled green ridges toward the distant horizon of Wulingyuan, then pivot south and west over wave after wave of untamed Wuling Mountain karst peaks rolling toward the borders of Hubei, Chongqing, and Guizhou! Standing up here explains why ancient travelers revered this peak with mystical awe: because downtown Zhangjiajie sits inside a low river valley barely two hundred meters in elevation, Tianmen's sheer limestone block towers over the city with a vertical prominence rivaling world-famous alpine walls—catching warm moist air currents from the Hunan plains and forcing them abruptly upward to brew sudden cloud seas, winter rime-ice forests, and glowing circular glories called Buddha's Halo! Descend just below the summit pavilion next to find the upper entrance of an astonishing subterranean machine: the Trans-Mountain Escalator diving straight through solid rock down to Heaven's Gate Cave!",
+      "script_zh": "此刻你脚踏的正是整座天门山国家森林公园的最高极顶——海拔一千五百一十八点六米的“云梦仙顶”！请登上这座重檐攒尖顶观景阁顶层绕栏慢走一圈，全湘西最壮阔的三百六十度山河地理沙盘正在你脚下徐徐铺展：先向正北俯瞰，垂直落差逾一千三百米的山脚盆地里，母亲河澧水宛如一条碧玉绸带穿城而过，张家界永定城区街巷、荷花机场跑道与你出发时的大索道站房皆微缩成精致的积木模型；再极目东北天际，层峦叠嶂深处便遥接四十公里外的武陵源砂岩峰林；转身望向西南与东南，苍莽雄浑的武陵山脉如绿色巨浪般奔涌向鄂渝黔交界群山！站在这个制高点上，你立刻就能明白为何古往今来天门山总笼罩着神异色彩：由于市区河谷海拔仅约两百米，天门山巨型石灰岩断块几乎毫无过渡地拔起一千三百余米，迎面拦截湖南平原北上或南下的暖湿气流并迫使其急速抬升冷却——于是晴日云海翻腾、雨后“佛光”七彩光环，到了隆冬更会凝结出满山晶莹剔透如珊瑚玉树般的南方高山“雾凇”奇景！饱览极顶风光后，请移步峰下不远处的“穿山自动扶梯”上口，准备钻入大山腹地直降天门洞！",
+      "insider_fact_or_story_en": "Rising abruptly from a ~200m river basin to 1,518.6m, Tianmen Mountain creates an instant 1,300m orographic lift that turns winter valley humidity into glittering southern alpine rime-ice ('wusong') forests.",
+      "family_kid_hook_en": "Have kids point due north from the tower balcony and find the tiny toy-sized city buildings and the thin cableway wire stretching all the way back to where your ride began this morning!",
+      "photo_spot_tip_en": "Shoot a panoramic sweep from the north-facing corner of the Yunmeng Pavilion balcony on a clear day to capture the 1,300-meter vertical drop straight into the Lishui River bend and city skyline.",
+      "applicability": {
+        "who": "All visitors bridging the West Line and East Line atop Tianmen Mountain",
+        "when": "Open daily; winter mornings (December–February) frequently coat the surrounding summit trees in dazzling white rime ice",
+        "conditions": [
+          "Short stone stair climb reaches the summit pavilion from either the Forest Chairlift top station or East-West junction",
+          "Signposted trail right below Yunmeng Summit leads via East Line cliff overlooks straight to the Trans-Mountain Escalator Upper Entrance"
+        ],
+        "limitations": [
+          "Highest wind exposure on the entire mountain—hold hats and scarves tightly on the upper pavilion deck",
+          "During active thunderstorm warnings, exposed summit tower balconies may briefly clear visitors indoors"
+        ]
+      },
+      "official_sources": [
+        "https://www.zjjtms.com/gonglue.html",
+        "https://www.zjj.gov.cn/c212/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.zjjtms.com/gonglue.html",
+          "publisher": "Tianmen Mountain National Forest Park Official Guide",
+          "tier": "S1",
+          "excerpt": "Official Tianmen Mountain summit map and route guide highlighting Yunmeng Fairy Summit (1,518.6m) and connection to the Trans-Mountain Escalator."
+        },
+        {
+          "url": "https://www.zjj.gov.cn/c212/",
+          "publisher": "Zhangjiajie Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Zhangjiajie geographic profile of Tianmen Mountain rising to 1,518.6m directly south of Yongding urban district."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.tianmen_skyway_999.07_trans_mountain_escalator_tunnel",
+      "waypoint_id": "wp_zjj_tms_07",
+      "tour_id": "tour_zjj_tianmen_skyway_999",
+      "domain": "audio_guides",
+      "subtopic": "chuanshan_futi_7_segment_subterranean_mountain_escalator",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 7,
+      "place_id": "pl_zjj_tianmen_mountain",
+      "candidate_place_id": null,
+      "title_zh": "穿山自动扶梯奇观：凿穿大山腹地直通天门洞口的地下机械长龙",
+      "title_en": "Trans-Mountain Escalator: Riding Down Inside Solid Bedrock to Heaven's Gate",
+      "summary_zh": "沿东线步道进入嵌于绝壁岩体内部的“穿山自动扶梯”上段（上段七级穿山扶梯凭景区入园大票即可免费搭乘），了解工程师为何放弃破坏山貌的外挂栈道、改在山腹岩石内贯通数百米倾斜隧道直达天门洞背口。",
+      "summary_en": "Step inside the solid limestone core of Tianmen Mountain to ride seven consecutive heavy-duty tunnel escalators—included in your main park ticket—built inside the bedrock to protect the outer cliff face.",
+      "coordinates": null,
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "顺东线标识来到“穿山自动扶梯”山顶入口大厅，在踏上第一段长长的岩石隧道下行扶梯前启动播放（隧道内部无手机 GPS 信号）。",
+      "walking_cue_en": "Start this track right at the upper tunnel portal BEFORE stepping onto the first downward escalator segment, as solid mountain rock blocks GPS inside the bore.",
+      "script_en": "Pause right at the tunnel portal before stepping onto the moving treads, because you are about to ride one of the boldest civil-engineering solutions in any national park worldwide: the Tianmen Trans-Mountain Escalator! Think about the geographical dilemma park designers faced two decades ago: the summit plateau where you just walked sits surrounded by sheer vertical cliffs over a hundred fifty meters ABOVE Heaven's Gate Cave, with no safe natural trail linking the mountaintop down to the cave arch! Carving zig-zag concrete stairs across the outside cliff face would have permanently scarred the pristine silhouette of Heaven's Gate—and risked deadly rockfalls onto visitors below. Instead, engineers bored an inclined subterranean shaft straight through the living limestone heart of the mountain! The full twelve-segment system spans nearly nine hundred meters of escalator length across more than three hundred vertical meters of elevation; right now, you are riding the upper seven-segment stretch—completely included in your main Tianmen admission ticket—descending smoothly for roughly ten to twelve minutes from the summit plateau directly out to the dramatic rear threshold of Heaven's Gate Cave! As you glide effortlessly downward inside cool, illuminated rock galleries lined with archival photos of extreme wingsuit flyers and stunt pilots who dared fly through the cave ahead, hold the handrail firmly and keep feet centered on the yellow-bordered steps. The moment you step out of Segment Seven into daylight, brace yourself for a colossal natural archway towering overhead!",
+      "script_zh": "在迈步踏上第一级下行梯级前，请先在洞口按下播放键——因为你即将进入全球山岳景区中极具想象力的一项地下岩土工程奇迹：天门山“穿山自动扶梯”！试想当年规划者面临的一道无解难题：你刚刚漫步的山顶台地四周皆为九十度悬崖，距离下方半山腰的“天门洞”仍有近两百米垂直绝壁阻隔，古人千百年来根本无法从山顶直下天门洞！如果在天门洞外侧绝壁上强行开凿盘旋台阶，不仅会严重割裂世界罕见穿山溶洞的天然完整外观，更潜藏高空落石隐患。于是工程师做出了惊人抉择——保护山体外貌分毫不损，直接在大山腹地的坚硬石灰岩层内部斜向钻凿隧道！整套穿山扶梯全线共十二段、总斜长近九百米；你此刻乘坐的是凭景区入园大票即可免费搭乘的“上段七级穿山扶梯”，只需扶稳扶手在恒温清凉的地下岩洞长廊里徐徐下行约十余分钟，便能毫不费力地从山顶穿越岩层，一步跨出到天门洞北侧后门！下行途中不妨留意洞壁两侧悬挂的珍贵历史影像——从特技飞机编队穿洞到翼装飞行世锦赛，无数人类极限传奇都发生在这座山洞之中。请站稳黄色安全线内，第七段扶梯尽头的日光出口，就是震撼天下的天门洞！",
+      "insider_fact_or_story_en": "To avoid scarring Tianmen's sheer outer cliff face above Heaven's Gate Cave, engineers bored an inclined tunnel straight inside the mountain bedrock—installing 7 upper escalator segments (included in park entry) plus 5 optional lower segments.",
+      "family_kid_hook_en": "Tell kids this is like riding a secret spy-base escalator bored straight through the middle of a giant stone mountain—seven super-long escalators in a row!",
+      "photo_spot_tip_en": "Snap one futuristic symmetry shot looking straight down the glowing tubular tunnel from the top landing of Segment One while keeping one hand securely on the moving handrail.",
+      "applicability": {
+        "who": "All Line A (downward) and Line B (upward) visitors connecting the summit plateau with Heaven's Gate Cave",
+        "when": "Operates continuously throughout park opening hours",
+        "conditions": [
+          "Upper 7 escalator segments (Summit <-> Tianmen Cave) are included FREE with every standard Line A/B Tianmen park ticket",
+          "Stand strictly within yellow tread borders and hold the handrail—each individual escalator span is unusually long and steep"
+        ],
+        "limitations": [
+          "Lower 5 escalator segments (bypassing the 999 outdoor stone steps below Tianmen Cave) require a separate optional ~32 CNY ticket if you prefer not to walk the 999 steps",
+          "Zero satellite GPS inside the mountain tunnel—trigger playback at the upper entrance hall"
+        ]
+      },
+      "official_sources": [
+        "https://www.zjjtms.com/gonglue.html",
+        "https://www.zjjtms.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.zjjtms.com/gonglue.html",
+          "publisher": "Tianmen Mountain National Forest Park Official Guide",
+          "tier": "S1",
+          "excerpt": "Official Tianmen Mountain route guide distinguishing the included 7-segment upper trans-mountain escalator (Summit to Cave) from the optional 5-segment lower escalator."
+        },
+        {
+          "url": "https://www.zjjtms.com/",
+          "publisher": "Tianmen Mountain National Forest Park Official Portal",
+          "tier": "S1",
+          "excerpt": "Official visitor notice on trans-mountain escalator circulation across Routes A, B, and C."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.tianmen_skyway_999.08_tianmen_cave_263_ce_collapse",
+      "waypoint_id": "wp_zjj_tms_08",
+      "tour_id": "tour_zjj_tianmen_skyway_999",
+      "domain": "audio_guides",
+      "subtopic": "tianmen_cave_263_ce_three_kingdoms_collapse_wingsuit_portal",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 8,
+      "place_id": "pl_zjj_tianmen_mountain",
+      "candidate_place_id": null,
+      "title_zh": "天门洞穿山奇观：三国吴永安六年（263 年）轰然洞开的百米天门",
+      "title_en": "Heaven's Gate Cave: The 131-Meter Portal Born in a 263 CE Cliff Collapse",
+      "summary_zh": "步入高 131.5 米、宽 57 米、深 60 米的南北通透天然穿山巨洞“天门洞”腹内，回溯《三国志》记载公元 263 年嵩梁山绝壁轰然崩裂改名天门山的历史瞬间，以及飞机穿洞与翼装飞行壮举。",
+      "summary_en": "Stand directly inside the colossal 131.5-meter-high, 57-meter-wide natural rock portal of Tianmen Cave—recorded in the Chronicles of the Three Kingdoms when a cliff collapsed in 263 CE—famed worldwide for aerobatic and wingsuit flights.",
+      "coordinates": null,
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 114,
+      "walking_cue_zh": "走出上段穿山扶梯步入南北贯通的巨大天然石拱“天门洞”正下方平台，抬头仰望头顶逾百米高的摩天穹顶与奔涌穿洞的云雾收听。",
+      "walking_cue_en": "Walk from the escalator exit right under the giant natural arch of Heaven's Gate Cave, tilting your head straight back 131.5 meters toward the dripping limestone vault.",
+      "script_en": "Tilt your head all the way back until your neck tingles! Towering directly above your shoulders yawns a natural mountain-piercing portal one hundred thirty-one point five meters high, fifty-seven meters wide, and sixty meters deep—tall enough to swallow a forty-story skyscraper whole! Even more astonishing than its scale is the fact that Chinese court historians recorded the exact year this giant window snapped open! Before the third century CE, this mountain was called Songliang Shan, Pine-Beam Mountain, hiding an ancient subterranean karst cavern dissolved inside its upper limestone ridge. Then in the sixth year of the Yong'an era of Three Kingdoms Eastern Wu—263 CE—gravity collapse along intersecting rock fractures brought the thin outer cliff shells crashing thunderously down, punching a clean north-to-south daylight gateway straight through the mountain at over one thousand two hundred sixty meters elevation! Emperor Sun Xiu of Eastern Wu treated the sudden sky-portal as a cosmic omen, immediately renaming the peak Tianmen Mountain—Heaven's Gate—and founding Tianmen Prefecture! Feel the brisk wind funneling straight through this giant stone wind-tunnel: when warm southern air meets cool northern air inside the arch, clouds billow upward like dragon breath—a phenomenon locals call Tianmen Spitting Fog! That exact fifty-seven-meter opening even lured international aviation history in 1999 when aerobatic planes roared straight through the arch live on global television, followed by elite wingsuit flyers streaking past these very walls! Step carefully toward the southern brink to peer down the legendary 999 steps!",
+      "script_zh": "请站在洞腹正中央把头仰到极致！此刻悬在你头顶的天然穿山石拱，净高达一百三十一点五米、宽五十七米、纵深六十米——足足能把一栋四十层高的摩天大楼整栋装进洞口！比它骇人体量更富传奇色彩的是，中国正史竟然精确记载了这扇“通天巨门”诞生的历史年份！早在三国以前，这座大山原名“嵩梁山”，山脊高处的海相石灰岩层内部早已发育出一座巨大的封闭地下溶洞；直至三国东吴永安六年（公元二六三年），山体南北两侧薄壁顺着垂直构造裂隙发生惊天动地的重力大崩塌，山腹溶洞瞬间南北洞穿、天光直透！东吴景帝孙休闻奏大惊，视之为祥瑞天兆，当即下诏将嵩梁山正式钦定改名为“天门山”，并置天门郡——眼前这座海拔逾一千二百六十米的世界罕见高海拔穿山溶洞，自此拥有了一千七百六十余年有据可查的文献身世！感受一下脚下呼啸穿堂而过的强劲山风：每逢南北冷暖气流在狭窄洞腔内交汇激荡，团团浓雾便如巨龙吐息般自洞口喷薄冲天，形成著名的“天门吐雾”奇观！一九九九年世界特技飞行大师曾驾驶战机编队呼啸穿越这五十七米宽的石拱震惊全球，此后更成为世界翼装飞行锦标赛的殿堂级地标！现在请走到南侧洞口边缘，俯视脚下直插谷底的九百九十九级上天梯！",
+      "insider_fact_or_story_en": "Recorded in Three Kingdoms historical chronicles in 263 CE, a massive karst cavern wall collapse opened Songliang Mountain from north to south—prompting Eastern Wu Emperor Sun Xiu to rename it Tianmen ('Heaven's Gate').",
+      "family_kid_hook_en": "Tell kids a forty-story skyscraper could fit right under this giant rock ceiling—and real stunt airplanes and human 'flying squirrels' in wingsuits have actually zoomed straight through this exact hole in the mountain!",
+      "photo_spot_tip_en": "Stand near the inner northern threshold shooting southward through the giant stone arch so tiny human silhouettes along the railing reveal the staggering 131.5-meter scale of the cave.",
+      "applicability": {
+        "who": "Every visitor to Tianmen Mountain—Routes A, B, and C all converge right here at Heaven's Gate Cave",
+        "when": "Open daily during park hours; springtime 'plum-rain' drips fall naturally from the 130m limestone ceiling ('Meiyu Droplets')",
+        "conditions": [
+          "Wide paved viewing deck spans the cave floor right at the top of the 999-step Stairway",
+          "Visitors with knee difficulties can take the optional paid lower 5-segment escalator tunnel beside the cave down to Tianmen Cave Square instead of walking the steep 999 steps"
+        ],
+        "limitations": [
+          "Natural karst groundwater drips year-round from the high cave arch—watch for wet slick flagstones under the drip line",
+          "Strong Venturi wind gusts blow constantly through the arch; zip jackets and secure hats"
+        ]
+      },
+      "official_sources": [
+        "https://www.zjjtms.com/gonglue.html",
+        "https://www.zjj.gov.cn/c212/",
+        "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.zjjtms.com/gonglue.html",
+          "publisher": "Tianmen Mountain National Forest Park Official Guide",
+          "tier": "S1",
+          "excerpt": "Official Tianmen Mountain scenic profile of Tianmen Cave (131.5m high, 57m wide, 60m deep) and visitor circulation to the base plaza."
+        },
+        {
+          "url": "https://www.zjj.gov.cn/c212/",
+          "publisher": "Zhangjiajie Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal historical record citing the 263 CE Three Kingdoms Wu Yong'an collapse that gave Tianmen Mountain its name."
+        },
+        {
+          "url": "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/",
+          "publisher": "Hunan Provincial People's Government English Portal",
+          "tier": "S1",
+          "excerpt": "Official Hunan English tourism feature on Heaven's Gate Cave and international extreme aviation/wingsuit milestones."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.zhangjiajie.tianmen_skyway_999.09_999_steps_stairway_to_heaven_finale",
+      "waypoint_id": "wp_zjj_tms_09",
+      "tour_id": "tour_zjj_tianmen_skyway_999",
+      "domain": "audio_guides",
+      "subtopic": "shangtianti_999_steps_five_blessings_tianmen_cave_square_finale",
+      "city": "zhangjiajie",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "order": 9,
+      "place_id": "pl_zjj_tianmen_mountain",
+      "candidate_place_id": null,
+      "title_zh": "999 级上天梯与天门洞广场收官：五缓四陡仰望“一步登天”",
+      "title_en": "999-Step Stairway to Heaven Finale: Five Landings & the Grand Portal View",
+      "summary_zh": "沿坡度最高逾四十五度的“五缓四陡”九百九十九级石阶稳步下行（或乘下段扶梯）抵达天门洞广场，回首仰望三百米长天梯直插百米天门洞心的终极震撼画面，衔接快线索道顺畅返城。",
+      "summary_en": "Descend the steep 999-step Stairway to Heaven—broken into four dramatic pitches up to 45 degrees and five auspicious landings—to stand on Tianmen Cave Square for the iconic bottom-up finale view.",
+      "coordinates": null,
+      "trigger_radius_m": 75,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "扶稳铁链护栏走完（或乘下段代步扶梯抵达）999 级上天梯底部的开阔“天门洞广场”，转身回望整条摩天石阶直通洞口苍穹的壮丽全景收听终章。",
+      "walking_cue_en": "Descend the 999 steps holding the sturdy metal handrails (or take the lower escalator) down to wide Tianmen Cave Square, then turn 180 degrees to gaze straight up the monumental staircase into the arch.",
+      "script_en": "Whether you stepped carefully down all nine hundred ninety-nine stone risers holding the sturdy dual handrails or glided down the lower rock escalator to spare your knees, turn around right here on wide Tianmen Cave Square and behold one of the most iconic architectural-meets-geological vistas in all of China! Stretching nearly three hundred meters straight up the cliff gorge into the glowing heart of Heaven's Gate Cave rises Shangtianti—the Stairway to Heaven! Why exactly nine hundred ninety-nine steps? In classical Chinese cosmology, nine is the supreme yang integer representing infinity, imperial heaven, and eternal longevity—so triple-nine symbolizes reaching the very threshold of the sky! Look closely at the rhythm of the staircase profile: rather than one unbroken wall, builders engineered it into Wu Huan Si Dou—five broad horizontal rest landings separating four steep stair pitches, with the steepest upper flight tilting above forty-five degrees like an ancient Mayan pyramid! Each of the five flat landings bears a traditional blessing—Prosperity, Official Honor, Longevity, Happiness, and Wealth—reminding pilgrims that life's steepest climbs alternate fierce effort with moments of grateful pause! Watch rays of afternoon sun—or swirling ribbons of cloud—pour straight down through the 131-meter rock arch onto the white stone steps! From the eastern edge of this plaza, follow the covered walkway ten minutes down to Tianmen Cave Fast Cableway Upper Station, where high-speed cabins whisk you down to the valley shuttle returning straight to downtown Zhangjiajie—completing an extraordinary journey through the clouds!",
+      "script_zh": "无论你是紧握双侧金属扶手一步步亲自走下这九百九十九级陡峭石阶，还是搭乘洞侧下段穿山扶梯轻松落地，此刻请站在开阔宏伟的“天门洞广场”正中央猛然回首仰望——全中国最震撼人心的山水与人文同框画面，正在你眼前轰然定格！一条全长近三百米的雪白花岗岩巨阶劈开翠谷，笔直通向半空高达一百三十一点五米的天然穿山洞心，这便是享誉世界的“上天梯”！为什么要精确修筑九百九十九级台阶？在中国古典哲学中，“九”为阳数之极，三重九叠加的“九九九”寓意至高无上、九九归一与天长地久！再仔细观察整条天梯跌宕起伏的坡度韵律：它并非一味蛮陡到底，而是匠心独运地设计为“五缓四陡”结构——四段极其险峻的陡坡（最陡上段倾角甚至超过四十五度，低头下望几乎脚尖悬在下一级边缘）之间，穿插了五座宽阔平缓的休整平台，分别以中国传统五福命名为“有余、琴瑟、长生、青云、如意”，恰如人生攀登途中劳逸相济的哲思！当阳光如金色光柱穿洞洒满石阶、抑或白雾自洞口倾泻而下时，真有“一步登天”的旷世气魄！欣赏拍照完毕后，请沿广场东侧廊道步行约十分钟至“天门山快线索道上站”乘高速缆车下至山门，再换乘免费摆渡车返回市区大索道下站，圆满收官！",
+      "insider_fact_or_story_en": "Engineered in a 'Five Landings, Four Steep Pitches' rhythm reaching slopes over 45 degrees, the 999-step Stairway to Heaven aligns directly along the visual centerline of 131.5-meter Heaven's Gate Cave.",
+      "family_kid_hook_en": "If your kids walked down (or even counted from the bottom!), tell them triple-nine—999—is China's luckiest sky number, and those steep upper stairs are steeper than a playground slide!",
+      "photo_spot_tip_en": "Walk all the way back to the bronze tripod censer on Tianmen Cave Square using an ultra-wide lens so the entire 999-step staircase leads the viewer's eye straight through the sky-filled arch of Heaven's Gate.",
+      "applicability": {
+        "who": "All visitors finishing Tianmen Mountain before riding the Fast Cableway back down to the valley gate",
+        "when": "Open daily; afternoon light often illuminates the southern face of the 999 steps while backlighting mist inside the arch",
+        "conditions": [
+          "Always grip the metal handrails and step sideways/deliberately if walking down the steepest >45° upper stair flights",
+          "Free park shuttle buses at the bottom of the Fast Cableway connect directly back to the downtown Long Cableway Lower Station"
+        ],
+        "limitations": [
+          "Travelers with knee pain, vertigo, infants in arms, or slick-soled shoes should strongly prefer the adjacent lower 5-segment escalator over walking the 999 steps",
+          "Never stop abruptly to take selfies mid-flight on the narrow 45-degree upper stairs—wait until one of the five wide landings"
+        ]
+      },
+      "official_sources": [
+        "https://www.zjjtms.com/gonglue.html",
+        "https://www.zjjtms.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.zjjtms.com/gonglue.html",
+          "publisher": "Tianmen Mountain National Forest Park Official Guide",
+          "tier": "S1",
+          "excerpt": "Official Tianmen Mountain route guide detailing the 999-step Stairway to Heaven, Tianmen Cave Square, Fast Cableway descent, and free shuttle return to downtown."
+        },
+        {
+          "url": "https://www.zjjtms.com/",
+          "publisher": "Tianmen Mountain National Forest Park Official Portal",
+          "tier": "S1",
+          "excerpt": "Official visitor safety and route loop guidance for Tianmen Cave Square and Fast Cableway."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

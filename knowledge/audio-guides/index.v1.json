@@ -4,18 +4,30 @@
   "target_engine": "B114",
   "checked_on": "2026-12-30",
   "expires_on": "2027-06-30",
-  "total_cities": 11,
-  "total_tours": 31,
-  "total_waypoints": 264,
-  "total_audio_sec": 29025,
-  "total_audio_min": 483.8,
-  "total_wikidata_cc0_coords": 139,
-  "corpus_sha256": "78b5597e818f7c60ce270b79b8844f5674af416d742f7852ae09760f22c7b81e",
-  "i18n_sha256": "36cfda99372e6551288067ae900c7fcfb2ad4efd3df6a793224c5c5fafe3b1d2",
+  "total_cities": 15,
+  "total_tours": 39,
+  "total_waypoints": 336,
+  "total_audio_sec": 36989,
+  "total_audio_min": 616.5,
+  "total_wikidata_cc0_coords": 165,
+  "corpus_sha256": "40bf464fbd822a6e96fc48a20751577895150f77bbfb721cdcb341f9b5ca4b01",
+  "i18n_sha256": "d20cebb6191775da52e0093491dede093c104fbad440b3842cad6b133079e1f1",
   "flagship_8lang_tours": [
     "tour_bj_forbidden_city",
     "tour_sh_bund",
-    "tour_xa_terracotta_warriors"
+    "tour_xa_terracotta_warriors",
+    "tour_cd_panda_base",
+    "tour_gz_shamian_yongqing",
+    "tour_hz_west_lake",
+    "tour_su_humble_administrator",
+    "tour_hk_central_peak",
+    "tour_mo_historic_centre",
+    "tour_cq_yuzhong_8d",
+    "tour_gl_li_river_cruise",
+    "tour_nj_zijinshan_ming_republic",
+    "tour_zjj_yuanjiajie_tianzishan",
+    "tour_lj_dayan_unesco_mufu",
+    "tour_hrb_central_street_sophia"
   ],
   "compliance": {
     "adr_0018_compliant": true,
@@ -205,6 +217,66 @@
       "wikidata_cc0_coords": 17,
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30"
+    },
+    {
+      "city": "nanjing",
+      "city_en": "Nanjing",
+      "city_zh": "南京",
+      "pack_id": "kb33-audio-guide-nanjing",
+      "file": "nanjing-audio-guide.v1.json",
+      "sha256": "51723e2d4443d5950e8f15d3e95d4c56b4c426f2f39a6352e67c22de71be3dc2",
+      "tours": 2,
+      "waypoints": 18,
+      "official_only_tours": [],
+      "total_audio_sec": 1990,
+      "wikidata_cc0_coords": 8,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "zhangjiajie",
+      "city_en": "Zhangjiajie",
+      "city_zh": "张家界",
+      "pack_id": "kb33-audio-guide-zhangjiajie",
+      "file": "zhangjiajie-audio-guide.v1.json",
+      "sha256": "da849de2f207ec4f11dfcfd54d9d8f9a99b2593df796775237d6b7cd1efe4ea3",
+      "tours": 2,
+      "waypoints": 18,
+      "official_only_tours": [],
+      "total_audio_sec": 1993,
+      "wikidata_cc0_coords": 6,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "lijiang",
+      "city_en": "Lijiang",
+      "city_zh": "丽江",
+      "pack_id": "kb33-audio-guide-lijiang",
+      "file": "lijiang-audio-guide.v1.json",
+      "sha256": "947f7eac029b6e3a8a47466b77fb84e05eedcba3ee91afdc953292976b8ba33d",
+      "tours": 2,
+      "waypoints": 18,
+      "official_only_tours": [],
+      "total_audio_sec": 1985,
+      "wikidata_cc0_coords": 5,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "harbin",
+      "city_en": "Harbin",
+      "city_zh": "哈尔滨",
+      "pack_id": "kb33-audio-guide-harbin",
+      "file": "harbin-audio-guide.v1.json",
+      "sha256": "cbe8b7d64a8a7ee1fc549f9889cad563c7f09cf9ec159f7e2ce354c45f5da57e",
+      "tours": 2,
+      "waypoints": 18,
+      "official_only_tours": [],
+      "total_audio_sec": 1996,
+      "wikidata_cc0_coords": 7,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
     }
   ],
   "i18n_sidecars": [
@@ -295,6 +367,294 @@
         "tour_xa_terracotta_warriors"
       ],
       "waypoints": 28,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "de",
+      "tts_locale": "de-DE",
+      "pack_id": "kb37-audio-cdgzhz-flagship-de",
+      "file": "audio-cdgzhz-flagship.de.v1.json",
+      "sha256": "a87beec476c31ff960cf8e837046befc66409d2c30ebb3a5a15efbc3ca236612",
+      "tours": [
+        "tour_cd_panda_base",
+        "tour_gz_shamian_yongqing",
+        "tour_hz_west_lake",
+        "tour_su_humble_administrator"
+      ],
+      "waypoints": 36,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "es",
+      "tts_locale": "es-ES",
+      "pack_id": "kb37-audio-cdgzhz-flagship-es",
+      "file": "audio-cdgzhz-flagship.es.v1.json",
+      "sha256": "f02f42927a487150270f9f8e20594512f3400832110bfb87982d4fb1114b7149",
+      "tours": [
+        "tour_cd_panda_base",
+        "tour_gz_shamian_yongqing",
+        "tour_hz_west_lake",
+        "tour_su_humble_administrator"
+      ],
+      "waypoints": 36,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "fr",
+      "tts_locale": "fr-FR",
+      "pack_id": "kb37-audio-cdgzhz-flagship-fr",
+      "file": "audio-cdgzhz-flagship.fr.v1.json",
+      "sha256": "73a68ffcfaf2c598892698925bef6e367ea2a6a7358f06e905e6a059ee0c47aa",
+      "tours": [
+        "tour_cd_panda_base",
+        "tour_gz_shamian_yongqing",
+        "tour_hz_west_lake",
+        "tour_su_humble_administrator"
+      ],
+      "waypoints": 36,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ja",
+      "tts_locale": "ja-JP",
+      "pack_id": "kb37-audio-cdgzhz-flagship-ja",
+      "file": "audio-cdgzhz-flagship.ja.v1.json",
+      "sha256": "2a0cb00ec57c543007bbe39ffbe94378f8f6f5925c107a6f24995e06a5236147",
+      "tours": [
+        "tour_cd_panda_base",
+        "tour_gz_shamian_yongqing",
+        "tour_hz_west_lake",
+        "tour_su_humble_administrator"
+      ],
+      "waypoints": 36,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ko",
+      "tts_locale": "ko-KR",
+      "pack_id": "kb37-audio-cdgzhz-flagship-ko",
+      "file": "audio-cdgzhz-flagship.ko.v1.json",
+      "sha256": "3620db82a73468ad37a8fcf6d775b1e88b46efab53b8fabdc999381b7717a54d",
+      "tours": [
+        "tour_cd_panda_base",
+        "tour_gz_shamian_yongqing",
+        "tour_hz_west_lake",
+        "tour_su_humble_administrator"
+      ],
+      "waypoints": 36,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ru",
+      "tts_locale": "ru-RU",
+      "pack_id": "kb37-audio-cdgzhz-flagship-ru",
+      "file": "audio-cdgzhz-flagship.ru.v1.json",
+      "sha256": "5e089e75950e79e997a28ac51ad776a2457076449afcbb42d1b4f35e5bbdd98e",
+      "tours": [
+        "tour_cd_panda_base",
+        "tour_gz_shamian_yongqing",
+        "tour_hz_west_lake",
+        "tour_su_humble_administrator"
+      ],
+      "waypoints": 36,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "de",
+      "tts_locale": "de-DE",
+      "pack_id": "kb38-audio-hkmacqgl-flagship-de",
+      "file": "audio-hkmacqgl-flagship.de.v1.json",
+      "sha256": "aed50f08575454fb2cf7e3a68a9b685a10407b5aafc4cc05ab105baad0599d92",
+      "tours": [
+        "tour_hk_central_peak",
+        "tour_mo_historic_centre",
+        "tour_cq_yuzhong_8d",
+        "tour_gl_li_river_cruise"
+      ],
+      "waypoints": 38,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "es",
+      "tts_locale": "es-ES",
+      "pack_id": "kb38-audio-hkmacqgl-flagship-es",
+      "file": "audio-hkmacqgl-flagship.es.v1.json",
+      "sha256": "90898c58817e53dd7098ad0949539ae6f50a322a0ae208efe1a4e280940cfb1a",
+      "tours": [
+        "tour_hk_central_peak",
+        "tour_mo_historic_centre",
+        "tour_cq_yuzhong_8d",
+        "tour_gl_li_river_cruise"
+      ],
+      "waypoints": 38,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "fr",
+      "tts_locale": "fr-FR",
+      "pack_id": "kb38-audio-hkmacqgl-flagship-fr",
+      "file": "audio-hkmacqgl-flagship.fr.v1.json",
+      "sha256": "b10ceca1661b08568e52dec82c18c52b3837abf99fa1d9d387064f60dd7e3066",
+      "tours": [
+        "tour_hk_central_peak",
+        "tour_mo_historic_centre",
+        "tour_cq_yuzhong_8d",
+        "tour_gl_li_river_cruise"
+      ],
+      "waypoints": 38,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ja",
+      "tts_locale": "ja-JP",
+      "pack_id": "kb38-audio-hkmacqgl-flagship-ja",
+      "file": "audio-hkmacqgl-flagship.ja.v1.json",
+      "sha256": "1438e2e1e67d9d2aad4722249446b786729611b28f32fa003fcc63bd5172646b",
+      "tours": [
+        "tour_hk_central_peak",
+        "tour_mo_historic_centre",
+        "tour_cq_yuzhong_8d",
+        "tour_gl_li_river_cruise"
+      ],
+      "waypoints": 38,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ko",
+      "tts_locale": "ko-KR",
+      "pack_id": "kb38-audio-hkmacqgl-flagship-ko",
+      "file": "audio-hkmacqgl-flagship.ko.v1.json",
+      "sha256": "3751cfba2646b10acb53797acf1d9e1c93ba5309ba8771bdd1f5e84e5584c08e",
+      "tours": [
+        "tour_hk_central_peak",
+        "tour_mo_historic_centre",
+        "tour_cq_yuzhong_8d",
+        "tour_gl_li_river_cruise"
+      ],
+      "waypoints": 38,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ru",
+      "tts_locale": "ru-RU",
+      "pack_id": "kb38-audio-hkmacqgl-flagship-ru",
+      "file": "audio-hkmacqgl-flagship.ru.v1.json",
+      "sha256": "9afea813db9a750f219128556172d643658700a7ce51b3d376ffe68a4a3f856d",
+      "tours": [
+        "tour_hk_central_peak",
+        "tour_mo_historic_centre",
+        "tour_cq_yuzhong_8d",
+        "tour_gl_li_river_cruise"
+      ],
+      "waypoints": 38,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "de",
+      "tts_locale": "de-DE",
+      "pack_id": "kb49-audio-tier2-flagship-de",
+      "file": "audio-tier2-flagship.de.v1.json",
+      "sha256": "000eb9eb3478bf63d2f5b54b77a60faea46a1ba68b235a8d79150b013a965321",
+      "tours": [
+        "tour_nj_zijinshan_ming_republic",
+        "tour_zjj_yuanjiajie_tianzishan",
+        "tour_lj_dayan_unesco_mufu",
+        "tour_hrb_central_street_sophia"
+      ],
+      "waypoints": 36,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "es",
+      "tts_locale": "es-ES",
+      "pack_id": "kb49-audio-tier2-flagship-es",
+      "file": "audio-tier2-flagship.es.v1.json",
+      "sha256": "b1d565cfad8cfb8ca53ca5790cb29c0bf39626cae125cd5cfed63cf9afc32774",
+      "tours": [
+        "tour_nj_zijinshan_ming_republic",
+        "tour_zjj_yuanjiajie_tianzishan",
+        "tour_lj_dayan_unesco_mufu",
+        "tour_hrb_central_street_sophia"
+      ],
+      "waypoints": 36,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "fr",
+      "tts_locale": "fr-FR",
+      "pack_id": "kb49-audio-tier2-flagship-fr",
+      "file": "audio-tier2-flagship.fr.v1.json",
+      "sha256": "a47a9598b43f396ec0459cb9883b967da3f7d873650e4e762c2945d9881e1617",
+      "tours": [
+        "tour_nj_zijinshan_ming_republic",
+        "tour_zjj_yuanjiajie_tianzishan",
+        "tour_lj_dayan_unesco_mufu",
+        "tour_hrb_central_street_sophia"
+      ],
+      "waypoints": 36,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ja",
+      "tts_locale": "ja-JP",
+      "pack_id": "kb49-audio-tier2-flagship-ja",
+      "file": "audio-tier2-flagship.ja.v1.json",
+      "sha256": "45655042abab0146c6242c497c5efb6f1ca0a8fcc0bcf333c4f78de36426c6ac",
+      "tours": [
+        "tour_nj_zijinshan_ming_republic",
+        "tour_zjj_yuanjiajie_tianzishan",
+        "tour_lj_dayan_unesco_mufu",
+        "tour_hrb_central_street_sophia"
+      ],
+      "waypoints": 36,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ko",
+      "tts_locale": "ko-KR",
+      "pack_id": "kb49-audio-tier2-flagship-ko",
+      "file": "audio-tier2-flagship.ko.v1.json",
+      "sha256": "3e4b916546740cd43bcb4c7be6f060da08fc09dce255df3be50537145371a2f4",
+      "tours": [
+        "tour_nj_zijinshan_ming_republic",
+        "tour_zjj_yuanjiajie_tianzishan",
+        "tour_lj_dayan_unesco_mufu",
+        "tour_hrb_central_street_sophia"
+      ],
+      "waypoints": 36,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ru",
+      "tts_locale": "ru-RU",
+      "pack_id": "kb49-audio-tier2-flagship-ru",
+      "file": "audio-tier2-flagship.ru.v1.json",
+      "sha256": "d2a1444a05388920612fdea7e296bc5ca5f50704abe330ceaf103e828432442a",
+      "tours": [
+        "tour_nj_zijinshan_ming_republic",
+        "tour_zjj_yuanjiajie_tianzishan",
+        "tour_lj_dayan_unesco_mufu",
+        "tour_hrb_central_street_sophia"
+      ],
+      "waypoints": 36,
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30"
     }

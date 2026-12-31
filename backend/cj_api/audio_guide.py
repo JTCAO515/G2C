@@ -34,6 +34,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import sys
 from types import MappingProxyType
 from typing import Any, Iterable, Literal, Mapping
 import unicodedata
@@ -62,6 +63,10 @@ AUDIO_GUIDE_CITIES: tuple[str, ...] = (
     'guilin',
     'hongkong',
     'macau',
+    'nanjing',
+    'zhangjiajie',
+    'lijiang',
+    'harbin',
 )
 AUDIO_GUIDE_CITY_ADCODES: Mapping[str, str] = MappingProxyType({
     'beijing': '110000',
@@ -75,6 +80,10 @@ AUDIO_GUIDE_CITY_ADCODES: Mapping[str, str] = MappingProxyType({
     'guilin': '450300',
     'hongkong': '810000',
     'macau': '820000',
+    'nanjing': '320100',
+    'zhangjiajie': '430800',
+    'lijiang': '530700',
+    'harbin': '230100',
 })
 
 EARTH_RADIUS_METERS = 6_371_000.0
@@ -97,6 +106,10 @@ AudioGuideCity = Literal[
     'guilin',
     'hongkong',
     'macau',
+    'nanjing',
+    'zhangjiajie',
+    'lijiang',
+    'harbin',
 ]
 CoordinateSystem = Literal['gcj02', 'wgs84']
 TriggerStatus = Literal[
@@ -340,6 +353,15 @@ _ALLOWED_OFFICIAL_URL_HOSTS: frozenset[str] = frozenset((
     'www.gohk.gov.hk',
     'www.wh.mo',
     'www.macaotourism.gov.mo',
+    # Wave 4 (Nanjing, Zhangjiajie, Lijiang, Harbin)
+    'zschina.nanjing.gov.cn',
+    'www.njiemuseum.com',
+    'www.zhangjiajieuggp.org.cn',
+    'www.zjjtms.com',
+    'www.ljgc517.com',
+    'www.lijiang.gov.cn',
+    'wlt.hlj.gov.cn',
+    'www.hrbicesnow.com',
 ))
 
 _ALLOWED_KB33_OFFICIAL_SOURCE_HOSTS: frozenset[str] = _ALLOWED_OFFICIAL_URL_HOSTS | frozenset((
@@ -404,18 +426,55 @@ _ALLOWED_KB33_OFFICIAL_SOURCE_HOSTS: frozenset[str] = _ALLOWED_OFFICIAL_URL_HOST
     'www.taipavillagemacau.com',
     'antoniomacau.com',
     'lordstow.com',
+    # Wave 4 additional S1/S2 official hosts
+    'english.nanjing.gov.cn',
+    'jw.nanjing.gov.cn',
+    'shuiwu.nanjing.gov.cn',
+    'wlj.nanjing.gov.cn',
+    'www.nanjing.gov.cn',
+    'www.njlyw.cn',
+    'www.enghunan.gov.cn',
+    'www.hunan.gov.cn',
+    'www.zjj.gov.cn',
+    'travel.cnr.cn',
+    'www.lijiang.cn',
+    'www.yn.gov.cn',
+    'ice.hrbicesnow.com',
+    'www.harbin.gov.cn',
+    'www.hlj.gov.cn',
+    'www.news.cn',
 ))
 
 
+@lru_cache(maxsize=1)
+def _unicode_strip_tables() -> tuple[dict[int, None], dict[int, None]]:
+    """Lazily build C-speed `str.translate` deletion maps for Unicode `Cf` and `Mn` categories."""
+    cf_map: dict[int, None] = {}
+    mn_map: dict[int, None] = {}
+    cat = unicodedata.category
+    for cp in range(0x00A0, sys.maxunicode + 1):
+        c = cat(chr(cp))
+        if c == 'Cf':
+            cf_map[cp] = None
+        elif c == 'Mn':
+            mn_map[cp] = None
+    return cf_map, mn_map
+
+
 def _strip_cf_and_canonicalize(value: str) -> str:
-    cleaned = ''.join(ch for ch in value if unicodedata.category(ch) != 'Cf')
+    if value.isascii():
+        return value.replace('`', "'") if '`' in value else value
+    cf_map, mn_map = _unicode_strip_tables()
+    cleaned = value.translate(cf_map)
     folded = unicodedata.normalize('NFKC', cleaned).translate(_APOSTROPHE_FOLD_TABLE).translate(_TRAD_TO_SIMP_TABLE)
     decomposed = unicodedata.normalize('NFKD', folded)
-    without_mn = ''.join(ch for ch in decomposed if unicodedata.category(ch) != 'Mn')
+    without_mn = decomposed.translate(mn_map)
     return unicodedata.normalize('NFKC', without_mn)
 
 
 def _decode_to_fixed_point(value: str) -> str:
+    if '%' not in value and '+' not in value:
+        return value
     current = value
     for _ in range(_MAX_UNQUOTE_ROUNDS):
         decoded = unquote_plus(current)
@@ -431,12 +490,14 @@ def _compliance_forms(value: str) -> tuple[str, str, str]:
     """Return `(base, folded, compact)` normalized forms defeating Cf/NFKC/Trad/percent/separator bypasses."""
     first_pass = _strip_cf_and_canonicalize(value)
     decoded = _decode_to_fixed_point(first_pass)
-    base = _strip_cf_and_canonicalize(decoded).casefold()
+    canonical = first_pass if decoded == first_pass else _strip_cf_and_canonicalize(decoded)
+    base = canonical.casefold()
     folded = _SEPARATOR_FOLD_RE.sub(' ', base).strip()
     compact = _COMPACT_STRIP_RE.sub('', base)
     return base, folded, compact
 
 
+@lru_cache(maxsize=64)
 def _normalize_surface(surface: str) -> str:
     if not isinstance(surface, str):
         return ''
@@ -972,6 +1033,22 @@ _CITY_NAMES_HONGKONG = MappingProxyType({
 _CITY_NAMES_MACAU = MappingProxyType({
     'en': 'Macau', 'zh': '澳门', 'fr': 'Macao', 'ja': 'マカオ',
     'ru': 'Макао', 'es': 'Macao', 'ko': '마카오', 'de': 'Macau',
+})
+_CITY_NAMES_NANJING = MappingProxyType({
+    'en': 'Nanjing', 'zh': '南京', 'fr': 'Nankin', 'ja': '南京',
+    'ru': 'Нанкин', 'es': 'Nankín', 'ko': '난징', 'de': 'Nanjing',
+})
+_CITY_NAMES_ZHANGJIAJIE = MappingProxyType({
+    'en': 'Zhangjiajie', 'zh': '张家界', 'fr': 'Zhangjiajie', 'ja': '張家界',
+    'ru': 'Чжанцзяцзе', 'es': 'Zhangjiajie', 'ko': '장자제', 'de': 'Zhangjiajie',
+})
+_CITY_NAMES_LIJIANG = MappingProxyType({
+    'en': 'Lijiang', 'zh': '丽江', 'fr': 'Lijiang', 'ja': '麗江',
+    'ru': 'Лицзян', 'es': 'Lijiang', 'ko': '리장', 'de': 'Lijiang',
+})
+_CITY_NAMES_HARBIN = MappingProxyType({
+    'en': 'Harbin', 'zh': '哈尔滨', 'fr': 'Harbin', 'ja': 'ハルビン',
+    'ru': 'Харбин', 'es': 'Harbin', 'ko': '하얼빈', 'de': 'Harbin',
 })
 
 
@@ -2457,8 +2534,8 @@ def get_audio_guide_pack(
 
 
 # ---------------------------------------------------------------------------
-# 4. Curated Museum-Grade 11-City Corpus (31 Tours · 264 Waypoints) +
-#    Flagship Top 3 True 8-Language Broadcast Sidecars (28 Waypoints × 6 Langs)
+# 4. Curated Museum-Grade 15-City Corpus (39 Tours · 336 Waypoints) +
+#    15-City Flagship True 8-Language Broadcast Sidecars (138 Waypoints × 6 Langs)
 #    Read-only loader from `knowledge/audio-guides/` + offline bundle builder
 # ---------------------------------------------------------------------------
 
@@ -2469,11 +2546,34 @@ DEFAULT_KB33_AUDIO_GUIDES_ROOT = Path(__file__).resolve().parents[2] / 'knowledg
 KB33_DEFAULT_EXIT_HYSTERESIS_METERS = 35.0
 
 FLAGSHIP_I18N_SIDECAR_LOCALES: tuple[str, ...] = ('de', 'es', 'fr', 'ja', 'ko', 'ru')
-FLAGSHIP_8LANG_TOUR_IDS: frozenset[str] = frozenset((
-    'tour_bj_forbidden_city',
-    'tour_sh_bund',
-    'tour_xa_terracotta_warriors',
-))
+FLAGSHIP_I18N_SIDECAR_GROUPS: tuple[tuple[str, frozenset[str]], ...] = (
+    ('audio-flagship-top3', frozenset((
+        'tour_bj_forbidden_city',
+        'tour_sh_bund',
+        'tour_xa_terracotta_warriors',
+    ))),
+    ('audio-cdgzhz-flagship', frozenset((
+        'tour_cd_panda_base',
+        'tour_gz_shamian_yongqing',
+        'tour_hz_west_lake',
+        'tour_su_humble_administrator',
+    ))),
+    ('audio-hkmacqgl-flagship', frozenset((
+        'tour_hk_central_peak',
+        'tour_mo_historic_centre',
+        'tour_cq_yuzhong_8d',
+        'tour_gl_li_river_cruise',
+    ))),
+    ('audio-tier2-flagship', frozenset((
+        'tour_nj_zijinshan_ming_republic',
+        'tour_zjj_yuanjiajie_tianzishan',
+        'tour_lj_dayan_unesco_mufu',
+        'tour_hrb_central_street_sophia',
+    ))),
+)
+FLAGSHIP_8LANG_TOUR_IDS: frozenset[str] = frozenset(
+    tid for _, group_tours in FLAGSHIP_I18N_SIDECAR_GROUPS for tid in group_tours
+)
 TTS_LOCALE_BY_LANGUAGE: Mapping[str, str] = MappingProxyType({
     'en': 'en-US',
     'zh': 'zh-CN',
@@ -2486,10 +2586,10 @@ TTS_LOCALE_BY_LANGUAGE: Mapping[str, str] = MappingProxyType({
 })
 
 _KB33_WIKIDATA_SOURCE_RE = re.compile(r'^wikidata:Q\d+$')
-_KB33_TOUR_ID_RE = re.compile(r'^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo)_[a-z0-9_]+$')
-_KB33_WAYPOINT_ID_RE = re.compile(r'^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo)_[a-z0-9]+_[0-9]{2}$')
+_KB33_TOUR_ID_RE = re.compile(r'^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb)_[a-z0-9_]+$')
+_KB33_WAYPOINT_ID_RE = re.compile(r'^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb)_[a-z0-9]+_[0-9]{2}$')
 _INTERNAL_CODE_TRAVELER_RE = re.compile(
-    r'(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[12]\b(?![0-9])|合规红线|医疗红线|\(G2C\))',
+    r'(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[123]\b(?![0-9])|合规红线|医疗红线|\(G2C\)|\bCodex\b|主库|本卡|置信度|置\s*null|待复核)',
     re.IGNORECASE,
 )
 _KB33_MACHINE_HEADER_KEYS: frozenset[str] = frozenset((
@@ -2562,6 +2662,14 @@ KB33_TOUR_OFFICIAL_PORTALS: Mapping[str, str] = MappingProxyType({
     'tour_hk_temple_yaumatei': 'https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Temple+Street+Night+Market',
     'tour_mo_historic_centre': 'https://www.wh.mo/en/content/visitor/',
     'tour_mo_taipa_coloane': 'https://www.macaotourism.gov.mo/en/sightseeing/museums-and-galleries/taipa-houses',
+    'tour_nj_zijinshan_ming_republic': 'https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html',
+    'tour_nj_fuzimiao_qinhuai_keju': 'https://www.njiemuseum.com/',
+    'tour_zjj_yuanjiajie_tianzishan': 'https://www.zhangjiajieuggp.org.cn/',
+    'tour_zjj_tianmen_skyway_999': 'https://www.zjjtms.com/',
+    'tour_lj_dayan_unesco_mufu': 'https://www.ljgc517.com/',
+    'tour_lj_shuhe_tea_horse_road': 'https://www.lijiang.gov.cn/',
+    'tour_hrb_central_street_sophia': 'https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml',
+    'tour_hrb_songhua_ice_world': 'https://www.hrbicesnow.com/',
 })
 
 _CITY_NAMES_BY_CITY: Mapping[str, Mapping[str, str]] = MappingProxyType({
@@ -2576,6 +2684,10 @@ _CITY_NAMES_BY_CITY: Mapping[str, Mapping[str, str]] = MappingProxyType({
     'guilin': _CITY_NAMES_GUILIN,
     'hongkong': _CITY_NAMES_HONGKONG,
     'macau': _CITY_NAMES_MACAU,
+    'nanjing': _CITY_NAMES_NANJING,
+    'zhangjiajie': _CITY_NAMES_ZHANGJIAJIE,
+    'lijiang': _CITY_NAMES_LIJIANG,
+    'harbin': _CITY_NAMES_HARBIN,
 })
 
 KB33_SCRIPT_FALLBACK_NOTICE_I18N: Mapping[str, str] = MappingProxyType({
@@ -2661,6 +2773,16 @@ KB33_MOBILITY_MODE_LABELS_I18N: Mapping[str, Mapping[str, str]] = MappingProxyTy
         'es': 'A pie + transporte',
         'ko': '도보 + 대중교통',
         'de': 'Zu Fuß + ÖPNV',
+    }),
+    'walking_plus_cableway': MappingProxyType({
+        'en': 'Walking + Cableway',
+        'zh': '步行 + 高山索道',
+        'fr': 'Marche + téléphérique',
+        'ja': '徒歩＋ロープウェイ',
+        'ru': 'Пешком + канатная дорога',
+        'es': 'A pie + teleférico',
+        'ko': '도보 + 케이블카',
+        'de': 'Zu Fuß + Seilbahn',
     }),
     'ferry_and_walking': MappingProxyType({
         'en': 'Ferry + Walking',
@@ -2917,11 +3039,12 @@ class KB33I18nTourOverlay:
     ticket_notice: str
     start_point: str
     end_point: str
+    commercial_disclosure: str
 
 
 @dataclass(frozen=True)
 class KB33I18nSidecar:
-    """Validated broadcast-grade localization sidecar covering the Top 3 flagship tours."""
+    """Validated broadcast-grade localization sidecar covering all 15 cities' flagship tours."""
     language: str
     tts_locale: str
     pack_id: str
@@ -2929,6 +3052,8 @@ class KB33I18nSidecar:
     commercial_disclosure: str
     tours_by_id: Mapping[str, KB33I18nTourOverlay]
     waypoints_by_id: Mapping[str, KB33I18nWaypointOverlay]
+    pack_ids: tuple[str, ...] = ()
+    file_digests: Mapping[str, str] = field(default_factory=lambda: MappingProxyType({}))
 
 
 @dataclass(frozen=True)
@@ -2949,7 +3074,7 @@ class KB33CityPack:
 
 @dataclass(frozen=True)
 class KB33AudioGuideCorpus:
-    """Immutable, fail-closed process-cached 11-city + 8-language flagship audio guide corpus."""
+    """Immutable, fail-closed process-cached 15-city + 15-flagship true 8-language audio guide corpus."""
     root: Path
     corpus_sha256: str
     i18n_sha256: str
@@ -3062,9 +3187,20 @@ def _assert_no_internal_codes_traveler_text(obj: Any, *, _depth: int = 0) -> Non
 def _validate_kb33_text_compliance(obj: Any) -> None:
     blobs: list[str] = []
     _collect_strings_recursive(obj, blobs)
-    _check_text_blobs_for_adr_0018(blobs)
-    for blob in blobs:
-        assert_no_ios_audio_steering('ios_native', blob)
+    for blob in set(blobs):
+        if not blob:
+            continue
+        base, folded, compact = _compliance_forms(blob)
+        for raw_term, term_folded, term_compact in _NORMALIZED_OTA_BUNDLE_PATTERNS:
+            if (term_folded and term_folded in folded) or (term_compact and term_compact in compact):
+                raise AudioGuideComplianceError(f'adr_0018_forbidden_ticket_or_ota_term: {raw_term!r}')
+        if '票' in base and (
+            _AFFIRMATIVE_INCLUDES_TICKET_ZH_RE.search(base) or _AFFIRMATIVE_INCLUDES_TICKET_ZH_RE.search(compact)
+        ):
+            raise AudioGuideComplianceError("adr_0018_forbidden_ticket_or_ota_term: '含门票'")
+        for raw_term, term_folded, term_compact in _NORMALIZED_STEERING_PATTERNS:
+            if (term_folded and term_folded in folded) or (term_compact and term_compact in compact):
+                raise AudioGuideComplianceError(f'apple_3_1_1_steering_prohibited: {raw_term!r}')
     _assert_no_internal_codes_traveler_text(obj)
 
 
@@ -3321,6 +3457,7 @@ def _parse_kb33_i18n_sidecar(
     raw_bytes: bytes,
     source_name: str,
     expected_lang: str,
+    expected_tour_ids: frozenset[str],
     tours_by_id: Mapping[str, KB33Tour],
     waypoints_by_id: Mapping[str, KB33Waypoint],
 ) -> KB33I18nSidecar:
@@ -3364,7 +3501,7 @@ def _parse_kb33_i18n_sidecar(
         if not isinstance(t, Mapping):
             raise AudioGuideError(f'kb33_i18n_invalid_tour: {source_name}')
         tid = t.get('tour_id')
-        if not isinstance(tid, str) or tid not in FLAGSHIP_8LANG_TOUR_IDS or tid in parsed_tours:
+        if not isinstance(tid, str) or tid not in expected_tour_ids or tid in parsed_tours:
             raise AudioGuideError(f'kb33_i18n_unexpected_or_duplicate_tour: {tid!r}')
         master_tour = tours_by_id.get(tid)
         if master_tour is None or t.get('city') != master_tour.city or t.get('waypoint_count') != master_tour.waypoint_count:
@@ -3388,16 +3525,17 @@ def _parse_kb33_i18n_sidecar(
             ticket_notice=str(t.get('ticket_notice', '')).strip(),
             start_point=str(t.get('start_point', '')).strip(),
             end_point=str(t.get('end_point', '')).strip(),
+            commercial_disclosure=disclosure,
         )
         if not all((overlay.title, overlay.subtitle, overlay.ticket_notice, overlay.start_point, overlay.end_point)):
             raise AudioGuideError(f'kb33_i18n_blank_tour_field: {tid}')
         parsed_tours[tid] = overlay
 
-    if set(parsed_tours.keys()) != set(FLAGSHIP_8LANG_TOUR_IDS):
+    if set(parsed_tours.keys()) != set(expected_tour_ids):
         raise AudioGuideError(f'kb33_i18n_incomplete_flagship_tours: {source_name}')
 
     expected_wp_ids = {
-        wid for wid, wp in waypoints_by_id.items() if wp.tour_id in FLAGSHIP_8LANG_TOUR_IDS
+        wid for wid, wp in waypoints_by_id.items() if wp.tour_id in expected_tour_ids
     }
     parsed_wps: dict[str, KB33I18nWaypointOverlay] = {}
     for wp in raw_wps:
@@ -3408,7 +3546,8 @@ def _parse_kb33_i18n_sidecar(
             raise AudioGuideError(f'kb33_i18n_unexpected_or_duplicate_waypoint: {wid!r}')
         master_wp = waypoints_by_id[wid]
         if (
-            wp.get('tour_id') != master_wp.tour_id
+            wp.get('master_entry_id') != master_wp.entry_id
+            or wp.get('tour_id') != master_wp.tour_id
             or wp.get('city') != master_wp.city
             or wp.get('order') != master_wp.order
             or wp.get('estimated_listen_sec') != master_wp.estimated_listen_sec
@@ -3452,14 +3591,17 @@ def _parse_kb33_i18n_sidecar(
     if set(parsed_wps.keys()) != expected_wp_ids:
         raise AudioGuideError(f'kb33_i18n_incomplete_flagship_waypoints: {source_name}')
 
+    pack_id = str(doc.get('pack_id', ''))
     return KB33I18nSidecar(
         language=expected_lang,
         tts_locale=tts_locale,
-        pack_id=str(doc.get('pack_id', '')),
+        pack_id=pack_id,
         sha256=sha256,
         commercial_disclosure=disclosure,
         tours_by_id=MappingProxyType(parsed_tours),
         waypoints_by_id=MappingProxyType(parsed_wps),
+        pack_ids=(pack_id,),
+        file_digests=MappingProxyType({source_name: sha256}),
     )
 
 
@@ -3490,13 +3632,47 @@ def _load_kb33_corpus_uncached(root: Path, *, require_index: bool = True) -> KB3
                     raise AudioGuideError(f'kb33_duplicate_waypoint_id_across_cities: {wp.waypoint_id}')
                 waypoints_by_id[wp.waypoint_id] = wp
 
-    # Load and strictly verify all 6 flagship Top-3 broadcast i18n sidecars via O_RDONLY | O_NOFOLLOW.
+    # Load and strictly verify all 24 flagship broadcast i18n sidecars (4 waves × 6 languages) via O_RDONLY | O_NOFOLLOW.
     i18n_sidecars: dict[str, KB33I18nSidecar] = {}
+    sidecar_records_by_file: dict[str, tuple[str, int]] = {}
     for lang in FLAGSHIP_I18N_SIDECAR_LOCALES:
-        sidecar_filename = f'audio-flagship-top3.{lang}.v1.json'
-        sidecar_bytes = _read_regular_kb33_file_bytes(root, resolved_root, sidecar_filename)
-        i18n_sidecars[lang] = _parse_kb33_i18n_sidecar(
-            sidecar_bytes, sidecar_filename, lang, tours_by_id, waypoints_by_id
+        merged_tours: dict[str, KB33I18nTourOverlay] = {}
+        merged_wps: dict[str, KB33I18nWaypointOverlay] = {}
+        lang_pack_ids: list[str] = []
+        lang_file_digests: dict[str, str] = {}
+        primary_disclosure = ''
+        for prefix, expected_tour_ids in FLAGSHIP_I18N_SIDECAR_GROUPS:
+            sidecar_filename = f'{prefix}.{lang}.v1.json'
+            sidecar_bytes = _read_regular_kb33_file_bytes(root, resolved_root, sidecar_filename)
+            parsed = _parse_kb33_i18n_sidecar(
+                sidecar_bytes, sidecar_filename, lang, expected_tour_ids, tours_by_id, waypoints_by_id
+            )
+            if not primary_disclosure:
+                primary_disclosure = parsed.commercial_disclosure
+            lang_pack_ids.append(parsed.pack_id)
+            lang_file_digests[sidecar_filename] = parsed.sha256
+            sidecar_records_by_file[sidecar_filename] = (parsed.sha256, len(parsed.waypoints_by_id))
+            for tid, tov in parsed.tours_by_id.items():
+                if tid in merged_tours:
+                    raise AudioGuideError(f'kb33_i18n_duplicate_tour_across_waves: {tid}')
+                merged_tours[tid] = tov
+            for wid, wov in parsed.waypoints_by_id.items():
+                if wid in merged_wps:
+                    raise AudioGuideError(f'kb33_i18n_duplicate_waypoint_across_waves: {wid}')
+                merged_wps[wid] = wov
+        lang_combined_sha = hashlib.sha256(
+            '\n'.join(f'{fn}:{lang_file_digests[fn]}' for fn in sorted(lang_file_digests)).encode('utf-8')
+        ).hexdigest()
+        i18n_sidecars[lang] = KB33I18nSidecar(
+            language=lang,
+            tts_locale=TTS_LOCALE_BY_LANGUAGE[lang],
+            pack_id=lang_pack_ids[0],
+            sha256=lang_combined_sha,
+            commercial_disclosure=primary_disclosure,
+            tours_by_id=MappingProxyType(merged_tours),
+            waypoints_by_id=MappingProxyType(merged_wps),
+            pack_ids=tuple(lang_pack_ids),
+            file_digests=MappingProxyType(lang_file_digests),
         )
 
     geofence_stops: list[AudioGuideStop] = []
@@ -3519,8 +3695,8 @@ def _load_kb33_corpus_uncached(root: Path, *, require_index: bool = True) -> KB3
     ).hexdigest()
     i18n_sha256 = hashlib.sha256(
         '\n'.join(
-            f'audio-flagship-top3.{lang}.v1.json:{i18n_sidecars[lang].sha256}'
-            for lang in sorted(FLAGSHIP_I18N_SIDECAR_LOCALES)
+            f'{fname}:{sidecar_records_by_file[fname][0]}'
+            for fname in sorted(sidecar_records_by_file)
         ).encode('utf-8')
     ).hexdigest()
 
@@ -3551,17 +3727,17 @@ def _load_kb33_corpus_uncached(root: Path, *, require_index: bool = True) -> KB3
             ):
                 raise AudioGuideError(f'kb33_index_city_entry_mismatch: {city}')
         idx_sidecars = idx_doc.get('i18n_sidecars')
-        if not isinstance(idx_sidecars, list) or len(idx_sidecars) != len(FLAGSHIP_I18N_SIDECAR_LOCALES):
+        if not isinstance(idx_sidecars, list) or len(idx_sidecars) != len(sidecar_records_by_file):
             raise AudioGuideError('kb33_index_i18n_sidecars_mismatch')
         sidecars_by_file = {s.get('file'): s for s in idx_sidecars if isinstance(s, Mapping)}
-        for lang in FLAGSHIP_I18N_SIDECAR_LOCALES:
-            srec = sidecars_by_file.get(f'audio-flagship-top3.{lang}.v1.json')
+        for fname, (expected_sha, expected_wps) in sidecar_records_by_file.items():
+            srec = sidecars_by_file.get(fname)
             if (
                 not isinstance(srec, Mapping)
-                or srec.get('sha256') != i18n_sidecars[lang].sha256
-                or srec.get('waypoints') != len(i18n_sidecars[lang].waypoints_by_id)
+                or srec.get('sha256') != expected_sha
+                or srec.get('waypoints') != expected_wps
             ):
-                raise AudioGuideError(f'kb33_index_i18n_entry_mismatch: {lang}')
+                raise AudioGuideError(f'kb33_index_i18n_entry_mismatch: {fname}')
     elif require_index:
         raise AudioGuideError('kb33_missing_index_manifest')
 
@@ -3591,7 +3767,7 @@ def load_kb33_audio_guide_corpus(
     root: Path | None = None,
     require_index: bool = True,
 ) -> KB33AudioGuideCorpus:
-    """Load and verify the frozen 11-city + 8-language flagship audio guide corpus (zero network, fail-closed).
+    """Load and verify the frozen 15-city + 15-flagship true 8-language audio guide corpus (zero network, fail-closed).
 
     Only the default trusted production root uses the process-level cache; any custom `root` bypasses
     the global cache to prevent cache poisoning or eviction.
@@ -3672,9 +3848,8 @@ def _serialize_kb33_waypoint(
     available_locales = (
         list(SUPPORTED_AUDIO_GUIDE_LOCALES)
         if (i18n_sidecars is not None and wp.tour_id in FLAGSHIP_8LANG_TOUR_IDS and all(
-            wp.waypoint_id in i18n_sidecars[loc].waypoints_by_id
+            loc in i18n_sidecars and wp.waypoint_id in i18n_sidecars[loc].waypoints_by_id
             for loc in FLAGSHIP_I18N_SIDECAR_LOCALES
-            if loc in i18n_sidecars
         ))
         else ['en', 'zh']
     )
@@ -3764,9 +3939,8 @@ def _serialize_kb33_tour(
     available_locales = (
         list(SUPPORTED_AUDIO_GUIDE_LOCALES)
         if (i18n_sidecars is not None and tour.tour_id in FLAGSHIP_8LANG_TOUR_IDS and all(
-            tour.tour_id in i18n_sidecars[loc].tours_by_id
+            loc in i18n_sidecars and tour.tour_id in i18n_sidecars[loc].tours_by_id
             for loc in FLAGSHIP_I18N_SIDECAR_LOCALES
-            if loc in i18n_sidecars
         ))
         else ['en', 'zh']
     )
@@ -3806,8 +3980,8 @@ def _serialize_kb33_tour(
         'ticket_notice_en': tour.ticket_notice_en,
         'ticket_notice_zh': tour.ticket_notice_zh,
         'commercial_disclosure': (
-            sidecar.commercial_disclosure
-            if sidecar is not None
+            tour_overlay.commercial_disclosure
+            if tour_overlay is not None
             else (
                 city_pack.compliance['commercial_disclosure_zh']
                 if is_zh
@@ -3863,7 +4037,7 @@ def list_kb33_audio_tours(
     env: Mapping[str, str] | None = None,
     root: Path | None = None,
 ) -> list[dict[str, Any]]:
-    """List curated deep tours (31 tours across 11 cities; true 8-lang on Top 3 flagship routes). Fails closed when switch enforced."""
+    """List curated deep tours (39 tours across 15 cities; true 8-lang on all 15 city flagship routes). Fails closed when switch enforced."""
     unlocked = _validate_bool_flag(is_unlocked, 'is_unlocked')
     with_waypoints = _validate_bool_flag(include_waypoints, 'include_waypoints')
     if enforce_switch:
@@ -3899,7 +4073,7 @@ def get_kb33_audio_tour(
     env: Mapping[str, str] | None = None,
     root: Path | None = None,
 ) -> dict[str, Any]:
-    """Return one curated deep tour with all waypoints by `tour_id` (true 8-lang on flagship 3 routes, safe EN fallback elsewhere)."""
+    """Return one curated deep tour with all waypoints by `tour_id` (true 8-lang on all 15 flagship routes, safe EN fallback elsewhere)."""
     unlocked = _validate_bool_flag(is_unlocked, 'is_unlocked')
     if enforce_switch:
         require_audio_guide_enabled(env)
@@ -3925,7 +4099,7 @@ def get_kb33_geofence_stops(
     tour_id: str | None = None,
     root: Path | None = None,
 ) -> tuple[AudioGuideStop, ...]:
-    """Return immutable tuple of geofence-enabled waypoints projected locally (139 across 11 cities; HK/MO unshifted WGS-84)."""
+    """Return immutable tuple of geofence-enabled waypoints projected locally (165 across 15 cities; HK/MO unshifted WGS-84)."""
     norm_city = _validate_city_param(city) if city is not None else None
     norm_tour_id = _validate_tour_id_param(tour_id) if tour_id is not None else None
     corpus = load_kb33_audio_guide_corpus(root=root)
@@ -3971,7 +4145,7 @@ def build_audio_guide_offline_pack(
     env: Mapping[str, str] | None = None,
     root: Path | None = None,
 ) -> dict[str, Any]:
-    """Build a deterministic, checksummed offline city audio guide pack across any of the 11 cities."""
+    """Build a deterministic, checksummed offline city audio guide pack across any of the 15 cities."""
     unlocked = _validate_bool_flag(is_unlocked, 'is_unlocked')
     with_flagship = _validate_bool_flag(include_flagship_packs, 'include_flagship_packs')
     if enforce_switch:

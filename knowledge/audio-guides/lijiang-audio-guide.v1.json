@@ -1,0 +1,1385 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb33-audio-guide-lijiang",
+  "city": "lijiang",
+  "city_zh": "丽江",
+  "city_en": "Lijiang",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide created for Go2China. Lijiang Old Town heritage maintenance fees, Mufu Palace tickets, Wangu Pavilion tickets, and craft workshop fees are NOT included, and zero third-party partner or commission links appear in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含丽江古城维护费、木府门票、狮子山万古楼门票及非遗手作体验费，严格遵守商业中立原则，零合作返佣及第三方购票外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_lj_dayan_unesco_mufu",
+      "city": "lijiang",
+      "title_zh": "丽江大研古城 UNESCO 水系、木府与纳西东巴文字深度漫步",
+      "title_en": "Lijiang Old Town UNESCO Canals, Mufu Palace & Living Dongba Script",
+      "subtitle_zh": "从黑龙潭玉泉源头与大水车无城墙之谜出发，沿玉河水系破译三眼井生态智慧、四方街引水洗街与东巴象形文字造纸术，走进“北有故宫、南有木府”的土司王府并登狮子山俯瞰万家青瓦",
+      "subtitle_en": "Trace UNESCO-listed Dayan Old Town from Black Dragon Pool's spring headwaters and the twin waterwheels through Three-Eyed Wells, Sifangjie's canal-flushing market, and living Dongba pictographs into Mufu Palace and Lion Hill.",
+      "primary_place_id": "pl_lj_dayan_old_town",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含丽江古城维护费（按现行新规 50 元 / 365 天有效，黑龙潭等核验点按规查验）、木府门票或万古楼门票。大研古城街巷全天 24 小时开放，强烈建议清晨 07:30–09:30 出发避开商业人潮，随身携带护照原件。",
+      "ticket_notice_en": "Independent GPS audio guide only — Lijiang's 50-CNY (365-day) Old Town heritage maintenance fee, Mufu Palace admission, and Wangu Pavilion admission are NOT included, with zero reseller links. Dayan streets are open 24/7; start early between 07:30 and 09:30 for quiet cobblestone charm and carry your passport.",
+      "recommended_duration_min": 210,
+      "walking_distance_km": 3.8,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "waypoint_count": 9,
+      "total_audio_sec": 994,
+      "start_point_zh": "黑龙潭公园（玉泉源头得月楼倒影处）与古城口大水车",
+      "start_point_en": "Black Dragon Pool Spring Headwaters & Dayan Old Town Twin Waterwheels",
+      "end_point_zh": "狮子山制高点万古楼观景台（俯瞰古城青瓦与玉龙雪山）",
+      "end_point_en": "Lion Hill Wangu Pavilion Panorama over Dayan & Jade Dragon Snow Mountain",
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/",
+        "https://www.lijiang.gov.cn/",
+        "https://travel.cnr.cn/dj/20250718/t20250718_527269265.shtml"
+      ]
+    },
+    {
+      "tour_id": "tour_lj_shuhe_tea_horse_road",
+      "city": "lijiang",
+      "title_zh": "束河古镇茶马古道历史漫步：千年马帮集镇、青龙桥与九鼎龙潭",
+      "title_en": "Shuhe Ancient Town & Tea Horse Road: Caravan Bridges, Leather Craft & Dragon Springs",
+      "subtitle_zh": "走进世界文化遗产丽江古城核心组成部分“绍坞”束河古镇，踏过明代青龙桥四百年马蹄印，穿行束河四方街、大觉宫茶马古道博物馆、皮匠坡手工业巷与九鼎龙潭清泉，北望白沙与玉龙雪山",
+      "subtitle_en": "Explore UNESCO-inscribed Shuhe ('Village Beneath High Peaks'), crossing 400-year-old hoof-polished flagstones on Qinglong Bridge to the Tea Horse Road Museum, Cobbler's Slope, crystal Jiuding Dragon Pool, and snow-peak pastures.",
+      "primary_place_id": "pl_lj_shuhe_ancient_town",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含往返束河交通费或镇内个别独立院落展陈费用。束河古镇街区现行免收大门票全天自由出入；镇内大觉宫明代壁画展厅室内严禁使用闪光灯或违规拍照，请穿防滑平底鞋慢行五花石板路。",
+      "ticket_notice_en": "Independent GPS audio guide only — taxi transfers and any optional private workshop fees are NOT included, with zero partner links. Shuhe Ancient Town's lanes are free to enter all day; wear non-slip flat shoes on polished breccia cobblestones and strictly obey no-photography rules inside Ming mural halls.",
+      "recommended_duration_min": 180,
+      "walking_distance_km": 3.2,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "waypoint_count": 9,
+      "total_audio_sec": 991,
+      "start_point_zh": "束河古镇南门与茶马迎宾广场",
+      "start_point_en": "Shuhe Ancient Town South Gate & Tea Horse Caravan Welcome Plaza",
+      "end_point_zh": "束河北部田园雪山观景带（远眺白沙古镇与玉龙雪山十三峰）",
+      "end_point_en": "Shuhe Northern Pastoral Viewpoint toward Baisha & Jade Dragon Snow Mountain",
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/",
+        "https://www.lijiang.gov.cn/",
+        "https://www.yn.gov.cn/"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.lijiang.dayan_unesco_mufu.01_black_dragon_pool_dongba_memory",
+      "waypoint_id": "wp_lj_dy_01",
+      "tour_id": "tour_lj_dayan_unesco_mufu",
+      "domain": "audio_guides",
+      "subtopic": "black_dragon_pool_yuquan_headwaters_dongba_unesco_memory",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 1,
+      "place_id": "pl_lj_black_dragon_pool",
+      "candidate_place_id": null,
+      "title_zh": "黑龙潭玉泉源头：雪山镜面倒影、古城水脉总开关与东巴活态文字",
+      "title_en": "Black Dragon Pool Headwaters: Snow-Peak Reflections & Living Dongba Script",
+      "summary_zh": "在大研古城北侧象山脚下的黑龙潭（玉泉公园）启程，欣赏五孔锁翠桥、得月楼与海拔 5596 米玉龙雪山的传世倒影，寻访滋养整座世界遗产古城的泉源与东巴文化博物馆。",
+      "summary_en": "Begin at spring-fed Black Dragon Pool north of Dayan to capture the classic reflection of Moon-Embracing Pavilion and 5,596-meter Jade Dragon Snow Mountain—the living water source of Lijiang and home to the Dongba Culture Museum.",
+      "coordinates": {
+        "lat": 26.887608,
+        "lng": 100.233275,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q4920688"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "清晨步入黑龙潭公园西岸锁翠桥前，正对水面中央的三层飞檐“得月楼”及其背后巍峨耸立的玉龙雪山主峰扇子陡收听序幕。",
+      "walking_cue_en": "Stand along the western shore of Black Dragon Pool facing the five-arched stone bridge and three-story Moon-Embracing Pavilion, where calm morning water mirrors Jade Dragon Snow Mountain.",
+      "script_en": "Welcome to Lijiang—perched two thousand four hundred meters high on the sunlit northwestern Yunnan plateau where towering Hengduan snow peaks descend toward lush subtropical valleys! Before we step into the busy cobblestone maze of Dayan Old Town, pause right here at its tranquil, crystal-clear life-giver: Black Dragon Pool, known classically since the Qing Dynasty as Yuquan, the Jade Spring! Look out across the glass-calm water past the five-arched stone Suocui Bridge and the graceful upturned eaves of Deyue Lou—Moon-Embracing Pavilion: on crisp, windless winter and spring mornings, the jagged five-thousand-five-hundred-ninety-six-meter glacier crown of Jade Dragon Snow Mountain fifteen kilometers north floats upside-down in this spring basin like an ink-and-jade painting on silk! Even more vital than the world-famous postcard reflection is the hydraulic miracle bubbling quietly beneath the surface. Every single canal, stone bridge, and courtyard stream inside UNESCO-listed Lijiang Old Town begins right here where subterranean karst springs burst out from the limestone foot of Elephant Hill, converging into the clear Jade River flowing south! Tucked along this shaded shoreline sits the Dongba Culture Museum, safeguarding ancient manuscripts inscribed on UNESCO's Memory of the World Register in 2003: Naxi ritual scriptures brushed in Dongba pictographs—the only complete pictographic writing system still actively read and chanted by living priests anywhere on Earth today! Follow the Jade River footpath ten minutes south out the park gate to meet the twin wooden waterwheels at Dayan Old Town's northern entrance.",
+      "script_zh": "欢迎来到海拔两千四百米的滇西北高原明珠——丽江！在一头扎进大研古城纵横交错的石板街巷之前，我们特意选择从古城的生命源头——象山脚下的“黑龙潭公园”（古称玉泉公园）开启今天的世遗漫步！请在西岸凭栏远眺：五孔石拱“锁翠桥”与三层重檐“得月楼”静立碧波中央，每逢晴朗无风的清晨，北侧十五公里外海拔五千五百九十六米的玉龙雪山主峰扇子陡银装素裹，连同古桥飞阁一齐清晰倒映在澄澈潭水之中，构成中国西南最富盛名的传世风光画卷！比风景更关键的，是脚下涌动的地理密码：整座丽江世界文化遗产古城之所以能绵延八百年“家家流水、户户垂杨”，其水系命脉总开关正在眼前这泓自象山石灰岩层深处昼夜喷涌而出的地下泉群——泉水汇成“玉河”向南奔流入城，才孕育出灵动温润的水韵大研！潭畔还坐落着纳西东巴文化博物馆，珍藏着二零〇三年正式列入联合国教科文组织《世界记忆名录》的古纳西东巴文典籍——这是当今地球上唯一仍在被东巴智者活态书写与诵读的完整象形文字体系！现在请顺着清澈的玉河水岸向南步行约十分钟，抵达大研古城北口大水车。",
+      "insider_fact_or_story_en": "Black Dragon Pool's karst springs supply the Jade River canal network feeding Dayan Old Town, while its lakeside museum safeguards Naxi Dongba pictographic manuscripts inscribed on UNESCO's Memory of the World Register in 2003.",
+      "family_kid_hook_en": "Ask kids to look upside down in the pond water on a calm morning—they can catch a giant snowy dragon mountain, a stone bridge, and a palace tower all swimming together right among the fish!",
+      "photo_spot_tip_en": "Arrive between 07:30 and 08:45 before morning breezes ripple the pond and before midday clouds wrap Jade Dragon Snow Mountain's summit.",
+      "applicability": {
+        "who": "Photographers, early risers, and cultural travelers beginning the Dayan Old Town water-system walk",
+        "when": "Open daily ~07:30–21:00; crisp winter and spring mornings deliver the clearest snow-peak reflections",
+        "conditions": [
+          "Park admission itself is free, though staff at the gate may verify the municipal Lijiang Old Town Heritage Maintenance Fee payment voucher (50 CNY valid 365 days under the 2025 regulation; carry passport)",
+          "Flat 800-meter shaded streamside walk connects Black Dragon Pool south Gate straight to Dayan Old Town's Twin Waterwheels"
+        ],
+        "limitations": [
+          "Late dry-season spring droughts occasionally lower spring levels at the pool",
+          "At 2,400m altitude, walk unhurriedly on your first morning in Lijiang and wear high-SPF sun protection"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/",
+        "https://travel.cnr.cn/dj/20250718/t20250718_527269265.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage List #811 (inscribed 1997): Old Town of Lijiang, highlighting the Yuquan (Black Dragon Pool) water supply system feeding Dayan's canals and 354 bridges."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang Old Town scenic portal covering Yuhe water ecology, Dongba heritage, and visitor management."
+        },
+        {
+          "url": "https://travel.cnr.cn/dj/20250718/t20250718_527269265.shtml",
+          "publisher": "China National Radio (citing Lijiang Municipal Government Regulation)",
+          "tier": "S2",
+          "excerpt": "Official report on Lijiang's 2025 Heritage Maintenance Fee regulation setting the fee at 50 CNY per person valid for 365 days."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.dayan_unesco_mufu.02_yuhe_waterwheel_unwalled_city_riddle",
+      "waypoint_id": "wp_lj_dy_02",
+      "tour_id": "tour_lj_dayan_unesco_mufu",
+      "domain": "audio_guides",
+      "subtopic": "yuhe_plaza_waterwheels_why_lijiang_has_no_city_walls",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 2,
+      "place_id": "pl_lj_dayan_old_town",
+      "candidate_place_id": null,
+      "title_zh": "玉河广场大水车：一分为三的千年水网与“木字加框便成困”的无城墙之谜",
+      "title_en": "Twin Waterwheels & Jade River Split: Why Lijiang Never Built a City Wall",
+      "summary_zh": "站在大研古城北口标志性双大水车与玉河分水口前，看一脉玉河如何在此分流为西河、中河、东河穿街入户，并揭开中国历代名城中唯独丽江不筑城墙的汉字拆字密码。",
+      "summary_en": "Stand before Dayan's creaking twin wooden waterwheels where the Jade River splits into West, Middle, and East canals, and solve the calligraphy riddle behind why Lijiang alone refused to build defensive city walls.",
+      "coordinates": {
+        "lat": 26.8667,
+        "lng": 100.2333,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q65964838"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "来到大研古城北入口玉河广场，站在缓缓转动的两座巨型木制大水车与挂满木牌的许愿长廊前，低头观察脚下玉河分流口收听。",
+      "walking_cue_en": "Stop at Yuhe Square at the northern entrance of Dayan Old Town, facing the two turning wooden waterwheels and looking down at the stone weir splitting the Jade River.",
+      "script_en": "Listen to the rhythmic splash of those two giant wooden waterwheels turning at Yuhe Square—the unmistakable northern gateway into Dayan Old Town, inscribed as a UNESCO World Cultural Heritage site in December 1997! Look straight down into the crystal stream rushing past the stone weir at your feet. Right here, engineers eight centuries ago during the late Song and early Yuan dynasties divided the single Jade River into three main arteries—the West River, Middle River, and East River—which branch further into dozens of capillary stone channels crossed by three hundred fifty-four stone and timber bridges, threading fresh snow-spring water beneath almost every courtyard threshold in town! Now look all around the town perimeter and ask a fascinating historical riddle: every major imperial city in ancient China—from Xi'an and Beijing to Nanjing and nearby Dali—wrapped itself inside massive defensive walls. Why did Lijiang, seat of powerful Naxi hereditary chieftains for over four hundred years, NEVER build a city wall? The answer lies in a brilliant piece of Chinese character wordplay! In 1382, founding Ming Emperor Zhu Yuanzhang admired the loyalty of the Naxi ruler A-Jia A-De so deeply that he bestowed upon the ruling clan part of his own surname character Zhu—giving them the Chinese surname Mu, meaning Wood or Tree! Draw a four-sided city wall box around the character Mu for tree, and it instantly turns into the character Kun—meaning trapped, besieged, and suffocated! Refusing to trap their destiny inside walls kept Lijiang open to caravan trade from Tibet, Sichuan, and Yunnan—follow Dongdajie canal southward right into that open web!",
+      "script_zh": "听那两座巨型木制大水车掬水倾泻的潺潺声响——你已站在大研古城最负盛名的北大门“玉河广场”！一九九七年十二月，联合国教科文组织正式将丽江古城列入《世界遗产名录》，而整座古城赖以成名的水利奇迹，恰恰就在你脚下这处不起眼的石砌分水堰上演：自宋末元初建城伊始，纳西先民便在此顺应地势将北来的玉河一分为三——化作西河、中河与东河三大干渠，再如毛细血管般分叉出无数支渠穿墙过院，架起三百五十四座石木小桥，造就“城依水存，水随城流”的高原江南！此时请环顾四周抛出一个极有趣的历史之谜：从西安、北京、南京到近邻大理，中国古代重镇无不修筑高墙深池自卫，为何唯独统治丽江四百余年的纳西木氏土司，从始至终不肯修筑一道城墙？谜底竟藏在一个精妙绝伦的汉字拆字掌故里！明洪武十五年（公元一三八二年），纳西首领阿甲阿得率先归附大明，朱元璋大喜之下将自己“朱”姓砍去一撇一横，钦赐其汉姓为树木的“木”！试想一下：倘若在“木”字四周筑起一圈四四方方的城墙“囗”，合在一起岂不瞬间变成了困顿受制、插翅难飞的“困”字！正因打破了封闭城垣的束缚，丽江才得以敞开胸怀吸纳藏、白、汉各族马帮商旅。请顺着中河与东大街石板路向南漫步入城！",
+      "insider_fact_or_story_en": "Granted the imperial surname 'Mu' (meaning wood or tree) by Ming founder Zhu Yuanzhang in 1382, Lijiang's Naxi rulers famously avoided building a perimeter city wall because enclosing the character Mu inside a four-sided box radical spells 'Kun'—meaning trapped and besieged!",
+      "family_kid_hook_en": "Draw a cross-and-branches tree character ('Mu') in the air with your finger, then draw a square box wall around it—kids love learning that putting a tree inside a box spells 'TRAPPED' in Chinese, which is why this whole town has zero castle walls!",
+      "photo_spot_tip_en": "Frame the turning wooden twin waterwheels early in the morning with red Dongba wish-plaques in the foreground and Jade Dragon Snow Mountain gleaming behind the tiled roofs to the north.",
+      "applicability": {
+        "who": "All first-time visitors entering Dayan Old Town",
+        "when": "Open 24/7; 07:30–09:00 offers peaceful waterwheel photos before tour groups gather at Yuhe Square",
+        "conditions": [
+          "Motor vehicles and bicycles are strictly prohibited inside Dayan Old Town's cobblestone streets",
+          "Look at the wooden wind-chime corridor beside the waterwheels covered in handwritten Dongba pictograph blessings"
+        ],
+        "limitations": [
+          "Rolling suitcases bounce roughly across five-color breccia flagstones—use perimeter hotel drop-offs if carrying heavy bags",
+          "Yuhe Square is the busiest meeting hub in town from 10:00 to 21:00"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 notes that Lijiang Old Town uniquely lacked formal defensive city walls while developing an ingenious triple-branch canal system across 354 bridges."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang Old Town administration portal detailing Yuhe Square, the West/Middle/East canal division, and Mu chieftain history."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.dayan_unesco_mufu.03_dongdajie_three_eyed_wells_wuhuashi",
+      "waypoint_id": "wp_lj_dy_03",
+      "tour_id": "tour_lj_dayan_unesco_mufu",
+      "domain": "audio_guides",
+      "subtopic": "dongdajie_wuhuashi_breccia_and_naxi_three_eyed_wells",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 3,
+      "place_id": "pl_lj_dayan_old_town",
+      "candidate_place_id": null,
+      "title_zh": "东大街五花石与三眼井：一眼饮水、二眼洗菜、三眼浣衣的生态契约",
+      "title_en": "Five-Color Flagstones & Three-Eyed Wells: Naxi Gravity-Fed Water Ethics",
+      "summary_zh": "脚踏雨季不泥、旱季不扬尘的五彩角砾岩“五花石”古道走过东大街并拐入小巷“三眼井”，看纳西先民如何利用地势落差串联三池，践行延续数百年的社区零污染用水公约。",
+      "summary_en": "Walk Dongdajie's rain-polished five-color breccia flagstones and duck into a quiet side lane to inspect a traditional Naxi Three-Eyed Well—three gravity-stepped basins separating drinking, vegetable washing, and laundry.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "沿东大街向南慢步，低头细看脚下镶嵌彩色碎石纹理的五花石板，并在路边或支巷口顺指示牌观察三级阶梯相连的纳西“三眼井”时收听。",
+      "walking_cue_en": "Stroll south down Dongdajie examining the speckled multicolored flagstones underfoot, then pause beside one of the signposted stepped stone Three-Eyed Wells tucked into the side alleys.",
+      "script_en": "Look straight down at the glistening stones beneath your shoes as you walk down Dongdajie! Notice how these paving slabs are not uniform grey granite, but mosaics of warm rust-red, ochre, cream, and slate angular pebbles cemented together by ancient mountain pressure? Locals call this geological breccia Wuhuashi—Five-Flower Stone! Quarried from nearby foothills for seven centuries and polished mirror-smooth by millions of horse hooves and leather soles, Wuhuashi has a prized physical superpower on this rainy highland plateau: it drains monsoon downpours without turning muddy, and stays cool and dust-free through dry winter sunshine—though be extra careful after rain when its glossy surface turns delightfully slick! Now peek down any quiet residential lane beside the canal to spot one of Lijiang's proudest grassroots ecological inventions: Sanyanjing, a Three-Eyed Well! Whenever an underground natural spring surfaces inside a neighborhood, Naxi masons never lock it behind one private wall; instead, they build three linked stone basins stepping gently downhill by gravity. The highest basin where pure spring water bubbles directly out of the earth is strictly reserved for drinking water and brewing tea; overflow spills automatically through a stone notch into the middle basin for rinsing fresh vegetables; and that water cascades down into the third, lowest basin for washing clothes before returning cleanly to the canal! Zero pumps, zero wasted water, and centuries of neighborly self-discipline guided by Naxi nature worship—keep following the stream right into Sifangjie!",
+      "script_zh": "沿着正对雪山轴线的东大街向南漫步，请先低头细看脚下被岁月打磨得温润如玉的石板路面！你会发现它们并非单调的青灰花岗岩，而是天然镶嵌着绛红、浅黄、乳白与黛青棱角砾石的彩色角砾岩，丽江人亲切地称它为“五花石”！七八百年来，马帮铁蹄与行人布鞋将五花石磨出了琥珀般的光泽，它在高原气候下拥有“雨季不泥泞、旱季不扬尘”的绝佳物理特性——唯独雨后初湿时滑如油脂，漫步其上切记放慢脚步。此时不妨顺着街旁古巷标识探头看一眼纳西族最令人叹服的社区生态智慧结晶——“三眼井”！每当街巷深处有天然地下泉眼涌出，纳西工匠绝不筑高墙独占，而是顺应微小的地面高差，依序砌出上、中、下三口阶梯相连的石池：最上方泉水直接涌出的第一眼池绝对洁净，专供邻里挑水饮用煎茶；漫溢的活水经石槽流入低一级的第二眼池，专供洗菜淘米；二池溢水再跌入最低处的第三眼池，专供浆洗衣服，最后排入排水沟渠！无需一度电泵，不浪费一滴清泉，千百年来没有锁头与罚单，全凭纳西东巴文化中将大自然视作人类同胞兄弟“署神”的敬畏公约自觉守护。继续前行，前方豁然开朗处便是古城心脏四方街！",
+      "insider_fact_or_story_en": "Naxi Dongba cosmology reveres 'Shu'—the spirit of nature—as humanity's half-brother, inspiring Lijiang's gravity-stepped Three-Eyed Wells where drinking, vegetable rinsing, and laundry follow strict upstream-to-downstream etiquette.",
+      "family_kid_hook_en": "Show kids the three connected stone pools of a Three-Eyed Well and quiz them on the neighborhood rule: Top pool for drinking tea, middle pool for washing carrots, bottom pool for scrubbing socks—never mix up Pool One and Pool Three!",
+      "photo_spot_tip_en": "Shoot low along the wet morning Wuhuashi cobblestones on Dongdajie looking back north—on clear days, Jade Dragon Snow Mountain rises directly centered at the end of the timber street!",
+      "applicability": {
+        "who": "Walkers interested in sustainable urban engineering, geology, and living Naxi community life",
+        "when": "Accessible 24/7; early morning around 07:30–08:30 still catches local elders drawing fresh water or rinsing greens at residential Three-Eyed Wells",
+        "conditions": [
+          "Multiple historic Three-Eyed Wells (such as Guangyi Lane and Xinyi Street alleys) remain active inside Dayan Old Town",
+          "Wear grippy rubber-soled walking shoes—polished Wuhuashi breccia can be very slippery when wet"
+        ],
+        "limitations": [
+          "Never dip hands, wash shoes, or toss coins into the upper drinking-water basin of any Three-Eyed Well",
+          "Keep voices soft when exploring narrow residential side alleys where local Naxi families live"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 commends Lijiang's vernacular water distribution structures, multi-basin culinary/washing wells, and local breccia stone paving."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang heritage administration profile on Three-Eyed Wells (Sanyanjing) water conservation customs and Wuhuashi streets."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.dayan_unesco_mufu.04_sifangjie_hydraulic_street_washing",
+      "waypoint_id": "wp_lj_dy_04",
+      "tour_id": "tour_lj_dayan_unesco_mufu",
+      "domain": "audio_guides",
+      "subtopic": "sifangjie_square_street_tea_horse_hub_sluice_street_flushing",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 4,
+      "place_id": "pl_lj_dayan_old_town",
+      "candidate_place_id": null,
+      "title_zh": "四方街中心广场：滇藏茶马交易心脏与“放水冲街”自洁水力学",
+      "title_en": "Sifangjie Market Square: Tea Horse Caravan Hub & Self-Washing Streets",
+      "summary_zh": "站上形似官印的大研古城交通枢纽“四方街”，想象当年藏区皮毛药材与滇南普洱茶在此易货的盛况，揭秘西河高渠落闸漫水、自动冲刷整片广场石板缝隙的百年环卫奇观。",
+      "summary_en": "Stand in trapezoidal Sifangjie—for centuries the trading clearinghouse of the Yunnan-Tibet Tea Horse Road—and discover the ingenious Ming-dynasty sluice system that floods the cobblestones clean on command.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "步入六条石板主街放射交汇的梯形中心广场“四方街”，先观察广场西侧略高于地面石板的西河水道与木闸槽，再环顾四周二层走马转角木楼收听。",
+      "walking_cue_en": "Step into the open trapezoidal stone plaza of Sifangjie where six main cobblestone lanes converge, looking toward the slightly elevated West River canal along the western edge.",
+      "script_en": "You have arrived at the beating commercial heart around which every street in Dayan radiates like spokes on a wheel: Sifangjie, Square Street! Shaped like a slightly trapezoidal imperial seal covering roughly four hundred square meters, this open flagstone clearing served from the Ming Dynasty onward as the indispensable high-altitude clearinghouse of the Yunnan-Tibet Tea Horse Road! Picture the sensory spectacle here two hundred years ago: bronze mule bells clanging as Tibetan horsemen led hardy mountain ponies laden with wool, musk, and snow-mountain medicinal herbs down from Shangri-La, trading face-to-face with Bai and Han merchants hauling compressed cakes of southern Yunnan Pu'er tea, salt, brown sugar, and hand-hammered Lijiang copper kettles! With hundreds of pack mules stomping through this square every single morning, how did old Lijiang keep its marketplace spotless without modern street-sweeper trucks? Walk over to the western edge of the square and check the elevation of the West River canal! Builders deliberately engineered the canal bed slightly HIGHER than the center of Sifangjie and graded the square in a subtle turtle-shell slope toward the Middle River on the east! Every afternoon after market stalls closed, shopkeepers simply dropped wooden sluice planks across the upper West River: clear canal water brimmed smoothly over the stone curb, sheeting across every breccia crack in Sifangjie and flushing dust straight into the eastern drain channel! Often around midday or afternoon, Naxi elders in sheepskin capes still gather right here for traditional circle dancing—next, duck southeast toward Kegong Archway and a fragrant Dongba paper workshop!",
+      "script_zh": "欢迎踏入整座大研古城六条主街如蛛网般放射交汇的绝对中心——“四方街”！这片占地约四百平方米、略呈梯形宛如一方知府大印的五花石广场，自明清以来便是滇藏川“茶马古道”最繁忙的高原国际贸易心脏！不妨闭眼想象两百年前的清晨盛景：清脆悠扬的铜马铃响彻街巷，康巴藏族汉子赶着驮满羊毛、麝香与雪山虫草贝母的骡马队自北南下，与从普洱、思茅运来紧压茶饼、食盐红糖，以及本地打制红铜火锅皮具的纳西、白族商号在四周二层木楼铺面间议价易货！一个极富生活智慧的工程问题随之而来：每天上百匹骡马商队在此装卸踩踏，古人没有现代高压洒水车，如何保持集市清洁无臭？请立刻走到广场西侧边缘看一眼“西河”的水位高度！你会惊叹当年匠人的神机妙算：西河河床被刻意筑得比四方街地面略高一截，而整片广场石板则呈微拱龟背坡度向东侧更低的“中河”倾斜！昔日每日午后散市，商户只需在西河石桥槽口插下木闸板拦水，清澈湍急的河水便会漫出石栏，如一张透明水毯均匀漫流冲刷整座广场的每一道石缝，将尘土杂物顺坡卷入东侧沟渠，顷刻洁净如新！如今白日广场上常有身披“披星戴月”羊皮披肩的纳西阿妈围圈打跳；接下来请向东南步入科贡坊与东巴纸坊！",
+      "insider_fact_or_story_en": "By setting the West River canal higher than Sifangjie's gently sloped flagstones, Ming-era builders created a gravity-powered 'self-washing plaza': dropping a wooden sluice board sheets clean water across the entire market square.",
+      "family_kid_hook_en": "Look closely at the traditional Naxi grandmothers' black-and-white sheepskin capes during daytime circle dances—the seven embroidered round discs across their backs represent the seven stars of the Big Dipper ('wearing the stars and moon')!",
+      "photo_spot_tip_en": "Climb to a second-floor teahouse balcony overlooking Sifangjie—or visit at 07:45 right after dawn mist—to capture all six radiating cobblestone lanes meeting the double-tiered Naxi timber arcades.",
+      "applicability": {
+        "who": "All visitors to Dayan Old Town",
+        "when": "Open 24/7; traditional Naxi circle dancing ('datiao') often takes place spontaneously during daytime/early afternoon in good weather",
+        "conditions": [
+          "Central orientation landmark—if you ever lose your bearings in Lijiang's winding lanes, remember an old local rule: walk upstream to exit north, walk downstream toward the markets!",
+          "Free public plaza with heritage signage"
+        ],
+        "limitations": [
+          "Late evening bar noise in nearby Bar Street (Xinhua Street) grows loud after 20:30—head south toward Mufu and Qiyi Street for authentic heritage calm",
+          "Join Naxi circle dances respectfully by following elders' simple three-step rhythm without blocking inner leaders"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 highlights Sifangjie as the historic commercial nucleus of Lijiang Old Town served by its hydraulic street-cleaning canal design."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang Old Town administration chronicle detailing Sifangjie's Tea Horse Road market role and traditional 'releasing water to wash the street' (fangshui xijie) engineering."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.dayan_unesco_mufu.05_dongba_paper_living_pictographs",
+      "waypoint_id": "wp_lj_dy_05",
+      "tour_id": "tour_lj_dayan_unesco_mufu",
+      "domain": "audio_guides",
+      "subtopic": "dongba_bark_papermaking_and_1400_living_pictographs",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 5,
+      "place_id": "pl_lj_dongba_paper_craft",
+      "candidate_place_id": null,
+      "title_zh": "科贡坊与东巴纸坊：荛花树皮“纸寿千年”与活着的东巴象形文字",
+      "title_en": "Kegong Lane & Dongba Paper Mill: Thousand-Year Bark Paper & Pictographs",
+      "summary_zh": "穿过纪念纳西学子科举连捷的“科贡坊”来到七一街/光义街片区非遗东巴纸坊，触摸以高山荛花树皮古法舂捣抄制、天然防虫的“东巴纸”，现场解码一千四百余个活态东巴象形字。",
+      "summary_en": "Walk past Kegong Archway into an authentic Naxi Dongba papermaking workshop to feel thick, naturally insect-proof alpine bark paper and decode the world's last living 1,400-character pictographic script.",
+      "coordinates": null,
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "自四方街东南穿过三层木牌楼“科贡坊”走向七一街/光义街一带悬挂古法木框晒纸板的“东巴纸坊”门前，观察湿纸浆抄纸槽与竹笔东巴文书法时收听。",
+      "walking_cue_en": "Pass through the three-tiered Kegong Archway southeast of Sifangjie toward the Qiyi Street / Guangyi Street Dongba Paper workshops where handmade bark sheets dry on wooden boards.",
+      "script_en": "Stepping southeast from Sifangjie through the three-story Kegong Archway—built to celebrate Naxi scholars from the Yang family who triumphed in Qing imperial civil examinations—you immediately sense Lijiang's remarkable dual literacy: Naxi intellectuals mastered classical Chinese poetry at court while simultaneously preserving their own ancient indigenous wisdom through Dongba priests! Pause outside one of the heritage Dongba Paper Workshops along Qiyi or Guangyi Street, where wooden drying boards lean in the mountain sun and vats of creamy plant pulp scent the courtyard air. Unlike fragile bamboo or rice paper that silverfish devour over decades, authentic Naxi Dongba paper—praised across China as Paper That Lives a Thousand Years—is crafted entirely from the fibrous inner bark of a high-altitude alpine shrub called Wikstroemia lichiangensis, known locally as Raohua! Because Raohua bark contains mild natural plant toxins, skilled artisans boil, pound, pour, and sun-press the pulp across over a dozen hand steps into thick, ivory-textured sheets that bookworms and moths instinctively refuse to bite—keeping sacred Dongba scriptures crisp for five hundred years! Even more magical is the script brushed onto that paper with sharpened bamboo pens: roughly one thousand four hundred expressive pictographs where flying birds, snow peaks, dancing figures, and flowing rivers combine with subtle phonetic cues to record Naxi creation epics, astronomy, and ecological law! Watch a resident Dongba calligrapher sketch a single joyous symbol before continuing south down Gumengkou Lane straight to the vermilion gates of Mufu Palace!",
+      "script_zh": "从四方街东南侧穿过纪念清代纳西族杨氏一门三举人的三层木构“科贡坊”，你立刻就能触摸到丽江最独特的一体两面文化性格：纳西族一方面积极研习中原儒学诗词、科甲鼎盛，另一方面又由世代传承的“东巴”（纳西语意为智者）完整守护着本民族最古老的灵魂密码！请在七一街或光义街畔挂满晒纸木板的非遗“东巴纸坊”门前停步：空气中飘散着淡淡的高山植物清香，匠人正用木槌反复舂捣乳白色的纤维纸浆。普通宣纸或竹纸历经百年极易遭蠹虫啃噬霉变，为何纳西东巴古籍却能“纸寿千年”、历经数百年依然柔韧如初？秘诀全在于它独一无二的原料——生长于海拔两三千米高山灌丛中的瑞香科植物“丽江荛花”树皮！荛花内皮本身含有微量的天然植物毒性，经浸泡、蒸煮、洗涤、舂浆、浇纸、晒干压光等十余道国家级非遗古法工序制成的东巴纸，厚实如羊皮、正反皆可书写，且天生令书虫白蚁退避三舍！更令人着迷的是东巴智者用削尖竹笔在纸上绘写的“东巴象形文字”——全套约一千四百个单字，日月星辰、雪山流水、飞鸟起舞皆跃然纸上，是目前全球唯一仍能完整记录创世史诗《创世纪》与天文历法的活态象形文字！品味过纸墨匠心，请继续南行直抵辉煌的木氏土司王府“木府”！",
+      "insider_fact_or_story_en": "Listed as China National Intangible Cultural Heritage, Naxi Dongba paper uses alpine Wikstroemia (Raohua) bark whose natural mild toxicity repels insects for centuries, preserving ~1,400 living Dongba pictographs.",
+      "family_kid_hook_en": "Ask the workshop calligrapher to show kids how Dongba pictographs draw real pictures for words—a wavy line with droplets means 'river,' a smiling stick-person dancing under the sun means 'joy,' and a peaked triangle topped with snow means 'Jade Dragon Mountain'!",
+      "photo_spot_tip_en": "Capture the warm mountain sunlight backlighting rows of wet handmade bark-paper sheets drying on slanted wooden frames alongside bamboo-pen Dongba calligraphy scrolls.",
+      "applicability": {
+        "who": "Culture lovers, families, and travelers looking for authentic non-mass-produced Lijiang intangible heritage",
+        "when": "Workshops along Qiyi/Guangyi lanes typically open daily ~09:00–21:30",
+        "conditions": [
+          "Browsing open-door papermaking demonstrations is generally free; optional hands-on sheet-pouring or custom calligraphy carries posted craft fees",
+          "Look for rough natural bark fibers embedded in real handmade Dongba paper rather than smooth factory-printed notebooks"
+        ],
+        "limitations": [
+          "Audio guide only; optional hands-on papermaking craft fees are NOT included and zero merchant commission links are used",
+          "Raw Raohua bark sap before boiling is mildly irritating to skin—only touch finished washed pulp under artisan guidance"
+        ]
+      },
+      "official_sources": [
+        "https://www.lijiang.cn/article/9904009.html",
+        "https://www.ljgc517.com/",
+        "https://whc.unesco.org/en/list/811/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.lijiang.cn/article/9904009.html",
+          "publisher": "Lijiang Official Municipal Media Network (Lijiang.cn)",
+          "tier": "S2",
+          "excerpt": "Official municipal cultural feature on Lijiang Old Town's Dongba Paper Workshops, Raohua bark papermaking craft, and Naxi Dongba pictographic heritage."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official heritage administration overview of national intangible cultural heritage workshops preserved inside Dayan Old Town."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 cites the synthesis of Han Confucian learning (such as Kegong Archway) and indigenous Naxi Dongba traditions across Lijiang."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.dayan_unesco_mufu.06_zhongyi_archway_mufu_palace_gate",
+      "waypoint_id": "wp_lj_dy_06",
+      "tour_id": "tour_lj_dayan_unesco_mufu",
+      "domain": "audio_guides",
+      "subtopic": "zhongyi_stone_archway_mufu_palace_xu_xiake_1639",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 6,
+      "place_id": "pl_lj_mufu_palace",
+      "candidate_place_id": null,
+      "title_zh": "忠义石牌坊与木府朱门：徐霞客笔下“宫室之丽，拟于王者”的土司紫禁城",
+      "title_en": "Zhongyi Archway & Mufu Gate: The Naxi Chieftains' Miniature Forbidden City",
+      "summary_zh": "站在明万历皇帝钦赐的巨型四柱石雕“忠义”牌坊与天子呼来御书广场前，仰望背靠狮子山、坐西朝东的丽江木氏土司衙署“木府”，读懂二十二代世袭土司镇守滇西北边疆的政治智慧。",
+      "summary_en": "Stand on the stone plaza between the imperial Ming Zhongyi ('Loyalty & Righteousness') Archway and the crimson portals of Mufu Palace, which famed 1639 explorer Xu Xiake compared to an emperor's court.",
+      "coordinates": {
+        "lat": 26.87267,
+        "lng": 100.23293,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q11092976"
+      },
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "步入木府门前开阔的石板广场，一面仰望东侧高耸入云的四柱三门“忠义”石牌坊，一面转向西侧红墙金钉、背倚苍翠狮子山的木府正门收听。",
+      "walking_cue_en": "Step onto the broad flagstone square outside Mufu Palace, looking back east at the towering carved-stone Zhongyi Archway and west toward the crimson palace gates backed by Lion Hill.",
+      "script_en": "Suddenly the cozy residential scale of Lijiang explodes into sweeping imperial grandeur! Behind you towers the magnificent four-pillar carved stone archway inscribed Zhongyi—Loyalty and Righteousness—bestowed by Ming Wanli imperial decree after Lijiang's hereditary Naxi chieftain Mu Zeng donated tens of thousands of taels of silver from local mines to fund Ming border defense! Turn around now and behold Mufu—the Palace of the Mu Clan—celebrated across Yunnan by the saying, In the north stands Beijing's Forbidden City; in the south stands Lijiang's Mufu! For twenty-two generations across nearly five centuries under the Yuan, Ming, and early Qing Tusi chieftaincy system, the Mu rulers governed this strategic frontier crossroad linking Han China, Tibet, and Southeast Asia. When China's greatest travel geographer, Xu Xiake, arrived as Mu Zeng's honored houseguest in 1639, he stood breathless right here and wrote in his diary that the palace splendor rivaled that of a reigning monarch! Check your compass before stepping through the crimson palace gate and notice a subtle masterstroke of political survival: Beijing's Forbidden City faces strictly north-to-south, the cosmic axis reserved solely for the Son of Heaven. Even at the zenith of their frontier wealth, the clever Mu chieftains oriented Mufu strictly WEST-TO-EAST—backing into Lion Hill to face the rising sun, proving to Ming court inspectors that they never dared usurp imperial north-south prerogative! Purchase your ticket at the official booth and step inside the Council Hall courtyard!",
+      "script_zh": "穿出曲折幽深的古巷，眼前骤然豁然开朗，一股皇家宫苑般的磅礴气势扑面而来！先看广场东侧那座四柱三门、镂空雕满瑞兽麒麟的高大石牌坊（一九九六年丽江大地震后按明代原制精工重立）——横额高悬明神宗万历皇帝钦赐的“忠义”二字，只因当年木氏第十三代土司木增主动捐献巨额白银充作明廷辽东边饷，深得朝廷倚重！再转身正对西侧朱门金钉、红墙宫灯的宏伟建筑群——这便是民间盛赞“北有故宫，南有木府”的丽江木氏土司王府！在元、明至清初改土归流前长达四百七十余年的岁月里，木氏家族世袭二十二代土司镇守滇川藏咽喉要冲；明崇祯十二年（公元一六三九年），大旅行家徐霞客应土司木增之邀造访此地，在《徐霞客游记》中留下了震撼千古的惊叹：“宫室之丽，拟于王者！”迈入大门前，请先打开你的方向感注意一个藏着顶级政治生存智慧的朝向细节：北京紫禁城坐北朝南，那是唯有中原天子方能独享的“南面称尊”皇权轴线；木氏土司虽富甲滇西、宫室华美，却极具分寸地将整座木府设计为“坐西朝东”——背靠巍峨狮子山、面向东方紫气朝阳，既避开了僭越皇权的政治忌讳，又暗合纳西族迎日纳福的传统！请在官方售票处购票入府，步入第一重殿宇议事厅！",
+      "insider_fact_or_story_en": "Visited by famed Ming explorer Xu Xiake in 1639 ('palace splendor rivaling a king'), Mufu Palace deliberately sits on a west-to-east axis rather than the emperor's north-to-south axis to demonstrate frontier loyalty to the Ming throne.",
+      "family_kid_hook_en": "Point out the four stone lions guarding the Zhongyi Archway and the palace doors—ask kids to check which direction the palace faces at sunrise (straight east toward the morning sun so the Beijing emperor would never get jealous!).",
+      "photo_spot_tip_en": "Stand beneath the stone span of Zhongyi Archway shooting straight west so the carved stone beams frame Mufu's sweeping crimson gates with green Lion Hill rising directly behind the roofs.",
+      "applicability": {
+        "who": "All visitors to Dayan Old Town interested in Ming architecture, frontier politics, and Naxi Tusi history",
+        "when": "Exterior square open 24/7; Mufu Palace Museum open daily ~09:00–17:30 (verify last-entry time at gate)",
+        "conditions": [
+          "Exterior Zhongyi Archway plaza is free; entering Mufu Palace halls and climbing its internal Lion Hill path requires an official Mufu admission ticket",
+          "Mufu often offers complimentary bilingual or Mandarin docent tours included inside the gate—our GPS guide lets you explore deeper at your own pace"
+        ],
+        "limitations": [
+          "Audio guide only; Mufu Palace admission ticket is NOT included",
+          "Most timber halls inside Mufu were scientifically reconstructed in 1996–1999 on authentic Ming stone foundations following the 19th-century wars and 1996 Lijiang earthquake"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/",
+        "https://www.lijiang.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 highlights the hereditary Mu Tusi administration's central architectural influence blending Central Plains palatial forms with Bai and Naxi craftsmanship."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang Old Town scenic portal covering Mufu Palace (Lijiang Old Town Museum), Zhongyi Archway, and Xu Xiake's 1639 chronicle."
+        },
+        {
+          "url": "https://www.lijiang.gov.cn/",
+          "publisher": "Lijiang Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal history of Lijiang's Mu Tusi era and post-1996 World Bank heritage reconstruction of Mufu."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.dayan_unesco_mufu.07_mufu_council_hall_wanjuanlou",
+      "waypoint_id": "wp_lj_dy_07",
+      "tour_id": "tour_lj_dayan_unesco_mufu",
+      "domain": "audio_guides",
+      "subtopic": "mufu_yishiting_chengxinbaoguo_and_wanjuanlou_multicultural_library",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 7,
+      "place_id": "pl_lj_mufu_palace",
+      "candidate_place_id": null,
+      "title_zh": "木府议事厅与万卷楼：三朝“诚心报国”匾与藏经、儒典、东巴经同阁共藏",
+      "title_en": "Mufu Council Hall & Wanjuanlou: Three Imperial Plaques & Multicultural Library",
+      "summary_zh": "步入高敞庄严的木府核心政殿“议事厅”与紧随其后的藏书阁“万卷楼”，细看明代三位皇帝先后赐予的“诚心报国”匾额，惊叹汉文大藏经、儒家经典与纳西东巴古籍同楼共藏的胸襟。",
+      "summary_en": "Cross the broad courtyard into Mufu's red-pine Council Hall and three-story Wanjuanlou Library, where Confucian classics, Tibetan-Han Buddhist Tripitaka canons, and Naxi Dongba scriptures shared one roof.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "跨过木府仪门与三道汉白玉石桥走上“议事厅”月台，瞻仰殿内鎏金宝座上方的“诚心报国”匾额，随后穿堂步入后院三层木构高阁“万卷楼”前收听。",
+      "walking_cue_en": "Cross the triple marble bridges onto the raised terrace of the Council Hall (Yishiting), view the gilded throne plaques, and step straight behind it to the three-story Wanjuanlou Library.",
+      "script_en": "Crossing three carved white-marble bridges modeled directly on Ming imperial palace etiquette, step onto the broad stone terrace of Yishiting—the grand Council Hall where twenty-two generations of hereditary Mu chieftains held court over civil, judicial, and frontier military affairs! Look up beneath the coffered timber ceiling supported by massive single-trunk Yunnan red-pine pillars: hanging prominently above the tiger-skin-draped chieftain's seat glow three successive imperial plaques reading Chengxin Baoguo—Serving the Country with Sincere Heart—bestowed across three different Ming reigns by the Zhengtong, Chenghua, and Wanli emperors! Now walk straight behind the Council Hall into the serene second courtyard, and watch the mood shift instantly from frontier authority to astonishing intellectual openness: rising three stories high stands Wanjuanlou, the Hall of Ten Thousand Volumes! Unlike many frontier warlords who ruled solely by cavalry and sword, enlightened Mu chieftains—especially the renowned seventeenth-century poet-scholar Mu Zeng, who corresponded personally with Ming literary celebrities and invited geographer Xu Xiake across China to edit his manuscripts—turned this library into an extraordinary multicultural archive! Under one set of upturned eaves, Wanjuanlou housed thousands of Confucian classics and Tang-Song poetry collections from the Central Plains, complete woodblock sets of the Buddhist Tripitaka canon bridging Tibetan and Han traditions, Daoist texts, AND sacred indigenous Naxi Dongba pictographic scrolls! Examine the exquisite Bai-and-Naxi carved phoenix-and-lotus latticework framing the upper balconies, then continue deeper up the rising palace axis toward Hufa Hall and Guangbi Tower!",
+      "script_zh": "跨过仪门内仿照明代皇宫金水桥规制的三座汉白玉石雕小桥，拾级登上宽阔庄重的丹墀月台，眼前这座气宇轩昂的单檐歇山顶大殿，正是历代木氏土司发号施令、升堂议政的权力中枢——“议事厅”！抬头细看整根云南红松巨柱撑起的殿堂中央：铺着虎皮的雕花宝座正上方，高悬着明英宗正统、明宪宗成化、明神宗万历三位大明皇帝先后钦赐的“诚心报国”御书金匾，见证着木氏家族数百年稳固西南边陲的赫赫功勋！穿过议事厅步入第二进院落，画风瞬间由威严军政切换为浓郁书香——拔地三层的重檐木阁“万卷楼”豁然矗立眼前！与世人印象中尚武粗犷的边疆土司截然不同，历代木氏土司极重读书诗文，尤以写出多部汉文诗集、千里致书礼聘徐霞客入滇校书的学者型土司木增最为传奇！当年这座万卷楼堪称中国西南最不可思议的跨文明图书馆：同一座飞檐之下，既珍藏着中原运来的宋元善本儒家经史子集、明万历皇家颁赐的佛教《大藏经》与藏传佛教典籍，更并列供奉着纳西族本土的百卷东巴象形文经书！儒、释、道、藏与纳西东巴多元智慧在此和合共生，连窗棂雀替的木雕也融汇了中原龙凤、白族剑川雕工与纳西日月图腾。接下来请继续沿轴线拾级向西攀升！",
+      "insider_fact_or_story_en": "Scholar-chieftain Mu Zeng (1587–1646) authored multiple classical Chinese poetry anthologies praised by Ming literati and stocked Wanjuanlou Library simultaneously with Confucian classics, Buddhist Tripitaka canons, and Naxi Dongba manuscripts.",
+      "family_kid_hook_en": "Look up at the carved wooden ceiling panels and window lattices around Wanjuanlou—skilled Naxi and Bai woodcarvers chiseled blooming camellias, cranes, and dragons without using iron nails to hold the timber frames together!",
+      "photo_spot_tip_en": "Stand at the eastern threshold of the second courtyard using a wide lens so all three tiered eaves of Wanjuanlou frame neatly against the emerald pine backdrop of Lion Hill rising steeper behind it.",
+      "applicability": {
+        "who": "Visitors touring inside Mufu Palace",
+        "when": "Open daily during Mufu Palace hours (~09:00–17:30)",
+        "conditions": [
+          "Upper floors of Wanjuanlou and side corridors offer elevated views back over Mufu's grey-tiled courtyards",
+          "Timber stairs inside multi-story halls are steep—hold wooden banisters carefully"
+        ],
+        "limitations": [
+          "Smoking is strictly forbidden everywhere inside the all-timber palace complex",
+          "Do not lean weight against delicately carved latticework window screens"
+        ]
+      },
+      "official_sources": [
+        "https://www.ljgc517.com/",
+        "https://whc.unesco.org/en/list/811/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang Old Town administration profile detailing Mufu's 369-meter central axis: Council Hall (Yishiting), Wanjuanlou Library, Hufa Hall, Guangbi Tower, and Sanqing Hall."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 highlights Lijiang's multi-ethnic cultural synthesis across Han, Bai, Tibetan, and Naxi architectural and decorative arts."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.dayan_unesco_mufu.08_mufu_guangbilou_earthquake_rebirth",
+      "waypoint_id": "wp_lj_dy_08",
+      "tour_id": "tour_lj_dayan_unesco_mufu",
+      "domain": "audio_guides",
+      "subtopic": "mufu_369m_rising_axis_guangbilou_1996_earthquake_heritage_rebirth",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 8,
+      "place_id": "pl_lj_mufu_palace",
+      "candidate_place_id": null,
+      "title_zh": "护法殿、光碧楼与三清殿：369 米立体爬山中轴与 1996 震后涅槃奇迹",
+      "title_en": "Guangbi Tower to Sanqing Hall: Climbing Mufu's 369-Meter Mountain Axis & 1996 Rebirth",
+      "summary_zh": "穿过护法殿过街天桥登临光碧楼、玉音楼与半山腰三清殿，体会整座木府 369 米中轴线随狮子山坡步步升高的空间戏剧感，回顾 1996 年大地震后世界银行助力木府重生的保护史话。",
+      "summary_en": "Cross the overhead bridge behind Hufa Hall through Guangbi Tower up to cliffside Sanqing Hall, feeling how Mufu's 369-meter axis climbs straight up Lion Hill and learning how Lijiang's 1996 earthquake catalyzed its UNESCO rebirth.",
+      "coordinates": null,
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "走过护法殿后方的凌空跨街天桥进入后花园“光碧楼”，顺石阶一路攀上半山腰道教“三清殿”回廊俯瞰木府全景屋顶时收听。",
+      "walking_cue_en": "Cross the elevated covered bridge behind Hufa Hall into the rear garden at Guangbi Tower, then climb the stone steps to the hillside balcony of Sanqing Hall overlooking Mufu's cascading roofs.",
+      "script_en": "Feel how your legs have been climbing steadily upward ever since you crossed Mufu's front crimson threshold! Unlike Beijing's Forbidden City spread across flat northern plains, Mufu's three-hundred-sixty-nine-meter central axis merges seamlessly into the steep eastern flank of Lion Hill: you pass Hufa Hall—the inner family council chamber—glide across an elevated covered wooden bridge straight over a living public cobblestone lane below, enter the rear garden gateway of Guangbi Tower and Yuyin Pavilion where court musicians played and imperial edicts were received, and finally climb stone flights into the fragrant ancient cypress woods of Sanqing Hall halfway up the mountain! Pause right on Sanqing Hall's upper wooden veranda and look straight down the cascading river of grey-tiled palace roofs tumbling eastward into Dayan Old Town! Standing here also reveals a moving modern conservation triumph. Most of historic Mufu had burned in nineteenth-century warfare, and on February 3, 1996, a devastating magnitude-seven-point-zero earthquake struck Lijiang! Remarkably, traditional Naxi mortise-and-tenon timber frames across Old Town flexed and survived far better than rigid modern concrete masonry—catching global heritage attention and catalyzing both a landmark World Bank cultural-heritage reconstruction grant to rebuild Mufu faithfully on its authentic Ming foundations AND Lijiang's December 1997 inscription onto the UNESCO World Heritage List! Exit the upper hillside gate of Mufu now and climb the shaded cypress steps five minutes higher to our ultimate summit crown: Wangu Pavilion!",
+      "script_zh": "沿着木府中轴一路向西深入，你一定察觉脚下的台阶正随着山势节节攀升！这正是木府超越平原皇宫的空间绝技——全长三百六十九米的宫殿轴线直接“长”在陡峭的狮子山东坡之上：穿过家政宗族议事的“护法殿”，一道凌空飞架的过街连廊竟直接跨过下方老百姓日常通行的光义街，把前朝衙署与后山园林巧妙缝合；步入徐霞客曾下榻惊叹的“光碧楼”与歌舞接旨的“玉音楼”，再拾级攀上半山古柏掩映的最高殿宇“三清殿”！请站在三清殿二层回廊扶栏东望：脚下一重重青瓦歇山屋顶如阶梯瀑布般自山腰倾泻而下，与远方整座大研古城的万家民居融为一体！站在这里，不能不提一段令世界文化遗产界动容的当代浴火重生史话：木府古建筑群大部分曾毁于清末兵燹，而一九九六年二月三日，丽江更遭遇了里氏七点零级强烈大地震！奇迹在于，大研古城内成千上万栋采用传统穿斗式榫卯木构架的纳西老民居在强震中“墙倒屋不塌”，展现出惊人的抗震韧性，瞬间震动国际遗产保护界——世界银行随即破例拨付专项文化遗产抢救贷款支持丽江按明代原貌科学复建木府，次年一九九七年十二月丽江古城更全票入选《世界遗产名录》！现在请从三清殿后山上山出口继续林间登高五分钟，直达狮子山极顶“万古楼”！",
+      "insider_fact_or_story_en": "When a 7.0-magnitude earthquake hit Lijiang on February 3, 1996, flexible traditional Naxi mortise-and-tenon timber houses survived remarkably intact—prompting World Bank heritage support to restore Mufu ahead of UNESCO's 1997 listing.",
+      "family_kid_hook_en": "Pause on the covered wooden sky-bridge behind Hufa Hall and peek down through the side windows—ordinary townspeople and puppies are walking down a real street right underneath the palace hallway!",
+      "photo_spot_tip_en": "Shoot straight down Mufu's symmetrical spine from the upper wooden veranda of Sanqing Hall so five consecutive courtyard roofs align perfectly toward distant Elephant Hill (Xiangshan) in the east.",
+      "applicability": {
+        "who": "Visitors climbing the upper garden tiers inside Mufu Palace toward Lion Hill",
+        "when": "Open daily during Mufu Palace hours",
+        "conditions": [
+          "Mufu's upper rear exit opens directly onto Lion Hill Park's wooded path just below Wangu Pavilion—saving a long detour back through town alleys",
+          "Pace slowly up the final mountain staircases at 2,450m elevation"
+        ],
+        "limitations": [
+          "Upper garden steps between Yuyin Pavilion and Sanqing Hall are steep stone risers without elevator access",
+          "Keep your Mufu ticket stub handy until exiting the upper Lion Hill turnstile"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/",
+        "https://www.lijiang.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 explicitly commends the earthquake-resistant resilience of Lijiang's traditional Naxi timber-frame architecture demonstrated during the February 1996 earthquake."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang Old Town museum profile detailing Mufu's Hufa Hall, overhead street bridge, Guangbi Tower, Sanqing Hall, and World Bank-supported restoration."
+        },
+        {
+          "url": "https://www.lijiang.gov.cn/",
+          "publisher": "Lijiang Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal record of post-1996 earthquake heritage conservation and UNESCO inscription."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.dayan_unesco_mufu.09_lion_hill_wangu_pavilion_finale",
+      "waypoint_id": "wp_lj_dy_09",
+      "tour_id": "tour_lj_dayan_unesco_mufu",
+      "domain": "audio_guides",
+      "subtopic": "lion_hill_wangu_pavilion_sea_of_grey_tiles_snow_mountain_finale",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 9,
+      "place_id": "pl_lj_dayan_old_town",
+      "candidate_place_id": null,
+      "title_zh": "狮子山万古楼制高点收官：万家青瓦浪潮与玉龙雪山天际交响",
+      "title_en": "Lion Hill & Wangu Pavilion Finale: An Ocean of Grey Tiles Under Snow Peaks",
+      "summary_zh": "登顶大研古城最高点狮子山“万古楼”观景线，俯瞰成千上万座纳西“三坊一照壁、四合五天井”青瓦院落如鱼鳞波浪铺满丽江坝子，北望玉龙雪山皑皑十三峰圆满收官。",
+      "summary_en": "Crown your walk atop wooded Lion Hill beside 33-meter Wangu Pavilion, gazing out over an unbroken ocean of grey-tiled Naxi 'Three-Wing, One-Screen-Wall' courtyards framed by 5,596-meter Jade Dragon Snow Mountain.",
+      "coordinates": {
+        "lat": 26.87385,
+        "lng": 100.23016,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q7967914"
+      },
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "登上狮子山顶五层全木构巨塔“万古楼”观景台（或沿山腰免票观景茶廊凭栏处），向东与向北极目俯瞰连绵无际的古城青瓦屋顶与天边玉龙雪山收听终章。",
+      "walking_cue_en": "Reach the crest of Lion Hill at five-tiered timber Wangu Pavilion (or the open hillside viewing terrace just below), looking out over thousands of grey-tiled Old Town roofs stretching north toward Jade Dragon Snow Mountain.",
+      "script_en": "Take a deep breath of pine-scented mountain air at two thousand four hundred sixty meters atop Lion Hill—named because this forested ridge crouches right behind Dayan like a slumbering guardian lion! Rising thirty-three meters overhead on sixteen massive twenty-two-meter-tall single-trunk Yunnan pine pillars stands Wangu Lou, the Pavilion of Ten Thousand Ages, crowned with dragon-and-Dongba-bird carvings symbolizing eternity—and echoing a Naxi phrase for gazing across the entire ancient basin! Now look out east and north across the sweeping panorama below your railing, and everything you walked through today snaps into one breathtaking masterwork! Stretching across the valley rolls a silver-grey ocean of tens of thousands of hand-laid clay roof tiles—without a single rigid grid avenue or defensive perimeter wall! Notice the signature geometry of almost every courtyard below: Sanfang Yi Zhaobi—Three Timber Wings Facing One Whitewashed Screen Wall! Why did Naxi builders orient that tall white plaster wall facing west-to-east across the courtyard? Because on sunny highland winter afternoons, the white wall acts as a giant passive solar reflector, bouncing warm golden sunlight straight back onto the wooden verandas while blocking fierce mountain winds! And rising thirty kilometers wide across the northern horizon gleams the eternal glacier spine of Jade Dragon Snow Mountain—melting snow into Black Dragon Pool, flowing down three Jade River canals, washing Sifangjie clean, and nurturing eight centuries of living Naxi harmony between mountain, water, and humanity!",
+      "script_zh": "深吸一口海拔两千四百六十米古柏林间清冽纯净的空气——你已成功登顶整座大研古城的最高脊梁“狮子山”！身旁拔地三十三米高的五层全木构重檐巨阁便是“万古楼”（纳西语谐音意为极目眺望古老城邦之地），阁内由十六根高达二十二米的通天整木大柱拔地支撑，藻井绘满两千三百个吉祥图案与东巴神鸟。此刻走到东侧与北侧栏边俯瞰脚下——今天一路走来的所有历史线索，都在这一眼天地大美中拼合成完整巨画！放眼望去，没有呆板棋盘街道，也没有冰冷城墙，成千上万栋青灰小瓦屋顶顺着山势水脉起伏，宛如浩瀚银灰色鱼鳞海浪铺满丽江坝子！仔细俯视脚下四合院格局，那正是纳西民居最经典的“三坊一照壁”：三面双层木楼围合青石天井，正对面立起洁白高耸的粉墙“照壁”——在昼夜温差剧烈的高原冬日午后，这面白色照壁就像天然太阳能反光板，把柔和斜阳反射进木廊堂屋，又替全院挡住凛冽山风！再抬头北望，玉龙雪山十三峰银光耀目：雪山融水化作黑龙潭清泉，分三河穿街入巷、涤荡四方街、滋养东巴纸墨与万家灯火——这便是丽江献给全人类的山水人居诗篇！",
+      "insider_fact_or_story_en": "Naxi 'Sanfang Yi Zhaobi' (Three Timber Wings and One White Screen Wall) courtyards use the tall whitewashed wall as a passive solar reflector bouncing warm afternoon highland sun back into the family verandas.",
+      "family_kid_hook_en": "Challenge kids to look out across the thousands of grey tiled roofs below and see how the curvy rooftops ripple just like scales on the back of a giant friendly dragon sleeping beneath the snow mountains!",
+      "photo_spot_tip_en": "Golden hour thirty minutes before sunset paints the sea of grey Naxi roof tiles warm amber while igniting pink alpenglow across Jade Dragon Snow Mountain to the north.",
+      "applicability": {
+        "who": "All visitors crowning their Dayan Old Town heritage tour",
+        "when": "Daytime for snow-mountain clarity or late afternoon sunset into blue-hour lantern illumination",
+        "conditions": [
+          "Lion Hill summit park & Wangu Pavilion require a separate modest park ticket; scenic stepped lanes along Xinhua Street just below also offer free partial rooftop views",
+          "Descend gently down the eastern stone lanes (~10 minutes) straight back into Sifangjie"
+        ],
+        "limitations": [
+          "Audio guide only; Lion Hill Wangu Pavilion admission ticket is NOT included",
+          "Afternoon clouds frequently build over Jade Dragon Snow Mountain—shoot snow-peak panoramas earlier in the day if clear skies are forecast to cloud over"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 praises Dayan Old Town's organic hillside urban fabric and vernacular Naxi 'Sanfang Yi Zhaobi' and 'Sihe Wutianjing' courtyard housing."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang Old Town scenic guide to Lion Hill and Wangu Pavilion's 360-degree panorama over Dayan and Jade Dragon Snow Mountain."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.shuhe_tea_horse_road.01_shuhe_shaowu_unesco_prelude",
+      "waypoint_id": "wp_lj_sh_01",
+      "tour_id": "tour_lj_shuhe_tea_horse_road",
+      "domain": "audio_guides",
+      "subtopic": "shuhe_shaowu_village_beneath_high_peaks_unesco_component",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 1,
+      "place_id": "pl_lj_shuhe_ancient_town",
+      "candidate_place_id": null,
+      "title_zh": "束河古镇“绍坞”序幕：比大研更古老的纳西农耕转向商帮活标本",
+      "title_en": "Shuhe ('Shaowu') Gate Prelude: Where Naxi Nomads Built a Caravan Town",
+      "summary_zh": "在大研西北约四公里的世界文化遗产核心组成部分“束河古镇”南口启程，解读写在纳西古名“绍坞”（高峰之下的村寨）里的聚落起源，看懂它如何见证纳西先民从农耕走向茶马商镇的历史跨越。",
+      "summary_en": "Begin four kilometers northwest of Dayan at Shuhe—called Shaowu, 'Village Beneath High Peaks,' in Naxi—an official UNESCO #811 component preserving how Naxi settlers transitioned from farming to caravan commerce.",
+      "coordinates": {
+        "lat": 26.92294,
+        "lng": 100.20357,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q15922612"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "在束河古镇正门牌坊或松云村南口下车步入清渠流淌的五花石主街，听着路边溪水潺潺与远处马蹄哒哒声开启漫步。",
+      "walking_cue_en": "Step off your taxi at Shuhe Ancient Town's South Gate archway onto the willow-shaded stone lane beside a rushing spring canal.",
+      "script_en": "Welcome to Shuhe Ancient Town—tucked four kilometers northwest of lively Dayan at the sunlit foot of Jubaoshan Hill and inscribed right alongside Dayan and Baisha as one of the three official constituent clusters of the 1997 UNESCO World Heritage site Old Town of Lijiang! Notice immediately how the entire rhythm of life slows down the moment your shoes cross Shuhe's willow-draped stone canals: wider highland sky overhead, crystalline spring streams rushing beside quiet mud-brick-and-timber courtyard walls, and Jade Dragon Snow Mountain looming noticeably closer and grander across the northern horizon! In the indigenous Naxi language, this peaceful settlement has been called Shaowu for over a thousand years—literally meaning the Village Beneath High Peaks! Cultural anthropologists and urban historians treasure Shuhe because it preserves an earlier, indispensable evolutionary chapter predating Dayan's metropolitan boom: right here Naxi ancestors first settled down from nomadic highland herding into irrigated basin farming, and then—because Shuhe sat squarely on the final lush pastureland before pack-trains climbed north into steep Tibetan gorges—transformed their quiet farming village into a vital manufacturing and outfitting depot along the ancient Tea Horse Road! Every long-distance caravan heading north toward Shangri-La, Deqin, Lhasa, and even across the Himalayas into South Asia stopped in these lanes to shoe mules, stitch leather saddles, forge copper kettles, and rest beside sacred dragon springs! Walk north along the sparkling stream toward the bronze horse-caravan sculptures at Tea Horse Welcome Plaza.",
+      "script_zh": "欢迎来到距离大研古城西北仅约四公里、同样于一九九七年作为《丽江古城》三大核心遗产片区之一正式列入联合国教科文组织《世界遗产名录》的千年古镇——束河！刚一踏入束河杨柳低垂、清渠奔涌的石板街口，你立刻就能感受到一种比大研古城更加舒缓松弛的田园气息：天空更开阔、溪水更清冽，正北方的玉龙雪山也仿佛近在咫尺、愈发巍峨！在古老的纳西语里，束河延续千年的本名叫作“绍坞”，意为“高峰之下的村寨”！在建筑学家与历史学家眼中，束河之所以拥有不可替代的世遗价值，是因为它比如今繁华的大研古镇起源更早，宛如一枚活态化石，完整定格了纳西族先民从高山游牧定居为坝区农耕、再由农耕村落向“茶马古道”手工业与商贸重镇演进的过渡形态！由于束河恰好处在丽江坝子向北进入滇藏崇山峻岭前的最后一片水草丰美之地，自唐宋至明清民国，凡是北上香格里拉、德钦、拉萨乃至翻越喜马拉雅通往南亚的万里马帮，出征前必在此歇脚喂马、打制铁掌、修补皮鞍并备足铜器干粮！现在请顺着潺潺渠水向北缓步走进茶马迎宾广场。",
+      "insider_fact_or_story_en": "Known in Naxi as 'Shaowu' ('Village Beneath High Peaks'), Shuhe was inscribed by UNESCO in 1997 specifically as a living evolutionary model of Naxi society shifting from agrarian village life to Tea Horse Road commerce.",
+      "family_kid_hook_en": "Listen for real horses clopping past outskirts lanes and watch cold snow-spring water racing through open channels on both sides of the street—Shuhe was the ancient 'pit-stop garage' where mountain ponies geared up before climbing Tibet!",
+      "photo_spot_tip_en": "Frame the willow-lined entry canal looking north so clear rushing water leads the eye past rough-hewn Naxi stone walls directly toward Jade Dragon Snow Mountain.",
+      "applicability": {
+        "who": "Travelers seeking quieter UNESCO heritage lanes and authentic Tea Horse Road caravan history",
+        "when": "Open free 24/7; morning 08:30–11:30 offers crisp mountain visibility and tranquil canalside cafés",
+        "conditions": [
+          "No perimeter gate admission fee applies to enter Shuhe Ancient Town's historic streets",
+          "Reachable in ~15–20 minutes by taxi/Didi or local bus from Dayan Old Town"
+        ],
+        "limitations": [
+          "If locals offer short pony rides near the outer gates, clarify exact distance and posted price beforehand or explore purely on foot (Shuhe is compact and flat)",
+          "Highland UV sunlight at 2,440m is strong even on cool mornings—wear sunglasses and a sun hat"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/",
+        "https://www.lijiang.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 explicitly designates the Shuhe housing cluster alongside Dayan Old Town and Baisha within the Old Town of Lijiang World Heritage site."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official heritage administration overview of Shuhe ('Shaowu') as an early Naxi settlement and preserved Tea Horse Road market town."
+        },
+        {
+          "url": "https://www.lijiang.gov.cn/",
+          "publisher": "Lijiang Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal cultural geography of Gucheng District covering Dayan and Shuhe Ancient Town."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.shuhe_tea_horse_road.02_caravan_plaza_high_altitude_silk_road",
+      "waypoint_id": "wp_lj_sh_02",
+      "tour_id": "tour_lj_shuhe_tea_horse_road",
+      "domain": "audio_guides",
+      "subtopic": "tea_horse_road_geography_guotou_caravan_code_wwii_lifeline",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 2,
+      "place_id": "pl_lj_shuhe_ancient_town",
+      "candidate_place_id": null,
+      "title_zh": "茶马迎宾广场与马帮法则：横跨五千米雪山口的“高原丝绸之路”",
+      "title_en": "Caravan Plaza & Guotou Code: Epic Logistics of the Tea Horse Road",
+      "summary_zh": "在茶马马帮雕塑广场前，纵览始自唐宋、绵延逾千年的滇藏茶马古道大地理：为何藏区一日不可无发酵普洱茶？“马锅头”如何统领百匹骡马翻越三江并流五千米雪山，乃至在二战抗战绝境中撑起国际物资陆路生命线？",
+      "summary_en": "Pause at the caravan plaza to grasp the staggering geography of the Tea Horse Road—why fermented Yunnan tea was vital on the Tibetan Plateau, how 'Maguotou' caravan bosses led hundred-mule trains across 5,000-meter passes, and how Lijiang's caravans became a WWII lifeline.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "行至束河开阔的茶马迎宾广场（或马帮文化雕像节点），对照负重骡马与赶马人造型，向北眺望高耸入云的雪山山口方向收听。",
+      "walking_cue_en": "Pause on the open Tea Horse Welcome Plaza beside the caravan reliefs, looking north toward the high mountain ridges that mule trains once climbed toward Tibet.",
+      "script_en": "Pause here on the caravan plaza and picture one of the highest, most treacherous trade networks ever walked by human feet and horse hooves: Chama Gudao, the Ancient Tea Horse Road! Stretching across over four thousand kilometers of vertical gorges—crossing the roaring Jinsha, Lancang, and Nujiang rivers and five-thousand-meter snow passes between tropical southern Yunnan and Lhasa—this corridor thrived from the Tang and Song dynasties right into the mid-twentieth century! Why did tough caravan men—led by a democratically respected expedition captain called a Maguotou, literally Boss of the Iron Cooking Pot—risk avalanches, bandits, and rope zip-lines for six months round-trip? Follow simple biology and frontier economics! High on the cold Tibetan Plateau where barley, yak butter, and meat dominated diets and fresh green vegetables scarce grew, fermented compressed Yunnan Pu'er tea supplied essential vitamins, polyphenols, and lipid-digesting enzymes—inspiring the Tibetan proverb, Better three days without food than one day without tea! Conversely, imperial armies in lowland China desperately needed hardy high-altitude Tibetan and Yunnan cavalry horses! Even more remarkably, during World War II after coastal ports and the Burma Road were cut off in 1942, Lijiang's Naxi caravan masters reorganized thousands of pack mules across high-Himalayan trails from Kalimpong in India through Lhasa straight down into Shuhe and Lijiang, hauling vital Allied supplies alongside the famous Hump airlift! Walk northeast now toward Shuhe's four-hundred-year-old stone witness: Qinglong Bridge!",
+      "script_zh": "驻足开阔的茶马广场，让我们先把视野拉升到亚洲西南部最险峻壮阔的古代跨国贸易动脉——“茶马古道”！自唐宋肇始至二十世纪中叶，这条逾四千公里的天险商道从滇南西双版纳、普洱雨林北上，在丽江集结换装后，横跨金沙江、澜沧江、怒江“三江并流”峡谷，翻越海拔四五千米积雪垭口直抵拉萨，再延伸至尼泊尔与印度！为什么由领队“马锅头”（因掌管全队大铁锅得名）统率的纳西、藏、白族赶马人，甘愿冒着雪崩与溜索渡江的生死考验往返半年？答案藏在生命需求与边疆互补里：平均海拔四千米以上的青藏高原高寒缺氧、蔬菜匮乏，牧民终年以牛羊肉、酥油糌粑为主食，极需富含茶多酚与维生素的云南发酵紧压普洱茶分解脂肪，故有“宁可三日无粮，不可一日无茶”之谚；而中原王朝则急需高原良驹补充军马，催生千年茶马互市！更传奇的是，一九四二年抗战最艰苦岁月里沿海与滇缅路受阻，正是丽江与束河数千匹马帮开辟自印度噶伦堡经拉萨直达丽江的跨喜马拉雅国际运输线，与空中“驼峰航线”并肩撑起抗战陆路生命线！现在请向东北走向见证四百年马蹄沧桑的明代“青龙桥”！",
+      "insider_fact_or_story_en": "When coastal ports and the Burma Road were cut in 1942 during WWII, Lijiang and Shuhe 'Maguotou' caravan leaders mobilized thousands of pack mules from Kalimpong, India via Lhasa to Lijiang as a vital high-Himalayan Allied supply line.",
+      "family_kid_hook_en": "Tell kids why the caravan captain was called 'Boss of the Cooking Pot' (Maguotou): out in the snowy mountains for months, whoever carried and guarded the big iron camp pot where everyone shared hot dinner was the true leader of 100 horses!",
+      "photo_spot_tip_en": "Use a low camera angle across the five-color stone plaza capturing traditional Naxi timber roofs in the midground with snow-streaked Jade Dragon peaks towering directly above.",
+      "applicability": {
+        "who": "History buffs, silk-road enthusiasts, and families exploring Shuhe Ancient Town",
+        "when": "Open free 24/7; morning sunshine highlights the stone carvings and distant snow peaks",
+        "conditions": [
+          "Wide level stone plaza leading straight northeast along the Qinglong River toward Qinglong Bridge",
+          "Completely walkable pedestrian core"
+        ],
+        "limitations": [
+          "Open stone plazas have minimal tree shade at high noon—reapply sunscreen",
+          "Step aside cleanly if local supply carts pass early in the morning before 09:00"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/",
+        "https://www.yn.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 documents Lijiang and Shuhe's strategic role for over eight centuries as a commercial distribution center between Yunnan, Sichuan, and Tibet."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang heritage portal chronicling Shuhe's Tea Horse Road caravan traditions, Maguotou culture, and WWII trans-Himalayan caravan trade."
+        },
+        {
+          "url": "https://www.yn.gov.cn/",
+          "publisher": "People's Government of Yunnan Province",
+          "tier": "S1",
+          "excerpt": "Official Yunnan provincial historical overview of the Yunnan-Tibet Tea Horse Road cultural corridor."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.shuhe_tea_horse_road.03_qinglong_bridge_ming_hoofprints",
+      "waypoint_id": "wp_lj_sh_03",
+      "tour_id": "tour_lj_shuhe_tea_horse_road",
+      "domain": "audio_guides",
+      "subtopic": "qinglong_bridge_ming_wanli_stone_arch_400_year_hoofprints",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 3,
+      "place_id": "pl_lj_shuhe_ancient_town",
+      "candidate_place_id": null,
+      "title_zh": "明代青龙桥：四百年铁蹄踏凹的五花石坑与“青龙飞架”古建之冠",
+      "title_en": "Ming-Era Qinglong Bridge: 400 Years of Caravan Hoofprints Carved in Stone",
+      "summary_zh": "踏上建于明朝万历年间的丽江坝子最大古石拱桥“青龙桥”，亲手触摸桥面五花石上被数百万次骡马铁掌生生踩出的圆润凹坑，感受明氏土司鼎盛期“杨柳垂荫锁翠烟”的沧桑美感。",
+      "summary_en": "Cross Qinglong ('Green Dragon') Bridge—built during the Ming Wanli reign over four centuries ago as Lijiang basin's grandest stone arch—and trace deep depressions worn into solid rock by millions of iron-shod caravan mules.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "走到横跨青龙河的巨石单孔拱桥“青龙桥”东端，慢步走上略微隆起的古老桥面，低头寻找并蹲下轻触石板上深陷的圆滑马蹄印凹槽时收听。",
+      "walking_cue_en": "Step onto the weathered stone ramp of single-arched Qinglong Bridge spanning the clear Qinglong River, looking closely at the polished hollows indented across the summit flagstones.",
+      "script_en": "Step slowly onto the worn stone arch rising gracefully across the crystal-clear Qinglong River—you are standing on Qinglong Qiao, Green Dragon Bridge, built over four hundred years ago during the Ming Wanli reign when scholar-chieftain Mu Zeng ruled Lijiang, and still revered today as the single largest and oldest intact stone-arch bridge in the entire Lijiang basin! Measuring roughly twenty-five meters long and over four meters wide, its massive cut-stone blocks rest directly along the auspicious central sightline connecting Mufu's ancestral axis toward Jade Dragon Snow Mountain. Now stop right at the crest of the arch and look closely at the uneven surface under your boots! Those glossy, bowl-shaped hollows and rounded grooves sunken centimeters deep into rock-hard breccia flagstones were NOT chiseled by masons—they were stamped millimeter by millimeter across four centuries by millions of iron horseshoes as heavily loaded Tea Horse Road mule trains clambered up and over this exact bridge! Notice how the boulders shine like polished dark jade while wild grasses and weeping willows trail down the weathered limestone spandrels into the emerald stream below! Every spring when willow catkins drift like snow across this arch, locals celebrate one of the classic Eight Views of Shuhe: Smoke-Mist Willows Draping Green Dragon Bridge. Take special care with every step—four centuries of hoof polish make these stones wonderfully slippery—as you cross west straight into Shuhe's historic Old Sifangjie square!",
+      "script_zh": "请放慢脚步，轻轻踏上这座横跨清澈青龙河的古朴单孔石拱桥——你脚下踩着的，正是始建于明朝万历年间（木氏土司鼎盛时期）、距今逾四百年的丽江坝子现存规模最大古石桥——“青龙桥”！全桥长约二十五米、宽逾四米，全部采用巨型武定砂石与五花条石精密券砌而成，历经四百余年山洪冲刷与一九九六年七级强震依然稳若磐石！走到桥顶最高处，请务必停步低头，甚至蹲下身用手掌轻轻抚摸脚下高低不平的桥面石块：你看坚硬无比的五花石板上，竟然分布着一个个溜光水滑、深陷数厘米的碗状圆坑与滑槽！那绝非当年石匠开凿的印记，而是四百年来成千上万支满载茶饼盐巴的茶马古道骡马队，日复一日踏着铁马掌翻越桥拱时，硬生生用数百万次铁蹄叩击在顽石上磨出的历史年轮！站在拱顶环顾两岸，百年古柳枝条低垂拂水，桥缝间倔强钻出的青苔野草随风轻摇——每逢暮春柳絮纷飞如烟，这里便是著名的“束河八景”之一“烟柳平桥”！温馨提醒脚下已被四百年马蹄磨得如墨玉般光滑，雨露未干时务必稳步慢行；走下青龙桥西端，几步之外便是古朴沧桑的“束河四方街”！",
+      "insider_fact_or_story_en": "Built over 400 years ago during the Ming Wanli era (~late 16th/early 17th century), Qinglong Bridge withstood the 1996 magnitude-7.0 Lijiang earthquake intact and still bears deep hoof-depressions worn by centuries of iron-shod Tea Horse caravans.",
+      "family_kid_hook_en": "Have kids crouch down safely near the bridge parapet and press their fingers into the smooth round scoops in the rock—real pack horses and mules wearing iron shoes stamped those footprints over 400 years!",
+      "photo_spot_tip_en": "Drop down to the streamside stone footpath twenty meters south of Qinglong Bridge so the weathered Ming stone arch, trailing willow branches, and clear water reflection fill the frame together.",
+      "applicability": {
+        "who": "All walkers exploring Shuhe Ancient Town's UNESCO heritage core",
+        "when": "Open free 24/7; early morning golden light skims side-on across the hoof-polished depressions on the bridge crest",
+        "conditions": [
+          "Free public pedestrian monument linking eastern and central Shuhe",
+          "Watch footing carefully—centuries-polished stone blocks slope steeply up and down the single arch without modern stair treads"
+        ],
+        "limitations": [
+          "Extremely slick during or immediately after rain showers; wear rubber-soled shoes and avoid rushing",
+          "Midday wedding-portrait photographers often pose briefly on the arch—early morning before 09:30 has the bridge all to yourself"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 specifically cites Ming-and-Qing stone arch bridges across Lijiang and Shuhe as integral monuments of its historic water-and-trade landscape."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang heritage administration documentation of Ming-era Qinglong Bridge and the Eight Views of Shuhe."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.shuhe_tea_horse_road.04_shuhe_sifangjie_night_market_prototype",
+      "waypoint_id": "wp_lj_sh_04",
+      "tour_id": "tour_lj_shuhe_tea_horse_road",
+      "domain": "audio_guides",
+      "subtopic": "shuhe_sifangjie_oldest_bazaar_prototype_night_fire_market",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 4,
+      "place_id": "pl_lj_shuhe_ancient_town",
+      "candidate_place_id": null,
+      "title_zh": "束河四方街：大研四方街的鼻祖模型与“夜市萤火”古集",
+      "title_en": "Shuhe Sifangjie: The Compact Prototype That Inspired Dayan's Market Square",
+      "summary_zh": "走进长宽仅三十余米、环绕老木楼与清渠的“束河四方街”，发现它竟是后来大研古城四方街与引水洗街制度的微缩母本，重温松明火把点亮夜市的“夜市萤火”古景。",
+      "summary_en": "Step into intimate Shuhe Sifangjie—barely thirty meters across—the original hydraulic and architectural prototype later scaled up for Dayan Old Town's grand Sifangjie market.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "走下青龙桥西行百米步入五条老巷交汇的小巧石板广场“束河四方街”，站在环广场流淌的引水渠边环视四周古旧双层木铺面收听。",
+      "walking_cue_en": "Walk a hundred meters west from Qinglong Bridge into compact Shuhe Sifangjie where five old lanes meet around a rushing stone water channel.",
+      "script_en": "Step into Shuhe Sifangjie and smile at its intimate village proportions—barely thirty meters across, ringed by weathered two-story timber shopfronts with removable wooden plank shutters and a lively crystal mountain stream racing right along its stone curb! If this cozy plaza reminds you of a miniature cousin of Dayan Old Town's famous Sifangjie, flip the historical timeline right around: urban historians confirm that Shuhe Sifangjie came FIRST! Long before Dayan expanded into Lijiang's political metropolis, Naxi traders perfected both their five-lane radiating bazaar layout AND their gravity-powered sluice-water street-washing engineering right here in Shuhe—then scaled that exact hydraulic blueprint up four kilometers southeast when laying out central Dayan! Notice too why one of the poetic Eight Views of Shuhe right inside this compact square is called Yeshi Yinghuo—Fireflies of the Night Market! Unlike purely agrarian Chinese villages that barred their gates at sundown, long-distance caravan teams descending out of high mountain passes often straggled across Qinglong Bridge at dusk, exhausted and hungry for grain, salt, horse fodder, and saddle repairs. So Shuhe's shopkeepers lit hundreds of resinous pine-wood torches outside these timber arcades well after dark—seen from the surrounding dark hills, flickering pine torches dancing across canal water looked magically like a swarm of golden fireflies! Just steps away off this square hides our richest indoor treasure chest of caravan history: walk over to Dajue Palace and the Tea Horse Road Museum!",
+      "script_zh": "从青龙桥向西不过百米，你便步入了五条古巷交汇的“束河四方街”！环顾这片长宽仅三十余米、四周环绕着老旧插板木铺面与潺潺清渠的袖珍石板广场，你或许会觉得它像极了大研古城四方街的“微缩版”——然而把历史时钟拨回原点，真相恰恰相反：眼前这座小巧古朴的束河四方街，才是大研四方街真正的“开山鼻祖”！早在宋元之交大研尚未崛起为城市中心之前，束河先民便已在此摸索出“五街放射聚市、高渠落闸引水冲街”的成熟集镇模型，后来木氏土司营建大研四方街时，正是将束河这套天才的水利商市蓝本放大复制了过去！你还会在这里读到“束河八景”中最富烟火温情的一景——“夜市萤火”：中国传统农耕村落大多日落而息，唯独束河因每天傍晚常有翻山越岭赶路的马帮踏着暮色过青龙桥投宿补给，四方街四周铺面遂养成入夜点燃松明火把挑灯夜市的独特传统；当年从聚宝山高处俯瞰，数百支松明火光在渠水波光里摇曳闪烁，宛若漫天流萤飞舞！紧邻四方街一侧的古朴院落，便是藏有明代壁画遗珍的“大觉宫”与茶马古道博物馆，请立即移步探访！",
+      "insider_fact_or_story_en": "Urban historians identify Shuhe's 30-meter Sifangjie—complete with five radiating lanes and an elevated sluice-washing canal—as the original Song-Yuan-era prototype later scaled up for Dayan Old Town's central square.",
+      "family_kid_hook_en": "Point out the grooved wooden tracks along the shop thresholds around the square—hundreds of years ago shopkeepers slid upright wooden boards in and out of those grooves every morning and night like giant LEGO doors!",
+      "photo_spot_tip_en": "Stand at the corner canal bridge of Shuhe Sifangjie where crystal water rushes right past dark weathered timber columns hung with red lanterns.",
+      "applicability": {
+        "who": "All visitors strolling central Shuhe Ancient Town",
+        "when": "Open free 24/7; early morning and blue-hour dusk echo the historic 'Fireflies of the Night Market' mood",
+        "conditions": [
+          "Flat central hub connecting Qinglong Bridge, Tea Horse Road Museum, Cobbler's Slope, and Jiuding Dragon Pool within a 5-minute radius",
+          "Cafés and teahouses around the perimeter offer relaxed outdoor seating"
+        ],
+        "limitations": [
+          "Open stone canal channels along the square lack high railings—watch your step while looking through a camera viewfinder",
+          "Afternoon folk dance gatherings occasionally fill the center of the small square"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 recognizes Shuhe's preserved traditional market layout and vernacular wooden shophouses as a foundational component of Lijiang's urban heritage."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang heritage administration chronicle of Shuhe Sifangjie as the prototype of Dayan Sifangjie and the 'Night Market Fireflies' (Yeshi Yinghuo) tradition."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.shuhe_tea_horse_road.05_tea_horse_museum_dajue_palace",
+      "waypoint_id": "wp_lj_sh_05",
+      "tour_id": "tour_lj_shuhe_tea_horse_road",
+      "domain": "audio_guides",
+      "subtopic": "ancient_tea_horse_road_museum_dajue_palace_ming_murals",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 5,
+      "place_id": "pl_lj_shuhe_ancient_town",
+      "candidate_place_id": null,
+      "title_zh": "大觉宫与茶马古道博物馆：明代宗教融合壁画与百年马帮器物档案",
+      "title_en": "Dajue Palace & Tea Horse Road Museum: Ming Murals & Caravan Artifacts",
+      "summary_zh": "走进昔日木氏土司敕建的明代“大觉宫”古建筑院落（现辟为茶马古道专题博物馆），一站看懂七子饼紧压茶紧包皮囊、头骡响铃与竹篾溜索，并静心观赏殿内严禁闪光拍照的明代汉藏道东巴融合壁画。",
+      "summary_en": "Step inside Ming-dynasty Dajue Palace—now housing the Ancient Tea Horse Road Museum—to inspect rawhide-sewn Pu'er tea cylinders, bronze lead-mare bells, and precious 16th-century multicultural religious murals.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "在束河四方街西北侧步入古木参天的“茶马古道博物馆（大觉宫）”院门，参观庭院马帮实物展室（注意进入大觉宫明代壁画正殿前务必收起相机严禁拍照）。",
+      "walking_cue_en": "Enter the tranquil timber courtyards of the Ancient Tea Horse Road Museum (Dajue Palace) just northwest of Shuhe Sifangjie—putting away cameras before stepping inside the protected Ming mural hall.",
+      "script_en": "Step across the high wooden threshold into one of the most atmospheric heritage courtyards in all of Yunnan: the Ancient Tea Horse Road Museum, housed inside the genuine Ming-dynasty timber halls of Dajue Gong, Palace of Great Awakening! Look first through the caravan artifact galleries ringing the shaded courtyards—every weathered object tells a gritty survival story from two-mile-high trails! Examine how merchants steamed loose Yunnan tea leaves into dense round discs stacked seven to a bamboo-husk cylinder—called Qizi Bingcha—and stitched them tightly inside wet yak rawhide that shrank rock-hard as it dried! Far from spoiling during six months of monsoon rain, blazing sun, and mule sweat on the trail to Tibet, natural microbial post-fermentation inside those breathable bamboo-and-leather packs actually mellowed raw green tea into rich, amber-aged Pu'er! Check out the heavy bronze bell collars worn exclusively by the fearless lead mare so trailing mules could follow by sound through whiteout blizzards, alongside braided bamboo zip-line saddles used to haul live horses kicking across roaring Jinsha River gorges! Then step quietly into the inner sanctuary of Dajue Palace—putting all phones and cameras completely away, as indoor photography is strictly forbidden to protect fragile mineral pigments! Painted during the Ming Dynasty alongside nearby Baisha Murals, these rare frescoes unite Han Buddhist, Tibetan Tantric, and Daoist figures inside delicate brush lines executed by Naxi, Tibetan, and Han master painters working shoulder-to-shoulder! Step back outside onto Cobbler's Slope next!",
+      "script_zh": "跨过古朴高大的木门槛，你已走进云南极具分量的专题文化院落——设于明代古刹“大觉宫”建筑群内的茶马古道博物馆！请先在四周厢房展厅细看那些浸透风霜的马帮真品实物，每一件都藏着惊心动魄的古道生存智慧：看那一筒筒用笋壳扎紧、外缝生牛皮袋的云南“七子饼茶”——当年为什么非要把散茶蒸压成坚硬圆饼？不仅为了节省骡马驮运体积，更奇妙的是马帮顶风冒雨跋涉滇藏半年途中，湿气、阳光与马背体温竟促成茶饼在竹箬牛皮包内发生神奇的微生物自然“后发酵”，抵达拉萨时苦涩青茶已蜕变为醇厚回甘的陈香普洱！再看展柜里唯有领头母骡才有资格佩戴的硕大铜排铃（风雪迷雾中全队百匹骡马全靠听头骡铃声辨路），以及当年人马悬挂在一根粗竹索上滑越怒江、金沙江激流的木制“溜索滑子”！接着请步入核心正殿大觉宫壁画厅——在此必须严格提醒：为保护五百年前脆弱的天然矿物颜料，壁画殿室内严禁任何拍照与闪光灯！与著名的白沙壁画同源同期，明代木氏土司延请汉、藏、纳西各族画师同堂挥毫，在尺幅之间将汉传佛教、藏传密宗与道教神祇和谐绘于一壁，线条细若游丝、设色古雅绝伦！出院后请踏上紧邻的“皮匠坡”古巷。",
+      "insider_fact_or_story_en": "Six months of rain, sun, and mule-back warmth along the Tea Horse Road catalyzed natural microbial post-fermentation inside bamboo-wrapped tea cakes—giving birth to prized aged Yunnan Pu'er tea!",
+      "family_kid_hook_en": "Find the curved wooden 'zip-line slider' (liusuo) in the museum case—before bridges existed over raging canyons, caravan traders strapped themselves AND their horses onto bamboo ropes and zipped across the river through midair!",
+      "photo_spot_tip_en": "Photograph the weathered Ming timber brackets and courtyard bonsai trees outdoors in the sunlit atrium, and strictly keep cameras pocketed inside the protected Dajue Palace mural sanctuary.",
+      "applicability": {
+        "who": "Tea enthusiasts, history lovers, and cultural travelers touring Shuhe",
+        "when": "Daytime museum hours typically ~08:30–17:00 (verify seasonal gate notice on site)",
+        "conditions": [
+          "Located steps northwest of Shuhe Sifangjie",
+          "Indoor galleries provide welcome shade from midday plateau sunshine"
+        ],
+        "limitations": [
+          "Photography and flash are STRICTLY PROHIBITED inside the Ming-dynasty Dajue Palace mural hall",
+          "If museum tea rooms offer optional Pu'er tastings, treat them purely as voluntary—never feel obligated to purchase commercial tea cakes"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 highlights Ming-era multicultural religious frescoes across Lijiang (Baisha and Shuhe Dajue Palace) uniting Buddhist, Daoist, and Tibetan artistic traditions."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official heritage administration documentation on Shuhe's Dajue Palace Ming murals and Ancient Tea Horse Road Museum exhibitions."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.shuhe_tea_horse_road.06_pijiangpo_leather_copper_artisans",
+      "waypoint_id": "wp_lj_sh_06",
+      "tour_id": "tour_lj_shuhe_tea_horse_road",
+      "domain": "audio_guides",
+      "subtopic": "pijiangpo_cobblers_slope_shuhe_leather_and_copper_guild_history",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 6,
+      "place_id": "pl_lj_shuhe_ancient_town",
+      "candidate_place_id": null,
+      "title_zh": "皮匠坡与束河百工传奇：“束河皮匠走四方”的马鞍皮靴与红铜摇篮",
+      "title_en": "Cobbler's Slope (Pijiangpo): Why Shuhe Outfitted Every Himalayan Caravan",
+      "summary_zh": "拾级走上束河手工业发祥古巷“皮匠坡”，追溯明代木氏土司引进江南皮匠与本地工匠融合技艺的历史——为什么滇藏线上最好的厚底钉靴、牛皮马鞍、羊皮披肩与手工红铜火锅都出自束河？",
+      "summary_en": "Walk gently rising Pijiangpo ('Cobbler's Slope') to uncover how Ming-era leatherworkers and coppersmiths turned Shuhe into southwest China's premier guild town for caravan boots, yak-hide saddles, and hammered copperware.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "自束河四方街向西北踏上缓缓爬升的五花石古坡道“皮匠坡”，留意沿街保留的传统手工皮具与叮当敲打红铜器的匠人铺面时收听。",
+      "walking_cue_en": "Walk northwest up the gently sloping flagstones of Pijiangpo (Cobbler's Slope), listening for the rhythmic tap of leather mallets and coppersmith hammers along the lane.",
+      "script_en": "Feel the five-color stones tilt gently uphill beneath your feet: this historic lane has been known across Yunnan and eastern Tibet for centuries as Pijiangpo—Cobbler's and Leatherworker's Slope! Why did one small Naxi town become so famous for leathercraft that an old Yunnan proverb boasted, Shuhe cobblers walk every corner of the land? Think about what a caravan team of one hundred mules and twenty drovers burned through on a single rocky trek to Lhasa: dozens of thick rawhide pack-straps, waterproof saddlebags, heavy felt-and-leather saddles, sheepskin sleeping coats, and iron-nailed mountain boots tough enough to survive razor-sharp scree and waist-deep snow! Historical chronicles record that during the Ming Dynasty, enlightened Mu chieftains actively recruited master leather tanners, cobblers, blacksmiths, and coppersmiths from central Jiangnan to settle right here beside Shuhe's abundant cold stream water, training local Naxi families until almost every household along this slope ran a specialized workshop! Even into the 1930s and 1940s, hundreds of master Shuhe leatherworkers traveled as far as Kunming, Kangding, Lhasa, and Kalimpong in India to open saddle and boot shops! Listen closely as you stroll today and you can still hear the crisp metallic ring of hand hammers shaping glowing sheets of Yunnan red copper into traditional charcoal hotpots and travel kettles! Crest this gentle slope and follow the sound of rushing crystal water straight ahead to Shuhe's sacred spring sanctuary: Jiuding Dragon Pool!",
+      "script_zh": "脚下这段缓步抬升的五花石古巷，在滇西北与康藏地区享誉数百年，名叫“皮匠坡”！为什么一座小小的纳西古镇会在整个西南边疆留下“束河皮匠走四方，无人不识绍坞帮”的传奇民谚？只要算一笔茶马古道的装备消耗账便一目了然：一支百匹骡马组成的商队往返拉萨数千里碎石雪山，一路最费的便是防水耐摩的生牛皮驮箱、厚实鞍具、勒肚皮条，以及赶马人脚下能扛住冰碴乱石的厚底麻线铁钉皮靴与御寒羊皮大褂！史料记载，明代木氏土司为强盛边贸实力，专门从江南中原重金延请技艺精湛的制革匠、铁匠、铜匠与纺织工匠迁居束河，利用此地丰沛纯净的泉水硝皮鞣革，将中原工艺与高原牛羊皮料完美结合，久而久之皮匠坡一带几乎家家设作坊、户户闻锤声！直至民国三四十年代，束河走出的皮匠与商号更一路把皮靴鞍具铺开到了昆明、康定、拉萨乃至印度噶伦堡！今天漫步坡上，除了能闻到天然植鞣牛皮的气息，你往往还能听见清脆悦耳的“叮当、叮当”手工锻打声——那是束河另一项传承百年的看家绝活“手工打铜”，一块块紫红滇铜在千百次锤击下化作马帮行军铜壶与丽江腊排骨铜火锅！走过皮匠坡顶，前方古树参天处便是束河灵魂水源“九鼎龙潭”！",
+      "insider_fact_or_story_en": "Recruited originally under Ming-era Mu chieftains, Shuhe's leatherworking and coppersmith guilds grew so renowned along the Tea Horse Road that by the early 20th century Shuhe cobblers operated workshops in Lhasa and Kalimpong, India.",
+      "family_kid_hook_en": "Listen for the rhythmic 'ting-ting-ting' down the lane where coppersmiths tap shiny red copper thousands of times with small hammers—every tiny dimple on a handmade kettle is one hammer tap!",
+      "photo_spot_tip_en": "Frame the uphill curve of Cobbler's Slope from low ground level where worn breccia flagstones lead past hanging leather satchels and gleaming hand-hammered copper pots.",
+      "applicability": {
+        "who": "Craft admirers and walkers climbing gently from Shuhe Sifangjie toward Jiuding Dragon Pool",
+        "when": "Open free 24/7; artisan workshops typically hammer and stitch between 09:30 and 19:00",
+        "conditions": [
+          "Gentle 200-meter stone incline connecting central market lanes directly to the northern spring headwaters",
+          "Distinguish genuine hand-stitched vegetable-tanned leather or hand-dimpled copper from stamped factory souvenirs if browsing"
+        ],
+        "limitations": [
+          "Audio guide only; zero shop commissions or merchant endorsements",
+          "Ask polite permission before photographing individual elder craftspeople at close range inside small workshops"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 highlights Shuhe's historic handicraft and commercial quarter architecture supporting regional caravan trade."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang heritage administration documentation of Shuhe's leathercraft ('Pijiangpo') and copper-forging guild history."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.shuhe_tea_horse_road.07_jiuding_dragon_pool_sansheng_temple",
+      "waypoint_id": "wp_lj_sh_07",
+      "tour_id": "tour_lj_shuhe_tea_horse_road",
+      "domain": "audio_guides",
+      "subtopic": "jiuding_longtan_crystal_karst_spring_sansheng_gong_water_taboo",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 7,
+      "place_id": "pl_lj_shuhe_ancient_town",
+      "candidate_place_id": null,
+      "title_zh": "九鼎龙潭与三圣宫：“龙泉山下古树青”的琉璃神泉与护水禁忌",
+      "title_en": "Jiuding Dragon Pool & Sansheng Temple: Emerald Springs of the Nature Spirit",
+      "summary_zh": "驻足束河水系总源头——深不见底却清澈见鱼的“九鼎龙潭”（龙泉）与崖畔“三圣宫”前，看水中摇曳水草与成群虹鳟裂腹鱼，领悟纳西族供奉龙王署神、严禁污染泉源的千年生态信仰。",
+      "summary_en": "Stand beside crystal-clear Jiuding Dragon Pool ('Dragon Spring') beneath ancient willows and cliffside Sansheng Temple, where Naxi reverence for the water spirit Shu has kept these headwaters transparent for a millennium.",
+      "coordinates": null,
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "穿过古树浓荫走到分上潭、下潭两级的“九鼎龙潭”石栏边，俯视翡翠般澄澈透底的水草游鱼，并抬头仰望西岸崖壁下重檐悬挑的“三圣宫”收听。",
+      "walking_cue_en": "Emerge beneath towering ancient trees at the stone balustrade of two-tiered Jiuding Dragon Pool, peering down through gin-clear turquoise water at darting fish below cliffside Sansheng Temple.",
+      "script_en": "Stop right at the stone railing and peer straight down into the water—have you ever seen an urban town spring so startlingly transparent? Welcome to Jiuding Longtan, Nine-Tripod Dragon Pool—revered by locals simply as Longquan, the Dragon Spring—the crystal karst fountainhead bursting straight out of limestone fractures at the foot of Longquan Hill to feed every single canal in Shuhe! Divided into an upper and lower emerald basin shaded by centuries-old towering walnuts and willows, the water stays at a constant cool temperature all year round—never drying in spring droughts and never freezing in winter frosts—so pure you can count every waving aquatic grass blade and watch schools of cold-water plateau fish gliding effortlessly three meters down as if swimming through liquid glass! Now look up the mossy western cliff wall at the graceful wooden shrine perched directly over the spring source: Sansheng Gong, Palace of the Three Saints, originally built as Beiquan Temple! Inside, Naxi villagers venerated a fascinating protective trinity uniting Guanyin, a legendary local leatherworker-hero ancestor, and the Dragon King—closely linked to Shu, the sacred Naxi Dongba spirit of water, trees, and wild nature! For centuries, strict spiritual taboo forbade chopping a single tree on the hill behind this temple or washing anything near these upper headwaters, declaring that offending the water spirit brings drought upon human brothers! Walk east along the outflow stream next to inspect a grand caravan merchant courtyard!",
+      "script_zh": "请走到石栏边低头直视潭底——你可曾在一座热闹古镇腹地，见过如此澄澈如翡翠琉璃般的天然泉池？欢迎来到整座束河水系的生命总源头——“九鼎龙潭”（又称龙泉）！清泉自西侧龙泉山脚下的石灰岩断层裂隙中昼夜不息喷涌而出，分为上下两叠碧潭，冬温夏凉、大旱不竭。你看参天古柳与百年核桃树浓荫掩映之下，水深逾两三米的潭底鹅卵石、随水流轻轻摇曳的翠绿水草，以及成群悠然穿梭但按祖制绝对禁止捕捞的高原冷水游鱼纤毫毕现，游鱼悬空恰似柳宗元笔下“皆若空游无所依”的仙境（这正是束河八景之首“龙门望月”与“雪山倒影”所在）！再抬头仰望西岸峭壁绿荫间悬挑而出的清代重檐古刹“三圣宫”（古北泉寺遗址）：殿内不仅供奉观音与皮匠始祖，更核心的是纳西族世代敬畏的龙王与东巴自然保护神“署神”！在纳西创世史诗中，人类与掌管水源山林的“署神”本是同父异母的亲兄弟，一旦人类乱砍水源林、弄脏神泉、惊扰潭中神鱼，便会招致大自然的惩罚。正是这份深植血脉的生态敬畏，无需铁丝网围封，便将这汪源头活水守护了一千年！接下来请顺着龙潭出水流向东侧古巷，细看茶马富商大院的建筑玄机！",
+      "insider_fact_or_story_en": "Fed by constant-temperature karst fractures beneath Longquan Hill, Jiuding Dragon Pool's headwaters have remained unpolluted and un-fished for centuries thanks to Naxi Dongba taboos protecting the nature spirit 'Shu' at Sansheng Temple.",
+      "family_kid_hook_en": "Have kids lean safely behind the stone railing and look three meters straight to the bottom—the spring water is so clear the big fish look like they are flying through green air, and nobody is ever allowed to catch these sacred 'dragon fish'!",
+      "photo_spot_tip_en": "Stand at the southeastern corner of the upper pool using a polarizing filter (or shading glare) to capture both the underwater green waterweeds and the upside-down reflection of cliffside Sansheng Temple.",
+      "applicability": {
+        "who": "All visitors to Shuhe Ancient Town, nature photographers, and families",
+        "when": "Open free 24/7; mid-morning sun penetrates deep into the turquoise spring bottom revealing underwater flora",
+        "conditions": [
+          "Free public heritage park site at the northern edge of old Shuhe",
+          "Shaded stone benches around the pool make an ideal rest stop"
+        ],
+        "limitations": [
+          "Strictly forbidden to feed fish bread/snacks, touch the spring water, toss coins, or fish in Jiuding Dragon Pool",
+          "Stone steps climbing up to cliffside Sansheng Temple can be mossy and damp"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 highlights the sacred spring headwaters and harmonious integration of water-worship shrines with living Naxi settlement hydrology."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang heritage administration guide to Shuhe's Jiuding Dragon Pool (Longquan) headwaters and Sansheng Temple water-protection traditions."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.shuhe_tea_horse_road.08_sihe_wutianjing_caravan_mansions",
+      "waypoint_id": "wp_lj_sh_08",
+      "tour_id": "tour_lj_shuhe_tea_horse_road",
+      "domain": "audio_guides",
+      "subtopic": "sihe_wutianjing_four_wings_five_courtyards_caravan_architecture",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 8,
+      "place_id": "pl_lj_shuhe_ancient_town",
+      "candidate_place_id": null,
+      "title_zh": "纳西“四合五天井”马帮大院：人马分流、走马角楼与防震穿斗木构",
+      "title_en": "Naxi 'Four-Wing, Five-Skywell' Mansions: How Caravan Bosses Built for Mules & Quakes",
+      "summary_zh": "穿行龙泉路与仁里村保存完好的纳西古民居群，拆解成功马锅头建造的最高规格“四合五天井”大院：为何大院四角要留四个小漏角天井？二层“走马转角楼”与穿斗榫卯又藏着怎样的商帮与抗震智慧？",
+      "summary_en": "Stroll the quiet residential lanes east of Dragon Pool to decode grand Naxi 'Four-Wing, Five-Skywell' caravan compounds—featuring four corner mule-and-kitchen wells, continuous upper galleries, and quake-proof timber joinery.",
+      "coordinates": null,
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "从九鼎龙潭向东步入松云村/仁里村幽静的传统土坯青瓦民居巷道，站在雕花大门楼（蛮楼）与挑檐木廊前观察纳西大院格局收听。",
+      "walking_cue_en": "Walk east from Jiuding Dragon Pool into the quiet mud-brick-and-timber residential alleys, pausing before an ornate overhanging Naxi gateway ('Manlou') to inspect traditional courtyard design.",
+      "script_en": "Ducking into these quiet residential alleys just east of Dragon Pool lets you read traditional Naxi architecture in its purest, uncommercialized state! Look first at the handsome projecting entrance gates—called Manlou—crowned with layered upturned eaves, hanging palace lanterns, and hand-carved wooden brackets! Earlier in Dayan you heard about the classic family home layout of Three Wings and One Screen Wall; here in Shuhe, prosperous Tea Horse Road caravan bosses who led hundred-mule expeditions up to Tibet often upgraded their family compounds to the grandest vernacular plan in northwestern Yunnan: Sihe Wutianjing—Four Timber Wings Embracing Five Skywell Courtyards! Why FIVE courtyards inside a four-sided square? Beyond the large central pebble-mosaic courtyard where elders drank tea among blooming camellias and orchids, Naxi builders cleverly tucked four miniature open skywells into the four outer corners where the timber wings meet! Each tiny corner courtyard solved a vital daily caravan-house function: one vented kitchen hearth smoke cleanly upward, one channeled fresh stream water for washing, one stored dry tea and leather goods, and one near the side gate separated stabled pack horses and mules cleanly away from the family's clean living quarters! Upstairs, continuous wooden balconies—called Zouma Zhuanjiaolou, Horse-Trotting Corner Verandas—linked all four wings under deep eaves so family members could walk the entire upper floor dry during summer monsoon rains, while interlocking mortise-and-tenon Chuandou pine frames rocked safely without collapsing during Himalayan earthquakes! Head north out of the village lanes next to our open pastoral snow-peak finale!",
+      "script_zh": "从九鼎龙潭向东拐入幽静的古村巷弄，商业喧嚣瞬间清零，一座座下筑鹅卵石基、中垒厚实土坯砖墙、上覆穿斗青瓦木架的原真纳西老院落静静立于渠畔！请先抬头欣赏院门那座挑出街面、雕饰精细悬鱼惹草与莲花垂柱的门楼（当地称“蛮楼”）。如果说普通纳西人家住的是“三坊一照壁”，那么在束河走南闯北发家致富的大“马锅头”与皮铜商号家族，往往会营建纳西民居里规制最高的豪宅格局——“四合五天井”！四面房屋围合一圈，怎么会变出“五个天井”呢？原来除了正中央铺满鹅卵石吉祥花纹图案的大主院天井供全族晒太阳、种山茶兰花之外，工匠在四面两层木楼相交的四个拐角处，各留出了一方精巧的“漏角小天井”！这四个小天井完美解决了马帮大家族功能分区的痛点：一角设灶房排烟采光，一角引活水浣洗，一角作干燥货仓囤放紧压茶与皮货，临侧门的一角则专门拴养领头骏马与卸货，实现人畜洁污彻底分流！再看二层四面贯通的回廊，名叫“走马转角楼”，任凭高原雨季倾盆大雨，家人走遍全院四栋二楼滴水不沾；而全木“穿斗式”榫卯立柱不靠一颗铁钉，即便遭遇强震也能柔性摇晃卸力、“墙倒屋不塌”！现在请向北步出村口田园，迎接直面玉龙雪山与白沙方向的壮丽终章！",
+      "insider_fact_or_story_en": "Wealthy Shuhe caravan captains built 'Sihe Wutianjing' (Four-Wing, Five-Skywell) mansions where four miniature corner courtyards separated mule stables, kitchens, cargo storage, and washing from the central family garden.",
+      "family_kid_hook_en": "Look down at the courtyard entrances open along quiet alleys—Naxi masons arranged thousands of tiny black and white river pebbles on the ground into pictures of lucky bats, coins, deer, and blooming lotus flowers!",
+      "photo_spot_tip_en": "Capture the warm earthen mud-brick outer walls resting on rounded river-boulder foundations along quiet northern Shuhe lanes, topped by curved grey tile roofs and snow peaks behind.",
+      "applicability": {
+        "who": "Architecture enthusiasts and travelers appreciating authentic UNESCO vernacular housing",
+        "when": "Daytime walking hours when natural light reveals carved timber Manlou gates and earthen walls",
+        "conditions": [
+          "Several historic courtyards operate as quiet heritage guesthouses or cultural courtyards welcoming polite tea guests; private family residences have closed inner doors",
+          "Completely flat pleasant lane walk leading out to northern Shuhe's open farmland"
+        ],
+        "limitations": [
+          "Never step uninvited past open residential doorways into private family homes",
+          "Keep conversation quiet along lived-in village lanes"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 specifically cites Shuhe and Dayan's 'Sanfang Yi Zhaobi' and 'Sihe Wutianjing' courtyard timber houses, pebble mosaics, and earthquake-resilient joinery."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang heritage architectural guide detailing Naxi Manlou gates, pebble courtyard patterns, and Four-Wing Five-Skywell caravan residences."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.lijiang.shuhe_tea_horse_road.09_northern_pastoral_baisha_yulong_finale",
+      "waypoint_id": "wp_lj_sh_09",
+      "tour_id": "tour_lj_shuhe_tea_horse_road",
+      "domain": "audio_guides",
+      "subtopic": "shuhe_northern_fields_baisha_ancestral_origin_yulong_13_peaks_finale",
+      "city": "lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "order": 9,
+      "place_id": "pl_lj_shuhe_ancient_town",
+      "candidate_place_id": null,
+      "title_zh": "束河田园北望收官：一眼串起“白沙—束河—大研”世遗三镇与玉龙十三峰",
+      "title_en": "Shuhe Snow-Mountain Fields Finale: Linking Baisha, Shuhe & Dayan Under 13 Peaks",
+      "summary_zh": "步出束河北缘开阔农田与雪山观景绿道，正面仰望毫无遮挡的玉龙雪山连绵十三峰与四公里外木氏最早祖居地“白沙古镇”，彻底读懂丽江世界文化遗产三位一体的千年人居演进史诗。",
+      "summary_en": "Step out to Shuhe's northern fields facing the full thirteen-peak wall of Jade Dragon Snow Mountain and nearby ancestral Baisha Village, uniting all three UNESCO Lijiang settlements into one sweeping historical panorama.",
+      "coordinates": null,
+      "trigger_radius_m": 75,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "走到束河北部外缘开阔田园路肩（或北侧直面雪山的二层露台咖啡座），毫无遮挡地正北仰望横列天际的玉龙雪山十三峰收听终章。",
+      "walking_cue_en": "Emerge onto the open pastoral lane along Shuhe's northern edge—or settle onto a north-facing rooftop café terrace—looking straight across flat fields toward the colossal wall of Jade Dragon Snow Mountain.",
+      "script_en": "Step out beyond the last earthen courtyard walls of northern Shuhe into wide-open plateau farmland, tilt your head north, and let the full, unobstructed majesty of Yulong Xueshan—Jade Dragon Snow Mountain—fill your entire horizon! From here, the massif's thirteen jagged snow-clad peaks rear more than three thousand vertical meters straight out of the flat Lijiang basin to five thousand five hundred ninety-six meters at Shanzidou—soaring above green barley fields and dark pine foothills like a silver dragon undulating through azure Yunnan sky! Standing right on this quiet pastoral threshold hands you the grand unifying key to the entire 1997 UNESCO World Heritage listing of Lijiang! Look four kilometers straight ahead across these open fields toward the base of the snow mountain: there sits tranquil Baisha Ancient Town, the earliest Tang-and-Song ancestral cradle where the Naxi Mu clan first built temples and painted Ming frescoes. Right behind your heels rests Shuhe—the vital middle chapter where Naxi villagers harnessed Jiuding Dragon Pool, forged leather saddles and copperware, and dispatched Tea Horse Road caravans across Tibet. And four kilometers south lies sprawling Dayan Old Town, where Mufu Palace and Sifangjie blossomed into an unwalled trading metropolis! Three living settlements—Baisha, Shuhe, and Dayan—linked by one sacred snow mountain's meltwater and a thousand years of open caravan roads! Savor a cup of Yunnan Arabica coffee facing the snow peaks, or hop ten minutes north to explore quiet Baisha!",
+      "script_zh": "走出束河北缘最后一排古朴的夯土院墙，开阔平坦的高原农田豁然铺展眼前——请抬起头向正北方极目仰望，毫无遮挡的玉龙雪山十三峰正以排山倒海之势横亘在湛蓝苍穹之下！主峰扇子陡海拔高达五千五百九十六米，相对脚下坝子垂直拔起逾三千一百米，十三座终年积雪的银峰首尾相连，宛如一条矫健的巨型白玉蛟龙凌空飞舞在青麦田与苍松林海之上！站在这片静谧的田园交界线上，你将瞬间顿悟一九九七年联合国教科文组织为何要将“大研、束河、白沙”三大片区共同打包列为一项世界文化遗产《丽江古城》！顺着眼前平坦田畴再向北望四公里雪山脚下，那是木氏土司最早肇兴的唐宋祖居地与明代壁画之乡“白沙古镇”；你脚下刚刚走遍的“束河古镇”，是纳西先民引龙泉清流、兴百工皮铜、助万里茶马商帮出征的壮年驿站；而东南四公里外的“大研古城”，则是商贸繁荣鼎盛后不筑城墙、广纳天下的高原大都会！从白沙到束河再到大研，三座古镇恰似玉龙雪山融水串起的三颗珍珠，完整记录了一个山地民族顺应自然、开放交融的一千年文明长卷！不妨在直面雪山的安静露台品一杯云南小粒咖啡，回味这趟难忘的茶马慢旅！",
+      "insider_fact_or_story_en": "UNESCO's 1997 World Heritage inscription (#811) unites three sequential Naxi settlements fed by Jade Dragon Snow Mountain: ancestral Baisha in the north, Tea Horse Road guild-town Shuhe in the middle, and metropolitan Dayan in the south.",
+      "family_kid_hook_en": "Count the snowy points across the northern sky with your kids—thirteen jagged white mountain peaks line up side by side like the thirteen back-spikes of a flying white dragon guarding Lijiang!",
+      "photo_spot_tip_en": "Morning between 08:30 and 11:00 gives crystal-clear front lighting across Jade Dragon Snow Mountain's thirteen peaks above Shuhe's green fields and grey-tiled village eaves.",
+      "applicability": {
+        "who": "All travelers finishing the Shuhe Tea Horse Road walk, photographers, and visitors continuing north to Baisha",
+        "when": "Year-round; November through April brings the deepest snow cover and highest blue-sky visibility on Jade Dragon Snow Mountain",
+        "conditions": [
+          "Flat rural footpaths along northern Shuhe connect easily to taxi pickup points heading either 10 minutes north to Baisha Ancient Town or 15 minutes south to Dayan",
+          "Independent cafés along Shuhe's northern rim offer snow-mountain rooftop views"
+        ],
+        "limitations": [
+          "Respect active Naxi village farmland—stay strictly on field paths and never step into planted barley, rapeseed, or vegetable plots",
+          "Afternoon convective clouds often veil the upper 5,596m summit after 13:30"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.ljgc517.com/",
+        "https://www.lijiang.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/811/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO #811 defines the Old Town of Lijiang World Heritage site across its three integrated historic settlements—Dayan, Shuhe, and Baisha—framed by Jade Dragon Snow Mountain."
+        },
+        {
+          "url": "https://www.ljgc517.com/",
+          "publisher": "World Cultural Heritage Old Town of Lijiang Protection & Management Administration",
+          "tier": "S1",
+          "excerpt": "Official Lijiang World Heritage administration overview linking Dayan, Shuhe, and Baisha settlement conservation."
+        },
+        {
+          "url": "https://www.lijiang.gov.cn/",
+          "publisher": "Lijiang Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal cultural and ecological geography of the Lijiang basin beneath Jade Dragon Snow Mountain."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

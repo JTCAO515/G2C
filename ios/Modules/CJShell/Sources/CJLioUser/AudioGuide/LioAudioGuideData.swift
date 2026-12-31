@@ -20,14 +20,14 @@ public enum LioAudioGuideData {
     )
 
     public static let screenSubtitle = LioAudioGuideCopy(
-        en: "Offline 8-language GPS cultural commentary across 11 China cities",
-        zh: "覆盖中国 11 大热门城市的 8 语离线 GPS 深度历史文化讲解",
-        fr: "Commentaire culturel GPS hors ligne en 8 langues dans 11 villes de Chine",
-        ja: "中国11都市を巡る8言語オフラインGPS歴史文化音声ガイド",
-        ru: "Офлайн GPS-аудиогид на 8 языках по 11 городам Китая",
-        es: "Audioguía cultural GPS sin conexión en 8 idiomas en 11 ciudades de China",
-        ko: "중국 11개 주요 도시 8개 언어 오프라인 GPS 역사·문화 해설",
-        de: "Offline-GPS-Kulturaudioguide in 8 Sprachen für 11 Städte in China"
+        en: "Offline 8-language GPS cultural commentary across 15 China cities",
+        zh: "覆盖中国 15 大热门城市的 8 语离线 GPS 深度历史文化讲解",
+        fr: "Commentaire culturel GPS hors ligne en 8 langues dans 15 villes de Chine",
+        ja: "中国15都市を巡る8言語オフラインGPS歴史文化音声ガイド",
+        ru: "Офлайн GPS-аудиогид на 8 языках по 15 городам Китая",
+        es: "Audioguía cultural GPS sin conexión en 8 idiomas en 15 ciudades de China",
+        ko: "중국 15개 주요 도시 8개 언어 오프라인 GPS 역사·문화 해설",
+        de: "Offline-GPS-Kulturaudioguide in 8 Sprachen für 15 Städte in China"
     )
 
     public static let independentNoticeTitle = LioAudioGuideCopy(
@@ -1433,7 +1433,7 @@ public enum LioAudioGuideData {
         packs.flatMap(\.geofencedStops)
     }
 
-    // MARK: - #KB33 Bundled Curated Museum-Grade Tours (11 Routes · 90 Waypoints)
+    // MARK: - Bundled Curated Museum-Grade Tours (15 Cities · 39 Routes · 336 Waypoints · 15 Flagship 8-Lang Routes)
 
     public static var bundledToursURL: URL? {
         Bundle.module.url(forResource: "LioAudioGuideTours.v1", withExtension: "json")
@@ -1460,7 +1460,7 @@ public enum LioAudioGuideData {
         cachedBundledTourCatalog?.i18nSHA256
     }
 
-    /// Single-pass compliance validation & bridging for bundled 11-city deep tours (zero duplicate full-corpus scans).
+    /// Single-pass compliance validation & bridging for bundled 15-city deep tours (zero duplicate full-corpus scans).
     private static let cachedValidatedDeepTourBundle: (tours: [LioAudioGuideTourPack], packs: [LioAudioGuidePack]) = {
         guard let catalog = cachedBundledTourCatalog else { return ([], []) }
         var validatedTours: [LioAudioGuideTourPack] = []
@@ -1517,12 +1517,12 @@ public enum LioAudioGuideData {
         deepTourPacks.first { $0.id == id }
     }
 
-    /// All 41 verified CC0-1.0 Wikidata WGS-84 waypoints projected locally to GCJ-02 for on-device geofencing.
+    /// All 165 verified CC0-1.0 Wikidata WGS-84 waypoints projected locally to GCJ-02 for on-device geofencing (HK/Macau unshifted).
     public static var allDeepTourGeofencedStops: [LioAudioGuideStop] {
         deepTourPacks.flatMap(\.geofencedStops)
     }
 
-    /// Combined catalog (6 flagship 8-language landmark packs + 11 `#KB33` curated deep city routes).
+    /// Combined catalog (6 flagship 8-language landmark packs + 39 curated deep city routes across 15 cities).
     public static var allPacks: [LioAudioGuidePack] {
         packs + deepTourPacks
     }
