@@ -100,10 +100,10 @@ EXPECTED_WAVE2_PACKS: dict[str, int] = {
 }
 
 EXPECTED_TOTAL_DOMAINS = 16
-EXPECTED_TOTAL_FILES = 441
-EXPECTED_TOTAL_ENTRIES = 4676
-EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 4328, 'community_experience': 348}
-EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 4259, 'S2': 69, 'S3': 348}
+EXPECTED_TOTAL_FILES = 443
+EXPECTED_TOTAL_ENTRIES = 4698
+EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 4350, 'community_experience': 348}
+EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 4281, 'S2': 69, 'S3': 348}
 
 EXPECTED_STOCK1_PENDING_CITY_SLUGS: frozenset[str] = frozenset((
     'bozhou', 'changshu', 'chuxiong', 'dandong', 'dezhou', 'enshi', 'hetian', 'hezhou',
@@ -559,13 +559,13 @@ import cj_api.domain_knowledge as domain_kb
 
 assert domain_kb.REPO_ROOT.resolve() == root
 kb = domain_kb.load_domain_kb()
-assert len(kb.entries) == 4676, f'expected 4676 entries, got {len(kb.entries)}'
+assert len(kb.entries) == 4698, f'expected 4698 entries, got {len(kb.entries)}'
 assert len(domain_kb.list_domains()) == 16
 assert domain_kb.MAX_LIMIT >= 5000
 
 all_entries = domain_kb.search_domain_entries(as_of='2026-12-30', limit=domain_kb.MAX_LIMIT)
-assert len(all_entries) == 4676
-assert sum(1 for e in all_entries if e['is_official']) == 4328
+assert len(all_entries) == 4698
+assert sum(1 for e in all_entries if e['is_official']) == 4350
 assert sum(1 for e in all_entries if not e['is_official']) == 348
 
 assert domain_kb.get_entry_by_id('cdx_a7.corridors_decisions.lo-wu-last-train', as_of='2026-12-30') is not None

@@ -697,6 +697,7 @@ class DomainGroundingBlock:
     needs_recheck_fields: tuple[str, ...]
     relevance_score: float
     rendered_text: str
+    dual_verified: bool = False
 
 
 @dataclass(frozen=True)
@@ -1392,6 +1393,7 @@ class _PreparedEntryFields:
     source_urls: tuple[str, ...]
     needs_recheck_fields: tuple[str, ...]
     relevance_score: float
+    dual_verified: bool = False
 
 
 def _prepare_entry_fields(
@@ -1446,6 +1448,7 @@ def _prepare_entry_fields(
         source_urls=source_urls,
         needs_recheck_fields=recheck,
         relevance_score=round(float(score), 4),
+        dual_verified=bool(entry.get('dual_verified', False)),
     )
 
 
@@ -1504,6 +1507,7 @@ def _render_prepared_block(
         needs_recheck_fields=prep.needs_recheck_fields,
         relevance_score=prep.relevance_score,
         rendered_text=rendered,
+        dual_verified=prep.dual_verified,
     )
 
 
@@ -1686,6 +1690,57 @@ def _entry_matches_safety_kind(inv: _GroundInvertedIndex, idx: int, kind: str) -
     return False
 
 
+_PREFERENCE_TAG_RULES: Mapping[str, tuple[tuple[str, ...], tuple[str, ...], float]] = MappingProxyType({
+    'allergen': (('food-and-allergens',), ('allergen', 'allergy', 'peanut', 'nut', 'sesame', 'shellfish', 'cross-contamination', '过敏', '花生', '交叉污染'), 6.0),
+    'halal': (('food-and-allergens',), ('halal', 'muslim', 'no-pork', '清真', '穆斯林', '无猪肉'), 6.0),
+    'no_pork': (('food-and-allergens',), ('halal', 'no-pork', 'pork', '清真', '无猪肉', '不含猪肉'), 5.5),
+    'vegetarian': (('food-and-allergens',), ('vegetarian', 'vegan', 'buddhist', '素食', '纯素', '斋菜'), 6.0),
+    'vegan': (('food-and-allergens',), ('vegan', 'vegetarian', 'buddhist', '纯素', '素食'), 6.0),
+    'gluten_free': (('food-and-allergens',), ('gluten', 'celiac', 'coeliac', '麸质', '无麸质'), 6.0),
+    'wheelchair': (('accessibility-senior-and-solo-travel',), ('wheelchair', 'step-free', 'barrier-free', 'accessible', 'accessibility', '无障碍', '轮椅', '电梯'), 6.0),
+    'mobility': (('accessibility-senior-and-solo-travel',), ('mobility', 'wheelchair', 'step-free', 'barrier-free', 'accessible', '无障碍', '行动不便', '轮椅'), 6.0),
+    'senior': (('accessibility-senior-and-solo-travel', 'care-and-wellness'), ('senior', 'elderly', 'older', '老人', '长辈', '银发', '无障碍'), 5.5),
+    'family_kids': (('experiences-nightlife-family', 'accessibility-senior-and-solo-travel'), ('family', 'kid', 'child', 'stroller', '亲子', '儿童', '带娃', '婴儿车'), 5.5),
+    'stroller': (('experiences-nightlife-family', 'accessibility-senior-and-solo-travel'), ('stroller', 'family', 'barrier-free', 'step-free', '婴儿车', '亲子', '无障碍'), 5.5),
+})
+_HUB_PREFERENCE_CODES: frozenset[str] = frozenset((
+    'PVG', 'SHA', 'PEK', 'PKX', 'CAN', 'SZX', 'TFU', 'CTU', 'HKG', 'MFM',
+    'XMN', 'KMG', 'XIY', 'HGH', 'CKG', 'NKG', 'TAO', 'KWL', 'HRB', 'SYX', 'HAK',
+))
+
+
+def _preference_boost_for_entry(
+    rec: dk.IndexedEntry,
+    preference_tags: tuple[str, ...],
+) -> float:
+    """Compute bounded deterministic rerank boost for an entry given authorized preference tags."""
+    if not preference_tags:
+        return 0.0
+    blob = f'{rec.entry_id} {rec.domain_dir} {rec.title_blob}'.casefold()
+    boost = 0.0
+    for tag in preference_tags:
+        if tag in _HUB_PREFERENCE_CODES:
+            low_code = tag.casefold()
+            if rec.domain_dir in ('transit-hubs-and-ports-240h', 'transport') and (
+                low_code in blob or low_code in (rec.raw_entry.get('subtopic') or '').casefold()
+            ):
+                boost += 5.0
+            continue
+        spec = _PREFERENCE_TAG_RULES.get(tag)
+        if spec is None:
+            continue
+        doms, keywords, weight = spec
+        dom_match = rec.domain_dir in doms
+        kw_match = any(kw in blob for kw in keywords)
+        if dom_match and kw_match:
+            boost += weight
+        elif kw_match:
+            boost += weight * 0.65
+        elif dom_match:
+            boost += weight * 0.35
+    return min(boost, 12.0)
+
+
 def _merge_candidates(
     *,
     search_queries: Sequence[str],
@@ -1701,6 +1756,7 @@ def _merge_candidates(
     safety_intents: Sequence[_DetectedSafetyIntent] = (),
     is_flood_query: bool = False,
     max_entries: int = DEFAULT_MAX_ENTRIES,
+    preference_boost_tags: Sequence[str] = (),
 ) -> list[tuple[float, dict[str, Any]]]:
     """Single-pass compact BM25F multilingual retrieval with deterministic ranking and reserved safety quota."""
     inv = _get_inverted_index(root)
@@ -1866,6 +1922,22 @@ def _merge_candidates(
                 )
                 safety_candidates_by_kind[si.kind] = kind_hits
 
+    # Deterministic authorized preference reranking (zero-effect when preference_boost_tags is empty,
+    # including when memory permission is `not_granted` or `withheld`).
+    norm_pref_tags = tuple(
+        t for t in dict.fromkeys(
+            (str(raw).strip().upper() if str(raw).strip().upper() in _HUB_PREFERENCE_CODES else str(raw).strip().casefold())
+            for raw in preference_boost_tags
+            if isinstance(raw, str) and raw.strip()
+        )
+        if t in _PREFERENCE_TAG_RULES or t in _HUB_PREFERENCE_CODES
+    )
+    if norm_pref_tags and best_scores:
+        for idx in list(best_scores):
+            extra = _preference_boost_for_entry(inv.entries[idx], norm_pref_tags)
+            if extra > 0.0:
+                best_scores[idx] = best_scores[idx] + extra
+
     def _rank_key(item: tuple[int, float]) -> tuple[Any, ...]:
         idx, sc = item
         rec = inv.entries[idx]
@@ -1949,6 +2021,7 @@ def build_lio_domain_grounding(
     max_chars: int = DEFAULT_MAX_CHARS,
     enforce_switch: bool = True,
     include_expired: bool = True,
+    preference_boost_tags: Sequence[str] = (),
     env: Mapping[str, str] | None = None,
     root: str | Path | None = None,
 ) -> DomainGroundingBundle:
@@ -2043,6 +2116,7 @@ def build_lio_domain_grounding(
             safety_intents=safety_intents,
             is_flood_query=is_flood_query,
             max_entries=max_entries,
+            preference_boost_tags=preference_boost_tags,
         )
     except dk.DomainKnowledgeError:
         raise

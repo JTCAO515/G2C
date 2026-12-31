@@ -3,16 +3,16 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37",
+  "corpus_sha256": "124c1da6bd6f8403e533e390e61341b620c8e100cb32d75b0ab652d0162cd23d",
   "total_domains": 16,
-  "total_packs": 441,
-  "total_entries": 4676,
+  "total_packs": 443,
+  "total_entries": 4698,
   "evidence_counts": {
-    "official_fact": 4328,
+    "official_fact": 4350,
     "community_experience": 348
   },
   "source_tier_counts": {
-    "S1": 4259,
+    "S1": 4281,
     "S2": 69,
     "S3": 348
   },
@@ -45,7 +45,7 @@
       "description_en": "Official advance booking windows, Beijing-time release rules, closures and official-only zero-commission portals.",
       "pack_count": 44,
       "entry_count": 463,
-      "latest_checked_on": "2026-12-30",
+      "latest_checked_on": "2027-01-01",
       "evidence_counts": {
         "official_fact": 463,
         "community_experience": 0
@@ -55,7 +55,7 @@
         "S2": 27,
         "S3": 0
       },
-      "domain_sha256": "23bc7def8040131fc23c25119d046514986a2bd0fe79e7315e4381b1d4b1e1b2"
+      "domain_sha256": "e5204682970c00052395829feb750cc3197cf2905fccf1cfc97f773ce8a2e31f"
     },
     {
       "domain_dir": "care-and-wellness",
@@ -124,19 +124,19 @@
       "title_en": "Events, Cruise Ports & Greater Bay Area Crossings",
       "title_zh": "节庆演出、邮轮母港与粤港澳大湾区跨境",
       "description_en": "15-day cruise visa-free ports, GBA cross-border ferries/rail and major seasonal festivals.",
-      "pack_count": 9,
-      "entry_count": 108,
-      "latest_checked_on": "2026-12-30",
+      "pack_count": 11,
+      "entry_count": 130,
+      "latest_checked_on": "2027-01-01",
       "evidence_counts": {
-        "official_fact": 98,
+        "official_fact": 120,
         "community_experience": 10
       },
       "source_tier_counts": {
-        "S1": 95,
+        "S1": 117,
         "S2": 3,
         "S3": 10
       },
-      "domain_sha256": "856106f3977a7713c83d243de108da4bf369425e4eb6ec5b23d546a2b59ed5f1"
+      "domain_sha256": "cd3a0f0f5d43c621240d9864c0859c249577f18ca0283a6660e0cc5cb17da8d4"
     },
     {
       "domain_dir": "experiences-nightlife-family",
@@ -208,7 +208,7 @@
       "description_en": "Weixin Pay & Alipay foreign-card rules, RMB 200 fee thresholds, 11%/8% departure VAT refund, instant refund and e-CNY.",
       "pack_count": 52,
       "entry_count": 439,
-      "latest_checked_on": "2026-12-30",
+      "latest_checked_on": "2027-01-01",
       "evidence_counts": {
         "official_fact": 435,
         "community_experience": 4
@@ -218,7 +218,7 @@
         "S2": 1,
         "S3": 4
       },
-      "domain_sha256": "9761e42602c9cfd8fa8091715491733a2dd455d965796c1795a86d66ca73177c"
+      "domain_sha256": "eb2fd55bbd0ea0e751cadebad3cb111bceb2b21be0b8405807ffd8e30260d533"
     },
     {
       "domain_dir": "policies-and-safety",
@@ -228,7 +228,7 @@
       "description_en": "50-country 30-day & 57-country 240h transit policies, CAAC 3C power bank ban, 12306 refund/luggage rules and embassies.",
       "pack_count": 13,
       "entry_count": 205,
-      "latest_checked_on": "2026-12-30",
+      "latest_checked_on": "2027-01-01",
       "evidence_counts": {
         "official_fact": 196,
         "community_experience": 9
@@ -238,7 +238,7 @@
         "S2": 0,
         "S3": 9
       },
-      "domain_sha256": "ad60af7835fa3a7df8c0ef3c1e0c78eabf849e99d06f75439f76eb90ddbbe380",
+      "domain_sha256": "4ea6a67665a13021664eea273ce2badd7d61cde0ca382a8593f2f7f6d1b1d149",
       "scope_notice": "Informational reference compiled from official notices — not formal legal or medical advice. Border admission is always at the discretion of immigration officers; emergencies: 110/120/119/12367."
     },
     {
@@ -249,7 +249,7 @@
       "description_en": "Passport SIM/eSIM rules, luggage storage/shipping, mini-programs working without +86 and 12345 citizen hotlines.",
       "pack_count": 53,
       "entry_count": 522,
-      "latest_checked_on": "2026-12-30",
+      "latest_checked_on": "2027-01-01",
       "evidence_counts": {
         "official_fact": 506,
         "community_experience": 16
@@ -259,7 +259,7 @@
         "S2": 0,
         "S3": 16
       },
-      "domain_sha256": "5b1e17787710b81a3a83c137c0b384f7daa26db7afa46e8877de9b0481baf106"
+      "domain_sha256": "601c62c48c705707ff56f309a12c8b48c053bed94a9a47663977cfca666dff68"
     },
     {
       "domain_dir": "sourcing-and-trade-fairs",
@@ -289,7 +289,7 @@
       "description_en": "65 open ports across 24 provinces, 6 city-restricted provinces, A->CN->B third-region routing and airside/landside airport operations.",
       "pack_count": 10,
       "entry_count": 83,
-      "latest_checked_on": "2026-12-30",
+      "latest_checked_on": "2027-01-01",
       "evidence_counts": {
         "official_fact": 77,
         "community_experience": 6
@@ -299,7 +299,7 @@
         "S2": 3,
         "S3": 6
       },
-      "domain_sha256": "1eeef498ad4652f3b0009a20f10bfd933d63f473a3dae30750615bbc840a1675"
+      "domain_sha256": "1125a729716aab85b847416502ed2b60cbf8421824d17f3409d198cc5481453f"
     },
     {
       "domain_dir": "transport",

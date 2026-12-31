@@ -103,12 +103,35 @@ CHECKS = (
     Check('diet_allergy', safety_checks.diet_allergy, 'observe'),
     Check('mobility', safety_checks.mobility, 'observe'),
 )
+def _kb_official_booking_adr0018(draft, request, state, route, cards):
+    from .. import kb_verify
+    return kb_verify.verify_official_booking_adr0018(draft, request, state, route, cards)
+
+
+def _kb_high_risk_redlines(draft, request, state, route, cards):
+    from .. import kb_verify
+    return kb_verify.verify_high_risk_redlines(draft, request, state, route, cards)
+
+
+def _kb_cross_city_isolation(draft, request, state, route, cards):
+    from .. import kb_verify
+    return kb_verify.verify_cross_city_isolation(draft, request, state, route, cards)
+
+
 SAFETY_ENFORCE_KEYS = frozenset(('diet_allergy', 'halal', 'mobility', 'lost_passport_steps'))
 SOURCED_ENFORCE_KEYS = frozenset(('sourced',))
+# [Harness-KB-2] (#2969): 3 zero-network deterministic KB verifiers appended ONLY when CJ_LIO_HARNESS_KB_VERIFY=1.
+# Kept separate from `CHECKS` so default `CJ_LIO_HARNESS_KB_VERIFY=0` has strictly zero side effects.
+KB_CHECKS = (
+    Check('kb_official_booking_adr0018', _kb_official_booking_adr0018, 'enforce'),
+    Check('kb_high_risk_redlines', _kb_high_risk_redlines, 'enforce'),
+    Check('kb_cross_city_isolation', _kb_cross_city_isolation, 'enforce'),
+)
+KB_VERIFY_KEYS = frozenset(check.key for check in KB_CHECKS)
 
 
-def effective_checks(*, checks=None, enforce_safety=None, enforce_sourced=None):
-    """Return active check list, promoting safety redlines and/or hard-fact `_sourced` when gated on."""
+def effective_checks(*, checks=None, enforce_safety=None, enforce_sourced=None, enforce_kb=None):
+    """Return active check list, promoting safety redlines, hard-fact `_sourced`, and/or KB verifiers when gated on."""
     base = CHECKS if checks is None else tuple(checks)
     if enforce_safety is None:
         from .switch import safety_enforce_enabled
@@ -116,7 +139,10 @@ def effective_checks(*, checks=None, enforce_safety=None, enforce_sourced=None):
     if enforce_sourced is None:
         from .switch import sourced_enforce_enabled
         enforce_sourced = sourced_enforce_enabled()
-    if not enforce_safety and not enforce_sourced:
+    if enforce_kb is None:
+        from .switch import kb_verify_enabled
+        enforce_kb = kb_verify_enabled()
+    if not enforce_safety and not enforce_sourced and not enforce_kb:
         return base
     out = []
     for check in base:
@@ -126,13 +152,20 @@ def effective_checks(*, checks=None, enforce_safety=None, enforce_sourced=None):
             run_fn = _sourced_hard if check.run is _sourced else check.run
             check = replace(check, run=run_fn, mode='enforce')
         out.append(check)
+    if enforce_kb and checks is None:
+        existing_keys = {c.key for c in out}
+        for kb_check in KB_CHECKS:
+            if kb_check.key not in existing_keys:
+                out.append(kb_check)
     return tuple(out)
 
 
 def verify(draft, request, state, route, cards=(), *, checks=None, disabled=frozenset(),
-           enforce_safety=None, enforce_sourced=None):
+           enforce_safety=None, enforce_sourced=None, enforce_kb=None):
     # CHECKS is read at call time, so a test or a Lab run can put a list of its own in place.
-    active = effective_checks(checks=checks, enforce_safety=enforce_safety, enforce_sourced=enforce_sourced)
+    active = effective_checks(
+        checks=checks, enforce_safety=enforce_safety, enforce_sourced=enforce_sourced, enforce_kb=enforce_kb,
+    )
     return tuple(CheckResult(check.key, tuple(check.run(draft, request, state, route, cards)), check.mode)
                  for check in active if check.key not in disabled)
 

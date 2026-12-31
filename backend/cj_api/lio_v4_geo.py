@@ -1010,6 +1010,31 @@ _UNAMBIGUOUS_SUBENTRANCE_PREFIXES: Mapping[str, tuple[str, ...]] = {
     'xian.beilin-museum': ('西安碑林博物馆', "xi'an beilin museum"),
     'chengdu.museum': ('成都博物馆', 'chengdu museum'),
     'shanghai.museum-east': ('上海博物馆东馆', '上博东馆', 'shanghai museum east'),
+    'deyang.sanxingdui-museum': ('三星堆博物馆', 'sanxingdui museum'),
+    'nanjing.sun-yat-sen-mausoleum': ('中山陵', 'sun yat-sen mausoleum'),
+    'nanjing.nanjing-massacre-memorial': ('侵华日军南京大屠杀遇难同胞纪念馆', '南京大屠杀遇难同胞纪念馆'),
+    'xiamen.gulangyu-ferry': ('鼓浪屿轮渡', '厦门轮渡', 'gulangyu ferry'),
+    'xiamen.xiamen-university': ('厦门大学思明校区', '厦门大学', 'xiamen university'),
+    'hangzhou.zhejiang-provincial-museum': ('浙江省博物馆之江馆区', '浙江省博物馆', 'zhejiang provincial museum'),
+    'shanghai.astronomy-museum': ('上海天文馆', 'shanghai astronomy museum'),
+    'lijiang.jade-dragon-snow-mountain-cableway': ('玉龙雪山冰川公园大索道', '玉龙雪山大索道', 'jade dragon snow mountain glacier park cableway'),
+}
+# Canonical `pl_*` place_id bindings for the 11 ADR-0018 official-exclusive venues that do not
+# auto-match by exact alias against `knowledge/places/*.v1.json`, closing 30/30 `place_ref` coverage
+# (aligned byte-for-byte with iOS `LioV4AnswerBlockV2.swift`, `android-mvp-golden-alignment.v1.json`,
+# `china_travel_8lang_synonyms.v1.json`, and `knowledge/places/lijiang.v1.json`).
+_SUPPLEMENTARY_OFFICIAL_EXCLUSIVE_PLACE_IDS: Mapping[str, tuple[str, ...]] = {
+    'beijing.mao-mausoleum': ('pl_bj_maozhuxi_jiniantang',),
+    'beijing.tiananmen-rostrum': ('pl_bj_tiananmen',),
+    'beijing.tiananmen-square': ('pl_bj_tiananmen_guangchang',),
+    'deyang.sanxingdui-museum': ('pl_dy_sanxingdui_museum',),
+    'nanjing.sun-yat-sen-mausoleum': ('pl_nj_zhongshanling',),
+    'nanjing.nanjing-massacre-memorial': ('pl_nj_nanjing_massacre_memorial',),
+    'xiamen.gulangyu-ferry': ('pl_xm_gulangyu', 'pl_xm_xiamen_w21t_lujiang_ferry'),
+    'xiamen.xiamen-university': ('pl_xm_xiamen_university',),
+    'hangzhou.zhejiang-provincial-museum': ('pl_hz_zhejiang_provincial_museum',),
+    'shanghai.astronomy-museum': ('pl_sh_astronomy_museum',),
+    'lijiang.jade-dragon-snow-mountain-cableway': ('pl_lj_jade_dragon_snow_mountain',),
 }
 _GATE_OR_TICKET_SUFFIXES: tuple[str, ...] = (
     '午门', '神武门', '东华门', '西华门', '正门', '南门', '北门', '东门', '西门',
@@ -1375,7 +1400,7 @@ class OfficialExclusiveNeutralityGate:
                 )
             )
             norm_aliases = {_norm_venue_text(a) for a in aliases}
-            matched_place_ids: list[str] = []
+            matched_place_ids: set[str] = set(_SUPPLEMENTARY_OFFICIAL_EXCLUSIVE_PLACE_IDS.get(rule_id, ()))
             for entity in all_entities:
                 e_names = {
                     _norm_venue_text(entity.name_zh),
@@ -1383,8 +1408,8 @@ class OfficialExclusiveNeutralityGate:
                     _norm_venue_text(entity.name_en),
                     *(_norm_venue_text(a) for a in entity.aliases),
                 }
-                if norm_aliases & e_names:
-                    matched_place_ids.append(entity.canonical_id)
+                if (norm_aliases & e_names) or (entity.canonical_id in matched_place_ids):
+                    matched_place_ids.add(entity.canonical_id)
                     if entity.official_url:
                         epref = _norm_url_prefix(entity.official_url)
                         if epref is not None and epref[1] not in ('', '/') and epref not in url_prefixes:

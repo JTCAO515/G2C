@@ -427,6 +427,8 @@ _WS_COLLAPSE_RE = re.compile(r'\s+')
 
 _EXTRA_OFFICIAL_VENUE_ALIASES: Mapping[str, tuple[str, ...]] = {
     'beijing.prince-gong-mansion': ("Prince Kung's Palace Museum",),
+    'lijiang.jade-dragon-snow-mountain-cableway': ('冰川公园大索道', 'Yulong Glacier Park Cableway'),
+    'xiamen.gulangyu-ferry': ('厦门轮渡码头', 'Xiamen Ferry Terminal'),
 }
 
 
@@ -476,12 +478,17 @@ class OfficialExclusiveAnswerBlockGuard:
     def load_default(cls) -> 'OfficialExclusiveAnswerBlockGuard':
         geo_registry = CanonicalGeoRegistry.load_default()
         gate = OfficialExclusiveNeutralityGate.load_default(registry=geo_registry)
-        # Cross-verify against commerce affiliate SSOT (must also contain all 10 venues).
+        # Cross-verify against commerce affiliate SSOT (must also contain all 30 venues).
         affiliate_ids = frozenset(r.venue_id for r in OFFICIAL_ONLY_RULES)
         if not gate.venue_ids.issubset(affiliate_ids):
             missing = sorted(gate.venue_ids - affiliate_ids)
             raise RuntimeError(f'OFFICIAL_ONLY_RULES missing official-exclusive venues: {missing}')
-        return cls(gate)
+        guard = cls(gate)
+        # ADR-0018 30/30 place_ref closure invariant: every official-exclusive venue must map >=1 place_ref.
+        unmapped = sorted(v.rule_id for v in gate.venues if not v.canonical_place_ids)
+        if unmapped:
+            raise RuntimeError(f'OfficialExclusiveAnswerBlockGuard missing place_ref mappings: {unmapped}')
+        return guard
 
     @property
     def gate(self) -> OfficialExclusiveNeutralityGate:
@@ -506,6 +513,10 @@ class OfficialExclusiveAnswerBlockGuard:
             return self._by_target_ref[target_ref]
         if place_ref and place_ref in self._by_place_ref:
             return self._by_place_ref[place_ref]
+        if place_id:
+            derived_ref = place_ref_for_id(place_id)
+            if derived_ref in self._by_place_ref:
+                return self._by_place_ref[derived_ref]
         if venue_id and venue_id in self._by_rule_id:
             return venue_id
         normalized_names = [

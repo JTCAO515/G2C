@@ -47,10 +47,10 @@ EXPECTED_KB40_PACKS: dict[str, int] = {
 }
 
 EXPECTED_TOTAL_DOMAINS = 16
-EXPECTED_TOTAL_FILES = 441
-EXPECTED_TOTAL_ENTRIES = 4676
-EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 4328, 'community_experience': 348}
-EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 4259, 'S2': 69, 'S3': 348}
+EXPECTED_TOTAL_FILES = 443
+EXPECTED_TOTAL_ENTRIES = 4698
+EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 4350, 'community_experience': 348}
+EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 4281, 'S2': 69, 'S3': 348}
 
 EXPECTED_STOCK1_PENDING_CITY_SLUGS: frozenset[str] = frozenset((
     'bozhou', 'changshu', 'chuxiong', 'dandong', 'dezhou', 'enshi', 'hetian', 'hezhou',

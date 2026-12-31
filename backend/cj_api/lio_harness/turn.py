@@ -28,7 +28,7 @@ from .prompt import PROMPT_VERSION
 from .router import route_intent
 from .streaming import (VERIFY_BEFORE_EMIT, block_ready_event, done_event, emit, no_think_admissible,
                         streaming_policy, text_delta_event, turn_risk_level)
-from .switch import decision_enabled, safety_profile_enabled
+from .switch import decision_enabled, kb_verify_enabled, safety_profile_enabled
 from .data import EvidenceStore, Reply, TurnResult, pick_localized
 from .verify import enforced, trace_entry, verify
 from . import trip_edit
@@ -171,6 +171,10 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=without_domains)
     cards, grounding_result = collect_domain_grounding(request, state, route, cards, without_domains=without_domains)
     domain_kb_text = grounding_result.prompt_text if (grounding_result is not None and grounding_result.prompt_text) else None
+    kb_card_hint = None
+    if grounding_result is not None:
+        from ..kb_harness_bridge import kb_card_projection_hint
+        kb_card_hint = kb_card_projection_hint(grounding_result, locale=request.locale)
     # Monotonic risk escalation after real fact cards are injected (Opus §2.3: emission mode follows injected domains).
     post_card_policy = streaming_policy(route, state, gate=gate, cards=cards, visual_input=visual_in)
     if post_card_policy == VERIFY_BEFORE_EMIT:
@@ -221,7 +225,7 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         request, state, route, ports.tools.definitions(), cards, safety_lead=bool(lead),
         memory_prose=resolved_prose, draft_feasibility=draft_feasibility,
         trip_in_dynamic_tail=trip_in_dynamic_tail, scope_epoch=scope_epoch,
-        domain_kb_text=domain_kb_text,
+        domain_kb_text=domain_kb_text, kb_card_hint=kb_card_hint,
     )
     if grounding_result is not None:
         trace['domain_kb'] = grounding_result.to_trace()
@@ -248,6 +252,12 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     no_think_on = admissible_no_think and no_think_enabled()
     attempt, effort, ran, failed, found, sources = 0, None, [], [], [], []
     evidence_store = EvidenceStore()
+    if grounding_result is not None:
+        from ..kb_harness_bridge import build_kb_evidence_records
+        evidence_store.record_kb_grounding(
+            grounding_result,
+            records=build_kb_evidence_records(grounding_result, locale=request.locale, as_of=request.today),
+        )
     if getattr(request, 'visual_input', None) is not None:
         visual_module.record_visual_evidence(request.visual_input, evidence_store)
     made = ()  # the cards tools made in this turn (make_show_card): a retry does not make them again
@@ -393,6 +403,11 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         effort = action.effort or effort
         attempt += 1
     text = supplement_lines(reply.text, request, gate)
+    if grounding_result is not None and kb_verify_enabled():
+        from ..kb_verify import apply_kb_safety_supplements
+        text, kb_supps = apply_kb_safety_supplements(text, grounding=grounding_result, locale=request.locale)
+        if kb_supps:
+            trace['kb_safety_supplements'] = list(kb_supps)
     if trace.get('tasting_stripped'):
         text = keep_reminder(text, request)
     if trace.get('guarantee_stripped'):
