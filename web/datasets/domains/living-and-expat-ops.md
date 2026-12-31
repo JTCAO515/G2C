@@ -7,7 +7,7 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/living-and-expat-ops.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2`
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
 - **Domain SHA-256**: `274f30172678ff9f994727748a90b547f9f0b86da06247850bfda5a571846dfe`
 - **Entries**: 575 (38 packs · 567 official_fact · 8 community_experience · S1=567, S2=0, S3=8)
 - **Latest checked**: 2026-12-30

@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/transport.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2`
-- **Domain SHA-256**: `5d9155afbf046049b827e45d93709bc66af76671d6e86b42a4cbadfddb876ed7`
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
+- **Domain SHA-256**: `3677aea6bcb0e7a6b50ea7ed555dbd49c9733c2c2fdc76df698cc1cf87154c3f`
 - **Entries**: 605 (76 packs · 597 official_fact · 8 community_experience · S1=590, S2=7, S3=8)
 - **Latest checked**: 2026-12-30
 
@@ -3963,7 +3963,7 @@
   - [S1] 济南市人民政府: https://www.jinan.gov.cn/col/col118356/art/2026/art_8c1e534c162644c4994f17305d1c437f.html
 
 ### West Kowloon to Futian holiday extra trains (元旦西九龙往福田和反向临客怎么区分)
-- **ID**: `cdx_t253.transport.cross_peak` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-03
+- **ID**: `cdx_t253.transport.cross_peak` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
 - **Cities**: shenzhen, hongkong
 - **Summary (EN)**: Hong Kong’s Transport Department lists T5732 among extra West Kowloon to Futian services on 1–3 January 2027. T5731 is listed in the opposite direction.
 - **Summary (ZH)**: 香港运输署2026年12月30日消息列2027年1月1日至3日香港西九龙至福田加开T5732等临客。反向福田至香港西九龙列T5731等临客，两个方向分别核对。
@@ -3989,7 +3989,7 @@
   - [S1] 怀化市人民政府: https://www.huaihua.gov.cn/huaihua/c208770/202612/730615afaa824c678915aec79d2e848c.shtml
 
 ### Harbin West to Yichun West holiday trains (哈尔滨西到伊春西，元旦高峰线哪两天开)
-- **ID**: `cdx_t253.transport.yichun_peak` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
+- **ID**: `cdx_t253.transport.yichun_peak` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-05
 - **Cities**: harbin
 - **Summary (EN)**: The holiday period runs from 31 December 2026 to 4 January 2027. The Harbin West–Yichun West peak services K9111 and K9112 are listed only for 31 December and 4 January.
 - **Summary (ZH)**: 黑龙江省政府公布哈铁元旦运输期为2026年12月31日至2027年1月4日。哈尔滨西与伊春西K9111和K9112仅在12月31日及1月4日开行。

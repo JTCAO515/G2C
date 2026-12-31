@@ -251,6 +251,12 @@ const FORBIDDEN_PROSE_TIER_RE = /(?:^|[^A-Za-z0-9])S[123](?![0-9A-Za-z])/;
 const LEGIT_S123_PROSE_PATTERNS = [
   /PVG\s+T1\/T2\/S1\/S2/g,
   /PVG\s+S1\/S2/g,
+  /T1及S1、T2及S2/g,
+  /T1\s+and\s+S1,\s*T2\s+and\s+S2/gi,
+  /T[12][与和及/、]S[12]/g,
+  /\bT[12]\s+and\s+S[12]\b/gi,
+  /S[12]三层/g,
+  /\bIn\s+S[12],/g,
   /T1\+S1/g,
   /T2\+S2/g,
   /S1\/S2\s*卫星厅/g,

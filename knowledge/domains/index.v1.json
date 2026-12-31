@@ -4,7 +4,7 @@
   "total_domains": 16,
   "total_files": 441,
   "total_entries": 4676,
-  "corpus_sha256": "907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2",
+  "corpus_sha256": "56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7",
   "evidence_counts": {
     "official_fact": 4328,
     "community_experience": 348
@@ -419,7 +419,7 @@
             "official_fact": 64,
             "community_experience": 0
           },
-          "sha256": "52c58997a71de3a265e5de2f5a467617993716ff8168e1aaf11731edbd041f9f"
+          "sha256": "956076f1720abbf10401dcb80967973456df6ecab46addb9a55a0787fc90d2fa"
         },
         {
           "path": "attractions-booking-master/codex-cont-227-244.v1.json",
@@ -899,7 +899,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "3e759cf9707659d4baff1db718af40fcfc24b3e43a1e3b29f4cb876857cb773d"
+          "sha256": "ee6f987efcea8d348bf55eb35f4c3ca40db6b309c4e610af7f60941135b3da6b"
         },
         {
           "path": "attractions-booking-master/theme-parks-and-shows-foreign-passport.v1.json",
@@ -911,7 +911,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "1951befcf180e8f43567b409148bcc9e6d5184bace65326164a6073aada24556"
+          "sha256": "2a43fe1674b95423a302f17f1ce43126d30c937330587eaed7043816c57cbc1d"
         },
         {
           "path": "attractions-booking-master/top-national-museums-official-only.v1.json",
@@ -923,7 +923,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "43fd77ad16b5e4a17797a6dc4cae2c455b20c21a7b3050ca6be0f1c2d8a1d644"
+          "sha256": "e4b27f14c86035767fed9eeebefdbccdc0a7a166dc8d7d7baa43a231298409bb"
         },
         {
           "path": "attractions-booking-master/unesco-and-natural-wonders.v1.json",
@@ -935,7 +935,7 @@
             "official_fact": 18,
             "community_experience": 0
           },
-          "sha256": "bd976d2e1228159c7c713c8b31870078c55d4f726e8c0fd463e915657c6929fc"
+          "sha256": "83890d05f8c48f4cb09120daf6bd538ce028a28738568ff2d86bffc91629a234"
         }
       ]
     },
@@ -2063,7 +2063,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "432a4dd056c2575e25b919651b94fa4f5e0366d0791d00f8dc6d4f7b360038bd"
+          "sha256": "8f5ef34749f3b99e8cdd503d310e5e59909da78621661f199258812dd1ed4d02"
         },
         {
           "path": "food-and-allergens/codex-wave42-f.v1.json",
@@ -2135,7 +2135,7 @@
             "official_fact": 0,
             "community_experience": 30
           },
-          "sha256": "04d9255b603811eae7941772451c700cfa79d126ed868fd1948330a5cadd8426"
+          "sha256": "069624a2797c35070e44d0e359b77289223423418d1bc92563ed12b9f93ff997"
         },
         {
           "path": "food-and-allergens/kb52-cuisine-cantonese-dimsum-chaoshan-fujian.v1.json",
@@ -2147,7 +2147,7 @@
             "official_fact": 1,
             "community_experience": 29
           },
-          "sha256": "640a47efb12896877dd9e7f8d5da26f75f4de1ed3332fe36d70d4de84f4268a0"
+          "sha256": "cc060e6b374717c60e1846dfb07e36a7ed6b3fae22dc20386d00bd06a2698189"
         },
         {
           "path": "food-and-allergens/kb52-cuisine-jiangnan-huaiyang-hangzhou-anhui.v1.json",
@@ -2159,7 +2159,7 @@
             "official_fact": 1,
             "community_experience": 29
           },
-          "sha256": "0416dad4447efed625cbc6eca79f4f2b66b98ec364a2475afc6a4274d979f462"
+          "sha256": "5d2ad342b1d162c3fbdc8198f3e28d6aa12d33e3134a5c6e4993db067dbda094"
         },
         {
           "path": "food-and-allergens/kb52-cuisine-sichuan-chongqing-hunan-guizhou.v1.json",
@@ -2171,7 +2171,7 @@
             "official_fact": 0,
             "community_experience": 30
           },
-          "sha256": "adb272f96f235b1806b6846ec8241315ab471708ab62818ee078f38b3a8f4707"
+          "sha256": "908f12539294e181bbd71d30587959dbc7a9df33262baded8d64414f1da15bc8"
         },
         {
           "path": "food-and-allergens/kb52-cuisine-xinjiang-northwest-yunnan-streetfood.v1.json",
@@ -2183,7 +2183,7 @@
             "official_fact": 3,
             "community_experience": 27
           },
-          "sha256": "e349e7ad9afbbb2a72c3705c2776d559f267018dd37b5ca2dbad0c5a115dbcad"
+          "sha256": "84e74745ac0269b59cb86a82d193af54f34d374f0c94561a3dff94009e75e885"
         },
         {
           "path": "food-and-allergens/regional-cuisine-allergen-matrix.v1.json",
@@ -3755,7 +3755,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "f0315689e71a2fb72ec2b66053c947461af80dcc3b4c4d3bb1a744fe1cfb51c5"
+          "sha256": "7a09737b16dfa758e6ccd0aeca8c3ffb4b549c72cf6cd12eafb0e57c2951d12a"
         },
         {
           "path": "services-and-channels/codex-wave227-s.v1.json",
@@ -4907,7 +4907,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "a7c90408813e61e2f68e79038516fb7ece7651683b2b65282e8cdb9c60978015"
+          "sha256": "cf2b850b67f3598162ddf492e4aaca0dc363ae0ccaabc0ba3587cad42cb144af"
         },
         {
           "path": "transport/codex-wave26-t.v1.json",

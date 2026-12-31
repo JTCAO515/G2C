@@ -55,6 +55,12 @@ const FORBIDDEN_PROSE_TIER_RE = /(?:^|[^A-Za-z0-9])S[123](?![0-9A-Za-z])/;
 const LEGIT_S123_PROSE_PATTERNS = [
   /PVG\s+T1\/T2\/S1\/S2/g,
   /PVG\s+S1\/S2/g,
+  /T1及S1、T2及S2/g,
+  /T1\s+and\s+S1,\s*T2\s+and\s+S2/gi,
+  /T[12][与和及/、]S[12]/g,
+  /\bT[12]\s+and\s+S[12]\b/gi,
+  /S[12]三层/g,
+  /\bIn\s+S[12],/g,
   /T1\+S1/g,
   /T2\+S2/g,
   /S1\/S2\s*卫星厅/g,
@@ -523,6 +529,29 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
   assert.ok(transportJson.includes('1、3、6、S1和S3号线'), 'transport.json must preserve Nanjing 1、3、6、S1和S3号线');
   const transit240hJson = fs.readFileSync(path.join(WEB, 'datasets/domains/transit-hubs-and-ports-240h.json'), 'utf8');
   assert.ok(transit240hJson.includes('PVG T1/T2/S1/S2'), 'transit-hubs-and-ports-240h.json must preserve PVG T1/T2/S1/S2');
+  assert.ok(
+    transit240hJson.includes('T1及S1、T2及S2') && transit240hJson.includes('T1 and S1, T2 and S2'),
+    'cdx_t239.transit_hubs_240h.pvg_guide must preserve Pudong T1/S1/T2/S2 satellite concourses',
+  );
+  assert.ok(
+    !transit240hJson.includes('T1及官方') && !transit240hJson.includes('T1 and official'),
+    'cdx_t239.transit_hubs_240h.pvg_guide must never corrupt S1/S2 into 官方/official',
+  );
+  const servicesJson = fs.readFileSync(path.join(WEB, 'datasets/domains/services-and-channels.json'), 'utf8');
+  assert.ok(
+    servicesJson.includes('T1与S2分店') &&
+      servicesJson.includes('T1 and S2') &&
+      servicesJson.includes('S2三层') &&
+      servicesJson.includes('In S2,'),
+    'cdx_f239.services_channels.pudong-bluefrog must preserve Pudong T1/S2 satellite tokens intact',
+  );
+  assert.ok(
+    !servicesJson.includes('T1与官方') &&
+      !servicesJson.includes('T1 and official') &&
+      !servicesJson.includes('官方三层') &&
+      !servicesJson.includes('In official,'),
+    'cdx_f239.services_channels.pudong-bluefrog must never corrupt S2 into 官方/official',
+  );
   const paymentsJson = fs.readFileSync(path.join(WEB, 'datasets/domains/payments-tax-refund-and-shopping.json'), 'utf8');
   assert.ok(paymentsJson.includes('市郊铁路S2线'), 'payments dataset must preserve Beijing 市郊铁路S2线');
   const livingJson = fs.readFileSync(path.join(WEB, 'datasets/domains/living-and-expat-ops.json'), 'utf8');
@@ -530,6 +559,8 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
     livingJson.includes('Dependent (S1)') && livingJson.includes('私人事务类（S1）'),
     'living dataset must preserve China S1 visa code',
   );
+  const abmJson = fs.readFileSync(path.join(WEB, 'datasets/domains/attractions-booking-master.json'), 'utf8');
+  assert.ok(!abmJson.includes('已暂未') && !abmJson.includes('列入复核'), 'attractions-booking-master.json must have zero awkward 已暂未 / 列入复核 phrasing');
 
   // 4) Value-level sanitization & zero-http audit across ALL 23 synced snapshots
   const allSnapshotFiles = [

@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2",
-  "domain_sha256": "7e90461ce22f21426bc30c6bfce7847df365e04d4d262d9e2192edacabd88c04",
+  "corpus_sha256": "56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7",
+  "domain_sha256": "17a47904695e980c463c1ab564131e782fe6ad74d448f8f859c806906457dbbc",
   "pack_count": 53,
   "entry_count": 522,
   "latest_checked_on": "2026-12-30",
@@ -1815,7 +1815,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2026-12-31",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "何滩村｜找展馆与观景台",
       "title_en": "Hetan Village · Exhibits and viewing platform",
@@ -1874,7 +1874,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2026-12-31",
+      "expires_on": "2027-01-01",
       "update_cadence": "monthly",
       "title_zh": "中卫票根活动｜外地游客兑换入口",
       "title_en": "Zhongwei ticket promotion · Visitor channel",
@@ -1933,7 +1933,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2026-12-31",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "黄河宿集｜住宿区的休息设施",
       "title_en": "Yellow River Lodgings · Rest stops",
@@ -2171,15 +2171,15 @@
       "checked_on": "2026-12-30",
       "expires_on": "2027-01-30",
       "update_cadence": "monthly",
-      "title_zh": "浦东机场蓝蛙｜T1与官方分店",
-      "title_en": "Pudong Blue Frog · T1 and official",
-      "summary_zh": "浦东机场两家蓝蛙均在安检后。T1国际及港澳台出发区的Blue Frog在21号口附近1B-4，官方三层蓝蛙在G152附近S2B-24-2。",
-      "summary_en": "Both Pudong Blue Frog outlets are after security. In T1 international and Hong Kong, Macao and Taiwan departures, look for 1B-4 near gate 21. In official, look for S2B-24-2 near G152 on level 3 in the same departure category.",
+      "title_zh": "浦东机场蓝蛙｜T1与S2分店",
+      "title_en": "Pudong Blue Frog · T1 and S2",
+      "summary_zh": "浦东机场两家蓝蛙均在安检后。T1国际及港澳台出发区的Blue Frog在21号口附近1B-4，S2三层蓝蛙在G152附近S2B-24-2。",
+      "summary_en": "Both Pudong Blue Frog outlets are after security. In T1 international and Hong Kong, Macao and Taiwan departures, look for 1B-4 near gate 21. In S2, look for S2B-24-2 near G152 on level 3 in the same departure category.",
       "applicability": {
         "who": "在上海安排行程的旅客",
         "when": "出发或预订前",
         "conditions": [
-          "浦东机场蓝蛙｜T1与官方分店",
+          "浦东机场蓝蛙｜T1与S2分店",
           "T1国际出发21号口附近"
         ],
         "limitations": [
@@ -2198,7 +2198,7 @@
         "按实际登机区域找店，不能推定能够跨楼或跨区域往返。"
       ],
       "structured_facts": {
-        "scope": "浦东机场蓝蛙｜T1与官方分店",
+        "scope": "浦东机场蓝蛙｜T1与S2分店",
         "details": [
           "T1国际出发21号口附近",
           "店铺编号1B-4，安检后"
@@ -2213,13 +2213,13 @@
           "url": "https://www.shairport.com/pudongairport1019/info_itemid_7722.html",
           "publisher": "上海机场集团",
           "tier": "S1",
-          "excerpt": "浦东机场T1国际、港澳台出发21号登机口附近1B-4。官方三层G152附近S2B-24-2。"
+          "excerpt": "浦东机场T1国际、港澳台出发21号登机口附近1B-4。S2三层G152附近S2B-24-2。"
         },
         {
           "url": "https://www.shairport.com/pudong/List/info_itemid_8120.html",
           "publisher": "上海机场集团",
           "tier": "S1",
-          "excerpt": "浦东机场T1国际、港澳台出发21号登机口附近1B-4。官方三层G152附近S2B-24-2。"
+          "excerpt": "浦东机场T1国际、港澳台出发21号登机口附近1B-4。S2三层G152附近S2B-24-2。"
         }
       ]
     },

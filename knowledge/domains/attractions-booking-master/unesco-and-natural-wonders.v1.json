@@ -123,8 +123,7 @@
         "release_time",
         "ticket_price_cny",
         "emergency_passport_eligibility"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.nature.jiuzhaigou-scenic-area",
@@ -230,8 +229,7 @@
         "release_time",
         "opening_hours_zh",
         "ticket_price_cny"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.nature.zhangjiajie-national-forest-park",
@@ -338,8 +336,7 @@
         "release_time",
         "opening_hours_zh",
         "ticket_price_cny"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.nature.zhangjiajie-tianmen-mountain",
@@ -662,8 +659,7 @@
         "ticket_price_cny",
         "opening_hours_zh",
         "annual_quota_limit_per_passport"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.nature.li-river-star-cruise",

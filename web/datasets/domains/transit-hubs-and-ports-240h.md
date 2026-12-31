@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/transit-hubs-and-ports-240h.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2`
-- **Domain SHA-256**: `7bc2dd065a269b71a800731918ab0cedd12ccdb412c676dde84f0fc2811ebbfd`
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
+- **Domain SHA-256**: `e42e9b09698d05110921adf93059ae7bdf721540ecac32be0ea69220db1516cd`
 - **Entries**: 83 (10 packs · 77 official_fact · 6 community_experience · S1=74, S2=3, S3=6)
 - **Latest checked**: 2026-12-30
 
@@ -301,8 +301,8 @@
 ### Pudong transfer guidance for separate tickets (浦东跨楼换乘，分开出票怎样查路径)
 - **ID**: `cdx_t239.transit_hubs_240h.pvg_guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
 - **Cities**: shanghai
-- **Summary (EN)**: The Shanghai Airport WeChat transfer guide covers T1 and official, T2 and official. For separate tickets it describes collecting and rechecking bags. Enter both flights for a suggested route and time estimate.
-- **Summary (ZH)**: 上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及官方、T2及官方。非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间。
+- **Summary (EN)**: The Shanghai Airport WeChat transfer guide covers T1 and S1, T2 and S2. For separate tickets it describes collecting and rechecking bags. Enter both flights for a suggested route and time estimate.
+- **Summary (ZH)**: 上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2。非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间。
 - **Actionable steps**:
   - Select a non-through connection
   - Confirm the actual counters and screening route

@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2",
-  "domain_sha256": "7bc2dd065a269b71a800731918ab0cedd12ccdb412c676dde84f0fc2811ebbfd",
+  "corpus_sha256": "56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7",
+  "domain_sha256": "e42e9b09698d05110921adf93059ae7bdf721540ecac32be0ea69220db1516cd",
   "pack_count": 10,
   "entry_count": 83,
   "latest_checked_on": "2026-12-30",
@@ -1297,13 +1297,13 @@
       "update_cadence": "monthly",
       "title_zh": "浦东跨楼换乘，分开出票怎样查路径",
       "title_en": "Pudong transfer guidance for separate tickets",
-      "summary_zh": "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及官方、T2及官方。非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间。",
-      "summary_en": "The Shanghai Airport WeChat transfer guide covers T1 and official, T2 and official. For separate tickets it describes collecting and rechecking bags. Enter both flights for a suggested route and time estimate.",
+      "summary_zh": "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2。非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间。",
+      "summary_en": "The Shanghai Airport WeChat transfer guide covers T1 and S1, T2 and S2. For separate tickets it describes collecting and rechecking bags. Enter both flights for a suggested route and time estimate.",
       "applicability": {
         "who": "上海机场旅客",
         "when": "浦东跨楼换乘，分开出票怎样查路径",
         "conditions": [
-          "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及官方、T2及官方"
+          "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2"
         ],
         "limitations": [
           "路线参考时间不能保证衔接成功或免安检"
@@ -1321,7 +1321,7 @@
         "路线参考时间不能保证衔接成功或免安检"
       ],
       "structured_facts": {
-        "scope": "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及官方、T2及官方",
+        "scope": "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2",
         "rule": "非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间",
         "official_only": true,
         "partner_links": false
@@ -1331,7 +1331,7 @@
           "url": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20261112/e730eb64b17743fe97fdb8fbfa9e1b08.html",
           "publisher": "上海市国资委",
           "tier": "S1",
-          "excerpt": "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及官方、T2及官方。非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间。"
+          "excerpt": "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2。非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间。"
         }
       ]
     },

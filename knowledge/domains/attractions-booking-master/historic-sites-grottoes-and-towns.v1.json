@@ -475,8 +475,7 @@
       "needs_recheck_fields": [
         "opening_hours_zh",
         "release_time"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.heritage.shaolin-temple",
@@ -777,8 +776,7 @@
       "needs_recheck_fields": [
         "ticket_price_cny_by_cabin_tier",
         "night_ferry_summer_winter_switch_time"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.heritage.chengde-mountain-resort",

@@ -791,13 +791,12 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
     with pytest.raises(dk.DomainKnowledgeError, match='timezone_aware_datetime_required'):
         dk.get_entry_by_id('care.hospital.beijing-pumch-ims', as_of=datetime(2027, 1, 28, 12, 0))
 
-    # Just before Shanghai midnight (2026-12-31 15:59Z == 2026-12-31 23:59+08:00):
-    # only the 3 Zhongwei 2026-12-31 ticket-voucher / Hetan review-date entries hit expiry.
+    # Just before Shanghai midnight (2026-12-31 15:59Z == 2026-12-31 23:59+08:00): zero entries expired yet.
     before_jan1_utc = datetime(2026, 12, 31, 15, 59, tzinfo=timezone.utc)
     active_before_jan1 = dk.search_domain_entries(include_expired=False, as_of=before_jan1_utc, limit=dk.MAX_LIMIT)
-    assert len(active_before_jan1) == EXPECTED_TOTAL_ENTRIES - 3
+    assert len(active_before_jan1) == EXPECTED_TOTAL_ENTRIES
 
-    # Across Shanghai midnight to 2027-01-01: 4 additional entries expire (7 total).
+    # Across Shanghai midnight to 2027-01-01: 5 entries expire (incl. Zhongwei Dec-31 voucher promo).
     jan1_utc = datetime(2026, 12, 31, 16, 30, tzinfo=timezone.utc)
     jan1_sh = datetime(2027, 1, 1, 0, 30, tzinfo=ZoneInfo('Asia/Shanghai'))
     res_jan1_utc = dk.search_domain_entries(include_expired=True, as_of=jan1_utc, limit=dk.MAX_LIMIT)
@@ -808,9 +807,7 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
     assert [e['id'] for e in res_jan1_utc if e['is_expired']] == [
         'cdx_a3.booking_rules.laoshan-zone-quota',
         'cdx_a7.corridors_decisions.jinshan-shuttle',
-        'cdx_f227.services_channels.hetan-view',
         'cdx_f227.services_channels.ticket-voucher',
-        'cdx_f227.services_channels.yellow-river-stops',
         'cdx_t9.transport.hgh-yiwu-december',
         'community_pitfalls.payment.200-rmb-threshold-and-3-percent-fee',
     ]
@@ -839,7 +836,7 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
         (e['id'], e['is_expired'], e['as_of']) for e in mid_sh
     ]
     expired_on_jan28 = [e for e in mid_utc if e['is_expired']]
-    assert len(expired_on_jan28) == 340
+    assert len(expired_on_jan28) == 338
     assert all(e['as_of'] == '2027-01-28' and e['expires_on'] <= '2027-01-28' for e in expired_on_jan28)
 
     # Far future: all entries expired; include_expired=False returns empty.

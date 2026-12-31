@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/attractions-booking-master.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2`
-- **Domain SHA-256**: `91241c149b2a763998632ec1e25a8bed1437ebb7c1f37b13a6cd61872ff0bd9e`
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
+- **Domain SHA-256**: `a7665f77170f3308345f0d36ef7b6dbdcbb0b2aed5b3b1bba967942e3cd41499`
 - **Entries**: 463 (44 packs · 463 official_fact · 0 community_experience · S1=436, S2=27, S3=0)
 - **Latest checked**: 2026-12-30
 

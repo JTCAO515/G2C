@@ -7,7 +7,7 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/experiences-nightlife-family.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2`
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
 - **Domain SHA-256**: `f3c3aa714c5558196e517fc3a4654992addcb70b81e4b7c6cc5089881977d267`
 - **Entries**: 197 (19 packs · 181 official_fact · 16 community_experience · S1=175, S2=6, S3=16)
 - **Latest checked**: 2026-12-30

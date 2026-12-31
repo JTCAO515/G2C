@@ -778,12 +778,6 @@
           "publisher": "福州市人民政府官网（疾控专栏）",
           "tier": "S1",
           "excerpt": "政府疾控专栏明确警示：醉虾、醉蟹仅靠黄酒白酒腌制无法杀灭淡水蟹肺吸虫囊蚴与致病弧菌，水产必须彻底煮熟蒸透。"
-        },
-        {
-          "url": "https://wjw.sz.gov.cn/szcdc/jkjy/jkzt/content/post_12893035.html",
-          "publisher": "深圳市卫生健康委员会 / 深圳市疾控中心",
-          "tier": "S1",
-          "excerpt": "深圳疾控中心食源性疾病提示：生腌及生醉虾蟹存在严重微生物与寄生虫感染隐患，切勿迷信酒浸杀菌。"
         }
       ],
       "conflicts": [],
@@ -1273,7 +1267,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Jiangsu and Zhejiang tea-infused river shrimp dishes highlight delicate seasonal green tea leaves, egg-white-velveted shrimp, and zero heavy soy or chili."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "conflicts": [],
@@ -2840,7 +2834,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Huizhou traditional snacks around Mount Huangshan include charcoal-baked sesame biscuits stuffed with savory preserved greens and diced pork."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "conflicts": [],

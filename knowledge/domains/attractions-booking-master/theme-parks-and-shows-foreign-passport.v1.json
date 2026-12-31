@@ -102,8 +102,7 @@
       "needs_recheck_fields": [
         "tiered_ticket_price_cny_calendar",
         "early_park_entry_pass_price_cny"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.park_show.universal-beijing-resort",
@@ -617,8 +616,7 @@
         "2026_2027_season_ticket_price_cny",
         "2026_2027_season_exact_closing_date",
         "super_slide_hourly_drop_times"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.park_show.hangzhou-songcheng-romance-show",

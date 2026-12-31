@@ -428,7 +428,7 @@ def test_wave2_xiamen_relocation_alignment_near_review_expiries_and_cross_corpus
         if e['is_expired']
     }
     assert exp_sh == exp_utc
-    assert len(exp_sh) == 42  # 5 Codex R1 + 15 Codex R2 + 9 Codex R7 + 13 Stock-1/r17/r11
+    assert len(exp_sh) == 40  # 5 Codex R1 + 15 Codex R2 + 9 Codex R7 + 11 Stock-1/r17/r11
     assert set(CODEX_R2_REVIEW_SOON_IDS.keys()) <= exp_sh
 
     # KB35 <-> Codex R2 hotel cross-corpus conflict notes are recorded cleanly.

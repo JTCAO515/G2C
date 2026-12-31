@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/food-and-allergens.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2`
-- **Domain SHA-256**: `54895d5b12b8f9b38017c617158bad7feb2ee777afa6f2e41aefdf61b6b5e7f0`
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
+- **Domain SHA-256**: `9b74e6270d65ad8ca5a3be680fb4dbb274ca86ca59b67d945027c061a2ea0b77`
 - **Entries**: 613 (50 packs · 430 official_fact · 183 community_experience · S1=430, S2=0, S3=183)
 - **Latest checked**: 2026-12-30
 
@@ -5665,7 +5665,7 @@
   - [S1] 玉屏网: https://www.yp.gov.cn/contents/2025/08/30/receive-e1d34a29-d27c-4df0-aa32-528f9a74c46e.html
 
 ### World of Color · Festive Colorful Lunch (香港迪士尼芊彩餐厅｜喜庆芊彩午餐)
-- **ID**: `cdx_f41.food_and_allergens.festive-p2` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-03
+- **ID**: `cdx_f41.food_and_allergens.festive-p2` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
 - **Cities**: hongkong
 - **Summary (EN)**: World of Color Restaurant at Disney Explorers Lodge lists Festive Colorful Lunch for dine-in only from 11:00 to 15:00, 18 December 2026 through 3 January 2027. Choose one of two starters, then chestnut cream soup, seabass with shrimp mousse, turkey roulade or Beef Wellington, and coffee or tea. HK$328 per guest plus 10% service.
 - **Summary (ZH)**: 香港迪士尼探索家度假酒店芊彩餐厅于2026年12月18日至2027年1月3日11:00至15:00供应喜庆芊彩午餐，仅堂食。前菜二选一，配栗子忌廉汤；主菜选鲈鱼鲜虾慕丝卷、圣诞火鸡卷或威灵顿牛柳，另配咖啡或茶。每位328港元另加10%服务费。
@@ -5680,7 +5680,7 @@
   - [S1] 香港迪士尼乐园度假区: https://www.hongkongdisneyland.com/restaurant-menu/world-of-color-restaurant.pdf
 
 ### World of Color · Miso salmon breakfast (香港迪士尼芊彩餐厅｜日式味噌三文鱼早餐)
-- **ID**: `cdx_f41.food_and_allergens.salmon-p1` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-03
+- **ID**: `cdx_f41.food_and_allergens.salmon-p1` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
 - **Cities**: hongkong
 - **Summary (EN)**: World of Color Restaurant at Disney Explorers Lodge lists its Japanese-style miso-glazed salmon breakfast from 08:00 to 11:00, 19 December 2026 through 3 January 2027. It includes Mickey-shaped sushi rice, miso soup, seafood chawanmushi and pickles. The menu flags eggs, fish, gluten, peanuts and nuts, soybeans and shellfish.
 - **Summary (ZH)**: 香港迪士尼探索家度假酒店芊彩餐厅于2026年12月19日至2027年1月3日8:00至11:00列日式味噌三文鱼早餐。配米奇寿司饭、味噌汤、海鲜茶碗蒸及日式渍物。标有蛋、鱼、麸质、花生及坚果、大豆、贝壳类。
@@ -8001,7 +8001,6 @@
   - 生腌汁含未加热高度白酒，食用后严禁驾驶机动车辆，酒精过敏者禁食！
 - **Sources**:
   - [S1] 福州市人民政府官网（疾控专栏）: https://www.fuzhou.gov.cn/zgfzzt/ylws/crbyqjfk/202504/t20250401_4998288.htm
-  - [S1] 深圳市卫生健康委员会 / 深圳市疾控中心: https://wjw.sz.gov.cn/szcdc/jkjy/jkzt/content/post_12893035.html
 
 ### Chaoshan Claypot Seafood Congee (Shāguō Hǎixiānzhōu): Hidden Spoonful of Peanut Butter Thickener, Fish Sauce & Lard Decoding (潮汕砂锅海鲜粥：看似只有大米与鲜虾蟹，实藏“一勺花生酱增稠+冬菜鱼露+猪油渣”隐性致敏解码)
 - **ID**: `food_menu.chaoshan.seafood-casserole-congee` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-28
@@ -8874,7 +8873,8 @@
   - Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.
   - 软体贝类（牡蛎/生蚝）过敏旅客常只防海鲜菜，却忽略中餐爆炒牛肉90%用蚝油抓腌提嫩！
 - **Sources**:
-  - [S1] 湖南省市场监督管理局: https://amr.hunan.gov.cn/amr/ztx/cjxxx/202201/t20220114_22462096.html
+  - [S3] China Highlights: https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm
+  - [S3] Travel China With Me: https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/
 
 ### Shaanxi Biangbiang Belt Noodles (Biángbiáng Miàn): Pure Oil-Seared Vegan Option vs. '3-in-1' Hidden Diced Pork Belly Trap + Sesame/Wheat Decoding (油泼Biangbiang面：58画最难汉字宽扯面、“纯油泼素面 vs 三合一默认加五花猪肉臊子！”重大非清真非素区分与熟芝麻辣子解码)
 - **ID**: `food_menu.northwest.biangbiang-youpomian` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-28
@@ -9094,7 +9094,8 @@
   - Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.
   - 严禁掰开食用炒熟后仍紧闭外壳的死蛤蜊（极易引发急性细菌性肠胃炎）；花生过敏者在青岛请将“辣炒”换为“清水原汁”！
 - **Sources**:
-  - [S1] 深圳市卫生健康委员会 / 深圳市疾控中心: https://wjw.sz.gov.cn/szcdc/jkjy/jkzt/content/post_12893035.html
+  - [S3] China Highlights: https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm
+  - [S3] Travel China With Me: https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/
 
 ### Shandong Sweet & Sour Carp (Tángcù Huánghé Lǐyú): Shandong Peanut-Oil Deep-Fryer, Wheat Batter & Heavy Intramuscular Fish-Bone Warning (糖醋黄河鲤鱼：山东压榨花生油重油炸锅、小麦面粉挂糊+洛口麦曲醋及鲤鱼密集细刺解码)
 - **ID**: `food_menu.shandong.sweet-sour-yellow-river-carp` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-28
@@ -9157,7 +9158,6 @@
   - 1）疾控官方安全红线：严禁食用生醉淡水蟹与活醉河虾（肺吸虫可侵入肺部与中枢神经）；2）即便是“熟醉蟹”也含高浓度未挥发真酒，严禁饮酒人群、正在使用与酒精存在相互作用药物的人士及驾驶员切勿食用！
 - **Sources**:
   - [S1] 福州市人民政府官网（疾控专栏）: https://www.fuzhou.gov.cn/zgfzzt/ylws/crbyqjfk/202504/t20250401_4998288.htm
-  - [S1] 深圳市卫生健康委员会 / 深圳市疾控中心: https://wjw.sz.gov.cn/szcdc/jkjy/jkzt/content/post_12893035.html
 
 ### Shanghai Red-Braised Pork (Běnbāng Hóngshāoròu): Heavy Soy-Wheat Glaze, Shaoxing Rice Wine & Co-Braised Egg/Tofu-Knot Decoding (本帮红烧肉：“浓油赤酱”高糖高麦麸老抽生抽+绍兴黄酒慢焖与同锅卤蛋/百叶结大豆交叉解码)
 - **ID**: `food_menu.shanghai.hongshaorou-benbang` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-28
@@ -9626,7 +9626,6 @@
   - 官方食安红线：1）虾尾笔直松散的死虾拒食，虾头内脏弃食；2）餐后24小时内若突发严重肌肉酸痛无力或深色尿液（横纹肌溶解预警）立即急诊就医！
 - **Sources**:
   - [S1] 中华人民共和国农业农村部渔业渔政管理局: https://yyj.moa.gov.cn/gzdt/201904/t20190418_6194058.htm
-  - [S2] 新华社: https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd
 
 ### Candied Tanghulu Skewers (Bīngtáng Húlu): Innocent 'Candied Fruit' Hiding Sesame Seeds, Walnut-Stuffed Berries & Shared Peanut-Brittle Cooling Trays! (冰糖葫芦：看似只是“水果裹冰糖壳”，实藏街头80%串上“撒熟白芝麻+夹整半颗核桃仁/豆沙+花生糖板共台”的坚果芝麻重灾区解码！)
 - **ID**: `food_menu.streetfood.tanghulu` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-28
@@ -9905,7 +9904,8 @@
   - Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.
   - 1）90%传统经典云南鲜花饼使用“食用猪油”起酥；2）同柜圆酥饼“云腿饼”内含猪肉火腿丁，素食与穆斯林旅客务必逐盒查配料表！
 - **Sources**:
-  - [S2] 新华社: https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd
+  - [S3] China Highlights: https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm
+  - [S3] Travel China With Me: https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/
 
 ### Yunnan Rushan & Rubing Cheeses (Kǎorǔshàn & Rǔbǐng): Rare Native Chinese Cow/Goat Cheeses (100% Dairy!) + Condensed-Milk/Nut & Pork-Ham Traps! (大理烤乳扇与火腿煎乳饼：中餐罕见的“100%高浓度原生牛奶/山羊奶奶酪（dairy！）”+街头烤乳扇“炼乳+花生核桃碎”与煎乳饼“夹宣威猪肉火腿”解码！)
 - **ID**: `food_menu.yunnan.rubing-rushan-fried-goat-cheese` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-28
@@ -9953,7 +9953,6 @@
   - 疾控官方严正红线：1）见手青必须薄切厚油高温彻底炒透，严禁半生试吃，全程严禁饮酒；2）95%云南餐馆默认用大勺熟猪油爆炒野生菌，素食与穆斯林必查！
 - **Sources**:
   - [S1] 云南省疾病预防控制中心: https://www.yncdc.cn/jkzt/jkzs/2025/15240.shtml
-  - [S2] 新华社: https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd
 
 ### Yunnan Wild Mushroom Hotpot (Yěshēngjūn Huǒguō): OFFICIAL Yunnan CDC Life-Safety Rules — Mandatory 20-Min Boil Timer, Zero Alcohol & Retained Sample! (云南野生菌火锅：云南省疾控中心（官方生命红线）“沙漏计时煮沸≥15-20分钟收筷禁食、严禁饮酒、留样制度”解码！)
 - **ID**: `food_menu.yunnan.wild-mushroom-hotpot` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
@@ -9969,7 +9968,6 @@
   - 疾控官方三大铁律：1）计时器未响严禁动筷偷喝汤；2）吃野生菌绝对严禁饮酒；3）出现头晕呕吐或幻觉立即拨打120急诊就医！
 - **Sources**:
   - [S1] 云南省疾病预防控制中心: https://www.yncdc.cn/jkzt/jkzs/2025/15240.shtml
-  - [S2] 新华社: https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd
 
 ---
 *Attribution: Go2China Open Datasets ([go2china.space/datasets](https://go2china.space/datasets)) — CC-BY-4.0. [Interactive tools](https://go2china.space/tools) · [City guides](https://go2china.space/cities) · [Ticket cards](https://go2china.space/tickets).*

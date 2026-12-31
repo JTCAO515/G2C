@@ -1611,12 +1611,6 @@
           "publisher": "云南省疾病预防控制中心",
           "tier": "S1",
           "excerpt": "云南省疾病预防控制中心野生菌中毒防控指南明确要求：不采不食不熟悉的野生菌，牛肝菌等条件可食菌必须烧熟煮透，食用野生菌时切勿饮酒，出现头昏呕吐幻觉立即就医。"
-        },
-        {
-          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
-          "publisher": "新华社",
-          "tier": "S2",
-          "excerpt": "国家食品安全科普与致敏及食源性风险提示强调堂食高风险特殊食材须严格核实加工熟度规范。"
         }
       ],
       "conflicts": [],
@@ -1710,12 +1704,6 @@
           "publisher": "云南省疾病预防控制中心",
           "tier": "S1",
           "excerpt": "云南省疾控中心专项提示：见手青等变色牛肝菌属条件可食野生菌，必须高温足时彻底炒熟煮透破坏毒素，严禁饮酒，餐后出现幻觉头晕呕吐须即刻就医。"
-        },
-        {
-          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
-          "publisher": "新华社",
-          "tier": "S2",
-          "excerpt": "官方食品安全风险提示强调餐饮高危食材加工与隐性油脂配料须现场严格核验。"
         }
       ],
       "conflicts": [],
@@ -1908,7 +1896,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Xishuangbanna Dai grilling wraps whole river tilapia in fresh lemongrass with herbs, chilies, and savory spice rubs over charcoal."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "conflicts": [],
@@ -2096,10 +2084,16 @@
       },
       "sources": [
         {
-          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
-          "publisher": "新华社",
-          "tier": "S2",
-          "excerpt": "预包装伴手礼糕点须依据GB 7718配料表逐项核查食用猪油、乳制品、小麦麸质与坚果等致敏及饮食禁忌原料。"
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Practical foreign-traveler allergen dining guide explaining hidden sauces, shared-wok cross-contact risks, and Chinese allergy communication strategies."
         }
       ],
       "conflicts": [],
@@ -2492,12 +2486,6 @@
           "publisher": "中华人民共和国农业农村部渔业渔政管理局",
           "tier": "S1",
           "excerpt": "农业农村部渔业渔政管理局官方科普明确小龙虾科学食用规范：选购鲜活小龙虾、彻底高温煮熟煮透、建议不食用虾头内脏部位。"
-        },
-        {
-          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
-          "publisher": "新华社",
-          "tier": "S2",
-          "excerpt": "官方食品安全与甲壳纲类强制致敏物质风险防范规范提示严重甲壳类过敏及高风险餐饮加工须现场严格核查。"
         }
       ],
       "conflicts": [],

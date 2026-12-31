@@ -3,7 +3,7 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2",
+  "corpus_sha256": "56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7",
   "total_domains": 16,
   "total_packs": 441,
   "total_entries": 4676,
@@ -55,7 +55,7 @@
         "S2": 27,
         "S3": 0
       },
-      "domain_sha256": "91241c149b2a763998632ec1e25a8bed1437ebb7c1f37b13a6cd61872ff0bd9e"
+      "domain_sha256": "a7665f77170f3308345f0d36ef7b6dbdcbb0b2aed5b3b1bba967942e3cd41499"
     },
     {
       "domain_dir": "care-and-wellness",
@@ -176,7 +176,7 @@
         "S2": 0,
         "S3": 183
       },
-      "domain_sha256": "54895d5b12b8f9b38017c617158bad7feb2ee777afa6f2e41aefdf61b6b5e7f0",
+      "domain_sha256": "9b74e6270d65ad8ca5a3be680fb4dbb274ca86ca59b67d945027c061a2ea0b77",
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
     },
     {
@@ -259,7 +259,7 @@
         "S2": 0,
         "S3": 16
       },
-      "domain_sha256": "7e90461ce22f21426bc30c6bfce7847df365e04d4d262d9e2192edacabd88c04"
+      "domain_sha256": "17a47904695e980c463c1ab564131e782fe6ad74d448f8f859c806906457dbbc"
     },
     {
       "domain_dir": "sourcing-and-trade-fairs",
@@ -299,7 +299,7 @@
         "S2": 3,
         "S3": 6
       },
-      "domain_sha256": "7bc2dd065a269b71a800731918ab0cedd12ccdb412c676dde84f0fc2811ebbfd"
+      "domain_sha256": "e42e9b09698d05110921adf93059ae7bdf721540ecac32be0ea69220db1516cd"
     },
     {
       "domain_dir": "transport",
@@ -319,7 +319,7 @@
         "S2": 7,
         "S3": 8
       },
-      "domain_sha256": "5d9155afbf046049b827e45d93709bc66af76671d6e86b42a4cbadfddb876ed7"
+      "domain_sha256": "3677aea6bcb0e7a6b50ea7ed555dbd49c9733c2c2fdc76df698cc1cf87154c3f"
     },
     {
       "domain_dir": "winter-ski-and-outdoor",

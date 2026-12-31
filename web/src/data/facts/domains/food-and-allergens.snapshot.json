@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2",
-  "domain_sha256": "54895d5b12b8f9b38017c617158bad7feb2ee777afa6f2e41aefdf61b6b5e7f0",
+  "corpus_sha256": "56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7",
+  "domain_sha256": "9b74e6270d65ad8ca5a3be680fb4dbb274ca86ca59b67d945027c061a2ea0b77",
   "pack_count": 50,
   "entry_count": 613,
   "latest_checked_on": "2026-12-30",
@@ -25886,7 +25886,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-03",
+      "expires_on": "2027-01-04",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼芊彩餐厅｜喜庆芊彩午餐",
       "title_en": "World of Color · Festive Colorful Lunch",
@@ -25964,7 +25964,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-03",
+      "expires_on": "2027-01-04",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼芊彩餐厅｜日式味噌三文鱼早餐",
       "title_en": "World of Color · Miso salmon breakfast",
@@ -34242,7 +34242,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Huizhou traditional snacks around Mount Huangshan include charcoal-baked sesame biscuits stuffed with savory preserved greens and diced pork."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -36068,7 +36068,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Steamed whole sea fish in Guangdong relies on live grouper or sea bass dressed tableside with sizzling oil and sweet soy sauce."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -36855,12 +36855,6 @@
           "publisher": "福州市人民政府官网（疾控专栏）",
           "tier": "S1",
           "excerpt": "福州市政府疾控科普明确警示：生腌虾蟹中的白酒、醋、蒜泥无法彻底杀灭副溶血性弧菌与寄生虫，生食水产品存在极高食源性疾病风险。"
-        },
-        {
-          "url": "https://wjw.sz.gov.cn/szcdc/jkjy/jkzt/content/post_12893035.html",
-          "publisher": "深圳市卫生健康委员会 / 深圳市疾控中心",
-          "tier": "S1",
-          "excerpt": "深圳市卫健委/疾控中心提示：沿海夏季生腌海鲜极易携带副溶血性弧菌与创伤弧菌，水产品须彻底煮熟煮透后食用。"
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -37057,7 +37051,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Sichuan and Chongqing communal fish dishes pair freshwater fish with fermented broad-bean chili paste, black beans, aromatics, and sizzling oil."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -41607,7 +41601,7 @@
           "url": "https://wildchina.com/2025/08/vegetarian-and-vegan-dining-in-china/",
           "publisher": "WildChina",
           "tier": "S3",
-          "excerpt": "Seemingly plain Chinese vegetable stir-fries like hand-torn cabbage are routinely cooked with pork lard, pork belly slices, crispy lard渣, and oyster sauce."
+          "excerpt": "Seemingly plain Chinese vegetable stir-fries like hand-torn cabbage are routinely cooked with pork lard, pork belly slices, crispy pork cracklings, and oyster sauce."
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -41898,7 +41892,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Western Hunan and Changsha traditions feature heavily wood-smoked cured pork, poultry, and river fish steamed with fermented douchi and chilies."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -41990,10 +41984,16 @@
       },
       "sources": [
         {
-          "url": "https://amr.hunan.gov.cn/amr/ztx/cjxxx/202201/t20220114_22462096.html",
-          "publisher": "湖南省市场监督管理局",
-          "tier": "S1",
-          "excerpt": "湖南省餐饮监管及地方湘菜烹饪原料使用规范提示关注复合调味料与食用油脂配料安全。"
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Practical foreign-traveler allergen dining guide explaining hidden sauces, shared-wok cross-contact risks, and Chinese allergy communication strategies."
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -43296,10 +43296,16 @@
       },
       "sources": [
         {
-          "url": "https://wjw.sz.gov.cn/szcdc/jkjy/jkzt/content/post_12893035.html",
-          "publisher": "深圳市卫生健康委员会 / 深圳市疾控中心",
-          "tier": "S1",
-          "excerpt": "沿海贝类水产品食用安全规范强调必须彻底加热至贝壳张开熟透，拒食死贝以防副溶血性弧菌感染。"
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Practical foreign-traveler allergen dining guide explaining hidden sauces, shared-wok cross-contact risks, and Chinese allergy communication strategies."
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -43671,12 +43677,6 @@
           "publisher": "福州市人民政府官网（疾控专栏）",
           "tier": "S1",
           "excerpt": "政府疾控专栏明确警示：醉虾、醉蟹仅靠黄酒白酒腌制无法杀灭淡水蟹肺吸虫囊蚴与致病弧菌，水产必须彻底煮熟蒸透。"
-        },
-        {
-          "url": "https://wjw.sz.gov.cn/szcdc/jkjy/jkzt/content/post_12893035.html",
-          "publisher": "深圳市卫生健康委员会 / 深圳市疾控中心",
-          "tier": "S1",
-          "excerpt": "深圳疾控中心食源性疾病提示：生腌及生醉虾蟹存在严重微生物与寄生虫感染隐患，切勿迷信酒浸杀菌。"
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -44440,7 +44440,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Northern regional stir-fries velvet tenderloin in egg and starch before finishing with aged grain vinegars and aromatic stocks."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -46065,7 +46065,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Chengdu traditional snacks highlight balanced sweet, savory, and chili-oil flavors built around fermented soy condiments and wheat wrappers."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -46457,12 +46457,6 @@
           "publisher": "中华人民共和国农业农村部渔业渔政管理局",
           "tier": "S1",
           "excerpt": "农业农村部渔业渔政管理局官方科普明确小龙虾科学食用规范：选购鲜活小龙虾、彻底高温煮熟煮透、建议不食用虾头内脏部位。"
-        },
-        {
-          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
-          "publisher": "新华社",
-          "tier": "S2",
-          "excerpt": "官方食品安全与甲壳纲类强制致敏物质风险防范规范提示严重甲壳类过敏及高风险餐饮加工须现场严格核查。"
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -46933,7 +46927,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Jiangsu and Zhejiang tea-infused river shrimp dishes highlight delicate seasonal green tea leaves, egg-white-velveted shrimp, and zero heavy soy or chili."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -48066,7 +48060,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Xishuangbanna Dai grilling wraps whole river tilapia in fresh lemongrass with herbs, chilies, and savory spice rubs over charcoal."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -48155,10 +48149,16 @@
       },
       "sources": [
         {
-          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
-          "publisher": "新华社",
-          "tier": "S2",
-          "excerpt": "预包装伴手礼糕点须依据GB 7718配料表逐项核查食用猪油、乳制品、小麦麸质与坚果等致敏及饮食禁忌原料。"
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Practical foreign-traveler allergen dining guide explaining hidden sauces, shared-wok cross-contact risks, and Chinese allergy communication strategies."
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -48437,12 +48437,6 @@
           "publisher": "云南省疾病预防控制中心",
           "tier": "S1",
           "excerpt": "云南省疾控中心专项提示：见手青等变色牛肝菌属条件可食野生菌，必须高温足时彻底炒熟煮透破坏毒素，严禁饮酒，餐后出现幻觉头晕呕吐须即刻就医。"
-        },
-        {
-          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
-          "publisher": "新华社",
-          "tier": "S2",
-          "excerpt": "官方食品安全风险提示强调餐饮高危食材加工与隐性油脂配料须现场严格核验。"
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
@@ -48529,12 +48523,6 @@
           "publisher": "云南省疾病预防控制中心",
           "tier": "S1",
           "excerpt": "云南省疾病预防控制中心野生菌中毒防控指南明确要求：不采不食不熟悉的野生菌，牛肝菌等条件可食菌必须烧熟煮透，食用野生菌时切勿饮酒，出现头昏呕吐幻觉立即就医。"
-        },
-        {
-          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
-          "publisher": "新华社",
-          "tier": "S2",
-          "excerpt": "国家食品安全科普与致敏及食源性风险提示强调堂食高风险特殊食材须严格核实加工熟度规范。"
         }
       ],
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."

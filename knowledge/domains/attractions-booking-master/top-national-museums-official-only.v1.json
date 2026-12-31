@@ -105,8 +105,7 @@
       "needs_recheck_fields": [
         "ticket_price_cny",
         "extended_hours_seasonal_dates"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.museum.henan-museum",
@@ -229,8 +228,7 @@
         "extended_hours_release_time_1400_vs_1600",
         "extended_hours_permanent_status",
         "window_includes_today"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.museum.hubei-provincial-museum",
@@ -327,8 +325,7 @@
       "needs_recheck_fields": [
         "chime_bell_performance_ticket_price_cny",
         "holiday_night_opening_schedule"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.museum.hunan-museum",
@@ -438,8 +435,7 @@
       "needs_recheck_fields": [
         "window_days_5_vs_7_current_setting",
         "holiday_extended_hours"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.museum.nanjing-museum",
@@ -543,8 +539,7 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "no_show_penalty_exact_threshold"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.museum.suzhou-museum-main",
@@ -641,8 +636,7 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": [],
-      "dual_verified": true
+      "needs_recheck_fields": []
     },
     {
       "id": "booking_rules.museum.shaanxi-history-museum-qinhan",
@@ -1350,8 +1344,7 @@
         "passport_accepted",
         "passport_entry_mode",
         "permit_document_format"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.museum.shanghai-museum",
@@ -1569,8 +1562,7 @@
       "needs_recheck_fields": [
         "weekend_advance_window_days",
         "weekend_release_time"
-      ],
-      "dual_verified": true
+      ]
     },
     {
       "id": "booking_rules.museum.guangdong-museum",
@@ -1664,8 +1656,7 @@
       "needs_recheck_fields": [
         "friday_evening_extended_hours_seasonal",
         "foreign_passport_online_form_support"
-      ],
-      "dual_verified": true
+      ]
     }
   ]
 }

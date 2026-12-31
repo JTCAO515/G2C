@@ -1375,10 +1375,16 @@
       },
       "sources": [
         {
-          "url": "https://wjw.sz.gov.cn/szcdc/jkjy/jkzt/content/post_12893035.html",
-          "publisher": "深圳市卫生健康委员会 / 深圳市疾控中心",
-          "tier": "S1",
-          "excerpt": "沿海贝类水产品食用安全规范强调必须彻底加热至贝壳张开熟透，拒食死贝以防副溶血性弧菌感染。"
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Practical foreign-traveler allergen dining guide explaining hidden sauces, shared-wok cross-contact risks, and Chinese allergy communication strategies."
         }
       ],
       "conflicts": [],
@@ -2763,7 +2769,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Northern regional stir-fries velvet tenderloin in egg and starch before finishing with aged grain vinegars and aromatic stocks."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "conflicts": [],

@@ -7,7 +7,7 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/care-and-wellness.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2`
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
 - **Domain SHA-256**: `9bf8da72d976a4537fed58534c2cdb8c9b5925865dae1bfc86f69ae7c05c227d`
 - **Entries**: 137 (11 packs · 133 official_fact · 4 community_experience · S1=133, S2=0, S3=4)
 - **Latest checked**: 2026-12-30

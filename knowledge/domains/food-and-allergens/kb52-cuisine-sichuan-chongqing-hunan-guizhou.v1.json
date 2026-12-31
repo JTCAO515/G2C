@@ -1287,7 +1287,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Chengdu traditional snacks highlight balanced sweet, savory, and chili-oil flavors built around fermented soy condiments and wheat wrappers."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "conflicts": [],
@@ -1885,7 +1885,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Sichuan and Chongqing communal fish dishes pair freshwater fish with fermented broad-bean chili paste, black beans, aromatics, and sizzling oil."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "conflicts": [],
@@ -2084,10 +2084,16 @@
       },
       "sources": [
         {
-          "url": "https://amr.hunan.gov.cn/amr/ztx/cjxxx/202201/t20220114_22462096.html",
-          "publisher": "湖南省市场监督管理局",
-          "tier": "S1",
-          "excerpt": "湖南省餐饮监管及地方湘菜烹饪原料使用规范提示关注复合调味料与食用油脂配料安全。"
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Practical foreign-traveler allergen dining guide explaining hidden sauces, shared-wok cross-contact risks, and Chinese allergy communication strategies."
         }
       ],
       "conflicts": [],
@@ -2492,7 +2498,7 @@
           "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
           "publisher": "China Highlights",
           "tier": "S3",
-          "excerpt": "Western Hunan and Changsha traditions feature heavily wood-smoked cured pork, poultry, and river fish steamed with fermented douchi and chilies."
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
         }
       ],
       "conflicts": [],
@@ -2589,7 +2595,7 @@
           "url": "https://wildchina.com/2025/08/vegetarian-and-vegan-dining-in-china/",
           "publisher": "WildChina",
           "tier": "S3",
-          "excerpt": "Seemingly plain Chinese vegetable stir-fries like hand-torn cabbage are routinely cooked with pork lard, pork belly slices, crispy lard渣, and oyster sauce."
+          "excerpt": "Seemingly plain Chinese vegetable stir-fries like hand-torn cabbage are routinely cooked with pork lard, pork belly slices, crispy pork cracklings, and oyster sauce."
         }
       ],
       "conflicts": [],

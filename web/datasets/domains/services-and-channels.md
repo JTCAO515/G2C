@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/services-and-channels.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2`
-- **Domain SHA-256**: `7e90461ce22f21426bc30c6bfce7847df365e04d4d262d9e2192edacabd88c04`
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
+- **Domain SHA-256**: `17a47904695e980c463c1ab564131e782fe6ad74d448f8f859c806906457dbbc`
 - **Entries**: 522 (53 packs · 506 official_fact · 16 community_experience · S1=506, S2=0, S3=16)
 - **Latest checked**: 2026-12-30
 
@@ -383,7 +383,7 @@
   - [S1] 宣城市交通运输局: https://jtj.xuancheng.gov.cn/News/show/1726441.html
 
 ### Hetan Village · Exhibits and viewing platform (何滩村｜找展馆与观景台)
-- **ID**: `cdx_f227.services_channels.hetan-view` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2026-12-31
+- **ID**: `cdx_f227.services_channels.hetan-view` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
 - **Cities**: zhongwei
 - **Summary (EN)**: The Hetan Village guide lists an exhibition space on old houses, a viewing platform and nature education facilities. Check access before visiting.
 - **Summary (ZH)**: 中卫何滩村乡村游介绍列老房子展馆、观景台及自然教育设施。想看当地农耕展示时可先问展馆当天开放情况。
@@ -396,7 +396,7 @@
   - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/csxz2022/ningxia/detail/1600.html
 
 ### Zhongwei ticket promotion · Visitor channel (中卫票根活动｜外地游客兑换入口)
-- **ID**: `cdx_f227.services_channels.ticket-voucher` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2026-12-31
+- **ID**: `cdx_f227.services_channels.ticket-voucher` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-01
 - **Cities**: zhongwei
 - **Summary (EN)**: The 2026 Zhongwei promotion runs through 31 December 2026. In the WeChat mini program 畅游中卫丨票享全城, visitors can upload a train, flight or attraction ticket for verification. Local residents use a separate invoice option.
 - **Summary (ZH)**: 2026年“畅游中卫丨票享全城”活动公布至12月31日。外地游客在微信小程序的票根兑换专区选游客通道，上传火车票、机票或景区票等核验。居民发票条件不能套用游客。
@@ -409,7 +409,7 @@
   - [S1] 商务部线上促消费活动资讯: https://dzswgf.mofcom.gov.cn/news/123/2026/5/1779074063761.html
 
 ### Yellow River Lodgings · Rest stops (黄河宿集｜住宿区的休息设施)
-- **ID**: `cdx_f227.services_channels.yellow-river-stops` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2026-12-31
+- **ID**: `cdx_f227.services_channels.yellow-river-stops` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
 - **Cities**: zhongwei
 - **Summary (EN)**: The tourism route lists a bookshop, gallery and café within the South Bank lodging area. Ask which facilities welcome non-guests before going.
 - **Summary (ZH)**: 文旅部中卫线路介绍列南岸半岛黄河宿集内有书店、美术馆、咖啡馆等配套。非住客前往前先确认哪些区域接待访客。
@@ -460,11 +460,11 @@
 - **Sources**:
   - [S1] 北京市重点站区管理委员会: https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcyd/202410/t20241012_3918059.html
 
-### Pudong Blue Frog · T1 and official (浦东机场蓝蛙｜T1与官方分店)
+### Pudong Blue Frog · T1 and S2 (浦东机场蓝蛙｜T1与S2分店)
 - **ID**: `cdx_f239.services_channels.pudong-bluefrog` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
 - **Cities**: shanghai
-- **Summary (EN)**: Both Pudong Blue Frog outlets are after security. In T1 international and Hong Kong, Macao and Taiwan departures, look for 1B-4 near gate 21. In official, look for S2B-24-2 near G152 on level 3 in the same departure category.
-- **Summary (ZH)**: 浦东机场两家蓝蛙均在安检后。T1国际及港澳台出发区的Blue Frog在21号口附近1B-4，官方三层蓝蛙在G152附近S2B-24-2。
+- **Summary (EN)**: Both Pudong Blue Frog outlets are after security. In T1 international and Hong Kong, Macao and Taiwan departures, look for 1B-4 near gate 21. In S2, look for S2B-24-2 near G152 on level 3 in the same departure category.
+- **Summary (ZH)**: 浦东机场两家蓝蛙均在安检后。T1国际及港澳台出发区的Blue Frog在21号口附近1B-4，S2三层蓝蛙在G152附近S2B-24-2。
 - **Actionable steps**:
   - Which Blue Frog is near my gate?
   - Show staff in Chinese: "我的登机口附近是哪家蓝蛙？"

@@ -9,9 +9,11 @@ Covers all 5 frozen stock ingestion inputs:
   3. Codex native `continuation-227`..`continuation-244` (+10 domain packs, +129 valid S1 entries).
   4. #KB52 150 Chinese signature dish allergen & menu decoder packs (`food-and-allergens/kb52-cuisine-*.v1.json`,
      5 packs / 150 entries: zero wikipedia.org, zero clinical drug/dosage wording, 100% explicit cross-contamination).
-  5. Dual-verify blind adjudication `dual_verified: true` gold badge (72 entries: 47 venue entries covering all 39
-     consensus venues strictly excluding the 10 conflict venues + 25 cross-verified core policy entries), with
-     fail-closed boolean schema validation in `domainlib.py` & `schema.json` and `jtadmin` panoramic console parity.
+  5. Dual-verify blind adjudication `dual_verified: true` gold badge (55 canonical entries: 29 `booking_s1.*`
+     + 1 `experiences.family.chengdu-panda-base-official-guide` = 30 domain venue entries covering all 39
+     consensus venues alongside the 9 in `knowledge/attractions/booking-rules.v1.json`, strictly excluding the
+     10 conflict venues and legacy `booking_rules.*` duplicates, plus 25 cross-verified core policy entries),
+     with fail-closed boolean schema validation in `domainlib.py` & `schema.json` and `jtadmin` console parity.
 """
 from __future__ import annotations
 
@@ -44,7 +46,7 @@ EXPECTED_TOTAL_FILES = 441
 EXPECTED_TOTAL_ENTRIES = 4676
 EXPECTED_EVIDENCE_COUNTS = {'official_fact': 4328, 'community_experience': 348}
 EXPECTED_SOURCE_TIER_COUNTS = {'S1': 4259, 'S2': 69, 'S3': 348}
-EXPECTED_DUAL_VERIFIED_COUNT = 72
+EXPECTED_DUAL_VERIFIED_COUNT = 55
 
 EXPECTED_KB52_PACKS: dict[str, int] = {
     'food-and-allergens/kb52-cuisine-beijing-shandong-dongbei-shanxi.v1.json': 30,
@@ -172,14 +174,24 @@ def test_stock1_global_redlines_zero_cjk_leading_en_zero_http_zero_thepaper_s1_z
     assert bare_or_cjk_leading == [], f'bare/CJK-leading English steps: {bare_or_cjk_leading[:5]}'
 
 
-def test_kb52_150_dishes_zero_wiki_zero_clinical_drug_terms_and_cross_contamination_guard():
+def test_kb52_150_dishes_zero_wiki_zero_clinical_drug_terms_and_cross_contamination_guard(tmp_path):
     forbidden_drug_re = re.compile(r'(?:头孢|甲硝唑|消炎药|双硫仑|cephalosporin|metronidazole|disulfiram)', re.I)
     s123_prose_re = re.compile(r'(?:疾控\s*S[123]|S[123]\s*官方|OFFICIAL\s+S[123])', re.I)
+    mismatched_kb52_urls = frozenset((
+        'https://wjw.sz.gov.cn/szcdc/jkjy/jkzt/content/post_12893035.html',
+        'https://amr.hunan.gov.cn/amr/ztx/cjxxx/202201/t20220114_22462096.html',
+        'https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd',
+    ))
+    expected_ch_excerpt = (
+        'Regional Chinese cuisine overview detailing characteristic cooking techniques, '
+        'base sauces, and regional ingredients across China’s eight culinary traditions.'
+    )
 
     checked = 0
     official_cnt = 0
     community_cnt = 0
     for rel, expected_cnt in EXPECTED_KB52_PACKS.items():
+        assert rel in domainlib.ALLERGEN_STRICT_FILES, f'{rel} must be guarded by domainlib.ALLERGEN_STRICT_FILES'
         doc = json.loads((DOMAINS_ROOT / rel).read_text(encoding='utf-8'))
         assert doc['domain'] == 'food_and_allergens'
         assert len(doc['entries']) == expected_cnt
@@ -187,20 +199,26 @@ def test_kb52_150_dishes_zero_wiki_zero_clinical_drug_terms_and_cross_contaminat
             checked += 1
             eid = entry['id']
             assert entry['domain'] == 'food_and_allergens'
+            assert domainlib._needs_allergen_disclaimer(rel, entry) is True, eid
             if entry['evidence_type'] == 'official_fact':
                 official_cnt += 1
                 assert entry['source_tier'] in ('S1', 'S2')
             else:
                 community_cnt += 1
                 assert entry['source_tier'] == 'S3'
-            # Zero wikipedia.org URLs
+            # Zero wikipedia.org URLs and zero mismatched official URLs (PR #3779 R1 P1-1)
             for src in entry['sources']:
-                host = (urlsplit(src['url']).hostname or '').lower().rstrip('.')
-                assert host != 'wikipedia.org' and not host.endswith('.wikipedia.org'), (eid, src['url'])
-            # Zero clinical drug / antibiotic naming or S1 prose leaks
+                url = src['url']
+                assert url not in mismatched_kb52_urls, f'mismatched official URL in {eid}: {url}'
+                host = (urlsplit(url).hostname or '').lower().rstrip('.')
+                assert host != 'wikipedia.org' and not host.endswith('.wikipedia.org'), (eid, url)
+                if 'chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm' in url:
+                    assert src['excerpt'] == expected_ch_excerpt, (eid, src['excerpt'])
+            # Zero clinical drug / antibiotic naming, S1 prose leaks, or mixed CJK lard typo
             blob = json.dumps(entry, ensure_ascii=False)
             assert not forbidden_drug_re.search(blob), f'clinical drug wording in {eid}'
             assert not s123_prose_re.search(blob), f'S1/S2/S3 prose leak in {eid}'
+            assert 'lard渣' not in blob, f'mixed CJK typo in {eid}'
             # Mandatory cross-contamination disclaimer + normalized city slugs
             combined = '\n'.join((*entry['pitfalls_or_warnings'], *entry['applicability']['limitations']))
             assert domainlib.ALLERGEN_DISCLAIMER_RE.search(combined), eid
@@ -209,6 +227,20 @@ def test_kb52_150_dishes_zero_wiki_zero_clinical_drug_terms_and_cross_contaminat
     assert checked == 150
     assert official_cnt == 5
     assert community_cnt == 145
+
+    # P2-1 fail-closed test: domainlib MUST reject any KB52 entry whose cross-contamination disclaimer is stripped.
+    root = tmp_path / 'kb52_no_disclaimer'
+    target_dir = root / 'food-and-allergens'
+    target_dir.mkdir(parents=True)
+    sample_rel = 'food-and-allergens/kb52-cuisine-beijing-shandong-dongbei-shanxi.v1.json'
+    pack_file = target_dir / Path(sample_rel).name
+    shutil.copyfile(DOMAINS_ROOT / sample_rel, pack_file)
+    bad_doc = json.loads(pack_file.read_text(encoding='utf-8'))
+    bad_doc['entries'][0]['pitfalls_or_warnings'] = ['Ask staff about ingredients before ordering.']
+    bad_doc['entries'][0]['applicability']['limitations'] = ['Recipes vary by restaurant.']
+    pack_file.write_text(json.dumps(bad_doc, ensure_ascii=False), encoding='utf-8')
+    with pytest.raises(domainlib.DomainKnowledgeInvalid, match='cross-contamination'):
+        domainlib.load_corpus(root)
 
 
 def test_r17_replacements_r11_revisions_and_dates_boundaries_landed():
@@ -236,14 +268,40 @@ def test_r17_replacements_r11_revisions_and_dates_boundaries_landed():
     cont_sample = dk.get_entry_by_id('cdx_a228.accessibility_senior_solo.bridge-approach', as_of='2026-12-30')
     assert cont_sample is not None and cont_sample['is_official'] is True
 
+    # P1-4: yungang-grottoes & huanglong-scenic-area release_time_note_zh carry clean traveler Chinese (zero 已暂未 / 列入复核)
+    for rec_id in ('booking_s1.datong.yungang-grottoes', 'booking_s1.aba.huanglong-scenic-area'):
+        rec = dk.get_entry_by_id(rec_id, as_of='2026-12-30')
+        assert rec is not None
+        note = rec['structured_facts']['release_time_note_zh']
+        assert '已暂未' not in note and '列入复核' not in note, (rec_id, note)
 
-def test_dual_verified_72_gold_badges_schema_fail_closed_and_jtadmin_parity(tmp_path):
+    # P2-2: exclusive-boundary expires_on (as_of >= expires_on) remains active on final operating day
+    for eid, last_active_day, expected_exp in (
+        ('cdx_f227.services_channels.ticket-voucher', '2026-12-31', '2027-01-01'),
+        ('cdx_f227.services_channels.yellow-river-stops', '2027-01-29', '2027-01-30'),
+        ('cdx_f227.services_channels.hetan-view', '2027-01-29', '2027-01-30'),
+        ('cdx_f41.food_and_allergens.salmon-p1', '2027-01-03', '2027-01-04'),
+        ('cdx_f41.food_and_allergens.festive-p2', '2027-01-03', '2027-01-04'),
+        ('cdx_t253.transport.cross_peak', '2027-01-03', '2027-01-04'),
+        ('cdx_t253.transport.yichun_peak', '2027-01-04', '2027-01-05'),
+    ):
+        active = dk.get_entry_by_id(eid, as_of=last_active_day)
+        expired = dk.get_entry_by_id(eid, as_of=expected_exp)
+        assert active is not None and active['expires_on'] == expected_exp and active['is_expired'] is False, eid
+        assert expired is not None and expired['is_expired'] is True, eid
+
+
+def test_dual_verified_55_gold_badges_schema_fail_closed_and_jtadmin_parity(tmp_path):
     all_entries = dk.search_domain_entries(as_of='2026-12-30', limit=dk.MAX_LIMIT)
     dv_entries = [e for e in all_entries if e.get('dual_verified') is True]
     assert len(dv_entries) == EXPECTED_DUAL_VERIFIED_COUNT
 
-    # Core policies & consensus venues carry dual_verified=True; conflict venues NEVER carry dual_verified=True.
+    # Strict canonical attribution (P1-3): 0 legacy booking_rules.* duplicates carry dual_verified;
+    # exact 29 booking_s1.* + 1 Chengdu Panda Base + 25 cross-verified core policies = 55.
     dv_ids = {e['id'] for e in dv_entries}
+    assert [eid for eid in dv_ids if eid.startswith('booking_rules.')] == []
+    assert sum(1 for eid in dv_ids if eid.startswith('booking_s1.')) == 29
+    assert 'experiences.family.chengdu-panda-base-official-guide' in dv_ids
     for must_have in (
         'transit240h.policy.240h-twov-57-countries-matrix',
         'transit240h.policy.240h-65-ports-and-24-provinces-cross-travel',

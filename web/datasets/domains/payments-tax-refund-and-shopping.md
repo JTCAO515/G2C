@@ -7,7 +7,7 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/payments-tax-refund-and-shopping.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2`
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
 - **Domain SHA-256**: `0f2c06fc7a9776288f7b7d3f9886a16ac89969d538ce708d730ec06092d03d5d`
 - **Entries**: 439 (52 packs · 435 official_fact · 4 community_experience · S1=434, S2=1, S3=4)
 - **Latest checked**: 2026-12-30
