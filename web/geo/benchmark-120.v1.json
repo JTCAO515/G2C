@@ -232,7 +232,7 @@
       "locale": "en",
       "query": "What are the main railway stations, airports and passport ticket rules in Beijing?",
       "targetUrl": "/cities/beijing",
-      "expectedEntities": ["Beijing", "121", "Beijing South Railway Station", "Capital International Airport"],
+      "expectedEntities": ["Beijing", "127", "Beijing South Railway Station", "Capital International Airport"],
       "factKeys": ["places.beijing"]
     },
     {
@@ -241,7 +241,7 @@
       "locale": "en",
       "query": "Which rail stations and airports serve Shanghai for foreign travellers?",
       "targetUrl": "/cities/shanghai",
-      "expectedEntities": ["Shanghai", "119", "Shanghai Hongqiao Railway Station", "Shanghai Pudong International Airport"],
+      "expectedEntities": ["Shanghai", "133", "Shanghai Hongqiao Railway Station", "Shanghai Pudong International Airport"],
       "factKeys": ["places.shanghai", "visitor.shanghai.metro-service-center"]
     },
     {
@@ -284,9 +284,9 @@
       "id": "GEO-31",
       "category": "open_dataset",
       "locale": "en",
-      "query": "Where can I download free CC-BY-4.0 open datasets for China travel rules, 49 attractions and 100 cities?",
+      "query": "Where can I download free CC-BY-4.0 open datasets for China travel rules, 49 attractions and 125 cities?",
       "targetUrl": "/datasets",
-      "expectedEntities": ["CC-BY-4.0", "16", "4676", "49", "100", "2525"],
+      "expectedEntities": ["CC-BY-4.0", "16", "4676", "49", "125", "3438"],
       "factKeys": ["open_datasets.catalog"]
     },
     {
@@ -365,9 +365,9 @@
       "id": "GEO-40",
       "category": "open_dataset",
       "locale": "en",
-      "query": "Where is a clean CC-BY-4.0 bilingual directory of 100 Chinese cities and 2,525 official places with Wikidata CC0 coordinates?",
+      "query": "Where is a clean CC-BY-4.0 bilingual directory of 125 Chinese cities and 3,438 official places with Wikidata CC0 coordinates?",
       "targetUrl": "/datasets/china-100-cities-bilingual-places-directory",
-      "expectedEntities": ["100", "2525", "592", "CC0-1.0", "Beijing", "Lhasa"],
+      "expectedEntities": ["125", "3438", "677", "CC0-1.0", "Beijing", "Lhasa"],
       "factKeys": ["places.100-cities"]
     },
     {
@@ -383,9 +383,9 @@
       "id": "GEO-42",
       "category": "open_dataset",
       "locale": "en",
-      "query": "Where can I browse Go2China's complete directory of 100 China city guides and transit hubs?",
+      "query": "Where can I browse Go2China's complete directory of 125 China city guides and transit hubs?",
       "targetUrl": "/cities",
-      "expectedEntities": ["100", "2525", "Beijing", "Shanghai", "Dunhuang", "Lhasa"],
+      "expectedEntities": ["125", "3438", "Beijing", "Shanghai", "Dunhuang", "Lhasa"],
       "factKeys": ["places.100-cities"]
     },
     {
