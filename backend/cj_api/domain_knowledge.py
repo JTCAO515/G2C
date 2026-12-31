@@ -1046,32 +1046,8 @@ def _match_domain(rec: IndexedEntry, as_dir: str, as_code: str) -> bool:
     )
 
 
-def _match_city(
-    rec: IndexedEntry,
-    city_filter: str,
-    *,
-    include_nationwide: bool,
-) -> tuple[bool, float]:
-    raw = re.sub(r'\s+', ' ', city_filter.strip()).casefold()
-    region_key = raw.replace('-', '_').replace(' ', '_')
-    if raw in _REGION_CITY_SETS:
-        target_cities = _REGION_CITY_SETS[raw]
-    elif region_key in _REGION_CITY_SETS:
-        target_cities = _REGION_CITY_SETS[region_key]
-    else:
-        target_cities = frozenset((_normalize_city_key(raw),))
-
-    if rec.cities_canonical & target_cities:
-        return True, 2.0
-    if include_nationwide and _NATIONWIDE_CANONICAL in rec.cities_canonical:
-        return True, 0.5
-    return False, 0.0
-
-
-def _resolve_city_masks(
-    sidx: _CompactSearchIndex,
-    city_filter: str,
-) -> tuple[int, int]:
+def _expand_city_filter(city_filter: str) -> frozenset[str]:
+    """Expand a single city, region key, or comma-separated multi-city filter to canonical city slugs."""
     raw = re.sub(r'\s+', ' ', city_filter.strip()).casefold()
     if ',' in raw:
         expanded: set[str] = set()
@@ -1086,16 +1062,34 @@ def _resolve_city_masks(
                 expanded.update(_REGION_CITY_SETS[token_region])
             else:
                 expanded.add(_normalize_city_key(token))
-        target_cities = frozenset(expanded)
-    else:
-        region_key = raw.replace('-', '_').replace(' ', '_')
-        if raw in _REGION_CITY_SETS:
-            target_cities = _REGION_CITY_SETS[raw]
-        elif region_key in _REGION_CITY_SETS:
-            target_cities = _REGION_CITY_SETS[region_key]
-        else:
-            target_cities = frozenset((_normalize_city_key(raw),))
+        return frozenset(expanded)
+    region_key = raw.replace('-', '_').replace(' ', '_')
+    if raw in _REGION_CITY_SETS:
+        return _REGION_CITY_SETS[raw]
+    if region_key in _REGION_CITY_SETS:
+        return _REGION_CITY_SETS[region_key]
+    return frozenset((_normalize_city_key(raw),))
 
+
+def _match_city(
+    rec: IndexedEntry,
+    city_filter: str,
+    *,
+    include_nationwide: bool,
+) -> tuple[bool, float]:
+    target_cities = _expand_city_filter(city_filter)
+    if rec.cities_canonical & target_cities:
+        return True, 2.0
+    if include_nationwide and _NATIONWIDE_CANONICAL in rec.cities_canonical:
+        return True, 0.5
+    return False, 0.0
+
+
+def _resolve_city_masks(
+    sidx: _CompactSearchIndex,
+    city_filter: str,
+) -> tuple[int, int]:
+    target_cities = _expand_city_filter(city_filter)
     exact_mask = 0
     for c in target_cities:
         exact_mask |= sidx.by_city_mask.get(c, 0)

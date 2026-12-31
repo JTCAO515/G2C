@@ -534,11 +534,12 @@ class WorkerTools:
     """ToolPort over the registered tool operations: the tools and their checks are lio_harness.tools, the run is
     lio_harness_tools."""
 
-    def __init__(self, run, city, chinese, *, city_tools=tools.NAMES, edit=None, dual_form=True):
+    def __init__(self, run, city, chinese, *, city_tools=tools.NAMES, edit=None, dual_form=True, locale=None):
         self.run, self.city, self.chinese = run, city, chinese
         self.city_tools = city_tools
         self.edit = edit  # (call, request, state) -> ToolResult on a trip_edit turn (#2644), None on every other
         self.dual_form = bool(dual_form)
+        self.locale = locale
 
     def definitions(self):
         # The optional tools (convert_currency, #2735 F3-c) follow the fixed list only while their switch is on; off,
@@ -550,7 +551,7 @@ class WorkerTools:
         # The same binding for deduplication, first dispatch and retries, including general intent.
         # Neither an unrelated tool nor the model's city code grants a map destination.
         city = self.city if name in self.city_tools else None
-        return ToolContext(self.run, city=city, chinese=self.chinese, request=request, state=state)
+        return ToolContext(self.run, city=city, chinese=self.chinese, request=request, state=state, locale=self.locale)
 
     def query(self, call):
         """What the call asks once normalised as `lio_harness_tools.call` runs it (#2814 review R-4): two calls that
@@ -1738,7 +1739,7 @@ class HarnessDispatch:
         edit = (lambda call, asked, seen: edit_trip(self.database, run, call, asked, seen, mask=self._mask)) if editing else None
         ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile, trip_edit=editing),
                       tools=WorkerTools(run, city, locale == 'zh', city_tools=city_tools, edit=edit,
-                                        dual_form=getattr(self, '_dual_form', True)),
+                                        dual_form=getattr(self, '_dual_form', True), locale=locale),
                       trip_edit=trip_edit, classify=turn_classify, classify_ambiguous=classify_ambiguous,
                       trace=self._trace if self._trace is not None else TraceStore(binding),
                       programs=self._programs, memory_intent=turn_memory_intent, shows_cards=True,

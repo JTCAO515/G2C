@@ -32,12 +32,14 @@ ACTIVITY = {'place': 'checking_places', 'weather': 'checking_weather', 'fact': '
 @dataclass(frozen=True)
 class ToolContext:
     """What one call needs from the host. `run`: the host's RUN record (worker, binding, the counters and `event`);
-    `city`: the server-confirmed city or None; `chinese`: the answer's language; `request` and `state`: this turn's."""
+    `city`: the server-confirmed city or None; `chinese`: the answer's language; `request` and `state`: this turn's;
+    `locale`: optional explicit 8-lang locale tag so `query()` and `call()` normalize identically."""
     run: object
     city: object = None
     chinese: bool = False
     request: object = None
     state: object = None
+    locale: str | None = None
 
 
 # What the place lookup says when the provider, not the search, is why nothing came back (cj_place.models.Outcome).
@@ -96,9 +98,10 @@ def _place_result(result, refs, arguments):
 
 def _ctx_locale(ctx):
     req_locale = getattr(ctx.request, 'locale', None)
-    if isinstance(req_locale, str) and req_locale.strip():
+    raw = req_locale if (isinstance(req_locale, str) and req_locale.strip()) else getattr(ctx, 'locale', None)
+    if isinstance(raw, str) and raw.strip():
         from .voice_lens_i18n import normalize_voice_lens_locale
-        return normalize_voice_lens_locale(req_locale)
+        return normalize_voice_lens_locale(raw)
     return 'zh' if ctx.chinese else 'en'
 
 

@@ -131,6 +131,8 @@ _IATA_RE = re.compile(r'(?<![A-Za-z0-9])(?:' + '|'.join(_IATA_TO_CITY) + r')(?![
 _ZH_NON_CITY_FOLLOWERS = (
     '路', '东路', '西路', '南路', '北路', '中路', '街', '大道', '大街', '河',
     '啤酒', '烤鸭', '米粉', '拉面', '小面', '火锅', '小吃', '菜', '话', '戏', '剧', '腔',
+    '凉皮', '担担面', '热干面', '肉夹馍', '炸酱面', '盐水鸭', '炒饭', '牛肉面', '螺蛳粉',
+    '小笼包', '烤冷面', '锅包肉', '肠粉', '早茶', '腊肉', '臭豆腐', '米线', '汤包', '生煎', '烤鱼',
 )
 _ZH_STILL_CITY_FOLLOWERS = ('街头', '街边', '门票', '菜市场')
 _EN_NON_CITY_FOLLOWERS = (
@@ -151,40 +153,52 @@ _FREE_TEXT_SKIP_ALIASES: frozenset[str] = frozenset((
 ))
 
 # 8-language deictic / local-reference cues that allow Priority ③ fallback to `state.city`.
+# Strictly excludes bare "there" ("Is there WiFi...") and bare "local" ("buy a local SIM") to prevent cross-city leaks.
 _DEICTIC_LOCAL_RE = re.compile(
     r'(?:'
     r'这里|这边|这儿|那里|那边|那儿|当地|本地|附近|周边|周围|这附近|这个城市|这座城市|本市|城里|市区|'
     r'这家|这个(?:景点|博物馆|地方|展馆|公园|寺庙|景区)|那个(?:景点|博物馆|地方|展馆|公园)|'
     r'它(?:周一|周二|周三|周四|周五|周六|周日|今天|明天|几点|需要|要不|开不开|闭馆)|'
-    r'\b(?:here|around here|near(?:by| me| here)|local(?:ly)?|in town|this city|that city|'
-    r'this place|that place|this museum|the museum|this venue|there|'
-    r'is it (?:open|closed)|does it (?:open|close|require|need)|how (?:to|do i) get there)\b|'
+    r'\b(?:here|around here|near(?:by| me| here)|in town|this city|that city|'
+    r'this place|that place|this museum|the museum|this venue|'
+    r'(?:get|go|walk|ride|drive|travel)\s+there|(?:open|closed)\s+there|'
+    r'is it (?:open|closed)|does it (?:open|close|require|need))\b|'
     r'\b(?:ici|là-bas|la-bas|sur place|dans cette ville|à proximité|a proximite|tout près|est-ce ouvert|est-ce fermé)\b|'
     r'\b(?:hier|dort|vor ort|in der nähe|in dieser stadt|montags geschlossen)\b|'
     r'ここ|そこ|現地|近く|周辺|この街|この都市|'
     r'여기|거기|현지|근처|주변|이\s*도시|'
-    r'\b(?:здесь|тут|там|рядом|поблизости|в\s+этом\s+городе|местн\w*)\b|'
-    r'\b(?:aquí|aqui|allí|alli|cerca|alrededor|en esta ciudad|local(?:mente)?|está abierto|cierra los lunes)\b'
+    r'\b(?:здесь|тут|там|рядом|поблизости|в\s+этом\s+городе)\b|'
+    r'\b(?:aquí|aqui|allí|alli|cerca|alrededor|en esta ciudad|está abierto|cierra los lunes)\b'
     r')',
     re.IGNORECASE,
 )
 
-# Low-information greetings / bare acknowledgements skipped by Section ⑥ pre-injection.
-_LOW_INFO_TOKEN = (
-    r'(?:'
+# Linear-time, ReDoS-safe low-information greetings / bare acknowledgements (P0-1: zero nested/overlapping quantifiers).
+_LOW_INFO_MAX_CHARS = 64
+_LOW_INFO_SPLIT_RE = re.compile(r'[\s,，!！。.~～?？、…]+')
+_LOW_INFO_SINGLE_RE = re.compile(
+    r'^(?:'
     r'hi+|hey+|hello+|yo+|hola|bonjour|salut|hallo|servus|moin|privet|привет|здравствуйте|'
     r'こんにちは|こんばんは|おはよう|ありがとう(?:ございます)?|안녕하세요|감사합니다|고마워요|'
     r'你好|您好|哈喽|嗨|早安|早上好|晚上好|谢谢(?:你|啦|了)?|多谢|感谢|好的|好哒|好滴|行|嗯+|哦+|收到|明白|知道了|没事了|再见|拜拜|哈哈+|呵呵+|'
-    r'ok(?:ay)?|k|thx|thanks?(?:\s+you)?(?:\s+(?:so\s+much|a\s+lot))?|thank\s+you(?:\s+(?:so\s+much|very\s+much))?|'
-    r'got\s+it|understood|sounds?\s+good|great|cool|nice|sure|yep|yeah|yes|no|nope|bye|goodbye|see\s+you|'
-    r'hi\s+there|hello\s+there|good\s+(?:morning|afternoon|evening)|'
-    r'merci(?:\s+beaucoup)?|danke(?:\s+sch[öo]n)?|gracias|спасибо|понял\w*'
-    r')'
-)
-_LOW_INFO_GREETING_RE = re.compile(
-    rf'^\s*(?:{_LOW_INFO_TOKEN}(?:[\s,，!！。.~～]*{_LOW_INFO_TOKEN}){{0,2}}|[?!.,。！？、…~～]+)[\s?!.,。！？、…~～]*$',
+    r'ok(?:ay)?|k|thx|thanks?|thank|you|so|much|a|lot|got|it|understood|sounds|good|great|cool|nice|sure|yep|yeah|yes|no|nope|bye|goodbye|see|there|morning|afternoon|evening|'
+    r'merci|beaucoup|danke|sch[öo]n|gracias|спасибо|понял\w*'
+    r')$',
     re.IGNORECASE,
 )
+_LOW_INFO_PHRASES: frozenset[str] = frozenset((
+    'hi there', 'hello there', 'good morning', 'good afternoon', 'good evening',
+    'thank you', 'thank you so much', 'thank you very much', 'thanks a lot', 'thanks so much',
+    'got it', 'ok got it', 'ok got it thanks', 'okay thanks', 'ok thanks', 'sounds good', 'see you',
+    'merci beaucoup', 'danke schön', 'danke schon',
+))
+_ZH_ACK_PIECES: tuple[str, ...] = tuple(sorted(
+    ('好的', '好哒', '好滴', '谢谢你', '谢谢啦', '谢谢了', '谢谢', '多谢', '感谢', '收到', '明白',
+     '知道了', '你好', '您好', '哈喽', '早安', '早上好', '晚上好', '没事了', '再见', '拜拜',
+     '哈哈', '呵呵', '嗯', '哦', '行', '嗨'),
+    key=len,
+    reverse=True,
+))
 
 # Priority city scan order for cross-city place searches when no city is specified.
 _PRIORITY_PLACE_CITIES: tuple[str, ...] = (
@@ -468,13 +482,16 @@ def normalize_audio_guide_city_slug(raw_city: object | None) -> str | None:
     return None
 
 
-def _is_cjk_non_city_occurrence(text: str, start: int, end: int) -> bool:
-    """Skip street/dish/opera occurrences like 南京路, 北京烤鸭, 青岛啤酒, 重庆火锅."""
-    rest = text[end:]
+def _is_cjk_non_city_occurrence(folded_t2s: str, start: int, end: int) -> bool:
+    """Skip street/dish/botanical/opera occurrences on the SAME coordinate system as `start`/`end` (P1-3, P1-4)."""
+    rest = folded_t2s[end:]
     if rest.startswith(_ZH_NON_CITY_FOLLOWERS) and not rest.startswith(_ZH_STILL_CITY_FOLLOWERS):
         return True
+    # Guard botanical/dish compound "上海青" (bok choy) while keeping "上海青年..." intact.
+    if folded_t2s[start:end] == '上海' and rest.startswith('青') and not rest.startswith('青年'):
+        return True
     # Guard 台北故宫 / 台湾
-    if start > 0 and text[max(0, start - 2):start] in ('台北', '臺北', '台湾', '台灣'):
+    if start > 0 and folded_t2s[max(0, start - 2):start] in ('台北', '台湾'):
         return True
     return False
 
@@ -501,11 +518,16 @@ def _scan_explicit_cities(text: str) -> tuple[str, ...]:
     if not cleaned:
         return ()
 
+    # P1-3 & P1-4: fold Traditional Chinese -> Simplified Chinese first, then casefold so all CJK/cluster
+    # matching and follower checks operate on ONE exact coordinate system.
+    t2s_cleaned = mlex.fold_traditional_to_simplified(cleaned)
+    folded = t2s_cleaned.casefold().replace('’', "'")
+
     hits: list[tuple[int, str]] = []
 
-    # 1. Multi-city corridors / clusters (广佛, 苏杭, 京津, 大湾区, 长三角, ...)
+    # 1. Multi-city corridors / clusters (广佛/廣佛, 苏杭/蘇杭, 京津, 大湾区/大灣區, 长三角/長三角, ...)
     for pattern, cities in _MULTI_CITY_CLUSTERS:
-        for match in pattern.finditer(cleaned):
+        for match in pattern.finditer(t2s_cleaned):
             pos = match.start()
             for offset, c in enumerate(cities):
                 hits.append((pos * 10 + offset, c))
@@ -517,7 +539,6 @@ def _scan_explicit_cities(text: str) -> tuple[str, ...]:
             hits.append((match.start() * 10, slug))
 
     tables = _load_geo_lexicon_tables()
-    folded = cleaned.casefold().replace('’', "'")
 
     # 3. CJK / Kana / Hangul city aliases (longest-first, masking matched spans to avoid partial shadows)
     cjk_consumed = [False] * len(folded)
@@ -526,7 +547,7 @@ def _scan_explicit_cities(text: str) -> tuple[str, ...]:
         while idx >= 0:
             end = idx + len(alias)
             if not any(cjk_consumed[idx:end]):
-                if not _is_cjk_non_city_occurrence(cleaned, idx, end):
+                if not _is_cjk_non_city_occurrence(folded, idx, end):
                     hits.append((idx * 10, kb_slug))
                 for i in range(idx, end):
                     cjk_consumed[i] = True
@@ -648,10 +669,11 @@ def resolve_turn_kb_cities(
     cleaned = unicodedata.normalize('NFC', _strip_controls(text))[:dk.MAX_QUERY_CHARS]
     if not cleaned:
         return ()
-    if _DEICTIC_LOCAL_RE.search(cleaned):
+    t2s_cleaned = mlex.fold_traditional_to_simplified(cleaned)
+    if _DEICTIC_LOCAL_RE.search(t2s_cleaned):
         # Guard: if the traveler explicitly named a famous venue in ANOTHER city (e.g. 三星堆 while state.city=beijing),
         # do not pollute the query with historical state_city.
-        venues = _scan_known_venues(cleaned)
+        venues = _scan_known_venues(t2s_cleaned)
         other_venue_cities = tuple(dict.fromkeys(v[0] for v in venues if v[0] and v[0] != state_slug))
         if other_venue_cities:
             return other_venue_cities
@@ -910,9 +932,10 @@ def search_domain_kb(
     elif isinstance(city, str) and city.strip():
         city_filter = city.strip()
 
+    clean_domain = domain.strip() if isinstance(domain, str) and domain.strip() else None
     entries = dk.search_domain_entries(
         query=clean_query,
-        domain=domain.strip() if isinstance(domain, str) and domain.strip() else None,
+        domain=clean_domain,
         city=city_filter,
         evidence_level=evidence_level,
         include_expired=include_expired,
@@ -928,6 +951,7 @@ def search_domain_kb(
             clean_query,
             locale=loc,
             city_hint=city_filter,
+            domains=(clean_domain,) if clean_domain is not None else None,
             as_of=today,
             max_entries=limit,
             enforce_switch=False,
@@ -946,10 +970,19 @@ def search_domain_kb(
         eid = str(entry.get('id') or '')
         rec = kb.entries_by_id.get(eid)
         dual_verified = bool(rec.raw_entry.get('dual_verified', False)) if rec is not None else False
-        title = _strip_controls(str(entry.get('title_zh' if is_zh else 'title_en') or entry.get('title_en') or ''))
-        summary = _strip_controls(str(entry.get('summary_zh' if is_zh else 'summary_en') or entry.get('summary_en') or ''))
+        # P2-1: sanitize rendered fields against Markdown exfiltration & 8-lang prompt injection payloads
+        title = dk_grounding._sanitize_rendered_text(
+            entry.get('title_zh' if is_zh else 'title_en') or entry.get('title_en') or ''
+        )
+        summary = dk_grounding._sanitize_rendered_text(
+            entry.get('summary_zh' if is_zh else 'summary_en') or entry.get('summary_en') or ''
+        )
         steps_raw = entry.get('actionable_steps_zh' if is_zh else 'actionable_steps_en') or entry.get('actionable_steps_en') or ()
-        steps = [_strip_controls(str(s)) for s in steps_raw if isinstance(s, str) and s.strip()][:4]
+        steps = [
+            cleaned_step
+            for s in steps_raw
+            if isinstance(s, str) and (cleaned_step := dk_grounding._sanitize_rendered_text(s))
+        ][:4]
         is_official = bool(entry.get('is_official'))
         official_urls = extract_official_urls(entry.get('sources') or ()) if is_official else []
         projected.append({
@@ -988,12 +1021,13 @@ def _match_place_booking_rule(
     doc: Mapping[str, Any],
     locale: str,
     today: date,
+    booking_rules_path: Path | None = None,
 ) -> dict[str, Any] | None:
     """Attach matching official booking rule (from 49 rules) to a curated place when available."""
     for candidate in (place.get('name_zh'), place.get('name_en'), *(place.get('aliases_zh') or ()), *(place.get('aliases_en') or ())):
         if not isinstance(candidate, str) or not candidate.strip():
             continue
-        rule, official_match = match_booking_rule(candidate)
+        rule, official_match = match_booking_rule(candidate, booking_rules_path=booking_rules_path)
         if rule is not None:
             return _format_booking_rule_record(
                 rule,
@@ -1119,7 +1153,9 @@ def lookup_local_place(
             )
             or match_official_only(venue_name=str(p.get('name_en') or ''))
         )
-        booking_rule = _match_place_booking_rule(p, doc=rules_doc, locale=loc, today=today)
+        booking_rule = _match_place_booking_rule(
+            p, doc=rules_doc, locale=loc, today=today, booking_rules_path=booking_rules_path,
+        )
         is_official_only = (official_rule is not None) or bool(booking_rule and booking_rule.get('official_only'))
         official_url = (
             booking_rule['official_url']
@@ -1354,38 +1390,141 @@ class TurnGroundingResult:
         }
 
 
+def _is_zh_ack_concat(text: str) -> bool:
+    """O(n) greedy peel verifying whether a short CJK string is 1..3 pure acknowledgement tokens (e.g. '好的谢谢')."""
+    rem = text
+    for _ in range(3):
+        if not rem:
+            return True
+        matched = False
+        for piece in _ZH_ACK_PIECES:
+            if rem.startswith(piece):
+                rem = rem[len(piece):]
+                matched = True
+                break
+        if not matched:
+            return False
+    return not rem
+
+
 def _is_low_info_or_greeting(text: str) -> bool:
-    """Return True for pure greetings, bare acknowledgements, or ultra-short non-informational utterances."""
+    """Linear-time check for pure greetings, bare acknowledgements, or ultra-short non-informational utterances."""
+    if type(text) is not str:
+        return True
+    # P0-1: hard length pre-check guarantees O(1) fast-reject for any long/adversarial input before regex work.
+    if len(text) > _LOW_INFO_MAX_CHARS * 2:
+        return False
     cleaned = unicodedata.normalize('NFC', _strip_controls(text))
     if not cleaned:
         return True
-    if _LOW_INFO_GREETING_RE.match(cleaned):
-        return True
-    # Ultra-short pure ASCII without digits or domain terms (e.g. "?", "a", "hm")
-    stripped_punct = re.sub(r'[\s?!.,。！？、…~～]+', '', cleaned)
+    if len(cleaned) > _LOW_INFO_MAX_CHARS:
+        return False
+    stripped_punct = _LOW_INFO_SPLIT_RE.sub('', cleaned)
     if len(stripped_punct) <= 1:
         return True
     if stripped_punct.isascii() and len(stripped_punct) <= 2 and not stripped_punct.isdigit():
         return True
+    norm_phrase = ' '.join(p for p in _LOW_INFO_SPLIT_RE.split(cleaned.casefold()) if p)
+    if norm_phrase in _LOW_INFO_PHRASES:
+        return True
+    parts = [p for p in _LOW_INFO_SPLIT_RE.split(cleaned) if p]
+    if 1 <= len(parts) <= 4 and all(_LOW_INFO_SINGLE_RE.fullmatch(p) for p in parts):
+        return True
+    if len(stripped_punct) <= 12 and _is_zh_ack_concat(stripped_punct):
+        return True
     return False
 
 
-def _topic_fingerprint(text: str) -> set[str]:
-    """Extract normalized alphanumeric/CJK tokens for F-1 vs Domain KB venue/topic dedupe."""
+# Generic domain/category prefixes that MUST NEVER act as entity-dedupe keys (P1-1).
+_GENERIC_DEDUPE_TOKENS: frozenset[str] = frozenset((
+    'transport', 'payment', 'payments', 'booking', 'attraction', 'attractions',
+    'emergency', 'business', 'access', 'accessibility', 'venue', 'venues', 'food',
+    'medical', 'safety', 'policy', 'policies', 'entry', 'travel', 'guide', 'guides',
+    'rules', 'ticket', 'tickets', 'china', 'official', 'card', 'fact', 'general',
+    'community', 'pitfalls', 'services', 'channels', 'experiences', 'culture',
+    'museum', 'palace', 'park', 'airport', 'metro', 'station', 'rail', 'hsr',
+    'train', 'hotel', 'city', 'cities', 'nationwide', 'landmark', 'tips', 'info',
+    'venue-transport', 'passport-booking', 'booking-rules', 'booking-s1',
+))
+
+# Distinct specialized subtopics that MUST NOT collide with general booking/info cards of the same venue (P1-1).
+_SUBTOPIC_QUALIFIERS: Mapping[str, tuple[str, ...]] = MappingProxyType({
+    'accessibility': ('accessibility', 'wheelchair', 'barrier-free', 'step-free', '无障碍', '轮椅', '婴儿车'),
+    'passport_change': ('passport-change', 'passport_change', 'new-passport', 'old-passport', '换护照', '新护照', '旧护照'),
+    'refund_change': ('refund', 'cancel', 'reschedule', '退票', '改签', '退款'),
+    'bag_storage': ('bag-storage', 'bag-transfer', 'luggage', 'locker', '寄存', '存包'),
+    'boat_cruise': ('boat', 'cruise', 'ferry', '游船', '画舫', '渡轮'),
+    'photo_route': ('photo', 'moat-route', 'route', '拍照', '机位', '游览路线'),
+    'food_dining': ('coffee', 'cafe', 'restaurant', 'dining', '咖啡', '餐厅', '美食'),
+})
+
+
+def _extract_subtopics(text: str) -> frozenset[str]:
     folded = unicodedata.normalize('NFC', text).casefold()
-    tokens = set(re.findall(r'[a-z0-9]{3,}', folded))
-    for run in re.findall(r'[\u4e00-\u9fff]{2,}', folded):
-        if len(run) <= 6:
-            tokens.add(run)
-        for i in range(len(run) - 1):
-            bg = run[i:i + 2]
-            if bg not in mlex.ZH_STOP_BIGRAMS:
-                tokens.add(bg)
-    return tokens - {'china', 'booking', 'ticket', 'tickets', 'travel', 'guide', 'official', 'rules', 'card', 'fact'}
+    found: set[str] = set()
+    for tag, markers in _SUBTOPIC_QUALIFIERS.items():
+        if any(m in folded for m in markers):
+            found.add(tag)
+    return frozenset(found)
+
+
+def _extract_leaf_entity_slug(identifier: str) -> tuple[str, str]:
+    """Return `(raw_leaf, city_stripped_leaf)` from the final dotted/colon segment only (P1-1)."""
+    norm = identifier.strip().casefold().replace('_', '-')
+    if not norm:
+        return '', ''
+    # Take only the final segment after '.' or ':'
+    leaf = re.split(r'[.:]+', norm)[-1]
+    if not leaf or leaf in _GENERIC_DEDUPE_TOKENS:
+        return '', ''
+    tables = _load_geo_lexicon_tables()
+    if leaf in tables.alias_to_kb_slug:
+        return '', ''
+    # Strip leading city prefix (e.g. 'beijing-palace-museum' -> 'palace-museum') for cross-schema matching
+    stripped = leaf
+    parts = leaf.split('-')
+    if len(parts) >= 2:
+        if parts[0] in tables.alias_to_kb_slug:
+            cand = '-'.join(parts[1:])
+            if cand and cand not in _GENERIC_DEDUPE_TOKENS:
+                stripped = cand
+        elif len(parts) >= 3 and f'{parts[0]}_{parts[1]}' in tables.alias_to_kb_slug:
+            cand = '-'.join(parts[2:])
+            if cand and cand not in _GENERIC_DEDUPE_TOKENS:
+                stripped = cand
+    return leaf, stripped
+
+
+def _extract_explicit_city_set(text: str, *, canonical_cities: Sequence[str] = ()) -> frozenset[str]:
+    cities: set[str] = set()
+    for c in canonical_cities:
+        if isinstance(c, str) and c and c != 'nationwide':
+            cities.add(c.casefold())
+    if text:
+        tables = _load_geo_lexicon_tables()
+        for seg in re.split(r'[^a-zA-Z0-9_\u4e00-\u9fff]+', text.casefold()):
+            if seg and len(seg) >= 2 and seg not in _FREE_TEXT_SKIP_ALIASES:
+                hit = tables.alias_to_kb_slug.get(seg)
+                if hit and hit != 'nationwide':
+                    cities.add(hit)
+        for c in _scan_explicit_cities(text):
+            if c != 'nationwide':
+                cities.add(c)
+    return frozenset(cities)
+
+
+def _extract_venue_ids(text: str) -> frozenset[str]:
+    ids: set[str] = set()
+    for _, pid, rid in _scan_known_venues(text):
+        if rid:
+            ids.add(f'rule:{rid}')
+        if pid:
+            ids.add(f'place:{pid}')
+    return frozenset(ids)
 
 
 def _f1_card_signals(card: Any, f1_meta: Mapping[str, Mapping[str, Any]] | None) -> dict[str, Any]:
-    """Extract comparable id, venue/topic tokens, checked_on, and dual_verified for an F-1 FactCard."""
+    """Extract comparable id, leaf entity slug, cities, subtopics, checked_on, expiry, and dual_verified."""
     key = str(getattr(card, 'key', '') or '')
     meta = (f1_meta or {}).get(key) or {}
     checked_on = str(meta.get('verified_on') or '')
@@ -1394,42 +1533,70 @@ def _f1_card_signals(card: Any, f1_meta: Mapping[str, Mapping[str, Any]] | None)
         if m:
             checked_on = m.group(1)
     dual_verified = bool(meta.get('dual_verified', False))
+    is_expired = bool(meta.get('is_expired', False))
     source_id = str(meta.get('source_id') or '')
-    # Extract normalized slug suffix (e.g. 'beijing-palace-museum' from 'attraction.booking.beijing-palace-museum')
-    slug_parts = {p.replace('_', '-') for p in re.split(r'[.:]+', key.casefold()) if len(p) >= 4}
-    if source_id:
-        slug_parts.update(p.replace('_', '-') for p in re.split(r'[.:]+', source_id.casefold()) if len(p) >= 4)
+
+    leaves: set[str] = set()
+    for raw_id in (key, source_id):
+        raw_leaf, stripped_leaf = _extract_leaf_entity_slug(raw_id)
+        if raw_leaf:
+            leaves.add(raw_leaf)
+        if stripped_leaf:
+            leaves.add(stripped_leaf)
+
     title_line = str(getattr(card, 'text', '') or '').split('\n', 1)[0][:120]
-    tokens = _topic_fingerprint(f'{key} {title_line}')
+    sig_text = f'{key} {source_id} {title_line}'
     return {
         'key': key,
         'source_id': source_id,
         'checked_on': checked_on,
         'dual_verified': dual_verified,
-        'slug_parts': slug_parts,
-        'tokens': tokens,
+        'is_expired': is_expired,
+        'leaves': frozenset(leaves),
+        'cities': _extract_explicit_city_set(sig_text),
+        'subtopics': _extract_subtopics(sig_text),
+        'venues': _extract_venue_ids(sig_text),
     }
 
 
 def _block_overlaps_f1(
     block: dk_grounding.DomainGroundingBlock,
     f1_sig: Mapping[str, Any],
+    *,
+    block_cities: frozenset[str] = frozenset(),
 ) -> bool:
-    """Detect whether a Domain KB block duplicates an existing F-1 card by entry_id, venue, or narrow topic."""
+    """Precision F-1 vs Domain KB dedupe: same entity & subtopic only; never cross-city or subtopic-colliding (P1-1)."""
     eid_norm = block.entry_id.casefold().replace('_', '-')
     key_norm = str(f1_sig['key']).casefold().replace('_', '-')
     src_norm = str(f1_sig['source_id']).casefold().replace('_', '-')
     if eid_norm == key_norm or (src_norm and eid_norm == src_norm):
         return True
-    # Check shared venue/topic slug segment (e.g. 'beijing-palace-museum', 'palace-museum', '240h')
-    eid_segments = {p for p in re.split(r'[.:]+', eid_norm) if len(p) >= 6}
-    if eid_segments & f1_sig['slug_parts']:
+
+    # 1. Cross-city guard: cards about disjoint cities NEVER duplicate or supersede each other
+    f1_cities = f1_sig['cities']
+    eff_block_cities = block_cities or _extract_explicit_city_set(f'{block.entry_id} {block.title}')
+    if eff_block_cities and f1_cities and not (eff_block_cities & f1_cities):
+        return False
+
+    # 2. Subtopic guard: distinct specialized subtopics (e.g. accessibility/wheelchair, boat, passport-change, refund)
+    #    on the same venue MUST NOT collide with general booking cards
+    block_subtopics = _extract_subtopics(f'{block.entry_id} {block.subtopic} {block.title}')
+    f1_subtopics = f1_sig['subtopics']
+    if block_subtopics != f1_subtopics:
+        return False
+
+    # 3. Specific leaf-slug match (excluding generic domain/category tokens and city names)
+    raw_leaf, stripped_leaf = _extract_leaf_entity_slug(block.entry_id)
+    block_leaves = {s for s in (raw_leaf, stripped_leaf) if s and len(s) >= 6}
+    if block_leaves & f1_sig['leaves']:
         return True
-    # Venue-name / narrow-topic overlap on title
-    block_tokens = _topic_fingerprint(f'{block.entry_id} {block.title}')
-    shared = block_tokens & f1_sig['tokens']
-    if len(shared) >= 3:
-        return True
+
+    # 4. Canonical venue match (same place_id or rule_id, already verified same city & same subtopic)
+    if f1_sig['venues']:
+        block_venues = _extract_venue_ids(f'{block.entry_id} {block.title}')
+        if block_venues & f1_sig['venues']:
+            return True
+
     return False
 
 
@@ -1438,7 +1605,13 @@ def _block_beats_f1(
     block_dual_verified: bool,
     f1_sig: Mapping[str, Any],
 ) -> bool:
-    """Prefer keeping whichever source has `dual_verified=True`, or strictly newer `checked_on`."""
+    """Prefer fresh over expired, then `dual_verified=True`, then strictly newer `checked_on` (P1-2)."""
+    f1_expired = bool(f1_sig.get('is_expired', False))
+    # P1-2: an expired KB block MUST NEVER supersede a non-expired F-1 card
+    if block.is_expired and not f1_expired:
+        return False
+    if f1_expired and not block.is_expired:
+        return True
     f1_dv = bool(f1_sig['dual_verified'])
     if block_dual_verified != f1_dv:
         return block_dual_verified
@@ -1723,7 +1896,8 @@ def build_turn_grounding(
 
     kept_blocks: list[dk_grounding.DomainGroundingBlock] = []
     deduped_entry_ids: list[str] = []
-    superseded_f1_keys: list[str] = []
+    # P1-2: map f1_key -> replacing_entry_id; ONLY emit superseded_f1_keys whose replacement survived budget pruning!
+    pending_supersede: dict[str, str] = {}
     below_threshold_count = 0
 
     for blk in raw_bundle.blocks:
@@ -1739,22 +1913,29 @@ def build_turn_grounding(
 
         rec = kb.entries_by_id.get(blk.entry_id)
         block_dv = bool(rec.raw_entry.get('dual_verified', False)) if rec is not None else False
+        block_cities = _extract_explicit_city_set(
+            f'{blk.entry_id} {blk.title}',
+            canonical_cities=rec.cities_canonical if rec is not None else (),
+        )
 
-        # Deduplicate against existing 147 F-1 cards by entry_id / venue / narrow topic
-        overlap_f1 = next((sig for sig in f1_sigs if _block_overlaps_f1(blk, sig)), None)
+        # Deduplicate against existing 147 F-1 cards by exact id / entity leaf / venue (same city & subtopic only)
+        overlap_f1 = next((sig for sig in f1_sigs if _block_overlaps_f1(blk, sig, block_cities=block_cities)), None)
         if overlap_f1 is not None:
             f1_key = str(overlap_f1['key'])
             if f1_key in protected_f1_keys or not _block_beats_f1(blk, block_dv, overlap_f1):
                 deduped_entry_ids.append(blk.entry_id)
                 continue
-            if f1_key not in superseded_f1_keys:
-                superseded_f1_keys.append(f1_key)
+            pending_supersede.setdefault(f1_key, blk.entry_id)
 
         kept_blocks.append(blk)
         if len(kept_blocks) >= max_entries:
             break
 
     final_bundle = _rebuild_filtered_bundle(raw_bundle, kept_blocks, max_chars=effective_max_chars)
+    retained_entry_ids = {b.entry_id for b in final_bundle.blocks}
+    superseded_f1_keys = tuple(
+        f1_key for f1_key, repl_id in pending_supersede.items() if repl_id in retained_entry_ids
+    )
     place_ids, rule_ids, audio_route_ids = _collect_hit_ids(request_text, turn_cities, final_bundle.blocks)
 
     return TurnGroundingResult(
@@ -1764,6 +1945,6 @@ def build_turn_grounding(
         rule_ids=rule_ids,
         audio_route_ids=audio_route_ids,
         deduped_entry_ids=tuple(deduped_entry_ids),
-        superseded_f1_keys=tuple(superseded_f1_keys),
+        superseded_f1_keys=superseded_f1_keys,
         below_threshold_count=below_threshold_count,
     )

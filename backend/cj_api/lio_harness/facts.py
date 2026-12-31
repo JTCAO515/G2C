@@ -176,8 +176,8 @@ def collect_cards(request, state, route, *, without_domains=()):
     return collect_cards_and_dropped(request, state, route, without_domains=without_domains)[0]
 
 
-def _f1_card_metadata(cards):
-    """Build lightweight `{card.key: {source_id, verified_on, dual_verified}}` for F-1 vs Domain KB dedupe."""
+def _f1_card_metadata(cards, *, today=None):
+    """Build lightweight `{card.key: {source_id, verified_on, dual_verified, is_expired}}` for F-1 vs Domain KB dedupe."""
     if not cards:
         return {}
     catalogue = _fact_cards()
@@ -197,10 +197,13 @@ def _f1_card_metadata(cards):
             continue
         source_id = str(getattr(f1, 'source_id', '') or '')
         rule_id = source_id.split(':', 1)[1] if source_id.startswith('attraction:') else ''
+        review_on = getattr(f1, 'review_on', None)
+        is_expired = bool(today is not None and review_on is not None and today >= review_on)
         meta[card.key] = {
             'source_id': source_id,
             'verified_on': f1.verified_on.isoformat() if getattr(f1, 'verified_on', None) is not None else '',
             'dual_verified': rule_id in dual_verified_rules,
+            'is_expired': is_expired,
         }
     return meta
 
@@ -226,7 +229,7 @@ def collect_domain_grounding(request, state, route, cards, *, without_domains=()
     remaining_budget = max(0, SECTION6_TOTAL_BUDGET - f1_chars)
     effective_kb_chars = min(DOMAIN_KB_MAX_CHARS, remaining_budget)
     intent_named_keys = frozenset(getattr(route.intent, 'cards', ()) or ())
-    f1_meta = _f1_card_metadata(cards)
+    f1_meta = _f1_card_metadata(cards, today=getattr(request, 'today', None))
 
     grounding = build_turn_grounding(
         request.text,
