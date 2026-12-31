@@ -1,0 +1,408 @@
+{
+  "schema": "g2c-places-i18n.1",
+  "base_version": "g2c-places-app.1",
+  "lang": "de",
+  "generated_on": "2027-01-01",
+  "entries": {
+    "pl_bj_wavec1_grand_hyatt_beijing": {
+      "name": "Grand Hyatt Peking",
+      "aliases": [
+        "Grand Hyatt Wangfujing"
+      ],
+      "intro_short": "Traditionsreiches Grand Hyatt am Oriental Plaza in Wangfujing, fußläufig zur Verbotenen Stadt.",
+      "review_status": "ai_draft"
+    },
+    "pl_bj_wavec1_park_hyatt_beijing": {
+      "name": "Park Hyatt Peking",
+      "aliases": [
+        "Park Hyatt Guomao"
+      ],
+      "intro_short": "Luxushotel hoch oben im Yintai Centre im Pekinger Geschäftsviertel mit direktem U-Bahn-Anschluss.",
+      "review_status": "ai_draft"
+    },
+    "pl_bj_wavec1_siji_minfu_gugong": {
+      "name": "Siji Minfu Pekingente (Verbotene Stadt)",
+      "aliases": [
+        "Siji Minfu"
+      ],
+      "intro_short": "Beliebtes Pekingenten-Restaurant direkt am Osttor der Verbotenen Stadt mit knuspriger Ente.",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_niccolo_chengdu": {
+      "name": "Niccolo Chengdu",
+      "aliases": [
+        "Niccolo IFS Chengdu"
+      ],
+      "intro_short": "Luxushotel im Chengdu IFS an der Chunxi Road, nur wenige Schritte von Taikoo Li entfernt.",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_ritz_carlton_chengdu": {
+      "name": "The Ritz-Carlton Chengdu",
+      "aliases": [
+        "Ritz-Carlton Tianfu"
+      ],
+      "intro_short": "Elegantes Fünf-Sterne-Hotel nahe dem Tianfu-Platz mit englischsprachigem Concierge rund um die Uhr.",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_wenshuyuan_xiangyuan_veg": {
+      "name": "Vegetarisches Restaurant Xiangyuan im Wenshu-Kloster",
+      "aliases": [
+        "Wenshu-Kloster Vegetarisch"
+      ],
+      "intro_short": "Bekanntes buddhistisches vegetarisches Restaurant im Wenshu-Kloster mit milder, nicht scharfer Küche.",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_wuhou_halal_huangcheng": {
+      "name": "Halal-Rindfleischrestaurant Huangchengba",
+      "aliases": [
+        "Huangchengba Halal"
+      ],
+      "intro_short": "Traditionsreiches Halal-Rindfleischlokal nahe der Huangcheng-Moschee mit milden Sichuan-Gerichten.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_abula_halal_cq": {
+      "name": "Halal-Restaurant Abula (Jiefangbei)",
+      "aliases": [
+        "Abula Halal Chongqing"
+      ],
+      "intro_short": "Bekanntes Halal-Restaurant nahe der Moschee von Chongqing mit Lammgerichten und Rindfleischnudeln.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_jw_marriott_cq": {
+      "name": "JW Marriott Hotel Chongqing",
+      "aliases": [
+        "JW Marriott Jiefangbei"
+      ],
+      "intro_short": "Zentrales Luxushotel in Jiefangbei, nur wenige Gehminuten von Hongyadong und der U-Bahn entfernt.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_luohansi_veg": {
+      "name": "Vegetarischer Speisesaal im Luohan-Tempel",
+      "aliases": [
+        "Luohan-Tempel Vegetarisch"
+      ],
+      "intro_short": "Ruhiges rein pflanzliches Tempelrestaurant im tausendjährigen Luohan-Tempel neben Jiefangbei.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_niccolo_chongqing": {
+      "name": "Niccolo Chongqing",
+      "aliases": [
+        "Niccolo IFS Chongqing"
+      ],
+      "intro_short": "Hochhaus-Luxushotel auf dem Chongqing IFS mit Panoramablick auf Raffles City und den Zusammenfluss.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_peijie_hotpot_jiefangbei": {
+      "name": "Peijie Alter Feuertopf (Jiefangbei)",
+      "aliases": [
+        "Peijie Hotpot"
+      ],
+      "intro_short": "Beliebter Chongqing-Feuertopf in Jiefangbei; auch als geteilter Topf mit milder Brühe bestellbar.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_bing_sheng_zhujiang": {
+      "name": "Bingsheng Pinwei (Zhujiang New Town)",
+      "aliases": [
+        "Bingsheng Kantonesisch"
+      ],
+      "intro_short": "Renommiertes kantonesisches Flaggschiff in Zhujiang New Town, berühmt für knuspriges Char Siu.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_four_seasons_gz": {
+      "name": "Four Seasons Hotel Guangzhou",
+      "aliases": [
+        "Four Seasons IFC Kanton"
+      ],
+      "intro_short": "Hochhaus-Luxushotel im Guangzhou IFC mit direktem Blick auf den Canton Tower und mehrsprachigem Service.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_nurbostan_halal_huaisheng": {
+      "name": "Halal-Restaurant Nur Bostan (nahe Huaisheng-Moschee)",
+      "aliases": [
+        "Nur Bostan Halal"
+      ],
+      "intro_short": "Halal-Lokal an der Guangta Road direkt neben der historischen Huaisheng-Moschee.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_park_hyatt_gz": {
+      "name": "Park Hyatt Guangzhou",
+      "aliases": [
+        "Park Hyatt Zhujiang"
+      ],
+      "intro_short": "Luxushotel direkt über der U-Bahn Zhujiang New Town mit Dachterrassenbar und Blick auf den Canton Tower.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_yu_yue_he_fourseasons": {
+      "name": "Yu Yue Heen (Four Seasons Guangzhou)",
+      "aliases": [
+        "Yu Yue Heen"
+      ],
+      "intro_short": "Mit Michelin-Stern ausgezeichnete kantonesische Spitzenküche in der 71. Etage des Four Seasons.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_conrad_hangzhou": {
+      "name": "Conrad Hangzhou",
+      "aliases": [
+        "Conrad Raffles City Hangzhou"
+      ],
+      "intro_short": "Hochhaus-Luxushotel in den Raffles-City-Türmen in Qianjiang New Town mit direktem U-Bahn-Zugang.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_courtyard_wulin": {
+      "name": "Courtyard by Marriott Hangzhou Wulin",
+      "aliases": [
+        "Courtyard Wulin"
+      ],
+      "intro_short": "Zuverlässiges Mittelklassehotel am Wulin-Platz mit schneller U-Bahn-Anbindung zum Westsee.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_hubin28_hyatt": {
+      "name": "28 Hubin Road (Grand Hyatt Hangzhou)",
+      "aliases": [
+        "Hubin 28"
+      ],
+      "intro_short": "Bekanntes Spitzenrestaurant für Hangzhou-Küche im Grand Hyatt direkt am Westsee mit englischer Karte.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_jw_marriott": {
+      "name": "JW Marriott Hotel Hangzhou",
+      "aliases": [
+        "JW Marriott Wulin"
+      ],
+      "intro_short": "Luxushotel am Wulin-Platz nahe dem Kaiserkanal mit englischsprachigem Concierge-Service.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_qingchun_pumen_veg": {
+      "name": "Qingchun Pumen Vegetarisch (Hangzhou 501)",
+      "aliases": [
+        "Qingchun Pumen"
+      ],
+      "intro_short": "Hochbewertetes modernes vegetarisches Restaurant in Hangzhou mit saisonaler Pilz- und Gemüseküche.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_waipojia_hubin": {
+      "name": "Grandma’s Home (Hubin in77)",
+      "aliases": [
+        "Waipojia Westsee"
+      ],
+      "intro_short": "Beliebte, preiswerte Hangzhou-Restaurantkette am Westsee im Einkaufszentrum Hubin in77.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_yijiaxian_halal": {
+      "name": "Halal-Restaurant Yijiaxian (nahe Phönix-Moschee)",
+      "aliases": [
+        "Yijiaxian Halal"
+      ],
+      "intro_short": "Halal-Restaurant nahe der historischen Phönix-Moschee in Hangzhou, ideal nach dem Westsee-Besuch.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_hilton_nanjing": {
+      "name": "Hilton Nanjing",
+      "aliases": [
+        "Hilton Nanjing Flussufer"
+      ],
+      "intro_short": "Hilton-Hotel am Jangtse-Ufer mit englischsprachiger Rezeption und internationaler Kartenzahlung.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_jiangnanzao_shangri_la": {
+      "name": "Jiangnan Wok (Shangri-La Nanjing)",
+      "aliases": [
+        "Jiangnan Wok"
+      ],
+      "intro_short": "Ausgezeichnetes Huaiyang-Restaurant im Shangri-La Nanjing mit englischer Speisekarte.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_jimin_si_veg": {
+      "name": "Vegetarisches Restaurant Baiweizhai im Jiming-Tempel",
+      "aliases": [
+        "Jiming-Tempel Vegetarisch"
+      ],
+      "intro_short": "Traditionsreiches Tempelrestaurant im Jiming-Tempel mit fleischlosen Nudeln und Jiangnan-Gerichten.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_maxiangxing_halal": {
+      "name": "Halal-Restaurant Ma Xiangxing (Yunnan North Rd)",
+      "aliases": [
+        "Ma Xiangxing Halal"
+      ],
+      "intro_short": "Historisches Halal-Restaurant aus der Qing-Dynastie mit klassischer Nanjinger Küche.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_nanjing_dapaidang_deji": {
+      "name": "Nanjing Impressions (Deji Plaza)",
+      "aliases": [
+        "Nanjing Dapaidang"
+      ],
+      "intro_short": "Klassisches Nanjinger Traditionslokal im Deji Plaza am Xinjiekou mit Meiling-Brei und Salzente.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_pullman_nanjing_lukou": {
+      "name": "Pullman Nanjing Lukou Airport",
+      "aliases": [
+        "Pullman Flughafen Nanjing"
+      ],
+      "intro_short": "Accor-Hotel direkt an den Terminals des Flughafens Nanjing Lukou mit 24-Stunden-Rezeption.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_westin_xuanwu": {
+      "name": "The Westin Nanjing Xuanwu Lake",
+      "aliases": [
+        "Westin Xuanwu-See"
+      ],
+      "intro_short": "Internationales Marriott-Hotel direkt am Xuanwu-See und an der U-Bahn-Station Xuanwumen.",
+      "review_status": "ai_draft"
+    },
+    "pl_sh_wavec1_din_tai_fung_xintiandi": {
+      "name": "Din Tai Fung (Xintiandi Südblock)",
+      "aliases": [
+        "Din Tai Fung Shanghai"
+      ],
+      "intro_short": "International bekanntes Xiaolongbao-Restaurant in Xintiandi mit mehrsprachiger Karte.",
+      "review_status": "ai_draft"
+    },
+    "pl_sh_wavec1_middle_house_shanghai": {
+      "name": "The Middle House Shanghai",
+      "aliases": [
+        "The Middle House"
+      ],
+      "intro_short": "Designorientiertes Luxus-Boutiquehotel am HKRI Taikoo Hui an der West Nanjing Road.",
+      "review_status": "ai_draft"
+    },
+    "pl_sh_wavec1_park_hyatt_shanghai": {
+      "name": "Park Hyatt Shanghai",
+      "aliases": [
+        "Park Hyatt Lujiazui"
+      ],
+      "intro_short": "Luxushotel in den Etagen 79–93 des World Financial Center in Lujiazui mit direkter U-Bahn zu beiden Flughäfen.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_deyelou_guanqian": {
+      "name": "Deyuelou (Guanqian-Straße)",
+      "aliases": [
+        "Deyuelou Suzhou"
+      ],
+      "intro_short": "Historisches Suzhou-Restaurant aus der Ming-Dynastie, berühmt für süß-sauren Mandarinfisch.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_hyatt_regency_suzhou": {
+      "name": "Hyatt Regency Suzhou",
+      "aliases": [
+        "Hyatt Jinji-See"
+      ],
+      "intro_short": "Komfortables internationales Hotel direkt an der U-Bahn-Station Time Square am Jinji-See.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_jin_hai_hua_su_mian": {
+      "name": "Jinhaihua Su Show (Suzhou Center)",
+      "aliases": [
+        "Jinhaihua Suzhou"
+      ],
+      "intro_short": "Gehobene Suzhou-Küche im Suzhou Center Mall am Jinji-See mit internationaler Kartenzahlung.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_marriott_suzhou": {
+      "name": "Suzhou Marriott Hotel",
+      "aliases": [
+        "Marriott Gusu"
+      ],
+      "intro_short": "Gehobenes Marriott-Hotel im Bezirk Gusu an der U-Bahn-Linie 1 nahe den klassischen Gärten.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_niccolo_suzhou": {
+      "name": "Niccolo Suzhou",
+      "aliases": [
+        "Niccolo IFS Suzhou"
+      ],
+      "intro_short": "Hochhaus-Luxushotel im Suzhou IFS mit weitem Panoramablick über den Jinji-See.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_tongdexing_noodle": {
+      "name": "Tongdexing Nudelsuppen (Shiquan-Straße)",
+      "aliases": [
+        "Tongdexing Suzhou"
+      ],
+      "intro_short": "Berühmtes Suzhou-Nudelhaus an der Shiquan-Straße, nur zum Frühstück und Mittagessen geöffnet.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_diandude_futian": {
+      "name": "Dian Dou De Dim Sum (One Avenue Futian)",
+      "aliases": [
+        "Dian Dou De"
+      ],
+      "intro_short": "Beliebtes kantonesisches Dim-Sum-Restaurant in Futian mit ganztägig frisch gedämpften Häppchen.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_pamir_halal": {
+      "name": "Pamir Xinjiang Halal-Restaurant (Futian)",
+      "aliases": [
+        "Pamir Halal Shenzhen"
+      ],
+      "intro_short": "Halal-Xinjiang-Restaurant nahe Huaqiangbei in Futian mit Lammspießen und Pilaw.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_park_hyatt_shenzhen": {
+      "name": "Park Hyatt Shenzhen",
+      "aliases": [
+        "Park Hyatt Futian"
+      ],
+      "intro_short": "Luxushotel im Ping An Finance Centre in Futian, fußläufig zum Hochgeschwindigkeitsbahnhof Futian.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_qingchun_pumen_veg": {
+      "name": "Qingchun Pumen Vegetarisch (MixC World Shenzhen)",
+      "aliases": [
+        "Qingchun Pumen Shenzhen"
+      ],
+      "intro_short": "Modernes kreatives vegetarisches Restaurant im angesagten MixC World in Nanshan.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_runyuan_siji_coconut": {
+      "name": "Runyuan Siji Kokosnuss-Hühnchen-Feuertopf (MixC World)",
+      "aliases": [
+        "Runyuan Siji"
+      ],
+      "intro_short": "Typischer Shenzhender Kokoswasser-Hühnchen-Feuertopf im MixC World – mild, aromatisch und nicht scharf.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_shangri_la_nanshan": {
+      "name": "Shangri-La Nanshan Shenzhen",
+      "aliases": [
+        "Shangri-La Shenzhen Bay"
+      ],
+      "intro_short": "Luxushotel in der Shenzhen Bay Super HQ Base mit direkter Flughafen-Express-Linie 11.",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_changan_dapaidang_saga": {
+      "name": "Chang’an Impressions (SAGA Mall)",
+      "aliases": [
+        "Chang’an Dapaidang"
+      ],
+      "intro_short": "Beliebtes Tang-Dynastie-Restaurant im SAGA Mall nahe der Großen Wildganspagode mit Bilderspeisekarte.",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_daxingshansi_veg": {
+      "name": "Vegetarisches Tempelrestaurant Daxingshan",
+      "aliases": [
+        "Daxingshan Vegetarisch"
+      ],
+      "intro_short": "Ruhiges rein pflanzliches Mittagessen im historischen Daxingshan-Tempel nahe der U-Bahn Xiaozhai.",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_ritz_carlton_xian": {
+      "name": "The Ritz-Carlton Xi’an",
+      "aliases": [
+        "Ritz-Carlton Xi’an"
+      ],
+      "intro_short": "Flaggschiff-Luxushotel in der Hi-Tech Zone von Xi’an mit erstklassigem mehrsprachigem Concierge.",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_w_xian": {
+      "name": "W Xi’an",
+      "aliases": [
+        "W Hotel Qujiang"
+      ],
+      "intro_short": "Designorientiertes Luxushotel am Qujiang-See nahe der Grand Tang Mall und der Großen Wildganspagode.",
+      "review_status": "ai_draft"
+    }
+  }
+}

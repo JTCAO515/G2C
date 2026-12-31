@@ -67,6 +67,10 @@ ANSWER_BLOCK_V2 = 'CJ_LIO_ANSWER_BLOCK_V2'
 # `lookup_local_place`, `lookup_audio_guide`) in fixed canonical order in section ②. Only '0' or '1'; off by default
 # (fail-closed) so section ② tool definitions and prefix_key() stay byte-for-byte unchanged until enabled.
 KB_TOOLS = 'CJ_LIO_HARNESS_KB_TOOLS'
+# [Harness-KB-2] (#2969): enable Step 6 zero-network deterministic KB verifiers (ADR-0018 30/30 official-only &
+# booking rules, S1 high-risk number/clinical/allergen redlines, cross-city isolation, and 8-lang expiry/safety
+# footers). Only '0' or '1'; off by default (fail-closed) with zero side effects until enabled.
+KB_VERIFY = 'CJ_LIO_HARNESS_KB_VERIFY'
 EVERYONE = 'all'
 _LOCAL_ISSUER = 'https://local.g2c.invalid'
 _audit = logging.getLogger('cj_usage.audit')
@@ -151,6 +155,10 @@ def f3_tools_enabled(*, environ=None):
 
 def kb_tools_enabled(*, environ=None):
     return _on(KB_TOOLS, environ)
+
+
+def kb_verify_enabled(*, environ=None):
+    return _on(KB_VERIFY, environ)
 
 
 def tool_enabled(name, *, environ=None):

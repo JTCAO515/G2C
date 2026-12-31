@@ -28,7 +28,7 @@ import placelib  # noqa: E402
 
 def test_ttl_governance_zero_non_volatile_expired_on_cny_2027_and_queue_parity():
     report = ttl_gov.audit_corpus(REPO_ROOT / 'knowledge' / 'domains', as_of='2027-02-06')
-    assert report['total_entries'] == 4676
+    assert report['total_entries'] == 4698
     assert report['non_volatile_expired_count'] == 0, (
         f"Unexpected non-volatile expiries on 2027-02-06: {report['non_volatile_expired_sample']}"
     )

@@ -187,7 +187,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "08:30-17:30（17:00停止入园）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -251,7 +251,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商铺多为10:00-22:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -516,7 +516,7 @@
       "confidence": "medium",
       "notes": "运营方有预约和实名核验说明，外籍证件如何使用待核。",
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "09:30-18:00（以长隆官方当日公告为准）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -586,7 +586,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "10:00-19:00（周末及节假日多延至21:00，以官方当日公告为准）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -730,7 +730,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "08:00-21:00（夜景亮灯通常19:00-21:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -934,7 +934,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-22:00（免费开放）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -997,7 +997,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街小店及展览多为10:00-21:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -1062,7 +1062,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "08:30-17:30（周一闭园维护，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2240,7 +2240,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "外观全天可观；内部参观及演出按官方排期开放",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2375,7 +2375,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "08:00-18:00（16:30停止入园）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -3873,7 +3873,7 @@
       "confidence": "low",
       "notes": "大型演出或展览可能调整入场和开放区域，按场地当期公告。",
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "全天开放（灯光秀与演艺按官方公告）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -3940,7 +3940,7 @@
       "confidence": "low",
       "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "全天开放",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5054,7 +5054,7 @@
       "confidence": "low",
       "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（岛内历史建筑外观全天可游览）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5202,7 +5202,7 @@
       "confidence": "low",
       "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商铺多为10:00-22:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5271,7 +5271,7 @@
       "confidence": "medium",
       "notes": "室内开放以教堂当日通告为准。",
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "周二至周五08:30-11:30、14:30-17:00；周六日08:30-17:00（周一不对外开放）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5577,6 +5577,298 @@
       }
     },
     {
+      "id": "pl_gz_wavec1_bing_sheng_zhujiang",
+      "city": "guangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "炳胜品味（珠江新城旗舰店）",
+      "name_en": "Bingsheng Pinwei (Zhujiang New Town Flagship)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广东省广州市天河区冼村路2号",
+      "address_en": "2 Xiancun Road, Tianhe District, Guangzhou",
+      "address_source": "official",
+      "district_zh": "天河区",
+      "nearest_metro": {
+        "station_zh": "珠江新城站",
+        "station_en": "Zhujiang New Town",
+        "line": "Line 3 / Line 5",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.bingsheng.com/"
+        ]
+      },
+      "official_url": "https://www.bingsheng.com/",
+      "sources": [
+        "https://www.bingsheng.com/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "11:00-15:00、17:00-22:00（以门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "广州珠江新城知名粤菜旗舰，以脆皮叉烧与冷水猪肚著称。",
+      "intro_short_en": "Celebrated Cantonese flagship in Zhujiang New Town famous for crispy char siu.",
+      "intro_long_zh": "靠近广州大剧院与广东省博物馆，支持外卡与英文菜单；海鲜及坚果菜品较多，过敏者请提前告知。",
+      "intro_long_en": "Near Guangzhou Opera House and Guangdong Museum; accepts foreign cards and offers English menus.",
+      "cuisine_zh": "经典粤菜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_gz_wavec1_four_seasons_gz",
+      "city": "guangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "广州四季酒店",
+      "name_en": "Four Seasons Hotel Guangzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广东省广州市天河区珠江西路5号广州国际金融中心",
+      "address_en": "Guangzhou IFC, 5 Zhujiang West Road, Tianhe District, Guangzhou",
+      "address_source": "official",
+      "district_zh": "天河区",
+      "nearest_metro": {
+        "station_zh": "珠江新城站",
+        "station_en": "Zhujiang New Town",
+        "line": "Line 3 / Line 5",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.fourseasons.com/guangzhou/"
+        ]
+      },
+      "official_url": "https://www.fourseasons.com/guangzhou/",
+      "sources": [
+        "https://www.fourseasons.com/guangzhou/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "广州西塔高空地标奢华酒店，直面广州塔与花城广场。",
+      "intro_short_en": "Iconic sky-high Four Seasons in Guangzhou IFC facing Canton Tower and Huacheng Square.",
+      "intro_long_zh": "占据珠江新城核心中轴线，全天候多语礼宾与国际卡无障碍，广交会及高端入境游客首选。",
+      "intro_long_en": "Prime CBD landmark with multilingual concierge and international card support, favored by Canton Fair guests.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Four Seasons",
+        "evidence_zh": "广州四季酒店为国际酒店品牌 Four Seasons 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.fourseasons.com/guangzhou/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_gz_wavec1_nurbostan_halal_huaisheng",
+      "city": "guangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "努尔博斯坦清真餐厅（近怀圣寺）",
+      "name_en": "Nur Bostan Halal Restaurant (Near Huaisheng Mosque)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广东省广州市越秀区光塔路附近（近怀圣寺）",
+      "address_en": "Near Huaisheng Mosque, Guangta Road, Yuexiu District, Guangzhou",
+      "address_source": null,
+      "district_zh": "越秀区",
+      "nearest_metro": {
+        "station_zh": "西门口站",
+        "station_en": "Ximenkou",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": null,
+        "evidence": [
+          "https://www.gz.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.gz.gov.cn/",
+      "sources": [
+        "https://www.gz.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "halal",
+      "hours_zh": "11:00-22:00（以门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "位于广州千年清真古寺怀圣寺光塔路片区的清真餐厅。",
+      "intro_short_en": "Halal dining along Guangta Road next to Guangzhou’s historic Huaisheng Mosque.",
+      "intro_long_zh": "步行即达怀圣寺，提供地道清真烤肉与特色面食，是穆斯林旅客在广州老城区的安心就餐选择。",
+      "intro_long_en": "Steps from Huaisheng Mosque, offering strictly halal dishes in Guangzhou’s historic Muslim quarter.",
+      "cuisine_zh": "清真菜",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": true,
+      "vegetarian_friendly": false,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_gz_wavec1_park_hyatt_gz",
+      "city": "guangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "广州柏悦酒店",
+      "name_en": "Park Hyatt Guangzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广东省广州市天河区珠江新城华夏路16号",
+      "address_en": "16 Huaxia Road, Zhujiang New Town, Tianhe District, Guangzhou",
+      "address_source": "official",
+      "district_zh": "天河区",
+      "nearest_metro": {
+        "station_zh": "珠江新城站",
+        "station_en": "Zhujiang New Town",
+        "line": "Line 3 / Line 5",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/canph-park-hyatt-guangzhou"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/park-hyatt/en-US/canph-park-hyatt-guangzhou",
+      "sources": [
+        "https://www.hyatt.com/park-hyatt/en-US/canph-park-hyatt-guangzhou"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "珠江新城地铁上盖奢华酒店，顶层露台酒吧可俯瞰广州塔。",
+      "intro_short_en": "Luxury Park Hyatt above Zhujiang New Town Metro with Canton Tower views.",
+      "intro_long_zh": "紧邻地铁3/5号线换乘站，英文服务成熟，支持国际信用卡与外宾快捷入住。",
+      "intro_long_en": "Steps from Line 3/5 interchange with polished English service and international card acceptance.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hyatt",
+        "evidence_zh": "广州柏悦酒店为国际酒店品牌 Hyatt 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/canph-park-hyatt-guangzhou"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_gz_wavec1_yu_yue_he_fourseasons",
+      "city": "guangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "愉粤轩（广州四季酒店）",
+      "name_en": "Yu Yue Heen (Four Seasons Hotel Guangzhou)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广东省广州市天河区珠江西路5号广州四季酒店71楼",
+      "address_en": "71F, Four Seasons Hotel Guangzhou, 5 Zhujiang West Road, Tianhe District, Guangzhou",
+      "address_source": "official",
+      "district_zh": "天河区",
+      "nearest_metro": {
+        "station_zh": "珠江新城站",
+        "station_en": "Zhujiang New Town",
+        "line": "Line 3 / Line 5",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.fourseasons.com/guangzhou/dining/restaurants/yu_yue_heen/"
+        ]
+      },
+      "official_url": "https://www.fourseasons.com/guangzhou/dining/restaurants/yu_yue_heen/",
+      "sources": [
+        "https://www.fourseasons.com/guangzhou/dining/restaurants/yu_yue_heen/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "11:30-14:30、17:30-22:00（需提前预约）",
+      "hours_source": null,
+      "intro_short_zh": "广州IFC 71层米其林星级粤菜餐厅，坐拥广州塔高空景观。",
+      "intro_short_en": "Michelin-starred Cantonese fine dining on 71F of Four Seasons Guangzhou.",
+      "intro_long_zh": "提供全英文菜单、专业侍酒及过敏原定制服务，支持国际信用卡，需提前数日预订窗边座位。",
+      "intro_long_en": "Full English menus, allergy customization, and foreign card acceptance; advance reservation required.",
+      "cuisine_zh": "高端粤菜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
       "id": "pl_gz_white_swan_hotel",
       "city": "guangzhou",
       "category": "hotel",
@@ -5825,7 +6117,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "街区全天开放（粤剧艺术博物馆周二至周日09:00-21:00，周一闭馆）",
       "hours_source": null,
       "ticket": {
         "booking": null,

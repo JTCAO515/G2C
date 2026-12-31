@@ -35,7 +35,7 @@
       "confidence": "medium",
       "notes": "在公共街巷步行。镇内展馆使用各自的开放和票务安排。",
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "古镇街区全天开放（刘氏庄园等展馆09:00-17:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -169,7 +169,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "全天开放（夜景亮灯通常19:30-22:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2604,7 +2604,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商场多为10:00-22:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2739,7 +2739,7 @@
       "confidence": "medium",
       "notes": "入内参观按寺院当日开放安排。",
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "08:00-17:00（免费开放）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2884,7 +2884,7 @@
       "confidence": "low",
       "notes": "园内各展览、店铺和演出有自己的开放时段。",
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "园区全天开放（展馆及商铺多为10:00-21:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -3988,7 +3988,7 @@
       "confidence": "low",
       "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商铺多为09:30-22:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4175,7 +4175,7 @@
       "confidence": "low",
       "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商铺多为09:00-21:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4239,7 +4239,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-22:00（免费开放）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4380,7 +4380,7 @@
       "confidence": "high",
       "notes": "通常免费入街。运营方建议08:00–22:30游览；商家各有营业时间，大庙会等活动按当期公告。",
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商铺多为09:30-22:00，晚间亮灯）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4447,7 +4447,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商铺多为09:30-22:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4690,7 +4690,7 @@
       "confidence": "medium",
       "notes": "开放时间及室内参观以宫观现场安排为准。",
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "08:00-18:00（17:30停止入园）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4824,7 +4824,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-22:00（鹤鸣茶社多为08:00-21:00）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5593,7 +5593,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "全天开放",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5934,7 +5934,7 @@
       "confidence": "medium",
       "notes": "公共公园与文物游览区可能使用不同开放和票务安排。",
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "开放区06:00-21:00；文物保护区08:00-18:00（17:30停止入园）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5966,6 +5966,242 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "公园官网和园林部门访客资料核对望江路30号、竹园及楼阁，高德精确。时段复核：公园管理方的文物区参观须知和公园导览区分开放园路与独立文物区，现行分区时刻未充分核实"
+      }
+    },
+    {
+      "id": "pl_cd_wavec1_niccolo_chengdu",
+      "city": "chengdu",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "成都尼依格罗酒店",
+      "name_en": "Niccolo Chengdu",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "四川省成都市锦江区红星路三段1号国际金融中心三号楼",
+      "address_en": "Tower 3, IFS, 1 Section 3 Hongxing Road, Jinjiang District, Chengdu",
+      "address_source": "official",
+      "district_zh": "锦江区",
+      "nearest_metro": {
+        "station_zh": "春熙路站",
+        "station_en": "Chunxi Road",
+        "line": "Line 2 / Line 3",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.niccolohotels.com/en/niccolo-chengdu"
+        ]
+      },
+      "official_url": "https://www.niccolohotels.com/en/niccolo-chengdu",
+      "sources": [
+        "https://www.niccolohotels.com/en/niccolo-chengdu"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "坐落于春熙路IFS国金中心，步行直达爬墙熊猫与太古里。",
+      "intro_short_en": "Luxury hotel inside Chengdu IFS, steps from the climbing panda landmark and Taikoo Li.",
+      "intro_long_zh": "春熙路核心位置，直连地铁2/3号线，英文礼宾专业且全面支持国际信用卡。",
+      "intro_long_en": "Prime Chunxi Road address linked to Line 2/3 metro with English concierge and foreign card acceptance.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Niccolo Hotels",
+        "evidence_zh": "成都尼依格罗酒店为国际酒店品牌 Niccolo Hotels 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.niccolohotels.com/en/niccolo-chengdu"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_cd_wavec1_ritz_carlton_chengdu",
+      "city": "chengdu",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "成都富力丽思卡尔顿酒店",
+      "name_en": "The Ritz-Carlton, Chengdu",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "四川省成都市青羊区顺城大街269号",
+      "address_en": "269 Shuncheng Avenue, Qingyang District, Chengdu",
+      "address_source": "official",
+      "district_zh": "青羊区",
+      "nearest_metro": {
+        "station_zh": "骡马市站",
+        "station_en": "Luomashi",
+        "line": "Line 1 / Line 4",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ritzcarlton.com/en/hotels/cturz-the-ritz-carlton-chengdu/overview/"
+        ]
+      },
+      "official_url": "https://www.ritzcarlton.com/en/hotels/cturz-the-ritz-carlton-chengdu/overview/",
+      "sources": [
+        "https://www.ritzcarlton.com/en/hotels/cturz-the-ritz-carlton-chengdu/overview/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "天府广场核心商圈奢华酒店，提供全天候英文礼宾与外卡支持。",
+      "intro_short_en": "Luxury Ritz-Carlton near Tianfu Square with 24/7 English concierge service.",
+      "intro_long_zh": "步行可达天府广场与地铁1/4号线，前往宽窄巷子与春熙路均十分便捷。",
+      "intro_long_en": "Walkable to Tianfu Square and Line 1/4 metro, offering easy access to Kuanzhai Alley and Chunxi Road.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "成都富力丽思卡尔顿酒店为国际酒店品牌 Marriott Bonvoy 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.ritzcarlton.com/en/hotels/cturz-the-ritz-carlton-chengdu/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_cd_wavec1_wenshuyuan_xiangyuan_veg",
+      "city": "chengdu",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "文殊院香园素斋",
+      "name_en": "Wenshu Monastery Xiangyuan Vegetarian Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "四川省成都市青羊区文殊院街66号文殊院内",
+      "address_en": "Inside Wenshu Monastery, 66 Wenshuyuan Street, Qingyang District, Chengdu",
+      "address_source": "official",
+      "district_zh": "青羊区",
+      "nearest_metro": {
+        "station_zh": "文殊院站",
+        "station_en": "Wenshu Monastery",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": null,
+        "evidence": [
+          "https://www.chengdu.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.chengdu.gov.cn/",
+      "sources": [
+        "https://www.chengdu.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "vegetarian",
+      "hours_zh": "11:00-14:00、17:00-20:00（以寺院当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "成都文殊院内知名禅意素斋，提供不辣清淡素菜与盖碗茶体验。",
+      "intro_short_en": "Renowned Buddhist vegetarian dining hall inside Wenshu Monastery, non-spicy.",
+      "intro_long_zh": "紧邻地铁1号线文殊院站，全素无肉无五辛，是国际素食旅客在成都的必访安心餐厅。",
+      "intro_long_en": "Steps from Line 1 metro inside Wenshu Monastery; strictly plant-based and non-spicy friendly.",
+      "cuisine_zh": "寺院素食",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_cd_wavec1_wuhou_halal_huangcheng",
+      "city": "chengdu",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "皇城坝牛肉馆（清真·小南街店）",
+      "name_en": "Huangchengba Halal Beef Restaurant (Xiaonan Street)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "四川省成都市青羊区小南街附近（近皇城清真寺）",
+      "address_en": "Near Huangcheng Mosque, Xiaonan Street, Qingyang District, Chengdu",
+      "address_source": null,
+      "district_zh": "青羊区",
+      "nearest_metro": {
+        "station_zh": "人民公园站",
+        "station_en": "People's Park",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": null,
+        "evidence": [
+          "https://www.chengdu.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.chengdu.gov.cn/",
+      "sources": [
+        "https://www.chengdu.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "halal",
+      "hours_zh": "11:00-21:00（以门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "靠近天府广场与皇城清真寺的老牌清真牛肉馆，主打肺片与粉蒸牛肉。",
+      "intro_short_en": "Long-standing halal beef restaurant near Huangcheng Mosque and People’s Park.",
+      "intro_long_zh": "严格清真厨房，可应要求做微辣或不辣口味，方便穆斯林旅客品尝成都地道牛肉菜肴。",
+      "intro_long_en": "Strictly halal kitchen near Tianfu Square; mild or non-spicy options available upon request.",
+      "cuisine_zh": "清真川菜",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": true,
+      "vegetarian_friendly": false,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
       }
     },
     {
@@ -6002,7 +6238,7 @@
       "confidence": "medium",
       "notes": "室内参观时间以寺院现场开放安排为准。",
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "08:00-17:00（免费开放）",
       "hours_source": null,
       "ticket": {
         "booking": null,

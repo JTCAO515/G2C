@@ -1,0 +1,408 @@
+{
+  "schema": "g2c-places-i18n.1",
+  "base_version": "g2c-places-app.1",
+  "lang": "ru",
+  "generated_on": "2027-01-01",
+  "entries": {
+    "pl_bj_wavec1_grand_hyatt_beijing": {
+      "name": "Гранд Хаятт Пекин",
+      "aliases": [
+        "Гранд Хаятт Ванфуцзин"
+      ],
+      "intro_short": "Знаковый отель в комплексе Oriental Plaza на Ванфуцзин в пешей доступности от Запретного города.",
+      "review_status": "ai_draft"
+    },
+    "pl_bj_wavec1_park_hyatt_beijing": {
+      "name": "Парк Хаятт Пекин",
+      "aliases": [
+        "Парк Хаятт Гомао"
+      ],
+      "intro_short": "Роскошный высотный отель в центре Yintai в деловом районе с прямым выходом к метро Гомао.",
+      "review_status": "ai_draft"
+    },
+    "pl_bj_wavec1_siji_minfu_gugong": {
+      "name": "Сыцзи Миньфу (Утка по-пекински у Запретного города)",
+      "aliases": [
+        "Сыцзи Миньфу"
+      ],
+      "intro_short": "Популярный ресторан утки по-пекински прямо у восточных ворот Запретного города.",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_niccolo_chengdu": {
+      "name": "Никколо Чэнду",
+      "aliases": [
+        "Никколо IFS Чэнду"
+      ],
+      "intro_short": "Роскошный отель в комплексе Chengdu IFS на Чуньси-роуд в паре шагов от Тайку Ли.",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_ritz_carlton_chengdu": {
+      "name": "Ритц-Карлтон Чэнду",
+      "aliases": [
+        "Ритц-Карлтон Тяньфу"
+      ],
+      "intro_short": "Роскошный отель рядом с площадью Тяньфу с круглосуточным англоязычным консьержем.",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_wenshuyuan_xiangyuan_veg": {
+      "name": "Вегетарианский ресторан Сянъюань в монастыре Вэньшу",
+      "aliases": [
+        "Вегетарианская кухня Вэньшу"
+      ],
+      "intro_short": "Известный буддийский вегетарианский ресторан в монастыре Вэньшу с неострыми блюдами.",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_wuhou_halal_huangcheng": {
+      "name": "Халяльный ресторан говядины Хуанчэнба",
+      "aliases": [
+        "Хуанчэнба Халяль"
+      ],
+      "intro_short": "Традиционный халяльный ресторан говядины рядом с мечетью Хуанчэн с неострыми опциями.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_abula_halal_cq": {
+      "name": "Халяльный ресторан Абула (Цзефанбэй)",
+      "aliases": [
+        "Абула Халяль"
+      ],
+      "intro_short": "Известный халяльный ресторан рядом с мечетью Чунцина с блюдами из баранины и лапшой.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_jw_marriott_cq": {
+      "name": "JW Марриотт Чунцин",
+      "aliases": [
+        "JW Марриотт Цзефанбэй"
+      ],
+      "intro_short": "Центральный отель в районе Цзефанбэй в пешей доступности от Хунъядун и линии метро 2.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_luohansi_veg": {
+      "name": "Вегетарианская трапезная храма Лохань",
+      "aliases": [
+        "Трапезная Лохань"
+      ],
+      "intro_short": "Спокойный вегетарианский зал в древнем храме Лохань рядом с Цзефанбэй без острых специй.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_niccolo_chongqing": {
+      "name": "Никколо Чунцин",
+      "aliases": [
+        "Никколо IFS Чунцин"
+      ],
+      "intro_short": "Высотный люксовый отель на вершине Chongqing IFS с видом на Раффлз Сити и слияние рек.",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_peijie_hotpot_jiefangbei": {
+      "name": "Хого Пэйцзе (Цзефанбэй)",
+      "aliases": [
+        "Пэйцзе Хого"
+      ],
+      "intro_short": "Популярный чунцинский хого в Цзефанбэй с возможностью заказать двойной бульон (острый и мягкий).",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_bing_sheng_zhujiang": {
+      "name": "Биншэн Пиньвэй (Чжуцзян Нью-Таун)",
+      "aliases": [
+        "Биншэн"
+      ],
+      "intro_short": "Знаменитый флагманский кантонский ресторан в Чжуцзян Нью-Таун, известный хрустящим чар-сиу.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_four_seasons_gz": {
+      "name": "Фор Сизонс Гуанчжоу",
+      "aliases": [
+        "Four Seasons Гуанчжоу"
+      ],
+      "intro_short": "Знаковый высотный отель в башне Guangzhou IFC напротив телебашни Кантон.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_nurbostan_halal_huaisheng": {
+      "name": "Халяльный ресторан Нур Бостан (у мечети Хуайшэн)",
+      "aliases": [
+        "Нур Бостан Халяль"
+      ],
+      "intro_short": "Халяльный ресторан на улице Гуанта в нескольких шагах от исторической мечети Хуайшэн.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_park_hyatt_gz": {
+      "name": "Парк Хаятт Гуанчжоу",
+      "aliases": [
+        "Парк Хаятт Чжуцзян"
+      ],
+      "intro_short": "Люксовый отель над станцией метро Чжуцзян Нью-Таун с баром на крыше и видом на телебашню.",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_yu_yue_he_fourseasons": {
+      "name": "Юй Юэ Хин (Four Seasons Гуанчжоу)",
+      "aliases": [
+        "Юй Юэ Хин"
+      ],
+      "intro_short": "Кантонский ресторан со звездой Мишлен на 71-м этаже отеля Four Seasons в Гуанчжоу.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_conrad_hangzhou": {
+      "name": "Конрад Ханчжоу",
+      "aliases": [
+        "Конрад Раффлз Сити"
+      ],
+      "intro_short": "Высотный отель в башнях Raffles City в Цяньцзян Нью-Таун с прямым выходом к линии метро 4.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_courtyard_wulin": {
+      "name": "Кортьярд бай Марриотт Ханчжоу Улинь",
+      "aliases": [
+        "Кортьярд Улинь"
+      ],
+      "intro_short": "Надежный международный отель на площади Улинь с удобным доступом к озеру Сиху по линии метро 1.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_hubin28_hyatt": {
+      "name": "Хубинь 28 (Grand Hyatt Ханчжоу)",
+      "aliases": [
+        "Хубинь 28"
+      ],
+      "intro_short": "Фирменный ресторан ханчжоуской кухни в Grand Hyatt у озера Сиху с меню на английском.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_jw_marriott": {
+      "name": "JW Марриотт Ханчжоу",
+      "aliases": [
+        "JW Марриотт Улинь"
+      ],
+      "intro_short": "Люксовый отель на площади Улинь рядом с Великим каналом с англоязычным сервисом.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_qingchun_pumen_veg": {
+      "name": "Вегетарианский ресторан Цинчунь Пумэнь (Ханчжоу)",
+      "aliases": [
+        "Цинчунь Пумэнь"
+      ],
+      "intro_short": "Популярный современный вегетарианский ресторан в Ханчжоу с сезонными блюдами из грибов и овощей.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_waipojia_hubin": {
+      "name": "Дом бабушки Вайпоцзя (Hubin in77)",
+      "aliases": [
+        "Вайпоцзя"
+      ],
+      "intro_short": "Популярная демократичная сеть ханчжоуской кухни в торговом центре Hubin in77 у озера Сиху.",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_yijiaxian_halal": {
+      "name": "Халяльный ресторан Ицзясянь (у мечети Феникса)",
+      "aliases": [
+        "Ицзясянь Халяль"
+      ],
+      "intro_short": "Халяльный ресторан рядом с исторической мечетью Феникса в Ханчжоу.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_hilton_nanjing": {
+      "name": "Хилтон Нанкин",
+      "aliases": [
+        "Hilton Нанкин"
+      ],
+      "intro_short": "Отель Hilton на берегу Янцзы с англоязычной стойкой регистрации и приемом зарубежных карт.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_jiangnanzao_shangri_la": {
+      "name": "Цзяннань Вок (Shangri-La Нанкин)",
+      "aliases": [
+        "Цзяннань Вок"
+      ],
+      "intro_short": "Знаменитый ресторан хуайянской кухни в отеле Shangri-La Нанкин с меню на английском.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_jimin_si_veg": {
+      "name": "Вегетарианский ресторан Байвэйчжай в храме Цзимин",
+      "aliases": [
+        "Трапезная храма Цзимин"
+      ],
+      "intro_short": "Известный вегетарианский зал внутри храма Цзимин с постной лапшой и блюдами Цзяннань.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_maxiangxing_halal": {
+      "name": "Халяльный ресторан Ма Сянсин",
+      "aliases": [
+        "Ма Сянсин Халяль"
+      ],
+      "intro_short": "Исторический халяльный ресторан эпохи Цин в Нанкине с классическими местными блюдами.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_nanjing_dapaidang_deji": {
+      "name": "Нанкин Дапайдан (Deji Plaza)",
+      "aliases": [
+        "Нанкин Дапайдан"
+      ],
+      "intro_short": "Классический ресторан нанкинской кухни в торговом центре Deji Plaza с соленой уткой и закусками.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_pullman_nanjing_lukou": {
+      "name": "Пульман Аэропорт Нанкин Лукоу",
+      "aliases": [
+        "Pullman Лукоу"
+      ],
+      "intro_short": "Отель Accor с прямым крытым переходом к терминалам аэропорта Нанкин Лукоу.",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_westin_xuanwu": {
+      "name": "Вестин Нанкин озеро Сюаньу",
+      "aliases": [
+        "Westin Сюаньу"
+      ],
+      "intro_short": "Международный отель Marriott у озера Сюаньу и станции метро Сюаньумэнь.",
+      "review_status": "ai_draft"
+    },
+    "pl_sh_wavec1_din_tai_fung_xintiandi": {
+      "name": "Дин Тай Фун (Синьтяньди)",
+      "aliases": [
+        "Дин Тай Фун Шанхай"
+      ],
+      "intro_short": "Всемирно известный ресторан сяолунбао в Синьтяньди с меню на нескольких языках.",
+      "review_status": "ai_draft"
+    },
+    "pl_sh_wavec1_middle_house_shanghai": {
+      "name": "Зе Мидл Хаус Шанхай",
+      "aliases": [
+        "The Middle House Шанхай"
+      ],
+      "intro_short": "Дизайнерский бутик-отель класса люкс в HKRI Taikoo Hui на Вест-Нанкин-роуд.",
+      "review_status": "ai_draft"
+    },
+    "pl_sh_wavec1_park_hyatt_shanghai": {
+      "name": "Парк Хаятт Шанхай",
+      "aliases": [
+        "Парк Хаятт Луцзяцзуй"
+      ],
+      "intro_short": "Высотный люксовый отель на 79–93 этажах Всемирного финансового центра в Луцзяцзуй.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_deyelou_guanqian": {
+      "name": "Дэюэлоу (улица Гуаньцянь)",
+      "aliases": [
+        "Дэюэлоу Сучжоу"
+      ],
+      "intro_short": "Исторический ресторан эпохи Мин в Сучжоу, знаменитый рыбой-белкой в кисло-сладком соусе.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_hyatt_regency_suzhou": {
+      "name": "Хаятт Ридженси Сучжоу",
+      "aliases": [
+        "Hyatt Сучжоу"
+      ],
+      "intro_short": "Отель Hyatt с прямым выходом к станции метро Time Square в районе озера Цзиньцзи.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_jin_hai_hua_su_mian": {
+      "name": "Цзиньхайхуа Су Шоу (Suzhou Center)",
+      "aliases": [
+        "Цзиньхайхуа"
+      ],
+      "intro_short": "Изысканная кухня Сучжоу в торговом центре Suzhou Center у озера Цзиньцзи.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_marriott_suzhou": {
+      "name": "Сучжоу Марриотт Отель",
+      "aliases": [
+        "Марриотт Гусу"
+      ],
+      "intro_short": "Отель Marriott в районе Гусу на линии метро 1 с удобным доступом к классическим садам.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_niccolo_suzhou": {
+      "name": "Никколо Сучжоу",
+      "aliases": [
+        "Никколо IFS Сучжоу"
+      ],
+      "intro_short": "Высотный люксовый отель в башне Suzhou IFS с панорамным видом на озеро Цзиньцзи.",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_tongdexing_noodle": {
+      "name": "Лапшичная Тундэсин (улица Шицюань)",
+      "aliases": [
+        "Тундэсин"
+      ],
+      "intro_short": "Знаменитая лапшичная Сучжоу на улице Шицюань, открытая только на завтрак и обед.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_diandude_futian": {
+      "name": "Дянь Доу Дэ Дим-сам (One Avenue Футянь)",
+      "aliases": [
+        "Дянь Доу Дэ"
+      ],
+      "intro_short": "Популярный ресторан кантонских дим-самов в Футяне, работающий в течение всего дня.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_pamir_halal": {
+      "name": "Халяльный ресторан Памир Синьцзян (Футянь)",
+      "aliases": [
+        "Памир Халяль"
+      ],
+      "intro_short": "Халяльный ресторан синьцзянской кухни рядом с Хуацянбэй в Футяне с шашлыками и пловом.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_park_hyatt_shenzhen": {
+      "name": "Парк Хаятт Шэньчжэнь",
+      "aliases": [
+        "Парк Хаятт Футянь"
+      ],
+      "intro_short": "Люксовый отель в деловом центре Футянь в пешей доступности от вокзала скоростных поездов в Гонконг.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_qingchun_pumen_veg": {
+      "name": "Вегетарианский ресторан Цинчунь Пумэнь (MixC World)",
+      "aliases": [
+        "Цинчунь Пумэнь Шэньчжэнь"
+      ],
+      "intro_short": "Популярный современный вегетарианский ресторан в торговом квартале MixC World в Наньшане.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_runyuan_siji_coconut": {
+      "name": "Жуньюань Сыцзи (Кокосовый хого с курицей, MixC World)",
+      "aliases": [
+        "Жуньюань Сыцзи"
+      ],
+      "intro_short": "Фирменный шэньчжэньский хого с курицей на кокосовой воде — нежный, ароматный и неострый.",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_shangri_la_nanshan": {
+      "name": "Шангри-Ла Наньшань Шэньчжэнь",
+      "aliases": [
+        "Shangri-La Наньшань"
+      ],
+      "intro_short": "Отель Shangri-La в районе Шэньчжэнь-Бэй с прямой веткой метро 11 до аэропорта.",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_changan_dapaidang_saga": {
+      "name": "Чанъань Дапайдан (SAGA Mall)",
+      "aliases": [
+        "Чанъань Дапайдан"
+      ],
+      "intro_short": "Ресторан шэньсийской кухни в стиле династии Тан в торговом центре SAGA Mall.",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_daxingshansi_veg": {
+      "name": "Вегетарианская трапезная храма Дасиншань",
+      "aliases": [
+        "Трапезная Дасиншань"
+      ],
+      "intro_short": "Тихая вегетарианская трапезная в древнем храме Дасиншань рядом со станцией метро Сяочжай.",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_ritz_carlton_xian": {
+      "name": "Ритц-Карлтон Сиань",
+      "aliases": [
+        "Ritz-Carlton Сиань"
+      ],
+      "intro_short": "Флагманский люксовый отель в Сиане с круглосуточным многоязычным консьерж-сервисом.",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_w_xian": {
+      "name": "W Сиань",
+      "aliases": [
+        "W Отель Цюйцзян"
+      ],
+      "intro_short": "Дизайнерский отель у озера Цюйцзян рядом с кварталом Grand Tang Mall и Большой пагодой.",
+      "review_status": "ai_draft"
+    }
+  }
+}

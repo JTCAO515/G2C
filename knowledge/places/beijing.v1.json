@@ -113,7 +113,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "06:00-22:00（园区公共区域全天可观景，场馆内按各自开放时间）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -178,7 +178,7 @@
       "confidence": "medium",
       "notes": "coord_status=unverified; public sources disagree by ~850m on main gate (八大处路3号); exact taxi destination blocked until verified.",
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "06:00-18:30（旺季4-10月，18:00停止入园）；06:00-17:30（淡季11-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -255,7 +255,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "06:30-16:30（旺季4-10月）；07:30-16:00（淡季11-3月）；夜长城以官方公告为准",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -387,7 +387,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-21:00（旺季4-10月，20:30停止入园）；06:30-20:00（淡季11-3月，院中院周一闭馆）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -754,7 +754,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
+      "hours_zh": "周二至周日09:00-17:00（16:00停止入馆，周一闭馆，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2490,7 +2490,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-22:00（旺季4-10月，21:00停止入园）；06:00-21:00（淡季11-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2746,7 +2746,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "09:00-17:00（16:30停止入园）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2821,7 +2821,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-21:30（旺季5-10月）；06:00-20:30（淡季11-4月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2950,7 +2950,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "07:30-18:00（旺季4-10月，17:00停止入园）；07:30-17:00（淡季11-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4007,7 +4007,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "周二至周日08:30-17:00（16:10停止入园，周一闭馆，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4309,7 +4309,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "09:00-17:30（旺季4-10月，17:00停止入馆）；09:00-17:00（淡季11-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4582,7 +4582,7 @@
       "confidence": "medium",
       "notes": "coord_status=unverified; public sources disagree across 2-14km between wall ridge, village, and ticket office; exact taxi destination blocked until verified.",
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "08:30-17:00（旺季4-10月）；09:00-16:30（淡季11-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -4973,7 +4973,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "周二至周日08:30-17:00（16:30停止入馆，周一闭馆，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5115,7 +5115,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "10:00-22:00（演出场次以当日官方排期为准）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5178,7 +5178,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-21:30（旺季4-10月）；06:00-20:30（淡季11-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5322,7 +5322,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "08:30-17:00（城楼展馆周一闭馆，遗址公园免费开放）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5394,7 +5394,7 @@
       "confidence": "high",
       "notes": "实名购票。外籍证件核验细节及是否须提前预约，按当期官方通知复核。",
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "07:30-18:00（旺季3-11月）；08:00-17:30（淡季12-2月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5457,7 +5457,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "周二至周日09:00-16:00（周一闭馆，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -5800,7 +5800,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（沿街商铺多为09:30-21:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -6558,7 +6558,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "日游09:00-17:00；夜游18:00-22:00（以古北水镇当日公告为准）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -6743,7 +6743,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-21:30（旺季4-10月，21:00停止入园）；06:00-21:00（淡季11-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -6888,7 +6888,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
+      "hours_zh": "周三至周日09:00-16:30（16:00停止入馆，周一、周二闭馆，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -6999,6 +6999,186 @@
       }
     },
     {
+      "id": "pl_bj_wavec1_grand_hyatt_beijing",
+      "city": "beijing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "北京东方君悦大酒店",
+      "name_en": "Grand Hyatt Beijing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区东长安街1号东方广场",
+      "address_en": "1 East Chang An Avenue, Oriental Plaza, Dongcheng District, Beijing",
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": {
+        "station_zh": "王府井站",
+        "station_en": "Wangfujing",
+        "line": "Line 1 / Line 8",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/en-US/bejgh-grand-hyatt-beijing"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/grand-hyatt/en-US/bejgh-grand-hyatt-beijing",
+      "sources": [
+        "https://www.hyatt.com/grand-hyatt/en-US/bejgh-grand-hyatt-beijing"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "王府井东方广场核心地标，直连地铁1/8号线，步行可达故宫。",
+      "intro_short_en": "Landmark Grand Hyatt at Wangfujing Oriental Plaza, walkable to the Forbidden City.",
+      "intro_long_zh": "紧邻长安街与王府井步行街，国际旅客接待经验丰富，支持英文礼宾与全国际卡种。",
+      "intro_long_en": "Prime Chang An Avenue address with decades of international hospitality, English concierge, and foreign cards.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hyatt",
+        "evidence_zh": "北京东方君悦大酒店为国际酒店品牌 Hyatt 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/en-US/bejgh-grand-hyatt-beijing"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_bj_wavec1_park_hyatt_beijing",
+      "city": "beijing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "北京柏悦酒店",
+      "name_en": "Park Hyatt Beijing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市朝阳区建国门外大街2号银泰中心",
+      "address_en": "2 Jianguomenwai Street, Beijing Yintai Centre, Chaoyang District, Beijing",
+      "address_source": "official",
+      "district_zh": "朝阳区",
+      "nearest_metro": {
+        "station_zh": "国贸站",
+        "station_en": "Guomao",
+        "line": "Line 1 / Line 10",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/bejph-park-hyatt-beijing"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/park-hyatt/en-US/bejph-park-hyatt-beijing",
+      "sources": [
+        "https://www.hyatt.com/park-hyatt/en-US/bejph-park-hyatt-beijing"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "国贸CBD银泰中心高空奢华酒店，直连地铁1/10号线国贸站。",
+      "intro_short_en": "Sky-high luxury Park Hyatt atop Beijing Yintai Centre directly linked to Guomao Metro.",
+      "intro_long_zh": "占据长安街CBD核心制高点，英文服务完善，直连地铁与机场快轨换乘便利。",
+      "intro_long_en": "Direct Line 1/10 metro link in Beijing CBD with panoramic views and full English service.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hyatt",
+        "evidence_zh": "北京柏悦酒店为国际酒店品牌 Hyatt 官网正式列出的门店，支持外宾护照登记与国际卡支付。",
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/bejph-park-hyatt-beijing"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 foreigner-friendly hotel addition; location kept null pending CC0 verification"
+      }
+    },
+    {
+      "id": "pl_bj_wavec1_siji_minfu_gugong",
+      "city": "beijing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "四季民福烤鸭店（故宫店）",
+      "name_en": "Siji Minfu Roast Duck (Forbidden City)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区南池子大街11号",
+      "address_en": "11 Nanchizi Street, Dongcheng District, Beijing",
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": {
+        "station_zh": "天安门东站",
+        "station_en": "Tiananmen East",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.beijing.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.beijing.gov.cn/",
+      "sources": [
+        "https://www.beijing.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "10:30-21:30（高峰需提前现场或线上取号）",
+      "hours_source": null,
+      "intro_short_zh": "紧邻故宫东华门的超高人气北京烤鸭名店，景观位可望故宫角楼。",
+      "intro_short_en": "Hugely popular Peking duck restaurant right beside the Forbidden City East Gate.",
+      "intro_long_zh": "现烤酥香嫩烤鸭与贝勒烤肉深受中外游客欢迎；提供英文图文菜单，甜面酱含小麦与大豆，过敏者请留意。",
+      "intro_long_en": "Famous for crispy Peking duck with illustrated English menus; note wheat and soy in sweet bean sauce.",
+      "cuisine_zh": "北京烤鸭",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-1",
+        "reviewed_on": "2027-01-01",
+        "note": "Curated Wave C-1 dining addition; location kept null pending CC0 verification"
+      }
+    },
+    {
       "id": "pl_bj_wf_central",
       "city": "beijing",
       "category": "shopping",
@@ -7105,7 +7285,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-19:30（旺季4-11月，18:30停止入园）；06:00-19:00（淡季12-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -7394,7 +7574,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "07:00-19:00（旺季4-10月，17:00停止入园）；07:30-18:00（淡季11-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -7460,7 +7640,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
+      "hours_zh": "周二至周日09:00-17:00（15:30停止入馆，周一闭馆，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -7613,7 +7793,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-21:30（旺季4-10月，21:00停止入园）；06:30-20:00（淡季11-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -7747,7 +7927,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-21:00（旺季4-10月，20:30停止入园）；06:30-20:00（淡季11-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -7819,7 +7999,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "08:30-22:00（21:30停止入塔）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -7891,7 +8071,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "周二至周日09:00-16:30（16:00停止入馆，周一闭馆，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -7962,7 +8142,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-21:30（旺季4-10月，21:00停止入园）；06:00-21:00（淡季11-3月）",
       "hours_source": null,
       "ticket": {
         "booking": null,

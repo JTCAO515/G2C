@@ -2,15 +2,15 @@
   "version": "g2c-domain-knowledge-index.1",
   "schema": "schema.json",
   "total_domains": 16,
-  "total_files": 441,
-  "total_entries": 4676,
-  "corpus_sha256": "b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37",
+  "total_files": 443,
+  "total_entries": 4698,
+  "corpus_sha256": "124c1da6bd6f8403e533e390e61341b620c8e100cb32d75b0ab652d0162cd23d",
   "evidence_counts": {
-    "official_fact": 4328,
+    "official_fact": 4350,
     "community_experience": 348
   },
   "source_tier_counts": {
-    "S1": 4259,
+    "S1": 4281,
     "S2": 69,
     "S3": 348
   },
@@ -413,13 +413,13 @@
           "path": "attractions-booking-master/booking-rules-s1-reconciled.v1.json",
           "pack_id": "patches-w2-booking-s1-reconciled",
           "domain": "booking_rules",
-          "generated_on": "2026-12-30",
+          "generated_on": "2027-01-01",
           "entry_count": 64,
           "evidence_counts": {
             "official_fact": 64,
             "community_experience": 0
           },
-          "sha256": "406f0e9978758bcd1a098867ee6ee3369e07b91f17a83579188d85490071c5c0"
+          "sha256": "edf9b14d1a73807f38bbc1d1380fd3b94361c8f0efb4c51634e03d53fd972a80"
         },
         {
           "path": "attractions-booking-master/codex-cont-227-244.v1.json",
@@ -1254,13 +1254,37 @@
     {
       "domain_dir": "events-cruise-gba",
       "domain": "events_cruise_gba",
-      "file_count": 9,
-      "entry_count": 108,
+      "file_count": 11,
+      "entry_count": 130,
       "evidence_counts": {
-        "official_fact": 98,
+        "official_fact": 120,
         "community_experience": 10
       },
       "files": [
+        {
+          "path": "events-cruise-gba/cny-2027-golden-week-national-ops.v1.json",
+          "pack_id": "events-cruise-gba.cny-2027-golden-week-national-ops.v1",
+          "domain": "events_cruise_gba",
+          "generated_on": "2027-01-01",
+          "entry_count": 6,
+          "evidence_counts": {
+            "official_fact": 6,
+            "community_experience": 0
+          },
+          "sha256": "73c564166531e570f34c45a0a6264a1bc3a9120ff18bb4e64bb0974bca81dcb8"
+        },
+        {
+          "path": "events-cruise-gba/cny-2027-top15-cities-guide.v1.json",
+          "pack_id": "events-cruise-gba.cny-2027-top15-cities-guide.v1",
+          "domain": "events_cruise_gba",
+          "generated_on": "2027-01-01",
+          "entry_count": 16,
+          "evidence_counts": {
+            "official_fact": 16,
+            "community_experience": 0
+          },
+          "sha256": "85c94c354fc00a64beafeb34f99c567169a855b60cc4ede6c2f3f7082a06e477"
+        },
         {
           "path": "events-cruise-gba/codex-ext-t2.v1.json",
           "pack_id": "codex-ext-t2",
@@ -3293,13 +3317,13 @@
           "path": "payments-tax-refund-and-shopping/departure-tax-refund-instant-buy.v1.json",
           "pack_id": "kb30-departure-tax-refund-instant-buy",
           "domain": "payments_tax_shopping",
-          "generated_on": "2026-12-29",
+          "generated_on": "2027-01-01",
           "entry_count": 12,
           "evidence_counts": {
             "official_fact": 11,
             "community_experience": 1
           },
-          "sha256": "7478faeae7d6d00a093267f031218b3ac66575f9d62abb0e745b8c24ea93810e"
+          "sha256": "3c5c3a14f5ae048566edaff1bc545d5744f72d0879f981e2ae22735e5845c232"
         },
         {
           "path": "payments-tax-refund-and-shopping/duty-free-and-hainan-offshore.v1.json",
@@ -3449,13 +3473,13 @@
           "path": "policies-and-safety/customs-tax-refund-and-caac.v1.json",
           "pack_id": "kb05-customs-tax-refund-and-caac",
           "domain": "policies_safety",
-          "generated_on": "2026-12-29",
+          "generated_on": "2027-01-01",
           "entry_count": 13,
           "evidence_counts": {
             "official_fact": 10,
             "community_experience": 3
           },
-          "sha256": "d5ac143e7876944bf26236b350f016e1214f11ae0b3b84572bad6c2b33035947"
+          "sha256": "fb7104158c87764221ef6f514e921f2bcd607319b259a78087db42e94c0c82c9"
         },
         {
           "path": "policies-and-safety/emergency-medical-and-embassies.v1.json",
@@ -3485,13 +3509,13 @@
           "path": "policies-and-safety/visa-free-and-transit-240h.v1.json",
           "pack_id": "kb05-visa-free-and-transit-240h",
           "domain": "policies_safety",
-          "generated_on": "2026-12-29",
+          "generated_on": "2027-01-01",
           "entry_count": 14,
           "evidence_counts": {
             "official_fact": 13,
             "community_experience": 1
           },
-          "sha256": "f0cbad2495a350b6d2b14b97b51daa0e7edb0817e8f12d38ff19c73bedd26a24"
+          "sha256": "807f86c37671603f04bd02549d80f17d0bb672964852ba85a5b9f2843284eaff"
         }
       ]
     },
@@ -4133,13 +4157,13 @@
           "path": "services-and-channels/payments-alipay-wechat-cards.v1.json",
           "pack_id": "kb07-payments-alipay-wechat-cards",
           "domain": "services_channels",
-          "generated_on": "2026-12-29",
+          "generated_on": "2027-01-01",
           "entry_count": 12,
           "evidence_counts": {
             "official_fact": 8,
             "community_experience": 4
           },
-          "sha256": "c95e91e62467f583e62f919f6be6cfb8a8b54134f264718dcdbb98f3fe8440c6"
+          "sha256": "1bd7493432269cb8f28d129a35467e52ad5315d258c299223abb42049310e350"
         }
       ]
     },
@@ -4373,13 +4397,13 @@
           "path": "transit-hubs-and-ports-240h/visa-free-240h-and-entry-matrix-2026.v1.json",
           "pack_id": "kb29-visa-free-240h-entry-matrix-2026",
           "domain": "transit_hubs_240h",
-          "generated_on": "2026-12-29",
+          "generated_on": "2027-01-01",
           "entry_count": 12,
           "evidence_counts": {
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "6a7a7dd024d8219216bbc97088e31e0c6c66f0e317f1291b0e60bcd006580dce"
+          "sha256": "3e46aa32bd3e09aa2d4fab71454716bbfd32200e719226022e78ada5c4b4948a"
         }
       ]
     },

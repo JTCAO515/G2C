@@ -1,0 +1,408 @@
+{
+  "schema": "g2c-places-i18n.1",
+  "base_version": "g2c-places-app.1",
+  "lang": "ja",
+  "generated_on": "2027-01-01",
+  "entries": {
+    "pl_bj_wavec1_grand_hyatt_beijing": {
+      "name": "グランド ハイアット 北京",
+      "aliases": [
+        "北京東方君悦大酒店"
+      ],
+      "intro_short": "王府井の東方広場に直結する名門ホテル。故宮まで徒歩圏内です。",
+      "review_status": "ai_draft"
+    },
+    "pl_bj_wavec1_park_hyatt_beijing": {
+      "name": "パーク ハイアット 北京",
+      "aliases": [
+        "北京柏悦酒店"
+      ],
+      "intro_short": "国貿CBDの銀泰センター高層階に位置し、地下鉄国貿駅に直結するラグジュアリーホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_bj_wavec1_siji_minfu_gugong": {
+      "name": "四季民福 烤鴨店（故宮店）",
+      "aliases": [
+        "四季民福"
+      ],
+      "intro_short": "故宮東華門のすぐ隣にある大人気の北京ダック名店。香ばしい皮が評判です。",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_niccolo_chengdu": {
+      "name": "ニッコロ 成都",
+      "aliases": [
+        "成都ニッコロホテル"
+      ],
+      "intro_short": "春熙路IFS国金中心に位置し、太古里やパンダ像へ徒歩ですぐのラグジュアリーホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_ritz_carlton_chengdu": {
+      "name": "ザ・リッツ・カールトン 成都",
+      "aliases": [
+        "リッツ・カールトン成都"
+      ],
+      "intro_short": "天府広場エリアに位置し、24時間英語コンシェルジュを備えた最高級ホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_wenshuyuan_xiangyuan_veg": {
+      "name": "文殊院 香園精進料理",
+      "aliases": [
+        "文殊院素斎"
+      ],
+      "intro_short": "成都・文殊院の境内にある有名な精進料理店。辛くない穏やかな菜食料理が味わえます。",
+      "review_status": "ai_draft"
+    },
+    "pl_cd_wavec1_wuhou_halal_huangcheng": {
+      "name": "皇城壩 牛肉館（ハラール）",
+      "aliases": [
+        "皇城壩清真牛肉館"
+      ],
+      "intro_short": "皇城モスク近くにある老舗ハラール牛肉料理店。辛さ控えめの四川料理も注文可能です。",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_abula_halal_cq": {
+      "name": "アブラ ハラールレストラン（解放碑店）",
+      "aliases": [
+        "阿布拉清真餐廳"
+      ],
+      "intro_short": "解放碑と重慶モスク近くにある人気ハラール料理店。羊肉料理や牛肉麺が楽しめます。",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_jw_marriott_cq": {
+      "name": "JWマリオット・ホテル重慶",
+      "aliases": [
+        "重慶JWマリオット"
+      ],
+      "intro_short": "解放碑の中心エリアに位置し、洪崖洞や地下鉄2号線へ徒歩でアクセスできる高級ホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_luohansi_veg": {
+      "name": "羅漢寺 精進料理食堂",
+      "aliases": [
+        "羅漢寺素餐廳"
+      ],
+      "intro_short": "解放碑すぐ隣の古刹・羅漢寺内にある静かな精進料理店。辛くない菜食メニューが安心です。",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_niccolo_chongqing": {
+      "name": "ニッコロ 重慶",
+      "aliases": [
+        "重慶ニッコロホテル"
+      ],
+      "intro_short": "江北嘴IFS高層階に位置し、来福士と二江合流の絶景を一望するラグジュアリーホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_cq_wavec1_peijie_hotpot_jiefangbei": {
+      "name": "佩姐老火鍋（解放碑店）",
+      "aliases": [
+        "佩姐火鍋"
+      ],
+      "intro_short": "解放碑エリアの大人気重慶火鍋店。辛くない白湯との二色鍋も選べるため外国人にも好評です。",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_bing_sheng_zhujiang": {
+      "name": "炳勝品味（珠江新城旗艦店）",
+      "aliases": [
+        "炳勝品味"
+      ],
+      "intro_short": "珠江新城を代表する広東料理の名店。名物のクリスピー叉焼が評判です。",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_four_seasons_gz": {
+      "name": "フォーシーズンズホテル広州",
+      "aliases": [
+        "広州フォーシーズンズ"
+      ],
+      "intro_short": "広州IFC高層階に位置し、広州タワーと花城広場を正面に望む象徴的なラグジュアリーホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_nurbostan_halal_huaisheng": {
+      "name": "ヌール・ボスタン ハラール料理（懐聖寺付近）",
+      "aliases": [
+        "懐聖寺ハラール"
+      ],
+      "intro_short": "広州の古刹・懐聖寺すぐ近くの光塔路エリアにある安心のハラール料理店。",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_park_hyatt_gz": {
+      "name": "パーク ハイアット 広州",
+      "aliases": [
+        "広州柏悦酒店"
+      ],
+      "intro_short": "珠江新城駅直結のラグジュアリーホテル。ルーフトップバーから広州タワーを一望できます。",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_yu_yue_he_fourseasons": {
+      "name": "愉粤軒（フォーシーズンズホテル広州）",
+      "aliases": [
+        "愉粤軒"
+      ],
+      "intro_short": "フォーシーズンズ広州71階にあるミシュラン星付き広東料理店。絶景と英語対応が魅力です。",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_conrad_hangzhou": {
+      "name": "コンラッド杭州",
+      "aliases": [
+        "杭州コンラッド"
+      ],
+      "intro_short": "銭江新城の来福士ツインタワー高層階に位置し、地下鉄4号線に直結するラグジュアリーホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_courtyard_wulin": {
+      "name": "コートヤード・バイ・マリオット杭州武林",
+      "aliases": [
+        "杭州武林コートヤード"
+      ],
+      "intro_short": "武林広場に位置するコスパ良好な国際ホテル。地下鉄1号線で西湖へ簡単にアクセスできます。",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_hubin28_hyatt": {
+      "name": "湖浜28（グランド ハイアット 杭州）",
+      "aliases": [
+        "湖浜28中餐廳"
+      ],
+      "intro_short": "西湖畔のグランドハイアット内にある名門杭州料理店。英語メニューと国際カードに対応。",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_jw_marriott": {
+      "name": "JWマリオット・ホテル杭州",
+      "aliases": [
+        "杭州JWマリオット"
+      ],
+      "intro_short": "武林広場の中心に位置し、京杭大運河にも近いラグジュアリーホテル。英語対応が充実。",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_qingchun_pumen_veg": {
+      "name": "慶春朴門（杭州501店）",
+      "aliases": [
+        "慶春朴門"
+      ],
+      "intro_short": "旬の野菜やキノコを活かした創作精進料理で高評価を得る杭州の人気ベジタリアン店。",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_waipojia_hubin": {
+      "name": "外婆家（湖浜銀泰in77店）",
+      "aliases": [
+        "外婆家"
+      ],
+      "intro_short": "西湖すぐ近くの湖浜in77にある高コスパな杭州家庭料理の人気チェーン店。",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_yijiaxian_halal": {
+      "name": "伊家鮮 ハラール料理（鳳凰寺付近）",
+      "aliases": [
+        "伊家鮮清真餐廳"
+      ],
+      "intro_short": "杭州の古刹・鳳凰寺の近くにあるハラール料理店。西湖観光後の食事に便利です。",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_hilton_nanjing": {
+      "name": "ヒルトン南京",
+      "aliases": [
+        "南京世茂浜江ヒルトン"
+      ],
+      "intro_short": "長江沿いに位置するヒルトン直営ホテル。英語対応と国際カード決済が充実しています。",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_jiangnanzao_shangri_la": {
+      "name": "江南竈（シャングリ・ラ 南京）",
+      "aliases": [
+        "江南竈中餐廳"
+      ],
+      "intro_short": "シャングリ・ラ南京の看板淮揚料理店。英語メニューと国際クレジットカードに対応しています。",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_jimin_si_veg": {
+      "name": "古鶏鳴寺 百味斎精進料理",
+      "aliases": [
+        "鶏鳴寺素菜館"
+      ],
+      "intro_short": "南京・古鶏鳴寺境内にある有名な精進料理店。素麺や江南風の菜食料理が人気です。",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_maxiangxing_halal": {
+      "name": "馬祥興菜館（清真老字号）",
+      "aliases": [
+        "馬祥興"
+      ],
+      "intro_short": "清代創業の南京を代表するハラール老舗レストラン。伝統的な金陵ハラール料理の名店です。",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_nanjing_dapaidang_deji": {
+      "name": "南京大牌档（徳基広場店）",
+      "aliases": [
+        "南京大牌档"
+      ],
+      "intro_short": "新街口・徳基広場内にある定番の南京郷土料理店。美齢粥や塩水鴨を気軽に楽しめます。",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_pullman_nanjing_lukou": {
+      "name": "プルマン南京禄口エアポート",
+      "aliases": [
+        "南京禄口空港プルマン"
+      ],
+      "intro_short": "南京禄口国際空港のターミナルに直結するアコー系ホテル。早朝・深夜便に最適です。",
+      "review_status": "ai_draft"
+    },
+    "pl_nj_wavec1_westin_xuanwu": {
+      "name": "ウェスティン南京玄武湖",
+      "aliases": [
+        "南京ウェスティン"
+      ],
+      "intro_short": "玄武湖公園と地下鉄1号線・玄武門駅のすぐ隣に位置する外賓フレンドリーな国際ホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_sh_wavec1_din_tai_fung_xintiandi": {
+      "name": "鼎泰豊（上海新天地南里店）",
+      "aliases": [
+        "ディンタイフォン新天地"
+      ],
+      "intro_short": "新天地南里にある世界的に有名な小籠包の名店。多言語メニューと国際カードに対応。",
+      "review_status": "ai_draft"
+    },
+    "pl_sh_wavec1_middle_house_shanghai": {
+      "name": "ザ・ミドル・ハウス上海",
+      "aliases": [
+        "上海鏞舎"
+      ],
+      "intro_short": "南京西路・興業太古匯に位置する洗練されたデザイン・ラグジュアリーホテル。3路線利用可。",
+      "review_status": "ai_draft"
+    },
+    "pl_sh_wavec1_park_hyatt_shanghai": {
+      "name": "パーク ハイアット 上海",
+      "aliases": [
+        "上海柏悦酒店"
+      ],
+      "intro_short": "陸家嘴・上海環球金融センター79〜93階に位置する天空のラグジュアリーホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_deyelou_guanqian": {
+      "name": "得月楼（観前街太監弄店）",
+      "aliases": [
+        "得月楼"
+      ],
+      "intro_short": "明代創業の蘇州料理の老舗名店。名物の松鼠桂魚（リス型ケツギョ甘酢あんかけ）が有名です。",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_hyatt_regency_suzhou": {
+      "name": "ハイアット リージェンシー 蘇州",
+      "aliases": [
+        "蘇州ハイアット"
+      ],
+      "intro_short": "金鶏湖エリアの地下鉄1号線・時代広場駅に直結する国際ホテル。英語対応も万全です。",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_jin_hai_hua_su_mian": {
+      "name": "金海華・蘇SHOW（蘇州センター店）",
+      "aliases": [
+        "金海華"
+      ],
+      "intro_short": "金鶏湖畔の蘇州センター内にある洗練された蘇州料理店。国際クレジットカード利用可能。",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_marriott_suzhou": {
+      "name": "蘇州マリオット・ホテル",
+      "aliases": [
+        "蘇州マリオット"
+      ],
+      "intro_short": "姑蘇区の地下鉄1号線沿いに位置し、古典庭園や観前街への観光に便利な国際ホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_niccolo_suzhou": {
+      "name": "ニッコロ 蘇州",
+      "aliases": [
+        "蘇州ニッコロホテル"
+      ],
+      "intro_short": "蘇州IFS高層階に位置し、金鶏湖のパノラマを一望するラグジュアリーホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_su_wavec1_tongdexing_noodle": {
+      "name": "同得興 精品麺館（十全街店）",
+      "aliases": [
+        "同得興"
+      ],
+      "intro_short": "十全街にある蘇州式ラーメンの名店。朝・昼のみの営業で繊細なスープが人気です。",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_diandude_futian": {
+      "name": "点都徳（福田卓悦中心店）",
+      "aliases": [
+        "点都徳"
+      ],
+      "intro_short": "福田の中心部にある人気の広東飲茶店。海老蒸し餃子や紅米腸を一日中楽しめます。",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_pamir_halal": {
+      "name": "パミール 新疆ハラール料理（福田店）",
+      "aliases": [
+        "パミール清真餐廳"
+      ],
+      "intro_short": "華強北エリア近くにある新疆ハラール料理店。大盤鶏や羊串焼きが味わえます。",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_park_hyatt_shenzhen": {
+      "name": "パーク ハイアット 深圳",
+      "aliases": [
+        "深圳柏悦酒店"
+      ],
+      "intro_short": "福田CBD・平安金融中心南塔のラグジュアリーホテル。香港直通の福田高速鉄道駅へ徒歩圏内。",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_qingchun_pumen_veg": {
+      "name": "慶春朴門（深圳万象天地店）",
+      "aliases": [
+        "慶春朴門深圳"
+      ],
+      "intro_short": "南山・万象天地にある人気の創作ベジタリアン料理店。洗練された菜食メニューが揃います。",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_runyuan_siji_coconut": {
+      "name": "潤園四季 椰子鶏（万象天地店）",
+      "aliases": [
+        "潤園四季ココナッツチキン"
+      ],
+      "intro_short": "深圳名物のココナッツウォーター鶏鍋。辛くなく優しい甘みで外国人にも大人気です。",
+      "review_status": "ai_draft"
+    },
+    "pl_sz_wavec1_shangri_la_nanshan": {
+      "name": "シャングリ・ラ 南山 深圳",
+      "aliases": [
+        "深圳南山シャングリ・ラ"
+      ],
+      "intro_short": "深圳湾スーパーヘッドクォーターに位置し、空港直通の地下鉄11号線に直結する高級ホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_changan_dapaidang_saga": {
+      "name": "長安大牌档（賽格国際購物中心店）",
+      "aliases": [
+        "長安大牌档"
+      ],
+      "intro_short": "小寨・賽格モール内の唐風陝西料理店。写真付きメニューでひょうたん鶏などの名物を満喫できます。",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_daxingshansi_veg": {
+      "name": "大興善寺 精進料理",
+      "aliases": [
+        "大興善寺素斎"
+      ],
+      "intro_short": "小寨駅すぐ近くの古刹・大興善寺境内にある静かな精進料理店。完全菜食で安心です。",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_ritz_carlton_xian": {
+      "name": "ザ・リッツ・カールトン 西安",
+      "aliases": [
+        "西安リッツ・カールトン"
+      ],
+      "intro_short": "盛唐の美意識を取り入れた西安最高峰のラグジュアリーホテル。24時間英語対応。",
+      "review_status": "ai_draft"
+    },
+    "pl_xa_wavec1_w_xian": {
+      "name": "W西安",
+      "aliases": [
+        "西安Wホテル"
+      ],
+      "intro_short": "曲江池畔に立つトレンド感あふれるラグジュアリーホテル。大唐不夜城や大雁塔に近接。",
+      "review_status": "ai_draft"
+    }
+  }
+}

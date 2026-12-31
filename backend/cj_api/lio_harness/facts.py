@@ -223,13 +223,14 @@ def collect_domain_grounding(request, state, route, cards, *, without_domains=()
     if not is_domain_kb_grounding_enabled(env):
         return cards, None
 
-    from ..kb_harness_bridge import build_turn_grounding
+    from ..kb_harness_bridge import build_turn_grounding, extract_preference_signals
 
     f1_chars = sum(len(card.text) for card in cards)
     remaining_budget = max(0, SECTION6_TOTAL_BUDGET - f1_chars)
     effective_kb_chars = min(DOMAIN_KB_MAX_CHARS, remaining_budget)
     intent_named_keys = frozenset(getattr(route.intent, 'cards', ()) or ())
     f1_meta = _f1_card_metadata(cards, today=getattr(request, 'today', None))
+    pref_signals = extract_preference_signals(state)
 
     grounding = build_turn_grounding(
         request.text,
@@ -245,6 +246,7 @@ def collect_domain_grounding(request, state, route, cards, *, without_domains=()
         without_domains=without_domains,
         max_entries=DOMAIN_KB_MAX_BLOCKS,
         max_chars=effective_kb_chars,
+        preference_signals=pref_signals,
         enforce_switch=False,
         env=env,
     )

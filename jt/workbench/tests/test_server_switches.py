@@ -40,7 +40,7 @@ def login(browser, auth, role=Role.ADMIN):
 def test_catalogue_covers_registered_switches_and_separates_client_flags():
     server = [row for row in ENTRIES if row.source != "iOS"]
     assert len({row.key for row in ENTRIES}) == len(ENTRIES)
-    assert len(server) == 265  # +2: CJ_V4_TURNS_ENABLED, CJ_LIO_ANSWER_BLOCK_V2 (#3724); +3: CJ_HK_PG_PROFILE, CJ_WORKER_DB_SESSION_REUSE, CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF (B110-1, #3653); +2: CJ_COMMERCE_TRIP_PASS_ENABLED, CJ_COMMERCE_WEB_CHECKOUT_ENABLED (B110-5); +6: CJ_COMMERCE_SOURCING_PRO_ENABLED + 5 scene:sourcing switches (B111-B); +10: CJ_LIVING_OS_ENABLED + 9 scene:living switches (B112-B); +1: CJ_LIO_DOMAIN_KB_ENABLED (#2740); +3: CJ_DASHSCOPE_REGION, CJ_DASHSCOPE_MODEL, CJ_DASHSCOPE_ANSWER_MODEL (#2969 all-Qwen switch); +1: CJ_LIO_HARNESS_KB_TOOLS (#2969 Harness-KB-1)
+    assert len(server) == 266  # +2: CJ_V4_TURNS_ENABLED, CJ_LIO_ANSWER_BLOCK_V2 (#3724); +3: CJ_HK_PG_PROFILE, CJ_WORKER_DB_SESSION_REUSE, CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF (B110-1, #3653); +2: CJ_COMMERCE_TRIP_PASS_ENABLED, CJ_COMMERCE_WEB_CHECKOUT_ENABLED (B110-5); +6: CJ_COMMERCE_SOURCING_PRO_ENABLED + 5 scene:sourcing switches (B111-B); +10: CJ_LIVING_OS_ENABLED + 9 scene:living switches (B112-B); +1: CJ_LIO_DOMAIN_KB_ENABLED (#2740); +3: CJ_DASHSCOPE_REGION, CJ_DASHSCOPE_MODEL, CJ_DASHSCOPE_ANSWER_MODEL (#2969 all-Qwen switch); +1: CJ_LIO_HARNESS_KB_TOOLS (#2969 Harness-KB-1); +1: CJ_LIO_HARNESS_KB_VERIFY (#2969 Harness-KB-2)
     assert all(row.purpose and row.default and row.dependencies and row.impact
                and row.route and row.verify and row.rollback for row in ENTRIES)
     for row in server:
@@ -92,7 +92,7 @@ def test_only_admin_can_access_catalogue(auth):
         assert response.status_code == 200
         assert "access-control-allow-origin" not in response.headers
         assert response.headers["cache-control"] == "no-store"
-        assert "265" in response.text and "92" in response.text
+        assert "266" in response.text and "92" in response.text
         assert browser.post(PATH).status_code == 405
         assert [event.actor for event in auth.store.audit_events() if event.action == AuditAction.VIEW][-1] == "admin"
 

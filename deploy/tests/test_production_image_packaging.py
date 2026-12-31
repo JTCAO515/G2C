@@ -63,7 +63,7 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
         p.relative_to(ROOT).as_posix()
         for p in (ROOT / 'knowledge' / 'places' / 'i18n').glob('*.v1.json')
     )
-    assert len(expected_place_i18n) >= 30
+    assert len(expected_place_i18n) >= 36
 
     required_files = [
         'contracts/ui/AnswerBlock-v2.schema.json',
@@ -219,7 +219,7 @@ assert sourcing.REPO_ROOT.resolve() == root
 assert resolver.GEO_CATALOG_PATH.resolve().is_relative_to(root)
 
 kb_loaded = domain_kb.load_domain_kb()
-assert len(kb_loaded.entries) == 4676, f'expected 4676 domain KB entries, got {len(kb_loaded.entries)}'
+assert len(kb_loaded.entries) == 4698, f'expected 4698 domain KB entries, got {len(kb_loaded.entries)}'
 assert len(domain_kb.list_domains()) == 16
 assert len(domain_kb.search_domain_entries(query='浦东机场', as_of='2026-12-30')) >= 1
 assert len(domain_kb.search_domain_entries(query='240小时过境免签 65个适用口岸', domain='transit-hubs-and-ports-240h', as_of='2026-12-30')) >= 1
@@ -243,7 +243,10 @@ registry = geo.CanonicalGeoRegistry.load_default()
 assert len(registry.city_keys) >= 123
 assert registry.entity_count >= 3438
 i18n_sidecars = sorted((root / 'knowledge' / 'places' / 'i18n').glob('*.v1.json'))
-assert len(i18n_sidecars) >= 30, f'expected >= 30 place i18n sidecars in prod image, got {len(i18n_sidecars)}'
+assert len(i18n_sidecars) >= 36, f'expected >= 36 place i18n sidecars in prod image, got {len(i18n_sidecars)}'
+i18n_names = {p.name for p in i18n_sidecars}
+for _lang in ('de', 'es', 'fr', 'ja', 'ko', 'ru'):
+    assert f'places-server-wavec1.{_lang}.v1.json' in i18n_names
 
 gate = geo.OfficialExclusiveNeutralityGate.load_default(registry=registry)
 assert len(gate.venues) == 30

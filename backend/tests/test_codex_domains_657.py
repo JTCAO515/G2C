@@ -86,6 +86,8 @@ EXPECTED_WAVE3_FILE_COUNT = 94
 EXPECTED_WAVE3_ENTRY_COUNT = 1224
 EXPECTED_STOCK1_FILE_COUNT = 225  # 210 Codex r8-r17 + 10 cont-227..244 + 5 KB52
 EXPECTED_STOCK1_NET_ENTRY_COUNT = 1534  # +1,260 r8-r17 + 129 cont-227..244 + 150 KB52 - 5 r17 holds
+EXPECTED_WAVEB_CNY2027_FILE_COUNT = 2
+EXPECTED_WAVEB_CNY2027_ENTRY_COUNT = 22
 EXPECTED_TOTAL_DOMAINS = 16
 EXPECTED_TOTAL_FILES = (
     EXPECTED_BASE_FILE_COUNT
@@ -93,19 +95,21 @@ EXPECTED_TOTAL_FILES = (
     + EXPECTED_WAVE2_FILE_COUNT
     + EXPECTED_WAVE3_FILE_COUNT
     + EXPECTED_STOCK1_FILE_COUNT
-)  # 441
+    + EXPECTED_WAVEB_CNY2027_FILE_COUNT
+)  # 443
 EXPECTED_TOTAL_ENTRIES = (
     EXPECTED_BASE_ENTRY_COUNT
     + EXPECTED_CODEX_ENTRY_COUNT
     + EXPECTED_WAVE2_ENTRY_COUNT
     + EXPECTED_WAVE3_ENTRY_COUNT
     + EXPECTED_STOCK1_NET_ENTRY_COUNT
-)  # 4676
+    + EXPECTED_WAVEB_CNY2027_ENTRY_COUNT
+)  # 4698
 
 EXPECTED_CODEX_EVIDENCE_COUNTS = {'official_fact': 646, 'community_experience': 11}
 EXPECTED_CODEX_SOURCE_TIER_COUNTS = {'S1': 645, 'S2': 1, 'S3': 11}
-EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 4328, 'community_experience': 348}
-EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 4259, 'S2': 69, 'S3': 348}
+EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 4350, 'community_experience': 348}
+EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 4281, 'S2': 69, 'S3': 348}
 
 # Stock-1 newly introduced city slugs pending [B114-Recall-KoRu-Lexicon] expansion of domain_knowledge._CITY_ALIASES
 EXPECTED_STOCK1_PENDING_CITY_SLUGS: frozenset[str] = frozenset((
@@ -539,13 +543,13 @@ import cj_api.domain_knowledge as domain_kb
 
 assert domain_kb.REPO_ROOT.resolve() == root
 kb = domain_kb.load_domain_kb()
-assert len(kb.entries) == 4676, f'expected 4676 entries, got {len(kb.entries)}'
+assert len(kb.entries) == 4698, f'expected 4698 entries, got {len(kb.entries)}'
 assert len(domain_kb.list_domains()) == 16
 assert domain_kb.MAX_LIMIT >= 5000
 
 all_entries = domain_kb.search_domain_entries(as_of='2026-12-30', limit=domain_kb.MAX_LIMIT)
-assert len(all_entries) == 4676
-assert sum(1 for e in all_entries if e['is_official']) == 4328
+assert len(all_entries) == 4698
+assert sum(1 for e in all_entries if e['is_official']) == 4350
 assert sum(1 for e in all_entries if not e['is_official']) == 348
 
 assert domain_kb.get_entry_by_id('cdx_a3.booking_rules.sun-mausoleum-chamber', as_of='2026-12-30')['conflicts']
