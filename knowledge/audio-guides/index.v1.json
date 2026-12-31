@@ -11,7 +11,7 @@
   "total_audio_min": 649.7,
   "total_wikidata_cc0_coords": 177,
   "corpus_sha256": "b411b18a4e09a775fa0d46b68c809dfd510ad1faca2d89289fd11ff59857e7bd",
-  "i18n_sha256": "3b6b1d9230aa4e177e394204ae1ab06f615bbb827c157de6e3c7acb8bb328839",
+  "i18n_sha256": "3283398d1361693be9df2197cd29681f00bde4f1767da2097699e1a359829e80",
   "flagship_8lang_tours": [
     "tour_bj_forbidden_city",
     "tour_sh_bund",
@@ -780,7 +780,7 @@
       "tts_locale": "ko-KR",
       "pack_id": "kb55-audio-waved1-szxmwh-ko",
       "file": "audio-waved1-szxmwh.ko.v1.json",
-      "sha256": "7bb39cffcfcea38181f4479668c9041e04202cd9ca47c235faa5188e4e3be494",
+      "sha256": "7e83bd5ee446c05385447c7b19a1336b7be786f85ec36a76d97eed56a1a12ea3",
       "tours": [
         "tour_sz_futian_civic_bay",
         "tour_xm_kulangsu_harbour_heritage",

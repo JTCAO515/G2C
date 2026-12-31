@@ -392,7 +392,7 @@ class TestAudioGuide15Cities8Lang(unittest.TestCase):
                     script = loc_wp['script']
                     self.assertNotEqual(script, en_wp['script'])
                     self.assertGreaterEqual(len(script), 120)
-                    if loc in ('de', 'es', 'fr', 'ru'):
+                    if loc in ('de', 'es', 'fr', 'ko', 'ru'):
                         self.assertIsNone(cjk_re.search(script), f'CJK leak in {loc} {loc_wp["waypoint_id"]}')
                     if loc == 'ja':
                         self.assertIsNotNone(kana_re.search(script), f'Missing kana in ja {loc_wp["waypoint_id"]}')
