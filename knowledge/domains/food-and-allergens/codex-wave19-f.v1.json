@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "延吉金达莱｜荞麦冷面是否纯荞麦",
       "title_en": "Jindalai, Yanji · Buckwheat noodle blend",
@@ -86,7 +86,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f20.food_and_allergens.yanji-soy-soups",
@@ -105,7 +113,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "吉林省文旅厅延吉线路｜三种酱汤怎么问汤底",
       "title_en": "Yanji regional guide · Soy soup variations",
@@ -170,7 +178,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f20.food_and_allergens.yanji-rice-drinks",
@@ -189,7 +205,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "吉林省文旅厅延吉线路｜米露与奶油米酒",
       "title_en": "Yanji regional guide · Two rice drinks",
@@ -254,7 +270,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f20.food_and_allergens.yanji-snow-ice",
@@ -273,7 +297,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "吉林省文旅厅延吉线路｜雪冰的粉和条状配料",
       "title_en": "Yanji regional guide · Soy powder on shaved ice",
@@ -339,7 +363,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f20.food_and_allergens.langzhong-bun",
@@ -358,7 +390,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "阆中保宁蒸馍｜白糖蒸馍的粉和发酵",
       "title_en": "Baoning, Langzhong · Steamed bun dough",
@@ -423,7 +455,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f20.food_and_allergens.langzhong-bran",
@@ -442,7 +482,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "四川保宁醋｜保宁醋只用大米吗？",
       "title_en": "Baoning vinegar · Bran in historical vinegar making",
@@ -507,7 +547,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f20.food_and_allergens.langzhong-beef",
@@ -526,7 +574,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "阆中张飞牛肉｜张飞牛肉的深色表面",
       "title_en": "Zhang Fei Beef · Dark coating on Zhang Fei beef",
@@ -592,7 +640,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f20.food_and_allergens.zhenjiang-vinegar",
@@ -611,7 +667,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "镇江恒顺｜恒顺香醋的糯米和麸皮",
       "title_en": "Hengshun · Zhenjiang aromatic vinegar",
@@ -675,7 +731,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f20.food_and_allergens.zhenjiang-yaorou",
@@ -694,7 +758,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "镇江宴春｜水晶肴蹄与肴肉是不是两种菜",
       "title_en": "Yanchun, Zhenjiang · Three names for a local dish",
@@ -765,7 +829,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f20.food_and_allergens.yangzhou-sanding",
@@ -784,7 +856,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "扬州富春茶社｜三丁包里是哪三丁？",
       "title_en": "Fuchun, Yangzhou · Three diced fillings",
@@ -848,7 +920,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f20.food_and_allergens.yangzhou-scalded-tofu",
@@ -867,7 +947,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "扬州富春茶社｜烫干丝与虾米麻油",
       "title_en": "Fuchun, Yangzhou · Scalded bean curd strips",
@@ -931,7 +1011,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f20.food_and_allergens.yangzhou-kuilongzhu",
@@ -950,7 +1038,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "扬州富春茶社｜魁龙珠是单纯花茶吗？",
       "title_en": "Fuchun, Yangzhou · Kuilongzhu blend",
@@ -1015,7 +1103,15 @@
         "structured_facts.documented_components_zh",
         "applicability.conditions",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     }
   ]
 }

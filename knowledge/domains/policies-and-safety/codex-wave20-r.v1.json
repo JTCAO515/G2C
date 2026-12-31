@@ -24,7 +24,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "浙江12345英语专岗什么时候能问旅游消费纠纷",
       "title_en": "When to seek English help with a visitor dispute in Zhejiang",
@@ -66,7 +66,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r21.policies_safety.sy-remote-japanese",
@@ -85,7 +93,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "三亚想用日语咨询政务该先打电话还是到场",
       "title_en": "Choosing Japanese assistance in Sanya",
@@ -133,7 +141,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r21.policies_safety.qz-one-stop",
@@ -152,7 +168,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "泉州国际服务站能办证还是只能指路",
       "title_en": "What the Quanzhou international service desk handles",
@@ -197,7 +213,15 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r21.policies_safety.gz-check-registration",
@@ -258,7 +282,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r21.policies_safety.nia-help-child",
@@ -277,7 +302,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "外国孩子不会操作手机能否请亲友帮查办证进度",
       "title_en": "Helping a foreign child check an immigration application",
@@ -319,7 +344,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r21.policies_safety.nia-link-passport",
@@ -338,7 +371,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "永久居留证与护照需要关联证明时如何查询",
       "title_en": "Linking a permanent residence card and passport for service checks",
@@ -380,7 +413,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r21.policies_safety.nia-pending",
@@ -399,7 +440,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "在公安窗口申请延期后应查进度还是证件信息",
       "title_en": "Checking a pending extension versus an issued document",
@@ -447,7 +488,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r21.policies_safety.yj-text",
@@ -466,7 +515,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "阳江不方便打电话怎样提交政务诉求",
       "title_en": "Submitting a Yangjiang request without speaking by phone",
@@ -508,7 +557,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r21.policies_safety.yj-remit",
@@ -527,7 +584,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "已经仲裁的合同争议能转阳江12345重判吗",
       "title_en": "Can Yangjiang 12345 decide a dispute already in arbitration?",
@@ -569,7 +626,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r21.policies_safety.yj-clock",
@@ -588,7 +653,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "阳江普通民生咨询与投诉的办理时间怎么数",
       "title_en": "Counting Yangjiang service days for routine citizen requests",
@@ -630,7 +695,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r21.policies_safety.yj-amend",
@@ -649,7 +722,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "阳江12345补上遗漏事实会重新计时吗",
       "title_en": "Adding missing facts to a Yangjiang 12345 case",
@@ -691,7 +764,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r21.policies_safety.yj-rate",
@@ -710,7 +791,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "阳江12345办结后不满意可以重办几次",
       "title_en": "Requesting another review after a Yangjiang case closes",
@@ -752,7 +833,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     }
   ]
 }

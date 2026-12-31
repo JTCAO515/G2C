@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "外籍租房签约前必核事项：房东产权证核验、免费合同备案（国务院令第812号）与可办住宿登记原则",
       "title_en": "Pre-Lease Verification for Expats: Landlord Title Check, Free Lease Filing (Decree 812) & Police Registration Eligibility",
@@ -78,7 +78,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "living.housing.lease-contract-red-flags-deposit-breach",
@@ -151,7 +159,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "statutory_max_deposit_months_nationwide"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.housing.residential-vs-commercial-utilities-standards",
@@ -230,7 +239,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "city_specific_kwh_tariff_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.housing.utilities-internet-gas-handover-checklist",
@@ -310,7 +320,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "broadband_monthly_price_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.housing.china-telecom-sim-card-real-name-halls",
@@ -323,7 +334,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "外籍人士实名办理中国内地手机卡：三大运营商自有/涉外营业厅与离境销户规范",
       "title_en": "Real-Name Mobile SIM Registration for Foreigners: Major Carrier Halls, Passport Rules & Cancellation",
@@ -393,7 +404,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "current_monthly_plan_price_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "living.housing.courier-fengchao-cainiao-pickup-ops",
@@ -471,7 +490,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "exact_locker_free_hours_by_operator"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.housing.municipal-waste-sorting-shanghai-beijing",
@@ -561,7 +581,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "compound_dropoff_hours"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.housing.rental-fapiao-for-tax-exemption",
@@ -631,7 +652,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "local_composite_tax_rate_percent"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.housing.renting-pitfalls-second-landlords-and-deposits",
@@ -700,7 +722,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "average_deposit_dispute_rate"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.housing.brokerage-fees-and-agency-platforms",
@@ -774,7 +797,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "city_exact_broker_fee_percent"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.housing.compound-access-facial-recognition-rights-2025",
@@ -844,7 +868,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "physical_keycard_fee_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.housing.property-management-and-seasonal-living-ops",
@@ -913,7 +938,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "typical_wuye_fee_per_sqm_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.housing.emergency-home-utilities-and-safety",
@@ -993,7 +1019,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_gas_hotlines.other_cities"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     }
   ]
 }

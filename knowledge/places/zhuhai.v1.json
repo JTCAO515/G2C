@@ -1055,7 +1055,18 @@
       "services_zh": "机场行李打包与寄存、失物招领及加急值机旅客指引（咨询电话0756-7771117）",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.0105,
+          "lng": 113.3749
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2733031",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

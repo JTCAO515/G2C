@@ -20,7 +20,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "南航明珠初始密码忘了，入会时登记的手机号也已停用",
       "title_en": "Forgot your Sky Pearl password after losing access to your registered phone number?",
@@ -69,7 +69,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r14.services_channels.cx-login-voice",
@@ -89,7 +97,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "国泰登录已通过密码，漫游短信仍收不到",
       "title_en": "Cathay sign-in requests a code after the password",
@@ -135,7 +143,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r14.services_channels.gd-telecom-reactivate",
@@ -154,7 +170,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "广东电信冻结过的客户密码能在网上重新激活吗",
       "title_en": "Reactivating a frozen Guangdong Telecom customer password",
@@ -196,7 +212,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r14.services_channels.huawei-linked-id",
@@ -214,7 +238,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "华为账号换境外号码，旧手机还登录着怎么办",
       "title_en": "HUAWEI ID recovery with an old signed-in phone",
@@ -263,7 +287,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r14.services_channels.xiaomi-recovery-mail",
@@ -282,7 +314,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "小米账号原号码停用，安全邮箱还能用",
       "title_en": "Recover a Xiaomi account with the linked recovery email",
@@ -325,7 +357,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r14.services_channels.samsung-pending-change",
@@ -343,7 +383,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "三星两步验证换号已提交，重提能加快吗",
       "title_en": "Pending Samsung two-step number change",
@@ -389,7 +429,15 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r14.services_channels.wallet-card",
@@ -406,7 +454,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "换机后旧 iPhone 也显示大陆交通卡",
       "title_en": "Mainland transit card still visible on an old iPhone",
@@ -448,7 +496,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r14.services_channels.octopus-restoration",
@@ -465,7 +521,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港旅客八达通换机后怎么恢复原卡",
       "title_en": "Recovering a tourist Octopus on a replacement iPhone",
@@ -513,7 +569,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r14.services_channels.ms-organization",
@@ -530,7 +594,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "微软验证器换机后只有单位账号名",
       "title_en": "Only the work account name returned in Authenticator",
@@ -578,7 +642,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r14.services_channels.google-local-auth",
@@ -595,7 +667,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "谷歌身份验证器没同步，旧机不在怎么办",
       "title_en": "Google Authenticator without the original phone",
@@ -637,7 +709,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r14.services_channels.apple-web-wait",
@@ -654,7 +734,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Apple 网页恢复等待中，旧 iPad 还能用吗",
       "title_en": "An old iPad during Apple web account recovery",
@@ -697,7 +777,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r14.services_channels.apple-contact-scope",
@@ -715,7 +803,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Apple 恢复联系人能看到我的行程吗",
       "title_en": "What can an Apple recovery contact see",
@@ -757,7 +845,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     }
   ]
 }

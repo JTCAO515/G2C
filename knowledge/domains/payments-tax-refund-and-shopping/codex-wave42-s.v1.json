@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "常博日报拼图冰箱贴",
       "title_en": "Changzhou Museum puzzle magnet",
@@ -65,7 +65,15 @@
       "tags": [
         "常博日报拼图冰箱贴",
         "Changzhou Museum puzzle magnet"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s43.payments_tax_shopping.changzhou-cicada",
@@ -78,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "常博蝉形挂件材质",
       "title_en": "Changzhou cicada charm",
@@ -128,7 +136,15 @@
       "tags": [
         "常博蝉形挂件材质",
         "Changzhou cicada charm"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s43.payments_tax_shopping.changzhou-fold",
@@ -141,7 +157,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "常博折本冰箱贴",
       "title_en": "Changzhou folding artwork magnet",
@@ -191,7 +207,15 @@
       "tags": [
         "常博折本冰箱贴",
         "Changzhou folding artwork magnet"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s43.payments_tax_shopping.comb-teeth",
@@ -204,7 +228,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "常州梳与篦的齿距",
       "title_en": "Changzhou comb spacing",
@@ -254,7 +278,15 @@
       "tags": [
         "常州梳与篦的齿距",
         "Changzhou comb spacing"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s43.payments_tax_shopping.comb-material",
@@ -267,7 +299,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "常州梳篦工序比较",
       "title_en": "Changzhou comb craftsmanship",
@@ -317,7 +349,15 @@
       "tags": [
         "常州梳篦工序比较",
         "Changzhou comb craftsmanship"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s43.payments_tax_shopping.shell-colour",
@@ -330,7 +370,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北海贝雕用色",
       "title_en": "Beihai shell carving colours",
@@ -380,7 +420,15 @@
       "tags": [
         "北海贝雕用色",
         "Beihai shell carving colours"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s43.payments_tax_shopping.shell-registry",
@@ -393,7 +441,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北海贝雕项目编号",
       "title_en": "Beihai shell carving register",
@@ -443,7 +491,15 @@
       "tags": [
         "北海贝雕项目编号",
         "Beihai shell carving register"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s43.payments_tax_shopping.umbrella-material",
@@ -456,7 +512,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "婺源甲路纸伞用材",
       "title_en": "Wuyuan Jialu umbrella materials",
@@ -506,7 +562,15 @@
       "tags": [
         "婺源甲路纸伞用材",
         "Wuyuan Jialu umbrella materials"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s43.payments_tax_shopping.huizhou-carving",
@@ -519,7 +583,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "婺源徽州三雕材质",
       "title_en": "Huizhou carving materials",
@@ -569,7 +633,15 @@
       "tags": [
         "婺源徽州三雕材质",
         "Huizhou carving materials"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s43.payments_tax_shopping.vinegar-age",
@@ -582,7 +654,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "恒顺香醋储存与酿造",
       "title_en": "Hengshun vinegar ageing",
@@ -632,7 +704,15 @@
       "tags": [
         "恒顺香醋储存与酿造",
         "Hengshun vinegar ageing"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     }
   ]
 }

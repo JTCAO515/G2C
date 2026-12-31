@@ -83,7 +83,8 @@
       "needs_recheck_fields": [
         "verified_current_cross_border_fare_cny",
         "verified_presale_window_days"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.border.mohan-boten-clearance-240h-and-laos-evisa",
@@ -166,7 +167,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_station_dwell_minutes"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.border.china-vietnam-rail-resumed-may2025-dongdang",
@@ -255,7 +257,8 @@
       ],
       "needs_recheck_fields": [
         "verified_ticket_fare_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.border.hekou-and-youyiguan-land-ports-clearance",
@@ -342,7 +345,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_vietnam_side_evisa_port_updates"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.border.china-kazakhstan-horgos-alashankou-30d-mutual",
@@ -437,7 +441,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_coach_schedules_and_fares"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.border.china-mongolia-russia-v3-v4-k23-erenhot",
@@ -526,7 +531,8 @@
       ],
       "needs_recheck_fields": [
         "verified_official_foreigner_ticket_agency_prices"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.border.manzhouli-zabaikalsk-353-354-russia-border",
@@ -610,7 +616,8 @@
       "needs_recheck_fields": [
         "verified_353_354_days_and_fare",
         "verified_highway_hours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.border.land-border-240h-exclusion-boundary-rule",
@@ -618,7 +625,7 @@
       "subtopic": "land_border_240h_boundary",
       "cities": [
         "mohan",
-        "hong_kong",
+        "hongkong",
         "zhuhai",
         "hekou",
         "pingxiang",
@@ -712,7 +719,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.pitfall.240h-no-roundtrip-a-china-a-trap",
@@ -787,7 +795,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.pitfall.separate-tickets-self-transfer-baggage-claim",
@@ -859,7 +868,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_airline_interline_matrix"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.pitfall.same-airline-different-terminal-and-interairport",
@@ -939,7 +949,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_airline_specific_mct_minutes"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.pitfall.outstation-airline-checkin-timatic-pushback",
@@ -1020,7 +1031,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

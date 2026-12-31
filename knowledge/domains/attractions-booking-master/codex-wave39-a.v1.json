@@ -72,7 +72,8 @@
       "tags": [
         "故宫博物院",
         "Palace Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a40.booking_rules.check-failure",
@@ -146,7 +147,8 @@
       "tags": [
         "故宫博物院",
         "Palace Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a40.booking_rules.ban-refund",
@@ -214,7 +216,8 @@
       "tags": [
         "故宫博物院",
         "Palace Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a40.booking_rules.lost-claim",
@@ -282,7 +285,8 @@
       "tags": [
         "故宫博物院",
         "Palace Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a40.booking_rules.contact-limit",
@@ -351,7 +355,8 @@
       "tags": [
         "中国国家博物馆",
         "National Museum of China"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a40.booking_rules.quota",
@@ -420,7 +425,8 @@
       "tags": [
         "中国国家博物馆",
         "National Museum of China"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a40.booking_rules.powerbank",
@@ -488,7 +494,8 @@
       "tags": [
         "中国国家博物馆",
         "National Museum of China"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a40.booking_rules.sprays",
@@ -557,7 +564,8 @@
       "tags": [
         "陕西历史博物馆",
         "Shaanxi History Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a40.booking_rules.wheels",
@@ -626,7 +634,8 @@
       "tags": [
         "陕西历史博物馆",
         "Shaanxi History Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a40.booking_rules.square-contact",
@@ -694,7 +703,8 @@
       "tags": [
         "天安门地区",
         "Tiananmen Area"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

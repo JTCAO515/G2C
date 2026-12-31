@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "铁路行李票的到达城市能改成另一座城吗",
       "title_en": "Railway checked baggage and ticket destinations",
@@ -65,7 +65,15 @@
         "铁路托运行李",
         "行李票",
         "行李办理站"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t251.transport.mu_door",
@@ -78,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "东航上门取件与只送到机场有何区别",
       "title_en": "China Eastern door-to-check-in baggage service",
@@ -128,7 +136,15 @@
         "东航",
         "行李无忧",
         "上门托运"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

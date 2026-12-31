@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "国航纯素、亚洲素和西式素食，哪种明确排除蛋奶？",
       "title_en": "Air China · Which vegetarian code excludes eggs and dairy?",
@@ -82,7 +82,15 @@
         "structured_facts.request_min_hours",
         "structured_facts.item_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.air-china-change",
@@ -95,7 +103,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "国航升舱或改期后，原来的特殊餐还在吗？",
       "title_en": "Air China · Does a meal request carry over after an upgrade or rebooking?",
@@ -166,7 +174,15 @@
         "structured_facts.reapply_after_flight_change",
         "structured_facts.item_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.air-china-seafood-leg",
@@ -179,7 +195,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "国航国际联程的中国境内段能选海鲜餐吗？",
       "title_en": "Air China · Can I get a seafood meal on the domestic leg of an international trip?",
@@ -247,7 +263,15 @@
         "structured_facts.eligible_leg_request_min_hours",
         "structured_facts.item_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.china-southern-green-flight",
@@ -265,7 +289,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "南航“绿色飞行”是素餐吗？误选后如何恢复供餐？",
       "title_en": "China Southern · Does Green Flight mean a vegetarian meal?",
@@ -331,7 +355,15 @@
         "structured_facts.restore_requires_more_than_hours",
         "structured_facts.item_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.china-eastern-shanghai-online",
@@ -344,7 +376,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "在上海转机，为什么东航官网没有特餐按钮？",
       "title_en": "China Eastern · Does a connection in Shanghai qualify for online meal booking?",
@@ -421,7 +453,15 @@
         "structured_facts.service_number",
         "structured_facts.item_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.cathay-peanuts",
@@ -434,7 +474,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "国泰停发花生零食，是否也能保证正餐和贵宾室无坚果？",
       "title_en": "Cathay Pacific · What does the peanut snack policy cover?",
@@ -508,7 +548,15 @@
         "structured_facts.special_accommodation_contact_min_hours",
         "structured_facts.item_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.cathay-low-lactose",
@@ -521,7 +569,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "国泰低乳糖餐能作为牛奶过敏餐预订吗？",
       "title_en": "Cathay Pacific · Is the low-lactose meal intended for a milk allergy?",
@@ -595,7 +643,15 @@
         "structured_facts.special_accommodation_contact_min_hours",
         "structured_facts.item_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.hong-kong-disney-requests",
@@ -608,7 +664,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼吃素和多人过敏，都要提前订餐吗？",
       "title_en": "Hong Kong Disneyland · When should I make a dietary request?",
@@ -680,7 +736,15 @@
         "structured_facts.separate_allergen_free_kitchen",
         "structured_facts.item_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.shanghai-disney-peanut-noodles",
@@ -693,7 +757,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "上海迪士尼老藤树食栈的“麻酱”只含芝麻吗？",
       "title_en": "Shanghai Disneyland · Is the sesame sauce at Tangled Tree Tavern just sesame?",
@@ -774,7 +838,15 @@
         "structured_facts.venue_or_area_zh",
         "structured_facts.venue_or_area_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.shanghai-disney-mock-chicken",
@@ -787,7 +859,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "老藤树食栈的“素鸡烧笋”是鸡肉吗？",
       "title_en": "Tangled Tree Tavern · What is the “chicken” in suji shaosun?",
@@ -861,7 +933,15 @@
         "structured_facts.venue_or_area_zh",
         "structured_facts.venue_or_area_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.beijing-universal-mels-burgers",
@@ -874,7 +954,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "北京环球影城梅尔斯餐厅的牛肉汉堡只配牛肉吗？",
       "title_en": "Universal Beijing · What else comes in the beef burgers at Mel’s?",
@@ -939,7 +1019,15 @@
         "structured_facts.documented_components_zh",
         "structured_facts.item_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.hkg-tong-kee-rice",
@@ -952,7 +1040,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "香港机场唐记“足料糯米鸡”里还有什么肉？",
       "title_en": "Hong Kong airport · What else is in Tong Kee’s sticky rice with chicken?",
@@ -1031,7 +1119,15 @@
         "structured_facts.venue_or_area_zh",
         "structured_facts.venue_or_area_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.fuzhou-baibingyuan-libing",
@@ -1044,7 +1140,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "福州机场买百饼园礼饼，写了植物油还用猪油吗？",
       "title_en": "Fuzhou · Does Baibingyuan’s gift pastry use both vegetable oil and lard?",
@@ -1111,7 +1207,15 @@
         "structured_facts.item_en",
         "structured_facts.venue_or_area_zh",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.zhengzhou-baiji-peanut-cake",
@@ -1125,7 +1229,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "郑州东站买的白记花生糕，看不到整粒花生是怎么回事？",
       "title_en": "Zhengzhou East · Why can Baiji peanut cake look smooth?",
@@ -1193,7 +1297,15 @@
         "structured_facts.item_en",
         "structured_facts.venue_or_area_zh",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.nanning-liyuan-laoyoubing",
@@ -1206,7 +1318,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "南宁荔园老友饼的冬瓜馅是纯素的吗？",
       "title_en": "Nanning · What is mixed into Liyuan’s winter melon pastry?",
@@ -1273,7 +1385,15 @@
         "structured_facts.item_en",
         "structured_facts.venue_or_area_zh",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f4.food_and_allergens.21cake-dark-ale",
@@ -1286,7 +1406,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "21cake 深艾尔慕斯里的啤酒只是风味名吗？",
       "title_en": "21cake · Is Dark Ale just a flavor name?",
@@ -1355,7 +1475,15 @@
         "structured_facts.beer_count",
         "structured_facts.item_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     }
   ]
 }

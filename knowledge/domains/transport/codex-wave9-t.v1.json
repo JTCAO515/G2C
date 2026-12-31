@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上错车但也到目的地，能直接坐下去吗",
       "title_en": "Wrong train, same destination. Can I stay aboard?",
@@ -64,7 +64,15 @@
         "lower_fare",
         "report_before_exit",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.rail-return-no-stopover",
@@ -77,7 +85,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "车站安排免费送回，能中途下车或换高等级座吗",
       "title_en": "On an official return after a rail mistake, can I stop off or upgrade?",
@@ -126,7 +134,15 @@
         "early_exit_charge",
         "upgrade",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.rail-midway-stoppage",
@@ -139,7 +155,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "列车半路停运，怎么申请中途退票和书面证明",
       "title_en": "Train terminated en route, request a refund and written evidence",
@@ -202,7 +218,15 @@
         "proof",
         "options",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.rail-original-train-detour",
@@ -215,7 +239,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "原车绕路，能提前下车再持原票续乘吗",
       "title_en": "If my original train is rerouted, can I stop and resume later?",
@@ -264,7 +288,15 @@
         "fare_adjustment",
         "voluntary_stop",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.rail-baggage-interruption",
@@ -277,7 +309,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "铁路中断时，已经办托运的箱子怎么处理",
       "title_en": "Checked rail baggage during an interruption",
@@ -330,7 +362,15 @@
         "status_check",
         "already_arrived_return",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.mass-delay-night-bus",
@@ -343,7 +383,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "机场大面积延误到深夜，怎么确认加开的接驳车",
       "title_en": "Airport-wide disruption after midnight, how to check for extended buses",
@@ -396,7 +436,15 @@
         "measure",
         "specific_last_bus",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.onboard-ground-delay",
@@ -409,7 +457,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "关舱后在地面等了几小时，能向机组问什么",
       "title_en": "Long ground delay after doors close, what can I ask the crew?",
@@ -468,7 +516,15 @@
         "deplane_hours",
         "extra_conditions",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.origin-or-diversion",
@@ -481,7 +537,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "同一场暴雨，始发、经停和备降的食宿处理一样吗",
       "title_en": "Storm disruption, does the airport where you are stranded matter?",
@@ -528,7 +584,15 @@
         "weather_at_origin",
         "domestic_stop_or_diversion",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.cz-784-split-party",
@@ -541,7 +605,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "南航改班后同行人被拆散，还能再调一次吗",
       "title_en": "China Southern split our group after rebooking. Can we ask again?",
@@ -599,7 +663,15 @@
         "qualifying_split",
         "channel",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.cz-784-long-transfer",
@@ -612,7 +684,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "南航联程改成四小时转机，刚好够二次改签吗",
       "title_en": "China Southern, is exactly four hours enough for another change?",
@@ -667,7 +739,15 @@
         "greater_than_minutes",
         "alternative",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.cz-separate-contracts",
@@ -680,7 +760,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "首班晚到，分别购买的下一张机票能跟着退吗",
       "title_en": "Late arrival, can I refund a separately issued onward flight?",
@@ -735,7 +815,15 @@
         "separate",
         "channel",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.cz-vs-mu-date-windows",
@@ -748,7 +836,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "航班取消想晚五天飞，南航国内和东航国内规则一样吗",
       "title_en": "Cancelled flight, can I move five days later on either airline?",
@@ -805,7 +893,15 @@
         "ordinary_limit",
         "exception",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.mu-before-announcement",
@@ -818,7 +914,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "担心台风先自愿改了东航票，后来取消能追回手续费吗",
       "title_en": "Voluntary change before China Eastern announced cancellation",
@@ -865,7 +961,15 @@
         "trigger",
         "fees",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t10.transport.mu-part-used-agent",
@@ -878,7 +982,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "代理买的东航联程已经飞了一段，后段取消如何核账",
       "title_en": "Partly flown China Eastern ticket bought through an agent",
@@ -933,7 +1037,15 @@
         "scope",
         "excluded",
         "terms_effective"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

@@ -75,7 +75,8 @@
         "cards",
         "counter",
         "shows"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.print-last-entry",
@@ -151,7 +152,8 @@
         "station",
         "last_admission_by_date",
         "cutoff_minutes_before_close"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.textile-south-registration",
@@ -219,7 +221,8 @@
         "registration_lead_days_min",
         "south_entrance",
         "admission"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.textile-group",
@@ -291,7 +294,8 @@
         "application_lead_months",
         "successful_confirmation_lead_months",
         "applicants"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.textile-mill-shortlist",
@@ -360,7 +364,8 @@
         "venue",
         "standard_tool",
         "vip_steps"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.textile-bus-edition",
@@ -440,7 +445,8 @@
         "linked_schedule_period",
         "confirmed_2027_bus",
         "meeting_suggestion"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.cce-futian-last-day",
@@ -506,7 +512,8 @@
         "metro",
         "first_two_days",
         "last_day"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.cce-missing-registration",
@@ -572,7 +579,8 @@
         "desk",
         "lookup",
         "pre_registered_badge"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.cce-sample-sale",
@@ -646,7 +654,8 @@
         "samples_permitted",
         "direct_sale_at_booth",
         "exit_document"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.cce-demo-clearance",
@@ -721,7 +730,8 @@
         "rule",
         "advance_approval_by",
         "responsible_party"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.flower-trade-day",
@@ -792,7 +802,8 @@
         "public_days",
         "trade_collection",
         "foreign_guardian_passport_accepted"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.flower-customs-exhibits",
@@ -861,7 +872,8 @@
         "freight",
         "controlled_disposition",
         "scope"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.aid-invitation-badge",
@@ -932,7 +944,8 @@
         "address",
         "badge_collection",
         "foreign_id_desk"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

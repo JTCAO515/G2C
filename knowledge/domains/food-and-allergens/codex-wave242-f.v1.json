@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "星巴克高蛋白拿铁PRO｜0乳糖牛乳",
       "title_en": "Starbucks High Protein Latte PRO · Lactose-free milk",
@@ -73,7 +73,15 @@
         "sources",
         "applicability.conditions",
         "structured_facts.details"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f242.food_and_allergens.chocolate-cream",
@@ -92,7 +100,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "星巴克经典巧克力饮品｜去奶油后的基底",
       "title_en": "Starbucks Signature Chocolate · Milk under the topping",
@@ -144,7 +152,15 @@
         "sources",
         "applicability.conditions",
         "structured_facts.details"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     }
   ]
 }

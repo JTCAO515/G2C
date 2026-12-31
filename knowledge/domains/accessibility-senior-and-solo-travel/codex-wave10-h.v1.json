@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "中国科学技术馆推车换层和陪同要求",
       "title_en": "Moving between floors and guardian requirements at the China Science and Technology Museum",
@@ -68,7 +68,15 @@
       "needs_recheck_fields": [
         "guardian_groups",
         "escalator_ban"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.henan-museum-loan",
@@ -81,7 +89,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "河南博物院借轮椅要去哪里，免费还要押金吗",
       "title_en": "Wheelchair loans and deposits at Henan Museum",
@@ -138,7 +146,15 @@
         "id_required",
         "deposit_required",
         "oversized_bag"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.zhengzhou-theatre-help",
@@ -151,7 +167,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "郑州大剧院从入口到座位能申请哪些协助",
       "title_en": "Requesting a guided route at Zhengzhou Grand Theatre",
@@ -204,7 +220,15 @@
         "venue_zh",
         "dedicated_access",
         "services"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.xingyang-reading",
@@ -217,7 +241,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "荥阳市图书馆从停车区到阅览席怎么找",
       "title_en": "From parking to an accessible reading seat in Xingyang",
@@ -272,7 +296,15 @@
         "accessible_seats",
         "vision_workstations",
         "workstation_room"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.shenzhen-north-library",
@@ -285,7 +317,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳图书馆北馆怎样避开上楼排队",
       "title_en": "Assisted access to upper floors at Shenzhen Library North",
@@ -342,7 +374,15 @@
         "staff_accompanied_after",
         "levels",
         "priority_seats"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.dengzhou-reading-aids",
@@ -355,7 +395,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "蓬莱登州博物馆有哪些参观辅具",
       "title_en": "Access and listening aids at Dengzhou Museum in Penglai",
@@ -412,7 +452,15 @@
         "aids",
         "group_reservation",
         "contact"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.shanghai-resort-theatre",
@@ -425,7 +473,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "上海迪士尼从下客区到剧场，坡道和轮椅席怎么确认",
       "title_en": "Checking drop-off access and theatre seating at Shanghai Disney Resort",
@@ -479,7 +527,15 @@
         "scope",
         "wheelchair_seating",
         "interpretation"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.coliseum-platform",
@@ -492,7 +548,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港体育馆的轮椅平台和陪同票怎样买",
       "title_en": "Hong Kong Coliseum wheelchair platforms and minder tickets",
@@ -549,7 +605,15 @@
         "joint_entry",
         "proof_on_request",
         "hotline"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.cultural-centre-arrival",
@@ -562,7 +626,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港文化中心从梳士巴利道下车怎样到售票处和演出厅",
       "title_en": "From Salisbury Road to the Hong Kong Cultural Centre box office and halls",
@@ -617,7 +681,15 @@
         "drop_off",
         "box_office",
         "audience_lifts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.science-museum-coach",
@@ -630,7 +702,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港科学馆康复中心车辆在哪下客",
       "title_en": "Rehabilitation coach drop-off at Hong Kong Science Museum",
@@ -683,7 +755,15 @@
         "loan_counter",
         "lift_all_levels",
         "lecture_hall_wheelchair_space"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.heritage-museum-coach",
@@ -696,7 +776,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港文化博物馆从有盖停车场到大堂能借哪些辅具",
       "title_en": "From the covered car park to Hong Kong Heritage Museum’s lobby",
@@ -754,7 +834,15 @@
         "wheelchair_desk",
         "other_loans",
         "lift_signals"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.k11-return",
@@ -767,7 +855,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "K11 MUSEA 晚间还推车，不能只看育婴室关门时间",
       "title_en": "K11 MUSEA stroller return versus nursery hours",
@@ -825,7 +913,15 @@
         "nursery_levels",
         "nursery_local",
         "wheelchair_listed"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.macao-gp-basement",
@@ -838,7 +934,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "澳门大赛车博物馆从地面层到地库放映厅",
       "title_en": "Reaching the basement screening room at Macao Grand Prix Museum",
@@ -902,7 +998,15 @@
         "lift_levels",
         "screening_room",
         "accessible_toilet_levels"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.macao-cultural-centre",
@@ -915,7 +1019,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "澳门文化中心停车后去剧院还是博物馆",
       "title_en": "Choosing the theatre or museum lift at Macao Cultural Centre",
@@ -972,7 +1076,15 @@
         "theatre_main_ramp",
         "toilet_lobby_levels",
         "reserved_accessible_positions"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.dom-pedro-ramp",
@@ -985,7 +1097,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "岗顶剧院的活动斜坡和两个轮椅席怎么确认",
       "title_en": "Confirming the portable ramp and wheelchair seats at Dom Pedro V Theatre",
@@ -1034,7 +1146,15 @@
         "ramp",
         "wheelchair_positions",
         "accessible_public_toilet_features"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h11.accessibility_senior_solo.macao-library-rear",
@@ -1047,7 +1167,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-15",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "澳门中央图书馆后门至阅览区怎样换层",
       "title_en": "Rear entrance and reading aids at Macao Central Library",
@@ -1103,7 +1223,15 @@
         "accessible_toilet_level",
         "reading_machines_level",
         "loop_desks"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-15",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     }
   ]
 }

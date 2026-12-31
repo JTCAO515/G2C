@@ -101,7 +101,8 @@
       "needs_recheck_fields": [
         "verified_storage_hourly_rate_cny",
         "verified_airside_hourly_lounge_rate_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.airport.pkx-daxing-one-stop-transit-and-express",
@@ -197,7 +198,8 @@
       "needs_recheck_fields": [
         "verified_storage_rate_cny",
         "verified_hourly_lounge_rate_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.airport.pvg-t1-t2-s1-s2-24h-ops-and-rail",
@@ -295,7 +297,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_storage_rate_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.airport.sha-hongqiao-and-shanghai-airport-link",
@@ -393,7 +396,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "t1_luggage_storage.verified_rate_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.airport.can-baiyun-t3-opened-t1-closed-2026",
@@ -508,7 +512,8 @@
       ],
       "needs_recheck_fields": [
         "verified_storage_rate_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.airport.szx-baoan-t3-satellite-and-line11",
@@ -610,7 +615,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "official_luggage_storage.verified_daily_rate_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.airport.tfu-tianfu-t1-t2-and-line18",
@@ -700,7 +706,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_storage_rate_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.airport.hgh-xiaoshan-t4-intl-and-line19",
@@ -806,7 +813,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "t4_luggage_storage.verified_rate_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.airport.xiy-xianyang-t5-international-hub-2025",
@@ -901,7 +909,8 @@
       "needs_recheck_fields": [
         "verified_metro14_last_train_t5",
         "verified_t5_storage_rate_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.airport.ckg-jiangbei-t3a-t3b-and-24h-direct",
@@ -1000,7 +1009,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_storage_rate_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.airport.xmn-relocation-jan2027-and-kmg-changshui",
@@ -1107,7 +1117,8 @@
       "needs_recheck_fields": [
         "xiamen_transition.new_airport_post_open_transit_links",
         "kunming_kmg.verified_storage_rate_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.airport.dual-airport-transfer-community-reality",
@@ -1185,7 +1196,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_official_mct_minutes"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

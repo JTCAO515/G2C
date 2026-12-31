@@ -71,7 +71,8 @@
         "北极村",
         "Beiji Village",
         "老年票"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t221.booking_rules.bend_child",
@@ -134,7 +135,8 @@
         "龙江第一湾",
         "儿童门票",
         "First Bend"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t221.booking_rules.bend_bus",
@@ -197,7 +199,8 @@
         "龙江第一湾",
         "观光车",
         "sightseeing bus"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -97,7 +97,8 @@
       "needs_recheck_fields": [
         "release_time",
         "window_days"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.xiamen-ferry-docks",
@@ -199,7 +200,8 @@
       "conflicts": [
         "替换白天游客只能从东渡出发的绝对说法。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.xiamen-ferry-night-change",
@@ -308,7 +310,8 @@
       "conflicts": [
         "旧说明列17:50或18:50，现按运营方统一班表。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.lingyin-waitlist",
@@ -397,7 +400,8 @@
       "conflicts": [
         "旧库误含当日。2025年须知第7条的现场余量登记已被2026年新通知取消。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.hubei-individual-release",
@@ -486,7 +490,8 @@
       ],
       "needs_recheck_fields": [
         "includes_today"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.potala-monday",
@@ -572,7 +577,8 @@
       "conflicts": [
         "旧日历缺全年周一闭馆及国家法定节假日例外。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.potala-winter-booking",
@@ -653,7 +659,8 @@
       ],
       "needs_recheck_fields": [
         "maximum_days"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.harbin-28-dated-entry",
@@ -731,7 +738,8 @@
       ],
       "needs_recheck_fields": [
         "rolling_window_days"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.summer-palace-interior",
@@ -816,7 +824,8 @@
       "conflicts": [
         "更正旧库旺季18:00停入、18:30结束的表述。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.summer-palace-counter",
@@ -904,7 +913,8 @@
       ],
       "needs_recheck_fields": [
         "release_time"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.henan-main-vs-extended",
@@ -1011,7 +1021,8 @@
       ],
       "needs_recheck_fields": [
         "extended.release"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.li-river-holiday-batch",
@@ -1108,7 +1119,8 @@
       ],
       "needs_recheck_fields": [
         "maximum_advance_days"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.laoshan-zone-quota",
@@ -1205,7 +1217,8 @@
       ],
       "needs_recheck_fields": [
         "next_season_policy"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.dazu-baodingshan-passport",
@@ -1295,7 +1308,8 @@
       ],
       "needs_recheck_fields": [
         "window_days"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.dazu-cutoffs",
@@ -1388,7 +1402,8 @@
       "conflicts": [
         "拆分旧库约16:30停止入园的合并描述。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.dujiangyan-same-day",
@@ -1473,7 +1488,8 @@
       ],
       "needs_recheck_fields": [
         "max_advance_days"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a3.booking_rules.dujiangyan-calendar",
@@ -1563,7 +1579,8 @@
       ],
       "needs_recheck_fields": [
         "checks_end"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

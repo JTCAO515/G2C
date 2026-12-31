@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳机场中山航空港｜提前值机与行李直挂",
       "title_en": "Shenzhen Airport Zhongshan City Terminal — Advance check-in and through-checked bags",
@@ -85,7 +85,15 @@
       "tags": [
         "深圳机场中山航空港",
         "Shenzhen Airport Zhongshan City Terminal"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_a227.services_channels.port-terminal-paused",
@@ -98,7 +106,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "中山港码头候机楼｜候机楼暂停营业的范围",
       "title_en": "Zhongshan Port City Terminal — Which terminal is listed as suspended?",
@@ -154,7 +162,15 @@
       "tags": [
         "中山港码头候机楼",
         "Zhongshan Port City Terminal"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_a227.services_channels.shiqi-directions",
@@ -167,7 +183,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "中山石岐候机楼｜石岐候机楼和西区候机楼",
       "title_en": "Zhongshan Shiqi City Terminal — Shiqi or the west district terminal?",
@@ -223,7 +239,15 @@
       "tags": [
         "中山石岐候机楼",
         "Zhongshan Shiqi City Terminal"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_h227.services_channels.ceramics-audio",
@@ -236,7 +260,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "淄博陶瓷琉璃博物馆｜没有微信能听讲解吗",
       "title_en": "Zibo Ceramics and Glass Museum: audio options without WeChat",
@@ -291,7 +315,15 @@
         "智慧讲解笔",
         "Zibo Ceramics and Glass Museum",
         "audio guide"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_h227.services_channels.hezhou-exit-entry",
@@ -304,7 +336,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "贺州市｜出入境大厅地址怎样问",
       "title_en": "Hezhou: asking for the exit-entry hall",
@@ -357,7 +389,15 @@
         "八步区",
         "Hezhou Avenue",
         "Babu District"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_h227.services_channels.zibo-exit-entry",
@@ -370,7 +410,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "淄博｜西四路的市级出入境接待大厅",
       "title_en": "Zibo: the municipal exit-entry hall on Xisi Road",
@@ -421,7 +461,15 @@
         "西四路",
         "Zibo exit-entry hall",
         "Zhangdian"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r227.services_channels.lushan-balance",
@@ -439,7 +487,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "庐山市畅心游显示金额后能否提现",
       "title_en": "Frozen balances in Lushan City’s compensation scheme",
@@ -487,7 +535,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r227.services_channels.lushan-claims",
@@ -505,7 +561,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "庐山市旅游消费纠纷的两种提交方式",
       "title_en": "Two ways to submit a Lushan City tourism complaint",
@@ -547,7 +603,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r227.services_channels.lushan-exclusion",
@@ -565,7 +629,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "庐山市已在第三方平台投诉的先行赔付限制",
       "title_en": "Prior complaints on another platform in Lushan City",
@@ -607,7 +671,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r233.services_channels.great-wall-xr",
@@ -625,7 +697,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "秦皇岛山海关中国长城博物馆的XR互动剧场",
       "title_en": "Finding the XR theatre at Shanhaiguan’s Great Wall museum",
@@ -670,7 +742,15 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r233.services_channels.old-town-fair",
@@ -733,7 +813,8 @@
       "needs_recheck_fields": [
         "applicability.conditions",
         "structured_facts"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r234.services_channels.garden-locker",
@@ -751,7 +832,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "湛江中澳友谊花园临时储物柜",
       "title_en": "Lockers at Zhanjiang’s China–Australia Friendship Garden",
@@ -793,7 +874,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r234.services_channels.garden-umbrella",
@@ -811,7 +900,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "湛江中澳友谊花园遇雨在哪里租借雨伞",
       "title_en": "Umbrella rental at Zhanjiang’s visitor centre",
@@ -853,7 +942,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     }
   ]
 }

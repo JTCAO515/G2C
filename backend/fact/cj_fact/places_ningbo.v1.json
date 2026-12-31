@@ -577,7 +577,18 @@
       "services_zh": "T2出发层27号门内海关离境退税验核、国际出发控制区宁波通商银行退税款审核发放",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.826667,
+          "lng": 121.461944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3243622",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",

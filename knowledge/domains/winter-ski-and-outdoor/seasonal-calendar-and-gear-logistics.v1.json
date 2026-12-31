@@ -107,7 +107,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "logistics.calendar.spring-rhododendron-and-summer-meadows",
@@ -115,7 +116,7 @@
       "subtopic": "seasonal_calendar_spring_summer",
       "cities": [
         "diqing",
-        "garze",
+        "ganzi",
         "aba",
         "pingxiang",
         "yili"
@@ -191,7 +192,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "logistics.calendar.autumn-foliage-and-dry-season-peaks",
@@ -200,7 +202,7 @@
       "cities": [
         "altay",
         "aba",
-        "garze",
+        "ganzi",
         "diqing"
       ],
       "evidence_type": "official_fact",
@@ -275,7 +277,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "logistics.rail.12306-ski-convenience-and-express",
@@ -293,7 +296,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "铁路雪具便利行与雪具快运：随身三边和、同车上限与寄递长度",
       "title_en": "Rail ski services: carry-on dimensions, onboard limits and shipping length",
@@ -387,7 +390,15 @@
         "cre_ski_express_beijing_chongli_official_tariff_cny",
         "ski_convenience_service.booking_cutoff",
         "ski_convenience_service.free_cancel_cutoff"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+      }
     },
     {
       "id": "logistics.air.chinese-airlines-ski-baggage-rules",
@@ -400,7 +411,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "中国四大航（国航/东航/南航/海航）雪具与体育器材航空托运尺寸、免费额与收费规则实核",
       "title_en": "Major Chinese Airlines (Air China, China Eastern, China Southern, Hainan) — Ski & Sports Baggage Rules",
@@ -475,7 +486,15 @@
         "verified_spring_airlines_or_lowcost_ski_fees_cny",
         "route_specific_fees",
         "cabin_carryon_allowed_for_skis"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+      }
     },
     {
       "id": "logistics.security.powerbank-3c-gas-canister-and-poles",
@@ -488,7 +507,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "民航2025–2026充电宝3C新规与民航/铁路12306户外气罐、登山杖、冰爪禁限运红线",
       "title_en": "China Flight & Rail Security Bans (2025–2026) — CAAC 3C Power Bank Rule, Gas Canisters, Trekking Poles & Crampons",
@@ -567,7 +586,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+      }
     },
     {
       "id": "logistics.gear.ski-resort-rental-standards",
@@ -660,7 +687,8 @@
       "needs_recheck_fields": [
         "verified_standard_daily_rental_prices_cny",
         "verified_deposit_amounts_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "logistics.gear.trekking-supply-hubs-and-legitimate-rental",
@@ -748,7 +776,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_hub_rental_price_list_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "logistics.compliance.illegal-traverses-wild-routes-redlines",
@@ -756,7 +785,7 @@
       "subtopic": "illegal_wild_traverses_redlines",
       "cities": [
         "xian",
-        "garze",
+        "ganzi",
         "diqing",
         "tibet",
         "altay",
@@ -766,7 +795,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "自然保护区穿越限制与鳌太线、稻城亚丁执法案例",
       "title_en": "Nature reserve access restrictions and Ao-Tai and Daocheng Yading cases",
@@ -857,7 +886,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "local_trail_access"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+      }
     },
     {
       "id": "logistics.compliance.paid-rescue-tourism-law-art82",
@@ -866,7 +903,7 @@
       "cities": [
         "huangshan",
         "aba",
-        "garze",
+        "ganzi",
         "diqing",
         "nationwide"
       ],
@@ -874,7 +911,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "户外遇险救助与个人费用承担：旅游法第八十二条",
       "title_en": "Outdoor rescue and personal expenses under Article 82 of the Tourism Law",
@@ -957,7 +994,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "local_rescue_cost_rules"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+      }
     },
     {
       "id": "logistics.community.ski-shipping-boots-and-holiday-crowds",
@@ -1042,7 +1087,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_sf_express_ski_tariff_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

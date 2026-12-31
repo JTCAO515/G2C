@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "沈家湾码头｜能否直达普陀山",
       "title_en": "Shenjiawan Pier · Getting to Mount Putuo",
@@ -73,7 +73,15 @@
         "sources",
         "applicability.conditions",
         "structured_facts.details"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_f216.transport.yanwoshan-car",
@@ -92,7 +100,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "燕窝山至沈家湾｜随车旅客船票",
       "title_en": "Yanwoshan to Shenjiawan · Car ferry tickets",
@@ -144,7 +152,15 @@
         "sources",
         "applicability.conditions",
         "structured_facts.details"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_f216.transport.nansha-bus",
@@ -163,7 +179,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "朱家尖南沙｜普陀客运中心观光巴士",
       "title_en": "Nansha, Zhujiajian · Sightseeing bus from Putuo",
@@ -215,7 +231,15 @@
         "sources",
         "applicability.conditions",
         "structured_facts.details"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

@@ -20,7 +20,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海酒店能否用出入境签发的回执登记",
       "title_en": "Checking into a Shanghai hotel with an Exit-Entry receipt",
@@ -62,7 +62,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r15.policies_safety.sh-hotel-no-id",
@@ -80,7 +88,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海酒店只有模糊的护照照片怎么办",
       "title_en": "Unreadable passport copy at a Shanghai hotel",
@@ -122,7 +130,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r15.policies_safety.sh-private-lost-registration",
@@ -140,7 +156,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "住上海朋友家，丢证后怎样申报或补打住宿登记表",
       "title_en": "Staying with friends in Shanghai after document loss",
@@ -182,7 +198,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r15.policies_safety.rail-after-boarding-id",
@@ -200,7 +224,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "列车开动后才丢购票证件，出站前先办什么",
       "title_en": "Booking ID lost aboard a mainland train",
@@ -242,7 +266,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r15.policies_safety.rail-overlap-refund",
@@ -260,7 +292,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "已经补过火车票，找回身份材料后怎样申请退款",
       "title_en": "Request a refund for a replacement rail fare",
@@ -302,7 +334,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r15.policies_safety.bj-coach-manual",
@@ -320,7 +360,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京省际汽车站读不出护照报失证明",
       "title_en": "Passport loss certificate unreadable at a Beijing coach terminal",
@@ -362,7 +402,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r15.policies_safety.hna-domestic-reissue",
@@ -380,7 +428,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "换发新护照后乘海航国内航班，酒店登记回执够吗",
       "title_en": "Check a Hainan Airlines domestic booking after passport replacement",
@@ -428,7 +476,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r15.policies_safety.sz-reissue-photo",
@@ -498,7 +554,8 @@
       ],
       "needs_recheck_fields": [
         "applicability.limitations"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r15.policies_safety.cn-stay-permit-reissue",
@@ -516,7 +573,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "新护照已经到手，原来是停留证件丢了怎么办",
       "title_en": "Replacing a lost mainland stay permit after getting a new passport",
@@ -558,7 +615,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r15.policies_safety.hk-child-endorsement",
@@ -576,7 +641,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港访客丢旧证后，未满十六岁转移签注谁签字",
       "title_en": "Transferring a Hong Kong visitor endorsement for a child after loss",
@@ -619,7 +684,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r15.policies_safety.bluecross-loss-evidence",
@@ -639,7 +712,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "补领旅行证件后，蓝十字索偿要留下哪些收据",
       "title_en": "Keep the right originals for a Blue Cross travel document claim",
@@ -687,7 +760,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     },
     {
       "id": "cdx_r15.policies_safety.smartgo-dual-replacement",
@@ -708,7 +789,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "蓝十字智易Go，临时和正式护照两笔都算吗",
       "title_en": "SmartGo GBA with both temporary and regular replacement fees",
@@ -751,7 +832,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in policies_safety (150d TTL)"
+      }
     }
   ]
 }

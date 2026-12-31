@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-14",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "南航国内到达，箱轮断了还没出提取区",
       "title_en": "Broken suitcase wheel at domestic baggage claim on China Southern",
@@ -63,7 +63,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-14",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.cz-bag-missing-on-arrival",
@@ -76,7 +84,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-14",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "南航国际到达，转盘停了还没拿到箱子",
       "title_en": "No bag after the last delivery on a China Southern international flight",
@@ -133,7 +141,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-14",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.cz-bag-tracing-no-sms",
@@ -146,7 +162,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-14",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "南航行李已报延误，境外号码没收到进度",
       "title_en": "Track a delayed China Southern bag without an SMS",
@@ -187,7 +203,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-14",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.cz-name-order-middle",
@@ -200,7 +224,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "南航票漏中间名、姓和名填反或拼错",
       "title_en": "Missing middle name, reversed names or a typo on a China Southern ticket",
@@ -242,7 +266,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.cz-passport-number-expiry",
@@ -255,7 +287,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "南航票护照号码或有效期打错，姓名正确",
       "title_en": "Wrong passport number or expiry on a China Southern booking",
@@ -299,7 +331,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.mu-slash-or-spelling",
@@ -312,7 +352,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "东航未用票，英文姓名分隔符错位",
       "title_en": "Surname split in the wrong place on an unused China Eastern ticket",
@@ -357,7 +397,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.rail-itinerary-gone",
@@ -370,7 +418,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "火车行程单丢了，手机也找不到截图",
       "title_en": "Lost your railway itinerary and screenshot",
@@ -417,7 +465,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.rail-notice-no-sms",
@@ -430,7 +486,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "境外手机没收到火车停运或换座短信",
       "title_en": "Check for a cancellation or seat change without a railway text",
@@ -477,7 +533,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.rail-wrong-stop-inside",
@@ -490,7 +554,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "提前下错火车站，还在闸机内",
       "title_en": "Got off at the wrong station and still inside the gates",
@@ -532,7 +596,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.rail-on-wrong-train",
@@ -545,7 +617,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "上错火车了，这趟也到目的地",
       "title_en": "On the wrong train but it also stops at your destination",
@@ -587,7 +659,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.rail-counter-error-now",
@@ -600,7 +680,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "售票窗口刚买完就发现车站选错",
       "title_en": "Spotted the wrong station while still at the ticket window",
@@ -642,7 +722,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.rail-delay-before-first-leg",
@@ -655,7 +743,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "首趟晚点，赶不上末班接续车，还没上第一趟",
       "title_en": "First train delayed and the last connection is at risk before boarding",
@@ -698,7 +786,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.ca-missed-last-connection",
@@ -711,7 +807,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "国航前段晚到，错过最后一班联程航班",
       "title_en": "Missed the last onward Air China flight after a late arrival",
@@ -767,7 +863,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.ca-protect-return",
@@ -780,7 +884,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "国航去程赶不上，还想保留回程",
       "title_en": "Cannot make the outbound Air China flight but still need the return",
@@ -831,7 +935,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.ca-oversold-overnight",
@@ -844,7 +956,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "国航超售没上成飞机，安排到明天",
       "title_en": "Bumped from an oversold Air China flight until tomorrow",
@@ -892,7 +1004,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.ca-diversion-meals",
@@ -905,7 +1025,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "国航因天气备降，餐宿该找谁",
       "title_en": "Air China weather diversion and overnight arrangements",
@@ -956,7 +1076,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.ca-downgrade-choice",
@@ -969,7 +1097,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "国航值机时被降舱，要不要接受",
       "title_en": "Offered a lower cabin at Air China check-in",
@@ -1020,7 +1148,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.mu-boarding-pass-reissue",
@@ -1033,7 +1169,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "东航网上值机后登机牌丢了或没打印",
       "title_en": "Lost or never printed your China Eastern boarding pass",
@@ -1077,7 +1213,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.mu-gate-pending",
@@ -1090,7 +1234,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-14",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "东航登机口写着待定，没收到更新",
       "title_en": "China Eastern gate still says pending and no update arrived",
@@ -1135,7 +1279,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-14",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.cz-delay-certificate",
@@ -1148,7 +1300,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-14",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "南航延误或取消，离开机场后补证明",
       "title_en": "Get proof of a China Southern delay or cancellation after leaving",
@@ -1194,7 +1346,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-14",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.pkx-three-way-call",
@@ -1207,7 +1367,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-14",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "北京大兴机场听不懂换乘指引",
       "title_en": "Ask for a three-way interpretation call at Beijing Daxing",
@@ -1257,7 +1417,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-14",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.ckg-north-rail-language",
@@ -1270,7 +1438,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-14",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "重庆北站买票卡住，找双语志愿服务站",
       "title_en": "Get bilingual booking help at Chongqing North railway station",
@@ -1318,7 +1486,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-14",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.sz-metro-translation",
@@ -1331,7 +1507,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-14",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "深圳地铁闸机卡住，向站员借助翻译机",
       "title_en": "Ask for translation help at three Shenzhen Metro stations",
@@ -1378,7 +1554,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-14",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.pvg-offline-hotel-route",
@@ -1391,7 +1575,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-14",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "浦东机场落地断网，联系不上酒店接车",
       "title_en": "Offline at Pudong and unable to reach your hotel pickup",
@@ -1442,7 +1626,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-14",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.rail-bag-short-at-pickup",
@@ -1455,7 +1647,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-14",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "铁路托运行李领取时发现少件或破损",
       "title_en": "Missing contents or damage at railway baggage pickup",
@@ -1496,7 +1688,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-14",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.rail-bag-overdue-onward",
@@ -1509,7 +1709,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-14",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "铁路托运行李逾期，人要先去下一城",
       "title_en": "An overdue checked railway bag and an onward journey",
@@ -1553,7 +1753,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-14",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.rail-interruption-proof",
@@ -1566,7 +1774,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "列车中途停驶，后续行程需要证明",
       "title_en": "Ask for written proof when railway service is interrupted",
@@ -1607,7 +1815,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_r.services_channels.rail-invoice-file-gone",
@@ -1620,7 +1836,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-12",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "铁路电子发票邮件丢了，怎么找回",
       "title_en": "Recover a railway e-invoice after deleting the email",
@@ -1662,7 +1878,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-12",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     }
   ]
 }

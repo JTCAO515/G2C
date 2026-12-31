@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "上海虹桥高铁到达后，东航空铁联运服务站搬到哪里",
       "title_en": "China Eastern’s new Hongqiao rail-air service desk",
@@ -65,7 +65,15 @@
         "长三角空铁联运服务站",
         "虹桥枢纽",
         "东航"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t248.transport.station_night",
@@ -78,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "新虹桥空铁联运站夜间去浦东T1，国际补托运在哪里",
       "title_en": "Late baggage drop at Pudong T1 from the new rail-air desk",
@@ -128,7 +136,15 @@
         "虹桥枢纽B1",
         "浦东T1",
         "东航空铁联运"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     },
     {
       "id": "cdx_t248.transport.cz_rail",
@@ -141,7 +157,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-02-28",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "南航空铁联运用护照购票，火车段要带订单号吗",
       "title_en": "China Southern rail-air tickets with a passport",
@@ -191,7 +207,15 @@
         "南航空铁联运",
         "人工核验",
         "订单号"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in transport (150d TTL)"
+      }
     }
   ]
 }

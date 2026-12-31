@@ -73,7 +73,8 @@
       "tags": [
         "上海民政博物馆",
         "Shanghai Civil Affairs Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a28.booking_rules.civil-guide",
@@ -142,7 +143,8 @@
       "tags": [
         "上海民政博物馆",
         "Shanghai Civil Affairs Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a28.booking_rules.bortala-pass",
@@ -211,7 +213,8 @@
       "tags": [
         "博州博物馆",
         "Bortala Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a28.booking_rules.bortala-group",
@@ -280,7 +283,8 @@
       "tags": [
         "博州博物馆",
         "Bortala Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a28.booking_rules.suzhou-bay",
@@ -349,7 +353,8 @@
       "tags": [
         "苏州湾博物馆",
         "Suzhou Bay Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a28.booking_rules.nanshan-night",
@@ -418,7 +423,8 @@
       "tags": [
         "南山博物馆",
         "Nanshan Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a28.booking_rules.tianhe-desk",
@@ -489,7 +495,8 @@
       "tags": [
         "天河区博物馆",
         "Tianhe District Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a28.booking_rules.jinghong-walk",
@@ -558,7 +565,8 @@
       "tags": [
         "西双版纳傣族自治州民族博物馆",
         "Xishuangbanna Ethnic Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a28.booking_rules.bachu-slot",
@@ -627,7 +635,8 @@
       "tags": [
         "巴楚博物馆",
         "Bachu Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a28.booking_rules.slips-holiday",
@@ -706,7 +715,8 @@
       "tags": [
         "银雀山汉墓竹简博物馆",
         "Yinqueshan Han Tomb Bamboo Slips Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a28.booking_rules.jewels-id",
@@ -777,7 +787,8 @@
       "tags": [
         "上海博物馆东馆",
         "Shanghai Museum East"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

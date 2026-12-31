@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "支付宝绑定境外银行卡全流程（支持卡组织与实名核验）",
       "title_en": "Linking International Bank Cards to Alipay (Supported Networks & Passport Verification)",
@@ -90,7 +90,15 @@
       "needs_recheck_fields": [
         "supported_networks",
         "official_english_hotline"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "services_channels.payments.wechat-pay-foreign-card-binding",
@@ -103,7 +111,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "微信支付（Weixin Pay）绑定境外银行卡流程与支持卡组织",
       "title_en": "Linking International Bank Cards to WeChat Pay (Weixin Pay)",
@@ -172,7 +180,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "first_time_promo_fee_waiver"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "services_channels.payments.200-rmb-fee-waiver-rule",
@@ -185,7 +201,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "支付宝/微信外卡支付单笔 ≤ ¥200 免 3% 手续费规则详解",
       "title_en": "Alipay & WeChat Pay Foreign Card 3% Fee Waiver Rule (≤ RMB 200 per Transaction)",
@@ -243,7 +259,15 @@
       "needs_recheck_fields": [
         "fee_free_threshold_cny",
         "fee_rate_above_threshold_pct"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "services_channels.payments.split-payment-200-rmb-tips",
@@ -319,7 +343,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.payments.pboc-transaction-limits-tiers",
@@ -332,7 +357,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "外籍移动支付单笔/年累计交易限额（央行监管上限与平台实操差异）",
       "title_en": "Foreign Mobile Payment Limits: PBOC Regulatory Ceiling vs. Platform-Specific Caps",
@@ -393,7 +418,15 @@
       ],
       "needs_recheck_fields": [
         "platform_wechat_practical_single_cap_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "services_channels.payments.p2p-personal-qr-restrictions",
@@ -462,7 +495,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.payments.declined-card-fraud-block-troubleshooting",
@@ -533,7 +567,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.payments.refunds-fx-and-chargeback-rules",
@@ -546,7 +581,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "外卡移动支付退款、手续费与交易争议",
       "title_en": "Foreign card refunds, transaction fees and payment disputes",
@@ -596,7 +631,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "alipay_3pct_fee_refund_policy"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "services_channels.payments.atm-cash-withdrawal-and-dcc",
@@ -672,7 +715,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "local_atm_operator_fee_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.payments.cash-exchange-customs-and-reexchange",
@@ -685,7 +729,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "外币兑换、出入境携带现金限额及离境未用完人民币兑回规则",
       "title_en": "Currency Exchange, Customs Cash Carrying Limits & Re-Exchanging Unused RMB Before Departure",
@@ -741,7 +785,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "services_channels.payments.ecny-digital-rmb-foreigners",
@@ -826,7 +878,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "services_channels.payments.metro-contactless-tap-and-city-passes",
@@ -840,7 +893,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "北京/上海地铁外卡直刷过闸与 Beijing Pass / Shanghai Pass 实体预付卡（含 TourCard 说明）",
       "title_en": "Beijing & Shanghai Metro Contactless Foreign Card Tap-to-Ride, City Passes & Legacy TourCard Context",
@@ -926,7 +979,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     }
   ]
 }

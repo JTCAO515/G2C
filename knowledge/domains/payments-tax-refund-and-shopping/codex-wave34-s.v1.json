@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "大陆 Apple 网店信用卡范围",
       "title_en": "Apple mainland online card eligibility",
@@ -65,7 +65,15 @@
       "tags": [
         "大陆 Apple 网店信用卡范围",
         "Apple mainland online card eligibility"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s35.payments_tax_shopping.apple-alipay",
@@ -128,7 +136,8 @@
       "tags": [
         "Apple 支付宝补付",
         "Apple Alipay payment retry"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s35.payments_tax_shopping.apple-wechat",
@@ -141,7 +150,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Apple 微信支付失败",
       "title_en": "Apple WeChat checkout failure",
@@ -192,7 +201,15 @@
       "tags": [
         "Apple 微信支付失败",
         "Apple WeChat checkout failure"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s35.payments_tax_shopping.apple-wire",
@@ -205,7 +222,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Apple 个人转账限制",
       "title_en": "Apple personal transfer restrictions",
@@ -255,7 +272,15 @@
       "tags": [
         "Apple 个人转账限制",
         "Apple personal transfer restrictions"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s35.payments_tax_shopping.apple-check",
@@ -268,7 +293,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "Apple 付款电话核实",
       "title_en": "Verifying an Apple payment call",
@@ -318,7 +343,15 @@
       "tags": [
         "Apple 付款电话核实",
         "Verifying an Apple payment call"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s35.payments_tax_shopping.sony-register",
@@ -331,7 +364,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "索尼中国影像产品延保",
       "title_en": "Sony China imaging warranty extension",
@@ -381,7 +414,15 @@
       "tags": [
         "索尼中国影像产品延保",
         "Sony China imaging warranty extension"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s35.payments_tax_shopping.sony-region",
@@ -394,7 +435,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "索尼中国三包地区",
       "title_en": "Sony China service territory",
@@ -444,7 +485,15 @@
       "tags": [
         "索尼中国三包地区",
         "Sony China service territory"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s35.payments_tax_shopping.xiaomi-model",
@@ -457,7 +506,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "小米15 Ultra跨区服务",
       "title_en": "Xiaomi 15 Ultra cross-market service",
@@ -507,7 +556,15 @@
       "tags": [
         "小米15 Ultra跨区服务",
         "Xiaomi 15 Ultra cross-market service"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s35.payments_tax_shopping.ups-phone",
@@ -520,7 +577,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "UPS 二手手机电池条件",
       "title_en": "UPS used phone battery rules",
@@ -572,7 +629,15 @@
       "tags": [
         "UPS 二手手机电池条件",
         "UPS used phone battery rules"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s35.payments_tax_shopping.ups-wh",
@@ -585,7 +650,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "UPS 电子设备运输核验",
       "title_en": "UPS device shipping checks",
@@ -637,7 +702,15 @@
       "tags": [
         "UPS 电子设备运输核验",
         "UPS device shipping checks"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s35.payments_tax_shopping.sf-device",
@@ -650,7 +723,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "顺丰国际电子产品收寄查询",
       "title_en": "SF International electronics acceptance",
@@ -700,7 +773,15 @@
       "tags": [
         "顺丰国际电子产品收寄查询",
         "SF International electronics acceptance"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s35.payments_tax_shopping.sf-declare",
@@ -713,7 +794,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "顺丰国际电子商品申报资料",
       "title_en": "SF International product details",
@@ -763,7 +844,15 @@
       "tags": [
         "顺丰国际电子商品申报资料",
         "SF International product details"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     }
   ]
 }

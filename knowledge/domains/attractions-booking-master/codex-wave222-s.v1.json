@@ -65,7 +65,8 @@
       "tags": [
         "东莞环境教育基地团体预约",
         "Dongguan environmental education group visit"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s222.booking_rules.haogang-tour",
@@ -128,7 +129,8 @@
       "tags": [
         "蚝岗遗址博物馆散客与免费讲解",
         "Haogang museum admission and tours"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s222.booking_rules.songmu-path",
@@ -191,7 +193,8 @@
       "tags": [
         "松木山水库环湖碧道夜间时段",
         "Songmushan Reservoir access"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -65,7 +65,8 @@
         "counter",
         "business_cards",
         "proxy_collection"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.cps27-correction",
@@ -126,7 +127,8 @@
         "contact",
         "transferable",
         "registration_fee_refundable"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.copper27-shuttle",
@@ -189,7 +191,8 @@
         "service",
         "venue_parking",
         "hall"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.intertextile27-shuttle",
@@ -259,14 +262,15 @@
         "linked_schedule_year",
         "verified_2027_departures",
         "scope"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.canton-wan-chai",
       "domain": "sourcing_and_trade_fairs",
       "subtopic": "overseas_buyer_badge",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "guangzhou"
       ],
       "evidence_type": "official_fact",
@@ -336,14 +340,15 @@
         "service",
         "local_checklist",
         "guide_session"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.canton-hk-change",
       "domain": "sourcing_and_trade_fairs",
       "subtopic": "overseas_buyer_badge",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "guangzhou"
       ],
       "evidence_type": "official_fact",
@@ -398,14 +403,15 @@
         "application",
         "alternative_pickup",
         "listed_change_fee_cny_per_card"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.canton-damaged-card",
       "domain": "sourcing_and_trade_fairs",
       "subtopic": "overseas_buyer_badge",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "guangzhou"
       ],
       "evidence_type": "official_fact",
@@ -466,7 +472,8 @@
         "damage_confirmation_required",
         "hk_verified_damage_fee",
         "complex_lost_or_forgotten"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.ecf35-card",
@@ -540,7 +547,8 @@
         "venue",
         "approved_pickup",
         "onsite_cards"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.canton-exhibit-release",
@@ -611,7 +619,8 @@
         "issuer",
         "gate_check",
         "next_session_confirmed"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.hand-carry-samples",
@@ -624,7 +633,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "展会拿到商业货样，自己带出境走哪个通道",
       "title_en": "Taking trade samples out of China in your luggage",
@@ -673,7 +682,15 @@
         "authority",
         "channel",
         "forms"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.sample-express-exclusions",
@@ -686,7 +703,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "样品报价很低就能用 C 类快件寄出吗",
       "title_en": "Does a low sample value guarantee Category C courier clearance?",
@@ -748,7 +765,15 @@
         "authority",
         "max_goods_value_cny",
         "export_exclusions"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.sample-express-file",
@@ -761,7 +786,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "expires_on": "2027-05-28",
       "update_cadence": "monthly",
       "title_zh": "已确认用 C 类快件寄样，只有发票够吗",
       "title_en": "Is an invoice enough for an approved Category C sample shipment?",
@@ -818,7 +843,15 @@
         "category",
         "filer",
         "documents"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-28",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+      }
     }
   ]
 }

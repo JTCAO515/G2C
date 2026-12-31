@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "小七孔世遗探险部落｜下雨时询问具体子项目",
       "title_en": "Xiaoqikong adventure activities — Checking individual activities in wet weather",
@@ -77,7 +77,15 @@
       "tags": [
         "小七孔世遗探险部落",
         "Xiaoqikong adventure activities"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+      }
     },
     {
       "id": "cdx_a232.winter_ski_and_outdoor.shuichun-river",
@@ -90,7 +98,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "荔波樟江风景名胜区｜水春河漂流与小七孔的区别",
       "title_en": "Libo Zhangjiang Scenic Area — Which area is Shuichun River in?",
@@ -147,7 +155,15 @@
       "tags": [
         "荔波樟江风景名胜区",
         "Libo Zhangjiang Scenic Area"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+      }
     },
     {
       "id": "cdx_a232.winter_ski_and_outdoor.wolong-endpoint",
@@ -160,7 +176,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "小七孔卧龙谷｜漂游终点和起点相同吗",
       "title_en": "Wolong Valley in Xiaoqikong — Planning a pickup after rafting",
@@ -219,7 +235,15 @@
       "tags": [
         "小七孔卧龙谷",
         "Wolong Valley in Xiaoqikong"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+      }
     },
     {
       "id": "cdx_h234.winter_ski_and_outdoor.qishan-event",
@@ -232,7 +256,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "保定七山｜嘉年华研学与夜滑安排怎么核",
       "title_en": "Baoding Qishan: checking winter activities and night skiing",
@@ -291,7 +315,15 @@
         "涞源",
         "Qishan",
         "Laiyuan"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+      }
     }
   ]
 }

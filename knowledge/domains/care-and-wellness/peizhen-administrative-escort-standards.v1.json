@@ -89,7 +89,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.peizhen.allowed-administrative-positive-list",
@@ -163,7 +164,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.peizhen.clinical-redlines-negative-list",
@@ -241,7 +243,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.peizhen.personnel-qualifications-and-disclosure",
@@ -314,7 +317,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.peizhen.contract-price-transparency-and-privacy",
@@ -394,7 +398,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_market_hourly_rate_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.wayfinding.passport-realname-registration-and-kiosk-vs-window",
@@ -407,7 +412,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "外籍旅客在公立医院预约与建档：证件、线上渠道和人工窗口",
       "title_en": "Hospital Registration for Foreign Visitors: ID, Online Booking and Counters",
@@ -456,7 +461,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "hospital_specific_id_and_registration"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.wayfinding.guangzhou-health-portals-foreign-id-rules",
@@ -469,7 +482,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "广州“广州健康通”及广东“粤健通”对外国人永居证与普通护照的官方实名支持边界",
       "title_en": "Guangzhou 'Jiankangtong' & Guangdong 'Yuejiantong' Portals: Foreign Permanent Resident ID vs. Passport Rules",
@@ -527,7 +540,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.wayfinding.outpatient-step-by-step-flow-and-triage-desk",
@@ -540,7 +561,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "中国公立三甲医院院内门诊标准行政动线与导医台/分诊台使用常识",
       "title_en": "Step-by-Step Public Hospital Outpatient Workflow & Using Triage/Guidance Desks (Community Practical Guide)",
@@ -598,7 +619,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.wayfinding.anti-scalper-realname-booking-policy",
@@ -668,7 +697,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.wayfinding.emergency-120-vs-12345-12320-hotlines",
@@ -738,7 +768,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.wayfinding.bilingual-prep-kit-for-public-hospitals",
@@ -751,7 +782,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "外籍旅客前往中国公立医院前的非诊疗行政与语言沟通准备清单（社区实操经验）",
       "title_en": "Pre-Visit Non-Clinical Administrative & Language Prep Kit for Foreign Visitors at Chinese Public Hospitals",
@@ -803,7 +834,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     }
   ]
 }

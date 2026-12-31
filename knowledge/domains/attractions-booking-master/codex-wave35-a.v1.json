@@ -71,7 +71,8 @@
       "tags": [
         "嘉峪关关城景区",
         "Jiayuguan Pass"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a36.booking_rules.pass-guide",
@@ -140,7 +141,8 @@
       "tags": [
         "嘉峪关关城景区",
         "Jiayuguan Pass"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a36.booking_rules.pass-check",
@@ -208,7 +210,8 @@
       "tags": [
         "嘉峪关关城景区",
         "Jiayuguan Pass"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a36.booking_rules.volcano-last",
@@ -277,7 +280,8 @@
       "tags": [
         "腾冲火山公园",
         "Tengchong Volcano Park"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a36.booking_rules.rehai-return",
@@ -346,7 +350,8 @@
       "tags": [
         "腾冲热海",
         "Tengchong Rehai"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a36.booking_rules.wetland-road",
@@ -415,7 +420,8 @@
       "tags": [
         "北海湿地",
         "Beihai Wetland"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a36.booking_rules.heshun-stops",
@@ -483,7 +489,8 @@
       "tags": [
         "和顺古镇",
         "Heshun Old Town"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a36.booking_rules.museum-call",
@@ -551,7 +558,8 @@
       "tags": [
         "腾冲博物馆",
         "Tengchong Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a36.booking_rules.kline-return",
@@ -620,7 +628,8 @@
       "tags": [
         "郑开旅游K线",
         "Zhengzhou–Kaifeng Tourist K Line"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a36.booking_rules.dragon-boat",
@@ -690,7 +699,8 @@
       "tags": [
         "龙宫风景名胜区",
         "Dragon Palace"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a36.booking_rules.yunfeng",
@@ -758,7 +768,8 @@
       "tags": [
         "云峰景区",
         "Yunfeng"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a36.booking_rules.tianlong",
@@ -826,7 +837,8 @@
       "tags": [
         "天龙屯堡景区",
         "Tianlong Tunpu"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "M+博物馆 拍照与录像",
       "title_en": "Photography and video at M+",
@@ -70,7 +70,15 @@
       "tags": [
         "M+博物馆",
         "M+"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a29.experiences_nightlife_family.camera-bag",
@@ -83,7 +91,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港故宫文化博物馆 相机背包尺寸",
       "title_en": "Camera backpack size at Hong Kong Palace Museum",
@@ -142,7 +150,15 @@
       "tags": [
         "香港故宫文化博物馆",
         "Hong Kong Palace Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a29.experiences_nightlife_family.coach-portraits",
@@ -155,7 +171,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "香港铁路博物馆 旧车厢人像摄影",
       "title_en": "Portrait sessions in historical coaches at Hong Kong Railway Museum",
@@ -211,7 +227,15 @@
       "tags": [
         "香港铁路博物馆",
         "Hong Kong Railway Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a29.experiences_nightlife_family.race-film",
@@ -224,7 +248,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "澳门大赛车博物馆 赛车短片取景",
       "title_en": "Filming racing displays at Macao Grand Prix Museum",
@@ -279,7 +303,15 @@
       "tags": [
         "澳门大赛车博物馆",
         "Macao Grand Prix Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a29.experiences_nightlife_family.stroller",
@@ -292,7 +324,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "博州博物馆 婴儿车借用",
       "title_en": "Borrowing a stroller at Bortala Museum",
@@ -348,7 +380,15 @@
       "tags": [
         "博州博物馆",
         "Bortala Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a29.experiences_nightlife_family.remote",
@@ -361,7 +401,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "从化区博物馆 展厅遥控拍摄",
       "title_en": "Remote photography at Conghua Museum",
@@ -417,7 +457,15 @@
       "tags": [
         "从化区博物馆",
         "Conghua Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a29.experiences_nightlife_family.luohu-sign",
@@ -430,7 +478,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "罗湖区文化馆 普通展览录像",
       "title_en": "Filming regular exhibitions at Luohu Cultural Centre",
@@ -485,7 +533,15 @@
       "tags": [
         "罗湖区文化馆",
         "Luohu Cultural Centre"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a29.experiences_nightlife_family.drone",
@@ -498,7 +554,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "嘉峪关文物景区 日间航拍",
       "title_en": "Daytime aerial photography at Jiayuguan Heritage Area",
@@ -553,7 +609,15 @@
       "tags": [
         "嘉峪关文物景区",
         "Jiayuguan Heritage Area"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a29.experiences_nightlife_family.garden-photo",
@@ -566,7 +630,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "拙政园 园内取景",
       "title_en": "Garden photography at Humble Administrator’s Garden",
@@ -622,7 +686,15 @@
       "tags": [
         "拙政园",
         "Humble Administrator’s Garden"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a29.experiences_nightlife_family.outside-drone",
@@ -635,7 +707,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "苏州科技馆 馆外公区与展厅",
       "title_en": "Outdoor and gallery equipment at Suzhou Science Museum",
@@ -690,7 +762,15 @@
       "tags": [
         "苏州科技馆",
         "Suzhou Science Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a29.experiences_nightlife_family.live",
@@ -703,7 +783,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "苏州博物馆本馆 展厅直播器材",
       "title_en": "Livestream equipment at Suzhou Museum main site",
@@ -758,7 +838,15 @@
       "tags": [
         "苏州博物馆本馆",
         "Suzhou Museum main site"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a29.experiences_nightlife_family.camera",
@@ -771,7 +859,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "北京艺术中心 参观携带相机",
       "title_en": "Cameras on a building visit at Beijing Performing Arts Centre",
@@ -827,7 +915,15 @@
       "tags": [
         "北京艺术中心",
         "Beijing Performing Arts Centre"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     }
   ]
 }

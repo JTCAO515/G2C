@@ -71,7 +71,8 @@
         "陶寺遗址博物馆",
         "Taosi Museum",
         "团体预约"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t223.booking_rules.taosi_park",
@@ -134,7 +135,8 @@
         "陶寺国家考古遗址公园",
         "陶寺天文考古馆",
         "Taosi"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t223.booking_rules.concert_lf",
@@ -197,7 +199,8 @@
         "洪洞大槐树",
         "云丘山",
         "山西演唱会"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

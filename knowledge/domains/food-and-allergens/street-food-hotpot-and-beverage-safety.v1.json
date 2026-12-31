@@ -17,7 +17,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "川渝牛油火锅底料风险与鸳鸯锅沸腾溅汤交叉污染实操",
       "title_en": "Hotpot Base Risks: Beef Tallow (牛油) & Yuanyang Split-Pot Splashing Cross-Contamination",
@@ -75,7 +75,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_allergens.street_hotpot.hotpot-dipping-bar-allergens",
@@ -88,7 +96,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "火锅自助小料台高危过敏原集中区：芝麻酱、花生碎、沙茶酱与公勺交叉污染",
       "title_en": "Hotpot Dipping Sauce Bar Allergens: Sesame Paste, Crushed Peanuts, Shacha Sauce & Shared Ladle Cross-Contact",
@@ -145,7 +153,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_allergens.street_hotpot.hotpot-cooking-temp-and-raw-cooked-separation",
@@ -158,7 +174,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "火锅涮煮防食源性疾病规范：肉类内脏彻底熟透（≥70℃）、生熟公筷分离与慎选异常漂白食材",
       "title_en": "Hotpot Pathogen Prevention: Thorough Cooking (≥70°C), Raw/Cooked Chopstick Separation & Avoiding Suspicious Offal",
@@ -217,7 +233,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_allergens.street_hotpot.milk-tea-lactose-vs-milk-protein-creamer",
@@ -230,7 +254,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "中国奶茶关键科学辨析：乳糖不耐受 vs 牛奶蛋白过敏，以及“植脂末（奶精）”暗藏酪蛋白酸钠陷阱",
       "title_en": "Milk Tea Science Trap: Lactose Intolerance vs. Milk Protein Allergy, and Hidden Sodium Caseinate in 'Non-Dairy Creamer'",
@@ -289,7 +313,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-02-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_allergens.street_hotpot.new-tea-chains-cheese-foam-and-allergen-disclosures",
@@ -302,7 +334,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "头部新茶饮与咖啡连锁过敏原实操：喜茶/霸王茶姬/瑞幸配料公示、芝士奶盖与坚果/杏仁小料",
       "title_en": "Major Tea & Coffee Chains (Heytea, Chagee, Luckin, Starbucks China): Allergen Disclosures, Cheese Foam & Nut Toppings",
@@ -380,7 +412,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "seasonal_beverage_menu_allergens"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_allergens.street_hotpot.tea-coffee-customization-and-ice-safety",
@@ -393,7 +433,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-06-27",
+      "expires_on": "2027-12-29",
       "update_cadence": "semiannual",
       "title_zh": "现制茶饮点单实操密码：控糖/去冰卫生评估、强茶底咖啡因提示与街头冰饮避坑",
       "title_en": "Beverage Ordering Codes in China: Sugar/Ice Customization, High-Caffeine Tea Lattes & Street-Stall Ice Caution",
@@ -451,7 +491,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-06-27",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_allergens.street_hotpot.street-bbq-skewers-seasoning-and-cooking",
@@ -464,7 +512,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "seasonal",
       "title_zh": "中式烧烤与夜市撸串安全图谱：烤熟煮透防血丝、优先持证电烤/正规门店与干料花生芝麻过敏",
       "title_en": "Chinese Street BBQ & Skewers Safety: Thorough Cooking, Licensed Stalls Over Open Carts & Peanut/Sesame Spice Rubs",
@@ -529,7 +577,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_allergens.street_hotpot.crayfish-food-safety-and-shellfish-allergy",
@@ -546,7 +602,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "seasonal",
       "title_zh": "小龙虾安全食用与甲壳类过敏红线：拒食死虾、100℃充分烹煮、去头去虾线及异常肌肉酸痛即刻就医",
       "title_en": "Crayfish (小龙虾) Safety & Crustacean Allergy: Avoid Dead Crayfish, Boil 15+ Min, Skip Heads & Recognize Warning Signs",
@@ -607,7 +663,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_allergens.street_hotpot.raw-marinated-seafood-chaoshan-shengyan",
@@ -626,7 +690,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "seasonal",
       "title_zh": "潮汕生腌与醉虾醉蟹高风险预警：副溶血性弧菌、寄生虫与“高度白酒/蒜醋不能杀菌”真相",
       "title_en": "High-Risk Warning on Raw Marinated Seafood (潮汕生腌 / Drunken Crab & Shrimp): Vibrio, Parasites & Why Alcohol/Garlic Do NOT Sterilize",
@@ -692,7 +756,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_allergens.street_hotpot.night-market-hygiene-and-who-five-keys",
@@ -705,7 +777,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "夜市饮食风险核查与世界卫生组织食品安全五要点",
       "title_en": "Night Market Food Risks and WHO’s Five Keys to Safer Food",
@@ -765,7 +837,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_allergens.street_hotpot.tap-water-ice-and-cut-fruit-safety",
@@ -778,7 +858,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "在华饮水、冰块与生鲜蔬果安全规范：切忌直饮自来水、优先密封瓶装水/开水与自剥皮水果",
       "title_en": "Drinking Water, Ice & Fresh Produce Safety in China: No Tap Water, Sealed/Boiled Water Only & Peel-Your-Own Fruit",
@@ -833,7 +913,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_allergens.street_hotpot.gi-adaptation-and-non-medical-care-escalation",
@@ -846,7 +934,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-29",
       "update_cadence": "quarterly",
       "title_zh": "外籍旅客在华肠胃适应饮食节奏实操与就医升级红线（非医疗诊疗指南）",
       "title_en": "Traveler's Stomach Adaptation Habits in China & When to Seek Professional Medical Care (Non-Medical Guide)",
@@ -912,7 +1000,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "food_allergens.street_hotpot.china-food-safety-ratings-bright-kitchen-and-12315",
@@ -925,7 +1021,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "上海餐饮食品安全分级与投诉渠道核查",
       "title_en": "Shanghai Restaurant Food Safety Ratings and Reporting",
@@ -980,7 +1076,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "local_hotline_languages"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     }
   ]
 }

@@ -72,7 +72,8 @@
       "tags": [
         "伊犁州博物馆",
         "Ili Prefecture Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a91.booking_rules.ili_group_tour",
@@ -144,7 +145,8 @@
       "tags": [
         "伊犁州博物馆",
         "Ili Prefecture Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a91.booking_rules.han_princess_group",
@@ -214,7 +216,8 @@
       "tags": [
         "伊宁市汉家公主纪念馆",
         "Han Princess Memorial Hall in Yining"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a91.booking_rules.han_princess_family",
@@ -286,7 +289,8 @@
       "tags": [
         "伊宁市汉家公主纪念馆",
         "Han Princess Memorial Hall in Yining"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a91.booking_rules.ningbo_bang_entry",
@@ -356,7 +360,8 @@
       "tags": [
         "宁波帮博物馆",
         "Ningbo Bang Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a91.booking_rules.ningbo_bang_guides",
@@ -426,7 +431,8 @@
       "tags": [
         "宁波帮博物馆",
         "Ningbo Bang Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a91.booking_rules.nbm_late_visit",
@@ -509,7 +515,8 @@
       "tags": [
         "宁波博物馆",
         "Ningbo Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a91.booking_rules.nbm_visit_cost",
@@ -579,7 +586,8 @@
       "tags": [
         "宁波博物馆",
         "Ningbo Museum"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

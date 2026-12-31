@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "健达缤纷乐换成轻脆怡，能避开榛子或大豆吗？",
       "title_en": "Does switching from Kinder Bueno to Tronky avoid hazelnuts or soy?",
@@ -93,7 +93,15 @@
         "structured_facts.shared_line_status",
         "structured_facts.declared_allergens_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.ambrosial-mango-oats",
@@ -106,7 +114,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "安慕希“甜郁芒果”也加了燕麦吗？",
       "title_en": "Why check the grain ingredients in Ambrosial mango yogurt?",
@@ -170,7 +178,15 @@
         "structured_facts.documented_components_zh",
         "structured_facts.shared_line_status",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.shuhua-skim-milk",
@@ -183,7 +199,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "舒化“0乳糖、0脂肪”是植物饮料吗？",
       "title_en": "Is SHUHUA zero-lactose skim milk a plant drink?",
@@ -248,7 +264,15 @@
         "structured_facts.documented_components_zh",
         "structured_facts.shared_line_status",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.minute-maid-fruit-milk",
@@ -261,7 +285,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "美汁源“果粒奶优”的水果口味也有奶吗？",
       "title_en": "Is Minute Maid 果粒奶优 a fruit juice or a milk drink?",
@@ -327,7 +351,15 @@
         "structured_facts.documented_components_zh",
         "structured_facts.shared_line_status",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.hk-honey-aroma-tea",
@@ -340,7 +372,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "香港淳茶舍的“蜜香紅茶”是加了蜂蜜吗？",
       "title_en": "Does 蜜香 on this Hong Kong black tea mean added honey?",
@@ -410,7 +442,15 @@
         "structured_facts.shared_line_status",
         "structured_facts.volume_ml",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.hk-palmiers-factory",
@@ -423,7 +463,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "糖不甩蝴蝶酥里实际用了什么？“厂房也处理”又是什么意思？",
       "title_en": "Hong Kong palmiers · Which ingredients are in the pastry and which are factory warnings?",
@@ -499,7 +539,15 @@
         "structured_facts.facility_notice_scope",
         "structured_facts.pack_pieces",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.hk-nissin-tonkotsu",
@@ -512,7 +560,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "香港出前一丁豬骨濃湯杯麵，拿掉香油包能避开猪肉或海鲜吗？",
       "title_en": "Can I avoid pork or seafood by skipping the oil in this Hong Kong noodle cup?",
@@ -591,7 +639,15 @@
         "structured_facts.net_weight_g",
         "structured_facts.declared_allergens_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.hk-nissin-beef",
@@ -604,7 +660,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "香港出前一丁韓式牛骨湯碗麵的蛋和奶分别藏在哪？",
       "title_en": "Where are the milk and egg in this Korean beef noodle bowl?",
@@ -683,7 +739,15 @@
         "structured_facts.net_weight_g",
         "structured_facts.declared_allergens_en",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.mainland-shared-line-wording",
@@ -696,7 +760,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "monthly",
       "title_zh": "“含有花生”“可能含有花生”“本生产线也加工花生”怎么区分？",
       "title_en": "What do the three peanut statements on a Chinese label mean?",
@@ -768,7 +832,15 @@
         "structured_facts.shared_line_status",
         "structured_facts.reference_sections",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.guifaxiang-mahua",
@@ -781,7 +853,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "天津十八街麻花表面有芝麻，里面还要查花生吗？",
       "title_en": "Tianjin mahua · What else is in the sesame twists?",
@@ -847,7 +919,15 @@
         "structured_facts.documented_components_zh",
         "structured_facts.shared_line_status",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.lianxianglou-egg-glaze",
@@ -860,7 +940,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "广州莲香楼月饼没有整颗蛋黄，饼面也要查蛋吗？",
       "title_en": "Guangzhou · Could a lotus mooncake without a yolk center still use egg?",
@@ -925,7 +1005,15 @@
         "structured_facts.documented_components_zh",
         "structured_facts.shared_line_status",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.yeshouhe-mooncake-fat",
@@ -938,7 +1026,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "苏州叶受和的甜月饼一定用植物油起酥吗？",
       "title_en": "Suzhou · Does a sweet Ye Shou He mooncake always use vegetable oil?",
@@ -1004,7 +1092,15 @@
         "structured_facts.documented_components_zh",
         "structured_facts.shared_line_status",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.taigu-cake-brand-recipes",
@@ -1017,7 +1113,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "同叫太谷饼，为何换个牌子又要问蜂蜜和鸡蛋？",
       "title_en": "Taigu cakes · Why recheck honey and egg when switching brands?",
@@ -1090,7 +1186,15 @@
         "structured_facts.documented_components_zh",
         "structured_facts.shared_line_status",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     },
     {
       "id": "cdx_f5.food_and_allergens.chengde-yida-hawthorn",
@@ -1103,7 +1207,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-12-30",
       "update_cadence": "quarterly",
       "title_zh": "承德的山楂果丹皮只是水果压成片吗？",
       "title_en": "Chengde · Are hawthorn rolls made from fruit alone?",
@@ -1168,7 +1272,15 @@
         "structured_facts.documented_components_zh",
         "structured_facts.shared_line_status",
         "sources"
-      ]
+      ],
+      "ttl_tier": "evergreen",
+      "ttl_governance": {
+        "tier": "evergreen",
+        "policy_days": 365,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+      }
     }
   ]
 }

@@ -19,7 +19,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "中国一线及新一线城市夜间地铁末班车规律、周末延时运营与夜间公交/网约车衔接",
       "title_en": "Late-Night Metro Cutoffs, Weekend Extended Service & Night-Bus/Ride-Hailing Handoffs in Major Chinese Cities",
@@ -102,7 +102,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "city_specific_night_bus_exact_headway_minutes"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "safety.ridehailing.didi-safety-center-features",
@@ -115,7 +123,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "滴滴出行（DiDi）官方安全中心实操：行程分享、一键报警 110、加密录音保护与号码保护",
       "title_en": "DiDi Ride-Hailing Safety Center — Trip Sharing, One-Tap 110 SOS, Encrypted Audio Recording & Number Masking",
@@ -192,7 +200,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "mini_program_vs_standalone_safety_feature_exact_parity"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "safety.rail.quiet-carriages-and-overnight-sleeper-security",
@@ -259,7 +275,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "quiet_carriage_coverage_exact_train_count_2026"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "safety.hotel.foreigner-registration-and-access-control",
@@ -325,7 +342,8 @@
       "needs_recheck_fields": [
         "delivery_robot_coverage_rate_pct",
         "hotel_access_and_visitor_rules"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "safety.dining.solo-dining-and-night-district-boundaries",
@@ -399,7 +417,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "city_specific_licensed_bar_district_curfew_hours"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "safety.emergency.110-120-119-12367-hotlines",
@@ -499,7 +518,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "all_tier3_cities_110_direct_english_coverage"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "safety.consular.embassy-assistance-and-passport-loss",
@@ -585,7 +605,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "psb_reissue_processing_working_days_by_city"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "safety.scam.tea-house-and-art-student-gallery",
@@ -670,7 +691,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "typical_reported_extorted_bill_cny_range"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "safety.scam.unlicensed-taxis-airport-touts-and-bar-overcharging",
@@ -741,7 +763,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "airport_specific_ehailing_garage_bay_codes"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "safety.solo.womens-hygiene-and-public-facilities",
@@ -807,7 +830,8 @@
       ],
       "needs_recheck_fields": [
         "exact_railway_bureaus_selling_pads_2026_list"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "safety.community.solo-female-china-realities",
@@ -885,7 +909,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "city_level_official_female_safety_index"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "safety.legal.local-law-compliance-and-exit-awareness",
@@ -961,7 +986,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "city_by_city_drone_nofly_map_live_url"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "safety.finance.cashless-scam-and-currency-hygiene",
@@ -1036,7 +1062,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "alipay_wechat_single_tx_fee_waiver_threshold_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     }
   ]
 }

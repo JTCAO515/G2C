@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "西江千户苗寨｜公众号地图与停车信息",
       "title_en": "Xijiang Miao Village · WeChat map and parking information",
@@ -73,7 +73,15 @@
         "sources",
         "applicability.conditions",
         "structured_facts.details"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f225.services_channels.zhaoxing-parking",
@@ -92,7 +100,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "肇兴侗寨｜自驾到游客服务中心",
       "title_en": "Zhaoxing · Visitor centre for drivers",
@@ -144,7 +152,15 @@
         "sources",
         "applicability.conditions",
         "structured_facts.details"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     },
     {
       "id": "cdx_f225.services_channels.qiandongnan-vr",
@@ -163,7 +179,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "黔东南｜先在线看景区全景",
       "title_en": "Qiandongnan · Online panoramas",
@@ -215,7 +231,15 @@
         "sources",
         "applicability.conditions",
         "structured_facts.details"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in services_channels (150d TTL)"
+      }
     }
   ]
 }

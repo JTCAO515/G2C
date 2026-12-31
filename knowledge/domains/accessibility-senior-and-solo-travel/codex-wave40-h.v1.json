@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "大明湖游船｜65岁能否独自购票",
       "title_en": "Daming Lake cruises at age 65",
@@ -60,7 +60,15 @@
       "needs_recheck_fields": [
         "age",
         "guardian"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h41.accessibility_senior_solo.moat-infant",
@@ -73,7 +81,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "护城河游船｜婴儿和幼儿如何计票",
       "title_en": "Infants and toddlers on the moat cruise",
@@ -120,7 +128,15 @@
         "limit_per_adult",
         "free_ticket",
         "infant_exception"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h41.accessibility_senior_solo.boat-device",
@@ -133,7 +149,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "黑虎泉码头｜推车和行李如何安排",
       "title_en": "Strollers and baggage at Black Tiger Spring",
@@ -178,7 +194,15 @@
       "needs_recheck_fields": [
         "storage",
         "device"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h41.accessibility_senior_solo.lake-north",
@@ -191,7 +215,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "大明湖北门到南门｜中间要换船吗",
       "title_en": "From the north to the south gate by boat",
@@ -236,7 +260,15 @@
       "needs_recheck_fields": [
         "transfer",
         "walk_min"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h41.accessibility_senior_solo.xuanwu-audio",
@@ -249,7 +281,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "玄武湖情侣园｜视障同行者怎样听讲解",
       "title_en": "Audio guidance in Xuanwu Lake’s accessible garden",
@@ -306,7 +338,15 @@
       "needs_recheck_fields": [
         "location",
         "audio"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h41.accessibility_senior_solo.xuanwu-family",
@@ -319,7 +359,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "玄武湖｜问路点能否借婴儿车",
       "title_en": "Where to ask for a stroller at Xuanwu Lake",
@@ -364,7 +404,15 @@
       "needs_recheck_fields": [
         "centres",
         "information_points"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h41.accessibility_senior_solo.zhongshan-desk",
@@ -377,7 +425,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "钟山｜中山陵商业街入口可借什么",
       "title_en": "Mobility aids near the Sun Yat-sen Mausoleum",
@@ -422,7 +470,15 @@
       "needs_recheck_fields": [
         "phone",
         "storage"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h41.accessibility_senior_solo.pingjiang-return",
@@ -435,7 +491,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "平江路｜能否异点还轮椅",
       "title_en": "Returning a wheelchair on Pingjiang Road",
@@ -479,7 +535,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "cross_return"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h41.accessibility_senior_solo.zhujiajiao-aids",
@@ -492,7 +556,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "朱家角古镇｜借轮椅与紧急求助分开",
       "title_en": "Wheelchair rentals and emergency help in Zhujiajiao",
@@ -542,7 +606,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "rental"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     },
     {
       "id": "cdx_h41.accessibility_senior_solo.chenshan-baby",
@@ -555,7 +627,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "辰山植物园｜需要独立哺乳空间",
       "title_en": "Private feeding space at Chenshan Botanical Garden",
@@ -600,7 +672,15 @@
       "needs_recheck_fields": [
         "feeding",
         "cot"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+      }
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "北京望京凯悦酒店｜深夜从地下车库回房",
       "title_en": "Hyatt Regency Beijing Wangjing — Returning via the underground garage",
@@ -72,7 +72,15 @@
       "tags": [
         "北京望京凯悦酒店",
         "Hyatt Regency Beijing Wangjing"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h35.living_and_expat_ops.shiyuan-shower",
@@ -85,7 +93,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "北京世园凯悦酒店｜改订可推入式淋浴房",
       "title_en": "Hyatt Regency Beijing Shiyuan — Switching to a roll-in shower",
@@ -142,7 +150,15 @@
       "tags": [
         "北京世园凯悦酒店",
         "Hyatt Regency Beijing Shiyuan"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h35.living_and_expat_ops.lishui-rental",
@@ -155,7 +171,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "佛山里水凯悦嘉轩酒店｜听障设备需要另外租吗",
       "title_en": "Hyatt Place Foshan Lishui — Hearing equipment rentals",
@@ -212,7 +228,15 @@
       "tags": [
         "佛山里水凯悦嘉轩酒店",
         "Hyatt Place Foshan Lishui"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h35.living_and_expat_ops.shiyuan-place-desk",
@@ -225,7 +249,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "北京世园凯悦嘉轩酒店｜浴缸房换成无障碍淋浴",
       "title_en": "Hyatt Place Beijing Shiyuan — Requesting a shower instead of a bathtub",
@@ -282,7 +306,15 @@
       "tags": [
         "北京世园凯悦嘉轩酒店",
         "Hyatt Place Beijing Shiyuan"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h35.living_and_expat_ops.bay-parking",
@@ -295,7 +327,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳湾安达仕酒店｜有无障碍房，车位也有吗",
       "title_en": "Andaz Shenzhen Bay — Accessible rooms and parking",
@@ -352,7 +384,15 @@
       "tags": [
         "深圳湾安达仕酒店",
         "Andaz Shenzhen Bay"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h35.living_and_expat_ops.xintiandi-b5",
@@ -365,7 +405,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "上海新天地安达仕酒店｜回店后从哪层车库上楼",
       "title_en": "Andaz Xintiandi, Shanghai — Returning from the parking garage",
@@ -422,7 +462,15 @@
       "tags": [
         "上海新天地安达仕酒店",
         "Andaz Xintiandi, Shanghai"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h35.living_and_expat_ops.fila-guide",
@@ -435,7 +483,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "上海斐乐酒店｜带服务动物换房前确认范围",
       "title_en": "FILA HOUSE Shanghai — Confirming access with a service animal",
@@ -492,7 +540,15 @@
       "tags": [
         "上海斐乐酒店",
         "FILA HOUSE Shanghai"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h35.living_and_expat_ops.caption-pair",
@@ -505,7 +561,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "上海中山公园凯悦嘉荟酒店｜两间房能否连通",
       "title_en": "Caption by Hyatt Zhongshan Park Shanghai — Can two rooms connect?",
@@ -562,7 +618,15 @@
       "tags": [
         "上海中山公园凯悦嘉荟酒店",
         "Caption by Hyatt Zhongshan Park Shanghai"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h35.living_and_expat_ops.hf-grand-hyatt-hefei-mail",
@@ -575,7 +639,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "合肥君悦酒店｜书面确认淋浴房",
       "title_en": "Grand Hyatt Hefei — Requesting a shower room by email",
@@ -622,7 +686,15 @@
       "needs_recheck_fields": [
         "email",
         "shower"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h35.living_and_expat_ops.cs-grand-hyatt-changsha-alternatives",
@@ -635,7 +707,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "长沙君悦酒店｜淋浴替代安排",
       "title_en": "Grand Hyatt Changsha — Alternative shower arrangements",
@@ -682,7 +754,15 @@
       "needs_recheck_fields": [
         "service_animal",
         "shower"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h35.living_and_expat_ops.hk-grand-hyatt-hong-kong-hongkong-bath",
@@ -695,7 +775,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "香港君悦酒店｜无障碍房的浴缸例外",
       "title_en": "Grand Hyatt Hong Kong — Accessible rooms and the bathtub exception",
@@ -742,7 +822,15 @@
       "needs_recheck_fields": [
         "tub_exception",
         "roll_in"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     },
     {
       "id": "cdx_h35.living_and_expat_ops.lz-hyatt-regency-lanzhou-room",
@@ -755,7 +843,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
+      "expires_on": "2027-05-29",
       "update_cadence": "quarterly",
       "title_zh": "兰州凯悦酒店｜从标准浴室换到无障碍房",
       "title_en": "Hyatt Regency Lanzhou — Changing to an accessible bathroom",
@@ -802,7 +890,15 @@
       "needs_recheck_fields": [
         "bath",
         "accessible"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-30",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+      }
     }
   ]
 }

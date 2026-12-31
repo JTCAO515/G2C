@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "芒良村｜织锦传习中心与博物馆",
       "title_en": "Mangliang Village — Weaving center or museum?",
@@ -74,7 +74,15 @@
       "tags": [
         "芒良村",
         "Mangliang Village"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a234.experiences_nightlife_family.old-town-night",
@@ -87,7 +95,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "芒市傣族古镇｜夜市和演艺场所如何区分",
       "title_en": "Mangshi Dai Ancient Town — Night market and performance venues",
@@ -146,7 +154,15 @@
       "tags": [
         "芒市傣族古镇",
         "Mangshi Dai Ancient Town"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a234.experiences_nightlife_family.sour-tea-learning",
@@ -159,7 +175,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "出冬瓜村｜想了解德昂酸茶制作",
       "title_en": "Chudonggua Village — Finding De’ang sour tea traditions",
@@ -217,7 +233,15 @@
       "tags": [
         "出冬瓜村",
         "Chudonggua Village"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a241.experiences_nightlife_family.coaster-height",
@@ -230,7 +254,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "无锡太湖欢乐园｜云霄飞车需要成人同乘吗",
       "title_en": "Wuxi Taihu Amusement Park — Adult accompaniment on the roller coaster",
@@ -287,7 +311,15 @@
       "tags": [
         "无锡太湖欢乐园",
         "Wuxi Taihu Amusement Park"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a241.experiences_nightlife_family.shenzhen-traffic-town",
@@ -300,7 +332,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "深圳市儿童乐园｜低龄儿童项目与其他设施",
       "title_en": "Shenzhen Children’s Park — Free Traffic Town and other rides",
@@ -359,7 +391,15 @@
       "tags": [
         "深圳市儿童乐园",
         "Shenzhen Children’s Park"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     },
     {
       "id": "cdx_a241.experiences_nightlife_family.xuchang-supervision",
@@ -372,7 +412,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "许昌市科技馆｜一名成人可带几个孩子",
       "title_en": "Xuchang Science and Technology Museum — How many children can one adult take in?",
@@ -429,7 +469,15 @@
       "tags": [
         "许昌市科技馆",
         "Xuchang Science and Technology Museum"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
+      }
     }
   ]
 }

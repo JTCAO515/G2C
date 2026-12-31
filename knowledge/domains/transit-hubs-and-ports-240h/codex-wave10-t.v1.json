@@ -76,7 +76,8 @@
         "ticket",
         "excluded",
         "under_16"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.foc-inbound-reconfirm",
@@ -150,7 +151,8 @@
         "ticket",
         "excluded",
         "under_16"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.foc-operator-terminal",
@@ -220,7 +222,8 @@
         "international",
         "domestic_T2",
         "other_domestic"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.jjn-manila-hold",
@@ -298,7 +301,8 @@
         "ticket",
         "excluded",
         "under_16"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.jjn-international-island-f",
@@ -373,7 +377,8 @@
         "ticket",
         "excluded",
         "under_16"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.hgh-mf-harbin",
@@ -450,7 +455,8 @@
         "ticket",
         "excluded",
         "under_16"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.hgh-osaka-reprint",
@@ -535,7 +541,8 @@
         "ticket",
         "excluded",
         "under_16"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.wuh-transit-hotel",
@@ -606,7 +613,8 @@
       "needs_recheck_fields": [
         "requires",
         "landside"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.wuh-screen-baggage",
@@ -668,7 +676,8 @@
       "needs_recheck_fields": [
         "lookup",
         "inspection_possible"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.hak-auckland-terminal-bags",
@@ -734,7 +743,8 @@
       "needs_recheck_fields": [
         "operators",
         "requires_origin_processing"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.hak-overnight-shuttle",
@@ -796,7 +806,8 @@
         "pickup",
         "shuttle_hours",
         "hu_international"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.hak-overnight-counter",
@@ -861,7 +872,8 @@
         "other",
         "hours",
         "depart_before_next"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.hu-next-morning-query",
@@ -926,7 +938,8 @@
         "basis",
         "exception",
         "checklist"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t11.transit_hubs_240h.tfu-ctu-t09",
@@ -991,7 +1004,8 @@
         "domestic_arrivals",
         "listed_hours",
         "bag_drop"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

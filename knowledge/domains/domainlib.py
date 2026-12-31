@@ -74,6 +74,17 @@ VALID_CONFIDENCE: frozenset[str] = frozenset(('high', 'medium', 'low'))
 VALID_UPDATE_CADENCE: frozenset[str] = frozenset(
     ('monthly', 'quarterly', 'seasonal', 'semiannual', 'event_driven')
 )
+VALID_TTL_TIERS: frozenset[str] = frozenset(('volatile_s1', 'semi_stable', 'evergreen'))
+TTL_GOVERNANCE_KEYS: frozenset[str] = frozenset(
+    ('tier', 'policy_days', 'original_expires_on', 'adjusted_on', 'reason')
+)
+FORBIDDEN_NONCANONICAL_CITY_SLUGS: dict[str, str] = {
+    'hong_kong': 'hongkong',
+    'macao': 'macau',
+    'garze': 'ganzi',
+    'national': 'nationwide',
+}
+CANONICAL_CITY_SLUG_RE = re.compile(r'^[a-z0-9]+(?:_[a-z0-9]+)?$')
 
 PACK_KEYS: frozenset[str] = frozenset(('version', 'domain', 'pack_id', 'generated_on', 'entries'))
 ENTRY_REQUIRED_KEYS: frozenset[str] = frozenset((
@@ -82,7 +93,7 @@ ENTRY_REQUIRED_KEYS: frozenset[str] = frozenset((
     'applicability', 'actionable_steps_zh', 'actionable_steps_en', 'pitfalls_or_warnings',
     'structured_facts', 'sources', 'conflicts', 'needs_recheck_fields',
 ))
-ENTRY_OPTIONAL_KEYS: frozenset[str] = frozenset(('tags', 'dual_verified'))
+ENTRY_OPTIONAL_KEYS: frozenset[str] = frozenset(('tags', 'dual_verified', 'ttl_tier', 'ttl_governance'))
 APPLICABILITY_KEYS: frozenset[str] = frozenset(('who', 'when', 'conditions', 'limitations'))
 SOURCE_KEYS: frozenset[str] = frozenset(('url', 'publisher', 'tier', 'excerpt'))
 
@@ -453,13 +464,63 @@ def validate_entry(
     for text_field in ('subtopic', 'title_zh', 'title_en', 'summary_zh', 'summary_en'):
         _check_non_empty_str(entry.get(text_field), field=text_field, context=ctx, errors=errors)
 
-    _check_non_empty_str_list(entry.get('cities'), field='cities', context=ctx, errors=errors, unique=True)
+    cities_cleaned = _check_non_empty_str_list(entry.get('cities'), field='cities', context=ctx, errors=errors, unique=True)
+    for city_slug in cities_cleaned:
+        if city_slug in FORBIDDEN_NONCANONICAL_CITY_SLUGS:
+            errors.append(
+                f'{ctx}: non-canonical city slug {city_slug!r} must be normalized to '
+                f'{FORBIDDEN_NONCANONICAL_CITY_SLUGS[city_slug]!r}'
+            )
+        elif CANONICAL_CITY_SLUG_RE.fullmatch(city_slug) is None:
+            errors.append(f'{ctx}: invalid city slug format {city_slug!r}')
     if 'tags' in entry:
         _check_non_empty_str_list(
             entry.get('tags'), field='tags', context=ctx, errors=errors, allow_empty=True, unique=True
         )
     if 'dual_verified' in entry and not isinstance(entry.get('dual_verified'), bool):
         errors.append(f'{ctx}: dual_verified must be a boolean, got {entry.get("dual_verified")!r}')
+    ttl_tier = entry.get('ttl_tier')
+    if 'ttl_tier' in entry and ttl_tier not in VALID_TTL_TIERS:
+        errors.append(f'{ctx}: invalid ttl_tier {ttl_tier!r}')
+    ttl_gov = entry.get('ttl_governance')
+    if 'ttl_governance' in entry:
+        if not isinstance(ttl_gov, dict) or set(ttl_gov.keys()) != TTL_GOVERNANCE_KEYS:
+            errors.append(
+                f'{ctx}: ttl_governance must be an object with exact keys {sorted(TTL_GOVERNANCE_KEYS)}'
+            )
+        else:
+            gov_tier = ttl_gov.get('tier')
+            if gov_tier not in VALID_TTL_TIERS:
+                errors.append(f'{ctx}: invalid ttl_governance.tier {gov_tier!r}')
+            elif ttl_tier is not None and gov_tier != ttl_tier:
+                errors.append(f'{ctx}: ttl_governance.tier ({gov_tier!r}) must match ttl_tier ({ttl_tier!r})')
+            pdays = ttl_gov.get('policy_days')
+            if isinstance(pdays, bool) or not isinstance(pdays, int) or not (1 <= pdays <= 730):
+                errors.append(f'{ctx}: ttl_governance.policy_days must be int in 1..730, got {pdays!r}')
+            orig_exp = parse_iso_date(
+                ttl_gov.get('original_expires_on'),
+                field='ttl_governance.original_expires_on',
+                context=ctx,
+                errors=errors,
+            )
+            parse_iso_date(
+                ttl_gov.get('adjusted_on'),
+                field='ttl_governance.adjusted_on',
+                context=ctx,
+                errors=errors,
+            )
+            _check_non_empty_str(
+                ttl_gov.get('reason'),
+                field='ttl_governance.reason',
+                context=ctx,
+                errors=errors,
+            )
+            if gov_tier == 'volatile_s1' and orig_exp is not None:
+                cur_exp = parse_iso_date(entry.get('expires_on'), field='expires_on', context=ctx, errors=[])
+                if cur_exp is not None and cur_exp > orig_exp:
+                    errors.append(
+                        f'{ctx}: volatile_s1 entry must not extend expires_on ({cur_exp}) beyond original_expires_on ({orig_exp})'
+                    )
 
     evidence_type = entry.get('evidence_type')
     if evidence_type not in VALID_EVIDENCE_TYPES:

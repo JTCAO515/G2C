@@ -9,7 +9,7 @@
       "domain": "transit_hubs_240h",
       "subtopic": "hk_west_kowloon_hsr",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "shenzhen",
         "guangzhou"
       ],
@@ -93,14 +93,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.gba.hk-west-kowloon-240h-twov-entry-nov2025",
       "domain": "transit_hubs_240h",
       "subtopic": "hk_west_kowloon_240h_entry",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "shenzhen",
         "guangzhou"
       ],
@@ -167,7 +168,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.gba.sz-luohu-and-futian-rail-crossings",
@@ -175,7 +177,7 @@
       "subtopic": "shenzhen_hk_rail_ports",
       "cities": [
         "shenzhen",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -251,7 +253,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.gba.sz-bay-colocation-metro13-and-liantang",
@@ -259,7 +262,7 @@
       "subtopic": "shenzhen_hk_road_ports",
       "cities": [
         "shenzhen",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -343,7 +346,8 @@
       "conflicts": [
         "旧版指南常标注深圳湾口岸无地铁接驳；自2024年底及2026年6月地铁13号线分期通车后，深圳湾口岸已实现步行百米直连地铁13号线。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.gba.sz-huanggang-new-building-24h-oct2026",
@@ -351,7 +355,7 @@
       "subtopic": "shenzhen_hk_24h_port",
       "cities": [
         "shenzhen",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -427,14 +431,15 @@
       ],
       "needs_recheck_fields": [
         "verified_yellow_bus_fare_hkd"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.gba.hzmb-24h-golden-bus-and-240h-port",
       "domain": "transit_hubs_240h",
       "subtopic": "hzmb_bridge_shuttle",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "zhuhai",
         "macau"
       ],
@@ -513,7 +518,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.gba.zhuhai-gongbei-and-hengqin-24h-joint",
@@ -609,7 +615,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.gba.zhuhai-qingmao-port-foreigner-ban-warning",
@@ -683,7 +690,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.gba.shekou-cruise-homeport-skypier-ferry",
@@ -691,7 +699,7 @@
       "subtopic": "skypier_sea_air_ferry",
       "cities": [
         "shenzhen",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -767,7 +775,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_ferry_fare_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.gba.dongguan-humen-and-gz-pazhou-skypier",
@@ -776,7 +785,7 @@
       "cities": [
         "dongguan",
         "guangzhou",
-        "hong_kong"
+        "hongkong"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
@@ -873,14 +882,15 @@
         "dongguan_humen_terminal.verified_fare_cny",
         "guangzhou_pazhou_terminal.verified_daily_sailings",
         "guangzhou_pazhou_terminal.verified_fare_cny"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.gba.hkia-skypier-apdt-hk200-online-refund-2025",
       "domain": "transit_hubs_240h",
       "subtopic": "hkia_departure_tax_refund",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "shenzhen",
         "guangzhou",
         "dongguan"
@@ -957,14 +967,15 @@
       "conflicts": [
         "大量2025年前攻略仍标注退税额HK$120及海天中转大楼现场现金领取；截至2026年，税率已于2025年10月1日调升至HK$200并切换为apdtrefund.hk 28天内线上退税。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transit240h.gba.hk-macau-transit-routing-pitfalls",
       "domain": "transit_hubs_240h",
       "subtopic": "gba_cross_border_community_pitfalls",
       "cities": [
-        "hong_kong",
+        "hongkong",
         "macau",
         "shenzhen",
         "zhuhai",
@@ -1032,7 +1043,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_coach_ticket_acceptance_consistency"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

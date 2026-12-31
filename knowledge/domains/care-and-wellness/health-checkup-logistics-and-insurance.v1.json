@@ -19,7 +19,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "公立三甲医院国际部/健康管理中心涉外体检实名预约与改约取消时限常识",
       "title_en": "Public Tertiary Hospital Health Checkup Booking, Passport Registration & Cancellation Rules",
@@ -79,7 +79,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_package_price_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.checkup.fasting-and-previsit-admin-checklist",
@@ -143,7 +151,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.checkup.mri-ct-imaging-metal-and-attire-prep",
@@ -216,7 +225,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.checkup.special-scheduling-notices-and-past-records",
@@ -283,7 +293,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.insurance.public-imc-vs-domestic-basic-medicare",
@@ -351,7 +362,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.insurance.commercial-direct-billing-and-gop",
@@ -368,7 +380,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "国际商业医疗保险直付（Direct Billing）与担保函（GOP）预授权后勤流程",
       "title_en": "International Commercial Health Insurance Direct Billing & Guarantee of Payment (GOP) Workflow",
@@ -443,7 +455,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.insurance.pay-and-claim-e-invoice-and-itemized-bill",
@@ -515,7 +535,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.insurance.english-medical-report-and-translation-logistics",
@@ -532,7 +553,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "英文体检报告/病历摘要申领与涉外理赔翻译后勤须知",
       "title_en": "Requesting English Checkup Reports, Medical Summaries & Translation Logistics for Overseas Claims",
@@ -588,7 +609,15 @@
       "needs_recheck_fields": [
         "verified_english_report_turnaround_days",
         "verified_translation_fee_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.insurance.medical-record-copying-and-authorization",
@@ -674,7 +703,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "hospital_id_and_proxy_form_requirements"
-      ]
+      ],
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "care.insurance.international-payment-methods-at-public-hospitals",
@@ -691,7 +721,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "公立三甲医院及国际医疗部跨境支付方式与结算行政常识",
       "title_en": "Payment Methods at Public Tertiary Hospitals & International Medical Wings for Foreign Visitors",
@@ -750,7 +780,15 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "verified_inpatient_deposit_cny"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     },
     {
       "id": "care.checkup.community-traveler-public-vs-intl-tradeoffs",
@@ -767,7 +805,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "expires_on": "2027-05-28",
       "update_cadence": "quarterly",
       "title_zh": "境外旅客社区经验：公立普通门诊/体检部与国际医疗部的行政动线权衡",
       "title_en": "Traveler Community Experience: Administrative Tradeoffs Between Standard Public Outpatient Wings and International Departments",
@@ -818,7 +856,15 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-03-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in care_and_wellness (150d TTL)"
+      }
     }
   ]
 }

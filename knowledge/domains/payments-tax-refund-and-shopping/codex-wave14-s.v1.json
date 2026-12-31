@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "礼品价签只写数字，按盒还是按重量",
       "title_en": "Is the gift price per box or by weight?",
@@ -67,7 +67,15 @@
         "价签",
         "计价单位",
         "unit price"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s15.payments_tax_shopping.pricing-addons",
@@ -80,7 +88,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "礼盒标价之外的配送、搬运费怎么核对",
       "title_en": "Checking delivery charges added to a gift price",
@@ -131,7 +139,15 @@
         "包装配送",
         "附带服务",
         "delivery fees"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s15.payments_tax_shopping.pricing-comparison",
@@ -144,7 +160,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "划掉的原价就是这家店昨天的售价吗",
       "title_en": "Is a crossed-out price yesterday’s selling price?",
@@ -194,7 +210,15 @@
         "划线价",
         "厂商建议零售价",
         "reference price"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s15.payments_tax_shopping.pricing-gift",
@@ -207,7 +231,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "满额礼物写着价值多少，能当现金折扣算吗",
       "title_en": "Is an advertised free gift worth a cash discount?",
@@ -258,7 +282,15 @@
         "赠品",
         "promotional gift",
         "赠品价值"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s15.payments_tax_shopping.receipt-paid",
@@ -271,7 +303,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "礼物用了折扣，退货按发票还是实际付款",
       "title_en": "Returning a discounted gift when the receipt differs",
@@ -319,7 +351,15 @@
         "实付价",
         "购物凭证",
         "actual amount"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s15.payments_tax_shopping.starbucks-buy",
@@ -332,7 +372,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "外卡能买咖啡也能在门店买星礼卡吗",
       "title_en": "Can I buy a mainland Starbucks gift card with a foreign card?",
@@ -379,7 +419,15 @@
       "tags": [
         "星礼卡",
         "Starbucks gift card"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s15.payments_tax_shopping.starbucks-invoice",
@@ -392,7 +440,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "星礼卡送人前，要留小票还是App订单",
       "title_en": "Getting a Starbucks China gift-card invoice",
@@ -442,7 +490,15 @@
         "星礼卡发票",
         "Starbucks China",
         "充值"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s15.payments_tax_shopping.starbucks-lost",
@@ -455,7 +511,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "绑定过的实体星礼卡丢了还能保余额吗",
       "title_en": "Lost a linked Starbucks China gift card?",
@@ -505,7 +561,15 @@
         "星礼卡遗失",
         "余额保护",
         "Starbucks Rewards"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s15.payments_tax_shopping.gold-breakdown",
@@ -518,7 +582,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "一口价金饰和按克金饰怎么留下可比凭证",
       "title_en": "Evidence for comparing flat-price and weight-based jewelry",
@@ -581,7 +645,15 @@
         "一口价",
         "工费",
         "gold by weight"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s15.payments_tax_shopping.dyson-evidence",
@@ -594,7 +666,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "卖家展示戴森注册截图，能当正品证明吗",
       "title_en": "Does a Dyson registration screenshot authenticate a gift?",
@@ -652,7 +724,15 @@
         "戴森",
         "Dyson",
         "授权渠道"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s15.payments_tax_shopping.huawei-date",
@@ -665,7 +745,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "华为手机送人后保修日期对不上怎么办",
       "title_en": "Checking a Huawei phone’s unexpected warranty date",
@@ -724,7 +804,15 @@
         "华为手机",
         "电子三包凭证",
         "Huawei"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     },
     {
       "id": "cdx_s15.payments_tax_shopping.huawei-fault",
@@ -737,7 +825,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
+      "expires_on": "2027-05-29",
       "update_cadence": "monthly",
       "title_zh": "大陆华为手机第十天出故障，能要求直接退款吗",
       "title_en": "Huawei mainland phone fault on day ten",
@@ -792,7 +880,15 @@
         "华为手机",
         "经销商",
         "Huawei service center"
-      ]
+      ],
+      "ttl_tier": "semi_stable",
+      "ttl_governance": {
+        "tier": "semi_stable",
+        "policy_days": 150,
+        "original_expires_on": "2027-01-29",
+        "adjusted_on": "2027-01-01",
+        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
+      }
     }
   ]
 }

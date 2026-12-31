@@ -70,7 +70,8 @@
       "tags": [
         "德天跨国瀑布",
         "Detian Waterfall"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a37.booking_rules.huashan-site",
@@ -141,7 +142,8 @@
       "tags": [
         "宁明花山景区",
         "Ningming Huashan"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a37.booking_rules.nishan",
@@ -209,7 +211,8 @@
       "tags": [
         "尼山孔庙",
         "Nishan Confucius Temple"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a37.booking_rules.qufu-lin",
@@ -277,7 +280,8 @@
       "tags": [
         "曲阜三孔",
         "Qufu Three Confucian Sites"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a37.booking_rules.six-days",
@@ -347,7 +351,8 @@
       "tags": [
         "嘉峪关关城景区",
         "Jiayuguan Pass"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a37.booking_rules.fantawild",
@@ -416,7 +421,8 @@
       "tags": [
         "方特丝路神画",
         "Fantawild Silk Road"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a37.booking_rules.wine-air",
@@ -487,7 +493,8 @@
       "tags": [
         "紫轩葡萄酒庄园",
         "Zixuan Winery"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a37.booking_rules.getu",
@@ -555,7 +562,8 @@
       "tags": [
         "紫云格凸河风景区",
         "Getu River"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a37.booking_rules.driving",
@@ -628,7 +636,8 @@
       "tags": [
         "新疆景区自驾",
         "Xinjiang scenic drives"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a37.booking_rules.winter-transport",
@@ -697,7 +706,8 @@
       "tags": [
         "冬游西藏",
         "Winter travel in Tibet"
-      ]
+      ],
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

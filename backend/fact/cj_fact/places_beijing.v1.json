@@ -962,7 +962,18 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.926758,
+          "lng": 116.337569
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11174550",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1416,7 +1427,18 @@
       "services_zh": "东安市场三层收款台旁可找退税自助开单机。",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.9137,
+          "lng": 116.4057
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15904270",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1736,7 +1758,18 @@
       "intro_short_en": "Post office on the east side of the first floor.",
       "intro_long_zh": "展陈大楼一层东侧的主题邮局。有古法凸版印刷明信片体验介绍。",
       "intro_long_en": "Post office on the east side of the first floor. Ask about letterpress postcards.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.8795,
+          "lng": 116.7108
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q105718642",
+        "geocoded_on": "2027-01-01",
+        "verified_at": "2027-01-01"
+      },
       "rank": null,
       "review": {
         "status": "approved",
