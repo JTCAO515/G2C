@@ -5,1189 +5,403 @@
   "generated_on": "2027-01-01",
   "entries": {
     "pl_gl_chongshan_rice_noodles": {
-      "name": "Chongshan Guilin Rice Noodles (Zhengyang Pedestrian Street)",
+      "name": "Fideos de Arroz Chongshan (Calle Zhengyang)",
       "aliases": [
-        "Chongshan Rice Noodles",
-        "崇善米粉（正阳步行街总店）"
+        "Chongshan Guilin"
       ],
-      "intro_short": "Restaurante recomendado en Guilin: Chongshan Guilin Rice Noodles (Zhengyang Pedestrian Street).",
+      "intro_short": "Famosa cadena local de fideos de arroz de Guilin en la calle peatonal Zhengyang.",
       "review_status": "ai_draft"
     },
     "pl_gl_chunji_roast_goose": {
-      "name": "Chunji Roast Goose (Zhongshan Branch)",
+      "name": "Pato y Ganso Asado Chunji (Guilin)",
       "aliases": [
-        "Chunji Roast Goose",
-        "椿记烧鹅（中山店）"
+        "Chunji Guilin"
       ],
-      "intro_short": "Restaurante recomendado en Guilin: Chunji Roast Goose (Zhongshan Branch).",
-      "review_status": "ai_draft"
-    },
-    "pl_gl_guilin_w33s_xiangshan_post": {
-      "name": "Guilin Elephant Hill Post Office",
-      "aliases": [
-        "桂林象山景区主题邮局"
-      ],
-      "intro_short": "Destino de compras en Guilin: Guilin Elephant Hill Post Office.",
-      "review_status": "ai_draft"
-    },
-    "pl_gl_guilin_w7f_shang_palace": {
-      "name": "Shang Palace, Shangri-La Guilin",
-      "aliases": [
-        "Shang Palace",
-        "桂林香格里拉香宫"
-      ],
-      "intro_short": "Restaurante recomendado en Guilin: Shang Palace, Shangri-La Guilin.",
+      "intro_short": "Restaurante más famoso de Guilin por su ganso asado crujiente junto a los Dos Ríos.",
       "review_status": "ai_draft"
     },
     "pl_gl_kali_mirch_yangshuo": {
-      "name": "Kali Mirch Indian & Halal Restaurant (Yangshuo)",
+      "name": "Restaurante Indio y Halal Kali Mirch (Yangshuo)",
       "aliases": [
-        "Kali Mirch Yangshuo",
-        "阳朔西街清真印度餐厅（Kali Mirch）"
+        "Kali Mirch Yangshuo"
       ],
-      "intro_short": "Restaurante recomendado en Guilin: Kali Mirch Indian & Halal Restaurant (Yangshuo).",
+      "intro_short": "Restaurante indio Halal y vegetariano muy valorado cerca de West Street en Yangshuo.",
       "review_status": "ai_draft"
     },
     "pl_gl_lijiang_waterfall_hotel": {
-      "name": "Lijiang Waterfall Hotel Guilin",
+      "name": "Hotel Lijiang Waterfall Guilin",
       "aliases": [
-        "Lijiang Waterfall Hotel",
-        "桂林漓江大瀑布饭店"
+        "Waterfall Hotel Guilin"
       ],
-      "intro_short": "Hotel apto para extranjeros en Guilin con recepción 24 h: Lijiang Waterfall Hotel Guilin.",
+      "intro_short": "Emblemático hotel cinco estrellas frente a las Pagodas del Sol y la Luna en el centro de Guilin.",
       "review_status": "ai_draft"
     },
     "pl_gl_yangshuo_mountain_retreat": {
-      "name": "Yangshuo Mountain Retreat (Yulong River)",
+      "name": "Hotel Yangshuo Mountain Retreat (Río Yulong)",
       "aliases": [
-        "Yangshuo Mountain Retreat",
-        "阳朔河畔度假酒店（遇龙河畔）"
+        "Yangshuo Mountain Retreat"
       ],
-      "intro_short": "Hotel apto para extranjeros en Guilin con recepción 24 h: Yangshuo Mountain Retreat (Yulong River).",
+      "intro_short": "Acogedor hotel boutique ecológico a orillas del río Yulong entre montañas kársticas.",
       "review_status": "ai_draft"
     },
     "pl_hk_chi_lin_vegetarian": {
-      "name": "Chi Lin Vegetarian (Long Men Lou)",
+      "name": "Restaurante Vegetariano Chi Lin (Jardín Nan Lian)",
       "aliases": [
-        "Long Men Lou Vegetarian",
-        "志莲净苑·龙门楼素食"
+        "Long Men Lou Vegetariano"
       ],
-      "intro_short": "Restaurante recomendado en Hong Kong: Chi Lin Vegetarian (Long Men Lou).",
+      "intro_short": "Sereno restaurante vegetariano chino detrás de una cascada en el Jardín Nan Lian.",
       "review_status": "ai_draft"
     },
     "pl_hk_cordis_hong_kong": {
-      "name": "Cordis, Hong Kong",
+      "name": "Hotel Cordis Hong Kong (Mong Kok)",
       "aliases": [
-        "Cordis HK",
-        "香港康得思酒店"
+        "Cordis Mong Kok"
       ],
-      "intro_short": "Hotel apto para extranjeros en Hong Kong con recepción 24 h: Cordis, Hong Kong.",
+      "intro_short": "Hotel de cinco estrellas conectado al metro Mong Kok y Langham Place, ideal para Kowloon.",
       "review_status": "ai_draft"
     },
     "pl_hk_four_seasons_hk": {
-      "name": "Four Seasons Hotel Hong Kong",
+      "name": "Hotel Four Seasons Hong Kong",
       "aliases": [
-        "Four Seasons HK",
-        "香港四季酒店"
+        "Four Seasons Central"
       ],
-      "intro_short": "Hotel apto para extranjeros en Hong Kong con recepción 24 h: Four Seasons Hotel Hong Kong.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w11t_hkia_lost_property": {
-      "name": "Hong Kong International Airport Lost and Found",
-      "aliases": [
-        "香港国际机场失物认领处"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: Hong Kong International Airport Lost and Found.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w11t_hkia_w1_help": {
-      "name": "Hong Kong Airport Customer Service Centre near Transfer Desk W1",
-      "aliases": [
-        "香港国际机场W1转机柜台附近旅客服务中心"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: Hong Kong Airport Customer Service Centre near Transfer Desk W1.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w11t_west_kowloon_port": {
-      "name": "West Kowloon Port Passenger Information Desk",
-      "aliases": [
-        "广深港高铁西九龙站口岸旅客咨询服务台"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: West Kowloon Port Passenger Information Desk.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w21t_china_ferry_b09": {
-      "name": "TurboJET China Ferry Terminal Ticket Office",
-      "aliases": [
-        "喷射飞航售票处（中国客运码头）"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: TurboJET China Ferry Terminal Ticket Office.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w21t_hkg_info": {
-      "name": "Hong Kong Airport Tourism Board Visitor Centre",
-      "aliases": [
-        "香港国际机场旅客咨询中心（旅发局）"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: Hong Kong Airport Tourism Board Visitor Centre.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w21t_hzmb_info": {
-      "name": "Hong Kong Bridge Port Self-Service Visitor Centre",
-      "aliases": [
-        "港珠澳大桥香港旅客咨询中心（自助服务）"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: Hong Kong Bridge Port Self-Service Visitor Centre.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w21t_shun_tak_service": {
-      "name": "TurboJET Service Centre at Shun Tak Centre",
-      "aliases": [
-        "喷射飞航服务中心（信德中心）"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: TurboJET Service Centre at Shun Tak Centre.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w21t_star_kowloon": {
-      "name": "Kowloon Visitor Centre",
-      "aliases": [
-        "九龙旅客咨询中心"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: Kowloon Visitor Centre.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w25h_departure_care": {
-      "name": "HKIA T2 Caring Corner at Check-in Aisle P",
-      "aliases": [
-        "香港国际机场二号客运大楼关爱阁（P行段后）"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: HKIA T2 Caring Corner at Check-in Aisle P.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w25h_midfield_info": {
-      "name": "HKIA T1 Midfield Concourse Customer Services",
-      "aliases": [
-        "香港国际机场T1中场客运廊旅客服务中心"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: HKIA T1 Midfield Concourse Customer Services.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w25h_transfer_care": {
-      "name": "HKIA T1 Caring Corner near Transfer Desk E2",
-      "aliases": [
-        "香港国际机场一号客运大楼关爱阁（E2转机柜台附近）"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: HKIA T1 Caring Corner near Transfer Desk E2.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w29h_e_checkin": {
-      "name": "HKIA Customer Services at Check-in Aisle E",
-      "aliases": [
-        "香港国际机场E行段前旅客服务中心"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: HKIA Customer Services at Check-in Aisle E.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w29h_pre_immigration": {
-      "name": "HKIA Customer Services before Immigration",
-      "aliases": [
-        "香港国际机场入境检查大堂前旅客服务中心"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: HKIA Customer Services before Immigration.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w33r_admiralty": {
-      "name": "MTR Admiralty Lost Property and Concessionary Travel Office",
-      "aliases": [
-        "港铁金钟站失物及特惠票务办事处"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: MTR Admiralty Lost Property and Concessionary Travel Office.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w33t_bridge_bus": {
-      "name": "Hong Kong Bridge Shuttle Ticket Counter",
-      "aliases": [
-        "港珠澳大桥香港口岸穿梭巴士售票柜位"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: Hong Kong Bridge Shuttle Ticket Counter.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w33t_bridge_check": {
-      "name": "Hong Kong Bridge Port Airport Check-in Desk",
-      "aliases": [
-        "港珠澳大桥香港口岸机场预办登机服务柜位"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: Hong Kong Bridge Port Airport Check-in Desk.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w33t_wk_info": {
-      "name": "West Kowloon B1 Information Counter",
-      "aliases": [
-        "香港西九龙站B1问讯处"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: West Kowloon B1 Information Counter.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w41t_kt": {
-      "name": "Kai Tak City Terminal",
-      "aliases": [
-        "香港启德候机楼"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: Kai Tak City Terminal.",
-      "review_status": "ai_draft"
-    },
-    "pl_hk_hongkong_w41t_sheung": {
-      "name": "Sheung Wan City Terminal",
-      "aliases": [
-        "香港上环港澳码头候机楼"
-      ],
-      "intro_short": "Servicio para viajeros en Hong Kong: Sheung Wan City Terminal.",
+      "intro_short": "Hotel de lujo frente al puerto conectado directamente con IFC Mall y el Airport Express.",
       "review_status": "ai_draft"
     },
     "pl_hk_islamic_centre_canteen": {
-      "name": "Islamic Centre Canteen (Halal Dim Sum)",
+      "name": "Comedor del Centro Islámico (Dim Sum Halal)",
       "aliases": [
-        "Wan Chai Halal Dim Sum",
-        "伊斯兰中心餐厅（湾仔清真寺食堂）"
+        "Dim Sum Halal Wan Chai"
       ],
-      "intro_short": "Restaurante recomendado en Hong Kong: Islamic Centre Canteen (Halal Dim Sum).",
+      "intro_short": "Comedor cantonés certificado Halal en Wan Chai recomendado por Turismo de Hong Kong.",
       "review_status": "ai_draft"
     },
     "pl_hk_tim_ho_wan_hk_station": {
-      "name": "Tim Ho Wan (Sham Shui Po)",
+      "name": "Tim Ho Wan Dim Sum (Sham Shui Po)",
       "aliases": [
-        "Tim Ho Wan Dim Sum",
-        "添好运点心专门店（深水埗店）"
+        "Tim Ho Wan Hong Kong"
       ],
-      "intro_short": "Restaurante recomendado en Hong Kong: Tim Ho Wan (Sham Shui Po).",
+      "intro_short": "Famoso restaurante de dim sum en Hong Kong célebre por sus bollos horneados de cerdo BBQ.",
       "review_status": "ai_draft"
     },
     "pl_hrb_beilai_shun_halal": {
-      "name": "Beilaishun Halal Restaurant (Harbin)",
+      "name": "Restaurante Halal Beilaishun (Harbin)",
       "aliases": [
-        "Beilaishun Halal",
-        "北来顺清真饭店（道外清真老字号）"
+        "Beilaishun Halal Harbin"
       ],
-      "intro_short": "Restaurante recomendado en Harbin: Beilaishun Halal Restaurant (Harbin).",
-      "review_status": "ai_draft"
-    },
-    "pl_hrb_harbin_w11f_shang_palace": {
-      "name": "Shang Palace, Shangri-La Harbin",
-      "aliases": [
-        "Shang Palace",
-        "哈尔滨香格里拉香宫"
-      ],
-      "intro_short": "Restaurante recomendado en Harbin: Shang Palace, Shangri-La Harbin.",
-      "review_status": "ai_draft"
-    },
-    "pl_hrb_harbin_w11r_hmu_second_imc": {
-      "name": "International Medical Center, Second Affiliated Hospital of Harbin Medical University",
-      "aliases": [
-        "哈尔滨医科大学附属第二医院国际医疗中心"
-      ],
-      "intro_short": "Servicio para viajeros en Harbin: International Medical Center, Second Affiliated Hospital of Harbin Medical University.",
-      "review_status": "ai_draft"
-    },
-    "pl_hrb_harbin_w15s_nikon_nanxun": {
-      "name": "Nikon Authorized Repair, Harbin Nanxun Street",
-      "aliases": [
-        "尼康哈尔滨特约维修店（宪成晖）"
-      ],
-      "intro_short": "Destino de compras en Harbin: Nikon Authorized Repair, Harbin Nanxun Street.",
-      "review_status": "ai_draft"
-    },
-    "pl_hrb_harbin_w25f_kitchen": {
-      "name": "Shang Kitchen at Shangri-La Songbei Harbin",
-      "aliases": [
-        "哈尔滨松北香格里拉香厨"
-      ],
-      "intro_short": "Restaurante recomendado en Harbin: Shang Kitchen at Shangri-La Songbei Harbin.",
-      "review_status": "ai_draft"
-    },
-    "pl_hrb_harbin_w25f_song": {
-      "name": "Café Song at Shangri-La Songbei Harbin",
-      "aliases": [
-        "哈尔滨松北香格里拉松咖啡"
-      ],
-      "intro_short": "Restaurante recomendado en Harbin: Café Song at Shangri-La Songbei Harbin.",
-      "review_status": "ai_draft"
-    },
-    "pl_hrb_harbin_w29r_ruconsul": {
-      "name": "Consulate General of Russia in Harbin",
-      "aliases": [
-        "俄罗斯联邦驻哈尔滨总领事馆"
-      ],
-      "intro_short": "Servicio para viajeros en Harbin: Consulate General of Russia in Harbin.",
-      "review_status": "ai_draft"
-    },
-    "pl_hrb_harbin_w33a_city": {
-      "name": "Harbin Museum",
-      "aliases": [
-        "哈尔滨市博物馆"
-      ],
-      "intro_short": "Experiencia cultural y de ocio en Harbin: Harbin Museum.",
-      "review_status": "ai_draft"
-    },
-    "pl_hrb_harbin_w33a_ethnic": {
-      "name": "Heilongjiang Provincial Ethnic Museum",
-      "aliases": [
-        "黑龙江省民族博物馆"
-      ],
-      "intro_short": "Experiencia cultural y de ocio en Harbin: Heilongjiang Provincial Ethnic Museum.",
-      "review_status": "ai_draft"
-    },
-    "pl_hrb_harbin_w33a_folk": {
-      "name": "Heilongjiang Northern Folk Museum",
-      "aliases": [
-        "黑龙江北方民俗博物馆"
-      ],
-      "intro_short": "Experiencia cultural y de ocio en Harbin: Heilongjiang Northern Folk Museum.",
-      "review_status": "ai_draft"
-    },
-    "pl_hrb_harbin_w33a_prints": {
-      "name": "Harbin Pharma No. 6 Print Museum",
-      "aliases": [
-        "哈药六版画博物馆"
-      ],
-      "intro_short": "Experiencia cultural y de ocio en Harbin: Harbin Pharma No. 6 Print Museum.",
-      "review_status": "ai_draft"
-    },
-    "pl_hrb_harbin_w7h_central_street_tourist": {
-      "name": "Harbin Central Street International Tourist Hub",
-      "aliases": [
-        "哈尔滨中央大街国际旅游集散中心"
-      ],
-      "intro_short": "Servicio para viajeros en Harbin: Harbin Central Street International Tourist Hub.",
+      "intro_short": "Clásico restaurante Halal cerca de la mezquita, famoso por su olla caliente de cordero.",
       "review_status": "ai_draft"
     },
     "pl_hrb_huamei_western": {
-      "name": "Huamei Western Restaurant (Central Street)",
+      "name": "Restaurante Ruso Huamei (Calle Central)",
       "aliases": [
-        "Huamei Russian Restaurant",
-        "华梅西餐厅（中央大街总店）"
+        "Huamei Harbin"
       ],
-      "intro_short": "Restaurante recomendado en Harbin: Huamei Western Restaurant (Central Street).",
+      "intro_short": "Histórico restaurante ruso desde 1925 en la Calle Central, famoso por su borsch y ternera estofada.",
       "review_status": "ai_draft"
     },
     "pl_hrb_jw_marriott_harbin": {
       "name": "JW Marriott Hotel Harbin River North",
       "aliases": [
-        "JW Marriott Harbin",
-        "哈尔滨JW万豪酒店（松北/冰雪大世界方向）"
+        "JW Marriott Harbin"
       ],
-      "intro_short": "Hotel apto para extranjeros en Harbin con recepción 24 h: JW Marriott Hotel Harbin River North.",
+      "intro_short": "Hotel de lujo Marriott en Songbei, a solo 15-20 minutos del Mundo de Hielo y Nieve.",
       "review_status": "ai_draft"
     },
     "pl_hrb_laochujia_guobaorou": {
-      "name": "Laochujia (Birthplace of Guobaorou)",
+      "name": "Laochujia (Cuna del Guobaorou)",
       "aliases": [
-        "Laochujia Harbin",
-        "老厨家（中央大街友谊路店）"
+        "Laochujia Harbin"
       ],
-      "intro_short": "Restaurante recomendado en Harbin: Laochujia (Birthplace of Guobaorou).",
+      "intro_short": "Restaurante centenario fundado por el creador del famoso cerdo agridulce crujiente guobaorou.",
       "review_status": "ai_draft"
     },
     "pl_hrb_sofitel_harbin": {
-      "name": "Sofitel Harbin",
+      "name": "Hotel Sofitel Harbin",
       "aliases": [
-        "Sofitel Harbin",
-        "哈尔滨万达索菲特大酒店"
+        "Sofitel Harbin"
       ],
-      "intro_short": "Hotel apto para extranjeros en Harbin con recepción 24 h: Sofitel Harbin.",
+      "intro_short": "Hotel internacional Accor cinco estrellas con excelente calefacción invernal y servicio en inglés.",
       "review_status": "ai_draft"
     },
     "pl_lj_amayi_naxi": {
-      "name": "Amayi Naxi Restaurant (Lijiang Old Town)",
+      "name": "Restaurante Naxi Amayi (Casco Antiguo de Lijiang)",
       "aliases": [
-        "Amayi Naxi",
-        "阿妈意纳西饮食院（大研古城）"
+        "Amayi Lijiang"
       ],
-      "intro_short": "Restaurante recomendado en Lijiang: Amayi Naxi Restaurant (Lijiang Old Town).",
+      "intro_short": "Restaurante tradicional naxi en un patio de la ciudad antigua, famoso por su olla de costillas.",
       "review_status": "ai_draft"
     },
     "pl_lj_hyatt_jinmao_lijiang": {
-      "name": "Jinmao Hotel Lijiang, The Unbound Collection by Hyatt",
+      "name": "Hotel Jinmao Lijiang (Hyatt Unbound Collection)",
       "aliases": [
-        "Jinmao Hyatt Lijiang",
-        "丽江金茂凯悦臻选酒店"
+        "Hyatt Jinmao Lijiang"
       ],
-      "intro_short": "Hotel apto para extranjeros en Lijiang con recepción 24 h: Jinmao Hotel Lijiang, The Unbound Collection by Hyatt.",
-      "review_status": "ai_draft"
-    },
-    "pl_lj_lijiang_w25s_spruce_post": {
-      "name": "Yunshanping Themed Post Office",
-      "aliases": [
-        "玉龙雪山云杉坪主题邮局"
-      ],
-      "intro_short": "Destino de compras en Lijiang: Yunshanping Themed Post Office.",
-      "review_status": "ai_draft"
-    },
-    "pl_lj_lijiang_w7f_dian_xiang_guan": {
-      "name": "Dian Xiang Guan Chinese Restaurant, Jinmao Purelax Lijiang",
-      "aliases": [
-        "Dian Xiang Guan Chinese Restaurant",
-        "丽江金茂隐逸酒店滇香馆中餐厅"
-      ],
-      "intro_short": "Restaurante recomendado en Lijiang: Dian Xiang Guan Chinese Restaurant, Jinmao Purelax Lijiang.",
-      "review_status": "ai_draft"
-    },
-    "pl_lj_lijiang_w7f_hi_fire": {
-      "name": "Hi Fire, Jinmao Purelax Lijiang",
-      "aliases": [
-        "Hi Fire",
-        "丽江金茂隐逸酒店悦·火塘"
-      ],
-      "intro_short": "Restaurante recomendado en Lijiang: Hi Fire, Jinmao Purelax Lijiang.",
+      "intro_short": "Resort de lujo de Hyatt frente a la Montaña Nevada del Dragón de Jade, junto a Shuhe.",
       "review_status": "ai_draft"
     },
     "pl_lj_pullman_lijiang": {
       "name": "Pullman Lijiang Resort & Spa",
       "aliases": [
-        "Pullman Lijiang",
-        "丽江铂尔曼度假酒店"
+        "Pullman Lijiang"
       ],
-      "intro_short": "Hotel apto para extranjeros en Lijiang con recepción 24 h: Pullman Lijiang Resort & Spa.",
+      "intro_short": "Resort de villas de Accor a la entrada de Shuhe con vistas a la montaña nevada.",
       "review_status": "ai_draft"
     },
     "pl_lj_yixiang_halal": {
-      "name": "Yixiang Halal Restaurant (Lijiang)",
+      "name": "Restaurante Halal Yixiang (Lijiang)",
       "aliases": [
-        "Yixiang Halal Lijiang",
-        "伊香清真园（丽江古城周边）"
+        "Yixiang Halal Lijiang"
       ],
-      "intro_short": "Restaurante recomendado en Lijiang: Yixiang Halal Restaurant (Lijiang).",
+      "intro_short": "Restaurante Halal de confianza cerca de la Gran Noria con olla de ternera y brochetas.",
       "review_status": "ai_draft"
     },
     "pl_lj_yunxueli_naxi": {
-      "name": "Yunxueli Restaurant (Mufu Old Town)",
+      "name": "Restaurante Yunxueli (Residencia Mu, Lijiang)",
       "aliases": [
-        "Yunxueli Lijiang",
-        "云雪丽餐厅（古城木府店）"
+        "Yunxueli Lijiang"
       ],
-      "intro_short": "Restaurante recomendado en Lijiang: Yunxueli Restaurant (Mufu Old Town).",
+      "intro_short": "Popular restaurante de Yunnan junto a la Residencia Mu, célebre por su pescado y setas silvestres.",
       "review_status": "ai_draft"
     },
     "pl_mo_albergue_1601": {
-      "name": "Albergue 1601 Portuguese Restaurant",
+      "name": "Restaurante Portugués Albergue 1601",
       "aliases": [
-        "Albergue 1601",
-        "婆仔屋1601葡国餐厅"
+        "Albergue 1601 Macao"
       ],
-      "intro_short": "Restaurante recomendado en Macao: Albergue 1601 Portuguese Restaurant.",
+      "intro_short": "Cocina portuguesa clásica en un patio patrimonial del barrio de San Lázaro.",
       "review_status": "ai_draft"
     },
     "pl_mo_loulan_halal": {
-      "name": "Loulan Islam Restaurant Macau",
+      "name": "Restaurante Halal Loulan (Macao)",
       "aliases": [
-        "Loulan Halal Macau",
-        "楼兰清真餐厅（澳门）"
+        "Loulan Halal Macao"
       ],
-      "intro_short": "Restaurante recomendado en Macao: Loulan Islam Restaurant Macau.",
-      "review_status": "ai_draft"
-    },
-    "pl_mo_macau_w21t_outer_jet": {
-      "name": "TurboJET Macau Outer Harbour Ticket Office",
-      "aliases": [
-        "喷射飞航售票处（澳门外港）"
-      ],
-      "intro_short": "Servicio para viajeros en Macao: TurboJET Macau Outer Harbour Ticket Office.",
-      "review_status": "ai_draft"
-    },
-    "pl_mo_macau_w21t_taipa_auto": {
-      "name": "Taipa Ferry Terminal Automated Clearance Registration",
-      "aliases": [
-        "氹仔客运码头边境站警司处自助过关登记点"
-      ],
-      "intro_short": "Servicio para viajeros en Macao: Taipa Ferry Terminal Automated Clearance Registration.",
-      "review_status": "ai_draft"
-    },
-    "pl_mo_macau_w21t_taipa_machine": {
-      "name": "Taipa Greater Bay Area Ferry Ticket Machine",
-      "aliases": [
-        "粤通船务粤港澳航线自助售票机（氹仔）"
-      ],
-      "intro_short": "Servicio para viajeros en Macao: Taipa Greater Bay Area Ferry Ticket Machine.",
-      "review_status": "ai_draft"
-    },
-    "pl_mo_macau_w21t_taipa_yt": {
-      "name": "Yu Tong Ferry Ticket Office at Taipa",
-      "aliases": [
-        "粤通船务售票处（氹仔）"
-      ],
-      "intro_short": "Servicio para viajeros en Macao: Yu Tong Ferry Ticket Office at Taipa.",
-      "review_status": "ai_draft"
-    },
-    "pl_mo_macau_w25h_mong_ha": {
-      "name": "Mong Ha Library",
-      "aliases": [
-        "望厦图书馆"
-      ],
-      "intro_short": "Servicio para viajeros en Macao: Mong Ha Library.",
-      "review_status": "ai_draft"
-    },
-    "pl_mo_macau_w25h_red_market": {
-      "name": "Red Market Library",
-      "aliases": [
-        "红街市图书馆"
-      ],
-      "intro_short": "Servicio para viajeros en Macao: Red Market Library.",
-      "review_status": "ai_draft"
-    },
-    "pl_mo_macau_w25h_sao_lourenco": {
-      "name": "Sao Lourenco Library",
-      "aliases": [
-        "下环图书馆"
-      ],
-      "intro_short": "Servicio para viajeros en Macao: Sao Lourenco Library.",
-      "review_status": "ai_draft"
-    },
-    "pl_mo_macau_w29h_areia_south": {
-      "name": "Areia Preta Park Wong Ieng Kuan Library",
-      "aliases": [
-        "黑沙环公园黄营均图书馆"
-      ],
-      "intro_short": "Servicio para viajeros en Macao: Areia Preta Park Wong Ieng Kuan Library.",
-      "review_status": "ai_draft"
-    },
-    "pl_mo_macau_w29h_qingzhou": {
-      "name": "Ilha Verde Library",
-      "aliases": [
-        "青洲坊图书馆"
-      ],
-      "intro_short": "Servicio para viajeros en Macao: Ilha Verde Library.",
-      "review_status": "ai_draft"
-    },
-    "pl_mo_macau_w29h_seac": {
-      "name": "Seac Pai Van Library",
-      "aliases": [
-        "石排湾图书馆"
-      ],
-      "intro_short": "Servicio para viajeros en Macao: Seac Pai Van Library.",
-      "review_status": "ai_draft"
-    },
-    "pl_mo_macau_w41t_outer_air": {
-      "name": "Macao Outer Harbour City Terminal",
-      "aliases": [
-        "澳门外港码头候机楼"
-      ],
-      "intro_short": "Servicio para viajeros en Macao: Macao Outer Harbour City Terminal.",
+      "intro_short": "Restaurante certificado Halal con brochetas de cordero, pilaf y fideos hechos a mano.",
       "review_status": "ai_draft"
     },
     "pl_mo_mgm_cotai": {
-      "name": "MGM COTAI",
+      "name": "Resort MGM COTAI",
       "aliases": [
-        "MGM Cotai Resort",
-        "美狮美高梅"
+        "MGM Cotai Macao"
       ],
-      "intro_short": "Hotel apto para extranjeros en Macao con recepción 24 h: MGM COTAI.",
+      "intro_short": "Icónico complejo en Cotai con traslados gratuitos al aeropuerto, ferris y fronteras.",
       "review_status": "ai_draft"
     },
     "pl_mo_sofitel_macau": {
-      "name": "Sofitel Macau At Ponte 16",
+      "name": "Hotel Sofitel Macau at Ponte 16",
       "aliases": [
-        "Sofitel Macau",
-        "澳门十六浦索菲特酒店"
+        "Sofitel Macao"
       ],
-      "intro_short": "Hotel apto para extranjeros en Macao con recepción 24 h: Sofitel Macau At Ponte 16.",
+      "intro_short": "Hotel francés de cinco estrellas junto al centro histórico, a pie de la Plaza del Senado.",
       "review_status": "ai_draft"
     },
     "pl_mo_wong_chi_kei_senado_wc2": {
-      "name": "Wong Chi Kei (Senado Square)",
+      "name": "Fideos Wong Chi Kei (Plaza del Senado)",
       "aliases": [
-        "Wong Chi Kei Noodle",
-        "黄枝记粥面（议事亭前地店）"
+        "Wong Chi Kei Macao"
       ],
-      "intro_short": "Restaurante recomendado en Macao: Wong Chi Kei (Senado Square).",
+      "intro_short": "Histórica casa de fideos cantoneses desde 1946 en plena Plaza del Senado.",
       "review_status": "ai_draft"
     },
     "pl_qd_chuange_fish_dumplings": {
-      "name": "Chuange Fish Dumplings (MixC Qingdao)",
+      "name": "Empanadillas de Pescado Chuange (MixC Qingdao)",
       "aliases": [
-        "Chuange Seafood Dumplings",
-        "船歌鱼水饺（万象城店）"
+        "Chuange Qingdao"
       ],
-      "intro_short": "Restaurante recomendado en Qingdao: Chuange Fish Dumplings (MixC Qingdao).",
+      "intro_short": "Famosa casa de dumplings de marisco de Qingdao con sepia, corvina amarilla y caballa.",
       "review_status": "ai_draft"
     },
     "pl_qd_kaihai_seafood": {
-      "name": "Kaihai Hongdao Seafood Restaurant",
+      "name": "Marisquería Kaihai Hongdao (Qingdao)",
       "aliases": [
-        "Kaihai Seafood",
-        "开海红岛海鲜虾水饺（新湛路店）"
+        "Kaihai Qingdao"
       ],
-      "intro_short": "Restaurante recomendado en Qingdao: Kaihai Hongdao Seafood Restaurant.",
+      "intro_short": "Popular marisquería local con precios claros, famosa por almejas salteadas y dumplings de gamba.",
       "review_status": "ai_draft"
     },
     "pl_qd_mgm_qingdao": {
-      "name": "MGM Qingdao",
+      "name": "Hotel MGM Qingdao (Laoshan)",
       "aliases": [
-        "MGM Qingdao",
-        "青岛美高梅酒店"
+        "MGM Qingdao"
       ],
-      "intro_short": "Hotel apto para extranjeros en Qingdao con recepción 24 h: MGM Qingdao.",
-      "review_status": "ai_draft"
-    },
-    "pl_qd_qingdao_w11r_municipal_icqd": {
-      "name": "Qingdao Municipal Hospital International Clinic, East Campus",
-      "aliases": [
-        "ICQD",
-        "青岛市市立医院东院国际门诊"
-      ],
-      "intro_short": "Servicio para viajeros en Qingdao: Qingdao Municipal Hospital International Clinic, East Campus.",
-      "review_status": "ai_draft"
-    },
-    "pl_qd_qingdao_w11r_qdu_international": {
-      "name": "Affiliated Hospital of Qingdao University International Outpatient Department",
-      "aliases": [
-        "青岛大学附属医院本部国际门诊"
-      ],
-      "intro_short": "Servicio para viajeros en Qingdao: Affiliated Hospital of Qingdao University International Outpatient Department.",
-      "review_status": "ai_draft"
-    },
-    "pl_qd_qingdao_w11r_work_residence": {
-      "name": "Qingdao Citizen Center Work and Residence Permit Desk",
-      "aliases": [
-        "青岛市民中心外国人工作居留办理窗口"
-      ],
-      "intro_short": "Servicio para viajeros en Qingdao: Qingdao Citizen Center Work and Residence Permit Desk.",
-      "review_status": "ai_draft"
-    },
-    "pl_qd_qingdao_w21s_rimowa_hisense": {
-      "name": "RIMOWA Qingdao Hisense Plaza",
-      "aliases": [
-        "RIMOWA 青岛海信店"
-      ],
-      "intro_short": "Destino de compras en Qingdao: RIMOWA Qingdao Hisense Plaza.",
-      "review_status": "ai_draft"
-    },
-    "pl_qd_qingdao_w29s_longines_direct": {
-      "name": "Longines Qingdao MixC Boutique",
-      "aliases": [
-        "浪琴表直营店青岛万象城"
-      ],
-      "intro_short": "Destino de compras en Qingdao: Longines Qingdao MixC Boutique.",
-      "review_status": "ai_draft"
-    },
-    "pl_qd_qingdao_w7h_jiaodong_metro_help": {
-      "name": "Jiaodong Airport Metro Station Service Desk",
-      "aliases": [
-        "青岛地铁胶东机场站服务台"
-      ],
-      "intro_short": "Servicio para viajeros en Qingdao: Jiaodong Airport Metro Station Service Desk.",
-      "review_status": "ai_draft"
-    },
-    "pl_qd_qingdao_w7h_north_tourism": {
-      "name": "Qingdao North Railway Station Tourism Information Point",
-      "aliases": [
-        "青岛北站文旅服务点"
-      ],
-      "intro_short": "Servicio para viajeros en Qingdao: Qingdao North Railway Station Tourism Information Point.",
+      "intro_short": "Hotel internacional de lujo junto a la playa Shilaoren, camino al monte Laoshan.",
       "review_status": "ai_draft"
     },
     "pl_qd_tsingtao_1903_bar": {
-      "name": "TSINGTAO 1903 Beer Bar (Dengzhou Road)",
+      "name": "Bar Cervecero TSINGTAO 1903 (Calle Dengzhou)",
       "aliases": [
-        "Tsingtao 1903 Bar",
-        "TSINGTAO 1903 青岛啤酒吧（登州路旗舰店）"
+        "Tsingtao 1903 Bar"
       ],
-      "intro_short": "Restaurante recomendado en Qingdao: TSINGTAO 1903 Beer Bar (Dengzhou Road).",
+      "intro_short": "Gastrobar oficial junto al Museo de la Cerveza Tsingtao con cerveza sin filtrar.",
       "review_status": "ai_draft"
     },
     "pl_qd_westin_qingdao": {
-      "name": "The Westin Qingdao",
+      "name": "Hotel The Westin Qingdao",
       "aliases": [
-        "Westin Qingdao",
-        "青岛威斯汀酒店"
+        "Westin Qingdao"
       ],
-      "intro_short": "Hotel apto para extranjeros en Qingdao con recepción 24 h: The Westin Qingdao.",
+      "intro_short": "Hotel Marriott cinco estrellas a pasos de la Plaza del 4 de Mayo con vistas al mar.",
       "review_status": "ai_draft"
     },
     "pl_sy_diadi_coconut_chicken": {
-      "name": "Diadia Coconut Chicken Hotpot (Sanya)",
+      "name": "Hotpot de Pollo y Coco Diadia (Sanya)",
       "aliases": [
-        "Diadia Coconut Chicken",
-        "嗲嗲的椰子鸡（亚龙湾/大东海店）"
+        "Diadia Sanya"
       ],
-      "intro_short": "Restaurante recomendado en Sanya: Diadia Coconut Chicken Hotpot (Sanya).",
+      "intro_short": "Típico hotpot suave de Sanya con agua de coco fresca y pollo Wenchang, ideal para familias.",
       "review_status": "ai_draft"
     },
     "pl_sy_edition_sanya": {
-      "name": "The Sanya EDITION",
+      "name": "The Sanya EDITION (Bahía de Haitang)",
       "aliases": [
-        "Sanya EDITION",
-        "三亚艾迪逊酒店（海棠湾）"
+        "Sanya EDITION"
       ],
-      "intro_short": "Hotel apto para extranjeros en Sanya con recepción 24 h: The Sanya EDITION.",
+      "intro_short": "Resort de diseño de Marriott en Haitang Bay con laguna marina privada junto al Duty-Free.",
       "review_status": "ai_draft"
     },
     "pl_sy_huixin_halal": {
-      "name": "Huixin Village Halal Dining (Sanya)",
+      "name": "Gastronomía Halal del Pueblo Huixin (Sanya)",
       "aliases": [
-        "Huixin Halal Sanya",
-        "回新村清真美食（三亚凤凰镇）"
+        "Huixin Halal Sanya"
       ],
-      "intro_short": "Restaurante recomendado en Sanya: Huixin Village Halal Dining (Sanya).",
+      "intro_short": "Histórica comunidad hui cerca de la bahía de Sanya con restaurantes Halal de ternera y marisco.",
       "review_status": "ai_draft"
     },
     "pl_sy_mandarin_oriental_sanya": {
-      "name": "Mandarin Oriental, Sanya",
+      "name": "Mandarin Oriental, Sanya (Bahía del Coral)",
       "aliases": [
-        "MO Sanya",
-        "三亚文华东方酒店（珊瑚湾）"
+        "Mandarin Oriental Sanya"
       ],
-      "intro_short": "Hotel apto para extranjeros en Sanya con recepción 24 h: Mandarin Oriental, Sanya.",
+      "intro_short": "Resort de lujo en una playa privada de 1,2 km en Coral Bay, a minutos de Dadonghai.",
       "review_status": "ai_draft"
     },
     "pl_sy_qiongxiangge_hainan": {
-      "name": "Qiongxiangge Hainan Cuisine (Sanya Bay)",
+      "name": "Cocina de Hainan Qiongxiangge (Bahía de Sanya)",
       "aliases": [
-        "Qiongxiangge Sanya",
-        "琼乡阁海南菜餐厅（三亚湾店）"
+        "Qiongxiangge Sanya"
       ],
-      "intro_short": "Restaurante recomendado en Sanya: Qiongxiangge Hainan Cuisine (Sanya Bay).",
-      "review_status": "ai_draft"
-    },
-    "pl_sy_sanya_w11t_syx_t1_lost": {
-      "name": "Sanya Phoenix T1 Lost and Found",
-      "aliases": [
-        "三亚凤凰机场T1失物招领处"
-      ],
-      "intro_short": "Servicio para viajeros en Sanya: Sanya Phoenix T1 Lost and Found.",
-      "review_status": "ai_draft"
-    },
-    "pl_sy_sanya_w11t_syx_t3_lost": {
-      "name": "Sanya Phoenix T3 Lost and Found",
-      "aliases": [
-        "三亚凤凰机场T3失物招领处"
-      ],
-      "intro_short": "Servicio para viajeros en Sanya: Sanya Phoenix T3 Lost and Found.",
-      "review_status": "ai_draft"
-    },
-    "pl_sy_sanya_w33s_daxiaodongtian_post": {
-      "name": "Sanya Daxiaodongtian Post Office",
-      "aliases": [
-        "三亚大小洞天主题邮局"
-      ],
-      "intro_short": "Destino de compras en Sanya: Sanya Daxiaodongtian Post Office.",
-      "review_status": "ai_draft"
-    },
-    "pl_sy_sanya_w7s_lv_haitang": {
-      "name": "Louis Vuitton Sanya Swire Store",
-      "aliases": [
-        "路易威登三亚海棠北路店"
-      ],
-      "intro_short": "Destino de compras en Sanya: Louis Vuitton Sanya Swire Store.",
-      "review_status": "ai_draft"
-    },
-    "pl_sy_sanya_w88h_runyuan": {
-      "name": "Pearl Chinese Restaurant, The Ritz-Carlton Sanya, Yalong Bay",
-      "aliases": [
-        "Runyuan Chinese Restaurant, The Ritz-Carlton Sanya Yalong Bay",
-        "金茂三亚亚龙湾丽思卡尔顿酒店润园中餐厅"
-      ],
-      "intro_short": "Restaurante recomendado en Sanya: Pearl Chinese Restaurant, The Ritz-Carlton Sanya, Yalong Bay.",
+      "intro_short": "Aclamado restaurante de cocina hainanesa con pollo Wenchang y arroz con coco.",
       "review_status": "ai_draft"
     },
     "pl_wh_cai_lin_ji_hubuxiang": {
-      "name": "Cai Lin Ji Hot Dry Noodles (Hubu Alley)",
+      "name": "Fideos Cai Lin Ji (Callejón Hubu)",
       "aliases": [
-        "Cai Lin Ji",
-        "蔡林记热干面（户部巷旗舰店）"
+        "Cai Lin Ji Wuhan"
       ],
-      "intro_short": "Restaurante recomendado en Wuhan: Cai Lin Ji Hot Dry Noodles (Hubu Alley).",
+      "intro_short": "Marca centenaria de los icónicos fideos secos con sésamo (reganmian) de Wuhan.",
       "review_status": "ai_draft"
     },
     "pl_wh_guiyuan_vegetarian": {
-      "name": "Guiyuan Temple Vegetarian Restaurant",
+      "name": "Restaurante Vegetariano del Templo Guiyuan",
       "aliases": [
-        "Guiyuan Vegetarian",
-        "归元禅寺素菜馆"
+        "Guiyuan Vegetariano"
       ],
-      "intro_short": "Restaurante recomendado en Wuhan: Guiyuan Temple Vegetarian Restaurant.",
+      "intro_short": "Comedor vegetariano budista tradicional dentro del histórico Templo Guiyuan.",
       "review_status": "ai_draft"
     },
     "pl_wh_lailai_chu_cuisine": {
-      "name": "Hujin Restaurant (Wuhan Chu Cuisine)",
+      "name": "Restaurante Hujin (Cocina de Hubei)",
       "aliases": [
-        "Hujin Chu Cuisine",
-        "湖锦酒楼（国宾店/江滩周边）"
+        "Hujin Wuhan"
       ],
-      "intro_short": "Restaurante recomendado en Wuhan: Hujin Restaurant (Wuhan Chu Cuisine).",
+      "intro_short": "Clásico restaurante de Wuhan famoso por el pescado Wuchang al vapor y sopa de raíz de loto.",
       "review_status": "ai_draft"
     },
     "pl_wh_shangri_la_wuhan": {
-      "name": "Shangri-La Wuhan",
+      "name": "Hotel Shangri-La Wuhan",
       "aliases": [
-        "Shangri-La Wuhan",
-        "武汉香格里拉大酒店"
+        "Shangri-La Hankou"
       ],
-      "intro_short": "Hotel apto para extranjeros en Wuhan con recepción 24 h: Shangri-La Wuhan.",
+      "intro_short": "Clásico hotel internacional cinco estrellas en Hankou junto al metro Xianggang Road.",
       "review_status": "ai_draft"
     },
     "pl_wh_westin_wuhan_wuchang": {
-      "name": "The Westin Wuhan Wuchang",
+      "name": "Hotel The Westin Wuhan Wuchang",
       "aliases": [
-        "Westin Wuhan",
-        "武汉富力威斯汀酒店"
+        "Westin Wuhan"
       ],
-      "intro_short": "Hotel apto para extranjeros en Wuhan con recepción 24 h: The Westin Wuhan Wuchang.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w11h_hubei_art_storage": {
-      "name": "Hubei Museum of Art Visitor Bag Storage",
-      "aliases": [
-        "湖北美术馆观众寄存处"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Hubei Museum of Art Visitor Bag Storage.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w11h_province_south_loan": {
-      "name": "Hubei Provincial Museum South Lobby Information Desk",
-      "aliases": [
-        "湖北省博物馆南馆大厅咨询服务台"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Hubei Provincial Museum South Lobby Information Desk.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w11h_province_south_small": {
-      "name": "Small Bag Storage, Hubei Provincial Museum South Building B1",
-      "aliases": [
-        "湖北省博物馆南馆负一楼小件寄存处"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Small Bag Storage, Hubei Provincial Museum South Building B1.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w11s_dream_a": {
-      "name": "Wushang Dream Plaza Instant Refund Desk",
-      "aliases": [
-        "武商梦时代即买即退集中退付点"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Wushang Dream Plaza Instant Refund Desk.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w11s_heartland_refund": {
-      "name": "Wuhan Heartland 66 Instant Refund Service",
-      "aliases": [
-        "武汉恒隆广场即买即退集中退付点"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Wuhan Heartland 66 Instant Refund Service.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w11s_skp_refund": {
-      "name": "Wuhan SKP Instant Refund Service",
-      "aliases": [
-        "武汉SKP即买即退集中退付点"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Wuhan SKP Instant Refund Service.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w15h_hankou_air": {
-      "name": "Wuhan Tianhe Airport Air–Rail Service Centre at Hankou Station",
-      "aliases": [
-        "武汉天河国际机场汉口站空铁联运服务中心"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Wuhan Tianhe Airport Air–Rail Service Centre at Hankou Station.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w15r_tianhe_payment": {
-      "name": "Wuhan Tianhe Airport Visitor Payment Service Center",
-      "aliases": [
-        "武汉天河国际机场境外来宾支付服务中心"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Wuhan Tianhe Airport Visitor Payment Service Center.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w15r_tongji_hankou": {
-      "name": "Tongji Hospital International Medical Services, Hankou",
-      "aliases": [
-        "武汉同济医院汉口院区国际医疗部"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Tongji Hospital International Medical Services, Hankou.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w15r_tongji_optics": {
-      "name": "Tongji Hospital International Medical Services, Optics Valley",
-      "aliases": [
-        "武汉同济医院光谷院区国际医疗部"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Tongji Hospital International Medical Services, Optics Valley.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w15s_hubei_gallery": {
-      "name": "Hubei Provincial Museum Flagship Gift Shop",
-      "aliases": [
-        "湖北省博物馆南馆三楼文创旗舰店"
-      ],
-      "intro_short": "Destino de compras en Wuhan: Hubei Provincial Museum Flagship Gift Shop.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w21f_duoduo": {
-      "name": "Duoduo Beef Rice Noodles",
-      "aliases": [
-        "多多牛肉粉馆（四美塘路）"
-      ],
-      "intro_short": "Restaurante recomendado en Wuhan: Duoduo Beef Rice Noodles.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w21f_gengshi": {
-      "name": "Gengshi Xiangzili on Liangdao Street",
-      "aliases": [
-        "耿氏巷子里（粮道街）"
-      ],
-      "intro_short": "Restaurante recomendado en Wuhan: Gengshi Xiangzili on Liangdao Street.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w25f_liji": {
-      "name": "Li Ji Fish Broth Noodles on Dacheng Road",
-      "aliases": [
-        "李记鲜鱼糊汤粉（大成路）"
-      ],
-      "intro_short": "Restaurante recomendado en Wuhan: Li Ji Fish Broth Noodles on Dacheng Road.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w25f_shangpalace": {
-      "name": "Shang Palace at Shangri-La Wuhan",
-      "aliases": [
-        "武汉香格里拉香宫中餐厅"
-      ],
-      "intro_short": "Restaurante recomendado en Wuhan: Shang Palace at Shangri-La Wuhan.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w25f_xiaoqiu": {
-      "name": "Xiaoqiu Dumplings on Dacheng Road",
-      "aliases": [
-        "小秋水饺（大成路）"
-      ],
-      "intro_short": "Restaurante recomendado en Wuhan: Xiaoqiu Dumplings on Dacheng Road.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w25f_yanji": {
-      "name": "Yan Ji Dumplings on Simetang Road",
-      "aliases": [
-        "严记特色饺子馆（四美塘路）"
-      ],
-      "intro_short": "Restaurante recomendado en Wuhan: Yan Ji Dumplings on Simetang Road.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w29t_rail_desk": {
-      "name": "Wuhan Airport Rail Connection Centre",
-      "aliases": [
-        "武汉天河机场12306空铁联运服务中心"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Wuhan Airport Rail Connection Centre.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w33f_chendayan": {
-      "name": "Chen Dayan Griddled Squid",
-      "aliases": [
-        "陈大焱大连铁板鱿鱼"
-      ],
-      "intro_short": "Restaurante recomendado en Wuhan: Chen Dayan Griddled Squid.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w33f_fangfang": {
-      "name": "Fangfang Beef Offal",
-      "aliases": [
-        "芳芳牛杂"
-      ],
-      "intro_short": "Restaurante recomendado en Wuhan: Fangfang Beef Offal.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w33f_xiong": {
-      "name": "Xiong Taipo Dumplings",
-      "aliases": [
-        "熊太婆原汤水饺"
-      ],
-      "intro_short": "Restaurante recomendado en Wuhan: Xiong Taipo Dumplings.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w33f_zhao": {
-      "name": "Master Zhao Fried Bread and Shaomai",
-      "aliases": [
-        "赵师傅油饼包烧麦"
-      ],
-      "intro_short": "Restaurante recomendado en Wuhan: Master Zhao Fried Bread and Shaomai.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w33h_meeting": {
-      "name": "Hankou Metro Passenger Meeting Point",
-      "aliases": [
-        "武汉地铁汉口火车站乘客会合点"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Hankou Metro Passenger Meeting Point.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w33h_yaojie": {
-      "name": "Wuhan Metro Hankou Railway Station Yao Jie Desk",
-      "aliases": [
-        "武汉地铁汉口火车站姚婕服务台"
-      ],
-      "intro_short": "Servicio para viajeros en Wuhan: Wuhan Metro Hankou Railway Station Yao Jie Desk.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w7a_hubei_theatre": {
-      "name": "Hubei Theatre",
-      "aliases": [
-        "湖北剧院"
-      ],
-      "intro_short": "Experiencia cultural y de ocio en Wuhan: Hubei Theatre.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w7a_qintai_concert": {
-      "name": "Wuhan Qintai Concert Hall",
-      "aliases": [
-        "Qintai Concert Hall",
-        "琴台音乐厅"
-      ],
-      "intro_short": "Experiencia cultural y de ocio en Wuhan: Wuhan Qintai Concert Hall.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w7a_qintai_theatre": {
-      "name": "Qintai Grand Theatre",
-      "aliases": [
-        "Wuhan Qintai Grand Theatre",
-        "琴台大剧院"
-      ],
-      "intro_short": "Experiencia cultural y de ocio en Wuhan: Qintai Grand Theatre.",
-      "review_status": "ai_draft"
-    },
-    "pl_wh_wuhan_w7a_wuhan_theatre": {
-      "name": "Wuhan Theatre",
-      "aliases": [
-        "武汉剧院"
-      ],
-      "intro_short": "Experiencia cultural y de ocio en Wuhan: Wuhan Theatre.",
+      "intro_short": "Hotel Marriott cinco estrellas frente al río Yangtsé, cerca de la Torre de la Grulla Amarilla.",
       "review_status": "ai_draft"
     },
     "pl_xm_linjia_minnan": {
-      "name": "Linjia Minnan Cuisine (Huandao Road)",
+      "name": "Cocina Minnan Linjia (Avenida Huandao)",
       "aliases": [
-        "Linjia Minnan",
-        "临家闽南菜（环岛路店）"
+        "Linjia Xiamen"
       ],
-      "intro_short": "Restaurante recomendado en Xiamen: Linjia Minnan Cuisine (Huandao Road).",
+      "intro_short": "Restaurante emblemático de cocina Minnan famoso por su pato al jengibre y tortilla de ostras.",
       "review_status": "ai_draft"
     },
     "pl_xm_marriott_haicang": {
-      "name": "HUALUXE Xiamen Haicang",
+      "name": "Hotel HUALUXE Xiamen Haicang (IHG)",
       "aliases": [
-        "HUALUXE Xiamen",
-        "厦门海沧融信华邑酒店"
+        "HUALUXE Xiamen"
       ],
-      "intro_short": "Hotel apto para extranjeros en Xiamen con recepción 24 h: HUALUXE Xiamen Haicang.",
+      "intro_short": "Hotel IHG de cinco estrellas frente al mar con vistas a Gulangyu, cerca del muelle Songyu.",
       "review_status": "ai_draft"
     },
     "pl_xm_nanputuo_vegetarian": {
-      "name": "Nanputuo Temple Vegetarian Restaurant",
+      "name": "Restaurante Vegetariano del Templo Nanputuo",
       "aliases": [
-        "Nanputuo Vegetarian",
-        "南普陀寺素菜馆（普照楼）"
+        "Nanputuo Vegetariano"
       ],
-      "intro_short": "Restaurante recomendado en Xiamen: Nanputuo Temple Vegetarian Restaurant.",
+      "intro_short": "Histórico restaurante budista dentro del Templo Nanputuo con cocina vegetariana de Fujian.",
       "review_status": "ai_draft"
     },
     "pl_xm_pan_pacific_xiamen": {
-      "name": "Pan Pacific Xiamen",
+      "name": "Hotel Pan Pacific Xiamen",
       "aliases": [
-        "Pan Pacific Xiamen",
-        "厦门泛太平洋大酒店"
+        "Pan Pacific Xiamen"
       ],
-      "intro_short": "Hotel apto para extranjeros en Xiamen con recepción 24 h: Pan Pacific Xiamen.",
-      "review_status": "ai_draft"
-    },
-    "pl_xm_xiamen_w21s_apple_sm": {
-      "name": "Apple Xiamen Lifestyle Center",
-      "aliases": [
-        "Apple 厦门新生活广场"
-      ],
-      "intro_short": "Destino de compras en Xiamen: Apple Xiamen Lifestyle Center.",
-      "review_status": "ai_draft"
-    },
-    "pl_xm_xiamen_w21t_first_pier": {
-      "name": "Xiamen First Wharf",
-      "aliases": [
-        "厦门第一码头"
-      ],
-      "intro_short": "Servicio para viajeros en Xiamen: Xiamen First Wharf.",
-      "review_status": "ai_draft"
-    },
-    "pl_xm_xiamen_w21t_lujiang_ferry": {
-      "name": "Xiamen Ferry Terminal",
-      "aliases": [
-        "厦门轮渡码头"
-      ],
-      "intro_short": "Servicio para viajeros en Xiamen: Xiamen Ferry Terminal.",
-      "review_status": "ai_draft"
-    },
-    "pl_xm_xiamen_w21t_songyu_pier": {
-      "name": "Songyu Passenger Terminal",
-      "aliases": [
-        "嵩屿客运码头"
-      ],
-      "intro_short": "Servicio para viajeros en Xiamen: Songyu Passenger Terminal.",
-      "review_status": "ai_draft"
-    },
-    "pl_xm_xiamen_w7s_lv_hubin": {
-      "name": "Louis Vuitton · MixC, Xiamen",
-      "aliases": [
-        "路易威登厦门万象城店"
-      ],
-      "intro_short": "Destino de compras en Xiamen: Louis Vuitton · MixC, Xiamen.",
+      "intro_short": "Hotel internacional de cinco estrellas cerca del lago Yundang y la terminal de ferris a Gulangyu.",
       "review_status": "ai_draft"
     },
     "pl_xm_yanyulou_minnan": {
-      "name": "Yan Yu Fujian Cuisine (MixC Xiamen)",
+      "name": "Yan Yu Cocina de Fujian (MixC Xiamen)",
       "aliases": [
-        "Yan Yu MixC Xiamen",
-        "宴遇·福建荟馆（万象城店）"
+        "Yan Yu Xiamen"
       ],
-      "intro_short": "Restaurante recomendado en Xiamen: Yan Yu Fujian Cuisine (MixC Xiamen).",
+      "intro_short": "Restaurante contemporáneo de Fujian reconocido por Michelin en MixC, acepta tarjetas extranjeras.",
       "review_status": "ai_draft"
     },
     "pl_zjj_fu_zheng_yi_sanxiaguo": {
-      "name": "Fuzhengyi Sanxiaguo (Tianmen Mountain Cableway)",
+      "name": "Fuzhengyi Sanxiaguo (Teleférico de Tianmen)",
       "aliases": [
-        "Fuzhengyi Sanxiaguo",
-        "富正毅三下锅（天门山索道店）"
+        "Fuzhengyi Zhangjiajie"
       ],
-      "intro_short": "Restaurante recomendado en Zhangjiajie: Fuzhengyi Sanxiaguo (Tianmen Mountain Cableway).",
+      "intro_short": "Restaurante típico tujia de sanxiaguo junto a la estación inferior del teleférico Tianmen.",
       "review_status": "ai_draft"
     },
     "pl_zjj_muslim_halal_wulingyuan": {
-      "name": "Yilan Halal Restaurant (Wulingyuan)",
+      "name": "Restaurante Halal Yilan (Wulingyuan)",
       "aliases": [
-        "Yilan Halal Wulingyuan",
-        "武陵源清真伊兰餐厅"
+        "Yilan Halal Zhangjiajie"
       ],
-      "intro_short": "Restaurante recomendado en Zhangjiajie: Yilan Halal Restaurant (Wulingyuan).",
+      "intro_short": "Restaurante Halal en Wulingyuan con fideos de ternera y platos de Xinjiang para visitantes.",
       "review_status": "ai_draft"
     },
     "pl_zjj_neodalle_resort": {
-      "name": "Zhangjiajie Huatian Hotel",
+      "name": "Hotel Zhangjiajie Huatian (Centro)",
       "aliases": [
-        "Huatian Hotel Zhangjiajie",
-        "张家界华天大酒店（市区/天门山方向）"
+        "Huatian Hotel Zhangjiajie"
       ],
-      "intro_short": "Hotel apto para extranjeros en Zhangjiajie con recepción 24 h: Zhangjiajie Huatian Hotel.",
+      "intro_short": "Hotel cinco estrellas en el centro con fácil acceso al aeropuerto y al monte Tianmen.",
       "review_status": "ai_draft"
     },
     "pl_zjj_qinghe_jinjiang": {
-      "name": "Qinghe Jinjiang International Hotel Zhangjiajie",
+      "name": "Hotel Qinghe Jinjiang International (Wulingyuan)",
       "aliases": [
-        "Qinghe Jinjiang Zhangjiajie",
-        "张家界青和锦江国际酒店（武陵源）"
+        "Qinghe Jinjiang Zhangjiajie"
       ],
-      "intro_short": "Hotel apto para extranjeros en Zhangjiajie con recepción 24 h: Qinghe Jinjiang International Hotel Zhangjiajie.",
+      "intro_short": "Resort cinco estrellas con jardines a 5 minutos del acceso este del Parque Nacional.",
       "review_status": "ai_draft"
     },
     "pl_zjj_tujia_suoxi_shanzhai": {
-      "name": "Suoxi Shanzhai Tujia Cuisine (Wulingyuan)",
+      "name": "Cocina Tujia Suoxi Shanzhai (Wulingyuan)",
       "aliases": [
-        "Suoxi Shanzhai",
-        "索溪山寨土家菜（武陵源店）"
+        "Suoxi Shanzhai Zhangjiajie"
       ],
-      "intro_short": "Restaurante recomendado en Zhangjiajie: Suoxi Shanzhai Tujia Cuisine (Wulingyuan).",
+      "intro_short": "Restaurante tujia cerca de la puerta este de Wulingyuan, famoso por su sopa de pollo.",
       "review_status": "ai_draft"
     }
   }

@@ -243,7 +243,7 @@ registry = geo.CanonicalGeoRegistry.load_default()
 assert len(registry.city_keys) >= 123
 assert registry.entity_count >= 3438
 i18n_sidecars = sorted((root / 'knowledge' / 'places' / 'i18n').glob('*.v1.json'))
-assert len(i18n_sidecars) == 24, f'expected 24 place i18n sidecars in prod image, got {len(i18n_sidecars)}'
+assert len(i18n_sidecars) >= 30, f'expected >= 30 place i18n sidecars in prod image, got {len(i18n_sidecars)}'
 
 gate = geo.OfficialExclusiveNeutralityGate.load_default(registry=registry)
 assert len(gate.venues) == 30
