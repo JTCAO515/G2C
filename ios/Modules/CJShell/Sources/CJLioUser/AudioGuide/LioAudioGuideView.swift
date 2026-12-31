@@ -91,6 +91,7 @@ private struct LioAudioGuideContentView: View {
     let callLioEnabled: Bool
     let onAskLioInterrupt: (@MainActor (LioCallLioAudioGuideContext, @escaping @MainActor () -> Void) -> Void)?
     @Environment(\.lioCallLioLauncher) private var callLioLauncher
+    @Environment(\.scenePhase) private var scenePhase
     @State private var isScriptExpanded = true
     @State private var standaloneCallEngine: LioCallLioEngine?
     @State private var showsStandaloneSOS = false
@@ -124,14 +125,15 @@ private struct LioAudioGuideContentView: View {
         }
         .fullScreenCover(isPresented: Binding(
             get: { standaloneCallEngine != nil },
-            set: { if !$0 { standaloneCallEngine = nil } }
+            set: { if !$0 { dismissStandaloneCall() } }
         )) {
             if let callEngine = standaloneCallEngine {
                 LioCallLioStageView(
                     engine: callEngine,
                     language: language,
+                    supportsMinimizeToCapsule: false,
                     onOpenSOS: { showsStandaloneSOS = true },
-                    onCloseView: { standaloneCallEngine = nil }
+                    onCloseView: { dismissStandaloneCall() }
                 )
                 .sheet(isPresented: $showsStandaloneSOS) {
                     LioV4OfflineEmergencyCardView(language: language)
@@ -150,8 +152,13 @@ private struct LioAudioGuideContentView: View {
         .onChange(of: language) { _, next in
             engine.updateLanguage(next)
         }
+        .onChange(of: scenePhase) { _, next in
+            standaloneCallEngine?.handleScenePhaseChange(isActive: next == .active)
+        }
         .onDisappear {
-            engine.tearDownLiveResources()
+            if engine.shouldTearDownOnDisappear(hasStandaloneCallSession: standaloneCallEngine != nil) {
+                engine.tearDownLiveResources()
+            }
         }
     }
 
@@ -864,6 +871,17 @@ private struct LioAudioGuideContentView: View {
         }
     }
 
+    private func dismissStandaloneCall() {
+        guard let active = standaloneCallEngine else { return }
+        standaloneCallEngine = nil
+        showsStandaloneSOS = false
+        if active.isCallActive {
+            Task {
+                _ = await active.endCall(reason: .userHangup)
+            }
+        }
+    }
+
     private func triggerAskLioInterrupt() {
         let context = engine.prepareCallLioInterrupt(language: language)
         let resumeHandler: @MainActor () -> Void = {
@@ -875,6 +893,8 @@ private struct LioAudioGuideContentView: View {
             callLioLauncher(audioGuideContext: context, onResumeAudioGuide: resumeHandler)
         } else {
             let localEngine = LioCallLioEngine()
+            localEngine.bindVoicePackCredits(store: .shared)
+            localEngine.handleScenePhaseChange(isActive: scenePhase == .active)
             standaloneCallEngine = localEngine
             Task {
                 await localEngine.startCall(

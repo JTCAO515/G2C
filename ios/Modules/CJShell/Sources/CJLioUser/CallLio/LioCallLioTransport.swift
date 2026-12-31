@@ -55,17 +55,53 @@ public struct LioCallLioSessionTicket: Equatable, Sendable {
 
     /// Fail-closed compliance verification:
     /// 1. Provider region must be on the ADR-0020 allowlist (`dashscope_sg`, `dashscope_cn`, `gemini_live`, `ios_on_device`).
-    /// 2. WebSocket & WebRTC URLs MUST NEVER embed auth tickets/tokens in URL query parameters.
-    /// 3. AIGC GB45438 provenance metadata must be compliant.
+    /// 2. WebSocket URLs MUST use `wss://` (plaintext `ws://` permitted ONLY for `127.0.0.1` local tests).
+    /// 3. WebRTC signaling URLs MUST use `https://` or `wss://` (plaintext permitted ONLY for `127.0.0.1` local tests).
+    /// 4. URLs MUST NEVER embed auth tickets/tokens in query parameters or userinfo.
+    /// 5. AIGC GB45438 provenance metadata must be compliant.
     public var isCompliantAndSafe: Bool {
         guard LioVoiceLensFeature.isProviderAllowed(providerRegion),
               provenance.isCompliantGB45438 else {
             return false
         }
-        for url in [wsURL, webrtcSignalingURL].compactMap({ $0 }) {
-            guard Self.hasZeroQueryCredentials(url) else { return false }
+        if let wsURL {
+            guard Self.isSecureTransportURL(wsURL, allowedSecureSchemes: ["wss"], allowedLoopbackSchemes: ["ws"]) else {
+                return false
+            }
+        }
+        if let webrtcSignalingURL {
+            guard Self.isSecureTransportURL(
+                webrtcSignalingURL,
+                allowedSecureSchemes: ["https", "wss"],
+                allowedLoopbackSchemes: ["http", "ws"]
+            ) else {
+                return false
+            }
         }
         return true
+    }
+
+    public static func isSecureTransportURL(
+        _ url: URL,
+        allowedSecureSchemes: Set<String>,
+        allowedLoopbackSchemes: Set<String>
+    ) -> Bool {
+        guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              let scheme = components.scheme?.lowercased(),
+              let host = components.host?.lowercased(),
+              !host.isEmpty,
+              components.user == nil,
+              components.password == nil else {
+            return false
+        }
+        guard hasZeroQueryCredentials(url) else { return false }
+        if allowedSecureSchemes.contains(scheme) {
+            return true
+        }
+        if allowedLoopbackSchemes.contains(scheme) && host == "127.0.0.1" {
+            return true
+        }
+        return false
     }
 
     public static func hasZeroQueryCredentials(_ url: URL) -> Bool {
@@ -200,10 +236,11 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
     public static let liveWSPath = "/api-ws/v1/live"
     public static let handshakeTimeoutSeconds: TimeInterval = 1.8
 
-    private let baseEndpoint: URL?
-    private let bearerProvider: (@Sendable () async -> String?)?
+    private var baseEndpoint: URL?
+    private var bearerProvider: (@Sendable () async -> String?)?
     private let session: URLSession
     private var webSocketTask: URLSessionWebSocketTask?
+    private var receiveTask: Task<Void, Never>?
     private var eventContinuation: AsyncStream<LioCallLioTransportEvent>.Continuation?
 
     public init(
@@ -214,6 +251,19 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
         self.baseEndpoint = baseEndpoint
         self.bearerProvider = bearerProvider
         self.session = session
+    }
+
+    /// Updates authenticated host endpoint & bearer provider (wired on sign-in, cleared to nil on sign-out).
+    public func configureSession(
+        baseEndpoint: URL?,
+        bearerProvider: (@Sendable () async -> String?)?
+    ) {
+        self.baseEndpoint = baseEndpoint
+        self.bearerProvider = bearerProvider
+    }
+
+    public func hasConfiguredSession() -> Bool {
+        baseEndpoint != nil && bearerProvider != nil
     }
 
     public func requestTicket(_ request: LioCallLioTicketRequest) async throws -> LioCallLioSessionTicket {
@@ -282,6 +332,9 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
 
         return AsyncStream { continuation in
             self.eventContinuation = continuation
+            continuation.onTermination = { [weak self] _ in
+                Task { await self?.cancelActiveReceiveTask() }
+            }
             if ticket.track == .onDeviceOffline || ticket.wsURL == nil {
                 continuation.yield(.connected(track: .onDeviceOffline, sessionID: ticket.sessionID))
                 return
@@ -297,8 +350,16 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
             self.webSocketTask = task
             task.resume()
             continuation.yield(.connected(track: ticket.track, sessionID: ticket.sessionID))
-            Task { await self.receiveLoop(task: task, continuation: continuation) }
+            self.receiveTask?.cancel()
+            self.receiveTask = Task { [weak self] in
+                await self?.receiveLoop(task: task, continuation: continuation)
+            }
         }
+    }
+
+    private func cancelActiveReceiveTask() {
+        receiveTask?.cancel()
+        receiveTask = nil
     }
 
     public func sendControl(_ signal: LioCallLioControlSignal) async {
@@ -311,6 +372,8 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
     }
 
     public func disconnect(reason: LioCallLioEndReason) async {
+        receiveTask?.cancel()
+        receiveTask = nil
         if let task = webSocketTask {
             if let data = try? JSONSerialization.data(withJSONObject: LioCallLioControlSignal.close(reason: reason).toJSONPayload()),
                let text = String(data: data, encoding: .utf8) {
@@ -405,7 +468,8 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
             let window = (dict["release_window"] as? String) ?? ""
             let note = (dict["official_only_note"] as? String) ?? ""
             let rawURL = (dict["official_url"] as? String).flatMap(URL.init(string:))
-            let safeURL = LioCallLioCompliance.isSafeOfficialURL(rawURL) ? rawURL : nil
+            // P2-5: Strict ADR-0018 official venue whitelist only!
+            let safeURL = LioCallLioCompliance.isOfficialTicketURL(rawURL) ? rawURL : nil
             return .attractionTicket(id: id, venueName: venue, releaseWindow: window, officialOnlyNote: note, officialURL: safeURL)
         case "show_card":
             let rawCat = (dict["category"] as? String) ?? "general"

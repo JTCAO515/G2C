@@ -1241,6 +1241,12 @@ public final class LioAudioGuideEngine {
         }
     }
 
+    /// Returns `false` when disappearance is caused solely by presenting the Call Lio interrupt cover
+    /// so paused pre-recorded guide state is preserved for automatic post-call resume (P1-1).
+    public func shouldTearDownOnDisappear(hasStandaloneCallSession: Bool = false) -> Bool {
+        !suspendedPlaybackForCallLio && !hasStandaloneCallSession
+    }
+
     public func tearDownLiveResources() {
         stop()
         isGeofenceArmed = false

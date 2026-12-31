@@ -615,6 +615,28 @@ public enum LioCallLioCopy {
         de: "Audioguide"
     )
 
+    public static let speakerUserLabel = LioCallLioText(
+        en: "You",
+        zh: "我",
+        fr: "Vous",
+        ja: "あなた",
+        ru: "Вы",
+        es: "Tú",
+        ko: "나",
+        de: "Du"
+    )
+
+    public static let signInRequiredToPurchaseVoicePack = LioCallLioText(
+        en: "Sign in to your Go2China account before purchasing a Voice Pack so your minutes sync safely.",
+        zh: "购买语音时长加购包前请先登录 Go2China 账号，确保验签入账绝不丢单。",
+        fr: "Connectez-vous à votre compte Go2China avant d’acheter un pack vocal afin de synchroniser vos minutes.",
+        ja: "音声パックを購入する前に Go2China アカウントへサインインし、通話時間を安全に同期してください。",
+        ru: "Войдите в аккаунт Go2China перед покупкой пакета минут, чтобы безопасно зачислить баланс.",
+        es: "Inicia sesión en tu cuenta de Go2China antes de comprar un paquete de voz para sincronizar tus minutos.",
+        ko: "음성 팩을 구매하기 전에 Go2China 계정에 로그인하여 분 단위를 안전하게 동기화하세요.",
+        de: "Melde dich bei deinem Go2China-Konto an, bevor du ein Sprachpaket kaufst, damit deine Minuten sicher gutgeschrieben werden."
+    )
+
     /// All static `LioCallLioText` entries exposed for 100% 8-language & compliance unit testing.
     public static let allStaticCopyEntries: [LioCallLioText] = [
         callLioTitle,
@@ -667,5 +689,7 @@ public enum LioCallLioCopy {
         voicePackSectionTitle,
         voicePackSectionSubtitle,
         audioGuideContextPrefix,
+        speakerUserLabel,
+        signInRequiredToPurchaseVoicePack,
     ]
 }

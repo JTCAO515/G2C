@@ -142,6 +142,8 @@ public struct LioCallLioStageView: View {
     @Bindable public var engine: LioCallLioEngine
     public let language: LioLanguage
     public var tripPassStore: LioTripPassStore
+    /// Set `false` for standalone modal presentations without a host floating-capsule overlay (P0-2).
+    public var supportsMinimizeToCapsule: Bool
     public var onOpenSOS: () -> Void
     public var onCloseView: () -> Void
 
@@ -159,12 +161,14 @@ public struct LioCallLioStageView: View {
         engine: LioCallLioEngine,
         language: LioLanguage,
         tripPassStore: LioTripPassStore = .shared,
+        supportsMinimizeToCapsule: Bool = true,
         onOpenSOS: @escaping () -> Void,
         onCloseView: @escaping () -> Void
     ) {
         self.engine = engine
         self.language = language
         self.tripPassStore = tripPassStore
+        self.supportsMinimizeToCapsule = supportsMinimizeToCapsule
         self.onOpenSOS = onOpenSOS
         self.onCloseView = onCloseView
     }
@@ -190,27 +194,9 @@ public struct LioCallLioStageView: View {
                             .frame(height: max(180, proxy.size.height * 0.30))
                             .transition(.opacity)
 
-                        syncedCardDrawer
+                        syncedCardDrawer(stageAnim: stageAnim)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .offset(y: max(0, drawerDragOffset))
-                            .gesture(
-                                DragGesture(minimumDistance: 20)
-                                    .onChanged { value in
-                                        if value.translation.height > 0 {
-                                            drawerDragOffset = value.translation.height
-                                        }
-                                    }
-                                    .onEnded { value in
-                                        if value.translation.height > 80 {
-                                            withAnimation(stageAnim) {
-                                                engine.dismissCardDrawerToStage1()
-                                            }
-                                        }
-                                        withAnimation(stageAnim) {
-                                            drawerDragOffset = 0
-                                        }
-                                    }
-                            )
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     } else {
                         // Stage 1: Fullscreen half-body Lio stage.
@@ -227,11 +213,16 @@ public struct LioCallLioStageView: View {
             .animation(stageAnim, value: engine.stage)
         }
         .lioV4BackgroundOcclusion()
+        .onChange(of: engine.stage) { _, next in
+            if next == .ended {
+                onCloseView()
+            }
+        }
         .sheet(isPresented: $showsTopUpSheet) {
             LioVoicePackTopUpSheet(
                 language: language,
                 store: tripPassStore,
-                onCreditedSeconds: { seconds in
+                onCreditedSeconds: engine.isObservingVoicePackStore(tripPassStore) ? nil : { seconds in
                     engine.applyTopUpVoicePack(seconds: seconds)
                 }
             )
@@ -249,13 +240,22 @@ public struct LioCallLioStageView: View {
     private var topBar: some View {
         HStack(spacing: LioTheme.Spacing.xs) {
             Button {
-                engine.minimizeToCapsule()
-                onCloseView()
+                if supportsMinimizeToCapsule {
+                    engine.minimizeToCapsule()
+                    onCloseView()
+                } else {
+                    Task {
+                        _ = await engine.endCall(reason: .userHangup)
+                        onCloseView()
+                    }
+                }
             } label: {
                 HStack(spacing: LioTheme.Spacing.xxs) {
-                    Image(systemName: "chevron.down")
+                    Image(systemName: supportsMinimizeToCapsule ? "chevron.down" : "xmark")
                         .font(.subheadline.weight(.semibold))
-                    Text(verbatim: LioCallLioCopy.minimizeCapsuleLabel.text(language))
+                    Text(verbatim: supportsMinimizeToCapsule
+                        ? LioCallLioCopy.minimizeCapsuleLabel.text(language)
+                        : LioV4FocusCopy.closeTitle(language))
                         .font(.caption.weight(.semibold))
                         .lineLimit(1)
                 }
@@ -362,15 +362,15 @@ public struct LioCallLioStageView: View {
                 .foregroundStyle(LioTheme.ink)
                 .accessibilityIdentifier("lio.calllio.avatar.label")
 
-            // Strictly max 2 lines of soft rolling captions.
+            // Strictly max 2 total visual lines of soft rolling captions (2 entries × 1 line each — P2-4).
             VStack(spacing: LioTheme.Spacing.xxs) {
                 ForEach(engine.visibleTwoLineCaptions) { line in
                     Text(verbatim: line.text)
                         .font(.body.weight(line.speakerIsUser ? .regular : .medium))
                         .foregroundStyle(line.speakerIsUser ? LioTheme.inkSecondary : LioTheme.ink)
                         .multilineTextAlignment(.center)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
                 }
             }
             .padding(.horizontal, LioTheme.Spacing.lg)
@@ -467,6 +467,20 @@ public struct LioCallLioStageView: View {
                     .padding(.vertical, LioTheme.Spacing.xs)
                     .background(LioTheme.surface.opacity(0.94), in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
                     .accessibilityIdentifier("lio.calllio.standby.banner")
+            }
+
+            if let statusMessage = engine.statusBannerMessage,
+               !statusMessage.isEmpty,
+               engine.billingState != .exhausted {
+                Text(verbatim: statusMessage)
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(LioTheme.ink)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, LioTheme.Spacing.sm)
+                    .padding(.vertical, LioTheme.Spacing.xs)
+                    .background(LioTheme.surface.opacity(0.94), in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+                    .accessibilityIdentifier("lio.calllio.status.banner")
             }
 
             if engine.billingState == .exhausted {
@@ -665,24 +679,48 @@ public struct LioCallLioStageView: View {
         .padding(.horizontal, LioTheme.Spacing.md)
     }
 
-    private var syncedCardDrawer: some View {
+    private func syncedCardDrawer(stageAnim: Animation?) -> some View {
         let flatCorner: CGFloat = 0
         return VStack(spacing: LioTheme.Spacing.xs) {
-            Capsule()
-                .fill(LioTheme.hairline)
-                .frame(width: 40, height: 5)
-                .padding(.top, LioTheme.Spacing.xs)
+            // Drag-to-dismiss gesture is strictly scoped to the top handle bar so inner ScrollView scrolling never conflicts (P2-4).
+            VStack(spacing: LioTheme.Spacing.xs) {
+                Capsule()
+                    .fill(LioTheme.hairline)
+                    .frame(width: 40, height: 5)
+                    .padding(.top, LioTheme.Spacing.xs)
 
-            Button {
-                engine.dismissCardDrawerToStage1()
-            } label: {
-                Text(verbatim: LioCallLioCopy.swipeDownToStage1Hint.text(language))
-                    .font(.caption)
-                    .foregroundStyle(LioTheme.inkSecondary)
-                    .frame(minHeight: 32)
+                Button {
+                    engine.dismissCardDrawerToStage1()
+                } label: {
+                    Text(verbatim: LioCallLioCopy.swipeDownToStage1Hint.text(language))
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .frame(minHeight: 32)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("lio.calllio.drawer.collapse")
             }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("lio.calllio.drawer.collapse")
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture(minimumDistance: 16)
+                    .onChanged { value in
+                        if value.translation.height > 0 {
+                            drawerDragOffset = value.translation.height
+                        }
+                    }
+                    .onEnded { value in
+                        if value.translation.height > 72 {
+                            withAnimation(stageAnim) {
+                                engine.dismissCardDrawerToStage1()
+                            }
+                        }
+                        withAnimation(stageAnim) {
+                            drawerDragOffset = 0
+                        }
+                    }
+            )
+            .accessibilityIdentifier("lio.calllio.drawer.handle")
 
             ScrollView {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
@@ -752,7 +790,7 @@ public struct LioCallLioStageView: View {
                     .font(.caption)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                if let url = officialURL, LioCallLioCompliance.isSafeOfficialURL(url) {
+                if let url = officialURL, LioCallLioCompliance.isOfficialTicketURL(url) {
                     Link(destination: url) {
                         Label(LioCallLioCopy.openOfficialLinkButton.text(language), systemImage: "checkmark.seal.fill")
                             .font(.footnote.weight(.semibold))
@@ -1071,7 +1109,8 @@ public struct LioCallLioSummaryCardView: View {
                             .foregroundStyle(LioTheme.inkSecondary)
                     } else {
                         ForEach(summary.transcriptLines) { line in
-                            Text(verbatim: "\(line.speakerIsUser ? "You" : "Lio"): \(line.text)")
+                            let speaker = line.speakerIsUser ? LioCallLioCopy.speakerUserLabel.text(language) : "Lio"
+                            Text(verbatim: "\(speaker): \(line.text)")
                                 .font(.footnote)
                                 .foregroundStyle(line.speakerIsUser ? LioTheme.inkSecondary : LioTheme.ink)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -1121,6 +1160,17 @@ public struct LioVoicePackTopUpSheet: View {
                         .font(.subheadline)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
+
+                    if !store.isAccountSyncConfigured {
+                        Text(verbatim: LioCallLioCopy.signInRequiredToPurchaseVoicePack.text(language))
+                            .font(.footnote.weight(.medium))
+                            .foregroundStyle(LioTheme.gold)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(LioTheme.Spacing.sm)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+                            .accessibilityIdentifier("lio.calllio.voicepack.signin-required")
+                    }
 
                     if let noticeText = store.noticeMessage(language) {
                         Text(verbatim: noticeText)
@@ -1194,6 +1244,7 @@ public struct LioVoicePackTopUpSheet: View {
     private func voicePackCard(_ pack: LioSubscriptionPlans.VoicePack) -> some View {
         let price = store.displayPrice(for: pack)
         let isPurchasing = store.purchasingProductID == pack.appleProductID
+        let canPurchase = store.canPurchaseFromStoreKit && store.isAccountSyncConfigured
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack(alignment: .firstTextBaseline) {
                 Text(verbatim: pack.localizedName(language))
@@ -1231,11 +1282,11 @@ public struct LioVoicePackTopUpSheet: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(LioTheme.onVermilion)
                         .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(store.canPurchaseFromStoreKit ? LioTheme.vermilion : LioTheme.inkSecondary, in: Capsule())
+                        .background(canPurchase ? LioTheme.vermilion : LioTheme.inkSecondary, in: Capsule())
                 }
             }
             .buttonStyle(.plain)
-            .disabled(isPurchasing || !store.canPurchaseFromStoreKit)
+            .disabled(isPurchasing || !canPurchase)
             .accessibilityIdentifier("lio.calllio.voicepack.\(pack.id)")
         }
         .padding(LioTheme.Spacing.md)

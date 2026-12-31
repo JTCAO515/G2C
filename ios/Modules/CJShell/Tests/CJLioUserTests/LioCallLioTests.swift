@@ -104,12 +104,19 @@ import Testing
     private actor FakeVoicePackStoreKitClient: LioStoreKitClient {
         var products: [LioStoreKitProductInfo] = []
         var outcomes: [String: LioStoreKitPurchaseOutcome] = [:]
+        var unfinishedRecords: [LioStoreKitTransactionRecord] = []
+        var purchaseCallCount: Int = 0
         var finishedIDs: [String] = []
         private var updateCont: AsyncStream<LioStoreKitTransactionRecord>.Continuation?
 
-        func configure(products: [LioStoreKitProductInfo], outcomes: [String: LioStoreKitPurchaseOutcome]) {
+        func configure(
+            products: [LioStoreKitProductInfo],
+            outcomes: [String: LioStoreKitPurchaseOutcome],
+            unfinished: [LioStoreKitTransactionRecord] = []
+        ) {
             self.products = products
             self.outcomes = outcomes
+            self.unfinishedRecords = unfinished
         }
 
         func fetchProducts(ids: [String]) async throws -> [LioStoreKitProductInfo] {
@@ -118,10 +125,15 @@ import Testing
         }
 
         func purchase(productID: String) async throws -> LioStoreKitPurchaseOutcome {
-            outcomes[productID] ?? .productUnavailable
+            purchaseCallCount += 1
+            return outcomes[productID] ?? .productUnavailable
         }
 
         func currentEntitlements() async -> [LioStoreKitTransactionRecord] { [] }
+
+        func unfinishedTransactions() async -> [LioStoreKitTransactionRecord] {
+            unfinishedRecords
+        }
 
         nonisolated func observeTransactionUpdates() -> AsyncStream<LioStoreKitTransactionRecord> {
             AsyncStream { cont in
@@ -139,10 +151,63 @@ import Testing
 
         func finishTransaction(id: String) async {
             finishedIDs.append(id)
+            unfinishedRecords.removeAll { $0.transactionID == id }
         }
 
         func restorePurchases() async throws {}
         func recordedFinished() -> [String] { finishedIDs }
+        func recordedPurchaseCount() -> Int { purchaseCallCount }
+    }
+
+    private actor SuspendingCallLioTransport: LioCallLioTransportClient {
+        let ticket: LioCallLioSessionTicket
+        var suspendOnConnect: Bool
+        var disconnectCount: Int = 0
+        private var gateContinuation: CheckedContinuation<Void, Never>?
+        private var hasEnteredGate: Bool = false
+
+        init(ticket: LioCallLioSessionTicket, suspendOnConnect: Bool = true) {
+            self.ticket = ticket
+            self.suspendOnConnect = suspendOnConnect
+        }
+
+        func requestTicket(_ request: LioCallLioTicketRequest) async throws -> LioCallLioSessionTicket {
+            if !suspendOnConnect {
+                await waitForRelease()
+            }
+            return ticket
+        }
+
+        func connect(ticket: LioCallLioSessionTicket) async throws -> AsyncStream<LioCallLioTransportEvent> {
+            if suspendOnConnect {
+                await waitForRelease()
+            }
+            return AsyncStream { cont in
+                cont.yield(.connected(track: ticket.track, sessionID: ticket.sessionID))
+            }
+        }
+
+        private func waitForRelease() async {
+            hasEnteredGate = true
+            await withCheckedContinuation { cont in
+                gateContinuation = cont
+            }
+        }
+
+        func isSuspendedAtGate() -> Bool { hasEnteredGate }
+
+        func releaseGate() {
+            gateContinuation?.resume()
+            gateContinuation = nil
+        }
+
+        func sendControl(_ signal: LioCallLioControlSignal) async {}
+
+        func disconnect(reason: LioCallLioEndReason) async {
+            disconnectCount += 1
+        }
+
+        func recordedDisconnectCount() -> Int { disconnectCount }
     }
 
     private actor FakeSyncHTTPTransport: LioTripPassEntitlementSyncTransport {
@@ -765,6 +830,418 @@ import Testing
             #expect(snap.passesZeroPIIGuard)
             #expect(snap.formattedElapsed == "01:35")
             #expect(snap.formattedRemaining == "57:05")
+        }
+    }
+
+    // MARK: - 8. PR #3784 Review Regressions (P0-1..3, P1-1..4, P2-1..5)
+
+    @Test @MainActor func p0_1_signedOutConsumableBlocksPurchaseRetainsUnfinishedAndReplaysAfterSignIn() async throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let pack30 = try #require(LioSubscriptionPlans.voicePack(forAppleProductID: "g2c.voice.pack.30m"))
+        let unfinishedTx = LioStoreKitTransactionRecord(
+            transactionID: "9000000001",
+            productID: pack30.appleProductID,
+            purchaseDate: now,
+            isVerified: true,
+            jwsRepresentation: "eyJhbGciOiJFUzI1NiJ9.coldstart30.sig"
+        )
+        let client = FakeVoicePackStoreKitClient()
+        let catalog = LioSubscriptionPlans.voicePacks.map {
+            LioStoreKitProductInfo(
+                productID: $0.appleProductID,
+                displayName: $0.localizedName(.english),
+                displayPrice: $0.priceText,
+                descriptionText: $0.localizedSubtitle(.english)
+            )
+        }
+        await client.configure(
+            products: catalog,
+            outcomes: [pack30.appleProductID: .verified(unfinishedTx)],
+            unfinished: [unfinishedTx]
+        )
+
+        // Signed-out store (entitlementSyncHandler == nil):
+        let store = LioTripPassStore(client: client, clock: { now }, entitlementSyncHandler: nil)
+        #expect(!store.isAccountSyncConfigured)
+        store.startObservingTransactions()
+        await store.loadCatalogAndEntitlements()
+        for _ in 0..<100 where store.pendingConsumableTransactionCount == 0 {
+            try await Task.sleep(for: .milliseconds(15))
+        }
+
+        // 1. Cold-start unfinished consumable MUST NOT finish and MUST NOT credit volatile memory while signed out!
+        #expect(await client.recordedFinished().isEmpty)
+        #expect(store.creditedVoiceSecondsFromPacks == 0)
+        #expect(store.pendingConsumableTransactionCount == 1)
+
+        // 2. Attempting to purchase a consumable voice pack while signed out fails closed BEFORE charging StoreKit!
+        await store.purchaseVoicePack(pack30)
+        #expect(store.notice == .signInRequiredForVoicePack)
+        #expect(await client.recordedPurchaseCount() == 0)
+        #expect(await client.recordedFinished().isEmpty)
+        for lang in LioLanguage.allCases {
+            #expect(store.noticeMessage(lang) != nil)
+        }
+
+        // 3. Once signed in (`configure(entitlementSyncHandler: nonNil)`), queued unfinished consumable replays,
+        //    verifies against backend, credits wallet, and THEN finishes StoreKit transaction!
+        let httpTransport = FakeSyncHTTPTransport()
+        let syncHandler = LioTripPassStore.makeBackendEntitlementSyncHandler(
+            endpoint: URL(string: "https://api.go2china.space")!,
+            bearer: { "fresh-signed-in-bearer" },
+            transport: httpTransport
+        )
+        store.configure(entitlementSyncHandler: syncHandler)
+        for _ in 0..<100 where store.creditedVoiceSecondsFromPacks < 1800 {
+            try await Task.sleep(for: .milliseconds(15))
+        }
+
+        #expect(store.isAccountSyncConfigured)
+        #expect(store.creditedVoiceSecondsFromPacks == 1800)
+        #expect(store.pendingConsumableTransactionCount == 0)
+        #expect(await client.recordedFinished() == ["9000000001"])
+
+        store.stopObservingTransactions()
+    }
+
+    @Test @MainActor func p0_2_proximityDisablesOnMinimizeBackgroundAndSignOutCoordinator() async throws {
+        let ticket = LioCallLioSessionTicket(
+            sessionID: "sess-prox",
+            track: .qwenAudio4Live,
+            providerRegion: "dashscope_sg",
+            wsURL: URL(string: "wss://api.go2china.space/api-ws/v1/live"),
+            ephemeralToken: "tok",
+            remainingSeconds: 600
+        )
+        let hardware = LioCallLioNoopAudioHardwareController()
+        let coordinator = LioCallLioLifecycleCoordinator()
+        let engine = LioCallLioEngine(
+            initialWallet: LioCallLioWalletSnapshot(freeSeconds: 300),
+            transport: MockCallLioTransport(ticket: ticket),
+            audioHardware: hardware,
+            enableLiveTimer: false,
+            registerWithCoordinator: false
+        )
+        coordinator.register(engine)
+
+        await engine.startCall(language: .english)
+        #expect(hardware.proximityMonitoringEnabled == true)
+
+        // Raising near ear switches to earpiece; minimizing to capsule disables proximity & restores speaker!
+        hardware.simulateProximityChange(nearEar: true)
+        #expect(engine.audioRoute == .earpiece)
+        engine.minimizeToCapsule()
+        #expect(hardware.proximityMonitoringEnabled == false)
+        #expect(!engine.isNearEar)
+        #expect(engine.audioRoute == .speaker)
+
+        // Expanding back restores proximity monitoring; backgrounding disables it again!
+        engine.expandFromCapsule()
+        #expect(hardware.proximityMonitoringEnabled == true)
+        engine.handleScenePhaseChange(isActive: false)
+        #expect(hardware.proximityMonitoringEnabled == false)
+        engine.handleScenePhaseChange(isActive: true)
+        #expect(hardware.proximityMonitoringEnabled == true)
+
+        // Sign-out coordinator immediately & synchronously disables proximity, ends call, clears credentials & wipes summaries!
+        coordinator.terminateForSignOut()
+        #expect(hardware.proximityMonitoringEnabled == false)
+        #expect(engine.stage == .ended)
+        #expect(engine.recentSummaries.isEmpty)
+        #expect(!engine.hasConfiguredHostSession)
+    }
+
+    @Test func p0_3_and_p1_1_and_p2_4_staticWiringInvariantsAcrossViewsAndHost() throws {
+        let lioHomePath = Self.shellRoot.appendingPathComponent("Sources/CJLioUser/LioHome.swift")
+        let lioHomeSrc = try String(contentsOf: lioHomePath, encoding: .utf8)
+        // P0-3: Fullscreen Call Lio SOS sheet uses its own dedicated state isolated from outer showsEmergencySupport!
+        #expect(lioHomeSrc.contains("@State private var showsCallLioSOS = false"))
+        #expect(lioHomeSrc.contains("showsCallLioSOS = true"))
+        #expect(lioHomeSrc.contains(".sheet(isPresented: $showsCallLioSOS)"))
+        // P0-2 / P1-3 / P1-4 in LioHome:
+        #expect(lioHomeSrc.contains("callLioEngine.handleScenePhaseChange(isActive: phase == .active)"))
+        #expect(lioHomeSrc.contains("callLioEngine.bindVoicePackCredits(store: .shared)"))
+        #expect(lioHomeSrc.contains(".onChange(of: callLioEngine.stage)"))
+
+        // P1-1 & P0-2 in LioAudioGuideView:
+        let guideViewPath = Self.shellRoot.appendingPathComponent("Sources/CJLioUser/AudioGuide/LioAudioGuideView.swift")
+        let guideViewSrc = try String(contentsOf: guideViewPath, encoding: .utf8)
+        #expect(guideViewSrc.contains("engine.shouldTearDownOnDisappear(hasStandaloneCallSession:"))
+        #expect(guideViewSrc.contains("supportsMinimizeToCapsule: false"))
+        #expect(guideViewSrc.contains("dismissStandaloneCall()"))
+        #expect(guideViewSrc.contains("await active.endCall(reason: .userHangup)"))
+
+        // P1-4 & P0-2 in App Host (DevelopmentTripHost + DemoBetaApp):
+        let hostPath = Self.iosRoot.appendingPathComponent("App/DevelopmentTripHost.swift")
+        let hostSrc = try String(contentsOf: hostPath, encoding: .utf8)
+        #expect(hostSrc.contains("let lioCallLioEndpoint: URL"))
+        #expect(hostSrc.contains("let lioCallLioBearerProvider:"))
+
+        let demoAppPath = Self.iosRoot.appendingPathComponent("App/DemoBetaApp.swift")
+        let demoAppSrc = try String(contentsOf: demoAppPath, encoding: .utf8)
+        #expect(demoAppSrc.contains("LioCallLioLifecycleCoordinator.shared.configureHostSession("))
+        #expect(demoAppSrc.contains("LioCallLioLifecycleCoordinator.shared.terminateForSignOut()"))
+
+        // P2-1, P2-4, P2-5 in LioCallLioViews:
+        let viewsPath = Self.callLioSourcesDir.appendingPathComponent("LioCallLioViews.swift")
+        let viewsSrc = try String(contentsOf: viewsPath, encoding: .utf8)
+        #expect(!viewsSrc.contains("speakerIsUser ? \"You\""))
+        #expect(viewsSrc.contains("LioCallLioCopy.speakerUserLabel.text(language)"))
+        #expect(viewsSrc.contains("lio.calllio.status.banner"))
+        #expect(viewsSrc.contains("lio.calllio.drawer.handle"))
+        #expect(viewsSrc.contains("LioCallLioCompliance.isOfficialTicketURL(url)"))
+
+        // P2-3 in LioCallLioTransport: receive loop task stored & cancelled on disconnect:
+        let transportPath = Self.callLioSourcesDir.appendingPathComponent("LioCallLioTransport.swift")
+        let transportSrc = try String(contentsOf: transportPath, encoding: .utf8)
+        #expect(transportSrc.contains("private var receiveTask: Task<Void, Never>?"))
+        #expect(transportSrc.contains("receiveTask?.cancel()"))
+    }
+
+    @Test @MainActor func p1_1_audioGuidePreservesPausedNarrationWhileCallLioInterruptIsActive() {
+        let speech = MockSpeechDriver()
+        let guideEngine = LioAudioGuideEngine(loadDeepToursSynchronously: false, speechDriver: speech)
+        #expect(guideEngine.shouldTearDownOnDisappear(hasStandaloneCallSession: false) == true)
+
+        #expect(guideEngine.playCurrent(language: .english))
+        _ = guideEngine.prepareCallLioInterrupt(language: .english)
+        // Must NOT tear down while paused for Call Lio interrupt!
+        #expect(guideEngine.shouldTearDownOnDisappear(hasStandaloneCallSession: false) == false)
+        #expect(guideEngine.shouldTearDownOnDisappear(hasStandaloneCallSession: true) == false)
+
+        // After auto-resume completes, normal navigation back tears down cleanly!
+        #expect(guideEngine.resumeAfterCallLioIfNeeded() == true)
+        #expect(guideEngine.shouldTearDownOnDisappear(hasStandaloneCallSession: false) == true)
+    }
+
+    @Test @MainActor func p1_2_endCallDuringInFlightStartCallFencesLateSocketCleanly() async throws {
+        let ticket = LioCallLioSessionTicket(
+            sessionID: "sess-race",
+            track: .qwenAudio4Live,
+            providerRegion: "dashscope_sg",
+            wsURL: URL(string: "wss://api.go2china.space/api-ws/v1/live"),
+            ephemeralToken: "tok",
+            remainingSeconds: 600
+        )
+        let transport = SuspendingCallLioTransport(ticket: ticket, suspendOnConnect: true)
+        let hardware = LioCallLioNoopAudioHardwareController()
+        let engine = LioCallLioEngine(
+            initialWallet: LioCallLioWalletSnapshot(freeSeconds: 300),
+            transport: transport,
+            audioHardware: hardware,
+            enableLiveTimer: false,
+            registerWithCoordinator: false
+        )
+
+        let startTask = Task { @MainActor in
+            await engine.startCall(language: .english)
+        }
+        // Wait until startCall() suspends inside transport.connect(...)
+        while !(await transport.isSuspendedAtGate()) {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+
+        // User hangs up BEFORE connect() finishes!
+        _ = await engine.endCall(reason: .userHangup)
+        #expect(engine.stage == .ended)
+        #expect(!hardware.isSessionActive)
+
+        // Now release late connect() -> engine MUST detect stale generation and immediately disconnect late socket!
+        await transport.releaseGate()
+        await startTask.value
+
+        #expect(engine.stage == .ended)
+        #expect(!engine.isCallActive)
+        #expect(await transport.recordedDisconnectCount() >= 2)
+    }
+
+    @Test @MainActor func p1_3_zeroBalanceHangupEmitsNoFakeSummaryAndTopUpSeamlesslyConnects() async throws {
+        let ticket = LioCallLioSessionTicket(
+            sessionID: "sess-topup-resume",
+            track: .qwenAudio4Live,
+            providerRegion: "dashscope_sg",
+            wsURL: URL(string: "wss://api.go2china.space/api-ws/v1/live"),
+            ephemeralToken: "tok",
+            remainingSeconds: 1800
+        )
+        let hardware = LioCallLioNoopAudioHardwareController()
+        let engine = LioCallLioEngine(
+            initialWallet: LioCallLioWalletSnapshot(freeSeconds: 0),
+            transport: MockCallLioTransport(ticket: ticket),
+            audioHardware: hardware,
+            enableLiveTimer: false,
+            registerWithCoordinator: false
+        )
+
+        // 1. Start at 0 balance -> parked on top-up gate (no media session connected, proximity off)
+        await engine.startCall(language: .english)
+        #expect(engine.billingState == .exhausted)
+        #expect(!engine.hasConnectedMediaSession)
+        #expect(!hardware.proximityMonitoringEnabled)
+
+        // 2. Closing 0-balance gate BEFORE connecting MUST NOT drop a fake 00:00 summary card!
+        let fakeSummary = await engine.endCall(reason: .userHangup)
+        #expect(fakeSummary == nil)
+        #expect(engine.recentSummaries.isEmpty)
+
+        // 3. Re-open at 0 balance, then top up 30m -> seamlessly activates voice session!
+        await engine.startCall(language: .english)
+        #expect(!engine.hasConnectedMediaSession)
+        engine.applyTopUpVoicePack(seconds: 1800, transactionID: "tx-topup-1")
+        // Duplicate transaction ID is strictly idempotent
+        engine.applyTopUpVoicePack(seconds: 1800, transactionID: "tx-topup-1")
+        for _ in 0..<100 where !engine.hasConnectedMediaSession {
+            try await Task.sleep(for: .milliseconds(15))
+        }
+        #expect(engine.wallet.totalRemainingSeconds == 1800)
+        #expect(engine.billingState == .active)
+        #expect(engine.hasConnectedMediaSession)
+        #expect(hardware.isSessionActive)
+        #expect(hardware.proximityMonitoringEnabled)
+
+        _ = await engine.endCall(reason: .userHangup)
+    }
+
+    @Test @MainActor func p1_4_liveDuplexVADSignalVoicePackBindingAndHostSessionConfiguration() async throws {
+        let liveTransport = LioCallLioLiveTransportClient()
+        let hardware = LioCallLioNoopAudioHardwareController()
+        let coordinator = LioCallLioLifecycleCoordinator()
+        let engine = LioCallLioEngine(
+            initialWallet: LioCallLioWalletSnapshot(freeSeconds: 60),
+            transport: liveTransport,
+            audioHardware: hardware,
+            enableLiveTimer: false,
+            registerWithCoordinator: false
+        )
+        coordinator.register(engine)
+
+        // 1. Host session wiring configures the underlying LiveTransportClient!
+        coordinator.configureHostSession(
+            endpoint: URL(string: "https://api.go2china.space")!,
+            bearerProvider: { "host-bearer-xyz" }
+        )
+        for _ in 0..<100 {
+            if await liveTransport.hasConfiguredSession() { break }
+            try await Task.sleep(for: .milliseconds(15))
+        }
+        #expect(engine.hasConfiguredHostSession)
+        #expect(await liveTransport.hasConfiguredSession())
+
+        // 2. Live microphone VAD signal feeds hands-free duplex currentLiveSpeechSignal() (preventing false 30s standby)
+        #expect(!engine.currentLiveSpeechSignal())
+        hardware.simulateLiveAudioMetrics(isSpeechDetected: true, ambientDBSPL: 64.0)
+        #expect(engine.currentLiveSpeechSignal())
+        #expect(engine.ambientDBSPL == 64.0)
+        engine.toggleMute()
+        #expect(!engine.currentLiveSpeechSignal())
+        engine.toggleMute()
+
+        // 3. StoreKit 2 voice-pack purchase automatically refreshes bound engine wallet!
+        let pack30 = try #require(LioSubscriptionPlans.voicePack(forAppleProductID: "g2c.voice.pack.30m"))
+        let client = FakeVoicePackStoreKitClient()
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let tx = LioStoreKitTransactionRecord(
+            transactionID: "777000111",
+            productID: pack30.appleProductID,
+            purchaseDate: now,
+            isVerified: true,
+            jwsRepresentation: "eyJ.bind.sig"
+        )
+        await client.configure(
+            products: [LioStoreKitProductInfo(productID: pack30.appleProductID, displayName: "30m", displayPrice: "$4.99", descriptionText: "30m")],
+            outcomes: [pack30.appleProductID: .verified(tx)]
+        )
+        let store = LioTripPassStore(client: client, clock: { now }, entitlementSyncHandler: { _ in true })
+        engine.bindVoicePackCredits(store: store)
+        #expect(engine.isObservingVoicePackStore(store))
+        await store.loadCatalogAndEntitlements()
+        await store.purchaseVoicePack(pack30)
+        #expect(engine.wallet.totalRemainingSeconds == 1860)
+    }
+
+    @Test func p2_2_and_p2_5_tlsSchemeHardeningAndStrictOfficialTicketWhitelist() throws {
+        // P2-2: Reject plaintext ws:// and http:// on non-loopback remote hosts!
+        let plaintextWS = LioCallLioSessionTicket(
+            sessionID: "s1",
+            track: .qwenAudio4Live,
+            providerRegion: "dashscope_sg",
+            wsURL: URL(string: "ws://api.go2china.space/api-ws/v1/live"),
+            ephemeralToken: "tok",
+            remainingSeconds: 300
+        )
+        #expect(!plaintextWS.isCompliantAndSafe)
+
+        let plaintextWebRTC = LioCallLioSessionTicket(
+            sessionID: "s2",
+            track: .qwenAudio4Live,
+            providerRegion: "dashscope_sg",
+            wsURL: URL(string: "wss://api.go2china.space/api-ws/v1/live"),
+            webrtcSignalingURL: URL(string: "http://api.go2china.space/webrtc"),
+            ephemeralToken: "tok",
+            remainingSeconds: 300
+        )
+        #expect(!plaintextWebRTC.isCompliantAndSafe)
+
+        // Loopback 127.0.0.1 permitted for local dev/tests; TLS wss:// + https:// permitted for production.
+        let loopbackTicket = LioCallLioSessionTicket(
+            sessionID: "s3",
+            track: .qwenAudio4Live,
+            providerRegion: "dashscope_sg",
+            wsURL: URL(string: "ws://127.0.0.1:8080/api-ws/v1/live"),
+            webrtcSignalingURL: URL(string: "http://127.0.0.1:8080/webrtc"),
+            ephemeralToken: "tok",
+            remainingSeconds: 300
+        )
+        #expect(loopbackTicket.isCompliantAndSafe)
+
+        // P2-5: Strict official ticket URL whitelist rejects arbitrary unverified HTTPS domains!
+        #expect(LioCallLioCompliance.isOfficialTicketURL(URL(string: "https://ticket.dpm.org.cn/")))
+        #expect(!LioCallLioCompliance.isOfficialTicketURL(URL(string: "https://example.com/tickets")))
+        #expect(!LioCallLioCompliance.isOfficialTicketURL(URL(string: "https://www.klook.com/activity/123")))
+
+        // Official knowledge links accept official gov/railway/venue domains and reject arbitrary domains!
+        #expect(LioCallLioCompliance.isSafeOfficialURL(URL(string: "https://en.nia.gov.cn/")))
+        #expect(LioCallLioCompliance.isSafeOfficialURL(URL(string: "https://www.12306.cn/")))
+        #expect(!LioCallLioCompliance.isSafeOfficialURL(URL(string: "https://random-unverified-agency.example/")))
+
+        // Verify JSON parser strips unverified attraction_ticket URL fail-closed!
+        let jsonPayload: [String: Any] = [
+            "type": "tool.result",
+            "spoken_summary": "Official palace info.",
+            "visual_blocks": [
+                [
+                    "kind": "attraction_ticket",
+                    "id": "bad-link-card",
+                    "venue_name": "Palace Museum",
+                    "release_window": "20:00",
+                    "official_only_note": "Official only",
+                    "official_url": "https://unverified-scalper.example/buy",
+                ],
+                [
+                    "kind": "attraction_ticket",
+                    "id": "good-link-card",
+                    "venue_name": "Palace Museum",
+                    "release_window": "20:00",
+                    "official_only_note": "Official only",
+                    "official_url": "https://ticket.dpm.org.cn/",
+                ],
+            ],
+        ]
+        let data = try JSONSerialization.data(withJSONObject: jsonPayload)
+        guard case let .toolCallCompleted(_, cards) = LioCallLioLiveTransportClient.parseIncomingJSON(data) else {
+            Issue.record("Expected toolCallCompleted")
+            return
+        }
+        #expect(cards.count == 2)
+        if case let .attractionTicket(_, _, _, _, strippedURL) = cards[0] {
+            #expect(strippedURL == nil)
+        } else {
+            Issue.record("Expected attractionTicket")
+        }
+        if case let .attractionTicket(_, _, _, _, keptURL) = cards[1] {
+            #expect(keptURL?.absoluteString == "https://ticket.dpm.org.cn/")
+        } else {
+            Issue.record("Expected attractionTicket")
         }
     }
 }

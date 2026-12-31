@@ -1066,6 +1066,7 @@ private struct LioHomeBody<MenuContent: View>: View {
     @State private var showsEmergencySupport = false
     @State private var callLioEngine = LioCallLioEngine()
     @State private var showsCallLioStage = false
+    @State private var showsCallLioSOS = false
     @State private var callLioLauncherID = UUID()
     @State private var composerState: LioComposerDraftState
     @State private var replyMarkdownBlockCache = LioReplyMarkdownBlockCache()
@@ -1776,21 +1777,33 @@ private struct LioHomeBody<MenuContent: View>: View {
                 .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
-        .fullScreenCover(isPresented: $showsCallLioStage) {
+        .fullScreenCover(isPresented: $showsCallLioStage, onDismiss: {
+            showsCallLioSOS = false
+            if callLioEngine.stage == .fullStage || callLioEngine.stage == .cardDrawer {
+                callLioEngine.minimizeToCapsule()
+            }
+        }) {
             LioCallLioStageView(
                 engine: callLioEngine,
                 language: language,
                 onOpenSOS: {
-                    showsEmergencySupport = true
+                    showsCallLioSOS = true
                 },
                 onCloseView: {
+                    showsCallLioSOS = false
                     showsCallLioStage = false
                 }
             )
-            .sheet(isPresented: $showsEmergencySupport) {
+            .sheet(isPresented: $showsCallLioSOS) {
                 LioEmergencySupportSheet(language: language, draftStorage: activeSupportDraft)
                     .environment(\.lioNearbyService, LioLocalAddressFeature.enabledInBuild ? nearbyService : nil)
                     .environment(\.lioLocationConsent, LioLocalAddressFeature.enabledInBuild ? locationConsent : nil)
+            }
+        }
+        .onChange(of: callLioEngine.stage) { _, next in
+            if next == .ended && showsCallLioStage {
+                showsCallLioSOS = false
+                showsCallLioStage = false
             }
         }
         .overlay(alignment: .topTrailing) {
@@ -1897,6 +1910,7 @@ private struct LioHomeBody<MenuContent: View>: View {
             )
         }
         .onChange(of: scenePhase) { _, phase in
+            callLioEngine.handleScenePhaseChange(isActive: phase == .active)
             if phase != .active {
                 if phase == .background {
                     chatLibrary?.continuity?.flushPositionSynchronouslyIfNeeded()
@@ -1912,6 +1926,8 @@ private struct LioHomeBody<MenuContent: View>: View {
         }
         .onAppear {
             refreshStableEnv(selected: selected, hasProfilePlans: hasProfilePlans)
+            callLioEngine.bindVoicePackCredits(store: .shared)
+            callLioEngine.handleScenePhaseChange(isActive: scenePhase == .active)
         }
         .onDisappear {
             flushPositionForBackground()
@@ -1919,6 +1935,10 @@ private struct LioHomeBody<MenuContent: View>: View {
             replyMarkdownBlockCache.reset()
             focusController.cancelAllInFlightStreams()
             motionPortraitRef.value?.pause()
+            if callLioEngine.isCallActive {
+                let activeEngine = callLioEngine
+                Task { _ = await activeEngine.endCall(reason: .userHangup) }
+            }
         }
         .task(id: Observation(active: canObserve, request: refreshRequest)) {
             if canObserve { await currentConversation.refreshTimeline() }

@@ -120,6 +120,10 @@ struct DemoBetaRootView: View {
                 .lioToolServices(LioToolServices().with(profileSource))
                 .task(id: trip.messages.lioMessageDirectory) {
                     LioTripPassStore.shared.configure(entitlementSyncHandler: trip.lioStoreKitSyncHandler)
+                    LioCallLioLifecycleCoordinator.shared.configureHostSession(
+                        endpoint: trip.lioCallLioEndpoint,
+                        bearerProvider: trip.lioCallLioBearerProvider
+                    )
                     LioContentPrewarmer.startBackgroundPrewarm()
                     await profileSource.warm()
                 }
@@ -242,6 +246,7 @@ struct DemoBetaRootView: View {
             switch state {
             case .signedOut, .expired, .rejected:
                 LioTripPassStore.shared.configure(entitlementSyncHandler: nil)
+                LioCallLioLifecycleCoordinator.shared.terminateForSignOut()
                 LioTravelProfileSource.invalidateMemoryCache()
                 LioLiveActivityRoute.shared.clear()
                 LioVisaStayCountdownStore.clear()
@@ -274,6 +279,7 @@ struct DemoBetaRootView: View {
 
     private func signOut() {
         LioTripPassStore.shared.configure(entitlementSyncHandler: nil)
+        LioCallLioLifecycleCoordinator.shared.terminateForSignOut()
         LioTravelProfileSource.invalidateMemoryCache()
         LioLiveActivityRoute.shared.clear()
         LioVisaStayCountdownStore.clear()
@@ -455,6 +461,8 @@ private struct LioAccountDeletion: View {
                 de: "Dein Konto wurde gelöscht und die Daten auf diesem Gerät wurden entfernt."
             ))
             Button(language.pick(en: "Done", zh: "完成", fr: "Terminé", ja: "完了", ru: "Готово", es: "Listo", ko: "완료", de: "Fertig")) {
+                LioTripPassStore.shared.configure(entitlementSyncHandler: nil)
+                LioCallLioLifecycleCoordinator.shared.terminateForSignOut()
                 LioLiveActivityRoute.shared.clear()
                 LioVisaStayCountdownStore.clear()
                 liveActivityController?.invalidateAndCancelPending()
@@ -465,6 +473,8 @@ private struct LioAccountDeletion: View {
             }
                 .accessibilityIdentifier("demo.cleanup.done")
                 .task(id: value.controlsFinalized) {
+                    LioTripPassStore.shared.configure(entitlementSyncHandler: nil)
+                    LioCallLioLifecycleCoordinator.shared.terminateForSignOut()
                     LioLiveActivityRoute.shared.clear()
                     LioVisaStayCountdownStore.clear()
                     liveActivityController?.invalidateAndCancelPending()
@@ -493,6 +503,8 @@ private struct LioAccountDeletion: View {
                 de: "Während der Bereinigung kannst du dieses Konto auf diesem Gerät nicht nutzen."
             ))
                 .task(id: value.businessStopped) {
+                    LioTripPassStore.shared.configure(entitlementSyncHandler: nil)
+                    LioCallLioLifecycleCoordinator.shared.terminateForSignOut()
                     LioLiveActivityRoute.shared.clear()
                     LioVisaStayCountdownStore.clear()
                     liveActivityController?.invalidateAndCancelPending()

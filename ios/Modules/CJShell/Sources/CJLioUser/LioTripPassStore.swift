@@ -60,9 +60,14 @@ public protocol LioStoreKitClient: Sendable {
     func fetchProducts(ids: [String]) async throws -> [LioStoreKitProductInfo]
     func purchase(productID: String) async throws -> LioStoreKitPurchaseOutcome
     func currentEntitlements() async -> [LioStoreKitTransactionRecord]
+    func unfinishedTransactions() async -> [LioStoreKitTransactionRecord]
     func observeTransactionUpdates() -> AsyncStream<LioStoreKitTransactionRecord>
     func finishTransaction(id: String) async
     func restorePurchases() async throws
+}
+
+public extension LioStoreKitClient {
+    func unfinishedTransactions() async -> [LioStoreKitTransactionRecord] { [] }
 }
 
 /// Live Apple StoreKit 2 implementation (Product.products, product.purchase, Transaction.updates, AppStore.sync).
@@ -135,6 +140,25 @@ public actor LiveStoreKit2Client: LioStoreKitClient {
                         jwsRepresentation: verification.jwsRepresentation
                     )
                 )
+            case .unverified:
+                continue
+            }
+        }
+        return records
+    }
+
+    public func unfinishedTransactions() async -> [LioStoreKitTransactionRecord] {
+        var records: [LioStoreKitTransactionRecord] = []
+        for await verification in Transaction.unfinished {
+            switch verification {
+            case .verified(let transaction):
+                let record = Self.mapTransaction(
+                    transaction,
+                    isVerified: true,
+                    jwsRepresentation: verification.jwsRepresentation
+                )
+                pendingTransactions[record.transactionID] = transaction
+                records.append(record)
             case .unverified:
                 continue
             }
@@ -226,6 +250,7 @@ public enum LioTripPassNotice: Equatable, Sendable {
     case syncPending(planID: String)
     case voicePackCredited(packID: String, minutes: Int, synced: Bool)
     case voicePackSyncPending(packID: String, minutes: Int)
+    case signInRequiredForVoicePack
     case alreadyCovered(activePlanID: String)
     case restored
     case nothingToRestore
@@ -277,16 +302,40 @@ public final class LioTripPassStore {
     public private(set) var creditedVoiceSecondsFromPacks: Int = 0
     public private(set) var creditedVoicePackTransactionIDs: Set<String> = []
     public var onVoicePackCredited: (@MainActor (LioSubscriptionPlans.VoicePack, String) -> Void)?
+    private var voicePackCreditedObservers: [UUID: @MainActor (LioSubscriptionPlans.VoicePack, String) -> Void] = [:]
 
     private let client: LioStoreKitClient
     private let clock: @Sendable () -> Date
     private var entitlementSyncHandler: EntitlementSyncHandler?
     @ObservationIgnored nonisolated(unsafe) private var updatesTask: Task<Void, Never>?
     private var knownTransactions: [String: LioStoreKitTransactionRecord] = [:]
+    private var pendingConsumableTransactions: [String: LioStoreKitTransactionRecord] = [:]
     private var syncedTransactionIDs: Set<String> = []
     private var syncedVoicePackTransactionIDs: Set<String> = []
     private var inFlightTransactionIDs: Set<String> = []
     private var isLoadingCatalog: Bool = false
+
+    /// True only when an authenticated backend JWS sync handler is active (required fail-closed for consumables).
+    public var isAccountSyncConfigured: Bool {
+        entitlementSyncHandler != nil
+    }
+
+    public var pendingConsumableTransactionCount: Int {
+        pendingConsumableTransactions.count
+    }
+
+    @discardableResult
+    public func addVoicePackCreditedObserver(
+        _ observer: @escaping @MainActor (LioSubscriptionPlans.VoicePack, String) -> Void
+    ) -> UUID {
+        let token = UUID()
+        voicePackCreditedObservers[token] = observer
+        return token
+    }
+
+    public func removeVoicePackCreditedObserver(_ token: UUID) {
+        voicePackCreditedObservers.removeValue(forKey: token)
+    }
 
     public init(
         client: LioStoreKitClient = LiveStoreKit2Client(),
@@ -299,11 +348,36 @@ public final class LioTripPassStore {
     }
 
     /// Injects or updates the account sync closure on the shared singleton (e.g. on sign-in / sign-out).
+    /// When a non-nil handler is attached, automatically replays any unfinished consumable Voice Pack
+    /// transactions from both the in-memory pending queue and `Transaction.unfinished`.
     public func configure(entitlementSyncHandler: EntitlementSyncHandler?) {
         self.entitlementSyncHandler = entitlementSyncHandler
         if entitlementSyncHandler == nil {
             syncedTransactionIDs.removeAll()
             syncedVoicePackTransactionIDs.removeAll()
+            creditedVoiceSecondsFromPacks = 0
+            creditedVoicePackTransactionIDs.removeAll()
+        } else {
+            Task { @MainActor [weak self] in
+                await self?.replayPendingConsumableTransactions()
+            }
+        }
+    }
+
+    /// Replays unfinished consumable Voice Pack transactions (from cold-start `Transaction.unfinished` or
+    /// previously offline/signed-out purchases) through backend JWS verification before calling `finish()`.
+    public func replayPendingConsumableTransactions() async {
+        guard entitlementSyncHandler != nil else { return }
+        let unfinished = await client.unfinishedTransactions()
+        for record in unfinished where record.isVerified {
+            if LioSubscriptionPlans.voicePack(forAppleProductID: record.productID) != nil {
+                pendingConsumableTransactions[record.transactionID] = record
+            }
+        }
+        let queued = Array(pendingConsumableTransactions.values)
+        for record in queued {
+            guard let pack = LioSubscriptionPlans.voicePack(forAppleProductID: record.productID) else { continue }
+            _ = await ingestConsumableVoicePack(record, pack: pack, shouldFinishAfterDelivery: true)
         }
     }
 
@@ -396,13 +470,21 @@ public final class LioTripPassStore {
             catalogAvailability = .offlineOrSandboxFallback
         }
         await refreshEntitlements()
+        await replayPendingConsumableTransactions()
     }
 
     /// Starts observing `Transaction.updates` for renewals, Ask-to-Buy approvals, and revocations without retain cycles.
+    /// Also scans `Transaction.unfinished` at launch so interrupted consumables are queued safely until synced.
     public func startObservingTransactions() {
         guard updatesTask == nil else { return }
         let stream = client.observeTransactionUpdates()
         updatesTask = Task { [weak self] in
+            if let self {
+                let unfinished = await self.client.unfinishedTransactions()
+                for record in unfinished where record.isVerified {
+                    await self.ingestTransaction(record, shouldFinishAfterDelivery: true)
+                }
+            }
             for await record in stream {
                 guard let self else { return }
                 await self.ingestTransaction(record, shouldFinishAfterDelivery: true)
@@ -462,9 +544,15 @@ public final class LioTripPassStore {
     }
 
     /// Purchases a StoreKit 2 consumable Call Lio Voice Pack (`g2c.voice.pack.30m` or `g2c.voice.pack.120m`).
-    /// Never calls `finishTransaction` until backend verification & Postgres ledger credit succeeds (when configured).
+    /// Strictly fail-closed (P0-1):
+    /// - Blocks initiating purchase when signed out (`entitlementSyncHandler == nil`) so users are never charged without an account.
+    /// - NEVER calls `finishTransaction` until backend JWS verification & Postgres ledger credit succeeds.
     public func purchaseVoicePack(_ pack: LioSubscriptionPlans.VoicePack) async {
         guard purchasingProductID == nil else { return }
+        guard isAccountSyncConfigured else {
+            notice = .signInRequiredForVoicePack
+            return
+        }
         guard catalogAvailability == .liveStoreKit else {
             notice = .offlineOrSandboxUnavailable
             return
@@ -478,13 +566,13 @@ public final class LioTripPassStore {
             switch outcome {
             case .verified(let record):
                 let delivered = await ingestConsumableVoicePack(record, pack: pack, shouldFinishAfterDelivery: true)
-                if entitlementSyncHandler != nil && !delivered {
+                if !delivered {
                     notice = .voicePackSyncPending(packID: pack.id, minutes: pack.minutes)
                 } else {
                     notice = .voicePackCredited(
                         packID: pack.id,
                         minutes: pack.minutes,
-                        synced: syncedVoicePackTransactionIDs.contains(record.transactionID)
+                        synced: true
                     )
                 }
             case .unverified:
@@ -511,6 +599,7 @@ public final class LioTripPassStore {
         do {
             try await client.restorePurchases()
             await refreshEntitlements()
+            await replayPendingConsumableTransactions()
             notice = activeEntitlement != nil ? .restored : .nothingToRestore
         } catch {
             notice = .offlineOrSandboxUnavailable
@@ -543,29 +632,44 @@ public final class LioTripPassStore {
         inFlightTransactionIDs.insert(record.transactionID)
         defer { inFlightTransactionIDs.remove(record.transactionID) }
 
-        var syncSucceeded = true
-        if let handler = entitlementSyncHandler {
-            syncSucceeded = await handler(record)
-            if syncSucceeded && record.revocationDate == nil {
-                syncedVoicePackTransactionIDs.insert(record.transactionID)
-            } else {
-                syncedVoicePackTransactionIDs.remove(record.transactionID)
+        // P0-1 Strict Fail-Closed: NEVER finish a consumable transaction before account sync handler is mounted!
+        // Retain in pendingConsumableTransactions so configure(entitlementSyncHandler:) immediately replays it.
+        guard let handler = entitlementSyncHandler else {
+            if record.revocationDate == nil {
+                pendingConsumableTransactions[record.transactionID] = record
             }
+            return false
         }
 
-        if record.revocationDate == nil,
-           syncSucceeded || entitlementSyncHandler == nil,
-           !creditedVoicePackTransactionIDs.contains(record.transactionID) {
-            creditedVoicePackTransactionIDs.insert(record.transactionID)
-            creditedVoiceSecondsFromPacks += pack.seconds
-            onVoicePackCredited?(pack, record.transactionID)
+        let syncSucceeded = await handler(record)
+        guard syncSucceeded else {
+            syncedVoicePackTransactionIDs.remove(record.transactionID)
+            if record.revocationDate == nil {
+                pendingConsumableTransactions[record.transactionID] = record
+            }
+            return false
         }
 
-        // Only finish the consumable transaction AFTER backend verification & ledger credit succeed!
-        if shouldFinishAfterDelivery && syncSucceeded {
+        pendingConsumableTransactions.removeValue(forKey: record.transactionID)
+        if record.revocationDate == nil {
+            syncedVoicePackTransactionIDs.insert(record.transactionID)
+            if !creditedVoicePackTransactionIDs.contains(record.transactionID) {
+                creditedVoicePackTransactionIDs.insert(record.transactionID)
+                creditedVoiceSecondsFromPacks += pack.seconds
+                onVoicePackCredited?(pack, record.transactionID)
+                for observer in voicePackCreditedObservers.values {
+                    observer(pack, record.transactionID)
+                }
+            }
+        } else {
+            syncedVoicePackTransactionIDs.remove(record.transactionID)
+        }
+
+        // Only finish the consumable transaction AFTER backend verification & Postgres ledger credit succeed!
+        if shouldFinishAfterDelivery {
             await client.finishTransaction(id: record.transactionID)
         }
-        return syncSucceeded
+        return true
     }
 
     @discardableResult
@@ -735,6 +839,8 @@ public final class LioTripPassStore {
                 ru: "Покупка «\(name)» (+\(minutes) мин) подтверждена; зачисление на сервер повторится автоматически онлайн.",
                 de: "Kauf von \(name) (+\(minutes) Min.) bestätigt; die Gutschrift auf dem Server wird online automatisch wiederholt."
             )
+        case .signInRequiredForVoicePack:
+            return LioCallLioCopy.signInRequiredToPurchaseVoicePack.text(language)
         case .alreadyCovered(let activePlanID):
             let name = LioSubscriptionPlans.plan(forSKU: activePlanID)?.localizedName(language) ?? "Trip Pass"
             return LioSubscriptionPlans.localize(

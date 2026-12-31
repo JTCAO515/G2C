@@ -994,9 +994,20 @@ struct LioSubscriptionView: View {
                 .font(.caption)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
+            if !store.isAccountSyncConfigured {
+                Text(verbatim: LioCallLioCopy.signInRequiredToPurchaseVoicePack.text(language))
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(LioTheme.gold)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(LioTheme.Spacing.sm)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+                    .accessibilityIdentifier("lio.subscription.voice-packs.signin-required")
+            }
             ForEach(LioSubscriptionPlans.voicePacks) { pack in
                 let priceDisplay = store.displayPrice(for: pack)
                 let isPurchasing = store.purchasingProductID == pack.appleProductID
+                let canPurchase = store.canPurchaseFromStoreKit && store.isAccountSyncConfigured
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                     HStack(alignment: .firstTextBaseline) {
                         Text(verbatim: pack.localizedName(language))
@@ -1021,6 +1032,9 @@ struct LioSubscriptionView: View {
                         if isPurchasing {
                             ProgressView()
                                 .frame(maxWidth: .infinity)
+                        } else if !store.isAccountSyncConfigured {
+                            Text(verbatim: LioCallLioCopy.signInRequiredToPurchaseVoicePack.text(language))
+                                .fixedSize(horizontal: false, vertical: true)
                         } else if store.canPurchaseFromStoreKit {
                             Text(verbatim: "\(LioCallLioCopy.topUpMinutesButton.text(language)) · \(priceDisplay)")
                         } else {
@@ -1037,7 +1051,7 @@ struct LioSubscriptionView: View {
                         }
                     }
                     .buttonStyle(LioSecondaryButtonStyle())
-                    .disabled(isPurchasing || !store.canPurchaseFromStoreKit)
+                    .disabled(isPurchasing || !canPurchase)
                     .accessibilityIdentifier("lio.subscription.\(pack.id)")
                 }
                 .padding(LioTheme.Spacing.md)

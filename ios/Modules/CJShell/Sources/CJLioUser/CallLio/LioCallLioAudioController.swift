@@ -137,6 +137,8 @@ public struct LioCallLioAcousticMonitor: Equatable, Sendable {
 @MainActor
 public protocol LioCallLioAudioHardwareControlling: AnyObject {
     var onProximityNearEarChanged: (@MainActor (Bool) -> Void)? { get set }
+    /// Live in-memory microphone VAD & ambient SPL metering callback (never writes audio to disk).
+    var onLiveAudioMetrics: (@MainActor (_ isSpeechDetected: Bool, _ ambientDBSPL: Double) -> Void)? { get set }
     func activateVoiceSession(initialRoute: LioCallLioAudioRoute)
     func applyAudioRoute(_ route: LioCallLioAudioRoute)
     func setProximityMonitoringEnabled(_ enabled: Bool)
@@ -149,9 +151,11 @@ public protocol LioCallLioAudioHardwareControlling: AnyObject {
 @MainActor
 public final class LioCallLioNoopAudioHardwareController: LioCallLioAudioHardwareControlling {
     public var onProximityNearEarChanged: (@MainActor (Bool) -> Void)?
+    public var onLiveAudioMetrics: (@MainActor (_ isSpeechDetected: Bool, _ ambientDBSPL: Double) -> Void)?
     public private(set) var isSessionActive = false
     public private(set) var currentRoute: LioCallLioAudioRoute = .speaker
     public private(set) var proximityMonitoringEnabled = false
+    public private(set) var proximityToggleHistory: [Bool] = []
     public private(set) var spokenMandarinPhrases: [String] = []
 
     public init() {}
@@ -159,6 +163,7 @@ public final class LioCallLioNoopAudioHardwareController: LioCallLioAudioHardwar
     public func activateVoiceSession(initialRoute: LioCallLioAudioRoute) {
         isSessionActive = true
         currentRoute = initialRoute
+        setProximityMonitoringEnabled(true)
     }
 
     public func applyAudioRoute(_ route: LioCallLioAudioRoute) {
@@ -167,6 +172,7 @@ public final class LioCallLioNoopAudioHardwareController: LioCallLioAudioHardwar
 
     public func setProximityMonitoringEnabled(_ enabled: Bool) {
         proximityMonitoringEnabled = enabled
+        proximityToggleHistory.append(enabled)
     }
 
     public func speakMandarinPhrase(_ chineseText: String) {
@@ -177,11 +183,15 @@ public final class LioCallLioNoopAudioHardwareController: LioCallLioAudioHardwar
 
     public func deactivateVoiceSession() {
         isSessionActive = false
-        proximityMonitoringEnabled = false
+        setProximityMonitoringEnabled(false)
     }
 
     public func simulateProximityChange(nearEar: Bool) {
         onProximityNearEarChanged?(nearEar)
+    }
+
+    public func simulateLiveAudioMetrics(isSpeechDetected: Bool, ambientDBSPL: Double) {
+        onLiveAudioMetrics?(isSpeechDetected, ambientDBSPL)
     }
 }
 
@@ -197,10 +207,12 @@ public final class LioCallLioNoopAudioHardwareController: LioCallLioAudioHardwar
 @MainActor
 public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardwareControlling {
     public var onProximityNearEarChanged: (@MainActor (Bool) -> Void)?
+    public var onLiveAudioMetrics: (@MainActor (_ isSpeechDetected: Bool, _ ambientDBSPL: Double) -> Void)?
 
     private nonisolated(unsafe) var proximityObserver: NSObjectProtocol?
     private nonisolated(unsafe) var ownsActiveAudioSession = false
     private nonisolated(unsafe) let speechSynthesizer = AVSpeechSynthesizer()
+    private nonisolated(unsafe) var audioEngine: AVAudioEngine?
 
     public init() {}
 
@@ -208,6 +220,9 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
         if let observer = proximityObserver {
             NotificationCenter.default.removeObserver(observer)
         }
+        audioEngine?.inputNode.removeTap(onBus: 0)
+        audioEngine?.stop()
+        audioEngine = nil
         speechSynthesizer.stopSpeaking(at: .immediate)
         if ownsActiveAudioSession {
             ownsActiveAudioSession = false
@@ -236,6 +251,51 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
         }
         applyAudioRoute(initialRoute)
         setProximityMonitoringEnabled(true)
+        startInMemoryLevelMeteringIfPermitted()
+    }
+
+    /// Lightweight strictly in-memory RMS/dB SPL metering tap feeding full-duplex VAD & >70dB street noise detection.
+    /// Hardware AEC/NS is already enabled by `AVAudioSession.Mode.voiceChat`.
+    /// Only attaches when microphone permission is already granted; zero audio bytes are ever written to disk.
+    private func startInMemoryLevelMeteringIfPermitted() {
+        stopInMemoryLevelMetering()
+        guard AVAudioApplication.shared.recordPermission == .granted else { return }
+        let engine = AVAudioEngine()
+        let inputNode = engine.inputNode
+        let format = inputNode.outputFormat(forBus: 0)
+        guard format.sampleRate > 0, format.channelCount > 0 else { return }
+        inputNode.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, _ in
+            guard let channelData = buffer.floatChannelData?[0] else { return }
+            let frameLength = Int(buffer.frameLength)
+            guard frameLength > 0 else { return }
+            var sumSq: Double = 0
+            for i in 0..<frameLength {
+                let s = Double(channelData[i])
+                sumSq += s * s
+            }
+            let rms = sqrt(sumSq / Double(frameLength))
+            let dbfs = rms > 1e-6 ? 20.0 * log10(rms) : -96.0
+            let estimatedSPL = max(30.0, min(115.0, dbfs + 97.0))
+            let isSpeech = dbfs >= -38.0
+            Task { @MainActor [weak self] in
+                self?.onLiveAudioMetrics?(isSpeech, estimatedSPL)
+            }
+        }
+        do {
+            try engine.start()
+            self.audioEngine = engine
+        } catch {
+            inputNode.removeTap(onBus: 0)
+            self.audioEngine = nil
+        }
+    }
+
+    private func stopInMemoryLevelMetering() {
+        if let engine = audioEngine {
+            engine.inputNode.removeTap(onBus: 0)
+            engine.stop()
+            audioEngine = nil
+        }
     }
 
     public func applyAudioRoute(_ route: LioCallLioAudioRoute) {
@@ -293,6 +353,7 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
     }
 
     public func deactivateVoiceSession() {
+        stopInMemoryLevelMetering()
         stopMandarinSpeech()
         setProximityMonitoringEnabled(false)
         if ownsActiveAudioSession {

@@ -424,24 +424,47 @@ public struct LioCallLioSummaryRecord: Identifiable, Equatable, Hashable, Sendab
 // MARK: - Compliance Guardrails (Apple 2.5.4 / 3.1.1 / 5.1.1 / ADR-0018 / ADR-0020)
 
 public enum LioCallLioCompliance {
-    /// Strict HTTPS official link validator rejecting userinfo, non-HTTPS, and OTA reseller hosts.
+    /// Strict official-only attraction ticket URL whitelist (ADR-0018: zero third-party agency or unverified domains).
+    public static func isOfficialTicketURL(_ url: URL?) -> Bool {
+        guard let url else { return false }
+        return LioAudioGuideCompliance.isOfficialTicketURLCompliant(url)
+    }
+
+    /// Strict HTTPS official knowledge link validator (fail-closed):
+    /// accepts ADR-0018 verified official venue hosts plus trusted government / railway / Go2China official domains,
+    /// rejecting userinfo, non-HTTPS, custom ports, non-ASCII hosts, steering/OTA terms, and unverified third-party domains.
     public static func isSafeOfficialURL(_ url: URL?) -> Bool {
         guard let url else { return false }
-        guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+        if LioAudioGuideCompliance.isOfficialTicketURLCompliant(url) {
+            return true
+        }
+        let raw = url.absoluteString
+        guard !raw.isEmpty,
+              !raw.contains("\\"),
+              !raw.unicodeScalars.contains(where: { $0.properties.generalCategory == .format }),
+              let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
               components.scheme?.lowercased() == "https",
               let host = components.host?.lowercased(),
               !host.isEmpty,
+              host.allSatisfy(\.isASCII),
               components.user == nil,
               components.password == nil,
               components.port == nil else {
             return false
         }
-        if LioAudioGuideCompliance.isOfficialTicketURLCompliant(url) {
-            return true
+        if let afterScheme = raw.components(separatedBy: "://").dropFirst().first {
+            let authority = afterScheme.split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false).first ?? ""
+            if authority.contains("@") || authority.lowercased() != host {
+                return false
+            }
         }
-        // Reject known OTA / reseller domains fail-closed.
-        let blockedHosts = ["klook", "viator", "trip.com", "ctrip", "getyourguide", "kkday", "fliggy", "meituan"]
-        return !blockedHosts.contains(where: { host.contains($0) })
+        guard !LioAudioGuideCompliance.containsForbiddenTicketOrOTA(raw),
+              !LioAudioGuideCompliance.containsForbiddenSteering(raw) else {
+            return false
+        }
+        let trustedSuffixes = [".gov.cn", ".org.cn", ".12306.cn", ".go2china.space"]
+        let trustedExactHosts: Set<String> = ["12306.cn", "www.12306.cn", "go2china.space", "www.go2china.space"]
+        return trustedExactHosts.contains(host) || trustedSuffixes.contains(where: { host.hasSuffix($0) })
     }
 
     /// Ensures text contains no disallowed promises, VPN/GFW claims, medical dosage claims, or web steering.
