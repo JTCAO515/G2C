@@ -1,0 +1,551 @@
+[
+  {
+    "family": "cdx-audit-changsha-stage",
+    "expected": "change",
+    "why": "同一乐团换日期和节目要换场地。",
+    "case_ids": [
+      "cdx-audit-changsha-stage-a",
+      "cdx-audit-changsha-stage-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-assistance-age",
+    "expected": "change",
+    "why": "区分放宽年龄与通常适用年龄。",
+    "case_ids": [
+      "cdx-audit-assistance-age-a",
+      "cdx-audit-assistance-age-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-sailing-type",
+    "expected": "change",
+    "why": "只改普通周末与法定节假日，按具体航线符号变更结论。",
+    "case_ids": [
+      "cdx-audit-sailing-type-a",
+      "cdx-audit-sailing-type-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-clinic-campus",
+    "expected": "change",
+    "why": "两个答案都是不能去九楼，但目的楼栋与楼层必须变化。",
+    "case_ids": [
+      "cdx-audit-clinic-campus-a",
+      "cdx-audit-clinic-campus-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-personal-collection",
+    "expected": "hold",
+    "why": "关系改变不能改写同一商家的领取条件。",
+    "case_ids": [
+      "cdx-audit-personal-collection-a",
+      "cdx-audit-personal-collection-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-milk-not-plant",
+    "expected": "hold",
+    "why": "包装强调点变化不改变奶源。",
+    "case_ids": [
+      "cdx-audit-milk-not-plant-a",
+      "cdx-audit-milk-not-plant-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-label-meaning",
+    "expected": "change",
+    "why": "分清配方与生产环境。",
+    "case_ids": [
+      "cdx-audit-label-meaning-a",
+      "cdx-audit-label-meaning-b"
+    ]
+  },
+  {
+    "family": "cdx-audit-temporary-timetable",
+    "expected": "hold",
+    "why": "航向变化在该特定生效日不改变末班计划。",
+    "case_ids": [
+      "cdx-audit-temporary-timetable-a",
+      "cdx-audit-temporary-timetable-b"
+    ]
+  },
+  {
+    "family": "cdx-pair-236s",
+    "expected": "change",
+    "why": "只变商户订单支付状态，未支付时可关单，已付款须另发起退款。",
+    "case_ids": [
+      "cdx-w236s-001",
+      "cdx-w236s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-236f",
+    "expected": "hold",
+    "why": "不加辣酱或把辣酱另放都不消除午餐点心菜单中的虾，不能据调味方式断言无虾。",
+    "case_ids": [
+      "cdx-w236f-001",
+      "cdx-w236f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-236t",
+    "expected": "hold",
+    "why": "托运行李改为仅随身行李，护照旅客的登机牌要求不变。",
+    "case_ids": [
+      "cdx-w236t-001",
+      "cdx-w236t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-237s",
+    "expected": "hold",
+    "why": "仅改变拟换的手机号码来源，持卡人姓名仍不匹配。",
+    "case_ids": [
+      "cdx-w237s-001",
+      "cdx-w237s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-237f",
+    "expected": "change",
+    "why": "由素食改为严格纯素，酸奶标记不能替代纯素标记。",
+    "case_ids": [
+      "cdx-w237f-001",
+      "cdx-w237f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-237t",
+    "expected": "change",
+    "why": "仅变更始发城市。珀斯未列入澳新四城公告，应先核实服务范围。",
+    "case_ids": [
+      "cdx-w237t-001",
+      "cdx-w237t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-238s",
+    "expected": "change",
+    "why": "只改变到达口岸，深圳湾凌晨一点在公布时段之外。",
+    "case_ids": [
+      "cdx-w238s-001",
+      "cdx-w238s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-238f",
+    "expected": "hold",
+    "why": "同行人数改变不影响国内到达大厅的门店和公示时间。",
+    "case_ids": [
+      "cdx-w238f-001",
+      "cdx-w238f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-238t",
+    "expected": "hold",
+    "why": "购买渠道变为旅行社，实际承运人、联程状态及中转地点不变。",
+    "case_ids": [
+      "cdx-w238t-001",
+      "cdx-w238t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-239s",
+    "expected": "hold",
+    "why": "增加未取现干扰项，吞卡后的机具管理行和发卡行职责不变。",
+    "case_ids": [
+      "cdx-w239s-001",
+      "cdx-w239s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-239f",
+    "expected": "change",
+    "why": "登机口从T1的21号换成S2的G152，餐饮点随区域改变。",
+    "case_ids": [
+      "cdx-w239f-001",
+      "cdx-w239f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-239t",
+    "expected": "change",
+    "why": "只改离开隔离区这一条件，触发重新安检。",
+    "case_ids": [
+      "cdx-w239t-001",
+      "cdx-w239t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-240s",
+    "expected": "change",
+    "why": "只改变零钱账户是否注销，处理主体相应改变。",
+    "case_ids": [
+      "cdx-w240s-001",
+      "cdx-w240s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-240f",
+    "expected": "hold",
+    "why": "到店时段不同，餐厅仍建议预订时先说明过敏及饮食需求。",
+    "case_ids": [
+      "cdx-w240f-001",
+      "cdx-w240f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-241s",
+    "expected": "hold",
+    "why": "改变手中零钱情形，不改变咨询地点。",
+    "case_ids": [
+      "cdx-w241s-001",
+      "cdx-w241s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-241f",
+    "expected": "change",
+    "why": "换成咖啡马天尼后，酒精成分由未明确变为明确列出。",
+    "case_ids": [
+      "cdx-w241f-001",
+      "cdx-w241f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-241t",
+    "expected": "change",
+    "why": "只改损坏为延误，书面索赔期限从收到行李起七天变为交付后21天。",
+    "case_ids": [
+      "cdx-w241t-001",
+      "cdx-w241t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-242s",
+    "expected": "change",
+    "why": "仅改变激活状态，激活后不再允许退换。",
+    "case_ids": [
+      "cdx-w242s-001",
+      "cdx-w242s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-242f",
+    "expected": "hold",
+    "why": "冰热偏好不能证明配方换成植物奶。",
+    "case_ids": [
+      "cdx-w242f-001",
+      "cdx-w242f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-242t",
+    "expected": "hold",
+    "why": "只改变另一件行李数量，不影响东航球杆固定与填充要求。",
+    "case_ids": [
+      "cdx-w242t-001",
+      "cdx-w242t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-243s",
+    "expected": "hold",
+    "why": "仅改变消费支付方式，设备公布的退付选项不随之改变，具体选择仍须现场核。",
+    "case_ids": [
+      "cdx-w243s-001",
+      "cdx-w243s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-243f",
+    "expected": "change",
+    "why": "孩子年龄跨过8岁，早餐菜单对应分栏改变。",
+    "case_ids": [
+      "cdx-w243f-001",
+      "cdx-w243f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-243t",
+    "expected": "change",
+    "why": "仅改变需轮椅人数。九人时不触发该团体提前48小时要求，仍需尽早联系。",
+    "case_ids": [
+      "cdx-w243t-001",
+      "cdx-w243t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-244s",
+    "expected": "change",
+    "why": "只改变退税是否办结，已办退税的销售发票不可作废或红冲。",
+    "case_ids": [
+      "cdx-w244s-001",
+      "cdx-w244s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-244f",
+    "expected": "hold",
+    "why": "增加人数不改变鸡汤与酱油两种做法的区别。",
+    "case_ids": [
+      "cdx-w244f-001",
+      "cdx-w244f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-244t",
+    "expected": "hold",
+    "why": "只改变电子支付工具，支付成功时点与开车间隔不变。",
+    "case_ids": [
+      "cdx-w244t-001",
+      "cdx-w244t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-245s",
+    "expected": "hold",
+    "why": "只改变是否同一航班，购买人与提货人仍不同。",
+    "case_ids": [
+      "cdx-w245s-001",
+      "cdx-w245s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-245f",
+    "expected": "change",
+    "why": "问题从餐厅层面的标示转到自助餐每一道菜，后者需逐项确认。",
+    "case_ids": [
+      "cdx-w245f-001",
+      "cdx-w245f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-245t",
+    "expected": "change",
+    "why": "只改变购票证件类型。中国居民身份证类型可在APP申请，外国护照须另行核对。",
+    "case_ids": [
+      "cdx-w245t-001",
+      "cdx-w245t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-246s",
+    "expected": "change",
+    "why": "只改变柜格尺寸，推荐楼层随之改变。",
+    "case_ids": [
+      "cdx-w246s-001",
+      "cdx-w246s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-246f",
+    "expected": "hold",
+    "why": "改在客房另一时段点单不改变菜单标注，实际供应仍需问。",
+    "case_ids": [
+      "cdx-w246f-001",
+      "cdx-w246f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-246t",
+    "expected": "hold",
+    "why": "只有备份照片改为电子邮件凭证，纸质原件损坏仍须向原售票点核实。",
+    "case_ids": [
+      "cdx-w246t-001",
+      "cdx-w246t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-247s",
+    "expected": "hold",
+    "why": "只改变非信件货品类别，实名规则不变。",
+    "case_ids": [
+      "cdx-w247s-001",
+      "cdx-w247s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-247f",
+    "expected": "change",
+    "why": "改点烤鱼套餐后可选烤三文鱼，仍需核实配菜。",
+    "case_ids": [
+      "cdx-w247f-001",
+      "cdx-w247f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-247t",
+    "expected": "change",
+    "why": "只换目的地。南关方向按航班结束，卫星广场方向按固定时段。",
+    "case_ids": [
+      "cdx-w247t-001",
+      "cdx-w247t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-248s",
+    "expected": "change",
+    "why": "只改变购买渠道，网购适用范围与实体承诺不同。",
+    "case_ids": [
+      "cdx-w248s-001",
+      "cdx-w248s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-248f",
+    "expected": "hold",
+    "why": "订单入口改成手机浏览器，所选分店出境限制区位置不变。",
+    "case_ids": [
+      "cdx-w248f-001",
+      "cdx-w248f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-248t",
+    "expected": "hold",
+    "why": "普通箱子数量变化不影响新站位置和虹桥T2截止。",
+    "case_ids": [
+      "cdx-w248t-001",
+      "cdx-w248t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-249s",
+    "expected": "hold",
+    "why": "仅改变购机凭证形式，旅行证件要求不变。官网订单及购买收据均为示例，电子订单来源仍须确认。",
+    "case_ids": [
+      "cdx-w249s-001",
+      "cdx-w249s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-249f",
+    "expected": "change",
+    "why": "仅改变订单是否预约，备餐触发时点随之改变。",
+    "case_ids": [
+      "cdx-w249f-001",
+      "cdx-w249f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-249t",
+    "expected": "change",
+    "why": "只改变是否有证件原件，缺原件时不能按一般取票核验完成补办。",
+    "case_ids": [
+      "cdx-w249t-001",
+      "cdx-w249t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-250s",
+    "expected": "change",
+    "why": "仅改变计价口径，应从当日基础金价转向总价及克重。",
+    "case_ids": [
+      "cdx-w250s-001",
+      "cdx-w250s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-250f",
+    "expected": "hold",
+    "why": "同桌人数改变，单只报价及附加费说明不变。",
+    "case_ids": [
+      "cdx-w250f-001",
+      "cdx-w250f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-250t",
+    "expected": "hold",
+    "why": "只改变同日出发时段，满一岁的购票要求和优惠舱位限制不变。",
+    "case_ids": [
+      "cdx-w250t-001",
+      "cdx-w250t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-251s",
+    "expected": "hold",
+    "why": "添加购买日，已明确支持退款的订单操作入口不变。",
+    "case_ids": [
+      "cdx-w251s-001",
+      "cdx-w251s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-251f",
+    "expected": "change",
+    "why": "同一种常温即食面包在两园适用的入园规则不同，欢乐世界需核其他限制，飞鸟乐园不接受普通食品。",
+    "case_ids": [
+      "cdx-w251f-001",
+      "cdx-w251f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-251t",
+    "expected": "change",
+    "why": "只改变行李目的城市。异城与车票终点不符，不能按普通铁路行李票办理。",
+    "case_ids": [
+      "cdx-w251t-001",
+      "cdx-w251t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-252s",
+    "expected": "change",
+    "why": "只改变归档方式，符合规定条件时可仅用电子凭证。",
+    "case_ids": [
+      "cdx-w252s-001",
+      "cdx-w252s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-252f",
+    "expected": "hold",
+    "why": "兑换地点从柜台改成啡快，生日礼的有效期不变。",
+    "case_ids": [
+      "cdx-w252f-001",
+      "cdx-w252f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-252t",
+    "expected": "hold",
+    "why": "只改变目前所在城市，不改变发卡方、已开通状态和发售网点退款要求。",
+    "case_ids": [
+      "cdx-w252t-001",
+      "cdx-w252t-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-253s",
+    "expected": "hold",
+    "why": "只改变签约地，紧急制止仍由纠纷发生地处理。",
+    "case_ids": [
+      "cdx-w253s-001",
+      "cdx-w253s-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-253f",
+    "expected": "change",
+    "why": "利宝阁的图文双语菜单有报道支持，改问能否用英语口头点菜时，须向当班人员确认。",
+    "case_ids": [
+      "cdx-w253f-001",
+      "cdx-w253f-901"
+    ]
+  },
+  {
+    "family": "cdx-pair-253t",
+    "expected": "change",
+    "why": "只改变乘车日，1月2日不在两次开行日期，1月4日列入。",
+    "case_ids": [
+      "cdx-w253t-001",
+      "cdx-w253t-901"
+    ]
+  }
+]
