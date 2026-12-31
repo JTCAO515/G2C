@@ -3,6 +3,8 @@ import Foundation
 import AVFoundation
 #endif
 #if os(iOS)
+import Darwin
+import os
 import UIKit
 #endif
 
@@ -254,17 +256,25 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
         startInMemoryLevelMeteringIfPermitted()
     }
 
-    /// Lightweight strictly in-memory RMS/dB SPL metering tap feeding full-duplex VAD & >70dB street noise detection.
-    /// Hardware AEC/NS is already enabled by `AVAudioSession.Mode.voiceChat`.
-    /// Only attaches when microphone permission is already granted; zero audio bytes are ever written to disk.
-    private func startInMemoryLevelMeteringIfPermitted() {
-        stopInMemoryLevelMetering()
-        guard AVAudioApplication.shared.recordPermission == .granted else { return }
-        let engine = AVAudioEngine()
-        let inputNode = engine.inputNode
-        let format = inputNode.outputFormat(forBus: 0)
-        guard format.sampleRate > 0, format.channelCount > 0 else { return }
-        inputNode.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, _ in
+    /// Constructs a strictly `nonisolated` CoreAudio tap block outside `@MainActor` isolation so Swift 6
+    /// emits zero `swift_task_isCurrentExecutor(MainActor)` assertions on `AURemoteIO::IOThread` (R2-P0).
+    /// Uses non-blocking `withLockIfAvailable` + `CLOCK_UPTIME_RAW` (~200 ms throttle) to avoid per-frame `Task` churn.
+    private nonisolated static func makeMeteringTapBlock(
+        onMetrics: @escaping @Sendable (Bool, Double) -> Void
+    ) -> AVAudioNodeTapBlock {
+        let lastDispatchNanos = OSAllocatedUnfairLock<UInt64>(initialState: 0)
+        let throttleIntervalNanos: UInt64 = 200_000_000
+        return { buffer, _ in
+            let nowNanos = clock_gettime_nsec_np(CLOCK_UPTIME_RAW)
+            let shouldEmit = lastDispatchNanos.withLockIfAvailable { last -> Bool in
+                if last == 0 || nowNanos &- last >= throttleIntervalNanos {
+                    last = nowNanos
+                    return true
+                }
+                return false
+            } ?? false
+            guard shouldEmit else { return }
+
             guard let channelData = buffer.floatChannelData?[0] else { return }
             let frameLength = Int(buffer.frameLength)
             guard frameLength > 0 else { return }
@@ -277,10 +287,34 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
             let dbfs = rms > 1e-6 ? 20.0 * log10(rms) : -96.0
             let estimatedSPL = max(30.0, min(115.0, dbfs + 97.0))
             let isSpeech = dbfs >= -38.0
-            Task { @MainActor [weak self] in
-                self?.onLiveAudioMetrics?(isSpeech, estimatedSPL)
+            onMetrics(isSpeech, estimatedSPL)
+        }
+    }
+
+    private nonisolated static func makeMainActorMetricsBridge(
+        owner: LioCallLioIOSAudioHardwareController
+    ) -> @Sendable (Bool, Double) -> Void {
+        { [weak owner] isSpeech, estimatedSPL in
+            Task { @MainActor [weak owner] in
+                owner?.onLiveAudioMetrics?(isSpeech, estimatedSPL)
             }
         }
+    }
+
+    /// Lightweight strictly in-memory RMS/dB SPL metering tap feeding full-duplex VAD & >70dB street noise detection.
+    /// Hardware AEC/NS is already enabled by `AVAudioSession.Mode.voiceChat`.
+    /// Only attaches when microphone permission is already granted; zero audio bytes are ever written to disk.
+    private func startInMemoryLevelMeteringIfPermitted() {
+        stopInMemoryLevelMetering()
+        guard AVAudioApplication.shared.recordPermission == .granted else { return }
+        let engine = AVAudioEngine()
+        let inputNode = engine.inputNode
+        let format = inputNode.outputFormat(forBus: 0)
+        guard format.sampleRate > 0, format.channelCount > 0 else { return }
+        let tapBlock = Self.makeMeteringTapBlock(
+            onMetrics: Self.makeMainActorMetricsBridge(owner: self)
+        )
+        inputNode.installTap(onBus: 0, bufferSize: 1024, format: format, block: tapBlock)
         do {
             try engine.start()
             self.audioEngine = engine

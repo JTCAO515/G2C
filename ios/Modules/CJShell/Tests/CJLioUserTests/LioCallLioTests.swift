@@ -1244,4 +1244,22 @@ import Testing
             Issue.record("Expected attractionTicket")
         }
     }
+
+    @Test func r2_p0_audioInstallTapUsesNonisolatedStaticFactoryWithZeroInlineMainActorClosure() throws {
+        let controllerPath = Self.callLioSourcesDir.appendingPathComponent("LioCallLioAudioController.swift")
+        let src = try String(contentsOf: controllerPath, encoding: .utf8)
+
+        // Must construct AVAudioNodeTapBlock in a strictly `nonisolated static func` outside `@MainActor`
+        // so Swift 6 emits zero `swift_task_isCurrentExecutor(MainActor)` traps on AURemoteIO::IOThread.
+        #expect(src.contains("private nonisolated static func makeMeteringTapBlock("))
+        #expect(src.contains("-> AVAudioNodeTapBlock"))
+        #expect(src.contains("private nonisolated static func makeMainActorMetricsBridge("))
+        #expect(src.contains("throttleIntervalNanos"))
+        #expect(src.contains("installTap(onBus: 0, bufferSize: 1024, format: format, block: tapBlock)"))
+
+        // Forbid passing any inline trailing closure directly to `installTap(...) {` inside a @MainActor method.
+        let inlineTapRegex = try NSRegularExpression(pattern: #"installTap\s*\([^)]*\)\s*\{"#)
+        let matches = inlineTapRegex.matches(in: src, range: NSRange(src.startIndex..., in: src))
+        #expect(matches.isEmpty, "installTap must never use an inline trailing closure inside @MainActor code")
+    }
 }
