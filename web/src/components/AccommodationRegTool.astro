@@ -1,0 +1,302 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import ToolConversionCta from './ToolConversionCta.astro';
+import { getToolChromeCopy } from '../data/tools-chrome';
+import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_W3_SHARED_I18N } from '../data/tools-w3-shared-i18n';
+import { ACCOMMODATION_REG_I18N } from '../data/tools/accommodation-reg.i18n';
+import { W4_CHECKED_ON, W4_DATASET_REFS } from '../lib/w4-tool-facts';
+import {
+  ACCOMMODATION_CITIES,
+  ACCOMMODATION_S1_URLS,
+  ACCOMMODATION_SHOWCARDS,
+  evaluateAccommodationRegistration,
+} from '../lib/accommodation-reg';
+import {
+  GUIDE_LOCALES,
+  PAGE_LOCALES,
+  TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+  toolLangRoutesFor,
+  type GuideLocaleCode,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const meta = PAGE_LOCALES[locale];
+const siteCopy = getToolChromeCopy(locale);
+const ui = TOOLS_UI[locale];
+const shared = TOOLS_W3_SHARED_I18N[locale];
+const t = ACCOMMODATION_REG_I18N[locale];
+
+const subpath = '/tools/china-24h-accommodation-registration';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const homeHref = meta.path;
+const guideLocale: GuideLocaleCode = (GUIDE_LOCALES as readonly string[]).includes(locale)
+  ? (locale as GuideLocaleCode)
+  : 'en';
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const emergencyGuideHref = localizedSubpath(guideLocale, '/guides/china-emergency-numbers-embassies');
+const langRoutes = toolLangRoutesFor(subpath);
+
+const defaultRes = evaluateAccommodationRegistration({
+  stayType: 'friends_family',
+  city: 'beijing',
+  changedPassportOrAddress: false,
+});
+
+const clientLabels = {
+  deadlineLabel: t.deadlineLabel,
+  homestayAskNote: t.homestayAskNote,
+  reRegisterNote: t.reRegisterNote,
+  verdicts: t.verdicts,
+  portalLabels: t.portalLabels,
+  docItems: t.docItems,
+};
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: 'china-24h-accommodation-registration',
+  title: t.heading,
+  description: t.seoDesc,
+  datePublished: '2026-12-30',
+  dateModified: W4_CHECKED_ON.accommodationReg,
+  toolsLabel: ui.toolsLabel,
+  featureList: [
+    'China Exit and Entry Administration Law Article 39 & 76 24-hour accommodation registration checker',
+    'Verified city-by-city free official online registration portals (NIA 12367, Beijing, Shanghai, Guangzhou, Shenzhen, Hangzhou, Chengdu)',
+    'Browser-local 24-hour deadline .ics calendar alert generator',
+    'Pure Simplified Chinese BrightFace show-cards for police stations and hosts',
+  ],
+  dataset: W4_DATASET_REFS.accommodationReg,
+  faqs: t.faqs,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={t.seoTitle}
+  description={t.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-accom-24h-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
+        <span class="verified-chip">{t.lastVerifiedLabel}: <time datetime={W4_CHECKED_ON.accommodationReg} dir="ltr">{W4_CHECKED_ON.accommodationReg}</time></span>
+      </div>
+      <h1>{t.heading}</h1>
+      <p class="doc-lede">{t.answerFirst}</p>
+
+      {ui.reviewNote && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>{shared.common.enVerifiedLinkLabel}</a>.
+        </p>
+      )}
+
+      <div class="tool-panel">
+        <fieldset class="tool-step tool-fieldset">
+          <legend>{t.stepStayType}</legend>
+          <label class="tool-radio">
+            <input type="radio" name="accom-stay" value="licensed_hotel" />
+            <span>{t.stayHotel}</span>
+          </label>
+          <label class="tool-radio">
+            <input type="radio" name="accom-stay" value="friends_family" checked />
+            <span>{t.stayFriends}</span>
+          </label>
+          <label class="tool-radio">
+            <input type="radio" name="accom-stay" value="private_rental_homestay" />
+            <span>{t.stayPrivateRental}</span>
+          </label>
+        </fieldset>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="accom-city">{t.stepCity}</label>
+            <select id="accom-city" class="tool-input">
+              {ACCOMMODATION_CITIES.map((ck) => (
+                <option value={ck} selected={ck === 'beijing'}>{t.cityNames[ck]}</option>
+              ))}
+            </select>
+          </div>
+          <div class="tool-step">
+            <label for="accom-arrival-date">{t.stepArrivalDate}</label>
+            <input id="accom-arrival-date" class="tool-input" type="date" dir="ltr" />
+          </div>
+        </div>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="accom-arrival-time">{t.stepArrivalTime}</label>
+            <input id="accom-arrival-time" class="tool-input" type="time" value="18:00" dir="ltr" />
+          </div>
+          <div class="tool-step">
+            <label class="tool-radio" style="margin-top:26px;">
+              <input type="checkbox" id="accom-changed-doc" />
+              <span>{t.stepChangedDoc}</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="allergy-actions">
+          <button type="button" class="btn btn-primary" id="accom-check-btn">{t.checkBtn}</button>
+          <button type="button" class="btn btn-glass btn-sm" id="accom-ics-btn" disabled>{t.exportIcsBtn}</button>
+        </div>
+        <p class="result-meta">{t.icsHint}</p>
+
+        <div id="accom-result" class="tool-result" data-tone={defaultRes.tone} aria-live="polite">
+          <span class="result-badge" id="accom-badge">{t.verdicts[defaultRes.status].badge}</span>
+          <h2 id="accom-title">{t.verdicts[defaultRes.status].title}</h2>
+          <p id="accom-body">{t.verdicts[defaultRes.status].body}</p>
+          <p class="result-meta bidi-ltr" id="accom-deadline" dir="ltr" hidden></p>
+          <p class="result-meta" id="accom-extra-note" hidden></p>
+
+          <div id="accom-portals-wrap">
+            <h3>{t.portalsHeading}</h3>
+            <ul class="result-sources" id="accom-portals-list">
+              {defaultRes.portals.map((p) => (
+                <li>
+                  <a href={p.url} rel="noopener noreferrer" target="_blank">
+                    {t.portalLabels[p.id] || p.url}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <h3>{t.docsHeading}</h3>
+          <ul class="doc-list" id="accom-docs-list">
+            {defaultRes.documentKeys.map((dk) => (
+              <li>{t.docItems[dk]}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <section class="doc-section">
+        <h2>{t.showcardHeading}</h2>
+        <p class="result-meta">{t.showcardDesc}</p>
+        <div class="accom-showcard-grid">
+          <div class="taxi-showcard-preview showcard-zh-lock" lang="zh-CN" dir="ltr">
+            <span class="result-badge">{t.showcardPoliceLabel}</span>
+            <p class="taxi-big-zh" style="font-size:clamp(19px,2.8vw,25px);">{ACCOMMODATION_SHOWCARDS.policeDesk.zh}</p>
+            <p class="taxi-pinyin-out">{ACCOMMODATION_SHOWCARDS.policeDesk.pinyin}</p>
+          </div>
+          <div class="taxi-showcard-preview showcard-zh-lock" lang="zh-CN" dir="ltr">
+            <span class="result-badge">{t.showcardHostLabel}</span>
+            <p class="taxi-big-zh" style="font-size:clamp(19px,2.8vw,25px);">{ACCOMMODATION_SHOWCARDS.hotelOrHost.zh}</p>
+            <p class="taxi-pinyin-out">{ACCOMMODATION_SHOWCARDS.hotelOrHost.pinyin}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>{t.tableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.tableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {t.tableRows.map((row) => (
+                <tr>
+                  <td><strong>{row[0]}</strong></td>
+                  <td>{row[1]}</td>
+                  <td>{row[2]}</td>
+                  <td>{row[3]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="verified-summary warn-box">
+        <h2>{t.disclaimerHeading}</h2>
+        <p>{t.disclaimerBody}</p>
+        <div class="vs-sources">
+          <ul>
+            {[
+              ACCOMMODATION_S1_URLS.niaArt39Rule,
+              ACCOMMODATION_S1_URLS.govCnVisitChina2026,
+              ACCOMMODATION_S1_URLS.niaOnlineOverview,
+              ACCOMMODATION_S1_URLS.shanghaiGuide,
+            ].map((url) => (
+              <li>
+                <a href={url} rel="noopener noreferrer" target="_blank">
+                  {t.sourceLabels[url] || url}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <ToolConversionCta locale={locale} toolId="accom-24h" />
+
+      <aside class="tool-callout">
+        <h2>{t.relatedHeading}</h2>
+        <p>{t.relatedDesc}</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-primary btn-sm" href="/concierge">
+            {t.relatedConciergeBtn} <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-glass btn-sm" href={emergencyGuideHref}>
+            {t.relatedEmergencyGuideBtn} <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{shared.common.faqHeading}</h2>
+        <div class="faq-list">
+          {t.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script is:inline id="accom-labels-data" type="application/json" set:html={JSON.stringify(clientLabels).replace(/</g, '\\u003c')} />
+  <script src="../scripts/tools/china-24h-accommodation-registration.client.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>
+
+<style>
+  .accom-showcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+</style>

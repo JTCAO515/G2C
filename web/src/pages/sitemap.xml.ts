@@ -89,6 +89,31 @@ ${homeAlternates.join('\n')}
   const taxRefundToolUrls = renderLocalizedGroup('/tools/china-tax-refund-calculator', LASTMOD, TOOL_LOCALES);
   const esimToolUrls = renderLocalizedGroup('/tools/china-esim-compatibility-checker', LASTMOD, TOOL_LOCALES);
   const allergyToolUrls = renderLocalizedGroup('/tools/chinese-allergy-halal-card', LASTMOD, TOOL_LOCALES);
+  const unilateralVisaToolUrls = renderLocalizedGroup(
+    '/tools/china-30-day-visa-free-checker',
+    LASTMOD,
+    TOOL_LOCALES,
+  );
+  const caac3cToolUrls = renderLocalizedGroup(
+    '/tools/china-3c-powerbank-security-checker',
+    LASTMOD,
+    TOOL_LOCALES,
+  );
+  const rail12306ToolUrls = renderLocalizedGroup(
+    '/tools/12306-ticket-release-calendar',
+    LASTMOD,
+    TOOL_LOCALES,
+  );
+  const holidayCrowdToolUrls = renderLocalizedGroup(
+    '/tools/china-holiday-crowd-calendar',
+    LASTMOD,
+    TOOL_LOCALES,
+  );
+  const accommodationRegToolUrls = renderLocalizedGroup(
+    '/tools/china-24h-accommodation-registration',
+    LASTMOD,
+    TOOL_LOCALES,
+  );
 
   const singleUrl = (p: string, lastmod: string) => `  <url>
     <loc>${canonicalUrl(p)}</loc>
@@ -142,6 +167,11 @@ ${taxiToolUrls.join('\n')}
 ${taxRefundToolUrls.join('\n')}
 ${esimToolUrls.join('\n')}
 ${allergyToolUrls.join('\n')}
+${unilateralVisaToolUrls.join('\n')}
+${caac3cToolUrls.join('\n')}
+${rail12306ToolUrls.join('\n')}
+${holidayCrowdToolUrls.join('\n')}
+${accommodationRegToolUrls.join('\n')}
 ${cityUrls.join('\n')}
 ${ticketUrls.join('\n')}
 ${compareUrls.join('\n')}

@@ -1,0 +1,373 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import ToolConversionCta from './ToolConversionCta.astro';
+import { getToolChromeCopy } from '../data/tools-chrome';
+import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_W3_SHARED_I18N } from '../data/tools-w3-shared-i18n';
+import { CAAC_3C_I18N } from '../data/tools/caac-3c.i18n';
+import { W4_CHECKED_ON, W4_DATASET_REFS } from '../lib/w4-tool-facts';
+import {
+  CAAC_3C_S1_URLS,
+  POWER_BANK_REFERENCE_TABLE,
+  evaluateCaac3cSecurity,
+} from '../lib/caac-3c-checker';
+import {
+  PAGE_LOCALES,
+  TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+  toolLangRoutesFor,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const meta = PAGE_LOCALES[locale];
+const siteCopy = getToolChromeCopy(locale);
+const ui = TOOLS_UI[locale];
+const shared = TOOLS_W3_SHARED_I18N[locale];
+const t = CAAC_3C_I18N[locale];
+
+const subpath = '/tools/china-3c-powerbank-security-checker';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const homeHref = meta.path;
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const trainFlightHref = localizedSubpath(locale, '/tools/china-train-vs-flight');
+const rail12306Href = localizedSubpath(locale, '/tools/12306-ticket-release-calendar');
+const langRoutes = toolLangRoutesFor(subpath);
+
+const defaultRes = evaluateCaac3cSecurity({
+  hasDomesticChinaFlight: true,
+  hasInternationalFlightOnly: true,
+  hasHighSpeedRail: true,
+  hasClear3cMark: 'no',
+  isRecalledBatch: 'no',
+  inputMode: 'mah',
+  mahValue: 20000,
+  voltageV: 3.7,
+  unitCount: 1,
+  carriesLighterOrMatches: false,
+  carriesAerosolMl: 0,
+  carriesBladeMm: 0,
+});
+
+const clientLabels = {
+  computedWhLabel: t.computedWhLabel,
+  unlabeledLabel: t.unlabeledLabel,
+  statusAllowed: t.statusAllowed,
+  statusApproval: t.statusApproval,
+  statusBlocked: t.statusBlocked,
+  itemStatusLabels: t.itemStatusLabels,
+  verdicts: t.verdicts,
+};
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: 'china-3c-powerbank-security-checker',
+  title: t.heading,
+  description: t.seoDesc,
+  datePublished: '2026-12-30',
+  dateModified: W4_CHECKED_ON.caac3c,
+  toolsLabel: ui.toolsLabel,
+  featureList: [
+    'CAAC 2025-06-28 mandatory 3C (CCC) domestic flight power bank compliance check',
+    'Instant mAh and voltage to Watt-hour (Wh) calculator against 100Wh and 160Wh caps',
+    'Side-by-side China domestic flight vs high-speed rail security check (lighters, sprays, blades, alcohol)',
+    'Explicit separation of official S1 regulations and non-official S3 community tips',
+  ],
+  dataset: W4_DATASET_REFS.caac3c,
+  faqs: t.faqs,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={t.seoTitle}
+  description={t.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-caac-3c-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
+        <span class="verified-chip">{t.lastVerifiedLabel}: <time datetime={W4_CHECKED_ON.caac3c} dir="ltr">{W4_CHECKED_ON.caac3c}</time></span>
+      </div>
+      <h1>{t.heading}</h1>
+      <p class="doc-lede">{t.answerFirst}</p>
+
+      {ui.reviewNote && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>{shared.common.enVerifiedLinkLabel}</a>.
+        </p>
+      )}
+
+      <div class="tool-panel">
+        <fieldset class="tool-step tool-fieldset">
+          <legend>{t.stepLegs}</legend>
+          <label class="tool-radio">
+            <input type="checkbox" id="c3c-leg-domestic" checked />
+            <span>{t.legDomestic}</span>
+          </label>
+          <label class="tool-radio">
+            <input type="checkbox" id="c3c-leg-intl" checked />
+            <span>{t.legIntlOnly}</span>
+          </label>
+          <label class="tool-radio">
+            <input type="checkbox" id="c3c-leg-hsr" checked />
+            <span>{t.legHsr}</span>
+          </label>
+        </fieldset>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="c3c-mark">{t.step3c}</label>
+            <select id="c3c-mark" class="tool-input">
+              <option value="yes">{t.markYes}</option>
+              <option value="no" selected>{t.markNo}</option>
+              <option value="faded">{t.markFaded}</option>
+            </select>
+          </div>
+          <div class="tool-step">
+            <label for="c3c-recall">{t.stepRecall}</label>
+            <select id="c3c-recall" class="tool-input">
+              <option value="no" selected>{t.recallNo}</option>
+              <option value="yes">{t.recallYes}</option>
+              <option value="unsure">{t.recallUnsure}</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="tool-step tool-fieldset">
+          <legend>{t.stepMode}</legend>
+          <label class="tool-radio">
+            <input type="radio" name="c3c-mode" value="mah" checked />
+            <span>{t.modeMah}</span>
+          </label>
+          <label class="tool-radio">
+            <input type="radio" name="c3c-mode" value="wh" />
+            <span>{t.modeWh}</span>
+          </label>
+        </fieldset>
+
+        <div id="c3c-mah-wrap" class="tool-two-col">
+          <div class="tool-step">
+            <label for="c3c-mah">{t.labelMah}</label>
+            <input id="c3c-mah" class="tool-input" type="number" min="100" max="100000" step="500" value="20000" inputmode="numeric" dir="ltr" />
+          </div>
+          <div class="tool-step">
+            <label for="c3c-volt">{t.labelVoltage}</label>
+            <input id="c3c-volt" class="tool-input" type="number" min="1" max="30" step="0.1" value="3.7" inputmode="decimal" dir="ltr" />
+          </div>
+        </div>
+
+        <div id="c3c-wh-wrap" class="tool-step" hidden>
+          <label for="c3c-wh">{t.labelWh}</label>
+          <input id="c3c-wh" class="tool-input" type="number" min="1" max="500" step="1" value="74" inputmode="decimal" dir="ltr" />
+        </div>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="c3c-units">{t.labelUnits}</label>
+            <input id="c3c-units" class="tool-input" type="number" min="1" max="10" value="1" inputmode="numeric" dir="ltr" />
+          </div>
+          <div class="tool-step">
+            <label class="tool-radio" style="margin-top:26px;">
+              <input type="checkbox" id="c3c-lighter" />
+              <span>{t.labelLighter}</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="c3c-aerosol">{t.labelAerosol}</label>
+            <input id="c3c-aerosol" class="tool-input" type="number" min="0" max="1000" step="10" value="0" inputmode="numeric" dir="ltr" />
+          </div>
+          <div class="tool-step">
+            <label for="c3c-blade">{t.labelBlade}</label>
+            <input id="c3c-blade" class="tool-input" type="number" min="0" max="300" step="5" value="0" inputmode="numeric" dir="ltr" />
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="c3c-check-btn">{t.checkBtn}</button>
+
+        <div id="c3c-result" class="tool-result" data-tone={defaultRes.tone} aria-live="polite">
+          <span class="result-badge" id="c3c-badge">{t.verdicts[defaultRes.verdict].badge}</span>
+          <h2 id="c3c-title">{t.verdicts[defaultRes.verdict].title}</h2>
+          <p id="c3c-body">{t.verdicts[defaultRes.verdict].body}</p>
+
+          <div class="stat-strip">
+            <div class="stat-tile">
+              <span>{t.computedWhLabel}</span>
+              <strong id="c3c-wh-out" class="bidi-ltr" dir="ltr">{defaultRes.computedWh?.toFixed(1)} Wh</strong>
+            </div>
+            <div class="stat-tile">
+              <span>{t.legDomesticShort}</span>
+              <strong id="c3c-dom-status">{t.statusBlocked}</strong>
+            </div>
+            <div class="stat-tile">
+              <span>{t.legIntlShort}</span>
+              <strong id="c3c-intl-status">{t.statusAllowed}</strong>
+            </div>
+            <div class="stat-tile">
+              <span>{t.legHsrShort}</span>
+              <strong id="c3c-hsr-status">{t.statusAllowed}</strong>
+            </div>
+          </div>
+
+          <p class="result-meta"><strong>{t.carryOnBanner}</strong></p>
+
+          <h3>{t.itemChecksHeading}</h3>
+          <div class="method-table-wrap">
+            <table class="method-table">
+              <thead>
+                <tr>
+                  <th>{t.compareTableHeaders[0]}</th>
+                  <th>{t.itemFlightCol}</th>
+                  <th>{t.itemHsrCol}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{t.itemLabels.lighter}</td>
+                  <td data-item-flight="lighter">{t.itemStatusLabels.allowed}</td>
+                  <td data-item-hsr="lighter">{t.itemStatusLabels.allowed}</td>
+                </tr>
+                <tr>
+                  <td>{t.itemLabels.aerosol}</td>
+                  <td data-item-flight="aerosol">{t.itemStatusLabels.allowed}</td>
+                  <td data-item-hsr="aerosol">{t.itemStatusLabels.allowed}</td>
+                </tr>
+                <tr>
+                  <td>{t.itemLabels.blade}</td>
+                  <td data-item-flight="blade">{t.itemStatusLabels.allowed}</td>
+                  <td data-item-hsr="blade">{t.itemStatusLabels.allowed}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside id="c3c-community-tip" class="tool-callout" data-evidence-type="community_experience">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.communityTipBadge}</span>
+          <h3>{t.communityTipHeading}</h3>
+          <p>{t.communityTipBody}</p>
+        </aside>
+      </div>
+
+      <section class="doc-section">
+        <h2>{t.refTableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.refTableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {POWER_BANK_REFERENCE_TABLE.map((row) => (
+                <tr>
+                  <td><bdi dir="ltr">{row.mah.toLocaleString('en-US')} mAh</bdi></td>
+                  <td><bdi dir="ltr">{row.voltageV}V</bdi></td>
+                  <td><strong><bdi dir="ltr">{row.wh.toFixed(1)} Wh</bdi></strong></td>
+                  <td>{t.refFlightRuleLabels[row.flightRuleKey]}</td>
+                  <td>{t.refHsrRuleLabels[row.hsrRuleKey]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>{t.compareTableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.compareTableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {t.compareTableRows.map((row) => (
+                <tr>
+                  <td><strong>{row[0]}</strong></td>
+                  <td>{row[1]}</td>
+                  <td>{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="verified-summary warn-box">
+        <h2>{t.disclaimerHeading}</h2>
+        <p>{t.disclaimerBody}</p>
+        <div class="vs-sources">
+          <ul>
+            {Object.values(CAAC_3C_S1_URLS).map((url) => (
+              <li>
+                <a href={url} rel="noopener noreferrer" target="_blank">
+                  {t.sourceLabels[url] || url}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <ToolConversionCta locale={locale} toolId="caac-3c" />
+
+      <aside class="tool-callout">
+        <h2>{t.relatedHeading}</h2>
+        <p>{t.relatedDesc}</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-primary btn-sm" href={trainFlightHref}>
+            {t.relatedTrainFlightBtn} <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-glass btn-sm" href={rail12306Href}>
+            {t.relatedRail12306Btn} <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{shared.common.faqHeading}</h2>
+        <div class="faq-list">
+          {t.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script is:inline id="caac3c-labels-data" type="application/json" set:html={JSON.stringify(clientLabels).replace(/</g, '\\u003c')} />
+  <script src="../scripts/tools/china-3c-powerbank-security-checker.client.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>

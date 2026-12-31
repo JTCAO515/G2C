@@ -1,0 +1,348 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import ToolConversionCta from './ToolConversionCta.astro';
+import { getToolChromeCopy } from '../data/tools-chrome';
+import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_W3_SHARED_I18N } from '../data/tools-w3-shared-i18n';
+import { HOLIDAY_CROWD_I18N } from '../data/tools/holiday-crowd.i18n';
+import { W4_CHECKED_ON, W4_DATASET_REFS } from '../lib/w4-tool-facts';
+import {
+  CLIMATE_REGION_IDS,
+  HOLIDAY_CALENDAR_S1_URLS,
+  REGIONAL_CLIMATE_MATRIX,
+  VERIFIED_HOLIDAYS_2026_2027,
+  evaluateHolidayTrip,
+  type HolidayKey,
+} from '../lib/holiday-crowd-calendar';
+import {
+  PAGE_LOCALES,
+  TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+  toolLangRoutesFor,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const meta = PAGE_LOCALES[locale];
+const siteCopy = getToolChromeCopy(locale);
+const ui = TOOLS_UI[locale];
+const shared = TOOLS_W3_SHARED_I18N[locale];
+const t = HOLIDAY_CROWD_I18N[locale];
+
+const subpath = '/tools/china-holiday-crowd-calendar';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const homeHref = meta.path;
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const ticketToolHref = localizedSubpath(locale, '/tools/china-ticket-release-calculator');
+const langRoutes = toolLangRoutesFor(subpath);
+
+const defaultEval = evaluateHolidayTrip({
+  startDateIso: '2027-04-29',
+  endDateIso: '2027-05-09',
+  regionId: 'beijing_north',
+});
+
+const holidayKeysOrder: HolidayKey[] = [
+  'new_year',
+  'spring_festival',
+  'qingming',
+  'may_day',
+  'dragon_boat',
+  'mid_autumn',
+  'national_day',
+];
+
+function formatHolidayCell(year: 2026 | 2027, key: HolidayKey): string {
+  const hit = VERIFIED_HOLIDAYS_2026_2027.find((h) => h.year === year && h.holidayKey === key);
+  if (!hit) return t.check2026CircularCell;
+  const range = hit.startIso === hit.endIso ? hit.startIso : `${hit.startIso} .. ${hit.endIso}`;
+  if (hit.makeupWorkdays.length > 0) {
+    return `${range} (${t.makeupLabel}: ${hit.makeupWorkdays.join(', ')})`;
+  }
+  return range;
+}
+
+const clientLabels = {
+  errorInvalidDates: t.errorInvalidDates,
+  errorEndBeforeStart: t.errorEndBeforeStart,
+  errorRangeTooLong: t.errorRangeTooLong,
+  tierLabels: t.tierLabels,
+  verdictSummary: t.verdictSummary,
+  makeupBonusInRange: t.makeupBonusInRange,
+  makeupBonusNearby: t.makeupBonusNearby,
+  tradeFairAlertFmt: t.tradeFairAlertFmt,
+  fairNames: t.fairNames,
+  unverified2026CircularNote: t.unverified2026CircularNote,
+  highAltitudeNonClinicalNote: t.highAltitudeNonClinicalNote,
+  holidayNames: t.holidayNames,
+  regionNames: t.regionNames,
+  hazardLabels: t.hazardLabels,
+};
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: 'china-holiday-crowd-calendar',
+  title: t.heading,
+  description: t.seoDesc,
+  datePublished: '2026-12-30',
+  dateModified: W4_CHECKED_ON.holidayCrowd,
+  toolsLabel: ui.toolsLabel,
+  featureList: [
+    'Source-verified 2026–2027 China statutory holiday & Golden Week overlap detector',
+    'Make-up workday (调休) weekend crowd-drop bonus highlighter',
+    '12-month × 8-region seasonal weather & hazard heatmap (Meiyu, typhoons, 40°C heat, sub-zero winter, high-altitude pacing)',
+    'Browser-local .ics holiday planning export',
+  ],
+  dataset: W4_DATASET_REFS.holidayCrowd,
+  faqs: t.faqs,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={t.seoTitle}
+  description={t.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-holiday-crowd-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
+        <span class="verified-chip">{t.lastVerifiedLabel}: <time datetime={W4_CHECKED_ON.holidayCrowd} dir="ltr">{W4_CHECKED_ON.holidayCrowd}</time></span>
+      </div>
+      <h1>{t.heading}</h1>
+      <p class="doc-lede">{t.answerFirst}</p>
+
+      {ui.reviewNote && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>{shared.common.enVerifiedLinkLabel}</a>.
+        </p>
+      )}
+
+      <div class="tool-panel">
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="hol-start">{t.startDateLabel}</label>
+            <input id="hol-start" class="tool-input" type="date" value="2027-04-29" min="2026-01-01" max="2027-12-31" dir="ltr" />
+          </div>
+          <div class="tool-step">
+            <label for="hol-end">{t.endDateLabel}</label>
+            <input id="hol-end" class="tool-input" type="date" value="2027-05-09" min="2026-01-01" max="2027-12-31" dir="ltr" />
+          </div>
+        </div>
+
+        <div class="tool-step">
+          <label for="hol-region">{t.regionLabel}</label>
+          <select id="hol-region" class="tool-input">
+            {CLIMATE_REGION_IDS.map((rid) => (
+              <option value={rid} selected={rid === 'beijing_north'}>{t.regionNames[rid]}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="allergy-actions">
+          <button type="button" class="btn btn-primary" id="hol-check-btn">{t.checkBtn}</button>
+          <button type="button" class="btn btn-glass btn-sm" id="hol-ics-btn">{t.exportIcsBtn}</button>
+        </div>
+        <p class="result-meta">{t.icsHint}</p>
+
+        <div id="hol-result" class="tool-result" data-tone={defaultEval.tone} aria-live="polite">
+          <span class="result-badge" id="hol-badge">{t.tierLabels[defaultEval.overallTier]}</span>
+          <h2 id="hol-title">{t.verdictSummary[defaultEval.overallTier].title}</h2>
+          <p id="hol-body">{t.verdictSummary[defaultEval.overallTier].body}</p>
+          <p class="result-meta" id="hol-makeup-note" hidden></p>
+          <p class="result-meta" id="hol-fair-note" hidden></p>
+          <p class="result-meta" id="hol-2026-note" hidden></p>
+          <p class="result-meta" id="hol-altitude-note" hidden></p>
+
+          <h3>{t.dayGridHeading}</h3>
+          <div id="hol-day-grid" class="hol-day-grid"></div>
+
+          <h3>{t.hazardsHeading}</h3>
+          <ul id="hol-hazards-list" class="doc-list"></ul>
+        </div>
+      </div>
+
+      <section class="doc-section">
+        <h2>{t.scheduleTableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.scheduleTableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {holidayKeysOrder.map((hk) => {
+                const h2027 = VERIFIED_HOLIDAYS_2026_2027.find((h) => h.year === 2027 && h.holidayKey === hk);
+                const tierLabel = h2027 ? t.tierLabels[h2027.tier] : t.tierLabels.peak_orange;
+                return (
+                  <tr>
+                    <td><strong>{t.holidayNames[hk]}</strong></td>
+                    <td><bdi dir="ltr">{formatHolidayCell(2026, hk)}</bdi></td>
+                    <td><bdi dir="ltr">{formatHolidayCell(2027, hk)}</bdi></td>
+                    <td>{tierLabel}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>{t.matrixTableHeading}</h2>
+        <div class="heatmap-scroll-wrap">
+          <table class="method-table hol-matrix-table">
+            <thead>
+              <tr>
+                <th>{t.matrixRegionCol}</th>
+                {t.monthShorts.map((m) => <th>{m}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {CLIMATE_REGION_IDS.map((rid) => (
+                <tr>
+                  <td><strong>{t.regionNames[rid]}</strong></td>
+                  {REGIONAL_CLIMATE_MATRIX[rid].map((mc) => (
+                    <td class="hol-comfort-cell" data-comfort={mc.comfort}>
+                      {t.comfortLabels[mc.comfort]}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="verified-summary warn-box">
+        <h2>{t.disclaimerHeading}</h2>
+        <p>{t.disclaimerBody}</p>
+        <div class="vs-sources">
+          <ul>
+            {[
+              HOLIDAY_CALENDAR_S1_URLS.bjhd2026,
+              HOLIDAY_CALENDAR_S1_URLS.beijingGov2027,
+              HOLIDAY_CALENDAR_S1_URLS.stateCouncil2027Mirror,
+              HOLIDAY_CALENDAR_S1_URLS.ndrcChunyun2027,
+            ].map((url) => (
+              <li>
+                <a href={url} rel="noopener noreferrer" target="_blank">
+                  {t.sourceLabels[url] || url}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <ToolConversionCta locale={locale} toolId="holiday-cal" />
+
+      <aside class="tool-callout">
+        <h2>{t.relatedHeading}</h2>
+        <p>{t.relatedDesc}</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-primary btn-sm" href="/plan">
+            {t.relatedPlanBtn} <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-glass btn-sm" href={ticketToolHref}>
+            {t.relatedTicketsBtn} <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{shared.common.faqHeading}</h2>
+        <div class="faq-list">
+          {t.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script is:inline id="hol-labels-data" type="application/json" set:html={JSON.stringify(clientLabels).replace(/</g, '\\u003c')} />
+  <script src="../scripts/tools/china-holiday-crowd-calendar.client.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>
+
+<style>
+  .hol-day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+
+  .hol-day-tile {
+    padding-block: 10px;
+    padding-inline: 12px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    display: grid;
+    gap: 4px;
+    text-align: start;
+  }
+
+  .hol-day-tile[data-tier="extreme_red"] {
+    border-inline-start: 4px solid #b42336;
+    background: rgba(180, 35, 54, 0.08);
+  }
+
+  .hol-day-tile[data-tier="peak_orange"] {
+    border-inline-start: 4px solid #b4690e;
+    background: rgba(180, 105, 14, 0.08);
+  }
+
+  .hol-day-tile[data-tier="makeup_workday_bonus"] {
+    border-inline-start: 4px solid #0f766e;
+    background: rgba(15, 118, 110, 0.09);
+  }
+
+  .hol-day-tile[data-tier="shoulder_green"] {
+    border-inline-start: 4px solid #1e7a56;
+    background: rgba(30, 122, 86, 0.06);
+  }
+
+  .hol-comfort-cell[data-comfort="prime"] {
+    background: rgba(30, 122, 86, 0.12);
+    font-weight: 600;
+  }
+
+  .hol-comfort-cell[data-comfort="caution"] {
+    background: rgba(180, 105, 14, 0.1);
+  }
+
+  .hol-comfort-cell[data-comfort="extreme"] {
+    background: rgba(180, 35, 54, 0.12);
+    font-weight: 600;
+  }
+</style>
