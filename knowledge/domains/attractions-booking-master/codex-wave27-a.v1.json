@@ -1,0 +1,783 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave27-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a28.booking_rules.civil-walk",
+      "domain": "booking_rules",
+      "subtopic": "civil-walk",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海民政博物馆临时到访",
+      "title_en": "A walk-in visit to Shanghai Civil Affairs Museum",
+      "summary_zh": "散客免预约，周二至周日15:30停止入馆。遇瞬时峰值需等现场分流。",
+      "summary_en": "Walk in without booking Tuesday to Sunday before the 15:30 entry cutoff. Wait for staff instructions if the museum reaches capacity.",
+      "applicability": {
+        "who": "散客",
+        "when": "普通开放日",
+        "conditions": [
+          "上海民政博物馆临时到访"
+        ],
+        "limitations": [
+          "国定节假日另核，护照核验方式未知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "散客免预约，周二至周日15:30停止入馆。",
+        "遇瞬时峰值需等现场分流。"
+      ],
+      "actionable_steps_en": [
+        "Walk in without booking Tuesday to Sunday before the 15:30 entry cutoff.",
+        "Wait for staff instructions if the museum reaches capacity."
+      ],
+      "pitfalls_or_warnings": [
+        "国定节假日另核，护照核验方式未知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海民政博物馆",
+        "venue_en": "Shanghai Civil Affairs Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "上海民政博物馆临时到访",
+        "notice_date": "2026-09-09",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-09",
+            "page_date": "2026-09-09"
+          }
+        ],
+        "last_entry": "15:30",
+        "passport": null
+      },
+      "sources": [
+        {
+          "url": "https://mzj.sh.gov.cn/MZ_zhuzhan23_0-2-8/20260909/b8fffa939c9f46feac170f070671d293.html",
+          "publisher": "上海市民政局",
+          "tier": "S1",
+          "excerpt": "场馆实行散客免预约入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passport"
+      ],
+      "tags": [
+        "上海民政博物馆",
+        "Shanghai Civil Affairs Museum"
+      ]
+    },
+    {
+      "id": "cdx_a28.booking_rules.civil-guide",
+      "domain": "booking_rules",
+      "subtopic": "civil-guide",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海民政博物馆团体讲解",
+      "title_en": "Group tours at Shanghai Civil Affairs Museum",
+      "summary_zh": "十人起需要专门讲解须提前三天电话预约。定时公益讲解列10时和14时，可免费跟听。",
+      "summary_en": "Groups of ten or more should call three days ahead for a dedicated tour. Free public talks start at 10:00 and 14:00.",
+      "applicability": {
+        "who": "团体",
+        "when": "预约讲解时",
+        "conditions": [
+          "上海民政博物馆团体讲解"
+        ],
+        "limitations": [
+          "不保证临时组团有专人接待。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "十人起需要专门讲解须提前三天电话预约。",
+        "定时公益讲解列10时和14时，可免费跟听。"
+      ],
+      "actionable_steps_en": [
+        "Groups of ten or more should call three days ahead for a dedicated tour.",
+        "Free public talks start at 10:00 and 14:00."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证临时组团有专人接待。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海民政博物馆",
+        "venue_en": "Shanghai Civil Affairs Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "上海民政博物馆团体讲解",
+        "notice_date": "2026-09-09",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-09",
+            "page_date": "2026-09-09"
+          }
+        ],
+        "minimum": 10,
+        "lead_days": 3
+      },
+      "sources": [
+        {
+          "url": "https://mzj.sh.gov.cn/MZ_zhuzhan23_0-2-8/20260909/b8fffa939c9f46feac170f070671d293.html",
+          "publisher": "上海市民政局",
+          "tier": "S1",
+          "excerpt": "10人及以上团体如需讲解服务，请提前3天"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "上海民政博物馆",
+        "Shanghai Civil Affairs Museum"
+      ]
+    },
+    {
+      "id": "cdx_a28.booking_rules.bortala-pass",
+      "domain": "booking_rules",
+      "subtopic": "bortala-pass",
+      "cities": [
+        "bozhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "博州博物馆护照散客",
+      "title_en": "Passport entry at Bortala Museum",
+      "summary_zh": "个人及不足十人的同行小组免电话预约，凭有效护照安检入馆。入馆及预约均免费，未满14岁须成人陪同。",
+      "summary_en": "Individuals and parties under ten can present valid passports at security without a phone booking. Admission and booking are free. Children under 14 need an adult.",
+      "applicability": {
+        "who": "散客",
+        "when": "开放日",
+        "conditions": [
+          "博州博物馆护照散客"
+        ],
+        "limitations": [
+          "不保证外语讲解。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "个人及不足十人的同行小组免电话预约，凭有效护照安检入馆。",
+        "入馆及预约均免费，未满14岁须成人陪同。"
+      ],
+      "actionable_steps_en": [
+        "Individuals and parties under ten can present valid passports at security without a phone booking.",
+        "Admission and booking are free. Children under 14 need an adult."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证外语讲解。"
+      ],
+      "structured_facts": {
+        "venue_zh": "博州博物馆",
+        "venue_en": "Bortala Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "博州博物馆护照散客",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "passport": true,
+        "booking_fee": 0
+      },
+      "sources": [
+        {
+          "url": "https://www.xjboz.gov.cn/xjboz/c125981/202508/07cac52c69f44d318882200f8da5cbd9.shtml",
+          "publisher": "博尔塔拉蒙古自治州人民政府",
+          "tier": "S1",
+          "excerpt": "可直接凭有效身份证件（身份证、护照等），经安检后入馆参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "博州博物馆",
+        "Bortala Museum"
+      ]
+    },
+    {
+      "id": "cdx_a28.booking_rules.bortala-group",
+      "domain": "booking_rules",
+      "subtopic": "bortala-group",
+      "cities": [
+        "bozhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "博州博物馆十人团队入馆",
+      "title_en": "Ten visitors at Bortala Museum",
+      "summary_zh": "十人及以上团队不需讲解时可直接参观。需讲解至少提前一天电话预约，报团体名称、人数、日期、具体时间和联系人姓名及电话。周一不受理预约。",
+      "summary_en": "Groups of ten or more can visit without booking if they do not need a guide. For a tour call at least a day ahead with the group name, size, date, time and contact name and number. Bookings are unavailable on Mondays.",
+      "applicability": {
+        "who": "团队",
+        "when": "确定是否要讲解时",
+        "conditions": [
+          "博州博物馆十人团队入馆"
+        ],
+        "limitations": [
+          "每日讲解名额有限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不需讲解可按开放时间直接参观。",
+        "需讲解在周二至周日开放时段至少提前一天电话预约，备好团体和联系人信息。"
+      ],
+      "actionable_steps_en": [
+        "Visit directly during opening hours if no guide is needed.",
+        "For a tour call during opening hours Tuesday to Sunday at least a day early with group and contact details."
+      ],
+      "pitfalls_or_warnings": [
+        "每日讲解名额有限。"
+      ],
+      "structured_facts": {
+        "venue_zh": "博州博物馆",
+        "venue_en": "Bortala Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "博州博物馆十人团队入馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "guide_days": 1,
+        "threshold": 10
+      },
+      "sources": [
+        {
+          "url": "https://www.xjboz.gov.cn/xjboz/c125981/202508/07cac52c69f44d318882200f8da5cbd9.shtml",
+          "publisher": "博尔塔拉蒙古自治州人民政府",
+          "tier": "S1",
+          "excerpt": "如需讲解，则需至少提前1天进行电话预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "博州博物馆",
+        "Bortala Museum"
+      ]
+    },
+    {
+      "id": "cdx_a28.booking_rules.suzhou-bay",
+      "domain": "booking_rules",
+      "subtopic": "suzhou-bay",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州湾博物馆团队临时参观",
+      "title_en": "Walk-in groups at Suzhou Bay Museum",
+      "summary_zh": "自2024年5月31日起取消实名制预约。个人和团队均可直接过闸机安检。",
+      "summary_en": "Named advance booking ended on 31 May 2024. Individuals and groups can proceed to gate security.",
+      "applicability": {
+        "who": "普通参观者",
+        "when": "行前",
+        "conditions": [
+          "苏州湾博物馆团队临时参观"
+        ],
+        "limitations": [
+          "特展与护照核验未说明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "自2024年5月31日起取消实名制预约。",
+        "个人和团队均可直接过闸机安检。"
+      ],
+      "actionable_steps_en": [
+        "Named advance booking ended on 31 May 2024.",
+        "Individuals and groups can proceed to gate security."
+      ],
+      "pitfalls_or_warnings": [
+        "特展与护照核验未说明。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州湾博物馆",
+        "venue_en": "Suzhou Bay Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏州湾博物馆团队临时参观",
+        "notice_date": "2024-10-31",
+        "source_dates": [
+          {
+            "notice_date": "2024-10-31",
+            "page_date": "2024-10-31"
+          }
+        ],
+        "group_booking": false,
+        "security": true
+      },
+      "sources": [
+        {
+          "url": "https://www.wujiang.gov.cn/zgwj/rdwdwhjy/202410/41adbf887f0341dbb2c647ddcee95f85.shtml",
+          "publisher": "吴江区文体广电和旅游局",
+          "tier": "S1",
+          "excerpt": "个人及团队可直接闸机安检后入场参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州湾博物馆",
+        "Suzhou Bay Museum"
+      ]
+    },
+    {
+      "id": "cdx_a28.booking_rules.nanshan-night",
+      "domain": "booking_rules",
+      "subtopic": "nanshan-night",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳南山博物馆周六晚到",
+      "title_en": "Saturday evening at Nanshan Museum",
+      "summary_zh": "南山大道主馆个人免预约，周六夜间18至21时开放，20:30停止入场。展厅拥挤时按现场限流安排等候。",
+      "summary_en": "The main museum on Nanshan Avenue lists walk-in Saturday hours from 18:00 to 21:00 with last entry at 20:30. Follow crowd controls when galleries fill up.",
+      "applicability": {
+        "who": "散客",
+        "when": "周六夜间",
+        "conditions": [
+          "深圳南山博物馆周六晚到"
+        ],
+        "limitations": [
+          "不适用于天后博物馆或特殊闭馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "南山大道主馆个人免预约，周六夜间18至21时开放，20:30停止入场。",
+        "展厅拥挤时按现场限流安排等候。"
+      ],
+      "actionable_steps_en": [
+        "The main museum on Nanshan Avenue lists walk-in Saturday hours from 18:00 to 21:00 with last entry at 20:30.",
+        "Follow crowd controls when galleries fill up."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于天后博物馆或特殊闭馆。"
+      ],
+      "structured_facts": {
+        "venue_zh": "南山博物馆",
+        "venue_en": "Nanshan Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "深圳南山博物馆周六晚到",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "last_entry": "20:30",
+        "booking": false
+      },
+      "sources": [
+        {
+          "url": "https://www.szns.gov.cn/mlns/whns/whcg/content/post_12588499.html",
+          "publisher": "深圳市南山区人民政府",
+          "tier": "S1",
+          "excerpt": "周六夜间开放时间：18:00-21:00（20:30停止入场）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "南山博物馆",
+        "Nanshan Museum"
+      ]
+    },
+    {
+      "id": "cdx_a28.booking_rules.tianhe-desk",
+      "domain": "booking_rules",
+      "subtopic": "tianhe-desk",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州天河区博物馆现场登记",
+      "title_en": "On-site registration in Tianhe",
+      "summary_zh": "天河区博物馆免费，免提前预约及购票，现场登记个人信息。前往汇彩北路8号文化艺术中心三楼临展厅。",
+      "summary_en": "Admission is free without advance booking or a ticket. Register your details on site. Go to the temporary gallery on floor three at 8 Huicai North Road.",
+      "applicability": {
+        "who": "散客",
+        "when": "进馆时",
+        "conditions": [
+          "广州天河区博物馆现场登记"
+        ],
+        "limitations": [
+          "未列护照登记或手机号要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "天河区博物馆免费，免提前预约及购票，现场登记个人信息。",
+        "前往汇彩北路8号文化艺术中心三楼临展厅。"
+      ],
+      "actionable_steps_en": [
+        "Admission is free without advance booking or a ticket. Register your details on site.",
+        "Go to the temporary gallery on floor three at 8 Huicai North Road."
+      ],
+      "pitfalls_or_warnings": [
+        "未列护照登记或手机号要求。"
+      ],
+      "structured_facts": {
+        "venue_zh": "天河区博物馆",
+        "venue_en": "Tianhe District Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "广州天河区博物馆现场登记",
+        "notice_date": "2024-06-20",
+        "source_dates": [
+          {
+            "notice_date": "2024-06-20",
+            "page_date": "2024-06-20"
+          }
+        ],
+        "registration": true,
+        "mobile": null
+      },
+      "sources": [
+        {
+          "url": "https://www.thnet.gov.cn/thqzdlyxxgkzl/wh/bwggwgk/gwgk/content/post_9715692.html",
+          "publisher": "广州市天河区文化广电旅游体育局",
+          "tier": "S1",
+          "excerpt": "请各位观众配合现场工作人员登记个人信息"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "mobile"
+      ],
+      "tags": [
+        "天河区博物馆",
+        "Tianhe District Museum"
+      ]
+    },
+    {
+      "id": "cdx_a28.booking_rules.jinghong-walk",
+      "domain": "booking_rules",
+      "subtopic": "jinghong-walk",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西双版纳州民族博物馆个人与团体",
+      "title_en": "Visiting the Xishuangbanna Ethnic Museum",
+      "summary_zh": "免费开放，个人免预约，团队提前电话预约。普通开放日16:30停止入馆，17:00闭馆。",
+      "summary_en": "Entry is free. Individuals can walk in and groups should call ahead. On regular opening days last entry is 16:30 and closing is 17:00.",
+      "applicability": {
+        "who": "游客",
+        "when": "普通开放日",
+        "conditions": [
+          "西双版纳州民族博物馆个人与团体"
+        ],
+        "limitations": [
+          "团队人数门槛未列。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "免费开放，个人免预约，团队提前电话预约。",
+        "普通开放日16:30停止入馆，17:00闭馆。"
+      ],
+      "actionable_steps_en": [
+        "Entry is free. Individuals can walk in and groups should call ahead.",
+        "On regular opening days last entry is 16:30 and closing is 17:00."
+      ],
+      "pitfalls_or_warnings": [
+        "团队人数门槛未列。"
+      ],
+      "structured_facts": {
+        "venue_zh": "西双版纳傣族自治州民族博物馆",
+        "venue_en": "Xishuangbanna Ethnic Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "西双版纳州民族博物馆个人与团体",
+        "notice_date": "2026-11-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-13",
+            "page_date": "2026-11-13"
+          }
+        ],
+        "last_entry": "16:30",
+        "group_phone": true
+      },
+      "sources": [
+        {
+          "url": "https://www.xsbn.gov.cn/lfw/fdzdgknr/ggwhfw/ggwhfwjg/520002397.html",
+          "publisher": "西双版纳州文化和旅游局",
+          "tier": "S1",
+          "excerpt": "本馆免费开放，个人参观无需预约，团队参观请提前电话预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "西双版纳傣族自治州民族博物馆",
+        "Xishuangbanna Ethnic Museum"
+      ]
+    },
+    {
+      "id": "cdx_a28.booking_rules.bachu-slot",
+      "domain": "booking_rules",
+      "subtopic": "bachu-slot",
+      "cities": [
+        "kashgar"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "巴楚博物馆免费入场与讲解排队",
+      "title_en": "Capacity and talks at Bachu Museum",
+      "summary_zh": "免费参观但每小时最多接待300人，二十人起的团体至少提前两天预约。工作日统一讲解列12时和17时，需避开团队接待冲突。",
+      "summary_en": "Admission is free with a limit of 300 visitors per hour. Groups of 20 or more should book at least two days ahead. Weekday talks are listed for noon and 17:00 subject to group schedules.",
+      "applicability": {
+        "who": "散客与团队",
+        "when": "到访前",
+        "conditions": [
+          "巴楚博物馆免费入场与讲解排队"
+        ],
+        "limitations": [
+          "不保证当日讲解或免排队。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "免费参观但每小时最多接待300人，二十人起的团体至少提前两天预约。",
+        "工作日统一讲解列12时和17时，需避开团队接待冲突。"
+      ],
+      "actionable_steps_en": [
+        "Admission is free with a limit of 300 visitors per hour. Groups of 20 or more should book at least two days ahead.",
+        "Weekday talks are listed for noon and 17:00 subject to group schedules."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当日讲解或免排队。"
+      ],
+      "structured_facts": {
+        "venue_zh": "巴楚博物馆",
+        "venue_en": "Bachu Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "巴楚博物馆免费入场与讲解排队",
+        "notice_date": "2026-03-25",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-25",
+            "page_date": "2026-03-25"
+          }
+        ],
+        "hourly_limit": 300,
+        "group_min": 20
+      },
+      "sources": [
+        {
+          "url": "https://www.bachu.gov.cn/bcx/c115740/202505/27a9f37ae8f94c4a90f09228c9c87ddd.shtml",
+          "publisher": "巴楚县文化体育广播电视和旅游局",
+          "tier": "S1",
+          "excerpt": "博物馆每小时接待人数不超过 300人"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "巴楚博物馆",
+        "Bachu Museum"
+      ]
+    },
+    {
+      "id": "cdx_a28.booking_rules.slips-holiday",
+      "domain": "booking_rules",
+      "subtopic": "slips-holiday",
+      "cities": [
+        "linyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "银雀山汉墓竹简博物馆假期预约例外",
+      "title_en": "Holiday exceptions at Yinqueshan",
+      "summary_zh": "临沂市文旅局2026年国庆安排列银雀山汉墓竹简博物馆9:00至17:00，16:00止入。2021年试运行公告列免费参观，不能据此判断现在是否须预约。请在出发前核实当年假期收费及入馆手续。",
+      "summary_en": "Linyi’s 2026 National Day notice lists the Yinqueshan Han Tomb Bamboo Slips Museum as open from 09:00 to 17:00, with last admission at 16:00. The 2021 trial notice listed free entry. Check the current holiday admission and booking rules before visiting.",
+      "applicability": {
+        "who": "散客",
+        "when": "节假日前",
+        "conditions": [
+          "银雀山汉墓竹简博物馆假期预约例外"
+        ],
+        "limitations": [
+          "国庆时段只限2026年公告，其他年份须重新查询。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向馆方核实当年国庆开放时间及是否须预约。",
+        "按确认的入馆要求准备有效证件。"
+      ],
+      "actionable_steps_en": [
+        "Check the museum’s current National Day hours and whether booking is required.",
+        "Prepare the documents confirmed by the museum."
+      ],
+      "pitfalls_or_warnings": [
+        "旧试运行公告不证明当前预约及收费规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "银雀山汉墓竹简博物馆",
+        "venue_en": "Yinqueshan Han Tomb Bamboo Slips Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "银雀山汉墓竹简博物馆假期预约例外",
+        "notice_date": "2026-09-29",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-29",
+            "page_date": "2026-09-29"
+          },
+          {
+            "notice_date": "2021-09-15",
+            "page_date": "2021-09-15"
+          }
+        ],
+        "holiday_exception": null,
+        "free": null
+      },
+      "sources": [
+        {
+          "url": "https://wgxj.linyi.gov.cn/info/1322/75047.htm",
+          "publisher": "临沂市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "2026年国庆假期表第04项列银雀山汉墓竹简博物馆9:00至17:00，16:00停止入馆。"
+        },
+        {
+          "url": "https://wgxj.linyi.gov.cn/info/1005/45341.htm",
+          "publisher": "临沂市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "2021年试运行期间凭有效身份证件免费参观。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "银雀山汉墓竹简博物馆",
+        "Yinqueshan Han Tomb Bamboo Slips Museum"
+      ]
+    },
+    {
+      "id": "cdx_a28.booking_rules.jewels-id",
+      "domain": "booking_rules",
+      "subtopic": "jewels-id",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "上博东馆环宇璀璨展持护照怎么确认？",
+      "title_en": "Passport questions for the jewellery exhibition at Shanghai Museum East",
+      "summary_zh": "文旅局列环宇璀璨展免费，凭身份证免预约，展期至2027年5月5日。只有护照时先向东馆核实证件和核验入口。",
+      "summary_en": "The city lists free entry without booking with a Chinese ID through 5 May 2027. With a passport alone, ask the East venue to confirm the entry procedure.",
+      "applicability": {
+        "who": "海外游客",
+        "when": "展期内",
+        "conditions": [
+          "上博东馆环宇璀璨展持护照怎么确认？"
+        ],
+        "limitations": [
+          "本公告未确认护照等同身份证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "文旅局列环宇璀璨展免费，凭身份证免预约，展期至2027年5月5日。",
+        "只有护照时先向东馆核实证件和核验入口。"
+      ],
+      "actionable_steps_en": [
+        "The city lists free entry without booking with a Chinese ID through 5 May 2027.",
+        "With a passport alone, ask the East venue to confirm the entry procedure."
+      ],
+      "pitfalls_or_warnings": [
+        "本公告未确认护照等同身份证。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆东馆",
+        "venue_en": "Shanghai Museum East",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "上博东馆环宇璀璨展持护照怎么确认？",
+        "notice_date": "2026-11-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-24",
+            "page_date": "2026-11-24"
+          }
+        ],
+        "passport": null,
+        "effective_through": "2027-05-05"
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.sh.gov.cn/wbzx/20261124/d15429cdb77449bf838b475de4e84061.html",
+          "publisher": "上海市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "门票：免费，凭身份证免预约参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passport"
+      ],
+      "tags": [
+        "上海博物馆东馆",
+        "Shanghai Museum East"
+      ]
+    }
+  ]
+}

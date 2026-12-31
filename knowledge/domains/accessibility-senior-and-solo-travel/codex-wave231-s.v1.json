@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave231-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s231.accessibility_senior_solo.coach-access",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "tongren_coach_access",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "铜仁汽车南站无障碍设施",
+      "title_en": "Tongren South coach terminal accessibility",
+      "summary_zh": "万山区交通部门2023年介绍铜仁汽车南站增设乘客引导台，改造了母婴室、无障碍通道及卫生间。",
+      "summary_en": "The 2023 report lists a passenger help desk, nursing room and accessible passage and toilet at Tongren South coach terminal.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "汽车南站候车"
+        ],
+        "limitations": [
+          "不套用铜仁南高铁站"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到引导台核设施位置。"
+      ],
+      "actionable_steps_en": [
+        "Ask the assistance desk for directions."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用铜仁南高铁站"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "汽车南站候车",
+        "details": [
+          "汽车南站有引导台",
+          "列无障碍通道和卫生间"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2023/0922/306666.shtml",
+          "publisher": "铜仁市万山区交通运输局",
+          "tier": "S1",
+          "excerpt": "万山区交通部门2023年介绍铜仁汽车南站增设乘客引导台，改造了母婴室、无障碍通道及卫生间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "铜仁汽车南站无障碍设施",
+        "Tongren South coach terminal accessibility"
+      ]
+    },
+    {
+      "id": "cdx_s231.accessibility_senior_solo.reading-aids",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "tongren_reading_aids",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "铜仁视障阅览室和盲文设备",
+      "title_en": "Accessible reading in Tongren",
+      "summary_zh": "铜仁市图书馆服务介绍列印江和德江县图书馆设视障阅览室，碧江区图书馆配有盲文学习机及盲人电脑。",
+      "summary_en": "The library guide lists accessible reading rooms in Yinjiang and Dejiang, and Braille learning equipment and computers for blind users in Bijiang.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "视障读者查设备"
+        ],
+        "limitations": [
+          "不保证实时可用或需否办证"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向分馆询问使用要求。"
+      ],
+      "actionable_steps_en": [
+        "Check access requirements with the branch."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证实时可用或需否办证"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "视障读者查设备",
+        "details": [
+          "碧江区馆列盲文学习机",
+          "印江及德江馆设视障阅览室"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2022/1125/290720.shtml",
+          "publisher": "铜仁网",
+          "tier": "S1",
+          "excerpt": "铜仁市图书馆服务介绍列印江和德江县图书馆设视障阅览室，碧江区图书馆配有盲文学习机及盲人电脑。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "铜仁视障阅览室和盲文设备",
+        "Accessible reading in Tongren"
+      ]
+    },
+    {
+      "id": "cdx_s231.accessibility_senior_solo.senior-pass",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "tongren_senior_pass",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "铜仁中心城区老年公交卡次数",
+      "title_en": "Tongren senior bus pass limits",
+      "summary_zh": "铜仁2024年报道列满70岁优惠人员凭已开通公交账户的第三代社保卡免费乘中心城区公交，每月84次。",
+      "summary_en": "The 2024 report lists 84 free monthly central-city bus rides for eligible riders aged 70 or over using a third-generation social security card with transit activated.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "符合条件的持卡人"
+        ],
+        "limitations": [
+          "不推断游客可办或县域通用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向公交运营方核卡及剩余次数。"
+      ],
+      "actionable_steps_en": [
+        "Check card eligibility and remaining rides."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断游客可办或县域通用"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "符合条件的持卡人",
+        "details": [
+          "须有开通公交账户的三代社保卡",
+          "每月84次"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2024/0418/316716.shtml",
+          "publisher": "铜仁网",
+          "tier": "S1",
+          "excerpt": "铜仁2024年报道列满70岁优惠人员凭已开通公交账户的第三代社保卡免费乘中心城区公交，每月84次。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "铜仁中心城区老年公交卡次数",
+        "Tongren senior bus pass limits"
+      ]
+    }
+  ]
+}

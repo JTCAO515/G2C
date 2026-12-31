@@ -1,0 +1,764 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave32-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s33.payments_tax_shopping.bike-term",
+      "domain": "payments_tax_shopping",
+      "subtopic": "bike_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "共享单车押金退款周期",
+      "title_en": "Bike rental deposit deadline",
+      "summary_zh": "平台应显著公示押金退还方式、程序和周期。最长退款周期不应超过2个工作日。",
+      "summary_en": "The platform must display its process and timing. The maximum deposit refund cycle is two working days.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "大陆互联网租赁自行车实际收取用户押金"
+        ],
+        "limitations": [
+          "不适用于充值套餐或充电宝"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核押金记录",
+        "查平台公布流程"
+      ],
+      "actionable_steps_en": [
+        "Check the deposit entry",
+        "Read the platform process"
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于充值套餐或充电宝"
+      ],
+      "structured_facts": {
+        "scope": "大陆互联网租赁自行车实际收取用户押金",
+        "details": [
+          "平台应显著公示押金退还方式、程序和周期",
+          "最长退款周期不应超过2个工作日"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/xzgfxwj/202212/t20221207_3720467.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "平台应显著公示押金退还方式、程序和周期。最长退款周期不应超过2个工作日。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "共享单车押金退款周期",
+        "Bike rental deposit deadline"
+      ]
+    },
+    {
+      "id": "cdx_s33.payments_tax_shopping.car-term",
+      "domain": "payments_tax_shopping",
+      "subtopic": "car_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "分时租车押金时限",
+      "title_en": "Car sharing deposit cycle",
+      "summary_zh": "分时租赁押金最长退款周期不应超过15个工作日。扣除条件应在服务协议中明确。",
+      "summary_en": "The maximum cycle is 15 working days. Deposit deductions must be specified in the service agreement.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "大陆汽车分时租赁用户押金"
+        ],
+        "limitations": [
+          "普通长租或违章押金须另核"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核租赁类型",
+        "查扣款条件"
+      ],
+      "actionable_steps_en": [
+        "Verify rental type",
+        "Check deduction terms"
+      ],
+      "pitfalls_or_warnings": [
+        "普通长租或违章押金须另核"
+      ],
+      "structured_facts": {
+        "scope": "大陆汽车分时租赁用户押金",
+        "details": [
+          "分时租赁押金最长退款周期不应超过15个工作日",
+          "扣除条件应在服务协议中明确"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/xzgfxwj/202212/t20221207_3720467.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "分时租赁押金最长退款周期不应超过15个工作日。扣除条件应在服务协议中明确。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "分时租车押金时限",
+        "Car sharing deposit cycle"
+      ]
+    },
+    {
+      "id": "cdx_s33.payments_tax_shopping.deposit-freeze",
+      "domain": "payments_tax_shopping",
+      "subtopic": "deposit_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "个人银行账户押金解冻",
+      "title_en": "Releasing a bank-held transport deposit",
+      "summary_zh": "运营方核实无扣款情形后向合作银行提交解冻申请。银行核对后应在提交当日或最迟次日解冻。",
+      "summary_en": "The operator checks for deductions and submits a release request. The bank should unfreeze funds by the next day after submission and verification.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "合作银行个人结算账户存管押金"
+        ],
+        "limitations": [
+          "不按用户点击日期承诺解冻"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查存管类型",
+        "核提交日"
+      ],
+      "actionable_steps_en": [
+        "Identify the custody method",
+        "Confirm the submission date"
+      ],
+      "pitfalls_or_warnings": [
+        "不按用户点击日期承诺解冻"
+      ],
+      "structured_facts": {
+        "scope": "合作银行个人结算账户存管押金",
+        "details": [
+          "运营方核实无扣款情形后向合作银行提交解冻申请",
+          "银行核对后应在提交当日或最迟次日解冻"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/xzgfxwj/202212/t20221207_3720467.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "运营方核实无扣款情形后向合作银行提交解冻申请。银行核对后应在提交当日或最迟次日解冻。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "个人银行账户押金解冻",
+        "Releasing a bank-held transport deposit"
+      ]
+    },
+    {
+      "id": "cdx_s33.payments_tax_shopping.deposit-route",
+      "domain": "payments_tax_shopping",
+      "subtopic": "deposit_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "专用账户押金原路退还",
+      "title_en": "Refund from a dedicated deposit account",
+      "summary_zh": "运营方确认无扣款后向存管行提交退款申请。核对后按原路退还，时限为提交当日或最迟次日。",
+      "summary_en": "The operator submits the request after checking deductions. Verified refunds follow the original route by the next day after submission.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "交通运营企业专用账户存管，原账户未变"
+        ],
+        "limitations": [
+          "不保证境外发卡行入账日"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对支付账户",
+        "查运营方提交记录"
+      ],
+      "actionable_steps_en": [
+        "Check the payment account",
+        "Ask for submission status"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证境外发卡行入账日"
+      ],
+      "structured_facts": {
+        "scope": "交通运营企业专用账户存管，原账户未变",
+        "details": [
+          "运营方确认无扣款后向存管行提交退款申请",
+          "核对后按原路退还，时限为提交当日或最迟次日"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/xzgfxwj/202212/t20221207_3720467.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "运营方确认无扣款后向存管行提交退款申请。核对后按原路退还，时限为提交当日或最迟次日。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "专用账户押金原路退还",
+        "Refund from a dedicated deposit account"
+      ]
+    },
+    {
+      "id": "cdx_s33.payments_tax_shopping.deposit-changed",
+      "domain": "payments_tax_shopping",
+      "subtopic": "deposit_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "押金原账户已变更",
+      "title_en": "Changed refund account for a deposit",
+      "summary_zh": "账户变化时运营方需提供身份、押金支付和退款账户信息。银行和支付机构核对认定后再退。",
+      "summary_en": "The operator supplies identity, original payment and refund account information. The bank and payment provider verify before refunding.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "专用存款账户存管的交通押金"
+        ],
+        "limitations": [
+          "不保证可任意指定他人账户"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系运营方",
+        "在正式渠道核实信息"
+      ],
+      "actionable_steps_en": [
+        "Contact the operator",
+        "Use official verification"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证可任意指定他人账户"
+      ],
+      "structured_facts": {
+        "scope": "专用存款账户存管的交通押金",
+        "details": [
+          "账户变化时运营方需提供身份、押金支付和退款账户信息",
+          "银行和支付机构核对认定后再退"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/xzgfxwj/202212/t20221207_3720467.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "账户变化时运营方需提供身份、押金支付和退款账户信息。银行和支付机构核对认定后再退。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "押金原账户已变更",
+        "Changed refund account for a deposit"
+      ]
+    },
+    {
+      "id": "cdx_s33.payments_tax_shopping.prepaid-balance",
+      "domain": "payments_tax_shopping",
+      "subtopic": "prepaid_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "交通平台预付余额申请",
+      "title_en": "Refunding prepaid transport balances",
+      "summary_zh": "按服务协议申请余额退还。原账户未变时，运营企业向存管行提交后，相关机构核对并在提交当日或最迟次日原路退还。账户变更须另行核实。",
+      "summary_en": "Apply under the service agreement. If the original account is unchanged, the bank and payment provider verify and return the balance by the original route on the day of the operator’s submission or the next day. Account changes require separate verification.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "符合协议退还条件的预付资金余额"
+        ],
+        "limitations": [
+          "不等于套餐或赠券可退"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查余额类型",
+        "核协议申请入口"
+      ],
+      "actionable_steps_en": [
+        "Identify the balance",
+        "Check the agreement"
+      ],
+      "pitfalls_or_warnings": [
+        "不等于套餐或赠券可退"
+      ],
+      "structured_facts": {
+        "scope": "符合协议退还条件的预付资金余额",
+        "details": [
+          "按服务协议申请余额退还",
+          "运营企业向存管行提交后，相关机构核对并原路退还，账户变更需另核"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/xzgfxwj/202212/t20221207_3720467.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "按服务协议申请余额退还。运营企业向存管行提交后，相关机构核对并原路退还，账户变更需另核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "交通平台预付余额申请",
+        "Refunding prepaid transport balances"
+      ]
+    },
+    {
+      "id": "cdx_s33.payments_tax_shopping.rail-fee",
+      "domain": "payments_tax_shopping",
+      "subtopic": "rail_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "铁路退票费电子发票",
+      "title_en": "Rail refund fee invoice",
+      "summary_zh": "支付退票费后180日内可经铁路12306开电子发票。也可凭本人有效身份证件在窗口或自动售票机申领扫码开票单。",
+      "summary_en": "Issue the fee invoice on 12306 within 180 days of payment. Alternatively obtain a scan slip at a counter or machine with valid ID.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "支付铁路退票费后"
+        ],
+        "limitations": [
+          "开票期限不等于退款到账期限"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查退票记录",
+        "选开票方式"
+      ],
+      "actionable_steps_en": [
+        "Find the refund record",
+        "Choose a channel"
+      ],
+      "pitfalls_or_warnings": [
+        "开票期限不等于退款到账期限"
+      ],
+      "structured_facts": {
+        "scope": "支付铁路退票费后",
+        "details": [
+          "支付退票费后180日内可经铁路12306开电子发票",
+          "也可凭本人有效身份证件在窗口或自动售票机申领扫码开票单"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/reimburseVoucher.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "支付退票费后180日内可经铁路12306开电子发票。也可凭本人有效身份证件在窗口或自动售票机申领扫码开票单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "铁路退票费电子发票",
+        "Rail refund fee invoice"
+      ]
+    },
+    {
+      "id": "cdx_s33.payments_tax_shopping.rail-buyer",
+      "domain": "payments_tax_shopping",
+      "subtopic": "rail_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "代买铁路票后代开退票费票据",
+      "title_en": "Buyer issuing a rail fee invoice",
+      "summary_zh": "支付退票费后180日内可经12306代开。也可带购票人有效证件和12306订单号到窗口申领扫码开票单。",
+      "summary_en": "The buyer can issue the invoice through 12306 within 180 days of fee payment or request a scan slip at the counter with buyer ID and order number.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "购票人通过12306代办退票"
+        ],
+        "limitations": [
+          "仅限原代办渠道"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核原订单",
+        "确认开票状态"
+      ],
+      "actionable_steps_en": [
+        "Check the order",
+        "Verify invoice status"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限原代办渠道"
+      ],
+      "structured_facts": {
+        "scope": "购票人通过12306代办退票",
+        "details": [
+          "支付退票费后180日内可经12306代开",
+          "也可带购票人有效证件和12306订单号到窗口申领扫码开票单"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/reimburseVoucher.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "支付退票费后180日内可经12306代开。也可带购票人有效证件和12306订单号到窗口申领扫码开票单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "代买铁路票后代开退票费票据",
+        "Buyer issuing a rail fee invoice"
+      ]
+    },
+    {
+      "id": "cdx_s33.payments_tax_shopping.rail-agent",
+      "domain": "payments_tax_shopping",
+      "subtopic": "rail_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "窗口代退票的扫码开票单",
+      "title_en": "Counter agent’s rail scan slip",
+      "summary_zh": "在车站代旅客退票时须当场使用购票时所用的旅客本人有效身份证件申领扫码开票单。可用售票窗口或自动售票机。",
+      "summary_en": "For a refund handled for another traveller at the station, obtain the scan slip then and there with the traveller’s valid ID used for purchase. Use a ticket counter or machine.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "2026年12月1日起现场代退票"
+        ],
+        "limitations": [
+          "不可套用线上代购开票方式"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认旅客证件",
+        "现场申领"
+      ],
+      "actionable_steps_en": [
+        "Confirm traveller ID",
+        "Request the slip on site"
+      ],
+      "pitfalls_or_warnings": [
+        "不可套用线上代购开票方式"
+      ],
+      "structured_facts": {
+        "scope": "2026年12月1日起现场代退票",
+        "details": [
+          "代旅客办理退票时需当场凭旅客本人有效身份证件申领扫码开票单",
+          "可用售票窗口或自动售票机"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810724/c5253375/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "代旅客办理退票时需当场凭旅客本人有效身份证件申领扫码开票单。可用售票窗口或自动售票机。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "窗口代退票的扫码开票单",
+        "Counter agent’s rail scan slip"
+      ]
+    },
+    {
+      "id": "cdx_s33.payments_tax_shopping.sh-card",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sh_service",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海交通联合卡押金",
+      "title_en": "Shanghai transit card deposit",
+      "summary_zh": "普通卡底卡押金为20元，可退。纪念卡押金不可退。",
+      "summary_en": "A standard card has a refundable RMB 20 deposit. Commemorative cards are excluded.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "上海发行实体交通联合卡"
+        ],
+        "limitations": [
+          "不推断卡内余额处理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核卡面类型",
+        "向服务中心确认"
+      ],
+      "actionable_steps_en": [
+        "Check card type",
+        "Ask the service centre"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断卡内余额处理"
+      ],
+      "structured_facts": {
+        "scope": "上海发行实体交通联合卡",
+        "details": [
+          "普通卡底卡押金为20元，可退",
+          "纪念卡押金不可退"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/zsk/20220713/ddbe6ac2716b42c9970a638def68a92b.html?eqid=a3b3816e000269530000000464897b2f",
+          "publisher": "上海市交通委员会",
+          "tier": "S1",
+          "excerpt": "普通卡底卡押金为20元，可退。纪念卡押金不可退。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "上海交通联合卡押金",
+        "Shanghai transit card deposit"
+      ]
+    },
+    {
+      "id": "cdx_s33.payments_tax_shopping.sh-foreign",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sh_service",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "异地交通联合卡退卡",
+      "title_en": "Returning an out-of-town transit card",
+      "summary_zh": "异地联合卡可在上海公交领域消费。上海不能办理退卡、坏卡维修或移资。",
+      "summary_en": "An out-of-town card can be spent on Shanghai transit. Shanghai cannot process returns, repairs or balance transfers.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "外地发行交通联合卡在上海使用"
+        ],
+        "limitations": [
+          "不推广至其他交通产品"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查发行地",
+        "向发卡方查询"
+      ],
+      "actionable_steps_en": [
+        "Identify the issuer",
+        "Contact it for options"
+      ],
+      "pitfalls_or_warnings": [
+        "不推广至其他交通产品"
+      ],
+      "structured_facts": {
+        "scope": "外地发行交通联合卡在上海使用",
+        "details": [
+          "异地联合卡可在上海公交领域消费",
+          "上海不能办理退卡、坏卡维修或移资"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/zsk/20220713/ddbe6ac2716b42c9970a638def68a92b.html?eqid=a3b3816e000269530000000464897b2f",
+          "publisher": "上海市交通委员会",
+          "tier": "S1",
+          "excerpt": "异地联合卡可在上海公交领域消费。上海不能办理退卡、坏卡维修或移资。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "异地交通联合卡退卡",
+        "Returning an out-of-town transit card"
+      ]
+    },
+    {
+      "id": "cdx_s33.payments_tax_shopping.sh-update",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sh_service",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "异地交通卡补票支付",
+      "title_en": "Shanghai excess fare payment",
+      "summary_zh": "上海地铁服务中心可更新进出站记录。使用异地交通联合卡，余额不足以扣超时或超程费时，须付现金补票后出站。",
+      "summary_en": "Shanghai Metro service centres can update entry and exit records. If a non-local China T-Union card cannot cover an overtime or excess-distance fare, pay the amount in cash before exiting.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "异地交通联合卡地铁超时或超程"
+        ],
+        "limitations": [
+          "不保证外卡刷付"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找服务中心",
+        "核清票款"
+      ],
+      "actionable_steps_en": [
+        "Visit the service centre",
+        "Confirm the amount"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证外卡刷付"
+      ],
+      "structured_facts": {
+        "scope": "上海地铁异地交通联合卡超时或超程",
+        "details": [
+          "服务中心可更新进出站记录",
+          "异地交通联合卡余额不足时须付现金补票"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/zsk/20220713/ddbe6ac2716b42c9970a638def68a92b.html?eqid=a3b3816e000269530000000464897b2f",
+          "publisher": "上海市交通委员会",
+          "tier": "S1",
+          "excerpt": "地铁服务中心可更新进出站信息。卡余额不足以扣除超时或超程费用时需现金支付相应票款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "异地交通卡补票支付",
+        "Shanghai excess fare payment"
+      ]
+    }
+  ]
+}

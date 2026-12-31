@@ -278,8 +278,8 @@
       "update_cadence": "quarterly",
       "title_zh": "伊宁绿发洲际酒店｜先锁定两间无障碍房中的具体房型",
       "title_en": "InterContinental Yining — Checking availability before a group arrives",
-      "summary_zh": "酒店列出两间无障碍房，登记台及公共卫生间列入无障碍设施。15:00开始办理入住，最低办理年龄18岁。",
-      "summary_en": "Two accessible rooms are listed, along with accessible reception and public toilets. Check-in starts at 15:00 and the minimum check-in age is 18.",
+      "summary_zh": "伊宁绿发洲际酒店列两间无障碍房及无障碍登记台、公共卫生间。入住从15:00开始，办理人须满18岁。17岁不能单独办理，三间适合轮椅使用的房须分别核实。",
+      "summary_en": "InterContinental Yining lists two accessible rooms and accessible public facilities including the registration desk and restrooms. Check-in starts at 15:00 and the minimum age is 18. A 17-year-old cannot check in alone. Ask the hotel about alternatives for a third room.",
       "applicability": {
         "who": "安排住宿与交通的住客",
         "when": "订房前及抵达前复核",
@@ -390,70 +390,6 @@
         "van_parking",
         "roll_in_shower",
         "bathtub_grab_rails"
-      ]
-    },
-    {
-      "id": "cdx_h20.living_and_expat_ops.gy-renaissance-guiyang-reach-controls",
-      "domain": "living_and_expat_ops",
-      "subtopic": "reach_controls",
-      "cities": [
-        "guiyang"
-      ],
-      "evidence_type": "official_fact",
-      "source_tier": "S1",
-      "confidence": "high",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
-      "update_cadence": "quarterly",
-      "title_zh": "贵阳万丽酒店｜坐姿看门镜与插电",
-      "title_en": "Renaissance Guiyang Hotel — Reaching controls while seated",
-      "summary_zh": "分店列低位门镜、门闩及插座，另列可调高度手持花洒。",
-      "summary_en": "The hotel lists lowered viewports, deadbolts and outlets, plus a height-adjustable hand shower.",
-      "applicability": {
-        "who": "安排住宿与交通的住客",
-        "when": "订房前及抵达前复核",
-        "conditions": [
-          "贵阳万丽酒店，以相符房型和订单为限"
-        ],
-        "limitations": [
-          "没有精确安装高度或床旁位置数据。"
-        ]
-      },
-      "actionable_steps_zh": [
-        "说明坐姿可及高度。",
-        "让门店确认这些设施是否在同一间房。"
-      ],
-      "actionable_steps_en": [
-        "Give your seated reach height.",
-        "Check whether one room has all the requested fittings."
-      ],
-      "pitfalls_or_warnings": [
-        "没有精确安装高度或床旁位置数据。"
-      ],
-      "structured_facts": {
-        "place_id": "pl_gy_renaissance_guiyang",
-        "name_zh": "贵阳万丽酒店",
-        "name_en": "Renaissance Guiyang Hotel",
-        "scope": "property",
-        "lowered": [
-          "viewports",
-          "deadbolts",
-          "outlets"
-        ],
-        "adjustable_shower": true
-      },
-      "sources": [
-        {
-          "url": "https://www.marriott.com/en-us/hotels/kwebr-renaissance-guiyang-hotel/overview/",
-          "tier": "S1",
-          "publisher": "Marriott Bonvoy",
-          "excerpt": "房门及插座低位选项和手持花洒。"
-        }
-      ],
-      "conflicts": [],
-      "needs_recheck_fields": [
-        "lowered",
-        "adjustable_shower"
       ]
     },
     {

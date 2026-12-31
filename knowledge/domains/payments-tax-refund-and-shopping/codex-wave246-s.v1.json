@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave246-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s246.payments_tax_shopping.locker-size",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_locker_size",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "瑞虹天地太阳宫大箱与小柜分层",
+      "title_en": "Sun Palace locker sizes",
+      "summary_zh": "虹口区2024年指南列瑞虹天地太阳宫LG层中柜和大柜，L5层A电梯厅旁为中柜和小柜。过夜须提前联系客服。",
+      "summary_en": "The 2024 guide lists medium and large lockers on LG and medium and small ones near lift hall A on L5. Contact customer service before overnight storage.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "瑞虹天地太阳宫"
+        ],
+        "limitations": [
+          "不保证空柜或可过夜"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按行李尺寸核柜格。"
+      ],
+      "actionable_steps_en": [
+        "Check locker dimensions and availability."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证空柜或可过夜"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "瑞虹天地太阳宫",
+        "details": [
+          "LG有大柜和中柜",
+          "L5列中小柜"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.shhk.gov.cn/xwzx/002008/002008040/20240722/2ceba6ba-643a-44fa-97a4-87b43e627912.html",
+          "publisher": "上海市虹口区人民政府",
+          "tier": "S1",
+          "excerpt": "虹口区2024年指南列瑞虹天地太阳宫LG层中柜和大柜，L5层A电梯厅旁为中柜和小柜。过夜须提前联系客服。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "瑞虹天地太阳宫大箱与小柜分层",
+        "Sun Palace locker sizes"
+      ]
+    },
+    {
+      "id": "cdx_s246.payments_tax_shopping.concierge-storage",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_concierge_storage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上滨生活广场人工寄存晚取限制",
+      "title_en": "Shangbin concierge storage",
+      "summary_zh": "虹口区2024年介绍上滨生活广场B2礼宾台免费人工寄存，填写寄存卡，须在21:00前取走。",
+      "summary_en": "The 2024 guide lists free staffed storage at the B2 concierge desk. Complete a storage card and collect before 21:00.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "上滨荟礼宾台"
+        ],
+        "limitations": [
+          "不保证现时服务或夜取"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认关闭时间。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the collection cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证现时服务或夜取"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "上滨荟礼宾台",
+        "details": [
+          "B2人工礼宾寄存",
+          "21时前取件"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.shhk.gov.cn/xwzx/002008/002008040/20240722/2ceba6ba-643a-44fa-97a4-87b43e627912.html",
+          "publisher": "上海市虹口区人民政府",
+          "tier": "S1",
+          "excerpt": "虹口区2024年介绍上滨生活广场B2礼宾台免费人工寄存，填写寄存卡，须在21:00前取走。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "上滨生活广场人工寄存晚取限制",
+        "Shangbin concierge storage"
+      ]
+    }
+  ]
+}

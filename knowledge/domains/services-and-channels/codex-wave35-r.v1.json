@@ -1,0 +1,641 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave35-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r36.services_channels.as-scan",
+      "domain": "services_channels",
+      "subtopic": "景区反馈",
+      "tags": [
+        "景区反馈",
+        "安顺游客",
+        "管得宽"
+      ],
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "安顺古城迷路后如何反馈路牌问题",
+      "title_en": "Reporting a missing sign in Anshun",
+      "summary_zh": "安顺市搭建的“管得宽·码上办”供游客和居民提交诉求。西秀区工作人员介绍，景区入口、酒店等处可找二维码。",
+      "summary_en": "Anshun’s local platform accepts feedback from visitors and residents. Xixiu officials describe QR codes at scenic entrances and hotels.",
+      "applicability": {
+        "who": "安顺游客",
+        "when": "安顺古城迷路后如何反馈路牌问题",
+        "conditions": [
+          "安顺西秀区公布的管得宽·码上办供游客和居民提交诉求，景区入口、酒店等处可找现场二维码。"
+        ],
+        "limitations": [
+          "仅作反馈，不保证定位、时限及外语。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明街巷位置和标识问题。",
+        "「这条岔路缺少方向牌，怎么反馈？」"
+      ],
+      "actionable_steps_en": [
+        "Specify the street and sign problem.",
+        "“How can I report a missing direction sign?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅作反馈，不保证定位、时限及外语。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "外地游客可扫码反馈",
+        "procedure": "景区入口或酒店找管得宽"
+      },
+      "sources": [
+        {
+          "url": "https://www.yp.gov.cn/contents/2026/09/29/receive-97734e99-2c6e-4352-a5e8-80ad046a05c3.html",
+          "publisher": "玉屏县政府转载半月谈",
+          "tier": "S1",
+          "excerpt": "西秀区景区、酒店等有扫码诉求渠道，古城游客可提标识建议。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r36.services_channels.as-lookup",
+      "domain": "services_channels",
+      "subtopic": "办证核实",
+      "tags": [
+        "办证核实",
+        "安顺外籍旅客",
+        "西秀区"
+      ],
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "安顺市出入境英文地址缺街道怎么查",
+      "title_en": "Checking an incomplete Anshun directory address",
+      "summary_zh": "移民局英文目录把安顺市公安出入境接待大厅列在西秀区，未给明确街道。",
+      "summary_en": "The NIA English directory lists Xixiu District but lacks a full street address.",
+      "applicability": {
+        "who": "安顺外籍旅客",
+        "when": "安顺市出入境英文地址缺街道怎么查",
+        "conditions": [
+          "移民局英文目录把安顺市公安出入境接待大厅列在西秀区，未给明确街道。"
+        ],
+        "limitations": [
+          "不使用网页注释号码或猜测门牌。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "用移民局政务服务平台办证机构查询核正式地址及电话。",
+        "「能确认今天的受理地点吗？」"
+      ],
+      "actionable_steps_en": [
+        "Use the NIA office finder for contact details and location.",
+        "“Where is today's intake desk?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不使用网页注释号码或猜测门牌。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "西秀区地址不完整",
+        "procedure": "平台查办证机构和时段"
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n167/n262/index.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "英文目录仅标西秀区，地址不完整。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1598761/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "办证机构查询可查地址与办公时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r36.services_channels.cz-visa",
+      "domain": "services_channels",
+      "subtopic": "口岸签证",
+      "tags": [
+        "口岸签证",
+        "凭祥旅客",
+        "友谊关"
+      ],
+      "cities": [
+        "chongzuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "凭祥友谊关咨询口岸签证找谁",
+      "title_en": "Port visa contacts at Youyiguan",
+      "summary_zh": "移民局列凭祥友谊关口岸签证机关电话0771-8569658。公安出入境接待大厅另列在友谊关大道政务中心二楼。",
+      "summary_en": "NIA lists 0771-8569658 for Youyiguan port visas. The public security exit-entry hall is separately listed on floor 2 of the service centre on Youyiguan Avenue.",
+      "applicability": {
+        "who": "凭祥旅客",
+        "when": "凭祥友谊关咨询口岸签证找谁",
+        "conditions": [
+          "移民局列凭祥友谊关口岸签证机关电话0771-8569658。公安出入境接待大厅另列在友谊关大道政务中心二楼。"
+        ],
+        "limitations": [
+          "不推定口岸签发或服务厅通办。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实口岸申请条件和地点。",
+        "「请问入境前需提交哪些材料？」"
+      ],
+      "actionable_steps_en": [
+        "Check requirements before travel.",
+        "“What should I submit first?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定口岸签发或服务厅通办。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "口岸机关0771-8569658",
+        "procedure": "政务中心二楼另列接待大厅"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1633769/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "凭祥友谊关口岸签证机关电话。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n167/n262/index.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "另列凭祥公安出入境接待厅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r36.services_channels.lz-read",
+      "domain": "services_channels",
+      "subtopic": "公共阅读",
+      "tags": [
+        "公共阅读",
+        "阆中游客",
+        "千年古城万家书香"
+      ],
+      "cities": [
+        "langzhong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阆中古城游客可以使用哪些阅读服务",
+      "title_en": "Public reading options in Langzhong",
+      "summary_zh": "阆中市图书馆介绍古城部分院落和景点的电子阅览面向游客，另设主客共享书院、书吧。",
+      "summary_en": "Langzhong Library describes digital reading at participating courtyards and attractions and shared reading rooms.",
+      "applicability": {
+        "who": "阆中游客",
+        "when": "阆中古城游客可以使用哪些阅读服务",
+        "conditions": [
+          "阆中市图书馆介绍古城部分院落和景点的电子阅览面向游客，另设主客共享书院、书吧。"
+        ],
+        "limitations": [
+          "未核实各点开放或外籍注册。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向现场人员确认参与点及电子资源入口。",
+        "「这里是共享阅读点吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask staff for the local access point.",
+        "“Is this a shared reading venue?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未核实各点开放或外籍注册。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "游客可问古城院落或景点电子阅读",
+        "procedure": "有共享书院书吧"
+      },
+      "sources": [
+        {
+          "url": "https://www.nationalreading.gov.cn/wzzt/2023qmydyxxm/202312/t20231218_822546.html",
+          "publisher": "中国全民阅读网（阆中市图书馆）",
+          "tier": "S1",
+          "excerpt": "古城大院和景点提供面向游客的电子阅读，另有共享书院。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r36.services_channels.lz-legal",
+      "domain": "services_channels",
+      "subtopic": "纠纷咨询",
+      "tags": [
+        "纠纷咨询",
+        "阆中游客",
+        "旅游巡回法庭"
+      ],
+      "cities": [
+        "langzhong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阆中古城纠纷可以向哪里询问调解",
+      "title_en": "Asking about mediation in Langzhong",
+      "summary_zh": "最高人民法院转载报道记载，阆中法院旅游巡回法庭曾调解古城居民相邻权纠纷，邀请景区管理和街道人员参与。",
+      "summary_en": "A court report describes a dispute between neighbours in the old town. Langzhong’s tourism circuit tribunal invited scenic-area and local officials to take part in mediation.",
+      "applicability": {
+        "who": "阆中游客",
+        "when": "阆中古城纠纷可以向哪里询问调解",
+        "conditions": [
+          "最高人民法院报道阆中法院旅游巡回法庭曾协调古城纠纷，邀请景区管理和街道人员参与。"
+        ],
+        "limitations": [
+          "个案不证明常驻接待或受理承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向法院诉讼服务渠道询问该纠纷适用的调解途径。",
+        "「请问这类纠纷可申请调解吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the court which dispute resolution route applies.",
+        "“Can mediation be requested?”"
+      ],
+      "pitfalls_or_warnings": [
+        "个案不证明常驻接待或受理承诺。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "阆中法院旅游巡回法庭",
+        "procedure": "曾协调景区和街道参与，先核适用"
+      },
+      "sources": [
+        {
+          "url": "https://www.court.gov.cn/zixun/xiangqing/386581.html",
+          "publisher": "最高人民法院",
+          "tier": "S1",
+          "excerpt": "阆中法院有旅游巡回法庭和古城纠纷协调实例。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r36.services_channels.qf-station",
+      "domain": "services_channels",
+      "subtopic": "客运服务",
+      "tags": [
+        "客运服务",
+        "曲阜旅客",
+        "汽车站"
+      ],
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜汽车站核验证件和取消班次分开问",
+      "title_en": "Ticket checks and service changes in Qufu",
+      "summary_zh": "曲阜汽车站售检票及乘客信息查验问站务科0537-4412554。",
+      "summary_en": "Qufu coach station ticket and passenger checks use 0537-4412554.",
+      "applicability": {
+        "who": "曲阜旅客",
+        "when": "曲阜汽车站核验证件和取消班次分开问",
+        "conditions": [
+          "曲阜汽车站售检票及乘客信息查验问站务科0537-4412554。"
+        ],
+        "limitations": [
+          "未核实护照要求或当天班次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "停班、复班或时间调整问调度科13963765667。",
+        "「能核实这班车是否恢复了吗？」"
+      ],
+      "actionable_steps_en": [
+        "For cancellations, resumed services and departure changes call dispatch at 13963765667.",
+        "“Has this service resumed?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未核实护照要求或当天班次。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "查验问站务科0537-4412554",
+        "procedure": "停复班问调度13963765667"
+      },
+      "sources": [
+        {
+          "url": "https://www.jining.gov.cn/art/2026/4/22/art_91438_2930860.html",
+          "publisher": "曲阜市交通运输局",
+          "tier": "S1",
+          "excerpt": "站务科售检票查验，调度科停复班及发车调整。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r36.services_channels.qf-park",
+      "domain": "services_channels",
+      "subtopic": "停车举报",
+      "tags": [
+        "停车举报",
+        "曲阜自驾游客",
+        "三孔"
+      ],
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜三孔周边有人向免费泊位收费",
+      "title_en": "Unexpected parking charges near Qufu's Three Sites",
+      "summary_zh": "曲阜市委2021年答复称，孔林门及林前广场等部分公共泊位设免费提示和乱收费举报信息。",
+      "summary_en": "A 2021 Qufu response described free parking signs and reporting information at some public spaces near Konglin Gate and Linqian Square.",
+      "applicability": {
+        "who": "曲阜自驾游客",
+        "when": "曲阜三孔周边有人向免费泊位收费",
+        "conditions": [
+          "曲阜政府过往答复称孔林门及林前广场等部分公共泊位设免费提示和乱收费举报信息。"
+        ],
+        "limitations": [
+          "旧答复不代表全部车位免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核现场标识，遇威胁立即联系110。",
+        "「这里是收费泊位吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check current signs and call 110 for threats.",
+        "“Is this a paid space?”"
+      ],
+      "pitfalls_or_warnings": [
+        "旧答复不代表全部车位免费。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "核实现场免费泊位标志",
+        "procedure": "遇威胁立即报警"
+      },
+      "sources": [
+        {
+          "url": "https://www.jining.gov.cn/jact/front/mailpubdetail.do?sysid=27&transactId=213707",
+          "publisher": "济宁市人民政府",
+          "tier": "S1",
+          "excerpt": "当地答复说明部分公共泊位设免费提示和举报电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r36.services_channels.qf-tour",
+      "domain": "services_channels",
+      "subtopic": "客运包车",
+      "tags": [
+        "客运包车",
+        "曲阜游客",
+        "汽车站旅游"
+      ],
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜汽车站能咨询团队地接吗",
+      "title_en": "Group transport enquiries at Qufu coach station",
+      "summary_zh": "曲阜汽车站旅游部门列旅游咨询、研学地接及包车服务，电话19862797920。",
+      "summary_en": "Qufu coach station tourism staff list group reception and charters on 19862797920.",
+      "applicability": {
+        "who": "曲阜游客",
+        "when": "曲阜汽车站能咨询团队地接吗",
+        "conditions": [
+          "曲阜汽车站旅游部门列旅游咨询、研学地接及包车服务，电话19862797920。"
+        ],
+        "limitations": [
+          "不保证当日车源或外语。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通客票另找站务科。",
+        "「我想问小团包车的安排。」"
+      ],
+      "actionable_steps_en": [
+        "Ask station staff about ordinary tickets.",
+        "“Can I enquire about a group charter?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当日车源或外语。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "旅游部门可问包车",
+        "procedure": "电话19862797920"
+      },
+      "sources": [
+        {
+          "url": "https://www.jining.gov.cn/art/2026/4/22/art_91438_2930860.html",
+          "publisher": "曲阜市交通运输局",
+          "tier": "S1",
+          "excerpt": "旅游部门列地接和包车，站务科负责售检票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r36.services_channels.zy-bag",
+      "domain": "services_channels",
+      "subtopic": "行李问询",
+      "tags": [
+        "行李问询",
+        "遵义东航旅客",
+        "新舟机场"
+      ],
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "遵义新舟机场没有等到托运行李",
+      "title_en": "Missing checked baggage at Zunyi Xinzhou",
+      "summary_zh": "东航指南列行李提取转盘在到达大厅，行李查询柜台与出发大厅问询合设。",
+      "summary_en": "China Eastern lists baggage belts in arrivals and the baggage enquiry desk at departures information.",
+      "applicability": {
+        "who": "遵义东航旅客",
+        "when": "遵义新舟机场没有等到托运行李",
+        "conditions": [
+          "东航指南列行李提取转盘在到达大厅，行李查询柜台与出发大厅问询合设。"
+        ],
+        "limitations": [
+          "旧指南仅供问路，未证实现时布局。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向到达区工作人员说明情况并核实柜台和航司。",
+        "「我的行李没到，请问去哪登记？」"
+      ],
+      "actionable_steps_en": [
+        "Tell arrivals staff and verify your airline's desk.",
+        "“Where do I report a missing checked bag?”"
+      ],
+      "pitfalls_or_warnings": [
+        "旧指南仅供问路，未证实现时布局。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "到达厅取行李",
+        "procedure": "出发厅问询兼行李查询"
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/TravelTips/airportguide/airportinfo/Z_Ariport/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "到达厅转盘，行李查询在出发厅问询柜台。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r36.services_channels.zy-guide",
+      "domain": "services_channels",
+      "subtopic": "语音导览",
+      "tags": [
+        "语音导览",
+        "遵义游客",
+        "遵义市图书馆"
+      ],
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "遵义市图书馆有没有语音历史介绍",
+      "title_en": "Audio history resources at Zunyi Library",
+      "summary_zh": "遵义市图书馆红色文化书库推出红色故事AI语音导览，游客可扫码了解遵义会议和四渡赤水等。",
+      "summary_en": "Zunyi Library's local history collection offers QR audio guides about the Zunyi Conference and Chishui crossings.",
+      "applicability": {
+        "who": "遵义游客",
+        "when": "遵义市图书馆有没有语音历史介绍",
+        "conditions": [
+          "遵义市图书馆红色文化书库推出红色故事AI语音导览，游客可扫码了解遵义会议和四渡赤水等。"
+        ],
+        "limitations": [
+          "未确认外语、当前开放和设备。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "现场询问扫码位置和语言。",
+        "「这个导览有英文吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask onsite about the code and languages.",
+        "“Is there an English guide?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认外语、当前开放和设备。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "市图书馆红色文化书库扫码导览",
+        "procedure": "含遵义会议，英语待核"
+      },
+      "sources": [
+        {
+          "url": "https://www.nationalreading.gov.cn/ydzg/202504/t20250429_893617.html",
+          "publisher": "中国全民阅读网",
+          "tier": "S1",
+          "excerpt": "市馆红色文化书库提供扫码语音导览，含遵义会议及四渡赤水。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    }
+  ]
+}

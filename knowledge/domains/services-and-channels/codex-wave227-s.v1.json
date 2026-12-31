@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave227-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s227.services_channels.old-books",
+      "domain": "services_channels",
+      "subtopic": "tongren_old_books",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中南门古籍阅览与儿童阅读",
+      "title_en": "Zhongnanmen library reading areas",
+      "summary_zh": "铜仁市图书馆中南门分馆在中南门历史文化旅游区，设古籍阅览室及儿童阅读区。",
+      "summary_en": "Zhongnanmen branch in the historic district lists an old books reading room and a children’s area.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "馆内查阅"
+        ],
+        "limitations": [
+          "不保证外借资格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先询问古籍阅览条件。"
+      ],
+      "actionable_steps_en": [
+        "Ask about access to old books."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证外借资格"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "馆内查阅",
+        "details": [
+          "中南门分馆在历史文化旅游区",
+          "设古籍阅览室和儿童区"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2025/0219/331661.shtml",
+          "publisher": "铜仁网",
+          "tier": "S1",
+          "excerpt": "铜仁市图书馆中南门分馆在中南门历史文化旅游区，设古籍阅览室及儿童阅读区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "中南门古籍阅览与儿童阅读",
+        "Zhongnanmen library reading areas"
+      ]
+    },
+    {
+      "id": "cdx_s227.services_channels.night-reading",
+      "domain": "services_channels",
+      "subtopic": "tongren_night_reading",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "印江文昌书苑深夜有馆员吗",
+      "title_en": "Yinjiang Wenchang reading room",
+      "summary_zh": "印江文昌公园内的文昌书苑介绍为全天免费开放、无人值守，另有智能售书系统。",
+      "summary_en": "The guide lists Wenchang reading room in Yinjiang’s Wenchang Park as free and unstaffed around the clock, with automated book sales.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "自助阅读"
+        ],
+        "limitations": [
+          "不保证夜间人工服务"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到现场看自助设备说明。"
+      ],
+      "actionable_steps_en": [
+        "Check the self-service instructions."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证夜间人工服务"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "自助阅读",
+        "details": [
+          "文昌书苑在公园内",
+          "全天免费无人值守"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2025/0219/331661.shtml",
+          "publisher": "铜仁网",
+          "tier": "S1",
+          "excerpt": "印江文昌公园内的文昌书苑介绍为全天免费开放、无人值守，另有智能售书系统。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "印江文昌书苑深夜有馆员吗",
+        "Yinjiang Wenchang reading room"
+      ]
+    },
+    {
+      "id": "cdx_s227.services_channels.tujia-entry",
+      "domain": "services_channels",
+      "subtopic": "tongren_tujia_entry",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "沿河土家书房自助入场条件",
+      "title_en": "Yanhe Tujia reading room",
+      "summary_zh": "沿河民族文化广场土家书房介绍列人脸识别认证后可全天阅读，并有自助办证和借还设备。",
+      "summary_en": "The guide describes 24-hour access after facial verification at Tujia Reading Room, with self-service registration and loans.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "沿河土家书房"
+        ],
+        "limitations": [
+          "不推断外国证件兼容"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实本人可用的登记方式。"
+      ],
+      "actionable_steps_en": [
+        "Check which registration methods you can use."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断外国证件兼容"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "沿河土家书房",
+        "details": [
+          "土家书房位于沿河民族文化广场",
+          "全天使用需人脸认证"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2025/0219/331661.shtml",
+          "publisher": "铜仁网",
+          "tier": "S1",
+          "excerpt": "沿河民族文化广场土家书房介绍列人脸识别认证后可全天阅读，并有自助办证和借还设备。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "沿河土家书房自助入场条件",
+        "Yanhe Tujia reading room"
+      ]
+    }
+  ]
+}

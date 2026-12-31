@@ -1792,8 +1792,8 @@
       "update_cadence": "quarterly",
       "title_zh": "沈阳万豪酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Shenyang Marriott Hotel — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "位于沈阳市沈河区北站一路43号（电话 +86-24-2250-8888），紧邻沈阳北站及地铁枢纽，距沈阳桃仙国际机场约26.2公里。万豪官网（shemr）确认 14:00 入住、12:00 退房，全馆禁烟且禁止宠物（服务性动物除外），提供免费自助停车、按需预约私家车/礼宾车/面包车接驳、无障碍客房及公区设施，接受主流信用卡及现金，并参与万豪亚太区12岁及以下同行儿童免费早餐政策（视会员及房型条款）。最低入住年龄、具体外卡卡种、押金、行李寄存、加床、连通房及行政酒廊须致电确认。",
-      "summary_en": "Located at No. 43 First Beizhan Road, Shenhe District, Shenyang (+86-24-2250-8888), steps from Shenyang North Railway Station and metro, and 26.2 km from SHE Airport. Official Marriott pages (shemr) confirm 14:00 check-in, 12:00 check-out, smoke-free property, no pets (service animals exception), complimentary on-site self-parking, on-request private car/limousine/van service, accessible rooms and common areas, acceptance of major credit cards and cash, and Marriott Bonvoy APAC kids-12-and-under breakfast eligibility. Minimum age, specific card networks, deposit, luggage storage, extra beds, connecting rooms, and executive lounge access must be verified directly.",
+      "summary_zh": "位于沈阳市沈河区北站一路43号（电话 +86-24-2250-8888），距沈阳北站约5分钟车程，距沈阳桃仙国际机场约26.2公里。万豪官网（shemr）确认 14:00 入住、12:00 退房，全馆禁烟且禁止宠物（服务性动物除外），提供免费自助停车、无酒店机场班车，可咨询私家车或礼宾车、无障碍客房及公区设施，接受主流信用卡及现金，有行政酒廊，入住年龄总览列18岁，预订时复核。具体外卡、押金、早餐、寄存、加床及连通房请致电确认。",
+      "summary_en": "Located at No. 43 First Beizhan Road, Shenhe District, Shenyang (+86-24-2250-8888), a five-minute drive from Shenyang North Railway Station, and 26.2 km from SHE Airport. Official Marriott pages (shemr) confirm 14:00 check-in, 12:00 check-out, smoke-free property, no pets (service animals exception), complimentary on-site self-parking, no airport shuttle, private car options, accessible rooms and common areas, acceptance of major credit cards and cash, and an executive lounge. The overview lists minimum check-in age 18. Confirm age, breakfast, cards, deposit, luggage storage, extra beds and connecting rooms directly.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -1805,16 +1805,16 @@
         ]
       },
       "actionable_steps_zh": [
-        "高铁抵达沈阳北站可直接步行/短途接驳抵店；从桃仙机场（26.2公里）抵达可提前致电 +86-24-2250-8888 预约酒店私家车/礼宾车，或乘地铁/出租车。",
+        "沈阳北站距酒店约5分钟车程。酒店不提供机场班车，可致电询问私家车。",
         "14:00 起办理入住、12:00 前退房；全馆禁烟且不接待宠物，自驾享免费自助停车。",
-        "携12岁及以下儿童同行时，可出示万豪旅享家会员身份核实亚太区儿童免费早餐适用细则。",
-        "到店前请致电 +86-24-2250-8888 确认行政酒廊（M Club）开放情况、具体外卡卡种、押金、行李寄存、加床及连通房。"
+        "向酒店核实早餐收费及儿童权益。",
+        "向酒店确认行政酒廊准入、外卡、押金、寄存、加床及连通房。"
       ],
       "actionable_steps_en": [
-        "Arrive easily via nearby Shenyang North Railway Station and metro, or call +86-24-2250-8888 in advance to arrange private car/limousine transfers from SHE Airport (26.2 km).",
+        "The hotel is about five minutes by car from Shenyang North Railway Station. Ask about private cars. There is no hotel airport shuttle.",
         "Check-in begins at 14:00 and check-out is by 12:00; self-parking is complimentary at this smoke-free, pet-free property.",
-        "If traveling with children aged 12 and under, confirm Marriott Bonvoy APAC complimentary kids' breakfast eligibility for your membership and rate.",
-        "Call +86-24-2250-8888 prior to arrival to confirm Executive/M Club Lounge access, accepted foreign card networks, deposit rules, luggage storage, extra beds, and connecting rooms."
+        "Confirm breakfast rates and children’s benefits.",
+        "Check executive lounge eligibility, card networks, deposits, storage, extra beds and connecting rooms."
       ],
       "pitfalls_or_warnings": [
         "主库原链接指向餐饮子页（6830910-the-lounge.mi），预订及查询政策请访问酒店总览页 /hotels/shemr-shenyang-marriott-hotel/overview/。",
@@ -1831,14 +1831,14 @@
         "phone": "+86-24-2250-8888",
         "check_in_time": "14:00",
         "check_out_time": "12:00",
-        "min_check_in_age": null,
+        "min_check_in_age": 18,
         "airport_hsr_shuttle": {
-          "offered": true,
-          "type": "paid_limousine_or_car",
+          "offered": false,
+          "type": "not_offered",
           "hubs_and_terminals": "Shenyang Taoxian International Airport (SHE, 26.2 km); near Shenyang North Railway Station & metro",
           "advance_booking_notice": "Request through hotel prior to arrival (+86-24-2250-8888)",
           "fee_summary": "Private car / limousine / van service available upon request (confirm fee directly); no complimentary airport shuttle",
-          "notes": "Confirmed on Marriott official overview."
+          "notes": "无酒店机场班车，私家车另询。"
         },
         "foreign_cards_accepted": {
           "visa": null,
@@ -1853,7 +1853,7 @@
         "free_luggage_storage": null,
         "luggage_storage_notes": null,
         "family_extra_bed_policy": null,
-        "breakfast_policy": "On-site breakfast available; under Marriott Bonvoy Asia Pacific policy, children aged 12 and under may dine free with eligible in-house members (confirm adult breakfast inclusion and price).",
+        "breakfast_policy": "早餐价格及儿童权益向酒店核实。",
         "accessible_rooms": {
           "available": true,
           "features": [
@@ -1863,20 +1863,26 @@
         },
         "connecting_rooms": null,
         "executive_lounge": {
-          "available": null,
-          "name": null,
-          "access_notes": "Not explicitly confirmed on Marriott overview snippet; verify M Club / Executive Lounge availability directly at +86-24-2250-8888."
+          "available": true,
+          "name": "Executive Lounge",
+          "access_notes": "Platinum, Titanium and Ambassador Elite members plus one guest receive complimentary access per the rooms page."
         },
         "parking_policy": "Complimentary on-site self-parking.",
         "pet_policy": "Pets not allowed (service animals exception); strictly smoke-free property.",
-        "english_service_signal": true
+        "english_service_signal": null
       },
       "sources": [
         {
           "url": "https://www.marriott.com/en-us/hotels/shemr-shenyang-marriott-hotel/overview/",
-          "publisher": "Marriott International",
+          "publisher": "万豪",
           "tier": "S1",
-          "excerpt": "Confirmed No. 43 First Beizhan Road, +86-24-2250-8888, check-in 2:00 PM, check-out 12:00 PM, smoke-free, no pets, complimentary self-parking, private car/limousine/van on request (26.2 km to SHE, near Shenyang North Station), major credit cards/cash, and accessible rooms/common areas."
+          "excerpt": "分店总览索引列18岁入住、无机场班车、员工语言中文。"
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/shemr-shenyang-marriott-hotel/rooms/",
+          "publisher": "万豪",
+          "tier": "S1",
+          "excerpt": "行政酒廊供白金、钛金和大使精英会员及一名同行客人免费使用。"
         }
       ],
       "conflicts": [
@@ -1889,7 +1895,8 @@
         "family_extra_bed_policy",
         "connecting_rooms",
         "foreign_cards_accepted",
-        "executive_lounge"
+        "english_service_signal",
+        "breakfast_policy"
       ]
     },
     {
@@ -2366,8 +2373,8 @@
       "update_cadence": "quarterly",
       "title_zh": "洛阳中心智选假日酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Holiday Inn Express Luoyang City Center — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "位于洛阳市洛龙区金城寨街28号（开元大道与金城寨街交叉口，前台电话 +86-379-6995-8888）。洲际官网（lyaex）明确 14:00 入住、12:00 退房、最低入住年龄 18 岁；入住含每日免费中西式自助早餐；明确无机场或本地接驳班车；支持 Visa、MasterCard、American Express、Diners Club、JCB 及银联；提供免费地上及地下158车位自助停车（配 EV 充电与无障碍车位）、连通房及无障碍公区设施（无障碍电梯/洗手间/餐厅座位及入口落客区）。押金、行李寄存、加床、宠物政策及无障碍客房单元库存须致电确认。",
-      "summary_en": "Located at No. 28 Jinchengzhai Street, Luolong District, Luoyang (+86-379-6995-8888). Official IHG pages (lyaex) confirm 14:00 check-in, 12:00 check-out, min age 18, complimentary daily Chinese & Western buffet breakfast, NO local area or airport shuttle, acceptance of Visa, MasterCard, Amex, Diners Club, JCB, and China UnionPay, complimentary 1st-floor and underground self-parking (158 spaces with EV charging & accessible spaces), connecting rooms, and ADA-compliant public accessibility features (elevators, restrooms, entrance drop-off, restaurant seating). Deposit, luggage storage, extra beds, pet rules, and accessible bedroom inventory must be confirmed directly.",
+      "summary_zh": "位于洛阳市洛龙区金城寨街28号（开元大道与金城寨街交叉口，前台电话 +86-379-6995-8888）。洲际官网（lyaex）明确 14:00 入住、12:00 退房、最低入住年龄 18 岁；入住含每日免费早餐；明确无机场或本地接驳班车；支持 Visa、MasterCard、American Express、Diners Club、JCB 及银联；提供免费自助停车（158免费位、总计200位，配 EV 充电与无障碍车位）、连通房及无障碍公区设施（无障碍电梯/洗手间/餐厅座位及入口落客区）。押金、行李寄存、加床、宠物政策及无障碍客房单元库存须致电确认。分店列英语为接待语言，具体岗位及当班情况须另问。",
+      "summary_en": "Located at No. 28 Jinchengzhai Street, Luolong District, Luoyang (+86-379-6995-8888). Official IHG pages (lyaex) confirm 14:00 check-in, 12:00 check-out, min age 18, complimentary daily breakfast, NO local area or airport shuttle, acceptance of Visa, MasterCard, Amex, Diners Club, JCB, and China UnionPay, complimentary 1st-floor and underground self-parking (158 free spaces, 200 total, EV charging and accessible spaces), connecting rooms, and ADA-compliant public accessibility features (elevators, restrooms, entrance drop-off, restaurant seating). Deposit, luggage storage, extra beds, pet rules, and accessible bedroom inventory must be confirmed directly. English is listed as a hotel language. Confirm staff and shift availability.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -2381,13 +2388,13 @@
       "actionable_steps_zh": [
         "抵离洛阳北郊机场或洛阳龙门高铁站请直接打车或网约车（IHG 官网明确不提供机场或本地班车），导航地址填写“洛龙区金城寨街28号”。",
         "主入住人须年满18周岁，14:00 起入住、12:00 前退房；前台支持 Visa、MasterCard、American Express、Diners Club、JCB 及银联卡。",
-        "所有常规入住均含免费中西式自助早餐；家庭同行可在预订时申请连通房。",
-        "自驾住客享免费1层及地下158车位自助停车（含 EV 充电与无障碍车位）；押金、行李寄存、宠物及无障碍客房单元请致电 +86-379-6995-8888 确认。"
+        "所有常规入住均含免费早餐；家庭同行可在预订时申请连通房。",
+        "自驾住客享免费自助停车，官网列158免费位和200总位（含 EV 充电与无障碍车位）；押金、行李寄存、宠物及无障碍客房单元请致电 +86-379-6995-8888 确认。"
       ],
       "actionable_steps_en": [
         "Take a taxi or ride-hail from LYA Airport or Luoyang Longmen HSR Station to No. 28 Jinchengzhai Street (IHG confirms no airport or local shuttle).",
         "Primary guest must be 18+; check-in starts at 14:00 and check-out is 12:00. Visa, MasterCard, Amex, Diners Club, JCB, and China UnionPay are accepted.",
-        "Enjoy complimentary daily Chinese & Western buffet breakfast with your stay, and request connecting rooms when booking.",
+        "Enjoy complimentary daily breakfast with your stay, and request connecting rooms when booking.",
         "Call +86-379-6995-8888 beforehand to verify deposit terms, luggage storage, extra beds, pet policy, and accessible guest-room availability."
       ],
       "pitfalls_or_warnings": [
@@ -2430,9 +2437,9 @@
         "free_luggage_storage": null,
         "luggage_storage_notes": null,
         "family_extra_bed_policy": null,
-        "breakfast_policy": "Complimentary daily Chinese and Western buffet breakfast included with stays.",
+        "breakfast_policy": "免费早餐06:30–10:00，周末06:30–10:30。",
         "accessible_rooms": {
-          "available": true,
+          "available": null,
           "features": [
             "Designated accessible parking spaces with posted signs",
             "Parking drop-off point adjacent to entrance",
@@ -2447,22 +2454,29 @@
           "name": null,
           "access_notes": "Select-service Holiday Inn Express brand; no Executive Lounge listed on official IHG page."
         },
-        "parking_policy": "Complimentary daily self-parking on 1st floor and underground (158 spaces) with EV charging stations and accessible spaces.",
+        "parking_policy": "官方列158个免费位，停车设施总数200，另列6个充电位。",
         "pet_policy": null,
-        "english_service_signal": true
+        "english_service_signal": null,
+        "english_scope": "language"
       },
       "sources": [
         {
           "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/luoyang/lyaex/hoteldetail/amenities",
-          "publisher": "IHG Hotels & Resorts",
+          "publisher": "IHG",
           "tier": "S1",
-          "excerpt": "Confirmed check-in 2:00 PM, check-out 12:00 PM, min age 18, no local/airport shuttle, complimentary Chinese & Western buffet breakfast, Visa/MasterCard/Amex/Diners/JCB/UnionPay, free self-parking (158 spaces + EV charging), connecting rooms, and ADA public accessibility features."
+          "excerpt": "设施页列158免费位、200总位、6个充电位和接待语言。"
         },
         {
           "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/luoyang/lyaex/hoteldetail/directions",
           "publisher": "IHG Hotels & Resorts",
           "tier": "S1",
           "excerpt": "Confirmed exact street address No. 28 Jinchengzhai Street, Luolong District, Luoyang, front desk phone +86-379-6995-8888, accessible parking signs, and entrance drop-off point."
+        },
+        {
+          "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/luoyang/lyaex/hoteldetail",
+          "publisher": "IHG",
+          "tier": "S1",
+          "excerpt": "总览FAQ列免费早餐及供应时间。"
         }
       ],
       "conflicts": [
@@ -2473,7 +2487,9 @@
         "free_luggage_storage",
         "family_extra_bed_policy",
         "pet_policy",
-        "executive_lounge"
+        "executive_lounge",
+        "accessible_rooms",
+        "english_service_signal"
       ]
     },
     {

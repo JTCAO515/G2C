@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave241-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s241.payments_tax_shopping.capital-change",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_capital_change",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "首都机场国际到达B口换零钱",
+      "title_en": "Beijing Capital arrivals change desk",
+      "summary_zh": "首都机场二层国际及港澳台到达B口对面有境外来宾支付服务中心。市政府介绍零钱包有10元和5元面额，旁边是机场线售票机。",
+      "summary_en": "Beijing’s guide places the payment desk opposite international and regional arrivals exit B on level 2. It describes small notes of CNY 10 and 5 near the airport express ticket machine.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "首都机场到达B口"
+        ],
+        "limitations": [
+          "不保证当天零钱库存或所有柜台面额"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到柜台核实可换面额。"
+      ],
+      "actionable_steps_en": [
+        "Ask at the counter about available denominations."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当天零钱库存或所有柜台面额"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "首都机场到达B口",
+        "details": [
+          "二层B口正对面支付中心",
+          "零钱包有10元及5元面额"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/lqfw/ztzl/jrfw/shrl/202404/t20240408_3611724.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "首都机场二层国际及港澳台到达B口对面有境外来宾支付服务中心。市政府介绍零钱包有10元和5元面额，旁边是机场线售票机。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "首都机场国际到达B口换零钱",
+        "Beijing Capital arrivals change desk"
+      ]
+    },
+    {
+      "id": "cdx_s241.payments_tax_shopping.pudong-cash",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_pudong_cash",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "浦东机场T2零钱包与自助取零钞",
+      "title_en": "Pudong T2 small change",
+      "summary_zh": "上海金融部门2025年介绍浦东机场T2综合服务中心由中行提供零钱包兑换。机场中行ATM另列外卡取现及10元零钞。",
+      "summary_en": "Shanghai’s 2025 guide lists small-note exchanges at the Bank of China service desk in T2. Airport ATMs separately offer eligible foreign card withdrawals and small notes.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "浦东机场T2抵达"
+        ],
+        "limitations": [
+          "不保证单台设备支持或纸币库存"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向服务中心确认兑换方式。"
+      ],
+      "actionable_steps_en": [
+        "Ask the centre about exchange options."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证单台设备支持或纸币库存"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "浦东机场T2抵达",
+        "details": [
+          "中行T2服务中心列零钱包兑换",
+          "ATM另有取现服务"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jrj.sh.gov.cn/YX180/20250917/9d7b0f393d114ed1a08ef7c504d1485b.html",
+          "publisher": "上海市金融部门",
+          "tier": "S1",
+          "excerpt": "上海金融部门2025年介绍浦东机场T2综合服务中心由中行提供零钱包兑换。机场中行ATM另列外卡取现及10元零钞。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "浦东机场T2零钱包与自助取零钞",
+        "Pudong T2 small change"
+      ]
+    }
+  ]
+}

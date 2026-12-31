@@ -1,0 +1,1011 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave34-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f35.food_and_allergens.qixian-pickup",
+      "tags": [
+        "北京南站七鲜小厨",
+        "Qixian Kitchen Beijing South",
+        "七鲜小厨自提",
+        "Qixian Kitchen pickup"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_venue_order",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京南站七鲜小厨｜七鲜小厨自提",
+      "title_en": "Qixian Kitchen Beijing South · Qixian Kitchen pickup",
+      "summary_zh": "2026年2月报道列北京南站候车大厅七鲜小厨扫码点餐、自提。车站有12306订餐服务，报道时该店接入仍为计划。当前能否下单以系统展示为准。",
+      "summary_en": "The February 2026 report lists QR ordering and pickup at Beijing South’s Qixian Kitchen. Station-wide 12306 catering was available, but this outlet’s integration was still planned. Check the current app listing.",
+      "applicability": {
+        "who": "核对店名和取餐地点的旅客",
+        "when": "下单前",
+        "conditions": [
+          "北京南站七鲜小厨 · 七鲜小厨自提",
+          "只适用于所列门店、车站或机场区域，实时供应以现场为准"
+        ],
+        "limitations": [
+          "2026年2月报道，当前接入另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天能在12306上选这家店吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this shop on 12306 today?”",
+        "Show staff in Chinese: \"今天能在12306上选这家店吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "2026年2月报道，当前接入另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京南站七鲜小厨",
+        "venue_or_area_en": "Qixian Kitchen Beijing South",
+        "source_scope": "venue_order",
+        "item_zh": "七鲜小厨自提",
+        "item_en": "Qixian Kitchen pickup",
+        "booking_conditions_zh": [
+          "候车大厅可扫码点餐自提",
+          "车站有12306服务，报道时该店接入仍为计划"
+        ],
+        "show_staff_zh": "今天能在12306上选这家店吗？",
+        "staff_question_en": "Is this shop on 12306 today?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天能在12306上选这家店吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ncsti.gov.cn/kjdt/kjrd/202602/t20260228_239272.html",
+          "tier": "S1",
+          "publisher": "北京国际科技创新中心",
+          "excerpt": "报道列候车大厅扫码自提，接入12306为计划。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202501/t20250116_3990330.html",
+          "tier": "S1",
+          "publisher": "北京市政府首都之窗",
+          "excerpt": "北京南站站内商业网络订餐服务可经铁路12306 App下单，由专人送至座位。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f35.food_and_allergens.qixian-sets",
+      "tags": [
+        "北京南站七鲜小厨",
+        "Qixian Kitchen Beijing South",
+        "七鲜小厨套餐人数",
+        "Group meals"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_venue_order",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京南站七鲜小厨｜七鲜小厨套餐人数",
+      "title_en": "Qixian Kitchen Beijing South · Group meals",
+      "summary_zh": "列单人双人多人套餐，扫码菜例有蒜薹炒肉及咖喱嫩牛肉。",
+      "summary_en": "The waiting hall report lists single, two-person and group sets. Sample QR dishes include garlic shoots with meat and curry beef.",
+      "applicability": {
+        "who": "核对店名和取餐地点的旅客",
+        "when": "下单前",
+        "conditions": [
+          "北京南站七鲜小厨 · 七鲜小厨套餐人数",
+          "只适用于所列门店、车站或机场区域，实时供应以现场为准"
+        ],
+        "limitations": [
+          "套餐具体组合与等待时间另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“双人套餐今天有哪些菜？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What is in today’s set for two?”",
+        "Show staff in Chinese: \"双人套餐今天有哪些菜？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "套餐具体组合与等待时间另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京南站七鲜小厨",
+        "venue_or_area_en": "Qixian Kitchen Beijing South",
+        "source_scope": "venue_order",
+        "item_zh": "七鲜小厨套餐人数",
+        "item_en": "Group meals",
+        "booking_conditions_zh": [
+          "列单人双人多人套餐",
+          "扫码菜例有蒜薹炒肉及咖喱嫩牛肉"
+        ],
+        "show_staff_zh": "双人套餐今天有哪些菜？",
+        "staff_question_en": "What is in today’s set for two?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "双人套餐今天有哪些菜"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ncsti.gov.cn/kjdt/kjrd/202602/t20260228_239272.html",
+          "tier": "S1",
+          "publisher": "北京国际科技创新中心",
+          "excerpt": "列单人双人多人套餐，扫码菜例有蒜薹炒肉及咖喱嫩牛肉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f35.food_and_allergens.urumqi-vending",
+      "tags": [
+        "乌鲁木齐天山国际机场",
+        "Urumqi Tianshan Airport",
+        "出发厅零售柜",
+        "Departure hall vending"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_venue_order",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "乌鲁木齐天山国际机场｜出发厅零售柜",
+      "title_en": "Urumqi Tianshan Airport · Departure hall vending",
+      "summary_zh": "出发厅超大件托运区旁休闲区，报道列24小时扫码购买饮料和方便面。",
+      "summary_en": "The departure hall lounge near oversized baggage drop has reported 24-hour vending for drinks and instant noodles by QR payment.",
+      "applicability": {
+        "who": "核对店名和取餐地点的旅客",
+        "when": "下单前",
+        "conditions": [
+          "乌鲁木齐天山国际机场 · 出发厅零售柜",
+          "只适用于所列门店、车站或机场区域，实时供应以现场为准"
+        ],
+        "limitations": [
+          "柜内库存及支付平台未明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“超大件托运旁的零售柜在哪里？”",
+        "按柜上提示扫码购买，先核对可用支付方式及商品库存。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Where are the vending cabinets by oversize baggage drop?”",
+        "Scan the code on the cabinet and check payment options and stock."
+      ],
+      "pitfalls_or_warnings": [
+        "柜内库存及支付平台未明。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "乌鲁木齐天山国际机场",
+        "venue_or_area_en": "Urumqi Tianshan Airport",
+        "source_scope": "venue_order",
+        "item_zh": "出发厅零售柜",
+        "item_en": "Departure hall vending",
+        "booking_conditions_zh": [
+          "出发厅超大件托运区旁休闲区",
+          "报道列24小时扫码购买饮料和方便面"
+        ],
+        "show_staff_zh": "超大件托运旁的零售柜在哪里？",
+        "staff_question_en": "Where is the vending cabinet near oversized baggage?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "超大件托运旁的零售柜在哪里"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119052/202508/7cbec1e09a6b4188864b196629c14cab.shtml",
+          "tier": "S1",
+          "publisher": "乌鲁木齐市政府",
+          "excerpt": "出发厅超大件托运区旁休闲区，报道列24小时扫码购买饮料和方便面。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f35.food_and_allergens.master-hung",
+      "tags": [
+        "香港机场 Master Hung",
+        "Master Hung",
+        "Master Hung 叉烧",
+        "Master Hung char siu"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_venue_order",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场 Master Hung｜Master Hung 叉烧",
+      "title_en": "Master Hung · Master Hung char siu",
+      "summary_zh": "T1 L6禁区近40至80号闸口美食广场，招牌叉烧，21:30末单，22:00结束。",
+      "summary_en": "The restricted T1 L6 food court near gates 40–80 lists char siu. Last orders are at 21:30, closing at 22:00.",
+      "applicability": {
+        "who": "核对店名和取餐地点的旅客",
+        "when": "下单前",
+        "conditions": [
+          "香港机场 Master Hung · Master Hung 叉烧",
+          "只适用于所列门店、车站或机场区域，实时供应以现场为准"
+        ],
+        "limitations": [
+          "仅限这个柜台，外带另问。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“现在还能点叉烧吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I still order char siu?”",
+        "Show staff in Chinese: \"现在还能点叉烧吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限这个柜台，外带另问。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港机场 Master Hung",
+        "venue_or_area_en": "Master Hung",
+        "source_scope": "venue_order",
+        "item_zh": "Master Hung 叉烧",
+        "item_en": "Master Hung char siu",
+        "booking_conditions_zh": [
+          "T1 L6禁区近40至80号闸口美食广场",
+          "招牌叉烧，21:30末单，22:00结束"
+        ],
+        "show_staff_zh": "现在还能点叉烧吗？",
+        "staff_question_en": "Can I still order char siu?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "现在还能点叉烧吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/shop-dine/dining/master-hung",
+          "tier": "S1",
+          "publisher": "香港国际机场",
+          "excerpt": "T1 L6禁区近40至80号闸口美食广场，招牌叉烧，21:30末单，22:00结束。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f35.food_and_allergens.yung-kee",
+      "tags": [
+        "香港机场 Yung Kee",
+        "Yung Kee",
+        "Yung Kee 烧鹅",
+        "Yung Kee roast goose"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_venue_order",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场 Yung Kee｜Yung Kee 烧鹅",
+      "title_en": "Yung Kee · Yung Kee roast goose",
+      "summary_zh": "近40至80号闸口L6禁区，列烧鹅皮蛋，12:00开始，21:15末单。",
+      "summary_en": "HKIA lists roast goose and century egg at the restricted L6 food court near gates 40–80. Service starts at noon and last orders are 21:15.",
+      "applicability": {
+        "who": "核对店名和取餐地点的旅客",
+        "when": "下单前",
+        "conditions": [
+          "香港机场 Yung Kee · Yung Kee 烧鹅",
+          "只适用于所列门店、车站或机场区域，实时供应以现场为准"
+        ],
+        "limitations": [
+          "市区餐厅另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“现在有烧鹅和皮蛋吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are roast goose and century egg available now?”",
+        "Show staff in Chinese: \"现在有烧鹅和皮蛋吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "市区餐厅另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港机场 Yung Kee",
+        "venue_or_area_en": "Yung Kee",
+        "source_scope": "venue_order",
+        "item_zh": "Yung Kee 烧鹅",
+        "item_en": "Yung Kee roast goose",
+        "booking_conditions_zh": [
+          "近40至80号闸口L6禁区",
+          "列烧鹅皮蛋，12:00开始，21:15末单"
+        ],
+        "show_staff_zh": "现在有烧鹅和皮蛋吗？",
+        "staff_question_en": "Are roast goose and century egg available now?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "现在有烧鹅和皮蛋吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/shop-dine/dining/yung-kee",
+          "tier": "S1",
+          "publisher": "香港国际机场",
+          "excerpt": "近40至80号闸口L6禁区，列烧鹅皮蛋，12:00开始，21:15末单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f35.food_and_allergens.jade-north",
+      "tags": [
+        "香港机场 Jardin De Jade",
+        "Jardin De Jade",
+        "Jardin De Jade 北区",
+        "Jardin De Jade north"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_venue_order",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场 Jardin De Jade｜Jardin De Jade 北区",
+      "title_en": "Jardin De Jade · Jardin De Jade north",
+      "summary_zh": "T1离港后北区L7禁区，末单23:00，列接受机场电子券。",
+      "summary_en": "The restricted north departure area outlet on T1 L7 takes last orders at 23:00. HKIA lists e-coupons.",
+      "applicability": {
+        "who": "核对店名和取餐地点的旅客",
+        "when": "下单前",
+        "conditions": [
+          "香港机场 Jardin De Jade · Jardin De Jade 北区",
+          "只适用于所列门店、车站或机场区域，实时供应以现场为准"
+        ],
+        "limitations": [
+          "具体券种与有效期另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这张机场电子券能用吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I use this airport e-coupon?”",
+        "Show staff in Chinese: \"这张机场电子券能用吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "具体券种与有效期另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港机场 Jardin De Jade",
+        "venue_or_area_en": "Jardin De Jade",
+        "source_scope": "venue_order",
+        "item_zh": "Jardin De Jade 北区",
+        "item_en": "Jardin De Jade north",
+        "booking_conditions_zh": [
+          "T1离港后北区L7禁区",
+          "末单23:00，列接受机场电子券"
+        ],
+        "show_staff_zh": "这张机场电子券能用吗？",
+        "staff_question_en": "Can I use this airport e-coupon?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这张机场电子券能用吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/shop-dine/dining/jardin-de-jade",
+          "tier": "S1",
+          "publisher": "香港国际机场",
+          "excerpt": "T1离港后北区L7禁区，末单23:00，列接受机场电子券。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f35.food_and_allergens.burger-king-gate",
+      "tags": [
+        "香港机场 Burger King",
+        "Burger King",
+        "Burger King 近40至80号闸口",
+        "Burger King gate area"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_venue_order",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场 Burger King｜Burger King 近40至80号闸口",
+      "title_en": "Burger King · Burger King gate area",
+      "summary_zh": "香港机场T1离港L6禁区近40至80号闸口的美食广场，Burger King末单22:30，23:00结束。22:45已过所列末单时间。",
+      "summary_en": "Burger King in the restricted T1 L6 departures food court near gates 40–80 lists last orders at 22:30 and closing at 23:00. At 22:45 the stated ordering deadline has passed.",
+      "applicability": {
+        "who": "核对店名和取餐地点的旅客",
+        "when": "下单前",
+        "conditions": [
+          "香港机场 Burger King · Burger King 近40至80号闸口",
+          "只适用于所列门店、车站或机场区域，实时供应以现场为准"
+        ],
+        "limitations": [
+          "限所列店铺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这家最晚几点点餐？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “When is last order here?”",
+        "Show staff in Chinese: \"这家最晚几点点餐？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限所列店铺。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港机场 Burger King",
+        "venue_or_area_en": "Burger King",
+        "source_scope": "venue_order",
+        "item_zh": "Burger King 近40至80号闸口",
+        "item_en": "Burger King gate area",
+        "booking_conditions_zh": [
+          "近40至80号闸口L6美食广场",
+          "末单22:30，23:00结束"
+        ],
+        "show_staff_zh": "这家最晚几点点餐？",
+        "staff_question_en": "When is last order here?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这家最晚几点点餐"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/shop-dine/dining/burger-king",
+          "tier": "S1",
+          "publisher": "香港国际机场",
+          "excerpt": "近40至80号闸口L6美食广场，末单22:30，23:00结束。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f35.food_and_allergens.lvdao-rice",
+      "tags": [
+        "泉州美食专题",
+        "Quanzhou food guide",
+        "绿岛白萝卜饭",
+        "Lüdao radish rice"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_venue_order",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "泉州美食专题｜绿岛白萝卜饭",
+      "title_en": "Quanzhou food guide · Lüdao radish rice",
+      "summary_zh": "石狮九二路447-451号绿岛海鲜酒楼的白萝卜饭同煮猪肉、香菇、海蛎和虾干。另一家绿岛国际酒店列醉鸡。",
+      "summary_en": "At Lüdao Seafood Restaurant, 447–451 Jiuer Road, Shishi, radish rice is cooked with pork, mushrooms, oysters and dried shrimp. The separate Lüdao International Hotel is listed for wine-braised chicken.",
+      "applicability": {
+        "who": "核对店名和取餐地点的旅客",
+        "when": "下单前",
+        "conditions": [
+          "泉州美食专题 · 绿岛白萝卜饭",
+          "只适用于所列门店、车站或机场区域，实时供应以现场为准"
+        ],
+        "limitations": [
+          "限当地专题菜例。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这份萝卜饭里有猪肉和海蛎吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this radish rice contain pork and oysters?”",
+        "Show staff in Chinese: \"这份萝卜饭里有猪肉和海蛎吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限当地专题菜例。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "泉州美食专题",
+        "venue_or_area_en": "Quanzhou food guide",
+        "source_scope": "venue_order",
+        "item_zh": "绿岛白萝卜饭",
+        "item_en": "Lüdao radish rice",
+        "booking_conditions_zh": [
+          "石狮九二路绿岛海鲜酒楼",
+          "白萝卜饭同煮猪肉海蛎虾干"
+        ],
+        "show_staff_zh": "这份萝卜饭里有猪肉和海蛎吗？",
+        "staff_question_en": "Does this radish rice contain pork and oysters?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这份萝卜饭里有猪肉和海蛎吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_quanzhou_w33f_lvdao"
+      },
+      "sources": [
+        {
+          "url": "https://www.quanzhou.gov.cn/gastronomy/ch/msdh/xwqz/202501/t20250131_3136450.htm",
+          "tier": "S1",
+          "publisher": "泉州市政府美食专题",
+          "excerpt": "石狮九二路绿岛海鲜酒楼，白萝卜饭同煮猪肉海蛎虾干。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f35.food_and_allergens.lvdao-chicken",
+      "tags": [
+        "泉州美食专题",
+        "Quanzhou food guide",
+        "花雕酒醉河田鸡",
+        "Huadiao Hetian chicken"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_venue_order",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "泉州美食专题｜花雕酒醉河田鸡",
+      "title_en": "Quanzhou food guide · Huadiao Hetian chicken",
+      "summary_zh": "石狮八七路1247号绿岛国际酒店介绍花雕酒醉河田鸡，长汀河田鸡配花雕酒和当归无水慢炖。避酒应另选并核实选品。",
+      "summary_en": "Lüdao International Hotel at 1247 Baqi Road, Shishi lists Changting Hetian chicken slow-cooked without added water, with Huadiao wine and angelica. If avoiding wine, choose another dish and check the recipe.",
+      "applicability": {
+        "who": "核对店名和取餐地点的旅客",
+        "when": "下单前",
+        "conditions": [
+          "泉州美食专题 · 花雕酒醉河田鸡",
+          "只适用于所列门店、车站或机场区域，实时供应以现场为准"
+        ],
+        "limitations": [
+          "未核酒精量及具体餐厅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这道鸡用花雕酒吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this chicken cooked with Huadiao wine?”",
+        "Show staff in Chinese: \"这道鸡用花雕酒吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核酒精量及具体餐厅。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "泉州美食专题",
+        "venue_or_area_en": "Quanzhou food guide",
+        "source_scope": "venue_order",
+        "item_zh": "花雕酒醉河田鸡",
+        "item_en": "Huadiao Hetian chicken",
+        "booking_conditions_zh": [
+          "石狮八七路绿岛国际酒店",
+          "长汀河田鸡配花雕酒无水慢炖"
+        ],
+        "show_staff_zh": "这道鸡用花雕酒吗？",
+        "staff_question_en": "Is this chicken cooked with Huadiao wine?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这道鸡用花雕酒吗"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_quanzhou_w33f_lvdaohotel"
+      },
+      "sources": [
+        {
+          "url": "https://www.quanzhou.gov.cn/gastronomy/ch/msdh/xwqz/202501/t20250131_3136450.htm",
+          "tier": "S1",
+          "publisher": "泉州市政府美食专题",
+          "excerpt": "石狮八七路绿岛国际酒店，长汀河田鸡配花雕酒无水慢炖。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f35.food_and_allergens.aqin-jelly",
+      "tags": [
+        "泉州美食专题",
+        "Quanzhou food guide",
+        "水门啊琴姐蜜水石花膏",
+        "Aqin seaweed jelly"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_venue_order",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "泉州美食专题｜水门啊琴姐蜜水石花膏",
+      "title_en": "Quanzhou food guide · Aqin seaweed jelly",
+      "summary_zh": "两处地址为中山中路133号和水门巷16号，石花草为藻体，蜜水配方待核。",
+      "summary_en": "The guide lists 133 Zhongshan Middle Road and 16 Shuimen Lane. The jelly uses algae. The syrup recipe is unspecified.",
+      "applicability": {
+        "who": "核对店名和取餐地点的旅客",
+        "when": "下单前",
+        "conditions": [
+          "泉州美食专题 · 水门啊琴姐蜜水石花膏",
+          "只适用于所列门店、车站或机场区域，实时供应以现场为准"
+        ],
+        "limitations": [
+          "动物配料另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“蜜水是蜂蜜还是糖水？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the syrup honey or sugar water?”",
+        "Show staff in Chinese: \"蜜水是蜂蜜还是糖水？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "动物配料另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "泉州美食专题",
+        "venue_or_area_en": "Quanzhou food guide",
+        "source_scope": "venue_order",
+        "item_zh": "水门啊琴姐蜜水石花膏",
+        "item_en": "Aqin seaweed jelly",
+        "booking_conditions_zh": [
+          "两处地址为中山中路133号和水门巷16号",
+          "石花草为藻体，蜜水配方待核"
+        ],
+        "show_staff_zh": "蜜水是蜂蜜还是糖水？",
+        "staff_question_en": "Is the syrup honey or sugar water?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "蜜水是蜂蜜还是糖水"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_quanzhou_w33f_aqin"
+      },
+      "sources": [
+        {
+          "url": "https://www.quanzhou.gov.cn/gastronomy/ch/msdh/xwqz/202501/t20250131_3136450.htm",
+          "tier": "S1",
+          "publisher": "泉州市政府美食专题",
+          "excerpt": "两处地址为中山中路133号和水门巷16号，石花草为藻体，蜜水配方待核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f35.food_and_allergens.pangong-taro",
+      "tags": [
+        "泉州美食专题",
+        "Quanzhou food guide",
+        "泮宫古早味八宝芋泥",
+        "Pangong taro paste"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_venue_order",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "泉州美食专题｜泮宫古早味八宝芋泥",
+      "title_en": "Quanzhou food guide · Pangong taro paste",
+      "summary_zh": "金鱼巷53号泮宫古早味的八宝芋泥用猪油和白糖。内包红豆、冬瓜糖、虾仁、莲子、蟹肉及干贝等。",
+      "summary_en": "At Pangong Guzhaowei, 53 Jinyu Lane, the taro paste includes lard and sugar. The filling includes red beans, candied winter melon, shrimp, lotus seeds, crab and dried scallop.",
+      "applicability": {
+        "who": "核对店名和取餐地点的旅客",
+        "when": "下单前",
+        "conditions": [
+          "泉州美食专题 · 泮宫古早味八宝芋泥",
+          "只适用于所列门店、车站或机场区域，实时供应以现场为准"
+        ],
+        "limitations": [
+          "限该店介绍。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“芋泥里面包了哪些海鲜？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What seafood is inside?”",
+        "Show staff in Chinese: \"芋泥里面包了哪些海鲜？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限该店介绍。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "泉州美食专题",
+        "venue_or_area_en": "Quanzhou food guide",
+        "source_scope": "venue_order",
+        "item_zh": "泮宫古早味八宝芋泥",
+        "item_en": "Pangong taro paste",
+        "booking_conditions_zh": [
+          "金鱼巷53号泮宫古早味",
+          "芋泥加猪油，内包虾蟹干贝"
+        ],
+        "show_staff_zh": "芋泥里面包了哪些海鲜？",
+        "staff_question_en": "What seafood is inside?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "芋泥里面包了哪些海鲜"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.quanzhou.gov.cn/gastronomy/ch/msdh/xwqz/202501/t20250131_3136450.htm",
+          "tier": "S1",
+          "publisher": "泉州市政府美食专题",
+          "excerpt": "金鱼巷53号泮宫古早味，芋泥加猪油，内包虾蟹干贝。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f35.food_and_allergens.zhao-shaomai",
+      "tags": [
+        "武汉武昌",
+        "Wuchang, Wuhan",
+        "赵师傅油饼包烧麦",
+        "Master Zhao stuffed flatbread"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_venue_order",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉武昌｜赵师傅油饼包烧麦",
+      "title_en": "Wuchang, Wuhan · Master Zhao stuffed flatbread",
+      "summary_zh": "武汉粮道街139号，油饼内塞四个烧麦，肉种待核。",
+      "summary_en": "At 139 Liangdao Street the guide describes four shaomai inside a fried flatbread. Check the meat type.",
+      "applicability": {
+        "who": "核对店名和取餐地点的旅客",
+        "when": "下单前",
+        "conditions": [
+          "武汉武昌 · 赵师傅油饼包烧麦",
+          "只适用于所列门店、车站或机场区域，实时供应以现场为准"
+        ],
+        "limitations": [
+          "份量或单卖另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“烧麦里的肉是什么？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which meat is in the shaomai?”",
+        "Show staff in Chinese: \"烧麦里的肉是什么？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "份量或单卖另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉武昌",
+        "venue_or_area_en": "Wuchang, Wuhan",
+        "source_scope": "venue_order",
+        "item_zh": "赵师傅油饼包烧麦",
+        "item_en": "Master Zhao stuffed flatbread",
+        "booking_conditions_zh": [
+          "武汉粮道街139号",
+          "油饼内塞四个烧麦，肉种待核"
+        ],
+        "show_staff_zh": "烧麦里的肉是什么？",
+        "staff_question_en": "Which meat is in the shaomai?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "烧麦里的肉是什么"
+        ],
+        "when_zh": "下单前",
+        "related_place_id": "pl_cdx_wuhan_w33f_zhao"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+          "tier": "S1",
+          "publisher": "武汉市商务局",
+          "excerpt": "武汉粮道街139号，油饼内塞四个烧麦，肉种待核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.booking_conditions_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

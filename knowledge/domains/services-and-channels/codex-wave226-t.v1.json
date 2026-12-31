@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave226-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t226.services_channels.jingmai_lost",
+      "domain": "services_channels",
+      "subtopic": "visitor_support",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "景迈山古茶林遗失物品，向哪里问",
+      "title_en": "Lost property at Jingmai Mountain",
+      "summary_zh": "惠民派出所在景迈山景区核心区设景迈山警务室。当地报道列旅游咨询和警情处置，遗失相机时可先询问如何登记和查找。",
+      "summary_en": "Huimin Police Station has a police post in the core area of Jingmai Mountain. The local report describes visitor advice and police assistance. Ask there how to report a missing camera.",
+      "applicability": {
+        "who": "景迈山警务室旅客",
+        "when": "景迈山古茶林遗失物品，向哪里问",
+        "conditions": [
+          "惠民派出所在景迈山景区核心区设景迈山警务室"
+        ],
+        "limitations": [
+          "不能保证寻回或代办补证，未确认开放时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向景区人员问景迈山警务室位置",
+        "说明遗失时间、路线及物品特征"
+      ],
+      "actionable_steps_en": [
+        "Ask staff where the Jingmai Mountain police post is",
+        "Describe when and where you lost the item and what it looks like"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证寻回或代办补证，未确认开放时间"
+      ],
+      "structured_facts": {
+        "scope": "惠民派出所在景迈山景区核心区设景迈山警务室",
+        "rule": "当地报道列旅游咨询和警情处置，遗失相机时可先询问如何登记和查找",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.yncaw.gov.cn/html/2025/jjcz_1015/137566.html",
+          "publisher": "云南长安网",
+          "tier": "S1",
+          "excerpt": "澜沧县公安局惠民派出所在景迈山景区核心区设有景迈山警务室。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景迈山警务室",
+        "惠民派出所",
+        "Jingmai Mountain"
+      ]
+    },
+    {
+      "id": "cdx_t226.services_channels.volunteers",
+      "domain": "services_channels",
+      "subtopic": "visitor_support",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "普洱交通枢纽的行李帮扶能否代存",
+      "title_en": "Baggage assistance at Pu’er transport hubs",
+      "summary_zh": "普洱市2026年国庆假期在火车站、客运站、机场等点位安排志愿者。服务包括购票咨询、客流疏导和行李帮扶。",
+      "summary_en": "Pu’er deployed volunteers at railway stations, coach stations and airports during the 2026 National Day holiday. Services included ticket advice, crowd guidance and baggage assistance.",
+      "applicability": {
+        "who": "普洱志愿服务旅客",
+        "when": "普洱交通枢纽的行李帮扶能否代存",
+        "conditions": [
+          "普洱市2026年国庆假期在火车站、客运站、机场等点位安排志愿者"
+        ],
+        "limitations": [
+          "节日帮扶不能当作常设寄存柜台或日常值守承诺"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到站先问当天志愿服务点是否有人",
+        "若需寄存，另向站方核对专门寄存设施"
+      ],
+      "actionable_steps_en": [
+        "Check for a staffed volunteer point on arrival",
+        "Ask the station separately about luggage storage"
+      ],
+      "pitfalls_or_warnings": [
+        "节日帮扶不能当作常设寄存柜台或日常值守承诺"
+      ],
+      "structured_facts": {
+        "scope": "普洱市2026年国庆假期在火车站、客运站、机场等点位安排志愿者",
+        "rule": "服务包括购票咨询、客流疏导和行李帮扶",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zyshgzb.gov.cn/n1/2026/1014/c462734-40814461.html",
+          "publisher": "中央社会工作部",
+          "tier": "S1",
+          "excerpt": "普洱市2026年国庆假期在火车站、客运站、机场等点位安排志愿者。服务包括购票咨询、客流疏导和行李帮扶。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "普洱志愿服务",
+        "行李帮扶",
+        "Pu’er"
+      ]
+    },
+    {
+      "id": "cdx_t226.services_channels.tongguan",
+      "domain": "services_channels",
+      "subtopic": "visitor_support",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "昆磨高速通关服务区，哪个方向有村口通道",
+      "title_en": "Tongguan service area access to Haiwei and Xiaozhai",
+      "summary_zh": "云南省交通运输厅2026年介绍列磨憨方向通关服务区后方有通道。通道连接墨江县通关镇新武社区海尾和小寨，未确认昆明方向对应通道。",
+      "summary_en": "The transport department describes a path behind the Mohan-bound Tongguan service area to Haiwei and Xiaozhai. Access on the Kunming-bound side is unconfirmed.",
+      "applicability": {
+        "who": "通关服务区旅客",
+        "when": "昆磨高速通关服务区，哪个方向有村口通道",
+        "conditions": [
+          "云南省交通运输厅2026年介绍列磨憨方向通关服务区后方有通道"
+        ],
+        "limitations": [
+          "不能推定昆明方向也能进入或允许车辆直接驶入村寨"
+        ]
+      },
+      "actionable_steps_zh": [
+        "昆明方向先向服务区工作人员确认是否有安全步行通道",
+        "没有明确指引时不要跨越高速公路"
+      ],
+      "actionable_steps_en": [
+        "Ask staff whether there is a pedestrian route on the Kunming-bound side",
+        "Do not cross the expressway to reach the other side"
+      ],
+      "pitfalls_or_warnings": [
+        "不能推定昆明方向也能进入或允许车辆直接驶入村寨"
+      ],
+      "structured_facts": {
+        "scope": "云南省交通运输厅2026年介绍列磨憨方向通关服务区后方有通道",
+        "rule": "通道连接墨江县通关镇新武社区海尾和小寨，未确认昆明方向对应通道",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.yn.gov.cn/xyxw/202606/t20260609_3431268.html",
+          "publisher": "云南省交通运输厅",
+          "tier": "S1",
+          "excerpt": "云南省2026年介绍列昆磨高速通关服务区磨憨方向后方有通道。该通道连接普洱市墨江县通关镇新武社区海尾和小寨。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "通关服务区",
+        "海尾小寨",
+        "Tongguan"
+      ]
+    }
+  ]
+}

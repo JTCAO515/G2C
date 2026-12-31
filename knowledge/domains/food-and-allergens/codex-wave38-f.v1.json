@@ -1,0 +1,925 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave38-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f39.food_and_allergens.pea-squares",
+      "tags": [
+        "腾冲",
+        "Tengchong",
+        "滇滩豌豆粉",
+        "Diantan pea jelly"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲｜滇滩豌豆粉",
+      "title_en": "Tengchong · Diantan pea jelly",
+      "summary_zh": "张嬢嬢摊例将豌豆磨浆熬制，冷却切块后淋卤腐蘸水、芝麻油、蒜水及番茄碎。避芝麻应在调味前询问。",
+      "summary_en": "The stall cooks pea paste, cools and cuts it, then adds fermented tofu dip, sesame oil, garlic water and chopped tomato. Ask before dressing if avoiding sesame.",
+      "applicability": {
+        "who": "在门店查核制作工艺的顾客",
+        "when": "下单前",
+        "conditions": [
+          "腾冲 · 滇滩豌豆粉",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "摊例未说明分装。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能在浇蘸水前先留一份吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Could you set some aside before dressing?”",
+        "Show staff in Chinese: \"能在浇蘸水前先留一份吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "摊例未说明分装。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "腾冲",
+        "venue_or_area_en": "Tengchong",
+        "source_scope": "published_dish",
+        "item_zh": "滇滩豌豆粉",
+        "item_en": "Diantan pea jelly",
+        "documented_components_zh": [
+          "张嬢嬢摊例将豌豆磨浆熬制冷却切块",
+          "淋卤腐蘸水、芝麻油和蒜水"
+        ],
+        "show_staff_zh": "能在浇蘸水前先留一份吗？",
+        "staff_question_en": "Could you set some aside before dressing?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能在浇蘸水前先留一份吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.tengchong.gov.cn/info/13381/5748053.htm",
+          "tier": "S1",
+          "publisher": "腾冲市政府",
+          "excerpt": "张嬢嬢摊例将豌豆磨浆熬制冷却切块，淋卤腐蘸水、芝麻油和蒜水。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f39.food_and_allergens.buckwheat",
+      "tags": [
+        "腾冲",
+        "Tengchong",
+        "滇滩荞米线",
+        "Buckwheat strands"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲｜滇滩荞米线",
+      "title_en": "Tengchong · Buckwheat strands",
+      "summary_zh": "摊例将苦荞磨粉煮熟后压成丝，拌盐、辣椒油、花椒油和香菜，再淋酸水。是否混入米粉或小麦粉需另问。",
+      "summary_en": "The vendor grinds tartary buckwheat, cooks it and presses it into strands. Salt, chilli oil, Sichuan pepper oil, coriander and a sour liquid are added. Ask whether rice or wheat flour is mixed in.",
+      "applicability": {
+        "who": "在门店查核制作工艺的顾客",
+        "when": "下单前",
+        "conditions": [
+          "腾冲 · 滇滩荞米线",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "未核混粉及酸水配料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“荞米线掺米粉或小麦粉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is rice or wheat flour mixed in?”",
+        "Show staff in Chinese: \"荞米线掺米粉或小麦粉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核混粉及酸水配料。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "腾冲",
+        "venue_or_area_en": "Tengchong",
+        "source_scope": "published_dish",
+        "item_zh": "滇滩荞米线",
+        "item_en": "Buckwheat strands",
+        "documented_components_zh": [
+          "摊例将苦荞磨粉煮熟后压成丝",
+          "拌辣椒油和花椒油，再淋酸水"
+        ],
+        "show_staff_zh": "荞米线掺米粉或小麦粉吗？",
+        "staff_question_en": "Is rice or wheat flour mixed in?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "荞米线掺米粉或小麦粉吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.tengchong.gov.cn/info/13381/5748053.htm",
+          "tier": "S1",
+          "publisher": "腾冲市政府",
+          "excerpt": "摊例将苦荞磨粉煮熟后压成丝，拌辣椒油和花椒油，再淋酸水。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f39.food_and_allergens.hard-rice",
+      "tags": [
+        "腾冲",
+        "Tengchong",
+        "滇滩凉粉",
+        "Rice jelly"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲｜滇滩凉粉",
+      "title_en": "Tengchong · Rice jelly",
+      "summary_zh": "滇滩张嬢嬢用本地硬米，前一晚磨细的米粉浆入铁锅熬制。出摊切成薄片，淋红油辣子和本地木瓜酸水，撒葱花。",
+      "summary_en": "The vendor grinds local hard rice the previous evening and cooks the slurry in an iron pot. The white jelly is sliced thinly and served with chilli oil, scallions and a sour liquid made with local 木瓜 fruit.",
+      "applicability": {
+        "who": "在门店查核制作工艺的顾客",
+        "when": "下单前",
+        "conditions": [
+          "腾冲 · 滇滩凉粉",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "仅为摊例。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“凉粉用硬米还是豌豆？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the jelly made from hard rice or peas?”",
+        "Show staff in Chinese: \"凉粉用硬米还是豌豆？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅为摊例。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "腾冲",
+        "venue_or_area_en": "Tengchong",
+        "source_scope": "published_dish",
+        "item_zh": "滇滩凉粉",
+        "item_en": "Rice jelly",
+        "documented_components_zh": [
+          "张嬢嬢示例采用本地硬米",
+          "隔夜磨细的米粉浆入铁锅熬制"
+        ],
+        "show_staff_zh": "凉粉用硬米还是豌豆？",
+        "staff_question_en": "Is the jelly made from hard rice or peas?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "凉粉用硬米还是豌豆"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.tengchong.gov.cn/info/13381/5748053.htm",
+          "tier": "S1",
+          "publisher": "腾冲市政府",
+          "excerpt": "张嬢嬢示例采用本地硬米，隔夜磨细的米粉浆入铁锅熬制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f39.food_and_allergens.dajia",
+      "tags": [
+        "腾冲",
+        "Tengchong",
+        "大救驾",
+        "Stir-fried rice slices"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲｜大救驾",
+      "title_en": "Tengchong · Stir-fried rice slices",
+      "summary_zh": "腾越介绍以大米饵块切菱形薄片泡水，加肉、鸡蛋、番茄、青菜和干辣椒爆炒。",
+      "summary_en": "The Tengyue example soaks diamond-shaped rice slices and stir-fries them with meat, egg, tomato, greens and dried chilli.",
+      "applicability": {
+        "who": "在门店查核制作工艺的顾客",
+        "when": "下单前",
+        "conditions": [
+          "腾冲 · 大救驾",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "肉种及油未说明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“用哪种肉？鸡蛋能不放吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which meat is used? Can you skip egg?”",
+        "Show staff in Chinese: \"用哪种肉？鸡蛋能不放吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "肉种及油未说明。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "腾冲",
+        "venue_or_area_en": "Tengchong",
+        "source_scope": "regional_example",
+        "item_zh": "大救驾",
+        "item_en": "Stir-fried rice slices",
+        "documented_components_zh": [
+          "腾越介绍以大米饵块切菱形薄片泡水",
+          "加肉、鸡蛋、番茄、青菜和干辣椒爆炒"
+        ],
+        "show_staff_zh": "用哪种肉？鸡蛋能不放吗？",
+        "staff_question_en": "Which meat is used? Can you skip egg?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "用哪种肉",
+          "鸡蛋能不放吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://tengchong.gov.cn/info/9617/5127533.htm",
+          "tier": "S1",
+          "publisher": "腾冲市政府",
+          "excerpt": "腾越介绍以大米饵块切菱形薄片泡水，加肉、鸡蛋、番茄、青菜和干辣椒爆炒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f39.food_and_allergens.douhua",
+      "tags": [
+        "腾冲",
+        "Tengchong",
+        "豆花饵丝",
+        "Tofu pudding ersi"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲｜豆花饵丝",
+      "title_en": "Tengchong · Tofu pudding ersi",
+      "summary_zh": "腾越列豆花、酸汤和卤水等版本。清汤示例另有白菜、隔夜高汤、肉末和酥肉。豆花款的汤底和浇头需单独询问。",
+      "summary_en": "Tengyue lists tofu pudding, sour broth and braising liquid variations. The clear soup example uses cabbage, overnight stock, minced meat and crispy meat. Ask separately about the tofu version’s stock and toppings.",
+      "applicability": {
+        "who": "在门店查核制作工艺的顾客",
+        "when": "下单前",
+        "conditions": [
+          "腾冲 · 豆花饵丝",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "豆花款汤底另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“豆花饵丝也用肉汤和肉帽吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the tofu version also use meat stock and toppings?”",
+        "Show staff in Chinese: \"豆花饵丝也用肉汤和肉帽吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "豆花款汤底另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "腾冲",
+        "venue_or_area_en": "Tengchong",
+        "source_scope": "regional_example",
+        "item_zh": "豆花饵丝",
+        "item_en": "Tofu pudding ersi",
+        "documented_components_zh": [
+          "腾越列豆花、酸汤和卤水等饵丝版本",
+          "清汤示例另有高汤、肉末和酥肉"
+        ],
+        "show_staff_zh": "豆花饵丝也用肉汤和肉帽吗？",
+        "staff_question_en": "Does the tofu version also use meat stock and toppings?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "豆花饵丝也用肉汤和肉帽吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://tengchong.gov.cn/info/9617/5127533.htm",
+          "tier": "S1",
+          "publisher": "腾冲市政府",
+          "excerpt": "腾越列豆花、酸汤和卤水等饵丝版本，清汤示例另有高汤、肉末和酥肉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f39.food_and_allergens.pot",
+      "tags": [
+        "腾冲",
+        "Tengchong",
+        "腾冲土锅子",
+        "Tengchong clay pot"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲｜腾冲土锅子",
+      "title_en": "Tengchong · Tengchong clay pot",
+      "summary_zh": "保山市介绍越昌饭店土锅子，锅底用鸡汤、猪骨汤和火腿汤。青菜和芋头铺底吸汤，上层有蛋卷及腊肠。",
+      "summary_en": "The Yuechang restaurant example uses chicken, pork bone and ham broths. Greens and taro soak up stock at the bottom, under egg rolls and sausage.",
+      "applicability": {
+        "who": "在门店查核制作工艺的顾客",
+        "when": "下单前",
+        "conditions": [
+          "腾冲 · 腾冲土锅子",
+          "仅限保山市介绍的越昌饭店做法，其他门店另核。"
+        ],
+        "limitations": [
+          "地方例，逐店另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“芋头已经泡在肉汤里了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Has the taro soaked in meat broth?”",
+        "Show staff in Chinese: \"芋头已经泡在肉汤里了吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "地方例，逐店另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "腾冲",
+        "venue_or_area_en": "Tengchong",
+        "source_scope": "regional_example",
+        "item_zh": "腾冲土锅子",
+        "item_en": "Tengchong clay pot",
+        "documented_components_zh": [
+          "锅底用鸡汤、猪骨汤和火腿汤",
+          "青菜芋头铺底，上层有蛋卷和腊肠"
+        ],
+        "show_staff_zh": "芋头已经泡在肉汤里了吗？",
+        "staff_question_en": "Has the taro soaked in meat broth?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "芋头已经泡在肉汤里了吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.baoshan.gov.cn/info/5730/10346814.htm",
+          "tier": "S1",
+          "publisher": "保山市政府",
+          "excerpt": "锅底用鸡汤、猪骨汤和火腿汤，青菜芋头铺底，上层有蛋卷和腊肠。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f39.food_and_allergens.yuechang",
+      "tags": [
+        "腾冲",
+        "Tengchong",
+        "越昌饭店土锅子",
+        "Yuechang takeaway pot"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲｜越昌饭店土锅子",
+      "title_en": "Tengchong · Yuechang takeaway pot",
+      "summary_zh": "保山市2026年年节报道列越昌饭店土锅子提前预订，到店核对姓名并付款取锅。随锅附鲜汤、蘸料和豆粉。实际安排另核。",
+      "summary_en": "The 2026 holiday report describes pre-ordering, confirming the name and paying at collection. Yuechang provided a bowl of soup, a dip and bean powder. Check the current arrangements.",
+      "applicability": {
+        "who": "在门店查核制作工艺的顾客",
+        "when": "下单前",
+        "conditions": [
+          "腾冲 · 越昌饭店土锅子",
+          "仅限保山市2026年3月发布的年节报道。"
+        ],
+        "limitations": [
+          "仅为年节记录。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今年预订要留姓名吗？蘸料是什么？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Do I need to give a name this year? What is in the dip?”",
+        "Show staff in Chinese: \"今年预订要留姓名吗？蘸料是什么？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅为年节记录。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "腾冲",
+        "venue_or_area_en": "Tengchong",
+        "source_scope": "regional_example",
+        "item_zh": "越昌饭店土锅子",
+        "item_en": "Yuechang takeaway pot",
+        "documented_components_zh": [
+          "年节报道列提前预订并核对姓名取锅",
+          "随锅附鲜汤、蘸料和豆粉"
+        ],
+        "show_staff_zh": "今年预订要留姓名吗？蘸料是什么？",
+        "staff_question_en": "Do I need to give a name this year? What is in the dip?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今年预订要留姓名吗",
+          "蘸料是什么"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.baoshan.gov.cn/info/5730/10346814.htm",
+          "tier": "S1",
+          "publisher": "保山市政府",
+          "excerpt": "年节报道列提前预订并核对姓名取锅，随锅附鲜汤、蘸料和豆粉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f39.food_and_allergens.heshun",
+      "tags": [
+        "腾冲",
+        "Tengchong",
+        "和顺稀豆粉饵丝",
+        "Heshun pea gravy noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲｜和顺稀豆粉饵丝",
+      "title_en": "Tengchong · Heshun pea gravy noodles",
+      "summary_zh": "小菜街早市例以稀豆粉浇饵丝，撒葱花和花生碎，另配油条。",
+      "summary_en": "The morning market example pours pea gravy over rice strands and adds scallions, peanuts and a fried dough stick.",
+      "applicability": {
+        "who": "在门店查核制作工艺的顾客",
+        "when": "下单前",
+        "conditions": [
+          "腾冲 · 和顺稀豆粉饵丝",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不保证可免加。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“花生碎能在撒之前省掉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you skip the crushed peanuts before serving?”",
+        "Show staff in Chinese: \"花生碎能在撒之前省掉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证可免加。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "腾冲",
+        "venue_or_area_en": "Tengchong",
+        "source_scope": "regional_example",
+        "item_zh": "和顺稀豆粉饵丝",
+        "item_en": "Heshun pea gravy noodles",
+        "documented_components_zh": [
+          "小菜街早市例以稀豆粉浇饵丝",
+          "撒葱花和花生碎，另配油条"
+        ],
+        "show_staff_zh": "花生碎能在撒之前省掉吗？",
+        "staff_question_en": "Can you skip the crushed peanuts before serving?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "花生碎能在撒之前省掉吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ynxc.gov.cn/html/2026/wenwuhewenhuayichanbaohuzuoyong_0930/3039191.html",
+          "tier": "S1",
+          "publisher": "云南省委宣传部",
+          "excerpt": "小菜街早市例以稀豆粉浇饵丝，撒葱花和花生碎，另配油条。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f39.food_and_allergens.sapie",
+      "tags": [
+        "腾冲",
+        "Tengchong",
+        "傣族撒撇",
+        "Dai sapie"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲｜傣族撒撇",
+      "title_en": "Tengchong · Dai sapie",
+      "summary_zh": "腾冲赶集示例以小米辣、韭菜、柠檬和山泉水调蘸水，细米线另配干巴肉丝与脆猪皮。",
+      "summary_en": "The market example uses chilli, chives, lemon and spring water in the dip. The rice noodles are served with shredded dried meat and crispy pork skin.",
+      "applicability": {
+        "who": "在门店查核制作工艺的顾客",
+        "when": "下单前",
+        "conditions": [
+          "腾冲 · 傣族撒撇",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不推定其他撒撇配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“蘸水里有肉吗？米线上有猪皮吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is meat in the dip? Is there pork skin on the noodles?”",
+        "Show staff in Chinese: \"蘸水里有肉吗？米线上有猪皮吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定其他撒撇配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "腾冲",
+        "venue_or_area_en": "Tengchong",
+        "source_scope": "regional_example",
+        "item_zh": "傣族撒撇",
+        "item_en": "Dai sapie",
+        "documented_components_zh": [
+          "腾冲赶集示例以小米辣、韭菜、柠檬调蘸水",
+          "细米线另配干巴肉丝与脆猪皮"
+        ],
+        "show_staff_zh": "蘸水里有肉吗？米线上有猪皮吗？",
+        "staff_question_en": "Is meat in the dip? Is there pork skin on the noodles?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "蘸水里有肉吗",
+          "米线上有猪皮吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.tengchong.gov.cn/info/9529/4181433.htm",
+          "tier": "S1",
+          "publisher": "腾冲市政府",
+          "excerpt": "腾冲赶集示例以小米辣、韭菜、柠檬调蘸水，细米线另配干巴肉丝与脆猪皮。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f39.food_and_allergens.yuyu",
+      "tags": [
+        "呼和浩特武川",
+        "Wuchuan",
+        "武川莜面鱼鱼",
+        "Wuchuan oat noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "hohhot"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "呼和浩特武川｜武川莜面鱼鱼",
+      "title_en": "Wuchuan · Wuchuan oat noodles",
+      "summary_zh": "莜面鱼鱼形状圆润细长，可配羊肉土豆热汤或黄瓜水萝卜凉汤。",
+      "summary_en": "The elongated oat noodles may come with hot lamb and potato broth or cold cucumber and radish soup.",
+      "applicability": {
+        "who": "在门店查核制作工艺的顾客",
+        "when": "下单前",
+        "conditions": [
+          "呼和浩特武川 · 武川莜面鱼鱼",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "凉汤完整配方未明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“凉汤有没有肉汤或动物油？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the cold soup contain meat stock or animal fat?”",
+        "Show staff in Chinese: \"凉汤有没有肉汤或动物油？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "凉汤完整配方未明。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "呼和浩特武川",
+        "venue_or_area_en": "Wuchuan",
+        "source_scope": "regional_example",
+        "item_zh": "武川莜面鱼鱼",
+        "item_en": "Wuchuan oat noodles",
+        "documented_components_zh": [
+          "莜面鱼鱼形状圆润细长",
+          "可配羊肉土豆热汤或黄瓜水萝卜凉汤"
+        ],
+        "show_staff_zh": "凉汤有没有肉汤或动物油？",
+        "staff_question_en": "Does the cold soup contain meat stock or animal fat?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "凉汤有没有肉汤或动物油"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.wuchuan.gov.cn/dtzx/bmxzdt/202605/t20260525_2008134.html",
+          "tier": "S1",
+          "publisher": "武川县政府",
+          "excerpt": "莜面鱼鱼形状圆润细长，可配羊肉土豆热汤或黄瓜水萝卜凉汤。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f39.food_and_allergens.wowo",
+      "tags": [
+        "呼和浩特武川",
+        "Wuchuan",
+        "武川莜面窝窝",
+        "Wuchuan oat rolls"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "hohhot"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "呼和浩特武川｜武川莜面窝窝",
+      "title_en": "Wuchuan · Wuchuan oat rolls",
+      "summary_zh": "武川县的莜面制作介绍列温水和面、揉醒、手工塑形及旺火快蒸，窝窝是其中一种造型。",
+      "summary_en": "Wuchuan’s oat noodle guide describes mixing with warm water, kneading and resting the dough, shaping it by hand and steaming it quickly over high heat. Wowo is one of the shapes.",
+      "applicability": {
+        "who": "在门店查核制作工艺的顾客",
+        "when": "下单前",
+        "conditions": [
+          "呼和浩特武川 · 武川莜面窝窝",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "仅限武川地方介绍。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“莜面有没有掺小麦？汤是另放的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is wheat mixed into the oats? Is broth served separately?”",
+        "Show staff in Chinese: \"莜面有没有掺小麦？汤是另放的吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限武川地方介绍。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "呼和浩特武川",
+        "venue_or_area_en": "Wuchuan",
+        "source_scope": "regional_example",
+        "item_zh": "武川莜面窝窝",
+        "item_en": "Wuchuan oat rolls",
+        "documented_components_zh": [
+          "温水和面、揉醒、手工塑形",
+          "旺火快蒸"
+        ],
+        "show_staff_zh": "莜面有没有掺小麦？汤是另放的吗？",
+        "staff_question_en": "Is wheat mixed into the oats? Is broth served separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "莜面有没有掺小麦",
+          "汤是另放的吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.wuchuan.gov.cn/dtzx/bmxzdt/202606/t20260615_2013657.html",
+          "tier": "S1",
+          "publisher": "武川县政府",
+          "excerpt": "武川莜面手工塑形、旺火快蒸，窝窝为其中一种造型。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

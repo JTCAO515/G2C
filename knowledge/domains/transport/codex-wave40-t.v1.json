@@ -1,0 +1,620 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave40-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t41.transport.mohan_bus",
+      "domain": "transport",
+      "subtopic": "border_transport",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "磨憨到磨丁站还有公路班线",
+      "title_en": "Mohan to Boten by road",
+      "summary_zh": "中老公交化国际客运班线连接磨憨火车站和磨丁火车站。中途可在两国口岸停靠补员，须另核实际乘车点。",
+      "summary_en": "The international bus links Mohan and Boten railway stations and can pick up at border points. Confirm the actual stop.",
+      "applicability": {
+        "who": "磨憨火车站旅客",
+        "when": "磨憨到磨丁站还有公路班线",
+        "conditions": [
+          "中老公交化国际客运班线连接磨憨火车站和磨丁火车站"
+        ],
+        "limitations": [
+          "不代判过境"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核班线和证件",
+        "问承运人上车处"
+      ],
+      "actionable_steps_en": [
+        "Check travel documents",
+        "Confirm pickup"
+      ],
+      "pitfalls_or_warnings": [
+        "不代判过境"
+      ],
+      "structured_facts": {
+        "scope": "中老公交化国际客运班线连接磨憨火车站和磨丁火车站",
+        "rule": "中途可在两国口岸停靠补员，须另核实际乘车点"
+      },
+      "sources": [
+        {
+          "url": "https://kmtb.mofcom.gov.cn/dmnyjm/art/2025/art_6bc3d69ce16940d799ce264daf992acc.html",
+          "publisher": "商务部驻昆明特派员办事处",
+          "tier": "S1",
+          "excerpt": "中老公交化国际客运班线连接磨憨火车站和磨丁火车站。中途可在两国口岸停靠补员，须另核实际乘车点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "磨憨火车站",
+        "磨丁火车站"
+      ]
+    },
+    {
+      "id": "cdx_t41.transport.yanji_bus",
+      "domain": "transport",
+      "subtopic": "border_transport",
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "延吉国际客车途经哪两处口岸",
+      "title_en": "Yanji coach border points",
+      "summary_zh": "延吉往符拉迪沃斯托克国际班线经珲春口岸及俄方克拉斯基诺。由延边东北亚客运集团与俄方公司共同运营。",
+      "summary_en": "The Yanji–Vladivostok coach crosses at Hunchun and Kraskino. Yanbian Northeast Asia Passenger Transport and a Russian operator run it jointly.",
+      "applicability": {
+        "who": "延吉旅客",
+        "when": "延吉国际客车途经哪两处口岸",
+        "conditions": [
+          "延吉往符拉迪沃斯托克国际班线经珲春口岸及俄方克拉斯基诺"
+        ],
+        "limitations": [
+          "不保证通关"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向承运方核乘车地点",
+        "核口岸资格"
+      ],
+      "actionable_steps_en": [
+        "Confirm pickup",
+        "Check border eligibility"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证通关"
+      ],
+      "structured_facts": {
+        "scope": "延吉往符拉迪沃斯托克国际班线经珲春口岸及俄方克拉斯基诺",
+        "rule": "由延边东北亚客运集团与俄方公司共同运营"
+      },
+      "sources": [
+        {
+          "url": "https://www.jl.gov.cn/yaowen/202507/t20250714_3481811.html",
+          "publisher": "吉林省政府",
+          "tier": "S1",
+          "excerpt": "延吉往符拉迪沃斯托克国际班线经珲春口岸及俄方克拉斯基诺。由延边东北亚客运集团与俄方公司共同运营。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "延吉",
+        "珲春口岸",
+        "符拉迪沃斯托克"
+      ]
+    },
+    {
+      "id": "cdx_t41.transport.hc_bus",
+      "domain": "transport",
+      "subtopic": "border_transport",
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "珲春短途直通车能到海参崴吗",
+      "title_en": "Hunchun short cross-border coach",
+      "summary_zh": "珲春直通车公布终点为克拉斯基诺口岸城市。去符拉迪沃斯托克另有国际客运班线，须区分票面终点。",
+      "summary_en": "The short service goes to Kraskino. Vladivostok has a separate international coach route. Check the final destination.",
+      "applicability": {
+        "who": "珲春旅客",
+        "when": "珲春短途直通车能到海参崴吗",
+        "conditions": [
+          "珲春直通车公布终点为克拉斯基诺口岸城市"
+        ],
+        "limitations": [
+          "不保证续程"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核站名",
+        "查后段"
+      ],
+      "actionable_steps_en": [
+        "Read destination",
+        "Verify onward transport"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证续程"
+      ],
+      "structured_facts": {
+        "scope": "珲春直通车公布终点为克拉斯基诺口岸城市",
+        "rule": "去符拉迪沃斯托克另有国际客运班线，须区分票面终点"
+      },
+      "sources": [
+        {
+          "url": "https://www.jl.gov.cn/yaowen/202503/t20250328_3422029.html",
+          "publisher": "吉林省政府",
+          "tier": "S1",
+          "excerpt": "珲春直通车公布终点为克拉斯基诺口岸城市。去符拉迪沃斯托克另有国际客运班线，须区分票面终点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "珲春",
+        "克拉斯基诺"
+      ]
+    },
+    {
+      "id": "cdx_t41.transport.hyw_walk",
+      "domain": "transport",
+      "subtopic": "border_transport",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "香园围接人可否进禁区",
+      "title_en": "Meeting someone at Heung Yuen Wai",
+      "summary_zh": "香园围过境旅客须有有效旅行证件，非过境者进入禁区须持有效禁区通行证。口岸为人车直达管制站，接人先约公共区域。",
+      "summary_en": "Crossing travellers need valid documents. Non-crossing visitors require a permit for restricted areas. Arrange pickup in a public area.",
+      "applicability": {
+        "who": "香园围旅客",
+        "when": "香园围接人可否进禁区",
+        "conditions": [
+          "香园围过境旅客须有有效旅行证件，非过境者进入禁区须持有效禁区通行证"
+        ],
+        "limitations": [
+          "不代判许可"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问现场人员",
+        "约公共点"
+      ],
+      "actionable_steps_en": [
+        "Ask staff",
+        "Arrange public meeting"
+      ],
+      "pitfalls_or_warnings": [
+        "不代判许可"
+      ],
+      "structured_facts": {
+        "scope": "香园围过境旅客须有有效旅行证件，非过境者进入禁区须持有效禁区通行证",
+        "rule": "口岸为人车直达管制站，接人先约公共区域"
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/tc/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_heung_yuen_wai_control_point/",
+          "publisher": "香港运输署",
+          "tier": "S1",
+          "excerpt": "香园围过境旅客须有有效旅行证件，非过境者进入禁区须持有效禁区通行证。"
+        },
+        {
+          "url": "https://www.immd.gov.hk/hks/contactus/control_points.html",
+          "publisher": "香港入境事务处",
+          "tier": "S1",
+          "excerpt": "口岸为人车直达管制站，接人先约公共区域。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "香园围",
+        "禁区通行证"
+      ]
+    },
+    {
+      "id": "cdx_t41.transport.hyw_car",
+      "domain": "transport",
+      "subtopic": "border_transport",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "香园围私家车接人预约",
+      "title_en": "Parking at Heung Yuen Wai",
+      "summary_zh": "驾私家车前往香园围须先网上预约公众停车位。运输署建议沿香园围公路前往。",
+      "summary_en": "Reserve public parking online before driving to Heung Yuen Wai. The transport department suggests Heung Yuen Wai Highway.",
+      "applicability": {
+        "who": "香园围旅客",
+        "when": "香园围私家车接人预约",
+        "conditions": [
+          "驾私家车前往香园围须先网上预约公众停车位"
+        ],
+        "limitations": [
+          "不保证有位"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查停车预约",
+        "核接人地点"
+      ],
+      "actionable_steps_en": [
+        "Check parking",
+        "Confirm meeting point"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证有位"
+      ],
+      "structured_facts": {
+        "scope": "驾私家车前往香园围须先网上预约公众停车位",
+        "rule": "运输署建议沿香园围公路前往"
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/tc/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_heung_yuen_wai_control_point/",
+          "publisher": "香港运输署",
+          "tier": "S1",
+          "excerpt": "驾私家车前往香园围须先网上预约公众停车位。运输署建议沿香园围公路前往。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "香园围",
+        "公众停车场"
+      ]
+    },
+    {
+      "id": "cdx_t41.transport.hyw_fan",
+      "domain": "transport",
+      "subtopic": "border_transport",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香园围回上水哪个站",
+      "title_en": "Heung Yuen Wai to Sheung Shui",
+      "summary_zh": "城巴B7列上水宝运路，含粉岭站短途班次。专线小巴59S列上水站，核车头终点。",
+      "summary_en": "Citybus B7 lists Po Wan Road with some short runs to Fanling. Minibus 59S lists Sheung Shui Station.",
+      "applicability": {
+        "who": "香园围旅客",
+        "when": "香园围回上水哪个站",
+        "conditions": [
+          "城巴B7列上水宝运路，含粉岭站短途班次"
+        ],
+        "limitations": [
+          "不保证每班直达"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核终点",
+        "问司机是否到站"
+      ],
+      "actionable_steps_en": [
+        "Check destination",
+        "Ask driver"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每班直达"
+      ],
+      "structured_facts": {
+        "scope": "城巴B7列上水宝运路，含粉岭站短途班次",
+        "rule": "专线小巴59S列上水站，核车头终点"
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/tc/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_heung_yuen_wai_control_point/",
+          "publisher": "香港运输署",
+          "tier": "S1",
+          "excerpt": "城巴B7列上水宝运路，含粉岭站短途班次。专线小巴59S列上水站，核车头终点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "香园围",
+        "城巴B7",
+        "59S"
+      ]
+    },
+    {
+      "id": "cdx_t41.transport.hyw_taxi",
+      "domain": "transport",
+      "subtopic": "border_transport",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "香园围预约的士到哪等",
+      "title_en": "Booked taxis at Heung Yuen Wai",
+      "summary_zh": "运输署列香园围10个车队的士专属停车处。现场展示车队预约二维码，按订单核上车处。",
+      "summary_en": "The department lists ten dedicated fleet taxi bays with booking QR codes. Confirm the pickup point in your booking.",
+      "applicability": {
+        "who": "香园围旅客",
+        "when": "香园围预约的士到哪等",
+        "conditions": [
+          "运输署列香园围10个车队的士专属停车处"
+        ],
+        "limitations": [
+          "不保证接单"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找车队标识",
+        "核车牌"
+      ],
+      "actionable_steps_en": [
+        "Find fleet signs",
+        "Verify vehicle"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证接单"
+      ],
+      "structured_facts": {
+        "scope": "运输署列香园围10个车队的士专属停车处",
+        "rule": "现场展示车队预约二维码，按订单核上车处"
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/tc/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_heung_yuen_wai_control_point/",
+          "publisher": "香港运输署",
+          "tier": "S1",
+          "excerpt": "运输署列香园围10个车队的士专属停车处。现场展示车队预约二维码，按订单核上车处。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "香园围",
+        "的士车队"
+      ]
+    },
+    {
+      "id": "cdx_t41.transport.mo_train",
+      "domain": "transport",
+      "subtopic": "border_transport",
+      "cities": [
+        "macau",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "澳门轻轨横琴站到离境大厅",
+      "title_en": "Macao LRT to Hengqin departures",
+      "summary_zh": "澳门轻轨横琴线从莲花站到澳门口岸区地下横琴站。经电梯或扶梯出站步行至离境大堂，反向莲花站可转氹仔线。",
+      "summary_en": "The Macao LRT runs from Lotus to underground Hengqin in the Macao port zone. Use the lift or escalator to departures. Return via Lotus for Taipa Line.",
+      "applicability": {
+        "who": "澳门轻轨旅客",
+        "when": "澳门轻轨横琴站到离境大厅",
+        "conditions": [
+          "澳门轻轨横琴线从莲花站到澳门口岸区地下横琴站"
+        ],
+        "limitations": [
+          "不代判入境"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核轻轨系统",
+        "按离境指引走"
+      ],
+      "actionable_steps_en": [
+        "Check system",
+        "Follow departures signs"
+      ],
+      "pitfalls_or_warnings": [
+        "不代判入境"
+      ],
+      "structured_facts": {
+        "scope": "澳门轻轨横琴线从莲花站到澳门口岸区地下横琴站",
+        "rule": "经电梯或扶梯出站步行至离境大堂，反向莲花站可转氹仔线"
+      },
+      "sources": [
+        {
+          "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N24Kdg8NLI",
+          "publisher": "澳门新闻局",
+          "tier": "S1",
+          "excerpt": "澳门轻轨横琴线从莲花站到澳门口岸区地下横琴站。经电梯或扶梯出站步行至离境大堂，反向莲花站可转氹仔线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "澳门轻轨",
+        "横琴线",
+        "莲花站"
+      ]
+    },
+    {
+      "id": "cdx_t41.transport.mo_pickup",
+      "domain": "transport",
+      "subtopic": "border_transport",
+      "cities": [
+        "macau",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "横琴澳门侧轻型车上客",
+      "title_en": "Macao-side car pickup at Hengqin",
+      "summary_zh": "澳门口岸区交通平台在二层，2026年5月起公布A车道旁新增轻型车上客区。A车道为随车人员上客区，跨境巴士另有指定区。",
+      "summary_en": "The Macao port platform is on level 2. New private car pickup space was announced beside lane A in May 2026. Lane A serves accompanying passengers. Cross-border buses have separate bays.",
+      "applicability": {
+        "who": "横琴口岸澳门口岸区旅客",
+        "when": "横琴澳门侧轻型车上客",
+        "conditions": [
+          "澳门口岸区交通平台在二层，2026年5月起公布A车道旁新增轻型车上客区"
+        ],
+        "limitations": [
+          "不保证车位"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核车辆类型",
+        "依现场标牌走"
+      ],
+      "actionable_steps_en": [
+        "Identify vehicle type",
+        "Follow signs"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证车位"
+      ],
+      "structured_facts": {
+        "scope": "澳门口岸区交通平台在二层，2026年5月起公布A车道旁新增轻型车上客区",
+        "rule": "A车道为随车人员上客区，跨境巴士另有指定区"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.mo/zh-hans/news/904543/?noredirect=zh_hans",
+          "publisher": "澳门交通事务局",
+          "tier": "S1",
+          "excerpt": "澳门口岸区交通平台在二层，2026年5月起公布A车道旁新增轻型车上客区。A车道为随车人员上客区，跨境巴士另有指定区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "横琴口岸澳门口岸区",
+        "A车道"
+      ]
+    },
+    {
+      "id": "cdx_t41.transport.shatou",
+      "domain": "transport",
+      "subtopic": "border_transport",
+      "cities": [
+        "hong_kong",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "沙头角旅检暂停如何改查",
+      "title_en": "Sha Tau Kok suspension",
+      "summary_zh": "香港入境处列沙头角通关暂停至另行公布。文锦渡另列独立管制站，公布办公时间为7时至22时，须核交通和旅客资格。",
+      "summary_en": "Hong Kong lists Sha Tau Kok as suspended until further notice. Man Kam To is a separate control point with published hours of 07:00–22:00. Confirm transport and traveller eligibility.",
+      "applicability": {
+        "who": "沙头角旅客",
+        "when": "沙头角旅检暂停如何改查",
+        "conditions": [
+          "香港入境处列沙头角通关暂停至另行公布"
+        ],
+        "limitations": [
+          "不代判放行"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核最新公告",
+        "向承运人问替代"
+      ],
+      "actionable_steps_en": [
+        "Check latest notice",
+        "Ask operator"
+      ],
+      "pitfalls_or_warnings": [
+        "不代判放行"
+      ],
+      "structured_facts": {
+        "scope": "香港入境处列沙头角通关暂停至另行公布",
+        "rule": "文锦渡另列独立管制站，公布办公时间7时至22时，须核交通和旅客资格"
+      },
+      "sources": [
+        {
+          "url": "https://www.immd.gov.hk/hks/contactus/control_points.html",
+          "publisher": "香港入境事务处",
+          "tier": "S1",
+          "excerpt": "香港入境处列沙头角通关暂停至另行公布。文锦渡另列独立管制站，须核交通和旅客资格。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "沙头角",
+        "文锦渡"
+      ]
+    }
+  ]
+}

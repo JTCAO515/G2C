@@ -1,0 +1,746 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave34-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r35.services_channels.sz-apply",
+      "domain": "services_channels",
+      "subtopic": "记录证明",
+      "tags": [
+        "记录证明",
+        "深圳外籍申请人",
+        "出入境"
+      ],
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳外籍申请人网上找不到无犯罪记录证明",
+      "title_en": "Shenzhen police record enquiries for foreign residents",
+      "summary_zh": "深圳指南列在中国境内居留180天及以上的外国人向市公安局出入境管理局申请，暂不能网上办理。",
+      "summary_en": "The Shenzhen guide directs foreigners resident in China for at least 180 days to the city exit-entry bureau. Online filing is unavailable in this guide.",
+      "applicability": {
+        "who": "深圳外籍申请人",
+        "when": "深圳外籍申请人网上找不到无犯罪记录证明",
+        "conditions": [
+          "深圳指南列在中国境内居留180天及以上的外国人向市公安局出入境管理局申请，暂不能网上办理。"
+        ],
+        "limitations": [
+          "不凭累计旅游天数判断资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带现持护照、申请时段的护照资料和临时住宿登记，赴市公安局出入境服务大厅。使用永久居留证件时先向12367核实。",
+        "「请核实我的居留记录是否符合。」"
+      ],
+      "actionable_steps_en": [
+        "Bring your current passport, passport details for the period requested and temporary accommodation registration to the municipal exit-entry service hall. Check with 12367 if using permanent residence ID.",
+        "“Does my stay qualify?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不凭累计旅游天数判断资格。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "外国人暂不能网上办理",
+        "procedure": "市公安出入境管理局核实居留条件"
+      },
+      "sources": [
+        {
+          "url": "https://www.szft.gov.cn/ftxx/xwdt/bmgzdt/content/post_12273191.html",
+          "publisher": "深圳市福田区政府",
+          "tier": "S1",
+          "excerpt": "外国人向市出入境管理局申请，列180天及以上及临时住宿登记，暂不能网上办理。"
+        },
+        {
+          "url": "https://ga.sz.gov.cn/gkmlpt/content/10/10776/post_10776952.html",
+          "publisher": "深圳市公安局",
+          "tier": "S1",
+          "excerpt": "外国人赴市公安局出入境服务大厅，持现用护照、查询时段的护照信息和住宿登记，咨询12367。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r35.services_channels.sz-delivery",
+      "domain": "services_channels",
+      "subtopic": "证明取件",
+      "tags": [
+        "证明取件",
+        "深圳证明申请人",
+        "邮递"
+      ],
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳无犯罪记录证明寄到境外吗",
+      "title_en": "Receiving a Shenzhen record certificate remotely",
+      "summary_zh": "深圳公开指南列个人邮箱、邮政速递和现场领取，邮寄范围写全国。",
+      "summary_en": "Shenzhen lists personal email, domestic post and collection in person.",
+      "applicability": {
+        "who": "深圳证明申请人",
+        "when": "深圳无犯罪记录证明寄到境外吗",
+        "conditions": [
+          "深圳公开指南列个人邮箱、邮政速递和现场领取，邮寄范围写全国。"
+        ],
+        "limitations": [
+          "境外邮寄及外籍申请人具体选项未确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离境前问能否用个人邮箱及目的机构是否接受。",
+        "「我离境后还能收到电子件吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check email availability and acceptance with the recipient before departure.",
+        "“Can I receive the file after departure?”"
+      ],
+      "pitfalls_or_warnings": [
+        "境外邮寄及外籍申请人具体选项未确认。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "指南列个人邮箱及现场领取",
+        "procedure": "邮寄只证实国内"
+      },
+      "sources": [
+        {
+          "url": "https://www.szft.gov.cn/ftxx/xwdt/bmgzdt/content/post_12273191.html",
+          "publisher": "深圳市福田区政府",
+          "tier": "S1",
+          "excerpt": "列个人邮箱、国内邮政及现场领取。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r35.services_channels.sz-collect",
+      "domain": "services_channels",
+      "subtopic": "代领证明",
+      "tags": [
+        "代领证明",
+        "深圳证明申请人",
+        "受理回执"
+      ],
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳无犯罪证明已受理后朋友代取",
+      "title_en": "Proxy collection after Shenzhen intake",
+      "summary_zh": "深圳公安2018年问答列代领材料为业务受理回执单及代领人身份证件。先向原出证窗口确认现行代领要求。",
+      "summary_en": "A 2018 Shenzhen police Q&A lists the receipt and collector’s ID. Confirm current proxy collection requirements with the issuing desk first.",
+      "applicability": {
+        "who": "深圳证明申请人",
+        "when": "深圳无犯罪证明已受理后朋友代取",
+        "conditions": [
+          "深圳公安问答列代领材料为业务受理回执单及代领人身份证件。"
+        ],
+        "limitations": [
+          "仅指已受理后的代领。新系统下外籍申请人委托朋友领取的条件须向出证窗口核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到出证窗口先核受理回执及证件形式。",
+        "「朋友能凭这份回执领吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check document format with the issuing desk.",
+        "“Can my friend collect with this receipt?”"
+      ],
+      "pitfalls_or_warnings": [
+        "只限已受理取件，不适用代申请。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "受理回执及代领人证件",
+        "procedure": "到出证窗口"
+      },
+      "sources": [
+        {
+          "url": "https://ga.sz.gov.cn/szsgajgkml/szsgajgkml/zxft/content/post_5460863.html",
+          "publisher": "深圳市公安局",
+          "tier": "S1",
+          "excerpt": "代领带回执和代领人证件到出证窗口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r35.services_channels.sz-gap",
+      "domain": "services_channels",
+      "subtopic": "记录缺口",
+      "tags": [
+        "记录缺口",
+        "深圳外籍申请人",
+        "住宿登记"
+      ],
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳住宿登记缺一段怎样核对证明范围",
+      "title_en": "Gaps in Shenzhen accommodation registration",
+      "summary_zh": "深圳公安2018年问答称，住宿登记有空缺时只证明已登记期间，逾期不补登记。当前个案范围先向出入境部门核实。",
+      "summary_en": "A 2018 Shenzhen police Q&A says only periods with accommodation registration are covered and registration cannot be backdated. Confirm the current scope with exit-entry authorities.",
+      "applicability": {
+        "who": "深圳外籍申请人",
+        "when": "深圳住宿登记缺一段怎样核对证明范围",
+        "conditions": [
+          "深圳公安问答称登记有空缺时只出具办理住宿登记期间的无犯罪记录证明，逾期不补登记。"
+        ],
+        "limitations": [
+          "旧问答仅作核实线索，实际以受理机关为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对登记日期和受理范围。",
+        "「请帮我核对哪些日期有登记。」"
+      ],
+      "actionable_steps_en": [
+        "Check the recorded dates and scope.",
+        "“Which dates are registered?”"
+      ],
+      "pitfalls_or_warnings": [
+        "旧问答仅作核实线索，实际以受理机关为准。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "逾期不补登记",
+        "procedure": "仅已登记期间"
+      },
+      "sources": [
+        {
+          "url": "https://ga.sz.gov.cn/szsgajgkml/szsgajgkml/zxft/content/post_5460863.html",
+          "publisher": "深圳市公安局",
+          "tier": "S1",
+          "excerpt": "登记缺口只出具已登记期间，逾期不补。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r35.services_channels.sz-agent",
+      "domain": "services_channels",
+      "subtopic": "代理资格",
+      "tags": [
+        "代理资格",
+        "深圳证明申请人",
+        "委托书"
+      ],
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳外籍申请人委托朋友或亲属申办无犯罪记录证明",
+      "title_en": "Shenzhen police certificates for foreign applicants using a representative",
+      "summary_zh": "深圳公安对外国人委托代办要求经公证的委托书。朋友与亲属均应按此核实。境外公证书另核领事认证或附加证明书及翻译要求。",
+      "summary_en": "Shenzhen police require a notarised authorisation for foreign applicants using a representative. Check the same requirement for friends and relatives. Overseas documents need additional authentication and translation checks.",
+      "applicability": {
+        "who": "深圳外籍申请人",
+        "when": "委托朋友或亲属代办无犯罪记录证明",
+        "conditions": [
+          "外籍申请人委托他人在深圳代办无犯罪记录证明，深圳公安要求经公证的委托书。"
+        ],
+        "limitations": [
+          "不能将深户个案的直系亲属材料规则套用到外籍申请人。境外文件先核签发国和公约生效情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向出入境部门核实双方有效证件原件及辅助材料。境外公证书须核实附加证明书或领事认证，另备有资质翻译公司译件及营业执照复印件。",
+        "「我的代理人是朋友，需哪种公证？」"
+      ],
+      "actionable_steps_en": [
+        "Confirm both parties’ original IDs and supporting documents. For overseas notarisation, check whether an apostille or consular legalisation applies. Prepare a qualified translation company’s translation and a copy of its business licence.",
+        "“What authorization does a friend need?”"
+      ],
+      "pitfalls_or_warnings": [
+        "境外文书需按签发地核实附加证明书或认证要求，不能以照片替代原件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "外籍申请人委托代办需要经公证的委托书",
+        "procedure": "境外公证书另核认证或附加证明书及翻译材料"
+      },
+      "sources": [
+        {
+          "url": "https://ga.sz.gov.cn/JMHD/YWZSK/CRJGL_ZS/content/post_11707459.html",
+          "publisher": "深圳市公安局",
+          "tier": "S1",
+          "excerpt": "外国人委托代办须经公证的委托书，境外文书按签发国及公约生效情况核实认证或附加证明书及翻译要求。"
+        },
+        {
+          "url": "https://www.szft.gov.cn/ftxx/xwdt/bmgzdt/content/post_12273191.html",
+          "publisher": "深圳市福田区政府",
+          "tier": "S1",
+          "excerpt": "特殊情况代办需双方证件及原件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r35.services_channels.sh-notarise",
+      "domain": "services_channels",
+      "subtopic": "证明公证",
+      "tags": [
+        "证明公证",
+        "上海外籍申请人",
+        "旧护照"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海无犯罪记录公证为何还要旧护照",
+      "title_en": "Old passports for a Shanghai notarisation",
+      "summary_zh": "上海司法局列现护照及反映居留时间的旧护照，另备临时住宿登记。",
+      "summary_en": "Shanghai lists current and earlier passports showing residence and temporary accommodation records.",
+      "applicability": {
+        "who": "上海外籍申请人",
+        "when": "上海无犯罪记录公证为何还要旧护照",
+        "conditions": [
+          "上海司法局列现护照及反映居留时间的旧护照，另备临时住宿登记。"
+        ],
+        "limitations": [
+          "旧证缺失应先问公证处，未确认替代物。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在居住地或工作地问公证机构，在职或在读分别备相应证明。",
+        "「我换过护照，需要提交旧证吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask a notary in your place of residence or work about employment or study evidence.",
+        "“Do you need my previous passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "旧证缺失应先问公证处，未确认替代物。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "现旧护照证明居留时间",
+        "procedure": "居住或工作地公证，备住宿登记"
+      },
+      "sources": [
+        {
+          "url": "https://sfj.sh.gov.cn/zsk_gzgl/20251011/8c4add8911d94ba891fcc3e10d61c5b0.html",
+          "publisher": "上海市司法局",
+          "tier": "S1",
+          "excerpt": "居住或工作地公证，现旧护照及住宿登记，工作或在读证明按条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r35.services_channels.sh-step",
+      "domain": "services_channels",
+      "subtopic": "先取证明",
+      "tags": [
+        "先取证明",
+        "上海外籍申请人",
+        "无犯罪记录"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海先找公证处还是公安取无犯罪记录证明",
+      "title_en": "Police certificate before notarisation in Shanghai",
+      "summary_zh": "上海司法局指引中在中国居留180天及以上的外国人，向居住地县级以上公安出入境申请证明。",
+      "summary_en": "For foreigners resident at least 180 days in China the Shanghai guide directs applicants to local county-level or higher exit-entry police.",
+      "applicability": {
+        "who": "上海外籍申请人",
+        "when": "上海先找公证处还是公安取无犯罪记录证明",
+        "conditions": [
+          "上海司法局指引中在中国居留180天及以上的外国人，向居住地县级以上公安出入境申请证明。"
+        ],
+        "limitations": [
+          "不推定任何短期游客可办。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将证明提交公证机构，核对个案材料。",
+        "「我需要先到哪家出入境部门申请？」"
+      ],
+      "actionable_steps_en": [
+        "Submit the certificate to the notary.",
+        "“Which police office should I approach first?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定任何短期游客可办。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "先向居住地县级以上公安出入境申请",
+        "procedure": "再交公证机构"
+      },
+      "sources": [
+        {
+          "url": "https://sfj.sh.gov.cn/zsk_gzgl/20251011/8c4add8911d94ba891fcc3e10d61c5b0.html",
+          "publisher": "上海市司法局",
+          "tier": "S1",
+          "excerpt": "居留180天及以上向居住地县级以上公安出入境申请，再提交公证机构。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r35.services_channels.sh-trans",
+      "domain": "services_channels",
+      "subtopic": "公证翻译",
+      "tags": [
+        "公证翻译",
+        "上海公证申请人",
+        "译文"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海涉外公证自带译文能直接使用吗",
+      "title_en": "Translation for Shanghai foreign-related notarisation",
+      "summary_zh": "上海司法局说明公证翻译使用专用防伪水印纸，由公证机构选择翻译服务方。部分公证处试过对有资质机构的译文另行校核。费用按市场调节价公示。",
+      "summary_en": "Shanghai notarial translations use security paper and providers selected by the notary. Some offices have piloted checking translations from qualified agencies. Fees are market-based and must be displayed.",
+      "applicability": {
+        "who": "上海公证申请人",
+        "when": "上海涉外公证自带译文能直接使用吗",
+        "conditions": [
+          "上海司法局说明公证翻译涉及专用防伪水印纸管理，公证机构选择翻译服务方。"
+        ],
+        "limitations": [
+          "不保证个人译文获接受。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前问是否可用自备译文，核对公示价格。",
+        "「能否审核我已准备的译文？」"
+      ],
+      "actionable_steps_en": [
+        "Ask about your translation and check posted prices.",
+        "“Can you review my translation?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证个人译文获接受。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "公证机构管理译文和专用防伪纸",
+        "procedure": "核实自备译文及公示价格"
+      },
+      "sources": [
+        {
+          "url": "https://sfj.sh.gov.cn/2020jyhtagk_bljgzdgk/20260921/a256df50c869419a9428771f8b3e0148.html",
+          "publisher": "上海市司法局",
+          "tier": "S1",
+          "excerpt": "公证翻译受防伪纸制度及机构管理，价格须公示。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r35.services_channels.mfa-post",
+      "domain": "services_channels",
+      "subtopic": "邮递预约",
+      "tags": [
+        "邮递预约",
+        "涉外文书申请人",
+        "领事服务中心"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "外交部文书申请如何预约邮递",
+      "title_en": "Arranging postal submission with China's MFA",
+      "summary_zh": "外交部接受邮寄申办领事认证或附加证明书，支付宝搜领事服务中心小程序。",
+      "summary_en": "MFA accepts postal applications for legalization or apostilles. Search 领事服务中心 on Alipay.",
+      "applicability": {
+        "who": "涉外文书申请人",
+        "when": "外交部文书申请如何预约邮递",
+        "conditions": [
+          "外交部接受邮寄申办领事认证或附加证明书，支付宝搜领事服务中心小程序。"
+        ],
+        "limitations": [
+          "未确认境外地址可用或委托资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按指引预约邮寄送达和回邮，先核地址。",
+        "「寄出前还需确认哪些材料？」"
+      ],
+      "actionable_steps_en": [
+        "Arrange submission and return mailing before sending.",
+        "“What else must I include?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认境外地址可用或委托资格。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "支付宝领事服务中心小程序",
+        "procedure": "预约寄送及回邮"
+      },
+      "sources": [
+        {
+          "url": "https://cs.mfa.gov.cn/lh/lsrz_149494/cjwd/",
+          "publisher": "中国领事服务网",
+          "tier": "S1",
+          "excerpt": "支付宝领事服务中心预约邮寄送达及回邮。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r35.services_channels.mfa-scan",
+      "domain": "services_channels",
+      "subtopic": "原件要求",
+      "tags": [
+        "原件要求",
+        "公证书持有人",
+        "电子附加证明书"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "涉外公证书扫描件能直接申请吗",
+      "title_en": "Can a scanned notarised document be used?",
+      "summary_zh": "外交部问答称一般涉外公证书申请认证或附加证明书暂需纸质原件。",
+      "summary_en": "MFA generally requires paper originals of notarised documents.",
+      "applicability": {
+        "who": "公证书持有人",
+        "when": "涉外公证书扫描件能直接申请吗",
+        "conditions": [
+          "外交部问答称一般涉外公证书申请认证或附加证明书暂需纸质原件。"
+        ],
+        "limitations": [
+          "普通扫描件不能按原生电子证书处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "少数电子文件如贸促会电子原产地证书另有电子渠道，先核类别。",
+        "「我只有扫描件，是否需要原件？」"
+      ],
+      "actionable_steps_en": [
+        "Some electronic records such as CCPIT electronic certificates of origin can use electronic apostilles. Check the category.",
+        "“Do I need the original?”"
+      ],
+      "pitfalls_or_warnings": [
+        "普通扫描件不能按原生电子证书处理。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "普通涉外公证需纸质原件",
+        "procedure": "少数电子原产地证等例外"
+      },
+      "sources": [
+        {
+          "url": "https://cs.mfa.gov.cn/lh/lsrz_149494/cjwd/",
+          "publisher": "中国领事服务网",
+          "tier": "S1",
+          "excerpt": "一般须纸质原件，少数如电子原产地证可办电子附加证明书。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r35.services_channels.mfa-diploma",
+      "domain": "services_channels",
+      "subtopic": "学历文书",
+      "tags": [
+        "学历文书",
+        "中国学校毕业生",
+        "成绩单"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国内高校成绩单可以直接办附加证明书吗",
+      "title_en": "Chinese transcripts for overseas use",
+      "summary_zh": "中国领事服务网列国内学校学历、学位证明和成绩单，办理认证或附加证明书前先向国内公证机构申办公证。",
+      "summary_en": "For Chinese transcripts and degree certificates obtain notarisation in China first.",
+      "applicability": {
+        "who": "中国学校毕业生",
+        "when": "国内高校成绩单可以直接办附加证明书吗",
+        "conditions": [
+          "中国领事服务网列国内学校学历、学位证明和成绩单，办理认证或附加证明书前先向国内公证机构申办公证。"
+        ],
+        "limitations": [
+          "不推断接收方一定要求认证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "取得涉外公证书后按使用地要求选手续。",
+        "「请问接收方需要哪一种证明？」"
+      ],
+      "actionable_steps_en": [
+        "Use the foreign-related notarial deed for the procedure required at destination.",
+        "“What does the receiving institution require?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断接收方一定要求认证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "先向国内公证机构申办公证",
+        "procedure": "取得涉外公证书再办相应手续"
+      },
+      "sources": [
+        {
+          "url": "https://cs.mfa.gov.cn/lh/lsrz_149494/cjwd/",
+          "publisher": "中国领事服务网",
+          "tier": "S1",
+          "excerpt": "国内学历学位成绩单先办涉外公证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r35.services_channels.mfa-slip",
+      "domain": "services_channels",
+      "subtopic": "文书领取",
+      "tags": [
+        "文书领取",
+        "外交部窗口申请人",
+        "取证单"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "外交部取证单和发票分别用来做什么",
+      "title_en": "Keeping both MFA claim slip and invoice",
+      "summary_zh": "外交部领事服务中心缴费后发取证单和发票。取证单用于领文书，发票是使馆费用退补所需凭据。",
+      "summary_en": "The MFA service centre issues a claim slip and invoice. Use the slip for collection and keep the invoice for fee adjustments.",
+      "applicability": {
+        "who": "外交部窗口申请人",
+        "when": "外交部取证单和发票分别用来做什么",
+        "conditions": [
+          "外交部领事服务中心缴费后发取证单和发票。取证单用于领文书，发票是使馆费用退补所需凭据。"
+        ],
+        "limitations": [
+          "未确认代领或跨境邮寄。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别保存，回邮申请在窗口交EMS信封。",
+        "「这份取证单可以由谁使用？」"
+      ],
+      "actionable_steps_en": [
+        "For return mail submit an EMS envelope at the counter.",
+        "“Who can use this slip?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认代领或跨境邮寄。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "取证单领文书",
+        "procedure": "发票用于退补费用"
+      },
+      "sources": [
+        {
+          "url": "https://cs.mfa.gov.cn/lh/lsrz_149494/zzg/",
+          "publisher": "中国领事服务网",
+          "tier": "S1",
+          "excerpt": "缴费后发取证单和发票，取证凭单，费用退补需发票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

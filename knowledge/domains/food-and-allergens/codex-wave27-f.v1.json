@@ -1,0 +1,1027 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave27-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f28.food_and_allergens.ginger-p1",
+      "tags": [
+        "长春香格里拉参咖啡",
+        "Shen Café Changchun",
+        "海南风味鸡饭",
+        "Hainan chicken rice"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "长春香格里拉参咖啡｜海南风味鸡饭",
+      "title_en": "Shen Café Changchun · Hainan chicken rice",
+      "summary_zh": "英文只写 ginger sauce，中文明确是鸡油姜汁，另有鸡汤、蒜味辣椒汁和酱油。",
+      "summary_en": "The English ginger sauce is described in Chinese as ginger with chicken fat. Chicken broth, garlic chilli sauce and soy sauce are also listed.",
+      "applicability": {
+        "who": "对照双语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "长春香格里拉参咖啡 · 海南风味鸡饭",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "限零点菜单，酱能否分装须问。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“姜汁有鸡油吗？能单独放吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the ginger sauce contain chicken fat? Can it be served separately?”",
+        "Show staff in Chinese: \"姜汁有鸡油吗？能单独放吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限零点菜单，酱能否分装须问。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "长春香格里拉参咖啡",
+        "venue_or_area_en": "Shen Café Changchun",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "海南风味鸡饭",
+        "item_en": "Hainan chicken rice",
+        "documented_components_zh": [
+          "中文姜汁注明鸡油",
+          "另有鸡汤及蒜味辣椒汁"
+        ],
+        "show_staff_zh": "姜汁有鸡油吗？能单独放吗？",
+        "staff_question_en": "Does the ginger sauce contain chicken fat? Can it be served separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "姜汁有鸡油吗",
+          "能单独放吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 1
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shen-cafe/Shen-Cafe.pdf",
+          "tier": "S1",
+          "publisher": "长春香格里拉",
+          "excerpt": "PDF 第1页。中文姜汁注明鸡油，另有鸡汤及蒜味辣椒汁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f28.food_and_allergens.brisket-p1",
+      "tags": [
+        "长春香格里拉参咖啡",
+        "Shen Café Changchun",
+        "红烧牛肉面",
+        "Beef noodle soup"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "长春香格里拉参咖啡｜红烧牛肉面",
+      "title_en": "Shen Café Changchun · Beef noodle soup",
+      "summary_zh": "英文明确米制面条与牛胸肉，中文列炖牛肉、青菜及浓牛肉汤。",
+      "summary_en": "The English lists rice noodles and beef brisket. The Chinese describes slow-cooked beef, greens and rich beef broth.",
+      "applicability": {
+        "who": "对照双语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "长春香格里拉参咖啡 · 红烧牛肉面",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "米制面条未说明混粉比例。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这碗用米粉还是小麦面？肉是牛胸肉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are these rice or wheat noodles? Is it brisket?”",
+        "Show staff in Chinese: \"这碗用米粉还是小麦面？肉是牛胸肉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "米制面条未说明混粉比例。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "长春香格里拉参咖啡",
+        "venue_or_area_en": "Shen Café Changchun",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "红烧牛肉面",
+        "item_en": "Beef noodle soup",
+        "documented_components_zh": [
+          "英文列米制面条和牛胸肉",
+          "两文均列牛肉汤"
+        ],
+        "show_staff_zh": "这碗用米粉还是小麦面？肉是牛胸肉吗？",
+        "staff_question_en": "Are these rice or wheat noodles? Is it brisket?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这碗用米粉还是小麦面",
+          "肉是牛胸肉吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 1
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shen-cafe/Shen-Cafe.pdf",
+          "tier": "S1",
+          "publisher": "长春香格里拉",
+          "excerpt": "PDF 第1页。英文列米制面条和牛胸肉，两文均列牛肉汤。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f28.food_and_allergens.laksa-p1",
+      "tags": [
+        "长春香格里拉参咖啡",
+        "Shen Café Changchun",
+        "星洲风味喇唦汤面",
+        "Singapore laksa"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "长春香格里拉参咖啡｜星洲风味喇唦汤面",
+      "title_en": "Shen Café Changchun · Singapore laksa",
+      "summary_zh": "长春参咖啡这版菜单列11:30至23:00供应。星洲风味喇唦汤面中文写椰汁浓香虾汤配米线、虾仁、鸡丝、鱼饼、煮鸡蛋和豆腐，英文写椰汁酱配虾及豆腐泡。去掉虾仁不能排除汤底含虾。",
+      "summary_en": "This Shen Café menu lists service from 11:30 to 23:00. The Chinese laksa description names coconut shrimp broth with rice noodles, prawns, chicken, fish cake, boiled eggs and tofu. The English description mentions coconut gravy with prawns and tofu puff. Removing the prawns does not rule out shrimp in the broth.",
+      "applicability": {
+        "who": "对照双语菜单的旅客",
+        "when": "该版菜单列11:30至23:00，实际供应另核",
+        "conditions": [
+          "长春香格里拉参咖啡 · 星洲风味喇唦汤面",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "不能凭英文判定虾仅是浇头。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“汤底本身用虾熬吗？鱼饼里有什么？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is shrimp used in the broth itself? What is in the fish cake?”",
+        "Show staff in Chinese: \"汤底本身用虾熬吗？鱼饼里有什么？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能凭英文判定虾仅是浇头。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "长春香格里拉参咖啡",
+        "venue_or_area_en": "Shen Café Changchun",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "星洲风味喇唦汤面",
+        "item_en": "Singapore laksa",
+        "documented_components_zh": [
+          "中文列椰汁浓香虾汤配米线、虾仁、鸡丝、鱼饼、煮鸡蛋和豆腐",
+          "英文列椰汁酱、虾、鱼饼、鸡丝、煮蛋和豆腐泡"
+        ],
+        "show_staff_zh": "汤底本身用虾熬吗？鱼饼里有什么？",
+        "staff_question_en": "Is shrimp used in the broth itself? What is in the fish cake?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "汤底本身用虾熬吗",
+          "鱼饼里有什么"
+        ],
+        "when_zh": "菜单列11:30至23:00，下单前核实",
+        "pdf_page": 1
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shen-cafe/Shen-Cafe.pdf",
+          "tier": "S1",
+          "publisher": "长春香格里拉",
+          "excerpt": "PDF 第1页。中文列椰汁虾汤，另有鱼饼鸡丝和蛋。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f28.food_and_allergens.romaine-p1",
+      "tags": [
+        "长春香格里拉参咖啡",
+        "Shen Café Changchun",
+        "凯撒沙拉",
+        "Hearts of Romaine"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "长春香格里拉参咖啡｜凯撒沙拉",
+      "title_en": "Shen Café Changchun · Hearts of Romaine",
+      "summary_zh": "英文标题只写罗马生菜，基础沙拉已有凯撒汁、脆烟肉和蒜香面包粒。鸡胸、烟熏三文鱼或虾另选。凯撒汁配方须另问。",
+      "summary_en": "The base salad includes Caesar dressing, bacon and garlic croutons. Chicken, smoked salmon and shrimp are optional. Check the dressing ingredients separately.",
+      "applicability": {
+        "who": "对照双语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "长春香格里拉参咖啡 · 凯撒沙拉",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "未核实酱料和烟肉肉源。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“不选加料还会放烟肉吗？能在拌前去掉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does it still come with bacon without extras? Can it be left out before mixing?”",
+        "Show staff in Chinese: \"不选加料还会放烟肉吗？能在拌前去掉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实酱料和烟肉肉源。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "长春香格里拉参咖啡",
+        "venue_or_area_en": "Shen Café Changchun",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "凯撒沙拉",
+        "item_en": "Hearts of Romaine",
+        "documented_components_zh": [
+          "基础沙拉列脆烟肉与蒜香面包粒",
+          "鸡胸三文鱼虾为选配"
+        ],
+        "show_staff_zh": "不选加料还会放烟肉吗？能在拌前去掉吗？",
+        "staff_question_en": "Does it still come with bacon without extras? Can it be left out before mixing?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "不选加料还会放烟肉吗",
+          "能在拌前去掉吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 1
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shen-cafe/Shen-Cafe.pdf",
+          "tier": "S1",
+          "publisher": "长春香格里拉",
+          "excerpt": "PDF 第1页。基础沙拉列脆烟肉与蒜香面包粒，鸡胸三文鱼虾为选配。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f28.food_and_allergens.bangers-p1",
+      "tags": [
+        "长春香格里拉参咖啡",
+        "Shen Café Changchun",
+        "香肠土豆泥",
+        "Bangers and Mash"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "长春香格里拉参咖啡｜香肠土豆泥",
+      "title_en": "Shen Café Changchun · Bangers and Mash",
+      "summary_zh": "中文明确猪肉肠、酸菜及蔓越莓干，英文最后一项写蔓越莓酱。",
+      "summary_en": "Both versions specify pork sausage and sauerkraut. Chinese lists dried cranberries while English lists cranberry sauce.",
+      "applicability": {
+        "who": "对照双语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "长春香格里拉参咖啡 · 香肠土豆泥",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "实际配菜形式待核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“配的是蔓越莓干还是酱？肉肠是猪肉的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is it dried cranberry or sauce? Is the sausage pork?”",
+        "Show staff in Chinese: \"配的是蔓越莓干还是酱？肉肠是猪肉的吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "实际配菜形式待核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "长春香格里拉参咖啡",
+        "venue_or_area_en": "Shen Café Changchun",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "香肠土豆泥",
+        "item_en": "Bangers and Mash",
+        "documented_components_zh": [
+          "香肠明确猪肉",
+          "蔓越莓干与酱两文不同"
+        ],
+        "show_staff_zh": "配的是蔓越莓干还是酱？肉肠是猪肉的吗？",
+        "staff_question_en": "Is it dried cranberry or sauce? Is the sausage pork?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "配的是蔓越莓干还是酱",
+          "肉肠是猪肉的吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 1
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shen-cafe/Shen-Cafe.pdf",
+          "tier": "S1",
+          "publisher": "长春香格里拉",
+          "excerpt": "PDF 第1页。香肠明确猪肉，蔓越莓干与酱两文不同。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f28.food_and_allergens.basil-p1",
+      "tags": [
+        "长春香格里拉参咖啡",
+        "Shen Café Changchun",
+        "罗勒焗黄油鸡",
+        "Baked chicken with basil"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "长春香格里拉参咖啡｜罗勒焗黄油鸡",
+      "title_en": "Shen Café Changchun · Baked chicken with basil",
+      "summary_zh": "英文鸡肉标题省去黄油。菜单相邻配菜说明列红酒汁、香草牛油汁等，应问具体搭配。",
+      "summary_en": "The Chinese chicken title specifies butter. The nearby garnish list mentions red wine sauce and herb butter. Confirm which accompanies this dish.",
+      "applicability": {
+        "who": "对照双语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "长春香格里拉参咖啡 · 罗勒焗黄油鸡",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "不能断言每份都用红酒汁。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“鸡肉用黄油焗吗？这份会配红酒汁吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the chicken baked with butter? Does this plate come with red wine sauce?”",
+        "Show staff in Chinese: \"鸡肉用黄油焗吗？这份会配红酒汁吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能断言每份都用红酒汁。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "长春香格里拉参咖啡",
+        "venue_or_area_en": "Shen Café Changchun",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "罗勒焗黄油鸡",
+        "item_en": "Baked chicken with basil",
+        "documented_components_zh": [
+          "中文标题注明黄油",
+          "相邻配菜说明列红酒汁，具体搭配须核"
+        ],
+        "show_staff_zh": "鸡肉用黄油焗吗？这份会配红酒汁吗？",
+        "staff_question_en": "Is the chicken baked with butter? Does this plate come with red wine sauce?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "鸡肉用黄油焗吗",
+          "这份会配红酒汁吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 1
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shen-cafe/Shen-Cafe.pdf",
+          "tier": "S1",
+          "publisher": "长春香格里拉",
+          "excerpt": "PDF 第1页。中文标题注明黄油，相邻配菜说明列红酒汁，具体搭配须核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f28.food_and_allergens.pea-p3",
+      "tags": [
+        "哈尔滨松北香格里拉松咖啡",
+        "Café Song Harbin",
+        "豌杂面",
+        "Pea and minced pork noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨松北香格里拉松咖啡｜豌杂面",
+      "title_en": "Café Song Harbin · Pea and minced pork noodles",
+      "summary_zh": "中文简称豌杂面，英文解释为豌豆泥和猪肉末酱。",
+      "summary_en": "The English description expands wanza noodles to mashed peas and minced pork sauce.",
+      "applicability": {
+        "who": "对照双语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "哈尔滨松北香格里拉松咖啡 · 豌杂面",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "限早餐面档，不能保证分装。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“豌豆泥和猪肉末酱是分开加的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the mashed peas and minced pork sauce added separately?”",
+        "Show staff in Chinese: \"豌豆泥和猪肉末酱是分开加的吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限早餐面档，不能保证分装。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "哈尔滨松北香格里拉松咖啡",
+        "venue_or_area_en": "Café Song Harbin",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "豌杂面",
+        "item_en": "Pea and minced pork noodles",
+        "documented_components_zh": [
+          "英文列豌豆泥",
+          "另列猪肉末酱"
+        ],
+        "show_staff_zh": "豌豆泥和猪肉末酱是分开加的吗？",
+        "staff_question_en": "Are the mashed peas and minced pork sauce added separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "豌豆泥和猪肉末酱是分开加的吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 3
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/harbin_songbeishangrila/dining/restaurants/cafe-song/260818_SHAS_Cafe-Song-Breakfast-Buffet-Menu.pdf",
+          "tier": "S1",
+          "publisher": "哈尔滨松北香格里拉",
+          "excerpt": "PDF 第3页。英文列豌豆泥，另列猪肉末酱。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f28.food_and_allergens.giblets-p3",
+      "tags": [
+        "哈尔滨松北香格里拉松咖啡",
+        "Café Song Harbin",
+        "泡椒鸡杂面",
+        "Chicken giblet noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨松北香格里拉松咖啡｜泡椒鸡杂面",
+      "title_en": "Café Song Harbin · Chicken giblet noodles",
+      "summary_zh": "哈尔滨松北香格里拉松咖啡早餐自助餐单的特色面档列泡椒鸡杂面。英文说明鸡杂为鸡内脏，泡椒为腌制辣椒，未列具体内脏部位。",
+      "summary_en": "The Café Song breakfast buffet menu at Shangri-La Songbei, Harbin lists noodles with chicken giblets and pickled chilli at the noodle station. The particular organs are not identified.",
+      "applicability": {
+        "who": "对照双语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "哈尔滨松北香格里拉松咖啡 · 泡椒鸡杂面",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "具体内脏种类不明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“用的是哪些鸡杂？能不加泡椒吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which giblets are used? Can you leave out the pickled chilli?”",
+        "Show staff in Chinese: \"用的是哪些鸡杂？能不加泡椒吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "具体内脏种类不明。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "哈尔滨松北香格里拉松咖啡",
+        "venue_or_area_en": "Café Song Harbin",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "泡椒鸡杂面",
+        "item_en": "Chicken giblet noodles",
+        "documented_components_zh": [
+          "鸡杂为鸡内脏",
+          "泡椒为腌制辣椒"
+        ],
+        "show_staff_zh": "用的是哪些鸡杂？能不加泡椒吗？",
+        "staff_question_en": "Which giblets are used? Can you leave out the pickled chilli?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "用的是哪些鸡杂",
+          "能不加泡椒吗"
+        ],
+        "when_zh": "早餐自助餐特色面档，点餐前",
+        "pdf_page": 3
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/harbin_songbeishangrila/dining/restaurants/cafe-song/260818_SHAS_Cafe-Song-Breakfast-Buffet-Menu.pdf",
+          "tier": "S1",
+          "publisher": "哈尔滨松北香格里拉",
+          "excerpt": "PDF 第3页。鸡杂为鸡内脏，泡椒为腌制辣椒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f28.food_and_allergens.bun-p2",
+      "tags": [
+        "哈尔滨松北香格里拉松咖啡",
+        "Café Song Harbin",
+        "香菇酱肉包",
+        "Mushroom and braised pork buns"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨松北香格里拉松咖啡｜香菇酱肉包",
+      "title_en": "Café Song Harbin · Mushroom and braised pork buns",
+      "summary_zh": "中文酱肉未点明肉种，英文列猪肉和香菇。相邻另有胡萝卜牛肉包。",
+      "summary_en": "The English identifies pork in the mushroom buns. Beef and carrot buns are listed separately.",
+      "applicability": {
+        "who": "对照双语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "哈尔滨松北香格里拉松咖啡 · 香菇酱肉包",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "共用蒸具情况未知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“香菇包里是猪肉吗？牛肉包用同一蒸笼吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the mushroom bun filled with pork? Does the beef bun share a steamer?”",
+        "Show staff in Chinese: \"香菇包里是猪肉吗？牛肉包用同一蒸笼吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "共用蒸具情况未知。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "哈尔滨松北香格里拉松咖啡",
+        "venue_or_area_en": "Café Song Harbin",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "香菇酱肉包",
+        "item_en": "Mushroom and braised pork buns",
+        "documented_components_zh": [
+          "香菇酱肉包英文列猪肉",
+          "另有胡萝卜牛肉包"
+        ],
+        "show_staff_zh": "香菇包里是猪肉吗？牛肉包用同一蒸笼吗？",
+        "staff_question_en": "Is the mushroom bun filled with pork? Does the beef bun share a steamer?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "香菇包里是猪肉吗",
+          "牛肉包用同一蒸笼吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 2
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/harbin_songbeishangrila/dining/restaurants/cafe-song/260818_SHAS_Cafe-Song-Breakfast-Buffet-Menu.pdf",
+          "tier": "S1",
+          "publisher": "哈尔滨松北香格里拉",
+          "excerpt": "PDF 第2页。香菇酱肉包英文列猪肉，另有胡萝卜牛肉包。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f28.food_and_allergens.platter-p1",
+      "tags": [
+        "哈尔滨松北香格里拉松咖啡",
+        "Café Song Harbin",
+        "哈尔滨特色冷餐拼盘",
+        "Local cold platter"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨松北香格里拉松咖啡｜哈尔滨特色冷餐拼盘",
+      "title_en": "Café Song Harbin · Local cold platter",
+      "summary_zh": "英文将冷餐拼盘写为当地猪肉肠拼盘。另一款炝拌花生米另列。",
+      "summary_en": "The English identifies local pork sausages in the cold platter. Marinated peanuts are a separate listing.",
+      "applicability": {
+        "who": "对照双语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "哈尔滨松北香格里拉松咖啡 · 哈尔滨特色冷餐拼盘",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "不推定拼盘含花生。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“冷餐拼盘都是猪肉肠吗？和花生用同一夹子吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the platter all pork sausages? Are the tongs shared with peanuts?”",
+        "Show staff in Chinese: \"冷餐拼盘都是猪肉肠吗？和花生用同一夹子吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定拼盘含花生。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "哈尔滨松北香格里拉松咖啡",
+        "venue_or_area_en": "Café Song Harbin",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "哈尔滨特色冷餐拼盘",
+        "item_en": "Local cold platter",
+        "documented_components_zh": [
+          "冷餐拼盘英文写猪肉肠",
+          "凉菜档另有炝拌花生"
+        ],
+        "show_staff_zh": "冷餐拼盘都是猪肉肠吗？和花生用同一夹子吗？",
+        "staff_question_en": "Is the platter all pork sausages? Are the tongs shared with peanuts?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "冷餐拼盘都是猪肉肠吗",
+          "和花生用同一夹子吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 1
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/harbin_songbeishangrila/dining/restaurants/cafe-song/260818_SHAS_Cafe-Song-Breakfast-Buffet-Menu.pdf",
+          "tier": "S1",
+          "publisher": "哈尔滨松北香格里拉",
+          "excerpt": "PDF 第1页。冷餐拼盘英文写猪肉肠，凉菜档另有炝拌花生。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f28.food_and_allergens.wonton-p3",
+      "tags": [
+        "哈尔滨松北香格里拉松咖啡",
+        "Café Song Harbin",
+        "手工鸡汤云吞",
+        "Wontons in chicken broth"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨松北香格里拉松咖啡｜手工鸡汤云吞",
+      "title_en": "Café Song Harbin · Wontons in chicken broth",
+      "summary_zh": "中英文均列鸡汤，未注明云吞馅。面档小料另有虾皮和芝麻油。",
+      "summary_en": "Both versions specify chicken broth but leave the filling open. The noodle station also lists dried shrimp and sesame oil.",
+      "applicability": {
+        "who": "对照双语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "哈尔滨松北香格里拉松咖啡 · 手工鸡汤云吞",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "不把小料视作每碗必加。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“云吞馅是什么？虾皮是另加的还是汤里也有？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What is the filling? Is dried shrimp only a topping or also in the broth?”",
+        "Show staff in Chinese: \"云吞馅是什么？虾皮是另加的还是汤里也有？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不把小料视作每碗必加。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "哈尔滨松北香格里拉松咖啡",
+        "venue_or_area_en": "Café Song Harbin",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "手工鸡汤云吞",
+        "item_en": "Wontons in chicken broth",
+        "documented_components_zh": [
+          "鸡汤与馅料分开核，馅未列",
+          "面档小料列虾皮芝麻油"
+        ],
+        "show_staff_zh": "云吞馅是什么？虾皮是另加的还是汤里也有？",
+        "staff_question_en": "What is the filling? Is dried shrimp only a topping or also in the broth?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "云吞馅是什么",
+          "虾皮是另加的还是汤里也有"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 3
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/harbin_songbeishangrila/dining/restaurants/cafe-song/260818_SHAS_Cafe-Song-Breakfast-Buffet-Menu.pdf",
+          "tier": "S1",
+          "publisher": "哈尔滨松北香格里拉",
+          "excerpt": "PDF 第3页。鸡汤与馅料分开核，馅未列，面档小料列虾皮芝麻油。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f28.food_and_allergens.curd-p5",
+      "tags": [
+        "哈尔滨松北香格里拉松咖啡",
+        "Café Song Harbin",
+        "豆腐脑配卤汁",
+        "Soft bean curd with savoury sauce"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_bilingual_pdf",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨松北香格里拉松咖啡｜豆腐脑配卤汁",
+      "title_en": "Café Song Harbin · Soft bean curd with savoury sauce",
+      "summary_zh": "豆腐脑配卤汁，另列蜂蜜、花生碎和红腐汁等小料。卤汁配方未明。",
+      "summary_en": "The tofu comes with savoury sauce. Honey, crushed peanuts and fermented bean curd juice appear separately as condiments.",
+      "applicability": {
+        "who": "对照双语菜单的旅客",
+        "when": "下单前",
+        "conditions": [
+          "哈尔滨松北香格里拉松咖啡 · 豆腐脑配卤汁",
+          "限所引餐厅菜单版本，译文不代表完整配料表"
+        ],
+        "limitations": [
+          "未确认素食或共用勺具。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“卤汁用什么熬的？花生碎和蜂蜜可以不加吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What is in the sauce? Can I skip peanuts and honey?”",
+        "Show staff in Chinese: \"卤汁用什么熬的？花生碎和蜂蜜可以不加吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认素食或共用勺具。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "哈尔滨松北香格里拉松咖啡",
+        "venue_or_area_en": "Café Song Harbin",
+        "source_scope": "bilingual_pdf",
+        "item_zh": "豆腐脑配卤汁",
+        "item_en": "Soft bean curd with savoury sauce",
+        "documented_components_zh": [
+          "豆腐脑配卤汁，配方未列",
+          "另列蜂蜜花生碎等小料"
+        ],
+        "show_staff_zh": "卤汁用什么熬的？花生碎和蜂蜜可以不加吗？",
+        "staff_question_en": "What is in the sauce? Can I skip peanuts and honey?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "卤汁用什么熬的",
+          "花生碎和蜂蜜可以不加吗"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 5
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/harbin_songbeishangrila/dining/restaurants/cafe-song/260818_SHAS_Cafe-Song-Breakfast-Buffet-Menu.pdf",
+          "tier": "S1",
+          "publisher": "哈尔滨松北香格里拉",
+          "excerpt": "PDF 第5页。豆腐脑配卤汁，配方未列，另列蜂蜜花生碎等小料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

@@ -244,6 +244,9 @@
             "$ref": "#/$defs/nonEmptyString"
           }
         },
+        "dual_verified": {
+          "type": "boolean"
+        },
         "evidence_type": {
           "$ref": "#/$defs/evidenceType"
         },

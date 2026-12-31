@@ -1,0 +1,779 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave30-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h31.accessibility_senior_solo.qingzhou-late",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "qingzhou_late",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "青洲坊图书馆｜晚上八点后还有馆员吗",
+      "title_en": "Ilha Verde Library after 20:00",
+      "summary_zh": "青洲坊延长开放时段20点后无馆员，仍可阅览和自助操作，儿童阅览区暂停。公众假期一般也无馆员，但该馆表格脚注列儿童区08:00至20:00开放，农历新年休馆日另核。",
+      "summary_en": "During extended hours after 20:00 there are no librarians. Reading and self-service remain available and the children’s area closes. Public holidays generally have no librarians, but the branch footnote lists children’s hours of 08:00–20:00 except Lunar New Year closures. Check the date.",
+      "applicability": {
+        "who": "旅客与同行照护人员",
+        "when": "使用设施及离开前",
+        "conditions": [
+          "青洲坊图书馆"
+        ],
+        "limitations": [
+          "遇休馆日不能按延长开放前往。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "需馆员时先查当天开放表。",
+        "带孩子先核儿童区时段。"
+      ],
+      "actionable_steps_en": [
+        "Check the day’s schedule for staffed service.",
+        "Verify children’s section hours."
+      ],
+      "pitfalls_or_warnings": [
+        "遇休馆日不能按延长开放前往。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_macau_w29h_qingzhou",
+        "staffed_after_20": false,
+        "children_area": "closed during extended service",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.library.gov.mo/zh-hans/service-guide/opening-hours",
+          "publisher": "澳门公共图书馆",
+          "tier": "S1",
+          "excerpt": "青洲坊20点后不设馆员服务，儿童区暂停。公众假期儿童阅览区另有08:00至20:00脚注及农历新年休馆例外。"
+        }
+      ],
+      "conflicts": [
+        "公共图书馆总说明列公众假期儿童区暂停，青洲坊分馆表格脚注另列公众假期08:00至20:00，须按日期确认。"
+      ],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "staffed_after_20",
+        "children_area"
+      ]
+    },
+    {
+      "id": "cdx_h31.accessibility_senior_solo.seac-code",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "seac_code",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "石排湾图书馆｜储物柜密码遗失",
+      "title_en": "Lost locker code at Seac Pai Van Library",
+      "summary_zh": "入馆背包须存入口柜或指定点。忘记密码须在借还书处登记，与馆员一起开锁并当面核物。晚上八点后延长开放时无馆员服务。",
+      "summary_en": "Store bags at the entrance or designated point. For a lost code, register at the loans desk, open the locker with staff and verify items together. No librarian service after 20:00 in extended hours.",
+      "applicability": {
+        "who": "旅客与同行照护人员",
+        "when": "使用设施及离开前",
+        "conditions": [
+          "石排湾图书馆"
+        ],
+        "limitations": [
+          "保安可接报故障，未列代办遗失密码开锁。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "晚上九点先请保安协助联系馆方，故障报告与遗失密码开锁手续分开。",
+        "密码遗失须到借还书处登记，与馆员共同开锁核物。先问何时可办及闭馆清柜安排。"
+      ],
+      "actionable_steps_en": [
+        "At 21:00 ask security to contact the library. Reporting a fault is separate from a forgotten code.",
+        "Register at the loans desk and open the locker with staff to verify the contents. Check when this can be done and how clearing at closing is handled."
+      ],
+      "pitfalls_or_warnings": [
+        "保安可接报故障，未列代办遗失密码开锁。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_macau_w29h_seac",
+        "lost_code": "loans desk",
+        "joint_verification": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.library.gov.mo/zh-hans/service-guide/reader-guide/locker",
+          "publisher": "澳门公共图书馆",
+          "tier": "S1",
+          "excerpt": "入馆背包须存入口柜或指定点。忘记密码须在借还书处登记，与馆员一起开锁并当面核物。晚上八点后延长开放时无馆员服务。"
+        },
+        {
+          "url": "https://www.library.gov.mo/zh-hans/service-guide/opening-hours",
+          "publisher": "澳门公共图书馆",
+          "tier": "S1",
+          "excerpt": "石排湾延长开放时段没有馆员服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "lost_code",
+        "joint_verification"
+      ]
+    },
+    {
+      "id": "cdx_h31.accessibility_senior_solo.south-return",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "south_return",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "黑沙环公园黄营均图书馆｜离馆后可否回来拿包",
+      "title_en": "Retrieving belongings at Areia Preta Park Library",
+      "summary_zh": "公共图书馆要求离馆前取物，每日闭馆后清柜。遗留物不负责保管，贵重物交警方。经馆长同意暂存的物品，领取时要出示身份证明并核物。",
+      "summary_en": "Retrieve items before leaving. Lockers are cleared after closing and valuables go to police. If the director authorises temporary custody, show ID and verify the item to reclaim it.",
+      "applicability": {
+        "who": "旅客与同行照护人员",
+        "when": "使用设施及离开前",
+        "conditions": [
+          "黑沙环公园黄营均图书馆"
+        ],
+        "limitations": [
+          "不保证次日仍在柜内。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "尽快联系馆方确认包裹去向，闭馆会清柜，贵重物品交警方。",
+        "仅在馆长同意暂存且馆方确认保管时，带身份证明办理核物领取。"
+      ],
+      "actionable_steps_en": [
+        "Contact the library promptly. Lockers are cleared after closing and valuables go to police.",
+        "If the director authorised temporary custody and the library confirms it has the item, bring ID and verify the contents to collect it."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证次日仍在柜内。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_macau_w29h_areia_south",
+        "clear": "before leaving",
+        "custody": "director approval",
+        "reclaim": "ID and verification",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.library.gov.mo/zh-hans/service-guide/reader-guide/locker",
+          "publisher": "澳门公共图书馆",
+          "tier": "S1",
+          "excerpt": "公共图书馆要求离馆前取物，每日闭馆后清柜。遗留物不负责保管，贵重物交警方。经馆长同意暂存的物品，领取时要出示身份证明并核物。"
+        },
+        {
+          "url": "https://www.library.gov.mo/zh-hans/service-guide/opening-hours",
+          "publisher": "澳门公共图书馆",
+          "tier": "S1",
+          "excerpt": "黑沙环公园黄营均馆列入公共图书馆开放表。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "clear",
+        "custody",
+        "reclaim"
+      ]
+    },
+    {
+      "id": "cdx_h31.accessibility_senior_solo.seac-loans",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "seac_loans",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "石排湾图书馆｜另一分馆借的书能否在这里还",
+      "title_en": "Returning books at another Macau branch",
+      "summary_zh": "澳门公共图书馆允许跨馆还书及影音资料，议事亭藏书楼除外。石排湾是列名分馆。归还时不可自行上架或随意放置。",
+      "summary_en": "Public library books and audiovisual items can be returned at another branch except the Senate Library. Seac Pai Van is listed. Do not reshelve items yourself.",
+      "applicability": {
+        "who": "旅客与同行照护人员",
+        "when": "使用设施及离开前",
+        "conditions": [
+          "石排湾图书馆"
+        ],
+        "limitations": [
+          "延长开放时段未保证每项归还设备可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认正常还书渠道。",
+        "保留还书记录。"
+      ],
+      "actionable_steps_en": [
+        "Verify the return channel.",
+        "Keep the return record."
+      ],
+      "pitfalls_or_warnings": [
+        "延长开放时段未保证每项归还设备可用。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_macau_w29h_seac",
+        "cross_branch": true,
+        "exception": "议事亭藏书楼",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.library.gov.mo/zh-hans/service-guide/reader-guide/loan-service",
+          "publisher": "澳门公共图书馆",
+          "tier": "S1",
+          "excerpt": "澳门公共图书馆允许跨馆还书及影音资料，议事亭藏书楼除外。石排湾是列名分馆。归还时不可自行上架或随意放置。"
+        },
+        {
+          "url": "https://www.library.gov.mo/zh-hans/service-guide/opening-hours",
+          "publisher": "澳门公共图书馆",
+          "tier": "S1",
+          "excerpt": "石排湾列为分馆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "cross_branch",
+        "exception"
+      ]
+    },
+    {
+      "id": "cdx_h31.accessibility_senior_solo.qingzhou-renew",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "qingzhou_renew",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "青洲坊图书馆｜离开澳门前续借失败",
+      "title_en": "Renewal before leaving Macau",
+      "summary_zh": "借期届满前可续一次，从办理日计算15天。被预约、逾期、未缴清罚款、损毁待修、馆方临时需要或第二次续借均不能办。建议到期前至少两天尝试网上续借。",
+      "summary_en": "Renew once before expiry for 15 days from renewal. A reservation, overdue item, unpaid fine, damage needing repair, a library recall or a second renewal can prevent renewal. Try online at least two days before the due date.",
+      "applicability": {
+        "who": "旅客与同行照护人员",
+        "when": "使用设施及离开前",
+        "conditions": [
+          "青洲坊图书馆"
+        ],
+        "limitations": [
+          "提前两天是建议，不能延长原到期日。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对预约和欠款。",
+        "失败时预留时间到馆归还。"
+      ],
+      "actionable_steps_en": [
+        "Check reservations and fines.",
+        "Allow time for an in-person return if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "提前两天是建议，不能延长原到期日。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_macau_w29h_qingzhou",
+        "renewals": 1,
+        "days": 15,
+        "online_lead_advice": 2,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.library.gov.mo/zh-hans/service-guide/reader-guide/loan-service",
+          "publisher": "澳门公共图书馆",
+          "tier": "S1",
+          "excerpt": "借期内可续借一次，从办理日算15天。已预约、逾期、已有积欠罚款或第二次续借均不能办。馆方建议到期前至少两天尝试网上续借。"
+        },
+        {
+          "url": "https://www.library.gov.mo/zh-hans/service-guide/opening-hours",
+          "publisher": "澳门公共图书馆",
+          "tier": "S1",
+          "excerpt": "青洲坊属公共图书馆分馆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "renewals",
+        "days",
+        "online_lead_advice"
+      ]
+    },
+    {
+      "id": "cdx_h31.accessibility_senior_solo.e-porter",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "e_porter",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港机场E行段｜下车后能否请人搬箱",
+      "title_en": "Porter assistance at HKIA departures",
+      "summary_zh": "L7 E行段前旅客服务中心提供设施问询。收费搬运另向ALLWAYS预约或询问，范围包括离港落客处至办票柜台，24小时热线 +852 2275 0000。",
+      "summary_en": "The L7 desk by aisle E answers facility enquiries. ALLWAYS offers paid porter assistance from departure drop-off points to check-in. Call +852 2275 0000, a 24-hour hotline.",
+      "applicability": {
+        "who": "旅客与同行照护人员",
+        "when": "使用设施及离开前",
+        "conditions": [
+          "香港机场E行段"
+        ],
+        "limitations": [
+          "热线全天不保证即到或送至登机口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下车前说明车道和行李件数。",
+        "登记后另问后续协助。"
+      ],
+      "actionable_steps_en": [
+        "Give the drop-off point and bag count.",
+        "Check further assistance after check-in."
+      ],
+      "pitfalls_or_warnings": [
+        "热线全天不保证即到或送至登机口。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_hongkong_w29h_e_checkin",
+        "porter": "paid",
+        "route": "drop-off to check-in",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/sc/passenger-guide/airport-facilities-services/customer-services-centres",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "E行段前为问询服务中心。"
+        },
+        {
+          "url": "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/baggage-porter-service",
+          "publisher": "Airport Authority Hong Kong",
+          "tier": "S1",
+          "excerpt": "L7 E行段前旅客服务中心提供设施问询。收费搬运另向ALLWAYS预约或询问，范围包括离港落客处至办票柜台，24小时热线 +852 2275 0000。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "porter",
+        "route"
+      ]
+    },
+    {
+      "id": "cdx_h31.accessibility_senior_solo.arrival-wheelchair",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "arrival_wheelchair",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港机场入境前｜接机人能代办轮椅吗",
+      "title_en": "Wheelchair arrangements before immigration",
+      "summary_zh": "L5入境检查大堂前设问询点。免费轮椅可经航司、地服或旅行社安排，另有ALLWAYS收费服务。",
+      "summary_en": "An enquiry point is before immigration on L5. Arrange a complimentary wheelchair through the airline, handler or travel agent. ALLWAYS offers a paid option.",
+      "applicability": {
+        "who": "旅客与同行照护人员",
+        "when": "使用设施及离开前",
+        "conditions": [
+          "香港机场入境前"
+        ],
+        "limitations": [
+          "接机人不能凭问询点信息进入受限区域。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前由同行人联系航司。",
+        "到达后向当前区域人员说明需求。"
+      ],
+      "actionable_steps_en": [
+        "Ask the airline before travel.",
+        "Seek help on your side of immigration."
+      ],
+      "pitfalls_or_warnings": [
+        "接机人不能凭问询点信息进入受限区域。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_hongkong_w29h_pre_immigration",
+        "free_channel": "airline, handler or agent",
+        "paid": "ALLWAYS",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/sc/passenger-guide/airport-facilities-services/customer-services-centres",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "入境检查大堂前与接机大堂分列。"
+        },
+        {
+          "url": "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/mobility-assistance",
+          "publisher": "Airport Authority Hong Kong",
+          "tier": "S1",
+          "excerpt": "L5入境检查大堂前设问询点。免费轮椅可经航司、地服或旅行社安排，另有ALLWAYS收费服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "free_channel",
+        "paid"
+      ]
+    },
+    {
+      "id": "cdx_h31.accessibility_senior_solo.arrival-bag-clock",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "arrival_bag_clock",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场抵港｜凌晨取箱要看哪个时段",
+      "title_en": "Collecting bags late at HKIA",
+      "summary_zh": "一号楼非限制区L5接机大堂A列寄存服务05:30至次日01:30，领取时付款。入境检查前问询点与寄存柜台分开。",
+      "summary_en": "T1’s public arrivals hall A on L5 lists storage from 05:30 to 01:30 next day. Pay on collection. The pre-immigration enquiry point is separate.",
+      "applicability": {
+        "who": "旅客与同行照护人员",
+        "when": "使用设施及离开前",
+        "conditions": [
+          "香港机场抵港"
+        ],
+        "limitations": [
+          "服务时段未单列最后取件时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先完成抵港手续。",
+        "接近结束时间拨+852 2261 0110确认最迟领取。"
+      ],
+      "actionable_steps_en": [
+        "Complete arrival formalities.",
+        "Call +852 2261 0110 to confirm the last pickup."
+      ],
+      "pitfalls_or_warnings": [
+        "服务时段未单列最后取件时间。"
+      ],
+      "structured_facts": {
+        "hours": "05:30–01:30",
+        "pay": "collection",
+        "official_only": true,
+        "partner_links": false,
+        "location": "T1 L5 non-restricted Arrivals Hall A"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/baggage-storage",
+          "publisher": "Airport Authority Hong Kong",
+          "tier": "S1",
+          "excerpt": "一号楼非限制区L5接机大堂A列寄存服务05:30至次日01:30，领取时付款。入境检查前问询点与寄存柜台分开。"
+        },
+        {
+          "url": "https://www.hongkongairport.com/sc/passenger-guide/airport-facilities-services/customer-services-centres",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "入境前与接机大堂各设服务点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "location",
+        "hours",
+        "pay"
+      ]
+    },
+    {
+      "id": "cdx_h31.accessibility_senior_solo.hkpm-clear",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "hkpm_clear",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港故宫｜闭馆后多久要清柜",
+      "title_en": "Hong Kong Palace Museum locker collection",
+      "summary_zh": "自助柜先到先得，须参观当日清空，最迟闭馆后30分钟内取回全部物品。逾期馆方可开柜处理。",
+      "summary_en": "Lockers are self-service and first come, first served. Empty them on the same visit day within 30 minutes after closing. The museum may open overdue lockers and dispose of contents.",
+      "applicability": {
+        "who": "旅客与同行照护人员",
+        "when": "使用设施及离开前",
+        "conditions": [
+          "香港故宫"
+        ],
+        "limitations": [
+          "取件期限不延长展厅开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "立即联络馆方，说明储物柜及遗留物品。",
+        "须在参观当日闭馆后30分钟内取回，逾时后请馆方确认是否仍可领取。"
+      ],
+      "actionable_steps_en": [
+        "Contact the museum immediately with the locker and item details.",
+        "Collect the item within 30 minutes after closing on the day of your visit. If the deadline has passed, ask whether recovery is still possible."
+      ],
+      "pitfalls_or_warnings": [
+        "取件期限不延长展厅开放。"
+      ],
+      "structured_facts": {
+        "deadline_after_closing_min": 30,
+        "overnight": false,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/en/terms-and-conditions-for-the-use-of-electronic-locker",
+          "publisher": "Hong Kong Palace Museum",
+          "tier": "S1",
+          "excerpt": "自助柜先到先得，须参观当日清空，最迟闭馆后30分钟内取回全部物品。逾期馆方可开柜处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deadline_after_closing_min",
+        "overnight"
+      ]
+    },
+    {
+      "id": "cdx_h31.accessibility_senior_solo.hkpm-borrow",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "hkpm_borrow",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港故宫｜借来的轮椅能否推到街外",
+      "title_en": "Wheelchairs and strollers at Hong Kong Palace Museum",
+      "summary_zh": "地面层咨询处免费出借手动轮椅和婴儿车，先到先得。两类设备限馆内使用，不能带出建筑。",
+      "summary_en": "G/F Information lends manual wheelchairs and strollers free on a first-come basis. Both must stay inside the building.",
+      "applicability": {
+        "who": "旅客与同行照护人员",
+        "when": "使用设施及离开前",
+        "conditions": [
+          "香港故宫"
+        ],
+        "limitations": [
+          "未列延时交还或预约保留。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入馆先问库存。",
+        "出门前向咨询处确认交还位置。"
+      ],
+      "actionable_steps_en": [
+        "Check stock on arrival.",
+        "Ask where to return equipment before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "未列延时交还或预约保留。"
+      ],
+      "structured_facts": {
+        "desk": "G/F Information",
+        "outside": false,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/en/visit/plan-your-visit/",
+          "publisher": "Hong Kong Palace Museum",
+          "tier": "S1",
+          "excerpt": "地面层咨询处免费出借手动轮椅和婴儿车，先到先得。两类设备限馆内使用，不能带出建筑。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "desk",
+        "outside"
+      ]
+    },
+    {
+      "id": "cdx_h31.accessibility_senior_solo.hkpm-hearing",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "hkpm_hearing",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港故宫｜助听器使用者在哪层问路",
+      "title_en": "Hearing assistance at Hong Kong Palace Museum",
+      "summary_zh": "地面层咨询处与低层接待处均设感应线圈，适用带感应线圈的助听器。各层无障碍电梯有语音提示及点字标识。",
+      "summary_en": "G/F Information and LG/F Reception have induction loops for compatible hearing aids. Accessible lifts connect all floors and have audio announcements and Braille signs.",
+      "applicability": {
+        "who": "旅客与同行照护人员",
+        "when": "使用设施及离开前",
+        "conditions": [
+          "香港故宫"
+        ],
+        "limitations": [
+          "未列借用助听器或手语服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按所在楼层选服务台。",
+        "说明助听器型号并请职员指引。"
+      ],
+      "actionable_steps_en": [
+        "Use the nearer desk.",
+        "Ask for help with your device."
+      ],
+      "pitfalls_or_warnings": [
+        "未列借用助听器或手语服务。"
+      ],
+      "structured_facts": {
+        "loops": [
+          "G/F",
+          "LG/F"
+        ],
+        "lifts": "audio and Braille",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/en/visit/plan-your-visit/",
+          "publisher": "Hong Kong Palace Museum",
+          "tier": "S1",
+          "excerpt": "地面层咨询处与低层接待处均设感应线圈，适用带感应线圈的助听器。各层无障碍电梯有语音提示及点字标识。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "loops",
+        "lifts"
+      ]
+    },
+    {
+      "id": "cdx_h31.accessibility_senior_solo.chair-versus-airline",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "chair_versus_airline",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "乌鲁木齐天山机场｜共享轮椅与南航陪护",
+      "title_en": "Shared chairs and China Southern assistance at Urumqi",
+      "summary_zh": "出发厅残联共享点供行动不便旅客免费借轮椅。南航特殊旅客服务台另有陪护安排，涉及值机、安检和登机引导。",
+      "summary_en": "Eligible travellers can borrow a wheelchair free at the departures equipment point. China Southern separately describes assistance through check-in, screening and boarding.",
+      "applicability": {
+        "who": "旅客与同行照护人员",
+        "when": "使用设施及离开前",
+        "conditions": [
+          "乌鲁木齐天山机场"
+        ],
+        "limitations": [
+          "未列共享轮椅可过安检或交给登机口，陪护须核实当班安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "借车前确认交还处。",
+        "乘南航时另核陪护预约与交接。"
+      ],
+      "actionable_steps_en": [
+        "Confirm where to return the chair.",
+        "Ask China Southern about booking and handover."
+      ],
+      "pitfalls_or_warnings": [
+        "未列共享轮椅可过安检或交给登机口，陪护须核实当班安排。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_urumqi_w29h_shared_chair",
+        "chair": "shared",
+        "assistance": "China Southern",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.xinjiang.gov.cn/xinjiang/dzdt/202612/63898ebe0dfb46afa8dc564615d1dab1.shtml",
+          "publisher": "新疆自治区政府",
+          "tier": "S1",
+          "excerpt": "出发厅共享点的借用对象和免费条件。"
+        },
+        {
+          "url": "https://jtyst.xinjiang.gov.cn/xjjtysj/mtkjt/202603/fca85b2132a240f6becfb7211846adce.shtml",
+          "publisher": "新疆交通运输厅",
+          "tier": "S1",
+          "excerpt": "南航报告特殊旅客服务台的陪护流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "chair",
+        "assistance"
+      ]
+    }
+  ]
+}

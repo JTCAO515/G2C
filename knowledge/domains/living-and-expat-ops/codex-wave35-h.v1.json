@@ -1,0 +1,642 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave35-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h36.living_and_expat_ops.anshun-doubletree-hilton-anshun-charge",
+      "domain": "living_and_expat_ops",
+      "subtopic": "anshun_charge",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "安顺百灵希尔顿逸林酒店｜自驾到店充电和临时出入",
+      "title_en": "DoubleTree by Hilton Anshun — Charging and re-entry in Anshun",
+      "summary_zh": "自助停车免费，未提供反复进出权益。充电点列在附近约2公里，安顺黄果树机场和贵阳机场班车均不可用。",
+      "summary_en": "Self-parking is free without listed in/out privileges. Charging is listed about 2 km away. Hotel shuttles from Anshun Huangguoshu and Guiyang are unavailable.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "安顺百灵希尔顿逸林酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未列充电点名称和开放时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认实际到达时间和同行人数。",
+        "出发前先确认补电和返场办法。"
+      ],
+      "actionable_steps_en": [
+        "Confirm your arrival time and party size.",
+        "Check charging and re-entry arrangements."
+      ],
+      "pitfalls_or_warnings": [
+        "未列充电点名称和开放时段。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_anshun_doubletree_hilton",
+        "name_zh": "安顺百灵希尔顿逸林酒店",
+        "name_en": "DoubleTree by Hilton Anshun",
+        "scope": "property",
+        "charging_km": 2,
+        "reentry": false,
+        "shuttle": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/avahsdi-doubletree-anshun/hotel-info/",
+          "tier": "S1",
+          "publisher": "Hilton",
+          "excerpt": "自助停车免费，未提供反复进出权益。充电点列在附近约2公里，安顺黄果树机场和贵阳机场班车均不可用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "charging_km",
+        "reentry",
+        "shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h36.living_and_expat_ops.anshun-doubletree-hilton-anshun-lobby",
+      "domain": "living_and_expat_ops",
+      "subtopic": "anshun_lobby",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "安顺百灵希尔顿逸林酒店｜等人时大堂咖啡和正餐怎么选",
+      "title_en": "DoubleTree by Hilton Anshun — Lobby coffee or a sit-down meal",
+      "summary_zh": "大堂酒廊每日10:00至22:00供应咖啡和糕点。锦州中餐厅介绍列午餐11:30至14:30、晚餐17:30至22:30，并有包间。",
+      "summary_en": "Lobby Lounge serves coffee and pastries from 10:00 to 22:00. Jinzhou lists lunch 11:30–14:30 and dinner 17:30–22:30 with private dining rooms.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "安顺百灵希尔顿逸林酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "非住客先问接待及包间预订。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认实际到达时间和同行人数。",
+        "下午先核中餐厅是否仍接单。"
+      ],
+      "actionable_steps_en": [
+        "Confirm your arrival time and party size.",
+        "Confirm ordering times for the restaurant."
+      ],
+      "pitfalls_or_warnings": [
+        "非住客先问接待及包间预订。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_anshun_doubletree_hilton",
+        "name_zh": "安顺百灵希尔顿逸林酒店",
+        "name_en": "DoubleTree by Hilton Anshun",
+        "scope": "property",
+        "lobby": "10:00–22:00",
+        "dinner": "17:30–22:30"
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/avahsdi-doubletree-anshun/dining/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "大堂酒廊每日10:00至22:00供应咖啡和糕点。锦州中餐厅介绍列午餐11:30至14:30、晚餐17:30至22:30，并有包间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "lobby",
+        "dinner"
+      ]
+    },
+    {
+      "id": "cdx_h36.living_and_expat_ops.qf-shangri-la-qufu-qufu-shuttle",
+      "domain": "living_and_expat_ops",
+      "subtopic": "qufu_shuttle",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "曲阜香格里拉｜免费接站凭证和人数",
+      "title_en": "Shangri-La Qufu — Free shuttle pass and party size",
+      "summary_zh": "曲阜香格里拉住客可在曲阜东站西出口乘免费巴士到酒店，每日9至18时，至少提前一天预约。每房至多三名成人或儿童，须持在酒店前台或西出口乘车咨询处领取的乘车券。",
+      "summary_en": "Shangri-La Qufu offers guests free pickup at Qufu East Station’s west exit from 09:00 to 18:00 daily. Reserve at least a day ahead. Up to three adults or children per room must show the pass available at reception or at the west-exit shuttle desk.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "曲阜香格里拉，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不适用于非住客或其他车站。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认实际到达时间和同行人数。",
+        "报高铁班次和预计抵达时间。"
+      ],
+      "actionable_steps_en": [
+        "Confirm your arrival time and party size.",
+        "Provide train details and ETA."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于非住客或其他车站。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_qf_shangri_la_qufu",
+        "name_zh": "曲阜香格里拉",
+        "name_en": "Shangri-La Qufu",
+        "scope": "property",
+        "pass": "hotel reception or west exit shuttle desk",
+        "max_per_room": 3,
+        "advance_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/qufu/shangrila/about/map-directions/hotel-bus/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "曲阜东站西出口免费接站，住客凭乘车券，每房最多三名，提前一天预约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pass",
+        "max_per_room",
+        "advance_days"
+      ]
+    },
+    {
+      "id": "cdx_h36.living_and_expat_ops.qf-shangri-la-qufu-qufu-car",
+      "domain": "living_and_expat_ops",
+      "subtopic": "qufu_car",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "曲阜香格里拉｜接机与接站专车分开报价",
+      "title_en": "Shangri-La Qufu — Private airport and railway transfers",
+      "summary_zh": "单程别克GL8济宁大安机场320元、曲阜东站120元。考斯特分别460元、290元。机场接机至少提前一天订，线上提供航班及预计到达时间。",
+      "summary_en": "One-way GL8 fares are CNY 320 from Jining Da’an Airport and 120 from Qufu East. Coaster fares are 460 and 290 respectively. Book airport pickup at least a day ahead with flight details and ETA.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "曲阜香格里拉，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "车型报价与免费住客班车分开，机场按大安核对。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认实际到达时间和同行人数。",
+        "按机场或车站发起询价。"
+      ],
+      "actionable_steps_en": [
+        "Confirm your arrival time and party size.",
+        "Confirm the origin and vehicle."
+      ],
+      "pitfalls_or_warnings": [
+        "车型报价与免费住客班车分开，机场按大安核对。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_qf_shangri_la_qufu",
+        "name_zh": "曲阜香格里拉",
+        "name_en": "Shangri-La Qufu",
+        "scope": "property",
+        "GL8": [
+          320,
+          120
+        ],
+        "coaster": [
+          460,
+          290
+        ],
+        "order": "airport then rail"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/qufu/shangrila/about/map-directions/hotel-limousine/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "单程别克GL8济宁大安机场320元、曲阜东站120元。考斯特分别460元、290元。机场接机至少提前一天订，线上提供航班及预计到达时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "GL8",
+        "coaster",
+        "order"
+      ]
+    },
+    {
+      "id": "cdx_h36.living_and_expat_ops.qf-shangri-la-qufu-qufu-post",
+      "domain": "living_and_expat_ops",
+      "subtopic": "qufu_post",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "曲阜香格里拉｜离店前寄送与快速退房",
+      "title_en": "Shangri-La Qufu — Shipping before express checkout",
+      "summary_zh": "分店列邮政或快递、洗衣及快速退房。豪华阁住客另有专属礼宾与酒廊权益。",
+      "summary_en": "Postal or courier service, laundry and express checkout are listed. Horizon Club guests also have a dedicated concierge and lounge access.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "曲阜香格里拉，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未列寄箱尺寸、保管时长和收件截止。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认实际到达时间和同行人数。",
+        "退房前确认能否接收待寄物品并留凭证。"
+      ],
+      "actionable_steps_en": [
+        "Confirm your arrival time and party size.",
+        "Check acceptance before departure and keep proof."
+      ],
+      "pitfalls_or_warnings": [
+        "未列寄箱尺寸、保管时长和收件截止。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_qf_shangri_la_qufu",
+        "name_zh": "曲阜香格里拉",
+        "name_en": "Shangri-La Qufu",
+        "scope": "property",
+        "shipping": true,
+        "express_checkout": true,
+        "club": "dedicated concierge"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/qufu/shangrila/about/services-facilities/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "分店列邮政或快递、洗衣及快速退房。豪华阁住客另有专属礼宾与酒廊权益。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shipping",
+        "express_checkout",
+        "club"
+      ]
+    },
+    {
+      "id": "cdx_h36.living_and_expat_ops.zunyi-days-inn-conference-site-zunyi-desk",
+      "domain": "living_and_expat_ops",
+      "subtopic": "zunyi_desk",
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "戴斯精选温德姆酒店｜到站后夜间办理和补给",
+      "title_en": "Days Inn by Wyndham Zunyi Conference Site — Late reception and basic supplies",
+      "summary_zh": "官网列全天多语前台、洗衣设施、自动售货机及免费停车。距遵义新舟机场列44公里，步行可到会址和红军街。",
+      "summary_en": "The hotel lists a multilingual 24-hour desk, laundry facilities, vending and free parking. It is listed 44 km from Zunyi Xinzhou Airport and within walking distance of the conference site and Red Army Street.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "戴斯精选温德姆酒店（遵义会址店），以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未列具体语种、设备时段或机场接送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认实际到达时间和同行人数。",
+        "提前问当班语言和从机场到店的交通。"
+      ],
+      "actionable_steps_en": [
+        "Confirm your arrival time and party size.",
+        "Confirm language and airport travel arrangements."
+      ],
+      "pitfalls_or_warnings": [
+        "未列具体语种、设备时段或机场接送。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_zunyi_days_inn_conference_site",
+        "name_zh": "戴斯精选温德姆酒店（遵义会址店）",
+        "name_en": "Days Inn by Wyndham Zunyi Conference Site",
+        "scope": "property",
+        "desk": "24h multilingual",
+        "airport_km": 44
+      },
+      "sources": [
+        {
+          "url": "https://www.wyndhamhotels.com/days-inn/zunyi-china/days-inn-zunyi-conference-site/overview",
+          "tier": "S1",
+          "publisher": "Wyndham Hotels & Resorts",
+          "excerpt": "官网列全天多语前台、洗衣设施、自动售货机及免费停车。距遵义新舟机场列44公里，步行可到会址和红军街。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "desk",
+        "airport_km"
+      ]
+    },
+    {
+      "id": "cdx_h36.living_and_expat_ops.zunyi-hilton-garden-inn-maotai-maotai-transfer",
+      "domain": "living_and_expat_ops",
+      "subtopic": "maotai_transfer",
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "贵州茅台镇联裕希尔顿花园酒店｜茅台机场到店自驾条件",
+      "title_en": "Hilton Garden Inn Guizhou Maotai Town — Arriving from Maotai Airport",
+      "summary_zh": "酒店列遵义茅台机场班车不可用，免费自助停车，无充电、代泊及进出权益。常规15点入住，12点退房。",
+      "summary_en": "The hotel lists no shuttle from Zunyi Maotai Airport. Self-parking is free, without charging, valet or in/out privileges. Standard check-in is 15:00 and checkout noon.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "贵州茅台镇联裕希尔顿花园酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未列机场出租车费用或开放车位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认实际到达时间和同行人数。",
+        "租车前另查充电和停车规则。"
+      ],
+      "actionable_steps_en": [
+        "Confirm your arrival time and party size.",
+        "Check charging and parking arrangements before renting."
+      ],
+      "pitfalls_or_warnings": [
+        "未列机场出租车费用或开放车位。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_zunyi_hilton_garden_inn_maotai",
+        "name_zh": "贵州茅台镇联裕希尔顿花园酒店",
+        "name_en": "Hilton Garden Inn Guizhou Maotai Town",
+        "scope": "property",
+        "airport_shuttle": false,
+        "ev": false,
+        "parking": "self"
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/hotel-info/",
+          "tier": "S1",
+          "publisher": "Hilton",
+          "excerpt": "酒店列遵义茅台机场班车不可用，免费自助停车，无充电、代泊及进出权益。常规15点入住，12点退房。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_shuttle",
+        "ev",
+        "parking"
+      ]
+    },
+    {
+      "id": "cdx_h36.living_and_expat_ops.chongzuo-lux-resort-lux-lunch",
+      "domain": "living_and_expat_ops",
+      "subtopic": "lux_lunch",
+      "cities": [
+        "chongzuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "广西崇左秘境丽世度假村｜午间到店能否先用餐",
+      "title_en": "LUX* Chongzuo, Guangxi — Lunch before check-in",
+      "summary_zh": "Current列午餐12:00至14:30、晚餐18:00至21:30，提供单点和互动餐台，另有临河窗边位置。",
+      "summary_en": "Current lists lunch 12:00–14:30 and dinner 18:00–21:30, with à la carte and food stations plus riverside window seating.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "广西崇左秘境丽世度假村，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未列非住客入场条件或最后点单时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认实际到达时间和同行人数。",
+        "中途到店时先问座位和是否能提前用餐。"
+      ],
+      "actionable_steps_en": [
+        "Confirm your arrival time and party size.",
+        "Check seating and access before arriving."
+      ],
+      "pitfalls_or_warnings": [
+        "未列非住客入场条件或最后点单时间。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_chongzuo_lux_resort",
+        "name_zh": "广西崇左秘境丽世度假村",
+        "name_en": "LUX* Chongzuo, Guangxi",
+        "scope": "property",
+        "lunch": "12:00–14:30",
+        "dinner": "18:00–21:30"
+      },
+      "sources": [
+        {
+          "url": "https://www.luxresorts.com/china/hotel/luxchongzuo/restaurants-bars/current",
+          "publisher": "LUX Resorts & Hotels",
+          "tier": "S1",
+          "excerpt": "Current列午餐12:00至14:30、晚餐18:00至21:30，提供单点和互动餐台，另有临河窗边位置。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "lunch",
+        "dinner"
+      ]
+    },
+    {
+      "id": "cdx_h36.living_and_expat_ops.chongzuo-lux-resort-lux-cafe",
+      "domain": "living_and_expat_ops",
+      "subtopic": "lux_cafe",
+      "cities": [
+        "chongzuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "广西崇左秘境丽世度假村｜大堂附近等候与泳池边小食",
+      "title_en": "LUX* Chongzuo, Guangxi — Lobby refreshments versus poolside snacks",
+      "summary_zh": "大堂附近Maison LUX咖啡吧列11:00至20:30。泳池旁Slow Flow列11:00至20:00，供应饮品和小食。20:15已过泳池吧营业时间，先核咖啡吧最后点单时间。",
+      "summary_en": "Maison LUX near the lobby lists 11:00–20:30. Poolside Slow Flow serves drinks and snacks from 11:00 to 20:00. At 20:15 the pool bar is past its stated hours. Check the café’s last order time.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "广西崇左秘境丽世度假村，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "酒吧开放不等于泳池开放或允许非住客进入。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认实际到达时间和同行人数。",
+        "问清可进入区域后再选等候地点。"
+      ],
+      "actionable_steps_en": [
+        "Confirm your arrival time and party size.",
+        "Confirm access before choosing a meeting point."
+      ],
+      "pitfalls_or_warnings": [
+        "酒吧开放不等于泳池开放或允许非住客进入。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_chongzuo_lux_resort",
+        "name_zh": "广西崇左秘境丽世度假村",
+        "name_en": "LUX* Chongzuo, Guangxi",
+        "scope": "property",
+        "cafe": "11:00–20:30",
+        "pool_bar": "11:00–20:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.luxresorts.com/en/china/hotel/luxchongzuo/restaurants-bars",
+          "publisher": "LUX Resorts & Hotels",
+          "tier": "S1",
+          "excerpt": "大堂附近咖啡吧及泳池边餐饮分设。"
+        },
+        {
+          "url": "https://www.luxresorts.com/en/china/hotel/luxchongzuo/restaurants-bars/maison-lux",
+          "publisher": "LUX Resorts & Hotels",
+          "tier": "S1",
+          "excerpt": "咖啡吧时段。"
+        },
+        {
+          "url": "https://www.luxresorts.com/en/china/hotel/luxchongzuo/restaurants-bars/slow-flow",
+          "publisher": "LUX Resorts & Hotels",
+          "tier": "S1",
+          "excerpt": "泳池酒吧时段及小食。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cafe",
+        "pool_bar"
+      ]
+    },
+    {
+      "id": "cdx_h36.living_and_expat_ops.chongzuo-lux-resort-lux-rooftop",
+      "domain": "living_and_expat_ops",
+      "subtopic": "lux_rooftop",
+      "cities": [
+        "chongzuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "广西崇左秘境丽世度假村｜屋顶晚餐与衣着要求",
+      "title_en": "LUX* Chongzuo, Guangxi — Rooftop dinner and dress expectations",
+      "summary_zh": "Skiver为屋顶泰餐厅，Prime提供融合料理及酒吧。两处晚餐均列18:00至21:30，晚间要求得体着装。",
+      "summary_en": "Skiver is the rooftop Thai venue. Prime serves fusion cuisine with a wine bar. Both list dinner 18:00–21:30 and request elegant evening attire.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "广西崇左秘境丽世度假村，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未列雨天露台开放、最低消费或外来访客准入。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认实际到达时间和同行人数。",
+        "外来用餐先核预约和露台状态。"
+      ],
+      "actionable_steps_en": [
+        "Confirm your arrival time and party size.",
+        "Ask about visitor reservations and terrace access."
+      ],
+      "pitfalls_or_warnings": [
+        "未列雨天露台开放、最低消费或外来访客准入。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_chongzuo_lux_resort",
+        "name_zh": "广西崇左秘境丽世度假村",
+        "name_en": "LUX* Chongzuo, Guangxi",
+        "scope": "property",
+        "dinner": "18:00–21:30",
+        "dress": "elegant evening"
+      },
+      "sources": [
+        {
+          "url": "https://www.luxresorts.com/en/china/hotel/luxchongzuo/restaurants-bars/skiver",
+          "publisher": "LUX Resorts & Hotels",
+          "tier": "S1",
+          "excerpt": "Skiver为屋顶泰餐厅，Prime提供融合料理及酒吧。两处晚餐均列18:00至21:30，晚间要求得体着装。"
+        },
+        {
+          "url": "https://www.luxresorts.com/en/china/hotel/luxchongzuo/restaurants-bars/prime",
+          "publisher": "LUX Resorts & Hotels",
+          "tier": "S1",
+          "excerpt": "Prime晚餐时间和着装。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "dinner",
+        "dress"
+      ]
+    }
+  ]
+}

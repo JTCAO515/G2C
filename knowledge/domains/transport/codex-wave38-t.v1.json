@@ -1,0 +1,620 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave38-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t39.transport.dt_return",
+      "domain": "transport",
+      "subtopic": "connection_path",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "客运中心返回大同南站怎么走",
+      "title_en": "Back to Datong South",
+      "summary_zh": "大同综合客运中心负一层地下通道向东到大同南站。反向出站向西，按接驳方式看导引线。",
+      "summary_en": "Walk east from B1 of the coach centre to Datong South. In reverse head west and follow the transport markings.",
+      "applicability": {
+        "who": "大同南站旅客",
+        "when": "客运中心返回大同南站怎么走",
+        "conditions": [
+          "大同综合客运中心负一层地下通道向东到大同南站"
+        ],
+        "limitations": [
+          "不保证步行时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核铁路站名",
+        "预留进站时间"
+      ],
+      "actionable_steps_en": [
+        "Confirm station",
+        "Allow time for screening"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证步行时间"
+      ],
+      "structured_facts": {
+        "scope": "大同综合客运中心负一层地下通道向东到大同南站",
+        "rule": "反向出站向西，按接驳方式看导引线"
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dtszf/bmdt/202412/0ab1bf490ed849a3b733504fedf4de64.shtml",
+          "publisher": "大同市政府",
+          "tier": "S1",
+          "excerpt": "大同综合客运中心负一层地下通道向东到大同南站。"
+        },
+        {
+          "url": "https://www.dt.gov.cn/dtszf/tzggnr/202611/c7f834f1a8614762aa27aa2fc08d3314.shtml",
+          "publisher": "大同市政府",
+          "tier": "S1",
+          "excerpt": "反向出站向西，按接驳方式看导引线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "大同南站",
+        "综合客运中心"
+      ]
+    },
+    {
+      "id": "cdx_t39.transport.dt_color",
+      "domain": "transport",
+      "subtopic": "connection_path",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "大同南出站三种地面线",
+      "title_en": "Datong South colour guides",
+      "summary_zh": "大同南站出站蓝线指出租车，绿线指公交和长途车。橙线指网约车，沿西侧地下通道去客运中心。",
+      "summary_en": "Blue marks taxis, green marks buses and coaches, orange marks app rides. Head west through the passage to the hub.",
+      "applicability": {
+        "who": "大同南站旅客",
+        "when": "大同南出站三种地面线",
+        "conditions": [
+          "大同南站出站蓝线指出租车，绿线指公交和长途车"
+        ],
+        "limitations": [
+          "不猜站台"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核车辆类型",
+        "跟对应颜色"
+      ],
+      "actionable_steps_en": [
+        "Identify transport",
+        "Follow its colour"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜站台"
+      ],
+      "structured_facts": {
+        "scope": "大同南站出站蓝线指出租车，绿线指公交和长途车",
+        "rule": "橙线指网约车，沿西侧地下通道去客运中心"
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dtszf/tzggnr/202611/c7f834f1a8614762aa27aa2fc08d3314.shtml",
+          "publisher": "大同市政府",
+          "tier": "S1",
+          "excerpt": "大同南站出站蓝线指出租车，绿线指公交和长途车。橙线指网约车，沿西侧地下通道去客运中心。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "大同南站",
+        "接驳"
+      ]
+    },
+    {
+      "id": "cdx_t39.transport.dt_old",
+      "domain": "transport",
+      "subtopic": "connection_path",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大同东站和新南旧址还能上车吗",
+      "title_en": "Old Datong coach pickup points",
+      "summary_zh": "大同客运东站原始发班线迁至综合客运中心。东站和新南临时点曾作为途中补票点，须向承运人核是否停靠。",
+      "summary_en": "Former departures moved to the main centre. East and the temporary Xinnan stop were intermediate points. Verify calls with the operator.",
+      "applicability": {
+        "who": "大同汽车客运东站旅客",
+        "when": "大同东站和新南旧址还能上车吗",
+        "conditions": [
+          "大同客运东站原始发班线迁至综合客运中心"
+        ],
+        "limitations": [
+          "不保证途中上车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核票面上车点",
+        "问承运方"
+      ],
+      "actionable_steps_en": [
+        "Check ticket",
+        "Confirm stop"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证途中上车"
+      ],
+      "structured_facts": {
+        "scope": "大同客运东站原始发班线迁至综合客运中心",
+        "rule": "东站和新南临时点曾作为途中补票点，须向承运人核是否停靠"
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml",
+          "publisher": "大同市政府",
+          "tier": "S1",
+          "excerpt": "大同客运东站原始发班线迁至综合客运中心。东站和新南临时点曾作为途中补票点，须向承运人核是否停靠。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "大同汽车客运东站",
+        "新南停靠点"
+      ]
+    },
+    {
+      "id": "cdx_t39.transport.dt_custom",
+      "domain": "transport",
+      "subtopic": "connection_path",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大同去灵丘定制车预订",
+      "title_en": "Datong custom transport to Lingqiu",
+      "summary_zh": "雁运介绍太原、右玉、灵丘定制客运可经大同超捷视野或智行山西预约。线下在客运中心西北角定制客运接待处问上下车点。",
+      "summary_en": "The operator lists bookings via 大同超捷视野 or 智行山西 for Taiyuan, Youyu and Lingqiu. Ask at the northwest custom travel desk.",
+      "applicability": {
+        "who": "大同超捷视野旅客",
+        "when": "大同去灵丘定制车预订",
+        "conditions": [
+          "雁运介绍太原、右玉、灵丘定制客运可经大同超捷视野或智行山西预约"
+        ],
+        "limitations": [
+          "不保证派车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认行程",
+        "核接站时间"
+      ],
+      "actionable_steps_en": [
+        "Confirm route",
+        "Check pickup"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证派车"
+      ],
+      "structured_facts": {
+        "scope": "雁运介绍太原、右玉、灵丘定制客运可经大同超捷视野或智行山西预约",
+        "rule": "线下在客运中心西北角定制客运接待处问上下车点"
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml",
+          "publisher": "大同市政府",
+          "tier": "S1",
+          "excerpt": "雁运介绍太原、右玉、灵丘定制客运可经大同超捷视野或智行山西预约。线下在客运中心西北角定制客运接待处问上下车点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "大同超捷视野",
+        "智行山西"
+      ]
+    },
+    {
+      "id": "cdx_t39.transport.dt_yungang",
+      "domain": "transport",
+      "subtopic": "connection_path",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大同古城到云冈的两种车",
+      "title_en": "Datong tourist bus versus direct coach",
+      "summary_zh": "大同市境外人员服务指南列综合客运中心乘云冈石窟旅游专线直达。2026年春节的景区直通车报道另列古城和云冈，未说明两者同站上车。",
+      "summary_en": "Datong’s visitor guide lists a direct Yungang Grottoes tourist line from the main coach centre. A 2026 Spring Festival report describes tourist coaches linking the old city and Yungang. Check the boarding point on your booking.",
+      "applicability": {
+        "who": "云冈石窟旅客",
+        "when": "大同古城到云冈的两种车",
+        "conditions": [
+          "从大同综合客运中心前往云冈石窟"
+        ],
+        "limitations": [
+          "不沿用旧直通车点"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查产品名称",
+        "向承运人核站点"
+      ],
+      "actionable_steps_en": [
+        "Check product",
+        "Confirm pickup"
+      ],
+      "pitfalls_or_warnings": [
+        "不沿用旧直通车点"
+      ],
+      "structured_facts": {
+        "scope": "综合客运中心至云冈石窟旅游专线",
+        "rule": "景区直通车与旅游专线上车点是否相同须另核"
+      },
+      "sources": [
+        {
+          "url": "https://dt.gov.cn/english/xhtml/other/num_1/files/basic-html/page42.html",
+          "publisher": "大同市政府",
+          "excerpt": "境外来同人员城市服务指南列综合客运中心至云冈石窟旅游专线。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.dt.gov.cn/dtszf/hwzcbztv/202602/b1326c2a2eff4f259904f3f535ba236f.shtml",
+          "publisher": "大同市政府",
+          "excerpt": "2026年春节介绍景区直通车串联古城和云冈石窟。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "云冈石窟",
+        "大同综合客运中心"
+      ]
+    },
+    {
+      "id": "cdx_t39.transport.dt_night",
+      "domain": "transport",
+      "subtopic": "connection_path",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大同南深夜到站先核调度",
+      "title_en": "Datong South night buses",
+      "summary_zh": "大同公交2024年访谈列夜班按列车到站灵活调度，凌晨4时保障是2024年国庆增班个案。普通周二先核当天班次。",
+      "summary_en": "In a 2024 interview, Datong’s bus operator described dispatching night buses around train arrivals. Service until 04:00 was a 2024 National Day measure. Confirm Tuesday departures separately.",
+      "applicability": {
+        "who": "大同南站旅客",
+        "when": "大同南深夜到站先核调度",
+        "conditions": [
+          "大同公交介绍夜班按列车到站灵活调度"
+        ],
+        "limitations": [
+          "不保证末班"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查当天调度",
+        "无车问正规出租"
+      ],
+      "actionable_steps_en": [
+        "Check dispatch",
+        "Ask about taxis"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证末班"
+      ],
+      "structured_facts": {
+        "scope": "大同公交介绍夜班按列车到站灵活调度",
+        "rule": "凌晨4时保障是2024年国庆增班个案"
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dtszf/dtsjtysjzb/ftzbindex.shtml",
+          "publisher": "大同市政府",
+          "tier": "S1",
+          "excerpt": "大同公交介绍夜班按列车到站灵活调度。凌晨4时保障是当年国庆增班个案。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "大同南站",
+        "夜班公交"
+      ]
+    },
+    {
+      "id": "cdx_t39.transport.bs_ski",
+      "domain": "transport",
+      "subtopic": "connection_path",
+      "cities": [
+        "baishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长白山站换衣与西站雪场接驳",
+      "title_en": "Changing clothes versus ski transport",
+      "summary_zh": "长白山站出站通道暖暖屋配更衣室。长白山西站另有雪场接驳报道，核当日服务。",
+      "summary_en": "Changbaishan Station has a changing room in its exit passage. Ski shuttles are reported at Changbaishan West. Confirm service.",
+      "applicability": {
+        "who": "长白山西站旅客",
+        "when": "长白山站换衣与西站雪场接驳",
+        "conditions": [
+          "长白山站出站通道暖暖屋配更衣室"
+        ],
+        "limitations": [
+          "不保证免费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核站名",
+        "问雪场接送"
+      ],
+      "actionable_steps_en": [
+        "Check station",
+        "Ask resort"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证免费"
+      ],
+      "structured_facts": {
+        "scope": "长白山站出站通道暖暖屋配更衣室",
+        "rule": "长白山西站另有雪场接驳报道，核当日服务"
+      },
+      "sources": [
+        {
+          "url": "https://www.jl.gov.cn/szyw/zwlb/202610/t20261001_3673598.html",
+          "publisher": "吉林省政府",
+          "tier": "S1",
+          "excerpt": "长白山站出站通道暖暖屋配更衣室。长白山西站另有雪场接驳报道，核当日服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "长白山西站",
+        "长白山站"
+      ]
+    },
+    {
+      "id": "cdx_t39.transport.bs_bus",
+      "domain": "transport",
+      "subtopic": "connection_path",
+      "cities": [
+        "baishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "白山东和江源东去临江",
+      "title_en": "Linjiang connection from Baishan East",
+      "summary_zh": "吉林交通厅列临江至白山东站城际公交专线。江源东站另列城市公交延伸，不据此判断也有临江直达。",
+      "summary_en": "The provincial guide lists a Linjiang intercity bus for Baishan East. Jiangyuan East has a separate city bus extension.",
+      "applicability": {
+        "who": "白山东站旅客",
+        "when": "白山东和江源东去临江",
+        "conditions": [
+          "吉林交通厅列临江至白山东站城际公交专线"
+        ],
+        "limitations": [
+          "不保证反向班次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核站名",
+        "查反向车次"
+      ],
+      "actionable_steps_en": [
+        "Check station",
+        "Confirm return service"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证反向班次"
+      ],
+      "structured_facts": {
+        "scope": "吉林交通厅列临江至白山东站城际公交专线",
+        "rule": "江源东站另列城市公交延伸，不据此判断也有临江直达"
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.jl.gov.cn/ygj/jtyw_5912/202509/t20250925_9327476.html",
+          "publisher": "吉林省交通运输厅",
+          "tier": "S1",
+          "excerpt": "吉林交通厅列临江至白山东站城际公交专线。江源东站另列城市公交延伸，不据此判断也有临江直达。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "白山东站",
+        "临江"
+      ]
+    },
+    {
+      "id": "cdx_t39.transport.qing_gate",
+      "domain": "transport",
+      "subtopic": "connection_path",
+      "cities": [
+        "dujiangyan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "公交到青城山停车场后还要走吗",
+      "title_en": "From Qingchengshan car park to the gate",
+      "summary_zh": "2021年青城前山攻略列离堆公园出发的101路终点为青城山景区停车场。停车场至大门可另查景区电瓶车或步行。先确认现行路线。",
+      "summary_en": "The 2021 Front Qingcheng Mountain guide lists the scenic car park as the last stop of bus 101 from Lidui Park. From there check the electric shuttle or walk to the gate. Confirm current routing first.",
+      "applicability": {
+        "who": "青城山旅客",
+        "when": "公交到青城山停车场后还要走吗",
+        "conditions": [
+          "离堆公园出发的101路指引终点是青城山景区停车场"
+        ],
+        "limitations": [
+          "不保证接驳开放"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核终点",
+        "问接驳"
+      ],
+      "actionable_steps_en": [
+        "Verify stop",
+        "Ask about shuttle"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证接驳开放"
+      ],
+      "structured_facts": {
+        "scope": "离堆公园出发的101路指引终点是青城山景区停车场",
+        "rule": "停车场至大门另有景区电瓶车或步行"
+      },
+      "sources": [
+        {
+          "url": "https://www.eco.gov.cn/news_info/49797.html",
+          "publisher": "生态中国网",
+          "tier": "S1",
+          "excerpt": "离堆公园出发的101路指引终点是青城山景区停车场。停车场至大门另有景区电瓶车或步行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "青城山",
+        "离堆公园"
+      ]
+    },
+    {
+      "id": "cdx_t39.transport.hz_up",
+      "domain": "transport",
+      "subtopic": "connection_path",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杭州东站下车后上楼还是出站",
+      "title_en": "Upstairs transfer at Hangzhou East",
+      "summary_zh": "杭州东站站内换乘按指引上楼，经检票口反向换乘闸机进入候车室。若当次无站内服务，请工作人员引导重新进站。",
+      "summary_en": "Follow signs upstairs and use the reverse transfer gate into the waiting hall. If unavailable ask staff about re-entry.",
+      "applicability": {
+        "who": "杭州东站旅客",
+        "when": "杭州东站下车后上楼还是出站",
+        "conditions": [
+          "杭州东站站内换乘按指引上楼，经检票口反向换乘闸机进入候车室"
+        ],
+        "limitations": [
+          "不保证通道开放"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核下段发站",
+        "问当次通道"
+      ],
+      "actionable_steps_en": [
+        "Confirm onward station",
+        "Ask staff"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证通道开放"
+      ],
+      "structured_facts": {
+        "scope": "杭州东站站内换乘按指引上楼，经检票口反向换乘闸机进入候车室",
+        "rule": "若当次无站内服务，请工作人员引导重新进站"
+      },
+      "sources": [
+        {
+          "url": "https://www.mot.gov.cn/zhuanti/2025chunyun/chunyunbaodao/202502/t20250207_4163813.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "杭州东站站内换乘按指引上楼，经检票口反向换乘闸机进入候车室。若当次无站内服务，请工作人员引导重新进站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "杭州东站",
+        "站内换乘"
+      ]
+    }
+  ]
+}

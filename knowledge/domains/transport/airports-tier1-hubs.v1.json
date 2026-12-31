@@ -318,19 +318,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "quarterly",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
       "title_zh": "北京首都国际机场（PEK）首都机场线时刻、25元票价与深夜机场巴士进城",
       "title_en": "Beijing Capital Airport (PEK): Capital Airport Express Timetable, CNY 25 Fare & Night Buses",
-      "summary_zh": "首都国际机场（PEK）国际航班主要停靠 T3 与 T2。首都机场线单程统一票价 25 元，约 16–20 分钟直达三元桥（换10/12号线）、东直门（换2/13号线）及北新桥（换5号线），支持境外 Visa/Mastercard/JCB/AmEx 拍卡进站；T3 进城末班车约 22:52、T2 约 23:10。错过末班后可乘公主坟夜班线（00:00起至末班航班）或正规出租车/滴滴。",
-      "summary_en": "Beijing Capital Airport (PEK, Terminals 2 and 3) connects to downtown via the Capital Airport Express (CNY 25 flat fare, ~16–20 min to Sanyuanqiao, Dongzhimen, and Beixinqiao; accepts foreign contactless Visa/Mastercard/JCB/AmEx cards at turnstiles). Last inbound trains depart around 22:52 from T3 and 23:10 from T2. After rail closes, overnight airport buses (such as the Gongzhufen Night Line starting at 00:00 until final flights) and 24/7 taxis/DiDi serve arrivals.",
+      "summary_zh": "首都机场线单程25元，进城末班T3为22:52、T2为23:10。支持境外Visa、Mastercard、JCB、美国运通等卡拍卡进站。夜间可查询机场巴士或正规出租车。2026年公告列首都机场至北京西站线全天运营，实际发车以当日安排为准。",
+      "summary_en": "The Capital Airport Express costs CNY 25. Last city-bound departures are 22:52 from T3 and 23:10 from T2. Supported foreign contactless cards include Visa, Mastercard, JCB and American Express. Check airport buses or official taxis at night. A 2026 notice lists 24-hour service to Beijing West Railway Station. Verify the current schedule.",
       "applicability": {
         "who": "经北京首都国际机场 T2 或 T3 抵达并前往北京市区的旅客",
-        "when": "首都机场线约 06:22–23:10；夜班机场巴士覆盖午夜至末班航班抵达",
+        "when": "首都机场线及夜间巴士按当日公告确认",
         "conditions": [
           "T3 机场线站台位于 3 号停车楼（GTC）2 层；T2 站台位于地下 2 层（B2）",
-          "可直接刷境外非接触式 Visa / Mastercard / JCB / AmEx 银行卡或支付宝/微信乘车码过闸"
+          "使用支持的非接触式银行卡拍卡过闸。"
         ],
         "limitations": [
           "首都机场线为环线单向停靠（进城方向先 T3 后 T2，去机场方向先 T2 后 T3），上车前留意终点方向",
@@ -338,27 +338,27 @@
         ]
       },
       "actionable_steps_zh": [
-        "T3 国际抵达旅客（停靠 T3-E 卫星厅）：先乘免费捷运小火车（APM）至 T3-C 主楼办理入境、提行李和海关查验，全程通常需 40–75 分钟。",
-        "在 22:45（T3）或 23:05（T2）前出关：按“机场快轨 / Airport Express”标识前往 T3 3号停车楼2层或 T2 B2 层，直接用境外非接触式银行卡或乘车码拍卡进站（25元）。",
+        "按到达标识完成入境、提取行李及海关手续。",
+        "前往T3停车楼二层或T2停车楼地下二层乘首都机场线，核对末班车。",
         "在三元桥站（换10号线去国贸/三里屯）、东直门站（换2/13号线）或北新桥站（换5号线）换乘市区地铁（注意市区地铁末班车多在 23:00–23:30）。",
-        "23:10 后出关：在到达层巴士售票柜台确认公主坟/西单等夜班线发车时间，或直接沿黄色官方标识步行至室外正规出租车排队通道/指定网约车停车楼上客区。"
+        "夜间向机场巴士柜台核实当日线路和发车时刻，或使用正规出租车上客点。"
       ],
       "actionable_steps_en": [
-        "If arriving at T3-E (international concourse), ride the automated people mover (APM) to T3-C for immigration, baggage claim, and customs (budget 40–75 minutes).",
-        "If clearing customs before ~22:45 (T3) or ~23:05 (T2), follow signs for 'Airport Express' (T3 Parking Garage 3 Level 2; T2 Level B2) and tap a contactless Visa/Mastercard/JCB/AmEx card or transit QR code (CNY 25).",
+        "Follow arrival signs for immigration, baggage collection and Customs.",
+        "Use the T3 parking building level 2 or T2 parking building B2 for the Airport Express. Check the last departure.",
         "Transfer at Sanyuanqiao (Line 10), Dongzhimen (Lines 2/13), or Beixinqiao (Line 5), keeping in mind downtown subway lines mostly close around 23:00–23:30.",
-        "After 23:10, check the arrival-hall bus counter for overnight lines (e.g., Gongzhufen Night Line from 00:00) or follow official yellow signage to the regulated taxi stand or designated DiDi pickup garage."
+        "Ask the airport bus counter about available night services or use an official taxi rank."
       ],
       "pitfalls_or_warnings": [
-        "T3-E 到 T3-C 捷运加上国际边检往往耗时超 1 小时，21:45 后落地的国际航班极易错过 22:52 的首都机场线末班车。",
+        "夜航抵达后须预留入境及取行李时间，注意T3和T2末班不同。",
         "严禁搭乘到达厅内主动搭讪的黑车；北京 12345 市民热线支持英文投诉，乘坐出租车时务必确认打表并留存电子支付记录。"
       ],
       "structured_facts": {
         "iata": "PEK",
         "capital_airport_express": {
           "fare_flat_cny": 25,
-          "duration_min": "16-20",
-          "headway_min": "10-12",
+          "duration_min": null,
+          "headway_min": "approximately 10",
           "t3_first_last_to_city": "06:22-22:52",
           "t2_first_last_to_city": "06:36-23:10",
           "dongzhimen_first_last_to_pek": "06:00-22:30",
@@ -366,29 +366,29 @@
           "foreign_card_tap": true
         },
         "night_bus": {
-          "example_route": "Gongzhufen Night Line (starts 00:00 until last flight)",
+          "example_route": "Capital Airport to Beijing West Railway Station, 24-hour service per 2026 notice",
           "exact_current_routes_and_fares": null
         },
         "t2_t3_free_shuttle": true
       },
       "sources": [
         {
-          "url": "https://english.beijing.gov.cn/travellinginbeijing/transportation/airport/202207/t20220729_2781606.html",
-          "publisher": "Beijing Municipal Government Official English Portal",
-          "tier": "S1",
-          "excerpt": "Beijing Capital Airport late-night shuttle bus service including Gongzhufen Night Line starting at 00:00 until the end of final flights."
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjsdgjjc/bjsdgjjcjb/202410/t20241012_3917833.html",
+          "publisher": "北京市重点站区管理委员会",
+          "excerpt": "首都机场线首末班、25元票价及上车位置。",
+          "tier": "S1"
         },
         {
-          "url": "https://english.beijing.gov.cn/latest/news/202506/t20250616_4114250.html",
-          "publisher": "Beijing Municipal Government Official English Portal",
-          "tier": "S1",
-          "excerpt": "Beijing Subway entire rail network (including Airport Express routes) supports contactless Visa, Mastercard, overseas JCB, American Express, and UnionPay cards."
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202506/t20250616_4113709.html",
+          "publisher": "首都之窗",
+          "excerpt": "五大卡拍卡服务覆盖两条机场线。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.chinaairlinetravel.com/airport-guide/beijing-international-airport/airport-express-railway.htm",
-          "publisher": "China Airline Travel (Supplementary Timetable Reference)",
-          "tier": "S3",
-          "excerpt": "Capital Airport Express boarding locations (T3 Parking Garage 3 Level 2, T2 B2), CNY 25 flat fare, first/last train times T3 06:22–22:52 and T2 06:36–23:10."
+          "url": "https://chanye.bjdx.gov.cn/chanye/qyfw8/cydt/2420764/index.html",
+          "publisher": "北京市大兴区政府",
+          "excerpt": "机场巴士升级公告列首都机场至北京西站线24小时运行。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -407,19 +407,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "北京首都机场（PEK）24小时行李寄存点、过境免签免费寄存与安检暂存",
       "title_en": "Beijing Capital Airport (PEK): 24h Luggage Storage, Free Visa-Free Transit Storage & Security Item Holding",
-      "summary_zh": "北京首都机场 T2（1层到达厅7号门附近）与 T3（2层到达公共区西侧）均提供 24 小时人工行李寄存服务，普通收费参考约 20–50 元/24小时（依尺寸）。符合过境免签政策的国际中转旅客凭护照及临时入境许可可申请免费寄存 1 件行李（最长约3天）；此外机场对安检受限物品（如非3C充电宝）提供专门暂存服务。",
-      "summary_en": "Beijing Capital Airport operates 24-hour staffed left-luggage counters at T2 (1F Arrivals near Gate 7) and T3 (2F Public Arrivals West), with typical daily fees around CNY 20–50 by bag size. Eligible visa-free transit passengers can store 1 piece of luggage free of charge (typically up to 3 days) with their passport and temporary entry permit. PEK also offers dedicated temporary storage for security-restricted items.",
+      "summary_zh": "北京首都机场T2一层前厅和T3二层前厅提供24小时人工寄存。拉杆箱30至40元、纸箱及其他20至60元、大型运动器械等100元，每件按24小时计。过境免签旅客可向柜台核实凭临时入境许可免费寄存条件。安检受限物品暂存另办。",
+      "summary_en": "Beijing Capital Airport offers staffed 24-hour storage at T2’s first-floor and T3’s second-floor front halls. Per 24 hours, suitcases cost CNY 30–40, cartons and other items CNY 20–60, and large sports equipment CNY 100. Ask about any transit storage benefit with a temporary entry permit. Security holds are separate.",
       "applicability": {
         "who": "在首都机场转机进城短游（如长城/市区半日游）或需暂存安检受限物品的旅客",
-        "when": "24 小时全天候开放",
+        "when": "普通人工行李寄存24小时开放，安检暂存按现场要求。",
         "conditions": [
-          "办理寄存须携带原件护照并通过 X 光机检查",
-          "过境免签免费寄存限 1 件且须出示临时入境许可"
+          "按柜台要求办理寄存。",
+          "过境免签旅客向柜台核实临时入境许可及免费条件。"
         ],
         "limitations": [
           "按尺寸细分的最新官方价目表需在现场柜台确认",
@@ -427,38 +427,38 @@
         ]
       },
       "actionable_steps_zh": [
-        "T3 到达旅客：在 T3-C 2 层到达大厅公共区向西侧步行，按“行李寄存 / Left Luggage”标识前往 24 小时柜台。",
-        "T2 到达旅客：在 1 层到达厅 7 号门附近找到 24 小时行李寄存柜台。",
-        "符合 240 小时过境免签入境的旅客，主动向工作人员出示护照与临时入境许可，询问单件免费寄存额度。",
-        "若因国内转机安检被拦下无 3C 标识充电宝等合规可暂存物品，当场向安检员咨询首都机场官方免费/短期暂存或快递寄送渠道。"
+        "T3到达后按行李寄存标识前往二层前厅人工柜台。",
+        "T2到达后前往一层前厅人工柜台。",
+        "持临时入境许可向柜台确认过境免签免费寄存的件数和期限。",
+        "安检受限物品向安检人员询问暂存和领取手续。"
       ],
       "actionable_steps_en": [
-        "At T3, walk to the west side of the 2F Public Arrival Area in T3-C and follow 'Left Luggage' signage to the 24-hour counter.",
-        "At T2, go to the 24-hour Left Luggage counter on 1F Arrivals near Gate 7.",
-        "If entering under China's 240-hour visa-free transit policy, present your passport and temporary entry permit to request complimentary 1-piece storage.",
-        "If an item (such as an uncertified power bank before a domestic leg) is stopped at security, ask the officer immediately about PEK's official temporary holding or courier options."
+        "Follow luggage storage signs to the staffed counter in the T3 second-floor front hall.",
+        "Use the staffed counter in the T2 first-floor front hall.",
+        "Ask about transit storage limits with your temporary entry permit.",
+        "Ask security staff about temporary holding and retrieval."
       ],
       "pitfalls_or_warnings": [
-        "不要在安检通道随意丢弃贵重物品前未询问暂存服务——北京首都机场设有官方安检暂存流程，但通常要求原机场取回或办理顺丰邮寄（注意锂电池航空禁寄规则）。",
-        "跨 T2 与 T3 取行李需乘坐免费摆渡车，预留至少 30–40 分钟。"
+        "安检暂存和普通寄存分别办理。北京指南列充电宝暂存期为7天，具体按暂存单确认。",
+        "取件前核对航站楼及柜台位置。"
       ],
       "structured_facts": {
         "iata": "PEK",
         "counters": [
           {
             "terminal": "T2",
-            "location": "1F Arrivals Hall, near Gate 7",
+            "location": "1F front hall",
             "hours": "24/7"
           },
           {
             "terminal": "T3",
-            "location": "2F Public Arrival Area, West side (T3-C)",
+            "location": "2F front hall",
             "hours": "24/7"
           }
         ],
-        "free_transit_storage": "1 piece free (typically up to 3 days) for eligible visa-free transit passengers",
+        "free_transit_storage": null,
         "security_restricted_item_storage": true,
-        "reference_rate_range_cny_per_24h": "20-50 (exact official size tiers unverified)",
+        "reference_rate_range_cny_per_24h": "Suitcases 30–40, cartons and other items 20–60, large sports equipment 100",
         "official_exact_tariff_table": null
       },
       "sources": [
@@ -467,11 +467,17 @@
           "publisher": "Beijing Municipal Government Official English Portal",
           "tier": "S1",
           "excerpt": "Official guidance on Beijing Capital Airport temporary storage for security-restricted items and baggage services."
+        },
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+          "publisher": "北京市重点站区管理委员会",
+          "excerpt": "列首都机场人工寄存点及每24小时收费分类。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "structured_facts.official_exact_tariff_table"
+        "free_transit_storage"
       ]
     },
     {

@@ -485,8 +485,8 @@
       "update_cadence": "event_driven",
       "title_zh": "阳元山到通泰桥冬季17点前进去就行吗？",
       "title_en": "Is entering Yangyuanshan before 17:00 enough?",
-      "summary_zh": "新规自2027年1月1日实施。本轮1月至4月，阳元山—通泰桥区域17:00至次日07:00暂停开放，已进入者也须在管控前撤出。",
-      "summary_en": "From 1 January through 30 April 2027 this section closes from 17:00 to 07:00 the next day. Visitors already inside must leave before the restriction begins.",
+      "summary_zh": "丹霞山阳元山—通泰桥自2027年1月1日起定时管控。每年11月至次年4月17:00、5月至10月18:00起暂停开放，均至次日07:00。已入内者须在管控前撤离。",
+      "summary_en": "Timed restrictions on the Yangyuanshan–Tongtai Bridge area begin on 1 January 2027. The area closes at 17:00 from November through April and at 18:00 from May through October, reopening at 07:00 the following day. Leave before the restriction starts.",
       "applicability": {
         "who": "走丹霞山该段步道的游客",
         "when": "2027-01-01 至 2027-04-30",
@@ -527,7 +527,12 @@
         "restricted_from": "17:00",
         "restricted_until_next_day": "07:00",
         "exit_before": "17:00",
-        "segment_only": true
+        "segment_only": true,
+        "verified_date_window": {
+          "event_from": "2027-01-01",
+          "event_through": "2027-04-30",
+          "status_as_of_2026_12_30": "future"
+        }
       },
       "sources": [
         {
@@ -991,16 +996,16 @@
       "update_cadence": "event_driven",
       "title_zh": "嘉峪关亲子组合票免费带孩子坐车，等于孩子门票全免吗？",
       "title_en": "Does Jiayuguan’s family bus benefit waive the child’s admission too?",
-      "summary_zh": "市文旅局冬春公告列文物景区淡季全票90元、半票45元。关城“门票+往返观光车”亲子组合可免费带一名未满18岁者坐观光车，入园资格另核。",
-      "summary_en": "The winter notice lists CNY 90 full and CNY 45 half admission for the heritage area. The fortress admission and round-trip bus family product allows one under-18 to ride free. Admission eligibility is separate.",
+      "summary_zh": "嘉峪关市文旅局公告列2026年12月1日至2027年4月30日文物景区淡季全票90元、半票45元。购买关城“门票+往返观光车”亲子组合可免费带一名未满18岁者乘车，未列该组合单独期限。入园免票另按资格核实。",
+      "summary_en": "The heritage area’s low-season admission is CNY 90 full price or CNY 45 half price from 1 December 2026 through 30 April 2027. The fortress family package covers one free shuttle rider under 18. The notice does not specify a separate package period. Check admission exemptions separately.",
       "applicability": {
         "who": "计划带未成年人乘车的家庭",
-        "when": "2026-12-01 至 2027-04-30",
+        "when": "淡季门票标准为2026年12月1日至2027年4月30日，亲子组合在售时间另核。",
         "conditions": [
           "嘉峪关关城冬春亲子组合产品"
         ],
         "limitations": [
-          "淡季票价截至2027年4月30日，组合产品在售与否须核实，不能推广至所有联票。"
+          "亲子组合仅列一名未满18岁者免费乘车，不等于免门票。具体在售时间及另一个孩子的费用须核实。"
         ]
       },
       "actionable_steps_zh": [
@@ -1012,7 +1017,7 @@
         "Confirm child admission and availability separately."
       ],
       "pitfalls_or_warnings": [
-        "淡季票价截至2027年4月30日，组合产品在售与否须核实，不能推广至所有联票。"
+        "淡季票价期限不能用作亲子组合有效期。免乘车不等于免门票。"
       ],
       "structured_facts": {
         "venue_zh": "嘉峪关关城景区",
@@ -1027,14 +1032,16 @@
             "page_date": "2026-12-01"
           }
         ],
-        "effective_from": "2026-12-01",
-        "effective_through": "2027-04-30",
+        "effective_from": null,
+        "effective_through": null,
         "review_by": "2027-01-10",
         "season_full_cny": 90,
         "season_half_cny": 45,
         "free_bus_child_count": 1,
         "bus_child_age_lt": 18,
-        "package_availability": null
+        "package_availability": null,
+        "season_effective_from": "2026-12-01",
+        "season_effective_through": "2027-04-30"
       },
       "sources": [
         {

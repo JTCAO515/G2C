@@ -1,0 +1,764 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave35-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s36.payments_tax_shopping.kaifeng-brand",
+      "domain": "payments_tax_shopping",
+      "subtopic": "kaifeng_service",
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "开封白记荟萃斋品牌核对",
+      "title_en": "Kaifeng Baiji brand record",
+      "summary_zh": "商务部数字博物馆列白记荟萃斋所属企业为河南省百年白记农业发展有限公司。2017年认定为河南老字号。",
+      "summary_en": "The register lists Henan Bainian Baiji Agricultural Development and a Henan time-honoured brand designation in 2017.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "核对老字号名称"
+        ],
+        "limitations": [
+          "不据品牌认定单件真伪"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核全称",
+        "对照包装生产者"
+      ],
+      "actionable_steps_en": [
+        "Check the full name",
+        "Compare the maker on the pack"
+      ],
+      "pitfalls_or_warnings": [
+        "不据品牌认定单件真伪"
+      ],
+      "structured_facts": {
+        "scope": "核对老字号名称",
+        "details": [
+          "商务部数字博物馆列白记荟萃斋所属企业为河南省百年白记农业发展有限公司",
+          "2017年认定为河南老字号"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/ad17b77b65d549728f0aff96cdc7a186",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "商务部数字博物馆列白记荟萃斋所属企业为河南省百年白记农业发展有限公司。2017年认定为河南老字号。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "开封白记荟萃斋品牌核对",
+        "Kaifeng Baiji brand record"
+      ]
+    },
+    {
+      "id": "cdx_s36.payments_tax_shopping.kaifeng-stitch",
+      "domain": "payments_tax_shopping",
+      "subtopic": "kaifeng_service",
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "汴绣书签工艺询问",
+      "title_en": "Kaifeng embroidery bookmarks",
+      "summary_zh": "开封汴绣厂总结了36种针法。文创品包括丝巾、书签及桌面摆件。",
+      "summary_en": "The Kaifeng embroidery factory documented 36 stitches and developed scarves, bookmarks and ornaments.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "选购汴绣小件"
+        ],
+        "limitations": [
+          "不能推断每件手绣"
+        ]
+      },
+      "actionable_steps_zh": [
+        "询问具体针法",
+        "核是否绣制或印花"
+      ],
+      "actionable_steps_en": [
+        "Ask about the stitch",
+        "Check embroidery versus print"
+      ],
+      "pitfalls_or_warnings": [
+        "不能推断每件手绣"
+      ],
+      "structured_facts": {
+        "scope": "选购汴绣小件",
+        "details": [
+          "开封汴绣厂总结了36种针法",
+          "文创品包括丝巾、书签及桌面摆件"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.shunhequ.gov.cn/kfsshhzqwz/c00216/pc/content/content_2119956607052476416.html",
+          "publisher": "开封市顺河回族区人民政府",
+          "tier": "S1",
+          "excerpt": "开封汴绣厂总结了36种针法。文创品包括丝巾、书签及桌面摆件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "汴绣书签工艺询问",
+        "Kaifeng embroidery bookmarks"
+      ]
+    },
+    {
+      "id": "cdx_s36.payments_tax_shopping.tengchong-channel",
+      "domain": "payments_tax_shopping",
+      "subtopic": "tengchong_service",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲玉石退换线上渠道",
+      "title_en": "Tengchong jade returns",
+      "summary_zh": "腾冲2026年9月工作通报列出1至9月通过“一部手机游云南”受理的退换货诉求。9月涉及翡翠、黄龙玉和南红等。",
+      "summary_en": "Tengchong’s September 2026 report lists the Yunnan travel platform for January through September. September cases included jadeite, Huanglong jade and southern red agate.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "当地旅游购物退换申请"
+        ],
+        "limitations": [
+          "历史受理记录不能保证个案退款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留订单及凭证",
+        "查平台最新入口"
+      ],
+      "actionable_steps_en": [
+        "Keep purchase evidence",
+        "Check the current platform"
+      ],
+      "pitfalls_or_warnings": [
+        "历史受理记录不能保证个案退款"
+      ],
+      "structured_facts": {
+        "scope": "当地旅游购物退换申请",
+        "details": [
+          "腾冲2026年9月通报列一部手机游云南受理渠道",
+          "受理商品涉及翡翠、黄龙玉和南红"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tengchong.gov.cn/info/21411/5921073.htm",
+          "publisher": "腾冲市人民政府",
+          "tier": "S1",
+          "excerpt": "腾冲2026年9月通报列一部手机游云南受理渠道。受理商品涉及翡翠、黄龙玉和南红。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "腾冲玉石退换线上渠道",
+        "Tengchong jade returns"
+      ]
+    },
+    {
+      "id": "cdx_s36.payments_tax_shopping.tengchong-seller",
+      "domain": "payments_tax_shopping",
+      "subtopic": "tengchong_service",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲无理由退换商户条件",
+      "title_en": "Tengchong seller requirements",
+      "summary_zh": "腾冲2019年挂牌公告列有固定经营场所且证照齐全的零售企业，还须满足四个受理条件。退货监理中心设于腾冲市旅游服务中心，流动摊位先问中心。",
+      "summary_en": "The 2019 notice describes fixed, licensed retailers and four acceptance conditions. The monitoring centre was set up at Tengchong Tourist Service Centre. Ask it about mobile stalls.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "当地旅游购物退换机制"
+        ],
+        "limitations": [
+          "设立公告不能证明流动摊位适用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核销售主体",
+        "向中心确认受理条件"
+      ],
+      "actionable_steps_en": [
+        "Verify seller details",
+        "Check intake requirements"
+      ],
+      "pitfalls_or_warnings": [
+        "设立公告不能证明流动摊位适用"
+      ],
+      "structured_facts": {
+        "scope": "当地旅游购物退换机制",
+        "details": [
+          "地方介绍列有固定经营场所及证照齐全的零售企业",
+          "退货监理中心设于腾冲市旅游服务中心"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://tengchong.gov.cn/info/21581/5031323.htm",
+          "publisher": "腾冲市人民政府",
+          "tier": "S1",
+          "excerpt": "地方介绍列有固定经营场所及证照齐全的零售企业。退货监理中心设于腾冲市旅游服务中心。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "腾冲无理由退换商户条件",
+        "Tengchong seller requirements"
+      ]
+    },
+    {
+      "id": "cdx_s36.payments_tax_shopping.anshun-batik",
+      "domain": "payments_tax_shopping",
+      "subtopic": "anshun_service",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "安顺蜡染工艺对照",
+      "title_en": "Anshun batik techniques",
+      "summary_zh": "安顺项目分苗族和布依族两类。两者均可用铜蜡刀在白布上绘蜡后浸染。",
+      "summary_en": "Anshun’s register describes Miao and Buyi batik. Both use a copper wax tool on white cloth before dyeing.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "比较苗族和布依族蜡染"
+        ],
+        "limitations": [
+          "工艺说明不能证明单件作者"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问绘蜡方式",
+        "核成品材质"
+      ],
+      "actionable_steps_en": [
+        "Ask about wax application",
+        "Check fabric composition"
+      ],
+      "pitfalls_or_warnings": [
+        "工艺说明不能证明单件作者"
+      ],
+      "structured_facts": {
+        "scope": "比较苗族和布依族蜡染",
+        "details": [
+          "安顺项目分苗族和布依族两类",
+          "两者均可用铜蜡刀在白布上绘蜡后浸染"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/14301/",
+          "publisher": "中国非物质文化遗产网",
+          "tier": "S1",
+          "excerpt": "安顺项目分苗族和布依族两类。两者均可用铜蜡刀在白布上绘蜡后浸染。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "安顺蜡染工艺对照",
+        "Anshun batik techniques"
+      ]
+    },
+    {
+      "id": "cdx_s36.payments_tax_shopping.anshun-pattern",
+      "domain": "payments_tax_shopping",
+      "subtopic": "anshun_service",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "安顺苗族蜡染纹样",
+      "title_en": "Anshun Miao batik motifs",
+      "summary_zh": "安顺苗族蜡染以几何纹样为主。丹寨作品常见自然纹大花。",
+      "summary_en": "Anshun Miao batik often uses geometric designs. Large natural motifs are common in Danzhai.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "比对不同地域工艺"
+        ],
+        "limitations": [
+          "图案无法独立证明产地"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问制作地",
+        "核工艺说明"
+      ],
+      "actionable_steps_en": [
+        "Ask where it was made",
+        "Review the process"
+      ],
+      "pitfalls_or_warnings": [
+        "图案无法独立证明产地"
+      ],
+      "structured_facts": {
+        "scope": "比对不同地域工艺",
+        "details": [
+          "安顺苗族蜡染以几何纹样为主",
+          "丹寨作品常见自然纹大花"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/14300.html",
+          "publisher": "中国非物质文化遗产网",
+          "tier": "S1",
+          "excerpt": "安顺苗族蜡染以几何纹样为主。丹寨作品常见自然纹大花。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "安顺苗族蜡染纹样",
+        "Anshun Miao batik motifs"
+      ]
+    },
+    {
+      "id": "cdx_s36.payments_tax_shopping.anshun-candy",
+      "domain": "payments_tax_shopping",
+      "subtopic": "anshun_service",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "镇宁波波糖口味与包装",
+      "title_en": "Zhenning Bobo candy varieties",
+      "summary_zh": "镇宁波波糖由白芝麻味发展出绿茶、玫瑰、肉松等口味。地方介绍记载多种规格。",
+      "summary_en": "Zhenning candy comes in several sizes and flavours including sesame, tea, rose and meat floss.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "比较安顺糖果礼盒"
+        ],
+        "limitations": [
+          "不推断当前库存或无肉配方"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核配料",
+        "核净含量"
+      ],
+      "actionable_steps_en": [
+        "Check ingredients",
+        "Compare net weights"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断当前库存或无肉配方"
+      ],
+      "structured_facts": {
+        "scope": "比较安顺糖果礼盒",
+        "details": [
+          "镇宁波波糖由白芝麻味发展出绿茶、玫瑰、肉松等口味",
+          "地方介绍记载多种规格"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2022/0118/259447.shtml",
+          "publisher": "铜仁市政府网",
+          "tier": "S1",
+          "excerpt": "镇宁波波糖由白芝麻味发展出绿茶、玫瑰、肉松等口味。地方介绍记载多种规格。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "镇宁波波糖口味与包装",
+        "Zhenning Bobo candy varieties"
+      ]
+    },
+    {
+      "id": "cdx_s36.payments_tax_shopping.langzhong-wine",
+      "domain": "payments_tax_shopping",
+      "subtopic": "langzhong_service",
+      "cities": [
+        "langzhong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阆中保宁压酒与醋",
+      "title_en": "Baoning pressed wine in Langzhong",
+      "summary_zh": "老字号资料将保宁压酒列为陈年老酒。所属企业为四川保宁压酒有限公司。",
+      "summary_en": "The heritage directory identifies Baoning pressed wine as aged alcohol made by Sichuan Baoning Pressed Wine.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "比较保宁品牌礼品"
+        ],
+        "limitations": [
+          "不能据同名推断为醋或允许携带"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核商品全名",
+        "查看酒精度"
+      ],
+      "actionable_steps_en": [
+        "Check the name",
+        "Read alcohol content"
+      ],
+      "pitfalls_or_warnings": [
+        "不能据同名推断为醋或允许携带"
+      ],
+      "structured_facts": {
+        "scope": "比较保宁品牌礼品",
+        "details": [
+          "老字号资料将保宁压酒列为陈年老酒",
+          "所属企业为四川保宁压酒有限公司"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/d66f6a3930a7495aa07344b83774e7c7",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "老字号资料将保宁压酒列为陈年老酒。所属企业为四川保宁压酒有限公司。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "阆中保宁压酒与醋",
+        "Baoning pressed wine in Langzhong"
+      ]
+    },
+    {
+      "id": "cdx_s36.payments_tax_shopping.langzhong-brand",
+      "domain": "payments_tax_shopping",
+      "subtopic": "langzhong_service",
+      "cities": [
+        "langzhong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "保宁醋老字号主体",
+      "title_en": "Baoning vinegar brand record",
+      "summary_zh": "老字号馆列四川保宁醋有限公司。商务部认定记录为2006年11月。",
+      "summary_en": "The directory lists Sichuan Baoning Vinegar and a November 2006 national recognition record.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "阆中选醋"
+        ],
+        "limitations": [
+          "认定记录不证明单瓶质量"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核品牌全名",
+        "对照生产者"
+      ],
+      "actionable_steps_en": [
+        "Check the brand name",
+        "Compare the producer"
+      ],
+      "pitfalls_or_warnings": [
+        "认定记录不证明单瓶质量"
+      ],
+      "structured_facts": {
+        "scope": "阆中选醋",
+        "details": [
+          "老字号馆列四川保宁醋有限公司",
+          "商务部认定记录为2006年11月"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/3a01a4541a7c496c8244b249936ef6ac",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "老字号馆列四川保宁醋有限公司。商务部认定记录为2006年11月。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "保宁醋老字号主体",
+        "Baoning vinegar brand record"
+      ]
+    },
+    {
+      "id": "cdx_s36.payments_tax_shopping.zunyi-check",
+      "domain": "payments_tax_shopping",
+      "subtopic": "zunyi_service",
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "茅台酒便民鉴定预约",
+      "title_en": "Moutai appraisal appointments",
+      "summary_zh": "茅台公布便民鉴定预约电话400-818-9999。中心主要设在省会直营公司。",
+      "summary_en": "Moutai lists 400-818-9999 for appraisal bookings, mainly at provincial capital outlets.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "遵义购买后咨询品牌"
+        ],
+        "limitations": [
+          "不保证遵义门店当天鉴定"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留购物发票",
+        "先预约确认地点"
+      ],
+      "actionable_steps_en": [
+        "Keep the invoice",
+        "Confirm the location first"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证遵义门店当天鉴定"
+      ],
+      "structured_facts": {
+        "scope": "遵义购买后咨询品牌",
+        "details": [
+          "茅台公布便民鉴定预约电话400-818-9999",
+          "中心主要设在省会直营公司"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.moutai.com.cn/mtjt/2024-03/15/article_2024031511210875742.html",
+          "publisher": "茅台集团",
+          "tier": "S1",
+          "excerpt": "茅台公布便民鉴定预约电话400-818-9999。中心主要设在省会直营公司。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "茅台酒便民鉴定预约",
+        "Moutai appraisal appointments"
+      ]
+    },
+    {
+      "id": "cdx_s36.payments_tax_shopping.zunyi-cap",
+      "domain": "payments_tax_shopping",
+      "subtopic": "zunyi_service",
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "茅台胶帽版本差异",
+      "title_en": "Moutai seal generations",
+      "summary_zh": "品牌介绍列2009年2月下旬启用的天臣胶帽。另列2023年10月启用的新一代胶帽。",
+      "summary_en": "Moutai describes a Tianchen seal introduced in February 2009 and a new generation introduced in October 2023.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "核对品牌公布的包装版本"
+        ],
+        "limitations": [
+          "不能单凭胶帽判断真伪"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记录产品批次",
+        "向品牌核对应版本"
+      ],
+      "actionable_steps_en": [
+        "Record the batch",
+        "Confirm the version with Moutai"
+      ],
+      "pitfalls_or_warnings": [
+        "不能单凭胶帽判断真伪"
+      ],
+      "structured_facts": {
+        "scope": "核对品牌公布的包装版本",
+        "details": [
+          "品牌介绍列2009年2月下旬启用的天臣胶帽",
+          "另列2023年10月启用的新一代胶帽"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.moutai.com.cn/mtjt/2024-03/15/article_2024031511210875742.html",
+          "publisher": "茅台集团",
+          "tier": "S1",
+          "excerpt": "品牌介绍列2009年2月下旬启用的天臣胶帽。另列2023年10月启用的新一代胶帽。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "茅台胶帽版本差异",
+        "Moutai seal generations"
+      ]
+    },
+    {
+      "id": "cdx_s36.payments_tax_shopping.vinegar-unit",
+      "domain": "payments_tax_shopping",
+      "subtopic": "vinegar_service",
+      "cities": [
+        "langzhong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "食醋总酸单位",
+      "title_en": "Vinegar acidity units",
+      "summary_zh": "监管提示以克每100毫升表示总酸。食醋与山西老陈醋的标准要求不同。",
+      "summary_en": "Total acidity is shown in grams per 100 ml. General vinegar and Shanxi aged vinegar have different standards.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "比较瓶装食醋"
+        ],
+        "limitations": [
+          "不可直接套用山西老陈醋指标"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核产品名称",
+        "按同一标准比较"
+      ],
+      "actionable_steps_en": [
+        "Check product name",
+        "Compare within one standard"
+      ],
+      "pitfalls_or_warnings": [
+        "不可直接套用山西老陈醋指标"
+      ],
+      "structured_facts": {
+        "scope": "比较瓶装食醋",
+        "details": [
+          "监管提示以克每100毫升表示总酸",
+          "食醋与山西老陈醋的标准要求不同"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://scjg.ln.gov.cn/scjdglj/xw/mtbd/2D591661FE9D4EDFA8AABF0B4A35437B/index.shtml",
+          "publisher": "辽宁省市场监督管理局",
+          "tier": "S1",
+          "excerpt": "监管提示以克每100毫升表示总酸。食醋与山西老陈醋的标准要求不同。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "食醋总酸单位",
+        "Vinegar acidity units"
+      ]
+    }
+  ]
+}

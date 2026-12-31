@@ -914,20 +914,20 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "monthly",
-      "title_zh": "西安华清宫《长恨歌》提前10天09:30放票与外籍护照15:00后东门津阳门换票规则",
-      "title_en": "Xi'an Huaqing Palace 'Song of Everlasting Sorrow' 10-Day 09:30 Drop & Foreign Passport East Gate Pickup Rules",
-      "summary_zh": "西安华清宫大型实景历史舞剧《长恨歌》是全国抢票难度最高的旅游演艺之一，官方实行提前10天（含当天）于每日 09:30 准点上架新一天演出票，旺季中区与黄金场次常于数分钟内售罄。官方渠道为「华清宫景区」微信微商城、官方全球站 hqpalaceglobal.com 及官方旗舰店/授权OTA。关键外籍红线：持外籍护照与港澳台证件观众无法像内地二代身份证一样直刷闸机，必须于演出当日 15:00 后携带护照原件前往华清宫东门（津阳门）票务中心指定窗口换取纸质座位票入场！演出票不含白天华清宫景区游览门票。",
-      "summary_en": "Xi'an's iconic 'Song of Everlasting Sorrow' ('长恨歌') at Huaqing Palace releases tickets 10 days ahead (inclusive) at exactly 09:30 CST daily via official WeChat, hqpalaceglobal.com, and authorized platforms—center-section seats frequently sell out within minutes in peak seasons. CRITICAL FOREIGNER RULE: Unlike Mainland ID holders, foreign passport holders MUST collect physical seat tickets after 15:00 on show day at the East Gate (Jinyang Gate) Ticketing Center using their original passport. Show tickets do NOT cover daytime Huaqing Palace admission.",
+      "title_zh": "华清宫《长恨歌》实名购票与护照观众东门领取座位凭证",
+      "title_en": "Huaqing Palace Song of Everlasting Sorrow: booking and seat credentials at the East Gate",
+      "summary_zh": "《长恨歌》实名购票，演出票与白天景区门票分开。持护照等证件的观众在演出当日15:00后携原件到东门津阳门售票处指定窗口领取座位凭证。票务页列纸质或扫码电子凭证，护照观众先向窗口确认形式。开演前1小时排队安检，首场西门入园，第二至第四场东门入园。",
+      "summary_en": "Book the show under your real name. Daytime admission is separate. On show day after 15:00, bring the original passport to the designated East Gate (Jinyang Gate) ticket window for seat credentials. The ticket page lists paper or electronic credentials. Confirm the format for passports at the counter. Security queues start an hour before the show. Use the West Gate for the first performance and the East Gate for later ones.",
       "applicability": {
         "who": "所有观看西安华清宫《长恨歌》（含冬季冰火《长恨歌》）的外籍持护照与境内外观众",
         "when": "常规春至秋演常规版、冬季（约12月-次年2月）演冰火《长恨歌》，具体停演换季检修日以官方公告为准",
         "conditions": [
-          "提前10天（含当天）于每日09:30实名抢票，准确填写每位观演人护照号与姓名",
-          "持外籍护照者须在演出当日15:00后携护照原件至华清宫东门（津阳门）票务中心指定窗口换取纸质票",
-          "演出开演前约1小时开始排队安检，注意核对不同场次对应的入园门（如第一场常西门入、其余场次常东门入）"
+          "按官方销售日历选择场次，核对每名观演人证件。",
+          "演出日15:00后在东门凭原件领取座位凭证。",
+          "开演前1小时排队安检，首场西门，其余场次东门。"
         ],
         "limitations": [
           "单买《长恨歌》演出票仅限夜间进入九龙湖演出区，不含白天华清宫唐御汤遗址游览",
@@ -935,17 +935,17 @@
         ]
       },
       "actionable_steps_zh": [
-        "演出日前第10天（含当天）09:25 前登录「华清宫景区」官方微信商城、hqpalaceglobal.com 或支持护照的授权平台预填护照信息。",
-        "09:30 准点抢购中区或东西区席位（优先第一场或第二场以便赶回西安市区的地铁9号线末班车）。",
-        "演出当日 15:00 后携带护照原件前往华清宫东门（津阳门）票务中心换取纸质实体票，仔细核对票面指定的检票入园大门并提前约1小时排队安检。"
+        "在华清宫官方票务页查看场次和预售时间。问答建议提前10天以上预订。",
+        "按当日公布场次及座位价格购票，核对返程交通。",
+        "演出当日15:00后携护照原件到津阳门指定窗口核实座位凭证领取方式，按场次前往对应入口。"
       ],
       "actionable_steps_en": [
-        "10 days ahead (inclusive), pre-fill passport info before 09:25 CST on official Huaqing Palace WeChat, hqpalaceglobal.com, or passport-supporting authorized platforms.",
-        "Book promptly at 09:30 CST (prefer Show 1 or Show 2 to comfortably catch Xi'an Metro Line 9 back downtown).",
-        "After 15:00 on show day, present your original passport at Huaqing Palace East Gate (Jinyang Gate) Ticketing Center to collect physical seat tickets, verify your assigned entry gate (West vs. East Gate by show number), and queue ~1 hour early."
+        "Check the official booking calendar. The FAQ recommends booking at least ten days ahead.",
+        "Confirm the show time, seating and return transport.",
+        "Bring your original passport to the East Gate window after 15:00 on show day. Confirm how to receive your seat credential and use the assigned entrance."
       ],
       "pitfalls_or_warnings": [
-        "切勿把《长恨歌》开演时间卡得太紧直冲西门检票口——外籍护照必须先在15:00后到东门（津阳门）换纸质票！",
+        "护照观众先在东门领取座位凭证。票务页列电子选项，常见问答列纸质票，按窗口指引办理。",
         "临潼距西安市区较远，观看第三/四场散场时地铁9号线常已停运，须提前订好返程交通。"
       ],
       "structured_facts": {
@@ -965,11 +965,11 @@
           "The Song of Everlasting Sorrow"
         ],
         "requirement": "required",
-        "window_days": 10,
-        "release_time": "09:30",
+        "window_days": null,
+        "release_time": null,
         "passport_accepted": true,
         "passport_required": true,
-        "passport_entry_mode": "manual_window_exchange_east_gate_after_1500",
+        "passport_entry_mode": "east_gate_seat_credential_after_1500_confirm_format",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "official_channel": {
@@ -980,7 +980,7 @@
         },
         "official_only": false,
         "partner_links": true,
-        "opening_hours_zh": "每晚按季节排1-4场（第一场通常约19:30-20:10起，开演前1小时开始安检；外籍护照15:00后于东门换票）",
+        "opening_hours_zh": "票务页列18:30、19:55、21:20，问答另列22:45。以当日公告为准。",
         "ticket_price_cny": null,
         "validity_days": 1,
         "excludes_daytime_palace_ticket": true
@@ -988,21 +988,32 @@
       "sources": [
         {
           "url": "https://www.hqpalaceglobal.com/zh-CN/tickets",
-          "publisher": "华清宫景区官方国际票务平台",
+          "publisher": "华清宫",
           "tier": "S1",
-          "excerpt": "华清宫《长恨歌》官方票务规则：持护照等境外证件观众须于演出当天15:00后携原件至东门（津阳门）票务中心换取纸质票，不同场次按规定东西门入园。"
+          "excerpt": "购票页第3、4项列演出当日15时后东门领取座位号凭证或扫码取电子凭证，按场次分门入园。"
         },
         {
           "url": "https://www.changhenge.com.cn/ask/",
-          "publisher": "《长恨歌》官方演艺网",
+          "publisher": "长恨歌常见问题",
           "tier": "S1",
-          "excerpt": "官方常见问答明确演出票不含白天华清宫门票、外籍护照换票窗口及入场安检须知。"
+          "excerpt": "护照观众凭原件领纸质票，建议提前10天以上预订，演出票与景区票分开。"
+        },
+        {
+          "url": "https://www.hqpalaceglobal.com/zh-CN/guide",
+          "tier": "S1",
+          "publisher": "华清宫",
+          "excerpt": "游园须知列演出票单独销售，无需另买景区门票。"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        "票务页和问答列示场次不同，护照凭证形式现场核对。"
+      ],
       "needs_recheck_fields": [
         "ticket_price_cny_by_zone",
-        "ice_fire_winter_edition_transition_dates"
+        "ice_fire_winter_edition_transition_dates",
+        "release_time",
+        "window_days",
+        "passport_credential_format"
       ]
     },
     {

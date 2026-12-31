@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave220-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f220.booking_rules.jin-museum",
+      "domain": "booking_rules",
+      "subtopic": "jin_museum",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "金维映史迹陈列室",
+        "Jin Weiying Exhibition"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "金维映史迹陈列室｜东沙古镇午间参观",
+      "title_en": "Jin Weiying Exhibition · Midday opening",
+      "summary_zh": "岱山东沙古镇金维映史迹陈列室全年免费。非节假日工作日上午至12时，冬令14时、夏令14:30恢复开放。名录另列节假日全天开放。",
+      "summary_en": "The Jin Weiying exhibition in Dongsha is free year-round. On ordinary weekdays the morning session ends at noon. It reopens at 14:00 in winter and 14:30 in summer. The directory lists all-day opening on holidays.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "金维映史迹陈列室｜东沙古镇午间参观",
+          "全年免费不等于午间开放"
+        ],
+        "limitations": [
+          "节假日另列全天开放，具体日期及当日时段先核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "今天下午几点开馆？",
+        "节假日另列全天开放，具体日期及当日时段先核实。"
+      ],
+      "actionable_steps_en": [
+        "What time does the exhibition reopen this afternoon?",
+        "The directory lists all-day opening on holidays. Confirm the schedule for your date."
+      ],
+      "pitfalls_or_warnings": [
+        "节假日另列全天开放，具体日期及当日时段先核实。"
+      ],
+      "structured_facts": {
+        "scope": "金维映史迹陈列室｜东沙古镇午间参观",
+        "details": [
+          "全年免费不等于午间开放",
+          "非节假日工作日13时属午间间隔，冬令14时、夏令14:30恢复"
+        ],
+        "show_staff_zh": "今天下午几点开馆？",
+        "staff_question_en": "What time does the exhibition reopen this afternoon?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zjsjw.gov.cn/ljdt/zsp/202610/t20261027_7785627.shtml",
+          "publisher": "浙江省纪委省监委",
+          "excerpt": "工作日，8:30-12:00，14:00-17:00（冬令）；8:30-12:00，14:30-17:30（夏令）",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f220.booking_rules.mayi-visit",
+      "domain": "booking_rules",
+      "subtopic": "mayi_visit",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "蚂蚁岛",
+        "Mayi Island"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "蚂蚁岛｜廉洁文化教育基地周末预约",
+      "title_en": "Mayi Island · Weekend visits",
+      "summary_zh": "蚂蚁岛廉洁文化教育基地工作日8:30–16:00，须提前预约，周末按预约情况安排。基地设多处现场教学点，个人参观先确认是否接待。",
+      "summary_en": "The Mayi Island education base lists weekday hours of 08:30–16:00 and requires advance booking. Weekend visits depend on reservations. Ask whether the teaching sites accept individual visitors.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "蚂蚁岛｜廉洁文化教育基地周末预约",
+          "工作日8:30至16时需提前预约"
+        ],
+        "limitations": [
+          "只限教育基地，不推及岛上其他地点或船班。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这周六教育基地接待个人游客吗？",
+        "只限教育基地，不推及岛上其他地点或船班。"
+      ],
+      "actionable_steps_en": [
+        "Does the education base accept individual visitors this Saturday?",
+        "Show staff in Chinese: \"这周六教育基地接待个人游客吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "只限教育基地，不推及岛上其他地点或船班。"
+      ],
+      "structured_facts": {
+        "scope": "蚂蚁岛｜廉洁文化教育基地周末预约",
+        "details": [
+          "工作日8:30至16时需提前预约",
+          "周末视预约情况而定"
+        ],
+        "show_staff_zh": "这周六教育基地接待个人游客吗？",
+        "staff_question_en": "Does the education base accept individual visitors this Saturday?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zjsjw.gov.cn/ljdt/zsp/202610/t20261027_7785626.shtml",
+          "publisher": "浙江省纪委省监委",
+          "excerpt": "工作日，8:30-16:00（需提前预约，周末视预约情况而定）",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f220.booking_rules.wugong-id",
+      "domain": "booking_rules",
+      "subtopic": "wugong_id",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "蜈蚣峙码头",
+        "Wugongzhi Pier"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "蜈蚣峙码头｜身份证电子证照与外国护照",
+      "title_en": "Wugongzhi Pier · Digital Chinese ID and foreign passports",
+      "summary_zh": "朱家尖蜈蚣峙码头报道介绍身份证电子证照亮码核验。持外国护照的旅客先问船方如何核验原件，不能凭该报道认定照片可用。",
+      "summary_en": "The report on Wugongzhi Pier describes QR verification of a digital Chinese ID. Ask the ferry operator how to present a foreign passport. The report does not establish that a photo is accepted.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "蜈蚣峙码头｜身份证电子证照与外国护照",
+          "报道所列为身份证电子证照"
+        ],
+        "limitations": [
+          "仅限身份证电子证照流程，不能推定护照照片可使用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "我持外国护照，应该去哪个窗口核验？",
+        "仅限身份证电子证照流程，不能推定护照照片可使用。"
+      ],
+      "actionable_steps_en": [
+        "Which counter checks foreign passports?",
+        "A passport photo is not the digital ID described here. Ask the ferry operator how to present your original passport."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限身份证电子证照流程，不能推定护照照片可使用。"
+      ],
+      "structured_facts": {
+        "scope": "蜈蚣峙码头｜身份证电子证照与外国护照",
+        "details": [
+          "报道所列为身份证电子证照",
+          "外国护照另核，照片不能据此替代原件"
+        ],
+        "show_staff_zh": "我持外国护照，应该去哪个窗口核验？",
+        "staff_question_en": "Which counter checks foreign passports?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.pazjw.gov.cn/duiwujianshe/duiwudongtai/202610/t20261010_31958336.shtml",
+          "publisher": "平安浙江网",
+          "excerpt": "身份证电子证照+票务核验系统，旅客申领后可在无证通道亮码核验。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

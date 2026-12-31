@@ -1,0 +1,701 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave36-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s37.payments_tax_shopping.standard-class",
+      "domain": "payments_tax_shopping",
+      "subtopic": "standard_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "商品行业标准与国标",
+      "title_en": "Industry and national product standards",
+      "summary_zh": "国家标准有强制性和推荐性两类。行业标准属于推荐性，强制性标准必须执行。",
+      "summary_en": "National standards may be mandatory or recommended. Industry standards are recommended. Mandatory standards must be followed.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "中国大陆标准化法第二条"
+        ],
+        "limitations": [
+          "不从简称判断是否合规"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核完整编号",
+        "查适用标准"
+      ],
+      "actionable_steps_en": [
+        "Check the full code",
+        "Verify applicable standards"
+      ],
+      "pitfalls_or_warnings": [
+        "不从简称判断是否合规"
+      ],
+      "structured_facts": {
+        "scope": "中国大陆标准化法第二条",
+        "details": [
+          "国家标准有强制性和推荐性两类",
+          "行业标准属于推荐性，强制性标准必须执行"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_d7040b9f1d0f4980a0e55089a57bf37d.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "国家标准有强制性和推荐性两类。行业标准属于推荐性，强制性标准必须执行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "商品行业标准与国标",
+        "Industry and national product standards"
+      ]
+    },
+    {
+      "id": "cdx_s37.payments_tax_shopping.standard-floor",
+      "domain": "payments_tax_shopping",
+      "subtopic": "standard_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "企业指标和强制要求冲突",
+      "title_en": "Mandatory minimum requirements",
+      "summary_zh": "企业标准技术要求不得低于相关强制性国标。行业、地方、团体和推荐性国标也受同一限制。",
+      "summary_en": "Company and industry standards cannot undercut related mandatory national requirements. The same applies to local, group and recommended national standards.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "标准化法第二十一条"
+        ],
+        "limitations": [
+          "不裁定具体产品违法"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找相同指标",
+        "对照强制条款"
+      ],
+      "actionable_steps_en": [
+        "Match the metric",
+        "Review mandatory clauses"
+      ],
+      "pitfalls_or_warnings": [
+        "不裁定具体产品违法"
+      ],
+      "structured_facts": {
+        "scope": "标准化法第二十一条",
+        "details": [
+          "企业标准技术要求不得低于相关强制性国标",
+          "行业、地方、团体和推荐性国标也受同一限制"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_d7040b9f1d0f4980a0e55089a57bf37d.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "企业标准技术要求不得低于相关强制性国标。行业、地方、团体和推荐性国标也受同一限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "企业指标和强制要求冲突",
+        "Mandatory minimum requirements"
+      ]
+    },
+    {
+      "id": "cdx_s37.payments_tax_shopping.standard-method",
+      "domain": "payments_tax_shopping",
+      "subtopic": "standard_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "自定规格的测试方法",
+      "title_en": "Testing a company specification",
+      "summary_zh": "企业执行自行或联合制定的企业标准时，须公开产品功能、性能指标和相应试验、检验或评价方法。",
+      "summary_en": "For products made under a company’s own or jointly developed standard, disclose functional and performance indicators and the corresponding test, inspection or evaluation methods.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "企业自行或联合制定标准"
+        ],
+        "limitations": [
+          "公开指标不能代替批次检测"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问执行标准编号",
+        "查试验条件"
+      ],
+      "actionable_steps_en": [
+        "Ask for the standard number",
+        "Check test conditions"
+      ],
+      "pitfalls_or_warnings": [
+        "公开指标不能代替批次检测"
+      ],
+      "structured_facts": {
+        "scope": "企业自行或联合制定标准",
+        "details": [
+          "须公开功能和性能指标",
+          "还须公开相应试验、检验或评价方法"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cd0ac0e159904c65b60c67edf9719c10.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "须公开功能和性能指标。还须公开相应试验、检验或评价方法。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "自定规格的测试方法",
+        "Testing a company specification"
+      ]
+    },
+    {
+      "id": "cdx_s37.payments_tax_shopping.standard-disclose",
+      "domain": "payments_tax_shopping",
+      "subtopic": "standard_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "低于推荐标准的声明",
+      "title_en": "Below a recommended benchmark",
+      "summary_zh": "功能或性能项目少于推荐标准时应明示。指标低于推荐标准也应明示。",
+      "summary_en": "Companies must disclose fewer indicators or lower performance than recommended standards in their declarations.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "企业标准自我声明公开"
+        ],
+        "limitations": [
+          "不得据此放宽强制标准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查自我声明",
+        "对照项目及数值"
+      ],
+      "actionable_steps_en": [
+        "Read the declaration",
+        "Compare metrics and values"
+      ],
+      "pitfalls_or_warnings": [
+        "不得据此放宽强制标准"
+      ],
+      "structured_facts": {
+        "scope": "企业标准自我声明公开",
+        "details": [
+          "功能或性能项目少于推荐标准时应明示",
+          "指标低于推荐标准也应明示"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cd0ac0e159904c65b60c67edf9719c10.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "功能或性能项目少于推荐标准时应明示。指标低于推荐标准也应明示。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "低于推荐标准的声明",
+        "Below a recommended benchmark"
+      ]
+    },
+    {
+      "id": "cdx_s37.payments_tax_shopping.standard-oem",
+      "domain": "payments_tax_shopping",
+      "subtopic": "standard_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "贴牌加工的公开主体",
+      "title_en": "Who discloses an OEM standard?",
+      "summary_zh": "委托方负责执行标准信息的自我声明公开。应在提供产品前完成。",
+      "summary_en": "The commissioning party must publish the applicable standard before supplying the product.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "委托加工产品"
+        ],
+        "limitations": [
+          "不推断品牌等于加工厂"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核委托主体",
+        "查公开时间"
+      ],
+      "actionable_steps_en": [
+        "Identify the principal",
+        "Check disclosure timing"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断品牌等于加工厂"
+      ],
+      "structured_facts": {
+        "scope": "委托加工产品",
+        "details": [
+          "委托方负责执行标准信息的自我声明公开",
+          "应在提供产品前完成"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cd0ac0e159904c65b60c67edf9719c10.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "委托方负责执行标准信息的自我声明公开。应在提供产品前完成。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "贴牌加工的公开主体",
+        "Who discloses an OEM standard?"
+      ]
+    },
+    {
+      "id": "cdx_s37.payments_tax_shopping.standard-link",
+      "domain": "payments_tax_shopping",
+      "subtopic": "standard_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "品牌官网以外查企业标准",
+      "title_en": "Finding a company’s disclosure channel",
+      "summary_zh": "统一企业标准信息公共服务平台可查企业明示的公开渠道。信息须可获取、可追溯并防篡改。",
+      "summary_en": "The national platform should identify alternative disclosure channels. Information must be accessible, traceable and protected from alteration.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "其他渠道公开企业标准"
+        ],
+        "limitations": [
+          "不保证每条标准有全文下载"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核企业名称",
+        "查公开渠道"
+      ],
+      "actionable_steps_en": [
+        "Check company name",
+        "Find disclosure channel"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每条标准有全文下载"
+      ],
+      "structured_facts": {
+        "scope": "其他渠道公开企业标准",
+        "details": [
+          "统一企业标准信息公共服务平台可查企业明示的公开渠道",
+          "信息须可获取、可追溯并防篡改"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cd0ac0e159904c65b60c67edf9719c10.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "统一企业标准信息公共服务平台可查企业明示的公开渠道。信息须可获取、可追溯并防篡改。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "品牌官网以外查企业标准",
+        "Finding a company’s disclosure channel"
+      ]
+    },
+    {
+      "id": "cdx_s37.payments_tax_shopping.label-chinese",
+      "domain": "payments_tax_shopping",
+      "subtopic": "label_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "工业品包装中文信息",
+      "title_en": "Chinese industrial product labels",
+      "summary_zh": "产品或包装应有质量检验合格证明。中文标明产品名称、生产厂名及厂址。",
+      "summary_en": "Look for a conformity record and Chinese product name, factory name and address on the product or packaging.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "大陆销售有包装工业产品"
+        ],
+        "limitations": [
+          "不替代专项标识"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查包装及产品",
+        "核厂名厂址"
+      ],
+      "actionable_steps_en": [
+        "Inspect both",
+        "Check maker details"
+      ],
+      "pitfalls_or_warnings": [
+        "不替代专项标识"
+      ],
+      "structured_facts": {
+        "scope": "大陆销售有包装工业产品",
+        "details": [
+          "产品或包装应有质量检验合格证明",
+          "中文标明产品名称、生产厂名及厂址"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cc0398e33f8d4e4fb591940fde346cea.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "产品或包装应有质量检验合格证明。中文标明产品名称、生产厂名及厂址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "工业品包装中文信息",
+        "Chinese industrial product labels"
+      ]
+    },
+    {
+      "id": "cdx_s37.payments_tax_shopping.label-date",
+      "domain": "payments_tax_shopping",
+      "subtopic": "label_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "限期用品日期标示",
+      "title_en": "Time-limited product labels",
+      "summary_zh": "生产日期应在显著位置清晰标出。还需标安全使用期或失效日期。",
+      "summary_en": "The production date must be prominent and clear. Check the safe-use period or expiry date too.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "限期使用产品"
+        ],
+        "limitations": [
+          "不据批号推算期限"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核日期位置",
+        "核期限"
+      ],
+      "actionable_steps_en": [
+        "Locate the date",
+        "Check the period"
+      ],
+      "pitfalls_or_warnings": [
+        "不据批号推算期限"
+      ],
+      "structured_facts": {
+        "scope": "限期使用产品",
+        "details": [
+          "生产日期应在显著位置清晰标出",
+          "还需标安全使用期或失效日期"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cc0398e33f8d4e4fb591940fde346cea.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "生产日期应在显著位置清晰标出。还需标安全使用期或失效日期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "限期用品日期标示",
+        "Time-limited product labels"
+      ]
+    },
+    {
+      "id": "cdx_s37.payments_tax_shopping.label-fragile",
+      "domain": "payments_tax_shopping",
+      "subtopic": "label_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "易碎品储运标识",
+      "title_en": "Fragile goods handling labels",
+      "summary_zh": "包装质量须符合相应要求。按规定作警示标志或中文警示说明并标储运注意事项。",
+      "summary_en": "Packaging must meet relevant requirements. Look for warning marks or Chinese warnings and handling instructions.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "易碎或储运中不能倒置的产品"
+        ],
+        "limitations": [
+          "不保证承运或理赔"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核包装",
+        "查储运注意事项"
+      ],
+      "actionable_steps_en": [
+        "Inspect packaging",
+        "Check handling instructions"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证承运或理赔"
+      ],
+      "structured_facts": {
+        "scope": "易碎或储运中不能倒置的产品",
+        "details": [
+          "包装质量须符合相应要求",
+          "按规定作警示标志或中文警示说明并标储运注意事项"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cc0398e33f8d4e4fb591940fde346cea.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "包装质量须符合相应要求。按规定作警示标志或中文警示说明并标储运注意事项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "易碎品储运标识",
+        "Fragile goods handling labels"
+      ]
+    },
+    {
+      "id": "cdx_s37.payments_tax_shopping.label-mismatch",
+      "domain": "payments_tax_shopping",
+      "subtopic": "label_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "实物与包装标准不符",
+      "title_en": "Mismatch with a package standard",
+      "summary_zh": "产品质量应符合包装或产品注明的标准。未达到时销售者负责修理、更换或退货。",
+      "summary_en": "Products must meet the standards stated on the product or its packaging. If they fall short, the seller is responsible for repair, replacement or return.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "商品未达到包装明示标准"
+        ],
+        "limitations": [
+          "不预判具体处理结果"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留包装与购货凭证",
+        "向销售者说明差异"
+      ],
+      "actionable_steps_en": [
+        "Keep packaging and receipt",
+        "Report the discrepancy to the seller"
+      ],
+      "pitfalls_or_warnings": [
+        "不预判具体处理结果"
+      ],
+      "structured_facts": {
+        "scope": "商品未达到包装明示标准",
+        "details": [
+          "产品质量应符合包装或产品注明的标准",
+          "未达到时销售者负责修理、更换或退货"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cc0398e33f8d4e4fb591940fde346cea.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "产品质量应符合包装或产品注明的标准。未达到时销售者负责修理、更换或退货。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "实物与包装标准不符",
+        "Mismatch with a package standard"
+      ]
+    },
+    {
+      "id": "cdx_s37.payments_tax_shopping.sony-enterprise",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sony_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "索尼三包目录外保修",
+      "title_en": "Sony service beyond statutory coverage",
+      "summary_zh": "三包目录外由索尼中国自行提供企业保修。性能故障时网点可视情况修理或更换。",
+      "summary_en": "Sony China provides its own warranty outside the statutory list. The service centre may repair or replace a faulty product.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "索尼中国大陆目录外产品"
+        ],
+        "limitations": [
+          "不承诺退货或海外服务"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核保修卡",
+        "向授权网点核适用性"
+      ],
+      "actionable_steps_en": [
+        "Check the warranty card",
+        "Ask an authorised centre"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺退货或海外服务"
+      ],
+      "structured_facts": {
+        "scope": "索尼中国大陆目录外产品",
+        "details": [
+          "三包目录外由索尼中国自行提供企业保修",
+          "性能故障时网点可视情况修理或更换"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://service.sony.com.cn/content/casch/serviceinfo/servicepolicy.html",
+          "publisher": "索尼中国",
+          "tier": "S1",
+          "excerpt": "三包目录外由索尼中国自行提供企业保修。性能故障时网点可视情况修理或更换。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "索尼三包目录外保修",
+        "Sony service beyond statutory coverage"
+      ]
+    }
+  ]
+}

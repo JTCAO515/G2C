@@ -530,72 +530,6 @@
       ]
     },
     {
-      "id": "cdx_h17.accessibility_senior_solo.xian-transfer-aid",
-      "domain": "accessibility_senior_solo",
-      "subtopic": "xian_transfer_aid",
-      "cities": [
-        "xian"
-      ],
-      "evidence_type": "official_fact",
-      "source_tier": "S1",
-      "confidence": "high",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-03-30",
-      "update_cadence": "quarterly",
-      "title_zh": "西安北站从铁路换乘地铁，轮椅交接怎么问",
-      "title_en": "Coordinating rail and metro assistance at Xi’an North",
-      "summary_zh": "经开区春运说明介绍铁路、地铁专人衔接的婴儿车及轮椅接驳服务。站区旅客服务中心热线029-86105930。",
-      "summary_en": "The district described staffed railway–metro handovers for stroller and wheelchair users during Spring Festival travel. The plaza passenger service number is 029-86105930.",
-      "applicability": {
-        "who": "换乘家庭",
-        "when": "行前规划及现场核对时",
-        "conditions": [
-          "换乘家庭，按西安北站站区安排"
-        ],
-        "limitations": [
-          "春运报道不证明全年同班次有人或可借出站。"
-        ]
-      },
-      "actionable_steps_zh": [
-        "向中心报实际到站广场、车次及换乘方向。",
-        "请确认当天能否接力和双方会合位置。"
-      ],
-      "actionable_steps_en": [
-        "Provide train, plaza and transfer direction.",
-        "Confirm current availability and both meeting points."
-      ],
-      "pitfalls_or_warnings": [
-        "春运报道不证明全年同班次有人或可借出站。"
-      ],
-      "structured_facts": {
-        "service": "rail–metro handover",
-        "hotline": "029-86105930",
-        "scope": "Spring Festival travel announcement, reconfirm current arrangements",
-        "official_only": true,
-        "partner_links": false
-      },
-      "sources": [
-        {
-          "url": "https://xetdz.xa.gov.cn/xwzx/jkdt/2018933810441252865.html",
-          "publisher": "西安经开区",
-          "tier": "S1",
-          "excerpt": "春运指引列铁路地铁协作及婴儿车、轮椅接驳。"
-        },
-        {
-          "url": "https://xetdz.xa.gov.cn/xwzx/jkdt/1843474711789547522.html",
-          "publisher": "西安北客站广场管理中心",
-          "tier": "S1",
-          "excerpt": "服务攻略列旅客服务中心热线。"
-        }
-      ],
-      "conflicts": [],
-      "needs_recheck_fields": [
-        "service",
-        "hotline",
-        "scope"
-      ]
-    },
-    {
       "id": "cdx_h17.accessibility_senior_solo.xian-no-phone",
       "domain": "accessibility_senior_solo",
       "subtopic": "xian_no_phone",
@@ -610,8 +544,8 @@
       "update_cadence": "quarterly",
       "title_zh": "西安北站手机没电，怎样先找到会合点",
       "title_en": "Finding a meeting point at Xi’an North with a flat phone",
-      "summary_zh": "广场管理中心资料列南北广场可取手绘图，正面有站房楼层、检票口、会合点、卫生间和寄存位置。春运指引另列中英双语乘车便签。",
-      "summary_en": "The plaza guide lists paper maps with station levels, gates, meeting points, toilets and storage. A Spring Festival guide also lists bilingual transport notes.",
+      "summary_zh": "西安北客站广场管理中心2024年9月介绍免费发放手绘地图，正面列站房三层、各进出站口、检票口、会合点、寄存处和卫生间。",
+      "summary_en": "The Xi’an North station plaza management centre described free paper maps in September 2024. The front shows three station levels, entrances and exits, ticket gates, meeting points, storage and toilets.",
       "applicability": {
         "who": "不便使用手机的旅客",
         "when": "行前规划及现场核对时",
@@ -619,7 +553,7 @@
           "不便使用手机的旅客，西安北站广场"
         ],
         "limitations": [
-          "双语印刷品不代表当班英语服务。"
+          "未核当前发放点或数量，另向现场工作人员确认。"
         ]
       },
       "actionable_steps_zh": [
@@ -631,7 +565,7 @@
         "If unavailable request written directions."
       ],
       "pitfalls_or_warnings": [
-        "双语印刷品不代表当班英语服务。"
+        "未核当前发放点或数量，另向现场工作人员确认。"
       ],
       "structured_facts": {
         "service_point_id": "pl_cdx_xian_w15h_south_plaza",
@@ -641,23 +575,17 @@
           "ticket gates",
           "storage"
         ],
-        "bilingual_note": "seasonal listing",
+        "bilingual_note": null,
         "official_only": true,
         "partner_links": false,
         "north_service_id": "pl_cdx_xian_w15h_north_plaza"
       },
       "sources": [
         {
-          "url": "https://xetdz.xa.gov.cn/xwzx/jkdt/1843474711789547522.html",
-          "publisher": "西安北客站广场管理中心",
+          "url": "https://xetdz.xa.gov.cn/zwgk/ggwhfw/1834035030392369153.html",
           "tier": "S1",
-          "excerpt": "手绘图正面覆盖楼层、检票口和会合点等。"
-        },
-        {
-          "url": "https://xetdz.xa.gov.cn/xwzx/jkdt/2018933810441252865.html",
-          "publisher": "西安经开区",
-          "tier": "S1",
-          "excerpt": "春运资料列双语便签及南北广场手绘图。"
+          "publisher": "西安经济技术开发区管委会",
+          "excerpt": "免费手绘地图正面列站房三层、检票口、会合点、寄存及卫生间。"
         }
       ],
       "conflicts": [],

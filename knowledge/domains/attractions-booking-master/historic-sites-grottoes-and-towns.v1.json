@@ -1176,39 +1176,39 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "monthly",
-      "title_zh": "景德镇御窑博物馆（陶阳里内）官方免费预约、22:00夜游闭馆与外籍护照规则",
-      "title_en": "Jingdezhen Imperial Kiln Museum (Inside Taoyangli) Official Free Booking, 22:00 Night Hours & Passport Rules",
-      "summary_zh": "网红地标景德镇御窑博物馆坐落于「陶阳里历史文化旅游区」内：博物馆本身免费参观但须通过唯一官方渠道微信小程序「畅游景德镇」实名预约（提前3天含当天，常见每日00:00释放新名额；未授权任何第三方收费代约），而日间进入外围陶阳里景区须另购陶阳里大门票（参考约50-53元）。全馆超长开放至夜间：周二至周日09:00-22:00（21:30停止入场），每周一闭馆（法定节假日除外）。外籍游客在「畅游景德镇」选护照填报并携护照原件核验入馆。",
-      "summary_en": "The acclaimed Jingdezhen Imperial Kiln Museum sits inside the Taoyangli Historic Cultural Area: museum admission itself is FREE but requires official-only real-name booking via the '畅游景德镇' WeChat mini-program (opens 3 days ahead including today, typically at 00:00 CST; zero authorized third-party agents), whereas daytime entry to surrounding Taoyangli requires a separate scenic-area ticket (~50-53 CNY). Exceptionally long hours: Tue-Sun 09:00-22:00 (last entry 21:30), closed Mondays except public holidays. Foreign visitors select 'Passport' in the mini-program and bring original passports.",
+      "title_zh": "景德镇御窑博物馆预约、夜间开放与陶阳里参观安排",
+      "title_en": "Jingdezhen Imperial Kiln Museum: reservations, evening hours and Taoyangli access",
+      "summary_zh": "景德镇御窑博物馆位于陶阳里。2025年瓷博会公告列实名预约、提前三天含当天开放、可现场扫码登记。2026年市政府报告提及暑假延时至22时。平日闭馆时间、护照预约及外围景区票价请另核。",
+      "summary_en": "The Jingdezhen Imperial Kiln Museum is in Taoyangli. The 2025 ceramics fair notice described real-name reservations opening three days ahead including the visit day, with on-site QR registration. A 2026 city report mentions summer hours until 22:00. Check current hours, passport booking and Taoyangli admission separately.",
       "applicability": {
         "who": "所有参观景德镇御窑博物馆及陶阳里历史文化旅游区的散客（含外籍持护照旅客）",
-        "when": "周二至周日 09:00-22:00（21:30停止入场）；每周一闭馆（法定节假日正常开放）",
+        "when": "按当日公告核实开放时间。",
         "conditions": [
-          "御窑博物馆名额须通过唯一官方小程序「畅游景德镇」免费实名预约（提前3天含当天）",
-          "白天入园须同步购买外围「陶阳里历史文化旅游区」景区门票",
-          "外籍旅客须携带护照原件核验（如线上手机验证码受阻可请酒店前台或游客中心工作人员协助）"
+          "通过畅游景德镇小程序或景德镇御窑博物院公众号查询预约。",
+          "核实陶阳里景区入园条件。",
+          "持有效证件，外籍游客先向馆方确认护照预约及核验方式。"
         ],
         "limitations": [
-          "不要与「景德镇中国陶瓷博物馆」（另址，需单独预约且周一闭馆）混淆",
-          "瓷博会及国庆/五一等假期名额极紧俏"
+          "景德镇中国陶瓷博物馆是另一场馆，开放安排另查。",
+          "节假日可能限流。"
         ]
       },
       "actionable_steps_zh": [
-        "提前2-3天（含当天）于每日00:00打开唯一官方微信小程序「畅游景德镇」，点击「景德镇御窑博物馆」用护照实名免费预约时段（强烈推荐17:30-21:00傍晚至夜间时段，砖拱灯光夜景最出片）。",
-        "若白天进入，同步在「畅游景德镇」或陶阳里入口购买陶阳里历史文化旅游区大门票（约50-53元）。",
-        "参观当日避开周一闭馆日，携带护照原件核验入园进馆（如未约到线上票，可尝试在御窑厂南门或馆口扫码申领现场余票，但不保证节假日有票）。"
+        "在畅游景德镇小程序或景德镇御窑博物院公众号查询当次预约日历。",
+        "向陶阳里景区确认白天入园是否另购门票及费用。",
+        "带有效证件及预约码，按现场指引核验。2025年瓷博会曾提供现场扫码登记，先问当日是否适用。"
       ],
       "actionable_steps_en": [
-        "Up to 3 days ahead (inclusive, around 00:00 CST), open the official '畅游景德镇' WeChat mini-program and book a free '景德镇御窑博物馆' slot using Passport ID (sunset/evening 17:30-21:00 offers dramatic illuminated brick-vault architecture).",
-        "For daytime entry, purchase the surrounding Taoyangli Historic Area ticket (~50-53 CNY) as well.",
-        "Avoid Mondays (closed except holidays) and bring your original passport for verification (on-site QR walk-in quota may exist on slow days but is never guaranteed on peaks)."
+        "Check dates on the 畅游景德镇 mini-program or museum WeChat account.",
+        "Confirm daytime access and fees with Taoyangli separately.",
+        "Bring valid ID and the reservation code. Ask whether the on-site registration option from the 2025 fair remains available."
       ],
       "pitfalls_or_warnings": [
-        "博物院严正声明未授权任何第三方代预约，切勿花钱购买「御窑博物馆收费代约」。",
-        "别把「御窑博物馆（在陶阳里，夜游开到22:00）」与「景德镇中国陶瓷博物馆（另址，17:00闭馆）」混为一谈。"
+        "通过馆方渠道预约，不轻信收费代约。",
+        "2025年10月18至22日瓷博会期间9:00–22:00、21:30止入，周一开放，仅适用于当次活动。"
       ],
       "structured_facts": {
         "venue_slug": "jingdezhen.imperial-kiln-museum",
@@ -1226,15 +1226,13 @@
           "Imperial Kiln Museum"
         ],
         "requirement": "required",
-        "window_days": 3,
-        "release_time": "00:00",
-        "passport_accepted": true,
-        "passport_required": true,
-        "passport_entry_mode": "manual_lane_or_passport_check",
-        "closed_weekdays": [
-          "monday"
-        ],
-        "open_on_public_holidays": true,
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": null,
+        "passport_required": null,
+        "passport_entry_mode": null,
+        "closed_weekdays": [],
+        "open_on_public_holidays": null,
         "official_channel": {
           "name_zh": "微信小程序「畅游景德镇」 / 景德镇市人民政府及御窑博物院公告",
           "name_en": "Official WeChat Mini-Program '畅游景德镇' & Jingdezhen Gov Notices",
@@ -1243,25 +1241,34 @@
         },
         "official_only": true,
         "partner_links": false,
-        "opening_hours_zh": "周二至周日 09:00-22:00（21:30停止入场）；每周一闭馆（法定节假日正常开放）",
-        "ticket_price_cny": {
-          "museum_entry": 0,
-          "taoyangli_scenic_area_day_ref": 53
-        },
-        "validity_days": 1
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": 1,
+        "booking_notice_2025": "瓷博会期间预约提前三日含当日，线上或现场扫码。",
+        "summer_extension_2026": "暑期延时至22:00，其他日期另核。"
       },
       "sources": [
         {
           "url": "https://www.jdz.gov.cn/zwzx/jrcd/t1051135.shtml",
-          "publisher": "景德镇市人民政府官网",
+          "publisher": "景德镇市人民政府",
           "tier": "S1",
-          "excerpt": "景德镇御窑博物馆通过官方平台提前3天（含当天）实名预约，周一闭馆（法定节假日除外）。"
+          "excerpt": "2025年瓷博会公告列临时开放时间及预约方式。"
+        },
+        {
+          "url": "https://www.jdz.gov.cn/zwgk/fdzdgknr/xzglyfw/xzzf/t1104510.shtml",
+          "tier": "S1",
+          "publisher": "景德镇市人民政府",
+          "excerpt": "2026年政府工作报告进展表列暑假延时至22时。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "taoyangli_evening_free_entry_hours",
-        "exact_taoyangli_ticket_price_cny"
+        "opening_hours_zh",
+        "closed_weekdays",
+        "window_days",
+        "release_time",
+        "passport_accepted",
+        "ticket_price_cny"
       ]
     },
     {

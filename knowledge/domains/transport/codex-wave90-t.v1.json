@@ -1,0 +1,496 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave90-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t91.transport.lhasa_ticket_date",
+      "domain": "transport",
+      "subtopic": "airport_access",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "拉萨民航大巴购票后航班跨日",
+      "title_en": "Lhasa airport bus tickets after midnight",
+      "summary_zh": "拉萨机场民航大巴票须在购票当日使用，次日已失效。航班跨日时向售票窗口确认如何处理。",
+      "summary_en": "Use a Lhasa airport bus ticket on the date of purchase. It is invalid the next day. If your flight arrives after midnight, ask the ticket desk what to do.",
+      "applicability": {
+        "who": "拉萨空港快线旅客",
+        "when": "拉萨民航大巴购票后航班跨日",
+        "conditions": [
+          "民航大巴票须在购票当日使用"
+        ],
+        "limitations": [
+          "不保证顺延或退款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到达后看当地日期",
+        "过期票向窗口问处理方式"
+      ],
+      "actionable_steps_en": [
+        "Check the local date after landing",
+        "Ask the ticket desk about an expired ticket"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证顺延或退款"
+      ],
+      "structured_facts": {
+        "scope": "民航大巴票须在购票当日使用",
+        "rule": "次日无效，向窗口核对处理方式"
+      },
+      "sources": [
+        {
+          "url": "https://www.xizang.gov.cn/zmhd/hygq/202602/t20260210_524341.html",
+          "publisher": "西藏自治区人民政府",
+          "tier": "S1",
+          "excerpt": "机场民航大巴票只在购票当日有效。航班跨日后须重新核对日期和上下车点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "拉萨空港快线",
+        "贡嘎机场大巴"
+      ]
+    },
+    {
+      "id": "cdx_t91.transport.lhasa_verify",
+      "domain": "transport",
+      "subtopic": "airport_access",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "贡嘎机场大巴网上身份校验失败",
+      "title_en": "Lhasa bus booking fails ID verification",
+      "summary_zh": "线上购买机场民航大巴票需实名。校验未通过时带有效证件原件到售票点。机场售票点在T3一楼5号门外。",
+      "summary_en": "Online tickets require identity verification. If it fails, take your original valid ID to the counter outside Gate 5 on level 1 of T3.",
+      "applicability": {
+        "who": "拉萨机场大巴旅客",
+        "when": "贡嘎机场大巴网上身份校验失败",
+        "conditions": [
+          "线上购买机场民航大巴票需实名"
+        ],
+        "limitations": [
+          "不推断护照线上可用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对旅客信息",
+        "请柜台确认可用证件"
+      ],
+      "actionable_steps_en": [
+        "Check the passenger details",
+        "Ask the counter which documents it accepts"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断护照线上可用"
+      ],
+      "structured_facts": {
+        "scope": "线上购买机场民航大巴票需实名",
+        "rule": "校验未通过时带有效证件原件到售票点",
+        "exception": "机场售票点在T3一楼5号门外"
+      },
+      "sources": [
+        {
+          "url": "https://www.xizang.gov.cn/zmhd/hygq/202602/t20260210_524341.html",
+          "publisher": "西藏自治区人民政府",
+          "tier": "S1",
+          "excerpt": "线上购买机场民航大巴票需实名。校验未通过时带有效证件原件到售票点。机场售票点在T3一楼5号门外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule",
+        "exception"
+      ],
+      "tags": [
+        "拉萨机场大巴",
+        "实名购票"
+      ]
+    },
+    {
+      "id": "cdx_t91.transport.lhasa_refund",
+      "domain": "transport",
+      "subtopic": "airport_access",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "拉萨空港快线App找不到退票入口",
+      "title_en": "Refund options in the Lhasa Airport Express app",
+      "summary_zh": "官方指南说明拉萨空港快线App暂不支持线上退票。可到任一线下大巴售票窗口办理。",
+      "summary_en": "The guide says the Lhasa Airport Express app does not handle online refunds. Ask at any in-person airport bus ticket counter.",
+      "applicability": {
+        "who": "拉萨空港快线旅客",
+        "when": "拉萨空港快线App找不到退票入口",
+        "conditions": [
+          "官方指南说明拉萨空港快线App暂不支持线上退票"
+        ],
+        "limitations": [
+          "不保证退款金额或到账时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留订单",
+        "向柜台核对退票条件"
+      ],
+      "actionable_steps_en": [
+        "Keep your booking details",
+        "Check refund conditions at the counter"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证退款金额或到账时间"
+      ],
+      "structured_facts": {
+        "scope": "官方指南说明拉萨空港快线App暂不支持线上退票",
+        "rule": "可到任一线下大巴售票窗口办理"
+      },
+      "sources": [
+        {
+          "url": "https://www.xizang.gov.cn/zmhd/hygq/202602/t20260210_524341.html",
+          "publisher": "西藏自治区人民政府",
+          "tier": "S1",
+          "excerpt": "官方指南说明拉萨空港快线App暂不支持线上退票。可到任一线下大巴售票窗口办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "拉萨空港快线",
+        "机场巴士退票"
+      ]
+    },
+    {
+      "id": "cdx_t91.transport.lhasa_bag_stop",
+      "domain": "transport",
+      "subtopic": "airport_access",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "机场大巴在柳梧火车站下车要先放对行李",
+      "title_en": "Luggage for a stop at Liuwu railway station",
+      "summary_zh": "从机场乘民航大巴去拉萨市区，可在柳梧火车站公交站下车。上车前告知司机，并按指示把行李放到经停点区域。",
+      "summary_en": "On the airport bus to central Lhasa, get off at the Liuwu Railway Station bus stop. Tell the driver before boarding and put your luggage in the section for intermediate stops.",
+      "applicability": {
+        "who": "柳梧火车站旅客",
+        "when": "机场大巴在柳梧火车站下车要先放对行李",
+        "conditions": [
+          "机场至拉萨市区民航大巴在柳梧火车站公交站下客"
+        ],
+        "limitations": [
+          "不保证临时改站能直接取包"
+        ]
+      },
+      "actionable_steps_zh": [
+        "上车前告知司机下车点",
+        "按指示放行李"
+      ],
+      "actionable_steps_en": [
+        "Tell the driver your stop before boarding",
+        "Load bags where directed"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证临时改站能直接取包"
+      ],
+      "structured_facts": {
+        "scope": "机场至拉萨市区民航大巴在柳梧火车站公交站下客",
+        "rule": "上车前告知司机并按经停点与终点分舱放置行李"
+      },
+      "sources": [
+        {
+          "url": "https://www.xizang.gov.cn/zmhd/hygq/202602/t20260210_524341.html",
+          "publisher": "西藏自治区人民政府",
+          "tier": "S1",
+          "excerpt": "机场至市区班车行李舱区分终点与中途下客。"
+        },
+        {
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250718_490226.html",
+          "publisher": "西藏自治区文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "柳梧火车站公交站是中途下客点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "柳梧火车站",
+        "拉萨机场民航班车"
+      ]
+    },
+    {
+      "id": "cdx_t91.transport.lhasa_dongga",
+      "domain": "transport",
+      "subtopic": "airport_access",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "东嘎桥能否搭堆龙专线去机场",
+      "title_en": "Can you board for the airport at Dongga Bridge?",
+      "summary_zh": "堆龙东嘎汽车客运站至机场直达且中途不上客。东嘎桥公交站只列在机场至堆龙方向的下客点。",
+      "summary_en": "The bus to the airport runs nonstop from Dongga coach station. Dongga Bridge is listed only as a drop-off on the return trip.",
+      "applicability": {
+        "who": "堆龙东嘎旅客",
+        "when": "东嘎桥能否搭堆龙专线去机场",
+        "conditions": [
+          "堆龙东嘎汽车客运站至机场直达且中途不上客"
+        ],
+        "limitations": [
+          "不将下客点当双向站"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去东嘎汽车客运站",
+        "确认当天发车时间"
+      ],
+      "actionable_steps_en": [
+        "Go to Dongga coach station",
+        "Confirm the departure for your date"
+      ],
+      "pitfalls_or_warnings": [
+        "不将下客点当双向站"
+      ],
+      "structured_facts": {
+        "scope": "堆龙东嘎汽车客运站至机场直达且中途不上客",
+        "rule": "东嘎桥公交站只列在机场至堆龙方向的下客点"
+      },
+      "sources": [
+        {
+          "url": "https://www.lasa.gov.cn/lasa/bmxw/202607/dd545aeae06b4c5c86786badfff81f77.shtml",
+          "publisher": "拉萨市人民政府",
+          "tier": "S1",
+          "excerpt": "堆龙东嘎汽车客运站至机场直达且中途不上客。东嘎桥公交站只列在机场至堆龙方向的下客点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "堆龙东嘎",
+        "贡嘎机场专线"
+      ]
+    },
+    {
+      "id": "cdx_t91.transport.lhasa_child",
+      "domain": "transport",
+      "subtopic": "airport_access",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "拉萨民航大巴儿童票线上没有优惠",
+      "title_en": "Child discounts on Lhasa airport buses",
+      "summary_zh": "拉萨市区民航大巴指南列14周岁以下儿童可在线下窗口购买半价票，线上不享该折扣。刚满14岁请向窗口确认。",
+      "summary_en": "For the city airport bus, the guide lists half-price tickets at the counter for children in its “14周岁以下” category. Online purchases do not qualify. Check with the counter if the child is exactly 14.",
+      "applicability": {
+        "who": "拉萨机场大巴旅客",
+        "when": "拉萨民航大巴儿童票线上没有优惠",
+        "conditions": [
+          "市区民航大巴指南列14周岁以下儿童线下购买半价车票"
+        ],
+        "limitations": [
+          "不套用堆龙专线年龄或身高标准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到售票窗口询问",
+        "核对年龄证明和路线"
+      ],
+      "actionable_steps_en": [
+        "Ask at the ticket counter",
+        "Check proof of age and the route"
+      ],
+      "pitfalls_or_warnings": [
+        "不套用堆龙专线年龄或身高标准"
+      ],
+      "structured_facts": {
+        "scope": "市区民航大巴指南列14周岁以下儿童线下购买半价车票",
+        "rule": "线上不享折扣，满14岁边界另核"
+      },
+      "sources": [
+        {
+          "url": "https://www.xizang.gov.cn/zmhd/hygq/202602/t20260210_524341.html",
+          "publisher": "西藏自治区人民政府",
+          "tier": "S1",
+          "excerpt": "市区民航大巴指南列14周岁以下儿童可到线下窗口购买半价票。线上购票不享该折扣。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "拉萨机场大巴",
+        "儿童半价"
+      ]
+    },
+    {
+      "id": "cdx_t91.transport.wenzhou_overrun",
+      "domain": "transport",
+      "subtopic": "airport_access",
+      "cities": [
+        "wenzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "温州轨道交通坐过了票面区间",
+      "title_en": "Travelling beyond a ticketed stop in Wenzhou",
+      "summary_zh": "乘客须持本人有效凭证并配合查验。超程乘车须补交超过部分票款。",
+      "summary_en": "Passengers must present their own valid ticket for inspection. Pay the fare difference for travel beyond the covered distance.",
+      "applicability": {
+        "who": "温州轨道交通旅客",
+        "when": "温州轨道交通坐过了票面区间",
+        "conditions": [
+          "乘客须持本人有效凭证并配合查验"
+        ],
+        "limitations": [
+          "不猜差额或罚款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出闸前找工作人员",
+        "说明实际乘车区间"
+      ],
+      "actionable_steps_en": [
+        "Speak to staff before exiting",
+        "Explain your actual journey"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜差额或罚款"
+      ],
+      "structured_facts": {
+        "scope": "乘客须持本人有效凭证并配合查验",
+        "rule": "超程乘车须补交超过部分票款"
+      },
+      "sources": [
+        {
+          "url": "https://wzrd.wenzhou.gov.cn/col/col1382204/art/2026/art_7a0858381d85422fbeeb2be56ac91a10.html",
+          "publisher": "温州市人民代表大会常务委员会",
+          "tier": "S1",
+          "excerpt": "乘客须持本人有效凭证并配合查验。超程乘车须补交超过部分票款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "温州轨道交通",
+        "超程补票"
+      ]
+    },
+    {
+      "id": "cdx_t91.transport.wenzhou_failure",
+      "domain": "transport",
+      "subtopic": "airport_access",
+      "cities": [
+        "wenzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "温州轨道故障中断后票款怎么处理",
+      "title_en": "Wenzhou rail refunds after service disruption",
+      "summary_zh": "温州市轨道交通管理条例第24条针对故障或意外导致无法正常运营。运营方应按票价退还票款。",
+      "summary_en": "Article 24 covers failures or accidents that prevent normal service. The operator must refund the fare.",
+      "applicability": {
+        "who": "温州轨道交通旅客",
+        "when": "温州轨道故障中断后票款怎么处理",
+        "conditions": [
+          "温州市轨道交通管理条例第24条针对故障或意外导致无法正常运营"
+        ],
+        "limitations": [
+          "不承诺后续车票或酒店赔偿"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留乘车凭证",
+        "问站务员具体退票途径"
+      ],
+      "actionable_steps_en": [
+        "Keep your ticket",
+        "Ask station staff how to claim the fare"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺后续车票或酒店赔偿"
+      ],
+      "structured_facts": {
+        "scope": "温州市轨道交通管理条例第24条针对故障或意外导致无法正常运营",
+        "rule": "运营方应按票价退还票款"
+      },
+      "sources": [
+        {
+          "url": "https://wzrd.wenzhou.gov.cn/col/col1382204/art/2026/art_7a0858381d85422fbeeb2be56ac91a10.html",
+          "publisher": "温州市人民代表大会常务委员会",
+          "tier": "S1",
+          "excerpt": "温州市轨道交通管理条例第24条针对故障或意外导致无法正常运营。运营方应按票价退还票款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "温州轨道交通",
+        "故障退票"
+      ]
+    }
+  ]
+}

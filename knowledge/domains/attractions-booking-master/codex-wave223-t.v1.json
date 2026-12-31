@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave223-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t223.booking_rules.taosi_group",
+      "domain": "booking_rules",
+      "subtopic": "booking_channels",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "陶寺遗址博物馆，团体能沿用试运营免票吗",
+      "title_en": "Taosi Museum group booking after the trial period",
+      "summary_zh": "陶寺遗址博物馆开馆说明列个人预约和团体预约，两种均实名。2024年11月14日至30日免票通知只针对当时试运营。",
+      "summary_en": "The opening notice describes separate individual and group bookings, both under real names. The free-entry notice for 14–30 November 2024 was limited to trial operations.",
+      "applicability": {
+        "who": "陶寺遗址博物馆旅客",
+        "when": "陶寺遗址博物馆，团体能沿用试运营免票吗",
+        "conditions": [
+          "陶寺遗址博物馆开馆说明列个人预约和团体预约，两种均实名"
+        ],
+        "limitations": [
+          "试运营公告不证明现时免费或外国护照可直接预约"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向馆方核对团体人数和可用证件",
+        "按最新场次确认购票及预约"
+      ],
+      "actionable_steps_en": [
+        "Confirm group size and accepted documents with the museum",
+        "Check current ticket and reservation arrangements"
+      ],
+      "pitfalls_or_warnings": [
+        "试运营公告不证明现时免费或外国护照可直接预约"
+      ],
+      "structured_facts": {
+        "scope": "陶寺遗址博物馆开馆说明列个人预约和团体预约，两种均实名",
+        "rule": "2024年11月14日至30日免票通知只针对当时试运营",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jcgov.gov.cn/dtxx/sxyw/202411/t20241107_2058506.shtml",
+          "publisher": "晋城市人民政府",
+          "tier": "S1",
+          "excerpt": "陶寺遗址博物馆开馆说明列个人预约和团体预约，两种均实名。"
+        },
+        {
+          "url": "https://jcgov.gov.cn/dtxx/zxts/202411/t20241115_2062361.shtml",
+          "publisher": "晋城市人民政府",
+          "tier": "S1",
+          "excerpt": "2024年11月14日至30日免票通知只针对当时试运营。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "陶寺遗址博物馆",
+        "Taosi Museum",
+        "团体预约"
+      ]
+    },
+    {
+      "id": "cdx_t223.booking_rules.taosi_park",
+      "domain": "booking_rules",
+      "subtopic": "booking_channels",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "陶寺遗址公园两座馆能用同一预约吗",
+      "title_en": "Taosi archaeological park and its two museums",
+      "summary_zh": "陶寺国家考古遗址公园揭牌公告分别列陶寺遗址博物馆与陶寺天文考古馆。公园展示区域另有宫城墙、宫殿区及考古发掘现场。",
+      "summary_en": "The opening announcement lists Taosi Site Museum and the astronomical archaeology museum separately. Other display areas include the palace wall, palace area and excavation site.",
+      "applicability": {
+        "who": "陶寺国家考古遗址公园旅客",
+        "when": "陶寺遗址公园两座馆能用同一预约吗",
+        "conditions": [
+          "陶寺国家考古遗址公园揭牌公告分别列陶寺遗址博物馆与陶寺天文考古馆"
+        ],
+        "limitations": [
+          "开放清单不等于联票或通用预约，不能推定发掘区实时开放"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把已预约馆名与计划参观区逐一核对",
+        "向园方确认是否需要另约以及当日开放区域"
+      ],
+      "actionable_steps_en": [
+        "Compare your booking with the areas you want to visit",
+        "Ask the park about separate reservations and areas open that day"
+      ],
+      "pitfalls_or_warnings": [
+        "开放清单不等于联票或通用预约，不能推定发掘区实时开放"
+      ],
+      "structured_facts": {
+        "scope": "陶寺国家考古遗址公园揭牌公告分别列陶寺遗址博物馆与陶寺天文考古馆",
+        "rule": "公园展示区域另有宫城墙、宫殿区及考古发掘现场",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jcgov.gov.cn/dtxx/sxyw/202507/t20250702_2162336.shtml",
+          "publisher": "晋城市人民政府",
+          "tier": "S1",
+          "excerpt": "陶寺国家考古遗址公园揭牌公告分别列陶寺遗址博物馆与陶寺天文考古馆。公园展示区域另有宫城墙、宫殿区及考古发掘现场。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "陶寺国家考古遗址公园",
+        "陶寺天文考古馆",
+        "Taosi"
+      ]
+    },
+    {
+      "id": "cdx_t223.booking_rules.concert_lf",
+      "domain": "booking_rules",
+      "subtopic": "booking_channels",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "山西演唱会票根，临汾两处景区优惠相同吗",
+      "title_en": "Concert ticket offers at Yunqiu Mountain and Hongdong",
+      "summary_zh": "山西2026年大型演唱会联动活动介绍要求有效观演凭证。临汾云丘山列免首道门票，洪洞大槐树列五折。",
+      "summary_en": "The 2026 Shanxi concert promotion requires valid proof of attendance. It lists free first admission at Yunqiu Mountain and a half-price offer at Hongdong Big Locust Tree.",
+      "applicability": {
+        "who": "洪洞大槐树旅客",
+        "when": "山西演唱会票根，临汾两处景区优惠相同吗",
+        "conditions": [
+          "山西2026年大型演唱会联动活动介绍要求有效观演凭证"
+        ],
+        "limitations": [
+          "专项活动不代表全年有效，不能把太原场次的时限套到临汾或免除交通费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向各景区分别确认演出和出游日期是否仍在活动范围",
+        "再核对所持凭证及购票渠道"
+      ],
+      "actionable_steps_en": [
+        "Ask each site whether your concert and visit dates still qualify",
+        "Check accepted proof and the booking channel"
+      ],
+      "pitfalls_or_warnings": [
+        "专项活动不代表全年有效，不能把太原场次的时限套到临汾或免除交通费"
+      ],
+      "structured_facts": {
+        "scope": "山西2026年大型演唱会联动活动介绍要求有效观演凭证",
+        "rule": "临汾云丘山列免首道门票，洪洞大槐树列五折",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.yunzhou.gov.cn/yzqrmzfz/sxyw/202604/28ede5c2f32b4469aa838f1a9c20ea71.shtml",
+          "publisher": "云州区人民政府",
+          "tier": "S1",
+          "excerpt": "山西2026年大型演唱会联动活动介绍要求有效观演凭证。临汾云丘山列免首道门票，洪洞大槐树列五折。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "洪洞大槐树",
+        "云丘山",
+        "山西演唱会"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave234-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f234.food_and_allergens.guangfu-fish",
+      "domain": "food_and_allergens",
+      "subtopic": "guangfu_fish",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "广府酥鱼",
+        "Guangfu crispy fish"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广府酥鱼｜鱼种与烹调方式",
+      "title_en": "Guangfu crispy fish · Fish and cooking method",
+      "summary_zh": "文旅部介绍的广府酥鱼选鲫鱼，用糖、姜等调味，采用小火慢炖。酥字不表示一定油炸或去刺。",
+      "summary_en": "The tourism guide describes slow-braised crucian carp with sugar, ginger and seasonings. The name does not establish deep-frying or bone removal.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "广府酥鱼｜鱼种与烹调方式",
+          "传统做法用鲫鱼小火慢炖，不能仅凭酥字判定油炸"
+        ],
+        "limitations": [
+          "仅限公开地方做法，当店鱼种和鱼刺处理须问清。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这份酥鱼用什么鱼，鱼刺还在吗？",
+        "仅限公开地方做法，当店鱼种和鱼刺处理须问清。"
+      ],
+      "actionable_steps_en": [
+        "What fish is used and are there still bones?",
+        "Show staff in Chinese: \"这份酥鱼用什么鱼，鱼刺还在吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅限公开地方做法，当店鱼种和鱼刺处理须问清。"
+      ],
+      "structured_facts": {
+        "scope": "广府酥鱼｜鱼种与烹调方式",
+        "details": [
+          "传统做法用鲫鱼小火慢炖，不能仅凭酥字判定油炸",
+          "资料描述骨酥，不能推出已去刺，向店员确认"
+        ],
+        "show_staff_zh": "这份酥鱼用什么鱼，鱼刺还在吗？",
+        "staff_question_en": "What fish is used and are there still bones?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/rxhmxjgn2022/hebei/detail/2790.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "广府酥鱼：选取优质鲜活鲫鱼、食用油、糖、姜和各种名贵调料。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f234.food_and_allergens.shaming-noodles",
+      "domain": "food_and_allergens",
+      "subtopic": "shaming_noodles",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "武安沙洺炒面",
+        "Wu’an Shaming fried noodles"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武安沙洺炒面｜配菜选择",
+      "title_en": "Wu’an Shaming fried noodles · Topping choices",
+      "summary_zh": "河北文旅厅列沙洺炒面常见搭配有猪肉蒜苔、羊肉大葱或鸡蛋豆芽。点单时说明忌口，并确认底油和调味料。",
+      "summary_en": "Hebei’s tourism guide describes pork with garlic shoots, lamb with scallions or eggs with bean sprouts. Check the cooking oil and seasoning as well as toppings.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "武安沙洺炒面｜配菜选择",
+          "公开做法列鸡蛋豆芽这一搭配，另有猪肉蒜苔或羊肉大葱"
+        ],
+        "limitations": [
+          "公开配方只作提示，不证明任一门店可换配菜或避免交叉接触。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "能做鸡蛋豆芽版吗？底油里有猪油吗？",
+        "公开配方只作提示，不证明任一门店可换配菜或避免交叉接触。"
+      ],
+      "actionable_steps_en": [
+        "Can you make it with egg and bean sprouts? Is there lard in the cooking oil?",
+        "Show staff in Chinese: \"能做鸡蛋豆芽版吗？底油里有猪油吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "公开配方只作提示，不证明任一门店可换配菜或避免交叉接触。"
+      ],
+      "structured_facts": {
+        "scope": "武安沙洺炒面｜配菜选择",
+        "details": [
+          "公开做法列鸡蛋豆芽这一搭配，另有猪肉蒜苔或羊肉大葱",
+          "先向店员确认是否可换配菜，并核实底油及调料是否含猪肉"
+        ],
+        "show_staff_zh": "能做鸡蛋豆芽版吗？底油里有猪油吗？",
+        "staff_question_en": "Can you make it with egg and bean sprouts? Is there lard in the cooking oil?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whly.hebei.gov.cn/c/2023-01-20/570577.html",
+          "publisher": "河北省文化和旅游厅",
+          "excerpt": "猪肉配蒜苔，或羊肉配大葱，或鸡蛋配豆芽。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f234.food_and_allergens.zengzhou-pork",
+      "domain": "food_and_allergens",
+      "subtopic": "zengzhou_pork",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "广府缯肘",
+        "Guangfu zengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广府缯肘｜主料辨认",
+      "title_en": "Guangfu zengzhou · Main ingredient",
+      "summary_zh": "文旅部地方美食介绍列广府缯肘的主要食材为小猪后腿。避免猪肉时应另选菜，并问同桌菜肴的汤底和油脂。",
+      "summary_en": "The local food guide identifies pork hind leg as the main ingredient in Guangfu zengzhou. If you avoid pork, choose another dish and ask about broth and cooking fats.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "广府缯肘｜主料辨认",
+          "广府缯肘传统主料是猪后腿"
+        ],
+        "limitations": [
+          "仅核传统主料，不能推断其他菜品或厨房交叉接触状况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这道菜的主料是猪肉吗？",
+        "仅核传统主料，不能推断其他菜品或厨房交叉接触状况。"
+      ],
+      "actionable_steps_en": [
+        "Is pork the main ingredient in this dish?",
+        "Show staff in Chinese: \"这道菜的主料是猪肉吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅核传统主料，不能推断其他菜品或厨房交叉接触状况。"
+      ],
+      "structured_facts": {
+        "scope": "广府缯肘｜主料辨认",
+        "details": [
+          "广府缯肘传统主料是猪后腿",
+          "避食猪肉者应另选菜品，具体配料另问"
+        ],
+        "show_staff_zh": "这道菜的主料是猪肉吗？",
+        "staff_question_en": "Is pork the main ingredient in this dish?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/rxhmxjgn2022/hebei/detail/2790.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "广府缯肘：以小猪后腿为主料。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

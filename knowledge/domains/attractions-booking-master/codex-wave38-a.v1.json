@@ -1,0 +1,707 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave38-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a39.booking_rules.city-offline",
+      "domain": "booking_rules",
+      "subtopic": "city-offline",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关城市博物馆 入口现场领取参观券",
+      "title_en": "On-site admission at Jiayuguan City Museum",
+      "summary_zh": "嘉峪关城市博物馆2024年指南列个人可在入口现场预约后核验。不会操作智能手机者凭身份证等有效证件领免费参观券。2026年暑期公告另列个人免预约，非暑期先核现场安排及护照受理。",
+      "summary_en": "The 2024 guide lists booking at the entrance and free tickets with valid ID for visitors unable to use a smartphone. The summer 2026 notice waived individual bookings. Confirm current arrangements and passport acceptance at the entrance.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "入口现场领取参观券",
+        "conditions": [
+          "嘉峪关城市博物馆 入口现场领取参观券"
+        ],
+        "limitations": [
+          "2026年暑期公告仅限7月28日至8月31日，非暑期另核。未明确护照可现场领券。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到城市博物馆入口确认当前个人参观安排。",
+        "按2024年指南，不会操作智能手机可凭有效证件领免费券，护照需现场核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask staff at the City Museum entrance about current arrangements.",
+        "The 2024 guide lists free tickets with valid ID for visitors unable to use a smartphone. Confirm passport acceptance."
+      ],
+      "pitfalls_or_warnings": [
+        "2026年暑期公告仅限7月28日至8月31日，非暑期另核。未明确护照可现场领券。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关城市博物馆",
+        "venue_en": "Jiayuguan City Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关城市博物馆 入口现场领取参观券",
+        "notice_date": "2024-03-04",
+        "source_dates": [
+          {
+            "notice_date": "2024-03-04",
+            "page_date": "2024-03-04"
+          },
+          {
+            "notice_date": "2026-07-24",
+            "page_date": "2026-07-24"
+          }
+        ],
+        "walkup": true,
+        "passport": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
+          "publisher": "甘肃文旅",
+          "tier": "S1",
+          "excerpt": "不会操作智能手机的观众，携带身份证、老年证、驾驶证等有效证件"
+        },
+        {
+          "url": "https://zwfw.gansu.gov.cn/jiayuguan/tsfw/lyzq/lyzx/lyzc/art/2026/art_2b52949710f74798b4e68195ce30e32d.html",
+          "publisher": "甘肃政务服务网",
+          "tier": "S1",
+          "excerpt": "个人参观无需预约，凭身份证、老年证、驾驶证等有效证件，可在参观入口领取免费参观券或直接刷证入馆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passport"
+      ],
+      "tags": [
+        "嘉峪关城市博物馆",
+        "Jiayuguan City Museum"
+      ]
+    },
+    {
+      "id": "cdx_a39.booking_rules.city-family",
+      "domain": "booking_rules",
+      "subtopic": "city-family",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关城市博物馆 儿童陪同和饮料",
+      "title_en": "Children and drinks at Jiayuguan City Museum",
+      "summary_zh": "学龄前儿童与小学生须监护人陪同参观。入展厅前请收好液体饮料，展厅禁止携带。",
+      "summary_en": "Preschool and primary school children must visit with a guardian. Leave liquid drinks outside exhibition rooms.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "儿童陪同和饮料",
+        "conditions": [
+          "嘉峪关城市博物馆 儿童陪同和饮料"
+        ],
+        "limitations": [
+          "仅城市博物馆展厅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "学龄前儿童与小学生须监护人陪同参观。",
+        "入展厅前请收好液体饮料，展厅禁止携带。"
+      ],
+      "actionable_steps_en": [
+        "Preschool and primary school children must visit with a guardian.",
+        "Leave liquid drinks outside exhibition rooms."
+      ],
+      "pitfalls_or_warnings": [
+        "仅城市博物馆展厅。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关城市博物馆",
+        "venue_en": "Jiayuguan City Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关城市博物馆 儿童陪同和饮料",
+        "notice_date": "2024-03-04",
+        "source_dates": [
+          {
+            "notice_date": "2024-03-04",
+            "page_date": "2024-03-04"
+          }
+        ],
+        "guardian": true
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
+          "publisher": "甘肃文旅",
+          "tier": "S1",
+          "excerpt": "学龄前儿童、小学生及无行为能力或限制行为能力者必须有监护人陪伴参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "嘉峪关城市博物馆",
+        "Jiayuguan City Museum"
+      ]
+    },
+    {
+      "id": "cdx_a39.booking_rules.city-expert",
+      "domain": "booking_rules",
+      "subtopic": "city-expert",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关城市博物馆 专家专场与日常讲解",
+      "title_en": "Expert tours at Jiayuguan City Museum",
+      "summary_zh": "2025年馆方报告列每日义务讲解和每周五专家深度讲解。出发前核对实际时段和语言。",
+      "summary_en": "The 2025 museum report lists daily free tours and in-depth expert sessions on Fridays. Confirm the current schedule and language before visiting.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "专家专场与日常讲解",
+        "conditions": [
+          "嘉峪关城市博物馆 专家专场与日常讲解"
+        ],
+        "limitations": [
+          "不保证当期场次或英文服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "2025年馆方报告列每日义务讲解和每周五专家深度讲解。",
+        "出发前核对实际时段和语言。"
+      ],
+      "actionable_steps_en": [
+        "The museum’s 2025 report lists regular volunteer talks and Friday expert sessions.",
+        "Verify the current schedule and language before visiting."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当期场次或英文服务。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关城市博物馆",
+        "venue_en": "Jiayuguan City Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关城市博物馆 专家专场与日常讲解",
+        "notice_date": "2025-11-28",
+        "source_dates": [
+          {
+            "notice_date": "2025-11-28",
+            "page_date": "2025-11-28"
+          }
+        ],
+        "expert_day": "Friday",
+        "language": null
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/wlj/xwdt/bmdt/gzdt/art/2025/art_80ec3975032c4c5ebdb00d2acfbf3986.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "每周五开设专家“深度讲解”专场"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "language"
+      ],
+      "tags": [
+        "嘉峪关城市博物馆",
+        "Jiayuguan City Museum"
+      ]
+    },
+    {
+      "id": "cdx_a39.booking_rules.wall-booking",
+      "domain": "booking_rules",
+      "subtopic": "wall-booking",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关长城博物馆 免费馆预约入口",
+      "title_en": "Booking a free visit at Jiayuguan Great Wall Museum",
+      "summary_zh": "长城博物馆免费开放，公众号按馆内资讯、预约参观入口办理。另可在文旅绿码搜索馆名并选马上预约。",
+      "summary_en": "The Great Wall Museum is free. Use the museum’s WeChat account and its visit booking menu. Alternatively search for the museum in the Wenlü Lüma mini app and select Book Now.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "免费馆预约入口",
+        "conditions": [
+          "嘉峪关长城博物馆 免费馆预约入口"
+        ],
+        "limitations": [
+          "不沿用城市博物馆现场领券规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "长城博物馆免费开放，公众号按馆内资讯、预约参观入口办理。",
+        "另可在文旅绿码搜索馆名并选马上预约。"
+      ],
+      "actionable_steps_en": [
+        "The Great Wall Museum is free. Use the museum’s WeChat account and its visit booking menu.",
+        "Alternatively search for the museum in the Wenlü Lüma mini app and select Book Now."
+      ],
+      "pitfalls_or_warnings": [
+        "不沿用城市博物馆现场领券规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关长城博物馆",
+        "venue_en": "Jiayuguan Great Wall Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关长城博物馆 免费馆预约入口",
+        "notice_date": "2024-03-04",
+        "source_dates": [
+          {
+            "notice_date": "2024-03-04",
+            "page_date": "2024-03-04"
+          }
+        ],
+        "free": true
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
+          "publisher": "甘肃文旅",
+          "tier": "S1",
+          "excerpt": "点击“馆内资讯”和“预约参观入口”进行预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "嘉峪关长城博物馆",
+        "Jiayuguan Great Wall Museum"
+      ]
+    },
+    {
+      "id": "cdx_a39.booking_rules.confucius-ask",
+      "domain": "booking_rules",
+      "subtopic": "confucius-ask",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "孔子博物馆 互动问答",
+      "title_en": "Interactive questions at Confucius Museum",
+      "summary_zh": "馆内夫子问答互动屏可向屏幕上的孔子提问。回答结合论语原文和通俗解读，向服务台确认设备位置。",
+      "summary_en": "Use the Fuzi Q&A screen to ask the on-screen Confucius questions. Responses pair Analects passages with plain explanations. Ask staff for the screen location.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "互动问答",
+        "conditions": [
+          "孔子博物馆 互动问答"
+        ],
+        "limitations": [
+          "不保证外语或现场设备运行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "馆内夫子问答互动屏可向屏幕上的孔子提问。",
+        "回答结合论语原文和通俗解读，向服务台确认设备位置。"
+      ],
+      "actionable_steps_en": [
+        "Use the Fuzi Q&A screen to ask the on-screen Confucius questions.",
+        "Responses pair Analects passages with plain explanations. Ask staff for the screen location."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证外语或现场设备运行。"
+      ],
+      "structured_facts": {
+        "venue_zh": "孔子博物馆",
+        "venue_en": "Confucius Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "孔子博物馆 互动问答",
+        "notice_date": "2026-07-14",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-14",
+            "page_date": "2026-07-14"
+          }
+        ],
+        "screen": "夫子问答"
+      },
+      "sources": [
+        {
+          "url": "https://www.sdxc.gov.cn/sy/tp/202607/t20260714_17928564.htm",
+          "publisher": "山东宣传网",
+          "tier": "S1",
+          "excerpt": "“夫子问答”互动屏"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "孔子博物馆",
+        "Confucius Museum"
+      ]
+    },
+    {
+      "id": "cdx_a39.booking_rules.confucius-water",
+      "domain": "booking_rules",
+      "subtopic": "confucius-water",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "孔子博物馆 欹器动手体验",
+      "title_en": "Hands-on tilting vessel at Confucius Museum",
+      "summary_zh": "在孔子观欹器复原区可向复原模型注水。半满时器皿端正，满时倾覆，按提示操作。",
+      "summary_en": "Visitors can pour water into the replica in the tilting vessel display. The vessel stands upright half-full and tips when full. Follow instructions.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "欹器动手体验",
+        "conditions": [
+          "孔子博物馆 欹器动手体验"
+        ],
+        "limitations": [
+          "仅限复原模型。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在孔子观欹器复原区可向复原模型注水。",
+        "半满时器皿端正，满时倾覆，按提示操作。"
+      ],
+      "actionable_steps_en": [
+        "Visitors can pour water into the replica in the tilting vessel display.",
+        "The vessel stands upright half-full and tips when full. Follow instructions."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限复原模型。"
+      ],
+      "structured_facts": {
+        "venue_zh": "孔子博物馆",
+        "venue_en": "Confucius Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "孔子博物馆 欹器动手体验",
+        "notice_date": "2026-07-14",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-14",
+            "page_date": "2026-07-14"
+          }
+        ],
+        "replica": true
+      },
+      "sources": [
+        {
+          "url": "https://www.sdxc.gov.cn/sy/tp/202607/t20260714_17928564.htm",
+          "publisher": "山东宣传网",
+          "tier": "S1",
+          "excerpt": "观众可以向复原模型中注水"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "孔子博物馆",
+        "Confucius Museum"
+      ]
+    },
+    {
+      "id": "cdx_a39.booking_rules.confucius-crafts",
+      "domain": "booking_rules",
+      "subtopic": "confucius-crafts",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "孔子博物馆 非遗课程空间",
+      "title_en": "Craft activities at Confucius Museum",
+      "summary_zh": "馆内列孔博织造、孔博书局和孔府点心体验空间。曾推出纺织、雕版印刷和点心制作课程，先向馆方核实当期报名。",
+      "summary_en": "Look for Kongbo Weaving, Kongbo Bookshop and Kongfu Pastries. The museum has offered weaving, woodblock printing and pastry courses. Check enrolment first.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "非遗课程空间",
+        "conditions": [
+          "孔子博物馆 非遗课程空间"
+        ],
+        "limitations": [
+          "不保证课程包含在门票内。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "馆内列孔博织造、孔博书局和孔府点心体验空间。",
+        "曾推出纺织、雕版印刷和点心制作课程，先向馆方核实当期报名。"
+      ],
+      "actionable_steps_en": [
+        "Look for Kongbo Weaving, Kongbo Bookshop and Kongfu Pastries.",
+        "The museum has offered weaving, woodblock printing and pastry courses. Check enrolment first."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证课程包含在门票内。"
+      ],
+      "structured_facts": {
+        "venue_zh": "孔子博物馆",
+        "venue_en": "Confucius Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "孔子博物馆 非遗课程空间",
+        "notice_date": "2026-07-14",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-14",
+            "page_date": "2026-07-14"
+          }
+        ],
+        "classes": "verify"
+      },
+      "sources": [
+        {
+          "url": "https://www.sdxc.gov.cn/sy/tp/202607/t20260714_17928564.htm",
+          "publisher": "山东宣传网",
+          "tier": "S1",
+          "excerpt": "“孔博织造”“孔博书局”“孔府点心”"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "孔子博物馆",
+        "Confucius Museum"
+      ]
+    },
+    {
+      "id": "cdx_a39.booking_rules.old-night",
+      "domain": "booking_rules",
+      "subtopic": "old-night",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "安顺古城 夜间活动免预约范围",
+      "title_en": "Free evening events at Anshun Old Town",
+      "summary_zh": "古城常态夜间活动列免费免预约，包括花船巡游、音乐会及露天电影。沿贯城河查当天安排，花船巡游以岸上观赏为准。",
+      "summary_en": "The old town lists free, walk-in evening events including boat parades, concerts and outdoor films. Check the programme by Guancheng River and watch the parade from shore.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "夜间活动免预约范围",
+        "conditions": [
+          "安顺古城 夜间活动免预约范围"
+        ],
+        "limitations": [
+          "不含登船或独立剧场门票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "古城常态夜间活动列免费免预约，包括花船巡游、音乐会及露天电影。",
+        "沿贯城河查当天安排，花船巡游以岸上观赏为准。"
+      ],
+      "actionable_steps_en": [
+        "The old town lists free, walk-in evening events including boat parades, concerts and outdoor films.",
+        "Check the programme by Guancheng River and watch the parade from shore."
+      ],
+      "pitfalls_or_warnings": [
+        "不含登船或独立剧场门票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "安顺古城",
+        "venue_en": "Anshun Old Town",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "安顺古城 夜间活动免预约范围",
+        "notice_date": "2026-09-22",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-22",
+            "page_date": "2026-09-22"
+          }
+        ],
+        "booking": false
+      },
+      "sources": [
+        {
+          "url": "https://yp.gov.cn/contents/2026/09/22/receive-ea4fbe7f-5177-4240-91fa-1582604b3115.html",
+          "publisher": "玉屏县政府",
+          "tier": "S1",
+          "excerpt": "六类夜间特色活动常态化免费开放，无需预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "安顺古城",
+        "Anshun Old Town"
+      ]
+    },
+    {
+      "id": "cdx_a39.booking_rules.lanzhou-rooms",
+      "domain": "booking_rules",
+      "subtopic": "lanzhou-rooms",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "八路军兰州办事处纪念馆 旧址展厅分工",
+      "title_en": "Two historic sites at Lanzhou Office Memorial",
+      "summary_zh": "两处旧址均列免费，酒泉路314号有驻甘办事处原状陈列。甘南路700号为西路军事迹与营救原状展，另核开放时段。",
+      "summary_en": "Both sites are listed as free. Jiuquan Road 314 has the original office display. Gannan Road 700 covers the West Route Army and rescue operations. Check opening hours.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "旧址展厅分工",
+        "conditions": [
+          "八路军兰州办事处纪念馆 旧址展厅分工"
+        ],
+        "limitations": [
+          "免费不代表免预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "两处旧址均列免费，酒泉路314号有驻甘办事处原状陈列。",
+        "甘南路700号为西路军事迹与营救原状展，另核开放时段。"
+      ],
+      "actionable_steps_en": [
+        "Both sites are listed as free. Jiuquan Road 314 has the original office display.",
+        "Gannan Road 700 covers the West Route Army and rescue operations. Check opening hours."
+      ],
+      "pitfalls_or_warnings": [
+        "免费不代表免预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "八路军兰州办事处纪念馆",
+        "venue_en": "Lanzhou Office Memorial",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "八路军兰州办事处纪念馆 旧址展厅分工",
+        "notice_date": "2026-08-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-08-20",
+            "page_date": "2026-08-20"
+          }
+        ],
+        "sites": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2026/08/20/29263.html",
+          "publisher": "甘肃文旅",
+          "tier": "S1",
+          "excerpt": "甘南路700号旧址展出"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "八路军兰州办事处纪念馆",
+        "Lanzhou Office Memorial"
+      ]
+    },
+    {
+      "id": "cdx_a39.booking_rules.jinghong-evening",
+      "domain": "booking_rules",
+      "subtopic": "jinghong-evening",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西双版纳州文化馆 晚间开放时段",
+      "title_en": "Evening opening at Xishuangbanna Cultural Centre",
+      "summary_zh": "州文化馆每日列8至12时、14:30至18时和19至21时。晚间展览另向馆方0691-2122141确认。",
+      "summary_en": "The centre lists daily hours of 08:00–12:00, 14:30–18:00 and 19:00–21:00. Confirm evening exhibitions on 0691-2122141.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "晚间开放时段",
+        "conditions": [
+          "西双版纳州文化馆 晚间开放时段"
+        ],
+        "limitations": [
+          "不外推至州民族博物馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "州文化馆每日列8至12时、14:30至18时和19至21时。",
+        "晚间展览另向馆方0691-2122141确认。"
+      ],
+      "actionable_steps_en": [
+        "The centre lists daily hours of 08:00–12:00, 14:30–18:00 and 19:00–21:00.",
+        "Confirm evening exhibitions on 0691-2122141."
+      ],
+      "pitfalls_or_warnings": [
+        "不外推至州民族博物馆。"
+      ],
+      "structured_facts": {
+        "venue_zh": "西双版纳州文化馆",
+        "venue_en": "Xishuangbanna Cultural Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "西双版纳州文化馆 晚间开放时段",
+        "notice_date": "2026-11-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-13",
+            "page_date": "2026-11-13"
+          }
+        ],
+        "night": [
+          "19:00",
+          "21:00"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.xsbn.gov.cn/lfw/fdzdgknr/ggwhfw/ggwhfwjg/520002398.html",
+          "publisher": "西双版纳州文化和旅游局",
+          "tier": "S1",
+          "excerpt": "8:00—12:00、14:30—18:00、19:00—21:00"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "西双版纳州文化馆",
+        "Xishuangbanna Cultural Centre"
+      ]
+    }
+  ]
+}

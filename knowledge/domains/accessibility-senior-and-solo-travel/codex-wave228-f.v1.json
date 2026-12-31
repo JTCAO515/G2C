@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave228-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f228.accessibility_senior_solo.banshengdong-aids",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "banshengdong_aids",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "半升洞客运码头",
+        "Banshengdong terminal"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "半升洞客运码头｜共享轮椅与童车",
+      "title_en": "Banshengdong terminal · Wheelchairs and strollers",
+      "summary_zh": "浙江英文网2024年9月介绍舟山半升洞客运码头设共享轮椅、婴儿推车和行李柜。先问当前库存、收费、借用及归还规定，是否能带上船由承运方确认。",
+      "summary_en": "A September 2024 guide lists shared wheelchairs, strollers and lockers at Banshengdong Passenger Terminal. Check availability, fees and return arrangements with the terminal, and ask the operator about taking equipment onboard.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "半升洞客运码头｜共享轮椅与童车",
+          "半升洞介绍列共享轮椅和童车"
+        ],
+        "limitations": [
+          "2024年客运站介绍未说明免费、库存或可否带上船。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "轮椅在哪里借，必须在上船前还吗？",
+        "2024年客运站介绍未说明免费、库存或可否带上船。"
+      ],
+      "actionable_steps_en": [
+        "Where can we borrow a wheelchair and must it be returned before boarding?",
+        "The terminal listing does not confirm availability, fees or permission to take equipment aboard."
+      ],
+      "pitfalls_or_warnings": [
+        "2024年客运站介绍未说明免费、库存或可否带上船。"
+      ],
+      "structured_facts": {
+        "scope": "半升洞客运码头｜共享轮椅与童车",
+        "details": [
+          "半升洞介绍列共享轮椅和童车",
+          "上船携带及归还另问"
+        ],
+        "show_staff_zh": "轮椅在哪里借，必须在上船前还吗？",
+        "staff_question_en": "Where can we borrow a wheelchair and must it be returned before boarding?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ezhejiang.gov.cn/2024-09/30/c_1029534.htm",
+          "publisher": "浙江省政府英文网",
+          "excerpt": "Amenities such as luggage lockers, shared wheelchairs, and strollers are available for those who need them.",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f228.accessibility_senior_solo.wugongzhi-house",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "wugongzhi_house",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "蜈蚣峙码头",
+        "Wugongzhi Pier"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "蜈蚣峙码头｜便民服务屋与手杖",
+      "title_en": "Wugongzhi Pier · Walking sticks and carts",
+      "summary_zh": "2025年五一期间，舟山在蜈蚣峙码头等处设置便民服务屋，提供手杖、行李车和轮椅等。日常是否提供须到码头确认。",
+      "summary_en": "During the May Day holiday in 2025, Zhoushan set up service huts at Wugongzhi Pier and other locations with walking sticks, luggage carts and wheelchairs. Check current availability at the pier.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "蜈蚣峙码头｜便民服务屋与手杖",
+          "节假日介绍列手杖及行李车"
+        ],
+        "limitations": [
+          "节假日服务实例不能保证常态配置和设备可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "今天码头有手杖或行李车可以借吗？",
+        "节假日服务实例不能保证常态配置和设备可用。"
+      ],
+      "actionable_steps_en": [
+        "Can I borrow a walking stick or luggage cart today?",
+        "The holiday service does not guarantee that equipment is available today."
+      ],
+      "pitfalls_or_warnings": [
+        "节假日服务实例不能保证常态配置和设备可用。"
+      ],
+      "structured_facts": {
+        "scope": "蜈蚣峙码头｜便民服务屋与手杖",
+        "details": [
+          "节假日介绍列手杖及行李车",
+          "当前服务点开放另核"
+        ],
+        "show_staff_zh": "今天码头有手杖或行李车可以借吗？",
+        "staff_question_en": "Can I borrow a walking stick or luggage cart today?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ezhejiang.gov.cn/zhoushan/2025-07/10/c_1107632.htm",
+          "publisher": "舟山市政府新闻办英文网",
+          "excerpt": "During the May Day holiday, the region set up four smart service houses at key locations such as the Wugongzhi Dock.",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f228.accessibility_senior_solo.putuo-walk",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "putuo_walk",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "普陀山",
+        "Mount Putuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "普陀山｜带家人去海滩还是山顶",
+      "title_en": "Mount Putuo · Beach or summit",
+      "summary_zh": "普陀山景区介绍分别列百步沙、千步沙及山上观景位置。同行者不便登高时可先问海滩入口和步行路况。",
+      "summary_en": "The official Mount Putuo guide lists Baibusha and Qianbusha beaches separately from summit viewpoints. Ask about beach access if climbing is difficult.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "普陀山｜带家人去海滩还是山顶",
+          "海滩包括百步沙及千步沙"
+        ],
+        "limitations": [
+          "景点名称不能证明无台阶、轮椅可达或开放游泳。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到百步沙的路上有台阶吗？",
+        "景点名称不能证明无台阶、轮椅可达或开放游泳。"
+      ],
+      "actionable_steps_en": [
+        "Are there steps on the route to Baibusha beach?",
+        "Show staff in Chinese: \"到百步沙的路上有台阶吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "景点名称不能证明无台阶、轮椅可达或开放游泳。"
+      ],
+      "structured_facts": {
+        "scope": "普陀山｜带家人去海滩还是山顶",
+        "details": [
+          "海滩包括百步沙及千步沙",
+          "轮椅动线需核实"
+        ],
+        "show_staff_zh": "到百步沙的路上有台阶吗？",
+        "staff_question_en": "Are there steps on the route to Baibusha beach?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34880",
+          "publisher": "文化和旅游部",
+          "excerpt": "岛四周还有许多沙滩，如百步沙、千步沙。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

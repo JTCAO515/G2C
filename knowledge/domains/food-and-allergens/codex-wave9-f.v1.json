@@ -320,14 +320,14 @@
         "confirm_before_order_zh": [
           "这个猪肉标记是指酥皮用了猪油，还是馅里有猪肉"
         ],
-        "pdf_page": 13
+        "pdf_page": 12
       },
       "sources": [
         {
           "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/wuhan_shangrila/dining/restaurants/shang-palace/240510_Shang-Palace-Meun.pdf",
           "tier": "S1",
           "publisher": "武汉香格里拉香宫（建设大道700号）",
-          "excerpt": "PDF第13页，榴莲酥旁有含猪肉图例对应的标记。"
+          "excerpt": "PDF第12页右下列荷塘莲藕榴莲酥（6件），左下图例对应含猪肉。"
         },
         {
           "url": "https://www.shangri-la.com/cn/wuhan/shangrila/dining/restaurants/shang-palace/",

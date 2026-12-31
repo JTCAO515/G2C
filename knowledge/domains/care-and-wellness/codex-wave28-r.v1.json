@@ -1,0 +1,833 @@
+{
+  "version": 1,
+  "domain": "care_and_wellness",
+  "pack_id": "codex-wave28-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r29.care_and_wellness.old-receipt",
+      "domain": "care_and_wellness",
+      "subtopic": "纸票遗失",
+      "tags": [
+        "纸票遗失",
+        "北医三院门急诊患者",
+        "交费证明"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院旧纸票遗失后如何补证明",
+      "title_en": "Missing older PKU Third paper receipts",
+      "summary_zh": "2024年及以前自助或线上缴费未开纸票，可办交费证明。人工窗口已出纸票又丢失，需票据使用单位盖章介绍信说明用途。",
+      "summary_en": "For payments through 2024 without a paper receipt at a kiosk or online, request payment evidence. For a lost cashier receipt bring a stamped letter explaining the purpose from the requesting unit.",
+      "applicability": {
+        "who": "北医三院门急诊患者",
+        "when": "北医三院旧纸票遗失后如何补证明",
+        "conditions": [
+          "2024年及以前自助或线上缴费未开纸票，可办交费证明。人工窗口已出纸票又丢失，需票据使用单位盖章介绍信说明用途。"
+        ],
+        "limitations": [
+          "仅限门急诊，不保证补原票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "周一至周五8:00–17:00到本部门诊一层16号窗。",
+        "「我需要补交费证明。」"
+      ],
+      "actionable_steps_en": [
+        "Visit main outpatient floor 1, Window 16, Monday to Friday 08:00–17:00.",
+        "“I need proof of payment.”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限门急诊，不保证补原票。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "使用单位盖章介绍信说明用途",
+        "procedure": "本部一层16号窗办交费证明"
+      },
+      "sources": [
+        {
+          "url": "https://puh3.net.cn/info/2541/151651.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "旧纸票丢失需盖章介绍信，自助或线上未开纸票可办交费证明。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立三甲资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r29.care_and_wellness.new-receipt",
+      "domain": "care_and_wellness",
+      "subtopic": "电子票",
+      "tags": [
+        "电子票",
+        "北医三院门诊患者",
+        "电子票夹"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院门诊电子收据丢了",
+      "title_en": "Retrieving a PKU Third outpatient receipt",
+      "summary_zh": "2025年起用北医三院服务号、应用或电子票夹小程序查门诊电子票据，可导出图片。",
+      "summary_en": "From 2025 retrieve outpatient receipts in the hospital app, service account or 电子票夹 and export an image.",
+      "applicability": {
+        "who": "北医三院门诊患者",
+        "when": "北医三院门诊电子收据丢了",
+        "conditions": [
+          "2025年起用北医三院服务号、应用或电子票夹小程序查门诊电子票据，可导出图片。"
+        ],
+        "limitations": [
+          "账户关联和外籍证件适配另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "需打印用自助机，人工窗口不再提供纸票。",
+        "「请指一下自助打印机。」"
+      ],
+      "actionable_steps_en": [
+        "Use a kiosk for printing. Staff counters no longer issue paper receipts.",
+        "“Where is the kiosk?”"
+      ],
+      "pitfalls_or_warnings": [
+        "账户关联和外籍证件适配另核。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "电子票夹等可查及导出",
+        "procedure": "自助机打印，人工不提供纸票"
+      },
+      "sources": [
+        {
+          "url": "https://puh3.net.cn/info/2541/151651.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "2025年起可导出图片。"
+        },
+        {
+          "url": "https://puh3.net.cn/info/2541/145601.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "人工窗口停止纸票，设备自印。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立三甲资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r29.care_and_wellness.red-note",
+      "domain": "care_and_wellness",
+      "subtopic": "票据查验",
+      "tags": [
+        "票据查验",
+        "北医三院患者",
+        "财政票据"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院电子票显示已开红票",
+      "title_en": "Checking a reversed PKU Third receipt",
+      "summary_zh": "退费后电子票显示已开红票，不能再作为报销凭证。",
+      "summary_en": "A refunded receipt marked 已开红票 cannot support reimbursement.",
+      "applicability": {
+        "who": "北医三院患者",
+        "when": "北医三院电子票显示已开红票",
+        "conditions": [
+          "退费后电子票显示已开红票，不能再作为报销凭证。"
+        ],
+        "limitations": [
+          "不推定其他票据有效性。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "近一年票据可在财政票据公众号点票据查验，扫右上角二维码。",
+        "「这笔退费对应哪张票？」"
+      ],
+      "actionable_steps_en": [
+        "For receipts from the past year use 票据查验 in the 财政票据 WeChat account and scan the top right QR code.",
+        "“Which receipt was refunded?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定其他票据有效性。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "红票不能报销",
+        "procedure": "近一年用财政票据公众号扫码查验"
+      },
+      "sources": [
+        {
+          "url": "https://puh3.net.cn/info/2541/145601.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "近一年查验，退费已开红票不能报销。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立三甲资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r29.care_and_wellness.refund-appointment",
+      "domain": "care_and_wellness",
+      "subtopic": "退费",
+      "tags": [
+        "退费",
+        "北医三院患者",
+        "门诊票据"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院预约项目退费需带原卡吗",
+      "title_en": "Refunding a booked service at PKU Third",
+      "summary_zh": "已预约检查等项目先取消预约，请科室医生在指定单据上标注退费项目、签退盖章。",
+      "summary_en": "Cancel the booking first. Ask the doctor to mark, sign and stamp a qualifying document for refund.",
+      "applicability": {
+        "who": "北医三院患者",
+        "when": "北医三院预约项目退费需带原卡吗",
+        "conditions": [
+          "已预约检查等项目先取消预约，请科室医生在指定单据上标注退费项目、签退盖章。"
+        ],
+        "limitations": [
+          "不保证退款或时限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到窗口办理，POS刷卡须出示原卡。",
+        "「我带了原卡，哪张单据要签退？」"
+      ],
+      "actionable_steps_en": [
+        "Show the original card for POS payment at the counter.",
+        "“Which document should be signed?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证退款或时限。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "先取消预约并请医生签退盖章",
+        "procedure": "POS须出示原卡"
+      },
+      "sources": [
+        {
+          "url": "https://puh3.net.cn/info/2541/145611.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "先取消预约，医生标注签退盖章，POS出示原卡。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立三甲资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r29.care_and_wellness.refund-late",
+      "domain": "care_and_wellness",
+      "subtopic": "退号",
+      "tags": [
+        "退号",
+        "北医三院非医保患者",
+        "服务号"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院错过门诊后还能线上退号吗",
+      "title_en": "A missed appointment at PKU Third",
+      "summary_zh": "错过门诊后，非医保患者通过北医三院应用或服务号预约，未取号、未分诊且未就诊，可在开诊后3日内通过手机原渠道申请退号。",
+      "summary_en": "After a missed appointment, patients without medical insurance who booked through the hospital app or service account can request cancellation in the original mobile channel within three days of the session opening if they have not collected a ticket, checked in at triage or seen a clinician.",
+      "applicability": {
+        "who": "北医三院非医保患者",
+        "when": "北医三院错过门诊后还能线上退号吗",
+        "conditions": [
+          "非医保患者用北医三院应用或服务号预约，未取号也未就诊，可在开诊后3日内原渠道申请退号。"
+        ],
+        "limitations": [
+          "已完成诊疗开具交费申请单不能退号。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "已线下取号或分诊则问现场窗口。",
+        "「我错过了时间，能核实退号条件吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask onsite after ticket collection or triage.",
+        "“Can you check my cancellation options?”"
+      ],
+      "pitfalls_or_warnings": [
+        "已完成诊疗开具交费申请单不能退号。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "非医保未取号未就诊",
+        "procedure": "开诊后三日内原渠道申请"
+      },
+      "sources": [
+        {
+          "url": "https://puh3.net.cn/info/2541/166081.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "未取号未就诊可开诊后三日内原渠道退号。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/2401/113061.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "已取号或分诊需现场。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立三甲资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r29.care_and_wellness.passport-book",
+      "domain": "care_and_wellness",
+      "subtopic": "预约实名",
+      "tags": [
+        "预约实名",
+        "北医三院患者",
+        "护照",
+        "114"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院护照预约后要取纸号吗",
+      "title_en": "Passport booking and check-in at PKU Third",
+      "summary_zh": "北医三院实名预约列护照、本人手机号及真实姓名。非医保患者用微信或应用预约并完成在线缴费，直接到分诊台。",
+      "summary_en": "The hospital lists passport, personal phone number and real name. Non-insured patients who booked and paid in the app or WeChat proceed to triage.",
+      "applicability": {
+        "who": "北医三院患者",
+        "when": "北医三院护照预约后要取纸号吗",
+        "conditions": [
+          "北医三院实名预约列护照、本人手机号及真实姓名。非医保患者用微信或应用预约并完成在线缴费，直接到分诊台。"
+        ],
+        "limitations": [
+          "不推广至114电话预约或境外手机号。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对预约地点时间。",
+        "「我已在线缴费，请问分诊台在哪里？」"
+      ],
+      "actionable_steps_en": [
+        "Check the location and time.",
+        "“Where is triage for my booking?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推广至114电话预约或境外手机号。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "实名可用护照及本人手机号",
+        "procedure": "非医保手机缴费后直接分诊"
+      },
+      "sources": [
+        {
+          "url": "https://www.puh3.net.cn/info/2401/113061.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "预约列护照及本人手机号，非医保手机支付后直接分诊。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立三甲资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r29.care_and_wellness.screen-report",
+      "domain": "care_and_wellness",
+      "subtopic": "体检报告",
+      "tags": [
+        "体检报告",
+        "北京协和体检者",
+        "健康体检中心"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京协和手机里找不到体检报告",
+      "title_en": "Finding a PUMCH check-up report",
+      "summary_zh": "北京协和应用首页进入健康体检中心，再点体检报告查看。",
+      "summary_en": "In the PUMCH app open 健康体检中心 then 体检报告查看.",
+      "applicability": {
+        "who": "北京协和体检者",
+        "when": "北京协和手机里找不到体检报告",
+        "conditions": [
+          "北京协和应用首页进入健康体检中心，再点体检报告查看。"
+        ],
+        "limitations": [
+          "不保证可下载英文版或历史留存期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选实际体检人及对应记录，可见总检和各科详情。",
+        "「我想查上一次的体检记录。」"
+      ],
+      "actionable_steps_en": [
+        "Select the patient and visit for overall and department reports.",
+        "“Can you help me find my previous visit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证可下载英文版或历史留存期。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "体检中心下体检报告查看",
+        "procedure": "选就诊人及对应记录"
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/department_ims/doctor/detail/12386.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "手机按就诊人和体检记录查看总检及各科详情。"
+        },
+        {
+          "url": "https://www.pumch.cn/research/gudie.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "院方概况列三级甲等资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r29.care_and_wellness.screen-change",
+      "domain": "care_and_wellness",
+      "subtopic": "体检改约",
+      "tags": [
+        "体检改约",
+        "北京协和体检者",
+        "我的预约"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京协和现场缴费后改体检日期",
+      "title_en": "Rescheduling a PUMCH check-up paid onsite",
+      "summary_zh": "北京协和指南称现场付费者首次改约用医院官网。通过官网改约后可在应用再次改约。",
+      "summary_en": "PUMCH directs onsite payers to its website for the first change. Subsequent changes can use the app.",
+      "applicability": {
+        "who": "北京协和体检者",
+        "when": "北京协和现场缴费后改体检日期",
+        "conditions": [
+          "北京协和指南称现场付费者首次改约用医院官网。通过官网改约后可在应用再次改约。"
+        ],
+        "limitations": [
+          "以当前界面、可约日期为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在我的预约中选体检者和套餐，核对新日期。",
+        "「我现场缴了费，怎么改日期？」"
+      ],
+      "actionable_steps_en": [
+        "Select the person and package under 我的预约 and verify the date.",
+        "“How do I change a booking paid onsite?”"
+      ],
+      "pitfalls_or_warnings": [
+        "以当前界面、可约日期为准。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "首次官网改约",
+        "procedure": "官网改过后可用应用再改"
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/department_ims/doctor/detail/12386.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "现场付款先用官网改约，再次可用应用。"
+        },
+        {
+          "url": "https://www.pumch.cn/research/gudie.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "院方概况列三级甲等资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r29.care_and_wellness.screen-branch",
+      "domain": "care_and_wellness",
+      "subtopic": "体检联系",
+      "tags": [
+        "体检联系",
+        "北医三院体检者",
+        "首都机场",
+        "大兴机场"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院机场分部体检预约电话",
+      "title_en": "Choosing a PKU Third airport check-up number",
+      "summary_zh": "首都机场院区体检分部个人预约拨010-64581188转5006，团队转4031。",
+      "summary_en": "For Capital Airport call 010-64581188 ext 5006 for individuals or 4031 for groups.",
+      "applicability": {
+        "who": "北医三院体检者",
+        "when": "北医三院机场分部体检预约电话",
+        "conditions": [
+          "首都机场院区体检分部个人预约拨010-64581188转5006，团队转4031。"
+        ],
+        "limitations": [
+          "仅体检预约咨询，非口岸服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "大兴机场分部另拨010-81688120转8066或8067。",
+        "「请核实我的预约在哪个分部。」"
+      ],
+      "actionable_steps_en": [
+        "For Daxing call 010-81688120 ext 8066 or 8067.",
+        "“Which branch holds my booking?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅体检预约咨询，非口岸服务。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "首都机场个人转5006",
+        "procedure": "大兴另拨010-81688120转8066或8067"
+      },
+      "sources": [
+        {
+          "url": "https://www.puh3.net.cn/info/5731/167351.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "两个机场分部电话不同，首都机场分个人团队。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立三甲资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r29.care_and_wellness.screen-date",
+      "domain": "care_and_wellness",
+      "subtopic": "报告时间",
+      "tags": [
+        "报告时间",
+        "港大深圳医院体检者",
+        "补检"
+      ],
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港大深圳医院体检未完成如何算报告日期",
+      "title_en": "Report timing after an unfinished HKU-SZH check-up",
+      "summary_zh": "普通未完成项目须在10个工作日内返回补检，工作时间可直接前往。部分大型设备项目需现场预约。逾期一般视为弃检且费用不退，CT、MRI、碳13呼气试验除外。",
+      "summary_en": "Return within ten working days for routine outstanding checks. Some equipment-based checks require an on-site appointment. Missing the deadline generally means forfeiting the check without a refund, except for CT, MRI and carbon-13 breath tests.",
+      "applicability": {
+        "who": "港大深圳医院体检者",
+        "when": "港大深圳医院体检未完成如何算报告日期",
+        "conditions": [
+          "未检完所有项目，院方列10个工作日内返回补检，工作时间可直接前往。"
+        ],
+        "limitations": [
+          "逾期和特殊项目按院方另核，不推定报告丢失。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报告从全部项目完成日起算15个工作日，遇法定节假日或特殊情况顺延。",
+        "「我想核对报告起算日期。」"
+      ],
+      "actionable_steps_en": [
+        "Allow 15 working days from completion of all checks, with possible extensions for holidays or special circumstances.",
+        "“Which date starts the report period?”"
+      ],
+      "pitfalls_or_warnings": [
+        "逾期和特殊项目按院方另核，不推定报告丢失。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "十工作日内补检",
+        "procedure": "报告从完成日起算十五工作日"
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/ylfw/zlzx/tjzx/tjxz/content/post_777114.html",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "未完成项目十工作日内补检，报告自完成后计十五工作日。"
+        },
+        {
+          "url": "https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html",
+          "publisher": "深圳市卫健委",
+          "tier": "S1",
+          "excerpt": "市卫健委列院方资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r29.care_and_wellness.jn-campus",
+      "domain": "care_and_wellness",
+      "subtopic": "病历副本",
+      "tags": [
+        "病历副本",
+        "济南市人民医院患者",
+        "南院区",
+        "北院区"
+      ],
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南市人民医院出院后到哪层复印",
+      "title_en": "Picking a Jinan People's Hospital records counter",
+      "summary_zh": "出院超过10个工作日，正常白天上班时间可到南院区门诊四楼西南角病案科或北院区门诊一楼一站式服务中心。",
+      "summary_en": "After more than ten working days use the southwest corner of outpatient floor 4 at South or the one-stop centre on outpatient floor 1 at North during normal working hours.",
+      "applicability": {
+        "who": "济南市人民医院患者",
+        "when": "济南市人民医院出院后到哪层复印",
+        "conditions": [
+          "出院超过10个工作日，正常白天上班时间可到南院区门诊四楼西南角病案科或北院区门诊一楼一站式服务中心。"
+        ],
+        "limitations": [
+          "未核实护照支持或境外邮寄。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "亦可在医院公众号住院服务下选病历复印。",
+        "「我现在在北院区，窗口在哪里？」"
+      ],
+      "actionable_steps_en": [
+        "Alternatively use the hospital WeChat inpatient services menu.",
+        "“Where is the North desk?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未核实护照支持或境外邮寄。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "出院超过十工作日",
+        "procedure": "北院门诊一楼一站式服务中心"
+      },
+      "sources": [
+        {
+          "url": "https://qsy.jinan.gov.cn/colqsy11523/art/2025/art_qsy11523_qsy70715.html",
+          "publisher": "济南市人民医院（市政府公开）",
+          "tier": "S1",
+          "excerpt": "出院超过十工作日，南北地址及线上邮寄。"
+        },
+        {
+          "url": "https://qsy.jinan.gov.cn/colqsy11481/art/2025/art_qsy11481_qsy69295.html",
+          "publisher": "济南市人民医院（市政府公开）",
+          "tier": "S1",
+          "excerpt": "市政府介绍列三级甲等综合医院。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r29.care_and_wellness.jn-agent",
+      "domain": "care_and_wellness",
+      "subtopic": "委托复印",
+      "tags": [
+        "委托复印",
+        "济南市人民医院患者",
+        "授权书"
+      ],
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南市人民医院保险方能直接复印病历吗",
+      "title_en": "Authorising an insurer to request Jinan records",
+      "summary_zh": "济南市人民医院出院病历复印须知将商业保险、律师列入代理人要求，需患者及代理人居民身份证原件和委托书。",
+      "summary_en": "For discharge records, Jinan People’s Hospital requires original resident ID cards for both parties and a letter of authorization from proxies, including insurers and lawyers.",
+      "applicability": {
+        "who": "济南市人民医院患者",
+        "when": "济南市人民医院保险方能直接复印病历吗",
+        "conditions": [
+          "限济南市人民医院出院病历复印，出院超过10个工作日，正常白天上班时间"
+        ],
+        "limitations": [
+          "保单不替代授权，护照适配未确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对委托内容、签名、日期等，护照持有人先问替代材料。",
+        "「外国护照需要怎样核验？」"
+      ],
+      "actionable_steps_en": [
+        "Check scope, signatures and dates. Ask about passports first.",
+        "“How is a foreign passport checked?”"
+      ],
+      "pitfalls_or_warnings": [
+        "保单不替代授权，护照适配未确认。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "保险代理需委托书及双方居民身份证原件",
+        "procedure": "护照另核"
+      },
+      "sources": [
+        {
+          "url": "https://qsy.jinan.gov.cn/colqsy11523/art/2025/art_qsy11523_qsy70715.html",
+          "publisher": "济南市人民医院（市政府公开）",
+          "tier": "S1",
+          "excerpt": "代理人含保险及律师，须双方居民身份证原件及委托书。"
+        },
+        {
+          "url": "https://qsy.jinan.gov.cn/colqsy11481/art/2025/art_qsy11481_qsy69295.html",
+          "publisher": "济南市人民医院（市政府公开）",
+          "tier": "S1",
+          "excerpt": "市政府介绍列三级甲等综合医院。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

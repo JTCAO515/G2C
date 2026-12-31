@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave239-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f239.services_channels.pudong-bluefrog",
+      "domain": "services_channels",
+      "subtopic": "pudong_bluefrog",
+      "cities": [
+        "shanghai"
+      ],
+      "tags": [
+        "上海",
+        "Shanghai",
+        "浦东机场蓝蛙",
+        "Pudong Blue Frog"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "浦东机场蓝蛙｜T1与S2分店",
+      "title_en": "Pudong Blue Frog · T1 and S2",
+      "summary_zh": "浦东机场两家蓝蛙均在安检后。T1国际及港澳台出发区的Blue Frog在21号口附近1B-4，S2三层蓝蛙在G152附近S2B-24-2。",
+      "summary_en": "Both Pudong Blue Frog outlets are after security. In T1 international and Hong Kong, Macao and Taiwan departures, look for 1B-4 near gate 21. In S2, look for S2B-24-2 near G152 on level 3 in the same departure category.",
+      "applicability": {
+        "who": "在上海安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "浦东机场蓝蛙｜T1与S2分店",
+          "T1国际出发21号口附近"
+        ],
+        "limitations": [
+          "按实际登机区域找店，不能推定能够跨楼或跨区域往返。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "我的登机口附近是哪家蓝蛙？",
+        "按实际登机区域找店，不能推定能够跨楼或跨区域往返。"
+      ],
+      "actionable_steps_en": [
+        "Which Blue Frog is near my gate?",
+        "Show staff in Chinese: \"我的登机口附近是哪家蓝蛙？\""
+      ],
+      "pitfalls_or_warnings": [
+        "按实际登机区域找店，不能推定能够跨楼或跨区域往返。"
+      ],
+      "structured_facts": {
+        "scope": "浦东机场蓝蛙｜T1与S2分店",
+        "details": [
+          "T1国际出发21号口附近",
+          "店铺编号1B-4，安检后"
+        ],
+        "show_staff_zh": "我的登机口附近是哪家蓝蛙？",
+        "staff_question_en": "Which Blue Frog is near my gate?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shairport.com/pudongairport1019/info_itemid_7722.html",
+          "publisher": "上海机场集团",
+          "excerpt": "浦东机场T1国际、港澳台出发21号登机口附近1B-4。S2三层G152附近S2B-24-2。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.shairport.com/pudong/List/info_itemid_8120.html",
+          "publisher": "上海机场集团",
+          "excerpt": "浦东机场T1国际、港澳台出发21号登机口附近1B-4。S2三层G152附近S2B-24-2。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f239.services_channels.pudong-g-food",
+      "domain": "services_channels",
+      "subtopic": "pudong_g_food",
+      "cities": [
+        "shanghai"
+      ],
+      "tags": [
+        "上海",
+        "Shanghai",
+        "浦东机场食好点",
+        "Pudong Shihadian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "浦东机场食好点｜值机前会合",
+      "title_en": "Pudong Shihadian · Meeting before security",
+      "summary_zh": "食好点在浦东T1出发公众区G值机区附近，编号1A-22。机场将其标为安检前的港式餐厅。",
+      "summary_en": "Shihadian is listed as a Hong Kong-style restaurant before security in T1 near check-in zone G, unit 1A-22.",
+      "applicability": {
+        "who": "在上海安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "浦东机场食好点｜值机前会合",
+          "T1出发公众区G值机区附近"
+        ],
+        "limitations": [
+          "仅限该门店，安检后不能直接返回公众区就餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "食好点在G值机区的哪一边？",
+        "仅限该门店，安检后不能直接返回公众区就餐。"
+      ],
+      "actionable_steps_en": [
+        "Which side of check-in zone G is Shihadian on?",
+        "Show staff in Chinese: \"食好点在G值机区的哪一边？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅限该门店，安检后不能直接返回公众区就餐。"
+      ],
+      "structured_facts": {
+        "scope": "浦东机场食好点｜值机前会合",
+        "details": [
+          "T1出发公众区G值机区附近",
+          "安检前店铺1A-22"
+        ],
+        "show_staff_zh": "食好点在G值机区的哪一边？",
+        "staff_question_en": "Which side of check-in zone G is Shihadian on?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shairport.com/pudongairport1019/info_itemid_7901.html",
+          "publisher": "上海机场集团",
+          "excerpt": "食好点 安检前 浦东机场T1出发公众区G值机区附近1A-22",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f239.services_channels.pudong-hepu",
+      "domain": "services_channels",
+      "subtopic": "pudong_hepu",
+      "cities": [
+        "shanghai"
+      ],
+      "tags": [
+        "上海",
+        "Shanghai",
+        "浦东机场和普餐厅",
+        "Pudong Hepu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "浦东机场和普餐厅｜T1国内候机区",
+      "title_en": "Pudong Hepu · T1 domestic departures",
+      "summary_zh": "浦东机场和普餐厅在T1国内出发1号登机口附近1C-36，机场页列安检后，主营咖啡和简餐等。",
+      "summary_en": "Hepu Restaurant is after security near gate 1 in T1 domestic departures, unit 1C-36. The airport lists coffee and light meals.",
+      "applicability": {
+        "who": "在上海安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "浦东机场和普餐厅｜T1国内候机区",
+          "国内出发1号口附近1C-36"
+        ],
+        "limitations": [
+          "仅限国内出发区，国际出发旅客另找所在区域门店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "和普餐厅是在国内出发区吗？",
+        "仅限国内出发区，国际出发旅客另找所在区域门店。"
+      ],
+      "actionable_steps_en": [
+        "Is Hepu Restaurant in domestic departures?",
+        "Show staff in Chinese: \"和普餐厅是在国内出发区吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅限国内出发区，国际出发旅客另找所在区域门店。"
+      ],
+      "structured_facts": {
+        "scope": "浦东机场和普餐厅｜T1国内候机区",
+        "details": [
+          "国内出发1号口附近1C-36",
+          "安检后"
+        ],
+        "show_staff_zh": "和普餐厅是在国内出发区吗？",
+        "staff_question_en": "Is Hepu Restaurant in domestic departures?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shairport.com/pudongairport1019/info_itemid_4820.html",
+          "publisher": "上海机场集团",
+          "excerpt": "和普餐厅 安检后 浦东机场T1国内出发1登机口附近1C-36",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

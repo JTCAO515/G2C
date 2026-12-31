@@ -614,8 +614,8 @@
       "update_cadence": "monthly",
       "title_zh": "兰州｜牛奶鸡蛋醪糟",
       "title_en": "Lanzhou · Milk and egg laozao",
-      "summary_zh": "兰州夜市示例在牛奶鸡蛋醪糟上撒芝麻、花生。另一篇文旅介绍还提到坚果、果干，配料不固定。",
-      "summary_en": "One Lanzhou night market account mentions sesame and peanut toppings on milk and egg laozao. Another mentions nuts and dried fruit. Ask about the actual mix.",
+      "summary_zh": "兰州文旅夜市示例在牛奶鸡蛋醪糟上撒芝麻和花生。具体摊位的配料与拌入方式须另核。",
+      "summary_en": "One Lanzhou night market account describes milk and egg laozao topped with sesame and peanuts. Ask the vendor about the actual ingredients and whether they are mixed in.",
       "applicability": {
         "who": "核对地方主食或甜点用料的旅客",
         "when": "下单前",
@@ -628,12 +628,12 @@
         ]
       },
       "actionable_steps_zh": [
-        "向工作人员确认：“芝麻花生是最后撒的，还是和果干预拌？能看配料盒和勺子吗？”",
+        "问：“芝麻和花生已经拌进去了，还是最后撒？能看配料盒和勺子吗？”",
         "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
       ],
       "actionable_steps_en": [
-        "Ask “Are sesame and peanuts sprinkled on separately or premixed with fruit? May I see the topping bins and spoons?”",
-        "Show staff in Chinese: \"芝麻花生是最后撒的，还是和果干预拌？能看配料盒和勺子吗？\"",
+        "Ask “Are sesame and peanuts mixed in or sprinkled on at the end?”",
+        "Show staff in Chinese: \"芝麻和花生已经拌进去了，还是最后撒？能看配料盒和勺子吗？\"",
         "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
       ],
       "pitfalls_or_warnings": [
@@ -648,16 +648,16 @@
         "item_zh": "牛奶鸡蛋醪糟",
         "item_en": "Milk and egg laozao",
         "documented_components_zh": [
-          "兰州示例另撒芝麻花生",
-          "另一介绍提到坚果果干，须查实际组合"
+          "夜市示例另撒芝麻、花生",
+          "实际配料和预拌情况须询问"
         ],
-        "show_staff_zh": "芝麻花生是最后撒的，还是和果干预拌？能看配料盒和勺子吗？",
-        "staff_question_en": "Are sesame and peanuts sprinkled on separately or premixed with fruit? May I see the topping bins and spoons?",
+        "show_staff_zh": "芝麻和花生已经拌进去了，还是最后撒？能看配料盒和勺子吗？",
+        "staff_question_en": "Are sesame and peanuts already mixed in or sprinkled on at the end? May I see the topping bins and spoons?",
         "official_only": true,
         "partner_links": false,
         "factory_shared_line": null,
         "confirm_before_order_zh": [
-          "芝麻花生是最后撒的，还是和果干预拌",
+          "芝麻和花生是否预拌",
           "能看配料盒和勺子吗"
         ],
         "when_zh": "下单前"
@@ -668,12 +668,6 @@
           "tier": "S1",
           "publisher": "丝绸之路（敦煌）国际文化博览会·甘肃文旅",
           "excerpt": "文旅资料描述夜市牛奶鸡蛋醪糟出锅时撒芝麻花生。"
-        },
-        {
-          "url": "https://www.gswbj.gov.cn/a/2026/06/10/28550.html",
-          "tier": "S1",
-          "publisher": "丝绸之路（敦煌）国际文化博览会·甘肃文旅",
-          "excerpt": "兰州牛奶鸡蛋醪糟另见坚果、果干搭配示例。"
         }
       ],
       "conflicts": [],

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave229-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t229.accessibility_senior_solo.bend_bus_age",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "family_mobility",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "带孩子坐龙江第一湾观光车，门票半价能沿用吗",
+      "title_en": "Children’s fares on the Longjiang First Bend sightseeing bus",
+      "summary_zh": "龙江第一湾门票批复列超过6周岁至18周岁未成年人凭有效证件享受半价。观光车批复另列身高不超过1.2米儿童或凭有效证件6周岁及以下儿童免车票，未列普通学龄儿童半价车票。",
+      "summary_en": "The First Bend admission ruling lists half-price entry for visitors over six through age 18 with valid proof. The bus ruling separately exempts children up to 1.2 m tall or up to age six with valid proof. It does not list a general half-price schoolchild fare.",
+      "applicability": {
+        "who": "龙江第一湾旅客",
+        "when": "带孩子坐龙江第一湾观光车，门票半价能沿用吗",
+        "conditions": [
+          "龙江第一湾门票批复列超过6周岁至18周岁未成年人凭有效证件享受半价"
+        ],
+        "limitations": [
+          "不承诺外籍证件优惠或婴儿车可随车携带"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别核对两种票的儿童条件",
+        "出示可用年龄证明并问车票金额"
+      ],
+      "actionable_steps_en": [
+        "Check the child rules for each ticket separately",
+        "Confirm acceptable proof of age and the bus fare"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺外籍证件优惠或婴儿车可随车携带"
+      ],
+      "structured_facts": {
+        "scope": "龙江第一湾门票批复列超过6周岁至18周岁未成年人凭有效证件享受半价",
+        "rule": "观光车批复另列身高不超过1.2米儿童或凭有效证件6周岁及以下儿童免车票，未列普通学龄儿童半价车票",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://dxal.gov.cn/dxal/c100053/202508/c13_317377.shtml",
+          "publisher": "大兴安岭地区行政公署",
+          "tier": "S1",
+          "excerpt": "龙江第一湾门票批复列超过6周岁至18周岁未成年人凭有效证件享受半价。"
+        },
+        {
+          "url": "https://www.dxal.gov.cn/dxal/c100053/202512/c13_325399.shtml",
+          "publisher": "大兴安岭地区行政公署",
+          "tier": "S1",
+          "excerpt": "观光车批复另列身高不超过1.2米儿童或凭有效证件6周岁及以下儿童免车票，未列普通学龄儿童半价车票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "龙江第一湾",
+        "观光车",
+        "儿童车票"
+      ]
+    }
+  ]
+}

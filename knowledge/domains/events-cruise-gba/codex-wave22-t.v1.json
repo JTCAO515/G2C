@@ -390,13 +390,13 @@
       "update_cadence": "monthly",
       "title_zh": "邮轮箱子合规也要再算跨境高铁尺寸",
       "title_en": "An MSC suitcase on the Hong Kong high-speed train",
-      "summary_zh": "MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票。港铁跨境高铁成人普通行李合计20公斤，每件三边和不超130厘米，无托运。",
-      "summary_en": "MSC lists 90 × 75 × 43 cm and 23 kg per checked case, subject to ticket. Hong Kong high-speed rail allows an ordinary adult 20 kg total, 130 cm combined per item and no check-in.",
+      "summary_zh": "港铁跨境高铁成人普通行李合计不超过20公斤，每件三边和不超过130厘米，列车不提供托运。邮轮收过的箱子仍须按高铁规则重新核对。",
+      "summary_en": "Hong Kong high-speed rail allows an adult 20 kg of ordinary luggage in total, with a 130 cm combined dimension limit per item and no checked baggage. Recheck a case accepted by a cruise line against the train rules.",
       "applicability": {
         "who": "邮轮转港铁高铁成人旅客",
         "when": "订火车前",
         "conditions": [
-          "MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票"
+          "只核港铁成人普通行李规则，邮轮已收取行李不代表高铁可携带"
         ],
         "limitations": [
           "仅比较普通箱，不含辅助用具"
@@ -414,16 +414,10 @@
         "仅比较普通箱，不含辅助用具"
       ],
       "structured_facts": {
-        "scope": "MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票",
-        "rule": "港铁跨境高铁成人普通行李合计20公斤，每件三边和不超130厘米，无托运"
+        "scope": "香港西九龙跨境高铁成人普通行李",
+        "rule": "合计20公斤，每件三边和不超过130厘米，无托运"
       },
       "sources": [
-        {
-          "url": "https://www.msccruises.com/int/manage-booking/before-you-go/luggage",
-          "publisher": "MSC Cruises",
-          "tier": "S1",
-          "excerpt": "MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票。"
-        },
         {
           "url": "https://www.highspeed.mtr.com.hk/sc/guide/carriage-of-luggage.html",
           "publisher": "港铁高速铁路",
@@ -458,8 +452,8 @@
       "update_cadence": "monthly",
       "title_zh": "MSC多人同舱超件能现场加钱吗",
       "title_en": "MSC total luggage in a shared cabin",
-      "summary_zh": "MSC国际指南每人最多两只托运箱和两件手提，手提每件不超56×45×25厘米且不超23公斤。同舱全员合计上限8件及100公斤，超额值船不收，订票时向船方或代理询另付费货运。",
-      "summary_en": "MSC lists two suitcases and two hand bags per person, each hand bag up to 56 × 45 × 25 cm and 23 kg. The shared cabin cap is eight items and 100 kg. Ask about separate paid freight at booking. Excess is refused at check-in.",
+      "summary_zh": "MSC国际指南列每人最多两只托运箱和两件手提，手提每件不超56×45×25厘米及23公斤。全舱合计不超8件及100公斤。三人各三件共9件，虽仅85公斤仍超件数，值船不接收超额行李。",
+      "summary_en": "MSC’s international guide allows two checked cases and two carry-on items per person. Each carry-on must fit within 56 × 45 × 25 cm and weigh no more than 23 kg. The cabin limit is eight pieces and 100 kg in total. Nine pieces exceed the limit even at 85 kg. Excess bags are not accepted at check-in.",
       "applicability": {
         "who": "同舱多人",
         "when": "订舱时",

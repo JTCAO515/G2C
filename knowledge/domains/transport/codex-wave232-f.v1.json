@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave232-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f232.transport.daishan-bus",
+      "domain": "transport",
+      "subtopic": "daishan_bus",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "岱山至慈航广场",
+        "Daishan to Cihang Square"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "岱山至慈航广场｜两处上车点",
+      "title_en": "Daishan to Cihang Square · Two departure points",
+      "summary_zh": "舟山2025年4月1日起执行的核价表分别列岱山县长途客运中心与岱山旅游集散中心，经普陀客运中心至朱家尖慈航广场核定价为每人38元和36元。运营方可下调。",
+      "summary_en": "The fare schedule effective 1 April 2025 lists the Daishan Long-distance Coach Centre and Daishan Tourist Hub separately. Fares via Putuo Coach Centre to Cihang Square are CNY 38 and CNY 36 per person respectively. Operators may charge less.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "岱山至慈航广场｜两处上车点",
+          "两上车点分别列名"
+        ],
+        "limitations": [
+          "2025年4月1日起核定标准允许下浮，按实际站点和当日票价核对。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "我的票是从岱山旅游集散中心出发吗？",
+        "2025年4月1日起核定标准允许下浮，按实际站点和当日票价核对。"
+      ],
+      "actionable_steps_en": [
+        "Is my ticket from Daishan Tourist Centre?",
+        "The approved fares took effect on 1 April 2025. Operators may charge less. Check the stop and fare on your ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "2025年4月1日起核定标准允许下浮，按实际站点和当日票价核对。"
+      ],
+      "structured_facts": {
+        "scope": "岱山至慈航广场｜两处上车点",
+        "details": [
+          "两上车点分别列名",
+          "至慈航广场核定价分别38元及36元"
+        ],
+        "show_staff_zh": "我的票是从岱山旅游集散中心出发吗？",
+        "staff_question_en": "Is my ticket from Daishan Tourist Centre?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2548/site/attach/0/c7a44779f7a3472e8165f3b4c699fe81.pdf#page=2",
+          "publisher": "舟山市发展改革委、交通运输局",
+          "excerpt": "岱山县长途客运中心、岱山旅游集散中心经普陀客运中心至朱家尖慈航广场票价分别为38元、36元。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f232.transport.qushan-upper",
+      "domain": "transport",
+      "subtopic": "qushan_upper",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "小岛你好",
+        "Xiaodao Nihao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "小岛你好｜衢山至沈家湾普通舱满座",
+      "title_en": "Xiaodao Nihao · When standard seats sell out",
+      "summary_zh": "舟山2024年核价批复列“小岛你好”衢山至沈家湾线普通舱每人44元、上客舱64元。因节假日、天气等造成普通舱满座时，上客舱及包厢按普通舱价计，允许下浮。",
+      "summary_en": "The 2024 decision lists CNY 44 for a standard ticket and CNY 64 for the upper cabin on Xiaodao Nihao from Qushan to Shenjiawan. If holidays or weather cause standard seats to sell out, upper cabins and compartments use the standard fare. Operators may charge less.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "小岛你好｜衢山至沈家湾普通舱满座",
+          "指定船衢山线普通舱核定44元"
+        ],
+        "limitations": [
+          "限该船该航线，核实满座原因、余位及在售票价。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通舱满座后上客舱按什么价格卖？",
+        "限该船该航线，核实满座原因、余位及在售票价。"
+      ],
+      "actionable_steps_en": [
+        "What fare applies to the upper cabin when standard seats sell out?",
+        "This applies only to Xiaodao Nihao on the Qushan route. Confirm the reason for the sell-out and the fare at the counter."
+      ],
+      "pitfalls_or_warnings": [
+        "限该船该航线，核实满座原因、余位及在售票价。"
+      ],
+      "structured_facts": {
+        "scope": "小岛你好｜衢山至沈家湾普通舱满座",
+        "details": [
+          "指定船衢山线普通舱核定44元",
+          "节假日等导致满座时上客舱按普通舱价"
+        ],
+        "show_staff_zh": "普通舱满座后上客舱按什么价格卖？",
+        "staff_question_en": "What fare applies to the upper cabin when standard seats sell out?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2548/site/attach/0/3bb95504e3754024aebbeae498ca5fec.pdf#page=2",
+          "publisher": "舟山市发展改革委、交通运输局",
+          "excerpt": "因节假日或天气原因等造成普通舱满座时，上客舱票价、包厢票价按普通舱票价执行。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f232.transport.yanwoshan-cabin",
+      "domain": "transport",
+      "subtopic": "yanwoshan_cabin",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "燕窝山至沈家湾",
+        "Yanwoshan to Shenjiawan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "燕窝山至沈家湾｜两种船的普通舱",
+      "title_en": "Yanwoshan to Shenjiawan · Standard fare by vessel",
+      "summary_zh": "同一路线有高速客船和客滚船两种普通舱。2025年4月25日起核定票价分别为73元和54元。",
+      "summary_en": "From 25 April 2025, the approved standard fares from Yanwoshan to Shenjiawan are CNY 73 on a fast passenger boat and CNY 54 on a car ferry. Operators may charge less.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "燕窝山至沈家湾｜两种船的普通舱",
+          "同航线两船型普通舱分别核价"
+        ],
+        "limitations": [
+          "只限燕窝山至沈家湾，允许下浮，实际班次及船型另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这张普通舱船票是高速客船还是客滚船？",
+        "只限燕窝山至沈家湾，允许下浮，实际班次及船型另核。"
+      ],
+      "actionable_steps_en": [
+        "Is this standard ticket for a fast passenger boat or a car ferry?",
+        "The operator may charge less than the approved fare. Check the vessel type and departure."
+      ],
+      "pitfalls_or_warnings": [
+        "只限燕窝山至沈家湾，允许下浮，实际班次及船型另核。"
+      ],
+      "structured_facts": {
+        "scope": "燕窝山至沈家湾｜两种船的普通舱",
+        "details": [
+          "同航线两船型普通舱分别核价",
+          "高速客船73元、客滚船54元"
+        ],
+        "show_staff_zh": "这张普通舱船票是高速客船还是客滚船？",
+        "staff_question_en": "Is this standard ticket for a fast passenger boat or a car ferry?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2548/site/attach/0/a3e4b2ae891446c08bcfae9091b7bd08.pdf#page=1",
+          "publisher": "舟山市发展改革委、交通运输局",
+          "excerpt": "旅客票价：普通舱73元/人，特等舱82元/人。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

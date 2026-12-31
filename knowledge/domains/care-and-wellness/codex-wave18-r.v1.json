@@ -562,8 +562,8 @@
       "update_cadence": "monthly",
       "title_zh": "香港AIG住院津贴和收入损失为何需要不同证明",
       "title_en": "AIG HK documentation for hospital income and lost earnings",
-      "summary_zh": "香港AIG旅行索偿表对住院现金或收入损失列明医生出具的诊断及住院日数证明、出院总结。",
-      "summary_en": "AIG HK's travel checklist for hospital income or lost earnings asks for a medical certificate showing diagnosis and hospital days plus a discharge summary.",
+      "summary_zh": "香港AIG旅行索偿表列住院现金及收入损失均须医生的诊断和住院日数证明及出院总结。收入损失另附公司或雇主证明，列病假期间在职及薪酬金额。",
+      "summary_en": "AIG Hong Kong’s travel claim form asks for a medical certificate confirming diagnosis and hospital days, plus a discharge summary, for hospital cash and lost earnings. For lost earnings, add an employer letter confirming employment and pay during sick leave.",
       "applicability": {
         "who": "香港AIG投保人",
         "when": "香港AIG住院津贴和收入损失为何需要不同证明",

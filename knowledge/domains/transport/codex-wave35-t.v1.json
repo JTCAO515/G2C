@@ -1,0 +1,621 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave35-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t36.transport.kf_city",
+      "domain": "transport",
+      "subtopic": "regional_connections",
+      "cities": [
+        "kaifeng",
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "旧攻略说郑开城际止于宋城路",
+      "title_en": "Kaifeng beyond Songcheng Road",
+      "summary_zh": "郑开城际2025年贯通宋城路至开封站。郑州东经绿博园、运粮河、宋城路接开封站。",
+      "summary_en": "The Zhengzhou East intercity line extends beyond Songcheng Road to Kaifeng Station since 2025, via Green Expo Park and Yunlianghe.",
+      "applicability": {
+        "who": "郑开城际旅客",
+        "when": "旧攻略说郑开城际止于宋城路",
+        "conditions": [
+          "郑开城际2025年贯通宋城路至开封站"
+        ],
+        "limitations": [
+          "不保证每车直达"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查开封站到达票",
+        "核停站"
+      ],
+      "actionable_steps_en": [
+        "Search Kaifeng Station",
+        "Confirm stops"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每车直达"
+      ],
+      "structured_facts": {
+        "scope": "郑开城际2025年贯通宋城路至开封站",
+        "rule": "郑州东经绿博园、运粮河、宋城路接开封站"
+      },
+      "sources": [
+        {
+          "url": "https://source.nra.gov.cn/tlfc/tpsy/202503/t20250317_348258.shtml",
+          "publisher": "国家铁路局",
+          "tier": "S1",
+          "excerpt": "郑开城际2025年贯通宋城路至开封站。郑州东经绿博园、运粮河、宋城路接开封站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "郑开城际",
+        "开封站",
+        "宋城路站"
+      ]
+    },
+    {
+      "id": "cdx_t36.transport.kf_pass",
+      "domain": "transport",
+      "subtopic": "regional_connections",
+      "cities": [
+        "kaifeng",
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "郑开城际当日票与开封北高铁",
+      "title_en": "Same-day travel on Zhengzhou–Kaifeng",
+      "summary_zh": "郑开城际公布当日车票可不分车次乘坐。该线路终点为开封站，不能将此口径套到开封北其他高铁票。",
+      "summary_en": "The published intercity arrangement allows same-day flexibility on the line to Kaifeng Station. Check separate Kaifeng North tickets independently.",
+      "applicability": {
+        "who": "郑开城际旅客",
+        "when": "郑开城际当日票与开封北高铁",
+        "conditions": [
+          "郑开城际公布当日车票可不分车次乘坐"
+        ],
+        "limitations": [
+          "不默认所有票通用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查产品类型",
+        "问站务是否适用"
+      ],
+      "actionable_steps_en": [
+        "Check product",
+        "Confirm eligibility"
+      ],
+      "pitfalls_or_warnings": [
+        "不默认所有票通用"
+      ],
+      "structured_facts": {
+        "scope": "郑开城际公布当日车票可不分车次乘坐",
+        "rule": "该线路终点为开封站，不能将此口径套到开封北其他高铁票"
+      },
+      "sources": [
+        {
+          "url": "https://m.hnzx.gov.cn/2025/04-27/4350780.html",
+          "publisher": "河南政协",
+          "tier": "S1",
+          "excerpt": "郑开城际公布当日车票可不分车次乘坐。该线路终点为开封站，不能将此口径套到开封北其他高铁票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "郑开城际",
+        "郑州东站"
+      ]
+    },
+    {
+      "id": "cdx_t36.transport.qf_groups",
+      "domain": "transport",
+      "subtopic": "regional_connections",
+      "cities": [
+        "qufu",
+        "jining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜东和曲阜南分别在哪段",
+      "title_en": "Qufu East versus South",
+      "summary_zh": "鲁南高铁曲阜至临沂段列曲阜东、泗水南。曲阜至菏泽段列曲阜南、济宁东和济宁北等站。",
+      "summary_en": "The Linyi section lists Qufu East and Sishui South. The Heze section includes Qufu South and both Jining East and North.",
+      "applicability": {
+        "who": "曲阜南站旅客",
+        "when": "曲阜东和曲阜南分别在哪段",
+        "conditions": [
+          "鲁南高铁曲阜至临沂段列曲阜东、泗水南"
+        ],
+        "limitations": [
+          "不推定同站"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认完整站名",
+        "查列车停靠"
+      ],
+      "actionable_steps_en": [
+        "Read full name",
+        "Check calls"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定同站"
+      ],
+      "structured_facts": {
+        "scope": "鲁南高铁曲阜至临沂段列曲阜东、泗水南",
+        "rule": "曲阜至菏泽段列曲阜南、济宁东和济宁北等站"
+      },
+      "sources": [
+        {
+          "url": "https://jnjt.jining.gov.cn/art/2021/12/25/art_6297_2703671.html",
+          "publisher": "济宁市交通运输局",
+          "tier": "S1",
+          "excerpt": "鲁南高铁曲阜至临沂段列曲阜东、泗水南。曲阜至菏泽段列曲阜南、济宁东和济宁北等站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "曲阜南站",
+        "曲阜东站"
+      ]
+    },
+    {
+      "id": "cdx_t36.transport.qf_road",
+      "domain": "transport",
+      "subtopic": "regional_connections",
+      "cities": [
+        "qufu",
+        "jining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "济宁开车送曲阜东到哪一侧",
+      "title_en": "Driving to Qufu East from Jining",
+      "summary_zh": "崇德大道从济宁内环高架杨柳立交桥向东延伸。终点在曲阜高铁东站西广场。",
+      "summary_en": "Chongde Avenue runs east from Yangliu interchange in Jining to the west square of Qufu East.",
+      "applicability": {
+        "who": "崇德大道旅客",
+        "when": "济宁开车送曲阜东到哪一侧",
+        "conditions": [
+          "崇德大道从济宁内环高架杨柳立交桥向东延伸"
+        ],
+        "limitations": [
+          "不猜耗时"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核车站东字",
+        "向司机说明西广场"
+      ],
+      "actionable_steps_en": [
+        "Verify station",
+        "Specify west square"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜耗时"
+      ],
+      "structured_facts": {
+        "scope": "崇德大道从济宁内环高架杨柳立交桥向东延伸",
+        "rule": "终点在曲阜高铁东站西广场"
+      },
+      "sources": [
+        {
+          "url": "https://www.jining.gov.cn/art/2024/1/8/art_33578_2888952.html?xxgkhide=1",
+          "publisher": "济宁市政府",
+          "tier": "S1",
+          "excerpt": "崇德大道从济宁内环高架杨柳立交桥向东延伸。终点在曲阜高铁东站西广场。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "崇德大道",
+        "曲阜东站"
+      ]
+    },
+    {
+      "id": "cdx_t36.transport.qf_temple",
+      "domain": "transport",
+      "subtopic": "regional_connections",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜高铁到孔庙南门选哪路",
+      "title_en": "Qufu high-speed stop to the Confucius Temple",
+      "summary_zh": "曲阜客运公司列K01经游客中心和孔庙南门至汽车站。D09经火车站至汽车站，先核高铁站实际站牌。",
+      "summary_en": "K01 lists the visitor centre and temple south gate. D09 lists the railway station. Both head to the coach terminal.",
+      "applicability": {
+        "who": "曲阜高铁旅客",
+        "when": "曲阜高铁到孔庙南门选哪路",
+        "conditions": [
+          "曲阜客运公司列K01经游客中心和孔庙南门至汽车站"
+        ],
+        "limitations": [
+          "不保证停靠"
+        ]
+      },
+      "actionable_steps_zh": [
+        "询当前站牌",
+        "核下车站"
+      ],
+      "actionable_steps_en": [
+        "Check boarding location",
+        "Confirm stop"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证停靠"
+      ],
+      "structured_facts": {
+        "scope": "曲阜客运公司列K01经游客中心和孔庙南门至汽车站",
+        "rule": "D09经火车站至汽车站，先核高铁站实际站牌"
+      },
+      "sources": [
+        {
+          "url": "https://www.jining.gov.cn/art/2026/4/24/art_79939_2932266.html",
+          "publisher": "曲阜市交通运输局",
+          "tier": "S1",
+          "excerpt": "曲阜客运公司列K01经游客中心和孔庙南门至汽车站。D09经火车站至汽车站，先核高铁站实际站牌。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "曲阜高铁",
+        "K01",
+        "D09"
+      ]
+    },
+    {
+      "id": "cdx_t36.transport.qf_link",
+      "domain": "transport",
+      "subtopic": "regional_connections",
+      "cities": [
+        "qufu",
+        "jining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜到济宁北换乘别选济宁东",
+      "title_en": "Qufu to Jining North",
+      "summary_zh": "曲阜高铁客运公司B1线路栏写济宁北站，配客站点末站写济宁汽车北站。前往高铁济宁北站须另核，商务车点对点服务也须确认接送地点。",
+      "summary_en": "The operator’s B1 route heading says 济宁北站 but the stop list ends at 济宁汽车北站, the north coach terminal. Confirm transport to Jining North high-speed rail station separately. The car service is point-to-point, so confirm the destination.",
+      "applicability": {
+        "who": "曲阜高铁旅客",
+        "when": "曲阜到济宁北换乘别选济宁东",
+        "conditions": [
+          "B1线路栏与站点栏名称有差异"
+        ],
+        "limitations": [
+          "不能据线路名推断直达济宁北高铁站。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核北站名称",
+        "问上车点"
+      ],
+      "actionable_steps_en": [
+        "Check North",
+        "Ask pickup location"
+      ],
+      "pitfalls_or_warnings": [
+        "不能据线路名推断直达济宁北高铁站。"
+      ],
+      "structured_facts": {
+        "scope": "B1线路栏写济宁北站，配客站点末站写济宁汽车北站",
+        "rule": "商务车曲阜至济宁点对点，须确认接送地点"
+      },
+      "sources": [
+        {
+          "url": "https://www.jining.gov.cn/art/2026/4/24/art_79939_2932266.html",
+          "publisher": "曲阜市交通运输局",
+          "tier": "S1",
+          "excerpt": "B1线路列济宁北站，配客站点末站列济宁汽车北站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "曲阜高铁",
+        "济宁北站",
+        "B1"
+      ]
+    },
+    {
+      "id": "cdx_t36.transport.ta_loop",
+      "domain": "transport",
+      "subtopic": "regional_connections",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "泰安两座铁路站之间的环线",
+      "title_en": "Tai’an station loop",
+      "summary_zh": "泰安市试运行指南列游2从高铁泰安站出发经桃花峪、红门等至泰山火车站。经万达广场和泰安老街返回高铁泰安站。",
+      "summary_en": "The trial guide lists Tourist 2 from Tai’an high-speed station via Taohuayu and Hongmen to Taishan Station, then back via Wanda and Old Street.",
+      "applicability": {
+        "who": "泰安站旅客",
+        "when": "泰安两座铁路站之间的环线",
+        "conditions": [
+          "泰安市试运行指南列游2从高铁泰安站出发经桃花峪、红门等至泰山火车站"
+        ],
+        "limitations": [
+          "不沿用旧时刻"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查现行站牌",
+        "赶车另核直达交通"
+      ],
+      "actionable_steps_en": [
+        "Check current stops",
+        "Consider direct transport"
+      ],
+      "pitfalls_or_warnings": [
+        "不沿用旧时刻"
+      ],
+      "structured_facts": {
+        "scope": "泰安市试运行指南列游2从高铁泰安站出发经桃花峪、红门等至泰山火车站",
+        "rule": "经万达广场和泰安老街返回高铁泰安站"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.taian.gov.cn/art/2024/4/24/art_45797_10295528.html",
+          "publisher": "泰安市交通运输局",
+          "tier": "S1",
+          "excerpt": "泰安市试运行指南列游2从高铁泰安站出发经桃花峪、红门等至泰山火车站。经万达广场和泰安老街返回高铁泰安站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "泰安站",
+        "泰山站",
+        "游2路"
+      ]
+    },
+    {
+      "id": "cdx_t36.transport.ta_sun",
+      "domain": "transport",
+      "subtopic": "regional_connections",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "泰山站到太阳部落与泰安站不同",
+      "title_en": "Two origins for Sun Tribe",
+      "summary_zh": "泰安旅游公交试运行方案列游5经泰山站和汽车总站往太阳部落。游6从高铁泰安站经泰山学院南校区前往。",
+      "summary_en": "The trial plan lists Tourist 5 via Taishan Station and the coach terminal. Tourist 6 starts at Tai’an high-speed station via the south campus.",
+      "applicability": {
+        "who": "泰山站旅客",
+        "when": "泰山站到太阳部落与泰安站不同",
+        "conditions": [
+          "泰安旅游公交试运行方案列游5经泰山站和汽车总站往太阳部落"
+        ],
+        "limitations": [
+          "不承诺试行仍在"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核所在站",
+        "问最新路线"
+      ],
+      "actionable_steps_en": [
+        "Check station",
+        "Verify routes"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺试行仍在"
+      ],
+      "structured_facts": {
+        "scope": "泰安旅游公交试运行方案列游5经泰山站和汽车总站往太阳部落",
+        "rule": "游6从高铁泰安站经泰山学院南校区前往"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.taian.gov.cn/art/2024/4/24/art_45797_10295528.html",
+          "publisher": "泰安市交通运输局",
+          "tier": "S1",
+          "excerpt": "泰安旅游公交试运行方案列游5经泰山站和汽车总站往太阳部落。游6从高铁泰安站经泰山学院南校区前往。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "泰山站",
+        "太阳部落",
+        "游5路"
+      ]
+    },
+    {
+      "id": "cdx_t36.transport.lz_rail",
+      "domain": "transport",
+      "subtopic": "regional_connections",
+      "cities": [
+        "langzhong",
+        "nanchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阆中去南充铁路和客运站名",
+      "title_en": "Langzhong to Nanchong by rail or coach",
+      "summary_zh": "文旅部线路示例列阆中站至南充北站高铁。巴士则列阆中客运中心至南充城北汽车站。",
+      "summary_en": "The tourism guide pairs Langzhong Station with Nanchong North by rail and Langzhong Coach Centre with Nanchong Chengbei Coach Station by bus.",
+      "applicability": {
+        "who": "阆中站旅客",
+        "when": "阆中去南充铁路和客运站名",
+        "conditions": [
+          "文旅部线路示例列阆中站至南充北站高铁"
+        ],
+        "limitations": [
+          "不推定同址"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核运输方式",
+        "按当日票定接站点"
+      ],
+      "actionable_steps_en": [
+        "Choose mode",
+        "Match pickup to ticket"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定同址"
+      ],
+      "structured_facts": {
+        "scope": "文旅部线路示例列阆中站至南充北站高铁",
+        "rule": "巴士则列阆中客运中心至南充城北汽车站"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcszbwg2022/sichuan/detail/1963.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文旅部线路示例列阆中站至南充北站高铁。巴士则列阆中客运中心至南充城北汽车站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "阆中站",
+        "阆中客运中心",
+        "南充北站"
+      ]
+    },
+    {
+      "id": "cdx_t36.transport.zy_hotel",
+      "domain": "transport",
+      "subtopic": "regional_connections",
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "乌江寨内酒店接车先到哪座站",
+      "title_en": "Wujiang Village hotel transfer",
+      "summary_zh": "官方旅游指南推荐高铁到遵义南站。已订寨内酒店者可向酒店确认西寨口游客中心办理入住及景交接送。",
+      "summary_en": "The guide recommends Zunyi South. Guests staying inside should confirm check-in and shuttle arrangements at the West Entrance Visitor Centre.",
+      "applicability": {
+        "who": "遵义南站旅客",
+        "when": "乌江寨内酒店接车先到哪座站",
+        "conditions": [
+          "官方旅游指南推荐高铁到遵义南站"
+        ],
+        "limitations": [
+          "不保证接驳"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核酒店确认单",
+        "向司机出示入口"
+      ],
+      "actionable_steps_en": [
+        "Check hotel instructions",
+        "Show driver the entrance"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证接驳"
+      ],
+      "structured_facts": {
+        "scope": "官方旅游指南推荐高铁到遵义南站",
+        "rule": "已订寨内酒店者可向酒店确认西寨口游客中心办理入住及景交接送"
+      },
+      "sources": [
+        {
+          "url": "https://www.yp.gov.cn/contents/2025/01/13/receive-dffe1d04-9f31-4d3d-9077-7259729af047.html",
+          "publisher": "玉屏县政府",
+          "tier": "S1",
+          "excerpt": "官方旅游指南推荐高铁到遵义南站。已订寨内酒店者可向酒店确认西寨口游客中心办理入住及景交接送。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "遵义南站",
+        "乌江寨",
+        "西寨口"
+      ]
+    }
+  ]
+}

@@ -8,17 +8,17 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
-  "domain_sha256": "1a79fec7f41de2edf7d96e449cb4a364b417e20c19ffe7360bcced239c847a43",
-  "pack_count": 9,
-  "entry_count": 109,
+  "corpus_sha256": "56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7",
+  "domain_sha256": "974d1ff3a772593c2931d3b8470fd284d82ecad6f4f0618bf1a84c04916420b5",
+  "pack_count": 15,
+  "entry_count": 144,
   "latest_checked_on": "2026-12-30",
   "evidence_counts": {
-    "official_fact": 106,
+    "official_fact": 141,
     "community_experience": 3
   },
   "source_tier_counts": {
-    "S1": 96,
+    "S1": 131,
     "S2": 10,
     "S3": 3
   },
@@ -341,8 +341,8 @@
       "update_cadence": "event_driven",
       "title_zh": "阳元山到通泰桥冬季17点前进去就行吗？",
       "title_en": "Is entering Yangyuanshan before 17:00 enough?",
-      "summary_zh": "新规自2027年1月1日实施。本轮1月至4月，阳元山—通泰桥区域17:00至次日07:00暂停开放，已进入者也须在管控前撤出。",
-      "summary_en": "From 1 January through 30 April 2027 this section closes from 17:00 to 07:00 the next day. Visitors already inside must leave before the restriction begins.",
+      "summary_zh": "丹霞山阳元山—通泰桥自2027年1月1日起定时管控。每年11月至次年4月17:00、5月至10月18:00起暂停开放，均至次日07:00。已入内者须在管控前撤离。",
+      "summary_en": "Timed restrictions on the Yangyuanshan–Tongtai Bridge area begin on 1 January 2027. The area closes at 17:00 from November through April and at 18:00 from May through October, reopening at 07:00 the following day. Leave before the restriction starts.",
       "applicability": {
         "who": "走丹霞山该段步道的游客",
         "when": "2027-01-01 至 2027-04-30",
@@ -383,7 +383,12 @@
         "restricted_from": "17:00",
         "restricted_until_next_day": "07:00",
         "exit_before": "17:00",
-        "segment_only": true
+        "segment_only": true,
+        "verified_date_window": {
+          "event_from": "2027-01-01",
+          "event_through": "2027-04-30",
+          "status_as_of_2026_12_30": "future"
+        }
       },
       "sources": [
         {
@@ -476,16 +481,16 @@
       "update_cadence": "event_driven",
       "title_zh": "嘉峪关亲子组合票免费带孩子坐车，等于孩子门票全免吗？",
       "title_en": "Does Jiayuguan’s family bus benefit waive the child’s admission too?",
-      "summary_zh": "市文旅局冬春公告列文物景区淡季全票90元、半票45元。关城“门票+往返观光车”亲子组合可免费带一名未满18岁者坐观光车，入园资格另核。",
-      "summary_en": "The winter notice lists CNY 90 full and CNY 45 half admission for the heritage area. The fortress admission and round-trip bus family product allows one under-18 to ride free. Admission eligibility is separate.",
+      "summary_zh": "嘉峪关市文旅局公告列2026年12月1日至2027年4月30日文物景区淡季全票90元、半票45元。购买关城“门票+往返观光车”亲子组合可免费带一名未满18岁者乘车，未列该组合单独期限。入园免票另按资格核实。",
+      "summary_en": "The heritage area’s low-season admission is CNY 90 full price or CNY 45 half price from 1 December 2026 through 30 April 2027. The fortress family package covers one free shuttle rider under 18. The notice does not specify a separate package period. Check admission exemptions separately.",
       "applicability": {
         "who": "计划带未成年人乘车的家庭",
-        "when": "2026-12-01 至 2027-04-30",
+        "when": "淡季门票标准为2026年12月1日至2027年4月30日，亲子组合在售时间另核。",
         "conditions": [
           "嘉峪关关城冬春亲子组合产品"
         ],
         "limitations": [
-          "淡季票价截至2027年4月30日，组合产品在售与否须核实，不能推广至所有联票。"
+          "亲子组合仅列一名未满18岁者免费乘车，不等于免门票。具体在售时间及另一个孩子的费用须核实。"
         ]
       },
       "actionable_steps_zh": [
@@ -497,7 +502,7 @@
         "Confirm child admission and availability separately."
       ],
       "pitfalls_or_warnings": [
-        "淡季票价截至2027年4月30日，组合产品在售与否须核实，不能推广至所有联票。"
+        "淡季票价期限不能用作亲子组合有效期。免乘车不等于免门票。"
       ],
       "structured_facts": {
         "venue_zh": "嘉峪关关城景区",
@@ -512,14 +517,16 @@
             "page_date": "2026-12-01"
           }
         ],
-        "effective_from": "2026-12-01",
-        "effective_through": "2027-04-30",
+        "effective_from": null,
+        "effective_through": null,
         "review_by": "2027-01-10",
         "season_full_cny": 90,
         "season_half_cny": 45,
         "free_bus_child_count": 1,
         "bus_child_age_lt": 18,
-        "package_availability": null
+        "package_availability": null,
+        "season_effective_from": "2026-12-01",
+        "season_effective_through": "2027-04-30"
       },
       "sources": [
         {
@@ -3137,53 +3144,54 @@
       "checked_on": "2026-12-30",
       "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "熊猫基地来不及乘车的退费截止",
-      "title_en": "Unused Chengdu panda shuttle tickets near closing",
-      "summary_zh": "观光车票未使用须在参观当天17:30前向原渠道申请退款。已乘用不退，14天后自动核销。",
-      "summary_en": "Apply through the original channel before 17:30 on the visit day for unused shuttle tickets. Used tickets cannot be refunded. Automatic redemption occurs after 14 days.",
+      "title_zh": "成都熊猫基地两人一张已乘、一张未乘，能一起退观光车票吗？",
+      "title_en": "Chengdu Panda Base: refunding unused and partly used sightseeing bus tickets",
+      "summary_zh": "成都大熊猫繁育研究基地自2026年8月27日起施行的观光车退票规则不追溯旧票。完全未用的车票，可自参观日17:00起30天内通过原订票渠道申请退款。乘过一段也属于已经使用，不能退。",
+      "summary_en": "For visits covered by the rule effective 27 August 2026, a completely unused sightseeing bus ticket can be submitted for a refund through the original booking channel within 30 days starting at 17:00 on the visit date. A ticket used for even one stop is not refundable. The change is not retroactive.",
       "applicability": {
-        "who": "车票持有人",
-        "when": "赶不上观光车时",
+        "who": "成都基地园内观光车票持有人",
+        "when": "2026年8月27日起施行的规则所覆盖的车票",
         "conditions": [
-          "熊猫基地来不及乘车的退费截止"
+          "按每张票的实际使用状态分别判断。",
+          "未用票申请期从参观日当地17:00起算30天。"
         ],
         "limitations": [
-          "自动核销不代表有14天退票期。"
+          "新规则不溯及既往。",
+          "适用园内观光车，不是基地大门票或市内直通车。"
         ]
       },
       "actionable_steps_zh": [
-        "先确认是否乘过一段。",
-        "未使用立即在原订单申请。"
+        "在原订单核对参观日和每张票的核销状态。",
+        "只对完全未用且符合期限的车票在原订票渠道申请。显示不一致时留好订单记录并咨询基地。"
       ],
       "actionable_steps_en": [
-        "Check whether you used any leg.",
-        "Request a refund on the unused order promptly."
+        "Check the visit date and usage record for each ticket.",
+        "Request a refund through the original channel only for eligible unused tickets. Keep the order details if the status looks wrong."
       ],
       "pitfalls_or_warnings": [
-        "自动核销不代表有14天退票期。"
+        "等待退款与已经退款不同，不承诺到账。",
+        "移动端旧页的当日截止和自动核销说明与注明生效日的新版规则不同。"
       ],
       "structured_facts": {
         "venue_zh": "成都大熊猫繁育研究基地",
         "venue_en": "Chengdu Research Base of Giant Panda Breeding",
         "official_only": true,
         "partner_links": false,
-        "product_zh": "熊猫基地来不及乘车的退费截止",
-        "notice_date": null,
-        "source_dates": [
-          {
-            "notice_date": null,
-            "page_date": null
-          }
-        ],
-        "deadline": "17:30",
-        "used_refundable": false
+        "product_zh": "成都基地园内观光车票",
+        "effective_from": "2026-08-27",
+        "retroactive": false,
+        "refund_window_days": 30,
+        "starts_local": "17:00",
+        "timezone": "Asia/Shanghai",
+        "used_refundable": false,
+        "refund_channel": "original_booking_channel"
       },
       "sources": [
         {
-          "url": "https://m.panda.org.cn/yd/service/sightseeingbus/",
+          "url": "https://www.panda.org.cn/cn/service/sightseeingbus/",
           "publisher": "成都大熊猫繁育研究基地",
           "tier": "S1",
-          "excerpt": "未使用的车票，需在参观日期当天17:30前在原购票渠道申请退款"
+          "excerpt": "观光车服务退票规则第4项。明确新规生效日、未用票申请窗口、已用不退及不溯及既往。"
         }
       ]
     },
@@ -3420,13 +3428,8 @@
         "official_only": true,
         "partner_links": false,
         "product_zh": "塔门工作日错过马料水方向后的另一条船",
-        "notice_date": "黃石碼頭開出 上午8 時30 分",
-        "source_dates": [
-          {
-            "notice_date": "黃石碼頭開出 上午8 時30 分",
-            "page_date": "黃石碼頭開出 上午8 時30 分"
-          }
-        ],
+        "notice_date": null,
+        "source_dates": [],
         "ma_liu_shui": "17:30",
         "wong_shek": "18:00"
       },
@@ -3436,6 +3439,1728 @@
           "publisher": "香港运输署",
           "tier": "S1",
           "excerpt": "下午6 時 | 黃石碼頭開出 上午8 時30 分"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a232.winter_ski_and_outdoor.forest-adventure",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "forest-adventure",
+      "cities": [
+        "libo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "小七孔世遗探险部落｜下雨时询问具体子项目",
+      "title_en": "Xiaoqikong adventure activities — Checking individual activities in wet weather",
+      "summary_zh": "国家林草局刊载的荔波介绍将丛林探险、攀树与水上运动分列在小七孔探险项目中。遇雨先问工作人员具体项目是否开放、集合点是否变化，再决定是否参加。",
+      "summary_en": "The forestry authority’s Libo feature lists forest activities, tree climbing and water sports at Xiaoqikong. In wet weather, ask which activity is running and whether the meeting point changed before deciding to join.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "下雨时询问具体子项目",
+        "conditions": [
+          "小七孔世遗探险部落 下雨时询问具体子项目"
+        ],
+        "limitations": [
+          "报道仅列活动类型，未核天气停运门槛、年龄限制或当日排期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "国家林草局刊载的荔波介绍将丛林探险、攀树与水上运动分列在小七孔探险项目中。",
+        "遇雨先问工作人员具体项目是否开放、集合点是否变化，再决定是否参加。"
+      ],
+      "actionable_steps_en": [
+        "The forestry authority’s Libo feature lists forest activities, tree climbing and water sports at Xiaoqikong.",
+        "In wet weather, ask which activity is running and whether the meeting point changed before deciding to join."
+      ],
+      "pitfalls_or_warnings": [
+        "报道仅列活动类型，未核天气停运门槛、年龄限制或当日排期。"
+      ],
+      "structured_facts": {
+        "venue_zh": "小七孔世遗探险部落",
+        "venue_en": "Xiaoqikong adventure activities",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "小七孔世遗探险部落 下雨时询问具体子项目",
+        "notice_date": "2026-06-12",
+        "source_dates": [
+          {
+            "notice_date": "2026-06-12",
+            "page_date": "2026-06-12"
+          }
+        ],
+        "activities": [
+          "丛林探险",
+          "攀树",
+          "水上运动"
+        ],
+        "weather_policy": null
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/zrzryc/20260612/676236.html",
+          "publisher": "国家林业和草原局",
+          "tier": "S1",
+          "excerpt": "整合丛林探险、攀树、水上运动等多元玩法"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a232.winter_ski_and_outdoor.shuichun-river",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "shuichun-river",
+      "cities": [
+        "libo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荔波樟江风景名胜区｜水春河漂流与小七孔的区别",
+      "title_en": "Libo Zhangjiang Scenic Area — Which area is Shuichun River in?",
+      "summary_zh": "荔波樟江景区介绍把水春河和小七孔列为不同片区。水春河是樟江上游的峡谷。预订漂流前问清项目全名、集合点和当天是否运营。",
+      "summary_en": "Libo’s Zhangjiang Scenic Area description lists Shuichun River and Xiaoqikong as separate sections. Shuichun is a canyon on the upper Zhangjiang. Before booking a rafting trip, verify the product name, meeting point and whether it runs that day.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "水春河漂流与小七孔的区别",
+        "conditions": [
+          "荔波樟江风景名胜区 水春河漂流与小七孔的区别"
+        ],
+        "limitations": [
+          "只核片区及地理位置，未列当前开航、集合点或门票包含范围。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "荔波樟江景区介绍把水春河和小七孔列为不同片区。水春河是樟江上游的峡谷。",
+        "预订漂流前问清项目全名、集合点和当天是否运营。"
+      ],
+      "actionable_steps_en": [
+        "Libo’s Zhangjiang Scenic Area description lists Shuichun River and Xiaoqikong as separate sections. Shuichun is a canyon on the upper Zhangjiang.",
+        "Before booking a rafting trip, verify the product name, meeting point and whether it runs that day."
+      ],
+      "pitfalls_or_warnings": [
+        "只核片区及地理位置，未列当前开航、集合点或门票包含范围。"
+      ],
+      "structured_facts": {
+        "venue_zh": "荔波樟江风景名胜区",
+        "venue_en": "Libo Zhangjiang Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "荔波樟江风景名胜区 水春河漂流与小七孔的区别",
+        "notice_date": "2020-11-05",
+        "source_dates": [
+          {
+            "notice_date": "2020-11-05",
+            "page_date": "2020-11-05"
+          }
+        ],
+        "area": "水春河景区",
+        "river": "樟江上游",
+        "other_area": "小七孔景区"
+      },
+      "sources": [
+        {
+          "url": "https://eco.gov.cn/news_info/40421.html",
+          "publisher": "生态中国网",
+          "tier": "S1",
+          "excerpt": "水春河景区是樟江上游长达十三公里的峡谷"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a232.winter_ski_and_outdoor.wolong-endpoint",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "wolong-endpoint",
+      "cities": [
+        "libo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "小七孔卧龙谷｜漂游终点和起点相同吗",
+      "title_en": "Wolong Valley in Xiaoqikong — Planning a pickup after rafting",
+      "summary_zh": "卧龙谷漂游介绍写的是卧龙潭出发，沿溪至鸳鸯湖上湖。请先核实当天是否开放及实际终点。安排接人时，问终点是否能接车以及如何返回起点。",
+      "summary_en": "The Wolong Valley description starts at Wolong Pool and ends at the upper part of Yuanyang Lake. Confirm the operating status and actual endpoint for your date. Before arranging a pickup, ask whether vehicles can reach the endpoint and how to return to the start.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "漂游终点和起点相同吗",
+        "conditions": [
+          "小七孔卧龙谷 漂游终点和起点相同吗"
+        ],
+        "limitations": [
+          "仅指卧龙谷漂游，不能保证回程交通、开航或全天候开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "卧龙谷漂游介绍写的是卧龙潭出发，沿溪至鸳鸯湖上湖。请先核实当天是否开放及实际终点。",
+        "安排接人时，问终点是否能接车以及如何返回起点。"
+      ],
+      "actionable_steps_en": [
+        "The Wolong Valley description starts at Wolong Pool and ends at the upper part of Yuanyang Lake. Confirm the operating status and actual endpoint for your date.",
+        "Before arranging a pickup, ask whether vehicles can reach the endpoint and how to return to the start."
+      ],
+      "pitfalls_or_warnings": [
+        "仅指卧龙谷漂游，不能保证回程交通、开航或全天候开放。"
+      ],
+      "structured_facts": {
+        "venue_zh": "小七孔卧龙谷",
+        "venue_en": "Wolong Valley in Xiaoqikong",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "小七孔卧龙谷 漂游终点和起点相同吗",
+        "notice_date": "2020-11-05",
+        "source_dates": [
+          {
+            "notice_date": "2020-11-05",
+            "page_date": "2020-11-05"
+          }
+        ],
+        "start": "卧龙潭",
+        "destination": "鸳鸯湖上湖",
+        "return": null
+      },
+      "sources": [
+        {
+          "url": "https://eco.gov.cn/news_info/40421.html",
+          "publisher": "生态中国网",
+          "tier": "S1",
+          "excerpt": "从卧龙潭出发沿溪而下直至鸳鸯湖上湖"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.cable-child",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "cable-child",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫金山天文台 儿童索道价格边界",
+      "title_en": "Child cable car fare boundaries at Purple Mountain Observatory",
+      "summary_zh": "索道儿童票列1.2米以下含1.2米往返10元，1.2至1.4米含上限往返50元。正好1.2米先问售票处，天文台门票另核。",
+      "summary_en": "The listed return fares are CNY 10 through 1.2 m and CNY 50 for 1.2 to 1.4 m inclusive at the upper end. Confirm exactly 1.2 m at the ticket desk. Check museum admission separately.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "儿童索道价格边界",
+        "conditions": [
+          "紫金山天文台 儿童索道价格边界"
+        ],
+        "limitations": [
+          "两个区间下界表述有重叠疑点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "索道儿童票列1.2米以下含1.2米往返10元，1.2至1.4米含上限往返50元。",
+        "正好1.2米先问售票处，天文台门票另核。"
+      ],
+      "actionable_steps_en": [
+        "The listed return fares are CNY 10 through 1.2 m and CNY 50 for 1.2 to 1.4 m inclusive at the upper end.",
+        "Confirm exactly 1.2 m at the ticket desk. Check museum admission separately."
+      ],
+      "pitfalls_or_warnings": [
+        "两个区间下界表述有重叠疑点。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫金山天文台",
+        "venue_en": "Purple Mountain Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫金山天文台 儿童索道价格边界",
+        "notice_date": "2026-03-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-13",
+            "page_date": "2026-03-13"
+          }
+        ],
+        "exact_120": null
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/zjssd/zyjd/202508/t20250804_5621364.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "1.2米（含）以下儿童单程票5元/人"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.four-sites",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "four-sites",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "钟山风景区 四景点联票范围",
+      "title_en": "Four-site bundle at Zhongshan Scenic Area",
+      "summary_zh": "联票列明孝陵、灵谷、音乐台、美龄宫四处。中山陵另须线上预约，实名购票可用护照。",
+      "summary_en": "The bundle covers Ming Tomb, Linggu, the Music Hall and Meiling Palace. Reserve Sun Yat-sen Mausoleum separately online. A passport is listed for named ticket purchases.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "四景点联票范围",
+        "conditions": [
+          "钟山风景区 四景点联票范围"
+        ],
+        "limitations": [
+          "不推断联票含索道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联票列明孝陵、灵谷、音乐台、美龄宫四处。",
+        "中山陵另须线上预约，实名购票可用护照。"
+      ],
+      "actionable_steps_en": [
+        "The bundle covers Ming Tomb, Linggu, the Music Hall and Meiling Palace.",
+        "Reserve Sun Yat-sen Mausoleum separately online. A passport is listed for named ticket purchases."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断联票含索道。"
+      ],
+      "structured_facts": {
+        "venue_zh": "钟山风景区",
+        "venue_en": "Zhongshan Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "钟山风景区 四景点联票范围",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "bundle_count": 4,
+        "passport": true
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/lyzx/202506/t20250623_5591074.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "以上四个景点联票：100元/人"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.green-bus",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "green-bus",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫金山天文台 绿色观光车与索道",
+      "title_en": "Green shuttle versus cable car at Purple Mountain Observatory",
+      "summary_zh": "白马公园站或紫金山索道站可乘绿色观光车。天文台加观光车往返联票30元，索道另有票种。",
+      "summary_en": "Board the green bus at White Horse Park or Purple Mountain Cableway Station. The observatory and return bus bundle costs CNY 30. Cable car fares are separate.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "绿色观光车与索道",
+        "conditions": [
+          "紫金山天文台 绿色观光车与索道"
+        ],
+        "limitations": [
+          "索道站名不表示含索道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "白马公园站或紫金山索道站可乘绿色观光车。",
+        "天文台加观光车往返联票30元，索道另有票种。"
+      ],
+      "actionable_steps_en": [
+        "Board the green bus at White Horse Park or Purple Mountain Cableway Station.",
+        "The observatory and return bus bundle costs CNY 30. Cable car fares are separate."
+      ],
+      "pitfalls_or_warnings": [
+        "索道站名不表示含索道。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫金山天文台",
+        "venue_en": "Purple Mountain Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫金山天文台 绿色观光车与索道",
+        "notice_date": "2026-03-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-13",
+            "page_date": "2026-03-13"
+          }
+        ],
+        "bus_bundle_cny": 30
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/zjssd/zyjd/202508/t20250804_5621364.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "天文台门票+观光车往返票30元/人"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.ming-late",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ming-late",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "钟山风景区 明孝陵景区和馆内截止",
+      "title_en": "Ming Tomb and museum hours at Zhongshan Scenic Area",
+      "summary_zh": "明孝陵景区12月至1月售票至17:30。明孝陵博物馆16:30停止入馆，普通周一闭馆。",
+      "summary_en": "Ming Tomb ticket sales run until 17:30 in December and January. Museum entry ends at 16:30 and ordinary Mondays are closed.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "明孝陵景区和馆内截止",
+        "conditions": [
+          "钟山风景区 明孝陵景区和馆内截止"
+        ],
+        "limitations": [
+          "节日看馆方通知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "明孝陵景区12月至1月售票至17:30。",
+        "明孝陵博物馆16:30停止入馆，普通周一闭馆。"
+      ],
+      "actionable_steps_en": [
+        "Ming Tomb ticket sales run until 17:30 in December and January.",
+        "Museum entry ends at 16:30 and ordinary Mondays are closed."
+      ],
+      "pitfalls_or_warnings": [
+        "节日看馆方通知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "钟山风景区",
+        "venue_en": "Zhongshan Scenic Area",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "钟山风景区 明孝陵景区和馆内截止",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "winter_sales_end": "17:30",
+        "museum_entry_end": "16:30"
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/lyzx/202506/t20250623_5591074.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "明孝陵博物馆、东吴大帝孙权纪念馆"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.observatory-change",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "observatory-change",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫金山天文台 联票中途下车",
+      "title_en": "A cable car stopover at Purple Mountain Observatory",
+      "summary_zh": "成人天文台加索道全程往返联票含天文台门票，可在天文台站中途下车。参观后留票继续乘索道上山。",
+      "summary_en": "The adult observatory and return cable car bundle allows a stop at Observatory Station. Keep the ticket to continue uphill after visiting.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "联票中途下车",
+        "conditions": [
+          "紫金山天文台 联票中途下车"
+        ],
+        "limitations": [
+          "单程索道票不推断有相同权益。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "成人天文台加索道全程往返联票含天文台门票，可在天文台站中途下车。",
+        "参观后留票继续乘索道上山。"
+      ],
+      "actionable_steps_en": [
+        "The adult observatory and return cable car bundle allows a stop at Observatory Station.",
+        "Keep the ticket to continue uphill after visiting."
+      ],
+      "pitfalls_or_warnings": [
+        "单程索道票不推断有相同权益。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫金山天文台",
+        "venue_en": "Purple Mountain Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫金山天文台 联票中途下车",
+        "notice_date": "2026-03-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-13",
+            "page_date": "2026-03-13"
+          }
+        ],
+        "stopover": true
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/zjssd/zyjd/202508/t20250804_5621364.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "参观完毕后，可凭票再坐索道上山参观"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.observatory-paper",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "observatory-paper",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫金山天文台 索道联票现场买",
+      "title_en": "Buying the cable car bundle at Purple Mountain Observatory",
+      "summary_zh": "索道售票处出售天文台加索道往返纸质联票。也可用莫愁文旅小程序购买电子联票。",
+      "summary_en": "The cable car ticket office sells paper observatory and return ride bundles. The Mochou Tourism mini app offers a digital version.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "索道联票现场买",
+        "conditions": [
+          "紫金山天文台 索道联票现场买"
+        ],
+        "limitations": [
+          "不保证即时余票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "索道售票处出售天文台加索道往返纸质联票。",
+        "也可用莫愁文旅小程序购买电子联票。"
+      ],
+      "actionable_steps_en": [
+        "The cable car ticket office sells paper observatory and return ride bundles.",
+        "The Mochou Tourism mini app offers a digital version."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证即时余票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫金山天文台",
+        "venue_en": "Purple Mountain Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫金山天文台 索道联票现场买",
+        "notice_date": "2026-01-16",
+        "source_dates": [
+          {
+            "notice_date": "2026-01-16",
+            "page_date": "2026-01-16"
+          }
+        ],
+        "paper": true,
+        "online": "莫愁文旅"
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/lyzx/202601/t20260116_5770282.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "索道售票处同步销售纸质票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.pass-revisit",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "pass-revisit",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关关城景区 日间票重入与遗失",
+      "title_en": "Re-entry and lost tickets at Jiayuguan Pass",
+      "summary_zh": "日间须知列门票扫描即失效，遗失不补。先完成关城参观再离场，保管原票供查验。",
+      "summary_en": "Daytime tickets expire once scanned and lost tickets are not replaced. Finish the visit before leaving and keep your ticket for inspection.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "日间票重入与遗失",
+        "conditions": [
+          "嘉峪关关城景区 日间票重入与遗失"
+        ],
+        "limitations": [
+          "日场门票一经售出不退换。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "日间须知列门票扫描即失效，遗失不补。",
+        "先完成关城参观再离场，保管原票供查验。"
+      ],
+      "actionable_steps_en": [
+        "Daytime tickets expire once scanned and lost tickets are not replaced.",
+        "Finish the visit before leaving and keep your ticket for inspection."
+      ],
+      "pitfalls_or_warnings": [
+        "日场门票一经售出不退换。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关关城景区",
+        "venue_en": "Jiayuguan Pass",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关关城景区 日间票重入与遗失",
+        "notice_date": "2025-08-13",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-13",
+            "page_date": "2025-08-13"
+          }
+        ],
+        "replacement": false,
+        "reentry": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/wlj/xwdt/tzgg/art/2025/art_9ef6a22298a946268de62164b71dfe19.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "门票一经扫描，即为失效"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.pass-sites",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "pass-sites",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关关城景区 另两处长城景区",
+      "title_en": "Two additional Great Wall sites at Jiayuguan Pass",
+      "summary_zh": "日间关城票可用于免票参观长城第一墩和悬壁长城。保留票据供查验，另核各景点开放和交通。",
+      "summary_en": "A daytime pass ticket covers admission to the First Beacon Tower and Overhanging Great Wall. Keep the ticket and verify hours and transport for each site.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "另两处长城景区",
+        "conditions": [
+          "嘉峪关关城景区 另两处长城景区"
+        ],
+        "limitations": [
+          "不推断接驳免费或多次进关城。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "日间关城票可用于免票参观长城第一墩和悬壁长城。",
+        "保留票据供查验，另核各景点开放和交通。"
+      ],
+      "actionable_steps_en": [
+        "A daytime pass ticket covers admission to the First Beacon Tower and Overhanging Great Wall.",
+        "Keep the ticket and verify hours and transport for each site."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断接驳免费或多次进关城。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关关城景区",
+        "venue_en": "Jiayuguan Pass",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关关城景区 另两处长城景区",
+        "notice_date": "2025-08-13",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-13",
+            "page_date": "2025-08-13"
+          }
+        ],
+        "extra_sites": [
+          "长城第一墩",
+          "悬壁长城"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/wlj/xwdt/tzgg/art/2025/art_9ef6a22298a946268de62164b71dfe19.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "凭嘉峪关关城景区门票可免票参观长城第一墩景区、悬壁长城景区"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.sunspots",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "sunspots",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫金山天文台 太阳黑子体验",
+      "title_en": "Sunspot viewing at Purple Mountain Observatory",
+      "summary_zh": "太阳黑子观测随天气开放，需另购20元体验票。先核实当日安排，按专业人员指导使用望远镜。",
+      "summary_en": "Sunspot viewing depends on weather and requires a separate CNY 20 ticket. Check the session first and use the telescope with professional guidance.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "太阳黑子体验",
+        "conditions": [
+          "紫金山天文台 太阳黑子体验"
+        ],
+        "limitations": [
+          "联票不含此项。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "太阳黑子观测随天气开放，需另购20元体验票。",
+        "先核实当日安排，按专业人员指导使用望远镜。"
+      ],
+      "actionable_steps_en": [
+        "Sunspot viewing depends on weather and requires a separate CNY 20 ticket.",
+        "Check the session first and use the telescope with professional guidance."
+      ],
+      "pitfalls_or_warnings": [
+        "联票不含此项。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫金山天文台",
+        "venue_en": "Purple Mountain Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫金山天文台 太阳黑子体验",
+        "notice_date": "2026-01-16",
+        "source_dates": [
+          {
+            "notice_date": "2026-01-16",
+            "page_date": "2026-01-16"
+          }
+        ],
+        "extra_cny": 20,
+        "weather": true
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/lyzx/202601/t20260116_5770282.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "视天气情况开放，需另外购票，20元/张"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.west-contact",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "west-contact",
+      "cities": [
+        "baishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长白山池西区 直通车与乘车咨询",
+      "title_en": "Checking a missed coach at Changbai Mountain Chixi",
+      "summary_zh": "池西区旅游服务页列景区直通车客服4009660431。一般长白山乘车咨询列13674495855，询问后续班次和原票处理。",
+      "summary_en": "Chixi lists 4009660431 for direct scenic coaches. For general transport enquiries call 13674495855 and ask about later departures and your ticket.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "直通车与乘车咨询",
+        "conditions": [
+          "长白山池西区 直通车与乘车咨询"
+        ],
+        "limitations": [
+          "未证明免费改签或加车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "池西区旅游服务页列景区直通车客服4009660431。",
+        "一般长白山乘车咨询列13674495855，询问后续班次和原票处理。"
+      ],
+      "actionable_steps_en": [
+        "Chixi lists 4009660431 for direct scenic coaches.",
+        "For general transport enquiries call 13674495855 and ask about later departures and your ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "未证明免费改签或加车。"
+      ],
+      "structured_facts": {
+        "venue_zh": "长白山池西区",
+        "venue_en": "Changbai Mountain Chixi",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "长白山池西区 直通车与乘车咨询",
+        "notice_date": "2026-05-22",
+        "source_dates": [
+          {
+            "notice_date": "2026-05-22",
+            "page_date": "2026-05-22"
+          }
+        ],
+        "coach": "4009660431",
+        "general": "13674495855"
+      },
+      "sources": [
+        {
+          "url": "https://cxq.changbaishan.gov.cn/mlcx/lvyoufuwu/",
+          "publisher": "长白山池西区",
+          "tier": "S1",
+          "excerpt": "景区直通车客服 4009660431"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.west-snow",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "west-snow",
+      "cities": [
+        "baishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长白山西景区 西景区冬季主峰换乘",
+      "title_en": "Winter transfers to the western summit at Changbai Mountain West",
+      "summary_zh": "12月17日信息称自11月27日起西景区主峰公路环保巴士暂停。雪地摩托从粉雪谷出发，可自愿另购或改游锦江大峡谷。",
+      "summary_en": "The 17 December update reports suspension of the west summit road bus since 27 November. The optional paid snowmobile trip starts at Fenxue Valley. Jinjiang Canyon is another option.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "西景区冬季主峰换乘",
+        "conditions": [
+          "长白山西景区 西景区冬季主峰换乘"
+        ],
+        "limitations": [
+          "无复运日期，不外推到北坡。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "12月17日信息称自11月27日起西景区主峰公路环保巴士暂停。",
+        "雪地摩托从粉雪谷出发，可自愿另购或改游锦江大峡谷。"
+      ],
+      "actionable_steps_en": [
+        "The 17 December update reports suspension of the west summit road bus since 27 November.",
+        "The optional paid snowmobile trip starts at Fenxue Valley. Jinjiang Canyon is another option."
+      ],
+      "pitfalls_or_warnings": [
+        "无复运日期，不外推到北坡。"
+      ],
+      "structured_facts": {
+        "venue_zh": "长白山西景区",
+        "venue_en": "Changbai Mountain West",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "长白山西景区 西景区冬季主峰换乘",
+        "notice_date": "2026-12-17",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-17",
+            "page_date": "2026-12-17"
+          }
+        ],
+        "effective_from": "2026-11-27",
+        "restart": null
+      },
+      "sources": [
+        {
+          "url": "https://www.changbaishan.gov.cn/zbsly/lydt/202612/t20261217_272639.html",
+          "publisher": "长白山保护开发区管理委员会",
+          "tier": "S1",
+          "excerpt": "通往长白山主峰公路的环保巴士暂停运营"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a35.winter_ski_and_outdoor.winter-stop",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "winter-stop",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "紫金山天文台 冬季车与入园截止",
+      "title_en": "Winter entry and transport cutoffs at Purple Mountain Observatory",
+      "summary_zh": "12月至次年1月观光车运营至17:15，天文台11月至次年3月16:30停止入园。先核回程车，运营结束时刻不能当末班发车。",
+      "summary_en": "The shuttle runs until 17:15 in December and January. Observatory entry ends at 16:30 from November through March. Check return departures separately. Operating hours do not give a final departure.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "冬季车与入园截止",
+        "conditions": [
+          "紫金山天文台 冬季车与入园截止"
+        ],
+        "limitations": [
+          "不承诺特定站点有车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "12月至次年1月观光车运营至17:15，天文台11月至次年3月16:30停止入园。",
+        "先核回程车，运营结束时刻不能当末班发车。"
+      ],
+      "actionable_steps_en": [
+        "The shuttle runs until 17:15 in December and January. Observatory entry ends at 16:30 from November through March.",
+        "Check return departures separately. Operating hours do not give a final departure."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺特定站点有车。"
+      ],
+      "structured_facts": {
+        "venue_zh": "紫金山天文台",
+        "venue_en": "Purple Mountain Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紫金山天文台 冬季车与入园截止",
+        "notice_date": "2026-03-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-13",
+            "page_date": "2026-03-13"
+          }
+        ],
+        "winter_entry": "16:30",
+        "service_end": "17:15"
+      },
+      "sources": [
+        {
+          "url": "https://zschina.nanjing.gov.cn/fjms/jqjd/zjssd/zyjd/202508/t20250804_5621364.html",
+          "publisher": "南京市中山陵园管理局",
+          "tier": "S1",
+          "excerpt": "冬季营运时间12月1日至1月31日：8:30-17:15"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.baixi",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "baixi",
+      "cities": [
+        "baishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长白山西景区白溪漂流 冬漂集合区域",
+      "title_en": "Winter rafting area at Baixi rafting",
+      "summary_zh": "长白山西景区白溪漂流位于白溪游客中心北侧。冬季报道列防寒防水装备、护航人员及接送车辆，先问当日开放、接送和装备安排。",
+      "summary_en": "Baixi rafting is north of the Baixi Visitor Centre in the west area. The winter report lists cold-weather waterproof gear, safety escorts and transfer vehicles. Confirm operating conditions and services for the day.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "冬漂集合区域",
+        "conditions": [
+          "长白山西景区白溪漂流 冬漂集合区域"
+        ],
+        "limitations": [
+          "未证接送范围、儿童条件或费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "西景区白溪漂流位于白溪游客中心北侧。",
+        "冬季介绍列防寒防水装备和接送车辆，先问当日服务。"
+      ],
+      "actionable_steps_en": [
+        "Baixi rafting is north of the Baixi Visitor Centre in the west area.",
+        "The winter guide lists cold-weather gear and transfers. Check availability first."
+      ],
+      "pitfalls_or_warnings": [
+        "未证接送范围、儿童条件或费用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "长白山西景区白溪漂流",
+        "venue_en": "Baixi rafting",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "长白山西景区白溪漂流 冬漂集合区域",
+        "notice_date": "2026-12-17",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-17",
+            "page_date": "2026-12-17"
+          }
+        ],
+        "winter": "2026-2027"
+      },
+      "sources": [
+        {
+          "url": "https://www.changbaishan.gov.cn/zbsly/lydt/202612/t20261217_272639.html",
+          "publisher": "长白山保护开发区管理委员会",
+          "tier": "S1",
+          "excerpt": "西景区白溪游客中心北侧的白溪漂流"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.bund-skate",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "bund-skate",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "北外滩江畔冰雪季 江上冰场装备",
+      "title_en": "Riverside skating gear at North Bund riverside ice season",
+      "summary_zh": "本季码头驳船上的冰场门票含冰鞋、头盔和护具。旁边玻璃房可换鞋休息，一对一指导另核。",
+      "summary_en": "The barge rink includes skates, helmets and protective gear with admission. Use the glass room to change and rest. Check private coaching separately.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "江上冰场装备",
+        "conditions": [
+          "北外滩江畔冰雪季 江上冰场装备"
+        ],
+        "limitations": [
+          "不推断教练免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本季码头驳船上的冰场门票含冰鞋、头盔和护具。",
+        "旁边玻璃房可换鞋休息，一对一指导另核。"
+      ],
+      "actionable_steps_en": [
+        "The barge rink includes skates, helmets and protective gear with admission.",
+        "Use the glass room to change and rest. Check private coaching separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断教练免费。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北外滩江畔冰雪季",
+        "venue_en": "North Bund riverside ice season",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北外滩江畔冰雪季 江上冰场装备",
+        "notice_date": "2026-12-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-24",
+            "page_date": "2026-12-24"
+          }
+        ],
+        "effective_from": "2026-12-25",
+        "effective_through": "2027-02-21"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20261224/41f38365db074c98b7f9aacf943f1489.html",
+          "publisher": "虹口区人民政府",
+          "tier": "S1",
+          "excerpt": "冰鞋、头盔、护具等包含在内"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.bund-workshop",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "bund-workshop",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "北外滩江畔冰雪季 手作及冰雪游戏",
+      "title_en": "Workshop participation at North Bund riverside ice season",
+      "summary_zh": "购票后在现场领取活动船票，完成打卡及指定任务。完成后可参加手作及冰雪游戏，指定商户可用船票优惠。",
+      "summary_en": "Collect the activity pass on site after buying a ticket and complete the listed tasks. Then join workshops and games. Selected vendors offer discounts.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "手作及冰雪游戏",
+        "conditions": [
+          "北外滩江畔冰雪季 手作及冰雪游戏"
+        ],
+        "limitations": [
+          "活动凭证不等于实际游船票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票后在现场领取活动船票，完成打卡及指定任务。",
+        "完成后可参加手作及冰雪游戏，指定商户可用船票优惠。"
+      ],
+      "actionable_steps_en": [
+        "Collect the activity pass on site after buying a ticket and complete the listed tasks.",
+        "Then join workshops and games. Selected vendors offer discounts."
+      ],
+      "pitfalls_or_warnings": [
+        "活动凭证不等于实际游船票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北外滩江畔冰雪季",
+        "venue_en": "North Bund riverside ice season",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北外滩江畔冰雪季 手作及冰雪游戏",
+        "notice_date": "2026-12-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-24",
+            "page_date": "2026-12-24"
+          }
+        ],
+        "effective_from": "2026-12-25",
+        "effective_through": "2027-02-21"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20261224/41f38365db074c98b7f9aacf943f1489.html",
+          "publisher": "虹口区人民政府",
+          "tier": "S1",
+          "excerpt": "购票之后，到现场领取船票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.hiice",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "hiice",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "五棵松HI-ICE冰乐园 日夜场和辅具",
+      "title_en": "Day and evening access at Wukesong HI-ICE",
+      "summary_zh": "本季至2027年2月28日列10至22时，单票不分日夜场。冰鞋和滑冰助手免费提供。",
+      "summary_en": "Through 28 February 2027 one ticket covers 10:00–22:00 without separate day and night sessions. Skates and skating aids are provided free.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "日夜场和辅具",
+        "conditions": [
+          "五棵松HI-ICE冰乐园 日夜场和辅具"
+        ],
+        "limitations": [
+          "不保证离场再入。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本季至2027年2月28日列10至22时，单票不分日夜场。",
+        "冰鞋和滑冰助手免费提供。"
+      ],
+      "actionable_steps_en": [
+        "Through 28 February 2027 one ticket covers 10:00–22:00 without separate day and night sessions.",
+        "Skates and skating aids are provided free."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证离场再入。"
+      ],
+      "structured_facts": {
+        "venue_zh": "五棵松HI-ICE冰乐园",
+        "venue_en": "Wukesong HI-ICE",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "五棵松HI-ICE冰乐园 日夜场和辅具",
+        "notice_date": "2026-12-17",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-17",
+            "page_date": "2026-12-17"
+          }
+        ],
+        "effective_through": "2027-02-28",
+        "single_session": true
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261217_4998464.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "一票制，无日夜场之分"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.ice-change",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ice-change",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨冰雪大世界 门票改期确认",
+      "title_en": "Changing a visit date at Harbin Ice and Snow World",
+      "summary_zh": "第28届退改按购票时对应票种的说明执行。先核原订单，疑问咨询400-639-1999。",
+      "summary_en": "Changes depend on the terms shown for the ticket type at purchase. Check the original order or call 400-639-1999.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "门票改期确认",
+        "conditions": [
+          "哈尔滨冰雪大世界 门票改期确认"
+        ],
+        "limitations": [
+          "不保证天气变化可免费改期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第28届退改按购票时对应票种的说明执行。",
+        "先核原订单，疑问咨询400-639-1999。"
+      ],
+      "actionable_steps_en": [
+        "Changes depend on the terms shown for the ticket type at purchase.",
+        "Check the original order or call 400-639-1999."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证天气变化可免费改期。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈尔滨冰雪大世界",
+        "venue_en": "Harbin Ice and Snow World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "哈尔滨冰雪大世界 门票改期确认",
+        "notice_date": "2026-12-21",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-21",
+            "page_date": "2026-12-21"
+          }
+        ],
+        "edition": 28,
+        "change": null
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114169/202612/c00_32006449.shtml",
+          "publisher": "黑龙江省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "不同票种规则不同，购票页面会写明退改说明"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.ice-cube",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ice-cube",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "冰立方欢乐冰场 除夕与租鞋",
+      "title_en": "Lunar New Year’s Eve at Ice Cube rink",
+      "summary_zh": "水立方南广场西侧入口，冰场本季11月29日至次年2月28日每日10至20时，除夕关闭。冰鞋护具可租用，核实余量。",
+      "summary_en": "Use the west entrance of the south plaza. Hours are 10:00–20:00 through 28 February 2027 except Lunar New Year’s Eve. Skates and protective equipment are available to rent.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "除夕与租鞋",
+        "conditions": [
+          "冰立方欢乐冰场 除夕与租鞋"
+        ],
+        "limitations": [
+          "不保证免费或有合适尺码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "水立方南广场西侧入口，冰场本季11月29日至次年2月28日每日10至20时，除夕关闭。",
+        "冰鞋护具可租用，核实余量。"
+      ],
+      "actionable_steps_en": [
+        "Use the west entrance of the south plaza. Hours are 10:00–20:00 through 28 February 2027 except Lunar New Year’s Eve.",
+        "Skates and protective equipment are available to rent."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证免费或有合适尺码。"
+      ],
+      "structured_facts": {
+        "venue_zh": "冰立方欢乐冰场",
+        "venue_en": "Ice Cube rink",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "冰立方欢乐冰场 除夕与租鞋",
+        "notice_date": "2026-12-17",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-17",
+            "page_date": "2026-12-17"
+          }
+        ],
+        "effective_from": "2026-11-29",
+        "effective_through": "2027-02-28"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261217_4998464.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年11月29日-2027年2月28日（除夕不开放）"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.ice-free",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ice-free",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨冰雪大世界 免票入园",
+      "title_en": "Free entry registration at Harbin Ice and Snow World",
+      "summary_zh": "第28届免票人群须在官方微信公众号购票通道提前登记。入园携带有效证件供核验。",
+      "summary_en": "For the 28th edition register in advance under ticketing on the official WeChat account. Bring valid ID for entry checks.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "免票入园",
+        "conditions": [
+          "哈尔滨冰雪大世界 免票入园"
+        ],
+        "limitations": [
+          "免票资格另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第28届免票人群须在官方微信公众号购票通道提前登记。",
+        "入园携带有效证件供核验。"
+      ],
+      "actionable_steps_en": [
+        "For the 28th edition register in advance under ticketing on the official WeChat account.",
+        "Bring valid ID for entry checks."
+      ],
+      "pitfalls_or_warnings": [
+        "免票资格另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈尔滨冰雪大世界",
+        "venue_en": "Harbin Ice and Snow World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "哈尔滨冰雪大世界 免票入园",
+        "notice_date": "2026-12-21",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-21",
+            "page_date": "2026-12-21"
+          }
+        ],
+        "edition": 28,
+        "booking": true
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114169/202612/c00_32006449.shtml",
+          "publisher": "黑龙江省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "免票人群需在“哈尔滨冰雪大世界”官方微信公众号“购票通道”提前完成预约登记"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.ice-stage",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ice-stage",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨冰雪大世界 烟花与观演指南",
+      "title_en": "Fireworks and show listings at Harbin Ice and Snow World",
+      "summary_zh": "第28届答疑列冰雪奇缘主题区19:30烟花。哈冰秀和巡游查官方公众号观演指南。",
+      "summary_en": "The 28th edition guide lists fireworks at 19:30 in the 冰雪奇缘 themed area. Use the official WeChat show guide for the ice show and parade.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "烟花与观演指南",
+        "conditions": [
+          "哈尔滨冰雪大世界 烟花与观演指南"
+        ],
+        "limitations": [
+          "按现场安排，未确认天气取消规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第28届答疑列冰雪奇缘主题区19:30烟花。",
+        "哈冰秀和巡游查官方公众号观演指南。"
+      ],
+      "actionable_steps_en": [
+        "Look for the 冰雪奇缘 themed area for the 19:30 fireworks.",
+        "Check the official WeChat show guide for the parade and ice show."
+      ],
+      "pitfalls_or_warnings": [
+        "按现场安排，未确认天气取消规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈尔滨冰雪大世界",
+        "venue_en": "Harbin Ice and Snow World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "哈尔滨冰雪大世界 烟花与观演指南",
+        "notice_date": "2026-12-21",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-21",
+            "page_date": "2026-12-21"
+          }
+        ],
+        "edition": 28,
+        "fireworks": "19:30"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114169/202612/c00_32006449.shtml",
+          "publisher": "黑龙江省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "冰雪奇缘主题区域每晚19时30分上演烟花秀"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.lake-child",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "lake-child",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "金鸡湖游船 游船儿童票",
+      "title_en": "Child tickets on the lake at Jinji Lake cruise",
+      "summary_zh": "金鸡湖景区旧公告列开放式景区不收大门票，游船另售。历史公告对儿童票和乘船限制的写法不同。80厘米及140厘米儿童应按当日船型向码头核实购票及乘船条件。",
+      "summary_en": "Earlier Jinji Lake notices list free access to the lake area and separate boat tickets. Child fares and boarding restrictions vary across notices. Ask the pier about the 80 cm and 140 cm children for the chosen boat and day.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "游船儿童票",
+        "conditions": [
+          "金鸡湖游船 游船儿童票"
+        ],
+        "limitations": [
+          "历史公告不能证明当前票价或各船型条件一致。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在码头区分普通游船和快艇，逐一说明两名儿童身高。",
+        "核对当日票种、身高临界值及乘船限制。"
+      ],
+      "actionable_steps_en": [
+        "Identify the boat type and give both children’s heights at the pier.",
+        "Check the current child tickets, height thresholds and boarding restrictions."
+      ],
+      "pitfalls_or_warnings": [
+        "快艇与普通游船的条件不同，旧公告不足以确认临界身高票种。"
+      ],
+      "structured_facts": {
+        "venue_zh": "金鸡湖游船",
+        "venue_en": "Jinji Lake cruise",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "金鸡湖游船 游船儿童票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": "2020-09-18",
+            "page_date": "2020-09-18"
+          },
+          {
+            "notice_date": "2020-04-30",
+            "page_date": "2020-04-30"
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "free_cm": null,
+        "child_max": null
+      },
+      "sources": [
+        {
+          "url": "https://jinjilake.sipac.gov.cn/zuixinzixun_article-342-3707.html",
+          "publisher": "金鸡湖景区",
+          "tier": "S1",
+          "excerpt": "开放式景区不售大门票，游船另收费。"
+        },
+        {
+          "url": "https://jinjilake.sipac.gov.cn/zuixinzixun_article-342-3572.html",
+          "publisher": "金鸡湖景区",
+          "tier": "S1",
+          "excerpt": "旧公告列船票身高界线及快艇乘坐限制。"
+        },
+        {
+          "url": "https://jinjilake.sipac.gov.cn/zuixinzixun_article-342-4296.html",
+          "publisher": "金鸡湖景区",
+          "tier": "S1",
+          "excerpt": "月光码头和望湖阁码头列不同游船或快艇票种。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.tangu",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "tangu",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "檀谷冰雪季 雪圈与购票",
+      "title_en": "Snow tubing at Tangu Ice and Snow Season",
+      "summary_zh": "2026年12月12日至2027年2月22日，檀谷慢闪公园列雪圈滑道等项目。查檀谷与小站公园小程序的具体票种。",
+      "summary_en": "Tangu’s park lists tubing from 12 December 2026 to 22 February 2027. Check ticket types in the 檀谷&小站公园 mini app.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "雪圈与购票",
+        "conditions": [
+          "檀谷冰雪季 雪圈与购票"
+        ],
+        "limitations": [
+          "未证全项目通用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "2026年12月12日至2027年2月22日，檀谷慢闪公园列雪圈滑道等项目。",
+        "查檀谷与小站公园小程序的具体票种。"
+      ],
+      "actionable_steps_en": [
+        "Tangu’s park lists tubing from 12 December 2026 to 22 February 2027.",
+        "Check ticket types in the 檀谷&小站公园 mini app."
+      ],
+      "pitfalls_or_warnings": [
+        "未证全项目通用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "檀谷冰雪季",
+        "venue_en": "Tangu Ice and Snow Season",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "檀谷冰雪季 雪圈与购票",
+        "notice_date": "2026-12-17",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-17",
+            "page_date": "2026-12-17"
+          }
+        ],
+        "effective_from": "2026-12-12",
+        "effective_through": "2027-02-22"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261217_4998464.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "购票：“檀谷&小站公园”小程序"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.warm-house",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "warm-house",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨冰雪大世界 室内休息与充电",
+      "title_en": "Indoor breaks at Harbin Ice and Snow World",
+      "summary_zh": "第28届园内冰雪美食馆、四季游乐馆设休息区。热水免费，充电宝可租用。",
+      "summary_en": "The food hall and Four Seasons amusement hall have rest areas this season. Hot water is free and power banks are available to rent.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "室内休息与充电",
+        "conditions": [
+          "哈尔滨冰雪大世界 室内休息与充电"
+        ],
+        "limitations": [
+          "不保证空位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第28届园内冰雪美食馆、四季游乐馆设休息区。",
+        "热水免费，充电宝可租用。"
+      ],
+      "actionable_steps_en": [
+        "The food hall and Four Seasons amusement hall have rest areas this season.",
+        "Hot water is free and power banks are available to rent."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证空位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈尔滨冰雪大世界",
+        "venue_en": "Harbin Ice and Snow World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "哈尔滨冰雪大世界 室内休息与充电",
+        "notice_date": "2026-12-21",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-21",
+            "page_date": "2026-12-21"
+          }
+        ],
+        "edition": 28,
+        "power_bank": "rental"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114169/202612/c00_32006449.shtml",
+          "publisher": "黑龙江省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "免费提供热水、可租赁使用的共享充电宝"
+        }
+      ]
+    },
+    {
+      "id": "cdx_h234.winter_ski_and_outdoor.qishan-event",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "qishan_event",
+      "cities": [
+        "baoding"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "保定七山｜嘉年华研学与夜滑安排怎么核",
+      "title_en": "Baoding Qishan: checking winter activities and night skiing",
+      "summary_zh": "2026至2027雪季河北冰雪运动嘉年华的节点安排将“趣研学”列在保定七山。河北体育局12月报道提到涞源县七山滑雪旅游区雪道升级。",
+      "summary_en": "The 2026–27 Hebei winter sports festival lists an educational event at Qishan in Baoding. Hebei’s sports authority reported upgrades to the ski area in Laiyuan County in December.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "保定七山"
+        ],
+        "limitations": [
+          "全省嘉年华活动介绍不保证七山每天有研学或夜滑，未核到场次日期和开放雪道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向七山核实研学场次、年龄范围及报名方式。",
+        "想夜滑时另问当晚雪道和售票安排。"
+      ],
+      "actionable_steps_en": [
+        "Check the activity date, age requirements and registration with Qishan.",
+        "For night skiing, ask separately which runs and tickets are available that evening."
+      ],
+      "pitfalls_or_warnings": [
+        "全省嘉年华活动介绍不保证七山每天有研学或夜滑，未核到场次日期和开放雪道。"
+      ],
+      "structured_facts": {
+        "season": "2026—2027",
+        "venue": "涞源县七山滑雪旅游区",
+        "activity": "趣研学",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.sport.gov.cn/n20001280/n20001265/n20067706/c30158147/content.html",
+          "publisher": "国家体育总局",
+          "tier": "S1",
+          "excerpt": "河北冰雪嘉年华节点安排指明保定七山研学。"
+        },
+        {
+          "url": "https://sport.hebei.gov.cn/faguichanye/2026/1222/32594.html",
+          "publisher": "河北省体育局",
+          "tier": "S1",
+          "excerpt": "报道列涞源县七山滑雪旅游区升级。"
         }
       ]
     },
@@ -4130,6 +5855,454 @@
       ]
     },
     {
+      "id": "cdx_t233.winter_ski_and_outdoor.aurora_dome",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "winter_activities",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "漠河北极村的球幕极光和实地观测怎么区分",
+      "title_en": "Dome projection or real aurora in Beiji Village",
+      "summary_zh": "漠河市介绍北极村神鹿极光馆球幕影院使用投影设备呈现极光影像。黑龙江省景区介绍另将北极村列为自然极光观测地。",
+      "summary_en": "The Shenlu Aurora Hall in Beiji Village uses projectors for its dome show. Heilongjiang’s destination guide separately describes Beiji Village as a place for natural aurora viewing.",
+      "applicability": {
+        "who": "神鹿极光馆旅客",
+        "when": "漠河北极村的球幕极光和实地观测怎么区分",
+        "conditions": [
+          "漠河市介绍北极村神鹿极光馆球幕影院使用投影设备呈现极光影像"
+        ],
+        "limitations": [
+          "球幕影像不能证明当晚有自然极光，不承诺场次和能见度"
+        ]
+      },
+      "actionable_steps_zh": [
+        "订票前确认是否仅为球幕影片",
+        "户外观测另看当日天气和临场安排"
+      ],
+      "actionable_steps_en": [
+        "Check whether your ticket covers only the dome film",
+        "Check local weather and outdoor arrangements separately"
+      ],
+      "pitfalls_or_warnings": [
+        "球幕影像不能证明当晚有自然极光，不承诺场次和能见度"
+      ],
+      "structured_facts": {
+        "scope": "漠河市介绍北极村神鹿极光馆球幕影院使用投影设备呈现极光影像",
+        "rule": "黑龙江省景区介绍另将北极村列为自然极光观测地",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://mohe.gov.cn/mohe/c101071/202506/c13_313834.shtml",
+          "publisher": "漠河市人民政府",
+          "tier": "S1",
+          "excerpt": "漠河市介绍北极村神鹿极光馆球幕影院使用投影设备呈现极光影像。"
+        },
+        {
+          "url": "https://hlj.gov.cn/hlj/c108519/202503/c00_31464405.shtml",
+          "publisher": "黑龙江省人民政府",
+          "tier": "S1",
+          "excerpt": "黑龙江省景区介绍另将北极村列为自然极光观测地。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t233.winter_ski_and_outdoor.ice_warning",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "winter_activities",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "北极村冰上活动与天然江面的边界",
+      "title_en": "Ice activities versus the frozen river at Beiji Village",
+      "summary_zh": "漠河北极镇2026年12月检查要求冰上经营者巡查冰面、设置警示并提醒游客。漠河市旅游须知指出北极村处于边境区，冬季结冰江面有误越境风险。",
+      "summary_en": "Beiji Town’s December 2026 inspection calls for ice checks, warning signs and visitor guidance at commercial venues. Mohe’s visitor notice warns that the frozen river near Beiji Village is a border area.",
+      "applicability": {
+        "who": "北极镇旅客",
+        "when": "北极村冰上活动与天然江面的边界",
+        "conditions": [
+          "漠河北极镇2026年12月检查要求冰上经营者巡查冰面、设置警示并提醒游客"
+        ],
+        "limitations": [
+          "营业点检查不证明江面开放或任何地点安全，也不代判边境许可"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向经营方核实是否开放及活动边界",
+        "遵守现场警示，勿自行走上江面"
+      ],
+      "actionable_steps_en": [
+        "Confirm opening and activity boundaries with the operator",
+        "Follow warnings and stay off the river outside the designated venue"
+      ],
+      "pitfalls_or_warnings": [
+        "营业点检查不证明江面开放或任何地点安全，也不代判边境许可"
+      ],
+      "structured_facts": {
+        "scope": "漠河北极镇2026年12月检查要求冰上经营者巡查冰面、设置警示并提醒游客",
+        "rule": "漠河市旅游须知指出北极村处于边境区，冬季结冰江面有误越境风险",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://mohe.gov.cn/mohe/c101157/202612/c13_350584.shtml",
+          "publisher": "漠河市人民政府",
+          "tier": "S1",
+          "excerpt": "漠河北极镇2026年12月检查要求冰上经营者巡查冰面、设置警示并提醒游客。"
+        },
+        {
+          "url": "https://www.mohe.gov.cn/mohe/c101206/202307/c13_213580.shtml",
+          "publisher": "漠河市文旅局",
+          "tier": "S1",
+          "excerpt": "漠河市旅游须知指出北极村处于边境区，冬季结冰江面有误越境风险。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t234.winter_ski_and_outdoor.tea_guidance",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "tea_landscape",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "景迈山步道志愿者能领队带路吗",
+      "title_en": "What do Jingmai trail volunteers do?",
+      "summary_zh": "普洱市2026年志愿服务介绍列景迈山青年志愿者定期巡护古茶林和清扫游览步道。志愿者还向游客介绍世界文化遗产保护知识。",
+      "summary_en": "The 2026 volunteer programme describes regular tea forest patrols, trail cleaning and visitor education on World Heritage protection.",
+      "applicability": {
+        "who": "景迈山旅客",
+        "when": "景迈山步道志愿者能领队带路吗",
+        "conditions": [
+          "普洱市2026年志愿服务介绍列景迈山青年志愿者定期巡护古茶林和清扫游览步道"
+        ],
+        "limitations": [
+          "巡护不等于固定导览或陪同，也不能证明当日步道开放"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在游客服务点确认当日可走步道",
+        "如需导览，先询问是否另有预约服务"
+      ],
+      "actionable_steps_en": [
+        "Ask visitor staff which trails are open",
+        "Check separately whether a guided walk can be booked"
+      ],
+      "pitfalls_or_warnings": [
+        "巡护不等于固定导览或陪同，也不能证明当日步道开放"
+      ],
+      "structured_facts": {
+        "scope": "普洱市2026年志愿服务介绍列景迈山青年志愿者定期巡护古茶林和清扫游览步道",
+        "rule": "志愿者还向游客介绍世界文化遗产保护知识",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zyshgzb.gov.cn/n1/2026/1014/c462734-40814461.html",
+          "publisher": "中央社会工作部",
+          "tier": "S1",
+          "excerpt": "普洱市2026年志愿服务介绍列景迈山青年志愿者定期巡护古茶林和清扫游览步道。志愿者还向游客介绍世界文化遗产保护知识。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t234.winter_ski_and_outdoor.tea_seasons",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "tea_landscape",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "景迈山夏天去，能自己采古茶树的叶子吗",
+      "title_en": "Tea picking in summer at Jingmai Mountain",
+      "summary_zh": "景迈村2026年访谈介绍村民春秋两季采茶，夏季不采，古茶树保护纳入村规民约。翁基古寨报道的采茶制茶体验由当地村民带领。",
+      "summary_en": "A 2026 interview describes spring and autumn harvests in Jingmai Village, with no summer picking and village rules protecting old tea trees. A separate report describes a guided tea experience at Wengji.",
+      "applicability": {
+        "who": "景迈山旅客",
+        "when": "景迈山夏天去，能自己采古茶树的叶子吗",
+        "conditions": [
+          "景迈村2026年访谈介绍村民春秋两季采茶，夏季不采，古茶树保护纳入村规民约"
+        ],
+        "limitations": [
+          "不把当地村民的采茶习俗当作游客许可或所有村寨的统一开放日"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问村寨有无当期体验及指定茶园",
+        "未经许可不要自行采摘"
+      ],
+      "actionable_steps_en": [
+        "Ask about current activities and designated plots",
+        "Do not pick leaves without permission"
+      ],
+      "pitfalls_or_warnings": [
+        "不把当地村民的采茶习俗当作游客许可或所有村寨的统一开放日"
+      ],
+      "structured_facts": {
+        "scope": "景迈村2026年访谈介绍村民春秋两季采茶，夏季不采，古茶树保护纳入村规民约",
+        "rule": "翁基古寨报道的采茶制茶体验由当地村民带领",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zytzb.gov.cn/zytzb/2026-10/27/article_16209.shtml",
+          "publisher": "中央统战部",
+          "tier": "S1",
+          "excerpt": "景迈村2026年访谈介绍村民春秋两季采茶，夏季不采，古茶树保护纳入村规民约。"
+        },
+        {
+          "url": "https://www.ynxc.gov.cn/html/2025/ymkyn_1011/3030104.html",
+          "publisher": "云南省委宣传部",
+          "tier": "S1",
+          "excerpt": "翁基古寨报道的采茶制茶体验由当地村民带领。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t234.winter_ski_and_outdoor.village_scope",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "tea_landscape",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "景迈山保护范围只在惠民镇两村吗",
+      "title_en": "Jingmai Mountain protection area beyond Huimin",
+      "summary_zh": "云南人大网介绍的景迈山保护条例范围包括惠民镇景迈村、芒景村和芒云村芒云老寨。保护范围还涉及糯福乡勐宋村等生态环境及传统建筑。",
+      "summary_en": "The Yunnan provincial legislature lists Jingmai, Mangjing and Mangyun Old Village in Huimin, as well as areas around Mengsong in Nuofu. Protection includes traditional buildings as well as natural features.",
+      "applicability": {
+        "who": "景迈山旅客",
+        "when": "景迈山保护范围只在惠民镇两村吗",
+        "conditions": [
+          "云南人大网介绍的景迈山保护条例范围包括惠民镇景迈村、芒景村和芒云村芒云老寨"
+        ],
+        "limitations": [
+          "保护范围说明不等于所有住宅可参观或所有路段禁入"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在村口确认允许进入的区域",
+        "参观传统民居前先征得住户同意"
+      ],
+      "actionable_steps_en": [
+        "Check permitted areas at the village entrance",
+        "Ask residents before entering a traditional home"
+      ],
+      "pitfalls_or_warnings": [
+        "保护范围说明不等于所有住宅可参观或所有路段禁入"
+      ],
+      "structured_facts": {
+        "scope": "云南人大网介绍的景迈山保护条例范围包括惠民镇景迈村、芒景村和芒云村芒云老寨",
+        "rule": "保护范围还涉及糯福乡勐宋村等生态环境及传统建筑",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ynrd.gov.cn/html/2022/gedirenda_1228/20131.html?show=2025new",
+          "publisher": "云南人大网",
+          "tier": "S1",
+          "excerpt": "保护范围涉及惠民镇景迈村、芒景村、芒云村芒云老寨及糯福乡勐宋村等区域的自然环境与传统建筑。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t235.winter_ski_and_outdoor.ice_cave",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "weather_operations",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "云丘山冰洞，夏季高温时能按普通时间入场吗",
+      "title_en": "Yunqiu Mountain ice cave access in hot weather",
+      "summary_zh": "2026年12月山西气象报道引云丘山景区说明，六七月气象部门发布高温信息时冰洞群会缩短接待时间。景区还会控制客流保护冰洞资源。",
+      "summary_en": "A December 2026 report quotes Yunqiu Mountain management as shortening ice cave visiting hours and limiting visitor numbers when high-temperature alerts are issued in June or July.",
+      "applicability": {
+        "who": "云丘山冰洞群旅客",
+        "when": "云丘山冰洞，夏季高温时能按普通时间入场吗",
+        "conditions": [
+          "2026年12月山西气象报道引云丘山景区说明，六七月气象部门发布高温信息时冰洞群会缩短接待时间"
+        ],
+        "limitations": [
+          "不能推定整座景区停运、具体截止时间或未预约必能入场"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前查当地高温信息",
+        "向景区确认冰洞当天最后入场和可用时段"
+      ],
+      "actionable_steps_en": [
+        "Check local heat alerts before leaving",
+        "Confirm the cave’s last admission and available slots"
+      ],
+      "pitfalls_or_warnings": [
+        "不能推定整座景区停运、具体截止时间或未预约必能入场"
+      ],
+      "structured_facts": {
+        "scope": "2026年12月山西气象报道引云丘山景区说明，六七月气象部门发布高温信息时冰洞群会缩短接待时间",
+        "rule": "景区还会控制客流保护冰洞资源",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dtszf/sxyw/202612/b62cd96e01ed48d0bf276f51e8ede6bf.shtml",
+          "publisher": "大同市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年12月山西气象报道引云丘山景区说明，六七月气象部门发布高温信息时冰洞群会缩短接待时间。景区还会控制客流保护冰洞资源。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t235.winter_ski_and_outdoor.mountain_route",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "weather_operations",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "云丘山高处与森林步道，怎样安排先后",
+      "title_en": "Timing a Yunqiu Mountain hike",
+      "summary_zh": "乡宁县气象局建议把高强度爬升和高海拔段排在上午，低海拔森林步道与亲水线路排在午后。文旅部景区资料列云丘山最高峰为玉皇顶。",
+      "summary_en": "Xiangning weather officials suggest tackling steep or high sections in the morning and lower forest or waterside paths later. The tourism ministry identifies Yuhuang Peak as Yunqiu Mountain’s highest point.",
+      "applicability": {
+        "who": "乡宁云丘山旅客",
+        "when": "云丘山高处与森林步道，怎样安排先后",
+        "conditions": [
+          "乡宁县气象局建议把高强度爬升和高海拔段排在上午，低海拔森林步道与亲水线路排在午后"
+        ],
+        "limitations": [
+          "时段建议不是安全保证，不替代当日封路或雷暴警示"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查天气预警和实际开放路段",
+        "再按路线强度安排时段"
+      ],
+      "actionable_steps_en": [
+        "Check weather warnings and open paths first",
+        "Plan the timing around the terrain"
+      ],
+      "pitfalls_or_warnings": [
+        "时段建议不是安全保证，不替代当日封路或雷暴警示"
+      ],
+      "structured_facts": {
+        "scope": "乡宁县气象局建议把高强度爬升和高海拔段排在上午，低海拔森林步道与亲水线路排在午后",
+        "rule": "文旅部景区资料列云丘山最高峰为玉皇顶",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dtszf/sxyw/202612/b62cd96e01ed48d0bf276f51e8ede6bf.shtml",
+          "publisher": "大同市人民政府",
+          "tier": "S1",
+          "excerpt": "乡宁县气象局建议把高强度爬升和高海拔段排在上午，低海拔森林步道与亲水线路排在午后。"
+        },
+        {
+          "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34812",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文旅部景区资料列云丘山最高峰为玉皇顶。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t235.winter_ski_and_outdoor.trail_race",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "weather_operations",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "云丘山越野赛遇大风，能按全组停赛处理吗",
+      "title_en": "Weather changes at the Yunqiu Mountain trail race",
+      "summary_zh": "山西气象报道列2025年云丘山越野赛因多种天气风险在赛前15小时推迟。2026年赛事期间大风预警触发的是长距离组别熔断。",
+      "summary_en": "The provincial report describes a postponement 15 hours before the 2025 Yunqiu race. In 2026, a wind warning triggered a stop for long-distance groups during the event.",
+      "applicability": {
+        "who": "云丘山越野赛旅客",
+        "when": "云丘山越野赛遇大风，能按全组停赛处理吗",
+        "conditions": [
+          "山西气象报道列2025年云丘山越野赛因多种天气风险在赛前15小时推迟"
+        ],
+        "limitations": [
+          "历史案例不证明本届所有组别停赛或退费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对当届组委会公告和本人组别",
+        "按当前停赛或改期通知调整行程"
+      ],
+      "actionable_steps_en": [
+        "Check the current organiser notice for your group",
+        "Adjust travel to the actual stop or postponement notice"
+      ],
+      "pitfalls_or_warnings": [
+        "历史案例不证明本届所有组别停赛或退费"
+      ],
+      "structured_facts": {
+        "scope": "山西气象报道列2025年云丘山越野赛因多种天气风险在赛前15小时推迟",
+        "rule": "2026年赛事期间大风预警触发的是长距离组别熔断",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dtszf/sxyw/202612/b62cd96e01ed48d0bf276f51e8ede6bf.shtml",
+          "publisher": "大同市人民政府",
+          "tier": "S1",
+          "excerpt": "山西气象报道列2025年云丘山越野赛因多种天气风险在赛前15小时推迟。2026年赛事期间大风预警触发的是长距离组别熔断。"
+        }
+      ]
+    },
+    {
       "id": "logistics.air.chinese-airlines-ski-baggage-rules",
       "domain": "winter_ski_and_outdoor",
       "subtopic": "airline_ski_baggage_policy",
@@ -4139,46 +6312,46 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国四大航（国航/东航/南航/海航）雪具与体育器材航空托运尺寸、免费额与收费规则实核",
       "title_en": "Major Chinese Airlines (Air China, China Eastern, China Southern, Hainan) — Ski & Sports Baggage Rules",
-      "summary_zh": "乘坐中国国际航空、东方航空、南方航空或海南航空飞往新疆阿勒泰、东北哈尔滨/长春/长白山或川西门户机场时，所有滑雪用具均严禁带入客舱，必须经妥善包装后作为托运行李运输。各航司对三边之和界线（158cm/203cm/260cm）、是否可计入1件免费行李额及超规收费标准存在显著差异——例如南航国内单件最高放宽至260cm与50kg（大兴机场单边≤200cm），海航与东航以203cm/158cm为超规分界，出行前务必按执飞航司官网核对。",
-      "summary_en": "When flying Air China, China Eastern, China Southern, or Hainan Airlines to Altay, Harbin, Changchun, Changbaishan, or Chengdu, ski and snowboard gear is strictly prohibited in cabins and must be packed as checked special baggage. Allowances and oversize thresholds vary markedly by carrier—China Southern permits domestic special baggage up to 260 cm (L+W+H) and 50 kg (single side ≤200 cm at Beijing Daxing), whereas Hainan and China Eastern apply stricter 203 cm / 158 cm oversize fee cutoffs. Always verify the operating carrier's rules prior to check-in.",
+      "summary_zh": "国航滑雪用具须托运。东航计件制最多一件计入免费额，最长边超过203厘米须经同意。南航国内预付特殊行李服务单件不超过50公斤，超70×90×170厘米可能无法承运。海航国内滑雪装备（雪橇除外）包装三边和不超203厘米可计入免费额。按实际承运航司、航段及票价核对费用和可承运尺寸。",
+      "summary_en": "Air China requires ski equipment to be checked. China Eastern allows at most one item within a piece allowance and requires approval for a longest side over 203 cm. China Southern’s domestic prepaid special baggage service caps each item at 50 kg. Items above 70 × 90 × 170 cm may be refused. Hainan domestic ski gear, excluding sleds, may count toward the free allowance when packed dimensions total no more than 203 cm. Confirm costs and limits for your fare and operating carrier.",
       "applicability": {
         "who": "自备雪板、雪鞋或登山器材搭乘中国国内或国际航班的滑雪与户外旅客",
         "when": "全年适用（具体计件/计重免费额及优惠购票舱位行李额以客票条款与航司官网实时公告为准）",
         "conditions": [
-          "滑雪板、雪杖与登山杖/冰爪全部须妥善包装后办理托运，严禁随身携带入客舱",
+          "按执飞航司要求打包并核对托运、尺寸及重量限制。",
           "特价经济舱（无免费托运行李额舱位）购买前须确认是否需单独加购托运额或特殊行李券"
         ],
         "limitations": [
-          "同一行程若涉及代码共享或联程不同执飞航司，托运尺寸与超规收费常按实际承运人或最主要航段规则执行",
-          "超大超长雪板须走机场人工值机与大件行李托运专柜，不可走自助行李托运机"
+          "代码共享及联程须分别核实每段行李规则。",
+          "超大件处理流程按机场和航司指引执行。"
         ]
       },
       "actionable_steps_zh": [
-        "按执飞航司精准核对尺寸与免费额：① 国航：1套含双板/单板+雪杖+雪靴，常规托运三边之和60—203cm，按航线计重/计件免费额及超限标准执行；② 东航：最多1套滑雪用具可计入免费额，部分国际航线最长边超158cm至203cm可能按特殊超大行李收费（如日韩欧澳线约1000元/件），超203cm须事先获准；③ 南航：国内单件≤50kg且三边之和≤260cm（北京大兴始发/中转单边≤200cm），国际一般≤32kg（美线≤45kg）且≤260cm，官网支持提前购买特殊行李服务；④ 海航：国内三边之和≤203cm可计入免费额，超203cm按件另收（如15—23kg约490元、23—32kg约690元）；国际限1件≤23kg且≤203cm计入免费额，超标约1200元/件。",
+        "国航滑雪用具须托运。东航计件制最多一件计入免费额，最长边超过203厘米须经同意。南航国内预付特殊行李服务单件不超过50公斤，超70×90×170厘米可能无法承运。海航国内滑雪装备（雪橇除外）包装三边和不超203厘米可计入免费额。海航国际限一件不超过23公斤且三边和不超203厘米计入免费额。",
         "专业硬壳或缓冲加固打包：使用带轮厚实雪板包或硬壳雪板箱，固定器与板刃用衣物/气泡膜包裹防护；避免在包装简陋情况下被要求签署免责行李条（Limited Release）。",
-        "提前至少30—60分钟抵机场办大件托运：前往人工值机柜台称重贴标后，按工作人员指引送至机场“超规/大件行李交运处”过安检。"
+        "为大件托运预留时间，向值机柜台确认称重、贴标及交运地点。"
       ],
       "actionable_steps_en": [
-        "Check your exact carrier's limits before packing: Air China (standard checked 60–203 cm L+W+H under route weight/piece rules); China Eastern (max 1 ski set in free allowance; longest side 158–203 cm can incur ~1,000 CNY oversize fees on select international routes; >203 cm needs prior approval); China Southern (domestic ≤50 kg & ≤260 cm L+W+H, single side ≤200 cm via Beijing Daxing; international ≤32 kg / 45 kg US & ≤260 cm); Hainan Airlines (domestic ≤203 cm counts in free allowance, >203 cm billed ~490–690 CNY/piece; international 1 set ≤23 kg & ≤203 cm in free allowance, oversize ~1,200 CNY/piece).",
+        "Air China requires ski equipment to be checked. China Eastern allows at most one item within a piece allowance and requires approval for a longest side over 203 cm. China Southern’s domestic prepaid special baggage service caps each item at 50 kg. Items above 70 × 90 × 170 cm may be refused. Hainan domestic ski gear, excluding sleds, may count toward the free allowance when packed dimensions total no more than 203 cm. Hainan international flights allow one item within the allowance if it weighs at most 23 kg and its dimensions total at most 203 cm.",
         "Use a padded wheeled ski bag or hard case with bindings cushioned to avoid being asked to sign a Limited Release liability waiver.",
-        "Arrive 30–60 minutes earlier than usual to check in at a staffed desk and drop the ski bag at the Oversize Baggage counter."
+        "Allow extra time and ask the check-in desk where to hand over oversized items."
       ],
       "pitfalls_or_warnings": [
-        "严禁在雪具托运包内藏匿充电宝、无人机锂电池、雪崩气囊高压气瓶（未经航司专项危险品申报批准者）或野营炉头气罐，安检开包拦截将导致延误或没收。",
+        "电池、气瓶及其他特殊物品另核承运人的危险品规定。",
         "部分国内低成本航司或四大航极低折扣舱位不含免费托运行李额，购票后务必在航司官方APP预购托运行李额，现场机场柜台按公布逾重费率补买价格极高。"
       ],
       "structured_facts": {
-        "cabin_carryon_allowed_for_skis": false,
+        "cabin_carryon_allowed_for_skis": null,
         "carriers_verified": {
-          "air_china": "常规托运三边之和60-203cm；1套含雪板+雪杖+雪靴；按航线普通免费额/超限计费",
-          "china_eastern": "最多1套可计入免费额；部分国际线超158-203cm按特殊超大行李计费（约1000元/件），超203cm须事先同意",
-          "china_southern": "国内单件≤50kg且三边之和≤260cm（大兴机场单边≤200cm）；国际≤32kg（美线≤45kg）且≤260cm",
-          "hainan_airlines": "国内≤203cm计入免费额，超203cm约490-690元/件；国际限1件≤23kg且≤203cm计入免费额，超标约1200元/件"
+          "air_china": "滑雪用具仅限托运。双板、雪杖及雪靴，或单板及雪靴。",
+          "china_eastern": "计件制最多一件计入免费额，最长边超过203厘米须经同意。计重制另按特殊行李费规则核算。",
+          "china_southern": "国内预付特殊行李服务限单件50公斤，超过70×90×170厘米可能无法承运。按机型和现场接收条件确认。",
+          "hainan_airlines": "滑雪装备限托运。国内三边和不超过203厘米可计入免费额，超出按重量分档收费。国际限1件不超23公斤且三边和不超203厘米计入免费额。"
         },
         "verified_spring_airlines_or_lowcost_ski_fees_cny": null,
         "official_only": true,
@@ -4195,7 +6368,7 @@
           "url": "https://www.ceair.com/global/static/Announcement/BaggageService/checkinluggage02/Specialbaggagechargerules/",
           "publisher": "中国东方航空官方网站",
           "tier": "S1",
-          "excerpt": "东航官方特殊行李收费标准，明确滑雪用具最多1件计入免费额及超长尺寸分段收费规则。"
+          "excerpt": "东航计件制最多1件计入免费额，最长边超过203厘米须经同意，计重制按相应规则计费。"
         },
         {
           "url": "https://www.csair.com/cn/tourguide/booking/orders/product/tsxlys/",
@@ -4313,8 +6486,8 @@
       "update_cadence": "seasonal",
       "title_zh": "中国全年冰雪与粉雪季最佳窗口月历（10月中旬可可托海开板至次年5月全区域时序表）",
       "title_en": "China Ski & Powder Season Master Calendar (Mid-Oct Koktokay Opening through May — Regional Windows)",
-      "summary_zh": "中国室外滑雪季跨度超过7个月，自西向东、自北向南呈现清晰梯次：10月中旬新疆可可托海全国最早开板（2025年10月12日），10月下旬崇礼万龙领衔华北开板（2025年10月21日）；11月中旬长白山万达/华美胜地、吉林北大湖/松花湖及阿勒泰将军山/吉克普林全面开滑；12月中旬成都西岭雪山等南方高山雪场开启。12月至次年2月为全雪道与干粉雪巅峰（需避开春节高峰），3月至4月初迎温和春雪，可可托海更可延续至5月。",
-      "summary_en": "China's outdoor ski calendar spans more than seven months in a clear geographic sequence: Koktokay in Xinjiang opens first nationwide in mid-October (Oct 12, 2025), followed by Wanlong in Chongli in late October (Oct 21, 2025); Changbaishan Wanda/Huamei, Jilin Beidahu/Lake Songhua, and Altay Jiangjunshan/Jikepulin open across mid-November; and Southwest alpine resorts like Chengdu's Xiling Snow Mountain launch mid-December. December through February delivers peak snow coverage and dry powder (avoid Spring Festival peak crowds), March–early April brings mild spring skiing, and Koktokay extends into May.",
+      "summary_zh": "各雪场开板日每年不同。可可托海2025年10月12日开板，2026年改为10月20日。崇礼万龙2025年10月21日开板。吉林2026年11月28日举行新雪季开板活动，松花湖、北大湖等参加。出发前请分别核对目标雪场的开放雪道、雪况和预计封板时间。",
+      "summary_en": "Opening dates vary by resort and season. Koktokay opened on October 12, 2025 and October 20, 2026. Wanlong in Chongli opened on October 21, 2025. Jilin held its 2026–27 season launch on November 28, with Songhua Lake and Beidahu among the participating resorts. Check open runs, snow conditions and expected closing dates before travelling.",
       "applicability": {
         "who": "规划跨区域中国冰雪假期、希望按月精准匹配雪质与客流的境内外滑雪旅客",
         "when": "每年10月中旬至次年5月（具体开封板日期视当年气温与造雪条件由各雪场官方公布）",
@@ -4356,7 +6529,12 @@
           "春节黄金周及寒假周末"
         ],
         "official_only": false,
-        "partner_links": false
+        "partner_links": false,
+        "verified_date_window": {
+          "event_from": "2026-10-20",
+          "event_through": null,
+          "status_as_of_2026_12_30": "dated"
+        }
       },
       "sources": [
         {
@@ -4569,36 +6747,36 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "中国常见高危「野路线/非法穿越」（鳌太线/洛克线/四大无人区/雨崩中虎跳野线）法定禁令与2026年重罚案例",
-      "title_en": "China's Banned 'Wild Routes' & Illegal Traverses (Ao-Tai, Rock Trail, Hoh Xil/Qiangtang/Lop Nur) — 2026 Penalties",
-      "summary_zh": "部分在早期户外圈或海外攻略中名声显赫的“顶级穿越线”目前均属中国法律明令禁止的生态核心保护区或未开放高危禁区，包括：陕西秦岭“鳌太线”（2026年5—6月5人绕卡穿越被依2026年3月15日新修订《自然保护区条例》分别重罚1万至2.5万元）、川滇“洛克线”及稻城亚丁非游览区（违者罚款并终身禁入景区）、青海可可西里/西藏羌塘/新疆罗布泊三大无人区国家级保护区（连同网上发布招募攻略一并严打），以及云南中虎跳下江野路与雨崩冰湖/神湖。",
-      "summary_en": "Several legendary backcountry routes still circulated on legacy blogs are strictly illegal protected-area redlines under Chinese law: the Qinling Ao-Tai Line in Shaanxi (where five hikers who bypassed checkpoints in May–June 2026 were fined 10,000–25,000 CNY each under the revised March 15, 2026 Nature Reserves Regulation), the Rock Trail (洛克线) and non-tourist core zones of Daocheng Yading (fines plus lifetime scenic bans), Hoh Xil / Qiangtang / Lop Nur uninhabited national reserves (where even posting or recruiting traverse itineraries online is prohibited), plus Middle Tiger Leaping Gorge river trails and Yubeng's Binghu/Shenhu.",
+      "title_zh": "自然保护区穿越限制与鳌太线、稻城亚丁执法案例",
+      "title_en": "Nature reserve access restrictions and Ao-Tai and Daocheng Yading cases",
+      "summary_zh": "自然保护区核心保护区原则上禁止人为活动，普通徒步请走开放线路。羌塘保护区穿越须获西藏自治区林草局批准，未经管理中心批准不得进入新疆罗布泊野骆驼保护区。鳌太线与稻城亚丁有违规个案，处罚按实际行为和当地规定判断。",
+      "summary_en": "Use officially open trails. Human activity in nature reserve core protection zones is generally prohibited. Traversing Qiangtang requires regional forestry approval. Entry to the Lop Nur Wild Camel Reserve requires clearance from its management center. Ao-Tai and Daocheng Yading enforcement cases depend on the conduct and local rules.",
       "applicability": {
         "who": "浏览过户外论坛或短视频平台“硬核穿越攻略”、计划赴中国西部深度徒步探险的境内外驴友",
-        "when": "长期全面禁止，2026年《国家公园法》及新修订《自然保护区条例》施行后执法与罚额全面升级",
+        "when": "按保护区通告及当日开放安排核对。",
         "conditions": [
-          "未经省级以上主管部门及保护区管理机构法定科研/专项批复，任何组织与个人绝对禁止擅入上述保护区核心区及未开放野线"
+          "确认路线、开放区域与所需许可。"
         ],
         "limitations": [
-          "禁止范围不仅覆盖上述知名线路，全国所有国家级/省级自然保护区核心保护区、未开发野山及森林防火封山区域均适用同等禁令"
+          "不同保护地和临时封闭区有各自规定。"
         ]
       },
       "actionable_steps_zh": [
         "核查路线合法性底线：规划中国境内任何多日重装徒步前，首先查验线路是否落入自然保护区核心保护区、国家公园核心区或景区明文封控名单；切勿盲从导航App中他人上传的“历史轨迹”。",
-        "选择官方合规替代线路：向往秦岭风光可游览正规开放的太白山国家森林公园景区；向往亚丁与梅里雪山可走稻城亚丁官方开放长短线（非冬闭期）及雨崩官方开放神瀑线；向往高海拔雪山可经四姑娘山户外活动管理中心合法报备并聘请持证向导。",
-        "拒绝参与网络非法拼团与传播野线：切勿报名社交平台私信招募的“避卡绕道穿越团”，保护区通告已明确对网络招募、组织者从重顶格处罚并列入准入黑名单。"
+        "选择当日开放的合规步道。四姑娘山、亚丁、雨崩及中虎跳等地的路线和必要报备分别核实。",
+        "拒绝未经批准的穿越团。羌塘和罗布泊通告对信息发布、招募和兜售线路分别列明限制。"
       ],
       "actionable_steps_en": [
         "Audit route legality before following any crowdsourced GPS track: verify the trail does not cross a National Park or Nature Reserve Core Protection Zone or a closed scenic sector.",
-        "Choose legal managed alternatives: visit official Taibai Mountain National Forest Park instead of Ao-Tai, hike open seasonal trails in Daocheng Yading and Yubeng's Shenpu route instead of the Rock Trail or Binghu/Shenhu, and register with a certified guide at Mount Siguniang.",
-        "Refuse social-media 'checkpoint-bypass' group treks—official reserve notices target both organizers and participants for escalated fines, blacklists, and rescue recovery."
+        "Use designated open routes. Confirm access and registration separately for Mount Siguniang, Yading, Yubeng and Middle Tiger Leaping Gorge.",
+        "Avoid unauthorized group treks. Qiangtang and Lop Nur notices set different restrictions on publishing information, recruitment and selling routes."
       ],
       "pitfalls_or_warnings": [
         "2026年5月30日至6月2日5人非法穿越鳌太线且刻意删除聊天记录与照片躲避追查，最终仍被执法部门查实并分别处以1万至2.5万元重罚（组织者2.5万元），成为2026年新《自然保护区条例》实施后陕西首例万元级典型案例。",
-        "可可西里、羌塘、罗布泊等无人区高海拔缺氧极寒、无通信信号且猛兽/沼泽遍布，擅闯不仅涉嫌违法，一旦失联生存概率极低。"
+        "避开封闭区域，按保护区通告核实限制。遇险及时求助。"
       ],
       "structured_facts": {
         "banned_routes_verified": [
@@ -4608,23 +6786,17 @@
             "enforcement_2026": "2026年9月太白县对5名违规穿越者依新修订《自然保护区条例》分别罚款1万—2.5万元"
           },
           {
-            "route_zh": "川滇洛克线及稻城亚丁非游览区",
-            "status": "全面严禁擅自穿越",
-            "enforcement_2026": "行政罚款 + 终身禁入稻城亚丁景区黑名单 + 有偿救援"
+            "route_zh": "羌塘国家级自然保护区",
+            "status": "未经西藏自治区林草局批准不得擅入开展穿越。"
           },
           {
-            "route_zh": "可可西里 / 羌塘 / 罗布泊野骆驼国家级自然保护区",
-            "status": "绝对禁入无人区核心保护区",
-            "enforcement_2026": "行政重罚 + 限期生态修复费用 + 信用黑名单 + 严打网上发布/招募攻略 + 严重者追究刑责"
-          },
-          {
-            "route_zh": "中虎跳下江未开发段 / 雨崩冰湖与神湖",
-            "status": "物理封控 / 未开发严禁擅入",
-            "enforcement_2026": "劝离管控 + 违规遇险依《旅游法》第82条全额承担救援费"
+            "route_zh": "新疆罗布泊野骆驼国家级自然保护区",
+            "status": "未经管理中心批准不得擅入。"
           }
         ],
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "yading_case": "2024年报道，非法穿越且破坏设施的8人被终身禁止再进入亚丁保护区和景区。"
       },
       "sources": [
         {
@@ -4656,6 +6828,12 @@
           "publisher": "四川在线",
           "tier": "S2",
           "excerpt": "披露非法穿越稻城亚丁非游览区（洛克线方向）违规者被处以“终身禁入稻城亚丁景区”惩戒。"
+        },
+        {
+          "url": "https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qlyhcyj/fdzdgknr/lzyj/zcfg/art/2026/art_7707977b71c044eea589d8b2071e5697.html",
+          "publisher": "平川区人民政府",
+          "tier": "S1",
+          "excerpt": "2026年修订自然保护区条例第二十六条列核心保护区活动限制和法定例外。"
         }
       ]
     },
@@ -4673,50 +6851,45 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "中国景区「有偿救援」制度（《旅游法》第82条）、费用追偿案例与信用黑名单惩戒",
-      "title_en": "China's 'Paid Rescue' System (Tourism Law Art. 82) — Cost Recovery, Precedents & Blacklist Penalties",
-      "summary_zh": "依据《中华人民共和国旅游法》第八十二条第三款（“旅游者接受相关组织或者机构的救助后，应当支付应由个人承担的费用”），黄山、四姑娘山、稻城亚丁、贡嘎山、云南德钦及全国多地已全面建立“先救援后追偿”的有偿救援办法。对无视警示擅自进入未开发未开放区域遇险的违规徒步者，除依法处以行政罚款外，还将追缴向导劳务、马帮交通、后勤物资及社会救援力量出勤等高额费用（如贡嘎山案罚款3000元另追缴27200元社会救援费），并纳入景区禁入或信用黑名单。",
-      "summary_en": "Anchored in Article 82(3) of the Tourism Law of the PRC ('After receiving rescue from relevant organizations or agencies, tourists shall pay expenses that should be borne personally'), major Chinese mountain regions—including Huangshan, Mount Siguniang, Daocheng Yading, Mount Gongga, and Deqin—enforce 'rescue first, recover costs afterward' rules. Unauthorized hikers rescued from closed or undeveloped areas face administrative fines plus full recovery of guide wages, transport, supplies, and civilian search-team expenses (e.g., a Mount Gongga case resulting in a 3,000 CNY fine plus 27,200 CNY in recovered rescue fees), alongside scenic bans and credit blacklisting.",
+      "title_zh": "户外遇险救助与个人费用承担：旅游法第八十二条",
+      "title_en": "Outdoor rescue and personal expenses under Article 82 of the Tourism Law",
+      "summary_zh": "旅游法第八十二条规定，旅游者人身、财产安全遇险时有权请求及时救助，获救后须支付应由个人承担的费用。具体项目及标准按当地规定和事实核实。中新网报道一名擅入贡嘎山未开放区域者被罚3000元，并承担27200元社会救援费用。",
+      "summary_en": "Article 82 of the Tourism Law gives travelers the right to request timely assistance when their safety or property is at risk. After rescue, pay expenses legally assigned to you. Check local rules and the facts of the case. China News reported a Mount Gongga incident involving a RMB 3,000 fine and RMB 27,200 in rescue costs for one unauthorized visitor.",
       "applicability": {
         "who": "在中国境内从事山地徒步、攀登或户外探险的全部中外游客及商业户外领队/组织者",
-        "when": "长期有效（2025—2026年全国多省市进一步细化落实社会救援费用追偿办法）",
+        "when": "遇险及时求助，费用按当地规则核实。",
         "conditions": [
-          "法定及时救助义务与个人费用承担并行：遇险时救援力量仍会第一时间全力搜救，但因个人违规探险产生应由个人承担的救援成本须依法支付"
+          "及时向旅游经营者、当地政府或相关机构请求救助。"
         ],
         "limitations": [
-          "具体救援计费标准因地而异（部分景区按人工、马帮、车辆与物资据实结算，部分高海拔区域设基础起步标准如1.5万—2万元以上）"
+          "不同地区的计费项目和承担条件不同。"
         ]
       },
       "actionable_steps_zh": [
         "恪守合法开放边界：只进入官方正式开放并买票/合规报备的游览区与徒步线，切勿为省门票逃票或猎奇打卡“野景点”，从源头规避巨额违法与救援成本。",
-        "查清保单对违法探险的免责限制：切勿误以为买了高额户外险即可无视禁令，商业保险普遍将擅闯法定禁区列为拒赔免责情形，追偿费用最终仍须个人自掏腰包。",
-        "如在合规游览中遇不可抗力意外，第一时间配合官方救援并留存景区登记、保单与医疗票据以按合同走正规理赔程序。"
+        "核实保险条款所列适用区域、活动和救援费用范围。",
+        "遇险时及时求助并配合救援，获救后留存救援费用明细、医疗票据和保险材料。"
       ],
       "actionable_steps_en": [
         "Stay strictly inside officially open, ticketed, or properly registered trails—never evade gates or enter closed 'wild spots'.",
-        "Do not assume travel insurance will absorb paid-rescue bills from illegal entries: commercial policies routinely void coverage when entering legally prohibited zones.",
-        "If an unavoidable accident occurs on a legal route, cooperate fully with official rescue responders and keep registration records and itemized receipts for insurer reimbursement."
+        "Check insurance terms for covered regions, activities and rescue expenses.",
+        "Request assistance immediately, cooperate with responders and retain itemized rescue and medical records for your insurer."
       ],
       "pitfalls_or_warnings": [
-        "2026年12月中新网报道显示，全国多地已进一步明确并常态化执行违规徒步遇险承担社会救援费用机制，如擅闯四川贡嘎山未开放区出动90余人搜救3天2夜被罚3000元并追缴27200元救援费，擅闯大理苍山核心区被罚2万元。",
-        "拒不履行生效行政处罚决定或恶意逃避应承担救援费用的，将面临依法申请法院强制执行及旅游信用失信联合惩戒。"
+        "贡嘎山案例的罚款与救援费分别计算，不能按个案推定其他地点的金额。",
+        "具体费用、承担依据及争议处理方式向当地主管机构核实。"
       ],
       "structured_facts": {
         "primary_statute": "《中华人民共和国旅游法》第八十二条第三款",
-        "operational_principle": "生命至上、先救援后追偿、谁违规谁买单",
+        "operational_principle": "遇险有权请求及时救助，获救后支付依法应由个人承担的费用。",
         "representative_implementing_destinations": [
-          "安徽黄山风景区",
-          "四川四姑娘山景区",
-          "四川稻城亚丁景区",
-          "四川贡嘎山国家级自然保护区",
-          "云南德钦梅里雪山/雨崩及大理苍山"
+          "黄山、四姑娘山及稻城亚丁有地方规定报道，具体适用条件以当地文件为准。"
         ],
         "verified_public_cases": [
-          "四川贡嘎山未开放区擅闯遇险：行政罚款3000元 + 追缴社会参与救援费用27200元",
-          "云南大理苍山核心保护区擅闯遇险：行政罚款20000元"
+          "四川贡嘎山未开放区擅闯遇险：行政罚款3000元 + 追缴社会参与救援费用27200元"
         ],
         "official_only": true,
         "partner_links": false
@@ -4745,6 +6918,18 @@
           "publisher": "中国风景名胜区协会官网",
           "tier": "S2",
           "excerpt": "收录风景名胜区山地户外运动突发事件有偿救援管理办法及规范要点。"
+        },
+        {
+          "url": "https://zwfw.mct.gov.cn/flagship/zcfg/zcfgDetail?uuid=1",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "旅游法第八十二条列及时救助请求权及依法应由个人承担的费用。"
+        },
+        {
+          "url": "https://www.jsjc.gov.cn/yaowen/202605/t20260506_1327623.shtml",
+          "publisher": "江苏检察网转载人民日报海外版",
+          "tier": "S1",
+          "excerpt": "各地救援费用项目、计算和责任分担有差异。"
         }
       ]
     },
@@ -4935,13 +7120,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "铁路12306「雪具便利行」与中铁快运「雪具快运」（95572）：130cm/200cm红线与最新收费实核",
-      "title_en": "China Railway 12306 'Ski Convenience' & CRE 'Ski Express' (95572) — 130cm/200cm Limits, Fees & Booking Rules",
-      "summary_zh": "按《国铁集团铁路旅客运输规程》，动车组普通随身免费行李外部尺寸长宽高之和上限为130厘米，多数成人雪板包均会超标。2025—2026雪季铁路部门全面拓展两套官方方案：① 12306「雪具便利行」（购票界面带“雪”字标识车次，覆盖京张高铁及哈尔滨、吉林、长白山、通化等东北涉雪线路），支持130—200厘米包装雪具人具同车存放专架（试点按线路收费，如京张线68元/套、东北部分线路98元/套）；② 中铁快运「雪具快运」（12306/95572），承接超200厘米或不随车雪具的站到站/门到门寄递（京张崇礼线官方公示88—168元/套，超20kg按8元/kg加收）。",
-      "summary_en": "Under China Railway passenger rules, standard free HSR carry-on bags cannot exceed 130 cm (L+W+H), excluding most adult ski/snowboard bags. For the 2025–2026 winter season, China Railway operates two official solutions: (1) 12306 'Ski Convenience' (雪具便利行) on trains flagged with '雪' (Beijing–Zhangjiakou HSR plus expanded Northeast routes serving Harbin, Jilin, Changbaishan, and Tonghua), allowing packed ski bags between 130–200 cm onboard in dedicated racks (~68 CNY/set Beijing–Chongli; ~98 CNY/set select Northeast routes); and (2) China Railway Express 'Ski Express' (雪具快运 via 12306 / hotline 95572) for >200 cm or hands-free shipping (Beijing 5th Ring ↔ Chongli official tariff 88–168 CNY/set, plus 8 CNY/kg above 20 kg).",
+      "title_zh": "铁路雪具便利行与雪具快运：随身三边和、同车上限与寄递长度",
+      "title_en": "Rail ski services: carry-on dimensions, onboard limits and shipping length",
+      "summary_zh": "动车组普通随身物品每件三边和不超130厘米，还要符合重量等规定。2026–2027雪季指定车次“雪具便利行”按包装三边和不超200厘米受理，北京北至崇礼每套68元，北京朝阳至密云每套28元。中铁快运北京五环内至崇礼区产品另限长度不超过200厘米，每套超20公斤部分加收8元/公斤。",
+      "summary_en": "Regular HSR baggage must meet weight limits and a combined dimension limit of 130 cm per item. On designated trains in the 2026–27 season, Ski Convenience accepts packed gear with combined dimensions up to 200 cm. Fees are RMB 68 per set from Beijing North to Chongli and RMB 28 from Beijing Chaoyang to Miyun. The separate Ski Express service between Beijing’s Fifth Ring area and Chongli limits length to 200 cm and charges RMB 8/kg above 20 kg per set.",
       "applicability": {
         "who": "自备单板或双板雪具乘坐中国高铁往返崇礼、哈尔滨、吉林、长白山等雪区的境内外雪友",
         "when": "冬季雪季期间（具体开通“雪”字标识车次及各局收费以铁路12306 APP实时查询为准）",
@@ -4950,21 +7135,21 @@
           "外籍旅客通过12306护照实名购票后，可在订单页同步预约雪具服务；如需线下中铁快运可致电95572或至车站快运营业厅办理"
         ],
         "limitations": [
-          "长宽高之和超过200厘米的超长雪具包无法通过“雪具便利行”带上高铁车厢，必须办理中铁快运托运",
-          "“雪具便利行”须在开车前10分钟完成预约缴费，开车前1小时前可办理退单全额退款；改签/退票至非涉雪车次系统自动退还雪具服务费"
+          "三边和超过200厘米应另核托运条件。中铁快运该产品按长度限200厘米。",
+          "预约、退单和开票时限以当季12306订单为准。"
         ]
       },
       "actionable_steps_zh": [
-        "出发前实测雪具包三边之和：≤130cm（如部分儿童雪具）按普通行李免费携带；130—200cm优先选“雪具便利行”；>200cm选“雪具快运”。",
+        "测量包装三边和及最长边。符合普通行李尺寸及重量规定可按普通行李办理。超130厘米且三边和不超200厘米可查指定车次便利行。",
         "12306线上预约“雪具便利行”：购票时认准带“雪”字标签的车次，出票后立即在12306 APP勾选“雪具便利行”并在线支付；乘车当日提前到站走专用安检与验票通道，上车后配合乘务员放至指定车厢雪具架。",
-        "办理中铁快运“雪具快运”：登录12306雪具快运专区（kyfw.12306.cn/otn/view/snow_postRules.html）或致电 95572，选择站到站（88/108元）、站到门/门到站（98/128元）或门到门（128/168元，分次日达/当日达，以京张崇礼线12306公示价为例）寄往雪场或酒店。",
-        "电子发票留存：使用“雪具便利行”付费后180日内可通过铁路12306客户端申请开具数字化电子发票。"
+        "使用中铁快运前核实地点、长度和报价。京张崇礼产品长度不超过200厘米，超限另询其他托运方式。",
+        "核对当季12306订单开票期限。"
       ],
       "actionable_steps_en": [
-        "Measure your packed ski bag's L+W+H first: ≤130 cm rides free as standard carry-on; 130–200 cm qualifies for 12306 'Ski Convenience'; >200 cm requires checked shipping via China Railway Express.",
+        "Measure overall dimensions and length. Check ordinary baggage rules first. For combined dimensions over 130 cm and up to 200 cm, check designated Ski Convenience services.",
         "For 'Ski Convenience', book a train displaying the '雪' icon on Railway 12306, add and pay for the ski service right after ticketing (deadline: 10 minutes before departure; free cancel ≥1 hour prior), and pass through the station's dedicated ski security lane.",
-        "For >200 cm bags or hands-free door-to-door transit, order 'Ski Express' via 12306 or call 95572 (published Beijing–Chongli tiers range from 88–168 CNY/set for station-to-station through door-to-door, with 8 CNY/kg extra over 20 kg).",
-        "Download digital receipts/e-invoices inside the 12306 app within 180 days of travel if needed."
+        "Confirm length, locations and pricing before ordering Ski Express. The Beijing–Chongli product caps length at 200 cm. Ask about other options for longer gear.",
+        "Check the invoice deadline in your 12306 order."
       ],
       "pitfalls_or_warnings": [
         "严禁在未预约“雪具便利行”的情况下直接背160cm成人雪板闯普通高铁安检口，车站有权依130cm规定拒绝进站，现场临时转寄易导致误车。",
@@ -4980,13 +7165,15 @@
             "beijing_chongli": 68,
             "select_northeast_corridors": 98
           },
-          "booking_cutoff": "开车前10分钟",
-          "free_cancel_cutoff": "开车前1小时"
+          "booking_cutoff": "2025试点为开车前10分钟，现行以12306为准。",
+          "free_cancel_cutoff": "2025试点为开车前1小时，现行以12306为准。",
+          "current_season_fees_cny": {
+            "beijing_north_chongli": 68,
+            "beijing_chaoyang_miyun": 28
+          }
         },
         "cre_ski_express_beijing_chongli_official_tariff_cny": {
-          "station_to_station": "88（次日达）/ 108（当日达）",
-          "door_to_station_or_station_to_door": "98（次日达）/ 128（当日达）",
-          "door_to_door": "128（次日达）/ 168（当日达）",
+          "published_examples": "站到站88/108、门站互送98/128、门到门128/168。页面另列另一组价格，实际以下单为准。",
           "overweight_rule": "每套超20千克部分按8元/千克另计"
         },
         "official_hotlines": [
@@ -4994,7 +7181,8 @@
           "95572"
         ],
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "cre_ski_express_length_max_cm": 200
       },
       "sources": [
         {
@@ -5019,7 +7207,7 @@
           "url": "https://passport.12306.cn/otn/view/snow_checkedBaggage.html",
           "publisher": "中国铁路12306官方网站",
           "tier": "S1",
-          "excerpt": "官方公示门到门（128/168元）、门到站/站到门（98/128元）与站到站（88/108元）雪具快运产品价目。"
+          "excerpt": "快运价目页列两组价格，按当次下单确认。"
         }
       ]
     },
@@ -5368,49 +7556,50 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "国家公园、自然保护区、景区与边境无人机禁飞红线及2026年新《治安管理处罚法》拘留处罚",
-      "title_en": "Drone No-Fly Zones (National Parks, Reserves, Borders & Scenic Areas) & 2026 Public Security Detention Penalties",
-      "summary_zh": "自2026年1月1日起施行的最新修订版《中华人民共和国治安管理处罚法》首次将无人机违反空域管理规定“黑飞”正式纳入妨害公共安全行为，情节较重者可处5日以上10日以下行政拘留！同时，国家公园核心保护区、自然保护区、国界线/边境线向我方一侧一定范围、机场净空区、军事管理区、不可移动文物及人员密集的重点5A山地景区均属法定管制空域或管理禁飞区，未经空管与管理机构双重审批严禁起飞。",
-      "summary_en": "Effective January 1, 2026, China's newly revised Public Security Administration Punishments Law explicitly classifies unauthorized drone airspace violations ('black flying') as endangering public safety, introducing 5 to 10 days of administrative detention for serious offenses alongside fines and equipment seizure. National park core protection zones, nature reserves, border strips, airport approaches, military areas, heritage monuments, and crowded scenic parks are heavily restricted or blanket no-fly zones where launching without official airspace and park authorization is strictly illegal.",
+      "title_zh": "无人机管制空域、景区管理要求与违法飞行处罚",
+      "title_en": "Drone airspace controls, site restrictions and penalties",
+      "summary_zh": "无人驾驶航空器飞行管理暂行条例第十九条列真高120米以上及机场、边境、军事管理区和重要不可移动文物周边一定范围等管制空域。未经空中交通管理机构批准不得在管制空域飞行。另查景区禁飞和禁带规定。2026年起施行的治安管理处罚法第四十六条规定，违反飞行空域管理规定且情节较重的，可处5至10日拘留。",
+      "summary_en": "Article 19 of the interim drone regulations covers controlled airspace at or above 120 m above ground and designated areas near airports, borders, military sites and important immovable cultural relics. Flight in controlled airspace requires air traffic approval. Check local site restrictions separately. Article 46 of the revised public security law provides for 5–10 days of detention for serious airspace violations.",
       "applicability": {
         "who": "计划在中国国家公园、雪场、名山景区（黄山、华山、张家界、亚丁、四姑娘山等）及新疆/西藏边境带使用航拍无人机的全体飞手",
-        "when": "2026年1月1日起新《治安管理处罚法》与《国家公园法》同步生效后全链条从严执法",
+        "when": "核实当地现行及临时管制公告。",
         "conditions": [
-          "即便无人机已在UOM实名登记且重量低于250克，进入法定管制空域或景区明令禁飞区仍必须事先获批，否则即构成违法飞行"
+          "实名登记不代替管制空域审批。景区另有禁飞、禁带或许可要求时按现场规定处理。"
         ],
         "limitations": [
-          "许多5A山地景区及滑雪场基于索道缆绳安全、游客隐私、文物与野生动物保护，在安检门即禁止携带无人机入园或设现场寄存点"
+          "各景区限制范围和适用设备不同，先确认能否携带及使用。"
         ]
       },
       "actionable_steps_zh": [
-        "核实双重许可：在任何山地景区、滑雪场或自然保护地放飞前，既要通过UOM查询是否属法定管制空域（尤其喀纳斯/禾木/塔县/西藏等边境带和机场周边），也要事先核实景区管理方的禁飞规定。",
+        "通过官方平台核对当地管制空域和临时限制，再核对景区管理规定。未经批准不在管制空域放飞。",
         "远离生态敏感与人群区域：严禁在国家公园核心保护区、野生动物栖息地、滑雪缆车/索道下方及景区观景台人群密集处起降无人机。",
         "遵守入园禁带与现场劝阻：若景区入口安检明确禁止携带无人机入园，应配合使用景区官方寄存服务或留存酒店，切勿藏匿带入“偷飞”。"
       ],
       "actionable_steps_en": [
-        "Verify dual compliance before every flight: check both UOM official airspace boundaries (especially near Xinjiang/Tibet borders and airports) and the specific scenic park or ski resort's internal drone ban.",
+        "Check current airspace notices and local rules before flying. Do not fly in controlled airspace without approval.",
         "Never fly over national park core zones, wildlife habitats, ski lift/cableway lines, or crowded scenic viewpoints.",
         "If a scenic park bans drones at security gates, leave the aircraft at your hotel or official luggage storage rather than attempting covert launches."
       ],
       "pitfalls_or_warnings": [
-        "2026年1月1日起，在禁飞区或未经批准的管制空域“黑飞”已不再只是口头警告或小额罚款，情节较重可依法处5至10日行政拘留并没收设备，外籍人员违法记录还将影响后续签证与在华居留。",
+        "违反空域管理规定且情节较重的，依法处5至10日拘留。深圳警方另有罚款和没收设备个案，具体按违法事实处理。",
         "滑雪场缆车索道密集且山区切变风强，无人机撞击缆绳或伤及滑雪者将引发严重民事与公共安全追责。"
       ],
       "structured_facts": {
         "revised_public_security_law_effective": "2026-01-01",
         "serious_airspace_violation_detention": "处五日以上十日以下行政拘留",
         "statutory_controlled_or_prohibited_zones": [
-          "真高120米以上空域及机场净空保护区",
+          "真高120米以上及机场周边一定范围",
           "国界线、实际控制线、边境线向我方一侧一定范围",
-          "军事禁区、军事管理区及涉密设施周边",
-          "国家公园核心保护区与各级自然保护区核心区",
-          "重要不可移动文物周边及景区明令禁飞人流密集区"
+          "军事禁区、军事管理区及涉密单位周边一定范围",
+          "重要不可移动文物周边一定范围",
+          "其他依法划设的管制空域"
         ],
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "site_restrictions": "景区禁带、禁飞和审批要求按当地公告核实。"
       },
       "sources": [
         {
@@ -5436,6 +7625,18 @@
           "publisher": "国家林业和草原局官网",
           "tier": "S1",
           "excerpt": "载明《国家公园法》2026年1月1日正式施行及核心保护区严格分区管控制度。"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202306/28/504796/article.html",
+          "publisher": "中国政府网",
+          "tier": "S1",
+          "excerpt": "无人驾驶航空器飞行管理暂行条例第十九条列管制空域和审批条件。"
+        },
+        {
+          "url": "https://www.lnsjw.gov.cn/lnsjwwz/cyfl/202608/5e861075af2444b097117fd6cabef806.shtml",
+          "publisher": "陇南市纪委监委转载中央纪委国家监委网站",
+          "tier": "S1",
+          "excerpt": "治安管理处罚法第四十六条列违反空域管理规定情节较重的拘留期限。"
         }
       ]
     },
@@ -5677,13 +7878,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "外籍人士在华限制进入与需批复区域法定红线（《出境入境管理法》第44条与240小时过境免签边界）",
       "title_en": "Restricted Areas & Legal Boundaries for Foreign Travelers in China (Exit-Entry Law Art. 44 & 240-Hour TWOV Scope)",
-      "summary_zh": "《中华人民共和国出境入境管理法》第四十四条明文规定：“未经批准，外国人不得进入限制外国人进入的区域。”外籍户外及冰雪旅行者必须客观核实三道合规边界：一是军事管理区、保密设施周边及未对外国人开放的边境/特定县域严禁未经批复擅入；二是自然保护区与国家公园核心保护区依法对中外人员一律禁入；三是中国240小时过境免签政策（截至2025年11月扩大至55国公民、24个省区市65个口岸）仅限规定省区跨省停留，新疆与西藏均不在适用范围内。",
-      "summary_en": "Article 44 of the Exit and Entry Administration Law of the PRC stipulates that foreigners shall not enter areas restricted to foreigners without approval. Inbound ski and outdoor travelers must respect three objective legal lines: (1) military zones, sensitive installations, and non-open border/restricted counties require prior government authorization; (2) core protection zones of national parks and nature reserves are closed to all unauthorized entrants; and (3) China's 240-hour transit visa-free policy (covering 55 countries across 24 provinces and 65 ports as of November 2025) does NOT include Xinjiang or Tibet.",
+      "summary_zh": "出入境管理法第四十四条要求外国人进入限制区域须获批准。普通旅游不得擅入国家公园核心保护区或自然保护区未开放区域。国家公园核心保护区的法定例外包括管护和应急救援等。240小时过境免签现适用57国、24省份65个开放口岸，须在指定区域停留，新疆及西藏不在适用区内。",
+      "summary_en": "Article 44 of the Exit and Entry Administration Law requires approval for access to areas restricted to foreigners. Do not enter national park core zones or closed reserve areas for ordinary tourism. Statutory exceptions include conservation and emergency rescue. The 240-hour transit policy covers 57 nationalities and 65 designated ports in 24 provincial-level areas. Stay within the authorized area, which excludes Xinjiang and Tibet.",
       "applicability": {
         "who": "计划深入中国西部高原、边境地区、滑雪大区或偏远山地县域的全体外籍旅客",
         "when": "全年长期有效（240小时过境免签口岸与停留省区清单按国家移民管理局最新公告动态更新）",
@@ -5696,28 +7897,28 @@
         ]
       },
       "actionable_steps_zh": [
-        "核对签证与停留地域：如目的地包含新疆（阿勒泰/喀纳斯/帕米尔）或西藏，务必行前办妥常规中国旅游签证（L字）或确认所属国籍享有双边/单方面免签入境资格，切勿试图持240小时过境免签前往。",
+        "核实国籍、普通护照、确定日期和行程的第三国或地区联程票及允许停留区域。去新疆或西藏另核入境及当地手续。",
         "行前通过官方热线核实偏远目的地：对靠近国境线、军事设施或冷门县域的徒步与自驾目的地，出发前致电国家移民管理局 12367 或目的地公安局出入境管理部门确认外籍人员准入要求。",
-        "遵守检查站与住宿实名法定义务：途经公安检查站主动配合核验护照原件，切勿拍摄军事设施、边防检查站或哨所；入住偏远城镇优先确认酒店具备涉外住宿登记能力并在24小时内按法完成住宿登记。"
+        "配合检查和证件核验。住旅馆由旅馆办理住宿登记，住其他住所由本人或留宿人在入住后24小时内向当地公安机关登记。"
       ],
       "actionable_steps_en": [
-        "Verify visa scope before booking domestic flights: obtain a standard Chinese visa or confirm bilateral/unilateral visa-free eligibility before traveling to Xinjiang (Altay/Kanas/Kashgar) or Tibet, as neither is covered by the 240-hour transit visa-free policy.",
+        "Check nationality, ordinary passport, confirmed onward ticket to a third country or region and permitted areas. Verify separate arrangements for Xinjiang or Tibet.",
         "Confirm openness of remote border or minority counties in advance by calling NIA 12367 or contacting the local PSB Exit-Entry office.",
-        "Cooperate promptly with passport checks at highway checkpoints, never photograph military sites or border checkpoints, and stay at lodging able to complete mandatory 24-hour foreigner accommodation registration."
+        "Cooperate with ID checks. Hotels register guests. At other accommodation the visitor or host must register with local police within 24 hours of arrival."
       ],
       "pitfalls_or_warnings": [
-        "切勿相信网络传言或过时摘要声称“240小时过境免签已覆盖新疆乌鲁木齐/喀什口岸”；经核对国家移民管理局2024年12月及2025年11月第4号官方公告原文，240小时过境免签的24个省区市不包含新疆与西藏。",
+        "过境免签仅限指定活动区域。改变目的地前向12367核实。",
         "擅自进入未对外国人开放区域或未经批准跨出过境免签停留范围，将依《出境入境管理法》面临警告、罚款、拘留或限期出境等行政处罚。"
       ],
       "structured_facts": {
         "primary_law": "《中华人民共和国出境入境管理法》第四十四条",
-        "twov_240h_verified_scope_nov_2025": "55国公民，24个省（自治区、直辖市）65个对外开放口岸（2025-11-05新增广东5个口岸）",
         "xinjiang_in_240h_twov": false,
         "tibet_in_240h_twov": false,
         "nia_hotline": "12367",
         "verified_complete_county_level_nonopen_list": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "twov_240h_verified_scope_aug_2026": "57国公民，24个省份65个开放口岸，限规定区域停留活动不超过240小时。"
       },
       "sources": [
         {
@@ -5730,7 +7931,7 @@
           "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
           "publisher": "国家移民管理局官网（2025年第4号公告，2025-11-03）",
           "tier": "S1",
-          "excerpt": "明确2025年11月5日起240小时过境免签扩展至55国公民、24个省（区、市）65个口岸（新增广东5口岸），新疆与西藏不在24个适用省区范围内。"
+          "excerpt": "2025年11月公告列55国及65个口岸。2026年8月新增两国，当前以新公告为准。"
         },
         {
           "url": "https://www.nia.gov.cn/n897453/c1688948/content.html",
@@ -5837,70 +8038,81 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
-      "title_zh": "中国户外与景区紧急求助流程（110/119/120/112分工联动）与山地S.T.O.P.定位自救规范",
-      "title_en": "China Outdoor & Scenic Park Emergency Rescue — 110/119/120/112 Coordination & S.T.O.P. Mountain SOS Protocol",
-      "summary_zh": "在中国山地景区、滑雪场或户外徒步中遭遇迷路、被困、外伤或恶劣天气险情时，须准确调用官方应急救援分工：110（公安报警，牵头失联人员搜救与多部门联动）、119（应急管理部领导下的国家综合性消防救援队伍，承担悬崖/山地/水域专业搜救主力）、120（医疗急救）及112（无SIM服务/弱信号时依托任意可用基站呼救）。如身处正规景区，还应同步拨打景区应急救援值班电话并报出身边救援桩号与手机GPS经纬度，同时遵循S.T.O.P.原地避险原则等待搜救。",
-      "summary_en": "When lost, stranded, injured, or caught in severe weather in China's mountains or ski resorts, use official emergency channels accurately: 110 (Police — missing-person intake and multi-agency search coordination), 119 (National Fire & Rescue Service under the Ministry of Emergency Management — primary technical mountain/cliff rescue force), 120 (medical ambulance), and 112 (weak-signal / cross-carrier mobile emergency fallback). Inside managed parks, also contact the park's rescue hotline, report nearby trail rescue-pole numbers or smartphone GPS coordinates, and follow the S.T.O.P. stay-put survival protocol.",
+      "title_zh": "中国户外紧急求助：110、119、120与山地定位",
+      "title_en": "Outdoor emergencies in China: 110, 119, 120 and location reporting",
+      "summary_zh": "发生山地险情时及时求助。110公安报警，119消防救援，120医疗急救。报告地点、险情及伤情，能定位时提供经纬度和附近标志。联系景区工作人员，按救援人员指示在相对安全且易发现处等待。",
+      "summary_en": "Request help promptly in mountain emergencies. Call 110 for police, 119 for fire and rescue or 120 for medical emergencies. Report the location, danger and injuries. Share coordinates and nearby landmarks when available. Contact park staff and follow rescuers’ instructions while waiting somewhere relatively safe and visible.",
       "applicability": {
         "who": "在中国境内参与滑雪、国家公园游览或户外徒步并需掌握突发应急求助流程的境内外旅客",
         "when": "全年7×24小时全天候有效",
         "conditions": [
-          "偏远县级110/119/120接线中心普遍以中文为主，外籍游客建议在手机备忘录预先存好中英文双语定位求助模板及当前景区救援电话"
+          "出行前保存景区救援电话、离线地图和双语求助信息。"
         ],
         "limitations": [
           "高海拔深山或峡谷底部常存在移动通信盲区，切勿完全依赖常规手机网络信号；进入高风险合法路线前须备离线地图并将行程告知留守联系人"
         ]
       },
       "actionable_steps_zh": [
-        "第一时间正确拨号并精准报位：迷路或失联拨 110，悬崖被困/山地技术搜救拨 119，严重外伤或急症拨 120（三部门在重大山地险情中会联动协同）；若身处正规景区同步拨打门票背面的景区24小时救援电话。",
-        "提取并发送精确坐标：立即打开手机指南针或地图应用截图/抄录当前经纬度（北纬/东经），同时寻找附近景区步道的救援标桩编号、电线杆编号或显眼地理标志；信号极弱时优先通过短信向亲友及警方发送文字坐标（短信比语音更易穿透弱信号）。",
-        "执行S.T.O.P.原地避险原则：一旦确认迷路或天色将暗，立即停止盲目乱走或冒险下切溪谷（Stop），冷静评估现状（Think），观察寻找避风无落石庇护点（Observe），制定保暖等待方案（Plan）。",
-        "省电与求救信号配合：手机开启极速省电模式、贴身保暖防低温掉电；听到搜救声音或见无人机时，用高频口哨（国际通用短吹6声间隔1分钟重复）或手电筒发出三短三长三短SOS光信号并展示鲜艳外衣。"
+        "按险情拨110、119或120，报告地点、人数、伤情及危险。景区内同时联系工作人员。",
+        "参考手机指南针、地图坐标、步道标识及地标提供位置，保持电话畅通。",
+        "迷路时停止盲目行走，在相对安全且易发现的位置等待，听从救援人员指示。",
+        "保持通信，夜间可用手电发出三短三长三短的求救信号。"
       ],
       "actionable_steps_en": [
-        "Dial the right line immediately: 110 for police/missing-person coordination, 119 for technical mountain/cliff fire-and-rescue teams, 120 for urgent medical ambulances (the agencies cross-dispatch on major rescues), plus the scenic park's printed 24-hour rescue number if inside a managed park.",
-        "Share exact coordinates: read latitude/longitude from your phone's compass or map app and note any numbered scenic rescue poles or landmarks; under weak reception, send coordinates via SMS (more reliable than voice calls).",
-        "Follow S.T.O.P. (Stop, Think, Observe, Plan): stop wandering or blindly descending gorges once lost or approaching dusk, shelter from wind and rockfall, and preserve body heat and energy.",
-        "Conserve phone battery in low-power mode inside a warm inner pocket, and signal approaching rescuers or drones with a whistle (6 short blasts per minute), flashlight SOS flashes, or bright outer garments."
+        "Call 110, 119 or 120 as appropriate. Report the location, number of people, injuries and hazards. Contact park staff if present.",
+        "Use coordinates from a phone compass or map, trail signs and landmarks to identify your position. Keep your phone available.",
+        "Stop wandering. Wait in a relatively safe and visible place and follow responders’ instructions.",
+        "Keep communication open. At night, use a flashlight for three short, three long and three short signals."
       ],
       "pitfalls_or_warnings": [
-        "盲目沿溪谷下切寻路或夜幕降临后强行摸黑赶路是山地迷路导致坠崖和失温的首要诱因，确认迷失方向后原地避险比盲目移动安全得多。",
-        "国家救援力量秉持生命至上原则实施救援，但依据《旅游法》第82条，凡因违规擅入未开发未开放区域引发的搜救，事后将依法面临有偿救援费用追偿与行政处罚。"
+        "不要盲目下切溪谷或在夜间试走陌生路径。",
+        "遇险及时求助。获救后依法承担应由个人支付的费用，具体按当地规定核实。"
       ],
       "structured_facts": {
         "emergency_numbers": {
-          "police_search_coordination": "110",
-          "fire_and_mountain_technical_rescue": "119",
-          "medical_ambulance": "120",
-          "weak_signal_mobile_emergency_fallback": "112"
+          "police": "110",
+          "fire_and_rescue": "119",
+          "medical_ambulance": "120"
         },
-        "lost_protocol": "S.T.O.P.（停下 Stop、思考 Think、观察 Observe、规划 Plan）",
-        "weak_signal_tip": "短信发送经纬度坐标成功率高于语音通话；景区内优先报出救援桩/步游道编号",
+        "lost_protocol": "Follow rescue instructions. Wait in a relatively safe, visible location and avoid wandering.",
+        "weak_signal_tip": "Do not rely on network coverage. Note landmarks and coordinates and maintain contact when possible.",
         "verified_nationwide_english_119_coverage": null,
         "official_only": true,
         "partner_links": false
       },
       "sources": [
         {
-          "url": "https://www.mem.gov.cn/jg/",
-          "publisher": "中华人民共和国应急管理部官网",
-          "tier": "S1",
-          "excerpt": "官方明确国家综合性消防救援队伍（119）承担自然灾害及山地/应急综合救援主力职责。"
-        },
-        {
-          "url": "https://ga.sz.gov.cn/ZWGK/QT/YJGJ/content/post_8981042.html",
-          "publisher": "深圳市公安局官网",
-          "tier": "S1",
-          "excerpt": "官方应急指引明确110、119、120突发事件求助分工及报警报清地点、人数与险情的标准化流程。"
-        },
-        {
           "url": "https://www.news.cn/politics/20250403/c485a4ed23c444f8b450b3d7041d0c42/c.html",
           "publisher": "新华网（户外登山安全指南）",
           "tier": "S2",
-          "excerpt": "汇总山地迷路停止盲目移动、保持通信电量、利用定位与哨子/灯光求救及配合专业救援规范。"
+          "excerpt": "户外登山安全指南列及时报警、避免盲目移动及手电三短三长三短求救信号。"
+        },
+        {
+          "url": "https://www.fjjn.gov.cn/zwgk/zdlyxxgk/yjgl/yjcs/202502/t20250219_2101312.htm",
+          "publisher": "建宁县应急管理局",
+          "tier": "S1",
+          "excerpt": "常用紧急报警求助电话及报告位置、险情和伤情的要点。"
+        },
+        {
+          "url": "https://www.bjmtg.gov.cn/bjmtg/ztzl/gzxf/202603/0654ba7d6d814e3b918bc3ad9abcc67f.shtml",
+          "publisher": "北京市门头沟区人民政府",
+          "tier": "S1",
+          "excerpt": "消防山地救援案例使用119和手机指南针经纬度定位。"
+        },
+        {
+          "url": "https://js.119.gov.cn/202510/jsxfww-menu-gzdt_c_d1b09a99068746fc907d.html",
+          "publisher": "江苏省消防救援总队",
+          "tier": "S1",
+          "excerpt": "山中迷路救援案例提醒辨认周边特征，停留在安全、易发现区域。"
+        },
+        {
+          "url": "https://zwfw.mct.gov.cn/flagship/zcfg/zcfgDetail?uuid=1",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "旅游法第八十二条规定个人应承担的救援费用。"
         }
       ]
     },
@@ -6749,8 +8961,8 @@
       "update_cadence": "seasonal",
       "title_zh": "吉林北大湖滑雪度假区：74条雪道规模、120万人次客流与夜滑/护照实核",
       "title_en": "Beidahu Ski Resort (Jilin City) — 74 Trails, 1.2M Skier Visits, Night Skiing & Foreign Access",
-      "summary_zh": "北大湖滑雪度假区位于吉林省吉林市永吉县北大湖镇，三面环山风小雪厚，是中国单体规模领先的粉雪度假区之一。2025—2026雪季计划开放74条雪道（雪道总面积275公顷），涵盖6条夜滑雪道及4条升级版“超级雪道”，全雪季接待滑雪游客达120.2万人次（同比增长14.48%）。官网为www.beidahu.com，东北居民特惠票须中国身份证实名核验，外籍旅客凭护照原件购常规雪票入场。",
-      "summary_en": "Located in Yongji County, Jilin City, Beidahu Ski Resort is shielded on three sides by mountains for low wind and abundant powder. For the 2025–2026 season, Beidahu planned 74 trails across 275 hectares—including 6 night-ski trails and 4 upgraded 'super trails'—recording 1.202 million skier visits (+14.48% YoY). Official information is hosted at www.beidahu.com; regional Northeast resident discounts require Chinese ID verification, while foreign visitors purchase standard lift tickets with an original passport.",
+      "summary_zh": "吉林北大湖2026–2027雪季于2026年11月28日参加全省开板活动。省文旅厅列雪道81条、索道15条。上季计划74条雪道，接待滑雪游客120.2万人次。请另查当日开放雪道、夜滑时间及对应票种所需证件。",
+      "summary_en": "Beidahu in Jilin joined the provincial 2026–27 season launch on November 28, 2026. The provincial tourism authority lists 81 runs and 15 lifts. The previous season’s plan listed 74 runs, and the resort recorded 1.202 million skier visits that season. Check which runs are open, night skiing hours and required ID for your ticket.",
       "applicability": {
         "who": "追求大面积多雪道刷道、风小温暖粉雪及规模化夜滑体验的中高级与度假滑雪者",
         "when": "每年11月中旬至次年3月底（2025—2026雪季运营至2026年清明前后）",
@@ -6792,7 +9004,14 @@
         "verified_daily_lift_price_cny": null,
         "verified_airport_shuttle_timetable_2026_2027": null,
         "official_only": false,
-        "partner_links": false
+        "partner_links": false,
+        "verified_date_window": {
+          "event_from": "2026-11-28",
+          "event_through": null,
+          "status_as_of_2026_12_30": "dated"
+        },
+        "runs_2026_2027": 81,
+        "lifts_2026_2027": 15
       },
       "sources": [
         {
@@ -6913,45 +9132,45 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "京张高铁1小时直达崇礼（太子城站/崇礼站）、雪场接驳与12306「雪具便利行」规定",
-      "title_en": "Beijing–Zhangjiakou HSR to Chongli (Taizicheng & Chongli Stations) — 1-Hour Rail, Shuttles & 12306 Ski-Onboard Rules",
-      "summary_zh": "京张高铁连通北京北站/清河站与崇礼太子城站（紧邻太舞、云顶）及崇礼站（便捷通往万龙、富龙及县城），最快约1小时直达，是避开周末京礼高速拥堵的首选通道。按国铁规定，动车组普通随身行李长宽高之和上限为130厘米；自2025年12月7日起，国铁北京局在京张高铁G7831—G7838次等指定车次试点上线12306「雪具便利行」（68元/套），支持200厘米以内雪具随车专架存放，超200厘米仍走中铁快运「雪具快运」。",
-      "summary_en": "The Beijing–Zhangjiakou High-Speed Railway links Beijing North and Qinghe Stations to Taizicheng Station (next to Thaiwoo and Genting) and Chongli Station (for Wanlong, Fulong, and Chongli Town) in roughly one hour, bypassing weekend highway congestion. While standard China HSR carry-on bags are capped at 130 cm (L+W+H), starting December 7, 2025 China Railway Beijing Group launched the 12306 'Ski Convenience' (雪具便利行) pilot on designated trains (such as G7831–G7838, 68 CNY/set), allowing packed ski bags up to 200 cm (L+W+H) onboard in dedicated racks; bags exceeding 200 cm must still use China Railway Express checked ski shipping.",
+      "title_zh": "北京至崇礼高铁与雪具便利行、快运尺寸规则",
+      "title_en": "Beijing–Chongli rail travel and ski equipment limits",
+      "summary_zh": "2026至2027雪季，北京北至崇礼指定动车“雪具便利行”每套68元。普通动车组行李三边和不超130厘米，便利行预约雪具三边和不超200厘米。北京五环内至崇礼区的中铁快运雪具产品另限长度不超过200厘米。",
+      "summary_en": "For the 2026–27 season, Ski Convenience on designated Beijing North–Chongli services costs RMB 68 per set. Standard HSR baggage has a 130 cm combined dimension limit. Reserved ski gear may total up to 200 cm. Ski Express between Beijing’s Fifth Ring area and Chongli separately limits length to 200 cm.",
       "applicability": {
         "who": "从北京出发搭乘高铁前往崇礼各大雪场、含自备雪板或轻装出行的境内外旅客",
-        "when": "全年通车，冬季雪季（11月至次年3月底）同步加密滑雪车次、接驳车及开通“雪具便利行”/“雪具快运”",
+        "when": "2026至2027雪季，具体车次和接驳按当日公告。",
         "conditions": [
           "外籍旅客可通过铁路12306英文版APP或授权渠道使用护照实名购票，凭护照原件直接刷证/走人工验证口进站",
           "预约“雪具便利行”须购买带有“雪”字标识的指定车次，并使用硬质雪板包或带内部缓冲材料的软质雪板包（包内仅限雪具）"
         ],
         "limitations": [
           "未预约“雪具便利行”且长宽高之和超过130厘米的成人雪板无法按普通行李免费带进高铁车厢",
-          "“雪具便利行”在开车前10分钟停止受理，开车前1小时前可免费取消退款；周末及节假日车票与雪具席位紧张须尽早锁定"
+          "预约及退款期限以12306当前订单为准。"
         ]
       },
       "actionable_steps_zh": [
-        "选对目标高铁站：前往太舞、云顶优先买至“太子城站”；前往万龙、富龙或崇礼县城优先买至“崇礼站”。",
-        "自备雪板先核尺寸：若雪板包长宽高之和在130至200厘米之间，在铁路12306 APP搜索带“雪”字标识车次，购票后同步勾选并付费预约“雪具便利行”（京张线试点68元/套），乘车当日走专用安检与验票通道将雪具存放于车厢指定雪具架。",
-        "超大雪具或轻装直达：若雪具长宽高之和超过200厘米或不想随身搬运，提前通过12306“雪具快运”或中铁快运95572预约门到门/站到站托运（覆盖北京五环内至崇礼区）。",
-        "无缝换乘接驳车：抵达太子城站或崇礼站后，按出站口标识搭乘各雪场接驳巴士或区域滑雪公交；亦可从首都机场、大兴机场或北京南站乘坐崇礼官方滑雪直通车。"
+        "按雪场当日接驳安排选择太子城站或崇礼站，核对北京出发站和车次。",
+        "在12306购买指定列车后预约雪具便利行。三边和须不超过200厘米，按车站指引安检并放到专用位置。",
+        "超过便利行尺寸先向12306或95572核实托运。快运产品长度不超过200厘米，超长需另询。",
+        "2025年河北文旅厅曾公布首都机场、大兴机场及北京南站至崇礼直通车，核实本季班次和站点。"
       ],
       "actionable_steps_en": [
-        "Pick the right Chongli station: book Taizicheng Station for Thaiwoo and Genting, or Chongli Station for Wanlong, Fulong, and Chongli Town.",
-        "Measure your ski bag before boarding: if L+W+H is between 130 cm and 200 cm, book a train marked with the '雪' (snow) icon on Railway 12306, add the 'Ski Convenience' (雪具便利行, 68 CNY/set pilot on Beijing–Chongli) add-on right after ticketing, and use the dedicated station security lane.",
-        "For ski bags over 200 cm (L+W+H) or hands-free travel, book China Railway Express 'Ski Express' (雪具快运) via 12306 or hotline 95572 (door-to-door service covers within Beijing 5th Ring Road to Chongli).",
-        "Upon arrival at Taizicheng or Chongli Station, board resort shuttles or ski-rack local buses; direct airport-to-Chongli ski buses also run from Beijing Capital, Daxing, and Beijing South Station."
+        "Confirm the resort shuttle and choose Taizicheng or Chongli Station accordingly.",
+        "After booking an eligible train, reserve Ski Convenience on 12306. Combined dimensions must be at most 200 cm. Follow station instructions for inspection and storage.",
+        "Ask 12306 or 95572 about shipping. The Ski Express product limits length to 200 cm. Check other options for longer equipment.",
+        "Hebei’s 2025 announcement listed buses from Beijing Capital Airport, Daxing and Beijing South. Verify this season’s service and stops."
       ],
       "pitfalls_or_warnings": [
         "严禁裸板或无包装雪板进站，也不可在预约“雪具便利行”的雪板包内夹带非雪具个人杂物。",
-        "周五晚北京出京、周日晚崇礼返京的高铁票及“雪具便利行”名额极易售罄，建议提前15天开售即抢。",
+        "提前核对车票及雪具余量，勿照搬旧试点车次。",
         "部分普速雪具快运有特定车次停办限制（如12306公示清河站曾暂停个别车次当日达），下单前务必核对12306实时受理清单。"
       ],
       "structured_facts": {
         "corridor": "北京北站 / 清河站 ⇄ 太子城站 / 崇礼站",
-        "approx_rail_duration_minutes": 60,
+        "approx_rail_duration_minutes": null,
         "standard_hsr_carryon_sum_cm": 130,
         "ski_convenience_pilot_start": "2025-12-07",
         "ski_convenience_pilot_trains": [
@@ -6969,7 +9188,10 @@
         "ski_express_pickup_zone": "北京五环内、张家口崇礼区",
         "ski_express_hotline": "95572",
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "ski_express_length_limit_cm": 200,
+        "ski_convenience_season": "2026–2027",
+        "ski_convenience_pilot_trains_note": "2025年试点车次，现行以12306为准。"
       },
       "sources": [
         {
@@ -6995,6 +9217,18 @@
           "publisher": "河北省文化和旅游厅官网",
           "tier": "S1",
           "excerpt": "发布2025—2026雪季北京首都/大兴机场及北京南站至崇礼滑雪直通车开通信息。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261111_4941541.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "2026至2027雪季指定车次、京北至崇礼价格和三边和上限。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/luggage.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "动车组普通随身物品尺寸规定。"
         }
       ]
     },
@@ -7346,54 +9580,54 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "文旅部及9部门入境游景区便利化新政：外籍护照实名预约、线下人工窗口保障与多元支付",
-      "title_en": "Inbound Scenic Park Access Policy (MCT & 9 Ministries, 2026) — Passport Ticketing, Manual Counters & Payment Rights",
-      "summary_zh": "针对外籍游客赴华游览国家公园与山地景区长期面临的“小程序仅支持中国身份证”痛点，文化和旅游部明确要求常年不超过最大承载量的景区原则上不实行“一刀切”预约，并强制保留线下人工购票与咨询窗口。2026年3月16日，商务部、文化和旅游部、体育总局、国家移民管理局等9部门联合印发《关于促进旅行服务出口 扩大入境消费的政策措施》（商服贸发2026年第39号），持续推动重点景区升级护照与外国人永居证线上线下核验适配、多语种引导及外卡/扫码/现金多元支付。",
-      "summary_en": "Addressing foreign travelers' long-standing difficulty with domestic-ID-only scenic mini-programs, China's Ministry of Culture and Tourism (MCT) instructed parks that rarely hit maximum capacity to abolish blanket reservation barriers and mandated keeping offline manual ticket and service counters open. On March 16, 2026, nine ministries including MOFCOM, MCT, Sports, and NIA jointly issued policy measures (ShangFuMaoFa [2026] No. 39) accelerating online/offline foreign passport and Foreign Permanent Resident ID compatibility, multilingual guidance, and international card/mobile/cash payment acceptance at major scenic areas.",
+      "title_zh": "景区预约与入境游客服务：人工窗口、证件和支付方式",
+      "title_en": "Scenic area access: reservations, staffed counters, ID and payment",
+      "summary_zh": "文旅部要求景区保留人工窗口，承载量允许时保障临时到访者等群体入园，常年预约空余量较大的景区不实行预约。2026年九部门措施提出改善热门景区外籍游客预约购票、多语种标识和支付便利性。各景区的证件、票额和支付渠道需分别核实。",
+      "summary_en": "The Ministry of Culture and Tourism calls for staffed counters and access for walk-in visitors when capacity allows. Sites with substantial unused reservation capacity year-round should not require booking. The 2026 joint measures promote easier booking for foreign visitors, multilingual signs and payment access. Check each site’s accepted documents, availability and payment methods.",
       "applicability": {
         "who": "持外国护照、外国人永久居留身份证或港澳台证件游览中国4A/5A级山地景区与国家公园的入境旅客",
-        "when": "全年适用（高峰节假日热门5A景区仍实行实名分时限流预约）",
+        "when": "按景区及目标日期核实预约安排。",
         "conditions": [
-          "入园购票与实名核验须随身携带有效护照原件或外国人永久居留身份证原件",
-          "热门限流5A级景区（如黄山、华山、张家界、九寨沟、稻城亚丁等）仍须提前规划实名预约"
+          "确认景区认可的证件并带好原件。",
+          "涉及限流的场所提前核对预约时段和余票。"
         ],
         "limitations": [
-          "偏远县级或高海拔中小景区系统改造进度不均，部分微信小程序仍可能对外国护照姓名空格/长度报错，需依赖线下人工窗口或支持护照的授权国际渠道"
+          "人工窗口不保证有当日票或能受理全部证件。"
         ]
       },
       "actionable_steps_zh": [
-        "优先检查线上护照适配：在景区官方渠道或支持外国护照填写的授权平台预订；填写姓名时严格与护照机读区（MRZ）大写字母顺序一致。",
-        "遇系统受阻直奔人工窗口：若官方小程序仅接受18位大陆身份证号或无法刷外卡，切勿放弃行程，直接携带护照原件至景区游客中心“线下人工售票/特殊证件窗口（外宾窗口）”现场办理实名出票与入园核验。",
-        "备妥三重支付保障：提前将国际Visa/Mastercard绑定至支付宝或微信支付，并随身携带适量人民币现金备用（4A级以上重点涉外景区须保障多元化支付与现金受理）。"
+        "先查景区官方预约页面是否接受本人证件，按提示填写姓名等资料。",
+        "网上预约遇阻时先联系景区，确认能否现场办理、当日是否有名额及人工窗口位置。",
+        "询问境外银行卡、移动支付和人民币现金的实际受理方式。"
       ],
       "actionable_steps_en": [
-        "Check passport support on the park's official portal or authorized passport-enabled booking channels, entering your full name exactly as printed on your passport's machine-readable zone (MRZ).",
-        "If a mini-program blocks non-Mainland IDs, proceed directly to the park visitor center's offline manual/foreign-passport window (人工窗口 / 特殊票种窗口) with your original passport—mandatory offline windows remain protected under national policy.",
-        "Link an international Visa/Mastercard to Alipay or WeChat Pay ahead of travel and carry backup RMB cash, as major 4A+ scenic areas are directed to support multi-channel payments."
+        "Check whether your document is accepted and follow the venue’s form instructions.",
+        "If online booking fails, ask about counter service, availability and the counter location before traveling.",
+        "Confirm whether the site accepts international bank cards, mobile payment or cash."
       ],
       "pitfalls_or_warnings": [
-        "取消“一刀切”预约不等于热门5A山岳景区无需预约；黄山、华山、张家界、稻城亚丁及雨崩（2026年12月起）等高承载敏感景区在旺季与节假日仍严格执行提前实名限流。",
+        "热门景区及节假日可能限流，按具体公告预约。",
         "绝不通过景区外围无资质“黄牛”高价代购门票，所有实名入园均须人证一致核验。"
       ],
       "structured_facts": {
         "policy_document_2026": "《关于促进旅行服务出口 扩大入境消费的政策措施》（商服贸发2026年第39号，2026-03-16）",
         "issuing_ministries_count": 9,
         "mandatory_offline_manual_window": true,
-        "accepted_foreign_ids": [
-          "有效外国护照原件",
-          "中华人民共和国外国人永久居留身份证"
-        ],
-        "payment_modes_promoted_4a_plus": [
-          "境外银行卡（外卡）",
-          "移动扫码支付",
-          "人民币现金"
-        ],
         "verified_uniform_english_booking_app": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "foreign_documents_to_check": [
+          "有效护照",
+          "外国人永久居留身份证"
+        ],
+        "payment_options_to_check": [
+          "境外银行卡",
+          "移动支付",
+          "人民币现金"
+        ]
       },
       "sources": [
         {
@@ -7407,6 +9641,12 @@
           "publisher": "澎湃新闻（援引文化和旅游部新闻发布会）",
           "tier": "S2",
           "excerpt": "报道文旅部明确常年不超过最高承载量景区不实行预约、保留线下人工购票窗口并推进外国护照/永居证线上线下核验适配。"
+        },
+        {
+          "url": "https://www.hnhx.gov.cn/portal/zmhd/hygq/webinfo/2024/08/phone1725434070009830.htm",
+          "publisher": "滑县人民政府转载文旅部答复",
+          "tier": "S1",
+          "excerpt": "景区保留人工窗口，按承载量保障临时到访者，常年预约空余量较大者不实行预约。"
         }
       ]
     },
@@ -7420,18 +9660,18 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
-      "title_zh": "中国山地景区与国家公园森林防火封山令、生态轮休及季节性闭园总则",
-      "title_en": "China Mountain Parks & National Parks — Forest Fire Closure Orders, Ecological Rotation & Winter Closures",
-      "summary_zh": "中国绝大多数林区、山地自然保护地与国家公园每年秋末至次年初夏（普遍为10月/11月至次年5月31日）进入森林草原防火期，各地政府与林草/应急部门常态化发布封山令或总林长令。重要界限在于：封山令重点禁止一切外来人员擅入未开发野山与保护区核心区，并严禁携带任何火种入林；正规A级景区则在落实实名预约与火种收缴后有序开放，但部分高海拔/冰冻危险段（如亚丁长线、黄山西海大峡谷与天都峰、四姑娘山冬春户外线）同步实行例行冬季封闭或多年轮休。",
-      "summary_en": "Across most of China's mountain forests, nature reserves, and national parks, the official forest and grassland fire-prevention season runs from late autumn through late spring (commonly Oct/Nov to May 31), governed by local government closure orders. Crucially, fire closures ban all unauthorized entry into undeveloped wilderness and reserve core zones as well as any ignition sources in forests, whereas regulated A-level scenic parks usually remain open under timed entry and lighter confiscation—subject to routine winter ice closures (e.g., Yading Long Route, Huangshan West Sea Canyon/Tiandu Peak, Siguniang backcountry) or multi-year peak rotations.",
+      "title_zh": "山地景区防火期、封山范围与季节关闭安排",
+      "title_en": "Mountain access during fire precautions and seasonal closures",
+      "summary_zh": "防火期和封山范围由属地公告确定。西安2026至2027年度防火期自2026年10月21日至2027年5月31日，高火险区按预警等级封山禁火。广东2026年10月起进入森林特别防护期。四姑娘山按防火和生态修复需要动态划定封闭范围。景区等级不能保证开放。",
+      "summary_en": "Check local notices for fire-season dates and closure boundaries. Xi’an’s 2026–27 fire season runs from October 21, 2026 to May 31, 2027, with access and fire bans in high-risk areas depending on alerts. Guangdong entered a special protection period in October 2026. Mount Siguniang adjusts closures for fire prevention and ecological restoration. Confirm the exact open route.",
       "applicability": {
-        "who": "计划在10月至次年5月（尤其冬春干燥季与节假日）赴中国山区徒步、露营或游览国家森林公园的境内外游客",
-        "when": "每年森林草原防火期（多地为10/11月至次年5月31日）及极端雨雪地质灾害预警期",
+        "who": "计划赴山区徒步、露营或游览森林公园的旅客",
+        "when": "按当年度属地防火公告和景区临时通知核实。",
         "conditions": [
-          "进入任何林区与山地景区入口必须配合防火扫码登记及火种收缴检查",
+          "配合入口安检、登记和火种管理。",
           "出发前须逐一核实目的地当年度地方政府封山通告与景区开放公告"
         ],
         "limitations": [
@@ -7441,29 +9681,26 @@
       },
       "actionable_steps_zh": [
         "区分“封野山”与“景区冬游”：查阅目的地省级/市级人民政府、林业和草原局及目标景区官网公告，明确常规观光区是否正常开放、以及哪些高海拔徒步线或露营区已冬闭。",
-        "入山彻底清空火源：进山前自觉交出或切勿携带打火机、火柴、炉头气罐、烟花爆竹等任何火源，严禁在林区吸烟、野炊或使用明火炉具。",
-        "建立备选行程：11月下旬至次年4月赴川西、云南、秦岭或皖南山地，提前预留低海拔文化或备用观光方案以应对突发暴雪、高火险或暴雨临时闭园。"
+        "进入防火区前按当地要求处理火种及易燃物。西安防火期内禁止携带火种进山入林、吸烟、野炊和明火照明。",
+        "预留备用行程，以应对临时封山、雨雪或高火险。"
       ],
       "actionable_steps_en": [
         "Check provincial/municipal government, forestry bureau, and scenic park notices before traveling to distinguish wild-mountain bans from open winter sightseeing areas.",
-        "Leave all lighters, matches, camping stoves, and fuel canisters behind before entering mountain forest gates; smoking and open flames are strictly illegal in fire zones.",
-        "Prepare lower-elevation backup itineraries when visiting Sichuan, Yunnan, Shaanxi, or Anhui mountains between late November and April in case of sudden snow, high-fire-danger, or storm closures."
+        "Follow local checks for ignition sources and flammables. Xi’an prohibits taking ignition sources into forests, smoking, open-air cooking and open flames in designated fire areas during the season.",
+        "Prepare another itinerary in case of closures, snow or high fire risk."
       ],
       "pitfalls_or_warnings": [
-        "在防火期野外违规用火（含吸烟、野炊烧水）即使未引发山火，也可依《森林防火条例》及《治安管理处罚法》面临罚款与行政拘留；引发森林火灾将依法追究刑事责任。",
-        "严禁轻信社交媒体上“避开卡口绕行进山”的帖子，防火期山口卡点与无人机/红外巡护严密。"
+        "防火期及禁火范围按属地通告执行，违反规定可能承担法律责任。",
+        "切勿绕过封山卡口进入关闭区域。"
       ],
       "structured_facts": {
-        "typical_fire_prevention_season": "多地为当年10月/11月至次年5月31日（以属地通告为准）",
+        "typical_fire_prevention_season": "按属地年度公告核实。西安2026年10月21日至2027年5月31日。",
         "strictly_prohibited_items_in_forests": [
-          "打火机与火柴",
-          "野外吸烟与明火野炊",
-          "便携气罐与明火露营炉具"
+          "西安当季防火区禁止携带火种、易燃易爆物品进山入林，禁止吸烟、野炊及明火照明。"
         ],
         "typical_winter_closed_scenic_segments": [
-          "稻城亚丁长线（11月下旬—次年4月15日）",
-          "黄山西海大峡谷与天都峰（12月1日—次年春季）",
-          "四姑娘山冬春防火修复期户外线（按年度通告动态执行）"
+          "四姑娘山按年度动态划定活动封闭区间。",
+          "黄山部分景点轮休，按最新公告核实。"
         ],
         "verified_uniform_national_dates": null,
         "official_only": true,
@@ -7493,6 +9730,18 @@
           "publisher": "新华网",
           "tier": "S2",
           "excerpt": "报道黄山风景区常态化景点封闭轮休与冬季生态修复机制。"
+        },
+        {
+          "url": "https://yjglj.gz.gov.cn/zwgk/xwdt/szdt/content/post_11047072.html",
+          "publisher": "广州市应急管理局转载广州日报",
+          "tier": "S1",
+          "excerpt": "广东2026年10月起进入森林特别防护期。"
+        },
+        {
+          "url": "https://abazhou.gov.cn/abazhou/c101955/202604/a5ea16709bc94f44ac20950848ac3bf8.shtml",
+          "publisher": "阿坝州人民政府",
+          "tier": "S1",
+          "excerpt": "2026年4月10日起四姑娘山海子沟部分户外线路恢复，封闭范围和时段动态调整。"
         }
       ]
     },

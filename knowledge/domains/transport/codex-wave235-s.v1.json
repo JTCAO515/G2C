@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave235-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s235.transport.winter-xian",
+      "domain": "transport",
+      "subtopic": "tongren_winter_xian",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "铜仁去西安夜班抵达是哪天",
+      "title_en": "Tongren to Xi’an overnight flight",
+      "summary_zh": "2026年10月25日至2027年3月27日冬春航季计划列长安航空铜仁22:40起飞，次日00:20到西安。",
+      "summary_en": "The winter schedule from 25 October 2026 to 27 March 2027 lists a 22:40 flight from Tongren arriving in Xi’an at 00:20 the next day.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "按冬春计划安排行程"
+        ],
+        "limitations": [
+          "不保证实际时刻"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按航司最新订单核抵达日期。"
+      ],
+      "actionable_steps_en": [
+        "Check the arrival date on the current booking."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证实际时刻"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "按冬春计划安排行程",
+        "details": [
+          "计划22:40出发",
+          "次日00:20到达"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2026/1019/355047.shtml",
+          "publisher": "铜仁市融媒体中心",
+          "tier": "S1",
+          "excerpt": "2026年10月25日至2027年3月27日冬春航季计划列长安航空铜仁22:40起飞，次日00:20到西安。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "铜仁去西安夜班抵达是哪天",
+        "Tongren to Xi’an overnight flight"
+      ]
+    },
+    {
+      "id": "cdx_s235.transport.winter-changzhou",
+      "domain": "transport",
+      "subtopic": "tongren_winter_changzhou",
+      "cities": [
+        "tongren"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "铜仁至常州冬春航班哪几天",
+      "title_en": "Tongren to Changzhou winter schedule",
+      "summary_zh": "2026年10月25日至2027年3月27日冬春计划列贵阳经铜仁至常州航线每周二、四、六运行。",
+      "summary_en": "The winter schedule lists the Guiyang–Tongren–Changzhou route on Tuesdays, Thursdays and Saturdays from 25 October 2026 to 27 March 2027.",
+      "applicability": {
+        "who": "在铜仁旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "铜仁至常州航段"
+        ],
+        "limitations": [
+          "不保证航司不调班"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查询指定日期的售票和动态。"
+      ],
+      "actionable_steps_en": [
+        "Check availability and status for your date."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证航司不调班"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "铜仁至常州航段",
+        "details": [
+          "冬春计划列贵阳经铜仁至常州",
+          "每周二四六"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2026/1019/355047.shtml",
+          "publisher": "铜仁市融媒体中心",
+          "tier": "S1",
+          "excerpt": "2026年10月25日至2027年3月27日冬春计划列贵阳经铜仁至常州航线每周二、四、六运行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "铜仁至常州冬春航班哪几天",
+        "Tongren to Changzhou winter schedule"
+      ]
+    }
+  ]
+}

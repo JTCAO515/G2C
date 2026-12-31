@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave237-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f237.food_and_allergens.breakfast-marks",
+      "domain": "food_and_allergens",
+      "subtopic": "breakfast_marks",
+      "cities": [
+        "hangzhou"
+      ],
+      "tags": [
+        "杭州",
+        "Hangzhou",
+        "杭州西子湖四季",
+        "Hangzhou West Lake"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "杭州西子湖四季｜客房早餐V与VG",
+      "title_en": "Hangzhou West Lake · V and VG on breakfast orders",
+      "summary_zh": "杭州西子湖四季客房早餐单把V定义为纯素，VG为素食，D为乳制品。原味或水果酸奶标VG、GF、D，配水果及蜂蜜。水果拼盘标V及GF。",
+      "summary_en": "The in-room breakfast menu marks vegan items V, vegetarian items VG and dairy D. Plain or fruit yoghurt carries VG, GF and D and comes with fruit and honey. The fruit platter carries V and GF.",
+      "applicability": {
+        "who": "在杭州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "杭州西子湖四季｜客房早餐V与VG",
+          "VG表示素食，酸奶另列乳制品"
+        ],
+        "limitations": [
+          "仅限这份客房早餐单，D表示乳制品，不推及自助餐或无交叉接触。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这份酸奶里有乳制品和蜂蜜吗？",
+        "仅限这份客房早餐单，D表示乳制品，不推及自助餐或无交叉接触。"
+      ],
+      "actionable_steps_en": [
+        "Does the yoghurt include dairy and honey?",
+        "Show staff in Chinese: \"这份酸奶里有乳制品和蜂蜜吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅限这份客房早餐单，D表示乳制品，不推及自助餐或无交叉接触。"
+      ],
+      "structured_facts": {
+        "scope": "杭州西子湖四季｜客房早餐V与VG",
+        "details": [
+          "VG表示素食，酸奶另列乳制品",
+          "可按素食标记选择，蜂蜜及实际配料另核"
+        ],
+        "show_staff_zh": "这份酸奶里有乳制品和蜂蜜吗？",
+        "staff_question_en": "Does the yoghurt include dairy and honey?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhou/dining/in_room_dining/in_room_dining/in-room-breakfast-menu/",
+          "publisher": "杭州西子湖四季酒店",
+          "excerpt": "Vegan (V), Vegetarian (VG), Dairy (D)",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f237.food_and_allergens.rice-breakfast",
+      "domain": "food_and_allergens",
+      "subtopic": "rice_breakfast",
+      "cities": [
+        "hangzhou"
+      ],
+      "tags": [
+        "杭州",
+        "Hangzhou",
+        "杭州西子湖四季",
+        "Hangzhou West Lake"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "杭州西子湖四季｜早餐炒饭两种选择",
+      "title_en": "Hangzhou West Lake · Breakfast fried rice",
+      "summary_zh": "客房早餐单将炒饭分鸡肉和蔬菜两款。蔬菜款列V、S和A，菜单释义为纯素、大豆和葱蒜类。鸡肉款未标V。",
+      "summary_en": "The in-room breakfast menu offers chicken or vegetable fried rice. The vegetable version carries V, S and A for vegan, soy and allium. The chicken version has no V mark.",
+      "applicability": {
+        "who": "在杭州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "杭州西子湖四季｜早餐炒饭两种选择",
+          "蔬菜炒饭标V"
+        ],
+        "limitations": [
+          "限所列早餐单，纯素标识不能替代过敏原或交叉接触核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请给我蔬菜款，调味里有大豆吗？",
+        "限所列早餐单，纯素标识不能替代过敏原或交叉接触核实。"
+      ],
+      "actionable_steps_en": [
+        "I’d like the vegetable version. Is there soy in the seasoning?",
+        "Show staff in Chinese: \"请给我蔬菜款，调味里有大豆吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "限所列早餐单，纯素标识不能替代过敏原或交叉接触核实。"
+      ],
+      "structured_facts": {
+        "scope": "杭州西子湖四季｜早餐炒饭两种选择",
+        "details": [
+          "蔬菜炒饭标V",
+          "另有S大豆及A葱蒜类"
+        ],
+        "show_staff_zh": "请给我蔬菜款，调味里有大豆吗？",
+        "staff_question_en": "I’d like the vegetable version. Is there soy in the seasoning?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhou/dining/in_room_dining/in_room_dining/in-room-breakfast-menu/",
+          "publisher": "杭州西子湖四季酒店",
+          "excerpt": "Fried Rice Chicken (A, S) or Vegetable (A, V, S, LS)",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

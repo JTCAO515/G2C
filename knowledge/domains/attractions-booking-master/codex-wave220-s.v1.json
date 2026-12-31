@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave220-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s220.booking_rules.heritage-visit",
+      "domain": "booking_rules",
+      "subtopic": "enshi_heritage_visit",
+      "cities": [
+        "enshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "恩施州非遗馆免费开放与预约码",
+      "title_en": "Enshi heritage exhibition booking",
+      "summary_zh": "湖北文旅2025年开馆介绍列州文化中心南楼一楼免费开放。线上预约者在恩施州非物质文化遗产展示馆小程序选参观预约，生成二维码。",
+      "summary_en": "The 2025 opening guide lists free entry on the ground floor of the cultural center’s south building. Online visitors select 参观预约 in the exhibition mini program to get a QR code.",
+      "applicability": {
+        "who": "在恩施旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "非遗馆线上预约"
+        ],
+        "limitations": [
+          "不推断护照注册支持或当日名额"
+        ]
+      },
+      "actionable_steps_zh": [
+        "无法完成登记时先问馆方。"
+      ],
+      "actionable_steps_en": [
+        "Ask the venue if you cannot complete registration."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断护照注册支持或当日名额"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "非遗馆线上预约",
+        "details": [
+          "州文化中心南楼一楼免费开放",
+          "小程序参观预约生成二维码"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/hbsfwzwhycw/mtgz/xwdt/202507/t20250710_5718292.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "湖北文旅2025年开馆介绍列州文化中心南楼一楼免费开放。线上预约者在恩施州非物质文化遗产展示馆小程序选参观预约，生成二维码。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "恩施州非遗馆免费开放与预约码",
+        "Enshi heritage exhibition booking"
+      ]
+    }
+  ]
+}

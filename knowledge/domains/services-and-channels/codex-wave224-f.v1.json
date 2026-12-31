@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave224-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f224.services_channels.crew-arrival",
+      "domain": "services_channels",
+      "subtopic": "crew_arrival",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "舟山海港",
+        "Zhoushan seaport"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "舟山海港｜外籍船员入境卡打印",
+      "title_en": "Zhoushan seaport · Crew arrival card",
+      "summary_zh": "舟山海港2025年4月报道介绍外籍船员可先扫码或用小程序填报，在舟山市政务服务中心边检窗口用自助终端打印入境登记卡。打印不代表已获准入境。",
+      "summary_en": "A report from April 2025 describes foreign crew members submitting arrival details by QR code or mini program and printing the card at the border inspection counter in Zhoushan’s government service centre. Printing the card does not grant entry.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "舟山海港｜外籍船员入境卡打印",
+          "外籍船员可先扫码或小程序申报"
+        ],
+        "limitations": [
+          "2025年4月报道限海港外籍船员，客船游客及机场另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "外籍船员填报后在哪里打印入境卡？",
+        "2025年4月报道限海港外籍船员，客船游客及机场另核。"
+      ],
+      "actionable_steps_en": [
+        "Where can foreign crew print the arrival card?",
+        "The report concerns foreign crew at the seaport. Ask separately about passenger or airport procedures."
+      ],
+      "pitfalls_or_warnings": [
+        "2025年4月报道限海港外籍船员，客船游客及机场另核。"
+      ],
+      "structured_facts": {
+        "scope": "舟山海港｜外籍船员入境卡打印",
+        "details": [
+          "外籍船员可先扫码或小程序申报",
+          "在市政务服务中心边检窗口自助打印"
+        ],
+        "show_staff_zh": "外籍船员填报后在哪里打印入境卡？",
+        "staff_question_en": "Where can foreign crew print the arrival card?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.pazjw.gov.cn/gongchuangpingan/202504/t20250403_30917997.shtml",
+          "publisher": "平安浙江网",
+          "excerpt": "外籍船员通过提前扫描二维码或登录小程序进行网上申报，到边检窗口后再通过自助终端打印。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f224.services_channels.yunlang-break",
+      "domain": "services_channels",
+      "subtopic": "yunlang_break",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "东海云廊",
+        "Donghai Cloud Trail"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "东海云廊｜沿路找书吧和休息点",
+      "title_en": "Donghai Cloud Trail · Rest stops",
+      "summary_zh": "国家林草局2026年5月介绍定海东海云廊，沿线部分节点设茶寮、书吧和观景平台。",
+      "summary_en": "The forestry authority describes tea stops, reading spaces and viewpoints at selected points on Dinghai’s Donghai Cloud Trail.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "东海云廊｜沿路找书吧和休息点",
+          "部分节点设茶寮、书吧和观景平台"
+        ],
+        "limitations": [
+          "未列每段服务和营业时段，先按所在步道核实最近休息点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这段步道附近有书吧吗？",
+        "未列每段服务和营业时段，先按所在步道核实最近休息点。"
+      ],
+      "actionable_steps_en": [
+        "Is there a reading space near this section of the trail?",
+        "Show staff in Chinese: \"这段步道附近有书吧吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "未列每段服务和营业时段，先按所在步道核实最近休息点。"
+      ],
+      "structured_facts": {
+        "scope": "东海云廊｜沿路找书吧和休息点",
+        "details": [
+          "部分节点设茶寮、书吧和观景平台",
+          "未证每段均设置"
+        ],
+        "show_staff_zh": "这段步道附近有书吧吗？",
+        "staff_question_en": "Is there a reading space near this section of the trail?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/c/www/dfdt/671950.jhtml",
+          "publisher": "国家林业和草原局",
+          "excerpt": "东海云廊运营方在沿线相关节点，布局茶寮、书吧、观景平台。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f224.services_channels.lincheng-hall",
+      "domain": "services_channels",
+      "subtopic": "lincheng_hall",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "舟山市清廉教育馆",
+        "Zhoushan Integrity Exhibition Hall"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "舟山市清廉教育馆｜找展馆咨询处",
+      "title_en": "Zhoushan Integrity Exhibition Hall · Visitor enquiries",
+      "summary_zh": "舟山市清廉教育馆地址在临城街道中湾路11号。公开名录列周一至周五上午8:30至12时，冬令下午14时、夏令14:30开始。",
+      "summary_en": "The Zhoushan Integrity Exhibition Hall is at 11 Zhongwan Road in Lincheng. The directory lists weekday mornings from 8:30 am to noon, with afternoon reopening at 2 pm in winter and 2:30 pm in summer.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "舟山市清廉教育馆｜找展馆咨询处",
+          "中湾路11号"
+        ],
+        "limitations": [
+          "所列时段限该馆，接待个人参观和节假日安排另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "个人参观需要提前约吗？",
+        "所列时段限该馆，接待个人参观和节假日安排另核。"
+      ],
+      "actionable_steps_en": [
+        "Do I need to book an individual visit?",
+        "Show staff in Chinese: \"个人参观需要提前约吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "所列时段限该馆，接待个人参观和节假日安排另核。"
+      ],
+      "structured_facts": {
+        "scope": "舟山市清廉教育馆｜找展馆咨询处",
+        "details": [
+          "中湾路11号",
+          "工作日午间有间隔，下午开放按冬夏令区分"
+        ],
+        "show_staff_zh": "个人参观需要提前约吗？",
+        "staff_question_en": "Do I need to book an individual visit?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zjsjw.gov.cn/ljdt/zsp/202610/t20261027_7785624.shtml",
+          "publisher": "浙江省纪委省监委",
+          "excerpt": "地址：舟山市临城街道中湾路11号。开放时间：周一至周五。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

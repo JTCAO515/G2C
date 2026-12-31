@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave230-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f230.accessibility_senior_solo.handan-children",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "handan_children",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "成语博物馆",
+        "Handan Idiom Museum"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "成语博物馆｜带孩子找自然科学体验",
+      "title_en": "Handan Idiom Museum · Children’s science activities",
+      "summary_zh": "河北文旅厅2026年2月开馆介绍列邯郸成语博物馆在丛台区中华北大街45号，并介绍以成语为主题的自然科学儿童体验馆。",
+      "summary_en": "The February 2026 opening notice lists Handan Idiom Museum at 45 Zhonghua North Street and describes its children’s science gallery.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "成语博物馆｜带孩子找自然科学体验",
+          "成语博物馆在中华北大街45号"
+        ],
+        "limitations": [
+          "未列体验年龄、当天开放或预约方式。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "儿童体验馆今天开放吗？",
+        "未列体验年龄、当天开放或预约方式。"
+      ],
+      "actionable_steps_en": [
+        "Is the children's activity gallery open today?",
+        "Show staff in Chinese: \"儿童体验馆今天开放吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "未列体验年龄、当天开放或预约方式。"
+      ],
+      "structured_facts": {
+        "scope": "成语博物馆｜带孩子找自然科学体验",
+        "details": [
+          "成语博物馆在中华北大街45号",
+          "介绍列自然科学儿童体验馆"
+        ],
+        "show_staff_zh": "儿童体验馆今天开放吗？",
+        "staff_question_en": "Is the children's activity gallery open today?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whly.hebei.gov.cn/c/2026-02-11/584197.html",
+          "publisher": "河北省文化和旅游厅",
+          "excerpt": "成语博物馆位于丛台区中华北大街45号。自然科学儿童具身体验馆。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f230.accessibility_senior_solo.handan-learning-route",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "handan_learning_route",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "邯郸亲子研学",
+        "Handan study route"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "邯郸亲子研学｜两个博物馆分开定位",
+      "title_en": "Handan study route · Two museum stops",
+      "summary_zh": "邯郸发布的成语研学路线将邯郸市博物馆和成语博物馆列为两个点位，另列丛台公园。陪孩子参观前分别核对各馆入口。",
+      "summary_en": "Handan’s idiom study route lists the city museum and the idiom museum as separate stops, along with Congtai Park. Check each venue's entrance.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "邯郸亲子研学｜两个博物馆分开定位",
+          "邯郸市博物馆及邯郸成语博物馆为两个独立点位"
+        ],
+        "limitations": [
+          "研学线路不代表两馆合并预约或提供带队接送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "今天活动在市博物馆还是成语博物馆？",
+        "研学线路不代表两馆合并预约或提供带队接送。"
+      ],
+      "actionable_steps_en": [
+        "Is today's activity at the city museum or the idiom museum?",
+        "Show staff in Chinese: \"今天活动在市博物馆还是成语博物馆？\""
+      ],
+      "pitfalls_or_warnings": [
+        "研学线路不代表两馆合并预约或提供带队接送。"
+      ],
+      "structured_facts": {
+        "scope": "邯郸亲子研学｜两个博物馆分开定位",
+        "details": [
+          "邯郸市博物馆及邯郸成语博物馆为两个独立点位",
+          "按各馆名称分别核对地址和入口，不能用一个地址替代"
+        ],
+        "show_staff_zh": "今天活动在市博物馆还是成语博物馆？",
+        "staff_question_en": "Is today's activity at the city museum or the idiom museum?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whly.hebei.gov.cn/c/2025-12-04/583433.html",
+          "publisher": "河北省文化和旅游厅",
+          "excerpt": "成语溯源·典故千年线路包括邯郸市博物馆、邯郸成语博物馆、丛台公园。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f230.accessibility_senior_solo.accessible-feedback",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "accessible_feedback",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "邯郸景区",
+        "Handan attractions"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "邯郸景区｜无障碍设施反馈",
+      "title_en": "Handan attractions · Accessibility feedback",
+      "summary_zh": "河北省文旅厅2026年7月答复列12345作为无障碍游览投诉建议收集渠道。在邯郸遇到设施问题时，说明具体景点和位置。",
+      "summary_en": "Hebei’s tourism department lists the 12345 service hotline for accessibility issues. Give the exact venue and location when reporting a problem in Handan.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "邯郸景区｜无障碍设施反馈",
+          "河北文旅厅列12345收集无障碍投诉建议"
+        ],
+        "limitations": [
+          "省级渠道适用于河北，未证任何单一景区的设备配置或现场响应。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这个入口的无障碍设施问题应该找谁反馈？",
+        "省级渠道适用于河北，未证任何单一景区的设备配置或现场响应。"
+      ],
+      "actionable_steps_en": [
+        "Where can I report an accessibility problem at this entrance?",
+        "Show staff in Chinese: \"这个入口的无障碍设施问题应该找谁反馈？\""
+      ],
+      "pitfalls_or_warnings": [
+        "省级渠道适用于河北，未证任何单一景区的设备配置或现场响应。"
+      ],
+      "structured_facts": {
+        "scope": "邯郸景区｜无障碍设施反馈",
+        "details": [
+          "河北文旅厅列12345收集无障碍投诉建议",
+          "提供具体场所和位置"
+        ],
+        "show_staff_zh": "这个入口的无障碍设施问题应该找谁反馈？",
+        "staff_question_en": "Where can I report an accessibility problem at this entrance?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whly.hebei.gov.cn/c/2026-07-15/586457.html",
+          "publisher": "河北省文化和旅游厅",
+          "excerpt": "依托12345政务服务热线收集无障碍游览投诉建议。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

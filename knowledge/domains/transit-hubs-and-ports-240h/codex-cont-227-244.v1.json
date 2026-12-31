@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "domain": "transit_hubs_240h",
+  "pack_id": "codex-cont-227-244-transit-hubs-and-ports-240h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t239.transit_hubs_240h.pvg_guide",
+      "domain": "transit_hubs_240h",
+      "subtopic": "security_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "浦东跨楼换乘，分开出票怎样查路径",
+      "title_en": "Pudong transfer guidance for separate tickets",
+      "summary_zh": "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2。非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间。",
+      "summary_en": "The Shanghai Airport WeChat transfer guide covers T1 and S1, T2 and S2. For separate tickets it describes collecting and rechecking bags. Enter both flights for a suggested route and time estimate.",
+      "applicability": {
+        "who": "上海机场旅客",
+        "when": "浦东跨楼换乘，分开出票怎样查路径",
+        "conditions": [
+          "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2"
+        ],
+        "limitations": [
+          "路线参考时间不能保证衔接成功或免安检"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选择非联程中转",
+        "核对实际柜台和安检安排"
+      ],
+      "actionable_steps_en": [
+        "Select a non-through connection",
+        "Confirm the actual counters and screening route"
+      ],
+      "pitfalls_or_warnings": [
+        "路线参考时间不能保证衔接成功或免安检"
+      ],
+      "structured_facts": {
+        "scope": "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2",
+        "rule": "非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20261112/e730eb64b17743fe97fdb8fbfa9e1b08.html",
+          "publisher": "上海市国资委",
+          "tier": "S1",
+          "excerpt": "上海机场微信小程序掌上中转可按联程或非联程查看流程，覆盖T1及S1、T2及S2。非联程说明列取行李后重新值机托运，输入两段航班号可查看中转路线与参考时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "上海机场",
+        "掌上中转",
+        "Pudong"
+      ]
+    }
+  ]
+}

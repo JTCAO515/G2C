@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "codex-wave235-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t235.winter_ski_and_outdoor.ice_cave",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "weather_operations",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "云丘山冰洞，夏季高温时能按普通时间入场吗",
+      "title_en": "Yunqiu Mountain ice cave access in hot weather",
+      "summary_zh": "2026年12月山西气象报道引云丘山景区说明，六七月气象部门发布高温信息时冰洞群会缩短接待时间。景区还会控制客流保护冰洞资源。",
+      "summary_en": "A December 2026 report quotes Yunqiu Mountain management as shortening ice cave visiting hours and limiting visitor numbers when high-temperature alerts are issued in June or July.",
+      "applicability": {
+        "who": "云丘山冰洞群旅客",
+        "when": "云丘山冰洞，夏季高温时能按普通时间入场吗",
+        "conditions": [
+          "2026年12月山西气象报道引云丘山景区说明，六七月气象部门发布高温信息时冰洞群会缩短接待时间"
+        ],
+        "limitations": [
+          "不能推定整座景区停运、具体截止时间或未预约必能入场"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前查当地高温信息",
+        "向景区确认冰洞当天最后入场和可用时段"
+      ],
+      "actionable_steps_en": [
+        "Check local heat alerts before leaving",
+        "Confirm the cave’s last admission and available slots"
+      ],
+      "pitfalls_or_warnings": [
+        "不能推定整座景区停运、具体截止时间或未预约必能入场"
+      ],
+      "structured_facts": {
+        "scope": "2026年12月山西气象报道引云丘山景区说明，六七月气象部门发布高温信息时冰洞群会缩短接待时间",
+        "rule": "景区还会控制客流保护冰洞资源",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dtszf/sxyw/202612/b62cd96e01ed48d0bf276f51e8ede6bf.shtml",
+          "publisher": "大同市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年12月山西气象报道引云丘山景区说明，六七月气象部门发布高温信息时冰洞群会缩短接待时间。景区还会控制客流保护冰洞资源。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "云丘山冰洞群",
+        "高温",
+        "Yunqiu Mountain"
+      ]
+    },
+    {
+      "id": "cdx_t235.winter_ski_and_outdoor.mountain_route",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "weather_operations",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "云丘山高处与森林步道，怎样安排先后",
+      "title_en": "Timing a Yunqiu Mountain hike",
+      "summary_zh": "乡宁县气象局建议把高强度爬升和高海拔段排在上午，低海拔森林步道与亲水线路排在午后。文旅部景区资料列云丘山最高峰为玉皇顶。",
+      "summary_en": "Xiangning weather officials suggest tackling steep or high sections in the morning and lower forest or waterside paths later. The tourism ministry identifies Yuhuang Peak as Yunqiu Mountain’s highest point.",
+      "applicability": {
+        "who": "乡宁云丘山旅客",
+        "when": "云丘山高处与森林步道，怎样安排先后",
+        "conditions": [
+          "乡宁县气象局建议把高强度爬升和高海拔段排在上午，低海拔森林步道与亲水线路排在午后"
+        ],
+        "limitations": [
+          "时段建议不是安全保证，不替代当日封路或雷暴警示"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查天气预警和实际开放路段",
+        "再按路线强度安排时段"
+      ],
+      "actionable_steps_en": [
+        "Check weather warnings and open paths first",
+        "Plan the timing around the terrain"
+      ],
+      "pitfalls_or_warnings": [
+        "时段建议不是安全保证，不替代当日封路或雷暴警示"
+      ],
+      "structured_facts": {
+        "scope": "乡宁县气象局建议把高强度爬升和高海拔段排在上午，低海拔森林步道与亲水线路排在午后",
+        "rule": "文旅部景区资料列云丘山最高峰为玉皇顶",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dtszf/sxyw/202612/b62cd96e01ed48d0bf276f51e8ede6bf.shtml",
+          "publisher": "大同市人民政府",
+          "tier": "S1",
+          "excerpt": "乡宁县气象局建议把高强度爬升和高海拔段排在上午，低海拔森林步道与亲水线路排在午后。"
+        },
+        {
+          "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34812",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文旅部景区资料列云丘山最高峰为玉皇顶。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "乡宁云丘山",
+        "玉皇顶",
+        "神仙峪"
+      ]
+    },
+    {
+      "id": "cdx_t235.winter_ski_and_outdoor.trail_race",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "weather_operations",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "云丘山越野赛遇大风，能按全组停赛处理吗",
+      "title_en": "Weather changes at the Yunqiu Mountain trail race",
+      "summary_zh": "山西气象报道列2025年云丘山越野赛因多种天气风险在赛前15小时推迟。2026年赛事期间大风预警触发的是长距离组别熔断。",
+      "summary_en": "The provincial report describes a postponement 15 hours before the 2025 Yunqiu race. In 2026, a wind warning triggered a stop for long-distance groups during the event.",
+      "applicability": {
+        "who": "云丘山越野赛旅客",
+        "when": "云丘山越野赛遇大风，能按全组停赛处理吗",
+        "conditions": [
+          "山西气象报道列2025年云丘山越野赛因多种天气风险在赛前15小时推迟"
+        ],
+        "limitations": [
+          "历史案例不证明本届所有组别停赛或退费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对当届组委会公告和本人组别",
+        "按当前停赛或改期通知调整行程"
+      ],
+      "actionable_steps_en": [
+        "Check the current organiser notice for your group",
+        "Adjust travel to the actual stop or postponement notice"
+      ],
+      "pitfalls_or_warnings": [
+        "历史案例不证明本届所有组别停赛或退费"
+      ],
+      "structured_facts": {
+        "scope": "山西气象报道列2025年云丘山越野赛因多种天气风险在赛前15小时推迟",
+        "rule": "2026年赛事期间大风预警触发的是长距离组别熔断",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dtszf/sxyw/202612/b62cd96e01ed48d0bf276f51e8ede6bf.shtml",
+          "publisher": "大同市人民政府",
+          "tier": "S1",
+          "excerpt": "山西气象报道列2025年云丘山越野赛因多种天气风险在赛前15小时推迟。2026年赛事期间大风预警触发的是长距离组别熔断。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "云丘山越野赛",
+        "大风预警",
+        "trail race"
+      ]
+    }
+  ]
+}

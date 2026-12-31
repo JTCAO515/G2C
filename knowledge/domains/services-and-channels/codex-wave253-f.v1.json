@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave253-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f253.services_channels.lei-garden-menu",
+      "domain": "services_channels",
+      "subtopic": "lei_garden_menu",
+      "cities": [
+        "shenzhen"
+      ],
+      "tags": [
+        "深圳",
+        "Shenzhen",
+        "深圳卓悦中心利宝阁",
+        "Shenzhen One Avenue"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳卓悦中心利宝阁｜图文菜单",
+      "title_en": "Shenzhen One Avenue · Illustrated menu at 利宝阁",
+      "summary_zh": "福田区2024年6月走访记录称，卓悦中心利宝阁有中英文菜单和图片。手机无法使用时可先问店员能否出示图文菜单。",
+      "summary_en": "A June 2024 Futian report describes an illustrated Chinese–English menu at 利宝阁 in One Avenue. If your phone is unavailable, ask to see the illustrated menu.",
+      "applicability": {
+        "who": "在深圳安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "深圳卓悦中心利宝阁｜图文菜单",
+          "该店曾提供中英文菜单"
+        ],
+        "limitations": [
+          "报道未说明是否提供纸本、人工下单或英语值班服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "可以给我看有图片的中英文菜单吗？",
+        "报道未说明是否提供纸本、人工下单或英语值班服务。"
+      ],
+      "actionable_steps_en": [
+        "May I see the illustrated Chinese–English menu?",
+        "Show staff in Chinese: \"可以给我看有图片的中英文菜单吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "报道未说明是否提供纸本、人工下单或英语值班服务。"
+      ],
+      "structured_facts": {
+        "scope": "深圳卓悦中心利宝阁｜图文菜单",
+        "details": [
+          "该店曾提供中英文菜单",
+          "菜单配图，现场形式另问"
+        ],
+        "show_staff_zh": "可以给我看有图片的中英文菜单吗？",
+        "staff_question_en": "May I see the illustrated Chinese–English menu?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.szft.gov.cn/ftxx/xwdt/ftdt/content/post_11338155.html",
+          "publisher": "深圳市福田区政府",
+          "excerpt": "提供了中英文双语菜单，同时配上图片",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f253.services_channels.zhenlu-english",
+      "domain": "services_channels",
+      "subtopic": "zhenlu_english",
+      "cities": [
+        "shenzhen"
+      ],
+      "tags": [
+        "深圳",
+        "Shenzhen",
+        "深圳领展中心城珍禄·道地时粤",
+        "Shenzhen Link CentralWalk"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳领展中心城珍禄·道地时粤｜英语点菜",
+      "title_en": "Shenzhen Link CentralWalk · Ordering at 珍禄·道地时粤",
+      "summary_zh": "福田区2024年6月走访记录称，领展中心城珍禄·道地时粤提供中英文菜单，并给服务员做过基础英语培训。可先问当班员工能否帮忙点菜。",
+      "summary_en": "A June 2024 Futian report says 珍禄·道地时粤 at Link CentralWalk offered a Chinese–English menu and basic English training for servers. Ask whether someone on duty can help you order.",
+      "applicability": {
+        "who": "在深圳安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "深圳领展中心城珍禄·道地时粤｜英语点菜",
+          "报道列中英文菜单"
+        ],
+        "limitations": [
+          "培训记录不保证每个班次都能以英语沟通复杂饮食要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "现在有可以用英语帮我点菜的服务员吗？",
+        "培训记录不保证每个班次都能以英语沟通复杂饮食要求。"
+      ],
+      "actionable_steps_en": [
+        "Is there a server who can help me order in English now?",
+        "Show staff in Chinese: \"现在有可以用英语帮我点菜的服务员吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "培训记录不保证每个班次都能以英语沟通复杂饮食要求。"
+      ],
+      "structured_facts": {
+        "scope": "深圳领展中心城珍禄·道地时粤｜英语点菜",
+        "details": [
+          "报道列中英文菜单",
+          "服务员有基础英语培训记录，当前协助须确认"
+        ],
+        "show_staff_zh": "现在有可以用英语帮我点菜的服务员吗？",
+        "staff_question_en": "Is there a server who can help me order in English now?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.szft.gov.cn/ftxx/xwdt/ftdt/content/post_11338155.html",
+          "publisher": "深圳市福田区政府",
+          "excerpt": "还对服务员进行简单的英语培训",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

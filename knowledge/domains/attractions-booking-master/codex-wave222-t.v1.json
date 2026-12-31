@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave222-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t222.booking_rules.ninger_booking",
+      "domain": "booking_rules",
+      "subtopic": "museum_booking",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宁洱县民族博物馆，手机预约不了去哪里问",
+      "title_en": "Ning’er Ethnic Museum booking without the app",
+      "summary_zh": "云南省文旅厅名录第73项把宁洱县民族博物馆列在凤凰路12号普洱民族团结园。除游云南应用外，名录还列馆内宣教部办公室现场预约和电话预约。",
+      "summary_en": "Yunnan’s museum directory lists the Ning’er Ethnic Museum at 12 Fenghuang Road in the Unity Park. Besides the 游云南 app, it lists the education office for in-person booking and a telephone option.",
+      "applicability": {
+        "who": "宁洱县民族博物馆旅客",
+        "when": "宁洱县民族博物馆，手机预约不了去哪里问",
+        "conditions": [
+          "云南省文旅厅名录第73项把宁洱县民族博物馆列在凤凰路12号普洱民族团结园"
+        ],
+        "limitations": [
+          "现场预约不代表立即入场，未确认外国护照和当天名额"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问宣教部办公室是否仍可现场预约",
+        "说明所持证件并核对可选日期"
+      ],
+      "actionable_steps_en": [
+        "Ask the education office whether in-person booking is still offered",
+        "Check accepted identification and dates"
+      ],
+      "pitfalls_or_warnings": [
+        "现场预约不代表立即入场，未确认外国护照和当天名额"
+      ],
+      "structured_facts": {
+        "scope": "云南省文旅厅名录第73项把宁洱县民族博物馆列在凤凰路12号普洱民族团结园",
+        "rule": "除游云南应用外，名录还列馆内宣教部办公室现场预约和电话预约",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://dct.yn.gov.cn/zfxxgk/fdzdgknr/ggwhfw/202307/P020251102459392069157.pdf#page=8",
+          "publisher": "云南省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "云南省文旅厅名录第73项把宁洱县民族博物馆列在凤凰路12号普洱民族团结园。除游云南应用外，名录还列馆内宣教部办公室现场预约和电话预约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "宁洱县民族博物馆",
+        "普洱民族团结园",
+        "游云南"
+      ]
+    },
+    {
+      "id": "cdx_t222.booking_rules.menglian_id",
+      "domain": "booking_rules",
+      "subtopic": "museum_booking",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "孟连县民族历史博物馆，预约证件要带原件吗",
+      "title_en": "Menglian Ethnic History Museum booking ID",
+      "summary_zh": "云南省文旅厅名录第72项列孟连县民族历史博物馆电话预约，登记本人姓名、联系方式及二代身份证号码。参观当日从大门入馆，出示预约所用本人二代身份证原件。",
+      "summary_en": "The provincial directory lists telephone booking with the visitor’s name, contact details and second-generation Chinese ID number. It asks visitors to show the original ID used to book at the main gate.",
+      "applicability": {
+        "who": "孟连县民族历史博物馆旅客",
+        "when": "孟连县民族历史博物馆，预约证件要带原件吗",
+        "conditions": [
+          "云南省文旅厅名录第72项列孟连县民族历史博物馆电话预约，登记本人姓名、联系方式及二代身份证号码"
+        ],
+        "limitations": [
+          "身份证说明不能证明护照或证件照片可以入馆"
+        ]
+      },
+      "actionable_steps_zh": [
+        "只有护照时先向馆方核实另行预约办法",
+        "确认入馆所需原件再出发"
+      ],
+      "actionable_steps_en": [
+        "If you only have a passport, ask the museum about alternative booking",
+        "Confirm which original document to bring"
+      ],
+      "pitfalls_or_warnings": [
+        "身份证说明不能证明护照或证件照片可以入馆"
+      ],
+      "structured_facts": {
+        "scope": "云南省文旅厅名录第72项列孟连县民族历史博物馆电话预约，登记本人姓名、联系方式及二代身份证号码",
+        "rule": "参观当日从大门入馆，出示预约所用本人二代身份证原件",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://dct.yn.gov.cn/zfxxgk/fdzdgknr/ggwhfw/202307/P020251102459392069157.pdf#page=8",
+          "publisher": "云南省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "云南省文旅厅名录第72项列孟连县民族历史博物馆电话预约，登记本人姓名、联系方式及二代身份证号码。参观当日从大门入馆，出示预约所用本人二代身份证原件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "孟连县民族历史博物馆",
+        "娜允镇",
+        "Menglian"
+      ]
+    },
+    {
+      "id": "cdx_t222.booking_rules.lancang_group",
+      "domain": "booking_rules",
+      "subtopic": "museum_booking",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澜沧县博物馆，团队午间去要看哪天",
+      "title_en": "Lancang museum group visits at midday",
+      "summary_zh": "云南省文旅厅名录第71项列澜沧拉祜族自治县博物馆团队电话预约。工作日所列时段为8:00至11:30和14:30至17:30，周末及节假日为9:00至17:00。",
+      "summary_en": "Yunnan’s directory lists phone reservations for groups at Lancang Lahu Autonomous County Museum. Weekday hours are split at lunchtime, while weekends and holidays are listed as 09:00 to 17:00.",
+      "applicability": {
+        "who": "澜沧县博物馆旅客",
+        "when": "澜沧县博物馆，团队午间去要看哪天",
+        "conditions": [
+          "云南省文旅厅名录第71项列澜沧拉祜族自治县博物馆团队电话预约"
+        ],
+        "limitations": [
+          "馆表只列团队预约渠道，不能推定散客须预约或当日开放无变动"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向馆方核实团队预约和当日午间开放情况",
+        "工作日避开午间间隔"
+      ],
+      "actionable_steps_en": [
+        "Confirm group booking and midday opening for your date",
+        "Avoid the weekday lunch break"
+      ],
+      "pitfalls_or_warnings": [
+        "馆表只列团队预约渠道，不能推定散客须预约或当日开放无变动"
+      ],
+      "structured_facts": {
+        "scope": "云南省文旅厅名录第71项列澜沧拉祜族自治县博物馆团队电话预约",
+        "rule": "工作日所列时段为8:00至11:30和14:30至17:30，周末及节假日为9:00至17:00",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://dct.yn.gov.cn/zfxxgk/fdzdgknr/ggwhfw/202307/P020251102459392069157.pdf#page=8",
+          "publisher": "云南省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "云南省文旅厅名录第71项列澜沧拉祜族自治县博物馆团队电话预约。工作日所列时段为8:00至11:30和14:30至17:30，周末及节假日为9:00至17:00。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "澜沧县博物馆",
+        "葫芦广场",
+        "Lancang Museum"
+      ]
+    }
+  ]
+}

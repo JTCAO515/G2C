@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-cont-227-244-experiences-nightlife-family",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a234.experiences_nightlife_family.jingpo-weaving",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "jingpo-weaving",
+      "cities": [
+        "mangshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "芒良村｜织锦传习中心与博物馆",
+      "title_en": "Mangliang Village — Weaving center or museum?",
+      "summary_zh": "文旅部路线将芒良村的景颇族博物馆和景颇族织锦传习中心分列。想看织锦示范时，先问传习中心是否开放、是否要预约。",
+      "summary_en": "The ministry lists the Jingpo museum and the weaving center separately in Mangliang Village. For a weaving demonstration, ask the center whether it is open to visitors and whether booking is needed.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "织锦传习中心与博物馆",
+        "conditions": [
+          "芒良村 织锦传习中心与博物馆"
+        ],
+        "limitations": [
+          "未证传习中心与博物馆通票、固定演示或临时体验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "文旅部路线将芒良村的景颇族博物馆和景颇族织锦传习中心分列。",
+        "想看织锦示范时，先问传习中心是否开放、是否要预约。"
+      ],
+      "actionable_steps_en": [
+        "The ministry lists the Jingpo museum and the weaving center separately in Mangliang Village.",
+        "For a weaving demonstration, ask the center whether it is open to visitors and whether booking is needed."
+      ],
+      "pitfalls_or_warnings": [
+        "未证传习中心与博物馆通票、固定演示或临时体验。"
+      ],
+      "structured_facts": {
+        "venue_zh": "芒良村",
+        "venue_en": "Mangliang Village",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "芒良村 织锦传习中心与博物馆",
+        "notice_date": "2024-09-23",
+        "source_dates": [
+          {
+            "notice_date": "2024-09-23",
+            "page_date": "2024-09-23"
+          }
+        ],
+        "village": "芒良村",
+        "facility": "景颇族织锦传习中心",
+        "demonstration": null
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_xcygj/yunnan/detail_g7yU_1058/7527.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "景颇族织锦传习中心"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "demonstration"
+      ],
+      "tags": [
+        "芒良村",
+        "Mangliang Village"
+      ]
+    },
+    {
+      "id": "cdx_a234.experiences_nightlife_family.old-town-night",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "old-town-night",
+      "cities": [
+        "mangshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "芒市傣族古镇｜夜市和演艺场所如何区分",
+      "title_en": "Mangshi Dai Ancient Town — Night market and performance venues",
+      "summary_zh": "文旅部线路把芒市傣族古镇列在市区东北郊，街区中有星光夜市街和民俗体验街。若打算看演出，先问具体演艺场所和当晚入场条件。",
+      "summary_en": "The ministry’s route guide places Mangshi Dai Ancient Town northeast of the city. It lists a night market street and a folk culture street. For a performance, ask for the exact venue and that evening’s admission conditions.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "夜市和演艺场所如何区分",
+        "conditions": [
+          "芒市傣族古镇 夜市和演艺场所如何区分"
+        ],
+        "limitations": [
+          "开放式街区不保证当晚演出、摊位或演出票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "文旅部线路把芒市傣族古镇列在市区东北郊，街区中有星光夜市街和民俗体验街。",
+        "若打算看演出，先问具体演艺场所和当晚入场条件。"
+      ],
+      "actionable_steps_en": [
+        "The ministry’s route guide places Mangshi Dai Ancient Town northeast of the city. It lists a night market street and a folk culture street.",
+        "For a performance, ask for the exact venue and that evening’s admission conditions."
+      ],
+      "pitfalls_or_warnings": [
+        "开放式街区不保证当晚演出、摊位或演出票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "芒市傣族古镇",
+        "venue_en": "Mangshi Dai Ancient Town",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "芒市傣族古镇 夜市和演艺场所如何区分",
+        "notice_date": "2024-09-23",
+        "source_dates": [
+          {
+            "notice_date": "2024-09-23",
+            "page_date": "2024-09-23"
+          }
+        ],
+        "area": "市区东北郊区",
+        "market": "星光夜市街",
+        "performance_schedule": null
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_xcygj/yunnan/detail_g7yU_1058/7527.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "大型餐饮街、民俗体验街、星光夜市街"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "performance_schedule"
+      ],
+      "tags": [
+        "芒市傣族古镇",
+        "Mangshi Dai Ancient Town"
+      ]
+    },
+    {
+      "id": "cdx_a234.experiences_nightlife_family.sour-tea-learning",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "sour-tea-learning",
+      "cities": [
+        "mangshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "出冬瓜村｜想了解德昂酸茶制作",
+      "title_en": "Chudonggua Village — Finding De’ang sour tea traditions",
+      "summary_zh": "文旅部线路将出冬瓜村列为德昂族酸茶技艺传承学习地。想亲手制茶时，先向村内接待点问是否有面向散客的活动及报名方式。",
+      "summary_en": "The ministry’s local guide identifies Chudonggua Village as a place where De’ang sour tea traditions are taught. If you want to make tea yourself, ask whether a hands-on session is available to individuals and how to sign up.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "想了解德昂酸茶制作",
+        "conditions": [
+          "出冬瓜村 想了解德昂酸茶制作"
+        ],
+        "limitations": [
+          "仅支持工艺传承地点，未证每天开课、散客资格或费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "文旅部线路将出冬瓜村列为德昂族酸茶技艺传承学习地。",
+        "想亲手制茶时，先向村内接待点问是否有面向散客的活动及报名方式。"
+      ],
+      "actionable_steps_en": [
+        "The ministry’s local guide identifies Chudonggua Village as a place where De’ang sour tea traditions are taught.",
+        "If you want to make tea yourself, ask whether a hands-on session is available to individuals and how to sign up."
+      ],
+      "pitfalls_or_warnings": [
+        "仅支持工艺传承地点，未证每天开课、散客资格或费用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "出冬瓜村",
+        "venue_en": "Chudonggua Village",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "出冬瓜村 想了解德昂酸茶制作",
+        "notice_date": "2024-09-23",
+        "source_dates": [
+          {
+            "notice_date": "2024-09-23",
+            "page_date": "2024-09-23"
+          }
+        ],
+        "craft": "德昂酸茶",
+        "visitor_workshop": null
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_xcygj/yunnan/detail_g7yU_1058/7527.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "出冬瓜村是“酸茶”“水鼓舞”"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "visitor_workshop"
+      ],
+      "tags": [
+        "出冬瓜村",
+        "Chudonggua Village"
+      ]
+    },
+    {
+      "id": "cdx_a241.experiences_nightlife_family.coaster-height",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "coaster-height",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "无锡太湖欢乐园｜云霄飞车需要成人同乘吗",
+      "title_en": "Wuxi Taihu Amusement Park — Adult accompaniment on the roller coaster",
+      "summary_zh": "无锡太湖欢乐园的云霄飞车提示把1至1.4米列为须成人陪同乘坐。排队前向工作人员核年龄和座椅压杆是否能妥善固定。请按现场告示决定能否乘坐。",
+      "summary_en": "Wuxi Taihu Amusement Park lists adult accompaniment for riders between 1 and 1.4 m on its roller coaster. Before queuing, check the age rules and whether the seat restraint fits. Follow the posted instructions.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "云霄飞车需要成人同乘吗",
+        "conditions": [
+          "无锡太湖欢乐园 云霄飞车需要成人同乘吗"
+        ],
+        "limitations": [
+          "仅适用云霄飞车。成人陪同不保证通过其他乘坐条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "无锡太湖欢乐园的云霄飞车提示把1至1.4米列为须成人陪同乘坐。",
+        "排队前向工作人员核年龄和座椅压杆是否能妥善固定。请按现场告示决定能否乘坐。"
+      ],
+      "actionable_steps_en": [
+        "Wuxi Taihu Amusement Park lists adult accompaniment for riders between 1 and 1.4 m on its roller coaster.",
+        "Before queuing, check the age rules and whether the seat restraint fits. Follow the posted instructions."
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用云霄飞车。成人陪同不保证通过其他乘坐条件。"
+      ],
+      "structured_facts": {
+        "venue_zh": "无锡太湖欢乐园",
+        "venue_en": "Wuxi Taihu Amusement Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "无锡太湖欢乐园 云霄飞车需要成人同乘吗",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "ride": "云霄飞车",
+        "height_m": "1–1.4",
+        "adult_required": true
+      },
+      "sources": [
+        {
+          "url": "https://wxzoo.com.cn/News_007_d_18550.html",
+          "publisher": "无锡动物园太湖欢乐园",
+          "tier": "S1",
+          "excerpt": "1米-1.4米者须有成人陪同方可乘坐"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "无锡太湖欢乐园",
+        "Wuxi Taihu Amusement Park"
+      ]
+    },
+    {
+      "id": "cdx_a241.experiences_nightlife_family.shenzhen-traffic-town",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "shenzhen-traffic-town",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳市儿童乐园｜低龄儿童项目与其他设施",
+      "title_en": "Shenzhen Children’s Park — Free Traffic Town and other rides",
+      "summary_zh": "深圳市儿童乐园把交通城列为适合年龄较小儿童的免费项目。想玩其他机械项目时，先看排队区中英文乘客须知，并向东入口或西北入口售票处核票。",
+      "summary_en": "Shenzhen Children’s Park lists Traffic Town as a free activity for younger children. For other rides, check the Chinese and English queue notices and ask about tickets at the east or northwest entrance.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "低龄儿童项目与其他设施",
+        "conditions": [
+          "深圳市儿童乐园 低龄儿童项目与其他设施"
+        ],
+        "limitations": [
+          "只核交通城免费，其他项目收费、适龄和运行状态另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "深圳市儿童乐园把交通城列为适合年龄较小儿童的免费项目。",
+        "想玩其他机械项目时，先看排队区中英文乘客须知，并向东入口或西北入口售票处核票。"
+      ],
+      "actionable_steps_en": [
+        "Shenzhen Children’s Park lists Traffic Town as a free activity for younger children.",
+        "For other rides, check the Chinese and English queue notices and ask about tickets at the east or northwest entrance."
+      ],
+      "pitfalls_or_warnings": [
+        "只核交通城免费，其他项目收费、适龄和运行状态另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "深圳市儿童乐园",
+        "venue_en": "Shenzhen Children’s Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "深圳市儿童乐园 低龄儿童项目与其他设施",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "free_activity": "交通城",
+        "queue_signs": [
+          "中文",
+          "英文"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://cgj.sz.gov.cn/xsmh/gysz/twf/etly/content/post_10841298.html",
+          "publisher": "深圳市城市管理和综合执法局",
+          "tier": "S1",
+          "excerpt": "适宜年龄较小的儿童游玩项目“交通城”免费开放"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "深圳市儿童乐园",
+        "Shenzhen Children’s Park"
+      ]
+    },
+    {
+      "id": "cdx_a241.experiences_nightlife_family.xuchang-supervision",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "xuchang-supervision",
+      "cities": [
+        "xuchang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "许昌市科技馆｜一名成人可带几个孩子",
+      "title_en": "Xuchang Science and Technology Museum — How many children can one adult take in?",
+      "summary_zh": "许昌市科技馆要求未满12岁的孩子由成年亲属陪同，每位成年人最多带两名。若三名孩子均未满12岁，应先安排另一名成年亲属同行，并核每人预约。",
+      "summary_en": "Xuchang Science and Technology Museum requires an adult relative for children under 12. Each adult may accompany up to two such children. For three children under 12, arrange another adult relative and check each visitor’s booking.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "一名成人可带几个孩子",
+        "conditions": [
+          "许昌市科技馆 一名成人可带几个孩子"
+        ],
+        "limitations": [
+          "未说明证件替代或外籍预约方式。馆方不提供看护。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "许昌市科技馆要求未满12岁的孩子由成年亲属陪同，每位成年人最多带两名。",
+        "若三名孩子均未满12岁，应先安排另一名成年亲属同行，并核每人预约。"
+      ],
+      "actionable_steps_en": [
+        "Xuchang Science and Technology Museum requires an adult relative for children under 12. Each adult may accompany up to two such children.",
+        "For three children under 12, arrange another adult relative and check each visitor’s booking."
+      ],
+      "pitfalls_or_warnings": [
+        "未说明证件替代或外籍预约方式。馆方不提供看护。"
+      ],
+      "structured_facts": {
+        "venue_zh": "许昌市科技馆",
+        "venue_en": "Xuchang Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "许昌市科技馆 一名成人可带几个孩子",
+        "notice_date": "2026-08-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-08-20",
+            "page_date": "2026-08-20"
+          }
+        ],
+        "age_under": 12,
+        "max_per_adult": 2,
+        "escort": "成年亲属"
+      },
+      "sources": [
+        {
+          "url": "https://www.xuchang.gov.cn/zjxc/005010/20260821/1e8537a5-270f-4f69-b86e-0b70f03fa7da.html",
+          "publisher": "许昌市人民政府",
+          "tier": "S1",
+          "excerpt": "每名成年人最多可带2名未满12周岁的未成年人入馆参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "许昌市科技馆",
+        "Xuchang Science and Technology Museum"
+      ]
+    }
+  ]
+}

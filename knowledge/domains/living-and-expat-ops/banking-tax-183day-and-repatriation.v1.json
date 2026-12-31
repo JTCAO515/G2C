@@ -511,65 +511,78 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "外籍个人“个人所得税”APP 大厅注册码开通与年度综合所得汇算（3月1日–6月30日）",
       "title_en": "Personal Income Tax App Registration (Tax Hall Code) & Annual IIT Reconciliation (Mar 1–Jun 30)",
-      "summary_zh": "持外国护照的外籍纳税人因无法直接通过内地居民身份证人脸识别注册官方“个人所得税”APP，须先由本人携护照原件（或书面委托雇主财务）到就近办税服务厅申领 7 日内有效的“大厅注册码”，再在 APP 内完成注册登录（持新版“五星卡”者支持更便捷的线上身份验证）。成为中国居民个人的外籍人士，每年 3 月 1 日至 6 月 30 日须依法通过“个人所得税”APP 或自然人电子税务局办理上一年度综合所得年度汇算（多退少补），退税须绑定本人中国境内 I 类银行账户。",
-      "summary_en": "Foreign passport holders generally cannot complete facial-recognition self-registration on China's official Personal Income Tax ('个人所得税') App and must first obtain a 7-day 'Tax Hall Registration Code' (大厅注册码) in person at any local tax service hall (or via an authorized employer representative; Five-Star Card holders enjoy streamlined online verification). Foreigners who qualify as China tax residents must complete annual comprehensive income IIT reconciliation between March 1 and June 30 each year via the app or Natural Person Electronic Tax Bureau, linking a domestic Type-I bank card for any tax refund.",
+      "summary_zh": "上海税务手册列外国人永久居留身份证可用于人脸注册，仅持普通外国护照者可到办税服务厅申领注册码，7天内通过个税App认证。居民个人综合所得汇算期通常为次年3月1日至6月30日，符合规定可免办。",
+      "summary_en": "Shanghai’s tax guide lists foreign permanent resident IDs for facial registration. Holders of ordinary foreign passports can obtain a registration code at a tax service hall and use it in the Individual Income Tax app within seven days. Residents generally reconcile comprehensive income from 1 March to 30 June the following year, subject to exemptions.",
       "applicability": {
-        "who": "在中国内地取得应税收入的外籍个人（所有纳税人均应开通 APP 查税开票；年度居民个人须按期办理年度汇算）",
-        "when": "APP 注册可在抵华领薪后随时办理；年度汇算固定窗口为次年 3 月 1 日至 6 月 30 日",
+        "who": "需要注册个税App或核实综合所得汇算条件的外籍个人",
+        "when": "按适用年度及税务机关指引办理",
         "conditions": [
-          "大厅注册码有效期通常为 7 天，领取后须尽快在“个人所得税”APP 完成注册并绑定中国内地手机号",
-          "汇算退税仅支持本人名下在中国境内开立的 I 类银行结算账户（不支持境外银行卡直退）"
+          "按证件类型选择注册方式，先核实汇算义务。"
         ],
         "limitations": [
-          "非居民个人（年度居住不满 183 天）无需办理综合所得年度汇算，但仍建议开通个人所得税 APP 以便在线下载《纳税记录》用于合法薪酬购汇汇出",
-          "本条目仅作办税流程参考，不构成税务或法律意见"
+          "仅作办税流程参考，不构成税务或法律意见"
         ]
       },
       "actionable_steps_zh": [
-        "【首次开通 APP】携带护照原件前往就近办税服务厅领取“大厅注册码”（或签署委托书请公司财务代领，部分地区支持税务远程可视系统申领）。",
-        "在 7 日有效期内下载官方“个人所得税”APP，选择“大厅注册码注册”，准确录入注册码、护照类型、护照号码、与扣缴申报完全一致的姓名及国籍，绑定境内手机号设置密码。",
-        "【年度汇算（每年 3 月 1 日–6 月 30 日）】登录 APP 进入“综合所得年度汇算”，核对当年工资薪金、劳务报酬、年终奖计税方式（单独计税或并入综合所得）、已缴税额及是否二选一适用了免税津补贴或专项附加扣除。",
-        "绑定本人名下中国境内 I 类银行卡，核验无误后提交申报，及时申请退税或在 6 月 30 日前完成应补税款缴纳以免产生滞纳金。"
+        "持有效证件到办税服务厅领取注册码。",
+        "在7天内选择大厅注册码注册并按提示填入身份信息和短信验证码。",
+        "向税务机关核对汇算条件、收入和已预缴税款。",
+        "申请退税须提供本人在中国境内开设的银行账户。"
       ],
       "actionable_steps_en": [
-        "[Initial App Setup] Visit any nearby tax service hall with your original passport to obtain a 7-day 'Tax Hall Registration Code' (or authorize your company finance staff with a signed power of attorney; some cities also offer remote V-Tax video issuance).",
-        "Within 7 days, open the official '个人所得税' App, select 'Register via Tax Hall Code' (大厅注册码注册), enter the code, passport type/number, exact name matching employer filings, and nationality, and bind your Chinese mobile number.",
-        "[Annual Reconciliation (Mar 1–Jun 30)] Log in and open 'Comprehensive Income Annual Reconciliation' to verify annual wages, bonus taxation method, withheld tax, and proper single election between tax-exempt allowances or Special Additional Deductions.",
-        "Bind your personal Mainland Type-I bank card, submit the return, and claim any refund or pay any balance due before June 30 to avoid late-payment surcharges."
+        "Obtain the code with valid ID at a tax service hall.",
+        "Use the code within seven days and verify your identity and SMS code.",
+        "Check reconciliation requirements, income and prepaid tax with the tax authority.",
+        "For a refund provide a bank account opened by you in China."
       ],
       "pitfalls_or_warnings": [
-        "若中途换发新护照，可能导致旧护照号与新护照号在税务系统中分裂成“两份自然人档案”，需携带新旧护照前往办税大厅办理“并档”（自然人档案合并），否则年度汇算与开具完整纳税记录会缺失前期数据！",
-        "切勿点击短信或陌生邮件中的“个税退税专属链接”，官方退补税只通过“个人所得税”APP 或自然人电子税务局（etax.chinatax.gov.cn）办理。"
+        "已依法预缴且预缴税额与实际应纳税额一致，或符合退税条件但不申领等情形可免办。",
+        "账户类型和代理办理条件另向税务机关核实。"
       ],
       "structured_facts": {
         "official_app": "个人所得税 APP",
         "official_web_portal": "etax.chinatax.gov.cn",
         "hall_registration_code_validity_days": 7,
         "annual_reconciliation_window": "次年3月1日至6月30日",
-        "refund_account_requirement": "本人中国境内I类银行账户",
+        "refund_account_requirement": "本人在中国境内开设的银行账户",
         "disclaimer": "仅作办税流程参考，不构成税务或法律意见"
       },
       "sources": [
         {
-          "url": "https://guangdong.chinatax.gov.cn/gdsw/gzsw_xzfw/202006/b66535c4b7a54d7f9ef80cc0459b432c/files/e6d8f7eed94b4db2b73bdc8e77a2b0c8.pdf",
-          "publisher": "国家税务总局广州市税务局官网（外籍个人个税APP注册与年度汇算双语指南）",
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/tjss/202604/t479959.html",
+          "publisher": "上海市税务局",
           "tier": "S1",
-          "excerpt": "官方指南详述外籍个人携护照赴办税厅或委托单位领取7日有效大厅注册码、APP注册及年度汇算操作步骤。"
+          "excerpt": "注册手册列人脸认证适用证件和7天大厅注册码。"
         },
         {
-          "url": "https://zwdt.sh.gov.cn/group1/M00/40/96/rBJ9JmTxUgmAOpAnAAIw2WZnYWU074.pdf",
-          "publisher": "上海市“一网通办”/税务局官方指引",
+          "url": "https://zhejiang.chinatax.gov.cn/art/2026/5/20/art_24107_654729.html",
+          "publisher": "浙江省税务局",
           "tier": "S1",
-          "excerpt": "官方说明外籍个人通过个人所得税APP及自然人电子税务局绑定I类卡、开具纳税记录及办理年度汇算。"
+          "excerpt": "列依法预缴且符合条件时无需汇算的情形。"
+        },
+        {
+          "url": "https://jiangsu.chinatax.gov.cn/art/2026/4/30/art_21737_981.html",
+          "publisher": "江苏省税务局",
+          "tier": "S1",
+          "excerpt": "扬州税务答问列次年3月1日至6月30日汇算期。"
+        },
+        {
+          "url": "https://www.chinatax.gov.cn/n810219/n810744/n3752930/n3752974/c3963364/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "实施条例列退税账户要求。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "refund_account_type",
+        "proxy_registration"
+      ]
     },
     {
       "id": "living.tax.tax-clearance-and-record-certificate",
@@ -749,7 +762,8 @@
           "线上通道同样要求资金从本人同名中国境内银行卡划出，且受该卡当日非柜面转账限额制约"
         ],
         "limitations": [
-          "本条目为外籍社区真实使用权衡总结（S3），保持完全商业中立，不构成对任何第三方支付/汇款平台的商业推荐或费率承诺；具体准入资质、支持币种及实时手续费以对应机构官网协议为准"
+          "本条目为外籍社区真实使用权衡总结（S3），保持完全商业中立，不构成对任何第三方支付/汇款平台的商业推荐或费率承诺；具体准入资质、支持币种及实时手续费以对应机构官网协议为准",
+          "Before sending salary abroad, ask your bank or the transfer provider whether it currently handles your case, what documents you need, and what limits, fees and processing times apply. The community reports do not establish current availability."
         ]
       },
       "actionable_steps_zh": [
@@ -766,7 +780,8 @@
       ],
       "pitfalls_or_warnings": [
         "姓名中间名缺失、姓与名颠倒或换发新护照未同步银行/税务信息，是导致线上汇款审核退单和银行柜台久等的最常见原因。",
-        "绝不尝试通过微信私人群、代购或非持牌“个人对敲”换汇，一旦上游资金涉诈将直接触发境内外银行账户司法冻结。"
+        "绝不尝试通过微信私人群、代购或非持牌“个人对敲”换汇，一旦上游资金涉诈将直接触发境内外银行账户司法冻结。",
+        "外籍员工汇出薪酬前，请分别向开户银行或拟使用的汇款机构核对目前是否受理、需要哪些文件、限额、费用和到账时间。现有社区线索不足以确认某项服务仍可办理。"
       ],
       "structured_facts": {
         "is_official_policy": false,
@@ -874,61 +889,56 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
       "title_zh": "外籍在华纳税人避免双重征税：《中国税收居民身份证明》与母国完税抵免凭证准备",
       "title_en": "Avoiding Double Taxation: Tax Treaty Relief, China Tax Resident Certificates & Foreign Tax Credit Proof",
-      "summary_zh": "在华工作并依法缴纳中国个人所得税的外籍人士，如需在母国（如美国、英国、欧盟、澳大利亚、新加坡等与中国签署避免双重征税协定的国家/地区）申报境外已缴税额抵免或享受税收协定待遇，除通过“个人所得税”APP 导出官方《个人所得税纳税记录》外，符合中国居民个人条件者还可按国家税务总局规定向主管税务机关申请开具《中国税收居民身份证明》。【免责声明：本条目仅作凭证准备信息参考，不构成任何国家或跨境税务/法律意见。】",
-      "summary_en": "Foreign nationals paying Chinese IIT who need to claim foreign tax credits or bilateral treaty benefits in their home jurisdiction (e.g., US, UK, EU states, Australia, Singapore, or other jurisdictions with a China Double Taxation Agreement) generally need official Chinese tax documentation. In addition to generating the stamped Personal Income Tax Record Certificate (纳税记录) via the IIT app, foreign individuals who qualify as China tax residents may apply to their competent local tax authority for a Certificate of Chinese Fiscal Resident (中国税收居民身份证明). [Disclaimer: Informational reference only; not domestic or foreign tax/legal advice.]",
+      "summary_zh": "企业或个人可就构成中国税收居民的任一公历年度向主管税务机关申请《中国税收居民身份证明》。2025年4月1日起适用新公告，按申请目的提交材料。是否能在境外抵免须另向目标国家或地区核实。仅作信息参考，不构成中国或任何外国的税务或法律意见",
+      "summary_en": "Individuals may apply to their competent tax authority for a Certificate of Chinese Fiscal Resident for any calendar year in which they qualify. Rules effective 1 April 2025 distinguish treaty and other purposes. Check foreign tax credit eligibility separately. This is information only, not tax or legal advice.",
       "applicability": {
-        "who": "在中国依法纳税且同时在母国负有税务申报义务（如全球征税国籍或税务居民身份）的外籍人士",
+        "who": "需证明中国税收居民身份的外籍个人",
         "when": "母国年度报税季前，或拟依据双边税收协定在缔约对方申请协定税率/免税待遇时",
         "conditions": [
-          "申请《中国税收居民身份证明》须满足对应纳税年度中国个人所得税法下的居民个人判定标准（无住所个人当年在华居住满 183 天）",
-          "母国税务局对中文《纳税记录》是否要求附认证英文翻译件及雇主年度总薪酬说明，以母国税务规定为准"
+          "须符合申请年度的中国税收居民条件。",
+          "提交申请表、目的证明及住所或实际居住证明。"
         ],
         "limitations": [
           "各国境外税收抵免（Foreign Tax Credit）及境外劳动收入免税额（如美国 FEIE 等）规则截然不同且随本国税法变化，本条目严禁提供任何母国报税策略，必须由具备目标国执业资格的会计师/税务师处理"
         ]
       },
       "actionable_steps_zh": [
-        "每年初（或离境前）先登录“个人所得税”APP 完成上一年度在华个税汇算清缴，并下载全年度《个人所得税纳税记录》PDF 与《收入纳税明细》留存。",
-        "同时妥善保存全年度雇主月度工资单（含税前薪资、免税津补贴明细、个税扣缴额及社保/公积金个人部分）与完整出入境天数台账。",
-        "若需在缔约对方国家证明当年度中国税收居民身份，联系中国主管税务机关（或致电 12366 咨询电子税务局线上办理路径）申请开具《中国税收居民身份证明》。",
+        "向主管税务机关索取当年适用的申请表并确认申请目的。",
+        "根据情况准备住所证明或出入境记录等实际居住证明。",
+        "协定待遇申请备收入相关证明，其他用途备申请目的证明。外文原件另附同格式中文译本。",
         "将上述官方凭证打包交付具备母国及跨境执业资质的税务专业人士，按双边税收协定及母国税法完成合规申报。"
       ],
       "actionable_steps_en": [
-        "Each spring (or before departing China), complete China's annual IIT reconciliation and download both your full-year stamped Personal Income Tax Record Certificate (纳税记录) and Income & Tax Payment Details.",
-        "Archive monthly employer payslips (showing gross salary, itemized allowances, IIT withheld, and employee social insurance/housing fund deductions) alongside your official NIA 12367 travel day log.",
-        "If a treaty partner requires formal proof of Chinese tax residency, contact your local Chinese tax bureau (or dial 12366) regarding applying for a Certificate of Chinese Fiscal Resident (中国税收居民身份证明).",
+        "Obtain the current application form from the competent tax authority and confirm the purpose.",
+        "Prepare evidence of domicile or actual residence such as entry and exit records.",
+        "For treaty benefits provide proof of relevant income. For other purposes document the reason for applying. Include a Chinese translation matching the format of foreign-language originals.",
         "Provide these official documents to a qualified cross-border or home-country tax professional to file accurately under applicable domestic and treaty rules."
       ],
       "pitfalls_or_warnings": [
-        "母国报税截止日期（例如 4 月中旬）可能早于中国年度汇算截止日（6 月 30 日），若等待中国退补税最终结清，需提前与母国税务师沟通是否申请母国延期报税。",
-        "严禁将仅由雇主财务自制的 Excel 工资表当作官方完税证明提交给境外税务局——务必以带国家税务总局电子印章的《纳税记录》为法定核心凭据。"
+        "税务机关能自行判定时自受理起7个工作日内办结，需上级判定时可能要求补充材料。",
+        "居民证明、纳税记录和境外抵免资格应分别核对。"
       ],
       "structured_facts": {
         "core_china_proof_documents": [
-          "中华人民共和国个人所得税纳税记录（带电子印章及二维码）",
-          "中国税收居民身份证明（符合居民条件向主管税务机关申领）",
-          "国家移民管理局官方出入境记录"
+          "申请表原件",
+          "申请目的证明",
+          "住所或实际居住时间证明"
         ],
         "official_tax_hotline": "12366",
-        "disclaimer": "仅作信息参考，不构成中国或任何外国的税务或法律意见"
+        "disclaimer": "仅作信息参考，不构成中国或任何外国的税务或法律意见",
+        "effective_on": "2025-04-01"
       },
       "sources": [
         {
-          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfwyga_jd/2019-11/14/content_22a99289b63342919616cdcd22ce6b6e.shtml",
-          "publisher": "国家税务总局广东省税务局官网",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5238262/content.html",
+          "publisher": "国家税务总局",
           "tier": "S1",
-          "excerpt": "官方政策解读明确无住所个人符合双边税收协定居民条件时可依法享受协定待遇及对应纳税规则。"
-        },
-        {
-          "url": "https://zwdt.sh.gov.cn/group1/M00/40/96/rBJ9JmTxUgmAOpAnAAIw2WZnYWU074.pdf",
-          "publisher": "上海市“一网通办”/税务局官方指引",
-          "tier": "S1",
-          "excerpt": "官方说明外籍个人在线开具带电子印章的《个人所得税纳税记录》可用于境外税收抵免等法定证明场景。"
+          "excerpt": "2025年4月1日起适用的居民证明公告，列申请年度、受理机关、材料及办结期限。"
         }
       ],
       "conflicts": [],

@@ -1,0 +1,644 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave39-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s40.payments_tax_shopping.anshun-map",
+      "domain": "payments_tax_shopping",
+      "subtopic": "anshun_service",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "安顺查询外币兑换点",
+      "title_en": "Anshun currency exchange directory",
+      "summary_zh": "外汇局介绍安旅通小程序的境外来宾支付服务板块。可查市内兑换点地址及信息。",
+      "summary_en": "Open the overseas visitor payment section in 安旅通 to locate Anshun exchange points.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "安顺外币兑换查询"
+        ],
+        "limitations": [
+          "查询入口不保证现场办成"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查当前网点",
+        "核币种和时段"
+      ],
+      "actionable_steps_en": [
+        "Locate a branch",
+        "Check currency and hours"
+      ],
+      "pitfalls_or_warnings": [
+        "查询入口不保证现场办成"
+      ],
+      "structured_facts": {
+        "scope": "安顺外币兑换查询",
+        "details": [
+          "外汇局介绍安旅通小程序的境外来宾支付服务板块",
+          "可查市内兑换点地址及信息"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/guizhou/2024/1128/1633.html",
+          "publisher": "国家外汇管理局贵州省分局",
+          "tier": "S1",
+          "excerpt": "外汇局介绍安旅通小程序的境外来宾支付服务板块。可查市内兑换点地址及信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "安顺查询外币兑换点",
+        "Anshun currency exchange directory"
+      ]
+    },
+    {
+      "id": "cdx_s40.payments_tax_shopping.kaifeng-exchange",
+      "domain": "payments_tax_shopping",
+      "subtopic": "kaifeng_service",
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "开封外币代兑点",
+      "title_en": "Kaifeng exchange locations",
+      "summary_zh": "当地外汇局公布中州国际饭店及龙亭区七盛角旅游休闲街区两个代兑点。挂牌活动有中国银行开封分行参加。",
+      "summary_en": "Kaifeng’s notice lists Zhongzhou International Hotel and Qishengjiao in Longting. Bank of China’s local branch attended the launch.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "开封旅游休闲区"
+        ],
+        "limitations": [
+          "该页标注2024年6月17日发布，正文写6月25日挂牌。按历史线索核实当前营业及授权。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核柜台位置",
+        "确认授权及币种"
+      ],
+      "actionable_steps_en": [
+        "Find the desk",
+        "Verify authority and currency"
+      ],
+      "pitfalls_or_warnings": [
+        "2024年挂牌资料不保证今天营业"
+      ],
+      "structured_facts": {
+        "scope": "开封旅游休闲区",
+        "details": [
+          "当地外汇局公布中州国际饭店及龙亭区七盛角旅游休闲街区两个代兑点",
+          "挂牌活动有中国银行开封分行参加"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/henan/2024/0617/1833.html",
+          "publisher": "国家外汇管理局河南省分局",
+          "tier": "S1",
+          "excerpt": "当地外汇局公布中州国际饭店及龙亭区七盛角旅游休闲街区两个代兑点。挂牌活动有中国银行开封分行参加。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "开封外币代兑点",
+        "Kaifeng exchange locations"
+      ]
+    },
+    {
+      "id": "cdx_s40.payments_tax_shopping.qufu-visa",
+      "domain": "payments_tax_shopping",
+      "subtopic": "qufu_service",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜孔博丝绸店外卡",
+      "title_en": "Visa at Qufu Kongbo silk shop",
+      "summary_zh": "2025年报道记录建设银行曲阜支行布设外卡POS。曾有游客插Visa卡核金额后付款。",
+      "summary_en": "A 2025 report records a CCB terminal and a successful inserted Visa transaction at Kongbo silk shop.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "曲阜孔博丝绸店"
+        ],
+        "limitations": [
+          "不能保证非接触或其他卡可用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问卡种",
+        "核金额后付款"
+      ],
+      "actionable_steps_en": [
+        "Check card support",
+        "Confirm the amount"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证非接触或其他卡可用"
+      ],
+      "structured_facts": {
+        "scope": "曲阜孔博丝绸店",
+        "details": [
+          "2025年报道记录建设银行曲阜支行布设外卡POS",
+          "曾有游客插Visa卡核金额后付款"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/dfljr/202511/t20251107_2673672.shtml",
+          "publisher": "武汉市政府金融部门",
+          "tier": "S1",
+          "excerpt": "2025年报道记录建设银行曲阜支行布设外卡POS。曾有游客插Visa卡核金额后付款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "曲阜孔博丝绸店外卡",
+        "Visa at Qufu Kongbo silk shop"
+      ]
+    },
+    {
+      "id": "cdx_s40.payments_tax_shopping.ganzhou-hotel",
+      "domain": "payments_tax_shopping",
+      "subtopic": "ganzhou_service",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "赣州酒店现金兑换",
+      "title_en": "Ganzhou hotel cash exchange",
+      "summary_zh": "外汇局2025年记录该酒店代兑点办理外币现钞换人民币。另列中国银行赣州市分行营业部。",
+      "summary_en": "A 2025 official visit documented cash exchange at Grand Skylight International Hotel and identified the Bank of China Ganzhou business office.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "赣州格兰云天国际酒店"
+        ],
+        "limitations": [
+          "不保证酒店反向兑换"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问酒店代兑柜台",
+        "核当前币种"
+      ],
+      "actionable_steps_en": [
+        "Ask the hotel desk",
+        "Confirm currency support"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证酒店反向兑换"
+      ],
+      "structured_facts": {
+        "scope": "赣州格兰云天国际酒店",
+        "details": [
+          "外汇局2025年记录该酒店代兑点办理外币现钞换人民币",
+          "另列中国银行赣州市分行营业部"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/jiangxi/2025/0725/2782.html",
+          "publisher": "国家外汇管理局江西省分局",
+          "tier": "S1",
+          "excerpt": "外汇局2025年记录该酒店代兑点办理外币现钞换人民币。另列中国银行赣州市分行营业部。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "赣州酒店现金兑换",
+        "Ganzhou hotel cash exchange"
+      ]
+    },
+    {
+      "id": "cdx_s40.payments_tax_shopping.agent-cash",
+      "domain": "payments_tax_shopping",
+      "subtopic": "agent_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "外币代兑点业务方向",
+      "title_en": "Exchange agent transaction direction",
+      "summary_zh": "持本人有效身份证件可办理外币兑人民币。境外个人原兑未用完人民币可按规定申请兑回。",
+      "summary_en": "Use valid personal ID for conversion to RMB. Overseas visitors may apply to reconvert unused RMB from the original exchange subject to rules.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "银行授权外币代兑机构"
+        ],
+        "limitations": [
+          "不能按一般购汇办理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实酒店是否为银行授权代兑点及是否受理兑回。",
+        "一般带本人有效身份证件和原兑换水单，水单自兑换日起24个月有效。当日累计不超过等值500美元可凭本人有效身份证件办理。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the hotel is a bank-authorised agent and handles reconversion.",
+        "Normally bring valid ID and the original exchange slip, valid for 24 months from conversion. For a daily total up to USD 500 equivalent, valid ID alone may suffice."
+      ],
+      "pitfalls_or_warnings": [
+        "不能按一般购汇办理"
+      ],
+      "structured_facts": {
+        "scope": "银行授权外币代兑机构",
+        "details": [
+          "持本人有效身份证件可办理外币兑人民币",
+          "境外个人原兑未用完人民币可按规定申请兑回"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/beijing/file/file/20250901/866a2544656343c2b94ff2480ac527df.pdf#page=2",
+          "publisher": "国家外汇管理局北京分局",
+          "tier": "S1",
+          "excerpt": "持本人有效身份证件可办理外币兑人民币。境外个人原兑未用完人民币可按规定申请兑回。"
+        },
+        {
+          "url": "https://www.safe.gov.cn/tianjin/2026/0917/3134.html",
+          "publisher": "国家外汇管理局天津市分局",
+          "tier": "S1",
+          "excerpt": "境外个人原兑换未用完的人民币兑回外汇，一般凭本人有效身份证件和原兑换水单，水单有效期24个月，另有小额例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "外币代兑点业务方向",
+        "Exchange agent transaction direction"
+      ]
+    },
+    {
+      "id": "cdx_s40.payments_tax_shopping.agent-receipt",
+      "domain": "payments_tax_shopping",
+      "subtopic": "agent_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "代兑点凭证与牌价",
+      "title_en": "Exchange agent receipts",
+      "summary_zh": "营业场所应公示银行授权标识及兑换牌价。兑换水单经签名盖章确认并加盖代兑业务用章，客户留一联。",
+      "summary_en": "Look for bank authorisation and posted rates. Keep the customer copy of the signed and stamped exchange slip.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "银行授权外币代兑点"
+        ],
+        "limitations": [
+          "不保证特定汇率"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核牌价",
+        "留水单"
+      ],
+      "actionable_steps_en": [
+        "Check rates",
+        "Keep the receipt"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证特定汇率"
+      ],
+      "structured_facts": {
+        "scope": "银行授权外币代兑点",
+        "details": [
+          "营业场所应公示银行授权标识及兑换牌价",
+          "兑换水单经签名盖章确认并加盖代兑业务用章，客户留一联"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/beijing/file/file/20250901/866a2544656343c2b94ff2480ac527df.pdf#page=2",
+          "publisher": "国家外汇管理局北京分局",
+          "tier": "S1",
+          "excerpt": "营业场所应公示银行授权标识及兑换牌价。兑换水单经签名盖章确认并加盖代兑业务用章，客户留一联。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "代兑点凭证与牌价",
+        "Exchange agent receipts"
+      ]
+    },
+    {
+      "id": "cdx_s40.payments_tax_shopping.machine-cash",
+      "domain": "payments_tax_shopping",
+      "subtopic": "machine_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "自助兑换机方向及上限",
+      "title_en": "Self-service exchange machine limits",
+      "summary_zh": "仅外币现钞单向兑人民币现钞。每人每天不超过等值5000元人民币。",
+      "summary_en": "The machine only converts foreign notes to RMB cash, up to RMB 5,000 equivalent per person per day.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "银行自助外币兑换机"
+        ],
+        "limitations": [
+          "不套用银行卡ATM取现"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核设备标识",
+        "查支持币种"
+      ],
+      "actionable_steps_en": [
+        "Check the machine",
+        "Verify currencies"
+      ],
+      "pitfalls_or_warnings": [
+        "不套用银行卡ATM取现"
+      ],
+      "structured_facts": {
+        "scope": "银行自助外币兑换机",
+        "details": [
+          "仅外币现钞单向兑人民币现钞",
+          "每人每天不超过等值5000元人民币"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/beijing/file/file/20250901/866a2544656343c2b94ff2480ac527df.pdf#page=2",
+          "publisher": "国家外汇管理局北京分局",
+          "tier": "S1",
+          "excerpt": "仅外币现钞单向兑人民币现钞。每人每天不超过等值5000元人民币。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "自助兑换机方向及上限",
+        "Self-service exchange machine limits"
+      ]
+    },
+    {
+      "id": "cdx_s40.payments_tax_shopping.yantai-port",
+      "domain": "payments_tax_shopping",
+      "subtopic": "yantai_service",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "烟台港客运站兑换",
+      "title_en": "Yantai port exchange counter",
+      "summary_zh": "上海汇元通烟台第三分公司在烟台港客运站国际售票厅。地址为芝罘区海港路22号。",
+      "summary_en": "The directory places Huiyuantong’s third branch in the international ticket hall at 22 Haigang Road.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "山东外汇局2026年9月底名录"
+        ],
+        "limitations": [
+          "非机场柜台，币种待核"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核客运站",
+        "查营业时间"
+      ],
+      "actionable_steps_en": [
+        "Locate the passenger terminal",
+        "Check hours"
+      ],
+      "pitfalls_or_warnings": [
+        "非机场柜台，币种待核"
+      ],
+      "structured_facts": {
+        "scope": "山东外汇局2026年9月底名录",
+        "details": [
+          "上海汇元通烟台第三分公司在烟台港客运站国际售票厅",
+          "地址为芝罘区海港路22号"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/shandong/file/file/20261008/dffb6a762a104e469558d2b4863fc3d5.pdf#page=1",
+          "publisher": "国家外汇管理局山东省分局",
+          "tier": "S1",
+          "excerpt": "上海汇元通烟台第三分公司在烟台港客运站国际售票厅。地址为芝罘区海港路22号。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "烟台港客运站兑换",
+        "Yantai port exchange counter"
+      ]
+    },
+    {
+      "id": "cdx_s40.payments_tax_shopping.yantai-air",
+      "domain": "payments_tax_shopping",
+      "subtopic": "yantai_service",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "烟台蓬莱机场两层兑换",
+      "title_en": "Yantai airport exchange floors",
+      "summary_zh": "蓬莱机场T2一层列L1-HBDH001。三层列L3-HBDH002。",
+      "summary_en": "Penglai T2 lists L1-HBDH001 on floor one and L3-HBDH002 on floor three.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "山东外汇局2026年9月底名录"
+        ],
+        "limitations": [
+          "不推断安检内外"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核航站楼",
+        "查柜台开放状态"
+      ],
+      "actionable_steps_en": [
+        "Check the terminal",
+        "Verify opening"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断安检内外"
+      ],
+      "structured_facts": {
+        "scope": "山东外汇局2026年9月底名录",
+        "details": [
+          "蓬莱机场T2一层列L1-HBDH001",
+          "三层列L3-HBDH002"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/shandong/file/file/20261008/dffb6a762a104e469558d2b4863fc3d5.pdf#page=1",
+          "publisher": "国家外汇管理局山东省分局",
+          "tier": "S1",
+          "excerpt": "蓬莱机场T2一层列L1-HBDH001。三层列L3-HBDH002。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "烟台蓬莱机场两层兑换",
+        "Yantai airport exchange floors"
+      ]
+    },
+    {
+      "id": "cdx_s40.payments_tax_shopping.kunming-arrival",
+      "domain": "payments_tax_shopping",
+      "subtopic": "kunming_service",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "昆明长水国际到达兑换",
+      "title_en": "Kunming arrival exchange outlets",
+      "summary_zh": "通济隆国际到达店列B1A013。宇鑫昆明第一分公司列T1国际到达大厅B1AL11。",
+      "summary_en": "Travelex is listed at B1A013 and the Yuxin branch at B1AL11 in the T1 international arrivals hall.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "云南外汇局2026年5月22日名录"
+        ],
+        "limitations": [
+          "名录不保证实时营业"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核运营方",
+        "先问币种"
+      ],
+      "actionable_steps_en": [
+        "Verify the operator",
+        "Ask about currencies"
+      ],
+      "pitfalls_or_warnings": [
+        "名录不保证实时营业"
+      ],
+      "structured_facts": {
+        "scope": "云南外汇局2026年5月22日名录",
+        "details": [
+          "通济隆国际到达店列B1A013",
+          "宇鑫昆明第一分公司列T1国际到达大厅B1AL11"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/yunnan/file/file/20260522/146f5b147241480d91f61bf4d2f9b763.pdf#page=1",
+          "publisher": "国家外汇管理局云南省分局",
+          "tier": "S1",
+          "excerpt": "通济隆国际到达店列B1A013。宇鑫昆明第一分公司列T1国际到达大厅B1AL11。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "昆明长水国际到达兑换",
+        "Kunming arrival exchange outlets"
+      ]
+    }
+  ]
+}

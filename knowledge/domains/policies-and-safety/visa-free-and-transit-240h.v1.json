@@ -8,7 +8,9 @@
       "id": "policies_safety.visa.unilateral-50-countries-30d",
       "domain": "policies_safety",
       "subtopic": "visa_unilateral",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -56,8 +58,18 @@
         "stay_count_starts": "day_after_entry",
         "valid_until_49_countries": "2028-12-31",
         "passport_type_required": "ordinary_passport",
-        "permitted_purposes": ["business", "tourism", "family_friends_visit", "exchanges", "transit"],
-        "excluded_purposes": ["work", "study", "journalism"],
+        "permitted_purposes": [
+          "business",
+          "tourism",
+          "family_friends_visit",
+          "exchanges",
+          "transit"
+        ],
+        "excluded_purposes": [
+          "work",
+          "study",
+          "journalism"
+        ],
         "official_hotline": "12367"
       },
       "sources": [
@@ -87,13 +99,19 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["eligible_country_count", "valid_until_49_countries"]
+      "needs_recheck_fields": [
+        "eligible_country_count",
+        "valid_until_49_countries"
+      ],
+      "dual_verified": true
     },
     {
       "id": "policies_safety.visa.uk-canada-2026-and-purpose-boundaries",
       "domain": "policies_safety",
       "subtopic": "visa_unilateral",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -131,7 +149,10 @@
         "切勿持英国紧急旅行证件（ETD）或临时护照默认走免签，须提前确认领馆与边检要求。"
       ],
       "structured_facts": {
-        "countries": ["GB", "CA"],
+        "countries": [
+          "GB",
+          "CA"
+        ],
         "valid_from": "2026-02-17",
         "valid_until": "2028-12-31",
         "max_stay_days": 30,
@@ -158,29 +179,33 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["valid_until"]
+      "needs_recheck_fields": [
+        "valid_until"
+      ]
     },
     {
       "id": "policies_safety.visa.transit-240h-57-countries-core",
       "domain": "policies_safety",
       "subtopic": "visa_transit_240h",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "57 国 240 小时（10 天）过境免签政策核心条件",
       "title_en": "57-Country 240-Hour (10-Day) Visa-Free Transit Policy Core Rules",
-      "summary_zh": "国家移民管理局现对包括美国、加拿大、英国、欧盟多国、俄罗斯、澳大利亚、新西兰、日韩、新加坡、印度尼西亚、吉尔吉斯斯坦、越南等在内的 57 国持有效国际旅行证件人员实施 240 小时（10 天）过境免签。旅客须持 240 小时内已确定日期及行程的前往第三国（地区）的联程客票，从 24 省 65 个开放口岸任一口岸免签入境，在规定允许停留区域内跨省停留活动，停留时间自入境次日零时起算。",
-      "summary_en": "China's National Immigration Administration grants 240-hour (10-day) visa-free transit to citizens of 57 countries (including the US, Canada, UK, most European states, Australia, New Zealand, Japan, South Korea, Singapore, Indonesia, Kyrgyzstan, and Vietnam). Eligible travelers must hold a valid passport and a confirmed onward ticket (date and seat/itinerary fixed) to a third country or region departing within 240 hours, entering through any of 65 open ports in 24 provinces and traveling across permitted areas. The 240-hour clock begins at 00:00 on the day following entry.",
+      "summary_zh": "国家移民管理局现对包括美国、加拿大、英国、欧盟多国、俄罗斯、澳大利亚、新西兰、日韩、新加坡、印度尼西亚、吉尔吉斯斯坦、越南等在内的 57 国持本人有效普通护照人员实施 240 小时（10 天）过境免签。旅客须持 240 小时内已确定日期及行程的前往第三国（地区）的联程客票，从 24 省 65 个开放口岸任一口岸免签入境，在规定允许停留区域内跨省停留活动，停留时间自入境次日零时起算。",
+      "summary_en": "China's National Immigration Administration grants 240-hour (10-day) visa-free transit to citizens of 57 countries (including the US, Canada, UK, most European states, Australia, New Zealand, Japan, South Korea, Singapore, Indonesia, Kyrgyzstan, and Vietnam). Eligible travelers must hold a valid ordinary passport and a confirmed onward ticket (date and seat/itinerary fixed) to a third country or region departing within 240 hours, entering through any of 65 open ports in 24 provinces and traveling across permitted areas. The 240-hour clock begins at 00:00 on the day following entry.",
       "applicability": {
-        "who": "57 个适用过境免签国家的普通护照（有效国际旅行证件）持有人，尤其适用于不在 50 国单方面免签内的旅客（如美国、墨西哥、印尼、捷克、立陶宛等）",
+        "who": "57个适用国家的普通护照持有人，拟从中国过境前往第三国或地区。",
         "when": "长期实施（具体名单与口岸以 NIA 最新公告为准）",
         "conditions": [
-          "本人有效护照须符合最低有效期要求（通常建议不少于 3 个月，并以航司 TIMATIC 核验为准）",
-          "必须持有 240 小时内已确定日期及座位的联程客票（机票、船票或跨境车票）前往第三国或地区",
+          "本人须持有效普通护照，出行前核实剩余有效期要求。",
+          "须持240小时内前往第三国或地区的联程客票，日期、行程和座位已确认。",
           "必须从 24 省 65 个适用口岸入境，并在规定允许区域内活动与离境"
         ],
         "limitations": [
@@ -211,8 +236,18 @@
         "open_ports_count": 65,
         "provinces_count": 24,
         "cross_province_travel_allowed": true,
-        "permitted_purposes": ["tourism", "business", "visits", "family_visits"],
-        "excluded_purposes": ["work", "study", "journalism"]
+        "permitted_purposes": [
+          "tourism",
+          "business",
+          "visits",
+          "family_visits"
+        ],
+        "excluded_purposes": [
+          "work",
+          "study",
+          "journalism"
+        ],
+        "required_document": "Valid ordinary passport"
       },
       "sources": [
         {
@@ -235,13 +270,19 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["eligible_country_count", "open_ports_count"]
+      "needs_recheck_fields": [
+        "eligible_country_count",
+        "open_ports_count"
+      ],
+      "dual_verified": true
     },
     {
       "id": "policies_safety.visa.transit-240h-65-ports-and-6-province-limits",
       "domain": "policies_safety",
       "subtopic": "visa_transit_240h",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -282,7 +323,14 @@
       "structured_facts": {
         "provinces_count": 24,
         "ports_count": 65,
-        "partial_area_provinces": ["Shanxi", "Heilongjiang", "Jiangxi", "Guangxi", "Sichuan", "Yunnan"],
+        "partial_area_provinces": [
+          "Shanxi",
+          "Heilongjiang",
+          "Jiangxi",
+          "Guangxi",
+          "Sichuan",
+          "Yunnan"
+        ],
         "cross_province_within_permitted_areas": true,
         "exit_port_can_differ_from_entry_port": true
       },
@@ -307,13 +355,19 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["ports_count", "partial_area_provinces"]
+      "needs_recheck_fields": [
+        "ports_count",
+        "partial_area_provinces"
+      ],
+      "dual_verified": true
     },
     {
       "id": "policies_safety.visa.transit-240h-a-cn-a-denied-boarding-redline",
       "domain": "policies_safety",
       "subtopic": "visa_transit_240h",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -380,13 +434,16 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "dual_verified": true
     },
     {
       "id": "policies_safety.visa.transit-24h-direct-all-ports",
       "domain": "policies_safety",
       "subtopic": "visa_transit_240h",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -441,7 +498,9 @@
       "id": "policies_safety.visa.nia-online-arrival-card-and-scam-warning",
       "domain": "policies_safety",
       "subtopic": "visa_arrival_card",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -481,8 +540,15 @@
       "structured_facts": {
         "official_fee_cny": 0,
         "official_web_url": "https://s.nia.gov.cn/ArrivalCardFillingPC/",
-        "official_mobile_channels": ["NIA 12367 App", "NIA 12367 WeChat Mini-Program", "NIA 12367 Alipay Mini-Program"],
-        "on_site_fallbacks": ["free self-service smart kiosks", "paper arrival cards"],
+        "official_mobile_channels": [
+          "NIA 12367 App",
+          "NIA 12367 WeChat Mini-Program",
+          "NIA 12367 Alipay Mini-Program"
+        ],
+        "on_site_fallbacks": [
+          "free self-service smart kiosks",
+          "paper arrival cards"
+        ],
         "payment_ever_required": false
       },
       "sources": [
@@ -506,7 +572,9 @@
       "id": "policies_safety.visa.accommodation-registration-24h-and-online",
       "domain": "policies_safety",
       "subtopic": "visa_accommodation_registration",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -549,7 +617,11 @@
         "hotel_auto_registers": true,
         "non_hotel_self_or_host_must_register": true,
         "max_fine_cny": 2000,
-        "online_channels": ["https://s.nia.gov.cn/", "NIA 12367 App", "NIA 12367 WeChat/Alipay Mini-Program"],
+        "online_channels": [
+          "https://s.nia.gov.cn/",
+          "NIA 12367 App",
+          "NIA 12367 WeChat/Alipay Mini-Program"
+        ],
         "offline_channel": "Local Public Security Bureau Police Station (派出所)"
       },
       "sources": [
@@ -573,13 +645,18 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "dual_verified": true
     },
     {
       "id": "policies_safety.visa.hainan-81-countries-30d-and-hk-macao-144h",
       "domain": "policies_safety",
       "subtopic": "visa_regional_hainan_cruise",
-      "cities": ["hainan", "sanya", "haikou"],
+      "cities": [
+        "hainan",
+        "sanya",
+        "haikou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -624,7 +701,15 @@
         "latest_expansion_effective_date": "2026-12-18",
         "can_airport_24h_transfer_effective_date": "2027-02-01",
         "hainan_individual_max_stay_days": 30,
-        "hainan_individual_purposes": ["tourism", "business_trade", "visits", "family_visits", "medical", "exhibitions", "sports"],
+        "hainan_individual_purposes": [
+          "tourism",
+          "business_trade",
+          "visits",
+          "family_visits",
+          "medical",
+          "exhibitions",
+          "sports"
+        ],
         "hainan_hk_macao_group_max_stay_hours": 144,
         "hainan_hk_macao_group_min_size": 2,
         "geographic_restriction": "Hainan Province only",
@@ -666,7 +751,18 @@
       "id": "policies_safety.visa.cruise-ship-tour-group-15d-13-ports",
       "domain": "policies_safety",
       "subtopic": "visa_regional_hainan_cruise",
-      "cities": ["shanghai", "tianjin", "guangzhou", "shenzhen", "xiamen", "qingdao", "dalian", "sanya", "haikou", "beijing"],
+      "cities": [
+        "shanghai",
+        "tianjin",
+        "guangzhou",
+        "shenzhen",
+        "xiamen",
+        "qingdao",
+        "dalian",
+        "sanya",
+        "haikou",
+        "beijing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -707,8 +803,19 @@
         "china_registered_agency_required": true,
         "designated_cruise_port_cities_count": 13,
         "designated_cruise_port_cities": [
-          "Tianjin", "Dalian", "Shanghai", "Lianyungang", "Wenzhou", "Zhoushan",
-          "Xiamen", "Qingdao", "Guangzhou", "Shenzhen", "Beihai", "Haikou", "Sanya"
+          "Tianjin",
+          "Dalian",
+          "Shanghai",
+          "Lianyungang",
+          "Wenzhou",
+          "Zhoushan",
+          "Xiamen",
+          "Qingdao",
+          "Guangzhou",
+          "Shenzhen",
+          "Beihai",
+          "Haikou",
+          "Sanya"
         ],
         "permitted_area": "Coastal provinces/autonomous regions/municipalities plus Beijing"
       },
@@ -733,7 +840,18 @@
       "id": "policies_safety.visa.regional-asean-xishuangbanna-and-guangdong-144h",
       "domain": "policies_safety",
       "subtopic": "visa_regional_hainan_cruise",
-      "cities": ["xishuangbanna", "guangzhou", "shenzhen", "zhuhai", "foshan", "dongguan", "zhongshan", "jiangmen", "huizhou", "zhaoqing"],
+      "cities": [
+        "xishuangbanna",
+        "guangzhou",
+        "shenzhen",
+        "zhuhai",
+        "foshan",
+        "dongguan",
+        "zhongshan",
+        "jiangmen",
+        "huizhou",
+        "zhaoqing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -771,7 +889,11 @@
         "xishuangbanna_asean_effective_date": "2025-02-10",
         "xishuangbanna_asean_countries_count": 10,
         "xishuangbanna_max_stay_days": 6,
-        "xishuangbanna_ports": ["Xishuangbanna Gasa International Airport", "Mohan Railway Port", "Mohan Highway Port"],
+        "xishuangbanna_ports": [
+          "Xishuangbanna Gasa International Airport",
+          "Mohan Railway Port",
+          "Mohan Highway Port"
+        ],
         "guangdong_hk_macao_group_max_stay_hours": 144,
         "group_in_group_out_required": true
       },
@@ -790,13 +912,17 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["guangdong_hk_macao_group_max_stay_hours"]
+      "needs_recheck_fields": [
+        "guangdong_hk_macao_group_max_stay_hours"
+      ]
     },
     {
       "id": "policies_safety.visa.stay-calculation-extension-and-overstay",
       "domain": "policies_safety",
       "subtopic": "visa_stay_overstay",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -867,7 +993,11 @@
       "id": "policies_safety.visa.west-kowloon-co-location-immigration",
       "domain": "policies_safety",
       "subtopic": "visa_rail_co_location",
-      "cities": ["hongkong", "shenzhen", "guangzhou"],
+      "cities": [
+        "hongkong",
+        "shenzhen",
+        "guangzhou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -931,7 +1061,13 @@
       "id": "policies_safety.visa.community-twov-airline-checkin-and-hk-macao-loop",
       "domain": "policies_safety",
       "subtopic": "visa_community_tips",
-      "cities": ["national", "hongkong", "beijing", "shanghai", "guangzhou"],
+      "cities": [
+        "national",
+        "hongkong",
+        "beijing",
+        "shanghai",
+        "guangzhou"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -972,7 +1108,11 @@
         "recommended_extra_checkin_minutes": 60,
         "recommended_arrival_buffer_minutes": 90,
         "common_bottleneck": "Outstation airline check-in staff unfamiliar with TIMATIC TWOV rules",
-        "key_documents_to_print": ["Confirmed onward ticket with ticket number", "First-night hotel reservation", "NIA English 240h TWOV notice"]
+        "key_documents_to_print": [
+          "Confirmed onward ticket with ticket number",
+          "First-night hotel reservation",
+          "NIA English 240h TWOV notice"
+        ]
       },
       "sources": [
         {

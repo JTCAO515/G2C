@@ -1062,43 +1062,41 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "medium",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
       "title_zh": "外籍旅客在华短期轮椅借用、城市专业租借中心与酒店借用核实规则",
       "title_en": "Short-Term Wheelchair Borrowing, Urban Equipment Centers (e.g. Shanghai Hub) & Hotel Loan Verification",
-      "summary_zh": "中国主要国际机场、高铁站与 5A 级国有景区/国家一级博物馆均配备免费场内轮椅借用（限于场馆/站区内部使用，须原址或指定口归还）；若需跨景点多日随行使用，上海已在虹口区曲阳路启用全国首家一站式轮椅服务中心提供展示、租赁、维修与智能电动轮椅体验，其余城市则需提前通过正规康养租借渠道或中高星酒店礼宾核实短期借用。",
-      "summary_en": "Major Chinese airports, rail stations, 5A public attractions, and top museums offer free on-site wheelchairs (for within-venue use only). For multi-day citywide mobility, Shanghai has launched China's first one-stop wheelchair service center on Quyang Road (Hongkou District) providing rentals, repairs, and smart electric models; in other cities, travelers should arrange folding chairs from home or confirm temporary hotel loans in advance.",
+      "summary_zh": "颐和园六个门区及东宫门游客服务中心提供免费轮椅借用，押金500元，数量有限。上海虹口区曲阳路轮椅服务中心试运营时提供租赁与维修。其他场馆、交通枢纽和酒店需分别确认。",
+      "summary_en": "The Summer Palace offers free wheelchair loans at six gates and the East Palace Gate visitor center, with a CNY 500 deposit and limited stock. Shanghai’s Quyang Road center in Hongkou reported rentals and repairs during trial operations. Verify other venues, transport hubs and hotels separately.",
       "applicability": {
         "who": "未自带轮椅但在华旅途中临时需要短期借用、租用或维修轮椅的旅客",
         "when": "全年适用（各场馆与服务中心营业时间以当日公告为准）",
         "conditions": [
-          "景区、博物馆、车站与机场的免费轮椅通常不可带离本场馆或本客运站范围，且节假日高峰期先到先得",
-          "办理场馆借用或城市租赁通常须出示本人有效护照原件并按规定缴纳押金"
+          "核实证件、费用、押金、库存和归还点。"
         ],
         "limitations": [
-          "多数景区免费轮椅为标准型手推钢架轮椅，尺寸不可定制且推感偏重，对体格较大或需特定坐垫支撑的旅客舒适度有限",
-          "非上海等试点城市缺乏统一的面向外籍散客的英文轮椅日租平台，自带贴合体型的轻型折叠椅最为稳妥"
+          "不同场馆及供应商服务范围各异。"
         ]
       },
       "actionable_steps_zh": [
-        "如旅客全程高度依赖轮椅，强烈建议从母国自带贴合个人尺寸的轻便折叠轮椅（航空按特殊辅具免计入常规托运限额，高铁折叠轮椅亦免计入 20 千克限额）。",
-        "若仅在故宫、颐和园、兵马俑等超大园区需要临时轮椅，入园第一时间凭护照至游客服务中心办理免费借用，切忌走到园区中段体力透支后再返回借椅。",
-        "在上海停留且需要多日租赁、维修或试乘智能轮椅的旅客，可前往虹口区曲阳路一站式轮椅服务中心咨询。",
-        "入住中高星级品牌酒店前提前邮件询问礼宾部是否可预留馆内免费轮椅供酒店及周边短途使用。"
+        "自带轮椅前向承运人核对尺寸、电池及托运要求。",
+        "颐和园可用现金或电子支付押金，先核实借还地点。",
+        "向上海曲阳路中心核实营业状态及租期。",
+        "向酒店询问轮椅预留、费用与使用范围。"
       ],
       "actionable_steps_en": [
-        "If wheelchair use is continuous, bring your own properly fitted lightweight folding chair from home (airlines carry personal mobility aids outside standard baggage allowance, and China Railway exempts folding wheelchairs from the 20 kg limit).",
-        "If only needed for sprawling landmarks (Forbidden City, Summer Palace, Terracotta Warriors), borrow a free chair immediately at the entrance visitor center with your passport before fatigue sets in.",
-        "In Shanghai, travelers needing multi-day rental, maintenance, or repair can visit the one-stop wheelchair service center on Quyang Road, Hongkou District.",
-        "Email upscale/international hotel concierges ahead of arrival to check whether an in-house loaner wheelchair can be reserved."
+        "Ask the carrier about size, battery and baggage requirements before bringing a wheelchair.",
+        "The Summer Palace accepts cash or electronic deposits. Check pickup and return points.",
+        "Confirm operating status and rental duration with the Quyang Road center.",
+        "Ask your hotel about reservations, charges and permitted use."
       ],
       "pitfalls_or_warnings": [
         "部分大型景区（如颐和园、故宫）多个门区相距甚远，借用前必须明确是否允许“南门借、北门还”，避免游览结束时不得不折返归还轮椅取回押金。",
-        "自带电动轮椅登机前须核查电池类型（干电池/防漏液电池/锂电池额定瓦时数），提前至少 48 小时向承运航司申报批准。"
+        "电动轮椅提前向承运人核对申报时限及电池要求。"
       ],
       "structured_facts": {
-        "venue_wheelchairs_take_offsite_allowed": false,
+        "venue_wheelchairs_take_offsite_allowed": null,
         "shanghai_one_stop_center_district": "上海市虹口区曲阳路",
         "shanghai_one_stop_center_services": [
           "展示",
@@ -1108,31 +1106,28 @@
           "改装"
         ],
         "shanghai_center_foreign_passport_rental_deposit_cny": null,
-        "nationwide_standardized_english_rental_chain": false
+        "nationwide_standardized_english_rental_chain": null,
+        "summer_palace_deposit_cny": 500
       },
       "sources": [
         {
           "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260508/5eaf714728784a0dbcbd5976b1b51152.html",
-          "publisher": "上海市人民政府官方英文网（english.shanghai.gov.cn）",
+          "publisher": "上海市政府",
           "tier": "S1",
-          "excerpt": "2026 年 5 月发布：上海虹口区曲阳路开设全国首家一站式轮椅服务中心，提供展示、租借、维修与改装服务。"
-        },
-        {
-          "url": "https://kyfw.12306.cn/otn/gonggao/gsgxdp.html",
-          "publisher": "中国铁路 12306 官网",
-          "tier": "S1",
-          "excerpt": "明确行动不便旅客自带折叠轮椅乘火车免费携带且不计入免费携带品限额。"
+          "excerpt": "虹口区曲阳路中心试运营，提供展示、销售、租赁、维修与改装。"
         },
         {
           "url": "https://www.summerpalace.net.cn/single/detail/508.html",
-          "publisher": "北京市颐和园管理处官网",
+          "publisher": "颐和园",
           "tier": "S1",
-          "excerpt": "示例说明 5A 景区各门区轮椅免费借用、押金及先到先得机制。"
+          "excerpt": "六个门区及东宫门游客服务中心免费借用，押金500元，数量有限。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "shanghai_center_foreign_passport_rental_deposit_cny"
+        "shanghai_center_foreign_passport_rental_deposit_cny",
+        "venue_wheelchairs_take_offsite_allowed",
+        "shanghai_center_current_operations"
       ]
     },
     {
@@ -1145,67 +1140,68 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "外籍行动不便旅客高铁站进站通道、护照核验与人工宽闸机实操",
-      "title_en": "Foreign Mobility-Impaired Rail Passengers — Station Entry, Passport Verification & Wide Manual Gates",
-      "summary_zh": "中国高铁站全面实行电子客票实名核验。外籍行动不便或轮椅旅客无需打印纸质车票即可进站，但部分仅识别中国二代身份证的常规窄闸机无法供轮椅与外国护照直接通行；须直接走各进站口与检票口最侧边的「人工检票/护照及无障碍宽通道」，并提前 45–60 分钟到站完成安检与候车直梯转乘。",
-      "summary_en": "China's high-speed rail stations use paperless e-tickets, so foreign mobility-impaired passengers do not need printed tickets to board. However, standard narrow turnstiles often cannot accommodate wheelchairs or non-chip foreign passports; travelers should head directly to the staffed 'Manual / Passport & Wide Accessible Lane' at every entrance and boarding gate, arriving 45–60 minutes early for security and elevator access.",
+      "title_zh": "外籍行动不便旅客铁路人工通道与重点服务预约",
+      "title_en": "Railway Manual Checks and Assistance for Foreign Travelers",
+      "summary_zh": "凭外国护照购票时按12306进出站公告持购票证件原件走人工通道。轮椅旅客请向车站核实无障碍路线，符合条件可申请特殊重点旅客服务。",
+      "summary_en": "For tickets purchased with a foreign passport, present the original at the staffed channel under 12306 entry and exit guidance. Ask the station for an accessible route. Eligible wheelchair users can request assistance.",
       "applicability": {
         "who": "持外国护照在中国境内乘坐高铁或普速列车的轮椅使用者、拄拐及行动不便旅客",
         "when": "全年全国铁路客运站运营时段",
         "conditions": [
-          "乘车前须确保外国护照已在 12306 App 在线或车站人工窗口完成实名身份核验并绑定有效电子客票",
-          "进站核验、安检、候车检票及出站均须随身携带有效护照原件"
+          "持有效车票和购票证件原件。",
+          "轮椅服务面向因病因残行动不便且有服务需求者。"
         ],
         "limitations": [
-          "中国特大型高铁枢纽（如北京南站、上海虹桥站、广州南站、成都东站）体量堪比机场，检票口通常在开车前 15–20 分钟开始检票、开车前 3–5 分钟停止检票",
-          "部分中小车站自动闸机尚不支持外籍护照识读，须主动前往人工通道"
+          "车站公布停止检票时间，现场临时申请视服务能力。"
         ]
       },
       "actionable_steps_zh": [
-        "乘车前在 12306 App 核对护照核验状态为“已通过（Verified）”并截图保存中文车次、车厢、座位号与检票口编号。",
-        "最迟在发车前 45–60 分钟抵达高铁站，避开窄型自助刷证闸机，直接向安检口工作人员示意护照与轮椅，走“爱心/人工/无障碍宽通道”优先核验与手检。",
-        "进入候车大厅后寻找重点旅客候车专区（常配低位座椅、饮水与无障碍卫生间），若已预约 12306 重点旅客服务，在开车前约 20–30 分钟由专人优先引导经直梯提前下至站台候车。",
-        "抵达目的站后在车厢内稍候片刻待大客流下完，再在工作人员协助下平稳下车并经站台直梯与人工宽闸机核验护照出站。"
+        "核实车次、购票证件及车站停止检票时间。",
+        "线上通过12306网站、App或热线最晚于乘车站开车前6小时申请；车站线下申请须提前60分钟到站提出。",
+        "按确认的会合点和时间联系工作人员，询问电梯和人工通道。",
+        "请工作人员协助乘降，按当地指引出站。"
       ],
       "actionable_steps_en": [
-        "Verify that your passport status shows 'Verified' in the 12306 app before travel, and screenshot your train number, coach, seat, and boarding gate in Chinese.",
-        "Arrive 45–60 minutes before departure; bypass narrow automated ID turnstiles and proceed directly to the staffed 'Care / Manual / Passport Wide Gate' for passport verification and hand-held security screening.",
-        "Wait in the Priority Passenger Waiting Area inside the concourse; if you reserved 12306 assistance, staff will escort you via elevator onto the platform 20–30 minutes before departure for early boarding.",
-        "At your destination, allow the initial rush to disembark, then exit via platform elevators and the staffed wide manual gate with your passport."
+        "Check your train, booking ID and station gate closing time.",
+        "Request assistance online or by 12306 hotline at least six hours before departure from your station. For an in-person station request, arrive and apply at least 60 minutes ahead.",
+        "Meet staff at the confirmed point and time. Ask about lifts and staffed lanes.",
+        "Request boarding and alighting assistance and follow station directions."
       ],
       "pitfalls_or_warnings": [
-        "切勿在发车前 15 分钟才抵达大型高铁站，外籍护照人工核验加直梯候梯极易因停止检票而误车。",
-        "自助取票机通常无法识读普通外国护照，如需报销凭证或人工改签须前往人工售票窗口。"
+        "申请时限不等同于统一到站要求。",
+        "临时申请或迟到时可能无法获得服务。"
       ],
       "structured_facts": {
         "paper_ticket_required_to_board": false,
-        "recommended_station_arrival_minutes_early": "45-60",
-        "gate_selection_rule": "人工/护照/无障碍宽通道（Manual / Passport & Wide Accessible Lane）",
-        "typical_gate_close_minutes_before_departure": "3-5",
+        "recommended_station_arrival_minutes_early": null,
+        "gate_selection_rule": "外国护照原件走人工通道，现场确认无障碍路线",
+        "typical_gate_close_minutes_before_departure": null,
         "all_stations_passport_egate_compatible": false,
-        "station_priority_waiting_zone_english_signage_uniform": null
+        "station_priority_waiting_zone_english_signage_uniform": null,
+        "assistance_request_hours_online": 6,
+        "station_request_minutes_before_departure": 60
       },
       "sources": [
         {
           "url": "https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html",
-          "publisher": "中国铁路 12306 官网",
+          "publisher": "中国铁路12306",
           "tier": "S1",
-          "excerpt": "明确重点旅客优先安检、优先验证、优先检票及直梯引导乘降机制。"
+          "excerpt": "特殊重点旅客线上申请须不晚于开车前6小时，线下车站申请须开车前60分钟到站提出。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/enterAndExit.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "非所列可识读证件凭购票证件原件走人工通道；停止检票时间看车站公告。"
         },
         {
           "url": "https://wb.beijing.gov.cn/home/index/wsjx/202401/t20240115_3535596.html",
           "publisher": "北京市人民政府外事办公室官网",
           "tier": "S1",
           "excerpt": "说明外籍旅客持外国护照在 12306 实名核验、购票与乘车核验官方流程。"
-        },
-        {
-          "url": "https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635102.html",
-          "publisher": "北京市人民政府官方英文网（english.beijing.gov.cn）",
-          "tier": "S1",
-          "excerpt": "外籍人士在华使用 12306 英文平台购票、护照身份认证及铁路出行官方指南。"
         }
       ],
       "conflicts": [],

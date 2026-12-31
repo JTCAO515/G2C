@@ -1,0 +1,485 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave93-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h94.transport.hangzhou-link",
+      "domain": "transport",
+      "subtopic": "hangzhou_link",
+      "cities": [
+        "shaoxing",
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "绍兴｜从杭州换乘地铁要不要另买票",
+      "title_en": "Hangzhou to Shaoxing Metro: tickets and interchange",
+      "summary_zh": "杭州5号线在姑娘桥衔接绍兴1号线。杭州地铁规则列一票通乘、分段计价，绍兴段按绍兴票务规则处理。",
+      "summary_en": "Hangzhou Line 5 connects with Shaoxing Line 1 at Guniangqiao. One ticket covers the trip with fares calculated by segment. Shaoxing rules apply locally.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "绍兴"
+        ],
+        "limitations": [
+          "不推断所有支付工具均通用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "认准姑娘桥换乘标识。",
+        "在绍兴段有票务疑问时问当地站员。"
+      ],
+      "actionable_steps_en": [
+        "Follow interchange signs at Guniangqiao.",
+        "Ask Shaoxing staff about ticket issues there."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断所有支付工具均通用。"
+      ],
+      "structured_facts": {
+        "transfer": "姑娘桥",
+        "fare": "分段计价",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zjic.zj.gov.cn/ywdh/shjs/202611/t20261123_7847270.shtml",
+          "publisher": "浙江省经济信息中心",
+          "tier": "S1",
+          "excerpt": "杭州5号线在姑娘桥衔接绍兴1号线。杭州地铁规则列一票通乘、分段计价，绍兴段按绍兴票务规则处理。"
+        },
+        {
+          "url": "https://www.hhtz.gov.cn/art/2025/7/15/art_1486030_59077300.html",
+          "publisher": "杭州高新区管委会",
+          "tier": "S1",
+          "excerpt": "杭州5号线在姑娘桥衔接绍兴1号线。杭州地铁规则列一票通乘、分段计价，绍兴段按绍兴票务规则处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "transfer",
+        "fare"
+      ]
+    },
+    {
+      "id": "cdx_h94.transport.airport-bus",
+      "domain": "transport",
+      "subtopic": "airport_bus",
+      "cities": [
+        "shaoxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "绍兴｜萧山机场巴士能在柯桥下车吗",
+      "title_en": "Hangzhou airport coach to Keqiao or Shaoxing",
+      "summary_zh": "2026年4月机场巴士表列绍兴客运中心，中途停柯桥航站楼。机场至绍兴票价栏40元，备注写30元，柯桥实际票价另核。",
+      "summary_en": "The April 2026 coach listing names Shaoxing Passenger Centre and a stop at Keqiao terminal. The fare column shows CNY 40 and the notes show CNY 30. Confirm the fare for Keqiao.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "绍兴"
+        ],
+        "limitations": [
+          "不把不同金额当作同一站点的确定价格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票前核对下车站及对应票价。",
+        "回程向当地客运中心或柯桥航站楼确认。"
+      ],
+      "actionable_steps_en": [
+        "Verify the destination and fare before paying.",
+        "Ask the local coach centre or Keqiao terminal about return times."
+      ],
+      "pitfalls_or_warnings": [
+        "不把不同金额当作同一站点的确定价格。"
+      ],
+      "structured_facts": {
+        "destination": "绍兴客运中心",
+        "stop": "柯桥航站楼",
+        "official_only": true,
+        "partner_links": false,
+        "fare_column_cny": 40,
+        "note_cny": 30
+      },
+      "sources": [
+        {
+          "url": "https://www.hhtz.gov.cn/col/col1486038/art/2026/art_21f353ecf0a74375a2bdd37db3ad908a.html",
+          "publisher": "杭州高新区管委会",
+          "tier": "S1",
+          "excerpt": "2026年4月机场巴士表列绍兴客运中心为站点，途中停柯桥航站楼。表内机场至绍兴票价栏与备注金额不一致。"
+        }
+      ],
+      "conflicts": [
+        "机场至绍兴票价栏40元，备注30元，未明确各自适用站点。"
+      ],
+      "needs_recheck_fields": [
+        "destination",
+        "stop"
+      ]
+    },
+    {
+      "id": "cdx_h94.transport.station-shopping",
+      "domain": "transport",
+      "subtopic": "station_shopping",
+      "cities": [
+        "shangrila"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香格里拉站｜候车时能否买到当地特产",
+      "title_en": "Shangri-La station: local products before departure",
+      "summary_zh": "2024年丽香铁路周年报道介绍香格里拉站有农特产专营店，曾列青稞饼干、松茸酱等。",
+      "summary_en": "A 2024 report on the Lijiang–Shangri-La railway describes a local produce shop at Shangri-La station, with barley biscuits and matsutake sauce among the examples.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "香格里拉站"
+        ],
+        "limitations": [
+          "历史报道未列进站前后位置或现货。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到站先向站员确认商店位置和开放情况。",
+        "携带食品跨境前另查目的地规定。"
+      ],
+      "actionable_steps_en": [
+        "Ask station staff where the shop is and whether it is open.",
+        "Check destination rules separately before taking food across a border."
+      ],
+      "pitfalls_or_warnings": [
+        "历史报道未列进站前后位置或现货。"
+      ],
+      "structured_facts": {
+        "station": "香格里拉站",
+        "products": "青稞饼干、松茸酱",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ynxc.gov.cn/html/2024/focus_1126/3017506.html",
+          "publisher": "云南省委宣传部",
+          "tier": "S1",
+          "excerpt": "2024年丽香铁路周年报道介绍香格里拉站有农特产专营店，曾列青稞饼干、松茸酱等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "station",
+        "products"
+      ]
+    },
+    {
+      "id": "cdx_h94.transport.canyon",
+      "domain": "transport",
+      "subtopic": "canyon",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "张家界西站｜去大峡谷的定制专线经过哪里",
+      "title_en": "Zhangjiajie West to the Grand Canyon by coach",
+      "summary_zh": "湖南交通部门2024年介绍城区到大峡谷定制专线经过高铁西站、标志门、宝峰湖和黄龙洞，终点为大峡谷停车场。",
+      "summary_en": "The 2024 route notice lists the high-speed West Station, Landmark Gate, Baofeng Lake and Huanglong Cave before the Grand Canyon car park.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "张家界西站"
+        ],
+        "limitations": [
+          "经过某站不代表每班都可临时上车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向车站核对当日专线和上车点。",
+        "核实预约与中途停靠安排。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the route and boarding point at the station.",
+        "Check booking and intermediate stops."
+      ],
+      "pitfalls_or_warnings": [
+        "经过某站不代表每班都可临时上车。"
+      ],
+      "structured_facts": {
+        "route": "大峡谷城景定制专线",
+        "end": "大峡谷停车场",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jtt.hunan.gov.cn/jtt/xxgk/gzdt/szdt1/202405/t20240507_33294719.html",
+          "publisher": "湖南省交通运输厅",
+          "tier": "S1",
+          "excerpt": "湖南交通部门2024年介绍城区到大峡谷定制专线经过高铁西站、标志门、宝峰湖和黄龙洞，终点为大峡谷停车场。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "route",
+        "end"
+      ]
+    },
+    {
+      "id": "cdx_h94.transport.coach-rest",
+      "domain": "transport",
+      "subtopic": "coach_rest",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "张家界｜城景巴士驿站能候车和寄存吗",
+      "title_en": "Zhangjiajie coach service posts and luggage",
+      "summary_zh": "2025年交通部门介绍大峡谷、黄龙洞两处驿站已投用，提供候车、咨询及行李寄存。其他几处当时仅列后续安排。",
+      "summary_en": "A 2025 transport report lists operating posts at the Grand Canyon and Huanglong Cave for waiting, enquiries and luggage storage. Other sites were planned at that time.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "张家界"
+        ],
+        "limitations": [
+          "未核收费和保管时段，不外推至全部景点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问驿站能否接收行李。",
+        "确认取回时间和返程班次。"
+      ],
+      "actionable_steps_en": [
+        "Ask whether the post can take your bag.",
+        "Confirm collection time and your return bus."
+      ],
+      "pitfalls_or_warnings": [
+        "未核收费和保管时段，不外推至全部景点。"
+      ],
+      "structured_facts": {
+        "posts": "大峡谷、黄龙洞",
+        "service": "候车、寄存、咨询",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jtt.hunan.gov.cn/jtt/xxgk/gzdt/szdt1/202507/t20250717_33742280.html",
+          "publisher": "湖南省交通运输厅",
+          "tier": "S1",
+          "excerpt": "2025年交通部门介绍大峡谷、黄龙洞两处驿站已投用，提供候车、咨询及行李寄存。其他几处当时仅列后续安排。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "posts",
+        "service"
+      ]
+    },
+    {
+      "id": "cdx_h94.transport.xichong-buses",
+      "domain": "transport",
+      "subtopic": "xichong_buses",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳溪涌站｜大鹏所城、坝光和南澳如何选车",
+      "title_en": "Shenzhen Xichong: three buses into Dapeng",
+      "summary_zh": "地铁8号线溪涌站接驳公交中，E90通往坝光片区，E91去大鹏所城和较场尾，E92连接南澳水头沙、海贝湾及月亮湾。",
+      "summary_en": "At Shenzhen Metro Line 8 Xichong (溪涌站), take E90 for Baguang or E91 for Dapeng Fortress and Jiaochangwei. E92 serves Nan’ao, including Shuitousha, Haibei Bay and Moon Bay.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "深圳溪涌站"
+        ],
+        "limitations": [
+          "不保证全部班次停靠各景点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按具体景点选线路。",
+        "核对站牌与回程方向。"
+      ],
+      "actionable_steps_en": [
+        "Choose by destination.",
+        "Check the stop and return direction."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证全部班次停靠各景点。"
+      ],
+      "structured_facts": {
+        "E90": "坝光",
+        "E91": "大鹏所城、较场尾",
+        "E92": "南澳",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12624022.html",
+          "publisher": "深圳市人民政府",
+          "tier": "S1",
+          "excerpt": "地铁8号线溪涌站接驳公交中，E90通往坝光片区，E91去大鹏所城和较场尾，E92连接南澳水头沙、海贝湾及月亮湾。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "E90",
+        "E91",
+        "E92"
+      ]
+    },
+    {
+      "id": "cdx_h94.transport.xichong-night",
+      "domain": "transport",
+      "subtopic": "xichong_night",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳｜溪涌夜间快线两端末班如何分",
+      "title_en": "Shenzhen Xichong night bus: last departures",
+      "summary_zh": "2026年1月公告列新大公交总站最晚23:20发车，溪涌地铁站返程接驳最晚00:50。",
+      "summary_en": "The January 2026 notice lists 23:20 as the last departure from Xinda Bus Terminal and 00:50 from Xichong Metro Station.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "深圳"
+        ],
+        "limitations": [
+          "公交末班不代表还能赶上地铁。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实当晚的行车方向。",
+        "去市区另查地铁末班。"
+      ],
+      "actionable_steps_en": [
+        "Check the direction for your night of travel.",
+        "Verify the last metro separately."
+      ],
+      "pitfalls_or_warnings": [
+        "公交末班不代表还能赶上地铁。"
+      ],
+      "structured_facts": {
+        "xinda": "23:20",
+        "metro": "00:50",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://wtl.sz.gov.cn/lyfw/lyxw/content/post_12596346.html",
+          "publisher": "深圳市文化广电旅游体育局",
+          "tier": "S1",
+          "excerpt": "2026年1月公告列新大公交总站最晚23:20发车，溪涌地铁站返程接驳最晚00:50。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "xinda",
+        "metro"
+      ]
+    },
+    {
+      "id": "cdx_h94.transport.line13-first",
+      "domain": "transport",
+      "subtopic": "line13_first",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳地铁13号线｜往深圳湾方向的早班车",
+      "title_en": "Shenzhen Metro Line 13: early trains towards Shenzhen Bay",
+      "summary_zh": "2026年11月3日起，李松蓢站往深圳湾口岸方向首班提前至6:20，凤凰城站提前至6:30。",
+      "summary_en": "From 3 November 2026 the first train towards Shenzhen Bay Port was moved to 06:20 at Lisonglang and 06:30 at Fenghuangcheng.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "深圳地铁13号线"
+        ],
+        "limitations": [
+          "其他站点及反向首班另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对具体出发站和方向。",
+        "查看港铁深圳当天公告。"
+      ],
+      "actionable_steps_en": [
+        "Check your starting station and direction.",
+        "Review current MTR Shenzhen notices."
+      ],
+      "pitfalls_or_warnings": [
+        "其他站点及反向首班另查。"
+      ],
+      "structured_facts": {
+        "lisonglang": "06:20",
+        "fenghuangcheng": "06:30",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/ztfw/jtly/wyk_184755/content/mpost_13045688.html",
+          "publisher": "深圳市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年11月3日起，李松蓢站往深圳湾口岸方向首班提前至6:20，凤凰城站提前至6:30。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "lisonglang",
+        "fenghuangcheng"
+      ]
+    }
+  ]
+}

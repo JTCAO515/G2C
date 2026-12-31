@@ -1,0 +1,574 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave93-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a94.booking_rules.yz_canals_monday",
+      "domain": "booking_rules",
+      "subtopic": "yz_canals_monday",
+      "cities": [
+        "yangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "扬州中国大运河博物馆 周一和节假日参观",
+      "title_en": "Monday and holiday visits at China Grand Canal Museum in Yangzhou",
+      "summary_zh": "通常周一闭馆，遇国家法定节假日全天开放。周二至周日9至17时开放，16时停止入场。",
+      "summary_en": "The museum ordinarily closes on Mondays but opens on statutory holidays. Regular Tuesday-to-Sunday opening is 9 am to 5 pm, with last entry at 4 pm.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "周一和节假日参观",
+        "conditions": [
+          "扬州中国大运河博物馆 周一和节假日参观"
+        ],
+        "limitations": [
+          "假期临时开放安排另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通常周一闭馆，遇国家法定节假日全天开放。",
+        "周二至周日9至17时开放，16时停止入场。"
+      ],
+      "actionable_steps_en": [
+        "The museum ordinarily closes on Mondays but opens on statutory holidays.",
+        "Regular Tuesday-to-Sunday opening is 9 am to 5 pm, with last entry at 4 pm."
+      ],
+      "pitfalls_or_warnings": [
+        "假期临时开放安排另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "扬州中国大运河博物馆",
+        "venue_en": "China Grand Canal Museum in Yangzhou",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "扬州中国大运河博物馆 周一和节假日参观",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "regular_last_entry": "16:00",
+        "monday_holiday_exception": true
+      },
+      "sources": [
+        {
+          "url": "https://www.grandcanalmuseum.cn/canguan.html",
+          "publisher": "扬州中国大运河博物馆",
+          "tier": "S1",
+          "excerpt": "周一逢国家法定节假日全天开放"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "扬州中国大运河博物馆",
+        "China Grand Canal Museum in Yangzhou"
+      ]
+    },
+    {
+      "id": "cdx_a94.booking_rules.yz_canals_show",
+      "domain": "booking_rules",
+      "subtopic": "yz_canals_show",
+      "cities": [
+        "yangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "扬州中国大运河博物馆 常设展与水韵剧场",
+      "title_en": "Permanent galleries and theatre at China Grand Canal Museum in Yangzhou",
+      "summary_zh": "基本陈列及以馆藏为主的专题展览免费，市场化临展与展演另核。水韵剧场等展演请查博物馆官方微信公众号。",
+      "summary_en": "Permanent displays and collection-based exhibitions are free. Check separate terms for commercial exhibitions and shows. Check the museum’s WeChat account for Shuiyun Theatre and other performances.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "常设展与水韵剧场",
+        "conditions": [
+          "扬州中国大运河博物馆 常设展与水韵剧场"
+        ],
+        "limitations": [
+          "未列具体演出当期票价或场次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "基本陈列及以馆藏为主的专题展览免费，市场化临展与展演另核。",
+        "水韵剧场等展演请查博物馆官方微信公众号。"
+      ],
+      "actionable_steps_en": [
+        "Permanent displays and collection-based exhibitions are free. Check separate terms for commercial exhibitions and shows.",
+        "Check the museum’s WeChat account for Shuiyun Theatre and other performances."
+      ],
+      "pitfalls_or_warnings": [
+        "未列具体演出当期票价或场次。"
+      ],
+      "structured_facts": {
+        "venue_zh": "扬州中国大运河博物馆",
+        "venue_en": "China Grand Canal Museum in Yangzhou",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "扬州中国大运河博物馆 常设展与水韵剧场",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "permanent_free": true,
+        "commercial_shows_included": false
+      },
+      "sources": [
+        {
+          "url": "https://www.grandcanalmuseum.cn/canguan.html",
+          "publisher": "扬州中国大运河博物馆",
+          "tier": "S1",
+          "excerpt": "按照市场化运作举办的临时展览及展演不列入免费参观范围"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "扬州中国大运河博物馆",
+        "China Grand Canal Museum in Yangzhou"
+      ]
+    },
+    {
+      "id": "cdx_a94.booking_rules.yz_canals_audio",
+      "domain": "booking_rules",
+      "subtopic": "yz_canals_audio",
+      "cities": [
+        "yangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "扬州中国大运河博物馆 没有身份证如何借英语导览",
+      "title_en": "English audio guide without a Chinese ID card at China Grand Canal Museum in Yangzhou",
+      "summary_zh": "导览器有英文、中文、少儿和手语版本，租借前确认所需版本。未带身份证时去人工服务台办理租借。",
+      "summary_en": "Guides come in English, Chinese, children’s and sign-language versions. Ask for the one you need. If you lack a Chinese ID card, go to the staffed audio guide desk.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "没有身份证如何借英语导览",
+        "conditions": [
+          "扬州中国大运河博物馆 没有身份证如何借英语导览"
+        ],
+        "limitations": [
+          "未列护照替代流程、收费和库存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "导览器有英文、中文、少儿和手语版本，租借前确认所需版本。",
+        "未带身份证时去人工服务台办理租借。"
+      ],
+      "actionable_steps_en": [
+        "Guides come in English, Chinese, children’s and sign-language versions. Ask for the one you need.",
+        "If you lack a Chinese ID card, go to the staffed audio guide desk."
+      ],
+      "pitfalls_or_warnings": [
+        "未列护照替代流程、收费和库存。"
+      ],
+      "structured_facts": {
+        "venue_zh": "扬州中国大运河博物馆",
+        "venue_en": "China Grand Canal Museum in Yangzhou",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "扬州中国大运河博物馆 没有身份证如何借英语导览",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": "2024-10-18"
+          }
+        ],
+        "audio_versions": [
+          "zh",
+          "en",
+          "children",
+          "sign"
+        ],
+        "no_id_desk": true
+      },
+      "sources": [
+        {
+          "url": "https://www.grandcanalmuseum.cn/yunboxinwen/852.html",
+          "publisher": "扬州中国大运河博物馆",
+          "tier": "S1",
+          "excerpt": "未携带身份证的观众，请至人工服务台办理租借"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "扬州中国大运河博物馆",
+        "China Grand Canal Museum in Yangzhou"
+      ]
+    },
+    {
+      "id": "cdx_a94.booking_rules.yz_canals_sign",
+      "domain": "booking_rules",
+      "subtopic": "yz_canals_sign",
+      "cities": [
+        "yangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "扬州中国大运河博物馆 手语导览自助机",
+      "title_en": "Sign-language guide kiosk at China Grand Canal Museum in Yangzhou",
+      "summary_zh": "带身份证可用自助柜，读证后取回证件并选择手语版。选数量、填写手机号并扫码支付，取机后在旁边领取耳机。",
+      "summary_en": "At the kiosk, scan and retrieve your Chinese ID card, then select the sign-language version. Choose the quantity, enter a phone number, scan to pay and collect the device and nearby headphones.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "手语导览自助机",
+        "conditions": [
+          "扬州中国大运河博物馆 手语导览自助机"
+        ],
+        "limitations": [
+          "只适用于自助柜。未证境外手机号及支付方式。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带身份证可用自助柜，读证后取回证件并选择手语版。",
+        "选数量、填写手机号并扫码支付，取机后在旁边领取耳机。"
+      ],
+      "actionable_steps_en": [
+        "At the kiosk, scan and retrieve your Chinese ID card, then select the sign-language version.",
+        "Choose the quantity, enter a phone number, scan to pay and collect the device and nearby headphones."
+      ],
+      "pitfalls_or_warnings": [
+        "只适用于自助柜。未证境外手机号及支付方式。"
+      ],
+      "structured_facts": {
+        "venue_zh": "扬州中国大运河博物馆",
+        "venue_en": "China Grand Canal Museum in Yangzhou",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "扬州中国大运河博物馆 手语导览自助机",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": "2024-10-18"
+          }
+        ],
+        "kiosk_id": true,
+        "phone_required": true,
+        "sign_language": true
+      },
+      "sources": [
+        {
+          "url": "https://www.grandcanalmuseum.cn/yunboxinwen/852.html",
+          "publisher": "扬州中国大运河博物馆",
+          "tier": "S1",
+          "excerpt": "在屏幕上点击“手语版”"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "扬州中国大运河博物馆",
+        "China Grand Canal Museum in Yangzhou"
+      ]
+    },
+    {
+      "id": "cdx_a94.booking_rules.yz_canals_team",
+      "domain": "booking_rules",
+      "subtopic": "yz_canals_team",
+      "cities": [
+        "yangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "扬州中国大运河博物馆 机构注册与正式预约",
+      "title_en": "Institution registration and booking at China Grand Canal Museum in Yangzhou",
+      "summary_zh": "团队先从馆方网站提交单位资料，指南列审核期7至10个工作日。通过审核后再录入观众信息、选时段预约，单团最多50人。",
+      "summary_en": "Submit organisation details on the official site first. The guide allows seven to ten working days for review. After approval, enter visitor details and select a slot. Groups are limited to 50.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "机构注册与正式预约",
+        "conditions": [
+          "扬州中国大运河博物馆 机构注册与正式预约"
+        ],
+        "limitations": [
+          "仅机构团队，实际窗口按当前预约平台。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "团队先从馆方网站提交单位资料，指南列审核期7至10个工作日。",
+        "通过审核后再录入观众信息、选时段预约，单团最多50人。"
+      ],
+      "actionable_steps_en": [
+        "Submit organisation details on the official site first. The guide allows seven to ten working days for review.",
+        "After approval, enter visitor details and select a slot. Groups are limited to 50."
+      ],
+      "pitfalls_or_warnings": [
+        "仅机构团队，实际窗口按当前预约平台。"
+      ],
+      "structured_facts": {
+        "venue_zh": "扬州中国大运河博物馆",
+        "venue_en": "China Grand Canal Museum in Yangzhou",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "扬州中国大运河博物馆 机构注册与正式预约",
+        "notice_date": "2023-04-20",
+        "source_dates": [
+          {
+            "notice_date": "2023-04-20",
+            "page_date": "2023-04-20"
+          }
+        ],
+        "group_max": 50,
+        "review_working_days": [
+          7,
+          10
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.grandcanalmuseum.cn/yunboxinwen/344.html",
+          "publisher": "扬州中国大运河博物馆",
+          "tier": "S1",
+          "excerpt": "资料审核：自团队上传资料日起审核期为7-10个工作日"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "扬州中国大运河博物馆",
+        "China Grand Canal Museum in Yangzhou"
+      ]
+    },
+    {
+      "id": "cdx_a94.booking_rules.yz_canals_turnstile",
+      "domain": "booking_rules",
+      "subtopic": "yz_canals_turnstile",
+      "cities": [
+        "yangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "扬州中国大运河博物馆 团队二维码和晚到成员",
+      "title_en": "Group QR code and late arrivals at China Grand Canal Museum in Yangzhou",
+      "summary_zh": "团队二维码只可用一次，刷码后按照预约人数依次过闸。未随团同时进馆的成员按指南刷本人身份证或社保卡。",
+      "summary_en": "Use the group QR code once and pass through in order within the booked group size. Members entering separately should use their own Chinese ID or social security card.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "团队二维码和晚到成员",
+        "conditions": [
+          "扬州中国大运河博物馆 团队二维码和晚到成员"
+        ],
+        "limitations": [
+          "仅已预约团队，护照补验及超时处理须向馆方确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "团队二维码只可用一次，刷码后按照预约人数依次过闸。",
+        "未随团同时进馆的成员按指南刷本人身份证或社保卡。"
+      ],
+      "actionable_steps_en": [
+        "Use the group QR code once and pass through in order within the booked group size.",
+        "Members entering separately should use their own Chinese ID or social security card."
+      ],
+      "pitfalls_or_warnings": [
+        "仅已预约团队，护照补验及超时处理须向馆方确认。"
+      ],
+      "structured_facts": {
+        "venue_zh": "扬州中国大运河博物馆",
+        "venue_en": "China Grand Canal Museum in Yangzhou",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "扬州中国大运河博物馆 团队二维码和晚到成员",
+        "notice_date": "2023-04-20",
+        "source_dates": [
+          {
+            "notice_date": "2023-04-20",
+            "page_date": "2023-04-20"
+          }
+        ],
+        "qr_use_count": 1,
+        "separate_entry_documents": [
+          "身份证",
+          "社保卡"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.grandcanalmuseum.cn/yunboxinwen/344.html",
+          "publisher": "扬州中国大运河博物馆",
+          "tier": "S1",
+          "excerpt": "该码为一次性二维码"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "扬州中国大运河博物馆",
+        "China Grand Canal Museum in Yangzhou"
+      ]
+    },
+    {
+      "id": "cdx_a94.booking_rules.yz_canals_camera",
+      "domain": "booking_rules",
+      "subtopic": "yz_canals_camera",
+      "cities": [
+        "yangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "扬州中国大运河博物馆 拍摄设备和自拍杆",
+      "title_en": "Photography equipment at China Grand Canal Museum in Yangzhou",
+      "summary_zh": "入馆前请收好自拍杆并留在场馆外。展馆拍照不能用闪光灯、三脚架等专业器材。",
+      "summary_en": "Leave selfie sticks outside the venue. Do not use flash or tripods in the galleries.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "拍摄设备和自拍杆",
+        "conditions": [
+          "扬州中国大运河博物馆 拍摄设备和自拍杆"
+        ],
+        "limitations": [
+          "具体展厅拍摄限制以现场提示为准，未确认个别设备寄存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入馆前请收好自拍杆并留在场馆外。",
+        "展馆拍照不能用闪光灯、三脚架等专业器材。"
+      ],
+      "actionable_steps_en": [
+        "Leave selfie sticks outside the venue.",
+        "Do not use flash or tripods in the galleries."
+      ],
+      "pitfalls_or_warnings": [
+        "具体展厅拍摄限制以现场提示为准，未确认个别设备寄存。"
+      ],
+      "structured_facts": {
+        "venue_zh": "扬州中国大运河博物馆",
+        "venue_en": "China Grand Canal Museum in Yangzhou",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "扬州中国大运河博物馆 拍摄设备和自拍杆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "selfie_stick_allowed": false,
+        "flash_allowed": false,
+        "tripod_allowed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.grandcanalmuseum.cn/canguan.html",
+          "publisher": "扬州中国大运河博物馆",
+          "tier": "S1",
+          "excerpt": "展馆拍照请勿使用闪光灯和三脚架等专业器材"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "扬州中国大运河博物馆",
+        "China Grand Canal Museum in Yangzhou"
+      ]
+    },
+    {
+      "id": "cdx_a94.booking_rules.changchun_gazetteer",
+      "domain": "booking_rules",
+      "subtopic": "changchun_gazetteer",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "吉林省方志馆 现场查阅与周末闭馆",
+      "title_en": "On-site registration and weekend closures at Jilin Provincial Local Chronicles Library",
+      "summary_zh": "免费查阅须持有效身份证件现场登记。工作日9至16时开放，15时30分停入，周末及法定节假日闭馆。",
+      "summary_en": "Bring valid ID to register on site for free access. Open weekdays from 9 am to 4 pm, last entry at 3:30 pm. Closed weekends and public holidays.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "现场查阅与周末闭馆",
+        "conditions": [
+          "吉林省方志馆 现场查阅与周末闭馆"
+        ],
+        "limitations": [
+          "仅长春市南关区锦湖大路7799号馆址，外籍证件种类未列。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "免费查阅须持有效身份证件现场登记。",
+        "工作日9至16时开放，15时30分停入，周末及法定节假日闭馆。"
+      ],
+      "actionable_steps_en": [
+        "Bring valid ID to register on site for free access.",
+        "Open weekdays from 9 am to 4 pm, last entry at 3:30 pm. Closed weekends and public holidays."
+      ],
+      "pitfalls_or_warnings": [
+        "仅长春市南关区锦湖大路7799号馆址，外籍证件种类未列。"
+      ],
+      "structured_facts": {
+        "venue_zh": "吉林省方志馆",
+        "venue_en": "Jilin Provincial Local Chronicles Library",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "吉林省方志馆 现场查阅与周末闭馆",
+        "notice_date": "2025-08-01",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-01",
+            "page_date": "2025-08-26"
+          }
+        ],
+        "last_entry": "15:30",
+        "onsite_registration": true,
+        "weekends_closed": true
+      },
+      "sources": [
+        {
+          "url": "https://dfz.jl.gov.cn/fzg/202508/t20250829_9312951.html",
+          "publisher": "吉林省地方志编纂委员会",
+          "tier": "S1",
+          "excerpt": "观众需持有效身份证件在现场登记后入馆查阅"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "吉林省方志馆",
+        "Jilin Provincial Local Chronicles Library"
+      ]
+    }
+  ]
+}

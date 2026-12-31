@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave228-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s228.services_channels.canyon-lift",
+      "domain": "services_channels",
+      "subtopic": "enshi_canyon_lift",
+      "cities": [
+        "enshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "恩施大峡谷平行电梯与缆车",
+      "title_en": "Enshi canyon lifts and cable cars",
+      "summary_zh": "湖北省政府2026年7月介绍免费平行电梯已投运，透明缆车为试运行。",
+      "summary_en": "The July 2026 report describes free parallel lifts in operation and transparent cable cars on trial.",
+      "applicability": {
+        "who": "在恩施旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "大峡谷减少步行咨询"
+        ],
+        "limitations": [
+          "不推断全程无障碍或缆车免费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向景区核可达区段和费用。"
+      ],
+      "actionable_steps_en": [
+        "Check accessible sections and fares."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断全程无障碍或缆车免费"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "大峡谷减少步行咨询",
+        "details": [
+          "介绍列平行电梯免费投运",
+          "透明缆车为试运行"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hubei.gov.cn/zhuanti/2025/whly/202607/t20260724_5983537.shtml",
+          "publisher": "湖北省人民政府",
+          "tier": "S1",
+          "excerpt": "湖北省政府2026年7月介绍免费平行电梯已投运，透明缆车为试运行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "恩施大峡谷平行电梯与缆车",
+        "Enshi canyon lifts and cable cars"
+      ]
+    },
+    {
+      "id": "cdx_s228.services_channels.library-support",
+      "domain": "services_channels",
+      "subtopic": "enshi_library_support",
+      "cities": [
+        "enshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "恩施州图书馆预约借书和送书",
+      "title_en": "Enshi library book delivery",
+      "summary_zh": "湖北省文化厅2013年馆介列恩施州图书馆位于舞阳大道71号，并提供预约借书、邮寄借书及送书上门。当前馆址和服务范围须先确认。",
+      "summary_en": "A 2013 Hubei library profile lists Enshi Prefecture Library at 71 Wuyang Avenue and describes advance requests, postal loans and home delivery. Confirm the current address and services.",
+      "applicability": {
+        "who": "在恩施旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "不能到馆的读者咨询"
+        ],
+        "limitations": [
+          "旧资料仅供查询，另核现址、资格、送达范围和费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系借阅部门核实资格。"
+      ],
+      "actionable_steps_en": [
+        "Ask the lending department about eligibility."
+      ],
+      "pitfalls_or_warnings": [
+        "旧资料仅供查询，另核现址、资格、送达范围和费用。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "不能到馆的读者咨询",
+        "details": [
+          "2013年馆介列舞阳大道71号",
+          "当时列预约借书及邮寄服务，现行条件另核"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/bsfw/bmcxfw/tsgxx/201911/t20191121_1359771.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "湖北省文化厅2013年馆介列恩施州图书馆位于舞阳大道71号，并提供预约借书、邮寄借书及送书上门。当前馆址和服务范围须先确认。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "恩施州图书馆预约借书和送书",
+        "Enshi library book delivery"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave248-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s248.payments_tax_shopping.inperson-sale",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_inperson_sale",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "买衣服后悔，线下和网购差别",
+      "title_en": "Online and in-store change of mind",
+      "summary_zh": "北京市场监管指引区分网购七日无理由退货和实体店购买。实体店须看商家承诺，网购须核商品完好及例外。",
+      "summary_en": "Beijing’s guide distinguishes online seven-day returns from in-store sales. Check store promises for the latter and condition and exclusions online.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "中国大陆普通非定制商品"
+        ],
+        "limitations": [
+          "不承诺特定订单可退"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留购买记录及退货条款。"
+      ],
+      "actionable_steps_en": [
+        "Keep the purchase record and return terms."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺特定订单可退"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "中国大陆普通非定制商品",
+        "details": [
+          "实体店不自动适用网购七日规则",
+          "按承诺核退"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202605/t20260506_4636434.html",
+          "publisher": "北京市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "北京市场监管指引区分网购七日无理由退货和实体店购买。实体店须看商家承诺，网购须核商品完好及例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "买衣服后悔，线下和网购差别",
+        "Online and in-store change of mind"
+      ]
+    },
+    {
+      "id": "cdx_s248.payments_tax_shopping.check-open",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_check_open",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "网购拆封查验与商品完好",
+      "title_en": "Opening online purchases for inspection",
+      "summary_zh": "北京市场监管指引解释查验商品而拆封不当然影响完好，须保持原有功能、外观和配件等，另核商品例外。",
+      "summary_en": "Opening an online purchase for inspection does not automatically disqualify it. Check condition, completeness and exclusions.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "网购商品查验"
+        ],
+        "limitations": [
+          "不保证已使用或特殊品类可退"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留包装、配件和交易证据。"
+      ],
+      "actionable_steps_en": [
+        "Keep packaging, accessories and order evidence."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证已使用或特殊品类可退"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "网购商品查验",
+        "details": [
+          "拆封查验不当然失去退货条件",
+          "核商品完好及例外"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202605/t20260506_4636434.html",
+          "publisher": "北京市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "北京市场监管指引解释查验商品而拆封不当然影响完好，须保持原有功能、外观和配件等，另核商品例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "网购拆封查验与商品完好",
+        "Opening online purchases for inspection"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave36-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t37.transport.tc_port",
+      "domain": "transport",
+      "subtopic": "regional_transport",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲客运站和机场分别在哪",
+      "title_en": "Tengchong coach terminal versus airport",
+      "summary_zh": "腾冲旅游汽车客运站位于腾越镇上绮罗社区双坡小区124号。腾冲机场在清水乡，距市区约12公里。",
+      "summary_en": "Tengchong Tourist Coach Station is at 124 Shuangpo, Shangqiluo, Tengyue. The airport is in Qingshui about 12 km from town.",
+      "applicability": {
+        "who": "腾冲旅游汽车客运站旅客",
+        "when": "腾冲客运站和机场分别在哪",
+        "conditions": [
+          "腾冲旅游汽车客运站位于腾越镇上绮罗社区双坡小区124号"
+        ],
+        "limitations": [
+          "不猜车程"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核车票类型",
+        "出示全名"
+      ],
+      "actionable_steps_en": [
+        "Check ticket type",
+        "Show full name"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜车程"
+      ],
+      "structured_facts": {
+        "scope": "腾冲旅游汽车客运站位于腾越镇上绮罗社区双坡小区124号",
+        "rule": "腾冲机场在清水乡，距市区约12公里"
+      },
+      "sources": [
+        {
+          "url": "https://www.baoshan.gov.cn/info/7833/10114184.htm",
+          "publisher": "保山市政府",
+          "tier": "S1",
+          "excerpt": "腾冲旅游汽车客运站位于腾越镇上绮罗社区双坡小区124号。"
+        },
+        {
+          "url": "https://www.tengchong.gov.cn/info/10881/5657973.htm",
+          "publisher": "腾冲市政府",
+          "tier": "S1",
+          "excerpt": "腾冲机场在清水乡，距市区约12公里。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "腾冲旅游汽车客运站",
+        "腾冲机场"
+      ]
+    },
+    {
+      "id": "cdx_t37.transport.tc_tickets",
+      "domain": "transport",
+      "subtopic": "regional_transport",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲客运站能问火车票吗",
+      "title_en": "Rail sales at Tengchong coach terminal",
+      "summary_zh": "腾冲旅游汽车客运站列火车票和机票代售。站内还列客车票服务，铁路乘车点须另看票面。",
+      "summary_en": "The tourist coach station lists sales of rail, air and coach tickets. Check your ticket for the actual departure point.",
+      "applicability": {
+        "who": "腾冲旅游汽车客运站旅客",
+        "when": "腾冲客运站能问火车票吗",
+        "conditions": [
+          "腾冲旅游汽车客运站列火车票和机票代售"
+        ],
+        "limitations": [
+          "不保证售票范围"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问票房",
+        "核发站"
+      ],
+      "actionable_steps_en": [
+        "Ask ticket office",
+        "Verify departure station"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证售票范围"
+      ],
+      "structured_facts": {
+        "scope": "腾冲旅游汽车客运站列火车票和机票代售",
+        "rule": "站内还列客车票服务，铁路乘车点须另看票面"
+      },
+      "sources": [
+        {
+          "url": "https://www.baoshan.gov.cn/info/7833/10114184.htm",
+          "publisher": "保山市政府",
+          "tier": "S1",
+          "excerpt": "腾冲旅游汽车客运站列火车票和机票代售。站内还列客车票服务，铁路乘车点须另看票面。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "腾冲旅游汽车客运站",
+        "代售"
+      ]
+    },
+    {
+      "id": "cdx_t37.transport.tc_transfer",
+      "domain": "transport",
+      "subtopic": "regional_transport",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲凌晨接机如何问车",
+      "title_en": "Tengchong airport pickups",
+      "summary_zh": "腾冲旅游汽车客运站承接机场接送用车。定制客运咨询列0875-5152999及0875-5152998。",
+      "summary_en": "The coach terminal lists airport transfers. Custom transport contacts are 0875-5152999 and 0875-5152998.",
+      "applicability": {
+        "who": "腾冲旅游汽车客运站旅客",
+        "when": "腾冲凌晨接机如何问车",
+        "conditions": [
+          "腾冲旅游汽车客运站承接机场接送用车"
+        ],
+        "limitations": [
+          "不保证夜间营业"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前问接机时间",
+        "核费用和地点"
+      ],
+      "actionable_steps_en": [
+        "Ask ahead",
+        "Confirm cost and meeting point"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证夜间营业"
+      ],
+      "structured_facts": {
+        "scope": "腾冲旅游汽车客运站承接机场接送用车",
+        "rule": "定制客运咨询列0875-5152999及0875-5152998"
+      },
+      "sources": [
+        {
+          "url": "https://www.baoshan.gov.cn/info/7833/10114184.htm",
+          "publisher": "保山市政府",
+          "tier": "S1",
+          "excerpt": "腾冲旅游汽车客运站承接机场接送用车。定制客运咨询列0875-5152999及0875-5152998。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "腾冲旅游汽车客运站",
+        "定制客运"
+      ]
+    },
+    {
+      "id": "cdx_t37.transport.tc_parcel",
+      "domain": "transport",
+      "subtopic": "regional_transport",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲小件快运到站找谁",
+      "title_en": "Parcel collection in Tengchong",
+      "summary_zh": "腾冲旅游汽车客运站小件快运寄货与取货分设咨询电话。寄货0875-5180112，取货0875-5152683。",
+      "summary_en": "The station separates parcel dispatch at 0875-5180112 from collection at 0875-5152683.",
+      "applicability": {
+        "who": "腾冲旅游汽车客运站旅客",
+        "when": "腾冲小件快运到站找谁",
+        "conditions": [
+          "腾冲旅游汽车客运站小件快运寄货与取货分设咨询电话"
+        ],
+        "limitations": [
+          "不承诺送达"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核运单终点",
+        "联系取货方"
+      ],
+      "actionable_steps_en": [
+        "Verify parcel destination",
+        "Call collection desk"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺送达"
+      ],
+      "structured_facts": {
+        "scope": "腾冲旅游汽车客运站小件快运寄货与取货分设咨询电话",
+        "rule": "寄货0875-5180112，取货0875-5152683"
+      },
+      "sources": [
+        {
+          "url": "https://www.baoshan.gov.cn/info/7833/10114184.htm",
+          "publisher": "保山市政府",
+          "tier": "S1",
+          "excerpt": "腾冲旅游汽车客运站小件快运寄货与取货分设咨询电话。寄货0875-5180112，取货0875-5152683。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "腾冲旅游汽车客运站",
+        "小件快运"
+      ]
+    },
+    {
+      "id": "cdx_t37.transport.jy_terminal",
+      "domain": "transport",
+      "subtopic": "regional_transport",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关酒泉机场旧楼改路",
+      "title_en": "Jiayuguan Jiuquan terminal change",
+      "summary_zh": "2026年3月31日起嘉峪关酒泉机场国内进出港转T2，原T1暂停。送机按T2国内出发，停车另选T2停车场。",
+      "summary_en": "Domestic flights moved to T2 on 31 March 2026. T1 was suspended. Use T2 Domestic Departures for drop-off and T2 parking for parking.",
+      "applicability": {
+        "who": "嘉峪关酒泉机场旅客",
+        "when": "嘉峪关酒泉机场旧楼改路",
+        "conditions": [
+          "2026年3月31日起嘉峪关酒泉机场国内进出港转T2，原T1暂停"
+        ],
+        "limitations": [
+          "不推国际安排"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核航班楼号",
+        "改送机地址"
+      ],
+      "actionable_steps_en": [
+        "Check terminal",
+        "Update drop-off"
+      ],
+      "pitfalls_or_warnings": [
+        "不推国际安排"
+      ],
+      "structured_facts": {
+        "scope": "2026年3月31日起嘉峪关酒泉机场国内进出港转T2，原T1暂停",
+        "rule": "送机按T2国内出发，停车另选T2停车场"
+      },
+      "sources": [
+        {
+          "url": "https://ydyl.gansu.gov.cn/gsydyl/zjgs/202604/t20260401_35021.html",
+          "publisher": "甘肃省一带一路网",
+          "tier": "S1",
+          "excerpt": "2026年3月31日起嘉峪关酒泉机场国内进出港转T2，原T1暂停。送机按T2国内出发，停车另选T2停车场。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "嘉峪关酒泉机场",
+        "T2"
+      ]
+    },
+    {
+      "id": "cdx_t37.transport.jy_cut",
+      "domain": "transport",
+      "subtopic": "regional_transport",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关酒泉机场迟到先看哪条线",
+      "title_en": "Jiayuguan Jiuquan late arrival",
+      "summary_zh": "T2国内乘机手续按计划起飞前30分钟停止。登机口按计划起飞前15分钟关闭。",
+      "summary_en": "Domestic check-in closes 30 minutes and the gate 15 minutes before scheduled departure.",
+      "applicability": {
+        "who": "嘉峪关酒泉机场旅客",
+        "when": "嘉峪关酒泉机场迟到先看哪条线",
+        "conditions": [
+          "T2国内乘机手续按计划起飞前30分钟停止"
+        ],
+        "limitations": [
+          "不保证补办"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核计划时间",
+        "迟到立即联系航司"
+      ],
+      "actionable_steps_en": [
+        "Check scheduled time",
+        "Contact airline"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证补办"
+      ],
+      "structured_facts": {
+        "scope": "T2国内乘机手续按计划起飞前30分钟停止",
+        "rule": "登机口按计划起飞前15分钟关闭"
+      },
+      "sources": [
+        {
+          "url": "https://ydyl.gansu.gov.cn/gsydyl/zjgs/202604/t20260401_35021.html",
+          "publisher": "甘肃省一带一路网",
+          "tier": "S1",
+          "excerpt": "T2国内乘机手续按计划起飞前30分钟停止。登机口按计划起飞前15分钟关闭。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "嘉峪关酒泉机场",
+        "截载"
+      ]
+    },
+    {
+      "id": "cdx_t37.transport.as_town",
+      "domain": "transport",
+      "subtopic": "regional_transport",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "镇宁攻略里的机场和高铁站",
+      "title_en": "Zhenning transport references",
+      "summary_zh": "文旅部镇宁线路以贵阳龙洞堡机场和安顺西站作交通参考。镇宁城区至六马镇、弄染村较远，另需地面交通。",
+      "summary_en": "The Zhenning guide uses Guiyang Longdongbao Airport and Anshun West for access. Liuma and Nongran require further road travel.",
+      "applicability": {
+        "who": "安顺西站旅客",
+        "when": "镇宁攻略里的机场和高铁站",
+        "conditions": [
+          "文旅部镇宁线路以贵阳龙洞堡机场和安顺西站作交通参考"
+        ],
+        "limitations": [
+          "不推直达车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核目的村镇",
+        "问接送方"
+      ],
+      "actionable_steps_en": [
+        "Check destination",
+        "Ask transfer provider"
+      ],
+      "pitfalls_or_warnings": [
+        "不推直达车"
+      ],
+      "structured_facts": {
+        "scope": "文旅部镇宁线路以贵阳龙洞堡机场和安顺西站作交通参考",
+        "rule": "镇宁城区至六马镇、弄染村较远，另需地面交通"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcsshfghlxj/jpxl/detail/9150.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文旅部镇宁线路以贵阳龙洞堡机场和安顺西站作交通参考。镇宁城区至六马镇、弄染村较远，另需地面交通。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "安顺西站",
+        "镇宁"
+      ]
+    },
+    {
+      "id": "cdx_t37.transport.as_tun",
+      "domain": "transport",
+      "subtopic": "regional_transport",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "屯堡路线接站别套用镇宁攻略",
+      "title_en": "Anshun pickup for Tunbao",
+      "summary_zh": "文旅部屯堡线路列安顺站与安顺黄果树机场。云峰屯堡位于西秀区七眼桥镇，按景区全名核送达点。",
+      "summary_en": "The Tunbao guide lists Anshun Station and Anshun Huangguoshu Airport. Yunfeng Tunbao is in Qiyanqiao, Xixiu.",
+      "applicability": {
+        "who": "安顺站旅客",
+        "when": "屯堡路线接站别套用镇宁攻略",
+        "conditions": [
+          "文旅部屯堡线路列安顺站与安顺黄果树机场"
+        ],
+        "limitations": [
+          "不猜车次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核铁路站名",
+        "出示景区名称"
+      ],
+      "actionable_steps_en": [
+        "Confirm station",
+        "Show destination"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜车次"
+      ],
+      "structured_facts": {
+        "scope": "文旅部屯堡线路列安顺站与安顺黄果树机场",
+        "rule": "云峰屯堡位于西秀区七眼桥镇，按景区全名核送达点"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/mmyghcyt2023/dcxc/detail/5028.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文旅部屯堡线路列安顺站与安顺黄果树机场。云峰屯堡位于西秀区七眼桥镇，按景区全名核送达点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "安顺站",
+        "云峰屯堡"
+      ]
+    },
+    {
+      "id": "cdx_t37.transport.zy_hub",
+      "domain": "transport",
+      "subtopic": "regional_transport",
+      "cities": [
+        "zhangye"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "张掖西站客运枢纽是火车站吗",
+      "title_en": "Zhangye West road passenger hub",
+      "summary_zh": "张掖市交通局将张掖西站综合客运枢纽站纳入汽车客运站核定。公示主体为张掖西站客运枢纽运营管理有限公司，铁路接续另核车票。",
+      "summary_en": "The city lists Zhangye West Integrated Passenger Hub as a road coach facility operated by the passenger hub company. Check rail tickets separately.",
+      "applicability": {
+        "who": "张掖西站旅客",
+        "when": "张掖西站客运枢纽是火车站吗",
+        "conditions": [
+          "张掖市交通局将张掖西站综合客运枢纽站纳入汽车客运站核定"
+        ],
+        "limitations": [
+          "不推定同楼"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核票种",
+        "问实际检票处"
+      ],
+      "actionable_steps_en": [
+        "Check mode",
+        "Ask for boarding point"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定同楼"
+      ],
+      "structured_facts": {
+        "scope": "张掖市交通局将张掖西站综合客运枢纽站纳入汽车客运站核定",
+        "rule": "公示主体为张掖西站客运枢纽运营管理有限公司，铁路接续另核车票"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhangye.gov.cn/jtj/dzdt/tzgg/202305/t20230522_1048612.html",
+          "publisher": "张掖市交通运输局",
+          "tier": "S1",
+          "excerpt": "张掖市交通局将张掖西站综合客运枢纽站纳入汽车客运站核定。公示主体为张掖西站客运枢纽运营管理有限公司，铁路接续另核车票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "张掖西站",
+        "综合客运枢纽站"
+      ]
+    },
+    {
+      "id": "cdx_t37.transport.cz_rail",
+      "domain": "transport",
+      "subtopic": "regional_transport",
+      "cities": [
+        "chongzuo",
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南宁至崇左高铁站名",
+      "title_en": "Rail approach to Chongzuo",
+      "summary_zh": "南凭高铁南宁至崇左段已开通，崇左至凭祥段于2025年底开通。往凭祥方向从崇左南站引出，另列宁明东、龙州、凭祥东。核对当日列车停靠。",
+      "summary_en": "The Nanning–Chongzuo section opened first, followed by the Chongzuo–Pingxiang section in late 2025. The line runs from Chongzuo South via Ningming East and Longzhou to Pingxiang East. Check the train’s actual stops.",
+      "applicability": {
+        "who": "崇左南站旅客",
+        "when": "南宁至崇左高铁站名",
+        "conditions": [
+          "国家发改委公布南凭高铁南宁至崇左段开通"
+        ],
+        "limitations": [
+          "不凭建设资料推运营"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查崇左南站",
+        "核当日停靠"
+      ],
+      "actionable_steps_en": [
+        "Search Chongzuo South",
+        "Check stops"
+      ],
+      "pitfalls_or_warnings": [
+        "不凭建设资料推运营"
+      ],
+      "structured_facts": {
+        "scope": "国家发改委公布南凭高铁南宁至崇左段开通",
+        "rule": "往凭祥方向线路从崇左南站引出，另列宁明东、龙州、凭祥东"
+      },
+      "sources": [
+        {
+          "url": "https://www.ndrc.gov.cn/fggz/dqjj/202301/t20230117_1368851.html",
+          "publisher": "国家发改委",
+          "tier": "S1",
+          "excerpt": "国家发改委公布南凭高铁南宁至崇左段开通。往凭祥方向线路从崇左南站引出，另列宁明东、龙州、凭祥东。"
+        },
+        {
+          "url": "https://www.ccpitzj.gov.cn/art/2026/1/7/art_1229557691_51195.html",
+          "publisher": "浙江省贸促会",
+          "tier": "S1",
+          "excerpt": "2025年年底，南宁至凭祥高铁崇左至凭祥段也开通。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "崇左南站",
+        "南凭高铁"
+      ]
+    }
+  ]
+}

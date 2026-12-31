@@ -715,8 +715,8 @@
       "update_cadence": "monthly",
       "title_zh": "香港航空｜香港航空婴儿与儿童餐代码",
       "title_en": "Hong Kong Airlines · Infant and child meal codes",
-      "summary_zh": "香港航空对不占座婴儿仅列 BBML，官网将这款餐描述为适合6个月至2岁。CHML 适合2至12岁儿童，不提供给婴儿。请至少提前24小时申请，按月龄、航线和舱位向航司核实。",
-      "summary_en": "Hong Kong Airlines lists only BBML for infants travelling without a seat and describes that meal as suitable for ages 6 months to 2 years. CHML is for children aged 2–12 and is unavailable to infants. Apply at least 24 hours ahead and confirm age, route and cabin with the airline.",
+      "summary_zh": "香港航空的不占座婴儿只能选婴儿餐 BBML，官网描述为适合6个月至2岁。儿童餐 CHML 不提供给婴儿。网站餐品介绍写2至5岁，注意事项写2至12岁，五岁在两处说明内，其他年龄先核实。至少提前24小时申请并确认实际承运航班与舱位是否提供。",
+      "summary_en": "Hong Kong Airlines lists only BBML for infants without a seat and describes it for ages 6 months to 2 years. Infants cannot get CHML. The CHML description says ages 2–5 while the notes say 2–12. A five-year-old fits both. Check other ages and availability on the operating flight and in your cabin. Request at least 24 hours before departure.",
       "applicability": {
         "who": "有订餐或变更需求的乘客",
         "when": "预订或变更行程前",
@@ -725,7 +725,7 @@
           "仅适用香港航空营运的合资格航班，排除特殊、包机、联运、代码共享。"
         ],
         "limitations": [
-          "不外推给其他航司或未核票种。"
+          "不外推给其他航司或未核票种。超出两处一致的年龄范围需向航司核实。"
         ]
       },
       "actionable_steps_zh": [
@@ -749,8 +749,8 @@
         "item_zh": "香港航空婴儿与儿童餐代码",
         "item_en": "Infant and child meal codes",
         "documented_components_zh": [
-          "不占座婴儿仅列BBML，航司标示适用年龄为6个月至2岁",
-          "CHML适用2至12岁且不供婴儿"
+          "不占座婴儿只列BBML，餐品介绍列6个月至2岁。",
+          "CHML不供婴儿。餐品介绍与注意事项分别列2至5岁和2至12岁。"
         ],
         "show_staff_zh": "能分別查一下嬰兒餐和兒童餐的確認狀態嗎？",
         "staff_question_en": "Can you check the baby and child meals separately?",
@@ -768,7 +768,7 @@
           "url": "https://content.hongkongairlines.com/en_HK/fly-with-us/inflight-services/Special_Meals_Service",
           "tier": "S1",
           "publisher": "香港航空",
-          "excerpt": "不占座婴儿仅列BBML，产品说明为6个月至2岁。CHML供2至12岁儿童，婴儿不适用。"
+          "excerpt": "婴儿餐与儿童餐说明、注意事项分别列出适用人群和航班限制。儿童餐年龄上限在页面不同段落不一致。"
         },
         {
           "url": "https://content.hongkongairlines.com/zh_HK/fly-with-us/inflight-services/Special_Meals_Service",
@@ -777,7 +777,9 @@
           "excerpt": "香港航空说明仅限适用的实际承运航班，特殊航班、包机、联运及代码共享不适用。"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        "中英文页面均存在儿童餐年龄说明不一致的情况。不可把任一上限视为所有航班统一规则。"
+      ],
       "needs_recheck_fields": [
         "structured_facts.documented_components_zh",
         "applicability.conditions",

@@ -1,0 +1,603 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-cont-227-244-living-and-expat-ops",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h236.living_and_expat_ops.keqiao-laundry",
+      "domain": "living_and_expat_ops",
+      "subtopic": "keqiao_laundry",
+      "cities": [
+        "shaoxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "绍兴柯桥凯悦嘉轩酒店｜自洗和交前台收费不同",
+      "title_en": "Hyatt Place Shaoxing Keqiao: self-service or paid laundry",
+      "summary_zh": "酒店常见问题列住客免费使用自助洗衣房，付费洗衣和干洗请联系前台。",
+      "summary_en": "Guests can use the self-service laundry room free of charge. For paid laundry or dry cleaning, contact reception.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "绍兴柯桥凯悦嘉轩酒店"
+        ],
+        "limitations": [
+          "免费范围仅指自助洗衣房，未列洗涤剂费用或当日送回承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "要自己操作时问洗衣房位置和开放时间。",
+        "需要送洗或干洗时先向前台核价及取回时间。"
+      ],
+      "actionable_steps_en": [
+        "For self-service, ask where the laundry room is and when it opens.",
+        "For laundry or dry cleaning, check the price and return time with reception."
+      ],
+      "pitfalls_or_warnings": [
+        "免费范围仅指自助洗衣房，未列洗涤剂费用或当日送回承诺。"
+      ],
+      "structured_facts": {
+        "property": "绍兴柯桥凯悦嘉轩酒店",
+        "self_service": "住客免费",
+        "laundry": "收费",
+        "dry_cleaning": "收费",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-place/zh-CN/saxzs-hyatt-place-shaoxing-keqiao/faqs",
+          "publisher": "凯悦酒店集团",
+          "tier": "S1",
+          "excerpt": "该店常见问题把免费自助洗衣房与前台付费洗衣、干洗分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "property",
+        "self_service",
+        "laundry",
+        "dry_cleaning"
+      ],
+      "tags": [
+        "绍兴柯桥凯悦嘉轩",
+        "Hyatt Place Shaoxing Keqiao",
+        "自助洗衣房"
+      ]
+    },
+    {
+      "id": "cdx_h236.living_and_expat_ops.ring-laundry-collection",
+      "domain": "living_and_expat_ops",
+      "subtopic": "ring_laundry_collection",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都光环凯悦尚萃酒店｜洗衣能否上门收取",
+      "title_en": "Hyatt Centric The Ring Chengdu: arranging laundry collection",
+      "summary_zh": "成都光环凯悦尚萃酒店列每日洗衣和干洗服务，可联系宾客服务中心安排上门收取。",
+      "summary_en": "Hyatt Centric The Ring Chengdu lists daily laundry and dry-cleaning services. Guest Services can arrange collection from your room.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "成都光环凯悦尚萃酒店"
+        ],
+        "limitations": [
+          "每日提供不等于全天收件或当日送回，未核免费自洗设施。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告诉宾客服务中心件数、衣物类型及希望收取的时间。",
+        "先核费用和送回时间。"
+      ],
+      "actionable_steps_en": [
+        "Tell Guest Services the number and type of garments and your preferred collection time.",
+        "Confirm the charge and return time first."
+      ],
+      "pitfalls_or_warnings": [
+        "每日提供不等于全天收件或当日送回，未核免费自洗设施。"
+      ],
+      "structured_facts": {
+        "property": "成都光环凯悦尚萃酒店",
+        "collection": "宾客服务中心",
+        "frequency": "每日",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-centric/zh-CN/ctuct-hyatt-centric-the-ring-chengdu/faqs",
+          "publisher": "凯悦酒店集团",
+          "tier": "S1",
+          "excerpt": "常见问题说明可联系宾客服务中心安排上门收取。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "property",
+        "collection",
+        "frequency"
+      ],
+      "tags": [
+        "成都光环凯悦尚萃酒店",
+        "Hyatt Centric The Ring Chengdu",
+        "洗衣取件"
+      ]
+    },
+    {
+      "id": "cdx_h236.living_and_expat_ops.silver-beach-laundry",
+      "domain": "living_and_expat_ops",
+      "subtopic": "silver_beach_laundry",
+      "cities": [
+        "beihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北海银滩智选假日酒店｜洗完能烘干和熨衣吗",
+      "title_en": "Holiday Inn Express Beihai Silver Beach: drying and steaming clothes",
+      "summary_zh": "北海银滩分店的洗衣阁列免费自助洗衣机、烘干机和挂烫机。",
+      "summary_en": "The Beihai Silver Beach property lists free self-service washers, dryers and garment steamers in its laundry room.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "北海银滩智选假日酒店"
+        ],
+        "limitations": [
+          "未列全天开放、洗涤用品或免费代洗，不能推广至其他分店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "回酒店先问洗衣阁位置和设备余量。",
+        "按衣物洗护标签选择烘干或挂烫。"
+      ],
+      "actionable_steps_en": [
+        "Ask where the laundry room is and which machines are available.",
+        "Check the garment care label before drying or steaming."
+      ],
+      "pitfalls_or_warnings": [
+        "未列全天开放、洗涤用品或免费代洗，不能推广至其他分店。"
+      ],
+      "structured_facts": {
+        "property": "北海银滩智选假日酒店",
+        "free_equipment": [
+          "自助洗衣机",
+          "烘干机",
+          "挂烫机"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/holidayinnexpress/hotels/cn/zh/beihai/bhybs/hoteldetail/amenities",
+          "publisher": "洲际酒店集团",
+          "tier": "S1",
+          "excerpt": "北海银滩门店设施页洗衣阁列三种免费设备。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "property",
+        "free_equipment"
+      ],
+      "tags": [
+        "北海银滩智选假日",
+        "Holiday Inn Express Beihai Silver Beach",
+        "挂烫机"
+      ]
+    },
+    {
+      "id": "cdx_h237.living_and_expat_ops.gaoxin-takeaway",
+      "domain": "living_and_expat_ops",
+      "subtopic": "gaoxin_takeaway",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西安高新凯悦尚萃酒店｜外卖能在大堂吃吗",
+      "title_en": "Hyatt Centric Xi’an Gaoxin: where to eat takeaway",
+      "summary_zh": "西安高新凯悦尚萃酒店允许外部餐饮配送，前台可协助接收。订单备注入住姓名和房间号，外部餐饮请在客房享用。",
+      "summary_en": "Hyatt Centric Xi’an Gaoxin allows outside food delivery. Reception can assist with receipt. Add the guest name and room number to the order and eat in your room.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "西安高新凯悦尚萃酒店"
+        ],
+        "limitations": [
+          "允许外卖不代表配送员可上楼，也不说明能代收快递或贵重物品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在订单中填明入住信息。",
+        "需要帮忙时先联系前台确认交接。"
+      ],
+      "actionable_steps_en": [
+        "Include your guest details in the order.",
+        "Ask reception about handoff if you need help."
+      ],
+      "pitfalls_or_warnings": [
+        "允许外卖不代表配送员可上楼，也不说明能代收快递或贵重物品。"
+      ],
+      "structured_facts": {
+        "property": "西安高新凯悦尚萃酒店",
+        "handoff": "前台可协助",
+        "dining": "客房",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-centric/zh-CN/xiyct-hyatt-centric-xian-gaoxin/faqs",
+          "publisher": "凯悦酒店集团",
+          "tier": "S1",
+          "excerpt": "分店外卖问答列收件协助和用餐区域。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "property",
+        "handoff",
+        "dining"
+      ],
+      "tags": [
+        "西安高新凯悦尚萃酒店",
+        "Hyatt Centric Xian Gaoxin",
+        "外卖"
+      ]
+    },
+    {
+      "id": "cdx_h237.living_and_expat_ops.park-valuables",
+      "domain": "living_and_expat_ops",
+      "subtopic": "park_valuables",
+      "cities": [
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宁波柏悦酒店｜寄存行李时贵重物品怎么处理",
+      "title_en": "Park Hyatt Ningbo: valuables in stored luggage",
+      "summary_zh": "宁波柏悦为住客提供礼宾行李寄存，取件凭寄存凭证。酒店建议贵重物品随身携带。",
+      "summary_en": "Park Hyatt Ningbo offers luggage storage through the concierge. Keep the storage receipt for collection and carry valuables with you, as the hotel recommends.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "宁波柏悦酒店"
+        ],
+        "limitations": [
+          "普通行李寄存不意味着代保管贵重物品或承诺赔付。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "寄存前取出贵重物品。",
+        "向礼宾交行李并保留寄存凭证。"
+      ],
+      "actionable_steps_en": [
+        "Remove valuables before handing over your bags.",
+        "Leave luggage with the concierge and keep the receipt."
+      ],
+      "pitfalls_or_warnings": [
+        "普通行李寄存不意味着代保管贵重物品或承诺赔付。"
+      ],
+      "structured_facts": {
+        "property": "宁波柏悦酒店",
+        "desk": "礼宾部",
+        "collection": "寄存凭证",
+        "valuables": "建议随身携带",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/zh-CN/ninph-park-hyatt-ningbo-resort-and-spa/faqs",
+          "publisher": "凯悦酒店集团",
+          "tier": "S1",
+          "excerpt": "行李寄存问答列礼宾交接、取回凭证和贵重物品建议。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "property",
+        "desk",
+        "collection",
+        "valuables"
+      ],
+      "tags": [
+        "宁波柏悦酒店",
+        "Park Hyatt Ningbo",
+        "行李寄存"
+      ]
+    },
+    {
+      "id": "cdx_h237.living_and_expat_ops.wangjing-delivery",
+      "domain": "living_and_expat_ops",
+      "subtopic": "wangjing_delivery",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京望京凯悦酒店｜包裹与外卖取件点",
+      "title_en": "Hyatt Regency Beijing Wangjing: parcel and takeaway pickup",
+      "summary_zh": "北京望京凯悦可在抵达前代收包裹，收件信息注明入住姓名、日期及预订确认号。多数快递可放入口外快递柜，部分可请礼宾代收。所有外卖在大堂外外卖柜领取。",
+      "summary_en": "Hyatt Regency Beijing Wangjing accepts advance parcels labelled with the guest’s name, arrival date and booking confirmation number. Most can go in lockers outside the entrance. Some can be handled by the concierge. Collect takeaway food from the lockers outside the lobby.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "北京望京凯悦酒店"
+        ],
+        "limitations": [
+          "外卖员不能进入客房楼层。代收不保证贵重物品保管或长期存放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问礼宾能否接收该件包裹。",
+        "外卖到达时到大堂外领取。"
+      ],
+      "actionable_steps_en": [
+        "Ask the concierge whether they can accept your particular parcel.",
+        "Collect takeaway food outside the lobby."
+      ],
+      "pitfalls_or_warnings": [
+        "外卖员不能进入客房楼层。代收不保证贵重物品保管或长期存放。"
+      ],
+      "structured_facts": {
+        "property": "北京望京凯悦酒店",
+        "parcel_label": [
+          "入住宾客姓名",
+          "入住日期",
+          "预订确认号"
+        ],
+        "takeaway": "大堂外外卖柜",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/zh-CN/nayrw-hyatt-regency-beijing-wangjing/faqs",
+          "publisher": "凯悦酒店集团",
+          "tier": "S1",
+          "excerpt": "分店问答分别列抵达前代收和外卖柜规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "property",
+        "parcel_label",
+        "takeaway"
+      ],
+      "tags": [
+        "北京望京凯悦酒店",
+        "Hyatt Regency Beijing Wangjing",
+        "外卖柜"
+      ]
+    },
+    {
+      "id": "cdx_h238.living_and_expat_ops.lishui-bag-registration",
+      "domain": "living_and_expat_ops",
+      "subtopic": "lishui_bag_registration",
+      "cities": [
+        "foshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "佛山里水凯悦嘉轩酒店｜寄箱前要登记",
+      "title_en": "Hyatt Place Foshan Lishui: registering stored luggage",
+      "summary_zh": "佛山里水凯悦嘉轩酒店允许入住前或退房后向前台寄存行李，寄存时须登记。",
+      "summary_en": "Hyatt Place Foshan Lishui offers luggage storage at reception before check-in or after checkout. Guests must register the bags.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "佛山里水凯悦嘉轩酒店"
+        ],
+        "limitations": [
+          "未列隔夜寄存、收费或夜间取件条件，不能推定次日也能取。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到前台办理寄存登记。",
+        "如次日才取，交箱前确认最长保管时间和领取安排。"
+      ],
+      "actionable_steps_en": [
+        "Register the bags at reception.",
+        "For next-day collection, confirm the storage limit and pickup arrangements before handing them over."
+      ],
+      "pitfalls_or_warnings": [
+        "未列隔夜寄存、收费或夜间取件条件，不能推定次日也能取。"
+      ],
+      "structured_facts": {
+        "property": "佛山里水凯悦嘉轩酒店",
+        "registration": true,
+        "desk": "前台",
+        "overnight": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-place/zh-CN/canzf-hyatt-place-foshan-lishui/faqs",
+          "publisher": "凯悦酒店集团",
+          "tier": "S1",
+          "excerpt": "分店问答列入住前和退房后寄存，明示须登记。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "property",
+        "registration",
+        "desk",
+        "overnight"
+      ],
+      "tags": [
+        "佛山里水凯悦嘉轩",
+        "Hyatt Place Foshan Lishui",
+        "行李登记"
+      ]
+    },
+    {
+      "id": "cdx_h238.living_and_expat_ops.park-luggage-loading",
+      "domain": "living_and_expat_ops",
+      "subtopic": "park_luggage_loading",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州柏悦酒店｜退房寄箱后能协助装车吗",
+      "title_en": "Park Hyatt Guangzhou: luggage loading after checkout",
+      "summary_zh": "广州柏悦酒店列抵达前或离开后可寄存行李，并可协助将行李装上客人车辆或自行安排的私人交通工具。",
+      "summary_en": "Park Hyatt Guangzhou offers luggage storage before arrival or after departure and can help load bags into your car or privately arranged transport.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "广州柏悦酒店"
+        ],
+        "limitations": [
+          "协助装车不包含安排接送或确认隔夜保管。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离店前确认取件方式和车辆会合点。",
+        "请酒店安排装车协助。"
+      ],
+      "actionable_steps_en": [
+        "Confirm collection and where your vehicle should meet you.",
+        "Ask the hotel for loading assistance."
+      ],
+      "pitfalls_or_warnings": [
+        "协助装车不包含安排接送或确认隔夜保管。"
+      ],
+      "structured_facts": {
+        "property": "广州柏悦酒店",
+        "loading": "自有车辆或自行安排的私人交通工具",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/zh-CN/guaph-park-hyatt-guangzhou/faqs",
+          "publisher": "凯悦酒店集团",
+          "tier": "S1",
+          "excerpt": "酒店常见问题列行李保管及协助装车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "property",
+        "loading"
+      ],
+      "tags": [
+        "广州柏悦",
+        "Park Hyatt Guangzhou",
+        "行李装车"
+      ]
+    },
+    {
+      "id": "cdx_h238.living_and_expat_ops.ring-luggage-desk",
+      "domain": "living_and_expat_ops",
+      "subtopic": "ring_luggage_desk",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都光环凯悦尚萃酒店｜入住前寄存是否收费",
+      "title_en": "Hyatt Centric The Ring Chengdu: baggage storage before check-in",
+      "summary_zh": "成都光环凯悦尚萃前台向抵离店宾客提供免费寄存，可在入住前和退房后使用。",
+      "summary_en": "Hyatt Centric The Ring Chengdu provides free luggage storage at reception for arriving and departing guests, before check-in or after checkout.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "成都光环凯悦尚萃酒店"
+        ],
+        "limitations": [
+          "未说明隔夜及代取规则，免费寄存不代表房间已准备好。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵店后向前台说明预订及取件安排。",
+        "办理寄存后问清领取方式。"
+      ],
+      "actionable_steps_en": [
+        "Tell reception about your booking and pickup plans.",
+        "Check how to collect your bags after storing them."
+      ],
+      "pitfalls_or_warnings": [
+        "未说明隔夜及代取规则，免费寄存不代表房间已准备好。"
+      ],
+      "structured_facts": {
+        "property": "成都光环凯悦尚萃酒店",
+        "desk": "前台",
+        "storage": "免费",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-centric/zh-CN/ctuct-hyatt-centric-the-ring-chengdu/faqs",
+          "publisher": "凯悦酒店集团",
+          "tier": "S1",
+          "excerpt": "门店问答明确抵离店宾客从前台免费寄存。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "property",
+        "desk",
+        "storage"
+      ],
+      "tags": [
+        "成都光环凯悦尚萃酒店",
+        "Hyatt Centric The Ring Chengdu",
+        "入住前寄存"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave231-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t231.accessibility_senior_solo.yunqiu_family",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "accessible_support",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "临汾云丘山带婴儿和老人，哪里问推车",
+      "title_en": "Strollers and wheelchairs at Yunqiu Mountain",
+      "summary_zh": "国家发展改革委2020年云丘山介绍列游客中心为特殊人群准备轮椅和童车。景区另列母婴室、老年人休息室及第三卫生间。",
+      "summary_en": "The 2020 Yunqiu Mountain profile lists wheelchairs and strollers at the visitor centre. It also describes a baby care room, a senior rest room and family toilets at the attraction.",
+      "applicability": {
+        "who": "云丘山旅客",
+        "when": "临汾云丘山带婴儿和老人，哪里问推车",
+        "conditions": [
+          "国家发展改革委2020年云丘山介绍列游客中心为特殊人群准备轮椅和童车"
+        ],
+        "limitations": [
+          "旧设施介绍不证明现时库存、费用、全程可推车或所有设施同址"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前向游客中心问可用设备和借还条件",
+        "另核休息室位置及适合推车的路线"
+      ],
+      "actionable_steps_en": [
+        "Ask the visitor centre about current equipment and loan terms",
+        "Check rest room locations and stroller-friendly routes separately"
+      ],
+      "pitfalls_or_warnings": [
+        "旧设施介绍不证明现时库存、费用、全程可推车或所有设施同址"
+      ],
+      "structured_facts": {
+        "scope": "国家发展改革委2020年云丘山介绍列游客中心为特殊人群准备轮椅和童车",
+        "rule": "景区另列母婴室、老年人休息室及第三卫生间",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ndrc.gov.cn/xwdt/gdzt/qgxcly/202004/t20200423_1301882.html",
+          "publisher": "国家发展改革委",
+          "tier": "S1",
+          "excerpt": "国家发展改革委2020年云丘山介绍列游客中心为特殊人群准备轮椅和童车。景区另列母婴室、老年人休息室及第三卫生间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "云丘山",
+        "游客中心",
+        "Yunqiu Mountain"
+      ]
+    },
+    {
+      "id": "cdx_t231.accessibility_senior_solo.bus_step",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "accessible_support",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "临汾公交能否降低上车踏步",
+      "title_en": "Lower steps on selected Linfen buses",
+      "summary_zh": "山西省2023年适老交通报道引临汾公交介绍，敬老爱老主题车可调车身高度、倾斜及降低一级踏步。车辆设残疾人专属区，临汾市区当时202个候车亭配座椅。",
+      "summary_en": "The 2023 provincial report describes selected senior-friendly Linfen buses with adjustable body height, tilt and a lowered first step. It lists a dedicated area for disabled riders and seating at 202 city shelters at the time.",
+      "applicability": {
+        "who": "临汾公交旅客",
+        "when": "临汾公交能否降低上车踏步",
+        "conditions": [
+          "山西省2023年适老交通报道引临汾公交介绍，敬老爱老主题车可调车身高度、倾斜及降低一级踏步"
+        ],
+        "limitations": [
+          "不能推定所有线路或各站设施相同，未核轮椅坡板和乘车优惠"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向临汾公交确认线路与当班车辆",
+        "上车前请司机说明如何使用低踏步"
+      ],
+      "actionable_steps_en": [
+        "Check the route and vehicle with Linfen public transport",
+        "Ask the driver about the lower step before boarding"
+      ],
+      "pitfalls_or_warnings": [
+        "不能推定所有线路或各站设施相同，未核轮椅坡板和乘车优惠"
+      ],
+      "structured_facts": {
+        "scope": "山西省2023年适老交通报道引临汾公交介绍，敬老爱老主题车可调车身高度、倾斜及降低一级踏步",
+        "rule": "车辆设残疾人专属区，临汾市区当时202个候车亭配座椅",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hunyuan.gov.cn/hyxrmzfz/sxyw/202309/fe8d933b387d4b4ea461a9a0ac80630f.shtml",
+          "publisher": "浑源县人民政府",
+          "tier": "S1",
+          "excerpt": "山西省2023年适老交通报道引临汾公交介绍，敬老爱老主题车可调车身高度、倾斜及降低一级踏步。车辆设残疾人专属区，临汾市区当时202个候车亭配座椅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "临汾公交",
+        "敬老爱老主题车",
+        "低踏步"
+      ]
+    },
+    {
+      "id": "cdx_t231.accessibility_senior_solo.quwo_library",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "accessible_support",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "临汾市图书馆和曲沃县图书馆，哪家列有盲人图书室",
+      "title_en": "Which Linfen-area library lists a reading room for blind visitors?",
+      "summary_zh": "湖南省文旅厅2023年实地调研分别介绍临汾市图书馆和曲沃县图书馆。其中明确列盲人图书室及数字化设备的是曲沃县图书馆。",
+      "summary_en": "A 2023 visit report covers both Linfen City Library and Quwo County Library. It explicitly identifies a reading room for blind visitors and digital equipment at Quwo County Library.",
+      "applicability": {
+        "who": "曲沃县图书馆旅客",
+        "when": "临汾市图书馆和曲沃县图书馆，哪家列有盲人图书室",
+        "conditions": [
+          "湖南省文旅厅2023年实地调研分别介绍临汾市图书馆和曲沃县图书馆"
+        ],
+        "limitations": [
+          "资料未列市馆同类设施不表示没有，不能保证设备语言或借书资格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向曲沃县馆确认开放时间及使用条件",
+        "如在临汾市区，另问市馆具体设施"
+      ],
+      "actionable_steps_en": [
+        "Confirm hours and access with Quwo County Library",
+        "Ask Linfen City Library separately about its facilities"
+      ],
+      "pitfalls_or_warnings": [
+        "资料未列市馆同类设施不表示没有，不能保证设备语言或借书资格"
+      ],
+      "structured_facts": {
+        "scope": "湖南省文旅厅2023年实地调研分别介绍临汾市图书馆和曲沃县图书馆",
+        "rule": "其中明确列盲人图书室及数字化设备的是曲沃县图书馆",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/gzdt/202311/t20231127_32449672.html",
+          "publisher": "湖南省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "湖南省文旅厅2023年实地调研分别介绍临汾市图书馆和曲沃县图书馆。其中明确列盲人图书室及数字化设备的是曲沃县图书馆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "曲沃县图书馆",
+        "盲人图书室",
+        "Quwo Library"
+      ]
+    }
+  ]
+}

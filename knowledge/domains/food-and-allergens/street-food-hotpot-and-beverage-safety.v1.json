@@ -8,7 +8,11 @@
       "id": "food_allergens.street_hotpot.hotpot-beef-tallow-and-yuanyang-pot",
       "domain": "food_and_allergens",
       "subtopic": "hotpot_broth_and_cross_contact",
-      "cities": ["chengdu", "chongqing", "nationwide"],
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -49,7 +53,12 @@
       "structured_facts": {
         "chongqing_classic_base_fat": "牛油（动物牛脂肪，非素、非清真）",
         "yuanyang_pot_prevents_allergen_cross_contact": false,
-        "hidden_ingredients_in_mild_broths_zh": ["鸡精/鸡粉", "猪骨/鸡骨浓缩高汤", "干贝/海米（部分海鲜三鲜锅）", "牛油/鸡油（部分番茄锅底）"]
+        "hidden_ingredients_in_mild_broths_zh": [
+          "鸡精/鸡粉",
+          "猪骨/鸡骨浓缩高汤",
+          "干贝/海米（部分海鲜三鲜锅）",
+          "牛油/鸡油（部分番茄锅底）"
+        ]
       },
       "sources": [
         {
@@ -72,7 +81,9 @@
       "id": "food_allergens.street_hotpot.hotpot-dipping-bar-allergens",
       "domain": "food_and_allergens",
       "subtopic": "hotpot_sauce_bar_allergens",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -140,7 +151,9 @@
       "id": "food_allergens.street_hotpot.hotpot-cooking-temp-and-raw-cooked-separation",
       "domain": "food_and_allergens",
       "subtopic": "hotpot_foodborne_safety",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -181,7 +194,13 @@
       "structured_facts": {
         "minimum_core_cooking_temp_celsius": 70,
         "raw_cooked_utensil_separation_required": true,
-        "high_risk_undercooked_items_zh": ["生猪肉片", "禽肉/鸡爪", "动物内脏（毛肚/鸭肠/脑花/血旺）", "虾蟹贝类海鲜", "手工肉丸"]
+        "high_risk_undercooked_items_zh": [
+          "生猪肉片",
+          "禽肉/鸡爪",
+          "动物内脏（毛肚/鸭肠/脑花/血旺）",
+          "虾蟹贝类海鲜",
+          "手工肉丸"
+        ]
       },
       "sources": [
         {
@@ -204,7 +223,9 @@
       "id": "food_allergens.street_hotpot.milk-tea-lactose-vs-milk-protein-creamer",
       "domain": "food_and_allergens",
       "subtopic": "beverage_dairy_and_creamer",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -245,7 +266,13 @@
       "structured_facts": {
         "lactose_intolerance_is_allergy": false,
         "non_dairy_creamer_may_contain_milk_protein": true,
-        "milk_protein_label_keywords_zh": ["酪蛋白酸钠", "酪蛋白", "乳清蛋白 / 乳清粉", "全脂/脱脂乳粉", "稀奶油 / 炼乳 / 芝士"]
+        "milk_protein_label_keywords_zh": [
+          "酪蛋白酸钠",
+          "酪蛋白",
+          "乳清蛋白 / 乳清粉",
+          "全脂/脱脂乳粉",
+          "稀奶油 / 炼乳 / 芝士"
+        ]
       },
       "sources": [
         {
@@ -268,7 +295,9 @@
       "id": "food_allergens.street_hotpot.new-tea-chains-cheese-foam-and-allergen-disclosures",
       "domain": "food_and_allergens",
       "subtopic": "beverage_chain_allergens",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -349,13 +378,17 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["seasonal_beverage_menu_allergens"]
+      "needs_recheck_fields": [
+        "seasonal_beverage_menu_allergens"
+      ]
     },
     {
       "id": "food_allergens.street_hotpot.tea-coffee-customization-and-ice-safety",
       "domain": "food_and_allergens",
       "subtopic": "beverage_ordering_and_hygiene",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -424,7 +457,9 @@
       "id": "food_allergens.street_hotpot.street-bbq-skewers-seasoning-and-cooking",
       "domain": "food_and_allergens",
       "subtopic": "street_bbq_safety",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -465,8 +500,19 @@
         "非清真烧烤摊会用同一把油刷先后刷猪肉串、羊肉串、烤生蚝与蔬菜，穆斯林与素食旅客须去独立清真或纯素烤串店。"
       ],
       "structured_facts": {
-        "common_bbq_hidden_allergens_zh": ["干碟花生碎/花生粉", "白芝麻", "黄豆粉", "烧烤刷酱（酱油/蚝油/海鲜酱）", "同烤架海鲜与肉类油脂交叉"],
-        "key_hygiene_signals": ["有效食品经营许可证", "生肉串冷藏柜低温保鲜", "彻底烤透无血丝", "生熟夹具分离"]
+        "common_bbq_hidden_allergens_zh": [
+          "干碟花生碎/花生粉",
+          "白芝麻",
+          "黄豆粉",
+          "烧烤刷酱（酱油/蚝油/海鲜酱）",
+          "同烤架海鲜与肉类油脂交叉"
+        ],
+        "key_hygiene_signals": [
+          "有效食品经营许可证",
+          "生肉串冷藏柜低温保鲜",
+          "彻底烤透无血丝",
+          "生熟夹具分离"
+        ]
       },
       "sources": [
         {
@@ -489,7 +535,13 @@
       "id": "food_allergens.street_hotpot.crayfish-food-safety-and-shellfish-allergy",
       "domain": "food_and_allergens",
       "subtopic": "crayfish_and_shellfish_safety",
-      "cities": ["nationwide", "changsha", "wuhan", "nanjing", "shanghai"],
+      "cities": [
+        "nationwide",
+        "changsha",
+        "wuhan",
+        "nanjing",
+        "shanghai"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -533,7 +585,12 @@
         "allergen_class": "甲壳纲类动物（GB 7718 八大强制致敏原之一）",
         "recommended_boiling_minutes_at_100c": 15,
         "eat_head_recommended": false,
-        "seek_immediate_care_red_flags_within_24h": ["异常全身或局部肌肉酸痛", "明显乏力", "尿色呈茶色或酱油色", "疑似过敏或剧烈呕吐腹泻"]
+        "seek_immediate_care_red_flags_within_24h": [
+          "异常全身或局部肌肉酸痛",
+          "明显乏力",
+          "尿色呈茶色或酱油色",
+          "疑似过敏或剧烈呕吐腹泻"
+        ]
       },
       "sources": [
         {
@@ -556,7 +613,15 @@
       "id": "food_allergens.street_hotpot.raw-marinated-seafood-chaoshan-shengyan",
       "domain": "food_and_allergens",
       "subtopic": "raw_marinated_seafood_risk",
-      "cities": ["shantou", "chaozhou", "guangzhou", "shenzhen", "shanghai", "fuzhou", "nationwide"],
+      "cities": [
+        "shantou",
+        "chaozhou",
+        "guangzhou",
+        "shenzhen",
+        "shanghai",
+        "fuzhou",
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -597,7 +662,11 @@
         "生腌酱汁常含鱼露、酱油、芝麻油、辣椒与花生碎，叠加多重高危过敏原。"
       ],
       "structured_facts": {
-        "primary_pathogens": ["副溶血性弧菌（Vibrio parahaemolyticus）", "创伤弧菌（高危基础病人群）", "肝吸虫 / 肺吸虫 / 异尖线虫"],
+        "primary_pathogens": [
+          "副溶血性弧菌（Vibrio parahaemolyticus）",
+          "创伤弧菌（高危基础病人群）",
+          "肝吸虫 / 肺吸虫 / 异尖线虫"
+        ],
         "alcohol_vinegar_garlic_sterilizes_raw_seafood": false,
         "shanghai_ban_on_restaurant_raw_drunken_shrimp_crab": true,
         "safe_alternative_rule": "中心充分熟透、现做现吃"
@@ -629,49 +698,57 @@
       "id": "food_allergens.street_hotpot.night-market-hygiene-and-who-five-keys",
       "domain": "food_and_allergens",
       "subtopic": "night_market_hygiene_cues",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "中国夜市与街头小吃卫生快检法则（世界卫生组织“食品安全五要点”+ CDC 现场评估信号）",
-      "title_en": "Night Market & Street Food Hygiene Checklist (WHO Five Keys to Safer Food + CDC Field Cues)",
-      "summary_zh": "依据世界卫生组织（WHO）《食品安全五要点》及美国疾控中心（CDC）中国旅行食水安全指引，外籍旅客逛中国夜市应执行“现场现做、滚烫即食、生熟分开、高周转、净手就餐”五步快检：优先选择当面猛火现炒/现蒸/滚沸且持续排队的摊位，坚决避开长时间置于室温托盘的冷凉卤味、凉拌菜与生熟共用夹具的摊档；就餐前用肥皂与流动水或酒精含量 ≥60% 的免洗洗手液清洁双手。",
-      "summary_en": "Applying WHO's Five Keys to Safer Food and U.S. CDC guidance to Chinese night markets: favor stalls cooking orders fresh over blazing woks or steamers and serving piping hot with brisk local turnover; walk away from lukewarm pre-cooked trays, open-air cold salads/braised meats sitting at ambient temperature, or vendors mixing raw and cooked tongs; and wash hands with soap or ≥60% alcohol sanitizer before eating.",
+      "title_zh": "夜市饮食风险核查与世界卫生组织食品安全五要点",
+      "title_en": "Night Market Food Risks and WHO’s Five Keys to Safer Food",
+      "summary_zh": "WHO五要点为清洁、生熟分离、彻底烹熟、安全温度及安全水和原料。CDC提醒街头摊贩食品增加患病风险。夜市现场可观察生熟隔离和食物温度，排队人数不能证明卫生。",
+      "summary_en": "WHO recommends cleanliness, separation of raw and cooked foods, thorough cooking, safe temperatures and safe water and ingredients. CDC warns of increased illness risk from street vendors. Check handling and temperature rather than relying on queues.",
       "applicability": {
         "who": "所有逛中国夜市、小吃街、早市集市的外籍旅客",
         "when": "全年适用（5–10 月高温潮湿季节尤为关键）",
         "conditions": [
-          "WHO 与 CDC 通用旅行食品安全黄金准则结合中国夜市业态落地"
+          "夜市观察是旅行建议，不能替代食品安全检查。"
         ],
         "limitations": [
-          "本地人排队多仅代表周转快，并不自动等同于无过敏原交叉污染或合规冷藏；无法保证夜市摊位无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+          "本地人排队多也不能确定周转速度，并不自动等同于无过敏原交叉污染或合规冷藏；无法保证夜市摊位无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
         ]
       },
       "actionable_steps_zh": [
-        "【看温度】只点眼见现场猛火烹制、上桌冒热气滚烫的食物（如现拉沸煮汤面、现蒸包子、现煎铁板/锅贴），跳过常温敞放超过 2 小时的卤味、凉拌菜与提前炸好堆成山的冷串。",
-        "【看生熟】站在摊位前观察 30 秒：如果摊主刚用同一把夹子或未戴换手套的手抓生肉/收现金后直接抓熟食，或生肉盘紧贴熟食台，果断换一家。",
-        "【看周转与环境】选择配防尘防蝇玻璃罩、冷藏柜保存生料、摊台整洁且本地回头客周转极快的固定门店或规范美食街区。",
-        "【先净手】夜市多手抓签子小吃，随身常备酒精含量 ≥60% 的免洗洗手液或湿巾，触摸栏杆与手机后、入口前先彻底清洁双手。"
+        "选择彻底烹熟、趁热供应的食物，避开常温久放的易腐食物。",
+        "观察生熟食材和器具是否分开。",
+        "询问水和原料来源，无法核实时避免购买。",
+        "餐前用肥皂与安全的水洗手。"
       ],
       "actionable_steps_en": [
-        "[Temperature] Order only items cooked to order and served steaming hot (freshly boiled noodles, hot steamed buns, sizzling wok dishes); skip room-temperature trays, pre-cooked piles, and open-air cold salads.",
-        "[Raw vs. Cooked] Watch the stall for 30 seconds: walk away if the vendor uses one pair of tongs for raw and cooked items, handles raw meat without washing/changing gloves, or displays raw ingredients next to ready-to-eat food.",
-        "[Environment] Prefer permanent storefronts or regulated food halls with sneeze guards, refrigerated raw storage, and rapid local turnover.",
-        "[Hands] Carry ≥60% alcohol hand sanitizer and clean hands before eating finger foods or skewered snacks."
+        "Choose thoroughly cooked, hot food. Avoid perishables left at room temperature.",
+        "Check that raw and cooked foods and utensils are kept separate.",
+        "Ask about water and ingredients. Skip food if uncertain.",
+        "Wash hands with soap and safe water before eating."
       ],
       "pitfalls_or_warnings": [
         "夜市高流转队列不代表零食物过敏风险——街头共用油锅、案板与调料刷极难隔绝过敏原，严重食物过敏旅客应避免街头无配料表小吃。",
         "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
         "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
-        "气温高于 25℃ 的夏季夜晚，敞口摆卖的凉面、凉粉、切块水果与手撕鸡极易滋生致病菌。"
+        "不要把热食外观或人流当作安全保证。"
       ],
       "structured_facts": {
-        "who_five_keys": ["保持清洁 (Keep clean)", "生熟分开 (Separate raw and cooked)", "烧熟煮透 (Cook thoroughly)", "保持食物的安全温度 (Keep food at safe temperatures)", "使用安全的水和原材料 (Use safe water and raw materials)"],
-        "room_temp_max_safe_hours_who": 2,
-        "recommended_hand_sanitizer_alcohol_min_pct": 60
+        "who_five_keys": [
+          "保持清洁 (Keep clean)",
+          "生熟分开 (Separate raw and cooked)",
+          "烧熟煮透 (Cook thoroughly)",
+          "保持食物的安全温度 (Keep food at safe temperatures)",
+          "使用安全的水和原材料 (Use safe water and raw materials)"
+        ],
+        "room_temp_max_safe_hours_who": null,
+        "recommended_hand_sanitizer_alcohol_min_pct": null
       },
       "sources": [
         {
@@ -682,9 +759,9 @@
         },
         {
           "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/food-and-water-precautions-for-travelers.html",
-          "publisher": "U.S. CDC Travelers' Health (Yellow Book)",
+          "publisher": "美国疾控中心旅行指南",
           "tier": "S1",
-          "excerpt": "Guidance on evaluating street vendors, eating food served piping hot, avoiding room-temperature buffets, and hand hygiene."
+          "excerpt": "街头摊贩供应的食品和饮料增加患病风险，充分烹熟并趁热供应更稳妥。"
         }
       ],
       "conflicts": [],
@@ -694,7 +771,9 @@
       "id": "food_allergens.street_hotpot.tap-water-ice-and-cut-fruit-safety",
       "domain": "food_and_allergens",
       "subtopic": "water_ice_and_produce_safety",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -733,7 +812,10 @@
       ],
       "structured_facts": {
         "tap_water_potable_nationwide": false,
-        "safe_water_defaults_zh": ["原厂密封瓶装水", "彻底烧开的开水 / 热茶"],
+        "safe_water_defaults_zh": [
+          "原厂密封瓶装水",
+          "彻底烧开的开水 / 热茶"
+        ],
         "produce_golden_rule": "Cook it, boil it, peel it yourself, or skip it."
       },
       "sources": [
@@ -757,7 +839,9 @@
       "id": "food_allergens.street_hotpot.gi-adaptation-and-non-medical-care-escalation",
       "domain": "food_and_allergens",
       "subtopic": "gi_adaptation_and_care_escalation",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -798,7 +882,12 @@
         "切勿在突发腹泻或呕吐期间饮用未煮沸自来水、生冷果汁或酒精饮品。"
       ],
       "structured_facts": {
-        "non_medical_adaptation_pillars": ["前 48 小时清淡熟食过渡", "避免滚烫重辣配大量冰饮", "坚持原厂密封水或开水补液", "异常/重症立即赴正规医院或拨打 120"],
+        "non_medical_adaptation_pillars": [
+          "前 48 小时清淡熟食过渡",
+          "避免滚烫重辣配大量冰饮",
+          "坚持原厂密封水或开水补液",
+          "异常/重症立即赴正规医院或拨打 120"
+        ],
         "china_medical_emergency_phone": "120",
         "contains_clinical_or_medication_advice": false
       },
@@ -829,67 +918,69 @@
       "id": "food_allergens.street_hotpot.china-food-safety-ratings-bright-kitchen-and-12315",
       "domain": "food_and_allergens",
       "subtopic": "official_hygiene_signals_and_reporting",
-      "cities": ["nationwide", "shanghai", "beijing", "guangzhou", "shenzhen"],
+      "cities": [
+        "shanghai"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "在华选店官方卫生识别信号：餐饮量化分级“笑脸”公示、“明厨亮灶”与 12315/12345 维权渠道",
-      "title_en": "Official Restaurant Hygiene Signals in China: Quantified 'Smiley Face' Ratings, 'Bright Kitchen' Transparency & 12315 Reporting",
-      "summary_zh": "中国市场监督管理部门在餐饮场所推行两项对不识中文的外籍旅客极为直观的官方卫生参考：1）**餐饮服务食品安全监督量化分级公示牌**（大堂入口显眼处张贴：大笑/绿笑脸表示监管检查优秀良好，平脸/黄微笑表示一般，哭脸/红脸表示较差需整改）；2）**“明厨亮灶”**（透明玻璃隔断或前厅大屏实时展示后厨洗切烹调与消毒区）。如遇餐食变质、异物或疑似食源性问题，保留消费小票与照片后可通过全国 **12315** 市场监管热线/小程序或 **12345** 政务热线（一线城市支持英文坐席）依法投诉举报。",
-      "summary_en": "China's Market Regulation authorities provide two visual hygiene cues foreign travelers can read without fluency in Chinese: (1) **Quantified Food Safety Inspection Signs** posted near restaurant entrances (a big green smiling face indicates excellent/good inspection standing; a neutral/flat face indicates average; a frowning face indicates poor standing requiring rectification); and (2) **'Bright Kitchen' (明厨亮灶)** glass walls or live lobby screens showing kitchen prep and sanitization. If you encounter spoiled food, foreign objects, or suspected food safety violations, preserve receipts and photos and report via **12315** or municipal **12345** hotlines (English support available in major tier-1 cities).",
+      "title_zh": "上海餐饮食品安全分级与投诉渠道核查",
+      "title_en": "Shanghai Restaurant Food Safety Ratings and Reporting",
+      "summary_zh": "上海日常食品安全等级以笑脸、平脸、哭脸分别表示良好、一般、较差。年度等级另分A至D四级。外地按当地公示核实，不能按颜色或后厨画面判断过敏风险。",
+      "summary_en": "Shanghai uses smiling, neutral and crying faces for good, average and poor daily ratings. Annual ratings use A through D. Check local displays elsewhere. Neither colors nor kitchen footage verify allergen safety.",
       "applicability": {
         "who": "所有在华选择餐馆与维护饮食安全权益的外籍旅客",
-        "when": "全年全国实体餐厅就餐及外卖订餐",
+        "when": "上海餐饮场所公示核对",
         "conditions": [
-          "不同省市量化分级牌版式与配色略有差异（部分升级为电子溯源二维码），但“笑脸/平脸/哭脸”直观逻辑高度通用"
+          "按当地公示区分日常等级和年度评级。"
         ],
         "limitations": [
           "“大笑脸”与“明厨亮灶”反映食品安全监管卫生等级，**不代表无食物过敏原或无交叉污染**；无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
         ]
       },
       "actionable_steps_zh": [
-        "进餐厅先扫视入口或收银台墙面的《食品经营许可证》与“食品安全信息公示栏”：优先选择绿色大笑/笑脸等级及实体玻璃/视频“明厨亮灶”门店，避开无证无公示或哭脸整改门店。",
+        "查食品安全公示牌，核对日期和等级解释。",
         "在外卖 App（美团/饿了么）点单前，查看商家资质页营业执照、实体门脸照与是否接入“互联网+明厨亮灶”实时后厨画面，避开无堂食纯照片模糊的小作坊。",
-        "就餐后留存电子支付记录、点菜单或发票；如遇食品腐败变质、严重卫生隐患或疑似食物中毒，先确保就医安全，同时保留食物照片/剩余样本并拨打 12315（或请酒店礼宾协助联系 12345 英语专线）依法维权。"
+        "保存发票和照片，出现不适优先就医。向12315或当地12345核实投诉受理及语言支持。"
       ],
       "actionable_steps_en": [
-        "Scan the wall near the restaurant entrance or cashier for the Food Business License (食品经营许可证) and smiley-face food safety grade; favor smiling-face venues and glass/video 'Bright Kitchen' transparency.",
+        "Check the date and legend on the food safety notice.",
         "When ordering delivery on local apps, check the merchant's license tab, storefront photos, and live kitchen feed ('明厨亮灶') where available.",
-        "Keep digital payment receipts and photos if an incident occurs; prioritize medical care first if ill, then report violations via 12315 or ask your hotel concierge to assist via the 12345 hotline."
+        "Keep receipts and photos. Seek care first if ill. Ask 12315 or local 12345 about reporting and language support."
       ],
       "pitfalls_or_warnings": [
-        "量化分级“大笑脸”仅评估基础卫生合规，完全不意味着菜品不含花生、芝麻、坚果、麦麸或海鲜！",
+        "笑脸不能排除过敏原。",
         "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
         "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
         "visual_rating_icons": {
-          "excellent_or_good": "大笑 / 绿笑脸",
-          "average": "微笑 / 平脸",
-          "poor_rectification_needed": "哭脸"
+          "excellent_or_good": "上海日常良好：笑脸",
+          "average": "上海日常一般：平脸",
+          "poor_rectification_needed": "上海日常较差：哭脸"
         },
         "transparency_program_zh": "明厨亮灶（透明玻璃厨房或实时视频展示）",
-        "reporting_hotlines": ["12315（全国市场监管投诉举报热线及小程序）", "12345（政务服务便民热线，一线城市常配多语坐席）"]
+        "reporting_hotlines": [
+          "12315",
+          "当地12345，语言支持另核实"
+        ],
+        "annual_rating": "上海A至D级"
       },
       "sources": [
         {
           "url": "https://scjgj.sh.gov.cn/162/20221212/2c984a7284f66d42018505342a44273a.html",
           "publisher": "上海市市场监督管理局",
           "tier": "S1",
-          "excerpt": "官方推进餐饮服务“明厨亮灶”与食品安全信息公示监督机制。"
-        },
-        {
-          "url": "https://www.shanghai.gov.cn/cmsres/cb/cb4f6bbc14404935be2949e4ae6b2a6b/eb7d4f1c4c8bdd37af4bdfbd7d2887e0.doc",
-          "publisher": "上海市人民政府官网",
-          "tier": "S1",
-          "excerpt": "餐饮服务食品安全监督量化分级管理与笑脸/平脸/哭脸脸谱动态评定公示标准。"
+          "excerpt": "上海日常等级保留笑脸、平脸、哭脸三个等级，年度等级为A至D四级。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "local_hotline_languages"
+      ]
     }
   ]
 }

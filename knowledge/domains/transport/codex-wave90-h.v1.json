@@ -1,0 +1,503 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave90-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h91.transport.ski-link",
+      "domain": "transport",
+      "subtopic": "ski_link",
+      "cities": [
+        "altay"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阿勒泰｜将军山与可可托海之间有固定班车吗",
+      "title_en": "Altay ski resorts: is there a regular direct bus?",
+      "summary_zh": "新疆交通部门介绍2025年雪假将军山至可可托海直达专线累计运行18车次，未确认常年班车。",
+      "summary_en": "A direct bus from Jiangjunshan to Koktokay made 18 trips during the 2025 snow holiday. Year-round service is unconfirmed.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "阿勒泰"
+        ],
+        "limitations": [
+          "历史雪假服务，未核本季班次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向雪场确认当天是否发车。",
+        "核对出发地点及返程班次。"
+      ],
+      "actionable_steps_en": [
+        "Ask the resort whether a bus runs on your date.",
+        "Confirm the pickup point and return service."
+      ],
+      "pitfalls_or_warnings": [
+        "历史雪假服务，未核本季班次。"
+      ],
+      "structured_facts": {
+        "published_on": "2025-12-24",
+        "from": "将军山滑雪场",
+        "to": "可可托海滑雪场",
+        "official_only": true,
+        "partner_links": false,
+        "snow_holiday_trips": 18
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.xinjiang.gov.cn/xjjtysj/yxfc/202512/b6d4d394b19c4641834a96d99b29cf7e.shtml",
+          "publisher": "新疆交通运输厅",
+          "tier": "S1",
+          "excerpt": "交通部门介绍的将军山至可可托海直达专线针对2025年雪假，不能按常年班车安排行程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "from",
+        "to"
+      ]
+    },
+    {
+      "id": "cdx_h91.transport.hotel-shuttle",
+      "domain": "transport",
+      "subtopic": "hotel_shuttle",
+      "cities": [
+        "altay"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阿勒泰｜机场至酒店的雪季接送是否都免费",
+      "title_en": "Altay airport to hotel: which winter transfers are free?",
+      "summary_zh": "2025年冬季交通介绍区分机场至酒店群临时公交与酒店免费接送套餐。2026年12月活动另列住宿产品配套接送，未说明临时公交普遍免费。",
+      "summary_en": "The 2025 notice distinguishes a temporary airport-to-hotel bus from free hotel transfer packages. A December 2026 promotion mentions transfers with some hotel offers. Check your booking and the bus fare.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "阿勒泰"
+        ],
+        "limitations": [
+          "临时专线与酒店套餐各有使用条件，未确认本季供应。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向酒店确认所订房价是否含接送。",
+        "另查临时公交是否覆盖本店和当天班次。"
+      ],
+      "actionable_steps_en": [
+        "Check whether your rate includes a transfer.",
+        "Check whether the temporary bus serves your hotel on that date."
+      ],
+      "pitfalls_or_warnings": [
+        "临时专线与酒店套餐各有使用条件，未确认本季供应。"
+      ],
+      "structured_facts": {
+        "published_on": "2025-12-24",
+        "bus": "机场至酒店群临时线",
+        "hotel": "接送套餐",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.xinjiang.gov.cn/xjjtysj/yxfc/202512/b6d4d394b19c4641834a96d99b29cf7e.shtml",
+          "publisher": "新疆交通运输厅",
+          "tier": "S1",
+          "excerpt": "2025年冬季交通介绍将机场至酒店群临时公交和酒店免费接送套餐分列。酒店套餐可涉及火车站或机场、酒店和滑雪场。"
+        },
+        {
+          "url": "https://dzswgf.mofcom.gov.cn/news/123/2026/12/1796957623113.html",
+          "publisher": "商务部电子商务公共服务网",
+          "tier": "S1",
+          "excerpt": "2026年12月活动介绍住宿产品可配机场与火车站接送，未列统一免费条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "bus",
+        "hotel"
+      ]
+    },
+    {
+      "id": "cdx_h91.transport.airport-transfer",
+      "domain": "transport",
+      "subtopic": "airport_transfer",
+      "cities": [
+        "hohhot"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "呼和浩特｜旧攻略里的白塔机场还能出发吗",
+      "title_en": "Hohhot flights after the Baita airport transfer",
+      "summary_zh": "2026年11月26日零时盛乐国际机场转场运营，白塔国际机场同步关闭。",
+      "summary_en": "Hohhot Shengle International Airport took over at midnight on 26 November 2026. Baita closed at the same time.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "呼和浩特"
+        ],
+        "limitations": [
+          "旧订单和旧导航名称可能误导，航班变化以航司为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查航空公司最新行程单。",
+        "打车前确认目的地为盛乐国际机场。"
+      ],
+      "actionable_steps_en": [
+        "Check the updated airline itinerary.",
+        "Confirm Shengle International Airport with your driver."
+      ],
+      "pitfalls_or_warnings": [
+        "旧订单和旧导航名称可能误导，航班变化以航司为准。"
+      ],
+      "structured_facts": {
+        "transfer_date": "2026-11-26",
+        "closed": "白塔国际机场",
+        "current": "盛乐国际机场",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://globalgt.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202611/t20261119_30722.html",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "东上航转场通知明确盛乐机场于2026年11月26日零时启用，白塔机场同步停止运行。"
+        },
+        {
+          "url": "https://www.mot.gov.cn/xinwen/tupianxinwen/202611/t20261127_4228594.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "11月26日首架航班降落，交通运输部报道呼和浩特盛乐国际机场正式通航。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "transfer_date",
+        "closed",
+        "current"
+      ]
+    },
+    {
+      "id": "cdx_h91.transport.air-china-first",
+      "domain": "transport",
+      "subtopic": "air_china_first",
+      "cities": [
+        "hohhot"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "呼和浩特盛乐机场｜国航首次出发如何找指引",
+      "title_en": "Air China first-flight assistance at Hohhot Shengle",
+      "summary_zh": "国航免费首乘指引面向首次乘机或首次从该城市出发且不熟悉机场的旅客。盛乐机场列A、E岛值机经理柜台。",
+      "summary_en": "Air China offers free guidance for first-time flyers or people unfamiliar with their first departure from this city. Shengle lists check-in managers at islands A and E.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "呼和浩特盛乐机场"
+        ],
+        "limitations": [
+          "限国航首乘服务，不自动涵盖其他航司。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "至少在预计起飞前两小时申请。",
+        "办妥后最迟也须在预计起飞前两小时到柜台。"
+      ],
+      "actionable_steps_en": [
+        "Apply at least two hours before scheduled departure.",
+        "Arrive at the counter at least two hours before departure as well."
+      ],
+      "pitfalls_or_warnings": [
+        "限国航首乘服务，不自动涵盖其他航司。"
+      ],
+      "structured_facts": {
+        "carrier": "国航",
+        "counter": "A、E岛值机经理柜台",
+        "lead_hours": 2,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/ydxz/sclkfw/",
+          "publisher": "中国国际航空",
+          "tier": "S1",
+          "excerpt": "国航免费首乘指引面向首次乘机或首次从该城市出发且不熟悉机场的旅客。盛乐机场列A、E岛值机经理柜台。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "carrier",
+        "counter",
+        "lead_hours"
+      ]
+    },
+    {
+      "id": "cdx_h91.transport.science-ave",
+      "domain": "transport",
+      "subtopic": "science_ave",
+      "cities": [
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "合肥｜从两座火车站去科学大道站在哪里换乘",
+      "title_en": "Hefei rail stations to Kexue Dadao metro station",
+      "summary_zh": "合肥站乘1号线至大东门换2号线，合肥南站乘5号线至三孝口换2号线。两条换乘都选南岗方向。",
+      "summary_en": "From Hefei Railway Station take Line 1 to Dadongmen. From Hefei South take Line 5 to Sanxiaokou. At either interchange take Line 2 towards Nangang.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "合肥"
+        ],
+        "limitations": [
+          "2026年安徽证监局交通指引所列路线，临时调整按地铁公告。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看车票上的到达站名。",
+        "核对换乘站名和2号线方向。"
+      ],
+      "actionable_steps_en": [
+        "Check your arrival station on the ticket.",
+        "Verify the interchange and the direction on Line 2."
+      ],
+      "pitfalls_or_warnings": [
+        "2026年安徽证监局交通指引所列路线，临时调整按地铁公告。"
+      ],
+      "structured_facts": {
+        "station": "合肥站→大东门",
+        "south": "合肥南站→三孝口",
+        "direction": "南岗",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.csrc.gov.cn/anhui/c103982/c7619364/content.shtml",
+          "publisher": "中国证监会安徽监管局",
+          "tier": "S1",
+          "excerpt": "合肥站乘1号线至大东门换2号线，合肥南站乘5号线至三孝口换2号线。两条换乘都选南岗方向。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "station",
+        "south",
+        "direction"
+      ]
+    },
+    {
+      "id": "cdx_h91.transport.airport-shili",
+      "domain": "transport",
+      "subtopic": "airport_shili",
+      "cities": [
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "合肥新桥机场｜到十里庙下车后还有多远",
+      "title_en": "Hefei Xinqiao Airport to Shilimiao and Tianbo Road",
+      "summary_zh": "2026年安徽证监局赴天波路6号的乘车指引列机场巴士4号线天鹅湖大酒店方向，十里庙公交站下车，余下约1.4公里。",
+      "summary_en": "A 2026 route guide to 6 Tianbo Road lists Airport Bus 4 towards Swan Lake Hotel to Shilimiao, then about 1.4 km on foot or by bicycle.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "合肥新桥机场"
+        ],
+        "limitations": [
+          "仅对应天波路6号，未核实时班次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认机场巴士当天仍停十里庙。",
+        "带大件行李时另安排最后一段。"
+      ],
+      "actionable_steps_en": [
+        "Confirm that the bus still serves Shilimiao.",
+        "Plan the final leg separately if carrying large luggage."
+      ],
+      "pitfalls_or_warnings": [
+        "仅对应天波路6号，未核实时班次。"
+      ],
+      "structured_facts": {
+        "bus": "4号线",
+        "stop": "十里庙",
+        "last_km": 1.4,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.csrc.gov.cn/anhui/c103982/c7619364/content.shtml",
+          "publisher": "中国证监会安徽监管局",
+          "tier": "S1",
+          "excerpt": "2026年安徽证监局赴天波路6号的乘车指引列机场巴士4号线天鹅湖大酒店方向，十里庙公交站下车，余下约1.4公里。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "bus",
+        "stop",
+        "last_km"
+      ]
+    },
+    {
+      "id": "cdx_h91.transport.teda-airport",
+      "domain": "transport",
+      "subtopic": "teda_airport",
+      "cities": [
+        "tianjin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天津经开区｜机场专线7路两方向末班一样吗",
+      "title_en": "Tianjin airport bus 7 from TEDA and back",
+      "summary_zh": "经开区城市航站楼在MSD-A1座一楼大厅。2025年启用公告列去机场末班19时，从机场返回末班21时。",
+      "summary_en": "The TEDA city terminal is on the ground floor of MSD-A1. Its 2025 opening notice listed the last bus to the airport at 7 pm and the return at 9 pm.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "天津经开区"
+        ],
+        "limitations": [
+          "历史时刻供识别方向，未核实时班次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对方向和当天末班。",
+        "若赶不上，另查地铁或其他接驳。"
+      ],
+      "actionable_steps_en": [
+        "Check the direction and last bus for your date.",
+        "Look for another connection if the bus is too early."
+      ],
+      "pitfalls_or_warnings": [
+        "历史时刻供识别方向，未核实时班次。"
+      ],
+      "structured_facts": {
+        "terminal": "MSD-A1一楼",
+        "to_airport": "19:00",
+        "from_airport": "21:00",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.teda.gov.cn/contents/19/81647.html",
+          "publisher": "天津经开区管委会",
+          "tier": "S1",
+          "excerpt": "经开区城市航站楼在MSD-A1座一楼大厅。2025年启用公告列去机场末班19时，从机场返回末班21时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "terminal",
+        "to_airport",
+        "from_airport"
+      ]
+    },
+    {
+      "id": "cdx_h91.transport.jingbin-future",
+      "domain": "transport",
+      "subtopic": "jingbin_future",
+      "cities": [
+        "tianjin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天津滨海机场｜京滨城际隧道贯通能买直达票吗",
+      "title_en": "Tianjin airport: does tunnel completion mean trains are running?",
+      "summary_zh": "北京市政府报道京滨城际一期宝坻至北辰已开通，机场站在二期。隧道贯通属于施工进度。",
+      "summary_en": "Beijing’s report says the Baodi–Beichen section opened in phase one. The airport station is in phase two. Tunnel completion is a construction milestone.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "天津滨海机场"
+        ],
+        "limitations": [
+          "规划及施工消息不能证明现售车次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在铁路12306核对乘车日期及车站。",
+        "查不到可售直达车次时另选机场接驳。"
+      ],
+      "actionable_steps_en": [
+        "Check the station and date on Railway 12306.",
+        "Arrange another airport connection if no direct train is listed."
+      ],
+      "pitfalls_or_warnings": [
+        "规划及施工消息不能证明现售车次。"
+      ],
+      "structured_facts": {
+        "phase_one": "宝坻至北辰",
+        "airport": "二期天津机场站",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/ywdt/gzdt/202508/t20250829_4186365.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "北京市政府报道京滨城际一期宝坻至北辰已开通，机场站在二期。隧道贯通属于施工进度。"
+        },
+        {
+          "url": "https://www.teda.gov.cn/contents/26/112971.html",
+          "publisher": "天津经开区管委会",
+          "tier": "S1",
+          "excerpt": "天津经开区发布站产城融合方案，提出加快推进滨海机场站建设。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "phase_one",
+        "airport"
+      ]
+    }
+  ]
+}

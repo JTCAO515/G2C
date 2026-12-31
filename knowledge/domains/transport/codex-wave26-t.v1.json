@@ -579,8 +579,8 @@
       "update_cadence": "monthly",
       "title_zh": "厦航英文名漏字与整个中间名漏填",
       "title_en": "Missing letters versus a whole middle name on XiamenAir",
-      "summary_zh": "厦航英文姓名错漏不超过4个字母时姓或名只改一项。整体增删中间名另列须提供证明，每人限一次免费更改，不同时改证件信息。",
-      "summary_en": "With correct documents, eligible XiamenAir 731 tickets allow up to four incorrect or missing letters in either surname or given name. Adding or removing a whole middle name requires proof. One free correction, separate from document changes.",
+      "summary_zh": "符合条件的厦航731票英文姓名错漏不超过4个字母时，只能修改姓或名其中一项。整段增删中间名另列，须提供证明。每人限一次免费更改，姓名和证件信息只能改一项。公务票及特殊航线另核。",
+      "summary_en": "For eligible XiamenAir 731 tickets, up to four incorrect or missing letters may be corrected in either the surname or given name. Adding or removing a whole middle name is a separate case requiring proof. Only one free correction is allowed, for either a name or document details. Check official-duty and route restrictions separately.",
       "applicability": {
         "who": "厦航731普通自营客票",
         "when": "不涉及美加或距相应航班起飞超过72小时且证件资料正确",
@@ -600,10 +600,10 @@
         "Ask XiamenAir what proof is needed"
       ],
       "pitfalls_or_warnings": [
-        "不含GP或美加起飞前72小时内"
+        "带GP标识的公务票不能按该规则修改。美加航班起飞前72小时内不能改姓名或证件信息。含非厦航实际承运联程或代码共享航班另核。"
       ],
       "structured_facts": {
-        "scope": "厦航英文姓名错漏不超过4个字母时姓或名只改一项",
+        "scope": "厦航731票英文姓名更正，核票种及航线",
         "rule": "整体增删中间名另列须提供证明，每人限一次免费更改，不同时改证件信息"
       },
       "sources": [
