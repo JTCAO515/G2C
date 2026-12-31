@@ -67,6 +67,9 @@ AUDIO_GUIDE_CITIES: tuple[str, ...] = (
     'zhangjiajie',
     'lijiang',
     'harbin',
+    'shenzhen',
+    'xiamen',
+    'wuhan',
     'qingdao',
     'sanya',
 )
@@ -86,6 +89,9 @@ AUDIO_GUIDE_CITY_ADCODES: Mapping[str, str] = MappingProxyType({
     'zhangjiajie': '430800',
     'lijiang': '530700',
     'harbin': '230100',
+    'shenzhen': '440300',
+    'xiamen': '350200',
+    'wuhan': '420100',
     'qingdao': '370200',
     'sanya': '460200',
 })
@@ -114,6 +120,9 @@ AudioGuideCity = Literal[
     'zhangjiajie',
     'lijiang',
     'harbin',
+    'shenzhen',
+    'xiamen',
+    'wuhan',
     'qingdao',
     'sanya',
 ]
@@ -319,6 +328,13 @@ _TRAD_TO_SIMP_TABLE = str.maketrans({
 })
 
 _ALLOWED_OFFICIAL_URL_HOSTS: frozenset[str] = frozenset((
+    # Wave D-1 (Shenzhen, Xiamen, Wuhan)
+    'www.sz.gov.cn',
+    'www.shenzhenmuseum.com',
+    'www.xm.gov.cn',
+    'www.hubei.gov.cn',
+    'www.hbww.org.cn',
+    'whc.unesco.org',
     # Wave 1 (Beijing, Shanghai, Xi'an)
     'ticket.dpm.org.cn',
     'bookingticket.dpm.org.cn',
@@ -377,6 +393,12 @@ _ALLOWED_KB33_OFFICIAL_SOURCE_HOSTS: frozenset[str] = _ALLOWED_OFFICIAL_URL_HOST
     'whc.unesco.org',
     'ich.unesco.org',
     'www.nature.com',
+    # Wave D-1 S1 hosts (Shenzhen, Xiamen, Wuhan)
+    'www.sz.gov.cn',
+    'www.shenzhenmuseum.com',
+    'www.xm.gov.cn',
+    'www.hubei.gov.cn',
+    'www.hbww.org.cn',
     # Wave 1 additional S1 hosts
     'www.dpm.org.cn',
     'en.chnmuseum.cn',
@@ -2583,6 +2605,11 @@ FLAGSHIP_I18N_SIDECAR_GROUPS: tuple[tuple[str, frozenset[str]], ...] = (
         'tour_lj_dayan_unesco_mufu',
         'tour_hrb_central_street_sophia',
     ))),
+    ('audio-waved1-szxmwh', frozenset((
+        'tour_sz_futian_civic_bay',
+        'tour_xm_kulangsu_harbour_heritage',
+        'tour_wh_yellow_crane_chu_hankou',
+    ))),
     ('audio-waved2-qdsy', frozenset((
         'tour_qd_old_town_coast',
         'tour_sy_tropical_coast_culture',
@@ -2603,8 +2630,8 @@ TTS_LOCALE_BY_LANGUAGE: Mapping[str, str] = MappingProxyType({
 })
 
 _KB33_WIKIDATA_SOURCE_RE = re.compile(r'^wikidata:Q\d+$')
-_KB33_TOUR_ID_RE = re.compile(r'^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|qd|sy)_[a-z0-9_]+$')
-_KB33_WAYPOINT_ID_RE = re.compile(r'^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|qd|sy)_[a-z0-9]+_[0-9]{2}$')
+_KB33_TOUR_ID_RE = re.compile(r'^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|sz|xm|wh|qd|sy)_[a-z0-9_]+$')
+_KB33_WAYPOINT_ID_RE = re.compile(r'^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|sz|xm|wh|qd|sy)_[a-z0-9]+_[0-9]{2}$')
 _INTERNAL_CODE_TRAVELER_RE = re.compile(
     r'(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[123]\b(?![0-9])|合规红线|医疗红线|\(G2C\)|\bCodex\b|主库|本卡|置信度|置\s*null|待复核)',
     re.IGNORECASE,
@@ -2633,6 +2660,10 @@ _KB33_MACHINE_HEADER_KEYS: frozenset[str] = frozenset((
     'candidate_place_id',
     'subtopic',
     'source',
+    'corpus_sha256',
+    'i18n_sha256',
+    'pack_sha256',
+    'sha256',
 ))
 
 _KB33_MANDATORY_OFFICIAL_ONLY_TOURS: frozenset[str] = frozenset((
@@ -2729,6 +2760,36 @@ _CITY_NAMES_BY_CITY: Mapping[str, Mapping[str, str]] = MappingProxyType({
     'zhangjiajie': _CITY_NAMES_ZHANGJIAJIE,
     'lijiang': _CITY_NAMES_LIJIANG,
     'harbin': _CITY_NAMES_HARBIN,
+    'shenzhen': MappingProxyType({
+        'en': 'Shenzhen',
+        'zh': '深圳',
+        'fr': 'Shenzhen',
+        'ja': '深圳',
+        'ru': 'Шэньчжэнь',
+        'es': 'Shenzhen',
+        'ko': '선전',
+        'de': 'Shenzhen',
+    }),
+    'xiamen': MappingProxyType({
+        'en': 'Xiamen',
+        'zh': '厦门',
+        'fr': 'Xiamen',
+        'ja': '厦門',
+        'ru': 'Сямэнь',
+        'es': 'Xiamen',
+        'ko': '샤먼',
+        'de': 'Xiamen',
+    }),
+    'wuhan': MappingProxyType({
+        'en': 'Wuhan',
+        'zh': '武汉',
+        'fr': 'Wuhan',
+        'ja': '武漢',
+        'ru': 'Ухань',
+        'es': 'Wuhan',
+        'ko': '우한',
+        'de': 'Wuhan',
+    }),
     'qingdao': _CITY_NAMES_QINGDAO,
     'sanya': _CITY_NAMES_SANYA,
 })

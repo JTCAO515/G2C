@@ -43,10 +43,11 @@ class TestB113EAudioGuide(unittest.TestCase):
             'chengdu', 'guangzhou', 'hangzhou', 'suzhou',
             'chongqing', 'guilin', 'hongkong', 'macau',
             'nanjing', 'zhangjiajie', 'lijiang', 'harbin',
+            'shenzhen', 'xiamen', 'wuhan',
             'qingdao', 'sanya',
         ):
             self.assertIn(expected_city, ag.AUDIO_GUIDE_CITIES)
-        self.assertGreaterEqual(len(ag.AUDIO_GUIDE_CITIES), 17)
+        self.assertEqual(len(ag.AUDIO_GUIDE_CITIES), 20)
         self.assertEqual(len(ag.AUDIO_GUIDE_PACKS), 6)
         self.assertEqual(
             [p.pack_id for p in ag.AUDIO_GUIDE_PACKS],
@@ -556,10 +557,10 @@ class TestB113EAudioGuide(unittest.TestCase):
 
     def test_kb33_corpus_39_tours_336_waypoints_and_15_flagship_8lang_with_bilingual_fallback(self):
         corpus = ag.load_kb33_audio_guide_corpus()
-        self.assertGreaterEqual(len(corpus.city_packs), 17)
-        self.assertGreaterEqual(len(corpus.tours), 41)
-        self.assertGreaterEqual(len(corpus.waypoints_by_id), 351)
-        self.assertGreaterEqual(len(corpus.geofence_stops), 174)
+        self.assertEqual(len(corpus.city_packs), 20)
+        self.assertEqual(len(corpus.tours), 44)
+        self.assertEqual(len(corpus.waypoints_by_id), 372)
+        self.assertEqual(len(corpus.geofence_stops), 186)
         self.assertEqual(set(corpus.i18n_sidecars.keys()), {'de', 'es', 'fr', 'ja', 'ko', 'ru'})
 
         # City tour & geofence breakdown across Wave 1/2/3/4
@@ -578,6 +579,11 @@ class TestB113EAudioGuide(unittest.TestCase):
         self.assertEqual(len(ag.list_kb33_audio_tours(city='zhangjiajie')), 2)
         self.assertEqual(len(ag.list_kb33_audio_tours(city='lijiang')), 2)
         self.assertEqual(len(ag.list_kb33_audio_tours(city='harbin')), 2)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='shenzhen')), 1)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='xiamen')), 1)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='wuhan')), 1)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='qingdao')), 1)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='sanya')), 1)
         self.assertEqual(len(ag.get_kb33_geofence_stops(city='beijing')), 18)
         self.assertEqual(len(ag.get_kb33_geofence_stops(city='shanghai')), 13)
         self.assertEqual(len(ag.get_kb33_geofence_stops(city='xian')), 10)
@@ -601,7 +607,7 @@ class TestB113EAudioGuide(unittest.TestCase):
             ag.build_audio_guide_offline_pack('beijing', enforce_switch=True, env={'CJ_AUDIO_GUIDE_ENABLED': 'true'})
 
         enabled_tours = ag.list_kb33_audio_tours(enforce_switch=True, env={'CJ_AUDIO_GUIDE_ENABLED': 'on'}, locale='ja')
-        self.assertGreaterEqual(len(enabled_tours), 41)
+        self.assertEqual(len(enabled_tours), 44)
 
         # 8-language UI copy tables must have ZERO English fallback across all 7 non-EN locales
         non_en = ('zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de')

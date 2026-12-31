@@ -38,7 +38,7 @@
     },
     "pack_id": {
       "type": "string",
-      "pattern": "^(?:kb33-audio-guide|audio-guide-w3)-[a-z0-9-]+$"
+      "pattern": "^(?:kb33-audio-guide|kb55-audio-guide|audio-guide-w3)-[a-z0-9-]+$"
     },
     "city": {
       "type": "string",
@@ -58,6 +58,9 @@
         "zhangjiajie",
         "lijiang",
         "harbin",
+        "shenzhen",
+        "xiamen",
+        "wuhan",
         "qingdao",
         "sanya"
       ]
@@ -194,7 +197,7 @@
         "official_sources"
       ],
       "properties": {
-        "tour_id": { "type": "string", "pattern": "^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|qd|sy)_[a-z0-9_]+$" },
+        "tour_id": { "type": "string", "pattern": "^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|sz|xm|wh|qd|sy)_[a-z0-9_]+$" },
         "city": {
           "type": "string",
           "enum": [
@@ -213,6 +216,9 @@
             "zhangjiajie",
             "lijiang",
             "harbin",
+            "shenzhen",
+            "xiamen",
+            "wuhan",
             "qingdao",
             "sanya"
           ]
@@ -224,7 +230,7 @@
         "primary_place_id": {
           "oneOf": [
             { "type": "null" },
-            { "type": "string", "pattern": "^pl_(bj|sh|xa|cd|gz|hz|su|cq|gl|ys|hk|mo|nj|zjj|lj|hrb|qd|sy)_[a-z0-9_]+$" }
+            { "type": "string", "pattern": "^pl_(bj|sh|xa|cd|gz|hz|su|cq|gl|ys|hk|mo|nj|zjj|lj|hrb|sz|xm|wh|qd|sy)_[a-z0-9_]+$" }
           ]
         },
         "official_only_venue": { "type": "boolean" },
@@ -303,9 +309,9 @@
         "expires_on"
       ],
       "properties": {
-        "id": { "type": "string", "pattern": "^audio_guides\\.(beijing|shanghai|xian|chengdu|guangzhou|hangzhou|suzhou|chongqing|guilin|hongkong|macau|nanjing|zhangjiajie|lijiang|harbin|qingdao|sanya)\\.[a-z0-9_]+\\.[0-9]{2}_[a-z0-9_]+$" },
-        "waypoint_id": { "type": "string", "pattern": "^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|qd|sy)_[a-z0-9]+_[0-9]{2}$" },
-        "tour_id": { "type": "string", "pattern": "^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|qd|sy)_[a-z0-9_]+$" },
+        "id": { "type": "string", "pattern": "^audio_guides\\.(beijing|shanghai|xian|chengdu|guangzhou|hangzhou|suzhou|chongqing|guilin|hongkong|macau|nanjing|zhangjiajie|lijiang|harbin|shenzhen|xiamen|wuhan|qingdao|sanya)\\.[a-z0-9_]+\\.[0-9]{2}_[a-z0-9_]+$" },
+        "waypoint_id": { "type": "string", "pattern": "^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|sz|xm|wh|qd|sy)_[a-z0-9]+_[0-9]{2}$" },
+        "tour_id": { "type": "string", "pattern": "^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|sz|xm|wh|qd|sy)_[a-z0-9_]+$" },
         "domain": { "type": "string", "const": "audio_guides" },
         "subtopic": { "type": "string", "minLength": 2 },
         "city": {
@@ -326,6 +332,9 @@
             "zhangjiajie",
             "lijiang",
             "harbin",
+            "shenzhen",
+            "xiamen",
+            "wuhan",
             "qingdao",
             "sanya"
           ]
@@ -352,6 +361,9 @@
               "zhangjiajie",
               "lijiang",
               "harbin",
+              "shenzhen",
+              "xiamen",
+              "wuhan",
               "qingdao",
               "sanya"
             ]
@@ -361,13 +373,13 @@
         "place_id": {
           "oneOf": [
             { "type": "null" },
-            { "type": "string", "pattern": "^pl_(bj|sh|xa|cd|gz|hz|su|cq|gl|ys|hk|mo|nj|zjj|lj|hrb|qd|sy)_[a-z0-9_]+$" }
+            { "type": "string", "pattern": "^pl_(bj|sh|xa|cd|gz|hz|su|cq|gl|ys|hk|mo|nj|zjj|lj|hrb|sz|xm|wh|qd|sy)_[a-z0-9_]+$" }
           ]
         },
         "candidate_place_id": {
           "oneOf": [
             { "type": "null" },
-            { "type": "string", "pattern": "^pl_(bj|sh|xa|cd|gz|hz|su|cq|gl|ys|hk|mo|nj|zjj|lj|hrb|qd|sy)_[a-z0-9_]+$" }
+            { "type": "string", "pattern": "^pl_(bj|sh|xa|cd|gz|hz|su|cq|gl|ys|hk|mo|nj|zjj|lj|hrb|sz|xm|wh|qd|sy)_[a-z0-9_]+$" }
           ]
         },
         "title_zh": { "type": "string", "minLength": 2 },

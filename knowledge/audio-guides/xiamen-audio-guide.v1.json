@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb55-audio-guide-xiamen",
+  "city": "xiamen",
+  "city_zh": "厦门",
+  "city_en": "Xiamen",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide created for Go2China. Kulangsu ferry fares and heritage site admission tickets are NOT included, and zero third-party partner or commission links appear in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含任何鼓浪屿渡轮船票或景区门票，严格遵守商业中立原则，零合作返佣及第三方购票外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_xm_kulangsu_harbour_heritage",
+      "city": "xiamen",
+      "title_zh": "鼓浪屿世界遗产与鹭江港湾：琴岛建筑、菽庄花园与南洋记忆",
+      "title_en": "Kulangsu UNESCO Island & Xiamen Harbour Heritage Walk",
+      "subtitle_zh": "从沙坡尾避风坞与鹭江渡口启程，乘渡轮登临无车世界遗产鼓浪屿，漫步红砖洋楼、菽庄花园、日光岩与管风琴殿堂，归返本岛华侨博物院收官",
+      "subtitle_en": "From Shapowei and Lujiang Ferry Pier, cross to UNESCO car-free Kulangsu for Amoy Deco lanes, Shuzhuang Garden, Sunlight Rock, and Bagua Mansion before returning to the Overseas Chinese Museum.",
+      "primary_place_id": "pl_xm_gulangyu",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含厦门至鼓浪屿官方渡轮船票，亦不含菽庄花园、日光岩及风琴博物馆门票，零第三方合作返佣链接。请务必凭护照通过厦门轮渡及鼓浪屿景区官方渠道提前预约购票。",
+      "ticket_notice_en": "Independent GPS audio guide only — Xiamen-Kulangsu ferry tickets and admissions to Shuzhuang Garden, Sunlight Rock, and Organ Museum are NOT included, with zero partner links. Book ferry and site tickets directly via official channels with your passport.",
+      "recommended_duration_min": 240,
+      "walking_distance_km": 5.2,
+      "mobility_mode": "walking_plus_shuttle",
+      "difficulty": "moderate",
+      "waypoint_count": 7,
+      "total_audio_sec": 665,
+      "start_point_zh": "沙坡尾海滨步道（世茂海峡双塔与演武观景平台）",
+      "start_point_en": "Shapowei Waterfront Promenade (Twin Towers & Yanwu Viewing Deck)",
+      "end_point_zh": "厦门本岛思明南路华侨博物院",
+      "end_point_en": "Overseas Chinese Museum on Siming South Road, Xiamen Island",
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1541/",
+        "https://www.xm.gov.cn/"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.xiamen.kulangsu_harbour_heritage.01_shapowei_harbourfront",
+      "waypoint_id": "wp_xm_khh_01",
+      "tour_id": "tour_xm_kulangsu_harbour_heritage",
+      "domain": "audio_guides",
+      "subtopic": "xiamen_shapowei_lujiang_harbour_overview",
+      "city": "xiamen",
+      "cities": [
+        "xiamen"
+      ],
+      "order": 1,
+      "place_id": "pl_xm_conrad",
+      "candidate_place_id": null,
+      "title_zh": "沙坡尾与鹭江港湾序幕：从古老避风坞到海港双塔天际线",
+      "title_en": "Shapowei & Lujiang Harbour Prelude: Ancient Fishing Haven & Twin Towers",
+      "summary_zh": "在沙坡尾与世茂海峡双塔海滨启程，俯瞰鹭江海峡与对岸绿意葱茏的鼓浪屿，读懂厦门从古代渔港蜕变为通商名城的海洋地理基因。",
+      "summary_en": "Begin along Xiamen's Shapowei waterfront beneath the sail-shaped Twin Towers, gazing across Lujiang Strait toward Kulangsu to understand Xiamen's centuries of maritime trade.",
+      "coordinates": {
+        "lat": 24.437893,
+        "lng": 118.084423,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q57739907"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "站在沙坡尾演武大桥观景平台或世茂海峡大厦海滨步道，隔海远眺对岸鼓浪屿日光岩轮廓时收听。",
+      "walking_cue_en": "Stand along the Shapowei waterfront promenade beside the sail-shaped Twin Towers, looking west across Lujiang Strait toward Kulangsu Island.",
+      "script_en": "Welcome to Xiamen, the breezy island garden of Fujian's southern coast, known poetically as Egret Island! We begin our journey right on the water's edge at Shapowei, beneath the soaring, sail-shaped Twin Towers that anchor Xiamen's modern harbourfront skyline. Look down at the sheltered crescent of water beside you: for centuries before skyscrapers ever rose here, Shapowei was Xiamen's original fishing haven, where brightly painted wooden trawlers with painted eyes on their prows slipped in from the Taiwan Strait to ride out summer typhoons. Now lift your gaze across the shimmering channel of Lujiang Strait. Less than a kilometer away rises a lush granite island dotted with red-tiled roofs, banyan trees, and a prominent rocky peak—that is Kulangsu, inscribed on the UNESCO World Heritage List in 2017. That narrow stretch of saltwater shaped everything about Xiamen's personality: open to sea breezes, deeply rooted in Minnan—Southern Fujian—seafaring traditions, and shaped by centuries of overseas Chinese merchants who sailed between Xiamen, Southeast Asia, and Europe. Notice how relaxed the rhythm feels compared with China's inland megacities. Next, we head north along the harbour toward the historic ferry piers to cross the strait onto car-free Kulangsu.",
+      "script_zh": "欢迎来到鹭岛厦门——福建东南沿海最温润迷人的花园海港！今天的导览从沙坡尾海滨与宛如双帆矗立的海峡双塔脚下启程。先低头看看身旁这片宁静的避风港湾：早在现代高楼拔地而起之前，沙坡尾曾是厦门最古老的天然渔港，一代代闽南渔民驾驶着船头绘有大眼睛的木质渔船从这里扬帆出海，又在台风来临前驶回坞内避风。现在抬眼望向波光粼粼的鹭江海峡：不到一公里外，一座红瓦掩映、古榕参天的花岗岩小岛静静浮于碧波之上，那便是于二零一七年荣登联合国教科文组织《世界遗产名录》的鼓浪屿。正是这片狭长深水港湾，塑造了厦门开放而从容的城市性格——既深植于爱拼敢赢的闽南海洋文化，又凝聚着无数下南洋华侨往返家乡与世界的赤子情怀。接下来，我们沿鹭江向北前往渡轮码头，准备乘船登上禁止机动车的琴岛鼓浪屿。",
+      "insider_fact_or_story_en": "Traditional Fujian fishing boats in Shapowei were painted with large eyes on the bow so the vessel could 'see' hidden reefs and schools of fish at sea.",
+      "family_kid_hook_en": "Look up at the two giant skyscrapers shaped like billowing white boat sails—can you spot Kulangsu Island floating right across the water?",
+      "photo_spot_tip_en": "Walk out onto the Yanwu Bridge viewing deck beside Shapowei at golden hour for sweeping harbour views of Kulangsu and the Twin Towers.",
+      "applicability": {
+        "who": "All visitors beginning a Xiamen harbour and Kulangsu heritage day",
+        "when": "Morning or late afternoon for clear sea air and gentle light",
+        "conditions": [
+          "Free public waterfront promenade along Shapowei and Yanwu viewing deck"
+        ],
+        "limitations": [
+          "Audio guide only; Kulangsu ferry tickets for visitors depart from Dongdu International Cruise Center or designated official piers—check official Xiamen Ferry schedules"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1541/",
+        "https://www.xm.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1541/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage List #1541: Kulangsu, a Historic International Settlement (inscribed 2017)."
+        },
+        {
+          "url": "https://www.xm.gov.cn/",
+          "publisher": "Xiamen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Xiamen municipal portal covering Kulangsu heritage conservation, Lujiang harbour ferries, and public cultural museums."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xiamen.kulangsu_harbour_heritage.02_lujiang_ferry_pier",
+      "waypoint_id": "wp_xm_khh_02",
+      "tour_id": "tour_xm_kulangsu_harbour_heritage",
+      "domain": "audio_guides",
+      "subtopic": "xiamen_lujiang_ferry_maritime_gateway",
+      "city": "xiamen",
+      "cities": [
+        "xiamen"
+      ],
+      "order": 2,
+      "place_id": "pl_xm_xiamen_w21t_lujiang_ferry",
+      "candidate_place_id": null,
+      "title_zh": "鹭江渡口与轮渡记忆：横渡百年海峡的海上公交",
+      "title_en": "Lujiang Harbour & Ferry Piers: Crossing a Century-Old Maritime Strait",
+      "summary_zh": "行至鹭江道与轮渡码头海滨，聆听厦门与鼓浪屿之间跨越百年的渡轮故事，了解游客日间官方航线与夜间鹭江灯火风光。",
+      "summary_en": "Walk along Lujiang Road's historic ferry waterfront to hear how generations crossed the strait between Xiamen Island and Kulangsu, plus practical official ferry tips.",
+      "coordinates": null,
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "沿鹭江道步行至厦门轮渡码头前海滨广场，望着往来穿梭于海峡两岸的渡轮时收听。",
+      "walking_cue_en": "Pause on the waterfront promenade along Lujiang Road facing the historic Xiamen Ferry Terminal and passing ferries.",
+      "script_en": "Standing along breezy Lujiang Road, you are looking at the historic maritime doorstep of old Xiamen. For more than a century, this narrow channel between Xiamen Island and Kulangsu has been one of China's busiest short-hop waterways, carrying tea merchants, conservatory students, fishermen, and morning commuters back and forth every few minutes. Look across the road behind you at the cream-colored arcade buildings known as qilou: their covered colonnades were designed for Xiamen's subtropical climate, shielding pedestrians from both fierce summer sun and sudden coastal downpours while sheltering bustling tea shops and bakeries. Here is an essential practical note for international visitors: during daytime hours, tourist ferries to Kulangsu generally depart from the Xiamen International Cruise Center at Dongdu—just a short taxi or metro ride north—while this central Lujiang pier serves local residents by day and opens selected evening routes after sunset. Always book ferry tickets directly through the official Xiamen Ferry channel using your passport, as peak-hour sailings sell out quickly during weekends and holidays. Once your ferry glides toward Sanqiutian or Neicuo'ao pier on Kulangsu, step onto the upper deck and feel the sea spray as we arrive on the island.",
+      "script_zh": "站在海风徐徐的鹭江道边，你正置身于老厦门最具烟火气的海上门户。一个多世纪以来，厦门本岛与鼓浪屿之间这条短短的海峡航道始终舟楫穿梭，载着茶商、音乐学子、渔民与早起通勤的岛民日夜往返。回头看看马路对岸连绵舒展的骑楼街区——这种源自闽南与南洋交融的廊柱建筑，既能遮挡盛夏烈日，又能挡住突如其来的海岛阵雨，廊下至今飘散着功夫茶与花生汤的香气。这里为你送上一条实用提示：白天前往鼓浪屿的游客航线主要从稍北侧的厦鼓码头（国际邮轮中心）发船，而眼前的轮渡码头日间主要服务本地市民，傍晚后才开放部分游客夜航。请务必凭护照通过厦门轮渡官方渠道提前购票，旺季船票十分紧俏。当你登上渡轮甲板、迎着咸润海风驶向三丘田或内厝澳码头时，我们的鼓浪屿世界遗产漫步便正式开启。",
+      "insider_fact_or_story_en": "The covered qilou arcades along nearby Zhongshan Road and Lujiang Road blend traditional Fujian brick craftsmanship with Southeast Asian shophouse architecture.",
+      "family_kid_hook_en": "Watch the ferries glide across the water like floating buses—the crossing is so short you barely have time to finish a song!",
+      "photo_spot_tip_en": "Shoot from the waterfront railing at dusk when Kulangsu's hilltop villas glow amber above the dark blue strait.",
+      "applicability": {
+        "who": "All visitors preparing to cross to Kulangsu or stroll Lujiang Road",
+        "when": "Morning for ferry departures or evening for illuminated harbour views",
+        "conditions": [
+          "Official ferry tickets require real-name passport booking via Xiamen Ferry"
+        ],
+        "limitations": [
+          "Audio guide only; ferry tickets are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1541/",
+        "https://www.xm.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1541/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage List #1541: Kulangsu, a Historic International Settlement (inscribed 2017)."
+        },
+        {
+          "url": "https://www.xm.gov.cn/",
+          "publisher": "Xiamen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Xiamen municipal portal covering Kulangsu heritage conservation, Lujiang harbour ferries, and public cultural museums."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xiamen.kulangsu_harbour_heritage.03_kulangsu_historic_settlement",
+      "waypoint_id": "wp_xm_khh_03",
+      "tour_id": "tour_xm_kulangsu_harbour_heritage",
+      "domain": "audio_guides",
+      "subtopic": "kulangsu_unesco_international_settlement",
+      "city": "xiamen",
+      "cities": [
+        "xiamen"
+      ],
+      "order": 3,
+      "place_id": "pl_xm_gulangyu",
+      "candidate_place_id": null,
+      "title_zh": "鼓浪屿历史国际社区：无车琴岛上的中西合璧“厦门装饰风”",
+      "title_en": "Kulangsu UNESCO Settlement: Car-Free Lanes & Amoy Deco Architecture",
+      "summary_zh": "踏上鼓浪屿蜿蜒花岗岩小巷，认识独特的“厦门装饰风格”红砖洋楼，聆听十九世纪以来多元文化与华侨归乡共建琴岛的传奇。",
+      "summary_en": "Step into Kulangsu's car-free granite lanes to decode its UNESCO-listed 'Amoy Deco' villas, where red Minnan brickwork meets neoclassical verandas and lush banyan trees.",
+      "coordinates": null,
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "登上鼓浪屿步入龙头路或福建路静谧石板巷弄，抬头欣赏红砖拱廊与古榕树荫交织的老别墅时收听。",
+      "walking_cue_en": "Stroll into the quiet granite lanes of Kulangsu near Fujian Road, pausing beneath banyan shade beside a red-brick colonnaded villa.",
+      "script_en": "Welcome ashore on Kulangsu—an island of less than two square kilometers where you will not hear a single car horn or revving motorbike! Even bicycles are banned from these winding granite lanes, leaving room for birdsong, ocean waves, and the occasional piano scale drifting from an open shuttered window. Why did UNESCO inscribe Kulangsu as a World Heritage Site in 2017? Look around at the extraordinary architectural dialogue unfolding on every corner. After Xiamen opened as a treaty port in the mid-nineteenth century, foreign consulates, churches, schools, and hospitals took root alongside traditional Southern Fujian courtyard homes. Soon afterward, prosperous overseas Chinese families returning from Manila, Singapore, and Java built hundreds of grand family villas here, fusing Western classical columns and wide verandas with Minnan swallowtail rooflines, red clay bricks, and carved granite reliefs. Architectural historians gave this radiant hybrid style its own name: Amoy Deco. Notice how the island's winding lanes follow the natural contours of the granite hills rather than a rigid grid—getting gently lost under sprawling banyan roots is half the joy of Kulangsu. Follow the southern coastal lane toward the sea as we approach the poetic pavilions of Shuzhuang Garden.",
+      "script_zh": "欢迎踏上鼓浪屿——这座面积不足两平方公里的小岛，听不到一声汽车鸣笛，也见不到疾驰的摩托，甚至连自行车也被婉拒在蜿蜒的花岗岩石板巷之外，只把宁静留给海浪声、鸟鸣与不经意间从百叶窗飘出的钢琴旋律。鼓浪屿为何能在二零一七年入选世界文化遗产？只需环顾四周的老建筑便一目了然。十九世纪中叶厦门开埠后，多国领事馆、教堂、学校与医院陆续落户小岛；紧接着，大批在新加坡、马尼拉与爪哇事业有成的闽南华侨回乡兴建家族洋楼。他们将西方古典廊柱、宽阔外廊与闽南燕尾脊、红砖墙及花岗岩浮雕巧妙融合，诞生了举世无双的“厦门装饰风格”。细心观察会发现，岛上巷弄顺着花岗岩山势自然起伏，从不生硬拉直——在垂须飘拂的老榕树下漫无目的地转角邂逅百年老宅，正是鼓浪屿最动人的魅力。现在请沿南侧海滨小径前行，前往藏海于园的菽庄花园。",
+      "insider_fact_or_story_en": "The island's Chinese name, Gulangyu, literally means 'Drum Wave Island', inspired by a hollow sea cave on the southwestern shore that booms like a drum when high tide rushes in.",
+      "family_kid_hook_en": "Listen closely as you walk—with zero cars on the whole island, can you hear ocean waves, cicadas, or someone practicing piano inside an old house?",
+      "photo_spot_tip_en": "Step off busy Longtou Road onto quiet Fujian Road or Quanzhou Road to photograph red-brick villa arches framed by bright bougainvillea.",
+      "applicability": {
+        "who": "Architecture enthusiasts, slow travelers, and heritage walkers",
+        "when": "Early morning before 10:00 or late afternoon when day-trip crowds thin out",
+        "conditions": [
+          "Car-free island; wear comfortable walking shoes for gentle stone inclines"
+        ],
+        "limitations": [
+          "Audio guide only; respect private residences still inhabited by local island families"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1541/",
+        "https://www.xm.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1541/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage List #1541: Kulangsu, a Historic International Settlement (inscribed 2017)."
+        },
+        {
+          "url": "https://www.xm.gov.cn/",
+          "publisher": "Xiamen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Xiamen municipal portal covering Kulangsu heritage conservation, Lujiang harbour ferries, and public cultural museums."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xiamen.kulangsu_harbour_heritage.04_shuzhuang_garden",
+      "waypoint_id": "wp_xm_khh_04",
+      "tour_id": "tour_xm_kulangsu_harbour_heritage",
+      "domain": "audio_guides",
+      "subtopic": "shuzhuang_garden_and_piano_museum",
+      "city": "xiamen",
+      "cities": [
+        "xiamen"
+      ],
+      "order": 4,
+      "place_id": "pl_xm_shuzhuang",
+      "candidate_place_id": null,
+      "title_zh": "菽庄花园与钢琴博物馆：藏海借景的海上私家园林与百年名琴",
+      "title_en": "Shuzhuang Garden & Piano Museum: Borrowing the Sea & Historic Pianos",
+      "summary_zh": "走进建于一九一三年的菽庄花园，领略“藏海”“补山”与四十四桥的江南闽南造园巧思，再步入园内钢琴博物馆欣赏珍稀古董钢琴。",
+      "summary_en": "Enter 1913 Shuzhuang Garden to admire its 'hiding the sea' garden design and Forty-Four Bridge, then explore the Piano Museum housing rare antique pianos from around the world.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "抵达鼓浪屿南岸港仔后海滨旁的菽庄花园入口，步入高墙转角忽然看见碧海与四十四桥时收听。",
+      "walking_cue_en": "Arrive at Shuzhuang Garden on Kulangsu's southern shore, pausing as the garden wall opens suddenly onto the sea and the zigzag Forty-Four Bridge.",
+      "script_en": "Tucked right against Kulangsu's southern shoreline lies one of China's most inventive coastal gardens: Shuzhuang Garden, built in 1913 by Lin Erjia, a prominent Taiwanese merchant and poet who relocated to Xiamen after 1895. Longing for his family's famous Banqiao Villa back across the Taiwan Strait, Lin designed this seaside retreat around two classic garden principles: hiding the sea and complementing the mountain. Notice how a high curving wall blocks the ocean as you enter—then, the moment you turn a corner, the entire bay bursts into view! Look out across the water at the graceful zigzag Forty-Four Bridge, named because Lin completed it at age forty-four; its stone arches dip directly into the tidal inlet so the ocean itself becomes the garden's lotus pond. Climb the rockery maze known as the Twelve Caves, and you reach the garden's crowning surprise: the Kulangsu Piano Museum. Founded with the lifelong collection of patriotic overseas Chinese collector Hu Youyi, its two halls showcase rare nineteenth- and early-twentieth-century grand pianos, square pianos, and gilded upright instruments from Europe and America, cementing Kulangsu's cherished nickname as the Island of Pianos. From here, follow the uphill stone steps toward Sunlight Rock for the island's highest panorama.",
+      "script_zh": "依偎在鼓浪屿南岸港仔后海滨的菽庄花园，是中国海滨私家园林的匠心典范。它始建于一九一三年，由清末台湾板桥林家后人林尔嘉迁居厦门后主持营建，寄托着他对海峡对岸故园的深深眷恋。全园最绝妙的手法莫过于“藏海”与“补山”：刚入园门，一道曲折粉墙刻意将大海遮挡严实，等你转过月亮门豁然开朗，碧蓝海面便如画卷般扑面而来！伸入海湾的“四十四桥”因园主建桥时年满四十四岁而得名，潮汐涨落间，大海直接化作园林的天然荷塘。穿过趣味十足的“十二洞天”假山，便抵达园内另一大宝藏——鼓浪屿钢琴博物馆。这里珍藏着爱国华侨胡友义先生毕生收集的数十架世界珍稀古董钢琴，涵盖十九世纪鎏金立式琴、四角钢琴与名家三角琴，诉说着鼓浪屿“钢琴之岛”的百年音乐情缘。走出花园后，请拾级而上，登临鼓浪屿最高点日光岩。",
+      "insider_fact_or_story_en": "Because Forty-Four Bridge extends directly into the tidal bay, the garden's scenery changes dramatically between morning high tide and afternoon low tide.",
+      "family_kid_hook_en": "Count the twists and turns on the zigzag bridge over the sea—and see if you can find your way through the Twelve Caves rockery maze!",
+      "photo_spot_tip_en": "Frame the zigzag Forty-Four Bridge jutting into the sea with Sunlight Rock's granite peak rising directly behind the garden pavilions.",
+      "applicability": {
+        "who": "Garden lovers, music enthusiasts, and cultural travelers",
+        "when": "Morning or late afternoon for soft coastal light over the bay",
+        "conditions": [
+          "Gated heritage attraction; official combined or single-site tickets available at official Kulangsu channels"
+        ],
+        "limitations": [
+          "Audio guide only; Shuzhuang Garden and Piano Museum admission tickets are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1541/",
+        "https://www.xm.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1541/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage List #1541: Kulangsu, a Historic International Settlement (inscribed 2017)."
+        },
+        {
+          "url": "https://www.xm.gov.cn/",
+          "publisher": "Xiamen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Xiamen municipal portal covering Kulangsu heritage conservation, Lujiang harbour ferries, and public cultural museums."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xiamen.kulangsu_harbour_heritage.05_sunlight_rock",
+      "waypoint_id": "wp_xm_khh_05",
+      "tour_id": "tour_xm_kulangsu_harbour_heritage",
+      "domain": "audio_guides",
+      "subtopic": "sunlight_rock_panorama_zheng_chenggong",
+      "city": "xiamen",
+      "cities": [
+        "xiamen"
+      ],
+      "order": 5,
+      "place_id": "pl_xm_riguangyan",
+      "candidate_place_id": null,
+      "title_zh": "日光岩绝顶全景：郑成功水操台遗址与百米红瓦海景",
+      "title_en": "Sunlight Rock Summit: Zheng Chenggong Heritage & 360-Degree Island Views",
+      "summary_zh": "登上鼓浪屿最高峰日光岩，探寻明末民族英雄郑成功操练水师的历史遗迹，360 度俯瞰满岛红瓦绿树与厦门本岛天际线。",
+      "summary_en": "Climb to Kulangsu's highest granite peak at Sunlight Rock to trace seventeenth-century naval history under Zheng Chenggong and take in 360-degree views of red roofs and Xiamen's skyline.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "沿石阶登临日光岩顶峰观景台，迎着海风环顾全岛红瓦洋楼与对岸厦门天际线时收听。",
+      "walking_cue_en": "Reach the upper granite summit platform of Sunlight Rock, pausing to take in the 360-degree panorama of Kulangsu and Xiamen Island.",
+      "script_en": "You have reached the crown of Kulangsu! Rising ninety-two meters above sea level, Sunlight Rock—also known as Longtou Mountain—consists of two colossal stacked granite boulders that catch the very first rays of sunrise over Xiamen Bay. Pause for a moment to catch your breath and turn in a full circle. Below your feet, terracotta-red villa roofs peek through dense emeralds of banyan and flame trees; to the south stretches the open Taiwan Strait; and across the glittering Lujiang channel stands the modern skyline of Xiamen Island. Long before nineteenth-century consulates arrived, this strategic rocky promontory played a pivotal role in seventeenth-century maritime history. In the mid-1600s, Ming loyalist naval commander Zheng Chenggong—known in Western accounts as Koxinga—used Kulangsu and Xiamen as his training base before sailing across the strait in 1661 to recover Taiwan from Dutch colonial rule. On the slope just below the summit, you can still see the weathered stone gate of his historic naval drill ground, alongside centuries of poetic calligraphy carved directly into the granite cliffs. Descend carefully down the shaded steps as we continue to the Kulangsu Organ Art Center to experience the island's grandest musical instrument.",
+      "script_zh": "恭喜登顶鼓浪屿之巅！海拔九十二点七米的日光岩由两块巨型花岗岩自然叠峙而成，每天清晨最先迎接厦门湾的第一缕阳光，因此得名“日光岩”。站在绝顶观景台缓缓环顾四周：脚下是掩映在苍翠古榕与凤凰木之间的万国红瓦洋楼，南面是浩瀚蔚蓝的台湾海峡，北望鹭江对岸则是现代感十足的厦门本岛天际线，古典与现代在一眼之间完美同框。早在近代开埠之前，这座扼守海口的制高点便已写下浓墨重彩的历史篇章。十七世纪中叶，民族英雄郑成功曾以厦门与鼓浪屿为水师基地操练舟师，并于一六六一年率军横渡海峡收复台湾。下山途中的龙头山寨遗址与历代摩崖石刻，至今静静铭记着那段峥嵘岁月。欣赏完海天全景后，请沿石阶稳步下行，前往鼓浪屿管风琴艺术中心，聆听这座音乐之岛最磅礴的天籁之声。",
+      "insider_fact_or_story_en": "Local Xiamen folk wisdom says 'If you have not climbed Sunlight Rock, you have not truly visited Xiamen'—and early mornings offer the clearest air and quietest summit platform.",
+      "family_kid_hook_en": "Look down at the tiny red roofs below—from up here, the whole island looks like a giant toy town floating in the ocean!",
+      "photo_spot_tip_en": "Point your lens northeast from the summit platform to capture Kulangsu's red-tiled villas in the foreground against Xiamen's Twin Towers across the strait.",
+      "applicability": {
+        "who": "All visitors comfortable with moderate stone stair climbs",
+        "when": "Early morning or late afternoon to avoid midday heat and peak summit crowds",
+        "conditions": [
+          "Steep narrow stone stairs near the summit; official ticket required"
+        ],
+        "limitations": [
+          "Audio guide only; Sunlight Rock admission ticket is NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1541/",
+        "https://www.xm.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1541/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage List #1541: Kulangsu, a Historic International Settlement (inscribed 2017)."
+        },
+        {
+          "url": "https://www.xm.gov.cn/",
+          "publisher": "Xiamen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Xiamen municipal portal covering Kulangsu heritage conservation, Lujiang harbour ferries, and public cultural museums."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xiamen.kulangsu_harbour_heritage.06_kulangsu_organ_center",
+      "waypoint_id": "wp_xm_khh_06",
+      "tour_id": "tour_xm_kulangsu_harbour_heritage",
+      "domain": "audio_guides",
+      "subtopic": "kulangsu_organ_art_center_music_heritage",
+      "city": "xiamen",
+      "cities": [
+        "xiamen"
+      ],
+      "order": 6,
+      "place_id": "pl_xm_exp_xm_gulangyu_organ_live",
+      "candidate_place_id": null,
+      "title_zh": "鼓浪屿管风琴艺术中心：八卦楼与百岁巨型管风琴的回响",
+      "title_en": "Kulangsu Organ Art Center: Bagua Mansion & Century-Old Pipe Organs",
+      "summary_zh": "来到鼓浪屿标志性的红穹顶八卦楼与管风琴艺术中心，近距离欣赏亚洲珍稀古董管风琴，感受百年音乐教育塑造的琴岛灵魂。",
+      "summary_en": "Visit Kulangsu's iconic red-domed Bagua Mansion and Organ Art Center to admire monumental antique pipe organs and understand why music defines the island's soul.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "行至鼓浪屿北侧标志性的红色穹顶八卦楼（风琴博物馆）及管风琴艺术中心前广场时收听。",
+      "walking_cue_en": "Pause outside the iconic red-domed Bagua Mansion and nearby Kulangsu Organ Art Center on the northern slope of the island.",
+      "script_en": "As you walk down toward Kulangsu's northern slope, one silhouette dominates the hillside: the unmistakable crimson octagonal dome of Bagua Mansion, built starting in 1907 and now paired with the nearby Kulangsu Organ Art Center. Step into the world of Kulangsu's pipe organs and you immediately understand why this tiny island earned its reputation as the Cradle of Chinese Musicians. In the late nineteenth and early twentieth centuries, church choirs, mission schools, and family salons introduced Western keyboard instruments to local families, who embraced them with extraordinary passion—eventually producing internationally acclaimed pianists, conductors, and composers. Inside the Organ Museum and Organ Art Center stand breathtaking antique pipe organs from Britain, Germany, and the United States, including a towering century-old Casavant pipe organ from Boston whose gleaming metal pipes soar more than thirteen meters high. If your visit aligns with one of the scheduled live demonstrations, pause to feel the deep bass notes vibrating gently through the wooden floor—an unforgettable contrast to the quiet sea breeze outside. Look up at the soaring vaulted ceiling and intricate woodwork that turn the entire hall into a giant resonating chamber worthy of Europe's historic cathedrals. Afterward, take the return ferry back to Xiamen Island for our final stop at the Overseas Chinese Museum.",
+      "script_zh": "沿着鼓浪屿北坡缓步下行，一座醒目的红色八角穹顶建筑赫然矗立在绿荫之上——这便是始建于一九零七年的岛上地标八卦楼，与邻近的鼓浪屿管风琴艺术中心共同守护着琴岛最震撼的听觉遗产。走进管风琴的世界，你便会明白为何这座小小海岛被称为“中国音乐家摇篮”。十九世纪末至二十世纪初，教堂诗班、近代学堂与家庭沙龙将键盘乐器带入寻常岛民生活，孕育出周淑安、林俊卿、殷承宗等享誉海内外的音乐大家。馆内珍藏着来自英、德、美等国的珍稀古董风琴，其中最令人叹为观止的是一座产自美国波士顿、高达十余米的百年巨型卡萨翁管风琴。若恰逢馆方定时的现场演奏，不妨静坐片刻，感受低音音管透过木地板传来的浑厚共振。走出音乐殿堂后，乘渡轮返回厦门本岛，我们将前往华侨博物院，为今天的海洋史诗画上温暖句点。",
+      "insider_fact_or_story_en": "Kulangsu's Bagua Mansion blends an octagonal red dome inspired by classical Middle Eastern and European motifs with traditional Fujian granite foundations.",
+      "family_kid_hook_en": "Imagine a musical instrument as tall as a four-story house with thousands of shiny metal pipes—that is a giant pipe organ!",
+      "photo_spot_tip_en": "Capture the crimson octagonal dome of Bagua Mansion framed by tropical palms from the stone approach stairs.",
+      "applicability": {
+        "who": "Music lovers, architecture fans, and families",
+        "when": "Late morning or afternoon; check official venue schedules for live organ demonstrations",
+        "conditions": [
+          "Gated heritage attraction; official ticket required via Kulangsu official channels"
+        ],
+        "limitations": [
+          "Audio guide only; venue admission tickets are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1541/",
+        "https://www.xm.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1541/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage List #1541: Kulangsu, a Historic International Settlement (inscribed 2017)."
+        },
+        {
+          "url": "https://www.xm.gov.cn/",
+          "publisher": "Xiamen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Xiamen municipal portal covering Kulangsu heritage conservation, Lujiang harbour ferries, and public cultural museums."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xiamen.kulangsu_harbour_heritage.07_overseas_chinese_museum",
+      "waypoint_id": "wp_xm_khh_07",
+      "tour_id": "tour_xm_kulangsu_harbour_heritage",
+      "domain": "audio_guides",
+      "subtopic": "overseas_chinese_museum_tan_kah_kee",
+      "city": "xiamen",
+      "cities": [
+        "xiamen"
+      ],
+      "order": 7,
+      "place_id": "pl_xm_huaqiao_bowuyuan",
+      "candidate_place_id": null,
+      "title_zh": "华侨博物院：陈嘉庚倾资兴学与跨越重洋的闽南赤子情",
+      "title_en": "Overseas Chinese Museum: Tan Kah Kee & the Global Minnan Diaspora",
+      "summary_zh": "回到厦门本岛思明南路旁的华侨博物院，在这座由爱国侨领陈嘉庚倡建于一九五九年的博物馆里，读懂闽南人下南洋、兴教育、报桑梓的动人篇章。",
+      "summary_en": "Return to Xiamen Island for our finale at the Overseas Chinese Museum, founded in 1959 by philanthropist Tan Kah Kee to honor the global story of Chinese emigrants.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 95,
+      "walking_cue_zh": "回到厦门本岛思明南路蜂巢山麓，步入琉璃绿瓦嘉庚建筑风格的华侨博物院前庭时收听。",
+      "walking_cue_en": "Arrive at the forecourt of the Overseas Chinese Museum at the foot of Fengchao Hill on Xiamen Island, admiring its green-tiled Jiageng-style roof.",
+      "script_en": "Back on Xiamen Island, nestled against the green slope of Fengchao Hill just minutes from Xiamen University and Nanputuo Temple, stands our final stop: the Overseas Chinese Museum. Pause before the entrance to admire its distinctive architecture—a graceful white granite facade crowned with sweeping green-glazed Minnan roofs, known across Fujian as the Jiageng style. The museum was envisioned and funded in 1959 by Tan Kah Kee—Chen Jiageng—a legendary Xiamen-born entrepreneur who built a rubber and shipping empire in Singapore yet lived with Spartan frugality so he could pour his fortune into founding Xiamen University, Jimei Schools, and this very museum. Inside, archival photographs, hand-written remittance letters known as qiaopi, and wooden travel trunks trace how millions of emigrants from Fujian and Guangdong braved stormy seas to build communities across Southeast Asia, the Americas, and beyond. Seeing these personal artifacts right after walking Kulangsu's overseas-Chinese villas brings our entire Xiamen story full circle: every red-brick archway, every piano melody, and every harbour breeze carries the warmth of a people connected to the whole world yet forever anchored to home. Take a quiet moment on the museum steps before heading onward to nearby Nanputuo Temple or the sandy coastline of Huandao Road. Thank you for exploring Xiamen with Go2China!",
+      "script_zh": "回到厦门本岛、依偎在蜂巢山麓绿荫中的华侨博物院，正是今天厦门港湾人文之旅的压轴一站。入馆前请先欣赏它独具一格的建筑风貌：洁白花岗岩墙体搭配翠绿琉璃燕尾大屋顶，这便是享誉闽南的“嘉庚建筑风格”。这座博物院由著名爱国侨领陈嘉庚先生于一九五九年倡议并捐资建成。他早年下南洋在新加坡创办实业，自己生活极为简朴，却倾尽家财回乡创办了厦门大学、集美学校与这座新中国首座由华侨捐建的博物馆。展厅里一封封泛黄的侨批家书、老式藤箱与珍贵影像，深情记录了无数闽粤先民漂洋过海、艰苦创业又心系故土的动人历程。刚刚走过鼓浪屿的华侨洋楼，再在此回望这段跨海史诗，厦门的开放、温润与家国情怀便完整呈现在眼前。感谢您与 Go2China 同行！",
+      "insider_fact_or_story_en": "Qiaopi—the historic 'overseas Chinese letters' displayed here—combined family correspondence and bank remittances in one envelope and are inscribed on UNESCO's Memory of the World Register.",
+      "family_kid_hook_en": "Look for the old wooden travel trunks and hand-drawn maps showing how brave sailors crossed whole oceans long before airplanes existed!",
+      "photo_spot_tip_en": "Photograph the museum's white granite facade and sweeping green-tiled Jiageng roof framed by palm trees along the entrance steps.",
+      "applicability": {
+        "who": "History enthusiasts, cultural travelers, and families",
+        "when": "Tuesday to Sunday daytime (closed Mondays except public holidays)",
+        "conditions": [
+          "Free admission with passport registration at the official museum entrance"
+        ],
+        "limitations": [
+          "Audio guide only; check official museum hours before visiting"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1541/",
+        "https://www.xm.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1541/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage List #1541: Kulangsu, a Historic International Settlement (inscribed 2017)."
+        },
+        {
+          "url": "https://www.xm.gov.cn/",
+          "publisher": "Xiamen Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Xiamen municipal portal covering Kulangsu heritage conservation, Lujiang harbour ferries, and public cultural museums."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}
