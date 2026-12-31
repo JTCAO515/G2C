@@ -1174,4 +1174,36 @@ def test_batch8_stock_125_cities_3438_places_677_cc0_and_1920_i18n():
     assert len(server_i18n_ids | app_ids) == 1920
 
 
+def test_wavec1_i18n_genuine_translations_and_schema():
+    """Wave C-1 (#2972): places-server-wavec1.{de,es,fr,ja,ko,ru}.v1.json must match
+    g2c-places-i18n.1 schema and contain genuine target-language translations (zero raw Chinese
+    leakage in non-ja fields, zero verbatim English intro_short stitching)."""
+    import re
+    docs = [placelib.load_city(p) for p in placelib.city_files(placelib.PLACES_DIR)]
+    wavec1 = {p['id']: p for doc in docs for p in doc['places'] if '_wavec1_' in p['id']}
+    assert len(wavec1) == 50
+
+    cjk_re = re.compile(r'[\u4e00-\u9fff]')
+    for lang in ('de', 'es', 'fr', 'ja', 'ko', 'ru'):
+        fp = placelib.PLACES_DIR / 'i18n' / f'places-server-wavec1.{lang}.v1.json'
+        assert fp.is_file(), f'missing {fp.name}'
+        doc = json.loads(fp.read_text(encoding='utf-8'))
+        assert doc['schema'] == 'g2c-places-i18n.1'
+        assert doc['base_version'] == 'g2c-places-app.1'
+        assert doc['lang'] == lang
+        entries = doc['entries']
+        assert set(entries.keys()) == set(wavec1.keys())
+        for pid, entry in entries.items():
+            src = wavec1[pid]
+            intro = entry['intro_short']
+            assert 'The city guide lists' not in intro
+            assert src['intro_short_en'].rstrip('.') not in intro, f'{lang}/{pid}: English intro pasted verbatim'
+            if lang != 'ja':
+                assert not cjk_re.search(entry['name']), f'{lang}/{pid}: CJK leaked in name'
+                assert not cjk_re.search(intro), f'{lang}/{pid}: CJK leaked in intro_short'
+                for alias in entry['aliases']:
+                    assert not cjk_re.search(alias), f'{lang}/{pid}: CJK leaked in alias {alias!r}'
+
+
+
 

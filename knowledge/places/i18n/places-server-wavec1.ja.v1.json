@@ -1,1967 +1,407 @@
 {
-  "schema": "g2c.places.i18n.v1",
-  "base_version": "wavec1-top10",
+  "schema": "g2c-places-i18n.1",
+  "base_version": "g2c-places-app.1",
   "lang": "ja",
   "generated_on": "2027-01-01",
   "entries": {
-    "pl_bj_beijing_w11f_hongbinlou": {
-      "name": "Hongbinlou (Zhanlan Road Branch)",
-      "aliases": [
-        "鸿宾楼（展览馆路店）"
-      ],
-      "intro_short": "北京のおすすめレストラン「The city guide lists braised oxtail and fish tofu alongside the whole-sheep feast」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w11f_kaorouji": {
-      "name": "Kaorouji Restaurant (First Branch)",
-      "aliases": [
-        "烤肉季饭庄（什刹海店）"
-      ],
-      "intro_short": "北京のおすすめレストラン「A Shichahai grill known for roast lamb. The city guide also lists fried shrimp」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w11f_kaorouwan": {
-      "name": "Kaorouwan (Nanlishi Road Branch)",
-      "aliases": [
-        "烤肉宛饭庄（南礼士路总店）"
-      ],
-      "intro_short": "北京のおすすめレストラン「This Beijing grill is known for roast beef. Ask about sesame duck as well」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w11f_shaguoju": {
-      "name": "Shaguoju (Gangwashi)",
-      "aliases": [
-        "砂锅居饭庄（缸瓦市总店）"
-      ],
-      "intro_short": "北京のおすすめレストラン「Ask about the pork casserole or stewed pork hock at this old Beijing restaurant」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w11h_nmc_east_rest": {
-      "name": "National Museum of China Level 3 East Corridor Smart Lockers",
-      "aliases": [
-        "中国国家博物馆三层东侧长廊智能存包柜"
-      ],
-      "intro_short": "北京の旅行者向けサービス「After entry, find time-priced lockers for clothing and small bags on level 3 east」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w11h_nmc_north": {
-      "name": "National Museum of China North Gate Bag Storage",
-      "aliases": [
-        "中国国家博物馆北门外存包处"
-      ],
-      "intro_short": "北京の旅行者向けサービス「Same-day visitors can use paid storage on B1 outside the museum’s north gate」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w11h_palace_duanmen": {
-      "name": "Palace Museum Bag Drop at Duanmen Square Visitor Centre",
-      "aliases": [
-        "故宫博物院端门广场观众服务中心寄存处"
-      ],
-      "intro_short": "北京の旅行者向けサービス「Drop eligible bags west of Duanmen Square before Meridian Gate security. Collect outside」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w11h_summer_palace_east": {
-      "name": "Summer Palace Visitor Centre outside East Palace Gate",
-      "aliases": [
-        "颐和园东宫门外游客服务中心"
-      ],
-      "intro_short": "北京の旅行者向けサービス「Before park entry, try the west service hall outside East Palace Gate for seats and help」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w11s_department_member": {
-      "name": "Beijing Department Store Tax Refund Service, Level 4",
-      "aliases": [
-        "北京市百货大楼四层会员中心退税服务点"
-      ],
-      "intro_short": "北京の旅行者向けサービス「Ask at the fourth-floor membership center for tax refund services」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w11s_dongan_kiosk": {
-      "name": "Dong’an Market Tax Refund Form Kiosk",
-      "aliases": [
-        "东安市场离境退税自助开单机"
-      ],
-      "intro_short": "北京の旅行者向けサービス「Look beside the level 3 checkout at Dong’an Market for the tax form kiosk」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w15s_nmc_east": {
-      "name": "National Museum of China East Gift Shop",
-      "aliases": [
-        "中国国家博物馆二层东侧文创体验区"
-      ],
-      "intro_short": "北京のショッピングスポット「Look on the east side of level 2 for museum gifts, tea ware and magnets」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w15s_palace_jiaotai": {
-      "name": "Palace Museum Inclusive Cultural Shop",
-      "aliases": [
-        "故宫博物院文创融合馆商店"
-      ],
-      "intro_short": "北京のショッピングスポット「The inclusive gallery shop lies east of the Hall of Union」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w21h_science_desk": {
-      "name": "China Science and Technology Museum Information Centre",
-      "aliases": [
-        "中国科学技术馆咨询服务中心"
-      ],
-      "intro_short": "北京の旅行者向けサービス「Ask on the first floor about equipment rentals, information and lost items」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w25t_ft_island": {
-      "name": "Beijing Fengtai Waiting Hall 12306 Desk",
-      "aliases": [
-        "北京丰台站候车大厅12306服务台"
-      ],
-      "intro_short": "北京の旅行者向けサービス「Ask about priority passenger bookings and urgent changes in the waiting hall」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w33r_changying": {
-      "name": "Beijing Chaoyang Hospital Changying International Clinic",
-      "aliases": [
-        "北京朝阳医院常营院区国际医疗部门诊"
-      ],
-      "intro_short": "北京の旅行者向けサービス「International outpatient and insurance enquiries in the west wing」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w33r_xinlongze": {
-      "name": "Beijing Jishuitan Hospital Xinlongze International Clinic",
-      "aliases": [
-        "北京积水潭医院新龙泽院区国际医疗部门诊"
-      ],
-      "intro_short": "北京の旅行者向けサービス「Separate international clinic areas for commercial insurance enquiries」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w33s_canal_post": {
-      "name": "Beijing Grand Canal Museum Post Office",
-      "aliases": [
-        "北京大运河博物馆主题邮局"
-      ],
-      "intro_short": "北京のショッピングスポット「Post office on the east side of the first floor」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w33s_hongen_post": {
-      "name": "Beijing Central Axis Post Office",
-      "aliases": [
-        "北京中轴线主题邮局"
-      ],
-      "intro_short": "北京のショッピングスポット「Central Axis post office inside Hong’en Temple」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w33s_season_post": {
-      "name": "Beijing Solar Terms Post Office",
-      "aliases": [
-        "二十四节气主题邮局"
-      ],
-      "intro_short": "北京のショッピングスポット「Seasonal postal gifts by Shichahai」。",
-      "review_status": "ai_draft"
-    },
-    "pl_bj_beijing_w37s_nikon_direct": {
-      "name": "Nikon Beijing Direct Store Service",
-      "aliases": [
-        "尼康北京直营店售后服务受理点"
-      ],
-      "intro_short": "北京のショッピングスポット「Nikon service in Taikoo Li South」。",
-      "review_status": "ai_draft"
-    },
     "pl_bj_wavec1_grand_hyatt_beijing": {
-      "name": "Grand Hyatt Beijing",
+      "name": "グランド ハイアット 北京",
       "aliases": [
-        "北京东方君悦大酒店"
+        "北京東方君悦大酒店"
       ],
-      "intro_short": "北京の外国人旅行者向けホテル「Landmark Grand Hyatt at Wangfujing Oriental Plaza, walkable to the Forbidden City」。",
+      "intro_short": "王府井の東方広場に直結する名門ホテル。故宮まで徒歩圏内です。",
       "review_status": "ai_draft"
     },
     "pl_bj_wavec1_park_hyatt_beijing": {
-      "name": "Park Hyatt Beijing",
+      "name": "パーク ハイアット 北京",
       "aliases": [
         "北京柏悦酒店"
       ],
-      "intro_short": "北京の外国人旅行者向けホテル「Sky-high luxury Park Hyatt atop Beijing Yintai Centre directly linked to Guomao Metro」。",
+      "intro_short": "国貿CBDの銀泰センター高層階に位置し、地下鉄国貿駅に直結するラグジュアリーホテル。",
       "review_status": "ai_draft"
     },
     "pl_bj_wavec1_siji_minfu_gugong": {
-      "name": "Siji Minfu Roast Duck (Forbidden City)",
+      "name": "四季民福 烤鴨店（故宮店）",
       "aliases": [
-        "四季民福烤鸭店（故宫店）"
+        "四季民福"
       ],
-      "intro_short": "北京のおすすめレストラン「Hugely popular Peking duck restaurant right beside the Forbidden City East Gate」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w11a_municipal_culture": {
-      "name": "Chengdu Cultural Center",
-      "aliases": [
-        "成都市文化馆"
-      ],
-      "intro_short": "成都の体験・ショー「A municipal venue for art displays, rehearsals and youth arts education」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w11a_qunxing": {
-      "name": "Sichuan Qunxing Grand Theatre",
-      "aliases": [
-        "四川群星大剧院"
-      ],
-      "intro_short": "成都の体験・ショー「A theatre in the south complex of the Sichuan cultural centre」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w11a_xindu_hall": {
-      "name": "Sichuan Conservatory of Music, Xindu Campus Small Concert Hall",
-      "aliases": [
-        "四川音乐学院新都校区小音乐厅"
-      ],
-      "intro_short": "成都の体験・ショー「The Xindu campus small hall has hosted lectures and original music concerts」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w11t_ctu_claim_exit4": {
-      "name": "Chengdu Shuangliu T2 Baggage Enquiries",
-      "aliases": [
-        "成都双流机场T2行李查询柜台"
-      ],
-      "intro_short": "成都の旅行者向けサービス「Ask about a missing checked bag at exit 4 inside the T2 baggage claim hall」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w11t_ctu_rail_assist": {
-      "name": "Chengdu Shuangliu T2 Departures Information Desk",
-      "aliases": [
-        "成都双流机场T2出发层机场问讯服务柜台"
-      ],
-      "intro_short": "成都の旅行者向けサービス「Ask at T2 departures door 11 about air–rail transfer assistance」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w11t_tfu_ctu_t09": {
-      "name": "Tianfu Airport Transfer to Shuangliu Desk T09",
-      "aliases": [
-        "成都天府机场中转双流机场T09柜台"
-      ],
-      "intro_short": "成都の旅行者向けサービス「International arrivals connecting to Shuangliu can ask at T09 in baggage claim」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w15f_chen_zheng": {
-      "name": "Chen Ji Steamed Beef",
-      "aliases": [
-        "陈记蒸牛肉总店"
-      ],
-      "intro_short": "成都のおすすめレストラン「The guide lists steamed beef, ribs and intestine as separate orders」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w15f_liu_jingan": {
-      "name": "Liu Rou Mian (Original Direct Store)",
-      "aliases": [
-        "刘肉面（起源店·直营店）"
-      ],
-      "intro_short": "成都のおすすめレストラン「The signature beef noodles are tossed dry. A chicken-broth noodle option is also listed」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w15f_qin_tihua": {
-      "name": "Qin Ti Hua",
-      "aliases": [
-        "秦蹄花"
-      ],
-      "intro_short": "成都のおすすめレストラン「The guide distinguishes trotter soup with a dip from sweet-savory braised pork」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w15f_tu_yerba": {
-      "name": "Tu Ji Ye’er Ba",
-      "aliases": [
-        "涂记叶儿粑"
-      ],
-      "intro_short": "成都のおすすめレストラン「The guide lists mugwort and vegetable juice cakes with sweet or savory fillings」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w15f_wu_potato": {
-      "name": "Wu Dao Zhen Potatoes",
-      "aliases": [
-        "巫道珍土豆（巫嬢土豆）"
-      ],
-      "intro_short": "成都のおすすめレストラン「Ask about fried or boiled potatoes, chilled tofu pudding and ice jelly」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w15h_panda_south": {
-      "name": "Chengdu Panda Base South Gate Visitor Centre",
-      "aliases": [
-        "成都大熊猫繁育研究基地南大门游客中心"
-      ],
-      "intro_short": "成都の旅行者向けサービス「Ask the south gate visitor centre about strollers, wheelchairs and password lockers」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w15h_panda_west": {
-      "name": "Chengdu Panda Base West Gate Visitor Centre",
-      "aliases": [
-        "成都大熊猫繁育研究基地西大门游客中心"
-      ],
-      "intro_short": "成都の旅行者向けサービス「The west gate centre offers barcode lockers, a nursing room and a reading area」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w15s_nikon_ifs": {
-      "name": "Nikon Chengdu Direct Store Service Point",
-      "aliases": [
-        "尼康成都直营店售后服务点"
-      ],
-      "intro_short": "成都のショッピングスポット「Nikon’s service point is in L518A on level 5 of Chengdu IFS」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w15s_panda_post": {
-      "name": "Panda Post Shuwa Street Flagship",
-      "aliases": [
-        "熊猫邮局暑袜街旗舰店"
-      ],
-      "intro_short": "成都のショッピングスポット「This Panda Post branch is on Shuwa Street in Chengdu」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w21h_care_room": {
-      "name": "Chengdu Museum Second Floor Baby Care Room",
-      "aliases": [
-        "成都博物馆二楼母婴室"
-      ],
-      "intro_short": "成都の旅行者向けサービス「Find curtained nursing seating, a changing table and a bottle warmer on level two」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w21h_lobby_help": {
-      "name": "Chengdu Museum First Floor Information Desk",
-      "aliases": [
-        "成都博物馆一楼咨询台"
-      ],
-      "intro_short": "成都の旅行者向けサービス「Ask inside on the first floor for guidance or free cane and wheelchair loans」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w21h_south_bags": {
-      "name": "Chengdu Museum South Building Bag Check",
-      "aliases": [
-        "成都博物馆南楼存包处"
-      ],
-      "intro_short": "成都の旅行者向けサービス「Use the south building for bags and the first floor for information」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w29r_sgconsul": {
-      "name": "Consulate General of Singapore in Chengdu",
-      "aliases": [
-        "新加坡驻成都总领事馆"
-      ],
-      "intro_short": "成都の旅行者向けサービス「Singapore consular contact for Sichuan, Chongqing and Shaanxi」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w33f_minfeng": {
-      "name": "Minfengyuan",
-      "aliases": [
-        "岷风园"
-      ],
-      "intro_short": "成都のおすすめレストラン「The Xindu guide lists rustic chicken and braised lamb ribs」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w7f_cafe_z": {
-      "name": "Café Z, Shangri-La Chengdu",
-      "aliases": [
-        "成都香格里拉蓉咖啡"
-      ],
-      "intro_short": "成都のおすすめレストラン「This first-floor buffet lists Leshan Qiaojiao beef and a Sichuan noodle station」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w7f_eight_hotpot": {
-      "name": "#8 Hotpot Restaurant, Grand Hyatt Chengdu",
-      "aliases": [
-        "成都群光君悦酒店8号火锅餐厅"
-      ],
-      "intro_short": "成都のおすすめレストラン「A Sichuan hotpot restaurant on floor 16 with a market-style display at the entrance」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w7f_shang_palace": {
-      "name": "Shang Palace, Shangri-La Chengdu",
-      "aliases": [
-        "成都香格里拉香宫"
-      ],
-      "intro_short": "成都のおすすめレストラン「The hotel lists Neijiang Daqian dry-fried fish and crispy rice with pork slices」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cd_chengdu_w7r_wch_special": {
-      "name": "West China Hospital Special Medical Center, Main Campus",
-      "aliases": [
-        "四川大学华西医院特需医疗中心（华西本部）"
-      ],
-      "intro_short": "成都の旅行者向けサービス「Ask about international appointments and contracted insurer billing」。",
+      "intro_short": "故宮東華門のすぐ隣にある大人気の北京ダック名店。香ばしい皮が評判です。",
       "review_status": "ai_draft"
     },
     "pl_cd_wavec1_niccolo_chengdu": {
-      "name": "Niccolo Chengdu",
+      "name": "ニッコロ 成都",
       "aliases": [
-        "成都尼依格罗酒店"
+        "成都ニッコロホテル"
       ],
-      "intro_short": "成都の外国人旅行者向けホテル「Luxury hotel inside Chengdu IFS, steps from the climbing panda landmark and Taikoo Li」。",
+      "intro_short": "春熙路IFS国金中心に位置し、太古里やパンダ像へ徒歩ですぐのラグジュアリーホテル。",
       "review_status": "ai_draft"
     },
     "pl_cd_wavec1_ritz_carlton_chengdu": {
-      "name": "The Ritz-Carlton, Chengdu",
+      "name": "ザ・リッツ・カールトン 成都",
       "aliases": [
-        "成都富力丽思卡尔顿酒店"
+        "リッツ・カールトン成都"
       ],
-      "intro_short": "成都の外国人旅行者向けホテル「Luxury Ritz-Carlton near Tianfu Square with 24/7 English concierge service」。",
+      "intro_short": "天府広場エリアに位置し、24時間英語コンシェルジュを備えた最高級ホテル。",
       "review_status": "ai_draft"
     },
     "pl_cd_wavec1_wenshuyuan_xiangyuan_veg": {
-      "name": "Wenshu Monastery Xiangyuan Vegetarian Restaurant",
+      "name": "文殊院 香園精進料理",
       "aliases": [
-        "文殊院香园素斋"
+        "文殊院素斎"
       ],
-      "intro_short": "成都のおすすめレストラン「Renowned Buddhist vegetarian dining hall inside Wenshu Monastery, non-spicy」。",
+      "intro_short": "成都・文殊院の境内にある有名な精進料理店。辛くない穏やかな菜食料理が味わえます。",
       "review_status": "ai_draft"
     },
     "pl_cd_wavec1_wuhou_halal_huangcheng": {
-      "name": "Huangchengba Halal Beef Restaurant (Xiaonan Street)",
+      "name": "皇城壩 牛肉館（ハラール）",
       "aliases": [
-        "皇城坝牛肉馆（清真·小南街店）"
+        "皇城壩清真牛肉館"
       ],
-      "intro_short": "成都のおすすめレストラン「Long-standing halal beef restaurant near Huangcheng Mosque and People’s Park」。",
+      "intro_short": "皇城モスク近くにある老舗ハラール牛肉料理店。辛さ控えめの四川料理も注文可能です。",
       "review_status": "ai_draft"
     },
-    "pl_cq_chongqing_w15f_diaomei": {
-      "name": "Diao Mei Clay Pot Rice Noodles",
+    "pl_cq_wavec1_abula_halal_cq": {
+      "name": "アブラ ハラールレストラン（解放碑店）",
       "aliases": [
-        "刁妹砂锅米线"
+        "阿布拉清真餐廳"
       ],
-      "intro_short": "重慶のおすすめレストラン「Red chilli oil, peppercorn and aromatic oil are separate menu styles」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w15f_lianfang": {
-      "name": "Lianfang Eatery",
-      "aliases": [
-        "联防食店"
-      ],
-      "intro_short": "重慶のおすすめレストラン「Ask about pickled-chilli bullfrog, boiled fish or twice-cooked pork」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w15f_sifang": {
-      "name": "Xingyu Sifang Eatery",
-      "aliases": [
-        "兴渝四方·四方食店"
-      ],
-      "intro_short": "重慶のおすすめレストラン「The district guide lists sour chicken, braised crucian carp and beef shank」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w15f_yu_shiqiaoping": {
-      "name": "Yu Zaoyang (Shipingqiao)",
-      "aliases": [
-        "渔遭殃（石坪桥店）"
-      ],
-      "intro_short": "重慶のおすすめレストラン「The guide describes fried then simmered tilapia and separately mentions fish-head soup」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w15h_metro_nursery": {
-      "name": "Jiangbei Airport T3 Metro Station Accessible Family Room",
-      "aliases": [
-        "重庆轨道交通10号线江北机场T3航站楼站复合便民空间"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「The metro station has a shared accessible toilet and baby-changing space」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w15h_north_maps": {
-      "name": "Chongqing North Railway Station North Plaza Service Centre",
-      "aliases": [
-        "重庆北站北广场便民服务中心"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「Ask at the north plaza about station levels and illustrated orientation maps」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w15h_south_nursery": {
-      "name": "Chongqing North Railway Station South Plaza Nursing Room",
-      "aliases": [
-        "重庆北站南广场母婴室"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「Use the nursing room beside the south plaza exit without entering the waiting hall」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w15r_emergency_center_enquiries": {
-      "name": "Chongqing Emergency Medical Center Visitor Enquiries",
-      "aliases": [
-        "重庆市急救医疗中心外宾办事咨询"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「Ask about visitor paperwork and language assistance for this hospital」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w15r_general_yuzhong": {
-      "name": "Chongqing General Hospital, Yuzhong Campus Visitor Enquiries",
-      "aliases": [
-        "重庆市人民医院渝中院区外宾咨询"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「Use the hospital bilingual enquiry line to confirm the Yuzhong desk」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w25t_west_access": {
-      "name": "Chongqing West Exit Assistance Point",
-      "aliases": [
-        "重庆西站出站口便民设施服务点"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「Ask about wheelchair assistance at the station exit」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w25t_west_advice": {
-      "name": "Chongqing West Arrival Hall Information Desk",
-      "aliases": [
-        "重庆西站出站大厅咨询服务台"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「Ask about local routes, sights, accommodation and meals in the exit hall」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w29r_canadaconsul": {
-      "name": "Consulate General of Canada in Chongqing",
-      "aliases": [
-        "加拿大驻重庆总领事馆"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「Consular contact address. Canada lists no in-person services」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w29r_ukconsul": {
-      "name": "British Consulate General Chongqing",
-      "aliases": [
-        "英国驻重庆总领事馆"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「British consular office. Public visits require an appointment」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w33f_jiaotong": {
-      "name": "Jiaotong Teahouse",
-      "aliases": [
-        "交通茶馆"
-      ],
-      "intro_short": "重慶のおすすめレストラン「The former canteen is a teahouse known for lidded-bowl tea」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w33f_qianyue": {
-      "name": "Qianyue Ming Restaurant",
-      "aliases": [
-        "千阅鸣餐厅"
-      ],
-      "intro_short": "重慶のおすすめレストラン「The flagship listing places Qianyue Ming in Wulidian」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w33f_yangji": {
-      "name": "Yangji Longfu",
-      "aliases": [
-        "杨记隆府餐厅"
-      ],
-      "intro_short": "重慶のおすすめレストラン「The city's Yu Wei 360 Bowls list identifies this flagship restaurant」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w33s_jiefangbei_post": {
-      "name": "Jiefangbei Themed Post Office",
-      "aliases": [
-        "解放碑主题邮局"
-      ],
-      "intro_short": "重慶のショッピングスポット「Landmark magnets near the monument」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w7f_yu_yue_xuan": {
-      "name": "Yu Yue Xuan, Hyatt Regency Chongqing",
-      "aliases": [
-        "重庆富力凯悦酒店渝悦轩"
-      ],
-      "intro_short": "重慶のおすすめレストラン「The hotel lists crispy beef with Sichuan pepper, seafood maoxuewang and roast duck」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w7r_cq_tcm_daomenkou": {
-      "name": "Chongqing Traditional Chinese Medicine Hospital, Daomenkou Campus",
-      "aliases": [
-        "重庆市中医院（道门口院部）"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「For Daomenkou in Yuzhong, call first to locate the billing desk」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w7r_cqmu_child": {
-      "name": "Children’s Hospital of Chongqing Medical University, Yuzhong Campus",
-      "aliases": [
-        "重庆医科大学附属儿童医院（渝中院区）"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「Use Zhongshan 2nd Road for Yuzhong, separate from the Liangjiang campus」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w7r_cqmu_first": {
-      "name": "The First Affiliated Hospital of Chongqing Medical University, Youyi Road",
-      "aliases": [
-        "重庆医科大学附属第一医院（友谊路）"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「Confirm the right desk for the Youyi Road site by calling the bilingual line」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w7r_cqmu_second": {
-      "name": "The Second Affiliated Hospital of Chongqing Medical University, Yuzhong Campus",
-      "aliases": [
-        "重庆医科大学附属第二医院（渝中院区）"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「Check the booking for the Yuzhong campus on Linjiang Road」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w7r_cqmu_stomatology": {
-      "name": "Stomatological Hospital of Chongqing Medical University, Shangqingsi Main Street",
-      "aliases": [
-        "重庆医科大学附属口腔医院（上清寺正街）"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「Call to verify the registration desk and ID requirements at Shangqingsi」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_chongqing_w7r_north_volunteers": {
-      "name": "Chongqing North Railway Station International Volunteer Desk",
-      "aliases": [
-        "重庆北站国际志愿服务站"
-      ],
-      "intro_short": "重慶の旅行者向けサービス「Ask English-speaking volunteers about international 12306 or transfers」。",
-      "review_status": "ai_draft"
-    },
-    "pl_cq_wavec1_al_madina_halal_cq": {
-      "name": "Zhongxing Road Halal Restaurant (Near Chongqing Mosque)",
-      "aliases": [
-        "中兴路清真餐厅（近重庆清真寺）"
-      ],
-      "intro_short": "重慶のおすすめレストラン「Halal restaurant near Chongqing Mosque and Shibati serving beef noodles」。",
+      "intro_short": "解放碑と重慶モスク近くにある人気ハラール料理店。羊肉料理や牛肉麺が楽しめます。",
       "review_status": "ai_draft"
     },
     "pl_cq_wavec1_jw_marriott_cq": {
-      "name": "JW Marriott Hotel Chongqing",
+      "name": "JWマリオット・ホテル重慶",
       "aliases": [
-        "重庆JW万豪酒店"
+        "重慶JWマリオット"
       ],
-      "intro_short": "重慶の外国人旅行者向けホテル「Central JW Marriott in Jiefangbei within walking distance of Hongyadong and Metro Line 2」。",
+      "intro_short": "解放碑の中心エリアに位置し、洪崖洞や地下鉄2号線へ徒歩でアクセスできる高級ホテル。",
       "review_status": "ai_draft"
     },
     "pl_cq_wavec1_luohansi_veg": {
-      "name": "Luohan Temple Vegetarian Dining Hall",
+      "name": "羅漢寺 精進料理食堂",
       "aliases": [
-        "罗汉寺素餐厅"
+        "羅漢寺素餐廳"
       ],
-      "intro_short": "重慶のおすすめレストラン「Peaceful plant-based temple dining inside Luohan Temple right next to Jiefangbei」。",
+      "intro_short": "解放碑すぐ隣の古刹・羅漢寺内にある静かな精進料理店。辛くない菜食メニューが安心です。",
       "review_status": "ai_draft"
     },
     "pl_cq_wavec1_niccolo_chongqing": {
-      "name": "Niccolo Chongqing",
+      "name": "ニッコロ 重慶",
       "aliases": [
-        "重庆尼依格罗酒店"
+        "重慶ニッコロホテル"
       ],
-      "intro_short": "重慶の外国人旅行者向けホテル「Sky-high luxury hotel atop Chongqing IFS facing Raffles City and the two-river confluence」。",
+      "intro_short": "江北嘴IFS高層階に位置し、来福士と二江合流の絶景を一望するラグジュアリーホテル。",
       "review_status": "ai_draft"
     },
     "pl_cq_wavec1_peijie_hotpot_jiefangbei": {
-      "name": "Peijie Old Hotpot (Jiefangbei)",
+      "name": "佩姐老火鍋（解放碑店）",
       "aliases": [
-        "佩姐老火锅（解放碑店）"
+        "佩姐火鍋"
       ],
-      "intro_short": "重慶のおすすめレストラン「Popular Chongqing hotpot in Jiefangbei offering split mild and spicy pots」。",
-      "review_status": "ai_draft"
-    },
-    "pl_gz_guangzhou_w11t_can_t2_visitor": {
-      "name": "Guangzhou Baiyun T2 International Visitor Service Center",
-      "aliases": [
-        "广州白云机场T2外籍人士便利化服务中心"
-      ],
-      "intro_short": "広州の旅行者向けサービス「Near T2 international arrivals, ask about payments, mobile service or local transport」。",
-      "review_status": "ai_draft"
-    },
-    "pl_gz_guangzhou_w15r_immigration_work": {
-      "name": "Guangzhou Immigration Service Center Foreign Employment Desk",
-      "aliases": [
-        "广州移民事务服务中心外国人来华工作综合受理窗口"
-      ],
-      "intro_short": "広州の旅行者向けサービス「The foreign employment desk moved to Jiefang South Road」。",
-      "review_status": "ai_draft"
-    },
-    "pl_gz_guangzhou_w15r_nansha_sysu": {
-      "name": "First Affiliated Hospital of Sun Yat-sen University, Nansha International Medical Center",
-      "aliases": [
-        "中山大学附属第一医院南沙院区国际医疗中心"
-      ],
-      "intro_short": "広州の旅行者向けサービス「Ask Nansha International Medical Center about booking and insurance paperwork」。",
-      "review_status": "ai_draft"
-    },
-    "pl_gz_guangzhou_w15s_parc_watch": {
-      "name": "Rolex Boutique Oriental Watch, Parc Central Guangzhou",
-      "aliases": [
-        "东方表行劳力士精品店（广州天环广场）"
-      ],
-      "intro_short": "広州のショッピングスポット「The watch boutique lists 216 Tianhe Road, ground floor of Parc Central」。",
-      "review_status": "ai_draft"
-    },
-    "pl_gz_guangzhou_w29s_nikon_jiecheng": {
-      "name": "Nikon Jiecheng Guangzhou Service",
-      "aliases": [
-        "尼康广州特约维修店（广州市越秀区捷诚摄影器材维修中心）"
-      ],
-      "intro_short": "広州のショッピングスポット「Nikon partner at D03 on floor four」。",
-      "review_status": "ai_draft"
-    },
-    "pl_gz_guangzhou_w33t_gz_air": {
-      "name": "Guangzhou South Air Rail Service Desk",
-      "aliases": [
-        "白云机场广州南站空铁中转服务点"
-      ],
-      "intro_short": "広州の旅行者向けサービス「Ask about flights and door-to-door baggage services」。",
-      "review_status": "ai_draft"
-    },
-    "pl_gz_guangzhou_w37s_nikon_direct": {
-      "name": "Nikon Guangzhou Direct Store Service",
-      "aliases": [
-        "尼康广州直营店售后服务受理点"
-      ],
-      "intro_short": "広州のショッピングスポット「Nikon service at 3B021-30 on level three」。",
-      "review_status": "ai_draft"
-    },
-    "pl_gz_guangzhou_w7a_sun_yat_sen_hall": {
-      "name": "Sun Yat-sen Memorial Hall",
-      "aliases": [
-        "广州中山纪念堂"
-      ],
-      "intro_short": "広州の体験・ショー「An octagonal memorial hall in Yuexiu that also hosts performances」。",
-      "review_status": "ai_draft"
-    },
-    "pl_gz_guangzhou_w7s_lv_tianhe": {
-      "name": "Louis Vuitton · Taikoo Hui",
-      "aliases": [
-        "路易威登广州天河店"
-      ],
-      "intro_short": "広州のショッピングスポット「The Louis Vuitton pickup location at Taikoo Hui is at 383 Tianhe Road」。",
+      "intro_short": "解放碑エリアの大人気重慶火鍋店。辛くない白湯との二色鍋も選べるため外国人にも好評です。",
       "review_status": "ai_draft"
     },
     "pl_gz_wavec1_bing_sheng_zhujiang": {
-      "name": "Bingsheng Pinwei (Zhujiang New Town Flagship)",
+      "name": "炳勝品味（珠江新城旗艦店）",
       "aliases": [
-        "炳胜品味（珠江新城旗舰店）"
+        "炳勝品味"
       ],
-      "intro_short": "広州のおすすめレストラン「Celebrated Cantonese flagship in Zhujiang New Town famous for crispy char siu」。",
+      "intro_short": "珠江新城を代表する広東料理の名店。名物のクリスピー叉焼が評判です。",
       "review_status": "ai_draft"
     },
     "pl_gz_wavec1_four_seasons_gz": {
-      "name": "Four Seasons Hotel Guangzhou",
+      "name": "フォーシーズンズホテル広州",
       "aliases": [
-        "广州四季酒店"
+        "広州フォーシーズンズ"
       ],
-      "intro_short": "広州の外国人旅行者向けホテル「Iconic sky-high Four Seasons in Guangzhou IFC facing Canton Tower and Huacheng Square」。",
+      "intro_short": "広州IFC高層階に位置し、広州タワーと花城広場を正面に望む象徴的なラグジュアリーホテル。",
+      "review_status": "ai_draft"
+    },
+    "pl_gz_wavec1_nurbostan_halal_huaisheng": {
+      "name": "ヌール・ボスタン ハラール料理（懐聖寺付近）",
+      "aliases": [
+        "懐聖寺ハラール"
+      ],
+      "intro_short": "広州の古刹・懐聖寺すぐ近くの光塔路エリアにある安心のハラール料理店。",
       "review_status": "ai_draft"
     },
     "pl_gz_wavec1_park_hyatt_gz": {
-      "name": "Park Hyatt Guangzhou",
+      "name": "パーク ハイアット 広州",
       "aliases": [
-        "广州柏悦酒店"
+        "広州柏悦酒店"
       ],
-      "intro_short": "広州の外国人旅行者向けホテル「Luxury Park Hyatt above Zhujiang New Town Metro with Canton Tower views」。",
-      "review_status": "ai_draft"
-    },
-    "pl_gz_wavec1_saigon_halal_huaisheng": {
-      "name": "Nur Bostan Halal Restaurant (Near Huaisheng Mosque)",
-      "aliases": [
-        "努尔博斯坦清真餐厅（近怀圣寺）"
-      ],
-      "intro_short": "広州のおすすめレストラン「Halal dining along Guangta Road next to Guangzhou’s historic Huaisheng Mosque」。",
+      "intro_short": "珠江新城駅直結のラグジュアリーホテル。ルーフトップバーから広州タワーを一望できます。",
       "review_status": "ai_draft"
     },
     "pl_gz_wavec1_yu_yue_he_fourseasons": {
-      "name": "Yu Yue Heen (Four Seasons Hotel Guangzhou)",
+      "name": "愉粤軒（フォーシーズンズホテル広州）",
       "aliases": [
-        "愉粤轩（广州四季酒店）"
+        "愉粤軒"
       ],
-      "intro_short": "広州のおすすめレストラン「Michelin-starred Cantonese fine dining on 71F of Four Seasons Guangzhou」。",
-      "review_status": "ai_draft"
-    },
-    "pl_hz_hangzhou_w11r_fahzu_yuhang": {
-      "name": "FAHZU International Healthcare Center, Yuhang Campus",
-      "aliases": [
-        "浙大一院余杭院区国际医疗中心"
-      ],
-      "intro_short": "杭州の旅行者向けサービス「Ask about an appointment in English at Yuhang Phase I, Building 1」。",
-      "review_status": "ai_draft"
-    },
-    "pl_hz_hangzhou_w11r_srrsh_qingchun": {
-      "name": "Sir Run Run Shaw Hospital International Medical Center, Qingchun Campus",
-      "aliases": [
-        "浙大邵逸夫医院庆春院区国际医疗中心"
-      ],
-      "intro_short": "杭州の旅行者向けサービス「Ask about English assistance and evening bookings at the Qingchun site」。",
-      "review_status": "ai_draft"
-    },
-    "pl_hz_hangzhou_w15a_fan_museum": {
-      "name": "China Fan Museum",
-      "aliases": [
-        "中国扇博物馆"
-      ],
-      "intro_short": "杭州の体験・ショー「A fan collection on Xiaohe Road with peacock-feather fans」。",
-      "review_status": "ai_draft"
-    },
-    "pl_hz_hangzhou_w15a_umbrella_museum": {
-      "name": "China Umbrella Museum",
-      "aliases": [
-        "中国伞博物馆"
-      ],
-      "intro_short": "杭州の体験・ショー「An umbrella collection sharing a street number with the blade museum」。",
+      "intro_short": "フォーシーズンズ広州71階にあるミシュラン星付き広東料理店。絶景と英語対応が魅力です。",
       "review_status": "ai_draft"
     },
     "pl_hz_wavec1_conrad_hangzhou": {
-      "name": "Conrad Hangzhou",
+      "name": "コンラッド杭州",
       "aliases": [
-        "杭州康莱德酒店"
+        "杭州コンラッド"
       ],
-      "intro_short": "杭州の外国人旅行者向けホテル「High-rise luxury Conrad atop Raffles City in Qianjiang New Town, linked to Metro Line 4」。",
+      "intro_short": "銭江新城の来福士ツインタワー高層階に位置し、地下鉄4号線に直結するラグジュアリーホテル。",
       "review_status": "ai_draft"
     },
     "pl_hz_wavec1_courtyard_wulin": {
-      "name": "Courtyard by Marriott Hangzhou Wulin",
+      "name": "コートヤード・バイ・マリオット杭州武林",
       "aliases": [
-        "杭州武林万怡酒店"
+        "杭州武林コートヤード"
       ],
-      "intro_short": "杭州の外国人旅行者向けホテル「Reliable midscale Marriott option at Wulin Square with easy Line 1 access to West Lake」。",
+      "intro_short": "武林広場に位置するコスパ良好な国際ホテル。地下鉄1号線で西湖へ簡単にアクセスできます。",
       "review_status": "ai_draft"
     },
     "pl_hz_wavec1_hubin28_hyatt": {
-      "name": "28 Hubin Road (Grand Hyatt Hangzhou)",
+      "name": "湖浜28（グランド ハイアット 杭州）",
       "aliases": [
-        "湖滨28中餐厅（杭州君悦酒店）"
+        "湖浜28中餐廳"
       ],
-      "intro_short": "杭州のおすすめレストラン「Signature Hangzhou fine dining at Grand Hyatt by West Lake with English menus」。",
+      "intro_short": "西湖畔のグランドハイアット内にある名門杭州料理店。英語メニューと国際カードに対応。",
       "review_status": "ai_draft"
     },
     "pl_hz_wavec1_jw_marriott": {
-      "name": "JW Marriott Hotel Hangzhou",
+      "name": "JWマリオット・ホテル杭州",
       "aliases": [
-        "杭州JW万豪酒店"
+        "杭州JWマリオット"
       ],
-      "intro_short": "杭州の外国人旅行者向けホテル「Luxury Marriott hotel in Wulin Square near the Grand Canal with English service」。",
+      "intro_short": "武林広場の中心に位置し、京杭大運河にも近いラグジュアリーホテル。英語対応が充実。",
+      "review_status": "ai_draft"
+    },
+    "pl_hz_wavec1_qingchun_pumen_veg": {
+      "name": "慶春朴門（杭州501店）",
+      "aliases": [
+        "慶春朴門"
+      ],
+      "intro_short": "旬の野菜やキノコを活かした創作精進料理で高評価を得る杭州の人気ベジタリアン店。",
       "review_status": "ai_draft"
     },
     "pl_hz_wavec1_waipojia_hubin": {
-      "name": "Grandma's Home (Hubin Yintai in77)",
+      "name": "外婆家（湖浜銀泰in77店）",
       "aliases": [
-        "外婆家（湖滨银泰in77店）"
+        "外婆家"
       ],
-      "intro_short": "杭州のおすすめレストラン「Popular value-oriented Hangzhou chain at Hubin in77 near West Lake」。",
+      "intro_short": "西湖すぐ近くの湖浜in77にある高コスパな杭州家庭料理の人気チェーン店。",
       "review_status": "ai_draft"
     },
-    "pl_hz_wavec1_wugu_veg": {
-      "name": "Qingchun Pumen Vegetarian (Hangzhou Tower 501)",
+    "pl_hz_wavec1_yijiaxian_halal": {
+      "name": "伊家鮮 ハラール料理（鳳凰寺付近）",
       "aliases": [
-        "庆春朴门（杭州大厦501店）"
+        "伊家鮮清真餐廳"
       ],
-      "intro_short": "杭州のおすすめレストラン「Acclaimed modern creative vegetarian restaurant in Hangzhou」。",
-      "review_status": "ai_draft"
-    },
-    "pl_hz_wavec1_xinyufeng_halal": {
-      "name": "Yijiaxian Halal Restaurant",
-      "aliases": [
-        "伊家鲜清真餐厅（凤凰寺附近）"
-      ],
-      "intro_short": "杭州のおすすめレストラン「Halal restaurant near Hangzhou’s historic Phoenix Mosque serving Muslim-friendly dishes」。",
-      "review_status": "ai_draft"
-    },
-    "pl_nj_nanjing_w11r_jshtcm_passport": {
-      "name": "Jiangsu Province Hospital of Chinese Medicine Main Campus Registration Cashier",
-      "aliases": [
-        "江苏省中医院本部人工收费窗口"
-      ],
-      "intro_short": "南京の旅行者向けサービス「First-time self-paying visitors can verify a passport at a staffed cashier」。",
-      "review_status": "ai_draft"
-    },
-    "pl_nj_nanjing_w25s_ming_museum": {
-      "name": "Ming Xiaoling Museum Gift Shop",
-      "aliases": [
-        "明孝陵博物馆文创馆"
-      ],
-      "intro_short": "南京のショッピングスポット「Ming culture and craft designs at the museum shop at 1 Sifangcheng」。",
-      "review_status": "ai_draft"
-    },
-    "pl_nj_nanjing_w29s_apple_wonder": {
-      "name": "Apple Wonder City",
-      "aliases": [
-        "Apple 虹悦城"
-      ],
-      "intro_short": "南京のショッピングスポット「Genius Bar at Wonder City」。",
-      "review_status": "ai_draft"
-    },
-    "pl_nj_nanjing_w33r_hexichild": {
-      "name": "Nanjing Children's Hospital Hexi International Department",
-      "aliases": [
-        "南京市儿童医院河西院区国际医疗部"
-      ],
-      "intro_short": "南京の旅行者向けサービス「Appointments required. Direct billing for some services」。",
-      "review_status": "ai_draft"
-    },
-    "pl_nj_nanjing_w33s_sun_post": {
-      "name": "Sun Yat-sen Mausoleum Post Office",
-      "aliases": [
-        "中山陵主题邮局"
-      ],
-      "intro_short": "南京のショッピングスポット「Plane tree avenue postcards at the mausoleum post office」。",
-      "review_status": "ai_draft"
-    },
-    "pl_nj_nanjing_w37s_nikon_guankang": {
-      "name": "Nikon Guankang Nanjing Service",
-      "aliases": [
-        "尼康南京特约维修店（南京冠康数码科技有限公司）"
-      ],
-      "intro_short": "南京のショッピングスポット「Nikon service partner in room 801」。",
-      "review_status": "ai_draft"
-    },
-    "pl_nj_nanjing_w41h_xuanwu_archive": {
-      "name": "Xuanwu Lake Huangceku Information Point",
-      "aliases": [
-        "玄武湖景区黄册库咨询点"
-      ],
-      "intro_short": "南京の旅行者向けサービス「Ask about exhibition routes at Huangceku information point」。",
-      "review_status": "ai_draft"
-    },
-    "pl_nj_nanjing_w41h_xuanwu_jiefang": {
-      "name": "Xuanwu Lake Jiefang Gate Information Point",
-      "aliases": [
-        "玄武湖景区解放门咨询点"
-      ],
-      "intro_short": "南京の旅行者向けサービス「Ask about routes connecting the lake and city at Jiefang Gate」。",
-      "review_status": "ai_draft"
-    },
-    "pl_nj_nanjing_w7t_metro_boai": {
-      "name": "Bo’ai Information Point at Nanjing South Metro Station",
-      "aliases": [
-        "南京南站地铁博爱岛"
-      ],
-      "intro_short": "南京の旅行者向けサービス「Ask the metro’s Bo’ai desk about connections, maps and route notes」。",
-      "review_status": "ai_draft"
-    },
-    "pl_nj_nanjing_w7t_rail_158": {
-      "name": "158 Lei Feng Service Station at Nanjing South Railway Station",
-      "aliases": [
-        "铁路南京南站158雷锋服务站"
-      ],
-      "intro_short": "南京の旅行者向けサービス「Rail passengers needing extra help can ask here about entry, exit and connections」。",
+      "intro_short": "杭州の古刹・鳳凰寺の近くにあるハラール料理店。西湖観光後の食事に便利です。",
       "review_status": "ai_draft"
     },
     "pl_nj_wavec1_hilton_nanjing": {
-      "name": "Hilton Nanjing",
+      "name": "ヒルトン南京",
       "aliases": [
-        "南京世茂滨江希尔顿酒店"
+        "南京世茂浜江ヒルトン"
       ],
-      "intro_short": "南京の外国人旅行者向けホテル「Hilton-operated riverside hotel with English front desk and foreign card support」。",
+      "intro_short": "長江沿いに位置するヒルトン直営ホテル。英語対応と国際カード決済が充実しています。",
       "review_status": "ai_draft"
     },
     "pl_nj_wavec1_jiangnanzao_shangri_la": {
-      "name": "Jiangnan Wok (Shangri-La Nanjing)",
+      "name": "江南竈（シャングリ・ラ 南京）",
       "aliases": [
-        "江南灶中餐厅（南京香格里拉）"
+        "江南竈中餐廳"
       ],
-      "intro_short": "南京のおすすめレストラン「Signature Huaiyang fine dining at Shangri-La Nanjing with English menus」。",
+      "intro_short": "シャングリ・ラ南京の看板淮揚料理店。英語メニューと国際クレジットカードに対応しています。",
       "review_status": "ai_draft"
     },
     "pl_nj_wavec1_jimin_si_veg": {
-      "name": "Jiming Temple Baiweizhai Vegetarian Restaurant",
+      "name": "古鶏鳴寺 百味斎精進料理",
       "aliases": [
-        "古鸡鸣寺百味斋素菜馆"
+        "鶏鳴寺素菜館"
       ],
-      "intro_short": "南京のおすすめレストラン「Well-known temple vegetarian dining hall inside Jiming Temple」。",
+      "intro_short": "南京・古鶏鳴寺境内にある有名な精進料理店。素麺や江南風の菜食料理が人気です。",
       "review_status": "ai_draft"
     },
     "pl_nj_wavec1_maxiangxing_halal": {
-      "name": "Ma Xiangxing Halal Restaurant (Yunnan North Rd)",
+      "name": "馬祥興菜館（清真老字号）",
       "aliases": [
-        "马祥兴菜馆（云南北路店）"
+        "馬祥興"
       ],
-      "intro_short": "南京のおすすめレストラン「Historic Qing-dynasty Nanjing halal restaurant serving classic Huaiyang dishes」。",
+      "intro_short": "清代創業の南京を代表するハラール老舗レストラン。伝統的な金陵ハラール料理の名店です。",
       "review_status": "ai_draft"
     },
     "pl_nj_wavec1_nanjing_dapaidang_deji": {
-      "name": "Nanjing Impressions (Deji Plaza)",
+      "name": "南京大牌档（徳基広場店）",
       "aliases": [
-        "南京大牌档（德基广场店）"
+        "南京大牌档"
       ],
-      "intro_short": "南京のおすすめレストラン「Classic Nanjing heritage dining inside Deji Plaza serving Meiling congee and salted duck」。",
+      "intro_short": "新街口・徳基広場内にある定番の南京郷土料理店。美齢粥や塩水鴨を気軽に楽しめます。",
       "review_status": "ai_draft"
     },
     "pl_nj_wavec1_pullman_nanjing_lukou": {
-      "name": "Pullman Nanjing Lukou Airport",
+      "name": "プルマン南京禄口エアポート",
       "aliases": [
-        "南京禄口机场铂尔曼大酒店"
+        "南京禄口空港プルマン"
       ],
-      "intro_short": "南京の外国人旅行者向けホテル「Accor Pullman hotel directly connected to Nanjing Lukou Airport terminals」。",
+      "intro_short": "南京禄口国際空港のターミナルに直結するアコー系ホテル。早朝・深夜便に最適です。",
       "review_status": "ai_draft"
     },
     "pl_nj_wavec1_westin_xuanwu": {
-      "name": "The Westin Nanjing Xuanwu Lake",
+      "name": "ウェスティン南京玄武湖",
       "aliases": [
-        "南京威斯汀大酒店"
+        "南京ウェスティン"
       ],
-      "intro_short": "南京の外国人旅行者向けホテル「International Marriott property right next to Xuanwu Lake and Line 1 Xuanwumen Station」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w11f_nanxiang_old_town": {
-      "name": "Nanxiang Steamed Bun Restaurant (Nanxiang Ancient Town)",
-      "aliases": [
-        "南翔小笼馆（南翔古镇生产街）"
-      ],
-      "intro_short": "上海のおすすめレストラン「Look for xiaolongbao on Shengchan Street in Nanxiang, distinct from the Yuyuan Road shop」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w11f_xiandelai": {
-      "name": "Xian De Lai (Main Branch)",
-      "aliases": [
-        "鲜得来（云南南路总店）"
-      ],
-      "intro_short": "上海のおすすめレストラン「The city guide mentions small wontons, scallion oil noodles and shrimp spring rolls」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w11f_xing_shen": {
-      "name": "Xing Shen Breakfast",
-      "aliases": [
-        "星神早餐（康定路）"
-      ],
-      "intro_short": "上海のおすすめレストラン「The city guide lists soy milk, fried dough sticks and shredded radish cakes」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w11r_jingan_international": {
-      "name": "Jing’an International Service Hub",
-      "aliases": [
-        "静安国际会客厅"
-      ],
-      "intro_short": "上海の旅行者向けサービス「Self-service facilities are on floor 1 and staffed counters on floors 6 and 7」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w11r_pvg_t2_arrivals": {
-      "name": "Pudong Airport T2 One-Stop Service Center for International Travelers",
-      "aliases": [
-        "浦东机场T2外籍人员一站式综合服务中心"
-      ],
-      "intro_short": "上海の旅行者向けサービス「Ask about payment, mobile service, transport and tourism in public arrivals」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w11r_sha_arrivals_one_stop": {
-      "name": "Hongqiao Airport T1 One-Stop Service Center for International Travelers",
-      "aliases": [
-        "上海虹桥机场T1外籍人员一站式综合服务中心"
-      ],
-      "intro_short": "上海の旅行者向けサービス「Ask about SIMs, transport cards, payments and visitor guides at Hongqiao T1」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w11s_hongqiao_a05": {
-      "name": "Hongqiao International Talent Service Center A05 Refund Desk",
-      "aliases": [
-        "虹桥国际人才服务中心A05全市退付点"
-      ],
-      "intro_short": "上海の旅行者向けサービス「Find window A05 on level 1 of Building G, Hongqiao Green Valley」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w11s_hongqiao_necc": {
-      "name": "Bank of China Hongqiao Exhibition and Convention Center Refund Desk",
-      "aliases": [
-        "中国银行上海市虹桥会展中心支行全市退付点"
-      ],
-      "intro_short": "上海の旅行者向けサービス「The Chinese listing points to Gate 17, Building C, Room 101 at NECC」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w11s_hotel_jiujiang": {
-      "name": "Shanghai Grand Hotel Business Center Refund Desk",
-      "aliases": [
-        "上海大酒店商务中心全市退付点"
-      ],
-      "intro_short": "上海の旅行者向けサービス「Ask for the business center refund desk at 505 Jiujiang Road」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w15a_juyuan_makers": {
-      "name": "Wojia Creative Hall, Yi Space",
-      "aliases": [
-        "我嘉文创馆·忆空间"
-      ],
-      "intro_short": "上海の体験・ショー「A Juyuan creative space for craft and digital workshops」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w15a_mugu": {
-      "name": "Mugu Ceramic Restoration Studio",
-      "aliases": [
-        "慕古·古陶瓷修复工作室"
-      ],
-      "intro_short": "上海の体験・ショー「A ceramic restoration studio on West Street in Jiading」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w15a_nanxiang_buns": {
-      "name": "Nanxiang Xiaolongbao Culture Workshop",
-      "aliases": [
-        "南翔小笼馒头文化体验馆"
-      ],
-      "intro_short": "上海の体験・ショー「A place to explore how Nanxiang soup dumplings are made」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w21f_kaisi": {
-      "name": "Kaisiling Cakes on Nanjing West Road",
-      "aliases": [
-        "凯司令蛋糕（南京西路）"
-      ],
-      "intro_short": "上海のおすすめレストラン「The Jing’an guide describes a cake with cream and chestnut purée」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w21f_ruby": {
-      "name": "Ruby Bakery on Huashan Road",
-      "aliases": [
-        "红宝石（华山路首店）"
-      ],
-      "intro_short": "上海のおすすめレストラン「The district guide identifies the original Ruby shop and its cream cake squares」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w21f_wangjiasha": {
-      "name": "Wangjiasha Dim Sum Flagship",
-      "aliases": [
-        "王家沙点心店（南京西路总店）"
-      ],
-      "intro_short": "上海のおすすめレストラン「The flagship offers crab soup dumplings and sticky rice balls with crab filling」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w21f_yuelai": {
-      "name": "Yuelaifang on Lanxi Road",
-      "aliases": [
-        "悦来芳（兰溪路）"
-      ],
-      "intro_short": "上海のおすすめレストラン「The guide lists fanmao mooncakes, Suzhou fresh meat mooncakes and qingtuan」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w21s_rimowa_kerry": {
-      "name": "RIMOWA Shanghai Kerry Center",
-      "aliases": [
-        "RIMOWA 上海嘉里中心店"
-      ],
-      "intro_short": "上海のショッピングスポット「Unit N1-08 on level one lists suitcase repairs」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w29a_civil": {
-      "name": "Shanghai Civil Affairs Museum",
-      "aliases": [
-        "上海民政博物馆"
-      ],
-      "intro_short": "上海の体験・ショー「A civil affairs museum in the Gongyi Xintiandi complex」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w29f_aping": {
-      "name": "Aping Rice Noodles",
-      "aliases": [
-        "阿平米线"
-      ],
-      "intro_short": "上海のおすすめレストラン「The local guide mentions house chilli sauce and several noodle options」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w29f_fengfeng": {
-      "name": "Fengfeng Claypot Rice",
-      "aliases": [
-        "风凤煲仔饭"
-      ],
-      "intro_short": "上海のおすすめレストラン「The guide lists shredded chicken in oyster sauce and two cured meats with rice」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w29f_guangtou": {
-      "name": "Guangtou Shengjian",
-      "aliases": [
-        "光头生煎"
-      ],
-      "intro_short": "上海のおすすめレストラン「The guide lists juicy pan-fried buns and potstickers as a combination」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w29f_guoji": {
-      "name": "Guoji Chongqing Noodles",
-      "aliases": [
-        "郭记老重庆印巷小面"
-      ],
-      "intro_short": "上海のおすすめレストラン「The guide offers tendon and meat or tripe, with noodle choices」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w29f_jiemei": {
-      "name": "Jiemei Restaurant Zhelin",
-      "aliases": [
-        "姐妹饭店（柘林镇）"
-      ],
-      "intro_short": "上海のおすすめレストラン「The guide lists sea bass with eggplant and steamed swimming crab」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w29f_songyue": {
-      "name": "Chunfeng Songyuelou",
-      "aliases": [
-        "春风松月楼"
-      ],
-      "intro_short": "上海のおすすめレストラン「The historical profile lists mushroom and greens buns and sweet-and-sour gluten」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w29f_wuyuan": {
-      "name": "Wuyuan Bakery Anyuan Road",
-      "aliases": [
-        "吴苑饼家（安远路店）"
-      ],
-      "intro_short": "上海のおすすめレストラン「The opening report lists flaky pastries and potstickers, with no shengjian at that time」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w29f_zhenniu": {
-      "name": "Zhenniu Huaxi Rice Noodles",
-      "aliases": [
-        "真牛花溪米粉"
-      ],
-      "intro_short": "上海のおすすめレストラン「The guide lists beef, beef shank and offal rice noodles」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w33r_southgate": {
-      "name": "Shanghai Railway Station South Entrance Lost Property Collection",
-      "aliases": [
-        "上海站南进站口站外失物领取点"
-      ],
-      "intro_short": "上海の旅行者向けサービス「Collect with valid ID outside the gates without entering the station」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w33s_maritime_post": {
-      "name": "Shanghai Maritime Post Office",
-      "aliases": [
-        "上海航海邮局"
-      ],
-      "intro_short": "上海のショッピングスポット「Maritime postal collectibles on Emei Road」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w37h_changfeng": {
-      "name": "Putuo Changfeng Park Wharf Visitor Information",
-      "aliases": [
-        "普陀区长风公园码头旅游咨询服务中心"
-      ],
-      "intro_short": "上海の旅行者向けサービス「Look for visitor information at Changfeng Park Wharf」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w37h_changshou": {
-      "name": "Putuo Changshou Road Visitor Information",
-      "aliases": [
-        "普陀区长寿路旅游咨询服务中心"
-      ],
-      "intro_short": "上海の旅行者向けサービス「Look for visitor information at 457 Changshou Road in Putuo」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sh_shanghai_w37h_chenyi": {
-      "name": "Bund Chen Yi Square Visitor Information",
-      "aliases": [
-        "外滩陈毅广场旅游咨询服务中心"
-      ],
-      "intro_short": "上海の旅行者向けサービス「Find the information centre on East Zhongshan Road No. 1 at Chen Yi Square」。",
+      "intro_short": "玄武湖公園と地下鉄1号線・玄武門駅のすぐ隣に位置する外賓フレンドリーな国際ホテル。",
       "review_status": "ai_draft"
     },
     "pl_sh_wavec1_din_tai_fung_xintiandi": {
-      "name": "Din Tai Fung (Xintiandi)",
+      "name": "鼎泰豊（上海新天地南里店）",
       "aliases": [
-        "鼎泰丰（上海新天地店）"
+        "ディンタイフォン新天地"
       ],
-      "intro_short": "上海のおすすめレストラン「Renowned xiaolongbao house in Xintiandi with multilingual menus and foreign cards」。",
+      "intro_short": "新天地南里にある世界的に有名な小籠包の名店。多言語メニューと国際カードに対応。",
       "review_status": "ai_draft"
     },
     "pl_sh_wavec1_middle_house_shanghai": {
-      "name": "The Middle House, Shanghai",
+      "name": "ザ・ミドル・ハウス上海",
       "aliases": [
-        "上海镛舍"
+        "上海鏞舎"
       ],
-      "intro_short": "上海の外国人旅行者向けホテル「Design-forward luxury boutique hotel at HKRI Taikoo Hui on West Nanjing Road」。",
+      "intro_short": "南京西路・興業太古匯に位置する洗練されたデザイン・ラグジュアリーホテル。3路線利用可。",
       "review_status": "ai_draft"
     },
     "pl_sh_wavec1_park_hyatt_shanghai": {
-      "name": "Park Hyatt Shanghai",
+      "name": "パーク ハイアット 上海",
       "aliases": [
         "上海柏悦酒店"
       ],
-      "intro_short": "上海の外国人旅行者向けホテル「Sky-high Park Hyatt in Lujiazui SWFC with Line 2 direct rail to both Shanghai airports」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w11f_caizhizhai": {
-      "name": "Cai Zhi Zhai (Guanqian Street)",
-      "aliases": [
-        "采芝斋（观前街总店）"
-      ],
-      "intro_short": "蘇州のおすすめレストラン「Ask about pine nut candy, dark plum cakes and preserved tangerine peel」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w11f_huangtianyuan": {
-      "name": "Huang Tian Yuan (Guanqian Street)",
-      "aliases": [
-        "黄天源（观前街总店）"
-      ],
-      "intro_short": "蘇州のおすすめレストラン「The archive mentions osmanthus rice cakes and a four-color pastry called 四色猪油膏」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w11f_lugaojian": {
-      "name": "Lu Gao Jian (Guanqian Street)",
-      "aliases": [
-        "陆稿荐（观前街总店）"
-      ],
-      "intro_short": "蘇州のおすすめレストラン「The local archive names glazed duck and five-spice pork among the prepared meats」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w11f_yeshouhe": {
-      "name": "Ye Shou He (Guanqian Street)",
-      "aliases": [
-        "叶受和（观前街总店）"
-      ],
-      "intro_short": "蘇州のおすすめレストラン「The archive lists square cakes, cloud-slice cakes and four-color sliced cakes for tea」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w11r_sip_integration": {
-      "name": "Suzhou Industrial Park International Integration Service Center",
-      "aliases": [
-        "苏州工业园区国际融合服务中心"
-      ],
-      "intro_short": "蘇州の旅行者向けサービス「Ask about local administration and visitor information in Dushu Lake」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w15a_amber": {
-      "name": "Suzhou Amber Craft Museum",
-      "aliases": [
-        "苏州苏工琥珀博物馆"
-      ],
-      "intro_short": "蘇州の体験・ショー「A Qimen Road amber museum that has offered bead-stringing」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w15a_changshu_art": {
-      "name": "Changshu Art Museum",
-      "aliases": [
-        "常熟美术馆"
-      ],
-      "intro_short": "蘇州の体験・ショー「Changshu venue with past shadow-puppet and kite art activities」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w15a_lixian": {
-      "name": "Lixian Storytelling Hall",
-      "aliases": [
-        "丽仙书场"
-      ],
-      "intro_short": "蘇州の体験・ショー「A performance venue on Chaohong Road in Suzhou’s High-Tech District」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w15a_qiandeng_gu": {
-      "name": "Gu Yanwu Residence, Qiandeng",
-      "aliases": [
-        "千灯古镇顾炎武故居"
-      ],
-      "intro_short": "蘇州の体験・ショー「A Qiandeng heritage site with past dyeing, fan and calligraphy sessions」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w21a_fan": {
-      "name": "Sandalwood Fan Factory Heritage Workshop",
-      "aliases": [
-        "檀香扇厂非遗工坊"
-      ],
-      "intro_short": "蘇州の体験・ショー「A sandalwood fan craft workshop in Gusu」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w21a_fengxi": {
-      "name": "Changshu Fengxi Culture and Art Centre",
-      "aliases": [
-        "常熟凤禧文化艺术中心"
-      ],
-      "intro_short": "蘇州の体験・ショー「A centre by Shang Lake for qipao making and knotted buttons」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w21a_hengshan": {
-      "name": "Hengshan Cinema and Theatre",
-      "aliases": [
-        "横扇影剧院"
-      ],
-      "intro_short": "蘇州の体験・ショー「A performance venue on Wenguang Road in Hengshan, Wujiang」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w21a_taohuawu": {
-      "name": "Taohuawu Art Museum",
-      "aliases": [
-        "桃花坞美术馆"
-      ],
-      "intro_short": "蘇州の体験・ショー「A museum of Suzhou craft heritage in Taohuawu」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w25h_changshu_coach": {
-      "name": "Changshu Tourism Distribution Centre",
-      "aliases": [
-        "常熟市全域旅游集散中心"
-      ],
-      "intro_short": "蘇州の旅行者向けサービス「Get tourism and attraction booking guidance by Changshu North Coach Station」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w29a_science": {
-      "name": "Suzhou Science Museum",
-      "aliases": [
-        "苏州科技馆"
-      ],
-      "intro_short": "蘇州の体験・ショー「A science museum near Shizishan Station」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w29s_apple_center": {
-      "name": "Apple Suzhou",
-      "aliases": [
-        "Apple 苏州"
-      ],
-      "intro_short": "蘇州のショッピングスポット「Apple Store in Suzhou Center」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w41h_guanqian": {
-      "name": "Guanqian Visitor Centre",
-      "aliases": [
-        "观前游客服务中心"
-      ],
-      "intro_short": "蘇州の旅行者向けサービス「Ask for free wheelchairs and strollers by Xuanmiao Temple’s east corner gate」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w41h_pingjiang_community": {
-      "name": "Pingjiang Historic District Community Centre",
-      "aliases": [
-        "平江历史文化街区党群服务中心"
-      ],
-      "intro_short": "蘇州の旅行者向けサービス「The community centre is an initial loan and return point for mobility aids」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w41h_pingjiang_south": {
-      "name": "Pingjiang Road South Information Point",
-      "aliases": [
-        "平江路南游客咨询点"
-      ],
-      "intro_short": "蘇州の旅行者向けサービス「The south information point lists free wheelchair and stroller loans」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w41h_shantang": {
-      "name": "Shantang Visitor Centre",
-      "aliases": [
-        "山塘景区游客服务中心"
-      ],
-      "intro_short": "蘇州の旅行者向けサービス「Ask about luggage storage, wheelchairs and guides at 177 Shantang Street」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w7t_lindun_locker": {
-      "name": "Hive Box Smart Lockers at Lindun Lu Metro Station, Suzhou",
-      "aliases": [
-        "苏州地铁临顿路站丰巢智能寄存柜"
-      ],
-      "intro_short": "蘇州の旅行者向けサービス「At Lindun Lu, check the order page for forwarding 15 minutes after storage」。",
-      "review_status": "ai_draft"
-    },
-    "pl_su_suzhou_w7t_museum_visitor_center": {
-      "name": "Suzhou Museum Main Museum Visitor Service Center",
-      "aliases": [
-        "苏州博物馆本馆观众服务中心"
-      ],
-      "intro_short": "蘇州の旅行者向けサービス「Store luggage at the visitor center diagonally opposite the main museum gate」。",
+      "intro_short": "陸家嘴・上海環球金融センター79〜93階に位置する天空のラグジュアリーホテル。",
       "review_status": "ai_draft"
     },
     "pl_su_wavec1_deyelou_guanqian": {
-      "name": "Deyuelou Restaurant (Guanqian Street)",
+      "name": "得月楼（観前街太監弄店）",
       "aliases": [
-        "得月楼（观前街太监弄店）"
+        "得月楼"
       ],
-      "intro_short": "蘇州のおすすめレストラン「Ming-dynasty heritage Suzhou restaurant famous for squirrel-shaped mandarin fish」。",
+      "intro_short": "明代創業の蘇州料理の老舗名店。名物の松鼠桂魚（リス型ケツギョ甘酢あんかけ）が有名です。",
       "review_status": "ai_draft"
     },
     "pl_su_wavec1_hyatt_regency_suzhou": {
-      "name": "Hyatt Regency Suzhou",
+      "name": "ハイアット リージェンシー 蘇州",
       "aliases": [
-        "苏州凯悦酒店"
+        "蘇州ハイアット"
       ],
-      "intro_short": "蘇州の外国人旅行者向けホテル「Hyatt Regency linked to Metro Line 1 Time Square Station in the Jinji Lake district」。",
+      "intro_short": "金鶏湖エリアの地下鉄1号線・時代広場駅に直結する国際ホテル。英語対応も万全です。",
       "review_status": "ai_draft"
     },
     "pl_su_wavec1_jin_hai_hua_su_mian": {
-      "name": "Jinhaihua Su Show (Suzhou Center)",
+      "name": "金海華・蘇SHOW（蘇州センター店）",
       "aliases": [
-        "金海华·苏SHOW（苏州中心店）"
+        "金海華"
       ],
-      "intro_short": "蘇州のおすすめレストラン「Refined Suzhou cuisine inside Suzhou Center Mall by Jinji Lake」。",
+      "intro_short": "金鶏湖畔の蘇州センター内にある洗練された蘇州料理店。国際クレジットカード利用可能。",
       "review_status": "ai_draft"
     },
     "pl_su_wavec1_marriott_suzhou": {
-      "name": "Suzhou Marriott Hotel",
+      "name": "蘇州マリオット・ホテル",
       "aliases": [
-        "苏州万豪酒店"
+        "蘇州マリオット"
       ],
-      "intro_short": "蘇州の外国人旅行者向けホテル「Upscale Marriott in Gusu District on Metro Line 1 for easy access to classical gardens」。",
+      "intro_short": "姑蘇区の地下鉄1号線沿いに位置し、古典庭園や観前街への観光に便利な国際ホテル。",
       "review_status": "ai_draft"
     },
     "pl_su_wavec1_niccolo_suzhou": {
-      "name": "Niccolo Suzhou",
+      "name": "ニッコロ 蘇州",
       "aliases": [
-        "苏州尼依格罗酒店"
+        "蘇州ニッコロホテル"
       ],
-      "intro_short": "蘇州の外国人旅行者向けホテル「Sky-high luxury hotel atop Suzhou IFS overlooking Jinji Lake with bilingual service」。",
+      "intro_short": "蘇州IFS高層階に位置し、金鶏湖のパノラマを一望するラグジュアリーホテル。",
       "review_status": "ai_draft"
     },
     "pl_su_wavec1_tongdexing_noodle": {
-      "name": "Tongdexing Suzhou Noodles (Shiquan Street)",
+      "name": "同得興 精品麺館（十全街店）",
       "aliases": [
-        "同得兴精品面馆（十全街店）"
+        "同得興"
       ],
-      "intro_short": "蘇州のおすすめレストラン「Acclaimed Suzhou noodle house on Shiquan Street serving morning and lunch broths」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_huanggang_l5_service": {
-      "name": "Huanggang Port Passenger Service Centre, L5",
-      "aliases": [
-        "皇岗口岸便民服务中心（联检大楼 L5）"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Ask about lost items at the service centre on the northeast side of L5」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w11t_airport_lost": {
-      "name": "Shenzhen Bao’an Airport Lost and Found",
-      "aliases": [
-        "深圳宝安国际机场失物招领处"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Ask the level 4 business center about items found in the terminal or satellite hall」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w11t_futian_door11": {
-      "name": "Futian Port Passenger Information Desk",
-      "aliases": [
-        "福田口岸旅客咨询服务台"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「For a lost item at Futian Port, ask at arrivals door 11 on level 1」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w11t_liantang_info": {
-      "name": "Liantang Port Passenger Information Desk",
-      "aliases": [
-        "莲塘口岸旅客咨询服务台"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「The on-site lost property enquiry desk is in departures on level 3」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w11t_luohu_enquiry": {
-      "name": "Luohu Port Passenger Information Desk",
-      "aliases": [
-        "罗湖口岸旅客咨询服务台"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Ask in the arrivals hall on level 1. Lost property claims use a different office」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w11t_man_kam_to_desk": {
-      "name": "Wenjindu Port Passenger Information Desk",
-      "aliases": [
-        "文锦渡口岸旅客咨询服务台"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Ask about missing items by the sightseeing lift at the north exit of arrivals」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w11t_satellite_transfer": {
-      "name": "Shenzhen Airport Satellite Hall Central Transfer Desk",
-      "aliases": [
-        "深圳机场卫星厅中央区中转柜台"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Check eligibility for a domestic connection within the satellite hall on level 2」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w15f_shang_garden": {
-      "name": "Shang Garden, Futian Shangri-La, Shenzhen",
-      "aliases": [
-        "深圳福田香格里拉香乐园"
-      ],
-      "intro_short": "深圳のおすすめレストラン「The hotel lists duck soup, Huaiyang meatballs and a fish-head speciality」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w15r_bay_police_loss": {
-      "name": "Shenzhen Bay Port Police Office for Lost Property",
-      "aliases": [
-        "深圳湾口岸派出所警务室失物查询点"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Distinguish the Dongbin Road police office from the Post 2 information desk」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w15r_hkuszh_imc": {
-      "name": "University of Hong Kong–Shenzhen Hospital International Medical Center",
-      "aliases": [
-        "香港大学深圳医院国际医疗中心"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「The Shenzhen international center line is 0755-86913388」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w15r_luohu_loss": {
-      "name": "Luohu Port Police Station Lost Property Desk",
-      "aliases": [
-        "罗湖口岸派出所失物招领办理点"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Ask in arrivals and confirm pickup with Luohu Port Police Station」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w15r_taxi_search": {
-      "name": "Shenzhen Transport Lost Property Window for Street Taxis",
-      "aliases": [
-        "深圳交通失物查询平台巡游出租车受理窗口"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「No receipt or taxi details? Give pickup and drop-off times, places and route」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w33r_airportnorth": {
-      "name": "Shenzhen Metro Airport North Lost Property Centre",
-      "aliases": [
-        "深圳地铁机场北站失物招领中心"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Handles transferred Line 20 items」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w33r_lingzhilost": {
-      "name": "Shenzhen Metro Lingzhi Lost Property Centre",
-      "aliases": [
-        "深圳地铁灵芝站失物招领中心"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Line 12 transfers. Bring supporting evidence for collection」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w33r_malinglost": {
-      "name": "Shenzhen Metro Maling Lost Property Centre",
-      "aliases": [
-        "深圳地铁孖岭站失物招领中心"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Holds transferred Line 10 items. Transfers are irregular」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w33r_pkuszh": {
-      "name": "Peking University Shenzhen Hospital International Department",
-      "aliases": [
-        "北京大学深圳医院国际医疗部"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Bilingual signs and volunteers for registration and payment support」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w33r_shiyaling": {
-      "name": "Shenzhen Metro Shiyaling Lost Property Centre",
-      "aliases": [
-        "深圳地铁石芽岭站失物招领中心"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Line 14 transfers. Check perishable items separately」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w33r_wuhelost": {
-      "name": "Shenzhen Metro Wuhe Lost Property Centre",
-      "aliases": [
-        "深圳地铁五和站失物招领中心"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Wuhe handles items transferred from Line 5」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w33t_bay": {
-      "name": "Shenzhen Bay Port Information Desk",
-      "aliases": [
-        "深圳湾口岸旅客咨询服务台"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Ask at post 2. The police office handles lost item searches」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w41t_futian": {
-      "name": "Futian Port City Terminal",
-      "aliases": [
-        "深圳福田口岸候机楼"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Use the Fuqiang Road address for the Shenzhen Airport terminal」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w41t_longhua": {
-      "name": "Longhua City Terminal",
-      "aliases": [
-        "深圳龙华候机楼"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Look for unit L1-008 in zone B of One City」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w41t_pingshan": {
-      "name": "Pingshan City Terminal",
-      "aliases": [
-        "深圳坪山候机楼"
-      ],
-      "intro_short": "深圳の旅行者向けサービス「Find the airport service in building B of Innovation Plaza」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w7a_childrens_palace": {
-      "name": "Shenzhen Children’s Palace",
-      "aliases": [
-        "深圳市少年宫"
-      ],
-      "intro_short": "深圳の体験・ショー「The Children’s Palace on Fuzhong Road 1 includes a performance venue」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w7a_huaxia": {
-      "name": "Huaxia Art Center",
-      "aliases": [
-        "华夏艺术中心"
-      ],
-      "intro_short": "深圳の体験・ショー「A cultural venue on Guangqiao Street with two performance spaces」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w7a_nanshan_theater": {
-      "name": "Nanshan Cultural and Sports Center Theater",
-      "aliases": [
-        "南山文体中心剧院"
-      ],
-      "intro_short": "深圳の体験・ショー「A large and a small theatre share the Nanshan cultural complex」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w7a_pingshan": {
-      "name": "Pingshan Theater",
-      "aliases": [
-        "坪山大剧院"
-      ],
-      "intro_short": "深圳の体験・ショー「The main auditorium and a smaller black box share this Pingshan venue」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w7s_apple_mixc": {
-      "name": "Apple MixC Shenzhen",
-      "aliases": [
-        "Apple 深圳万象城"
-      ],
-      "intro_short": "深圳のショッピングスポット「Apple MixC Shenzhen is on B1 in Phase 1 of the Luohu mall」。",
-      "review_status": "ai_draft"
-    },
-    "pl_sz_shenzhen_w7s_lv_nanshan": {
-      "name": "Louis Vuitton Shenzhen Nanshan",
-      "aliases": [
-        "路易威登深圳湾万象城店"
-      ],
-      "intro_short": "深圳のショッピングスポット「Find the Nanshan branch at L101, Shenzhen Bay Mix City, 2888 Keyuan South Road」。",
+      "intro_short": "十全街にある蘇州式ラーメンの名店。朝・昼のみの営業で繊細なスープが人気です。",
       "review_status": "ai_draft"
     },
     "pl_sz_wavec1_diandude_futian": {
-      "name": "Dian Dou De Dim Sum (One Avenue Futian)",
+      "name": "点都徳（福田卓悦中心店）",
       "aliases": [
-        "点都德（福田卓悦中心店）"
+        "点都徳"
       ],
-      "intro_short": "深圳のおすすめレストラン「Popular all-day Cantonese dim sum house in Futian’s One Avenue」。",
+      "intro_short": "福田の中心部にある人気の広東飲茶店。海老蒸し餃子や紅米腸を一日中楽しめます。",
       "review_status": "ai_draft"
     },
-    "pl_sz_wavec1_khan_baba_halal": {
-      "name": "Pamir Xinjiang Halal Restaurant (Futian)",
+    "pl_sz_wavec1_pamir_halal": {
+      "name": "パミール 新疆ハラール料理（福田店）",
       "aliases": [
-        "帕米尔新疆清真餐厅（福田店）"
+        "パミール清真餐廳"
       ],
-      "intro_short": "深圳のおすすめレストラン「Halal Xinjiang restaurant near Futian/Huaqiangbei serving lamb pilaf and grilled skewers」。",
+      "intro_short": "華強北エリア近くにある新疆ハラール料理店。大盤鶏や羊串焼きが味わえます。",
       "review_status": "ai_draft"
     },
     "pl_sz_wavec1_park_hyatt_shenzhen": {
-      "name": "Park Hyatt Shenzhen",
+      "name": "パーク ハイアット 深圳",
       "aliases": [
         "深圳柏悦酒店"
       ],
-      "intro_short": "深圳の外国人旅行者向けホテル「Luxury Park Hyatt in Futian CBD next to Ping An Finance Centre and Futian HSR Station」。",
+      "intro_short": "福田CBD・平安金融中心南塔のラグジュアリーホテル。香港直通の福田高速鉄道駅へ徒歩圏内。",
       "review_status": "ai_draft"
     },
-    "pl_sz_wavec1_qinghui_veg": {
-      "name": "Qingchun Pumen Vegetarian (Shenzhen MixC World)",
+    "pl_sz_wavec1_qingchun_pumen_veg": {
+      "name": "慶春朴門（深圳万象天地店）",
       "aliases": [
-        "庆春朴门（深圳万象天地店）"
+        "慶春朴門深圳"
       ],
-      "intro_short": "深圳のおすすめレストラン「Acclaimed modern vegetarian restaurant in Nanshan’s MixC World」。",
+      "intro_short": "南山・万象天地にある人気の創作ベジタリアン料理店。洗練された菜食メニューが揃います。",
       "review_status": "ai_draft"
     },
     "pl_sz_wavec1_runyuan_siji_coconut": {
-      "name": "Runyuan Siji Coconut Chicken (MixC World)",
+      "name": "潤園四季 椰子鶏（万象天地店）",
       "aliases": [
-        "润园四季椰子鸡（万象天地店）"
+        "潤園四季ココナッツチキン"
       ],
-      "intro_short": "深圳のおすすめレストラン「Signature Shenzhen coconut-water chicken hotpot at MixC World, mild and non-spicy」。",
+      "intro_short": "深圳名物のココナッツウォーター鶏鍋。辛くなく優しい甘みで外国人にも大人気です。",
       "review_status": "ai_draft"
     },
     "pl_sz_wavec1_shangri_la_nanshan": {
-      "name": "Shangri-La Nanshan, Shenzhen",
+      "name": "シャングリ・ラ 南山 深圳",
       "aliases": [
-        "深圳南山香格里拉"
+        "深圳南山シャングリ・ラ"
       ],
-      "intro_short": "深圳の外国人旅行者向けホテル「Shangri-La in Shenzhen Bay Super HQ Base with direct Metro Line 11 airport express access」。",
+      "intro_short": "深圳湾スーパーヘッドクォーターに位置し、空港直通の地下鉄11号線に直結する高級ホテル。",
       "review_status": "ai_draft"
     },
     "pl_xa_wavec1_changan_dapaidang_saga": {
-      "name": "Chang'an Impressions (SAGA Mall)",
+      "name": "長安大牌档（賽格国際購物中心店）",
       "aliases": [
-        "长安大牌档（赛格国际购物中心店）"
+        "長安大牌档"
       ],
-      "intro_short": "西安のおすすめレストラン「Tang-themed Shaanxi restaurant in SAGA Mall serving gourd chicken and local specialties」。",
+      "intro_short": "小寨・賽格モール内の唐風陝西料理店。写真付きメニューでひょうたん鶏などの名物を満喫できます。",
       "review_status": "ai_draft"
     },
     "pl_xa_wavec1_daxingshansi_veg": {
-      "name": "Daxingshan Temple Vegetarian Dining",
+      "name": "大興善寺 精進料理",
       "aliases": [
-        "大兴善寺素斋"
+        "大興善寺素斎"
       ],
-      "intro_short": "西安のおすすめレストラン「Quiet plant-based temple lunch inside historic Daxingshan Temple near Xiaozhai Metro」。",
+      "intro_short": "小寨駅すぐ近くの古刹・大興善寺境内にある静かな精進料理店。完全菜食で安心です。",
       "review_status": "ai_draft"
     },
     "pl_xa_wavec1_ritz_carlton_xian": {
-      "name": "The Ritz-Carlton, Xi'an",
+      "name": "ザ・リッツ・カールトン 西安",
       "aliases": [
-        "西安丽思卡尔顿酒店"
+        "西安リッツ・カールトン"
       ],
-      "intro_short": "西安の外国人旅行者向けホテル「Flagship luxury Ritz-Carlton in Xi'an Hi-Tech Zone with multilingual concierge」。",
+      "intro_short": "盛唐の美意識を取り入れた西安最高峰のラグジュアリーホテル。24時間英語対応。",
       "review_status": "ai_draft"
     },
     "pl_xa_wavec1_w_xian": {
-      "name": "W Xi'an",
+      "name": "W西安",
       "aliases": [
-        "西安W酒店"
+        "西安Wホテル"
       ],
-      "intro_short": "西安の外国人旅行者向けホテル「Design-forward W Hotel by Qujiang Pool near Grand Tang Mall and Giant Wild Goose Pagoda」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w11a_shaanxi_science": {
-      "name": "Shaanxi Science and Technology Museum",
-      "aliases": [
-        "陕西科学技术馆"
-      ],
-      "intro_short": "西安の体験・ショー「A science education venue on Dongxin Street for young people and families」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w15f_jiasan_beiyuanmen": {
-      "name": "Jia San (Beiyuanmen Main Branch)",
-      "aliases": [
-        "贾三灌汤包子馆（北院门总店）"
-      ],
-      "intro_short": "西安のおすすめレストラン「The main branch listing also includes grilled fish, grilled meat and liangpi」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w15f_jiasan_majia": {
-      "name": "Jia San (Majia Shizi Old Shop)",
-      "aliases": [
-        "贾三灌汤包子馆（麻家什字老店）"
-      ],
-      "intro_short": "西安のおすすめレストラン「The older shop lists soup buns, eight-treasure porridge and cold side dishes」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w15f_qingyazhai_laodong": {
-      "name": "Qingyazhai (Laodong Road)",
-      "aliases": [
-        "清雅斋饭庄（劳动路店）"
-      ],
-      "intro_short": "西安のおすすめレストラン「The archive traces the former East Street restaurant to Laodong Road for hotpot」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w15h_north_plaza": {
-      "name": "Xi’an North Railway Station North Plaza Passenger Service Centre",
-      "aliases": [
-        "西安北站北广场旅客服务中心"
-      ],
-      "intro_short": "西安の旅行者向けサービス「Ask on the north plaza for an interchange map and meeting points」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w15h_south_plaza": {
-      "name": "Xi’an North Railway Station South Plaza Passenger Service Centre",
-      "aliases": [
-        "西安北站南广场旅客服务中心"
-      ],
-      "intro_short": "西安の旅行者向けサービス「Use the south plaza desk. The underground car park has a separate centre」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w21h_south_drop": {
-      "name": "Shaanxi History Museum Main Site Bag Check",
-      "aliases": [
-        "陕西历史博物馆本馆行李寄存处"
-      ],
-      "intro_short": "西安の旅行者向けサービス「Outside the main museum, look west of the south entrance for bag check」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w21h_west_help": {
-      "name": "Shaanxi History Museum Main Site Visitor Centre",
-      "aliases": [
-        "陕西历史博物馆本馆游客服务中心"
-      ],
-      "intro_short": "西安の旅行者向けサービス「Turn left inside for wheelchair and stroller loans or paging help」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w25f_changan": {
-      "name": "Chang’an Wok at Shangri-La Xian",
-      "aliases": [
-        "西安香格里拉长安小炒"
-      ],
-      "intro_short": "西安のおすすめレストラン「Chang’an Wok lists 葫芦鸡 (gourd chicken) and 红焖横山羊 (braised Hengshan lamb)」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w25f_maple": {
-      "name": "Maple House at Grand Hyatt Xi’an",
-      "aliases": [
-        "西安君悦酒店 Maple House 餐厅"
-      ],
-      "intro_short": "西安のおすすめレストラン「Maple House lists grilled meat cuts, hot pot, live seafood and vegetables」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w29r_krconsul": {
-      "name": "Consulate General of the Republic of Korea in Xi'an",
-      "aliases": [
-        "大韩民国驻西安总领事馆"
-      ],
-      "intro_short": "西安の旅行者向けサービス「Korean consular contact for Shaanxi, Gansu and Ningxia」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w29s_nikon_guokang": {
-      "name": "Nikon Guokang Xi’an Service",
-      "aliases": [
-        "尼康西安特约维修店（西安市碑林区国康电子服务经营部）"
-      ],
-      "intro_short": "西安のショッピングスポット「Nikon partner in room 1201」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w29s_sasseur_counter": {
-      "name": "Sasseur Xi’an Outlet Refund Counter",
-      "aliases": [
-        "砂之船西安奥莱退税柜台"
-      ],
-      "intro_short": "西安の旅行者向けサービス「Ask about an advance at the outlet counter」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w33h_qin_audio": {
-      "name": "Shaanxi History Museum Qin and Han Audio Rentals",
-      "aliases": [
-        "陕西历史博物馆秦汉馆语音导览租借处"
-      ],
-      "intro_short": "西安の旅行者向けサービス「Ask about audio guide rentals to the left of the Qin and Han entrance」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w33h_qin_desk": {
-      "name": "Shaanxi History Museum Qin and Han Visitor Centre",
-      "aliases": [
-        "陕西历史博物馆秦汉馆游客服务中心"
-      ],
-      "intro_short": "西安の旅行者向けサービス「Ask about guides straight ahead at the Qin and Han venue entrance」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w33h_qin_storage": {
-      "name": "Shaanxi History Museum Qin and Han Bag Check",
-      "aliases": [
-        "陕西历史博物馆秦汉馆行李寄存处"
-      ],
-      "intro_short": "西安の旅行者向けサービス「Bag checks are outside on both sides of the gate towers」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w33s_beilin_post": {
-      "name": "Xi’an Beilin Museum Post Office",
-      "aliases": [
-        "西安碑林博物馆主题邮局"
-      ],
-      "intro_short": "西安のショッピングスポット「Rubbing-themed postcards north of the museum entrance」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w33s_wall_post": {
-      "name": "Xi’an City Wall Post Office",
-      "aliases": [
-        "西安城墙主题邮局"
-      ],
-      "intro_short": "西安のショッピングスポット「Seasonal cards and stamp books on the city wall」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w7f_tian_xiang_ge": {
-      "name": "Tian Xiang Ge, Shangri-La Xian",
-      "aliases": [
-        "西安香格里拉天香阁"
-      ],
-      "intro_short": "西安のおすすめレストラン「This Cantonese and Shaanxi restaurant lists abalone with chilli and crusty pancake」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w7f_yi_cafe": {
-      "name": "Yi Café, Shangri-La Xian",
-      "aliases": [
-        "西安香格里拉怡咖啡"
-      ],
-      "intro_short": "西安のおすすめレストラン「The buffet page features local noodles, beef and mutton paomo, and hot pot」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w7r_chanba_immigration": {
-      "name": "Xi’an Chanba International Port Immigration Service Center",
-      "aliases": [
-        "西安浐灞国际港移民事务服务中心"
-      ],
-      "intro_short": "西安の旅行者向けサービス「South Hall 1 has counters for residence, work and daily-life enquiries」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w7r_gaoxin_foreign": {
-      "name": "Xi’an High-Tech Zone Immigration Service Center",
-      "aliases": [
-        "西安高新移民事务服务中心"
-      ],
-      "intro_short": "西安の旅行者向けサービス「Ask about administrative services for foreign employees and social insurance」。",
-      "review_status": "ai_draft"
-    },
-    "pl_xa_xian_w7r_spph_records": {
-      "name": "Shaanxi Provincial People’s Hospital Medical Records Center, Main Campus",
-      "aliases": [
-        "陕西省人民医院主院区病案中心"
-      ],
-      "intro_short": "西安の旅行者向けサービス「For inpatient copies after settlement, use floor 1 of the teaching building」。",
+      "intro_short": "曲江池畔に立つトレンド感あふれるラグジュアリーホテル。大唐不夜城や大雁塔に近接。",
       "review_status": "ai_draft"
     }
   }
