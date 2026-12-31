@@ -58,6 +58,9 @@ try {
   regionDisplay = null;
 }
 
+const ISO_DATE_ONLY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const isIsoDateOnly = (value: string): boolean => ISO_DATE_ONLY_RE.test(value);
+
 const arrivalNameByCode = new Map(arrivalRules.countries.map((c) => [c.code, c.name]));
 
 function localizedCountryName(code: string): string {
@@ -211,7 +214,7 @@ const jsonLd = buildToolJsonLd({
           <span class="result-badge" id="u30-badge"></span>
           <h2 id="u30-title"></h2>
           <p id="u30-body"></p>
-          <p class="result-meta bidi-ltr" id="u30-deadline" dir="ltr" hidden></p>
+          <p class="result-meta" id="u30-deadline" hidden></p>
           <p class="result-meta" id="u30-meta" hidden></p>
           <div class="guide-cta-actions">
             <a id="u30-transit-link" class="btn btn-glass btn-sm" href={transitToolHref} hidden>
@@ -236,8 +239,8 @@ const jsonLd = buildToolJsonLd({
                 <tr>
                   <td><strong>{row[0]}</strong></td>
                   <td>{row[1]}</td>
-                  <td><bdi dir="ltr">{row[2]}</bdi></td>
-                  <td><bdi dir="ltr">{row[3]}</bdi></td>
+                  <td>{row[2]}</td>
+                  <td>{isIsoDateOnly(row[3]) ? <bdi dir="ltr">{row[3]}</bdi> : row[3]}</td>
                   <td>{row[4]}</td>
                 </tr>
               ))}
@@ -252,8 +255,8 @@ const jsonLd = buildToolJsonLd({
           <table class="method-table">
             <thead>
               <tr>
-                <th>{t.policyTableHeaders[1]}</th>
-                <th>{t.policyTableHeaders[0]}</th>
+                <th>{t.countriesTableHeaders[0]}</th>
+                <th>{t.countriesTableHeaders[1]}</th>
               </tr>
             </thead>
             <tbody>

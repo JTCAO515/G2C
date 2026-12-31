@@ -94,15 +94,25 @@ function initHolidayCrowdTool(): void {
     if (bodyEl) bodyEl.textContent = summary.body;
 
     if (makeupEl) {
-      const parts: string[] = [];
-      if (evalRes.makeupWorkdaysInRange.length > 0) {
-        parts.push(`${labels.makeupBonusInRange} ${evalRes.makeupWorkdaysInRange.join(', ')}`);
+      clearChildren(makeupEl);
+      const hasInRange = evalRes.makeupWorkdaysInRange.length > 0;
+      const hasNearby = evalRes.nearbyMakeupBonuses.length > 0;
+      if (hasInRange) {
+        const bdi = document.createElement('bdi');
+        bdi.setAttribute('dir', 'ltr');
+        bdi.textContent = evalRes.makeupWorkdaysInRange.join(', ');
+        makeupEl.append(document.createTextNode(`${labels.makeupBonusInRange} `), bdi);
       }
-      if (evalRes.nearbyMakeupBonuses.length > 0) {
-        parts.push(`${labels.makeupBonusNearby} ${evalRes.nearbyMakeupBonuses.join(', ')}`);
+      if (hasInRange && hasNearby) {
+        makeupEl.append(document.createTextNode(' · '));
       }
-      makeupEl.textContent = parts.join(' · ');
-      makeupEl.hidden = parts.length === 0;
+      if (hasNearby) {
+        const bdi = document.createElement('bdi');
+        bdi.setAttribute('dir', 'ltr');
+        bdi.textContent = evalRes.nearbyMakeupBonuses.join(', ');
+        makeupEl.append(document.createTextNode(`${labels.makeupBonusNearby} `), bdi);
+      }
+      makeupEl.hidden = !hasInRange && !hasNearby;
     }
 
     if (fairEl) {
@@ -168,7 +178,7 @@ function initHolidayCrowdTool(): void {
       }
     }
 
-    // Build browser-local .ics reminder (start 14 days before trip at 09:00 CST so traveler checks 12306 & tickets)
+    // Build browser-local .ics event at 09:00 CST (01:00 UTC) on trip start date with a 7-day-ahead alarm (10,080 min)
     const startUtcMs = Date.parse(`${evalRes.startDateIso}T01:00:00Z`);
     const holidaysSummary =
       evalRes.overlappingHolidays.length > 0

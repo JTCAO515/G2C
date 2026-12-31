@@ -198,7 +198,7 @@ export const RAIL_12306_I18N: Record<ToolLocale, Rail12306Copy> = {
         '12306 Official Ticket Change / Reschedule Rules',
       'https://kyfw.12306.cn/otn/gonggao/gsgxdp.html':
         '12306: Guangzhou–Shenzhen–HK Cross-Border Rail Rules',
-      'https://www.highspeed.mtr.com.hk/en/guide/departure.html':
+      'https://www.highspeed.mtr.com.hk/en/guide/process-departure.html':
         'MTR High Speed Rail (Hong Kong West Kowloon) Departure Guide',
     },
     relatedHeading: 'Deciding between high-speed rail and domestic flights?',
@@ -331,7 +331,7 @@ export const RAIL_12306_I18N: Record<ToolLocale, Rail12306Copy> = {
       'https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/changeAtWindow.html':
         '12306 官方车票改签规则说明',
       'https://kyfw.12306.cn/otn/gonggao/gsgxdp.html': '12306：广深港高铁跨境旅客运输规则',
-      'https://www.highspeed.mtr.com.hk/en/guide/departure.html': '港铁高速铁路（香港西九龙）乘车指引',
+      'https://www.highspeed.mtr.com.hk/en/guide/process-departure.html': '港铁高速铁路（香港西九龙）乘车指引',
     },
     relatedHeading: '在比较高铁与国内航班耗时？',
     relatedDesc: '查看 35 条中国城际高铁 vs 飞机门到门对比，或阅读 12306 护照购票全流程指南。',
@@ -463,7 +463,7 @@ export const RAIL_12306_I18N: Record<ToolLocale, Rail12306Copy> = {
       'https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/changeAtWindow.html':
         '12306公式：乗車券変更ルール',
       'https://kyfw.12306.cn/otn/gonggao/gsgxdp.html': '12306：広深港越境高速鉄道規定',
-      'https://www.highspeed.mtr.com.hk/en/guide/departure.html': 'MTR高速鉄道（香港西九龍）乗車案内',
+      'https://www.highspeed.mtr.com.hk/en/guide/process-departure.html': 'MTR高速鉄道（香港西九龍）乗車案内',
     },
     relatedHeading: '高速鉄道と中国国内線を比較中ですか？',
     relatedDesc: '35区間のドアツードア時間比較や12306予約完全ガイドもご覧ください。',
@@ -595,7 +595,7 @@ export const RAIL_12306_I18N: Record<ToolLocale, Rail12306Copy> = {
       'https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/changeAtWindow.html':
         '12306 공식 승차권 변경 규정',
       'https://kyfw.12306.cn/otn/gonggao/gsgxdp.html': '12306 광선강 국경횡단 열차 규정',
-      'https://www.highspeed.mtr.com.hk/en/guide/departure.html': 'MTR 고속철도(홍콩 서구룡) 안내',
+      'https://www.highspeed.mtr.com.hk/en/guide/process-departure.html': 'MTR 고속철도(홍콩 서구룡) 안내',
     },
     relatedHeading: '고속열차와 중국 국내선을 비교 중이신가요?',
     relatedDesc: '35개 구간 도어투도어 소요시간 비교기와 12306 예약 가이드를 확인하세요.',
@@ -727,7 +727,7 @@ export const RAIL_12306_I18N: Record<ToolLocale, Rail12306Copy> = {
       'https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/changeAtWindow.html':
         '12306 : règles officielles d’échange',
       'https://kyfw.12306.cn/otn/gonggao/gsgxdp.html': '12306 : règles transfrontalières Hong Kong',
-      'https://www.highspeed.mtr.com.hk/en/guide/departure.html': 'MTR High Speed Rail (West Kowloon)',
+      'https://www.highspeed.mtr.com.hk/en/guide/process-departure.html': 'MTR High Speed Rail (West Kowloon)',
     },
     relatedHeading: 'Hésitez-vous entre TGV et avion intérieur ?',
     relatedDesc: 'Comparez 35 liaisons porte-à-porte ou lisez notre guide complet 12306.',
@@ -859,7 +859,7 @@ export const RAIL_12306_I18N: Record<ToolLocale, Rail12306Copy> = {
       'https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/changeAtWindow.html':
         '12306: normas oficiales de cambio',
       'https://kyfw.12306.cn/otn/gonggao/gsgxdp.html': '12306: normativa transfronteriza Hong Kong',
-      'https://www.highspeed.mtr.com.hk/en/guide/departure.html': 'MTR High Speed Rail (West Kowloon)',
+      'https://www.highspeed.mtr.com.hk/en/guide/process-departure.html': 'MTR High Speed Rail (West Kowloon)',
     },
     relatedHeading: '¿Dudas entre tren de alta velocidad y vuelo nacional?',
     relatedDesc: 'Compara 35 rutas puerta a puerta o lee nuestra guía completa de 12306.',
@@ -991,7 +991,7 @@ export const RAIL_12306_I18N: Record<ToolLocale, Rail12306Copy> = {
       'https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/changeAtWindow.html':
         '12306: правила обмена билетов',
       'https://kyfw.12306.cn/otn/gonggao/gsgxdp.html': '12306: правила маршрута в Гонконг',
-      'https://www.highspeed.mtr.com.hk/en/guide/departure.html': 'MTR High Speed Rail (West Kowloon)',
+      'https://www.highspeed.mtr.com.hk/en/guide/process-departure.html': 'MTR High Speed Rail (West Kowloon)',
     },
     relatedHeading: 'Сравниваете поезд ВСМ и внутренний перелёт?',
     relatedDesc: 'Сравните 35 маршрутов от двери до двери или прочитайте гид по 12306.',
@@ -1123,7 +1123,7 @@ export const RAIL_12306_I18N: Record<ToolLocale, Rail12306Copy> = {
       'https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/changeAtWindow.html':
         '12306: Offizielle Umbuchungsregeln',
       'https://kyfw.12306.cn/otn/gonggao/gsgxdp.html': '12306: Grenzverkehr Hongkong West Kowloon',
-      'https://www.highspeed.mtr.com.hk/en/guide/departure.html': 'MTR High Speed Rail (West Kowloon)',
+      'https://www.highspeed.mtr.com.hk/en/guide/process-departure.html': 'MTR High Speed Rail (West Kowloon)',
     },
     relatedHeading: 'Zug oder Inlandsflug in China vergleichen?',
     relatedDesc: 'Vergleichen Sie 35 Korridore Tür-zu-Tür oder lesen Sie unseren 12306-Guide.',
@@ -1255,7 +1255,7 @@ export const RAIL_12306_I18N: Record<ToolLocale, Rail12306Copy> = {
       'https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/changeAtWindow.html':
         '12306: قواعد تعديل التذاكر الرسمية',
       'https://kyfw.12306.cn/otn/gonggao/gsgxdp.html': '12306: قواعد القطار العابر لهونغ كونغ',
-      'https://www.highspeed.mtr.com.hk/en/guide/departure.html': 'دليل MTR للقطار السريع (هونغ كونغ West Kowloon)',
+      'https://www.highspeed.mtr.com.hk/en/guide/process-departure.html': 'دليل MTR للقطار السريع (هونغ كونغ West Kowloon)',
     },
     relatedHeading: 'هل تقارن بين القطار السريع والطيران الداخلي؟',
     relatedDesc: 'قارن 35 مساراً من الباب إلى الباب أو اقرأ دليل 12306 الكامل.',

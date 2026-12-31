@@ -172,7 +172,7 @@ const jsonLd = buildToolJsonLd({
           <span class="result-badge" id="accom-badge">{t.verdicts[defaultRes.status].badge}</span>
           <h2 id="accom-title">{t.verdicts[defaultRes.status].title}</h2>
           <p id="accom-body">{t.verdicts[defaultRes.status].body}</p>
-          <p class="result-meta bidi-ltr" id="accom-deadline" dir="ltr" hidden></p>
+          <p class="result-meta" id="accom-deadline" hidden></p>
           <p class="result-meta" id="accom-extra-note" hidden></p>
 
           <div id="accom-portals-wrap">
@@ -201,15 +201,19 @@ const jsonLd = buildToolJsonLd({
         <h2>{t.showcardHeading}</h2>
         <p class="result-meta">{t.showcardDesc}</p>
         <div class="accom-showcard-grid">
-          <div class="taxi-showcard-preview showcard-zh-lock" lang="zh-CN" dir="ltr">
+          <div class="taxi-showcard-preview">
             <span class="result-badge">{t.showcardPoliceLabel}</span>
-            <p class="taxi-big-zh" style="font-size:clamp(19px,2.8vw,25px);">{ACCOMMODATION_SHOWCARDS.policeDesk.zh}</p>
-            <p class="taxi-pinyin-out">{ACCOMMODATION_SHOWCARDS.policeDesk.pinyin}</p>
+            <div class="showcard-zh-lock" lang="zh-CN" dir="ltr">
+              <p class="taxi-big-zh" style="font-size:clamp(19px,2.8vw,25px);">{ACCOMMODATION_SHOWCARDS.policeDesk.zh}</p>
+              <p class="taxi-pinyin-out">{ACCOMMODATION_SHOWCARDS.policeDesk.pinyin}</p>
+            </div>
           </div>
-          <div class="taxi-showcard-preview showcard-zh-lock" lang="zh-CN" dir="ltr">
+          <div class="taxi-showcard-preview">
             <span class="result-badge">{t.showcardHostLabel}</span>
-            <p class="taxi-big-zh" style="font-size:clamp(19px,2.8vw,25px);">{ACCOMMODATION_SHOWCARDS.hotelOrHost.zh}</p>
-            <p class="taxi-pinyin-out">{ACCOMMODATION_SHOWCARDS.hotelOrHost.pinyin}</p>
+            <div class="showcard-zh-lock" lang="zh-CN" dir="ltr">
+              <p class="taxi-big-zh" style="font-size:clamp(19px,2.8vw,25px);">{ACCOMMODATION_SHOWCARDS.hotelOrHost.zh}</p>
+              <p class="taxi-pinyin-out">{ACCOMMODATION_SHOWCARDS.hotelOrHost.pinyin}</p>
+            </div>
           </div>
         </div>
       </section>

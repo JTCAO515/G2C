@@ -83,9 +83,21 @@ function initUnilateralVisaTool(): void {
     if (bodyEl) bodyEl.textContent = copy.body;
 
     if (deadlineEl) {
+      clearChildren(deadlineEl);
       if (res.clockStartIso && res.exitDeadlineIso) {
         deadlineEl.hidden = false;
-        deadlineEl.textContent = `${labels.clockStartLabel}: ${res.clockStartIso} · ${labels.exitDeadlineLabel}: ${res.exitDeadlineIso} 23:59 CST`;
+        const startBdi = document.createElement('bdi');
+        startBdi.setAttribute('dir', 'ltr');
+        startBdi.textContent = res.clockStartIso;
+        const exitBdi = document.createElement('bdi');
+        exitBdi.setAttribute('dir', 'ltr');
+        exitBdi.textContent = `${res.exitDeadlineIso} 23:59 CST`;
+        deadlineEl.append(
+          document.createTextNode(`${labels.clockStartLabel}: `),
+          startBdi,
+          document.createTextNode(` · ${labels.exitDeadlineLabel}: `),
+          exitBdi,
+        );
       } else {
         deadlineEl.hidden = true;
       }

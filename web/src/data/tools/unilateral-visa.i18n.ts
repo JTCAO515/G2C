@@ -51,6 +51,7 @@ export interface UnilateralVisaCopy {
   policyTableHeaders: [string, string, string, string, string];
   policyTableRows: Array<[string, string, string, string, string]>;
   countriesTableHeading: string;
+  countriesTableHeaders: [string, string];
   regionHeaders: {
     europe_35: string;
     asia_7: string;
@@ -188,6 +189,7 @@ export const UNILATERAL_VISA_I18N: Record<ToolLocale, UnilateralVisaCopy> = {
       ['240-hour visa-free transit', '57 countries (NIA 2026-08-20 list)', '10 days (240h)', 'Active policy', '65 open ports in 24 provinces + A → CN → B ticket'],
     ],
     countriesTableHeading: 'All 50 countries in China’s 30-day unilateral visa-free policy',
+    countriesTableHeaders: ['Region', 'Eligible countries (50)'],
     regionHeaders: {
       europe_35: 'Europe (35 countries)',
       asia_7: 'Asia & Gulf (7 countries)',
@@ -340,6 +342,7 @@ export const UNILATERAL_VISA_I18N: Record<ToolLocale, UnilateralVisaCopy> = {
       ['240 小时过境免签', '57 国（NIA 2026-08-20 名单）', '10 天（240h）', '现行有效', '24 省 65 口岸 + A → 中国内地 → B 联程票'],
     ],
     countriesTableHeading: '中国 30 天单方面免签全量 50 国分区名单',
+    countriesTableHeaders: ['大区', '适用国家（50 国）'],
     regionHeaders: {
       europe_35: '欧洲（35 国）',
       asia_7: '亚洲与海湾（7 国）',
@@ -492,6 +495,7 @@ export const UNILATERAL_VISA_I18N: Record<ToolLocale, UnilateralVisaCopy> = {
       ['240時間トランジット免除', '57か国（2026-08-20リスト）', '10日（240h）', '現行有効', '24省65口岸＋A→中国→B航空券'],
     ],
     countriesTableHeading: '30日一方的ビザ免除対象50か国一覧',
+    countriesTableHeaders: ['地域', '対象国（50か国）'],
     regionHeaders: {
       europe_35: '欧州（35か国）',
       asia_7: 'アジア・湾岸（7か国）',
@@ -644,6 +648,7 @@ export const UNILATERAL_VISA_I18N: Record<ToolLocale, UnilateralVisaCopy> = {
       ['240시간 환승 무비자', '57개국 (NIA 2026-08-20 목록)', '10일 (240h)', '시행 중', '24개 성 65개 항구 + A→중국→B 환승표'],
     ],
     countriesTableHeading: '중국 30일 일방적 무비자 전체 50개국 지역별 목록',
+    countriesTableHeaders: ['지역', '적용 국가 (50개국)'],
     regionHeaders: {
       europe_35: '유럽 (35개국)',
       asia_7: '아시아 · 걸프 (7개국)',
@@ -796,6 +801,7 @@ export const UNILATERAL_VISA_I18N: Record<ToolLocale, UnilateralVisaCopy> = {
       ['Transit sans visa 240 h', '57 pays (liste NIA 20/08/2026)', '10 j (240 h)', 'En vigueur', '65 ports en 24 provinces + billet A → CN → B'],
     ],
     countriesTableHeading: 'Les 50 pays de l’exemption unilatérale de 30 jours',
+    countriesTableHeaders: ['Région', 'Pays éligibles (50)'],
     regionHeaders: {
       europe_35: 'Europe (35 pays)',
       asia_7: 'Asie & Golfe (7 pays)',
@@ -948,6 +954,7 @@ export const UNILATERAL_VISA_I18N: Record<ToolLocale, UnilateralVisaCopy> = {
       ['Tránsito sin visa 240 h', '57 países (lista NIA 20/08/2026)', '10 días (240 h)', 'Vigente', '65 puertos en 24 provincias + billete A → CN → B'],
     ],
     countriesTableHeading: 'Los 50 países de la exención unilateral de 30 días',
+    countriesTableHeaders: ['Región', 'Países elegibles (50)'],
     regionHeaders: {
       europe_35: 'Europa (35 países)',
       asia_7: 'Asia y Golfo (7 países)',
@@ -1100,6 +1107,7 @@ export const UNILATERAL_VISA_I18N: Record<ToolLocale, UnilateralVisaCopy> = {
       ['Транзит без визы 240 ч', '57 стран (список NIA от 20.08.2026)', '10 дн. (240 ч)', 'Действует', '65 КПП в 24 провинциях + билет A → CN → B'],
     ],
     countriesTableHeading: 'Все 50 стран одностороннего 30-дневного безвиза Китая',
+    countriesTableHeaders: ['Регион', 'Страны с правом въезда (50)'],
     regionHeaders: {
       europe_35: 'Европа (35 стран)',
       asia_7: 'Азия и Залив (7 стран)',
@@ -1252,6 +1260,7 @@ export const UNILATERAL_VISA_I18N: Record<ToolLocale, UnilateralVisaCopy> = {
       ['240-Stunden-Transit', '57 Länder (NIA-Liste 20.08.2026)', '10 Tage (240h)', 'Aktiv', '65 Häfen in 24 Provinzen + Ticket A → CN → B'],
     ],
     countriesTableHeading: 'Alle 50 Länder der einseitigen 30-Tage-Visafreiheit',
+    countriesTableHeaders: ['Region', 'Berechtigte Länder (50)'],
     regionHeaders: {
       europe_35: 'Europa (35 Länder)',
       asia_7: 'Asien & Golf (7 Länder)',
@@ -1404,6 +1413,7 @@ export const UNILATERAL_VISA_I18N: Record<ToolLocale, UnilateralVisaCopy> = {
       ['عبور 240 ساعة دون تأشيرة', '57 دولة (قائمة NIA 2026-08-20)', '10 أيام (240 ساعة)', 'ساري المفعول', '65 منفذاً في 24 مقاطعة + تذكرة A ← الصين ← B'],
     ],
     countriesTableHeading: 'الدول الـ 50 المشمولة بالإعفاء الأحادي لمدة 30 يوماً',
+    countriesTableHeaders: ['المنطقة', 'الدول المؤهلة (50 دولة)'],
     regionHeaders: {
       europe_35: 'أوروبا (35 دولة)',
       asia_7: 'آسيا والخليج (7 دول)',

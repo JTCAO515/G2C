@@ -66,9 +66,13 @@ function initAccommodationRegTool(): void {
     if (bodyEl) bodyEl.textContent = copy.body;
 
     if (deadlineEl) {
+      clearChildren(deadlineEl);
       if (res.mustSelfOrHostRegisterWithin24h && res.deadlineCstIso && res.deadlineCstTime) {
         deadlineEl.hidden = false;
-        deadlineEl.textContent = `${labels.deadlineLabel}: ${res.deadlineCstIso} ${res.deadlineCstTime} CST`;
+        const tsBdi = document.createElement('bdi');
+        tsBdi.setAttribute('dir', 'ltr');
+        tsBdi.textContent = `${res.deadlineCstIso} ${res.deadlineCstTime} CST`;
+        deadlineEl.append(document.createTextNode(`${labels.deadlineLabel}: `), tsBdi);
       } else {
         deadlineEl.hidden = true;
       }

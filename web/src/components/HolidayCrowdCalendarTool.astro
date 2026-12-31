@@ -63,14 +63,18 @@ const holidayKeysOrder: HolidayKey[] = [
   'national_day',
 ];
 
-function formatHolidayCell(year: 2026 | 2027, key: HolidayKey): string {
+function getHolidayCellParts(year: 2026 | 2027, key: HolidayKey) {
   const hit = VERIFIED_HOLIDAYS_2026_2027.find((h) => h.year === year && h.holidayKey === key);
-  if (!hit) return t.check2026CircularCell;
+  if (!hit) return null;
   const range = hit.startIso === hit.endIso ? hit.startIso : `${hit.startIso} .. ${hit.endIso}`;
-  if (hit.makeupWorkdays.length > 0) {
-    return `${range} (${t.makeupLabel}: ${hit.makeupWorkdays.join(', ')})`;
-  }
-  return range;
+  return { range, makeupWorkdays: hit.makeupWorkdays };
+}
+
+function dayTagLabel(day: (typeof defaultEval.days)[number]): string {
+  if (day.holidayKey) return t.holidayNames[day.holidayKey];
+  if (day.isMakeupWorkday) return t.tierLabels.makeup_workday_bonus;
+  if (day.tradeFairKey) return t.fairNames[day.tradeFairKey];
+  return t.tierLabels[day.tier];
 }
 
 const clientLabels = {
@@ -173,16 +177,45 @@ const jsonLd = buildToolJsonLd({
           <span class="result-badge" id="hol-badge">{t.tierLabels[defaultEval.overallTier]}</span>
           <h2 id="hol-title">{t.verdictSummary[defaultEval.overallTier].title}</h2>
           <p id="hol-body">{t.verdictSummary[defaultEval.overallTier].body}</p>
-          <p class="result-meta" id="hol-makeup-note" hidden></p>
+          <p
+            class="result-meta"
+            id="hol-makeup-note"
+            hidden={defaultEval.makeupWorkdaysInRange.length === 0 && defaultEval.nearbyMakeupBonuses.length === 0}
+          >
+            {defaultEval.makeupWorkdaysInRange.length > 0 && (
+              <>
+                {t.makeupBonusInRange}{' '}
+                <bdi dir="ltr">{defaultEval.makeupWorkdaysInRange.join(', ')}</bdi>
+              </>
+            )}
+            {defaultEval.makeupWorkdaysInRange.length > 0 && defaultEval.nearbyMakeupBonuses.length > 0 && ' · '}
+            {defaultEval.nearbyMakeupBonuses.length > 0 && (
+              <>
+                {t.makeupBonusNearby}{' '}
+                <bdi dir="ltr">{defaultEval.nearbyMakeupBonuses.join(', ')}</bdi>
+              </>
+            )}
+          </p>
           <p class="result-meta" id="hol-fair-note" hidden></p>
           <p class="result-meta" id="hol-2026-note" hidden></p>
           <p class="result-meta" id="hol-altitude-note" hidden></p>
 
           <h3>{t.dayGridHeading}</h3>
-          <div id="hol-day-grid" class="hol-day-grid"></div>
+          <div id="hol-day-grid" class="hol-day-grid">
+            {defaultEval.days.map((day) => (
+              <div class="heatmap-cell hol-day-tile" data-tier={day.tier}>
+                <strong dir="ltr" class="bidi-ltr">{day.dateIso}</strong>
+                <span class="result-meta">{dayTagLabel(day)}</span>
+              </div>
+            ))}
+          </div>
 
           <h3>{t.hazardsHeading}</h3>
-          <ul id="hol-hazards-list" class="doc-list"></ul>
+          <ul id="hol-hazards-list" class="doc-list">
+            {defaultEval.regionalHazards.map((h) => (
+              <li>{t.hazardLabels[h] || h}</li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -199,11 +232,39 @@ const jsonLd = buildToolJsonLd({
               {holidayKeysOrder.map((hk) => {
                 const h2027 = VERIFIED_HOLIDAYS_2026_2027.find((h) => h.year === 2027 && h.holidayKey === hk);
                 const tierLabel = h2027 ? t.tierLabels[h2027.tier] : t.tierLabels.peak_orange;
+                const cell2026 = getHolidayCellParts(2026, hk);
+                const cell2027 = getHolidayCellParts(2027, hk);
                 return (
                   <tr>
                     <td><strong>{t.holidayNames[hk]}</strong></td>
-                    <td><bdi dir="ltr">{formatHolidayCell(2026, hk)}</bdi></td>
-                    <td><bdi dir="ltr">{formatHolidayCell(2027, hk)}</bdi></td>
+                    <td>
+                      {cell2026 ? (
+                        <>
+                          <bdi dir="ltr">{cell2026.range}</bdi>
+                          {cell2026.makeupWorkdays.length > 0 && (
+                            <>
+                              {' '}({t.makeupLabel}: <bdi dir="ltr">{cell2026.makeupWorkdays.join(', ')}</bdi>)
+                            </>
+                          )}
+                        </>
+                      ) : (
+                        t.check2026CircularCell
+                      )}
+                    </td>
+                    <td>
+                      {cell2027 ? (
+                        <>
+                          <bdi dir="ltr">{cell2027.range}</bdi>
+                          {cell2027.makeupWorkdays.length > 0 && (
+                            <>
+                              {' '}({t.makeupLabel}: <bdi dir="ltr">{cell2027.makeupWorkdays.join(', ')}</bdi>)
+                            </>
+                          )}
+                        </>
+                      ) : (
+                        t.check2026CircularCell
+                      )}
+                    </td>
                     <td>{tierLabel}</td>
                   </tr>
                 );

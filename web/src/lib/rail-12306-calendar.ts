@@ -99,7 +99,7 @@ export const RAIL_12306_S1_URLS = Object.freeze({
   refundWarmTips: 'https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/orderWarmTips.html',
   changeAtWindow: 'https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/changeAtWindow.html',
   hkCrossBorder12306: 'https://kyfw.12306.cn/otn/gonggao/gsgxdp.html',
-  mtrCrossBorder: 'https://www.highspeed.mtr.com.hk/en/guide/departure.html',
+  mtrCrossBorder: 'https://www.highspeed.mtr.com.hk/en/guide/process-departure.html',
   waitlistGuide: 'https://kyfw.12306.cn/otn/view/lineUp_toPay.html',
 } as const);
 

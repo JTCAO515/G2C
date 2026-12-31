@@ -98,7 +98,7 @@ export const TRANSIT_240H_57_SET = new Set<string>([
 // Hainan 30-day regional visa-free dedicated countries (59 baseline + 20 added Dec 18, 2026 under NIA No. 9 of 2026 -> 81 dedicated / 108 combined).
 // Subset of non-unilateral / non-bilateral countries explicitly verifiable from synced facts.
 export const HAINAN_REGIONAL_EXTRA_CODES: readonly string[] = Object.freeze([
-  'US', 'MX', 'ID', 'CZ', 'LT', 'UA', 'AL', 'PH', 'KZ',
+  'US', 'MX', 'ID', 'CZ', 'LT', 'UA', 'AL', 'PH',
   // 20 countries added effective 2026-12-18 (NIA Announcement No. 9 of 2026)
   'MD', 'LA', 'TL', 'NP', 'JO', 'PG', 'CK', 'FM', 'VU', 'NU',
   'NR', 'KI', 'TT', 'NI', 'BO', 'GY', 'JM', 'TN', 'TZ', 'ZM',
@@ -290,9 +290,9 @@ export function evaluateUnilateralVisa(input: UnilateralVisaInput): UnilateralVi
       maxStayDays: 30,
       validFrom,
       validUntil,
-      clockStartIso,
-      exitDeadlineIso,
-      exitDeadlineUtcMs,
+      clockStartIso: null,
+      exitDeadlineIso: null,
+      exitDeadlineUtcMs: null,
       cumulative180Days: null,
       remaining180DaysAfterTrip: null,
       transit240hAlsoEligible: isTransit240h,

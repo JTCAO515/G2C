@@ -22,6 +22,7 @@ const SITE_URL = 'https://go2china.space';
 const {
   UNILATERAL_50_COUNTRY_CODES,
   BILATERAL_MUTUAL_COUNTRY_CODES,
+  HAINAN_REGIONAL_EXTRA_CODES,
   evaluateUnilateralVisa,
   shiftIsoDate,
 } = await import(pathToFileURL(path.join(WEB, 'src/lib/unilateral-visa.ts')).href);
@@ -32,11 +33,22 @@ const {
 } = await import(pathToFileURL(path.join(WEB, 'src/lib/caac-3c-checker.ts')).href);
 
 const {
+  RAIL_12306_S1_URLS,
   calculateRail12306Fee,
   calculateRail12306Release,
   checkHsrLuggage,
   previewPassportNameFormat,
 } = await import(pathToFileURL(path.join(WEB, 'src/lib/rail-12306-calendar.ts')).href);
+
+const { UNILATERAL_VISA_I18N } = await import(
+  pathToFileURL(path.join(WEB, 'src/data/tools/unilateral-visa.i18n.ts')).href
+);
+const { HOLIDAY_CROWD_I18N } = await import(
+  pathToFileURL(path.join(WEB, 'src/data/tools/holiday-crowd.i18n.ts')).href
+);
+const { ACCOMMODATION_REG_I18N } = await import(
+  pathToFileURL(path.join(WEB, 'src/data/tools/accommodation-reg.i18n.ts')).href
+);
 
 const {
   CLIMATE_REGION_IDS,
@@ -148,15 +160,25 @@ test('T02 unilateral-visa.ts covers 50 unilateral, bilateral 90/180d, Hainan reg
   assert.equal(bn.status, 'unilateral_brunei_open_ended');
   assert.equal(bn.validUntil, null);
 
-  // Over 30 days rejected
-  assert.equal(
-    evaluateUnilateralVisa({
-      countryCode: 'DE',
-      passportType: 'ordinary',
-      purpose: 'tourism_business_family_exchange_transit',
-      stayDays: 31,
-    }).status,
-    'unilateral_over_30d_visa_required',
+  // Over 30 days rejected — must null out 30-day deadline & .ics timestamp (P1-4)
+  const over30 = evaluateUnilateralVisa({
+    countryCode: 'DE',
+    passportType: 'ordinary',
+    purpose: 'tourism_business_family_exchange_transit',
+    entryDateIso: '2026-10-01',
+    stayDays: 31,
+  });
+  assert.equal(over30.status, 'unilateral_over_30d_visa_required');
+  assert.equal(over30.clockStartIso, null, 'over-30d rejected stay must not expose clockStartIso');
+  assert.equal(over30.exitDeadlineIso, null, 'over-30d rejected stay must not expose exitDeadlineIso');
+  assert.equal(over30.exitDeadlineUtcMs, null, 'over-30d rejected stay must not enable .ics deadline');
+
+  // HAINAN_REGIONAL_EXTRA_CODES must not duplicate BILATERAL_MUTUAL_COUNTRY_CODES (e.g. KZ)
+  const bilateralSet = new Set(BILATERAL_MUTUAL_COUNTRY_CODES);
+  assert.deepEqual(
+    HAINAN_REGIONAL_EXTRA_CODES.filter((c) => bilateralSet.has(c)),
+    [],
+    'HAINAN_REGIONAL_EXTRA_CODES must not duplicate bilateral codes',
   );
 
   // Fail-closed non-ordinary passports & restricted purposes
@@ -355,6 +377,11 @@ test('T03 caac-3c-checker.ts enforces 2025-06-28 3C domestic ban, 100Wh/160Wh bo
 });
 
 test('T05 rail-12306-calendar.ts verifies T-14 release, all refund/change tiers, HK special rule, MRZ & 20kg/130cm', () => {
+  assert.equal(
+    RAIL_12306_S1_URLS.mtrCrossBorder,
+    'https://www.highspeed.mtr.com.hk/en/guide/process-departure.html',
+    'MTR cross-border S1 URL must match snapshot-verified process-departure.html',
+  );
   const may15 = calculateRail12306Release({ travelDateIso: '2026-05-15' });
   assert.equal(may15.valid, true);
   assert.equal(may15.releaseDateIso, '2026-05-01');
@@ -660,15 +687,90 @@ test('All 45 built W4 tool pages (5 × 9) + 9 categorized ToolsIndex hubs & site
         }
       }
 
-      // Tool-specific compliance checks
+      // Tool-specific compliance & PR-W4 review regression checks
+      if (tool.slug === 'china-30-day-visa-free-checker') {
+        const uCopy = UNILATERAL_VISA_I18N[loc.code];
+        assert.notEqual(
+          uCopy.countriesTableHeaders[1],
+          uCopy.policyTableHeaders[0],
+          `${rel}: 50-country table column 2 must not reuse policyTableHeaders[0]`,
+        );
+        assert.ok(
+          html.includes(`<th>${uCopy.countriesTableHeaders[0]}</th>`) &&
+            html.includes(`<th>${uCopy.countriesTableHeaders[1]}</th>`),
+          `${rel}: missing dedicated countriesTableHeaders`,
+        );
+        assert.doesNotMatch(
+          html,
+          /<p[^>]*id="u30-deadline"[^>]*dir="ltr"/,
+          `${rel}: #u30-deadline <p> must not force whole-line dir="ltr"`,
+        );
+        if (loc.code === 'ar') {
+          assert.ok(html.includes('<bdi dir="ltr">2028-12-31</bdi>'), `${rel}: pure ISO date must use <bdi dir="ltr">`);
+          assert.ok(!html.includes('<bdi dir="ltr">30 يوماً / دخول</bdi>'), `${rel}: Arabic duration must not be forced LTR`);
+          assert.ok(!html.includes('<bdi dir="ltr">دون تاريخ انتهاء</bdi>'), `${rel}: Arabic open-ended label must not be forced LTR`);
+          assert.ok(!html.includes('<bdi dir="ltr">ساري المفعول</bdi>'), `${rel}: Arabic active status must not be forced LTR`);
+        }
+      }
+      if (tool.slug === '12306-ticket-release-calendar') {
+        assert.ok(
+          html.includes('https://www.highspeed.mtr.com.hk/en/guide/process-departure.html'),
+          `${rel}: missing verified MTR process-departure.html S1 URL`,
+        );
+        assert.ok(
+          !html.includes('https://www.highspeed.mtr.com.hk/en/guide/departure.html'),
+          `${rel}: stale unverified MTR departure.html URL must be removed`,
+        );
+      }
       if (tool.slug === 'china-holiday-crowd-calendar') {
         assert.ok(!html.includes('2026-09-25'), `${rel}: must not contain unsourced 2026 Mid-Autumn date`);
         assert.ok(html.includes('heatmap-scroll-wrap'), `${rel}: missing RTL .heatmap-scroll-wrap`);
         assert.ok(html.includes('120'), `${rel}: high-altitude guidance missing China 120 emergency number`);
+        // SSR pre-rendered default day grid & regional hazards list (P2-1)
+        const dayTileCount = (html.match(/class="heatmap-cell hol-day-tile"/g) || []).length;
+        assert.equal(dayTileCount, 11, `${rel}: expected 11 SSR pre-rendered default day tiles in #hol-day-grid`);
+        const hazardSection = html.match(/id="hol-hazards-list"[^>]*>([\s\S]*?)<\/ul>/);
+        assert.ok(hazardSection && /<li\b/.test(hazardSection[1]), `${rel}: #hol-hazards-list must be SSR pre-rendered`);
+        assert.match(
+          html,
+          /<bdi\b[^>]*dir="ltr"[^>]*>2027-05-08<\/bdi>/,
+          `${rel}: #hol-makeup-note must pre-render 2027-05-08 inside <bdi dir="ltr">`,
+        );
+        if (loc.code === 'ar') {
+          const hAr = HOLIDAY_CROWD_I18N.ar;
+          assert.match(
+            html,
+            /<bdi\b[^>]*dir="ltr"[^>]*>2027-05-01 \.\. 2027-05-05<\/bdi>/,
+            `${rel}: ISO date range must use <bdi dir="ltr">`,
+          );
+          assert.doesNotMatch(
+            html,
+            new RegExp(`<bdi\\b[^>]*dir="ltr"[^>]*>[^<]*${hAr.check2026CircularCell.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`),
+            `${rel}: Arabic fallback cell must stay RTL (not wrapped in <bdi dir="ltr">)`,
+          );
+          assert.doesNotMatch(
+            html,
+            new RegExp(`<bdi\\b[^>]*dir="ltr"[^>]*>[^<]*${hAr.makeupLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`),
+            `${rel}: Arabic makeupLabel must stay outside <bdi dir="ltr">`,
+          );
+        }
       }
       if (tool.slug === 'china-24h-accommodation-registration') {
+        const aCopy = ACCOMMODATION_REG_I18N[loc.code];
         assert.ok(html.includes('showcard-zh-lock'), `${rel}: missing .showcard-zh-lock on Chinese show-cards`);
         assert.ok(html.includes('12367'), `${rel}: missing NIA 12367 hotline`);
+        assert.doesNotMatch(
+          html,
+          /<p[^>]*id="accom-deadline"[^>]*dir="ltr"/,
+          `${rel}: #accom-deadline <p> must not force whole-line dir="ltr"`,
+        );
+        // Localized badge labels must sit outside lang="zh-CN" dir="ltr" container (P1-2)
+        const zhLocks = [...html.matchAll(/<div[^>]*class="showcard-zh-lock"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+        assert.equal(zhLocks.length, 2, `${rel}: expected 2 .showcard-zh-lock blocks`);
+        for (const block of zhLocks) {
+          assert.ok(!block.includes(aCopy.showcardPoliceLabel), `${rel}: police badge must be outside .showcard-zh-lock`);
+          assert.ok(!block.includes(aCopy.showcardHostLabel), `${rel}: host badge must be outside .showcard-zh-lock`);
+        }
       }
       if (tool.slug === 'china-3c-powerbank-security-checker') {
         assert.ok(html.includes('data-evidence-type="community_experience"'), `${rel}: missing S3 community label`);
