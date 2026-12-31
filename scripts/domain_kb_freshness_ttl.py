@@ -50,7 +50,8 @@ CANONICAL_CITY_SLUG_MAP: dict[str, str] = {
 # Conservative patterns identifying truly volatile S1 entries that must NEVER be auto-extended.
 _VOLATILE_VISA_POLICY_RE = re.compile(
     r'(?:visa|240h|144h|30d|transit_scope|unilateral|port_list|entry_policy|customs_allowance|'
-    r'hainan.*visa|免签|过境|口岸清单|入境政策|海关限额|单方面免签|签证)',
+    r'gba_cross_border_permits|macau_zhuhai_border_rules|northbound_vehicles|pr-permit|ports-eligibility|'
+    r'hainan.*visa|免签|过境|口岸|入境政策|海关|单方面免签|签证|通行证|港车北上|澳车北上)',
     re.IGNORECASE,
 )
 _VOLATILE_PAYMENT_TAX_RE = re.compile(
@@ -65,10 +66,18 @@ _EXPLICIT_VOLATILE_IDS = frozenset((
 ))
 _VOLATILE_HOLIDAY_EVENT_RE = re.compile(
     r'(?:spring_festival|chunyun|\bcny\b|lunar_new_year|holiday_crowd|holidays|golden_week|'
-    r'canton_fair|\bciie\b|seasonal_closure|ski_resort_operations|ice_snow|seasonal_tickets|'
-    r'春节|春运|黄金周|法定节假日|广交会|进博会|庙会|灯会|冰雪节|季票|放票)',
+    r'canton_fair|\bciie\b|seasonal_closure|winter_closure|bomi-g318-closure|wuqia-closure|'
+    r'ski_resort_operations|ice_snow|seasonal_tickets|old-town-fair|'
+    r'春节|春运|黄金周|法定节假日|广交会|进博会|庙会|灯会|年博会|节庆活动|冰雪节|季票|放票|'
+    r'冬季封闭|冬春.*封闭|检修暂停|冬歇|封路|轮休)',
     re.IGNORECASE,
 )
+_VOLATILE_CROSS_DOMAIN_MUSEUM_RE = re.compile(
+    r'(?:闭馆|实名抢票|放票|预约规则|closed\s+(?:on\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|'
+    r'ticket\s+release|advance\s+reservation\s+window)',
+    re.IGNORECASE,
+)
+_VOLATILE_TRADE_FAIR_DATED_RE = re.compile(r'(?:2027|2026[–-]2027|cps27)', re.IGNORECASE)
 _VOLATILE_BOOKING_SUBTOPIC_EXCLUDE = frozenset((
     'baggage', 'luggage', 'locker', 'stroller', 'wheelchair', 'lost_property', 'wrong_gate',
 ))
@@ -125,13 +134,23 @@ def classify_ttl_tier(entry: dict[str, Any], rel_path: str) -> tuple[str, str]:
     if orig_span_days < 28 or eid in _EXPLICIT_VOLATILE_IDS:
         return 'volatile_s1', 'Deliberately short event/relocation/seasonal-window expiry requiring live verification'
 
-    # 1. Event-driven or Spring Festival / Chunyun / holiday / major trade-fair calendars -> volatile_s1
+    # 1. Event-driven or Spring Festival / Chunyun / holiday / winter closure / major festival calendars -> volatile_s1
     if cadence == 'event_driven' or _VOLATILE_HOLIDAY_EVENT_RE.search(title_blob):
-        return 'volatile_s1', 'Holiday/Chunyun/event-driven or seasonal schedule requiring live verification'
+        return 'volatile_s1', 'Holiday/Chunyun/winter-closure/event-driven schedule requiring live verification'
 
-    # 2. Visa / 240h transit / entry / customs policy -> volatile_s1
-    if domain in ('policies_safety', 'transit_hubs_240h') and _VOLATILE_VISA_POLICY_RE.search(title_blob):
-        return 'volatile_s1', 'Visa/240h-transit/entry-exit policy subject to regulatory updates'
+    # 1b. Dated 2027 trade-fair exhibitions in sourcing_and_trade_fairs -> volatile_s1
+    if domain == 'sourcing_and_trade_fairs' and _VOLATILE_TRADE_FAIR_DATED_RE.search(
+        f"{title_blob} {entry.get('summary_zh', '')} {entry.get('summary_en', '')}"
+    ):
+        return 'volatile_s1', 'Dated 2027 trade-fair exhibition schedule requiring live verification'
+
+    # 1c. Cross-domain museum booking / ticket release / weekday closure rules -> volatile_s1
+    if domain in ('experiences_nightlife_family', 'accessibility_senior_solo') and _VOLATILE_CROSS_DOMAIN_MUSEUM_RE.search(title_blob):
+        return 'volatile_s1', 'Cross-domain museum booking/closure schedule requiring live verification'
+
+    # 2. Visa / 240h transit / entry / customs / HK-Macau cross-border permit & port policies -> volatile_s1
+    if domain in ('policies_safety', 'transit_hubs_240h', 'events_cruise_gba') and _VOLATILE_VISA_POLICY_RE.search(title_blob):
+        return 'volatile_s1', 'Visa/240h-transit/cross-border-permit/entry-exit policy subject to regulatory updates'
 
     # 3. Payment / foreign card binding / departure tax refund / duty-free limits -> volatile_s1
     if domain in ('payments_tax_shopping', 'policies_safety', 'community_pitfalls') and _VOLATILE_PAYMENT_TAX_RE.search(title_blob):

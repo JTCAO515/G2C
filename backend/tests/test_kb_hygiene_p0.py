@@ -123,3 +123,66 @@ def test_top30_wikidata_cc0_coordinates_schema_and_bounds():
     assert total_places >= 1500
     assert wgs84_count > 270
     assert covered_places / total_places > 0.60
+
+
+def test_five_volatile_s1_classes_never_auto_extended():
+    """P1-2 regression: cross-domain museum closures, winter closures, CNY fairs, GBA permits, and 2027 trade fairs."""
+    must_be_volatile = (
+        'experiences.family.shanghai-natural-history-museum',
+        'cdx_a43.experiences_nightlife_family.archive-child',
+        'cdx_a43.experiences_nightlife_family.print-week',
+        'trek.sichuan.daocheng-yading',
+        'trek.anhui.mount-huangshan',
+        'trek.shaanxi.mount-huashan',
+        'cdx_h232.transport.bomi-g318-closure',
+        'cdx_a18.winter_ski_and_outdoor.wuqia-closure',
+        'cdx_r233.services_channels.old-town-fair',
+        'gba.policy.non-chinese-hk-macau-pr-permit',
+        'gba.border.macau-zhuhai-ports-eligibility',
+        'gba.policy.hk-macau-northbound-vehicles-and-customs',
+        'cdx_s11.sourcing_and_trade_fairs.semi-foreign-pickup',
+        'cdx_s2.sourcing_and_trade_fairs.cps27-passport',
+    )
+    by_id = {}
+    for p in sorted((REPO_ROOT / 'knowledge' / 'domains').glob('*/*.v1.json')):
+        doc = json.loads(p.read_text(encoding='utf-8'))
+        for e in doc['entries']:
+            if e['id'] in must_be_volatile:
+                by_id[e['id']] = e
+    assert set(by_id.keys()) == set(must_be_volatile)
+    for eid in must_be_volatile:
+        e = by_id[eid]
+        assert e.get('ttl_tier') == 'volatile_s1', f'{eid} must be volatile_s1, got {e.get("ttl_tier")}'
+        assert 'ttl_governance' not in e, f'{eid} must not carry ttl_governance extension'
+
+
+def test_p1_mismatched_coords_cleared_and_p31_branch_guards_active():
+    """P1-1 regression: 6 P1 + 3 P2 mismatched POIs have location=None and script guards stay enforced."""
+    import backfill_top30_wikidata_cc0 as bf
+
+    for bad_cls in ('wd:Q4022', 'wd:Q23397', 'wd:Q79007'):
+        assert bad_cls in bf.EXCLUDED_WIKIDATA_P31_CLASSES
+    assert 'Q6112171' in bf.EXCLUDED_WIKIDATA_QIDS
+
+    # Branch/campus qualifiers must not strip parentheticals or host suffixes
+    direct, host = bf.place_name_norms(
+        'jinan',
+        {'name_zh': '山东省立医院国际医疗部（三甲涉外就医导航）', 'name_en': 'Shandong Provincial Hospital International Medical Dept'},
+    )
+    assert '山东省立医院' not in direct and '山东省立医院' not in host
+
+    cleared_by_city = {
+        'tianjin': ('pl_tj_haihe_night_cruise',),
+        'suzhou': ('pl_su_suzhou_taihu_info',),
+        'shanghai': ('pl_sh_shanghai_w11f_nanxiang_old_town',),
+        'jinan': ('pl_jn_jinan_shandong_provincial_hospital_intl',),
+        'fuzhou': ('pl_fz_fuzhou_provincial_hospital',),
+        'beijing': ('pl_bj_beijing_w33s_hongen_post',),
+        'nanjing': ('pl_nj_nanjing_w41h_xuanwu_archive', 'pl_nj_nanjing_w41h_xuanwu_jiefang'),
+        'guilin': ('pl_gl_yulong_river_rafting',),
+    }
+    for city, ids in cleared_by_city.items():
+        doc = placelib.load_city(REPO_ROOT / 'knowledge' / 'places' / f'{city}.v1.json')
+        places_by_id = {p['id']: p for p in doc['places']}
+        for pid in ids:
+            assert places_by_id[pid]['location'] is None, f'{pid} must stay location=None'

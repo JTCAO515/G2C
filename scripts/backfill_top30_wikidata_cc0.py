@@ -85,7 +85,25 @@ TOP30_CITIES: dict[str, tuple[float, float, float, str]] = {
 _PAREN_RE = re.compile(r'[（(][^）)]*[）)]')
 _PUNCT_RE = re.compile(r'[\s·・•\-—–_,\.\'’"“”/\\:：;；!！?？]+')
 _WKT_POINT_RE = re.compile(r'Point\(\s*([+-]?\d+(?:\.\d+)?)\s+([+-]?\d+(?:\.\d+)?)\s*\)')
-_QID_URL_RE = re.compile(r'wikidata\.org/(?:wiki|entity)/(Q[1-9][0-9]*)')
+# Broad geographic / water-body / linear P31 classes excluded from POI coordinate matching.
+EXCLUDED_WIKIDATA_P31_CLASSES: tuple[str, ...] = (
+    'wd:Q4022',    # river
+    'wd:Q23397',   # lake
+    'wd:Q355304',  # watercourse
+    'wd:Q15324',   # body of water
+    'wd:Q79007',   # street
+    'wd:Q34442',   # road
+    'wd:Q56061',   # administrative territorial entity
+    'wd:Q82794',   # geographic region
+)
+EXCLUDED_WIKIDATA_QIDS: frozenset[str] = frozenset((
+    'Q6112171',    # Beijing Central Axis (linear axis, not a single venue)
+))
+# Branch / campus / sub-location qualifiers: never blindly strip parentheticals or host suffixes.
+_BRANCH_OR_CAMPUS_QUALIFIER_RE = re.compile(
+    r'(?:分店|总店|直营店|旗舰店|院区|东院|南院|西院|北院|分院|中心院|老城|古镇|豫园|仓山|槐荫|鼓楼|'
+    r'国际医疗部|涉外医疗部|外宾门诊|特需门诊|人民医院|省立医院|医院|夜游船|漂流|店$|[东西南北中]区)'
+)
 
 # Hosted-venue suffix patterns (e.g., "湖北美术馆观众寄存处" -> "湖北美术馆", "武汉天河国际机场T3离境退税..." -> "武汉天河国际机场")
 _HOST_SUFFIX_RE = re.compile(
@@ -174,15 +192,27 @@ def http_get_json(url: str, *, retries: int = 3, timeout_s: float = 35.0) -> dic
     return None
 
 
+_QID_URL_RE = re.compile(r'wikidata\.org/(?:wiki|entity)/(Q[1-9][0-9]*)')
+
+
 def sparql_city_index(city: str) -> dict[str, list[tuple[str, float, float]]]:
-    """Fetch all Wikidata entities with P625 coords + zh/en labels inside the city bounding box."""
+    """Fetch all Wikidata POI entities with P625 coords + zh/en labels inside the city bounding box.
+
+    Explicitly filters out broad geographic features (rivers, lakes, streets, roads, regions)
+    via `FILTER NOT EXISTS` on `wdt:P31` so POIs never snap to water-body centroids or axes.
+    """
     south, north, west, east = city_bbox(city)
+    excluded_vals = ' '.join(EXCLUDED_WIKIDATA_P31_CLASSES)
     query = f"""
     SELECT ?item ?coord ?lbl WHERE {{
       SERVICE wikibase:box {{
         ?item wdt:P625 ?coord .
         bd:serviceParam wikibase:cornerWest "Point({west} {south})"^^geo:wktLiteral .
         bd:serviceParam wikibase:cornerEast "Point({east} {north})"^^geo:wktLiteral .
+      }}
+      FILTER NOT EXISTS {{
+        VALUES ?badClass {{ {excluded_vals} }}
+        ?item wdt:P31 ?badClass .
       }}
       ?item rdfs:label ?lbl .
       FILTER(LANG(?lbl) IN ("zh", "zh-hans", "zh-cn", "zh-hant", "zh-hk", "zh-tw", "en"))
@@ -202,6 +232,8 @@ def sparql_city_index(city: str) -> dict[str, list[tuple[str, float, float]]]:
         if not m_qid or not m_pt or not lbl:
             continue
         qid = m_qid.group(1)
+        if qid in EXCLUDED_WIKIDATA_QIDS:
+            continue
         lng, lat = round(float(m_pt.group(1)), 6), round(float(m_pt.group(2)), 6)
         if not in_city_bounds(city, lat, lng):
             continue
@@ -279,6 +311,13 @@ def place_name_norms(city: str, place: dict[str, Any]) -> tuple[set[str], set[st
 
     for val in [place.get('name_zh'), *(place.get('aliases_zh') or [])]:
         if isinstance(val, str) and val.strip():
+            has_branch_or_campus = bool(_BRANCH_OR_CAMPUS_QUALIFIER_RE.search(val))
+            if has_branch_or_campus:
+                # Never blindly strip parentheticals or suffixes when a branch/campus/hospital qualifier is present.
+                full_norm = _PUNCT_RE.sub('', val).casefold().strip()
+                if is_safe_match_term(full_norm, city):
+                    direct.add(full_norm)
+                continue
             stripped = _PAREN_RE.sub('', val).strip()
             _add_term(direct, stripped)
             host = _HOST_SUFFIX_RE.sub('', stripped).strip()

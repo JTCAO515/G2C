@@ -528,18 +528,7 @@
       "services_zh": "三级甲等公立医院综合门急诊导航与南院涉外国际体检部预约指引（0591-88619601）；急救直拨120",
       "needs_passport": true,
       "english_support": true,
-      "location": {
-        "wgs84": {
-          "lat": 26.090278,
-          "lng": 119.302222
-        },
-        "method": "wikidata-cc0",
-        "coord_source": "wikidata_cc0",
-        "license": "CC0-1.0",
-        "wikidata_qid": "Q30280340",
-        "geocoded_on": "2027-01-01",
-        "verified_at": "2027-01-01"
-      },
+      "location": null,
       "rank": null,
       "review": {
         "status": "approved",

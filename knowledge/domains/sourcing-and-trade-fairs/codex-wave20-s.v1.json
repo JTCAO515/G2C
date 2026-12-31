@@ -87,7 +87,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "春季家纺展当天登记能进吗",
       "title_en": "Same-day registration at Shanghai’s spring home textiles fair",
@@ -143,14 +143,7 @@
         "Intertextile Shanghai Home Textiles",
         "NECC"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s21.sourcing_and_trade_fairs.yarn-delegation",

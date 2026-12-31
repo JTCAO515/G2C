@@ -347,18 +347,7 @@
       "duration_minutes": 50,
       "language_support": null,
       "price_cny": null,
-      "location": {
-        "wgs84": {
-          "lat": 38.95,
-          "lng": 117.716667
-        },
-        "method": "wikidata-cc0",
-        "coord_source": "wikidata_cc0",
-        "license": "CC0-1.0",
-        "wikidata_qid": "Q501253",
-        "geocoded_on": "2027-01-01",
-        "verified_at": "2027-01-01"
-      },
+      "location": null,
       "rank": null,
       "review": {
         "status": "approved",

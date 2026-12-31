@@ -398,7 +398,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "川西稻城亚丁景区：官方实名预约、高海拔长短线划分与2026–2027冬春牛奶海/五色海封闭公告",
       "title_en": "Daocheng Yading (Garze, Sichuan) — Official Booking, High-Altitude Routes & 2026–2027 Winter Closure of Milk/Five-Color Lakes",
@@ -481,14 +481,7 @@
       "needs_recheck_fields": [
         "verified_shuttle_and_cart_fees_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "trek.jiangxi.wugong-mountain",
@@ -590,7 +583,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "安徽黄山风景区：全网实名预约、莲花峰轮休与天都峰/西海大峡谷12月起冬季封闭规则",
       "title_en": "Mount Huangshan (Anhui) — Real-Name Booking, Lotus Peak Rotation & Annual Dec 1 Winter Closures",
@@ -666,14 +659,7 @@
       "needs_recheck_fields": [
         "verified_peak_winter_ticket_prices_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "trek.shaanxi.mount-huashan",
@@ -687,7 +673,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "陕西华山景区：实名分时预约、2026年9月起长空栈道/鹞子翻身检修暂停与夜爬/护照实核",
       "title_en": "Mount Huashan (Shaanxi) — Real-Name Booking, Sept 2026 Plank Walk Closure, Night Hike & Passport Entry",
@@ -771,14 +757,7 @@
         "verified_changkong_reopen_date",
         "verified_official_scenic_website_url"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "trek.hunan.zhangjiajie-wulingyuan",

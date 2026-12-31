@@ -836,8 +836,8 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
         (e['id'], e['is_expired'], e['as_of']) for e in mid_sh
     ]
     expired_on_jan28 = [e for e in mid_utc if e['is_expired']]
-    # Wave A [KB-Hygiene-P0]: 3-tier TTL cliff governance defused non-volatile 30d false expiries (338 -> 170 volatile_s1).
-    assert len(expired_on_jan28) == 170
+    # Wave A [KB-Hygiene-P0]: 3-tier TTL cliff governance defused non-volatile 30d false expiries (338 -> 175 volatile_s1).
+    assert len(expired_on_jan28) == 175
     assert all(e['as_of'] == '2027-01-28' and e['expires_on'] <= '2027-01-28' for e in expired_on_jan28)
 
     # Far future: all entries expired; include_expired=False returns empty.

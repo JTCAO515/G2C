@@ -2166,18 +2166,7 @@
       "services_zh": "游太湖东山时可到湖滨路咨询门票和景点预约。",
       "needs_passport": null,
       "english_support": null,
-      "location": {
-        "wgs84": {
-          "lat": 31.166667,
-          "lng": 120.15
-        },
-        "method": "wikidata-cc0",
-        "coord_source": "wikidata_cc0",
-        "license": "CC0-1.0",
-        "wikidata_qid": "Q140712",
-        "geocoded_on": "2027-01-01",
-        "verified_at": "2027-01-01"
-      },
+      "location": null,
       "rank": null,
       "review": {
         "status": "approved",

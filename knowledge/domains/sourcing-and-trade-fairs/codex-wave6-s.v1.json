@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "2027 广州华南印刷展，海外护照买家怎样领四展通用证",
       "title_en": "Collecting a four-show badge at Printing South China 2027",
@@ -76,14 +76,7 @@
         "counter",
         "shows"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.print-last-entry",
@@ -96,7 +89,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "华南印刷展末日 15:40 到新港东，还能进馆吗",
       "title_en": "Arriving at Xingangdong at 15:40 on the last day of Printing South China",
@@ -160,14 +153,7 @@
         "last_admission_by_date",
         "cutoff_minutes_before_close"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.textile-south-registration",
@@ -180,7 +166,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海春季服装面料展能到场再登记吗，南入口在哪",
       "title_en": "Registration deadline and south entrance for Shanghai’s 2027 spring apparel fabrics fair",
@@ -236,14 +222,7 @@
         "south_entrance",
         "admission"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.textile-group",
@@ -256,7 +235,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "2027 上海服装面料春展，海外协会组团要多少人",
       "title_en": "Overseas buyer groups at Intertextile Shanghai Apparel Fabrics Spring 2027",
@@ -316,14 +295,7 @@
         "successful_confirmation_lead_months",
         "applicants"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.textile-mill-shortlist",
@@ -336,7 +308,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海服装面料春展，怎么在到场前筛选面料厂",
       "title_en": "Shortlisting mills before the 2027 Shanghai spring apparel fabrics fair",
@@ -393,14 +365,7 @@
         "standard_tool",
         "vip_steps"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.textile-bus-edition",
@@ -413,7 +378,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海服装面料春展酒店班车附件能用于 2027 年吗",
       "title_en": "Can I use the linked hotel shuttle timetable for the March 2027 apparel fabrics fair?",
@@ -481,14 +446,7 @@
         "confirmed_2027_bus",
         "meeting_suggestion"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.cce-futian-last-day",
@@ -501,7 +459,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "深圳复材展末日见供应商，约福田还是宝安",
       "title_en": "Which Shenzhen venue and time work on the final day of CCE 2027?",
@@ -555,14 +513,7 @@
         "first_two_days",
         "last_day"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.cce-missing-registration",
@@ -575,7 +526,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "深圳复材展预登记邮件丢了，怎样找回记录",
       "title_en": "Lost your CCE Shenzhen 2027 registration email?",
@@ -629,14 +580,7 @@
         "lookup",
         "pre_registered_badge"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.cce-sample-sale",
@@ -649,7 +593,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "深圳复材展能在展位付款把样件带走吗",
       "title_en": "Can I pay at a booth and take a sample at CCE Shenzhen 2027?",
@@ -711,14 +655,7 @@
         "direct_sale_at_booth",
         "exit_document"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.cce-demo-clearance",
@@ -731,7 +668,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "深圳复材展洽谈时，供应商能临时做材料演示吗",
       "title_en": "Can a supplier run an impromptu materials demo at CCE Shenzhen 2027?",
@@ -794,14 +731,7 @@
         "advance_approval_by",
         "responsible_party"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.flower-trade-day",
@@ -814,7 +744,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "2027 上海花卉园艺展，专业采购日能带孩子吗",
       "title_en": "Can a child join a buyer at the 2027 Shanghai horticulture trade day?",
@@ -873,14 +803,7 @@
         "trade_collection",
         "foreign_guardian_passport_accepted"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.flower-customs-exhibits",
@@ -893,7 +816,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海花卉园艺展结束后能直接接收境外展品吗",
       "title_en": "Can I collect a foreign exhibit at the end of the 2027 Shanghai horticulture show?",
@@ -950,14 +873,7 @@
         "controlled_disposition",
         "scope"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s7.sourcing_and_trade_fairs.aid-invitation-badge",
@@ -970,7 +886,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "2027 上海 CHINA AID 邀请券是入场证吗，在哪碰头",
       "title_en": "Does a CHINA AID 2027 invitation count as a badge and where should we meet?",
@@ -1029,14 +945,7 @@
         "badge_collection",
         "foreign_id_desk"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

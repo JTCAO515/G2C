@@ -4,7 +4,7 @@
   "total_domains": 16,
   "total_files": 441,
   "total_entries": 4676,
-  "corpus_sha256": "bf7762df1305ce60d00725e775580152bc46a83976ab58ad0b1d17f4284331a2",
+  "corpus_sha256": "b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37",
   "evidence_counts": {
     "official_fact": 4328,
     "community_experience": 348
@@ -275,7 +275,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "ec3063d90d88189770574fa1dd5a30e2a83139cf7a1edfd5373609a38912ce0a"
+          "sha256": "6875a846a638d47aa9317fdbf0744dd47bf6a306f07f79a54d7072df07e79be4"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave36-h.v1.json",
@@ -1271,7 +1271,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "9bde0d92cae5fab92f5e149a4590f8897d944484bc390f8386ac25707fdabefb"
+          "sha256": "68deb87bc54aa71f2277382704e6054aec2998d8d03127767bc4d66dd4624217"
         },
         {
           "path": "events-cruise-gba/codex-wave20-t.v1.json",
@@ -1331,7 +1331,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "304c3ce3aa708ce8b0305c72fef063912b943ef6eb25752112dc2f0748935e06"
+          "sha256": "f10a6d31449f87e5f9ce5e3332a044592fe688e40a2b01e0ac9a7b9aaf6d8c3e"
         },
         {
           "path": "events-cruise-gba/cruise-port-visa-free-shore-excursions.v1.json",
@@ -1355,7 +1355,7 @@
             "official_fact": 13,
             "community_experience": 1
           },
-          "sha256": "ebc9e346ef34472955671578919e11ff9ee135f9558bca7d8e8d687b9f0dbf28"
+          "sha256": "ab5d5d176b7de9325bd8cc1a18d1b26d10de553e0fddddcc54be6b826c1cde2b"
         },
         {
           "path": "events-cruise-gba/major-events-f1-concerts-ticketing.v1.json",
@@ -1535,7 +1535,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "393c3f941b90d04dfd2186e1639950f89050a6d01e713199f924cfd1fbd44cc3"
+          "sha256": "6d16b2070e3631cbad3489bb957771940f2d693653fa716aef75e82ed29bdbdd"
         },
         {
           "path": "experiences-nightlife-family/codex-wave6-f.v1.json",
@@ -1583,7 +1583,7 @@
             "official_fact": 12,
             "community_experience": 1
           },
-          "sha256": "85d8be90f2a99d2c55de06b172a144c7e69e44b83f2d37a3a6ddc2874e2d16b1"
+          "sha256": "9cadca44c26d3b100b3210776c0bbb3e528115276fab02631c78ebae95670797"
         },
         {
           "path": "experiences-nightlife-family/nightlife-jazz-rooftops-and-safety.v1.json",
@@ -3419,7 +3419,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "2a6622be005f1eb2f70f91261569de6c4f1b8f05f540cd5a729638788c23a4c5"
+          "sha256": "7f2cd18ced20273915aa914c378561421c56ac7f28de0e12ae54932e13a6d3c7"
         },
         {
           "path": "policies-and-safety/codex-wave32-r.v1.json",
@@ -3455,7 +3455,7 @@
             "official_fact": 10,
             "community_experience": 3
           },
-          "sha256": "a99bde8da0e6d7e2d7eb4f17dab92775a2db6e40432decf84fae5eab82a27b57"
+          "sha256": "d5ac143e7876944bf26236b350f016e1214f11ae0b3b84572bad6c2b33035947"
         },
         {
           "path": "policies-and-safety/emergency-medical-and-embassies.v1.json",
@@ -3515,7 +3515,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "cf42039b4d813aa08d9dbb4dd2e5e782e0d132c1a02a48fb79b773e8fadf6cf3"
+          "sha256": "c4f30d60e0fab0f9160ebf292da9aa4830d43c50101987d6743f8bfbee71b42e"
         },
         {
           "path": "services-and-channels/codex-ext-r.v1.json",
@@ -4175,7 +4175,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "0cec3d6e1d0f31669f777a5da2874f32a6259ab939c28c30c845571768ddaa3a"
+          "sha256": "0cd47c002ce38007d0e7b87cd58ecdc7e3136d4abb1f54f8624cf5a52465f9b5"
         },
         {
           "path": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
@@ -4187,7 +4187,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "12d3351239c1cc25d755b9e45f159b54d534279dc788eab37b4fc2b0c124d993"
+          "sha256": "38d34155661f5435df7b9b34a7bde93589a490b528eb2043469b1b2d5b74cbe9"
         },
         {
           "path": "sourcing-and-trade-fairs/codex-wave20-s.v1.json",
@@ -4199,7 +4199,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "63ae2789004d567fe6aeeec78e7a875ad4466a749d01d680d9eaf76f87c5bf40"
+          "sha256": "056aceb568cd87977810f9cb4fd1b60194fa213bcf9308bdaa56c1b727f2a600"
         },
         {
           "path": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
@@ -4211,7 +4211,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "7e762da9b9040ec30210615c2d2c03daca2ed5f93ff988b7e25bea8a8b9f9bf5"
+          "sha256": "8514dee8792067daf388fc843fe9f62322692af48d8026fb8797219771818ff4"
         },
         {
           "path": "sourcing-and-trade-fairs/customs-samples-fapiao-and-payments.v1.json",
@@ -4427,7 +4427,7 @@
             "official_fact": 9,
             "community_experience": 0
           },
-          "sha256": "ec398088b4f9b3ab2415b362283abaf88fdd907e7ca64c0ba86ce8aa9551082e"
+          "sha256": "b77ccaeff06888c3a65353b0a56ead721560293e5facfb1fca6006da086276c0"
         },
         {
           "path": "transport/codex-ext-t.v1.json",
@@ -5327,7 +5327,7 @@
             "official_fact": 11,
             "community_experience": 1
           },
-          "sha256": "038cecbe40ba7d442abe5184f5a772498269fb1d2a4d818ae9e7afcd3b1e42fc"
+          "sha256": "4502170c4a4e0314dde7288027a3453942f917516f35de6a357cb6bbab498725"
         },
         {
           "path": "winter-ski-and-outdoor/codex-cont-227-244.v1.json",
@@ -5387,7 +5387,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "283baeaa84e0748100eba902344651574dd4a0e2c748f4feeee6ca0b99ef9142"
+          "sha256": "441f97a540afb80321dab1bcd1874408f5df7800a46d564b817597a829c9d94d"
         },
         {
           "path": "winter-ski-and-outdoor/codex-wave20-a.v1.json",

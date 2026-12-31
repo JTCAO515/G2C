@@ -350,18 +350,7 @@
       "services_zh": "国家三甲公立医院英语国际医疗部预约导航、多语种护理与国际商保直付指引；急救请直拨120",
       "needs_passport": true,
       "english_support": true,
-      "location": {
-        "wgs84": {
-          "lat": 36.663074,
-          "lng": 117.120026
-        },
-        "method": "wikidata-cc0",
-        "coord_source": "wikidata_cc0",
-        "license": "CC0-1.0",
-        "wikidata_qid": "Q30260742",
-        "geocoded_on": "2027-01-01",
-        "verified_at": "2027-01-01"
-      },
+      "location": null,
       "rank": null,
       "review": {
         "status": "approved",

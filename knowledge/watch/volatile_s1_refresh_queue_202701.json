@@ -2,22 +2,23 @@
   "version": "g2c-volatile-s1-refresh-queue.1",
   "generated_on": "2027-01-01",
   "as_of": "2027-02-06",
-  "total_due": 553,
+  "total_due": 592,
   "by_domain": {
     "accessibility_senior_solo": 3,
     "booking_rules": 364,
     "community_pitfalls": 1,
     "corridors_decisions": 37,
-    "experiences_nightlife_family": 5,
+    "events_cruise_gba": 1,
+    "experiences_nightlife_family": 7,
     "food_and_allergens": 2,
     "living_and_expat_ops": 5,
     "payments_tax_shopping": 41,
-    "policies_safety": 36,
-    "services_channels": 4,
-    "sourcing_and_trade_fairs": 4,
+    "policies_safety": 37,
+    "services_channels": 5,
+    "sourcing_and_trade_fairs": 36,
     "transit_hubs_240h": 21,
-    "transport": 11,
-    "winter_ski_and_outdoor": 19
+    "transport": 12,
+    "winter_ski_and_outdoor": 20
   },
   "entries": [
     {
@@ -3324,6 +3325,121 @@
         "https://hk.cantonfair.org.cn/cn/commondetail.aspx?oid=58195",
         "https://hk.cantonfair.org.cn/cn/commondetail.aspx?oid=29164",
         "https://hk.cantonfair.org.cn/en/commondetail.aspx?oid=18807"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.copper27-shuttle",
+      "pack": "sourcing-and-trade-fairs/codex-ext-s2.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "fair_shuttle",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "title_zh": "2027 上海国际铜工业展，合作酒店班车停在哪",
+      "title_en": "COPPER CHINA 2027 hotel shuttle drop-off",
+      "needs_recheck_fields": [
+        "service",
+        "venue_parking",
+        "hall"
+      ],
+      "source_urls": [
+        "https://www.copperexpo.com.cn/en-gb/visit0.html"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.cps27-correction",
+      "pack": "sourcing-and-trade-fairs/codex-ext-s2.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_buyer_badge",
+      "cities": [
+        "shenzhen"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "title_zh": "2027 橡塑展预登记姓名和护照不一致，能转给同事吗",
+      "title_en": "CHINAPLAS 2027 registration does not match your passport",
+      "needs_recheck_fields": [
+        "error_notice_deadline",
+        "contact",
+        "transferable",
+        "registration_fee_refundable"
+      ],
+      "source_urls": [
+        "https://www.chinaplasonline.com/CPS/visitor/faq/simp"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.cps27-passport",
+      "pack": "sourcing-and-trade-fairs/codex-ext-s2.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_buyer_badge",
+      "cities": [
+        "shenzhen"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "title_zh": "2027 深圳国际橡塑展，护照观众能凭电子确认信进场吗",
+      "title_en": "CHINAPLAS 2027 admission with a foreign passport",
+      "needs_recheck_fields": [
+        "counter",
+        "business_cards",
+        "proxy_collection"
+      ],
+      "source_urls": [
+        "https://www.chinaplasonline.com/CPS/visitor/faq/simp"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.ecf35-card",
+      "pack": "sourcing-and-trade-fairs/codex-ext-s2.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_buyer_badge",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "title_zh": "2027 上海华交会凭确认信领证和现场注册分别怎么走",
+      "title_en": "Online approval or walk-in registration at the 35th East China Fair",
+      "needs_recheck_fields": [
+        "session",
+        "event_dates",
+        "venue",
+        "approved_pickup",
+        "onsite_cards"
+      ],
+      "source_urls": [
+        "https://www.ecf.org.cn/purchaser?id=50",
+        "https://g.ecf.org.cn/"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.intertextile27-shuttle",
+      "pack": "sourcing-and-trade-fairs/codex-ext-s2.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "fair_shuttle",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "title_zh": "2027 上海春季家纺展，酒店班车表的年份怎么核对",
+      "title_en": "Checking the hotel shuttle year for Intertextile Shanghai Home Textiles Spring 2027",
+      "needs_recheck_fields": [
+        "linked_schedule_year",
+        "verified_2027_departures",
+        "scope"
+      ],
+      "source_urls": [
+        "https://intertextile-shanghai-hometextiles-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/arrival-stay.html",
+        "https://intertextile-shanghai-hometextiles-spring.hk.messefrankfurt.com/content/dam/messefrankfurt-redaktion/intertextile_shanghai_hometextiles_spring/download/itshs26/ITSHS26_Hotel_Shuttle_Schedule.pdf"
       ]
     },
     {
@@ -9372,6 +9488,64 @@
       ]
     },
     {
+      "id": "cdx_t7.events_cruise_gba.huanggang-escort",
+      "pack": "events-cruise-gba/codex-wave6-t.v1.json",
+      "domain": "events_cruise_gba",
+      "subtopic": "land_border_documents",
+      "cities": [
+        "hongkong",
+        "shenzhen"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "皇岗刷脸过关，同行送客人能进香港口岸区吗",
+      "title_en": "Huanggang, can someone who is not crossing come in with my bags?",
+      "needs_recheck_fields": [
+        "non_crossing_requirement",
+        "assistance_levels"
+      ],
+      "source_urls": [
+        "https://www.sb.gov.hk/eng/hg/usage-tips.html"
+      ]
+    },
+    {
+      "id": "cdx_a43.experiences_nightlife_family.archive-child",
+      "pack": "experiences-nightlife-family/codex-wave42-a.v1.json",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "archive-child",
+      "cities": [
+        "changzhou"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "常州市档案博览中心 幼童陪同与午间闭馆",
+      "title_en": "Young children and midday break at Changzhou Archives Exhibition Centre",
+      "needs_recheck_fields": [],
+      "source_urls": [
+        "https://dag.changzhou.gov.cn/html/daj/2026/QBQCJEIJ_0310/19455.html"
+      ]
+    },
+    {
+      "id": "cdx_a43.experiences_nightlife_family.print-week",
+      "pack": "experiences-nightlife-family/codex-wave42-a.v1.json",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "print-week",
+      "cities": [
+        "harbin"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "哈药六版画博物馆 暑期后周一闭馆",
+      "title_en": "After the summer schedule at Harbin Pharma No. 6 Print Museum",
+      "needs_recheck_fields": [],
+      "source_urls": [
+        "https://wlt.hlj.gov.cn/wlt/c114169/202608/c00_31970909.shtml"
+      ]
+    },
+    {
       "id": "cdx_a5.experiences_nightlife_family.chongqing-drone-jan-2027",
       "pack": "experiences-nightlife-family/codex-wave4-a.v1.json",
       "domain": "experiences_nightlife_family",
@@ -9975,6 +10149,24 @@
       ]
     },
     {
+      "id": "cdx_r32.policies_safety.nl-collect",
+      "pack": "policies-and-safety/codex-wave31-r.v1.json",
+      "domain": "policies_safety",
+      "subtopic": "领证通知",
+      "cities": [
+        "nationwide"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "荷兰紧急通行证回国后要交回吗",
+      "title_en": "Returning a Dutch laissez-passer",
+      "needs_recheck_fields": [],
+      "source_urls": [
+        "https://www.netherlandsworldwide.nl/passport-id-card/emergency-document/apply-china"
+      ]
+    },
+    {
       "id": "cdx_r32.policies_safety.nl-exit",
       "pack": "policies-and-safety/codex-wave31-r.v1.json",
       "domain": "policies_safety",
@@ -10233,6 +10425,764 @@
       ]
     },
     {
+      "id": "cdx_r233.services_channels.old-town-fair",
+      "pack": "services-and-channels/codex-cont-227-244.v1.json",
+      "domain": "services_channels",
+      "subtopic": "节庆活动",
+      "cities": [
+        "qinhuangdao"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "山海关古城年博会的会场与分阶段活动",
+      "title_en": "Shanhaiguan Old Town fair venues and programme",
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ],
+      "source_urls": [
+        "https://zhuanti.mct.gov.cn/xcss2024_nlhwzzxc/hebei/detail/8118.html"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.cchf-checkin",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "exhibitor_credential",
+      "cities": [
+        "guangzhou"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "广州定制家居展展商到哪里领整队证件",
+      "title_en": "Where CCHF 2027 exhibitors collect team badges",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "cutoff_before",
+        "counter",
+        "allocation"
+      ],
+      "source_urls": [
+        "https://chfgz.com/visitor/login",
+        "https://chfgz.com/exhibition/guide/special",
+        "https://chfgz.com/exhibition/guide/unify"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.cchf-deposit-refund",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "contractor_deposit",
+      "cities": [
+        "guangzhou"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "广州定制家居展特装施工押金，清走展品后还需什么",
+      "title_en": "Reclaiming a custom booth deposit after CCHF 2027",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "proof",
+        "refund_arranged_before",
+        "unremoved_waste"
+      ],
+      "source_urls": [
+        "https://chfgz.com/visitor/login",
+        "https://chfgz.com/exhibition/guide/special"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.cchf-lost",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "badge_replacement",
+      "cities": [
+        "guangzhou"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "广州定制家居展展商证丢了，能暂用同事的吗",
+      "title_en": "Lost an exhibitor badge at CCHF Guangzhou 2027?",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "replacement_desk",
+        "bring",
+        "fee_cny",
+        "temporary_badge_confirmed"
+      ],
+      "source_urls": [
+        "https://chfgz.com/visitor/login",
+        "https://chfgz.com/exhibition/guide/special",
+        "https://chfgz.com/exhibition/guide/unify"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.cchf-release",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "exhibit_release",
+      "cities": [
+        "guangzhou"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "广州定制家居展结束，打包好的家具样品怎么出馆",
+      "title_en": "Taking display samples out after CCHF Guangzhou 2027",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "release_document",
+        "issuer",
+        "check",
+        "moveout_clock"
+      ],
+      "source_urls": [
+        "https://chfgz.com/visitor/login",
+        "https://chfgz.com/exhibition/guide/special",
+        "https://chfgz.com/exhibition/guide/unify"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.cchf-visitor",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "visitor_entry",
+      "cities": [
+        "guangzhou"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "2027 广州定制家居展，海外买家怎样找电子票",
+      "title_en": "Electronic admission for overseas buyers at CCHF Guangzhou 2027",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "address",
+        "ticket_path",
+        "advance_trade_admission"
+      ],
+      "source_urls": [
+        "https://chfgz.com/visitor/login",
+        "https://chfgz.com/visitor/login?lang=en"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.cchf-work-pass",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "temporary_access",
+      "cities": [
+        "guangzhou"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "广州定制家居展搭展位与摆展品，短期工作人员办哪种证",
+      "title_en": "Picking the right setup credential at CCHF Guangzhou 2027",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "builder",
+        "installer",
+        "installer_deadline_before"
+      ],
+      "source_urls": [
+        "https://chfgz.com/visitor/login",
+        "https://chfgz.com/exhibition/guide/special"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-badge-role",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "temporary_access",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "SEMICON China 展商能给临时到访客户办展商胸牌吗",
+      "title_en": "Can a SEMICON China 2027 booth give a visiting client a staff badge?",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "badge_per_9_sqm",
+        "visitor_as_exhibitor_allowed",
+        "worker_pass_valid",
+        "generic_temporary_visitor_pass"
+      ],
+      "source_urls": [
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-foreign-pickup",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "visitor_entry",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "SEMICON China 2027 境外观众登记早，胸卡会寄到酒店吗",
+      "title_en": "Will SEMICON China 2027 mail an overseas visitor badge to a hotel?",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "advance_mail_before",
+        "international_method",
+        "minimum_age"
+      ],
+      "source_urls": [
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+        "https://www.semiconchina.org/zh/28",
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-north-lobby",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "exhibitor_credential",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "SEMICON China 2027 展位工作人员，何时到哪领证",
+      "title_en": "Where booth staff collect SEMICON China 2027 credentials",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "desk",
+        "credential",
+        "exhibitor_entry",
+        "visitor_open"
+      ],
+      "source_urls": [
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921150900_595.pdf",
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-release-pass",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "exhibit_release",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "SEMICON China 闭展后16:10能直接提走展示设备吗",
+      "title_en": "Can equipment leave SEMICON China 2027 at 16:10 on closing day?",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "date",
+        "moveout_start",
+        "stamp_after",
+        "desk",
+        "stamp_by"
+      ],
+      "source_urls": [
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921150900_595.pdf",
+        "https://www.semiconchina.org/zh/35"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-return-crating",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "sample_logistics",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "SEMICON China 展后样机退运，纸箱能重复用吗",
+      "title_en": "Repacking samples for return shipment after SEMICON China 2027",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "return_packaging",
+        "recommended"
+      ],
+      "source_urls": [
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921172249_180.pdf"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-setup-deposit",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "contractor_deposit",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "SEMICON China 2027 光地54平方米，押金属于哪档",
+      "title_en": "Construction deposit for exactly 54 m² at SEMICON China 2027",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "through_54_sqm_cny",
+        "above_54_sqm_cny",
+        "clearance_before",
+        "scope"
+      ],
+      "source_urls": [
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921150900_595.pdf"
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-truck-clock",
+      "pack": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "vehicle_pass",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "SEMICON China 卸货区车证掉了，押金如何计算",
+      "title_en": "Losing a vehicle pass or timing card at SEMICON China 2027",
+      "needs_recheck_fields": [
+        "show",
+        "start",
+        "end",
+        "venue",
+        "service_cny",
+        "deposit_cny",
+        "pass_loss_cny",
+        "timing_card_loss",
+        "minutes",
+        "per_started_half_hour_cny"
+      ],
+      "source_urls": [
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+        "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921150900_595.pdf"
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.hometextile-registration",
+      "pack": "sourcing-and-trade-fairs/codex-wave20-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "hometextile_service",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "春季家纺展当天登记能进吗",
+      "title_en": "Same-day registration at Shanghai’s spring home textiles fair",
+      "needs_recheck_fields": [
+        "dates",
+        "advance_days",
+        "onsite",
+        "age_min"
+      ],
+      "source_urls": [
+        "https://intertextile-shanghai-hometextiles-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html"
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.aid-invitation-badge",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_badge",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "2027 上海 CHINA AID 邀请券是入场证吗，在哪碰头",
+      "title_en": "Does a CHINA AID 2027 invitation count as a badge and where should we meet?",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "setup_dates",
+        "address",
+        "badge_collection",
+        "foreign_id_desk"
+      ],
+      "source_urls": [
+        "https://www.china-aid.com/exhibitor-faqs"
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.cce-demo-clearance",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "exhibit_handling",
+      "cities": [
+        "shenzhen"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "深圳复材展洽谈时，供应商能临时做材料演示吗",
+      "title_en": "Can a supplier run an impromptu materials demo at CCE Shenzhen 2027?",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "rule",
+        "advance_approval_by",
+        "responsible_party"
+      ],
+      "source_urls": [
+        "https://shenzhen.chinacompositesexpo.com/biaodan/baoming_en.php?show=reg_message",
+        "https://shenzhen.chinacompositesexpo.com/cn/faq.php?c_id=103&top_c_id="
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.cce-futian-last-day",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "fair_rendezvous",
+      "cities": [
+        "shenzhen"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "深圳复材展末日见供应商，约福田还是宝安",
+      "title_en": "Which Shenzhen venue and time work on the final day of CCE 2027?",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "metro",
+        "first_two_days",
+        "last_day"
+      ],
+      "source_urls": [
+        "https://shenzhen.chinacompositesexpo.com/cn/faq.php?c_id=103&top_c_id="
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.cce-missing-registration",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_badge",
+      "cities": [
+        "shenzhen"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "深圳复材展预登记邮件丢了，怎样找回记录",
+      "title_en": "Lost your CCE Shenzhen 2027 registration email?",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "desk",
+        "lookup",
+        "pre_registered_badge"
+      ],
+      "source_urls": [
+        "https://shenzhen.chinacompositesexpo.com/cn/faq.php?c_id=103&top_c_id="
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.cce-sample-sale",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "exhibit_handling",
+      "cities": [
+        "shenzhen"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "深圳复材展能在展位付款把样件带走吗",
+      "title_en": "Can I pay at a booth and take a sample at CCE Shenzhen 2027?",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "rule",
+        "samples_permitted",
+        "direct_sale_at_booth",
+        "exit_document"
+      ],
+      "source_urls": [
+        "https://shenzhen.chinacompositesexpo.com/biaodan/baoming_en.php?show=reg_message",
+        "https://shenzhen.chinacompositesexpo.com/cn/faq.php?c_id=103&top_c_id="
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.flower-customs-exhibits",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "exhibit_handling",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "上海花卉园艺展结束后能直接接收境外展品吗",
+      "title_en": "Can I collect a foreign exhibit at the end of the 2027 Shanghai horticulture show?",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "freight",
+        "controlled_disposition",
+        "scope"
+      ],
+      "source_urls": [
+        "https://hfexpo.net/exhibitor-faq"
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.flower-trade-day",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "visitor_eligibility",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "2027 上海花卉园艺展，专业采购日能带孩子吗",
+      "title_en": "Can a child join a buyer at the 2027 Shanghai horticulture trade day?",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "trade_day",
+        "public_days",
+        "trade_collection",
+        "foreign_guardian_passport_accepted"
+      ],
+      "source_urls": [
+        "https://hfexpo.net/exhibitor-faq"
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.print-last-entry",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "fair_rendezvous",
+      "cities": [
+        "guangzhou"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "华南印刷展末日 15:40 到新港东，还能进馆吗",
+      "title_en": "Arriving at Xingangdong at 15:40 on the last day of Printing South China",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "station",
+        "last_admission_by_date",
+        "cutoff_minutes_before_close"
+      ],
+      "source_urls": [
+        "https://www.printingsouthchina.com/PRT/visitor/FAQ/simp",
+        "https://www.printingsouthchina.com/PRT/visitor/Transportation/esp"
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.print-overseas",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_badge",
+      "cities": [
+        "guangzhou"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "2027 广州华南印刷展，海外护照买家怎样领四展通用证",
+      "title_en": "Collecting a four-show badge at Printing South China 2027",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "age_min",
+        "cards",
+        "counter",
+        "shows"
+      ],
+      "source_urls": [
+        "https://www.printingsouthchina.com/PRT/visitor/FAQ/simp"
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.textile-bus-edition",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "fair_rendezvous",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "上海服装面料春展酒店班车附件能用于 2027 年吗",
+      "title_en": "Can I use the linked hotel shuttle timetable for the March 2027 apparel fabrics fair?",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "linked_schedule_period",
+        "confirmed_2027_bus",
+        "meeting_suggestion"
+      ],
+      "source_urls": [
+        "https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/arrival-stay.html",
+        "https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/content/dam/messefrankfurt-redaktion/intertextile_shanghai_apparel_fabrics_spring/downloads/itsas26/ITSAS26_Hotel_Shuttle_Schedule.pdf",
+        "https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html"
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.textile-group",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "buyer_group",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "2027 上海服装面料春展，海外协会组团要多少人",
+      "title_en": "Overseas buyer groups at Intertextile Shanghai Apparel Fabrics Spring 2027",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "members_min",
+        "application_lead_months",
+        "successful_confirmation_lead_months",
+        "applicants"
+      ],
+      "source_urls": [
+        "https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html"
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.textile-mill-shortlist",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "buyer_matching",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "上海服装面料春展，怎么在到场前筛选面料厂",
+      "title_en": "Shortlisting mills before the 2027 Shanghai spring apparel fabrics fair",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "standard_tool",
+        "vip_steps"
+      ],
+      "source_urls": [
+        "https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html"
+      ]
+    },
+    {
+      "id": "cdx_s7.sourcing_and_trade_fairs.textile-south-registration",
+      "pack": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_badge",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "上海春季服装面料展能到场再登记吗，南入口在哪",
+      "title_en": "Registration deadline and south entrance for Shanghai’s 2027 spring apparel fabrics fair",
+      "needs_recheck_fields": [
+        "fair",
+        "from",
+        "to",
+        "venue",
+        "min_age",
+        "registration_lead_days_min",
+        "south_entrance",
+        "admission"
+      ],
+      "source_urls": [
+        "https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html"
+      ]
+    },
+    {
       "id": "cdx_t11.transit_hubs_240h.hak-auckland-terminal-bags",
       "pack": "transit-hubs-and-ports-240h/codex-wave10-t.v1.json",
       "domain": "transit_hubs_240h",
@@ -10410,6 +11360,29 @@
       ]
     },
     {
+      "id": "cdx_h232.transport.bomi-g318-closure",
+      "pack": "transport/codex-cont-227-244.v1.json",
+      "domain": "transport",
+      "subtopic": "bomi_g318_closure",
+      "cities": [
+        "nyingchi"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "波密新G318过境段｜冬季夜间也封路",
+      "title_en": "Bomi bypass: winter closure on the new G318",
+      "needs_recheck_fields": [
+        "effective_from",
+        "effective_through",
+        "section",
+        "both_directions"
+      ],
+      "source_urls": [
+        "https://wlt.xizang.gov.cn/xwzx_69/tzgg/202612/t20261209_572567.html"
+      ]
+    },
+    {
       "id": "transport.airport.pek.arrival-express-and-night",
       "pack": "transport/airports-tier1-hubs.v1.json",
       "domain": "transport",
@@ -10466,6 +11439,26 @@
       "needs_recheck_fields": [],
       "source_urls": [
         "https://wlt.xizang.gov.cn/xccx/lytg/202610/t20261015_562721.html"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.wuqia-closure",
+      "pack": "winter-ski-and-outdoor/codex-wave17-a.v1.json",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "winter_closure",
+      "cities": [
+        "wuqia"
+      ],
+      "source_tier": "S1",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "title_zh": "乌恰小尚亥草原冬歇能只去摄影吗？",
+      "title_en": "Can photographers visit Xiaoshanghai during winter closure?",
+      "needs_recheck_fields": [
+        "reopen"
+      ],
+      "source_urls": [
+        "https://www.xjwqx.gov.cn/xjwqx/c103097/202610/7aa04fd65a8e47dbb26a3d9cdde2022c.shtml"
       ]
     },
     {

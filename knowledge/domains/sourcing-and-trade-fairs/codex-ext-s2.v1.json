@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "2027 深圳国际橡塑展，护照观众能凭电子确认信进场吗",
       "title_en": "CHINAPLAS 2027 admission with a foreign passport",
@@ -66,14 +66,7 @@
         "business_cards",
         "proxy_collection"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.cps27-correction",
@@ -86,7 +79,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "2027 橡塑展预登记姓名和护照不一致，能转给同事吗",
       "title_en": "CHINAPLAS 2027 registration does not match your passport",
@@ -135,14 +128,7 @@
         "transferable",
         "registration_fee_refundable"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.copper27-shuttle",
@@ -155,7 +141,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "2027 上海国际铜工业展，合作酒店班车停在哪",
       "title_en": "COPPER CHINA 2027 hotel shuttle drop-off",
@@ -206,14 +192,7 @@
         "venue_parking",
         "hall"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.intertextile27-shuttle",
@@ -226,7 +205,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "2027 上海春季家纺展，酒店班车表的年份怎么核对",
       "title_en": "Checking the hotel shuttle year for Intertextile Shanghai Home Textiles Spring 2027",
@@ -284,14 +263,7 @@
         "verified_2027_departures",
         "scope"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.canton-wan-chai",
@@ -514,7 +486,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "2027 上海华交会凭确认信领证和现场注册分别怎么走",
       "title_en": "Online approval or walk-in registration at the 35th East China Fair",
@@ -576,14 +548,7 @@
         "approved_pickup",
         "onsite_cards"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.canton-exhibit-release",

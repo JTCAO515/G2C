@@ -20,7 +20,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "非中国籍港澳永久性居民《港澳居民来往内地通行证（非中国籍）》官方政策",
       "title_en": "Mainland Travel Permit for Non-Chinese Hong Kong and Macao Permanent Residents",
@@ -85,14 +85,7 @@
       "needs_recheck_fields": [
         "application_fee_hkd"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "gba.policy.240h-transit-5-gd-ports-nov2025",
@@ -580,7 +573,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "澳门北上珠海四大口岸（横琴/拱北/青茂/港珠澳大桥）外籍适用与青茂避坑红线",
       "title_en": "Macao–Zhuhai Border Crossings (Hengqin, Gongbei, Qingmao, HZMB): Foreign Passport Eligibility & Qingmao Trap",
@@ -659,14 +652,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "gba.border.shenzhen-5-day-port-visa",
@@ -1129,7 +1115,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "“港车北上”预约通行规则与深圳/大湾区扫货返港食品海关严禁红线",
       "title_en": "Northbound Travel for HK Vehicles (HZMB) & Hong Kong Customs Prohibition on Raw Meat / Eggs Returning from Mainland",
@@ -1197,14 +1183,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "gba.community.weekend-peak-avoidance-and-apps",

@@ -2222,18 +2222,7 @@
       "services_zh": "黄册库咨询点对应文化展陈游线。",
       "needs_passport": null,
       "english_support": null,
-      "location": {
-        "wgs84": {
-          "lat": 32.0731,
-          "lng": 118.798
-        },
-        "method": "wikidata-cc0",
-        "coord_source": "wikidata_cc0",
-        "license": "CC0-1.0",
-        "wikidata_qid": "Q7361660",
-        "geocoded_on": "2027-01-01",
-        "verified_at": "2027-01-01"
-      },
+      "location": null,
       "rank": null,
       "review": {
         "status": "approved",
@@ -2279,18 +2268,7 @@
       "services_zh": "解放门咨询点可问湖城联动线路。",
       "needs_passport": null,
       "english_support": null,
-      "location": {
-        "wgs84": {
-          "lat": 32.0731,
-          "lng": 118.798
-        },
-        "method": "wikidata-cc0",
-        "coord_source": "wikidata_cc0",
-        "license": "CC0-1.0",
-        "wikidata_qid": "Q7361660",
-        "geocoded_on": "2027-01-01",
-        "verified_at": "2027-01-01"
-      },
+      "location": null,
       "rank": null,
       "review": {
         "status": "approved",
