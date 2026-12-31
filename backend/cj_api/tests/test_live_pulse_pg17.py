@@ -67,7 +67,8 @@ class TestLivePulsePg17RLSAndRepository(unittest.TestCase):
         pg_bin = _pg17_bindir()
         assert pg_bin is not None
         migrations = migrate.load()
-        self.assertEqual(migrations[-1]['version'], 86)
+        self.assertGreaterEqual(migrations[-1]['version'], 86)
+        self.assertTrue(any(m['version'] == 86 and m['name'] == 'live_pulse' for m in migrations))
 
         with tempfile.TemporaryDirectory(prefix='cj-lp-0086-') as tmpdir, pg_suites.cluster(
             'live_pulse_0086',
