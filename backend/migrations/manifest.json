@@ -690,6 +690,14 @@
       "sha256": "6a41b7ef254121530619d70a344cb5135da588826c11c63f773a53e1f0d66dff",
       "down": "backend/migrations/down/0086_live_pulse.down.sql",
       "down_sha256": "0027711736885de1391137e2a4c14d830ded47a7b7b5e642597b35e9f8b38e11"
+    },
+    {
+      "version": 87,
+      "name": "proactive_2_0",
+      "file": "backend/migrations/0087_proactive_2_0.sql",
+      "sha256": "1bcd807bd4903268fa8b76b4d9f5b32d4aca38b41dbb0ebd33e1c0a351d64f34",
+      "down": "backend/migrations/down/0087_proactive_2_0.down.sql",
+      "down_sha256": "123b7ee8f00da1ce51ec94d555eedefad47b223f5b513c134688f13b597f3a58"
     }
   ]
 }
