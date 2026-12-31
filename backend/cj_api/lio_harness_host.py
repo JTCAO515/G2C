@@ -53,7 +53,9 @@ from .lio_harness.switch import (
 )
 from .lio_v4.answer_block_v2 import (
     AnswerBlockV2ValidationError,
+    NeutralPlaceCandidate,
     build_answer_block_v2_batch,
+    build_neutral_place_carousel_block,
     build_official_only_link_card_for_venue,
     build_place_card_block,
     build_place_object,
@@ -64,6 +66,7 @@ from .lio_v4.answer_block_v2 import (
     encode_answer_block_v2_effect,
     get_default_official_exclusive_guard,
     get_default_place_thumb_registry,
+    place_ref_for_id,
     resolve_authorized_tools,
 )
 from .lio_v4_geo_resolver import get_geo_catalog, resolve_geo_intent
@@ -939,9 +942,41 @@ def _sanitize_ab2_text(text):
     return ' '.join(result.split()).strip()
 
 
+def _ab2_localized_city_label(city_slug_or_key, *, locale):
+    from .lio_v4_geo import CITY_META_BY_KEY, CITY_META_BY_SLUG, normalize_locale as _norm_geo_loc
+    lang = _norm_geo_loc(locale)
+    raw = str(city_slug_or_key or '').strip()
+    if raw:
+        meta = CITY_META_BY_KEY.get(raw) or CITY_META_BY_SLUG.get(raw.lower())
+        if meta is not None:
+            localized = meta.names.get(lang) or meta.names.get('en') or meta.names.get('zh')
+            if isinstance(localized, str) and localized.strip():
+                return localized.strip()
+        return raw
+    return '中国' if lang == 'zh' else 'China'
+
+
+def _ab2_kb_source_label(blk, *, locale):
+    is_zh = str(locale or '').lower().startswith('zh')
+    base = _sanitize_ab2_text(getattr(blk, 'title', '') or '')
+    if not base:
+        return ''
+    tier = str(getattr(blk, 'source_tier', '') or 'S1').upper()
+    checked = _sanitize_ab2_text(getattr(blk, 'checked_on', '') or '')
+    dual = bool(getattr(blk, 'dual_verified', False))
+    badge = (
+        ('双源核验' if is_zh else 'Dual-Verified')
+        if dual else tier
+    )
+    suffix = f' · {badge} ({checked})' if checked else f' · {badge}'
+    max_base = max(12, 96 - len(suffix))
+    return f'{base[:max_base].rstrip()}{suffix}'[:96]
+
+
 def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply_blocks, place_refs,
-                                   geo_resolution, locale, now_utc=None):
+                                   geo_resolution, locale, now_utc=None, grounding_bundle=None):
     """Construct and strictly validate a closed `AnswerBlock.v2` batch for a finished harness turn."""
+    del geo_resolution
     eval_now = now_utc if now_utc is not None else datetime.now(timezone.utc)
     expires_iso = (eval_now + timedelta(hours=24)).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
     seed = f'{binding.scope}:{binding.run_id}:{binding.message_id}'
@@ -971,10 +1006,15 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
         runs=runs,
     ))
 
-    # 2. Place cards (binding 474 bundled PlaceThumbs deterministically when canonical `pl_*` IDs are present).
+    # 2. Place cards / carousel (no `asset is None: continue` drop; no hard single-card `break`).
+    # Emits 1 `place_card` or 2–3-place `place_carousel` with bundled PlaceThumbs when available
+    # and graceful `media: []` fallback across all 3,438 official places in 125 cities.
     thumb_registry = get_default_place_thumb_registry()
+    official_guard = get_default_official_exclusive_guard()
+    geo_registry = None
     place_ids = []
     seen_pids = set()
+    ref_by_pid = {}
     for blk in reply_blocks or ():
         pid = getattr(blk, 'primary_id', None)
         if isinstance(pid, str) and pid.startswith('pl_') and pid not in seen_pids:
@@ -988,16 +1028,53 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
     for place in (place_refs or {}).values():
         if isinstance(place, dict):
             pid = place.get('place_id') or place.get('canonical_id')
+            if isinstance(pid, str) and pid.startswith('pl_'):
+                ref_by_pid.setdefault(pid, place)
+                if pid not in seen_pids:
+                    seen_pids.add(pid)
+                    place_ids.append(pid)
+    if grounding_bundle is not None:
+        for pid in getattr(grounding_bundle, 'place_ids', ()) or ():
             if isinstance(pid, str) and pid.startswith('pl_') and pid not in seen_pids:
                 seen_pids.add(pid)
                 place_ids.append(pid)
+
+    is_zh = str(locale or '').lower().startswith('zh')
+    resolved_places = []
     for pid in place_ids:
+        if len(resolved_places) >= 3:
+            break
         asset = thumb_registry.by_place_id(pid)
-        if asset is None:
-            continue
-        is_zh = str(locale or '').lower().startswith('zh')
-        name = _sanitize_ab2_text(asset.name_zh if is_zh else (asset.name_en or asset.name_zh))[:96] or pid
-        area = _sanitize_ab2_text(asset.city)[:96] or ('中国' if is_zh else 'China')
+        if asset is not None:
+            raw_name = asset.name_zh if is_zh else (asset.name_en or asset.name_zh)
+            raw_area = _ab2_localized_city_label(asset.city, locale=locale)
+        else:
+            if geo_registry is None:
+                try:
+                    from .kb_harness_bridge import get_geo_registry
+                    geo_registry = get_geo_registry()
+                except Exception:
+                    geo_registry = False
+            reg_entity = geo_registry.get(pid) if geo_registry else None
+            if reg_entity is not None:
+                raw_name = reg_entity.localized_name(locale)
+                raw_area = _ab2_localized_city_label(reg_entity.city_key or reg_entity.city_slug, locale=locale)
+            else:
+                ref_entry = ref_by_pid.get(pid)
+                if not isinstance(ref_entry, dict):
+                    continue
+                en_val = ref_entry.get('official_name_en')
+                if isinstance(en_val, dict):
+                    en_val = en_val.get('value')
+                zh_val = ref_entry.get('name_zh') or ref_entry.get('name')
+                raw_name = (zh_val if is_zh else (en_val or zh_val)) or pid
+                raw_area = _ab2_localized_city_label(ref_entry.get('city') or ref_entry.get('district_zh'), locale=locale)
+        name = _sanitize_ab2_text(raw_name)[:96] or pid
+        area = _sanitize_ab2_text(raw_area)[:96] or ('中国' if is_zh else 'China')
+        resolved_places.append((pid, name, area))
+
+    if len(resolved_places) == 1:
+        pid, name, area = resolved_places[0]
         place_obj = build_place_object(
             place_id=pid,
             name=name,
@@ -1014,31 +1091,60 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
             block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'place:{seed}:{pid}')),
             place=place_obj,
         ))
-        break
+    elif len(resolved_places) >= 2:
+        candidates = [
+            NeutralPlaceCandidate(
+                place_id=pid,
+                name=name,
+                area_label=area,
+                is_official=official_guard.match_official_exclusive_id(
+                    place_id=pid, place_ref=place_ref_for_id(pid),
+                ) is not None,
+                traveler_fit_bps=max(5000, 9500 - idx * 500),
+                actions=('focus', 'navigate'),
+            )
+            for idx, (pid, name, area) in enumerate(resolved_places[:3])
+        ]
+        blocks.append(build_neutral_place_carousel_block(
+            block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'carousel:{seed}')),
+            list_id=list_id,
+            candidates=candidates,
+            release='verified_batch',
+            thumb_registry=thumb_registry,
+            max_places=3,
+        ))
 
-    # 3. Official-exclusive & verified source link cards (enforcing ADR-0018 R11).
-    official_guard = get_default_official_exclusive_guard()
+    # 3. Official-exclusive (30/30 ADR-0018 R11) & S1/S2 verified source link cards (strictly filtering S3).
     seen_official = set()
+    seen_source_urls = set()
+
+    def _emit_official_exclusive(excl_id, *, ev_seed):
+        if excl_id is None or excl_id in seen_official or len(seen_official) >= 3:
+            return
+        seen_official.add(excl_id)
+        blocks.append(build_official_only_link_card_for_venue(
+            block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'official:{seed}:{excl_id}')),
+            venue_id=excl_id,
+            evidence_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'evidence:{seed}:{ev_seed}:{excl_id}')),
+            policy_ref=policy_ref,
+            expires_at=expires_iso,
+            locale=locale,
+            official_guard=official_guard,
+        ))
+
     for s_idx, source in enumerate(sources or ()):
         title = getattr(source, 'title', None)
         url = getattr(source, 'url', None)
         key = getattr(source, 'key', f'src-{s_idx}')
         evidence_ref = str(uuid5(_HARNESS_AB2_NAMESPACE, f'evidence:{seed}:{key}:{s_idx}'))
         excl_id = official_guard.match_official_exclusive_id(venue_name=title, destination_url=url)
-        if excl_id is not None and excl_id not in seen_official:
-            seen_official.add(excl_id)
-            blocks.append(build_official_only_link_card_for_venue(
-                block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'official:{seed}:{excl_id}')),
-                venue_id=excl_id,
-                evidence_ref=evidence_ref,
-                policy_ref=policy_ref,
-                expires_at=expires_iso,
-                locale=locale,
-                official_guard=official_guard,
-            ))
-        elif url and title and len(blocks) < 6:
+        if excl_id is not None:
+            _emit_official_exclusive(excl_id, ev_seed=f'src:{key}:{s_idx}')
+        elif url and title and len(blocks) < 8:
+            norm_url = str(url).strip()
             safe_label = _sanitize_ab2_text(title)[:96]
-            if safe_label:
+            if safe_label and norm_url not in seen_source_urls:
+                seen_source_urls.add(norm_url)
                 blocks.append(build_verified_link_card_block(
                     block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'source:{seed}:{s_idx}')),
                     evidence_ref=evidence_ref,
@@ -1049,22 +1155,62 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
                     policy_ref=policy_ref,
                 ))
 
-    # Also emit an official-exclusive verified_link_card if the resolved place itself is one of the 10 venues.
+    # Emit official-exclusive cards for any resolved place across all 30/30 ADR-0018 venues.
     for pid in place_ids:
-        excl_id = official_guard.match_official_exclusive_id(place_id=pid)
-        if excl_id is not None and excl_id not in seen_official:
-            seen_official.add(excl_id)
-            blocks.append(build_official_only_link_card_for_venue(
-                block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'official-place:{seed}:{excl_id}')),
-                venue_id=excl_id,
-                evidence_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'evidence-place:{seed}:{excl_id}')),
-                policy_ref=policy_ref,
+        excl_id = official_guard.match_official_exclusive_id(place_id=pid, place_ref=place_ref_for_id(pid))
+        if excl_id is not None:
+            _emit_official_exclusive(excl_id, ev_seed=f'place:{pid}')
+
+    # Project S1/S2 Domain KB official-exclusive & verified source cards (NEVER S3 community blocks!).
+    if grounding_bundle is not None:
+        for rid in getattr(grounding_bundle, 'rule_ids', ()) or ():
+            excl_id = official_guard.match_official_exclusive_id(venue_id=rid)
+            if excl_id is not None:
+                _emit_official_exclusive(excl_id, ev_seed=f'rule:{rid}')
+
+        kb_source_cards = 0
+        for b_idx, blk in enumerate(getattr(grounding_bundle, 'blocks', ()) or ()):
+            # Strict S1/S2 evidence gate: NEVER project S3 / community_experience as official source cards.
+            is_s1_s2 = bool(
+                getattr(blk, 'is_official', False)
+                and str(getattr(blk, 'source_tier', '')).upper() in ('S1', 'S2')
+                and getattr(blk, 'evidence_level', '') != 'community_experience'
+            )
+            if not is_s1_s2:
+                continue
+            urls = [
+                u.strip() for u in (getattr(blk, 'source_urls', ()) or ())
+                if isinstance(u, str) and u.strip().startswith('https://')
+            ]
+            # Check if this S1/S2 block corresponds to one of the 30 official-exclusive venues.
+            matched_excl = official_guard.match_official_exclusive_id(
+                venue_name=getattr(blk, 'title', None),
+                destination_url=urls[0] if urls else None,
+            )
+            if matched_excl is not None:
+                _emit_official_exclusive(matched_excl, ev_seed=f'kb:{blk.entry_id}')
+                continue
+            if not urls or kb_source_cards >= 3 or len(blocks) >= 12:
+                continue
+            primary_url = urls[0]
+            if primary_url in seen_source_urls:
+                continue
+            safe_label = _ab2_kb_source_label(blk, locale=locale)
+            if not safe_label:
+                continue
+            seen_source_urls.add(primary_url)
+            kb_source_cards += 1
+            blocks.append(build_verified_link_card_block(
+                block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'kb-source:{seed}:{blk.entry_id}:{b_idx}')),
+                evidence_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'kb-evidence:{seed}:{blk.entry_id}')),
+                target_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'kb-target:{blk.entry_id}:{primary_url}')),
+                scope='source',
+                label=safe_label,
                 expires_at=expires_iso,
-                locale=locale,
-                official_guard=official_guard,
+                policy_ref=policy_ref,
             ))
 
-    # 4. Authorized tool chips (closed 22-tool matrix).
+    # 4. Authorized tool chips (closed 22-tool matrix, max 3 chips).
     auth_tools = resolve_authorized_tools()
     tool_entries = []
     seen_tools = set()
@@ -1081,6 +1227,14 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
         elif getattr(card, 'kind', None) == 'local_help' and 'local-support' in auth_tools and 'local-support' not in seen_tools:
             seen_tools.add('local-support')
             tool_entries.append(('local-support', None))
+    if grounding_bundle is not None and len(tool_entries) < 3:
+        from .kb_harness_bridge import map_grounding_tools
+        for tool_id in map_grounding_tools(grounding_bundle, max_tools=3):
+            if tool_id in auth_tools and tool_id not in seen_tools:
+                seen_tools.add(tool_id)
+                tool_entries.append((tool_id, None))
+                if len(tool_entries) >= 3:
+                    break
     if tool_entries:
         blocks.append(build_tool_action_strip_block(
             block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'tools:{seed}')),
@@ -1843,6 +1997,7 @@ class HarnessDispatch:
                     geo_resolution=geo_resolution,
                     locale=locale,
                     now_utc=ab2_now,
+                    grounding_bundle=getattr(result, 'grounding_bundle', None),
                 )
                 if ab2_batch is not None:
                     encoded_ab2 = encode_answer_block_v2_effect(
