@@ -1550,8 +1550,8 @@ def _validate_explicit_domains(domains: Any) -> tuple[str, ...]:
 
 
 # ---------------------------------------------------------------------------
-# On-demand cached lightweight inverted index (pure `domain_kb_grounding.py` side)
-# Keyed on `(resolved_root, corpus_sha256)` — zero mutation of `domain_knowledge.py`.
+# On-demand cached lightweight grounding safety overlay sharing `domain_knowledge`'s
+# compact BM25F inverted index (eliminates duplicate posting sets & cuts >140 MiB RSS).
 # ---------------------------------------------------------------------------
 
 _INVERTED_INDEX_CACHE_MAX = 8
@@ -1561,15 +1561,9 @@ _INVERTED_INDEX_CACHE: dict[tuple[str, str], '_GroundInvertedIndex'] = {}
 @dataclass(frozen=True)
 class _GroundInvertedIndex:
     corpus_sha256: str
+    kb: dk.DomainKnowledgeBase
+    search_index: dk._CompactSearchIndex
     entries: tuple[dk.IndexedEntry, ...]
-    all_indices: frozenset[int]
-    by_domain: Mapping[str, frozenset[int]]
-    by_city: Mapping[str, frozenset[int]]
-    ascii_title: Mapping[str, frozenset[int]]
-    ascii_meta: Mapping[str, frozenset[int]]
-    ascii_summary: Mapping[str, frozenset[int]]
-    ascii_body: Mapping[str, frozenset[int]]
-    cjk_bigram_postings: Mapping[str, frozenset[int]]
     entry_is_official: tuple[bool, ...]
     entry_tier_rank: tuple[int, ...]
     entry_conf_rank: tuple[int, ...]
@@ -1577,6 +1571,9 @@ class _GroundInvertedIndex:
     entry_is_allergen: tuple[bool, ...]
     entry_is_nonclinical: tuple[bool, ...]
     entry_is_consular: tuple[bool, ...]
+    allergen_mask: int
+    nonclinical_mask: int
+    consular_mask: int
 
 
 def clear_grounding_index_cache() -> None:
@@ -1594,82 +1591,54 @@ def _detect_consular_entry(rec: dk.IndexedEntry) -> bool:
 
 
 def _build_inverted_index(kb: dk.DomainKnowledgeBase) -> _GroundInvertedIndex:
-    dom_map: dict[str, list[int]] = {}
-    city_map: dict[str, list[int]] = {}
-    ascii_title_map: dict[str, list[int]] = {}
-    ascii_meta_map: dict[str, list[int]] = {}
-    ascii_summary_map: dict[str, list[int]] = {}
-    ascii_body_map: dict[str, list[int]] = {}
-    cjk_map: dict[str, list[int]] = {}
-
-    is_official_list: list[bool] = []
-    tier_rank_list: list[int] = []
-    conf_rank_list: list[int] = []
+    sidx = dk._get_search_index(kb)
     auth_bonus_list: list[float] = []
     allergen_list: list[bool] = []
     nonclinical_list: list[bool] = []
     consular_list: list[bool] = []
+    allergen_mask = 0
+    nonclinical_mask = 0
+    consular_mask = 0
 
     for idx, rec in enumerate(kb.entries):
-        for dom_key in {rec.domain_dir, rec.pack_domain, rec.entry_domain}:
-            if dom_key:
-                dom_map.setdefault(dom_key, []).append(idx)
-        for city_key in rec.cities_canonical:
-            city_map.setdefault(city_key, []).append(idx)
-        for tok in rec.title_tokens:
-            ascii_title_map.setdefault(tok, []).append(idx)
-        for tok in rec.meta_tokens:
-            ascii_meta_map.setdefault(tok, []).append(idx)
-        for tok in rec.summary_tokens:
-            ascii_summary_map.setdefault(tok, []).append(idx)
-        for tok in rec.body_tokens:
-            ascii_body_map.setdefault(tok, []).append(idx)
-
-        bigrams: set[str] = set()
-        for blob in (rec.title_blob, rec.meta_blob, rec.summary_blob, rec.body_blob):
-            for run in dk._CJK_RUN_RE.findall(blob):
-                n = len(run)
-                if n >= 2:
-                    for i in range(n - 1):
-                        bigrams.add(run[i : i + 2])
-        for bg in bigrams:
-            cjk_map.setdefault(bg, []).append(idx)
-
-        is_off = rec.evidence_level == 'official_fact'
-        tier_rank = dk._TIER_RANK.get(rec.source_tier, 0)
-        conf_rank = dk._CONFIDENCE_RANK.get(rec.confidence, 0)
-        is_official_list.append(is_off)
-        tier_rank_list.append(tier_rank)
-        conf_rank_list.append(conf_rank)
-        auth_bonus_list.append((6.0 if is_off else 0.0) + (tier_rank * 0.5))
+        bit = 1 << idx
+        is_off = sidx.entry_is_official[idx]
+        tier_rank = sidx.entry_tier_rank[idx]
+        auth_bonus_list.append((0.6 if is_off else 0.0) + (tier_rank * 0.1))
 
         raw_with_meta = {
             **rec.raw_entry,
             'domain_dir': rec.domain_dir,
             'source_file': rec.source_file,
         }
-        allergen_list.append(_detect_allergen_disclaimer(raw_with_meta))
-        nonclinical_list.append(_detect_nonclinical_boundary(raw_with_meta)[0])
-        consular_list.append(_detect_consular_entry(rec))
+        is_al = _detect_allergen_disclaimer(raw_with_meta)
+        is_nc = _detect_nonclinical_boundary(raw_with_meta)[0]
+        is_co = _detect_consular_entry(rec)
+        allergen_list.append(is_al)
+        nonclinical_list.append(is_nc)
+        consular_list.append(is_co)
+        if is_al:
+            allergen_mask |= bit
+        if is_nc:
+            nonclinical_mask |= bit
+        if is_co:
+            consular_mask |= bit
 
     return _GroundInvertedIndex(
         corpus_sha256=kb.corpus_sha256,
+        kb=kb,
+        search_index=sidx,
         entries=kb.entries,
-        all_indices=frozenset(range(len(kb.entries))),
-        by_domain=MappingProxyType({k: frozenset(v) for k, v in dom_map.items()}),
-        by_city=MappingProxyType({k: frozenset(v) for k, v in city_map.items()}),
-        ascii_title=MappingProxyType({k: frozenset(v) for k, v in ascii_title_map.items()}),
-        ascii_meta=MappingProxyType({k: frozenset(v) for k, v in ascii_meta_map.items()}),
-        ascii_summary=MappingProxyType({k: frozenset(v) for k, v in ascii_summary_map.items()}),
-        ascii_body=MappingProxyType({k: frozenset(v) for k, v in ascii_body_map.items()}),
-        cjk_bigram_postings=MappingProxyType({k: frozenset(v) for k, v in cjk_map.items()}),
-        entry_is_official=tuple(is_official_list),
-        entry_tier_rank=tuple(tier_rank_list),
-        entry_conf_rank=tuple(conf_rank_list),
+        entry_is_official=sidx.entry_is_official,
+        entry_tier_rank=sidx.entry_tier_rank,
+        entry_conf_rank=sidx.entry_conf_rank,
         entry_authority_bonus=tuple(auth_bonus_list),
         entry_is_allergen=tuple(allergen_list),
         entry_is_nonclinical=tuple(nonclinical_list),
         entry_is_consular=tuple(consular_list),
+        allergen_mask=allergen_mask,
+        nonclinical_mask=nonclinical_mask,
+        consular_mask=consular_mask,
     )
 
 
@@ -1687,167 +1656,14 @@ def _get_inverted_index(root: str | Path | None) -> _GroundInvertedIndex:
     return inv
 
 
-def _resolve_city_sets(inv: _GroundInvertedIndex, city_filter: str) -> tuple[frozenset[int], frozenset[int]]:
-    raw = re.sub(r'\s+', ' ', city_filter.strip()).casefold()
-    region_key = raw.replace('-', '_').replace(' ', '_')
-    if raw in dk._REGION_CITY_SETS:
-        target_cities = dk._REGION_CITY_SETS[raw]
-    elif region_key in dk._REGION_CITY_SETS:
-        target_cities = dk._REGION_CITY_SETS[region_key]
-    else:
-        target_cities = frozenset((dk._normalize_city_key(raw),))
-
-    exact_set: set[int] = set()
-    for c in target_cities:
-        exact_set.update(inv.by_city.get(c, ()))
-    nationwide_set = inv.by_city.get(dk._NATIONWIDE_CANONICAL, frozenset())
-    return frozenset(exact_set), nationwide_set
-
-
-def _score_inverted_query(
-    inv: _GroundInvertedIndex,
-    normalized_query: str,
-    phrase_pattern: re.Pattern[str] | None,
-    ascii_terms: tuple[str, ...],
-    cjk_terms: tuple[str, ...],
-    *,
-    scope_indices: frozenset[int] | None,
-    as_of: date,
-    include_expired: bool,
-) -> dict[int, float]:
-    """Compute exact `domain_knowledge._score_query()` scores via term-at-a-time inverted accumulation.
-
-    Produces mathematically identical relevance scores to a full linear scan while avoiding O(N*T)
-    variant recomputation and regex phrase scans on non-matching entries.
-    """
-    if not normalized_query or (not ascii_terms and not cjk_terms):
-        return {}
-
-    scores: dict[int, float] = {}
-    matched_counts: dict[int, int] = {}
-    total_terms = len(ascii_terms) + len(cjk_terms)
-    entries = inv.entries
-
-    def _union_field(postings_map: Mapping[str, frozenset[int]], variants: tuple[str, ...]) -> set[int]:
-        out: set[int] = set()
-        for v in variants:
-            p = postings_map.get(v)
-            if p:
-                out.update(p)
-        if scope_indices is not None and out:
-            out.intersection_update(scope_indices)
-        return out
-
-    # 1. Term-at-a-time ASCII field accumulation (computes variants ONCE per term).
-    for term in ascii_terms:
-        variants = dk._ascii_token_variants(term)
-        weight = 1.5 if len(term) >= 3 else 1.0
-        t_hits = _union_field(inv.ascii_title, variants)
-        m_hits = _union_field(inv.ascii_meta, variants)
-        s_hits = _union_field(inv.ascii_summary, variants)
-        b_hits = _union_field(inv.ascii_body, variants)
-
-        if not (t_hits or m_hits or s_hits or b_hits):
-            continue
-
-        if t_hits:
-            w = 7.0 * weight
-            for idx in t_hits:
-                scores[idx] = scores.get(idx, 0.0) + w
-        if m_hits:
-            w = 4.5 * weight
-            for idx in m_hits:
-                scores[idx] = scores.get(idx, 0.0) + w
-        if s_hits:
-            w = 4.0 * weight
-            for idx in s_hits:
-                scores[idx] = scores.get(idx, 0.0) + w
-        if b_hits:
-            w = 2.0 * weight
-            for idx in b_hits:
-                scores[idx] = scores.get(idx, 0.0) + w
-
-        any_hit = t_hits | m_hits | s_hits | b_hits
-        for idx in any_hit:
-            matched_counts[idx] = matched_counts.get(idx, 0) + 1
-
-    # 2. Term-at-a-time CJK accumulation via bigram posting intersections.
-    for term in cjk_terms:
-        n = len(term)
-        if n == 2:
-            raw_post = inv.cjk_bigram_postings.get(term)
-            if not raw_post:
-                continue
-            cand = (raw_post & scope_indices) if scope_indices is not None else raw_post
-        elif n > 2:
-            cand_set: set[int] | None = None
-            for i in range(n - 1):
-                p = inv.cjk_bigram_postings.get(term[i : i + 2])
-                if not p:
-                    cand_set = None
-                    break
-                if cand_set is None:
-                    cand_set = set(p) if scope_indices is None else set(p & scope_indices)
-                else:
-                    cand_set.intersection_update(p)
-                if not cand_set:
-                    break
-            if not cand_set:
-                continue
-            cand = cand_set
-        else:
-            cand = inv.all_indices if scope_indices is None else scope_indices
-
-        weight = 1.5 if n >= 3 else 1.0
-        for idx in cand:
-            rec = entries[idx]
-            add = 0.0
-            if term in rec.title_blob:
-                add += 7.0 * weight
-            if term in rec.meta_blob:
-                add += 4.5 * weight
-            if term in rec.summary_blob:
-                add += 4.0 * weight
-            if term in rec.body_blob:
-                add += 2.0 * weight
-            if add > 0.0:
-                scores[idx] = scores.get(idx, 0.0) + add
-                matched_counts[idx] = matched_counts.get(idx, 0) + 1
-
-    if not scores:
-        return {}
-
-    # 3. Filter expired entries once & add coverage + exact phrase bonus ONLY where all terms matched.
-    final_scores: dict[int, float] = {}
-    for idx, sc in scores.items():
-        rec = entries[idx]
-        if not include_expired and as_of >= rec.expires_on:
-            continue
-        mc = matched_counts.get(idx, 0)
-        if mc > 0:
-            sc += (mc / total_terms) * 10.0
-        if mc == total_terms:
-            if phrase_pattern is not None:
-                if phrase_pattern.search(rec.title_blob):
-                    sc += 30.0
-                if phrase_pattern.search(rec.meta_blob):
-                    sc += 18.0
-                if phrase_pattern.search(rec.summary_blob):
-                    sc += 16.0
-                if phrase_pattern.search(rec.body_blob):
-                    sc += 8.0
-            elif cjk_terms:
-                if normalized_query in rec.title_blob:
-                    sc += 30.0
-                if normalized_query in rec.meta_blob:
-                    sc += 18.0
-                if normalized_query in rec.summary_blob:
-                    sc += 16.0
-                if normalized_query in rec.body_blob:
-                    sc += 8.0
-        if sc > 0.0:
-            final_scores[idx] = sc
-    return final_scores
+def _safety_kind_mask(inv: _GroundInvertedIndex, kind: str) -> int:
+    if kind == 'allergen_safety':
+        return inv.allergen_mask
+    if kind == 'medical_emergency':
+        return inv.nonclinical_mask
+    if kind == 'consular_emergency':
+        return inv.consular_mask
+    return 0
 
 
 def _entry_matches_safety_kind(inv: _GroundInvertedIndex, idx: int, kind: str) -> bool:
@@ -1876,38 +1692,38 @@ def _merge_candidates(
     is_flood_query: bool = False,
     max_entries: int = DEFAULT_MAX_ENTRIES,
 ) -> list[tuple[float, dict[str, Any]]]:
-    """Single-pass inverted-index retrieval with deterministic ranking and reserved safety quota."""
+    """Single-pass compact BM25F multilingual retrieval with deterministic ranking and reserved safety quota."""
     inv = _get_inverted_index(root)
+    sidx = inv.search_index
 
-    # Pre-resolve domain and city posting sets once per call.
-    domain_sets: dict[str, frozenset[int]] = {}
-    target_union: set[int] = set()
+    # Pre-resolve domain and city bitmasks once per call.
+    domain_masks: dict[str, int] = {}
+    target_union_mask = 0
     for dom in target_domains:
-        dset = inv.by_domain.get(dom, frozenset())
-        domain_sets[dom] = dset
-        target_union.update(dset)
-    target_union_frozen = frozenset(target_union)
+        dmask = sidx.by_domain_mask.get(dom, 0)
+        domain_masks[dom] = dmask
+        target_union_mask |= dmask
 
-    city_exact: frozenset[int] = frozenset()
-    city_nw: frozenset[int] = frozenset()
+    city_exact_mask = 0
+    city_nw_mask = 0
     if city_hint is not None:
-        city_exact, city_nw = _resolve_city_sets(inv, city_hint)
-        city_allowed = city_exact | city_nw
+        city_exact_mask, city_nw_mask = dk._resolve_city_masks(sidx, city_hint)
+        city_allowed_mask = city_exact_mask | city_nw_mask
     else:
-        city_allowed = inv.all_indices
+        city_allowed_mask = sidx.all_mask
 
-    inferred_exact: frozenset[int] = frozenset()
+    inferred_exact_mask = 0
     if city_hint is None and inferred_city is not None:
-        inferred_exact, _ = _resolve_city_sets(inv, inferred_city)
+        inferred_exact_mask, _ = dk._resolve_city_masks(sidx, inferred_city)
 
     # Restrict scope when explicit domains OR flood query (caps CPU & prevents non-routed flood leakage).
     restrict_to_target = explicit_domains or (is_flood_query and bool(target_domains))
     if restrict_to_target:
-        scope_indices: frozenset[int] | None = target_union_frozen & city_allowed
+        scope_mask = target_union_mask & city_allowed_mask
     elif city_hint is not None:
-        scope_indices = city_allowed
+        scope_mask = city_allowed_mask
     else:
-        scope_indices = None
+        scope_mask = sidx.all_mask
 
     best_scores: dict[int, float] = {}
 
@@ -1920,41 +1736,44 @@ def _merge_candidates(
         domains_to_check = target_domains if force_domains is None else force_domains
         if domains_to_check:
             for dom in domains_to_check:
-                dset = domain_sets.get(dom)
-                if dset is None:
-                    dset = inv.by_domain.get(dom, frozenset())
-                    domain_sets[dom] = dset
-                if idx not in dset:
+                dmask = domain_masks.get(dom)
+                if dmask is None:
+                    dmask = sidx.by_domain_mask.get(dom, 0)
+                    domain_masks[dom] = dmask
+                if not ((dmask >> idx) & 1):
                     continue
-                dom_bonus = (9.0 if dom in primary_domains else 2.0) + q_bonus
+                dom_bonus = (
+                    (base_score * 0.12 + 1.5)
+                    if dom in primary_domains
+                    else (base_score * 0.04 + 0.5)
+                ) + q_bonus
                 if city_hint is not None:
-                    if idx in city_exact:
+                    if (city_exact_mask >> idx) & 1:
                         _absorb_idx(idx, base_score + 2.0 + dom_bonus + 3.0)
-                    elif idx in city_nw:
+                    elif (city_nw_mask >> idx) & 1:
                         _absorb_idx(idx, base_score + 0.5 + dom_bonus)
                 else:
                     _absorb_idx(idx, base_score + dom_bonus)
-                    if inferred_exact and idx in inferred_exact:
+                    if inferred_exact_mask and ((inferred_exact_mask >> idx) & 1):
                         _absorb_idx(idx, base_score + 2.0 + dom_bonus + 2.0)
 
         if force_domains is None and not restrict_to_target:
             if city_hint is not None:
-                if idx in city_exact:
+                if (city_exact_mask >> idx) & 1:
                     _absorb_idx(idx, base_score + 2.0 + 2.5 + q_bonus)
-                elif idx in city_nw:
+                elif (city_nw_mask >> idx) & 1:
                     _absorb_idx(idx, base_score + 0.5 + q_bonus)
             else:
                 _absorb_idx(idx, base_score + q_bonus)
-                if inferred_exact and idx in inferred_exact:
+                if inferred_exact_mask and ((inferred_exact_mask >> idx) & 1):
                     _absorb_idx(idx, base_score + 2.0 + 1.0 + q_bonus)
 
     effective_queries: tuple[str | None, ...] = tuple(search_queries) if search_queries else (None,)
 
     for q_idx, q in enumerate(effective_queries):
-        q_bonus = 0.0 if q_idx == 0 else -0.5
+        q_bonus = 0.0 if q_idx == 0 else -0.2
         if q is None or not q.strip():
-            cand_pool = inv.all_indices if scope_indices is None else scope_indices
-            for idx in cand_pool:
+            for idx in dk._iter_set_bits(scope_mask):
                 rec = inv.entries[idx]
                 if not include_expired and as_of >= rec.expires_on:
                     continue
@@ -1962,17 +1781,18 @@ def _merge_candidates(
                 _apply_bonuses(idx, base_score, q_bonus)
             continue
 
-        compiled = dk._compile_query(q.strip())
-        normalized_q, phrase_pat, ascii_terms, cjk_terms = compiled
-        if not normalized_q or (not ascii_terms and not cjk_terms):
+        _, en_terms, zh_terms, soft_cities, phrase_pat, zh_phrase = dk._prepare_bm25_query(q.strip(), sidx)
+        if not en_terms and not zh_terms:
             continue
-        rel_scores = _score_inverted_query(
-            inv,
-            normalized_q,
-            phrase_pat,
-            ascii_terms,
-            cjk_terms,
-            scope_indices=scope_indices,
+        rel_scores = dk._score_bm25f_query(
+            inv.kb,
+            sidx,
+            en_terms=en_terms,
+            zh_terms=zh_terms,
+            scope_mask=scope_mask,
+            phrase_pattern=phrase_pat,
+            zh_phrase=zh_phrase,
+            soft_city_slugs=() if (city_hint is not None or inferred_city is not None) else soft_cities,
             as_of=as_of,
             include_expired=include_expired,
         )
@@ -1988,25 +1808,26 @@ def _merge_candidates(
         for si in safety_intents:
             if not si.focused_query:
                 continue
-            compiled_s = dk._compile_query(si.focused_query)
-            norm_s, phrase_s, ascii_s, cjk_s = compiled_s
-            if not norm_s or (not ascii_s and not cjk_s):
-                continue
-            s_scope: set[int] = set()
+            s_dom_mask = 0
             for dom in si.domains:
-                s_scope.update(inv.by_domain.get(dom, ()))
+                s_dom_mask |= sidx.by_domain_mask.get(dom, 0)
+            s_scope_mask = s_dom_mask & _safety_kind_mask(inv, si.kind)
             if city_hint is not None:
-                s_scope.intersection_update(city_allowed)
-            s_scope_filtered = frozenset(idx for idx in s_scope if _entry_matches_safety_kind(inv, idx, si.kind))
-            if not s_scope_filtered:
+                s_scope_mask &= city_allowed_mask
+            if s_scope_mask == 0:
                 continue
-            s_rel_scores = _score_inverted_query(
-                inv,
-                norm_s,
-                phrase_s,
-                ascii_s,
-                cjk_s,
-                scope_indices=s_scope_filtered,
+            _, en_s, zh_s, soft_s, phrase_s, zh_phrase_s = dk._prepare_bm25_query(si.focused_query, sidx)
+            if not en_s and not zh_s:
+                continue
+            s_rel_scores = dk._score_bm25f_query(
+                inv.kb,
+                sidx,
+                en_terms=en_s,
+                zh_terms=zh_s,
+                scope_mask=s_scope_mask,
+                phrase_pattern=phrase_s,
+                zh_phrase=zh_phrase_s,
+                soft_city_slugs=() if city_hint is not None else soft_s,
                 as_of=as_of,
                 include_expired=include_expired,
             )
@@ -2014,11 +1835,11 @@ def _merge_candidates(
             for idx, rel in s_rel_scores.items():
                 s_score = rel + inv.entry_authority_bonus[idx] + 9.0
                 if city_hint is not None:
-                    if idx in city_exact:
+                    if (city_exact_mask >> idx) & 1:
                         s_score += 5.0
-                    elif idx in city_nw:
+                    elif (city_nw_mask >> idx) & 1:
                         s_score += 0.5
-                elif inferred_exact and idx in inferred_exact:
+                elif inferred_exact_mask and ((inferred_exact_mask >> idx) & 1):
                     s_score += 4.0
                 kind_hits.append((s_score, idx))
                 if is_flood_query or idx not in best_scores:
