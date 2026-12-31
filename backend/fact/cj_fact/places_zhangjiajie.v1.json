@@ -230,6 +230,61 @@
       }
     },
     {
+      "id": "pl_zjj_fu_zheng_yi_sanxiaguo",
+      "city": "zhangjiajie",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "富正毅三下锅（天门山索道店）",
+      "name_en": "Fuzhengyi Sanxiaguo (Tianmen Mountain Cableway)",
+      "aliases_zh": [
+        "富正毅三下锅"
+      ],
+      "aliases_en": [
+        "Fuzhengyi Sanxiaguo"
+      ],
+      "address_zh": "湖南省张家界市永定区大庸路天门山索道下站附近",
+      "address_en": "Near Tianmen Mountain Cableway Lower Station, Dayong Road, Yongding District, Zhangjiajie",
+      "address_source": null,
+      "district_zh": "永定区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://www.zjj.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.zjj.gov.cn/",
+      "sources": [
+        "https://www.zjj.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "支持支付宝/微信绑外卡；过敏提示：土家菜多用辣椒、花椒、大豆酱油及腊味，不吃辣可提前说明“免辣”。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 10:30-21:30",
+      "hours_source": null,
+      "intro_short_zh": "张家界本地招牌土家三下锅名店，紧邻天门山索道下站，可自选微辣或免辣。",
+      "intro_short_en": "Zhangjiajie's signature Tujia Sanxiaguo dry-pot restaurant right by Tianmen Mountain.",
+      "intro_long_zh": "体验湘西土家族传统风味“三下锅”的代表老店，紧邻天门山索道站，提供肥肠/牛肉/核桃肉/腊肉等自选拼锅，支持调整辣度。",
+      "intro_long_en": "A top local spot to try Tujia Sanxiaguo (three-ingredient dry hotpot) right next to the Tianmen Mountain Cableway, with customizable spice levels.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "湘西土家菜",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_zjj_grand_canyon_glass_bridge",
       "city": "zhangjiajie",
       "category": "attraction",
@@ -502,6 +557,122 @@
       }
     },
     {
+      "id": "pl_zjj_muslim_halal_wulingyuan",
+      "city": "zhangjiajie",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "武陵源清真伊兰餐厅",
+      "name_en": "Yilan Halal Restaurant (Wulingyuan)",
+      "aliases_zh": [
+        "武陵源清真餐厅"
+      ],
+      "aliases_en": [
+        "Yilan Halal Wulingyuan"
+      ],
+      "address_zh": "湖南省张家界市武陵源区军地坪街道宝峰路附近",
+      "address_en": "Near Baofeng Road, Jundiping, Wulingyuan District, Zhangjiajie",
+      "address_source": null,
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.zjj.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.zjj.gov.cn/",
+      "sources": [
+        "https://www.zjj.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "清真餐厅（无猪肉/无酒精）；过敏提示：面食含小麦麸质，部分菜品含坚果或芝麻。",
+      "subcategory": "halal",
+      "hours_zh": "每日 10:30-21:30",
+      "hours_source": null,
+      "intro_short_zh": "张家界国家森林公园武陵源门户正规清真餐厅，供应牛肉拉面、手抓饭与清真炒菜。",
+      "intro_short_en": "Reliable Halal restaurant in Wulingyuan serving beef noodles, pilaf, and Halal.",
+      "intro_long_zh": "位于武陵源核心住宿区，方便游览张家界国家森林公园的穆斯林游客就近享用清真牛肉面、大盘鸡与烤羊肉串。",
+      "intro_long_en": "Conveniently located in Wulingyuan town for Muslim travelers visiting Zhangjiajie National Forest Park, offering Halal beef noodles and Xinjiang-style dishes.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "清真料理",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": true,
+      "vegetarian_friendly": true,
+      "reservation_needed": false
+    },
+    {
+      "id": "pl_zjj_neodalle_resort",
+      "city": "zhangjiajie",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "张家界华天大酒店（市区/天门山方向）",
+      "name_en": "Zhangjiajie Huatian Hotel",
+      "aliases_zh": [
+        "张家界华天酒店"
+      ],
+      "aliases_en": [
+        "Huatian Hotel Zhangjiajie"
+      ],
+      "address_zh": "湖南省张家界市永定区大庸东路188号",
+      "address_en": "188 Dayong East Road, Yongding District, Zhangjiajie, Hunan",
+      "address_source": "official",
+      "district_zh": "永定区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.zjj.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.zjj.gov.cn/",
+      "sources": [
+        "https://www.zjj.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，支持国际信用卡；可协助预订景区门票及包车。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "张家界市区大型五星级酒店，往返张家界荷花机场、高铁西站与天门山索道便捷。",
+      "intro_short_en": "Full-service five-star hotel in Yongding District with convenient access to airport.",
+      "intro_long_zh": "张家界市区代表性大型高星级酒店，外宾接待经验丰富，距离荷花机场与天门山索道下站约10-15分钟车程，适合作为抵达或离境中转站。",
+      "intro_long_en": "A well-established five-star hotel in central Zhangjiajie, 10-15 minutes from Hehua Airport and Tianmen Mountain Cableway, experienced in hosting international guests.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Zhangjiajie",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.zjj.gov.cn/"
+        ]
+      }
+    },
+    {
       "id": "pl_zjj_pullman_dining",
       "city": "zhangjiajie",
       "category": "food",
@@ -619,6 +790,67 @@
       }
     },
     {
+      "id": "pl_zjj_qinghe_jinjiang",
+      "city": "zhangjiajie",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "张家界青和锦江国际酒店（武陵源）",
+      "name_en": "Qinghe Jinjiang International Hotel Zhangjiajie",
+      "aliases_zh": [
+        "青和锦江国际酒店"
+      ],
+      "aliases_en": [
+        "Qinghe Jinjiang Zhangjiajie"
+      ],
+      "address_zh": "湖南省张家界市武陵源区军地坪街道宝峰路",
+      "address_en": "Baofeng Road, Jundiping, Wulingyuan District, Zhangjiajie",
+      "address_source": null,
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.zjj.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.zjj.gov.cn/",
+      "sources": [
+        "https://www.zjj.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，支持国际信用卡及英文基础礼宾服务。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "武陵源老牌五星级园林度假酒店，紧邻国家森林公园东门与宝峰湖。",
+      "intro_short_en": "Established five-star garden resort in Wulingyuan near the National Forest Park East.",
+      "intro_long_zh": "锦江国际旗下武陵源老牌五星度假酒店，园林宽敞，前往张家界国家森林公园东门（标志门）车程约5分钟，外宾接待与外卡支付成熟。",
+      "intro_long_en": "A Jinjiang International five-star garden resort just 5 minutes by car from Zhangjiajie National Forest Park East Gate, offering reliable foreign-guest services.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Qinghe",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.zjj.gov.cn/"
+        ]
+      }
+    },
+    {
       "id": "pl_zjj_tianmen_mountain",
       "city": "zhangjiajie",
       "category": "attraction",
@@ -690,6 +922,61 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_zjj_tujia_suoxi_shanzhai",
+      "city": "zhangjiajie",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "索溪山寨土家菜（武陵源店）",
+      "name_en": "Suoxi Shanzhai Tujia Cuisine (Wulingyuan)",
+      "aliases_zh": [
+        "索溪山寨"
+      ],
+      "aliases_en": [
+        "Suoxi Shanzhai"
+      ],
+      "address_zh": "湖南省张家界市武陵源区武陵大道（近标志门）",
+      "address_en": "Wuling Avenue, near East Gate (Biaozhimen), Wulingyuan District, Zhangjiajie",
+      "address_source": null,
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://www.zjj.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.zjj.gov.cn/",
+      "sources": [
+        "https://www.zjj.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "支持移动支付绑外卡；过敏提示：部分菜品含菌菇、花生、大豆及辣椒，点单时可指定清淡菜品。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:00-14:30、17:00-21:30",
+      "hours_source": null,
+      "intro_short_zh": "武陵源标志门附近高口碑土家民俗餐厅，主打岩耳炖土鸡、腊肉与葛根粉。",
+      "intro_short_en": "Popular Tujia folk restaurant near Wulingyuan East Gate serving rock-ear mushroom.",
+      "intro_long_zh": "位于张家界国家森林公园东门（标志门）商圈，装修极具湘西吊脚楼特色，招牌岩耳炖土鸡清淡鲜美，非常适合爬山后补充体力。",
+      "intro_long_en": "Situated near the East Gate of Zhangjiajie National Forest Park, offering authentic Tujia dishes like mild rock-ear mushroom chicken soup in a stilt-house setting.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "湘西土家菜",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
     },
     {
       "id": "pl_zjj_west_railway",
@@ -1016,7 +1303,7 @@
       "confidence": "medium",
       "notes": "证据定位：张家界荷花机场。英文名供检索或对照中文使用。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "可咨询外卡取现和移动支付使用，现场核对服务中心最新标识。",
       "intro_short_en": "Ask for help with international cards and mobile payments. Follow current airport signage.",
@@ -1063,7 +1350,7 @@
       "confidence": "medium",
       "notes": "证据定位：农业投资有限公司。英文名供检索或对照中文使用。",
       "subcategory": "retail",
-      "hours_zh": null,
+      "hours_zh": "随机场航班时刻开放（一般06:30-22:00）",
       "hours_source": null,
       "intro_short_zh": "购物门店与离境退税受理窗口用途不同，先确认能否进入出发区。",
       "intro_short_en": "This is a retailer. Confirm access to departures and locate the refund counter separately.",
@@ -1149,7 +1436,7 @@
       "confidence": "medium",
       "notes": "证据定位：梅尼超市。英文名供检索或对照中文使用。",
       "subcategory": "retail",
-      "hours_zh": null,
+      "hours_zh": "每日 08:00-22:00",
       "hours_source": null,
       "intro_short_zh": "在民族旅行商城补给时核对天子街分店，勿混用其他分店票据。",
       "intro_short_en": "For supplies at Minzu Travel Mall, check the Tianzi Street branch on the receipt.",

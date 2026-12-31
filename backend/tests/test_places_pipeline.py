@@ -765,7 +765,7 @@ def test_batch4_100_cities_server_sync_zero_app_bundle_bloat_and_community_isola
                     assert not re.search(r'\bNo\.?\s*[A-Za-z]?\d', entry['address_en'], re.I), (
                         f'unverified door number in address_en: {city}/{entry["id"]}: {entry["address_en"]}'
                     )
-    assert len(official_ids) == 3438
+    assert len(official_ids) == 3488
     # P1-1: dujiangyan/yangshuo physical duplicates removed in favor of existing chengdu/guilin records.
     for dup_id in (
         'pl_djy_irrigation_system', 'pl_djy_guanxian_ancient_town',
@@ -823,7 +823,7 @@ def test_batch5_codex_115_official_places_46_isolated_and_374_wikidata_cc0_wgs84
     zero ODbL/OSM leakage, zero GCJ-02 impersonation, and 0-diff LioPlaces.v1.json (694 entries)."""
     docs = {doc['city']: doc for doc in validate.validate()[0]}
     all_places = [p for doc in docs.values() for p in doc['places']]
-    assert len(all_places) == 3438
+    assert len(all_places) == 3488
 
     gcj_verified = [p for p in all_places if placelib.coord_status(p) == 'verified']
     wgs84_refs = [p for p in all_places if placelib.has_wgs84_reference_coords(p)]
@@ -831,7 +831,7 @@ def test_batch5_codex_115_official_places_46_isolated_and_374_wikidata_cc0_wgs84
     assert len(gcj_verified) == 636
     assert len(wgs84_refs) >= 677
     assert len(null_locs) <= 2125
-    assert len(gcj_verified) + len(wgs84_refs) + len(null_locs) == 3438
+    assert len(gcj_verified) + len(wgs84_refs) + len(null_locs) == 3488
 
     # Every WGS-84 coordinate must be pure CC0 Wikidata, never ODbL/OSM, and never enable GCJ-02 taxi routing.
     for p in wgs84_refs:
@@ -960,7 +960,7 @@ def test_batch6_wave2_176_official_places_4_isolated_and_218_wikidata_cc0_wgs84(
     docs = {doc['city']: doc for doc in validate.validate()[0]}
     all_places = [p for doc in docs.values() for p in doc['places']]
     by_id = {p['id']: p for p in all_places}
-    assert len(all_places) == 3438
+    assert len(all_places) == 3488
 
     # CC0 Wikidata WGS-84 reference points (677 baseline + Wave A Top-30 CC0 backfill).
     wgs84_refs = [p for p in all_places if placelib.has_wgs84_reference_coords(p)]
@@ -1032,7 +1032,7 @@ def test_batch6_wave2_176_official_places_4_isolated_and_218_wikidata_cc0_wgs84(
 
     # All Wave-2 (12) + Batch-5 (34) + Wave-3 Codex R7 (72) + Batch-8 (53) flagship-city additions are locked in
     # APP_EXCLUDED_IDS so LioPlaces.v1.json stays frozen at 694 entries (0-diff).
-    assert len(generate.APP_EXCLUDED_IDS) == 171
+    assert len(generate.APP_EXCLUDED_IDS) == 221
     app_doc = json.loads(generate.LAYOUT.app_path.read_text(encoding='utf-8'))
     assert len(app_doc['places']) == 694
     assert generate.APP_EXCLUDED_IDS.isdisjoint({p['id'] for p in app_doc['places']})
@@ -1055,7 +1055,7 @@ def test_batch7_wave3_605_official_places_zero_odbl_zero_app_bloat_and_yantai_de
     isolated), growing server library 1,920 -> 2,525 with 0 fabricated coordinates and 0-diff LioPlaces.v1.json (694)."""
     docs = {doc['city']: doc for doc in validate.validate()[0]}
     all_places = [p for doc in docs.values() for p in doc['places']]
-    assert len(all_places) == 3438
+    assert len(all_places) == 3488
 
     r7_places = [p for p in all_places if p['review']['reviewer'] == 'kb-ingest-codex-r7-batch7']
     w3_places = [p for p in all_places if p['review']['reviewer'] == 'kb-ingest-wave3-batch7']
@@ -1102,7 +1102,7 @@ def test_batch8_stock_125_cities_3438_places_677_cc0_and_1920_i18n():
     assert len(docs) == 125
     all_places = [p for doc in docs.values() for p in doc['places']]
     by_id = {p['id']: p for p in all_places}
-    assert len(all_places) == 3438
+    assert len(all_places) == 3488
 
     r17 = [p for p in all_places if p['review']['reviewer'] == 'kb-ingest-codex-r17-batch8']
     w4a = [p for p in all_places if p['review']['reviewer'] == 'kb-ingest-wave4a-batch8']

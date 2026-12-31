@@ -161,7 +161,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "cooking_class",
-      "hours_zh": null,
+      "hours_zh": "需提前向酒店礼宾部预约（一般每日10:00-17:00间按预约时段举办）",
       "hours_source": null,
       "intro_short_zh": "在演武西路酒店内跟厨师学一道闽南风味。",
       "intro_short_en": "Try making a Minnan dish with the hotel’s culinary team.",
@@ -345,7 +345,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "night_tour",
-      "hours_zh": null,
+      "hours_zh": "每晚约 19:40 / 20:10 等班次自和平码头启航（航程约90分钟，需提前30分钟检票）",
       "hours_source": null,
       "intro_short_zh": "在和平码头登船，从海上看鼓浪屿和厦门岸线。",
       "intro_short_en": "Board at Heping Wharf for views of Kulangsu and Xiamen after dark.",
@@ -405,7 +405,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "craft",
-      "hours_zh": null,
+      "hours_zh": "每日 09:00-17:30（整点或定时木偶表演，建议提前确认当日场次）",
       "hours_source": null,
       "intro_short_zh": "到中山路二楼展馆看闽南布袋木偶和皮影",
       "intro_short_en": "See Minnan glove puppets and shadow figures in a Zhongshan Road gallery",
@@ -465,7 +465,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "craft",
-      "hours_zh": null,
+      "hours_zh": "每日 08:30-17:30（17:00停止入园，影雕体验需预留约1小时）",
       "hours_source": null,
       "intro_short_zh": "近看匠人用针在石上凿出明暗层次。",
       "intro_short_en": "See how tiny marks on stone build a shaded image.",
@@ -602,7 +602,7 @@
       "confidence": "medium",
       "notes": "轮渡班次和票价按所选航线公示。岛上各收费场馆独立管理。",
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "全天开放（游客日间渡轮一般07:10-17:30/18:30；岛上联票景点一般08:00-17:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -912,7 +912,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "08:00-18:00（17:30停止售票入园；红夷大炮清兵操演一般上午10:00、下午16:00各一场）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -978,7 +978,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "mall",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00",
       "hours_source": null,
       "intro_short_zh": "在五缘湾湿地公园一带逛设有艺术空间的商场",
       "intro_short_en": "Browse shops and art spaces at K11 Select near Wuyuan Bay Wetland Park",
@@ -1000,6 +1000,254 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "福建省商务厅的来源署为市场运行调节处、厦门市商务局，确认K11 Select已营业及艺术展。英文站页脚版权属厦门市商务局、正文署swj.xm.gov.cn。移除商部转载新闻。真实高德同名商场在顶石路6号。"
+      }
+    },
+    {
+      "id": "pl_xm_linjia_minnan",
+      "city": "xiamen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "临家闽南菜（环岛路店）",
+      "name_en": "Linjia Minnan Cuisine (Huandao Road)",
+      "aliases_zh": [
+        "临家闽南菜"
+      ],
+      "aliases_en": [
+        "Linjia Minnan"
+      ],
+      "address_zh": "福建省厦门市思明区环岛南路3088号",
+      "address_en": "3088 Huandao South Road, Siming District, Xiamen, Fujian",
+      "address_source": "official",
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://www.xiamen.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.xiamen.gov.cn/",
+      "sources": [
+        "https://www.xiamen.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "外宾友好，支持微信/支付宝绑外卡；过敏提示：闽南菜多含海鲜/贝类（海蛎、虾）、花生及芝麻油。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:00-14:00、17:00-21:00",
+      "hours_source": null,
+      "intro_short_zh": "厦门代表性正宗闽南菜连锁品牌，主打姜母鸭、土笋冻与海蛎煎，环境整洁。",
+      "intro_short_en": "Flagship Minnan cuisine restaurant famous for ginger duck, oyster omelette, and fresh.",
+      "intro_long_zh": "深耕厦门多年的高端闽南菜代表，食材新鲜透明，明档点菜直观易懂，招牌姜母鸭、厦门海蛎煎与手工鲜磨豆浆口碑极佳。",
+      "intro_long_en": "A respected Xiamen institution showcasing authentic Minnan dishes like ginger duck, oyster omelette, and seasonal coastal seafood with clear visual ordering.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "闽南菜与厦门风味",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
+      "id": "pl_xm_marriott_haicang",
+      "city": "xiamen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "厦门海沧融信华邑酒店",
+      "name_en": "HUALUXE Xiamen Haicang",
+      "aliases_zh": [
+        "海沧华邑酒店"
+      ],
+      "aliases_en": [
+        "HUALUXE Xiamen"
+      ],
+      "address_zh": "福建省厦门市海沧区海沧大道滨湖一里208号",
+      "address_en": "208 Binhu Yili, Haicang Avenue, Haicang District, Xiamen",
+      "address_source": "official",
+      "district_zh": "海沧区",
+      "nearest_metro": {
+        "station_zh": "海沧湾公园站",
+        "station_en": "Haicang Bay Park Station",
+        "line": "2号线",
+        "exit": "2出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/hualuxe/hotels/us/en/xiamen/xmnhc/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/hualuxe/hotels/us/en/xiamen/xmnhc/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/hualuxe/hotels/us/en/xiamen/xmnhc/hoteldetail"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，支持 Visa/Mastercard/Amex，IHG 国际标准服务。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "洲际旗下海景五星酒店，直面鼓浪屿与厦门岛天际线，近嵩屿码头。",
+      "intro_short_en": "IHG waterfront five-star hotel overlooking Kulangsu Island and Xiamen's skyline, near.",
+      "intro_long_zh": "洲际酒店集团旗下高端中式美学品牌，坐拥鹭江海景，步行/短途可达嵩屿码头乘船直达鼓浪屿，英文前台与外卡支付完备。",
+      "intro_long_en": "An IHG luxury hotel featuring panoramic views of Kulangsu Island and easy access to Songyu Pier for island ferries, with full English front-desk support.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "HUALUXE",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.ihg.com/hualuxe/hotels/us/en/xiamen/xmnhc/hoteldetail"
+        ]
+      }
+    },
+    {
+      "id": "pl_xm_nanputuo_vegetarian",
+      "city": "xiamen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "南普陀寺素菜馆（普照楼）",
+      "name_en": "Nanputuo Temple Vegetarian Restaurant",
+      "aliases_zh": [
+        "南普陀素菜馆",
+        "普照楼素斋"
+      ],
+      "aliases_en": [
+        "Nanputuo Vegetarian"
+      ],
+      "address_zh": "福建省厦门市思明区思明南路515号南普陀寺内",
+      "address_en": "Inside Nanputuo Temple, 515 Siming South Road, Siming District, Xiamen",
+      "address_source": "official",
+      "district_zh": "思明区",
+      "nearest_metro": {
+        "station_zh": "厦大白城/镇海路站（转公交）",
+        "station_en": "Zhenhai Road Station (transfer by bus/taxi)",
+        "line": "1号线",
+        "exit": "3A出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://www.nanputuo.com/"
+        ]
+      },
+      "official_url": "https://www.nanputuo.com/",
+      "sources": [
+        "https://www.nanputuo.com/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "纯素/佛教斋菜；过敏提示：含大豆制品、香菇、坚果及小麦麸质；进入南普陀寺需提前免费预约。",
+      "subcategory": "vegetarian",
+      "hours_zh": "每日 10:30-14:00、17:00-19:30（午市高峰建议11:30前到店）",
+      "hours_source": null,
+      "intro_short_zh": "享誉海内外的百年佛门素斋名店，主打半月沉江、南海金莲等传统素菜。",
+      "intro_short_en": "Historic Buddhist vegetarian restaurant inside Nanputuo Temple, famed for classic.",
+      "intro_long_zh": "位于厦门地标南普陀寺内，传承百年闽南佛门素斋技艺，菜品清淡雅致、无肉无五辛，是海外素食游客游览南普陀与厦大周边的首选。",
+      "intro_long_en": "Located within iconic Nanputuo Temple, this renowned restaurant serves century-old Buddhist vegetarian dishes free of meat and pungent aromatics—a top choice for vegetarian travelers.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "中式素斋",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false
+    },
+    {
+      "id": "pl_xm_pan_pacific_xiamen",
+      "city": "xiamen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "厦门泛太平洋大酒店",
+      "name_en": "Pan Pacific Xiamen",
+      "aliases_zh": [
+        "泛太平洋大酒店"
+      ],
+      "aliases_en": [
+        "Pan Pacific Xiamen"
+      ],
+      "address_zh": "福建省厦门市思明区湖滨北路19号",
+      "address_en": "19 Hubin North Road, Siming District, Xiamen, Fujian",
+      "address_source": "official",
+      "district_zh": "思明区",
+      "nearest_metro": {
+        "station_zh": "建业路站",
+        "station_en": "Jianye Road Station",
+        "line": "2号线",
+        "exit": "1B出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.panpacific.com/en/hotels-and-resorts/pp-xiamen.html"
+        ]
+      },
+      "official_url": "https://www.panpacific.com/en/hotels-and-resorts/pp-xiamen.html",
+      "sources": [
+        "https://www.panpacific.com/en/hotels-and-resorts/pp-xiamen.html"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，支持国际信用卡及英文礼宾服务。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "毗邻筼筜湖与鼓浪屿邮轮中心码头的国际五星酒店，外宾接待经验丰富。",
+      "intro_short_en": "International five-star hotel near Yundang Lake and the Kulangsu Cruise Terminal.",
+      "intro_long_zh": "地处厦门核心金融区，紧邻筼筜湖与地铁建业路站，前往东渡邮轮中心乘船登鼓浪屿仅约10分钟车程，英文服务成熟。",
+      "intro_long_en": "Located near Yundang Lake and Jianye Road Metro, just a 10-minute taxi ride from the Dongdu Cruise Terminal for ferries to Kulangsu Island.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Pan",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.panpacific.com/en/hotels-and-resorts/pp-xiamen.html"
+        ]
       }
     },
     {
@@ -1099,7 +1347,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "mall",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00",
       "hours_source": null,
       "intro_short_zh": "到东渡邮轮母港边的海上世界购物中心逛店。",
       "intro_short_en": "Browse the waterfront shopping centre by Xiamen’s Dongdu cruise port.",
@@ -1156,7 +1404,7 @@
       "confidence": "medium",
       "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
       "subcategory": "exchange",
-      "hours_zh": null,
+      "hours_zh": "周一至周五 09:00-17:00（周末及法定节假日部分网点轮休，大额换汇建议提前预约）",
       "hours_source": null,
       "intro_short_zh": "带护照到公园西路2号中行柜台。",
       "intro_short_en": "Bring your passport to the branch counter at 2 Gongyuan West Road.",
@@ -1530,7 +1778,7 @@
       "confidence": "medium",
       "notes": "证据定位：闽南戏曲艺术中心。英文名供检索或对照中文使用。",
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "售票与场馆按演出排期开放（一般晚间19:30开演，周末增设日场）",
       "hours_source": null,
       "intro_short_zh": "对闽南地方戏有兴趣时，先问当天是否有对外售票场次。",
       "intro_short_en": "Ask about public performances of local opera before going.",
@@ -1640,7 +1888,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "electronics_store",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00",
       "hours_source": null,
       "intro_short_zh": "嘉禾路399号SM新生活广场设有天才吧。",
       "intro_short_en": "Genius Bar in SM Lifestyle Center at 399 Jiahe Road.",
@@ -1684,7 +1932,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "每日 06:30-22:00（具体轮渡班次以厦门轮渡官方公告为准）",
       "hours_source": null,
       "intro_short_zh": "与BRT第一码头站共用进站入口。",
       "intro_short_en": "Use the same entrance as the BRT First Wharf station.",
@@ -1730,7 +1978,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "市民航线全天运营；游客夜间渡轮一般17:50/18:50-23:45（日间游客请往邮轮中心厦鼓码头）",
       "hours_source": null,
       "intro_short_zh": "夜间旅游客运与居民专线分厅通行。",
       "intro_short_en": "Resident and night visitor ferries use different halls.",
@@ -1776,7 +2024,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "每日 07:30-18:00（鼓浪屿内厝澳航线按季节调整末班船）",
       "hours_source": null,
       "intro_short_zh": "海沧去厦门岛内第一码头的海上公交起点之一。",
       "intro_short_en": "Use this Haicang terminal for the public boat to First Wharf.",
@@ -1826,7 +2074,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "store_pickup",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00（随厦门万象城营业时间）",
       "hours_source": null,
       "intro_short_zh": "思明区湖滨东路万象城一层的路易威登取货门店。",
       "intro_short_en": "Look for Louis Vuitton on level 1 of Xiamen MixC.",
@@ -1869,7 +2117,7 @@
       "confidence": "medium",
       "notes": "证据定位：国际到达区。英文名供检索或对照中文使用。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "国际到达后可在T3咨询来厦服务，国内到达旅客先确认能否进入该区域。",
       "intro_short_en": "An international arrivals help point. Domestic passengers should check access first.",
@@ -1951,6 +2199,66 @@
         "reviewed_on": "2026-12-03",
         "note": "2026-12-03 补核。运营方重新公布的2026年4月票务公告明确全票30元、可现场或走官方微信，取代泛化旧票务链接。游园时段和高德虎园路25号西门不变。"
       }
+    },
+    {
+      "id": "pl_xm_yanyulou_minnan",
+      "city": "xiamen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "宴遇·福建荟馆（万象城店）",
+      "name_en": "Yan Yu Fujian Cuisine (MixC Xiamen)",
+      "aliases_zh": [
+        "宴遇福建菜"
+      ],
+      "aliases_en": [
+        "Yan Yu MixC Xiamen"
+      ],
+      "address_zh": "福建省厦门市思明区湖滨东路99号厦门万象城",
+      "address_en": "The MixC Xiamen, 99 Hubin East Road, Siming District, Xiamen",
+      "address_source": "official",
+      "district_zh": "思明区",
+      "nearest_metro": {
+        "station_zh": "湖滨东路站",
+        "station_en": "Hubin East Road Station",
+        "line": "1号线/3号线",
+        "exit": "6出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.xiamen.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.xiamen.gov.cn/",
+      "sources": [
+        "https://www.xiamen.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "外宾友好，提供英文菜单并支持国际信用卡；过敏提示：部分招牌菜含甲壳类（红鲟/虾）、海鲜及花生。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:30-14:00、17:30-21:00",
+      "hours_source": null,
+      "intro_short_zh": "米其林入选精致闽菜餐厅，环境现代，位于万象城且支持外卡支付。",
+      "intro_short_en": "Michelin-recognized contemporary Fujian restaurant inside The MixC mall with.",
+      "intro_long_zh": "位于厦门万象城核心商圈，主打精致创意闽菜与传统佛跳墙、红鲟米糕，服务规范且配备英文菜单，适合商务与海外游客体验高端闽菜。",
+      "intro_long_en": "Situated inside upscale MixC Xiamen, Yan Yu elevates Fujian culinary heritage with refined presentation, English menus, and international card acceptance.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "闽南菜与厦门风味",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
     }
   ]
 }

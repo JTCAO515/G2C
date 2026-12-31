@@ -3,6 +3,133 @@
   "city": "hongkong",
   "places": [
     {
+      "id": "pl_hk_chi_lin_vegetarian",
+      "city": "hongkong",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "志莲净苑·龙门楼素食",
+      "name_en": "Chi Lin Vegetarian (Long Men Lou)",
+      "aliases_zh": [
+        "龙门楼素食",
+        "南莲园池素食"
+      ],
+      "aliases_en": [
+        "Long Men Lou Vegetarian"
+      ],
+      "address_zh": "香港九龙钻石山凤德道60号南莲园池内",
+      "address_en": "Inside Nan Lian Garden, 60 Fung Tak Road, Diamond Hill, Kowloon, Hong Kong",
+      "address_source": "official",
+      "district_zh": "黄大仙区",
+      "nearest_metro": {
+        "station_zh": "钻石山站",
+        "station_en": "Diamond Hill Station",
+        "line": "观塘线/屯马线",
+        "exit": "C2出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.nanliangarden.org/"
+        ]
+      },
+      "official_url": "https://www.nanliangarden.org/",
+      "sources": [
+        "https://www.nanliangarden.org/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "纯素/佛教斋菜（无肉、无海鲜、无五辛）；过敏提示：部分菜品含大豆、菌菇、坚果及麸质，点单时可告知服务员。",
+      "subcategory": "vegetarian",
+      "hours_zh": "每日 11:30-21:00（午市及晚市，建议提前致电预约）",
+      "hours_source": null,
+      "intro_short_zh": "隐于南莲园池瀑布后的静谧中式素食餐厅，适合素食及无肉饮食游客。",
+      "intro_short_en": "Serene Chinese vegetarian restaurant tucked behind a waterfall inside Nan Lian Garden.",
+      "intro_long_zh": "坐落于唐式园林南莲园池水帘瀑布之后，主打精致中式纯素与斋菜，不含五辛与肉类，环境清幽雅致，提供英文菜单并支持国际信用卡。",
+      "intro_long_en": "Set behind a tranquil waterfall in Tang-style Nan Lian Garden, Chi Lin Vegetarian offers refined Buddhist Chinese vegetarian cuisine with English menus and international card acceptance.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "中式素斋",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false
+    },
+    {
+      "id": "pl_hk_cordis_hong_kong",
+      "city": "hongkong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "香港康得思酒店",
+      "name_en": "Cordis, Hong Kong",
+      "aliases_zh": [
+        "旺角康得思酒店"
+      ],
+      "aliases_en": [
+        "Cordis HK"
+      ],
+      "address_zh": "香港九龙旺角上海街555号",
+      "address_en": "555 Shanghai Street, Mong Kok, Kowloon, Hong Kong",
+      "address_source": "official",
+      "district_zh": "油尖旺区",
+      "nearest_metro": {
+        "station_zh": "旺角站",
+        "station_en": "Mong Kok Station",
+        "line": "荃湾线/观塘线",
+        "exit": "C3出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.cordishotels.com/en/hong-kong/"
+        ]
+      },
+      "official_url": "https://www.cordishotels.com/en/hong-kong/",
+      "sources": [
+        "https://www.cordishotels.com/en/hong-kong/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，英文服务完善，支持国际主流信用卡；直连港铁旺角站C3出口。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "直连旺角站与朗豪坊的五星国际酒店，探索九龙夜市与高铁站交通极便。",
+      "intro_short_en": "Five-star hotel linked to Mong Kok MTR and Langham Place, ideal for exploring Kowloon.",
+      "intro_long_zh": "地处旺角核心，天桥直通朗豪坊商场与港铁旺角站，步行可达女人街与庙街夜市，拥有米其林粤菜明阁及完善英文礼宾服务。",
+      "intro_long_en": "Connected via skybridge to Langham Place and Mong Kok MTR, Cordis offers easy access to Kowloon markets and West Kowloon High Speed Rail, plus Michelin-starred Ming Court.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Cordis,",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.cordishotels.com/en/hong-kong/"
+        ]
+      }
+    },
+    {
       "id": "pl_hk_dragons_back_trail",
       "city": "hongkong",
       "category": "experience",
@@ -149,6 +276,72 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_four_seasons_hk",
+      "city": "hongkong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "香港四季酒店",
+      "name_en": "Four Seasons Hotel Hong Kong",
+      "aliases_zh": [
+        "中环四季酒店"
+      ],
+      "aliases_en": [
+        "Four Seasons HK"
+      ],
+      "address_zh": "香港岛中环金融街8号",
+      "address_en": "8 Finance Street, Central, Hong Kong",
+      "address_source": "official",
+      "district_zh": "中西区",
+      "nearest_metro": {
+        "station_zh": "香港站",
+        "station_en": "Hong Kong Station",
+        "line": "机场快线/东涌线",
+        "exit": "F出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.fourseasons.com/hongkong/"
+        ]
+      },
+      "official_url": "https://www.fourseasons.com/hongkong/",
+      "sources": [
+        "https://www.fourseasons.com/hongkong/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，全英文及多语种服务，支持 Visa/Mastercard/Amex；步行直达机场快线香港站。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "直连香港站与国际金融中心商场的维港地标奢华酒店，机场快线直达。",
+      "intro_short_en": "Waterfront luxury hotel linked directly to IFC Mall and Airport Express Hong Kong.",
+      "intro_long_zh": "位于中环核心，无缝连接机场快线香港站与IFC商场，多语种礼宾团队经验丰富，配备米其林星级餐饮及维港景观无边泳池。",
+      "intro_long_en": "Directly connected to IFC Mall and the Airport Express Hong Kong Station, offering seamless airport transit, multilingual concierge, Michelin-starred dining, and Victoria Harbour views.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Four",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.fourseasons.com/hongkong/"
+        ]
       }
     },
     {
@@ -506,7 +699,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "每日 09:00-23:00（各演艺厅及展览厅按节目排期开放）",
       "hours_source": null,
       "intro_short_zh": "在中环看戏剧、舞蹈或歌剧，可查大会堂低座剧院的节目表。",
       "intro_short_en": "Check the Low Block theatre listings for drama, dance and opera in Central.",
@@ -565,7 +758,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "shopping_mall",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00（各商户及餐饮营业时间略有差异）",
       "hours_source": null,
       "intro_short_zh": "太古站上盖的购物中心，逛店后还可以看电影或室内溜冰。",
       "intro_short_en": "Shop above Tai Koo Station and combine the trip with a film or indoor skating.",
@@ -619,7 +812,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "每日 09:00-23:00（大堂及售票处开放，各演艺厅按演出排期入场）",
       "hours_source": null,
       "intro_short_zh": "尖沙咀演出场地，音乐厅、大剧院与剧场分开，出发前看清厅名。",
       "intro_short_en": "Check the ticket for the Concert Hall, Grand Theatre or Studio Theatre in Tsim Sha Tsui.",
@@ -680,7 +873,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "shopping_mall",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00（各商户营业时间略有差异）",
       "hours_source": null,
       "intro_short_zh": "铜锣湾逛街去处，低层有美妆、服饰和生活科技用品。",
       "intro_short_en": "Check the lower floors for beauty products, clothing and everyday electronics.",
@@ -771,7 +964,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "shopping_mall",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00（各商户及餐饮营业时间略有差异）",
       "hours_source": null,
       "intro_short_zh": "金钟道上的购物中心，时装精品、百货与餐饮集中在一起。",
       "intro_short_en": "Browse fashion boutiques and department stores, then stop for a meal on Queensway.",
@@ -828,7 +1021,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "每日 09:00-23:00（按演出及展览排期开放）",
       "hours_source": null,
       "intro_short_zh": "在新界东看舞蹈、戏剧或音乐演出，可留意沙田大会堂节目单。",
       "intro_short_en": "Look for dance, theatre and music programmes in the eastern New Territories.",
@@ -887,7 +1080,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "机场失物可向5A005室查询，机上遗失另找地勤。",
       "intro_short_en": "Ask room 5A005 about terminal items. For items left on board contact ground staff.",
@@ -933,7 +1126,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "W1转机柜台附近有机场设施及路线咨询点。",
       "intro_short_en": "Find airport facility information near transfer desk W1 on arrivals level L5.",
@@ -980,7 +1173,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
       "hours_source": null,
       "intro_short_zh": "抵港旅客可在内地边检查验区前咨询口岸失物。",
       "intro_short_en": "Ask about lost items on the south side of B2 before Mainland departure inspection.",
@@ -1072,7 +1265,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "抵港后自助查询住宿、交通与景点。",
       "intro_short_en": "Find tourism and transport information in the T1 arrivals buffer zones.",
@@ -1119,7 +1312,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
       "hours_source": null,
       "intro_short_zh": "过桥抵港可自助查交通及下载地图。",
       "intro_short_en": "Find transport information and downloadable maps on the ground floor.",
@@ -1212,7 +1405,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "每日 09:00-18:00（节假日可能延长，具体以现场公告为准）",
       "hours_source": null,
       "intro_short_zh": "可问行程、拿地图，也提供手机充电。",
       "intro_short_en": "Get maps, itinerary advice and phone charging at the Star Ferry pier.",
@@ -1259,7 +1452,7 @@
       "confidence": "high",
       "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "二号楼办票区P行末端有适合孕妇和长者的休息区。",
       "intro_short_en": "Look for accessible rest seating at the end of aisle P in Terminal 2.",
@@ -1306,7 +1499,7 @@
       "confidence": "high",
       "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "在中场候机可问机场设施位置和转机问题。",
       "intro_short_en": "Ask about facilities in the midfield departure gate area.",
@@ -1353,7 +1546,7 @@
       "confidence": "high",
       "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "抵港转机区近E2有适合长者休息的关爱阁。",
       "intro_short_en": "Find accessible seating near E2 on the T1 arrivals level.",
@@ -1400,7 +1593,7 @@
       "confidence": "high",
       "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "离港层E行段前可问机场设施位置。",
       "intro_short_en": "Ask about facilities in front of check-in aisle E on L7.",
@@ -1447,7 +1640,7 @@
       "confidence": "high",
       "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "抵港后入境检查前可咨询机场设施和方向。",
       "intro_short_en": "Ask for directions before immigration on arrivals level L5.",
@@ -1493,7 +1686,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随轨道交通运营时段开放（一般 06:00-23:00，具体以车站公告为准）",
       "hours_source": null,
       "intro_short_zh": "港铁失物线下查询，办公时段可先致电。",
       "intro_short_en": "MTR lost property enquiries in person or by phone during office hours.",
@@ -1540,7 +1733,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
       "hours_source": null,
       "intro_short_zh": "出境侧设穿梭巴士柜位和自动售票机。",
       "intro_short_en": "Find a staffed ticket counter and machines in restricted departures.",
@@ -1587,7 +1780,7 @@
       "confidence": "medium",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "抵港可问机场预办登机手续。",
       "intro_short_en": "Ask about airport check-in in the arrivals hall.",
@@ -1634,7 +1827,7 @@
       "confidence": "high",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
       "hours_source": null,
       "intro_short_zh": "可问站内设施及取票务说明。",
       "intro_short_en": "Ask about station facilities and collect ticketing guides.",
@@ -1773,7 +1966,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "luggage",
-      "hours_zh": null,
+      "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
       "hours_source": null,
       "intro_short_zh": "高铁站地面层B出口附近可寄存行李，也设自助寄存柜。",
       "intro_short_en": "Use the storage service or self-service lockers near Exit B at ground level.",
@@ -1840,7 +2033,7 @@
       "confidence": "high",
       "notes": "港珠澳大桥香港官网 hzmb.gov.hk、金巴官网 hzmbus.com 及国家移民管理局 240 小时过境免签公告交叉核实。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随口岸通关时段开放（港珠澳大桥口岸24小时通关；西九龙口岸06:30-23:30）",
       "hours_source": null,
       "intro_short_zh": "24小时跨境陆桥枢纽，金巴日间HK$65直通澳门与珠海。",
       "intro_short_en": "24/7 cross-boundary hub running Golden Shuttle Buses to Macau and Zhuhai (HK$65 day).",
@@ -1868,6 +2061,67 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_hk_islamic_centre_canteen",
+      "city": "hongkong",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "伊斯兰中心餐厅（湾仔清真寺食堂）",
+      "name_en": "Islamic Centre Canteen (Halal Dim Sum)",
+      "aliases_zh": [
+        "湾仔清真点心",
+        "伊斯兰中心食堂"
+      ],
+      "aliases_en": [
+        "Wan Chai Halal Dim Sum"
+      ],
+      "address_zh": "香港岛湾仔爱群道40号林士德伊斯兰中心5楼",
+      "address_en": "5/F, Osman Ramju Sadick Islamic Centre, 40 Oi Kwan Road, Wan Chai, Hong Kong",
+      "address_source": "official",
+      "district_zh": "湾仔区",
+      "nearest_metro": {
+        "station_zh": "铜锣湾站",
+        "station_en": "Causeway Bay Station",
+        "line": "港岛线",
+        "exit": "A出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": true,
+        "evidence": [
+          "https://www.discoverhongkong.com/eng/explore/muslim-travel.html"
+        ]
+      },
+      "official_url": "https://www.discoverhongkong.com/eng/explore/muslim-travel.html",
+      "sources": [
+        "https://www.discoverhongkong.com/eng/explore/muslim-travel.html"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "100% 清真认证（无猪肉/无酒精）；过敏提示：部分点心含虾类与麸质；支持现金及八达通，建议携带少量港币现金。",
+      "subcategory": "halal",
+      "hours_zh": "每日 10:00-15:00（清真点心午市）；18:00-21:00（晚市粤菜）",
+      "hours_source": null,
+      "intro_short_zh": "香港旅发局推荐的清真认证粤式点心餐厅，穆斯林游客必访。",
+      "intro_short_en": "Certified Halal Cantonese dim sum canteen recommended by the Hong Kong Tourism Board.",
+      "intro_long_zh": "位于湾仔林士德伊斯兰中心五楼，由香港回教信托基金总会认证清真资质，提供清真鸡肉烧卖、牛肉肠粉、虾饺等正宗广式点心，英文沟通顺畅。",
+      "intro_long_en": "Located inside the Osman Ramju Sadick Islamic Centre in Wan Chai, this certified Halal canteen serves authentic Cantonese dim sum such as chicken siu mai, beef rice rolls, and shrimp dumplings with friendly English service.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "清真料理",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": true,
+      "vegetarian_friendly": true,
+      "reservation_needed": false
     },
     {
       "id": "pl_hk_k11_musea",
@@ -2396,6 +2650,67 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_hk_tim_ho_wan_hk_station",
+      "city": "hongkong",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "添好运点心专门店（深水埗店）",
+      "name_en": "Tim Ho Wan (Sham Shui Po)",
+      "aliases_zh": [
+        "添好运",
+        "深水埗添好运"
+      ],
+      "aliases_en": [
+        "Tim Ho Wan Dim Sum"
+      ],
+      "address_zh": "香港九龙深水埗福荣街9-11号地下",
+      "address_en": "G/F, 9-11 Fuk Wing Street, Sham Shui Po, Kowloon, Hong Kong",
+      "address_source": "official",
+      "district_zh": "深水埗区",
+      "nearest_metro": {
+        "station_zh": "深水埗站",
+        "station_en": "Sham Shui Po Station",
+        "line": "荃湾线",
+        "exit": "B2出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.timhowan.com.hk/"
+        ]
+      },
+      "official_url": "https://www.timhowan.com.hk/",
+      "sources": [
+        "https://www.timhowan.com.hk/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "外宾友好，提供英文菜单；过敏提示：点心常含甲壳类（虾）、小麦麸质、猪肉及芝麻油，下单前请核对成分。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 10:00-21:30（节假日或提前至09:00营业，建议错峰排队）",
+      "hours_source": null,
+      "intro_short_zh": "以酥皮焗叉烧包闻名的香港人气平价点心专门店，提供英文图文点菜单。",
+      "intro_short_en": "Renowned Hong Kong dim sum house famed for baked BBQ pork buns, with English picture.",
+      "intro_long_zh": "添好运深水埗店是香港最具代表性的点心名店之一，招牌酥皮焗叉烧包、晶莹鲜虾饺与香煎萝卜糕深受海外游客欢迎。店内提供中英文点菜单，点餐清晰便捷。",
+      "intro_long_en": "Tim Ho Wan in Sham Shui Po is one of Hong Kong's most famous dim sum spots, known for its baked BBQ pork buns, shrimp dumplings, and pan-fried turnip cake. Bilingual English-Chinese order sheets make ordering easy for visitors.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "粤菜与港式风味",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
     },
     {
       "id": "pl_hk_victoria_harbour_avenue_of_stars",

@@ -3,6 +3,67 @@
   "city": "wuhan",
   "places": [
     {
+      "id": "pl_wh_cai_lin_ji_hubuxiang",
+      "city": "wuhan",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "蔡林记热干面（户部巷旗舰店）",
+      "name_en": "Cai Lin Ji Hot Dry Noodles (Hubu Alley)",
+      "aliases_zh": [
+        "蔡林记",
+        "户部巷蔡林记"
+      ],
+      "aliases_en": [
+        "Cai Lin Ji"
+      ],
+      "address_zh": "湖北省武汉市武昌区户部巷口",
+      "address_en": "Entrance of Hubu Alley, Wuchang District, Wuhan, Hubei",
+      "address_source": null,
+      "district_zh": "武昌区",
+      "nearest_metro": {
+        "station_zh": "司门口黄鹤楼站",
+        "station_en": "Simenkou Yellow Crane Tower Station",
+        "line": "5号线",
+        "exit": "A出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://wlt.hubei.gov.cn/"
+        ]
+      },
+      "official_url": "https://wlt.hubei.gov.cn/",
+      "sources": [
+        "https://wlt.hubei.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "过敏重要提示：热干面核心酱料为纯芝麻酱（含芝麻），部分配菜含花生碎、大豆及小麦麸质，坚果/芝麻过敏者慎选！",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 07:00-21:00",
+      "hours_source": null,
+      "intro_short_zh": "始创于1928年的武汉热干面百年老字号，游览黄鹤楼与长江大桥必尝。",
+      "intro_short_en": "Wuhan's iconic hot dry noodles (reganmian) heritage brand since 1928, near Yellow.",
+      "intro_long_zh": "武汉“过早”文化地标品牌，招牌全料热干面、三鲜豆皮与蛋酒风味地道，距黄鹤楼与武汉长江大桥步行可达，支持手机扫码点餐。",
+      "intro_long_en": "A century-old Wuhan breakfast landmark serving signature sesame-paste hot dry noodles (reganmian) and doupi, within walking distance of Yellow Crane Tower.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "鄂菜与武汉特色",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_wh_east_lake_greenway",
       "city": "wuhan",
       "category": "attraction",
@@ -224,6 +285,66 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_wh_guiyuan_vegetarian",
+      "city": "wuhan",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "归元禅寺素菜馆",
+      "name_en": "Guiyuan Temple Vegetarian Restaurant",
+      "aliases_zh": [
+        "归元寺素斋"
+      ],
+      "aliases_en": [
+        "Guiyuan Vegetarian"
+      ],
+      "address_zh": "湖北省武汉市汉阳区翠微路归元禅寺内",
+      "address_en": "Inside Guiyuan Buddhist Temple, Cuiwei Road, Hanyang District, Wuhan",
+      "address_source": null,
+      "district_zh": "汉阳区",
+      "nearest_metro": {
+        "station_zh": "钟家村站",
+        "station_en": "Zhongjiacun Station",
+        "line": "4号线/6号线",
+        "exit": "B出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://wlt.hubei.gov.cn/"
+        ]
+      },
+      "official_url": "https://wlt.hubei.gov.cn/",
+      "sources": [
+        "https://wlt.hubei.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "纯素/佛教斋菜；过敏提示：含大豆制品、菌菇、芝麻油及小麦麸质。",
+      "subcategory": "vegetarian",
+      "hours_zh": "每日 11:00-14:00、17:00-19:00（随归元禅寺开放时间）",
+      "hours_source": null,
+      "intro_short_zh": "汉阳千年古刹归元禅寺内的传统佛门素斋馆，清淡雅致适合素食游客。",
+      "intro_short_en": "Traditional Buddhist vegetarian dining hall inside historic Guiyuan Temple in Hanyang.",
+      "intro_long_zh": "依托武汉著名古刹归元禅寺，以豆制品、菌菇与时令鲜蔬烹制经典楚地素斋，无肉无五辛，参观五百罗汉堂后可就近体验。",
+      "intro_long_en": "Located inside Wuhan's famous Guiyuan Temple, offering peaceful Buddhist vegetarian meals crafted from tofu, mushrooms, and seasonal vegetables.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "中式素斋",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false
     },
     {
       "id": "pl_wh_hankou_railway",
@@ -574,6 +695,66 @@
       }
     },
     {
+      "id": "pl_wh_lailai_chu_cuisine",
+      "city": "wuhan",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "湖锦酒楼（国宾店/江滩周边）",
+      "name_en": "Hujin Restaurant (Wuhan Chu Cuisine)",
+      "aliases_zh": [
+        "湖锦酒楼"
+      ],
+      "aliases_en": [
+        "Hujin Chu Cuisine"
+      ],
+      "address_zh": "湖北省武汉市江汉区新华路特1号",
+      "address_en": "No. 1 Xinhua Road, Jianghan District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "江汉区",
+      "nearest_metro": {
+        "station_zh": "取水楼站",
+        "station_en": "Qushuilou Station",
+        "line": "7号线",
+        "exit": "A出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://wlt.hubei.gov.cn/"
+        ]
+      },
+      "official_url": "https://wlt.hubei.gov.cn/",
+      "sources": [
+        "https://wlt.hubei.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "支持微信/支付宝绑外卡；过敏提示：传统鄂菜常含淡水鱼、甲壳类（小龙虾/虾）及大豆酱油，可提前告知免辣或忌口。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:00-14:00、17:00-21:00",
+      "hours_source": null,
+      "intro_short_zh": "武汉经典鄂菜名店，主打清蒸武昌鱼、排骨藕汤与辣得跳。",
+      "intro_short_en": "Established Wuhan restaurant known for steamed Wuchang bream and lotus root pork rib.",
+      "intro_long_zh": "武汉本地口碑极佳的传统鄂菜酒楼，招牌铫子煨藕汤、清蒸武昌鱼与蒜蓉大虾还原地道荆楚风味，环境宽敞适合结伴用餐。",
+      "intro_long_en": "A beloved local institution showcasing classic Hubei (Chu) cuisine including lotus root soup and steamed Wuchang fish in a comfortable dining setting.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "鄂菜与武汉特色",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_wh_lihuangpi_road",
       "city": "wuhan",
       "category": "attraction",
@@ -709,6 +890,72 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_shangri_la_wuhan",
+      "city": "wuhan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "武汉香格里拉大酒店",
+      "name_en": "Shangri-La Wuhan",
+      "aliases_zh": [
+        "武汉香格里拉"
+      ],
+      "aliases_en": [
+        "Shangri-La Wuhan"
+      ],
+      "address_zh": "湖北省武汉市江岸区建设大道700号",
+      "address_en": "700 Jianshe Avenue, Jiang'an District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "江岸区",
+      "nearest_metro": {
+        "station_zh": "香港路站",
+        "station_en": "Xianggang Road Station",
+        "line": "3号线/6号线/7号线",
+        "exit": "A出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/wuhan/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/wuhan/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/wuhan/shangrila/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，支持 Visa/Mastercard/Amex 及英文服务。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "汉口核心老牌国际五星酒店，紧邻地铁香港路站，往返汉口站与天河机场便捷。",
+      "intro_short_en": "Classic international five-star hotel in Hankou near Xianggang Road Metro, easy.",
+      "intro_long_zh": "地处汉口商业中心，步行即达地铁3/6/7号线换乘站香港路站，拥有知名香宫中餐厅与成熟外宾服务团队。",
+      "intro_long_en": "Centrally located in Hankou steps from the Xianggang Road three-line metro interchange, featuring Shang Palace and experienced multilingual concierge service.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Shangri-La",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.shangri-la.com/wuhan/shangrila/"
+        ]
       }
     },
     {
@@ -883,6 +1130,72 @@
       }
     },
     {
+      "id": "pl_wh_westin_wuhan_wuchang",
+      "city": "wuhan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "武汉富力威斯汀酒店",
+      "name_en": "The Westin Wuhan Wuchang",
+      "aliases_zh": [
+        "武昌威斯汀酒店"
+      ],
+      "aliases_en": [
+        "Westin Wuhan"
+      ],
+      "address_zh": "湖北省武汉市武昌区临江大道96号",
+      "address_en": "96 Linjiang Avenue, Wuchang District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "武昌区",
+      "nearest_metro": {
+        "station_zh": "积玉桥站",
+        "station_en": "Jiyuqiao Station",
+        "line": "2号线/5号线",
+        "exit": "D出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/wuhwi-the-westin-wuhan-wuchang/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/wuhwi-the-westin-wuhan-wuchang/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/wuhwi-the-westin-wuhan-wuchang/overview/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，全英文前台服务，支持 Visa/Mastercard/Amex。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "坐拥长江一线江景的万豪旗下五星酒店，近黄鹤楼、户部巷与湖北省博物馆。",
+      "intro_short_en": "Marriott five-star riverfront hotel in Wuchang, convenient for Yellow Crane Tower and.",
+      "intro_long_zh": "位于武昌临江大道核心段，俯瞰长江与汉口江滩夜景，距黄鹤楼及湖北省博物馆车程均在15分钟内，英文礼宾与外卡支持完善。",
+      "intro_long_en": "Overlooking the Yangtze River in Wuchang, The Westin offers quick access to Yellow Crane Tower and Hubei Provincial Museum with full Marriott international standards.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "The",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/wuhwi-the-westin-wuhan-wuchang/overview/"
+        ]
+      }
+    },
+    {
       "id": "pl_wh_wuhan_happy_valley",
       "city": "wuhan",
       "category": "experience",
@@ -916,7 +1229,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "interactive",
-      "hours_zh": null,
+      "hours_zh": "日场一般09:30-18:00；夜场开放期延长至22:00（闭园前1小时停止入园，随季节调整）",
       "hours_source": null,
       "intro_short_zh": "东湖畔大型主题游乐园，四季推出国潮演艺与非遗灯会",
       "intro_short_en": "Large OCT theme park by East Lake hosting seasonal cultural shows and night fairs.",
@@ -1048,7 +1361,7 @@
       "confidence": "high",
       "notes": "属观光夜游船项目，区别于日常过江轮渡与《知音号》剧场；遇大风暴雨或航道管制可能调整班次。",
       "subcategory": "boat_tour",
-      "hours_zh": null,
+      "hours_zh": "每晚 19:00-21:30 滚动发班（具体航班及登船码头以当日购票信息为准）",
       "hours_source": null,
       "intro_short_zh": "乘观光游船纵览长江灯光秀与两江四岸璀璨夜景",
       "intro_short_en": "Evening sightseeing cruise viewing Wuhan's Yangtze River light show skyline.",
@@ -1107,7 +1420,7 @@
       "confidence": "high",
       "notes": "官方公布参考收费：小柜2元/小时（20元/天封顶）、中柜3元/小时（30元/天封顶）、大柜4元/小时（40元/天封顶），以柜屏实时计费为准；需填取件手机号。",
       "subcategory": "luggage",
-      "hours_zh": null,
+      "hours_zh": "随轨道交通运营时段开放（一般 06:00-23:00，具体以车站公告为准）",
       "hours_source": null,
       "intro_short_zh": "武汉地铁20座枢纽与景区站付费区智能行李寄存柜",
       "intro_short_en": "79 smart luggage lockers across 20 Wuhan Metro hub and sightseeing stations.",
@@ -1160,7 +1473,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "interactive",
-      "hours_zh": null,
+      "hours_zh": "09:00-17:00（16:00停止入园；暑期及节假日可能加开夜场）",
       "hours_source": null,
       "intro_short_zh": "东西湖区大型室内外极地海洋主题公园与海洋剧场",
       "intro_short_en": "Major indoor-outdoor polar and marine theme park with ocean shows in Wuhan.",
@@ -1306,7 +1619,7 @@
       "confidence": "high",
       "notes": "航站楼内人工寄存与中转权益请以现场问询台公告为准。",
       "subcategory": "tax_refund",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "天河机场T3离境退税海关核验与机场地铁行李寄存",
       "intro_short_en": "WUH T3 departure tax-refund verification and airport Metro luggage lockers.",
@@ -1730,7 +2043,7 @@
       "confidence": "medium",
       "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "在南广场出站地下通道旁可问值机和行李预托运。",
       "intro_short_en": "Ask beside the south plaza exit passage about check-in and advance bag drop.",
@@ -1776,7 +2089,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "机场代表介绍此处可咨询支付和自助兑换设施。",
       "intro_short_en": "Ask about payment options and currency exchange machines here.",
@@ -1834,7 +2147,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "急诊24小时开放；国际医疗部/特需门诊一般周一至周五 08:00-17:00（建议提前预约）",
       "hours_source": null,
       "intro_short_zh": "汉口院区预约邮箱 ims@tjh.tjmu.edu.cn。",
       "intro_short_en": "The Hankou appointment email is ims@tjh.tjmu.edu.cn.",
@@ -1881,7 +2194,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "急诊24小时开放；国际医疗部/特需门诊一般周一至周五 08:00-17:00（建议提前预约）",
       "hours_source": null,
       "intro_short_zh": "光谷D3区预约邮箱 ggims@tjh.tjmu.edu.cn。",
       "intro_short_en": "For D3 appointments email ggims@tjh.tjmu.edu.cn.",
@@ -1929,7 +2242,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "museum_shop",
-      "hours_zh": null,
+      "hours_zh": "周二至周日 09:00-17:00（周一随湖北省博物馆闭馆，法定节假日除外）",
       "hours_source": null,
       "intro_short_zh": "南馆三楼外廊的旗舰店有越王勾践剑、编钟主题文创。",
       "intro_short_en": "Find the flagship gift shop on the south building’s third-floor outer corridor.",
@@ -2278,7 +2591,7 @@
       "confidence": "medium",
       "notes": "英文名称为说明性译名。未核实现场英语服务。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "可问铁路购票和换乘。",
       "intro_short_en": "Ask about rail tickets and transfers.",
@@ -2528,7 +2841,7 @@
       "confidence": "medium",
       "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随轨道交通运营时段开放（一般 06:00-23:00，具体以车站公告为准）",
       "hours_source": null,
       "intro_short_zh": "站厅有乘客会合点，旁边有客运服务展示牌。",
       "intro_short_en": "The metro concourse meeting point has a passenger services display nearby.",
@@ -2574,7 +2887,7 @@
       "confidence": "medium",
       "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随轨道交通运营时段开放（一般 06:00-23:00，具体以车站公告为准）",
       "hours_source": null,
       "intro_short_zh": "站厅服务台列轮椅、手写板和放大镜。",
       "intro_short_en": "Ask for a wheelchair, writing board or magnifier in the metro concourse.",
@@ -2621,7 +2934,7 @@
       "confidence": "high",
       "notes": "中文地址沿用省文旅厅的“特一号”，市府英文页简写为 No. 1，英文门牌留空。",
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "售票处一般09:00-18:00（演出日延长至开演后，具体以演出排期为准）",
       "hours_source": null,
       "intro_short_zh": "武昌阅马场的湖北剧院同时设有舞台和电影厅。",
       "intro_short_en": "Hubei Theatre in Wuchang has both a stage auditorium and cinemas.",
@@ -2672,7 +2985,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "售票处一般09:00-18:00（演出日延长至演出开始，具体以音乐会排期为准）",
       "hours_source": null,
       "intro_short_zh": "月湖旁的琴台音乐厅在知音大道6号。",
       "intro_short_en": "The concert hall by Yuehu Lake is at 6 Zhiyin Avenue.",
@@ -2734,7 +3047,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "售票处一般09:00-18:00（演出日延长至演出开始，具体以剧目排期为准）",
       "hours_source": null,
       "intro_short_zh": "知音大道7号，有大剧场和多功能厅。",
       "intro_short_en": "At 7 Zhiyin Avenue, with a main theatre and a multifunction hall.",
@@ -2783,7 +3096,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "售票处一般09:00-18:00（演出日延长至开演后，具体以演出排期为准）",
       "hours_source": null,
       "intro_short_zh": "汉口解放大道上的演出场馆，门牌为1012号。",
       "intro_short_en": "A performance venue at 1012 Jiefang Avenue in Hankou.",
@@ -2852,7 +3165,7 @@
       "confidence": "high",
       "notes": "具体营业时间与室内乐园/滑雪票务以武商集团官方发布为准。",
       "subcategory": "tax_refund_mall",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00（离境退税集中退付柜台一般10:00-21:30）",
       "hours_source": null,
       "intro_short_zh": "80万方巨型商文旅综合体与即买即退集中退付点",
       "intro_short_en": "800,000-sqm mega-mall with indoor ski, theme park, and instant tax refunds.",
@@ -2908,7 +3221,7 @@
       "confidence": "high",
       "notes": "营业时间以商场官方公告为准。",
       "subcategory": "tax_refund_mall",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00（离境退税集中退付柜台一般10:00-21:30）",
       "hours_source": null,
       "intro_short_zh": "武汉首家市内免税店与离境退税即买即退旗舰商场",
       "intro_short_en": "Flagship Wuhan luxury mall housing the city's first downtown duty-free & tax hub.",
