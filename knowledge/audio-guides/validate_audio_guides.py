@@ -50,6 +50,8 @@ ALL_CITIES: tuple[str, ...] = (
     "zhangjiajie",
     "lijiang",
     "harbin",
+    "qingdao",
+    "sanya",
 )
 
 CITY_MINIMUMS = {
@@ -68,6 +70,8 @@ CITY_MINIMUMS = {
     "zhangjiajie": {"tours": 2, "waypoints": 16},
     "lijiang": {"tours": 2, "waypoints": 16},
     "harbin": {"tours": 2, "waypoints": 16},
+    "qingdao": {"tours": 1, "waypoints": 6},
+    "sanya": {"tours": 1, "waypoints": 6},
 }
 
 I18N_SIDECAR_LANGS: tuple[str, ...] = ("de", "es", "fr", "ja", "ko", "ru")
@@ -105,6 +109,13 @@ I18N_SIDECAR_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "tour_zjj_yuanjiajie_tianzishan",
             "tour_lj_dayan_unesco_mufu",
             "tour_hrb_central_street_sophia",
+        ),
+    ),
+    (
+        "audio-waved2-qdsy",
+        (
+            "tour_qd_old_town_coast",
+            "tour_sy_tropical_coast_culture",
         ),
     ),
 )
@@ -185,10 +196,10 @@ REQUIRED_WAYPOINT_FIELDS = (
 
 HTTPS_URL_RE = re.compile(r"^https://[^\s/$.?#][^\s]*$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-WAYPOINT_ID_RE = re.compile(r"^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb)_[a-z0-9]+_[0-9]{2}$")
-TOUR_ID_RE = re.compile(r"^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb)_[a-z0-9_]+$")
+WAYPOINT_ID_RE = re.compile(r"^wp_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|qd|sy)_[a-z0-9]+_[0-9]{2}$")
+TOUR_ID_RE = re.compile(r"^tour_(bj|sh|xa|cd|gz|hz|su|cq|gl|hk|mo|nj|zjj|lj|hrb|qd|sy)_[a-z0-9_]+$")
 ENTRY_ID_RE = re.compile(
-    r"^audio_guides\.(beijing|shanghai|xian|chengdu|guangzhou|hangzhou|suzhou|chongqing|guilin|hongkong|macau|nanjing|zhangjiajie|lijiang|harbin)\.[a-z0-9_]+\.[0-9]{2}_[a-z0-9_]+$"
+    r"^audio_guides\.(beijing|shanghai|xian|chengdu|guangzhou|hangzhou|suzhou|chongqing|guilin|hongkong|macau|nanjing|zhangjiajie|lijiang|harbin|qingdao|sanya)\.[a-z0-9_]+\.[0-9]{2}_[a-z0-9_]+$"
 )
 WIKIDATA_SRC_RE = re.compile(r"^wikidata:Q\d+$")
 

@@ -1,0 +1,527 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb33-audio-guide-sanya",
+  "city": "sanya",
+  "city_zh": "三亚",
+  "city_en": "Sanya",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide created for Go2China. Scenic area admission tickets, island ferry passes, and park shuttle fares are NOT included, and zero third-party partner or commission links appear in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含任何景区门票、轮渡船票或园内观光车票，严格遵守商业中立原则，零合作返佣及第三方购票外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_sy_tropical_coast_culture",
+      "city": "sanya",
+      "title_zh": "三亚热带海湾与山海文化线：鹿回头、大东海、亚龙湾至南山",
+      "title_en": "Sanya Tropical Bays, Rainforest & Coastal Culture Trail",
+      "subtitle_zh": "从黎族传说发源地鹿回头山顶全景启程，串联大东海、亚龙湾洁白沙滩与热带天堂森林公园，远眺海棠湾国家海岸与蜈支洲岛珊瑚海，最终抵达南山文化旅游区",
+      "subtitle_en": "Explore Sanya's southern coast from Luhuitou's Li legend overlook and Dadonghai Bay to Yalong Bay's crescent beach, tropical rainforest canopy, Haitang Bay, Wuzhizhou Island, and Nanshan Cultural Tourism Zone.",
+      "primary_place_id": "pl_sy_luhuitou",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含亚龙湾热带天堂森林公园、蜈支洲岛往返船票与门票、南山文化旅游区门票及各景区电瓶车费用。鹿回头风景区（免首道门票，观光车另计）、大东海、亚龙湾及海棠湾公共海滩免费开放；付费景区请通过官方渠道购票并携带护照原件。",
+      "ticket_notice_en": "Independent GPS audio guide only — admissions and shuttle or ferry fares for Yalong Bay Tropical Paradise Forest Park, Wuzhizhou Island, and Nanshan Cultural Tourism Zone are NOT included, with zero reseller links. Luhuitou Scenic Area (free general entry; optional shuttle extra), Dadonghai, Yalong Bay, and Haitang Bay public beaches are free; bring your original passport for ticketed venues.",
+      "recommended_duration_min": 240,
+      "walking_distance_km": 6.2,
+      "mobility_mode": "walking_plus_transit",
+      "difficulty": "easy",
+      "waypoint_count": 7,
+      "total_audio_sec": 700,
+      "start_point_zh": "鹿回头风景区山顶观景广场（三亚市吉阳区）",
+      "start_point_en": "Luhuitou Scenic Area Summit Overlook (Jiyang District, Sanya)",
+      "end_point_zh": "三亚南山文化旅游区南海海岸广场",
+      "end_point_en": "Nanshan Cultural Tourism Zone South China Sea Promenade",
+      "official_sources": [
+        "https://www.syluhuitou.com/",
+        "https://www.visitsanya.com/zh/19676.html",
+        "https://park.ylwpark.com/tourist/index.html",
+        "https://www.wuzhizhou.com/en/tourist-guide",
+        "https://www.nanshan.com/nanshan/jqjj.html"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.sanya.tropical_coast_culture.01_luhuitou_overlook",
+      "waypoint_id": "wp_sy_tcc_01",
+      "tour_id": "tour_sy_tropical_coast_culture",
+      "domain": "audio_guides",
+      "subtopic": "luhuitou_li_legend_city_panorama",
+      "city": "sanya",
+      "cities": [
+        "sanya"
+      ],
+      "order": 1,
+      "place_id": "pl_sy_luhuitou",
+      "candidate_place_id": null,
+      "title_zh": "鹿回头风景区：黎族爱情传说与三亚全城山海全景",
+      "title_en": "Luhuitou Scenic Area: Li Folk Legend & 360-Degree Bay Panorama",
+      "summary_zh": "登上三面临海的鹿回头山岭，聆听“鹿城”三亚得名的黎族古老传说，俯瞰三亚湾、凤凰岛与三亚河入海口全景。",
+      "summary_en": "Stand atop the three-sided coastal peninsula of Luhuitou to hear the Li ethnic legend that gave Sanya its nickname 'Deer City' while surveying Sanya Bay, Phoenix Island, and the city harbor.",
+      "coordinates": {
+        "lat": 18.22714,
+        "lng": 109.498415,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10567079"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "沿步道或乘电瓶车登上鹿回头山顶广场，站在巨型鹿回头雕塑前的观海平台时收听。",
+      "walking_cue_en": "Reach the summit terrace of Luhuitou Scenic Area and pause before the monumental stone sculpture overlooking Sanya Bay.",
+      "script_en": "Welcome to Luhuitou Scenic Area, the dramatic green headland rising two hundred seventy-five meters above the South China Sea at the southern edge of downtown Sanya. Surrounded by water on three sides, this hilltop is the ideal place to orient yourself across China's premier tropical city. Look up at the fifteen-meter granite sculpture crowning the summit: a young Li hunter, a graceful maiden, and a sika deer glancing back over its shoulder. According to beloved Li ethnic folklore, a brave hunter pursued a magical deer for nine days and nine nights across Hainan's mountains until the creature reached this sheer coastal cliff with nowhere left to run. As the deer turned its head—literally 'Lu Hui Tou' in Chinese—it transformed into a radiant Li maiden, and the two settled here to build a peaceful fishing village. That legend gave Sanya its poetic nickname, Lucheng, the City of the Deer. Now sweep your eyes across the horizon below: to the west curves the twenty-two-kilometer arc of Sanya Bay and the sail-shaped towers of Phoenix Island; directly below winds the Sanya River meeting the sea. Watch for cheeky wild macaques in the treetops, then head east down the hill to Dadonghai Bay.",
+      "script_zh": "欢迎来到三亚最具代表性的制高点——鹿回头风景区！这座三面临海的青翠半岛海拔二百七十五米，是读懂三亚山、海、河、城格局的最佳起点。抬头仰望山顶矗立的高十五米花岗岩雕塑，它定格着一段流传千年的黎族浪漫传说：相传古时一位英勇的黎族青年猎手翻越五指山，追逐一只坡鹿整整九天九夜，直至眼前这座伸向南海的悬崖峭壁。无路可退之际，坡鹿停下脚步回眸一望，竟化作一位美丽的黎族少女，两人从此在此结为伴侣、繁衍生息。“鹿回头”不仅成为这片山岭的名字，也让三亚赢得了“鹿城”的美誉。现在请向四周极目远眺：西侧是绵延二十二公里的三亚湾椰梦长廊与海面上帆船造型的凤凰岛，脚下是蜿蜒入海的三亚河与渔港。山林间常能偶遇活泼的野生猕猴，请保持安全距离不要投喂。欣赏完壮丽海景，我们下山向东步入活力十足的大东海。",
+      "insider_fact_or_story_en": "Luhuitou Scenic Area waived its general admission fee in 2022, making this 275-meter coastal overlook one of Sanya's most accessible sunset viewpoints.",
+      "family_kid_hook_en": "Look down at the harbor from the railing—can you spot the tiny fishing boats heading out to sea and the five tall sail-shaped towers on Phoenix Island?",
+      "photo_spot_tip_en": "Arrive forty minutes before sunset to capture golden light over Sanya Bay and watch the city skyline and Phoenix Island light up at dusk.",
+      "applicability": {
+        "who": "All visitors wanting a panoramic introduction to Sanya's geography and Li heritage",
+        "when": "Late afternoon through sunset is the most popular and cooler window",
+        "conditions": [
+          "Free general entry (advance free reservation may apply); optional electric shuttle runs up the hill",
+          "Paved walking road takes roughly 25–30 minutes uphill"
+        ],
+        "limitations": [
+          "Do not feed or approach wild macaques along the forest trail",
+          "Audio guide only; optional shuttle ticket is NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.syluhuitou.com/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.syluhuitou.com/",
+          "publisher": "Luhuitou Scenic Area",
+          "tier": "S1",
+          "excerpt": "Official Luhuitou Scenic Area portal detailing the Li folk legend, hilltop overlooks, and free general admission policy."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.sanya.tropical_coast_culture.02_dadonghai_bay",
+      "waypoint_id": "wp_sy_tcc_02",
+      "tour_id": "tour_sy_tropical_coast_culture",
+      "domain": "audio_guides",
+      "subtopic": "dadonghai_crescent_beach_winter_haven",
+      "city": "sanya",
+      "cities": [
+        "sanya"
+      ],
+      "order": 2,
+      "place_id": "pl_sy_dadonghai",
+      "candidate_place_id": null,
+      "title_zh": "大东海旅游区：月牙海湾与四季可泳的都市沙滩",
+      "title_en": "Dadonghai Tourist Area: Sanya's Lively Crescent City Beach",
+      "summary_zh": "漫步大东海近三公里月牙形滨海步道，感受三面环山的避风暖湾气候与国际化的海滨休闲氛围。",
+      "summary_en": "Stroll the nearly three-kilometer crescent promenade of Dadonghai Bay, sheltered on three sides by headlands and famous for year-round warm waters and cosmopolitan beachfront life.",
+      "coordinates": {
+        "lat": 18.222279,
+        "lng": 109.519433,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q9857467"
+      },
+      "trigger_radius_m": 70,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "步入大东海滨海木栈道或沙滩广场，面向被东西两侧山岬环抱的月牙形海湾时收听。",
+      "walking_cue_en": "Step onto the palm-lined seaside promenade of Dadonghai Bay, looking across the crescent sandy shore framed by two rocky headlands.",
+      "script_en": "Just minutes east of Luhuitou lies Dadonghai, Sanya's original urban beach resort and one of the liveliest stretches of sand on Hainan Island. Framed by twin green headlands—Luhuitou to the west and Tuziwei to the east—this sweeping three-kilometer crescent bay faces south toward the open South China Sea. Because the surrounding hills shield it from northern winter winds, Dadonghai's water temperature rarely drops below twenty degrees Celsius even in January, earning it a long-standing reputation as a winter swimming sanctuary for travelers escaping freezing northern winters. Notice the distinctively cosmopolitan atmosphere along the palm-shaded promenade: visitors from across China, Russia, Europe, and Southeast Asia gather at open-air cafes, surfboard rental huts, and shaded beach benches from early morning until late evening. Unlike the quieter luxury enclaves farther east, Dadonghai blends everyday city energy with immediate beach access—just a few blocks inland sit bustling local markets serving fresh Hainan coconut rice, tropical mangoes, and Qingbuliang chilled coconut dessert soup. Always swim strictly inside the buoyed, lifeguard-monitored zones, as coastal currents can strengthen quickly near the rocky headlands. From here, continue east along the scenic coastal road toward the crystalline sands of Yalong Bay.",
+      "script_zh": "从鹿回头向东仅数分钟车程，便来到三亚最早发展起来、也最具都市活力的海滨度假区——大东海旅游区。这片长达近三公里的月牙形海湾西靠鹿回头岭、东临兔尾岭，三面环山、一面向海的天然地形挡住了冬季北来的冷空气，使这里的海水即使在隆冬一月也常年保持在二十摄氏度以上，成为闻名遐迩的冬泳胜地。漫步在椰影婆娑的滨海栈道上，你会立刻感受到浓厚的国际海滨氛围：来自全国各地以及俄罗斯、欧洲与东南亚的旅人在此晒太阳、体验冲浪或在海风咖啡馆小憩。与三亚东线更静谧的度假湾不同，大东海紧邻市区生活圈，穿过几条街就能尝到地道的海南椰子饭、鲜甜热带水果与冰爽清补凉。下海游泳时请务必留意岸边安全警示，仅在设有浮标与救生员值守的泳区内活动。感受完都市沙滩的律动，让我们继续向东前往水清沙白的亚龙湾。",
+      "insider_fact_or_story_en": "Sheltered by headlands on both sides, Dadonghai was one of the first coastal bays in Sanya developed for public winter swimming and international beach tourism.",
+      "family_kid_hook_en": "Look out past the swimming buoys—can you spot surfers catching gentle rollers or sailboats gliding between the two green headlands?",
+      "photo_spot_tip_en": "Walk toward the western headland boardwalk in the morning to frame the entire curved bay, white surf, and leaning coconut palms.",
+      "applicability": {
+        "who": "Swimmers, families, and travelers seeking an accessible urban beach with dining nearby",
+        "when": "Year-round; mornings and late afternoons offer softer UV rays and pleasant breezes",
+        "conditions": [
+          "Free public beach and coastal boardwalk",
+          "Lifeguard-patrolled swimming zones clearly marked with buoys and flags"
+        ],
+        "limitations": [
+          "Observe beach safety flags and avoid swimming outside marked zones or during red-flag surf",
+          "Audio guide only; no paid services included"
+        ]
+      },
+      "official_sources": [
+        "https://www.visitsanya.com/zh/19676.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.visitsanya.com/zh/19676.html",
+          "publisher": "Sanya Tourism Board",
+          "tier": "S1",
+          "excerpt": "Official Sanya Tourism Board guide to Dadonghai Tourist Area and Sanya's signature coastal bays."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.sanya.tropical_coast_culture.03_yalong_bay",
+      "waypoint_id": "wp_sy_tcc_03",
+      "tour_id": "tour_sy_tropical_coast_culture",
+      "domain": "audio_guides",
+      "subtopic": "yalong_bay_white_sand_coral_waters",
+      "city": "sanya",
+      "cities": [
+        "sanya"
+      ],
+      "order": 3,
+      "place_id": "pl_sy_yalong_bay",
+      "candidate_place_id": null,
+      "title_zh": "亚龙湾国家旅游度假区：七公里银沙与“天下第一湾”",
+      "title_en": "Yalong Bay National Resort District: Seven-Kilometer Silver Sands",
+      "summary_zh": "踏上亚龙湾细腻如粉的七公里洁白沙滩，了解热带海洋生态、海底珊瑚礁群与三亚最经典的度假海湾风貌。",
+      "summary_en": "Step onto the powdery seven-kilometer arc of Yalong Bay, prized for its extraordinary water clarity, gentle sandy seabed, and lush coastal mountain backdrop.",
+      "coordinates": {
+        "lat": 18.210833,
+        "lng": 109.654444,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q8047513"
+      },
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "步入亚龙湾中心广场或公共滨海通道踏上洁白沙滩，面向开阔碧蓝的半月形海湾时收听。",
+      "walking_cue_en": "Walk through the public beach access at Yalong Bay onto the bright white sand, facing the wide turquoise arc of the bay.",
+      "script_en": "Kick off your shoes and feel the powdery white sand of Yalong Bay, widely celebrated across China as the First Bay Under Heaven. Stretching in a graceful seven-kilometer crescent about twenty-five kilometers southeast of downtown Sanya, Yalong Bay sits at roughly eighteen degrees north latitude—the same tropical belt as Hawaii. What sets this bay apart is the remarkable clarity of its turquoise water and the gentle, shallow gradient of its sandy seabed, protected by outer offshore islets that soften heavy ocean swells throughout the year. Beneath the deeper outer waters thrive vibrant coral reef ecosystems and tropical fish, which is why marine conservation zones strictly protect the offshore reefs here. Look behind you toward the inland ridges: emerald-green hills wrap around the bay like a natural amphitheater, keeping the resort district peaceful, breezy, and remarkably airy. Even though international beachfront resorts line the shoreline, public beach access paths ensure every traveler can walk freely along the water's edge from end to end. Take time to watch the color of the sea shift from pale jade near the shore to deep sapphire toward the horizon, then head inland up into the mountain rainforest overlooking this very bay.",
+      "script_zh": "脱下鞋子，感受脚下如面粉般细腻洁白的银沙——这里便是享有“天下第一湾”美誉的亚龙湾国家旅游度假区。亚龙湾位于三亚市区东南约二十五公里处，地处北纬十八度黄金热带海岸带，绵延约七公里的半月形海岸线开阔舒展。这片海湾最迷人之处在于极高的海水能见度与平缓柔和的沙质海底，外海散落的小岛如同天然屏障，温柔化解了南海深处的涌浪，而在外围深水区还栖息着受保护的热带珊瑚礁与海洋生物群落。转身回望陆地，翠绿的青山如环形剧场般将海湾温柔环抱，空气清澈宁静。虽然沿岸云集众多滨海度假酒店，但亚龙湾设有免费公共沙滩通道，所有旅人都可以自由漫步于水际线，欣赏海水从近岸浅翡翠绿渐变为远海深邃湛蓝的层次之美。接下来，让我们从沙滩转向身后的苍翠群山，走进俯瞰亚龙湾的热带天堂森林公园。",
+      "insider_fact_or_story_en": "Sitting near 18 degrees north latitude, Yalong Bay enjoys over 300 sunny days a year and is one of mainland China's premier national-level tropical coastal resorts.",
+      "family_kid_hook_en": "Scoop up a handful of dry Yalong Bay sand—notice how soft, pale, and fine it feels compared with darker rocky beaches!",
+      "photo_spot_tip_en": "Mid-morning sunlight around 9:30 to 11:00 brings out the brightest turquoise-to-sapphire color gradient across the shallow water.",
+      "applicability": {
+        "who": "Beachgoers, families, and travelers seeking Sanya's clearest waters and softest sand",
+        "when": "Year-round; dry season from November to April offers bright skies and calm seas",
+        "conditions": [
+          "Public shoreline access is free; shade, fresh-water showers, and cafes are available near public plazas",
+          "Reef-safe sunscreen and sun hats strongly recommended"
+        ],
+        "limitations": [
+          "Strong tropical UV midday; stay hydrated and respect designated swimming zones",
+          "Audio guide only; water sports and resort facilities are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.visitsanya.com/zh/19676.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.visitsanya.com/zh/19676.html",
+          "publisher": "Sanya Tourism Board",
+          "tier": "S1",
+          "excerpt": "Official Sanya Tourism Board guide to Yalong Bay National Resort District, its 7 km white-sand beach, and coastal environment."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.sanya.tropical_coast_culture.04_yalong_tropical_forest_park",
+      "waypoint_id": "wp_sy_tcc_04",
+      "tour_id": "tour_sy_tropical_coast_culture",
+      "domain": "audio_guides",
+      "subtopic": "yalong_bay_tropical_rainforest_canopy",
+      "city": "sanya",
+      "cities": [
+        "sanya"
+      ],
+      "order": 4,
+      "place_id": "pl_sy_yalong_tropical_park",
+      "candidate_place_id": null,
+      "title_zh": "亚龙湾热带天堂森林公园：雨林奇观与山海高空俯瞰",
+      "title_en": "Yalong Bay Tropical Paradise Forest Park: Rainforest Canopy & Bay Views",
+      "summary_zh": "乘山路穿梭热带常绿季雨林，认识绞杀榕、空中花篮与过江龙索桥，从海拔四百五十米高处俯瞰亚龙湾全貌。",
+      "summary_en": "Ascend into the lush tropical monsoon rainforest above Yalong Bay to discover strangler figs, epiphytic orchids, suspension bridges, and dramatic ridge-top views over the entire coastline.",
+      "coordinates": null,
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "抵达亚龙湾热带天堂森林公园山顶沧海楼或过江龙索桥观景台，俯瞰整片亚龙湾海岸线时收听。",
+      "walking_cue_en": "Pause at the summit viewing terrace or suspension bridge overlook inside Yalong Bay Tropical Paradise Forest Park, looking down over the curving bay below.",
+      "script_en": "Trading warm beach sand for cool mountain shade, you have climbed into Yalong Bay Tropical Paradise Forest Park—a sprawling coastal monsoon rainforest rising right behind the resort shoreline. As you walk along the shaded timber trails, look closely at the layered architecture of a living tropical forest teeming with life. Massive banyan and strangler fig trees drape aerial roots down toward the mossy soil, while wild ferns and epiphytic orchids perch high in the upper branches like natural hanging baskets, absorbing moisture straight from the humid sea breeze. This rich biodiversity makes Hainan's coastal forests a vital refuge for tropical birds, butterflies, and endemic island plants. At the park's higher ridges—including the famous Guojianglong Suspension Bridge and the hilltop Canghai Pavilion—the canopy parts to reveal one of the most breathtaking coastal vistas in southern China. Nearly four hundred meters below, the entire seven-kilometer white arc of Yalong Bay glows against the deep blue South China Sea, framed by emerald headlands. Notice how quickly the air cools under the forest canopy compared with the sunny beach down below. After taking in the rainforest panorama, descend and journey northeast to Sanya's grandest open oceanfront: Haitang Bay.",
+      "script_zh": "告别阳光炽热的沙滩，我们顺着盘山林道攀升至亚龙湾热带天堂森林公园，瞬间步入一片清凉湿润的滨海热带季雨林。沿着林间木栈道前行，请细细观察热带雨林独有的立体生态奇观：高大的高山榕与绞杀植物垂下错综复杂的气生根，高枝树干上附生着巢蕨与野生兰花，宛如大自然悬在空中的绿色花篮，直接从湿润海风中汲取水分。这片郁郁葱葱的林海不仅是天然氧吧，也是海南热带鸟类、蝴蝶与珍稀植物的栖息家园。行至山脊高处的过江龙索桥与山顶沧海楼，茂密林冠豁然敞开，眼前展现出中国南方最令人屏息的山海全景：海拔近四百米之下，刚才走过的七公里亚龙湾银沙与碧蓝海湾尽收眼底，青山与碧海层层叠翠。感受完林间清风与壮阔海天，让我们下山向东北前行，前往三亚气势最为宏阔的海棠湾。",
+      "insider_fact_or_story_en": "Located at the southern tip of Hainan, this coastal park preserves both lowland tropical monsoon forest and hilltop ridge vegetation within minutes of Yalong Bay's shoreline.",
+      "family_kid_hook_en": "Look up into the big tree trunks for plants growing right on the bark without touching the ground—scientists call them epiphytes, or 'air plants'!",
+      "photo_spot_tip_en": "From the upper pavilion terrace on a clear morning, capture both the sweeping emerald forest foreground and the full crescent of Yalong Bay far below.",
+      "applicability": {
+        "who": "Nature lovers, families, and photographers wanting elevated views of Yalong Bay",
+        "when": "Morning hours offer clearer ocean visibility and cooler forest temperatures",
+        "conditions": [
+          "Official park admission and mandatory mountain shuttle bus tickets required",
+          "Additional attractions such as the suspension bridge or glass walkway may carry separate official fees"
+        ],
+        "limitations": [
+          "Mountain roads are winding; wear comfortable walking shoes and bring light mosquito repellent",
+          "Audio guide only; park admission and shuttle tickets are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://park.ylwpark.com/tourist/index.html"
+      ],
+      "sources": [
+        {
+          "url": "https://park.ylwpark.com/tourist/index.html",
+          "publisher": "Yalong Bay Tropical Paradise Forest Park",
+          "tier": "S1",
+          "excerpt": "Official Yalong Bay Tropical Paradise Forest Park visitor guide covering rainforest trails, viewpoints, and park facilities."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.sanya.tropical_coast_culture.05_haitang_bay",
+      "waypoint_id": "wp_sy_tcc_05",
+      "tour_id": "tour_sy_tropical_coast_culture",
+      "domain": "audio_guides",
+      "subtopic": "haitang_bay_national_coast_surf",
+      "city": "sanya",
+      "cities": [
+        "sanya"
+      ],
+      "order": 5,
+      "place_id": "pl_sy_haitang_bay",
+      "candidate_place_id": null,
+      "title_zh": "海棠湾（国家海岸）：二十公里壮阔浪涛与现代滨海长廊",
+      "title_en": "Haitang Bay: Twenty Kilometers of Open Ocean & Modern Coastline",
+      "summary_zh": "站在被誉为“国家海岸”的海棠湾海滨，感受直面南海大洋的澎湃浪花与开阔天际线，远望海面上的蜈支洲岛。",
+      "summary_en": "Stand along the twenty-kilometer open shoreline of Haitang Bay—known as the National Coast—where rolling South China Sea swells meet Sanya's newest coastal resort corridor.",
+      "coordinates": {
+        "lat": 18.309225,
+        "lng": 109.73608,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q5639669"
+      },
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "步入海棠湾公共滨海广场或沙滩步道，面向开阔涌动的南海浪涛与远方海岛轮廓时收听。",
+      "walking_cue_en": "Pause along the broad sandy shoreline of Haitang Bay, listening to the powerful South China Sea surf rolling onto the open beach.",
+      "script_en": "Welcome to Haitang Bay, the vast twenty-kilometer sweep of coastline on Sanya's northeastern flank known across China as the National Coast. Immediately you will hear and feel the difference from sheltered Yalong Bay or lively Dadonghai. Because Haitang Bay faces the open eastern South China Sea without protective headlands, steady ocean swells roll straight onto the wide golden-white shore, producing dramatic whitecaps and a constant rhythmic roar that echoes along the dunes. That powerful surf—along with strong rip currents—means swimming in the open sea here is generally prohibited for visitor safety; instead, Haitang Bay is made for long barefoot walks at sunrise, kites flying in the steady trade winds, and dramatic ocean photography. Over the past decade, this once-quiet stretch of fishing villages and swaying coconut groves has transformed into Sanya's modern resort showcase, home to contemporary landmark architecture, marine aquariums, and the renowned offshore duty-free shopping complex just inland from the coast. Look straight out across the shimmering waves to the southeast and you will see a lush green island silhouette floating peacefully just under three kilometers offshore across the sparkling blue water: Wuzhizhou Island, our next destination across the clear turquoise channel.",
+      "script_zh": "欢迎来到三亚东北翼绵延二十余公里、被誉为“国家海岸”的海棠湾。踏上这片开阔沙滩的一瞬间，你立刻能听出它与大东海、亚龙湾截然不同的海洋声响：由于海棠湾直面辽阔的南海大洋，缺少两侧山岬遮挡，深海涌浪毫无阻隔地拍打岸边，卷起层层雪白浪花，气势恢宏。也正因风浪与离岸流较强，海棠湾海域通常禁止下海游泳，它更适合迎着晨光赤脚漫步、吹着信风看海听涛，或定格极具张力的大洋风光。近十余年间，这片曾经宁静的椰林渔村蝶变为三亚最具现代气息的滨海度假长廊，汇聚了现代地标建筑与知名的离岛免税城。顺着海浪向东南海面远眺，距离海岸不到三公里处，一座郁郁葱葱的小岛静静浮卧在碧波之上——那便是我们即将跨越海峡探访的蜈支洲岛。",
+      "insider_fact_or_story_en": "Because Haitang Bay faces the open ocean, it is one of the finest places in Sanya to watch the sun rise directly out of the South China Sea.",
+      "family_kid_hook_en": "Listen to the big booming waves of Haitang Bay and look for the green island out on the water—that is Wuzhizhou Island, just a short ferry ride away!",
+      "photo_spot_tip_en": "Visit at sunrise when the eastern horizon lights up in pink and gold, reflecting off the wet sand left by receding waves.",
+      "applicability": {
+        "who": "Walkers, sunrise watchers, and travelers exploring Sanya's eastern resort corridor",
+        "when": "Sunrise and late afternoon offer the coolest temperatures and best light",
+        "conditions": [
+          "Public beach shoreline is free to walk along",
+          "Close to Haitang Bay ferry pier for Wuzhizhou Island"
+        ],
+        "limitations": [
+          "Strong waves and rip currents; strictly obey no-swimming signs along Haitang Bay",
+          "Audio guide only; no paid services included"
+        ]
+      },
+      "official_sources": [
+        "https://www.visitsanya.com/zh/19676.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.visitsanya.com/zh/19676.html",
+          "publisher": "Sanya Tourism Board",
+          "tier": "S1",
+          "excerpt": "Official Sanya Tourism Board overview of Haitang Bay's 20 km coastline and coastal safety environment."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.sanya.tropical_coast_culture.06_wuzhizhou_island",
+      "waypoint_id": "wp_sy_tcc_06",
+      "tour_id": "tour_sy_tropical_coast_culture",
+      "domain": "audio_guides",
+      "subtopic": "wuzhizhou_island_coral_butterfly_island",
+      "city": "sanya",
+      "cities": [
+        "sanya"
+      ],
+      "order": 6,
+      "place_id": "pl_sy_wuzhizhou_island",
+      "candidate_place_id": null,
+      "title_zh": "蜈支洲岛旅游区：玻璃海珊瑚礁与热带海岛秘境",
+      "title_en": "Wuzhizhou Island: Glass-Clear Coral Waters & Tropical Islet",
+      "summary_zh": "乘船登临海棠湾畔的蜈支洲岛，领略高能见度“玻璃海”珊瑚礁生态、古老龙血树与环岛礁石观海崖壁。",
+      "summary_en": "Cross the channel from Haitang Bay to Wuzhizhou Island, a compact butterfly-shaped tropical islet famous for glass-clear coral waters, ancient dragon trees, and dramatic eastern sea cliffs.",
+      "coordinates": {
+        "lat": 18.3115,
+        "lng": 109.762,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q8039419"
+      },
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "乘官方渡轮登上蜈支洲岛码头，沿北侧白沙滩或环岛观海步道前行时收听。",
+      "walking_cue_en": "Step off the ferry onto Wuzhizhou Island and pause along the bright coral-sand beach or coastal cliff path.",
+      "script_en": "A twenty-minute ferry ride from Haitang Bay brings you onto Wuzhizhou Island, a lush 1.48-square-kilometer tropical islet shaped from above like an irregular butterfly hovering off the Hainan coast. Locals call the water surrounding this island 'glass sea'—on calm, sunny days, underwater visibility can exceed fifteen to twenty meters, revealing thriving coral gardens, sea urchins, and colorful reef fish right off the bright white coral-sand shore. Walk or ride the island shuttle around the perimeter and notice the dramatic contrast between its two coasts. The northern and western shores offer gentle, powdery beaches perfect for unhurried strolling, while the eastern and southern edges rise into weathered volcanic and granite cliffs where turquoise waves explode into white spray below Sunrise Rock. Inland, more than two thousand tropical plant species flourish beneath the warm island sun, including rare ancient Dracaena—commonly known as dragon blood trees—some estimated to be centuries old. Please remember that coral reefs are fragile living ecosystems: never touch, step on, or collect coral fragments or shells. After soaking up this tranquil tropical island paradise, return to the mainland and head west to Sanya's serene cultural finale: Nanshan Cultural Tourism Zone.",
+      "script_zh": "从海棠湾码头乘船约二十分钟，便登上了面积一点四八平方公里、俯瞰宛如一只翩跹蝴蝶的热带秘境——蜈支洲岛。这里的海水素有“玻璃海”之称，风平浪静的晴日里水下能见度可达十余米乃至二十米以上，澄澈碧蓝的海水下藏着生机勃勃的珊瑚礁群与五彩热带鱼。沿岛漫步或乘环岛观光车游览，你会发现小岛东西两岸风貌迥异：西北岸线平缓细腻，适合在洁白珊瑚沙上漫步观海；而东南岸则礁石嶙峋、峭壁临海，碧涛拍打观日岩激起漫天雪浪，蔚为壮观。岛上植被繁茂，生长着两千余种热带植物，其中最珍贵的是树龄数百年的古老龙血树。珊瑚礁是极其脆弱的海洋生命体，游览时请切勿踩踏、触碰珊瑚或带走贝壳。告别这座碧海明珠，我们返回陆地向西行进，前往三亚最具人文底蕴的收官之地——南山文化旅游区。",
+      "insider_fact_or_story_en": "Wuzhizhou Island is home to rare wild Dracaena (dragon blood trees) and some of the highest underwater visibility along Hainan's southern coast.",
+      "family_kid_hook_en": "Peer down from the wooden pier into the clear turquoise water—can you spot striped tropical fish darting around the shadows below?",
+      "photo_spot_tip_en": "Head to the Lover's Bridge wooden walkway or Sunrise Rock on the eastern cliff for vivid turquoise-and-white surf photography.",
+      "applicability": {
+        "who": "Island explorers, marine nature lovers, and photographers",
+        "when": "Year-round; morning ferries avoid midday queues and provide calmest sea crossings",
+        "conditions": [
+          "Requires official round-trip ferry and island admission ticket via Wuzhizhou Island official channels",
+          "Original passport required for ferry boarding"
+        ],
+        "limitations": [
+          "Ferry service may pause during typhoons or rough sea conditions",
+          "Audio guide only; ferry, admission, and island shuttle tickets are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.wuzhizhou.com/en/tourist-guide"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wuzhizhou.com/en/tourist-guide",
+          "publisher": "Wuzhizhou Island Tourism Zone",
+          "tier": "S1",
+          "excerpt": "Official Wuzhizhou Island English tourist guide detailing ferry access, coastal ecology, and visitor guidelines."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.sanya.tropical_coast_culture.07_nanshan_cultural_zone",
+      "waypoint_id": "wp_sy_tcc_07",
+      "tour_id": "tour_sy_tropical_coast_culture",
+      "domain": "audio_guides",
+      "subtopic": "nanshan_maritime_guanyin_longevity_culture",
+      "city": "sanya",
+      "cities": [
+        "sanya"
+      ],
+      "order": 7,
+      "place_id": "pl_sy_nanshan_cultural_zone",
+      "candidate_place_id": null,
+      "title_zh": "三亚南山文化旅游区：南海观音圣像与福寿禅意海岸",
+      "title_en": "Nanshan Cultural Tourism Zone: Maritime Guanyin & Coastal Serenity",
+      "summary_zh": "步入三亚西翼的南山文化旅游区，瞻仰一百零八米高的海上三面观音像，了解中国传统“寿比南山”文化与南海佛教历史。",
+      "summary_en": "Conclude your Sanya journey at Nanshan Cultural Tourism Zone, gazing out along the causeway to the 108-meter three-faced Maritime Guanyin statue set against the vast South China Sea.",
+      "coordinates": {
+        "lat": 18.292222,
+        "lng": 109.208331,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q2976528"
+      },
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "步入南山文化旅游区圆通宝殿前的观海长堤广场，仰望矗立在南海碧波之上的白色三面观音像时收听。",
+      "walking_cue_en": "Stand on the wide coastal plaza facing the causeway leading out to the towering white Maritime Guanyin statue rising above the South China Sea.",
+      "script_en": "Our Sanya coastal journey reaches its serene spiritual finale at Nanshan Cultural Tourism Zone, forty kilometers west of downtown. In classical Chinese blessings, 'Shou Bi Nanshan'—may your longevity rival the Southern Mountain—has symbolized peace, harmony, and long life for millennia across Chinese culture. Facing the boundless South China Sea, this expansive coastal park blends lush tropical botanical gardens, Tang-style Buddhist temple courtyards, and one of the most monumental maritime sculptures in all of Asia. Look straight down the two-hundred-eighty-meter stone causeway stretching out into the ocean: rising one hundred eight meters above a sculpted lotus pedestal stands the gleaming white Maritime Guanyin of Nanshan, completed in 2005. Notice its ingenious integrated three-faced design—one face looks inland toward Hainan Island, while the other two gaze outward across the South China Sea, holding a sutra scroll, a prayer bead mala, and a lotus blossom symbolizing wisdom, compassion, and peace. Whether you stroll the quiet courtyards of Nanshan Temple or simply pause by the sea wall to watch clouds drift behind the white silhouette, the contrast between ocean breeze and tranquil bells brings Sanya's cultural depth into focus. Thank you for exploring Sanya with us!",
+      "script_zh": "三亚山海文化之旅的收官之站，来到位于市区以西约四十公里处的南山文化旅游区。中国传统文化中流传千年的祝福语“福如东海，寿比南山”，正寄托着人们对安康、祥和与长寿的美好祈愿。这片依山傍海的宏大园区融合了热带生态园林、仿唐佛寺殿宇与深厚的南海文化底蕴。沿着长达二百八十米的普济桥石堤向海面望去，一座通高一百零八米的白色海上观音圣像矗立在金刚洲莲花宝座之上，于二〇〇五年正式落成。仔细端详其精妙的一体化三面造型：一面面向海南陆地，另两面面向浩瀚南海，分别手持经箧、念珠与莲花，象征智慧、慈悲与和平。无论是漫步在青瓦飞檐的南山寺清幽庭院，还是静立海堤聆听钟声与涛声交融，都能深切感受到三亚在碧海蓝天之外的从容人文气度。感谢一路同行，祝你在三亚旅途顺心愉快！",
+      "insider_fact_or_story_en": "Completed in 2005, the 108-meter Maritime Guanyin of Nanshan uses a unified three-faced architectural design so visitors see a serene front-facing aspect from both land and sea.",
+      "family_kid_hook_en": "Look closely at what the three faces of the tall white statue are holding—a scroll, prayer beads, and a lotus flower!",
+      "photo_spot_tip_en": "Stand centered on the coastal plaza before walking out onto the causeway to frame the symmetrical bridge leading straight to the 108-meter statue against the sky.",
+      "applicability": {
+        "who": "Cultural travelers, families, and visitors seeking Sanya's landmark coastal temple park",
+        "when": "Morning visits offer cooler temperatures and softer front lighting on the white statue",
+        "conditions": [
+          "Official park admission required; the park is large and optional electric shuttles connect the main zones",
+          "Respectful attire recommended when entering temple halls"
+        ],
+        "limitations": [
+          "Exposed coastal walkways can be very sunny; bring a hat, water, and sun protection",
+          "Audio guide only; park admission and shuttle tickets are NOT included"
+        ]
+      },
+      "official_sources": [
+        "https://www.nanshan.com/nanshan/jqjj.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.nanshan.com/nanshan/jqjj.html",
+          "publisher": "Nanshan Cultural Tourism Zone",
+          "tier": "S1",
+          "excerpt": "Official Nanshan Cultural Tourism Zone portal introducing the 108-meter Maritime Guanyin, Nanshan Temple, and coastal cultural gardens."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}
