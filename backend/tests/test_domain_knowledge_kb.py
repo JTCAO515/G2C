@@ -33,7 +33,7 @@ EXPECTED_DOMAIN_COUNTS = {
     'care-and-wellness': 137,
     'community-and-pitfalls': 81,
     'corridors-and-decisions': 107,
-    'events-cruise-gba': 108,
+    'events-cruise-gba': 130,
     'experiences-nightlife-family': 197,
     'food-and-allergens': 613,
     'living-and-expat-ops': 575,
@@ -46,11 +46,11 @@ EXPECTED_DOMAIN_COUNTS = {
     'winter-ski-and-outdoor': 144,
 }
 EXPECTED_TOTAL_DOMAINS = 16
-EXPECTED_TOTAL_FILES = 441
-EXPECTED_TOTAL_ENTRIES = 4676
-EXPECTED_OFFICIAL_FACT_COUNT = 4328
+EXPECTED_TOTAL_FILES = 443
+EXPECTED_TOTAL_ENTRIES = 4698
+EXPECTED_OFFICIAL_FACT_COUNT = 4350
 EXPECTED_COMMUNITY_EXPERIENCE_COUNT = 348
-EXPECTED_SOURCE_TIER_COUNTS = {'S1': 4259, 'S2': 69, 'S3': 348}
+EXPECTED_SOURCE_TIER_COUNTS = {'S1': 4281, 'S2': 69, 'S3': 348}
 
 
 def _load_domainlib():
@@ -145,7 +145,7 @@ def test_index_drift_or_missing_index_fails_closed(tmp_path):
     # Tamper with index digest -> must fail closed in both domainlib and domain_knowledge.
     idx_path = root / 'index.v1.json'
     original_idx = idx_path.read_text(encoding='utf-8')
-    idx_path.write_text(original_idx.replace('2026-12-29', '2026-12-28', 1), encoding='utf-8')
+    idx_path.write_text(original_idx.replace('2027-01-01', '2026-12-28', 1), encoding='utf-8')
     with pytest.raises(domainlib.DomainKnowledgeInvalid, match='out of date'):
         domainlib.check_corpus(root, require_index=True)
     with pytest.raises(dk.DomainKnowledgeError, match='out of date'):
@@ -836,7 +836,7 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
         (e['id'], e['is_expired'], e['as_of']) for e in mid_sh
     ]
     expired_on_jan28 = [e for e in mid_utc if e['is_expired']]
-    assert len(expired_on_jan28) == 338
+    assert len(expired_on_jan28) == 328
     assert all(e['as_of'] == '2027-01-28' and e['expires_on'] <= '2027-01-28' for e in expired_on_jan28)
 
     # Far future: all entries expired; include_expired=False returns empty.
