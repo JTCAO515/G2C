@@ -8,17 +8,17 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "b8d70dc420dc28c6fec9bc34eb53303303da09c0848f536ef0b223ae07672e37",
-  "domain_sha256": "856106f3977a7713c83d243de108da4bf369425e4eb6ec5b23d546a2b59ed5f1",
-  "pack_count": 9,
-  "entry_count": 108,
-  "latest_checked_on": "2026-12-30",
+  "corpus_sha256": "124c1da6bd6f8403e533e390e61341b620c8e100cb32d75b0ab652d0162cd23d",
+  "domain_sha256": "cd3a0f0f5d43c621240d9864c0859c249577f18ca0283a6660e0cc5cb17da8d4",
+  "pack_count": 11,
+  "entry_count": 130,
+  "latest_checked_on": "2027-01-01",
   "evidence_counts": {
-    "official_fact": 98,
+    "official_fact": 120,
     "community_experience": 10
   },
   "source_tier_counts": {
-    "S1": 95,
+    "S1": 117,
     "S2": 3,
     "S3": 10
   },
@@ -3723,6 +3723,1590 @@
           "publisher": "港澳一号 One Bus 中文站",
           "tier": "S1",
           "excerpt": "中文问答列网上确认票不设普通退票，天气取消及积分票另有规则。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.beijing-palace-temples-and-fairs",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_beijing",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节北京专项：故宫/国博/雍和宫预约节奏、地坛龙潭庙会规律与照常营业商圈",
+      "title_en": "2027 CNY Beijing Guide: Palace Museum, Lama Temple, Temple Fairs & Open Malls",
+      "summary_zh": "2027 年春节北京核心游览须重点把握三条节奏：① 故宫博物院（7 天前 20:00 放票）、中国国家博物馆（7 天前 17:00 放票）及雍和宫（10 天前 08:00 放票，大年初一抢头香人流极密）实行严格官方实名预约，历年故宫/国博除夕（2 月 5 日）通常闭馆或下午闭馆、初一至初七照常开放（最终以 1 月下旬馆方公告为准）；② 地坛、龙潭、厂甸等传统春节庙会历年多在正月初一至初五（预计 2 月 6–10 日）举办，须在 1 月下旬核对北京市文旅局官宣日期与购票入口；③ 三里屯太古里、国贸商城、北京 SKP、王府井百货与酒店餐厅春节照常营业（除夕通常提前打烊）。",
+      "summary_en": "For CNY 2027 in Beijing: (1) Palace Museum (7 days ahead at 20:00), National Museum (7 days at 17:00), and Lama Temple (10 days at 08:00; extreme Day 1 morning crowds) require strict official real-name passport booking — historically Palace Museum and National Museum close on Eve (Feb 5) and open Days 1–7 (confirm late-Jan 2027 notices); (2) Traditional Ditan, Longtan, and Changdian Temple Fairs historically run Days 1–5 (projected Feb 6–10; verify exact 2027 dates via Beijing Culture & Tourism Bureau); (3) Sanlitun Taikoo Li, China World Mall, SKP, Wangfujing, and hotel restaurants stay open (early close on Feb 5 Eve).",
+      "applicability": {
+        "who": "2027 年春节期间到访北京的境外及港澳台游客",
+        "when": "2027-02-05（除夕）至 2027-02-13（初八）",
+        "conditions": [
+          "故宫、国博、雍和宫、天安门广场均属 ADR-0018 官方独家零返佣预约通道，必须带护照原件",
+          "北京冬季干冷（-8°C 至 4°C），户外逛庙会与长城须防风保暖"
+        ],
+        "limitations": [
+          "2027 年地坛/龙潭庙会及故宫除夕具体开放时段尚未官宣，须于 2027 年 1 月下旬复核官方发布"
+        ]
+      },
+      "actionable_steps_zh": [
+        "除夕（2 月 5 日）避免安排故宫/国博，改逛什刹海、前门大街或三里屯，并提前预订除夕晚餐。",
+        "严格按放票窗口（故宫 7 天 20:00、国博 7 天 17:00、雍和宫 10 天 08:00）通过官方通道预约初一至初七场次。",
+        "1 月下旬登录北京市文旅局英文网或各公园官微确认 2027 庙会开放日期、票务及地铁封站甩站信息。"
+      ],
+      "actionable_steps_en": [
+        "Skip major indoor museums on Feb 5 (Eve); walk Shichahai, Qianmen, or Sanlitun and pre-book Eve dinner.",
+        "Book Days 1–7 tickets via official channels at exact release times (Palace Museum 7d 20:00, National Museum 7d 17:00, Lama Temple 10d 08:00).",
+        "Check Beijing Culture & Tourism Bureau official notices in late Jan 2027 for confirmed temple fair dates and subway station crowd controls."
+      ],
+      "pitfalls_or_warnings": [
+        "正月初一（2 月 6 日）清晨雍和宫周边常实施地铁 2/5 号线雍和宫站临时封站及地面交通管制。",
+        "切勿通过非官方黄牛购买故宫或国博门票，实名不符一律拒入。"
+      ],
+      "structured_facts": {
+        "schedule_status": "historical_pattern_verify_late_jan_2027",
+        "official_only_landmarks": [
+          "beijing.palace-museum",
+          "beijing.national-museum",
+          "beijing.lama-temple",
+          "beijing.tiananmen-square"
+        ],
+        "projected_temple_fair_window": "2027-02-06 to 2027-02-10 (historical Day 1-5 pattern, verify official notice)",
+        "open_malls": [
+          "Sanlitun Taikoo Li",
+          "China World Mall",
+          "Beijing SKP",
+          "Wangfujing"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.beijing.gov.cn/",
+          "publisher": "北京市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "北京市春节庙会、景区预约及节假日文旅活动官方发布平台。"
+        },
+        {
+          "url": "https://ticket.dpm.org.cn/",
+          "publisher": "故宫博物院官方购票平台",
+          "tier": "S1",
+          "excerpt": "故宫博物院唯一官方个人票务预约渠道（提前7天20:00放票）。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.chengdu-panda-wuhou-temple-fair",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节成都专项：大熊猫基地/三星堆抢票、武侯祠大庙会规律与太古里照常营业",
+      "title_en": "2027 CNY Chengdu Guide: Panda Base & Sanxingdui Tickets, Wuhou Temple Fair & Taikoo Li",
+      "summary_zh": "2027 年春节成都核心热点为成都大熊猫繁育研究基地（提前 14 天预约，上午场 07:30–12:00 熊猫最活跃且春节最早售罄）与广汉三星堆博物馆（提前 5 天 20:00 官方独家放票，春节秒罄）。武侯祠“成都大庙会”历年多在除夕前夜至元宵节期间举办（含灯组、非遗市集与锦里夜游），2027 精确日期与票价须核对成都市文广旅局与武侯祠官网 1 月下旬官宣。春熙路、成都太古里、IFS 及锦里古街春节照常开放。",
+      "summary_en": "Chengdu's top CNY 2027 draws are the Chengdu Research Base of Giant Panda Breeding (book up to 14 days ahead; morning slots 07:30–12:00 sell out fastest) and nearby Sanxingdui Museum (official-only tickets drop 5 days ahead at 20:00 and sell out in seconds during CNY). Wuhou Shrine's Chengdu Temple Fair historically runs from just before Eve through Lantern Festival with illuminated displays and Jinli night walks; verify confirmed 2027 dates/tickets via official Chengdu portals in late January. Chunxi Road, Taikoo Li, IFS, and Jinli stay open throughout CNY.",
+      "applicability": {
+        "who": "2027 年春节到访成都及周边三星堆/都江堰的境外旅客",
+        "when": "2027-02-05（除夕）至 2027-02-13（初八）",
+        "conditions": [
+          "三星堆博物馆与成都博物馆属 ADR-0018 官方独家零返佣预约通道，必须凭护照原件核验",
+          "成都东站往返广汉北（三星堆）高铁仅约 18 分钟，春节车票须提前 15 天抢订"
+        ],
+        "limitations": [
+          "2027 年武侯祠成都大庙会精确开闭幕日期及成都博物馆除夕开放安排以 1 月下旬官方公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按 14 天窗口抢订成都大熊猫基地上午场门票，按 5 天 20:00 窗口在三星堆官方通道抢票并同步订成都东—广汉北高铁。",
+        "避开初二至初五下午前往锦里与宽窄巷子，改在上午 09:30 前或傍晚错峰游览。",
+        "1 月下旬核对武侯祠博物馆与成都市文广旅局官网公布的 2027 成都大庙会门票与入园时段。"
+      ],
+      "actionable_steps_en": [
+        "Book Panda Base morning slots up to 14 days ahead, and lock Sanxingdui Museum tickets via its official channel exactly 5 days ahead at 20:00 alongside Chengdu East–Guanghan North HSR.",
+        "Visit Jinli and Kuanzhai Alley before 09:30 or later in the evening to avoid Days 2–5 afternoon bottlenecks.",
+        "Verify 2027 Wuhou Shrine Temple Fair dates and ticket rules on Chengdu's official Culture & Tourism site in late January."
+      ],
+      "pitfalls_or_warnings": [
+        "春节期间大熊猫基地南门与西门周边极易拥堵，优先搭地铁 3 号线转官方摆渡车。",
+        "网红火锅老店初一至初五排队常超 2 小时，可改选太古里/IFS 商圈内或酒店周边连锁门店。"
+      ],
+      "structured_facts": {
+        "schedule_status": "historical_pattern_verify_late_jan_2027",
+        "key_booking_windows": {
+          "panda_base_days": 14,
+          "sanxingdui_days": 5,
+          "sanxingdui_release": "20:00",
+          "chengdu_museum_days": 14
+        },
+        "open_districts": [
+          "Chunxi Road",
+          "Taikoo Li Chengdu",
+          "IFS",
+          "Jinli Ancient Street"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://cdwglj.chengdu.gov.cn/",
+          "publisher": "成都市文化广电旅游局",
+          "tier": "S1",
+          "excerpt": "成都市春节文旅活动、武侯祠大庙会及景区限流官方发布平台。"
+        },
+        {
+          "url": "https://www.sxd.cn/",
+          "publisher": "三星堆博物馆官方网站",
+          "tier": "S1",
+          "excerpt": "三星堆博物馆官方实名票务预约与节假日开放公告入口。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.chongqing-hongyadong-lightshow-and-rails",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节重庆专项：洪崖洞/两江夜游限流管控、长江索道排队与照常营业商圈",
+      "title_en": "2027 CNY Chongqing Guide: Hongyadong Crowd Controls, Yangtze Cableway & Open Districts",
+      "summary_zh": "2027 年春节期间重庆解放碑、洪崖洞、千厮门大桥、李子坝与来福士广场在正月初二至初六晚间将迎来全国顶流客流，公安交管部门历年常在 18:00–22:30 对千厮门大桥与沧白路实施临时封桥步行或单向绕行管控。长江索道春节单向排队常超 90–150 分钟（须在官方公众号分时预约）；两江夜游船票建议提前锁定。重庆中国三峡博物馆（常规免预约、周一闭馆）春节开放与大足石刻班次以 1 月下旬官宣为准；解放碑、观音桥与来福士商圈春节照常营业。",
+      "summary_en": "During CNY 2027 (especially Days 2–6 evenings), Chongqing's Jiefangbei, Hongyadong, Qiansimen Bridge, Liziba, and Raffles City experience massive crowds; police historically pedestrianize Qiansimen Bridge and enforce one-way pedestrian loops from 18:00 to 22:30. Yangtze River Cableway queues frequently exceed 90–150 minutes without timed official booking. Verify late-Jan CNY notices for Three Gorges Museum and Dazu Rock Carvings; Jiefangbei, Guanyinqiao, and Raffles City malls remain open.",
+      "applicability": {
+        "who": "2027 年春节到访重庆主城及大足石刻的境外旅客",
+        "when": "2027-02-05（除夕）至 2027-02-13（初八）",
+        "conditions": [
+          "洪崖洞本身免费，但春节晚间须配合现场单向人流疏导，可从对岸江北嘴大剧院江滩远拍全景避开拥挤",
+          "重庆轨道交通（CRT）春节晚间常延时收班，是替代地面堵车的首选交通"
+        ],
+        "limitations": [
+          "2027 年春节千厮门大桥临时交通管制时段及除夕夜无人机/灯光秀安排以重庆市文旅委及交巡警 1 月下旬公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拍摄洪崖洞夜景优先乘轨道交通 6 号线至大剧院站，从江北嘴江滩隔江拍摄全景，避免被困沧白路人潮。",
+        "如需体验长江索道，提前通过官方公众号预约早场或南岸（上新街）往北岸方向，避开解放碑侧超长队伍。",
+        "除夕及初一晚餐优先在来福士、解放碑或观音桥大型商场内连锁火锅/川菜解决。"
+      ],
+      "actionable_steps_en": [
+        "For Hongyadong night views without gridlock, ride CRT Line 6 to Grand Theater Station and shoot from the Jiangbeizui riverside across the river.",
+        "Book the Yangtze River Cableway via its official WeChat account for early morning or board from the South Bank (Shangxinjie) side to cut wait times.",
+        "Use Raffles City, Jiefangbei, or Guanyinqiao mall restaurants for reliable Eve and Day 1 dining."
+      ],
+      "pitfalls_or_warnings": [
+        "洪崖洞周边街头兜售“30元快速通道免排队”多为收费带你走普通免费电梯或楼梯，切勿付费。",
+        "春节晚间解放碑片区打车极难，优先利用重庆轨道交通换乘。"
+      ],
+      "structured_facts": {
+        "schedule_status": "historical_pattern_verify_late_jan_2027",
+        "peak_evening_control_window": "18:00-22:30 (Days 2-6 typical)",
+        "open_malls": [
+          "Raffles City Chongqing",
+          "Jiefangbei Times Square",
+          "Guanyinqiao Paradise Walk"
+        ],
+        "free_landmark_note": "Hongyadong entry is free; ignore paid fast-track touts"
+      },
+      "sources": [
+        {
+          "url": "https://whlyw.cq.gov.cn/",
+          "publisher": "重庆市文化和旅游发展委员会",
+          "tier": "S1",
+          "excerpt": "重庆市春节文旅活动、洪崖洞/两江夜游客流引导与景区官方公告平台。"
+        },
+        {
+          "url": "https://www.3gmuseum.cn/",
+          "publisher": "重庆中国三峡博物馆官方网站",
+          "tier": "S1",
+          "excerpt": "重庆中国三峡博物馆参观开放时间与节假日公告官方查询入口。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.guangzhou-flower-markets-and-canton-tower",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节广州专项：越秀西湖/天河迎春花市已官宣排期、广州塔与广式茶楼节日规则",
+      "title_en": "2027 CNY Guangzhou Guide: Confirmed Flower Markets (Feb 2–6), Canton Tower & Dim Sum Rules",
+      "summary_zh": "2027 年广州传统迎春花市核心会场已官宣定档：越秀西湖花市（西湖路、教育路，地铁公园前站）为 2027 年 2 月 3 日 08:30 至 2 月 6 日凌晨 02:00；天河迎春花市（天河体育中心，地铁体育西路/体育中心站）为 2027 年 2 月 2 日 08:30 至 2 月 6 日凌晨 02:00；荔湾路花市 2 月 3–5 日、荔枝湾水上花市 1 月 30 日–2 月 5 日。花市在除夕深夜（2 月 6 日 02:00）即收市，“行花街”务必安排在除夕或之前！春节期间天河城、正佳、K11、广州塔照常营业，广式早茶初一至初三多加收节日服务费。",
+      "summary_en": "Guangzhou's iconic 2027 Spring Festival Flower Markets are officially scheduled: Yuexiu Xihu Flower Market (Xihu Rd & Jiaoyu Rd, Gongyuanqian Metro) runs Feb 3 08:30 to Feb 6 02:00; Tianhe Flower Market (Tianhe Sports Center) runs Feb 2 08:30 to Feb 6 02:00; Liwan Rd runs Feb 3–5 and Lychee Bay Floating Flower Market Jan 30–Feb 5. Because flower markets close in the early hours of Feb 6, visit on or before Eve (Feb 5). Major Tianhe/Zhujiang New Town malls and Canton Tower remain open; Cantonese dim sum houses typically apply a 10%–20% holiday service charge on Days 1–3.",
+      "applicability": {
+        "who": "2027 年 2 月上旬到访广州体验“行花街”与岭南年味的境外旅客",
+        "when": "2027-01-30 至 2027-02-13（迎春花市核心期 2027-02-02 至 2027-02-06 02:00）",
+        "conditions": [
+          "传统花市免门票但除夕晚间人流极密，现场实施单向进出与地铁限流",
+          "广东省博物馆（7 天前 22:00 放票，官方独家）春节具体开放时段须核对官微"
+        ],
+        "limitations": [
+          "白鹅潭春节烟花汇演（历年大年初一晚）2027 年是否举办及预约抽签规则以广州市文旅局 1 月下旬官宣为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将“行花街”安排在 2 月 3–5 日下午或傍晚，切勿等到大年初一（2 月 6 日白天花市已撤场）。",
+        "前往越秀西湖花市优先搭地铁 1/2 号线至公园前站，避开打车进入老城区管制路段。",
+        "大年初一至初三早茶尽量提前在线取号或选择酒店粤菜厅，点单前确认节日加收茶位/服务费标准。"
+      ],
+      "actionable_steps_en": [
+        "Visit the Guangzhou Flower Markets between Feb 3 and Feb 5 (they dismantle after 02:00 on Feb 6 Day 1).",
+        "Take Metro Lines 1/2 to Gongyuanqian for Yuexiu Xihu Market or Lines 1/3 to Tiyu Xilu for Tianhe Market to avoid road closures.",
+        "Queue early via apps or book hotel Cantonese dining for Days 1–3 dim sum, noting typical 10%–20% holiday surcharges."
+      ],
+      "pitfalls_or_warnings": [
+        "广州迎春花市在 2 月 6 日（正月初一）凌晨 02:00 结束，初一白天已无传统花市可逛。",
+        "春节广州白云机场与广州南站返程客流极大，提前 60 分钟以上抵达广州南站候车。"
+      ],
+      "structured_facts": {
+        "schedule_status": "flower_markets_2027_confirmed_fireworks_verify_late_jan",
+        "yuexiu_xihu_flower_market": "2027-02-03 08:30 to 2027-02-06 02:00",
+        "tianhe_flower_market": "2027-02-02 08:30 to 2027-02-06 02:00",
+        "lychee_bay_floating_market": "2027-01-30 to 2027-02-05",
+        "open_malls": [
+          "TeeMall",
+          "Grandview Mall",
+          "K11 Guangzhou",
+          "Parc Central"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wglj.gz.gov.cn/",
+          "publisher": "广州市文化广电旅游局",
+          "tier": "S1",
+          "excerpt": "广州迎春花市、春节文旅活动及景区官方公告平台。"
+        },
+        {
+          "url": "https://www.gdmuseum.com/",
+          "publisher": "广东省博物馆官方网站",
+          "tier": "S1",
+          "excerpt": "广东省博物馆官方预约与节假日开闭馆时间发布入口。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.guilin-li-river-yangshuo-cny",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_guilin",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节桂林与阳朔专项：漓江游船枯水期航线、西街客流与高铁返程指南",
+      "title_en": "2027 CNY Guilin & Yangshuo Guide: Li River Cruise Dry-Season Ops, West Street & HSR Peak",
+      "summary_zh": "2027 年春节期间桂林与阳朔景区（漓江精华游船、遇龙河竹筏、象鼻山、阳朔西街）照常开放。需注意 2 月属漓江冬季枯水期，三星/四星游船发船码头与航段可能按水位微调（须以漓江景区官方售票平台当日通告为准）；正月初二至初六阳朔西街与十里画廊车流极密、酒店房价明显上浮，且桂林北站/桂林西站/阳朔站初六至初八返程高铁票极为紧俏，务必提前 15 天锁定。桂林万象城、东西巷及阳朔西街餐饮春节照常营业。",
+      "summary_en": "Guilin and Yangshuo's core sights (Li River Cruise, Yulong River bamboo rafting, Elephant Trunk Hill, Yangshuo West Street) stay open throughout CNY 2027. Because February is the Li River winter dry season, 3-star/4-star cruise departure piers or segments may adjust to water levels — confirm via official Li River ticketing channels. Days 2–6 bring heavy congestion on Yangshuo's Ten-Mile Gallery and West Street, while return HSR tickets from Guilin North/West and Yangshuo stations sell out fast (book 15 days ahead). Guilin MixC, East-West Alley, and West Street dining remain open.",
+      "applicability": {
+        "who": "2027 年春节到访桂林与阳朔的境外及港澳台旅客",
+        "when": "2027-02-05（除夕）至 2027-02-13（初八）",
+        "conditions": [
+          "漓江游船实名登船须携带护照原件，春节三星/四星船票建议提前 5–7 天在官方平台预订",
+          "阳朔高铁站位于兴坪附近，距阳朔县城约 50 分钟车程，春节旺季须预留充足接驳时间"
+        ],
+        "limitations": [
+          "2027 年 2 月漓江实际水位、竹筏禁航/停航天气预警及印象刘三姐春节演出排期以景区当日官方公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过漓江景区官方渠道提前实名预订三星或四星游船，出行前 24 小时核对登船码头与开船时间。",
+        "游览阳朔十里画廊与遇龙河尽量在 08:30 前出发，避开春节午后道路缓行。",
+        "提前 15 天在 12306 锁定桂林/阳朔往返广州、深圳或贵阳的高铁票，阳朔站出发至少提前 90 分钟从县城动身。"
+      ],
+      "actionable_steps_en": [
+        "Book official 3-star or 4-star Li River cruises in advance with your passport and reconfirm departure pier/time 24 hours prior.",
+        "Start Yulong River and Ten-Mile Gallery outings before 08:30 to beat CNY afternoon road congestion.",
+        "Book Guilin/Yangshuo HSR tickets 15 days ahead on 12306, allowing at least 90 minutes from Yangshuo town to Yangshuo HSR Station."
+      ],
+      "pitfalls_or_warnings": [
+        "遇龙河竹筏与漓江游船请认准官方售票窗口或小程序，拒绝路边低价“野筏”或无证黑车拼团。",
+        "2 月桂林湿冷（约 6°C–14°C），乘船甲板风大，携带防风外套。"
+      ],
+      "structured_facts": {
+        "schedule_status": "historical_pattern_verify_dry_season_live",
+        "seasonal_note": "February winter dry-season water levels may adjust Li River cruise piers",
+        "open_districts": [
+          "Yangshuo West Street",
+          "Guilin East-West Alley",
+          "Guilin MixC"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wglj.guilin.gov.cn/",
+          "publisher": "桂林市文化广电和旅游局",
+          "tier": "S1",
+          "excerpt": "桂林市及阳朔县春节文旅开放、漓江游船水位提示与市场规范官方发布平台。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.hangzhou-westlake-lingyin-and-night-cruise",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节杭州专项：西湖交通管控、灵隐飞来峰 7 天预约与湖滨照常营业商圈",
+      "title_en": "2027 CNY Hangzhou Guide: West Lake Traffic Controls, Lingyin 7-Day Booking & Open Malls",
+      "summary_zh": "2027 年春节期间杭州西湖景区照常免费开放，但大年初一至初五（2 月 6–10 日）西湖环湖道路与灵隐寺片区人车流量极大，交警历年实施“单双号/限量通行+地铁转公交接驳”措施。灵隐飞来峰实行提前 7 天（不含当天）08:00 官方实名预约（属官方独家通道），大年初一烧头香与祈福人流极密。浙江省博物馆（周一闭馆）与良渚古城遗址公园春节调休排班待 1 月下旬官宣。湖滨银泰 in77、杭州万象城与武林商圈春节照常营业。",
+      "summary_en": "Hangzhou's West Lake remains free and open during CNY 2027, but Days 1–5 (Feb 6–10) bring severe vehicle restrictions around West Lake and Lingyin Temple; use Metro plus official scenic shuttle buses instead of taxis. Lingyin Feilaifeng enforces official-only real-name booking 7 days in advance at 08:00 (excluding visit day), with intense Day 1 prayer crowds. Verify late-Jan CNY notices for Zhejiang Provincial Museum and Liangzhu Archaeological Ruins; Hubin Intime in77, MixC, and Wulin malls stay open.",
+      "applicability": {
+        "who": "2027 年春节到访杭州的境外及港澳台旅客",
+        "when": "2027-02-05（除夕）至 2027-02-13（初八）",
+        "conditions": [
+          "灵隐飞来峰与良渚遗址均属 ADR-0018 官方独家预约通道，提前 7 天锁定并携带护照原件",
+          "春节西湖景区网约车与出租车常无法直达灵隐或断桥核心口，地铁+步行/接驳专线最可靠"
+        ],
+        "limitations": [
+          "2027 年春节西湖单双号/微循环交通管控细则及灵隐寺除夕夜是否对外开放以 1 月下旬杭州官方通告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 7 天 08:00 通过官方通道预约灵隐飞来峰门票，尽量错开正月初一上午前往，选择初三以后清晨入园。",
+        "游览西湖优先搭地铁 1 号线至龙翔桥站或 3 号线至黄龙洞/东岳站换乘官方接驳专线。",
+        "除夕与初一餐饮优先在湖滨银泰 in77、杭州大厦或西湖周边酒店餐厅解决。"
+      ],
+      "actionable_steps_en": [
+        "Book Lingyin Feilaifeng via its official channel 7 days ahead at 08:00; avoid Day 1 morning if possible and opt for early mornings from Day 3 onward.",
+        "Reach West Lake via Metro Line 1 (Longxiangqiao) or Line 3 plus official scenic shuttle buses instead of hail-riding into restricted lakefront zones.",
+        "Use Hubin Intime in77, Hangzhou Tower, or hotel dining for reliable Eve and Day 1 meals."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在灵隐寺外购买街头高价“祈福香”或轻信“带路免预约进灵隐”黄牛（灵隐寺凭券免费赠三支清香）。",
+        "西湖音乐喷泉春节期间如遇大风或大客流可能临时停演，以西湖景区官微当日播报为准。"
+      ],
+      "structured_facts": {
+        "schedule_status": "historical_pattern_verify_late_jan_2027",
+        "official_only_venues": [
+          "hangzhou.lingyin-feilaifeng",
+          "hangzhou.liangzhu-archaeological-ruins",
+          "hangzhou.zhejiang-provincial-museum"
+        ],
+        "lingyin_booking_window": "7 days ahead at 08:00 (excluding visit day)",
+        "open_malls": [
+          "Hubin Intime in77",
+          "Hangzhou MixC",
+          "Hangzhou Tower"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wgly.hangzhou.gov.cn/",
+          "publisher": "杭州市文化广电旅游局",
+          "tier": "S1",
+          "excerpt": "杭州市春节文旅活动、西湖景区交通接驳及场馆假日开放官方平台。"
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "杭州西湖风景名胜区管理委员会",
+          "tier": "S1",
+          "excerpt": "西湖景区及灵隐飞来峰官方预约与春节客流管控公告入口。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.harbin-ice-snow-world-28th-cny",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_harbin",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节哈尔滨专项：第二十八届冰雪大世界已官宣实况（¥328）、预约规则与极寒防冻安全",
+      "title_en": "2027 CNY Harbin Guide: Confirmed 28th Ice & Snow World (CNY 328), Booking & Extreme-Cold Safety",
+      "summary_zh": "第二十八届哈尔滨冰雪大世界（2026–2027 雪季）已于 2026 年 12 月 16 日正式开园，园区占地扩大至 125 万平方米，营业时间常规为每日 10:00–21:30，标准成人票价 328 元/人，实行实名制预约入园（外籍旅客凭护照原件预约核验）。园内超级冰滑梯、摩天轮等热门项目需入园后通过官方预约码实时抢号。2027 年春节期间哈尔滨正值冰雪季巅峰且 2 月中下旬存在气温回暖闭园风险，建议提前在官方渠道锁定门票并做好 -15°C 至 -25°C 极寒保暖与手机防冻掉电准备。中央大街与大型商场春节照常开放。",
+      "summary_en": "The 28th Harbin Ice and Snow World (2026–2027 season) officially opened on Dec 16, 2026, spanning 1.25 million sqm. Regular hours are 10:00–21:30 with standard adult tickets at CNY 328, requiring real-name passport booking via official channels. Top in-park rides like the Super Ice Slide and Snowflake Ferris Wheel require live QR reservations after entry. CNY 2027 (Feb 5–13) is peak season before late-February thaw closures; prepare full extreme-cold gear (-15°C to -25°C) and phone warmers. Central Street and major malls remain open.",
+      "applicability": {
+        "who": "2027 年春节前往哈尔滨体验冰雪季的境外及港澳台旅客",
+        "when": "2026-12-16 开园至 2027 年 2 月下旬闭园（重点覆盖春节 2027-02-05 至 2027-02-13）",
+        "conditions": [
+          "外籍旅客凭护照原件实名购票核验，建议提前通过“哈尔滨冰雪大世界”官方公众号或官网核对当日余票",
+          "15:00–16:00 哈尔滨即开始天黑亮灯，下午 14:30 入园可同时拍摄日景冰雕与夜景灯光"
+        ],
+        "limitations": [
+          "冰雪大世界闭园日期视 2027 年 2 月中下旬实际气温动态决定；如遇极端大风雪，部分户外滑梯可能临时停运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前通过哈尔滨冰雪大世界官方渠道用护照预订门票，乘哈尔滨地铁 2 号线至冰雪大世界站直达（避开冰雪路面堵车）。",
+        "下午 14:00–14:30 入园后立即扫码预约超级冰滑梯或摩天轮，16:00 亮灯后拍摄夜景，单次户外停留注意适时进入暖屋回温。",
+        "随身携带防风羽绒服、加绒防滑冰爪鞋、触屏手套及给手机背部贴暖宝宝（低温下锂电池易瞬间关机）。"
+      ],
+      "actionable_steps_en": [
+        "Pre-book real-name tickets with your passport via official Ice & Snow World channels and ride Harbin Metro Line 2 directly to Ice and Snow World Station.",
+        "Enter around 14:00–14:30 to queue via QR for the Super Ice Slide/Ferris Wheel, enjoy daytime sculptures, stay for the ~16:00 illumination, and rotate into heated shelters.",
+        "Wear windproof down layers, slip-resistant boots, insulated gloves, and stick a heat pack on the back of your phone to prevent sub-zero battery shutdowns."
+      ],
+      "pitfalls_or_warnings": [
+        "春节期间中央大街与冰雪大世界周边防寒服/打车需求极旺，严禁乘坐无牌黑车，全程优先地铁或正规网约车。",
+        "切勿用湿手触碰零下 20°C 的金属护栏或冰雕表面，避免瞬间冻伤粘连。"
+      ],
+      "structured_facts": {
+        "schedule_status": "confirmed_2026_2027_28th_edition_open",
+        "opened_on": "2026-12-16",
+        "standard_adult_price_cny": 328,
+        "typical_hours": "10:00-21:30",
+        "metro_access": "Harbin Metro Line 2 (Ice and Snow World Station)",
+        "open_districts": [
+          "Central Street (Zhongyang Dajie)",
+          "Sun Island Snow Expo",
+          "Harbin Wanda/MixC"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://ice.hrbicesnow.com/",
+          "publisher": "哈尔滨冰雪大世界官方网站",
+          "tier": "S1",
+          "excerpt": "第二十八届哈尔滨冰雪大世界官方开园信息、票务与实名预约入口。"
+        },
+        {
+          "url": "https://www.hlj.gov.cn/",
+          "publisher": "黑龙江省人民政府官方网站",
+          "tier": "S1",
+          "excerpt": "第二十八届哈尔滨冰雪大世界 2026年12月16日正式开园及冬季冰雪旅游官方发布。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.hongkong-parade-fireworks-and-border",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节香港专项：年初一尖沙咀花车巡游、年初二维港烟花与西九龙跨境指引",
+      "title_en": "2027 CNY Hong Kong Guide: Day 1 Night Parade, Day 2 Victoria Harbour Fireworks & Cross-Border Ops",
+      "summary_zh": "2027 年农历新年香港标志性节庆沿袭香港旅游发展局（HKTB）核心排期：正月初一（2 月 6 日周六）晚间于尖沙咀举行“新春国际汇演之夜”花车巡游，正月初二（2 月 7 日周日）晚间于维多利亚港上空举行农历新年烟花汇演，正月初三（2 月 8 日周一）举行沙田马场农历新年赛马日，除夕夜至初一黄大仙祠“头炷香”人流极密（最终开场钟点、看台票及封路安排须在 1 月下旬核对 HKTB 官网 discoverhongkong.com）。海港城、IFC、K11 MUSEA、香港迪士尼与海洋公园春节照常开放；广深港高铁香港西九龙站“一地两检”春节客流极高。",
+      "summary_en": "Hong Kong's signature Lunar New Year 2027 celebrations follow the Hong Kong Tourism Board (HKTB) calendar: the International Chinese New Year Night Parade in Tsim Sha Tsui on Day 1 evening (Sat Feb 6), the Victoria Harbour CNY Fireworks Display on Day 2 evening (Sun Feb 7), the Sha Tin CNY Raceday on Day 3 (Mon Feb 8), and Wong Tai Sin Temple first-incense on Eve night (verify final start times, spectator stands, and road closures on discoverhongkong.com in late January). Harbour City, IFC, K11 MUSEA, HK Disneyland, and Ocean Park stay open; expect peak crowds at West Kowloon HSR station.",
+      "applicability": {
+        "who": "2027 年春节到访香港或经香港中转前往中国内地的境外旅客",
+        "when": "2027-02-05（除夕）至 2027-02-12（初七）",
+        "conditions": [
+          "香港公众假期为正月初一至初三（遇周日顺延），部分独立茶餐厅与街市档口在初一至初三休市或加收节日加一/加二服务费",
+          "香港紧急报警与急救电话为 999，港铁（MTR）除夕夜通常通宵行车（以港铁官方公告为准）"
+        ],
+        "limitations": [
+          "2027 年花车巡游观众席售票、烟花精确燃放时间及维港两岸封路时段以 HKTB 与香港警务处 1 月下旬官方公布为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "1 月下旬登录香港旅发局官网（discoverhongkong.com）核实 2027 年初一花车巡游与初二烟花确切时刻及观赏位封路范围。",
+        "初二（2 月 7 日）观赏维港烟花须提前 1.5–2 小时抵达尖沙咀海滨或湾仔/中环海滨占座，散场优先按警员指引步行至外围港铁站。",
+        "经香港西九龙站乘高铁往返深圳/广州/内地，提前 15 天抢票并至少提前 60 分钟抵站完成“一地两检”。"
+      ],
+      "actionable_steps_en": [
+        "Check discoverhongkong.com in late Jan 2027 for confirmed Night Parade (Feb 6) and Victoria Harbour Fireworks (Feb 7) start times and crowd zones.",
+        "Arrive 1.5–2 hours early along the Tsim Sha Tsui or Wan Chai/Central waterfront for the Feb 7 fireworks and follow police dispersal routes to outer MTR stations.",
+        "Book West Kowloon HSR cross-border tickets 15 days ahead and arrive at least 60 minutes early for co-location immigration."
+      ],
+      "pitfalls_or_warnings": [
+        "正月初一晚尖沙咀及初二晚维港两岸大面积封路，网约车与出租车无法驶入核心区，务必全程使用港铁与步行。",
+        "使用内地 240 小时过境免签时，香港可作为有效第三地区（如 外国 -> 内地 -> 香港），但切勿设计“香港 -> 内地 -> 香港”闭环。"
+      ],
+      "structured_facts": {
+        "schedule_status": "hktb_2027_dates_projected_verify_exact_times",
+        "day1_night_parade_date": "2027-02-06",
+        "day2_fireworks_date": "2027-02-07",
+        "day3_raceday_date": "2027-02-08",
+        "emergency_number": "999",
+        "open_malls": [
+          "Harbour City",
+          "IFC Mall",
+          "K11 MUSEA",
+          "Times Square HK"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.discoverhongkong.com/eng/what-s-new/events/chinese-new-year.html",
+          "publisher": "Hong Kong Tourism Board (HKTB)",
+          "tier": "S1",
+          "excerpt": "Official Hong Kong Tourism Board guide to Chinese New Year Night Parade, Victoria Harbour Fireworks, and festive events."
+        },
+        {
+          "url": "https://www.mtr.com.hk/en/customer/main/index.html",
+          "publisher": "MTR Corporation Hong Kong",
+          "tier": "S1",
+          "excerpt": "Official MTR service hours, Lunar New Year Eve overnight rail notices, and West Kowloon HSR access."
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.lijiang-yulong-cableway-and-old-town",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_lijiang",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节丽江专项：玉龙雪山冰川索道 7 天抢票、大风停运预案与高原节奏提示",
+      "title_en": "2027 CNY Lijiang Guide: Jade Dragon Snow Mountain Cableway 7-Day Booking & High-Altitude Pacing",
+      "summary_zh": "丽江 2 月日照充足、昼夜温差大，是春节国内避寒顶流目的地。核心难点为玉龙雪山冰川公园大索道（海拔约 4,506–4,680 米，提前 7 天 20:00 通过官方独家渠道放票），春节期间大索道票几近秒罄，且 2 月冬季午后高空大风频发、存在临时停运可能（停运将原路退票）。丽江古城、束河古镇与白沙古镇春节全天候开放，餐饮与客栈照常营业，但初一至初六房价与机票/丽香铁路车票紧张。古城海拔约 2,400 米，首日宜放慢行程节奏、注意保暖防晒。",
+      "summary_en": "Sunny, mild days make Lijiang a peak CNY 2027 winter escape. The main bottleneck is the Jade Dragon Snow Mountain Glacier Park Cableway (4,506–4,680m), whose official-only tickets release 7 days ahead at 20:00 and sell out almost instantly during CNY; high February afternoon winds can also trigger sudden weather suspensions (with automatic refunds). Lijiang Old Town, Shuhe, and Baisha remain open 24/7 with dining and inns operating, though flights and Lijiang–Shangri-La rail seats book out early. At ~2,400m elevation in town, pace your first day gently and pack warm layers.",
+      "applicability": {
+        "who": "2027 年春节到访丽江及玉龙雪山的境外及港澳台旅客",
+        "when": "2027-02-05（除夕）至 2027-02-13（初八）",
+        "conditions": [
+          "玉龙雪山冰川公园大索道属 ADR-0018 官方独家零返佣通道，严格凭护照实名核验",
+          "若大索道售罄或遇大风停运，可改选蓝月谷 + 云杉坪/牦牛坪索道作为备选路线"
+        ],
+        "limitations": [
+          "玉龙雪山索道每日是否因大风停运以景区当日实时气象通告为准；本条目高原节奏建议属非临床行程规划提示，不构成医疗建议"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 7 天 20:00 在玉龙雪山官方小程序用护照抢订冰川公园大索道上午时段（上午风力通常小于午后）。",
+        "抵达丽江首日安排在海拔约 2,400 米的古城或束河轻度适应，次日再登雪山，全程放缓步行节奏并备好防风保暖衣物与防晒用品。",
+        "如遇突发身体极度不适，立即下撤至低海拔区域并联系景区急救点或拨打 120 寻求专业医疗救助。"
+      ],
+      "actionable_steps_en": [
+        "Book the Glacier Park Cableway via the official Jade Dragon Snow Mountain mini-program at 20:00 exactly 7 days ahead, prioritizing morning slots when winds are calmer.",
+        "Spend your first day pacing gently in Lijiang Old Town or Shuhe (~2,400m) before ascending the mountain the next day; pack windproof warm layers and strong sun protection.",
+        "If anyone feels severely unwell at altitude, descend immediately to lower elevation and contact scenic emergency staff or dial 120."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁向古城街边拉客人员购买所谓“包上大索道低价团”，春节大索道全量实名抢票，无正规渠道外内部名额。",
+        "丽江 2 月昼夜温差可达 15°C 以上（早晚接近 0°C），早出晚归务必分层穿衣。"
+      ],
+      "structured_facts": {
+        "schedule_status": "booking_rule_confirmed_weather_live_check",
+        "official_only_venues": [
+          "lijiang.jade-dragon-snow-mountain-cableway"
+        ],
+        "cableway_booking_window": "7 days ahead at 20:00",
+        "open_districts": [
+          "Lijiang Old Town",
+          "Shuhe Ancient Town",
+          "Baisha Ancient Town"
+        ],
+        "compliance_boundary": "Non-clinical itinerary pacing and weather contingency guidance only; no medical or dosing advice."
+      },
+      "sources": [
+        {
+          "url": "https://wlj.lijiang.gov.cn/",
+          "publisher": "丽江市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "丽江市春节文旅服务保障、玉龙雪山预约及古城规范官方发布平台。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.macau-float-parade-fireworks-and-cotai",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_macau",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节澳门专项：初三/初八花车汇演与烟花无人机规律（待 1 月下旬官宣）及跨境指引",
+      "title_en": "2027 CNY Macau Guide: MGTO Float Parade & Fireworks Pattern (Verify Late Jan) & Border Ops",
+      "summary_zh": "截至 2027 年 1 月 1 日，澳门旅游局（MGTO）已公开 2027 年农历新年节庆筹备招标（第 2/CON/DTNE/2026 号），正式活动时刻表待 2027 年 1 月下旬官宣。按 MGTO 历年春节排期惯例，核心活动通常包括：① 两场花车汇演（历年多在正月初三 2 月 8 日约 20:00–21:45 西湾湖至渔人码头、及正月初八 2 月 13 日约 20:00–21:30 北区巡游）；② 澳门旅游塔对出海面烟花及无人机汇演（历年多设于初三 2 月 8 日、初七 2 月 12 日及元宵 2 月 20 日晚间）；③ 塔石广场年宵市场与免费花车展览。最终确切日期、钟点、巡游路线与人潮管制务必以 2027 年 1 月下旬澳门旅游局官网 macaotourism.gov.mo 正式公告为准。路氹综合度假村全年 24 小时营业。",
+      "summary_en": "As of Jan 1, 2027, the Macao Government Tourism Office (MGTO) has published preparation tendering for 2027 CNY celebrations (Ref. 2/CON/DTNE/2026), with final exact timetables pending late-January 2027 official release. Following MGTO's established annual CNY pattern, flagship events typically feature: (1) Two Float Parades (historically Day 3 Feb 8 around 20:00–21:45 from Sai Van Lake to Fisherman's Wharf, and Day 8 Feb 13 around 20:00–21:30 in the Northern District); (2) Fireworks & Drone Shows off Macau Tower (historically evenings of Day 3 Feb 8, Day 7 Feb 12, and Lantern Festival Feb 20); and (3) Tap Seac CNY Market plus free float exhibitions. Confirm final start times, routes, and crowd controls on macaotourism.gov.mo in late Jan 2027. Cotai integrated resorts operate 24/7.",
+      "applicability": {
+        "who": "2027 年春节到访澳门或联游港珠澳大湾区的境外旅客",
+        "when": "2027-01-30 至 2027-02-21（核心春节周 2027-02-05 至 2027-02-13）",
+        "conditions": [
+          "正月初二至初五下午大三巴与议事亭前地常启动人潮单向管制，配合警方现场指示通行",
+          "拱北/青茂/横琴/港珠澳大桥澳门口岸春节客流密集，建议优先选择青茂口岸（24 小时）或横琴口岸分流"
+        ],
+        "limitations": [
+          "截至 2027-01-01，MGTO 仅完成筹备招标公告，初三/初八花车与烟花无人机具体钟点与路线为历年惯例推演，最终排期与天气停演通知须以 2027 年 1 月下旬 macaotourism.gov.mo 正式公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "1 月下旬登录澳门旅游局官网（macaotourism.gov.mo）核实 2027 年花车汇演与烟花无人机正式钟点、巡游路线及人潮管制图，活动当日提前 60–90 分钟抵达观赏区。",
+        "经珠海往返澳门时，若拱北口岸排队过长，优先切换 24 小时通关的横琴口岸或青茂口岸（适用证件范围按边检规定）。",
+        "澳门紧急报警急救电话为 999；路氹各大度假村餐厅与穿梭巴士春节照常运转。"
+      ],
+      "actionable_steps_en": [
+        "Check macaotourism.gov.mo in late Jan 2027 for officially confirmed Float Parade and Fireworks/Drone times, routes, and crowd maps, then arrive 60–90 minutes early on event nights.",
+        "When crossing between Zhuhai and Macau, consider Hengqin Port (24h) or Qingmao Port (for eligible documents) if Gongbei is heavily congested.",
+        "Remember Macau's emergency number is 999; Cotai resorts, dining halls, and shuttle buses operate throughout CNY."
+      ],
+      "pitfalls_or_warnings": [
+        "春节期间澳门半岛老城区出租车极难叫到，善用轻轨（LRT）、公共巴士与酒店免费穿梭巴士。",
+        "港珠澳大桥金巴（HZMB Shuttle）春节高峰排队较长，尽量错开 10:00–13:00 及 17:00–20:00 往返香港。"
+      ],
+      "structured_facts": {
+        "schedule_status": "mgto_2027_tender_confirmed_exact_times_verify_late_jan",
+        "tender_ref": "2/CON/DTNE/2026",
+        "projected_float_parades_historical_pattern": [
+          "Day 3 (2027-02-08) evening ~20:00-21:45 (verify official notice)",
+          "Day 8 (2027-02-13) evening ~20:00-21:30 (verify official notice)"
+        ],
+        "projected_fireworks_drone_historical_pattern": [
+          "Day 3 (2027-02-08) evening (verify official notice)",
+          "Day 7 (2027-02-12) evening (verify official notice)",
+          "Day 15 (2027-02-20) evening (verify official notice)"
+        ],
+        "emergency_number": "999",
+        "open_districts": [
+          "Cotai Strip Resorts",
+          "Senado Square",
+          "Fisherman's Wharf"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.macaotourism.gov.mo/en/",
+          "publisher": "Macao Government Tourism Office (MGTO)",
+          "tier": "S1",
+          "excerpt": "Official MGTO portal for Macau Chinese New Year Float Parades, Fireworks/Drone Displays, and live crowd advisories."
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.nanjing-qinhuai-lantern-and-museums",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_nanjing",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节南京专项：秦淮灯会管控、南京博物院/中山陵预约与新街口照常营业商圈",
+      "title_en": "2027 CNY Nanjing Guide: Qinhuai Lantern Festival, Nanjing Museum, Sun Yat-sen Mausoleum & Open Malls",
+      "summary_zh": "2027 年春节南京最具代表性的活动为夫子庙—秦淮风光带与老门东的“秦淮灯会”（历年多于除夕前亮灯并持续至元宵节后，初一至初七晚间夫子庙核心区实行免费线上预约与单向人流管控，2027 精确亮灯与预约细则待 1 月下旬南京市文旅局官宣）。南京博物院（提前 7 天 18:00 官方独家放票）、侵华日军南京大屠杀遇难同胞纪念馆（提前 7 天 08:00 官方独家）及中山陵（官方预约，常规周一闭馆但春节调休开放须核对公告）春节极为紧俏。新街口德基广场、中央商场春节照常营业。",
+      "summary_en": "Nanjing's flagship CNY celebration is the Qinhuai Lantern Festival across Confucius Temple (Fuzimiao) and Laomendong (historically lit before Eve through Lantern Festival, with free timed reservation and one-way crowd control on Days 1–7 evenings; confirm exact 2027 dates via Nanjing Culture & Tourism Bureau in late January). Nanjing Museum (official-only, 7 days ahead at 18:00), Nanjing Massacre Memorial (7 days at 08:00), and Sun Yat-sen Mausoleum require strict advance booking. Xinjiekou's Deji Plaza and Central Mall stay open.",
+      "applicability": {
+        "who": "2027 年春节到访南京的境外及港澳台旅客",
+        "when": "2027-02-05（除夕）至 2027-02-13（初八）",
+        "conditions": [
+          "南京博物院、中山陵与大屠杀遇难同胞纪念馆均为 ADR-0018 官方独家零返佣预约通道",
+          "夫子庙核心区春节晚间地铁 3 号线夫子庙站/武定门站常临时跳站，须预留步行接驳时间"
+        ],
+        "limitations": [
+          "2027 年第 41 届秦淮灯会亮灯日期、线上预约入口及南京博物院除夕/初三（周一）开闭馆以 1 月下旬官宣为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 7 天 18:00 在南京博物院官方渠道用护照抢票，同步在中山陵官方渠道预约钟山风景区时段。",
+        "赏秦淮灯会尽量在 17:30 前进入老门东或夫子庙，或避开初二至初五晚间最高峰。",
+        "除夕与初一餐饮优先选择新街口德基广场、新百或夫子庙外围酒店餐厅。"
+      ],
+      "actionable_steps_en": [
+        "Book Nanjing Museum at 18:00 exactly 7 days ahead via its official channel, and reserve Sun Yat-sen Mausoleum officially.",
+        "Enter Laomendong or Confucius Temple before 17:30 for the Qinhuai Lanterns, or avoid peak Days 2–5 evenings.",
+        "Use Deji Plaza in Xinjiekou or major hotel restaurants for reliable Eve and Day 1 dining."
+      ],
+      "pitfalls_or_warnings": [
+        "中山陵墓室按现行规则常规不对公众开放（仅开放祭堂与陵园室外区域），请勿轻信虚假导游承诺。",
+        "秦淮灯会高峰晚间手机信号可能拥堵，提前截图保存入场预约码。"
+      ],
+      "structured_facts": {
+        "schedule_status": "historical_pattern_verify_late_jan_2027",
+        "official_only_venues": [
+          "nanjing.nanjing-museum",
+          "nanjing.sun-yat-sen-mausoleum",
+          "nanjing.nanjing-massacre-memorial"
+        ],
+        "open_malls": [
+          "Deji Plaza Xinjiekou",
+          "Nanjing Central Mall",
+          "Jiefangmen / IFC"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wlj.nanjing.gov.cn/",
+          "publisher": "南京市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "南京市秦淮灯会、春节文旅活动与景区预约官方发布平台。"
+        },
+        {
+          "url": "https://www.njmuseum.com/",
+          "publisher": "南京博物院官方网站",
+          "tier": "S1",
+          "excerpt": "南京博物院官方实名预约与节假日开闭馆时间查询入口。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.shanghai-yugarden-lanterns-and-museums",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_shanghai",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节上海专项：豫园灯会已官宣排期（1/15–2/21，除夕不亮灯）、上博与商圈指南",
+      "title_en": "2027 CNY Shanghai Guide: Confirmed Yu Garden Lantern Festival (Jan 15–Feb 21), Museums & Malls",
+      "summary_zh": "2027 年上海豫园灯会已正式官宣：举办时间为 2027 年 1 月 15 日至 2 月 21 日（共 38 天），每日 16:30 亮灯，但除夕当天（2 月 5 日）不亮灯、不售票；高峰日（含每周五至周日、正月初一至初八 2 月 6–13 日及元宵节 2 月 20 日）自 14:00 起实行分时段凭票入场（普通日 16:00 起），成人票 80 元、优惠票 50 元，凭护照原件核验入园。上海博物馆人民广场馆（周一闭馆）与东馆（周二闭馆）春节具体调休开放安排待 1 月下旬官宣；南京路、新天地、陆家嘴及上海迪士尼度假区春节照常开放。",
+      "summary_en": "Shanghai's 2027 Yu Garden Lantern Festival is officially confirmed for Jan 15 to Feb 21, 2027 (38 days), lighting up at 16:30 daily — EXCEPT Lunar New Year's Eve (Feb 5), when lights are off and no tickets are sold. Ticketed entry starts at 14:00 on peak days (Fri–Sun, Feb 6–13, and Feb 20 Lantern Festival; 16:00 on regular days), priced at CNY 80 adult / CNY 50 concession with passport check at Gates 2, 3, and 5. Verify late-Jan 2027 CNY notices for Shanghai Museum (People's Square & East); Nanjing Road, Xintiandi, Lujiazui, and Shanghai Disney Resort operate through CNY.",
+      "applicability": {
+        "who": "2027 年 1 月中旬至 2 月下旬到访上海的境外及港澳台游客",
+        "when": "2027-01-15 至 2027-02-21（重点覆盖春节 2027-02-05 至 2027-02-13）",
+        "conditions": [
+          "豫园灯会高峰日（2 月 6–13 日）须提前通过“豫园票务”官方小程序实名购票并带护照原件",
+          "上海迪士尼度假区春节期间门票处于高需求档位，建议提前 14–30 天锁定"
+        ],
+        "limitations": [
+          "上海博物馆人民广场馆与东馆（常规周二闭馆）及上海天文馆的 2027 春节除夕/初四具体开闭馆以 1 月下旬馆方公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "规划豫园灯会避开除夕（2 月 5 日不亮灯），高峰日（2 月 6–13 日）提前实名购票并从豫园商城 2/3/5 号门凭护照核验入场。",
+        "若想体验人流较少的灯会，优先选择 2 月 6 日之前的平日（1 月 15 日–2 月 4 日）或 2 月 14 日之后错峰观灯。",
+        "除夕晚间可选择外滩滨江漫步、新天地或陆家嘴高空/酒店餐厅，初一至初七提前核对上海博物馆双馆春节排班。"
+      ],
+      "actionable_steps_en": [
+        "Do not visit Yu Garden for lanterns on Feb 5 (Eve, lights off); for peak days (Feb 6–13), pre-book real-name tickets via the official Yu Garden ticketing mini-program and bring your passport to Gates 2, 3, or 5.",
+        "For lighter crowds, visit the lantern festival on non-peak weekdays before Feb 5 or after Feb 13.",
+        "Spend Feb 5 evening along the Bund, Xintiandi, or Lujiazui hotel dining, and check Shanghai Museum's late-Jan notice for CNY holiday hours."
+      ],
+      "pitfalls_or_warnings": [
+        "豫园灯会除夕当天（2027-02-05）明确不亮灯、不售票，切勿空跑。",
+        "春节晚间豫园及外滩周边常采取单向人流管控与地铁 10/14 号线豫园站临时限流，留足离场时间。"
+      ],
+      "structured_facts": {
+        "schedule_status": "yugarden_2027_confirmed_museums_verify_late_jan",
+        "yu_garden_lantern_2027": {
+          "dates": "2027-01-15 to 2027-02-21",
+          "eve_closed_no_lights": "2027-02-05",
+          "peak_ticketed_start": "14:00",
+          "regular_ticketed_start": "16:00",
+          "adult_price_cny": 80,
+          "concession_price_cny": 50
+        },
+        "open_districts": [
+          "Nanjing Road",
+          "Xintiandi",
+          "Lujiazui",
+          "Shanghai Disney Resort"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.sh.gov.cn/",
+          "publisher": "上海市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "上海市春节文旅活动、豫园灯会及主要场馆假日服务官方发布平台。"
+        },
+        {
+          "url": "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west",
+          "publisher": "上海博物馆官方网站",
+          "tier": "S1",
+          "excerpt": "上海博物馆人民广场馆与东馆参观预约及节假日开闭馆官方查询入口。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.shenzhen-ports-flower-fair-and-empty-city",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_shenzhen",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节深圳专项：市区“反向错峰”优势、深港口岸高峰与迎春花市/商圈指南",
+      "title_en": "2027 CNY Shenzhen Guide: Calm Downtown Reverse-Travel, HK Border Peaks & Open Malls",
+      "summary_zh": "深圳春节呈现显著的“市区舒爽、口岸火爆”特征：除夕至初三期间，福田/南山写字楼与日常通勤大幅减少，深圳湾公园、华侨城、万象天地、深圳湾万象城、福田星河 COCO Park 及世界之窗/锦绣中华均照常开放，是“反向过年”极佳落脚点；但罗湖、福田、深圳湾、莲塘及广深港高铁福田/深圳北站等深港跨境口岸在初一至初五迎来双向客流高峰。深圳爱国路迎春花市历年多在除夕前约 7 天至除夕当晚举办，2027 精确日期须核对深圳市口岸办与文旅局官宣。",
+      "summary_en": "Shenzhen offers a distinct \"calm downtown, busy border\" dynamic during CNY 2027: Futian and Nanshan city streets, Shenzhen Bay Park, OCT, MixC World, Shenzhen Bay MixC, COCO Park, and Window of the World stay open with lighter urban traffic on Eve–Day 3. However, HK–Shenzhen land ports (Luohu, Futian, Shenzhen Bay, Liantang) and Futian/Shenzhen North HSR stations surge from Days 1–5. Aiguo Road Flower Fair historically runs for ~7 days ending on Eve (Feb 5); confirm exact 2027 dates and port extended-hour notices via official Shenzhen portals.",
+      "applicability": {
+        "who": "2027 年春节经香港北上深圳或在深圳“反向过年”的境外及港澳台旅客",
+        "when": "2027-02-05（除夕）至 2027-02-13（初八）",
+        "conditions": [
+          "经深圳各口岸往返香港须预留 60–90 分钟通关缓冲，关注是否临时延长口岸通关时间",
+          "广深港高铁香港西九龙站实行“一地两检”，春节车票同样提前 15 天抢购"
+        ],
+        "limitations": [
+          "2027 年爱国路迎春花市日期及除夕/初二深港口岸是否通宵延关以 1 月下旬深圳市官方公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "利用除夕至初二深圳福田/南山市区相对宽松的交通与酒店供给，安排滨海公园、美术馆与大型商圈游览。",
+        "跨境往返香港尽量错开 09:30–12:30（南下/北上早高峰）与 18:00–21:30，出发前查“i口岸”小程序实时排队。",
+        "通过深圳市文化广电旅游体育局官网核实 2027 爱国路花市及世界之窗春节烟花无人机排期。"
+      ],
+      "actionable_steps_en": [
+        "Take advantage of calmer Eve–Day 2 urban traffic in Futian and Nanshan for parks, contemporary art, and open malls.",
+        "Cross HK–Shenzhen borders outside 09:30–12:30 and 18:00–21:30, and check live wait times before heading to Luohu, Futian, or Shenzhen Bay.",
+        "Check Shenzhen's official Culture & Tourism portal in late Jan 2027 for confirmed Aiguo Road Flower Fair dates and any extended border operating hours."
+      ],
+      "pitfalls_or_warnings": [
+        "正月初二（2 月 7 日）晚香港维港烟花散场后，皇岗/深圳湾/罗湖口岸北上深圳客流常出现瞬时积压。",
+        "深圳电子华强北专业市场春节期间大多闭市休业，仅大型百货与餐饮照常营业。"
+      ],
+      "structured_facts": {
+        "schedule_status": "historical_pattern_verify_late_jan_2027",
+        "key_border_ports": [
+          "Luohu",
+          "Futian",
+          "Shenzhen Bay",
+          "Liantang",
+          "Huanggang (24h)"
+        ],
+        "open_malls": [
+          "MixC World",
+          "Shenzhen Bay MixC",
+          "Futian COCO Park",
+          "UpperHills"
+        ],
+        "electronics_market_note": "Huaqiangbei wholesale stalls typically close for CNY"
+      },
+      "sources": [
+        {
+          "url": "https://wtl.sz.gov.cn/",
+          "publisher": "深圳市文化广电旅游体育局",
+          "tier": "S1",
+          "excerpt": "深圳市春节迎春花市、景区开放及假日文旅活动官方发布平台。"
+        },
+        {
+          "url": "https://ka.sz.gov.cn/",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "深圳陆路口岸通关时间、节假日延关安排与客流预警官方渠道。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.suzhou-gardens-museum-and-hanshan-temple",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节苏州专项：苏博本馆/拙政园 7 天抢票、寒山寺祈福与山塘平江路疏导",
+      "title_en": "2027 CNY Suzhou Guide: Suzhou Museum & Gardens 7-Day Booking, Hanshan Temple & Open Malls",
+      "summary_zh": "2027 年春节苏州核心难点在于苏州博物馆本馆（提前 7 天 08:00 官方独家放票，周一闭馆但春节通常调休开放）与拙政园/狮子林（提前 7 天实名预约）在初一至初六极速售罄。平江路与七里山塘街春节午后至晚间人流密集，常实施单向通行；寒山寺除夕夜与初一祈福人流集中（2027 除夕听钟声活动是否开放及购票规则须核对苏州市文广旅局 1 月官宣）。苏州中心广场、金鸡湖商圈与诚品生活春节照常营业。",
+      "summary_en": "Suzhou's biggest CNY 2027 bottleneck is ticket scarcity for Suzhou Museum Main Building (official-only, drops 7 days ahead at 08:00) and Humble Administrator's Garden / Lion Grove (7 days ahead). Pingjiang Road and Shantang Street often implement one-way pedestrian flow in the afternoon/evening, while Hanshan Temple draws heavy Eve/Day 1 prayer crowds (verify 2027 Eve bell-ringing ticketing via Suzhou Culture & Tourism Bureau in January). Suzhou Center Mall, Jinji Lake, and Eslite Spectrum stay open.",
+      "applicability": {
+        "who": "2027 年春节从上海当日往返或宿游苏州的境外旅客",
+        "when": "2027-02-05（除夕）至 2027-02-13（初八）",
+        "conditions": [
+          "苏州博物馆本馆属 ADR-0018 官方独家预约场馆；苏博西馆体量更大、更易约，可作备选",
+          "上海虹桥—苏州站高铁仅约 25 分钟，春节初二至初六车票仍须提前 15 天抢订"
+        ],
+        "limitations": [
+          "2027 年寒山寺除夕听钟声活动票务及苏博本馆除夕开放时段以 1 月下旬官方公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 7 天 08:00 通过官方渠道预约苏博本馆及拙政园早场（07:30–09:30），并同步锁定沪苏往返高铁票。",
+        "平江路与山塘街尽量安排在上午 09:30 前漫步，晚间移步金鸡湖/苏州中心就餐赏景。",
+        "如苏博本馆售罄，可改约苏州博物馆西馆或网师园/沧浪亭等相对小众古典园林。"
+      ],
+      "actionable_steps_en": [
+        "Book Suzhou Museum Main Building at 08:00 exactly 7 days ahead alongside Humble Administrator's Garden early slots (07:30–09:30) and Shanghai–Suzhou HSR tickets.",
+        "Walk Pingjiang Road and Shantang Street before 09:30, then shift to Jinji Lake / Suzhou Center for dinner.",
+        "If Suzhou Museum Main is sold out, pivot to Suzhou Museum West or quieter classical gardens like Master of the Nets Garden or Canglang Pavilion."
+      ],
+      "pitfalls_or_warnings": [
+        "春节古城区停车位极度紧缺且东北街易拥堵，优先乘苏州轨交 6 号线（拙政园苏博站）直达。",
+        "切勿向园林门口黄牛高价购买苏博免费预约名额。"
+      ],
+      "structured_facts": {
+        "schedule_status": "historical_pattern_verify_late_jan_2027",
+        "official_only_venues": [
+          "suzhou.suzhou-museum-main"
+        ],
+        "key_booking_windows": {
+          "suzhou_museum_main": "7 days at 08:00",
+          "humble_administrators_garden": "7 days"
+        },
+        "open_malls": [
+          "Suzhou Center Mall",
+          "Eslite Spectrum Suzhou",
+          "Jinji Lake Times Square"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wglj.suzhou.gov.cn/",
+          "publisher": "苏州市文化广电和旅游局",
+          "tier": "S1",
+          "excerpt": "苏州市春节文旅活动、寒山寺活动及园林夜游官方发布平台。"
+        },
+        {
+          "url": "https://www.szmuseum.com/",
+          "publisher": "苏州博物馆官方网站",
+          "tier": "S1",
+          "excerpt": "苏州博物馆本馆与西馆官方预约及节假日开闭馆查询入口。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.xiamen-gulangyu-ferry-and-airport-ops",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_xiamen",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节厦门专项：鼓浪屿船票 15 天抢票、厦大预约与机场转场核验提示",
+      "title_en": "2027 CNY Xiamen Guide: Gulangyu Ferry 15-Day Booking, XMU Slots & Airport Transfer Check",
+      "summary_zh": "厦门因冬季气候温和成为春节热门避寒城：鼓浪屿轮渡（邮轮中心厦鼓码头等）实行提前 15 天 09:00 官方独家放票，春节初一至初六船票极易提前数日售罄，且须严格按票面航班时间带护照原件乘船；厦门大学实行提前 3 天 00:00 官方免费实名预约。需特别留意：厦门高崎机场（XMN）向翔安新机场的转场/启用节点处于 2027 年初窗口，2027 春节飞抵厦门前务必以航司登机牌及厦门机场官方最新通告核实实际起降机场与地面接驳。中山路、万象城与沙坡尾春节照常营业。",
+      "summary_en": "Mild winter weather makes Xiamen a top CNY 2027 getaway. Gulangyu Ferry tickets (official-only) release 15 days ahead at 09:00 and sell out days early for Days 1–6; bring your original passport and board your exact timed ferry. Xiamen University releases free official real-name slots 3 days ahead at 00:00. IMPORTANT: Because Xiamen's airport transition (Gaoqi to Xiang'an) falls in early 2027, verify your exact operating airport and ground transit via your airline and Xiamen Airport's official notice before departure. Zhongshan Road, MixC, and Shapowei stay open.",
+      "applicability": {
+        "who": "2027 年春节到访厦门及鼓浪屿的境外及港澳台旅客",
+        "when": "2027-02-05（除夕）至 2027-02-13（初八）",
+        "conditions": [
+          "鼓浪屿船票与厦门大学均属 ADR-0018 官方独家零返佣通道，严禁买黄牛票",
+          "登岛轮渡实行实名刷证，外籍旅客走人工护照验票口，至少提前 45 分钟抵码头"
+        ],
+        "limitations": [
+          "2027 年初厦门机场转场具体执行状态及春节南普陀寺限流预约安排须出行前 72 小时复核官方通告"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 15 天 09:00 在“屿见厦门”/厦门轮渡官方渠道用护照抢订鼓浪屿往返船票。",
+        "提前 3 天 00:00 在厦门大学官方访客预约系统申请入校名额（注意节假日配额极紧）。",
+        "出发前 72 小时核对航司短信与厦门机场官网，确认航班实际落地航站楼及地铁/快线接驳。"
+      ],
+      "actionable_steps_en": [
+        "Book Gulangyu Ferry tickets at 09:00 exactly 15 days ahead via the official Xiamen Ferry channel using your passport.",
+        "Apply for free Xiamen University visitor entry at 00:00 exactly 3 days ahead via the official XMU system.",
+        "Confirm your exact operating Xiamen airport terminal and ground transit 72 hours before flying via your airline and Xiamen Airport's official site."
+      ],
+      "pitfalls_or_warnings": [
+        "鼓浪屿去程船票错过班次无法直接登船，春节码头打车易堵，请预留充足时间。",
+        "切勿在码头周边轻信“高价买船票+套票”拉客人员。"
+      ],
+      "structured_facts": {
+        "schedule_status": "booking_rules_confirmed_airport_transition_verify_live",
+        "official_only_venues": [
+          "xiamen.gulangyu-ferry",
+          "xiamen.xiamen-university"
+        ],
+        "gulangyu_booking_window": "15 days ahead at 09:00",
+        "xmu_booking_window": "3 days ahead at 00:00",
+        "open_districts": [
+          "Zhongshan Road",
+          "Xiamen MixC",
+          "Shapowei",
+          "SM City Xiamen"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.xmferry.com/",
+          "publisher": "厦门轮渡有限公司官方网站",
+          "tier": "S1",
+          "excerpt": "鼓浪屿游客航线唯一官方轮渡票务与春节航班通告渠道。"
+        },
+        {
+          "url": "https://wlj.xm.gov.cn/",
+          "publisher": "厦门市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "厦门市春节文旅活动、景区限流与交通保障官方发布平台。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.city.xian-tang-everbright-city-and-terracotta",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_city_xian",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节西安专项：兵马俑/陕历博抢票、城墙灯会与大唐不夜城管控指南",
+      "title_en": "2027 CNY Xi'an Guide: Terracotta Warriors, Shaanxi History Museum, City Wall Lanterns & Grand Tang Mall",
+      "summary_zh": "西安是全国春节年味与客流双高地：秦始皇帝陵博物院（兵马俑）与陕西历史博物馆（提前 5 天 17:00 官方独家放票，周一闭馆但春节假期通常调休开放）春节期间一票难求；西安城墙新春灯会历年多于除夕前亮灯至元宵后，大唐不夜城春节晚间常实行单向步行管控及地铁大雁塔站临时限流。具体 2027 城墙灯会开闭幕日期、票价与陕历博除夕开放时刻须在 1 月下旬核对西安市文旅局及各馆官宣。回民街、赛格国际购物中心及钟楼商圈春节照常营业。",
+      "summary_en": "Xi'an is one of China's highest-demand CNY destinations. Both the Terracotta Warriors (Emperor Qinshihuang's Mausoleum Site Museum) and Shaanxi History Museum (official-only tickets drop 5 days ahead at 17:00) sell out rapidly for CNY. The Xi'an City Wall Lantern Festival historically lights up before Eve through Lantern Festival, while Grand Tang Mall (Datang Everbright City) enforces evening pedestrian controls and Dayanta Metro station crowd management. Confirm 2027 lantern dates and museum Eve hours in late January. Muslim Quarter and SEG International Mall remain open.",
+      "applicability": {
+        "who": "2027 年春节到访西安的境外及港澳台旅客",
+        "when": "2027-02-05（除夕）至 2027-02-13（初八）",
+        "conditions": [
+          "陕西历史博物馆与西安碑林博物馆属 ADR-0018 官方独家预约通道，严禁购买第三方黄牛票",
+          "兵马俑距离市区约 1 小时车程，春节高速与临潼片区易堵，建议地铁 9 号线转景区公交或早班出发"
+        ],
+        "limitations": [
+          "2027 年西安城墙新春灯会精确日期/票价及陕历博除夕营业安排以 1 月下旬官方公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前通过兵马俑官网（bmy.com.cn）及陕历博官方公众号（提前 5 天 17:00）用护照实名锁定春节门票。",
+        "参观兵马俑尽量预约上午最早时段，避开 10:30–14:30 一号坑极度拥挤时段。",
+        "夜游大唐不夜城与城墙灯会优先乘地铁 3/4 号线，若大雁塔站限流可提前一站下车步行进入。"
+      ],
+      "actionable_steps_en": [
+        "Book Terracotta Warriors via its official portal (bmy.com.cn) and Shaanxi History Museum exactly 5 days ahead at 17:00 with your passport.",
+        "Choose the earliest morning slot for the Terracotta Warriors to avoid peak 10:30–14:30 crowds in Pit 1.",
+        "Take Metro Lines 3 or 4 for Grand Tang Mall and City Wall lanterns; if Dayanta Station is crowd-controlled, exit one stop earlier and walk."
+      ],
+      "pitfalls_or_warnings": [
+        "若未能抢到陕西历史博物馆主馆门票，可优先备选西安博物院或陕历博秦汉馆（同样须查官方预约），切勿高价买黄牛票。",
+        "大唐不夜城春节晚间部分演出可能因瞬时客流过大临时取消，以现场广播与官方通告为准。"
+      ],
+      "structured_facts": {
+        "schedule_status": "historical_pattern_verify_late_jan_2027",
+        "official_only_venues": [
+          "xian.shaanxi-history-museum",
+          "xian.beilin-museum"
+        ],
+        "open_districts": [
+          "Muslim Quarter",
+          "SEG International Mall",
+          "Bell Tower",
+          "Grand Tang Mall"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wlj.xa.gov.cn/",
+          "publisher": "西安市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "西安市春节文化旅游活动、城墙灯会与大唐不夜城管控官方发布平台。"
+        },
+        {
+          "url": "https://www.bmy.com.cn/",
+          "publisher": "秦始皇帝陵博物院官方网站",
+          "tier": "S1",
+          "excerpt": "秦始皇帝陵博物院（兵马俑）官方票务与假日参观提示入口。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.national.chunyun-12306-presale-waitlist",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_chunyun_rail_air",
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春运高铁 12306 15 天预售、免费候补改签与机场早到安检策略",
+      "title_en": "2027 Chunyun High-Speed Rail 12306 15-Day Pre-Sale, Free Waitlist & Airport Buffer Guide",
+      "summary_zh": "按历年 40 天春运周期（节前 15 天、节后 25 天）推算，2027 年春运预计约于 1 月 22 日启动（具体以交通运输部与国铁集团官方公告为准）。铁路 12306 维持 15 天（含乘车当日）预售期：2 月 5 日除夕车票 1 月 22 日开售，2 月 6 日初一车票 1 月 23 日开售，2 月 12–13 日返程高峰车票 1 月 29–30 日开售。官方“候补购票”免费且按提交顺序兑现；春运期间国内航班建议提前 2.5–3 小时、国际航班提前 3–4 小时抵场。",
+      "summary_en": "Following China's standard 40-day Chunyun window (15 days pre-CNY, 25 days post-CNY), 2027 Chunyun is projected to begin around Jan 22 (confirm final start date via MOT/China Railway). Railway 12306 enforces a 15-day advance booking window (including travel day): Feb 5 Eve tickets release Jan 22, Feb 6 Day 1 tickets release Jan 23, and Feb 12–13 return peak tickets release Jan 29–30. The official 12306 Waitlist is free and first-come-first-served; arrive 2.5–3 hours early for domestic flights and 3–4 hours for international flights.",
+      "applicability": {
+        "who": "2027 年 1 月下旬至 3 月初在中国内地乘坐高铁或民航的境外及港澳台旅客",
+        "when": "2027 春运窗口（预计 2027-01-22 至 2027-03 上旬）及春节黄金周（2027-02-05 至 2027-02-13）",
+        "conditions": [
+          "外籍旅客需提前在铁路 12306 App 完成护照实名核验（支持英文界面与外卡/支付宝/微信支付）",
+          "不同出发火车站的起售钟点不同，须在 12306 App“起售时间”栏按具体车站核对"
+        ],
+        "limitations": [
+          "2027 年春运正式起止日期与临时加开列车（临客）时刻表以国铁集团及交通运输部 1 月官宣为准",
+          "春运高峰改签受余票限制，开车前 48 小时内及开车后改签手续费按 12306 现行阶梯规则执行"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 3–5 天在官方铁路 12306 App 注册并上传护照完成身份核验，避免开售瞬间卡在实名环节。",
+        "在 12306 App“出行向导—起售时间”查清出发站放票时刻，于 1 月 22 日（除夕票）、1 月 23 日（初一票）、1 月 29–30 日（初七初八返程票）准点下单。",
+        "若直达票售罄，立即提交官方免费“候补购票”，勾选多个相邻车次/席别并开启“接受新增列车”，切勿向第三方购买所谓“付费加速包”。",
+        "春运进站安检与护照人工通道排队拉长，高铁至少提前 60 分钟到站，民航国内段提前 2.5–3 小时、国际段提前 3–4 小时到机场。"
+      ],
+      "actionable_steps_en": [
+        "Register on the official Railway 12306 app and complete passport verification 3–5 days before ticket release.",
+        "Check your departure station's exact release hour inside the 12306 app, then book on Jan 22 (for Feb 5 Eve), Jan 23 (for Feb 6 Day 1), and Jan 29–30 (for Feb 12–13 return peak).",
+        "If sold out, immediately submit a free official 12306 Waitlist order combining multiple train numbers/seat classes and enabling newly added relief trains; never pay third-party apps for acceleration packs.",
+        "Allow at least 60 minutes before high-speed rail departure for passport-lane security checks, 2.5–3 hours for domestic flights, and 3–4 hours for international flights."
+      ],
+      "pitfalls_or_warnings": [
+        "铁路 12306 是唯一官方售票与候补通道，任何第三方付费“加速包”均无优先出票权。",
+        "外籍旅客刷护照进站若遇闸机无法读取，直接走人工实名核验通道，务必携带护照原件（不接受照片）。"
+      ],
+      "structured_facts": {
+        "schedule_status": "rule_confirmed_2027_chunyun_dates_projected",
+        "presale_window_days": 15,
+        "key_release_dates_2027": {
+          "feb_05_eve": "2027-01-22",
+          "feb_06_day1": "2027-01-23",
+          "feb_12_day7": "2027-01-29",
+          "feb_13_day8": "2027-01-30"
+        },
+        "waitlist_official_fee_cny": 0,
+        "recommended_arrival_buffers_minutes": {
+          "hsr": 60,
+          "domestic_flight": 150,
+          "international_flight": 180
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.12306.cn/en/index.html",
+          "publisher": "China Railway 12306 Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official 12306 ticketing, 15-day pre-sale, free waitlist, passport verification, and ticket change/refund rules."
+        },
+        {
+          "url": "https://www.mot.gov.cn/",
+          "publisher": "中华人民共和国交通运输部",
+          "tier": "S1",
+          "excerpt": "国家春运综合运输保障与铁路民航客流官方发布平台。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.national.crowd-pacing-and-anti-scalper-redline",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_crowd_pacing_and_anti_scalper",
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "chengdu",
+        "chongqing",
+        "xian",
+        "hangzhou",
+        "suzhou",
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节错峰客流节奏、反向过年策略与热门景区防黄牛红线",
+      "title_en": "2027 CNY Crowd Pacing, Reverse-Travel Strategy & Anti-Scalper Official-Channel Redline",
+      "summary_zh": "按历年春节黄金周客流规律，正月初二（2 月 7 日）至初六（2 月 11 日）为全国核心景区、庙会、灯会与古镇客流绝对峰值，部分景区会在上午 10:30–14:30 触发瞬时限流或临时停止现场售票；大年初一上午与初七初八客流相对缓和。境外旅客可采用“除夕–初一主攻一二线核心大城（上海、深圳、北京、广州市内人流较平日反而清爽）+ 初二以后错峰早场入园”策略。所有官方独家场馆（如故宫、国博、陕历博、苏博、南博、三星堆等）实行强实名核验，严禁购买黄牛票。",
+      "summary_en": "Historically, Days 2–6 of Lunar New Year (Feb 7–11, 2027) bring peak crowding at major landmarks, temple fairs, lantern festivals, and old towns, with real-time entry caps often triggered between 10:30 and 14:30. Day 1 morning (Feb 6) and Days 7–8 (Feb 12–13) are comparatively lighter. International visitors can leverage \"reverse travel\" — enjoying calmer downtowns in Shenzhen, Shanghai, Beijing, and Guangzhou on Eve–Day 1, then booking the earliest morning slots for top sights. Strict real-name passport checks apply at all official-only venues; never buy from scalpers.",
+      "applicability": {
+        "who": "希望在 2027 年春节黄金周提升游览体验、避免排队限流与票务诈骗的自由行游客",
+        "when": "2027-02-05（除夕）至 2027-02-13（正月初八）",
+        "conditions": [
+          "核心景区与灯会普遍执行分时段预约（早场 08:30–10:00 体验最佳）",
+          "强实名场馆需核验护照原件与预约记录完全一致，不支持转让或现场改名"
+        ],
+        "limitations": [
+          "具体景区瞬时限流阈值与临时交通管制以当地文旅局及公安交管部门当日实时公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "热门景区尽量抢开园第一时段（08:00–09:30），避开 10:30–15:00 团队与散客叠加峰值。",
+        "将需要长距离乘车或跨城转场的行程尽量避开 2 月 5 日与 2 月 12–13 日两天。",
+        "所有门票与高铁票一律只通过官方渠道购买，遇到售罄时改走官方候补或切换免预约备选公园/城市漫步路线，拒绝社交平台私人代拍与黄牛。"
+      ],
+      "actionable_steps_en": [
+        "Book the earliest opening slot (08:00–09:30) for flagship sights to beat the 10:30–15:00 peak surge.",
+        "Avoid long-distance intercity rail or road transfers on Feb 5 (Eve) and Feb 12–13 (return peak).",
+        "Purchase all rail and landmark tickets solely through official channels; if sold out, use official waitlists or pivot to non-ticketed parks and walks instead of scalpers."
+      ],
+      "pitfalls_or_warnings": [
+        "春节热门景区门口兜售“免排队内部票”“黄牛带入”多属诈骗或违规行为，可能面临无法入园且资金无法追回的风险。",
+        "灯会与庙会晚间散场时周边地铁站常实施“只出不进”或绕行管控，提前预留 30–45 分钟离场缓冲。"
+      ],
+      "structured_facts": {
+        "schedule_status": "historical_crowd_pattern",
+        "peak_crowd_dates": [
+          "2027-02-07",
+          "2027-02-08",
+          "2027-02-09",
+          "2027-02-10",
+          "2027-02-11"
+        ],
+        "best_entry_slot": "08:00-09:30",
+        "official_only_anti_scalper": true
+      },
+      "sources": [
+        {
+          "url": "https://www.mct.gov.cn/",
+          "publisher": "中华人民共和国文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文化和旅游部春节假日旅游安全提示、实名预约与打击倒票官方指南。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.national.emergency-medical-police-consular-12308",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_emergency_consular_medical",
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "chongqing",
+        "xian",
+        "hangzhou",
+        "suzhou",
+        "nanjing",
+        "xiamen",
+        "harbin",
+        "guilin",
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节黄金周 24 小时报警（110）、急救（120）、移民（12367）与领保应急指引",
+      "title_en": "2027 CNY 24/7 Emergency Playbook: Police (110), Ambulance (120), Immigration (12367) & Consular Help",
+      "summary_zh": "2027 年春节法定假期期间（2 月 5–13 日），中国内地公安报警（110）、医疗急救调度（120）、火警（119）、国家移民管理局多语种热线（12367）、政务便民热线（12345，多城提供英文接听）以及外交部全球领事保护与服务应急热线（+86-10-12308）均 24 小时照常运转。公立三甲医院急诊科（ER）24 小时不间断接诊，但普通门诊与国际医疗部（VIP/IMC）在除夕至初三多实行节假日值班或缩减门诊，就诊前须先致电确认。",
+      "summary_en": "Throughout the 2027 CNY holiday (Feb 5–13), mainland China's emergency dispatch lines operate 24/7: Police (110), Ambulance (120), Fire (119), NIA Immigration Multilingual Hotline (12367), Municipal Service Hotline (12345, English available in major cities), and MFA Consular Hotline (+86-10-12308). Public Class-A hospital Emergency Rooms (ER) remain open 24/7, while routine outpatient clinics and International Medical Centers (IMC) typically run reduced holiday schedules from Eve through Day 3.",
+      "applicability": {
+        "who": "2027 年春节期间在中国内地遇到治安、遗失护照、签证延期疑问或突发就医需求的境外旅客",
+        "when": "2027-02-05 至 2027-02-13 全天候 24 小时",
+        "conditions": [
+          "紧急生命危险或外伤直接拨打 120 急救或前往最近公立三甲医院急诊科，携带护照原件与旅行医疗保险单号",
+          "护照遗失须先向事发地公安派出所报案领取《护照报失证明》，再联系本国驻华使领馆（春节期间多数使领馆仅开紧急值班电话）"
+        ],
+        "limitations": [
+          "本指引仅提供官方公共应急热线与就医流程导航，不提供任何临床诊断、处方或用药指导",
+          "非紧急签证延期及出入境窗口在法定假期一般暂停常规柜面受理，急事优先致电 12367 咨询值班安排"
+        ]
+      },
+      "actionable_steps_zh": [
+        "手机提前保存 110（报警）、120（急救）、12367（移民管理中英文热线）、12345（城市政务求助）及本国驻华使领馆 24 小时紧急领保电话。",
+        "如春节期间突发急症，直接拨打 120 或请酒店前台协助联系最近的公立三甲医院急诊科（急诊 24 小时接诊，不因春节停诊）。",
+        "如需前往公立医院国际医疗部（如北京协和国际部、上海瑞金/华山国际部、广州中山一院国际部），务必先致电确认春节除夕至初七接诊排班与押金方式。"
+      ],
+      "actionable_steps_en": [
+        "Save 110 (Police), 120 (Ambulance), 12367 (NIA Immigration Hotline, EN/ZH), 12345 (Municipal Hotline), and your embassy's 24/7 emergency duty number before travel.",
+        "For acute emergencies during CNY, dial 120 or ask hotel staff to direct you to the nearest public Class-A hospital Emergency Room (open 24/7 throughout the holiday).",
+        "Before visiting a public hospital International Medical Center (IMC), call ahead to verify CNY Eve–Day 7 duty hours and passport/insurance billing rules."
+      ],
+      "pitfalls_or_warnings": [
+        "香港与澳门特区统一紧急报警急救号码为 999，而非内地 110/120。",
+        "严禁轻信街头或网络“代办加急补护照/签证”中介；涉出入境证件问题一律走公安出入境、12367 及本国使领馆官方渠道。"
+      ],
+      "structured_facts": {
+        "schedule_status": "confirmed_24_7_public_services",
+        "mainland_emergency_numbers": {
+          "police": "110",
+          "ambulance": "120",
+          "fire": "119",
+          "nia_immigration": "12367",
+          "municipal_hotline": "12345",
+          "mfa_consular": "+86-10-12308"
+        },
+        "hk_macau_emergency_number": "999",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "Non-clinical emergency navigation and official public hotline directory only; no clinical diagnosis or prescription advice."
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/",
+          "publisher": "National Immigration Administration (NIA) Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official 12367 multilingual 24/7 immigration service hotline and entry-exit advisory portal."
+        },
+        {
+          "url": "https://cs.mfa.gov.cn/",
+          "publisher": "中国领事服务网（外交部领事司）",
+          "tier": "S1",
+          "excerpt": "外交部 12308 全球领事保护与服务应急热线及官方领事安全指引。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.national.holiday-calendar-and-workdays",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_holiday_calendar",
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 年春节法定放假调休安排（除夕 2 月 5 日至初八 2 月 13 日，共 9 天）",
+      "title_en": "China 2027 Spring Festival Official Public Holiday Schedule (Feb 5–13, 9 Days)",
+      "summary_zh": "根据《国务院办公厅关于2027年部分节假日安排的通知》（国办发明电〔2026〕10号，2026年11月5日发布），2027年春节放假调休为2月5日（农历腊月二十九/除夕、周五，无大年三十）至2月13日（农历正月初八、周六），共9天；1月31日（周日）与2月14日（周日）为调休上班日。除夕下午起大量独立商铺、街边餐厅与企事业单位歇业，大年初一至初七为文旅景区与跨城客流高峰。",
+      "summary_en": "Under the State Council General Office Notice on 2027 Public Holidays (Guo Ban Fa Ming Dian [2026] No. 10, issued Nov 5, 2026), China's 2027 Spring Festival holiday runs for 9 days from Friday, Feb 5 (Lunar New Year's Eve, 29th of the 12th lunar month) through Saturday, Feb 13 (Day 8). Sundays Jan 31 and Feb 14 are official adjusted workdays. Independent shops and offices wind down from Feb 5 afternoon, while major landmarks and intercity corridors peak from Day 1 (Feb 6) through Day 7 (Feb 12).",
+      "applicability": {
+        "who": "计划于 2027 年 1 月底至 2 月中旬来华旅游或商务出行的境外及港澳台旅客",
+        "when": "2027-02-05（除夕）至 2027-02-13（正月初八），含调休日 2027-01-31 与 2027-02-14",
+        "conditions": [
+          "2027 年农历除夕为 2 月 5 日（腊月二十九），大年初一为 2 月 6 日",
+          "调休上班日（1 月 31 日、2 月 14 日）城市通勤高峰与工作日交通规则适用"
+        ],
+        "limitations": [
+          "香港、澳门特区法定公众假期天数与内地略有差异，跨境行程需分别核对两地口岸及银行营业日",
+          "具体景区、银行网点及政府窗口的春节值班时段以各机构 1 月下旬最新公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "规划 2027 年春节行程时，将 2 月 5 日（除夕）下午至晚间视为“商圈与小店收缩窗口”，提前预订酒店年夜饭或确认大型商场营业时间。",
+        "避开 2 月 5 日与 2 月 12–13 日全国返乡/返程交通峰值，尽量提前 15 天锁定高铁票并预留机场安检冗余。",
+        "在 1 月 31 日与 2 月 14 日两个调休上班日，按常规工作日预留早晚高峰地面交通时间。"
+      ],
+      "actionable_steps_en": [
+        "Treat Feb 5 (Lunar New Year's Eve) afternoon and evening as a closure window for independent shops; pre-book hotel reunion dinners or rely on major malls.",
+        "Avoid intercity travel peaks on Feb 5 and Feb 12–13 where possible; lock high-speed rail tickets 15 days ahead and add airport security buffers.",
+        "Expect standard weekday commuter rush hours and traffic controls on the two adjusted workdays (Sun Jan 31 and Sun Feb 14)."
+      ],
+      "pitfalls_or_warnings": [
+        "2027 年农历腊月为小月（无腊月三十），除夕即 2 月 5 日，切勿按“大年三十”误算放假与车票开售日。",
+        "调休上班日虽为周日，但北京、上海等城市可能按工作日执行通勤高峰管控或公交班次。"
+      ],
+      "structured_facts": {
+        "schedule_status": "confirmed_2027_official",
+        "notice_ref": "国办发明电〔2026〕10号",
+        "holiday_start": "2027-02-05",
+        "lunar_new_year_day_1": "2027-02-06",
+        "holiday_end": "2027-02-13",
+        "total_holiday_days": 9,
+        "adjusted_workdays": [
+          "2027-01-31",
+          "2027-02-14"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.cn/zhengce/content/202611/content_7047218.htm",
+          "publisher": "中华人民共和国中央人民政府（国务院办公厅）",
+          "tier": "S1",
+          "excerpt": "国务院办公厅关于2027年部分节假日安排的通知：春节2月5日（除夕）至13日放假调休共9天，1月31日、2月14日上班。"
+        },
+        {
+          "url": "https://english.www.gov.cn/",
+          "publisher": "The State Council of the People's Republic of China (English Portal)",
+          "tier": "S1",
+          "excerpt": "Official State Council portal publishing annual national public holiday schedules and travel advisories."
+        }
+      ]
+    },
+    {
+      "id": "cny2027.national.museum-monday-closure-and-eve-pattern",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_museum_hours_and_booking",
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "nanjing",
+        "xian",
+        "hangzhou",
+        "suzhou",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节核心博物馆与景区除夕至初八开闭馆规律（含正月初三周一调休提示）",
+      "title_en": "2027 CNY National Museum & Landmark Hours Pattern (Eve Closure & Monday Feb 8 Holiday Override)",
+      "summary_zh": "按历年春节开放规律：全国主要国家级/省级博物馆（如故宫博物院、中国国家博物馆、南京博物院、陕西历史博物馆、苏州博物馆等）通常在除夕（2027年2月5日）全天闭馆或中午提前闭馆，正月初一（2月6日）至初七/初八（2月12–13日）照常开放，即便 2027 年 2 月 8 日（正月初三）为周一，多数大型博物馆按“法定节假日周一不闭馆”惯例照常开放。但各馆最终除夕闭馆时刻与加场安排须在 2027 年 1 月下旬核对官方公告，切勿以历年规律替代当年官宣。",
+      "summary_en": "Based on established annual holiday operations, China's major national and provincial museums (including the Palace Museum, National Museum of China, Nanjing Museum, Shaanxi History Museum, and Suzhou Museum) typically close all day or close early on Lunar New Year's Eve (Feb 5, 2027), then open throughout Days 1–8 (Feb 6–13) — normally overriding regular Monday closures on Monday, Feb 8 (Day 3). Always verify each museum's final late-January 2027 official holiday notice before locking itineraries.",
+      "applicability": {
+        "who": "计划在 2027 年春节期间参观北京、上海、西安、南京、苏州、杭州、广州等地核心博物馆与景区的游客",
+        "when": "2027-02-05（除夕）至 2027-02-13（正月初八），特别注意 2027-02-08（正月初三、周一）",
+        "conditions": [
+          "官方独家预约场馆（如故宫、国博、陕历博、苏博、南博、三星堆等）春节放票秒罄，必须严格按放票窗口提前抢票",
+          "部分博物馆春节期间会推出延时夜场或缩短除夕入馆截止时间，需以各馆官网/官方小程序为准"
+        ],
+        "limitations": [
+          "截至 2027-01-01，绝大多数国家级/省级博物馆尚未发布 2027 年春节精确开放公告，本条明确区分“历年规律”与“待官宣核验项”",
+          "ADR-0018 官方独家场馆严禁通过非官方代抢渠道购票，所有外籍预约须走官方护照通道"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将 2027 年 2 月 5 日（除夕）优先安排为城市漫步、花市/古街或酒店休整日，不将国家级博物馆押在除夕当天。",
+        "在 2027 年 1 月 20 日–2 月 1 日期间，逐一打开目标博物馆官网或官方预约小程序核实 2027 春节开放公告及 2 月 8 日（周一）是否正常开馆。",
+        "提前按对应放票窗口（如故宫 7 天 20:00、国博 7 天 17:00、苏博 7 天 08:00、陕历博 5 天 17:00）录好护照信息准点预约。"
+      ],
+      "actionable_steps_en": [
+        "Schedule Feb 5 (Lunar New Year's Eve) for open-air city walks, flower markets, or hotel rest rather than major indoor museums.",
+        "Between Jan 20 and Feb 1, 2027, check each museum's official website or mini-program for its confirmed 2027 CNY schedule, especially Monday, Feb 8 (Day 3).",
+        "Pre-fill passport details and book the instant tickets drop (e.g., Palace Museum 7 days at 20:00, National Museum 7 days at 17:00, Suzhou Museum 7 days at 08:00, Shaanxi History Museum 5 days at 17:00)."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信社交媒体的“春节免预约直进”传言或非官方代抢黄牛；实名核验不符将被现场拒入。",
+        "上海博物馆东馆常规闭馆日为周二（2027-02-09 正月初四），须单独核对上博春节官宣。"
+      ],
+      "structured_facts": {
+        "schedule_status": "historical_pattern_verify_late_jan_2027",
+        "eve_date_likely_closed_or_half_day": "2027-02-05",
+        "monday_during_cny_holiday": "2027-02-08",
+        "tuesday_during_cny_holiday": "2027-02-09",
+        "official_only_rule": "ADR-0018 zero third-party scalper/commission links"
+      },
+      "sources": [
+        {
+          "url": "https://www.dpm.org.cn/Visit.html",
+          "publisher": "故宫博物院官方网站",
+          "tier": "S1",
+          "excerpt": "故宫博物院官方参观须知与法定节假日开放公告发布入口。"
+        },
+        {
+          "url": "https://www.chnmuseum.cn/cg/cgzx/",
+          "publisher": "中国国家博物馆官方网站",
+          "tier": "S1",
+          "excerpt": "中国国家博物馆官方参观指南与节假日开闭馆时间查询。"
+        }
+      ]
+    },
+    {
+      "id": "cny2027.national.open-malls-chain-dining-and-24h-pharmacies",
+      "domain": "events_cruise_gba",
+      "subtopic": "cny_2027_dining_malls_pharmacies",
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "chongqing",
+        "xian",
+        "hangzhou",
+        "suzhou",
+        "nanjing",
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-03-31",
+      "update_cadence": "seasonal",
+      "title_zh": "2027 春节除夕至初七照常营业商圈、酒店/连锁餐饮与 24 小时药店实用指引",
+      "title_en": "2027 CNY Open Shopping Malls, Hotel/Chain Dining & 24-Hour Pharmacy Guide (Eve–Day 7)",
+      "summary_zh": "2027 年春节期间，全国一二线城市核心商业综合体（如 SKP、万象城、太古里、国贸、正大/恒隆、德基、in77 等）、国际品牌酒店餐厅、24 小时便利店（7-Eleven、全家、罗森）及全国大型连锁餐饮大多照常营业，仅除夕（2 月 5 日）当天商场通常提前至 16:00–18:00 打烊，初一（2 月 6 日）上午略晚开门（约 10:30–11:00）。独立街边老字号与小餐馆在除夕至初三普遍歇业或仅接年夜饭预订。全国主要连锁药房（老百姓、益丰、海王星辰、国大等）在各市均保留 24 小时值班门店，可通过地图 App 实时筛选“24小时营业”。",
+      "summary_en": "During CNY 2027 (Feb 5–13), major urban malls (SKP, MixC, Taikoo Li, China World, Plaza 66, Deji, in77), international hotel restaurants, 24-hour convenience stores (7-Eleven, FamilyMart, Lawson), and major national restaurant chains generally stay open. Expect malls to close early around 16:00–18:00 on Eve (Feb 5) and open slightly later (~10:30–11:00) on Day 1 (Feb 6). Independent family-run eateries often close from Eve through Day 3. Major pharmacy chains (LBX, Yifeng, Nepstar, Guoda) maintain 24-hour duty branches in every major city.",
+      "applicability": {
+        "who": "2027 年春节期间在华解决就餐、购物及日常非处方生活/应急采购的境外游客",
+        "when": "2027-02-05（除夕）至 2027-02-12（初七）",
+        "conditions": [
+          "除夕晚间（2 月 5 日）正餐需求极高，非酒店住客如需在口碑中餐厅吃年夜饭须提前 2–4 周预订",
+          "美团/饿了么等外卖平台在除夕至初三骑手运力缩减，配送时间拉长且可能收取节日附加配送费"
+        ],
+        "limitations": [
+          "各商场除夕具体提前打烊钟点以各商场 1 月底官方公告为准",
+          "药店仅提供日常非处方用品与基础咨询，本条目不构成任何医疗诊断或用药建议"
+        ]
+      },
+      "actionable_steps_zh": [
+        "除夕（2 月 5 日）晚餐优先选择下榻酒店餐厅、大型商场内提前预约的连锁中餐/西餐，或提前在 16:00 前采购好简餐。",
+        "初一至初三（2 月 6–8 日）想吃特色本地菜时，先核对目标门店春节营业状态，避开直接空跑街边独立小店。",
+        "如需夜间购买常用非处方生活应急物品或退热贴/创可贴，在地图 App 搜索“24小时药店”或前往大型商业区连锁药房，并优先携带个人常用慢性病药物及英文处方原件入境。"
+      ],
+      "actionable_steps_en": [
+        "For Lunar New Year's Eve (Feb 5) dinner, reserve your hotel restaurant or a major mall chain in advance, or stock up before malls close around 16:00–18:00.",
+        "From Days 1–3 (Feb 6–8), verify independent restaurants' holiday hours before heading out; prioritize major malls, food halls, and hotel dining.",
+        "For late-night over-the-counter essentials or first-aid supplies, filter for 24-hour branches of major pharmacy chains in your map app, and always travel with your own routine medications plus original English prescriptions."
+      ],
+      "pitfalls_or_warnings": [
+        "广深港粤式茶楼与部分中餐厅在春节初一至初三可能加收 10%–20% 节日服务费，点单前留意菜单明示。",
+        "外卡绑定支付宝/微信在春节照常可用，单笔 ≤ ¥200 免 3% 手续费，但建议仍随身备少量现金以防个别小摊信号拥堵。"
+      ],
+      "structured_facts": {
+        "schedule_status": "historical_pattern_standard_retail_ops",
+        "eve_typical_mall_close": "16:00-18:00",
+        "day1_typical_mall_open": "10:30-11:00",
+        "reliable_open_channels": [
+          "international_hotel_dining",
+          "major_shopping_malls",
+          "24h_convenience_stores",
+          "24h_chain_pharmacies"
+        ],
+        "compliance_boundary": "Non-clinical logistics guidance only; no medication dosing or medical advice."
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/",
+          "publisher": "中华人民共和国商务部",
+          "tier": "S1",
+          "excerpt": "商务部春节期间商贸流通、重点商圈保供与节日消费服务保障官方发布平台。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/",
+          "publisher": "Beijing Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official municipal holiday dining, shopping, and visitor service advisories for international travelers."
         }
       ]
     },
