@@ -1,7 +1,106 @@
 {
   "schema": 1,
-  "currentBuild": 109,
+  "currentBuild": 110,
   "releases": [
+    {
+      "build": 110,
+      "previousBuild": 109,
+      "sections": [
+        {
+          "id": "changes",
+          "title": {
+            "en": "New and improved",
+            "zh": "本版新增和修改"
+          },
+          "items": {
+            "zh": [
+              "110（内部测试组）知识库跃升：125 城 / 3,438 官方地点 / 4,676 域库条，上线 15 城（39 路线 / 336 站点）真 8 语 GPS 语音导览，韩俄多语检索 Recall@5 达 90.6%。",
+              "语音与实景升级：上线 Call Lio 实时语音三态交互（展开 / 迷你条 / 灵动岛）、语音导览内一键「问 Lio」打断续播、StoreKit 2 语音时长包，以及 Voice Lens 2.0 同传与 30fps Visual Live Lens。",
+              "智能与引擎升级：全量切换阿里云通义千问（DashScope Qwen）主模型，并随包集成 Proactive 2.0 主动出行提醒与 Live Pulse 实时出行卡片。",
+              "TestFlight 开启 90/91 客户端开关（新增 Voice Lens 2 / 实时语音 / Live Lens；退役聊天复核开关保持关；4 项商业化预览与 Trip Pass 全开），仅支持 iPhone（TARGETED_DEVICE_FAMILY = 1）。"
+            ],
+            "en": [
+              "110 (internal testing group) expands the KB to 125 cities / 3,438 official places / 4,676 domain entries, adds 15-city true 8-lang GPS audio guides (39 routes / 336 waypoints), and lifts Ko/Ru Recall@5 to 90.6%.",
+              "Adds Call Lio 3-stage realtime voice (full stage / capsule / Dynamic Island), Audio Guide 1-tap Ask Lio interrupt-and-resume, StoreKit 2 voice minute packs, Voice Lens 2.0, and 30fps Visual Live Lens.",
+              "Switches production AI to Alibaba Cloud DashScope Qwen and bundles Proactive 2.0 advisories and Live Pulse travel cards.",
+              "Enables 90/91 TestFlight flags (adding Voice Lens 2, Realtime Voice 2 & Visual Live Lens; retired chat-review stays off; all 4 commerce/Trip Pass flags stay on); iPhone-only (TARGETED_DEVICE_FAMILY = 1)."
+            ]
+          }
+        },
+        {
+          "id": "comparison",
+          "title": {
+            "en": "Changes since the previous build",
+            "zh": "与上一版的区别"
+          },
+          "items": {
+            "zh": [
+              "较 109 新增开启 3 项语音/实景开关（90/91，移除已退役聊天复核开关），带来 125 城知识库、15 城 GPS 语音导览、Call Lio 三态语音与语音时长包。",
+              "TestFlight 商业化预览与 Trip Pass 全开，App Store v1.0 独立配置零改动；服务端真实扣款（CJ_COMMERCE_*）保持关闭，Call Lio / Voice Lens 2 / Proactive 2.0 / Live Pulse 云端链路受服务端开关门控。"
+            ],
+            "en": [
+              "Up from 109 with 3 new Voice/Live Lens flags on (90/91; retired chat-review off), adding 125-city KB, 15-city GPS audio guides, Call Lio 3-stage voice, and voice packs.",
+              "TestFlight commerce previews & Trip Pass stay on with App Store v1.0 untouched; CJ_COMMERCE_* stays off, and Call Lio / Voice Lens 2 / Proactive 2.0 / Live Pulse cloud legs stay server-flag gated."
+            ]
+          }
+        },
+        {
+          "id": "testing",
+          "title": {
+            "en": "Suggested checks",
+            "zh": "建议怎么测"
+          },
+          "items": {
+            "zh": [
+              "在 15 城 GPS 语音导览点「问 Lio」测打断续播，在 Ask Lio 启动 Call Lio 检查展开 / 迷你条 / 灵动岛三态切换。",
+              "在「我的 → Trip Pass」核对 StoreKit 2 语音时长包，确认商业化预览与实体立减券均无真实扣款。",
+              "用韩语 / 俄语及其他语种提问热门景点与政策，核验通义千问主模型回答与 125 城知识库检索。",
+              "测 Voice Lens 2.0 端侧降级与 Visual Live Lens 隐私拦截（车牌/人脸/证件），确认登出后清零灵动岛。"
+            ],
+            "en": [
+              "Test 15-city GPS audio guides + Ask Lio interrupt-and-resume, and Call Lio full-stage, capsule & Dynamic Island states.",
+              "Verify StoreKit 2 voice minute packs in Me → Trip Pass and confirm commerce previews make zero real charges.",
+              "Ask in Korean, Russian & other locales to verify DashScope Qwen responses and 125-city KB retrieval.",
+              "Test Voice Lens 2.0 fallback & Visual Live Lens privacy blocks (plates/faces/IDs), and confirm sign-out clears Live Activities."
+            ]
+          }
+        },
+        {
+          "id": "known",
+          "title": {
+            "en": "Known issues and checks to avoid",
+            "zh": "已知问题和暂不测试内容"
+          },
+          "items": {
+            "zh": [
+              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码、银行卡号或个人住址。",
+              "Call Lio / Voice Lens 2 / Proactive 2.0 / Live Pulse 云端接口按香港内测灰度开关放量（未开时走端侧降级或隐藏）；商业化预览均为示例数据，无真实扣款。"
+            ],
+            "en": [
+              "Internal group only, not to external testers. Use test details and never enter real IDs, card numbers, or home addresses.",
+              "Cloud legs for Call Lio, Voice Lens 2, Proactive 2.0 & Live Pulse are gated by HK server flags (falling back on-device until enabled); commerce previews use synthetic data with charges off."
+            ]
+          }
+        },
+        {
+          "id": "service",
+          "title": {
+            "en": "Online service changes",
+            "zh": "在线服务变化"
+          },
+          "items": {
+            "zh": [
+              "香港内测主模型切换为阿里云通义千问（DashScope Qwen），上线 125 城 3,438 地点 / 4,676 域库条与韩俄多语 BM25F 索引（Recall@5 90.6%）。",
+              "Call Lio 实时语音、语音时长包记录以及 Proactive 2.0 / Live Pulse 云端提醒服务已就绪，将按内测节奏分阶段逐步开放，全程不产生真实扣款；103 远程通道不对 110 开放。"
+            ],
+            "en": [
+              "HK beta routes primary AI traffic to Alibaba Cloud DashScope Qwen with 125-city 3,438 places, 4,676 domains & Ko/Ru BM25F index (90.6% Recall@5).",
+              "Online support for Call Lio realtime voice, voice minute packs, Proactive 2.0, and Live Pulse is ready and rolls out in stages for internal beta with no real charges; build 103 remote channel is inactive in 110."
+            ]
+          }
+        }
+      ]
+    },
     {
       "build": 109,
       "previousBuild": 108,
@@ -96,105 +195,6 @@
             "en": [
               "HK beta supports all 8 locales (including German intent & sign-up emails), v4 focus dialogue, and GB/T 2260 geo anti-bleed checks.",
               "All server charge switches (CJ_COMMERCE_*) stay off; build 103 remote channel is inactive in 109."
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "build": 108,
-      "previousBuild": 107,
-      "sections": [
-        {
-          "id": "changes",
-          "title": {
-            "en": "New and improved",
-            "zh": "本版新增和修改"
-          },
-          "items": {
-            "zh": [
-              "108（内部测试组）实现 iOS 全链路流畅度跃升：Ask Lio 拆分独立输入框实现 120Hz 打字零整页重算，JSON/加密位置存储移至后台（独立 Keychain 槽与非重入 FIFO 防冲突），优化防抢焦流式滚动并新增聊天悬浮顶栏渐变蒙版防状态栏叠字。",
-              "切 Tab 瞬切不重建，极光合为单层根画布动画降热，静止头像降采样渲染。",
-              "Toolkit、Lio's Picks、Metro、Trips 与 Me 全部零同步读盘与预热，登出全路径清零内存缓存。",
-              "继续保持 87/87 客户端功能与商业化体验全开（eSIM、酒店 L2、旅行卡包与旅华增值服务可一键回关预览模式全开，服务端真实扣款开关维持关闭），仅支持 iPhone（TARGETED_DEVICE_FAMILY = 1）。"
-            ],
-            "en": [
-              "108 (internal testing group) boosts iOS smoothness: Ask Lio isolates its composer (120Hz typing without full-page recomputation), moves JSON/encrypted location storage off-main (dedicated Keychain slot, non-reentrant FIFO), adds focus-safe streaming scroll, and veils the floating chat header against status-bar overlap.",
-              "Instant tab switching without view rebuilds, a single root aurora layer for lower heat, and downsampled paused portraits.",
-              "Toolkit, Lio's Picks, Metro, Trips, and Me remove sync disk I/O with prewarming; sign-out clears all in-memory caches across every path.",
-              "Keeps all 87/87 client features and commerce experiences on (eSIM, Hotel L2, Travel Wallet, and revertible travel service previews all active; server payment switches stay off); iPhone-only (TARGETED_DEVICE_FAMILY = 1)."
-            ]
-          }
-        },
-        {
-          "id": "comparison",
-          "title": {
-            "en": "Changes since the previous build",
-            "zh": "与上一版的区别"
-          },
-          "items": {
-            "zh": [
-              "与 107 相比，87/87 客户端与商业化预览开关全开不变（含 eSIM、酒店 L2、旅行卡包与旅华增值服务预览），重点落地 PR-A/B/C 流畅度优化与顶栏蒙版。",
-              "香港内测服务已热上线跨城串城根治、账本与 Plan 早出流提速、7 语种验证码邮件及知识库 Batch 1/2 复核；服务端真实扣款开关（CJ_COMMERCE_*）继续关闭。"
-            ],
-            "en": [
-              "Compared with 107, all 87/87 client and commerce preview flags remain on (eSIM, Hotel L2, Travel Wallet, travel services); client changes focus on PR-A/B/C smoothness and the header veil.",
-              "HK beta adds cross-city bleed fixes, ledger and Plan streaming speedups, 7-language sign-up emails, and Batch 1/2 knowledge updates; server payment switches (CJ_COMMERCE_*) stay off."
-            ]
-          }
-        },
-        {
-          "id": "testing",
-          "title": {
-            "en": "Suggested checks",
-            "zh": "建议怎么测"
-          },
-          "items": {
-            "zh": [
-              "在 Ask Lio 快速打字发长问，检查 120Hz 跟手度、流式上滑不被拉回及悬浮顶栏不再与状态栏叠字。",
-              "在 Ask Lio、Trips、Toolkit、Picks、Metro 与 Me 间快速切 Tab 确认瞬切流畅；登出切账号确认缓存清零。",
-              "连续跨城提问（如先北京后广州）确认不再串城并体验 Plan 首段早出流提速。",
-              "用测试邮箱测正式注册 7 语种验证码邮件送达，并问成都熊猫基地旺季限流核对官方复核信息。"
-            ],
-            "en": [
-              "Type fast in Ask Lio: verify 120Hz typing, manual scroll-up staying put while streaming, and clean header/status-bar separation.",
-              "Switch rapidly across Ask Lio, Trips, Toolkit, Picks, Metro, and Me for instant transitions; sign out and switch accounts to confirm cache reset.",
-              "Ask consecutive cross-city prompts (e.g. Beijing then Guangzhou) to verify no cross-city bleed and faster Plan first-paragraph streaming.",
-              "Test 7-language sign-up verification emails with a test inbox, and ask about Chengdu Panda Base peak-season limits for updated official guidance."
-            ]
-          }
-        },
-        {
-          "id": "known",
-          "title": {
-            "en": "Known issues and checks to avoid",
-            "zh": "已知问题和暂不测试内容"
-          },
-          "items": {
-            "zh": [
-              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码、银行卡号或个人住址。",
-              "商业预览全开但数据均为虚构示例（如 SAMPLE-0001），服务端真实扣款开关保持关闭，勿作真实报价或凭证。"
-            ],
-            "en": [
-              "This build goes to the internal group, not to external testers. Use test details and do not enter real ID numbers, card numbers, or home addresses.",
-              "Commerce previews stay on with synthetic samples (e.g. SAMPLE-0001) while server charge switches remain off; not live rates or valid vouchers."
-            ]
-          }
-        },
-        {
-          "id": "service",
-          "title": {
-            "en": "Online service changes",
-            "zh": "在线服务变化"
-          },
-          "items": {
-            "zh": [
-              "香港内测已热上线：根治跨城串城（问广州不再误答北京）；预算账本 Phase 1 优化与无损归档轮转提升并发吞吐；开启 Plan 首段安全早出流与白名单去思考提速。",
-              "同步上线 7 语种双通道注册验证码邮件与反垃圾优化、知识库官方来源 Batch 1/2 复核更新（含成都熊猫基地旺季限流）；CJ_COMMERCE_* 保持关闭，103 远程通道不对 108 开放。"
-            ],
-            "en": [
-              "Live on HK beta: cross-city bleed fixed (Guangzhou no longer answers Beijing); budget ledger Phase 1 optimization and lossless archive rotation boost concurrency; safe Plan first-paragraph early streaming and allowlisted thinking-disabled speedup enabled.",
-              "Also live: 7-language dual-channel sign-up verification emails with anti-spam tuning and Batch 1/2 official-source knowledge updates (including Chengdu Panda Base peak-season limits). CJ_COMMERCE_* stays off; build 103 remote channel is inactive in 108."
             ]
           }
         }
