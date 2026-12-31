@@ -172,16 +172,26 @@ class Attraction(unittest.TestCase):
                                  ['beijing.palace-museum'])
         panda, = blocks.attraction_blocks('预约成都熊猫基地', 'zh', today=RULES_DAY)
         self.assertEqual(panda.key, 'chengdu.panda-base')
-        for question in ('沈阳故宫要预约吗', '台北故宫怎么去', '台北的故宫要预约吗', '去沈阳的故宫', '香港故宫要预约吗'):
+        for question in ('沈阳故宫要预约吗', '台北故宫怎么去', '台北的故宫要预约吗', '去沈阳的故宫'):
             with self.subTest(question=question):
                 self.assertEqual(blocks.attraction_blocks(question, 'zh', today=RULES_DAY), [])
+        # Wave C-3 added hongkong.palace-museum: must match Hong Kong Palace Museum and never Beijing's.
+        self.assertEqual(
+            [block.key for block in blocks.attraction_blocks('香港故宫要预约吗', 'zh', today=RULES_DAY)],
+            ['hongkong.palace-museum'],
+        )
 
     def test_another_city_named_next_to_an_english_name_is_not_this_place(self):
         # #2435 (b): the English names carry no city, so the National Palace Museum in Taipei matched Beijing's.
-        for question in ('National Palace Museum in Taipei', 'Palace Museum Taipei tickets', 'Hong Kong Palace Museum booking',
+        for question in ('National Palace Museum in Taipei', 'Palace Museum Taipei tickets',
                          'Do I need to book the Shenyang Palace Museum?', "Taiwan's National Palace Museum opening hours"):
             with self.subTest(question=question):
                 self.assertEqual(blocks.attraction_blocks(question, 'en', today=RULES_DAY), [])
+        # Wave C-3 added hongkong.palace-museum: must match Hong Kong Palace Museum and never Beijing's.
+        self.assertEqual(
+            [block.key for block in blocks.attraction_blocks('Hong Kong Palace Museum booking', 'en', today=RULES_DAY)],
+            ['hongkong.palace-museum'],
+        )
         for question in ('Do I need to book the Palace Museum in Beijing?',
                          'Flying from Hong Kong to Beijing, do I need to book the Forbidden City?',
                          "I'm in Hong Kong this week and Beijing next week: how do I book the Forbidden City?",

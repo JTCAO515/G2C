@@ -1365,7 +1365,7 @@ class V4EndToEndPhase3BAcceptanceTests(unittest.TestCase):
     def test_10_of_10_official_exclusive_neutrality_and_20x250ms_sse_zero_buffering_probe(self) -> None:
         planner = DualTrackPlanner()
         gate = planner.official_gate
-        self.assertEqual(len(gate.venues), 30)
+        self.assertEqual(len(gate.venues), 42)
         for venue in gate.venues:
             decision = planner.verify_official_venue_neutrality(
                 venue.rule_id,

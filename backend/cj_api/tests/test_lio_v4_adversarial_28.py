@@ -1318,7 +1318,7 @@ class Build109Adversarial28Tests(unittest.TestCase):
         """#21 [Phase 1-C prod end-to-end]: 官方专属 10 场馆全链路过 `validate_plan_projection` + 佣金不变性 + 售罄."""
         world = self.world
         gate = world.official_gate
-        self.assertEqual(len(gate.venues), 30)
+        self.assertEqual(len(gate.venues), 42)
 
         # Register Tier 2 POIs for the 3 Tiananmen/Mao venues not in Tier 1 packs so ALL 10 run end-to-end!
         scoped_reg = world.registry.with_tier2_amap_pois([

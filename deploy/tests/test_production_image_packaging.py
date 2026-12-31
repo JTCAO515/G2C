@@ -246,10 +246,10 @@ i18n_sidecars = sorted((root / 'knowledge' / 'places' / 'i18n').glob('*.v1.json'
 assert len(i18n_sidecars) == 24, f'expected 24 place i18n sidecars in prod image, got {len(i18n_sidecars)}'
 
 gate = geo.OfficialExclusiveNeutralityGate.load_default(registry=registry)
-assert len(gate.venues) == 30
+assert len(gate.venues) == 42
 
 guard = ab.OfficialExclusiveAnswerBlockGuard.load_default()
-assert len(guard.venue_ids) == 30
+assert len(guard.venue_ids) == 42
 
 catalog = resolver.get_geo_catalog()
 assert len(catalog['cities']) >= 300
