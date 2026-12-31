@@ -1067,7 +1067,9 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
                 if isinstance(en_val, dict):
                     en_val = en_val.get('value')
                 zh_val = ref_entry.get('name_zh') or ref_entry.get('name')
-                raw_name = (zh_val if is_zh else (en_val or zh_val)) or pid
+                raw_name = zh_val if is_zh else (en_val or zh_val)
+                if not isinstance(raw_name, str) or not raw_name.strip():
+                    continue
                 raw_area = _ab2_localized_city_label(ref_entry.get('city') or ref_entry.get('district_zh'), locale=locale)
         name = _sanitize_ab2_text(raw_name)[:96] or pid
         area = _sanitize_ab2_text(raw_area)[:96] or ('中国' if is_zh else 'China')
