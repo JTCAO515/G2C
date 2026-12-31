@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave248-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f248.services_channels.mcd-gate",
+      "domain": "services_channels",
+      "subtopic": "mcd_gate",
+      "cities": [
+        "hongkong"
+      ],
+      "tags": [
+        "香港",
+        "Hong Kong",
+        "香港机场麦当劳",
+        "HKIA McDonald’s"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场麦当劳｜11号闸口与F段取餐",
+      "title_en": "HKIA McDonald’s · Gate 11 or aisle F",
+      "summary_zh": "机场列麦当劳及麦咖啡支持My HKG或手机浏览器预点餐。T1的11号闸口店在L6限制区，F段值机附近店在L8非限制区。按订单确认分店。",
+      "summary_en": "HKIA lists mobile pre-ordering via My HKG or a phone browser. The Gate 11 outlet is airside on T1 L6. The outlet near check-in aisle F is landside on L8. Check the branch on your order.",
+      "applicability": {
+        "who": "在香港安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "香港机场麦当劳｜11号闸口与F段取餐",
+          "11号闸口店在L6限制区"
+        ],
+        "limitations": [
+          "营业时间不能替代订单取餐期限，未核实跨店取餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这张订单是11号闸口店还是F段值机店？",
+        "营业时间不能替代订单取餐期限，未核实跨店取餐。"
+      ],
+      "actionable_steps_en": [
+        "Is this order for the Gate 11 outlet or the one near aisle F?",
+        "Show staff in Chinese: \"这张订单是11号闸口店还是F段值机店？\""
+      ],
+      "pitfalls_or_warnings": [
+        "营业时间不能替代订单取餐期限，未核实跨店取餐。"
+      ],
+      "structured_facts": {
+        "scope": "香港机场麦当劳｜11号闸口与F段取餐",
+        "details": [
+          "11号闸口店在L6限制区",
+          "F段附近L8店在非限制区，须按订单核实"
+        ],
+        "show_staff_zh": "这张订单是11号闸口店还是F段值机店？",
+        "staff_question_en": "Is this order for the Gate 11 outlet or the one near aisle F?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/shop-dine/dining/mcdonalds",
+          "publisher": "香港机场管理局",
+          "excerpt": "Near Gate 11, Departures Level (L6) Restricted Area",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f248.services_channels.putien-north",
+      "domain": "services_channels",
+      "subtopic": "putien_north",
+      "cities": [
+        "hongkong"
+      ],
+      "tags": [
+        "香港",
+        "Hong Kong",
+        "香港机场莆田",
+        "HKIA PUTIEN"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场莆田｜离境后北区美食广场",
+      "title_en": "HKIA PUTIEN · North food court",
+      "summary_zh": "香港机场莆田店列于T1离境后北区美食广场L7限制区，店页标24小时营业，列My HKG与手机浏览器预点餐。临近登机先确认订单取餐时间。",
+      "summary_en": "HKIA lists PUTIEN in the restricted North food court after departures on T1 L7. It shows 24-hour opening and pre-ordering via My HKG or a mobile browser. Check collection time before boarding.",
+      "applicability": {
+        "who": "在香港安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "香港机场莆田｜离境后北区美食广场",
+          "莆田在T1离境后北区L7限制区"
+        ],
+        "limitations": [
+          "未公布具体订单保留时限，不能凭营业时间判断可否迟取。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请问莆田这张订单要去北区取吗？最晚几点取？",
+        "未公布具体订单保留时限，不能凭营业时间判断可否迟取。"
+      ],
+      "actionable_steps_en": [
+        "Is this PUTIEN order for the north food court? When must I collect it?",
+        "Show staff in Chinese: \"请问莆田这张订单要去北区取吗？最晚几点取？\""
+      ],
+      "pitfalls_or_warnings": [
+        "未公布具体订单保留时限，不能凭营业时间判断可否迟取。"
+      ],
+      "structured_facts": {
+        "scope": "香港机场莆田｜离境后北区美食广场",
+        "details": [
+          "莆田在T1离境后北区L7限制区",
+          "核对取餐位置和订单时间"
+        ],
+        "show_staff_zh": "请问莆田这张订单要去北区取吗？最晚几点取？",
+        "staff_question_en": "Is this PUTIEN order for the north food court? When must I collect it?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/shop-dine/dining/putien",
+          "publisher": "香港机场管理局",
+          "excerpt": "Food Court after Departures (North), Departures Level (L7) Restricted Area",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

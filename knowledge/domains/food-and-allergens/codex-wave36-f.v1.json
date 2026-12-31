@@ -1,0 +1,1009 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave36-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f37.food_and_allergens.sunflower",
+      "tags": [
+        "曲阜孔府菜",
+        "Kong family cuisine",
+        "什锦葵花干贝",
+        "Sunflower scallops"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜孔府菜｜什锦葵花干贝",
+      "title_en": "Kong family cuisine · Sunflower scallops",
+      "summary_zh": "什锦葵花干贝主料为水发干贝，另列鸡里脊、海参、虾仁、冬菇、竹笋、黄豆和火腿。制作涉及剁泥及造型。",
+      "summary_en": "The dish combines rehydrated scallops with chicken tenderloin, sea cucumber, shrimp, mushrooms, bamboo shoots, soybeans and ham. The preparation includes mincing and shaping.",
+      "applicability": {
+        "who": "核对传统食品和忌口的旅客",
+        "when": "下单前",
+        "conditions": [
+          "曲阜孔府菜 · 什锦葵花干贝",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "限孔府菜示例。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这道菜有火腿和虾仁吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this contain ham and shrimp?”",
+        "Show staff in Chinese: \"这道菜有火腿和虾仁吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限孔府菜示例。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "曲阜孔府菜",
+        "venue_or_area_en": "Kong family cuisine",
+        "source_scope": "regional_example",
+        "item_zh": "什锦葵花干贝",
+        "item_en": "Sunflower scallops",
+        "documented_components_zh": [
+          "主料为水发干贝",
+          "另列鸡里脊、海参、虾仁、黄豆及火腿"
+        ],
+        "show_staff_zh": "这道菜有火腿和虾仁吗？",
+        "staff_question_en": "Does this contain ham and shrimp?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这道菜有火腿和虾仁吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://dlrk.jining.gov.cn/art/2025/4/7/art_65758_2898313.html",
+          "tier": "S1",
+          "publisher": "济宁市政府",
+          "excerpt": "主料为水发干贝，另列鸡里脊、海参、虾仁、黄豆及火腿。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f37.food_and_allergens.shuxiu",
+      "tags": [
+        "曲阜孔府菜",
+        "Kong family cuisine",
+        "束脩为学",
+        "Shuxiu pork"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜孔府菜｜束脩为学",
+      "title_en": "Kong family cuisine · Shuxiu pork",
+      "summary_zh": "孔府菜用五花肉腌制晾干，蒸熟切片，佐生菜葱段，用荷叶饼卷食。",
+      "summary_en": "Pork belly is cured, dried, steamed and sliced. It is served with lettuce and scallion and wrapped in lotus-leaf pancakes.",
+      "applicability": {
+        "who": "核对传统食品和忌口的旅客",
+        "when": "下单前",
+        "conditions": [
+          "曲阜孔府菜 · 束脩为学",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "酒料未说明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“五花肉腌制时加酒吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is wine used to cure the pork belly?”",
+        "Show staff in Chinese: \"五花肉腌制时加酒吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "酒料未说明。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "曲阜孔府菜",
+        "venue_or_area_en": "Kong family cuisine",
+        "source_scope": "regional_example",
+        "item_zh": "束脩为学",
+        "item_en": "Shuxiu pork",
+        "documented_components_zh": [
+          "孔府菜用五花肉腌制晾干",
+          "蒸熟切片，佐生菜葱段"
+        ],
+        "show_staff_zh": "五花肉腌制时加酒吗？",
+        "staff_question_en": "Is wine used to cure the pork belly?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "五花肉腌制时加酒吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://dlrk.jining.gov.cn/art/2025/4/7/art_65758_2898313.html",
+          "tier": "S1",
+          "publisher": "济宁市政府",
+          "excerpt": "孔府菜用五花肉腌制晾干，蒸熟切片，佐生菜葱段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f37.food_and_allergens.smoked-tofu",
+      "tags": [
+        "曲阜孔府菜",
+        "Kong family cuisine",
+        "孔门豆腐",
+        "Kong family tofu"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜孔府菜｜孔门豆腐",
+      "title_en": "Kong family cuisine · Kong family tofu",
+      "summary_zh": "地方故事描述熏豆腐先用盐水煮，后续炖制加桂皮、花椒、辣椒粉。",
+      "summary_en": "The local account describes smoked tofu boiled in brine and then stewed with cassia, Sichuan pepper and chilli.",
+      "applicability": {
+        "who": "核对传统食品和忌口的旅客",
+        "when": "下单前",
+        "conditions": [
+          "曲阜孔府菜 · 孔门豆腐",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "只记地方故事，今日汤底另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天炖豆腐用什么汤和调料？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What broth and spices are used today?”",
+        "Show staff in Chinese: \"今天炖豆腐用什么汤和调料？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "只记地方故事，今日汤底另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "曲阜孔府菜",
+        "venue_or_area_en": "Kong family cuisine",
+        "source_scope": "regional_example",
+        "item_zh": "孔门豆腐",
+        "item_en": "Kong family tofu",
+        "documented_components_zh": [
+          "地方故事描述熏豆腐先用盐水煮",
+          "后续炖制加桂皮、花椒、辣椒粉"
+        ],
+        "show_staff_zh": "今天炖豆腐用什么汤和调料？",
+        "staff_question_en": "What broth and spices are used today?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天炖豆腐用什么汤和调料"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://dlrk.jining.gov.cn/art/2025/4/7/art_65758_2898313.html",
+          "tier": "S1",
+          "publisher": "济宁市政府",
+          "excerpt": "地方故事描述熏豆腐先用盐水煮，后续炖制加桂皮、花椒、辣椒粉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f37.food_and_allergens.guan-salt",
+      "tags": [
+        "平遥冠云",
+        "Guanyun",
+        "冠云平遥牛肉",
+        "Guanyun Pingyao beef"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "pingyao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "平遥冠云｜冠云平遥牛肉",
+      "title_en": "Guanyun · Guanyun Pingyao beef",
+      "summary_zh": "档案记载早期刀缝撒盐后手揉，改进工艺用盐水注射和机械滚揉。",
+      "summary_en": "The archive contrasts hand salting and rubbing with brine injection and mechanical tumbling.",
+      "applicability": {
+        "who": "核对传统食品和忌口的旅客",
+        "when": "下单前",
+        "conditions": [
+          "平遥冠云 · 冠云平遥牛肉",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "不推断盐量或配料全表。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这包牛肉的腌料表可以看吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “May I see the curing ingredients for this pack?”",
+        "Show staff in Chinese: \"这包牛肉的腌料表可以看吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断盐量或配料全表。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "平遥冠云",
+        "venue_or_area_en": "Guanyun",
+        "source_scope": "heritage",
+        "item_zh": "冠云平遥牛肉",
+        "item_en": "Guanyun Pingyao beef",
+        "documented_components_zh": [
+          "档案记载早期刀缝撒盐后手揉",
+          "改进工艺用盐水注射和机械滚揉"
+        ],
+        "show_staff_zh": "这包牛肉的腌料表可以看吗？",
+        "staff_question_en": "May I see the curing ingredients for this pack?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这包牛肉的腌料表可以看吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/71f48032638f49d6a255fe911172c2ed",
+          "tier": "S1",
+          "publisher": "商务部",
+          "excerpt": "档案记载早期刀缝撒盐后手揉，改进工艺用盐水注射和机械滚揉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f37.food_and_allergens.persimmon",
+      "tags": [
+        "渭南富平",
+        "Fuping",
+        "富平柿饼与红柿酒",
+        "Fuping persimmon products"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "weinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "渭南富平｜富平柿饼与红柿酒",
+      "title_en": "Fuping · Fuping persimmon products",
+      "summary_zh": "文旅线路分别列富平柿饼和富平红柿酒，酒款曾列中国－中亚峰会国宴菜单。",
+      "summary_en": "The guide lists 富平柿饼 (dried persimmons) and 富平红柿酒 (red persimmon wine) separately. The wine appeared on the China–Central Asia summit banquet menu.",
+      "applicability": {
+        "who": "核对传统食品和忌口的旅客",
+        "when": "下单前",
+        "conditions": [
+          "渭南富平 · 富平柿饼与红柿酒",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "柿饼配方另看包装。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是柿饼还是红柿酒？柿饼加工用酒吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this dried fruit or wine? Is wine used in processing the fruit?”",
+        "Show staff in Chinese: \"这是柿饼还是红柿酒？柿饼加工用酒吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "柿饼配方另看包装。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "渭南富平",
+        "venue_or_area_en": "Fuping",
+        "source_scope": "regional_example",
+        "item_zh": "富平柿饼与红柿酒",
+        "item_en": "Fuping persimmon products",
+        "documented_components_zh": [
+          "文旅线路分别列富平柿饼和富平红柿酒",
+          "酒款曾列中国－中亚峰会国宴菜单"
+        ],
+        "show_staff_zh": "这是柿饼还是红柿酒？柿饼加工用酒吗？",
+        "staff_question_en": "Is this dried fruit or wine? Is wine used in processing the fruit?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这是柿饼还是红柿酒",
+          "柿饼加工用酒吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/csxz2022/shanxi1/detail_g7yU_730/4448.html",
+          "tier": "S1",
+          "publisher": "文化和旅游部",
+          "excerpt": "文旅线路分别列富平柿饼和富平红柿酒，酒款曾列中国－中亚峰会国宴菜单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f37.food_and_allergens.pucheng",
+      "tags": [
+        "渭南蒲城",
+        "Pucheng",
+        "蒲城水盆羊肉与饸饹",
+        "Pucheng lamb dishes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "weinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "渭南蒲城｜蒲城水盆羊肉与饸饹",
+      "title_en": "Pucheng · Pucheng lamb dishes",
+      "summary_zh": "孙镇阿城村线路列水盆羊肉及羊肉饸饹，前者以汤见长，后者为筋道面食。",
+      "summary_en": "The route lists 蒲城水盆羊肉 (lamb soup) and 羊肉饸饹 (chewy lamb noodles) in Acheng Village, Sun Town, Pucheng. Show the second name for the noodle dish.",
+      "applicability": {
+        "who": "核对传统食品和忌口的旅客",
+        "when": "下单前",
+        "conditions": [
+          "渭南蒲城 · 蒲城水盆羊肉与饸饹",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "面粉和汤料待核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“饸饹用荞麦还是小麦？汤里有羊油吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the noodle buckwheat or wheat? Does the broth contain lamb fat?”",
+        "Show staff in Chinese: \"饸饹用荞麦还是小麦？汤里有羊油吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "面粉和汤料待核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "渭南蒲城",
+        "venue_or_area_en": "Pucheng",
+        "source_scope": "regional_example",
+        "item_zh": "蒲城水盆羊肉与饸饹",
+        "item_en": "Pucheng lamb dishes",
+        "documented_components_zh": [
+          "孙镇阿城村线路列水盆羊肉及羊肉饸饹",
+          "前者以汤见长，后者为筋道面食"
+        ],
+        "show_staff_zh": "饸饹用荞麦还是小麦？汤里有羊油吗？",
+        "staff_question_en": "Is the noodle buckwheat or wheat? Does the broth contain lamb fat?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "饸饹用荞麦还是小麦",
+          "汤里有羊油吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9702.html",
+          "tier": "S1",
+          "publisher": "文化和旅游部",
+          "excerpt": "孙镇阿城村线路列水盆羊肉及羊肉饸饹，前者以汤见长，后者为筋道面食。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f37.food_and_allergens.knife-meat",
+      "tags": [
+        "承德平泉",
+        "Pingquan",
+        "平泉改刀肉",
+        "Pingquan sliced pork"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "chengde"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "承德平泉｜平泉改刀肉",
+      "title_en": "Pingquan · Pingquan sliced pork",
+      "summary_zh": "猪肉与竹笋切丝炒制，加入鸡鸭汤、口蘑汤、酱油、绍兴酒和香油等。",
+      "summary_en": "Pork and bamboo shoots are stir-fried with chicken and duck stock, mushroom broth, soy sauce, Shaoxing wine and sesame oil.",
+      "applicability": {
+        "who": "核对传统食品和忌口的旅客",
+        "when": "下单前",
+        "conditions": [
+          "承德平泉 · 平泉改刀肉",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "酒精残留量未给。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“炒的时候就加绍兴酒和鸡鸭汤吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are wine and poultry broth added during frying?”",
+        "Show staff in Chinese: \"炒的时候就加绍兴酒和鸡鸭汤吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "酒精残留量未给。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "承德平泉",
+        "venue_or_area_en": "Pingquan",
+        "source_scope": "regional_example",
+        "item_zh": "平泉改刀肉",
+        "item_en": "Pingquan sliced pork",
+        "documented_components_zh": [
+          "猪肉与竹笋切丝炒制",
+          "加入鸡鸭汤、口蘑汤、绍兴酒和香油等"
+        ],
+        "show_staff_zh": "炒的时候就加绍兴酒和鸡鸭汤吗？",
+        "staff_question_en": "Are wine and poultry broth added during frying?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "炒的时候就加绍兴酒和鸡鸭汤吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_xcyfw/hebei/detail/7445.html",
+          "tier": "S1",
+          "publisher": "文化和旅游部",
+          "excerpt": "猪肉与竹笋切丝炒制，加入鸡鸭汤、口蘑汤、绍兴酒和香油等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f37.food_and_allergens.lamb-soup",
+      "tags": [
+        "承德平泉",
+        "Pingquan",
+        "平泉羊汤",
+        "Pingquan lamb soup"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "chengde"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "承德平泉｜平泉羊汤",
+      "title_en": "Pingquan · Pingquan lamb soup",
+      "summary_zh": "承德线路列平泉羊汤以羊杂制作，搭配多种佐料，具体部位未列。",
+      "summary_en": "The Pingquan soup uses lamb offal and seasonings without specifying individual organs.",
+      "applicability": {
+        "who": "核对传统食品和忌口的旅客",
+        "when": "下单前",
+        "conditions": [
+          "承德平泉 · 平泉羊汤",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不明具体部位和可改配性。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这碗有哪些羊杂？能只要羊肉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which offal is included? Can I order only lamb meat?”",
+        "Show staff in Chinese: \"这碗有哪些羊杂？能只要羊肉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不明具体部位和可改配性。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "承德平泉",
+        "venue_or_area_en": "Pingquan",
+        "source_scope": "regional_example",
+        "item_zh": "平泉羊汤",
+        "item_en": "Pingquan lamb soup",
+        "documented_components_zh": [
+          "承德线路列平泉羊汤以羊杂制作",
+          "搭配多种佐料，具体部位未列"
+        ],
+        "show_staff_zh": "这碗有哪些羊杂？能只要羊肉吗？",
+        "staff_question_en": "Which offal is included? Can I order only lamb meat?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这碗有哪些羊杂",
+          "能只要羊肉吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_xcyfw/hebei/detail/7445.html",
+          "tier": "S1",
+          "publisher": "文化和旅游部",
+          "excerpt": "承德线路列平泉羊汤以羊杂制作，搭配多种佐料，具体部位未列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f37.food_and_allergens.eight-bowls",
+      "tags": [
+        "承德平泉",
+        "Pingquan",
+        "满族八大碗",
+        "Manchu eight bowls"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "chengde"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "承德｜满族八大碗",
+      "title_en": "Chengde · Manchu eight bowls",
+      "summary_zh": "线路列雪菜炒小豆腐及卤虾豆腐蛋，同席另有扒猪手、年猪烩菜等。",
+      "summary_en": "The Chengde route lists 雪菜炒小豆腐 (tofu with preserved greens), 卤虾豆腐蛋 (shrimp, tofu and egg), 扒猪手 (pig trotters) and 年猪烩菜 (pork stew) among the eight dishes.",
+      "applicability": {
+        "who": "核对传统食品和忌口的旅客",
+        "when": "下单前",
+        "conditions": [
+          "承德 · 满族八大碗",
+          "限文旅部承德多地线路所列席单，实际菜品按店核实。"
+        ],
+        "limitations": [
+          "具体席单另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“豆腐菜和猪肉菜共用汤底吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Do the tofu and pork dishes share stock?”",
+        "Show staff in Chinese: \"豆腐菜和猪肉菜共用汤底吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "具体席单另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "承德",
+        "venue_or_area_en": "Chengde",
+        "source_scope": "regional_example",
+        "item_zh": "满族八大碗",
+        "item_en": "Manchu eight bowls",
+        "documented_components_zh": [
+          "线路列雪菜炒小豆腐及卤虾豆腐蛋",
+          "同席另有扒猪手、年猪烩菜等"
+        ],
+        "show_staff_zh": "豆腐菜和猪肉菜共用汤底吗？",
+        "staff_question_en": "Do the tofu and pork dishes share stock?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "豆腐菜和猪肉菜共用汤底吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_xcyfw/hebei/detail/7445.html",
+          "tier": "S1",
+          "publisher": "文化和旅游部",
+          "excerpt": "线路列雪菜炒小豆腐及卤虾豆腐蛋，同席另有扒猪手、年猪烩菜等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f37.food_and_allergens.oat-rolls",
+      "tags": [
+        "承德",
+        "Chengde",
+        "莜面窝子",
+        "Oat rolls"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "chengde"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "承德｜莜面窝子",
+      "title_en": "Chengde · Oat rolls",
+      "summary_zh": "莜面擀皮卷起蒸熟，食用时蘸卤，另有酸菜馅莜面饺子。",
+      "summary_en": "Oat dough is rolled, steamed and dipped in gravy. Pickled cabbage dumplings are another version.",
+      "applicability": {
+        "who": "核对传统食品和忌口的旅客",
+        "when": "下单前",
+        "conditions": [
+          "承德 · 莜面窝子",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "蘸卤配方未列。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“蘸卤里有肉汤吗？莜面掺小麦吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the gravy use meat stock? Is wheat mixed into the oats?”",
+        "Show staff in Chinese: \"蘸卤里有肉汤吗？莜面掺小麦吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "蘸卤配方未列。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "承德",
+        "venue_or_area_en": "Chengde",
+        "source_scope": "regional_example",
+        "item_zh": "莜面窝子",
+        "item_en": "Oat rolls",
+        "documented_components_zh": [
+          "莜面擀皮卷起蒸熟",
+          "食用时蘸卤，另有酸菜馅莜面饺子"
+        ],
+        "show_staff_zh": "蘸卤里有肉汤吗？莜面掺小麦吗？",
+        "staff_question_en": "Does the gravy use meat stock? Is wheat mixed into the oats?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "蘸卤里有肉汤吗",
+          "莜面掺小麦吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.chengde.gov.cn/art/2010/3/19/art_360_76777.html",
+          "tier": "S1",
+          "publisher": "承德市政府",
+          "excerpt": "莜面擀皮卷起蒸熟，食用时蘸卤，另有酸菜馅莜面饺子。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f37.food_and_allergens.huguo",
+      "tags": [
+        "嘉峪关",
+        "Jiayuguan",
+        "糊锅",
+        "Huguo breakfast"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关｜糊锅",
+      "title_en": "Jiayuguan · Huguo breakfast",
+      "summary_zh": "熟鸡肉撕条加鸡汤和姜花椒等熬稠，食用时再放麻花、粉皮和面筋。",
+      "summary_en": "Shredded chicken and broth form a thick base. Fried twists, starch sheets and gluten are added at serving.",
+      "applicability": {
+        "who": "核对传统食品和忌口的旅客",
+        "when": "下单前",
+        "conditions": [
+          "嘉峪关 · 糊锅",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "只限嘉酒地区示例。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“糊底已经有鸡汤吗？面筋能不加吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is chicken broth already in the base? Can you omit the gluten?”",
+        "Show staff in Chinese: \"糊底已经有鸡汤吗？面筋能不加吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "只限嘉酒地区示例。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "嘉峪关",
+        "venue_or_area_en": "Jiayuguan",
+        "source_scope": "regional_example",
+        "item_zh": "糊锅",
+        "item_en": "Huguo breakfast",
+        "documented_components_zh": [
+          "熟鸡肉撕条加鸡汤和姜花椒等熬稠",
+          "食用时再放麻花、粉皮和面筋"
+        ],
+        "show_staff_zh": "糊底已经有鸡汤吗？面筋能不加吗？",
+        "staff_question_en": "Is chicken broth already in the base? Can you omit the gluten?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "糊底已经有鸡汤吗",
+          "面筋能不加吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2024/05/17/20495.html",
+          "tier": "S1",
+          "publisher": "丝绸之路（敦煌）国际文化博览会·甘肃文旅",
+          "excerpt": "熟鸡肉撕条加鸡汤和姜花椒等熬稠，食用时再放麻花、粉皮和面筋。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f37.food_and_allergens.grill",
+      "tags": [
+        "嘉峪关",
+        "Jiayuguan",
+        "嘉峪关烤肉",
+        "Jiayuguan barbecue"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关｜嘉峪关烤肉",
+      "title_en": "Jiayuguan · Jiayuguan barbecue",
+      "summary_zh": "地方介绍以不足一年的羊羔肉烤制，烤肉也统称烤菜花和烤肚等品种。",
+      "summary_en": "The local guide describes young lamb and uses barbecue as an umbrella for cauliflower and tripe too.",
+      "applicability": {
+        "who": "核对传统食品和忌口的旅客",
+        "when": "下单前",
+        "conditions": [
+          "嘉峪关 · 嘉峪关烤肉",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "未核实烤架与刷具。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“烤菜花和羊肉用同一烤架和刷子吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Do cauliflower and lamb share a grill and brush?”",
+        "Show staff in Chinese: \"烤菜花和羊肉用同一烤架和刷子吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实烤架与刷具。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "嘉峪关",
+        "venue_or_area_en": "Jiayuguan",
+        "source_scope": "regional_example",
+        "item_zh": "嘉峪关烤肉",
+        "item_en": "Jiayuguan barbecue",
+        "documented_components_zh": [
+          "地方介绍以不足一年的羊羔肉烤制",
+          "烤肉也统称烤菜花和烤肚等品种"
+        ],
+        "show_staff_zh": "烤菜花和羊肉用同一烤架和刷子吗？",
+        "staff_question_en": "Do cauliflower and lamb share a grill and brush?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "烤菜花和羊肉用同一烤架和刷子吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2024/05/17/20495.html",
+          "tier": "S1",
+          "publisher": "丝绸之路（敦煌）国际文化博览会·甘肃文旅",
+          "excerpt": "地方介绍以不足一年的羊羔肉烤制，烤肉也统称烤菜花和烤肚等品种。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

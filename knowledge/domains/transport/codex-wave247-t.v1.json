@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave247-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t247.transport.longjia_line",
+      "domain": "transport",
+      "subtopic": "airport_bus",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长春龙嘉晚到，哪条机场巴士等航班结束",
+      "title_en": "Changchun Longjia airport bus after 21:00",
+      "summary_zh": "吉林省交通运输厅2024年11月开通表列龙嘉机场出发1号线经南关到长春站北口，运营至每日航班结束。机场至卫星广场的2号线列10:00至18:00，出行前核实当期安排。",
+      "summary_en": "The November 2024 launch timetable listed route 1 via Nanguan to Changchun Station North until the day’s flights ended. Route 2 to Satellite Square was listed for 10:00–18:00. Check the current service before travelling.",
+      "applicability": {
+        "who": "长春龙嘉机场旅客",
+        "when": "长春龙嘉晚到，哪条机场巴士等航班结束",
+        "conditions": [
+          "吉林省交通运输厅2024年11月开通表列龙嘉机场出发1号线经南关到长春站北口，运营至每日航班结束"
+        ],
+        "limitations": [
+          "开通时刻表仅供核对路线，不能保证航班晚点后仍有车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向机场售票柜台核对当日线路",
+        "若目标站已停运，另问可用交通"
+      ],
+      "actionable_steps_en": [
+        "Confirm today’s services at the airport ticket desk",
+        "Ask for another connection if your route has ended"
+      ],
+      "pitfalls_or_warnings": [
+        "开通时刻表仅供核对路线，不能保证航班晚点后仍有车"
+      ],
+      "structured_facts": {
+        "scope": "吉林省交通运输厅2024年11月开通表列龙嘉机场出发1号线经南关到长春站北口，运营至每日航班结束",
+        "rule": "机场至卫星广场的2号线列10:00至18:00，出行前核实当期安排",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.jl.gov.cn/zx_133250/jljtb/bqyb/202411/t20241114_8997112.html",
+          "publisher": "吉林省交通运输厅",
+          "tier": "S1",
+          "excerpt": "吉林省交通运输厅2024年11月开通表列龙嘉机场出发1号线经南关到长春站北口，运营至每日航班结束。机场至卫星广场的2号线列10:00至18:00，出行前核实当期安排。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "长春龙嘉机场",
+        "南关",
+        "卫星广场"
+      ]
+    },
+    {
+      "id": "cdx_t247.transport.qingtian_bus",
+      "domain": "transport",
+      "subtopic": "airport_bus",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杭州机场去青田，回程还在同一个站吗",
+      "title_en": "Hangzhou airport to Qingtian and back",
+      "summary_zh": "杭州萧山机场客运站页面列往青田班车按航班到达时间安排，站点为青田高湾汽车站。回机场时刻另向青田水南汽车站咨询。",
+      "summary_en": "Hangzhou Xiaoshan Airport lists departures to Qingtian according to flight arrivals, with Gaowan Coach Station as the stop. Ask Shuinan Coach Station about the return schedule.",
+      "applicability": {
+        "who": "萧山机场旅客",
+        "when": "杭州机场去青田，回程还在同一个站吗",
+        "conditions": [
+          "杭州萧山机场客运站页面列往青田班车按航班到达时间安排，站点为青田高湾汽车站"
+        ],
+        "limitations": [
+          "不能将咨询地点直接当作返程上车点，未核末班"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向机场客运站核对当日发车",
+        "返程单独确认上车站和班次"
+      ],
+      "actionable_steps_en": [
+        "Check departure times with the airport coach station",
+        "Confirm the return stop and schedule separately"
+      ],
+      "pitfalls_or_warnings": [
+        "不能将咨询地点直接当作返程上车点，未核末班"
+      ],
+      "structured_facts": {
+        "scope": "杭州萧山机场客运站页面列往青田班车按航班到达时间安排，站点为青田高湾汽车站",
+        "rule": "回机场时刻另向青田水南汽车站咨询",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hzairport.com/guide/index/gid/10019.html",
+          "publisher": "杭州萧山国际机场",
+          "tier": "S1",
+          "excerpt": "青田班车根据航班到达时间安排，站点为高湾，返程另询水南。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "萧山机场",
+        "青田",
+        "高湾汽车站"
+      ]
+    }
+  ]
+}

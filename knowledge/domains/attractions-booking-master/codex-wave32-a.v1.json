@@ -1,0 +1,849 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave32-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a33.booking_rules.zoo-train",
+      "domain": "booking_rules",
+      "subtopic": "zoo-train",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南野生动物世界 小火车儿童人数与身高边界",
+      "title_en": "Children on the safari train at Jinan Wildlife World",
+      "summary_zh": "购票者可随票带一名符合身高条件的儿童，超出人数另购票。同页同时写1.4米以下和含1.4米，正好1.4米请现场核实。",
+      "summary_en": "One eligible child may ride with each ticket buyer. Pay for additional children. The page gives both exclusive and inclusive limits at 1.4 m. Check at the gate.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "小火车儿童人数与身高边界",
+        "conditions": [
+          "济南野生动物世界 小火车儿童人数与身高边界"
+        ],
+        "limitations": [
+          "免票成人另购车票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票者可随票带一名符合身高条件的儿童，超出人数另购票。",
+        "同页同时写1.4米以下和含1.4米，正好1.4米请现场核实。"
+      ],
+      "actionable_steps_en": [
+        "One eligible child may ride with each ticket buyer. Pay for additional children.",
+        "The page gives both exclusive and inclusive limits at 1.4 m. Check at the gate."
+      ],
+      "pitfalls_or_warnings": [
+        "免票成人另购车票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "济南野生动物世界",
+        "venue_en": "Jinan Wildlife World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "济南野生动物世界 小火车儿童人数与身高边界",
+        "notice_date": "2026-08-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-08-24",
+            "page_date": "2026-08-24"
+          }
+        ],
+        "limit": 1,
+        "exact_140": null
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_65358279ab1b4a4b92b29ee7d0e4c117.html",
+          "publisher": "济南文旅发展集团",
+          "tier": "S1",
+          "excerpt": "一名购票者只可携带一名1.4米以下儿童乘坐小火车"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "exact_140"
+      ],
+      "tags": [
+        "济南野生动物世界",
+        "Jinan Wildlife World"
+      ]
+    },
+    {
+      "id": "cdx_a33.booking_rules.zoo-walk",
+      "domain": "booking_rules",
+      "subtopic": "zoo-walk",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南野生动物世界 步行区观光车",
+      "title_en": "Walking-zone shuttle at Jinan Wildlife World",
+      "summary_zh": "步行区可步行或另买观光车票。1.2米及以下儿童免费，超过1.2至1.4米含上限为20元。",
+      "summary_en": "Walk or buy a separate shuttle ticket in the walking zone. Children up to 1.2 m ride free. Above 1.2 through 1.4 m costs CNY 20.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "步行区观光车",
+        "conditions": [
+          "济南野生动物世界 步行区观光车"
+        ],
+        "limitations": [
+          "仅步行区观光车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "步行区可步行或另买观光车票。",
+        "1.2米及以下儿童免费，超过1.2至1.4米含上限为20元。"
+      ],
+      "actionable_steps_en": [
+        "Walk or buy a separate shuttle ticket in the walking zone.",
+        "Children up to 1.2 m ride free. Above 1.2 through 1.4 m costs CNY 20."
+      ],
+      "pitfalls_or_warnings": [
+        "仅步行区观光车。"
+      ],
+      "structured_facts": {
+        "venue_zh": "济南野生动物世界",
+        "venue_en": "Jinan Wildlife World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "济南野生动物世界 步行区观光车",
+        "notice_date": "2026-08-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-08-24",
+            "page_date": "2026-08-24"
+          }
+        ],
+        "free_cm": 120,
+        "child_cny": 20
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_65358279ab1b4a4b92b29ee7d0e4c117.html",
+          "publisher": "济南文旅发展集团",
+          "tier": "S1",
+          "excerpt": "1.2m（不含）-1.4m（含）儿童收费20元/人"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "济南野生动物世界",
+        "Jinan Wildlife World"
+      ]
+    },
+    {
+      "id": "cdx_a33.booking_rules.zoo-time",
+      "domain": "booking_rules",
+      "subtopic": "zoo-time",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南野生动物世界 淡季晚到",
+      "title_en": "Off-season arrival at Jinan Wildlife World",
+      "summary_zh": "淡季工作日15:30停止售检票，16:15小火车停运。周末两项分别为16时和16:45，现场确认季别。",
+      "summary_en": "On off-season weekdays ticketing and entry stop at 15:30 and the train stops at 16:15. Weekends have 16:00 and 16:45 cutoffs. Confirm the season locally.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "淡季晚到",
+        "conditions": [
+          "济南野生动物世界 淡季晚到"
+        ],
+        "limitations": [
+          "不推算末班发车时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "淡季工作日15:30停止售检票，16:15小火车停运。",
+        "周末两项分别为16时和16:45，现场确认季别。"
+      ],
+      "actionable_steps_en": [
+        "On off-season weekdays ticketing and entry stop at 15:30 and the train stops at 16:15.",
+        "Weekends have 16:00 and 16:45 cutoffs. Confirm the season locally."
+      ],
+      "pitfalls_or_warnings": [
+        "不推算末班发车时间。"
+      ],
+      "structured_facts": {
+        "venue_zh": "济南野生动物世界",
+        "venue_en": "Jinan Wildlife World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "济南野生动物世界 淡季晚到",
+        "notice_date": "2026-08-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-08-24",
+            "page_date": "2026-08-24"
+          }
+        ],
+        "weekday": [
+          "15:30",
+          "16:15"
+        ],
+        "weekend": [
+          "16:00",
+          "16:45"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_65358279ab1b4a4b92b29ee7d0e4c117.html",
+          "publisher": "济南文旅发展集团",
+          "tier": "S1",
+          "excerpt": "15:30停止售检票，16:15小火车停运"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "济南野生动物世界",
+        "Jinan Wildlife World"
+      ]
+    },
+    {
+      "id": "cdx_a33.booking_rules.zoo-circus",
+      "domain": "booking_rules",
+      "subtopic": "zoo-circus",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南野生动物世界 步行区马戏表演",
+      "title_en": "Circus in the walking zone at Jinan Wildlife World",
+      "summary_zh": "生态表演场在步行区，持门票可免费观赏，约35分钟。周末列11时、13:30及15时，重大节假日现场确认。",
+      "summary_en": "The walking zone’s ecological theatre hosts a 35-minute show included with admission. Weekend times are 11:00, 13:30 and 15:00. Check major holidays on site.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "步行区马戏表演",
+        "conditions": [
+          "济南野生动物世界 步行区马戏表演"
+        ],
+        "limitations": [
+          "不保证座位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "生态表演场在步行区，持门票可免费观赏，约35分钟。",
+        "周末列11时、13:30及15时，重大节假日现场确认。"
+      ],
+      "actionable_steps_en": [
+        "The walking zone’s ecological theatre hosts a 35-minute show included with admission.",
+        "Weekend times are 11:00, 13:30 and 15:00. Check major holidays on site."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证座位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "济南野生动物世界",
+        "venue_en": "Jinan Wildlife World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "济南野生动物世界 步行区马戏表演",
+        "notice_date": "2026-08-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-08-24",
+            "page_date": "2026-08-24"
+          }
+        ],
+        "weekend": [
+          "11:00",
+          "13:30",
+          "15:00"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_65358279ab1b4a4b92b29ee7d0e4c117.html",
+          "publisher": "济南文旅发展集团",
+          "tier": "S1",
+          "excerpt": "持门票可免费观赏"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "济南野生动物世界",
+        "Jinan Wildlife World"
+      ]
+    },
+    {
+      "id": "cdx_a33.booking_rules.zoo-drive",
+      "domain": "booking_rules",
+      "subtopic": "zoo-drive",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南野生动物世界 自驾与乘车区",
+      "title_en": "Driving through the safari at Jinan Wildlife World",
+      "summary_zh": "自驾入口在东门往南500米，须另购自驾车票及游客门票。乘车区限乘车游览，按现场指引停靠。",
+      "summary_en": "The self-drive entrance is 500 m south of the east gate. Buy vehicle and visitor tickets. The safari zone requires a vehicle. Follow local stopping instructions.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "自驾与乘车区",
+        "conditions": [
+          "济南野生动物世界 自驾与乘车区"
+        ],
+        "limitations": [
+          "不允许自行下车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "自驾入口在东门往南500米，须另购自驾车票及游客门票。",
+        "乘车区限乘车游览，按现场指引停靠。"
+      ],
+      "actionable_steps_en": [
+        "The self-drive entrance is 500 m south of the east gate. Buy vehicle and visitor tickets.",
+        "The safari zone requires a vehicle. Follow local stopping instructions."
+      ],
+      "pitfalls_or_warnings": [
+        "不允许自行下车。"
+      ],
+      "structured_facts": {
+        "venue_zh": "济南野生动物世界",
+        "venue_en": "Jinan Wildlife World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "济南野生动物世界 自驾与乘车区",
+        "notice_date": "2026-08-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-08-24",
+            "page_date": "2026-08-24"
+          }
+        ],
+        "south_m": 500,
+        "vehicle_ticket": true
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_65358279ab1b4a4b92b29ee7d0e4c117.html",
+          "publisher": "济南文旅发展集团",
+          "tier": "S1",
+          "excerpt": "自驾游入口：东门向南行驶500米"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "济南野生动物世界",
+        "Jinan Wildlife World"
+      ]
+    },
+    {
+      "id": "cdx_a33.booking_rules.spring-height",
+      "domain": "booking_rules",
+      "subtopic": "spring-height",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "趵突泉园区 白天儿童免票",
+      "title_en": "Daytime child admission at Baotu Spring",
+      "summary_zh": "日间7至18时，六周岁及以下或身高1.4米及以下儿童免票。有一项达标即可，凭年龄时先确认可用证件。",
+      "summary_en": "From 07:00 to 18:00 children aged six or under or up to 1.4 m tall enter free. Either criterion qualifies. Check accepted documents for age verification.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "白天儿童免票",
+        "conditions": [
+          "趵突泉园区 白天儿童免票"
+        ],
+        "limitations": [
+          "夜间优惠和护照核验未确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "日间7至18时，六周岁及以下或身高1.4米及以下儿童免票。",
+        "有一项达标即可，凭年龄时先确认可用证件。"
+      ],
+      "actionable_steps_en": [
+        "From 07:00 to 18:00 children aged six or under or up to 1.4 m tall enter free.",
+        "Either criterion qualifies. Check accepted documents for age verification."
+      ],
+      "pitfalls_or_warnings": [
+        "夜间优惠和护照核验未确认。"
+      ],
+      "structured_facts": {
+        "venue_zh": "趵突泉园区",
+        "venue_en": "Baotu Spring",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "趵突泉园区 白天儿童免票",
+        "notice_date": "2026-08-09",
+        "source_dates": [
+          {
+            "notice_date": "2026-08-09",
+            "page_date": "2026-08-09"
+          }
+        ],
+        "age_max": 6,
+        "height_cm": 140,
+        "logic": "or"
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_bc70d88c2d7146ad96ce26ac1ddc52de.html",
+          "publisher": "济南文旅发展集团",
+          "tier": "S1",
+          "excerpt": "6周岁（含6周岁）以下或身高1.4米（含1.4米）以下儿童免票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "趵突泉园区",
+        "Baotu Spring"
+      ]
+    },
+    {
+      "id": "cdx_a33.booking_rules.spring-student",
+      "domain": "booking_rules",
+      "subtopic": "spring-student",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "趵突泉园区 未成年人学生票证件",
+      "title_en": "Student ticket evidence at Baotu Spring",
+      "summary_zh": "日间超过六岁至十八岁含上限的未成年人可买学生票。列居民身份证、港澳或台湾通行证或学生证，护照单独使用需先核实。",
+      "summary_en": "Minors over six through age 18 may buy student tickets during the day. Listed documents include mainland ID, relevant travel permits or student ID. Ask about passport-only use.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "未成年人学生票证件",
+        "conditions": [
+          "趵突泉园区 未成年人学生票证件"
+        ],
+        "limitations": [
+          "身高免票另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "日间超过六岁至十八岁含上限的未成年人可买学生票。",
+        "列居民身份证、港澳或台湾通行证或学生证，护照单独使用需先核实。"
+      ],
+      "actionable_steps_en": [
+        "Minors over six through age 18 may buy student tickets during the day.",
+        "Listed documents include mainland ID, relevant travel permits or student ID. Ask about passport-only use."
+      ],
+      "pitfalls_or_warnings": [
+        "身高免票另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "趵突泉园区",
+        "venue_en": "Baotu Spring",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "趵突泉园区 未成年人学生票证件",
+        "notice_date": "2026-08-09",
+        "source_dates": [
+          {
+            "notice_date": "2026-08-09",
+            "page_date": "2026-08-09"
+          }
+        ],
+        "passport": null,
+        "age_max": 18
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_bc70d88c2d7146ad96ce26ac1ddc52de.html",
+          "publisher": "济南文旅发展集团",
+          "tier": "S1",
+          "excerpt": "购票时需出示居民身份证"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passport"
+      ],
+      "tags": [
+        "趵突泉园区",
+        "Baotu Spring"
+      ]
+    },
+    {
+      "id": "cdx_a33.booking_rules.eye-child",
+      "domain": "booking_rules",
+      "subtopic": "eye-child",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州之眼 摩天轮儿童票",
+      "title_en": "Child fares on the Ferris wheel at Suzhou Eye",
+      "summary_zh": "不足1.1米儿童免票，1.1至1.4米含两端适用优待票。优待儿童须由具完全民事行为能力的成人购票陪同。",
+      "summary_en": "Under 1.1 m is free. The concession covers 1.1 through 1.4 m inclusive. A paying adult with full legal capacity must accompany a child on a concession ticket.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "摩天轮儿童票",
+        "conditions": [
+          "苏州之眼 摩天轮儿童票"
+        ],
+        "limitations": [
+          "未列按年龄替代身高。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不足1.1米儿童免票，1.1至1.4米含两端适用优待票。",
+        "优待儿童须由具完全民事行为能力的成人购票陪同。"
+      ],
+      "actionable_steps_en": [
+        "Under 1.1 m is free. The concession covers 1.1 through 1.4 m inclusive.",
+        "A paying adult with full legal capacity must accompany a child on a concession ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "未列按年龄替代身高。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州之眼",
+        "venue_en": "Suzhou Eye",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏州之眼 摩天轮儿童票",
+        "notice_date": "2026-09-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-20",
+            "page_date": "2026-09-20"
+          }
+        ],
+        "concession_cm": [
+          110,
+          140
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yexi/202609/851d044558eb438d8b3ab48c86259c55.shtml",
+          "publisher": "苏州市旅游咨询中心",
+          "tier": "S1",
+          "excerpt": "适用于身高1.1米（含）-1.4米（含）的儿童"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州之眼",
+        "Suzhou Eye"
+      ]
+    },
+    {
+      "id": "cdx_a33.booking_rules.eye-check",
+      "domain": "booking_rules",
+      "subtopic": "eye-check",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州之眼 首个周一检修",
+      "title_en": "First Monday maintenance at Suzhou Eye",
+      "summary_zh": "普通周一13时开，首个周一月检改为16时开。21:30停止检票，法定假期顺延至工作日，天气另核。",
+      "summary_en": "Ordinary Mondays start at 13:00. First Monday maintenance delays opening to 16:00. Last checks are at 21:30. Holidays shift the schedule to a working day. Check weather.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "首个周一检修",
+        "conditions": [
+          "苏州之眼 首个周一检修"
+        ],
+        "limitations": [
+          "不保证实际运行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通周一13时开，首个周一月检改为16时开。",
+        "21:30停止检票，法定假期顺延至工作日，天气另核。"
+      ],
+      "actionable_steps_en": [
+        "Ordinary Mondays start at 13:00. First Monday maintenance delays opening to 16:00.",
+        "Last checks are at 21:30. Holidays shift the schedule to a working day. Check weather."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证实际运行。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州之眼",
+        "venue_en": "Suzhou Eye",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏州之眼 首个周一检修",
+        "notice_date": "2026-09-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-20",
+            "page_date": "2026-09-20"
+          }
+        ],
+        "first_monday": "16:00"
+      },
+      "sources": [
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yexi/202609/851d044558eb438d8b3ab48c86259c55.shtml",
+          "publisher": "苏州市旅游咨询中心",
+          "tier": "S1",
+          "excerpt": "每月首个周一项目月检"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州之眼",
+        "Suzhou Eye"
+      ]
+    },
+    {
+      "id": "cdx_a33.booking_rules.fairy-child",
+      "domain": "booking_rules",
+      "subtopic": "fairy-child",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "仙湖植物园 儿童年龄与身高",
+      "title_en": "Age and height for children at Fairy Lake Botanical Garden",
+      "summary_zh": "六周岁及以下或身高1.2米及以下儿童免门票。两项都超出时，超过六至十八岁含上限可查半票。",
+      "summary_en": "Children aged six or under or up to 1.2 m tall enter free. If both limits are exceeded, check half-price admission for ages over six through 18.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "儿童年龄与身高",
+        "conditions": [
+          "仙湖植物园 儿童年龄与身高"
+        ],
+        "limitations": [
+          "不推断免接驳车费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "六周岁及以下或身高1.2米及以下儿童免门票。",
+        "两项都超出时，超过六至十八岁含上限可查半票。"
+      ],
+      "actionable_steps_en": [
+        "Children aged six or under or up to 1.2 m tall enter free.",
+        "If both limits are exceeded, check half-price admission for ages over six through 18."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断免接驳车费。"
+      ],
+      "structured_facts": {
+        "venue_zh": "仙湖植物园",
+        "venue_en": "Fairy Lake Botanical Garden",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "仙湖植物园 儿童年龄与身高",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "logic": "or",
+        "height_cm": 120
+      },
+      "sources": [
+        {
+          "url": "https://cgj.sz.gov.cn/xsmh/xhzwy/index.html",
+          "publisher": "深圳市城市管理和综合执法局",
+          "tier": "S1",
+          "excerpt": "6周岁（含6周岁）以下或身高1.2米（含1.2米）以下儿童"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "仙湖植物园",
+        "Fairy Lake Botanical Garden"
+      ]
+    },
+    {
+      "id": "cdx_a33.booking_rules.fairy-night",
+      "domain": "booking_rules",
+      "subtopic": "fairy-night",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "仙湖植物园 晚间入园与接驳",
+      "title_en": "Evening access and shuttle at Fairy Lake Botanical Garden",
+      "summary_zh": "园区18时至21:30免费开放，弘法寺穿梭巴士服务时段仅7至18时。晚到先查可步行路线及目的地开放状态。",
+      "summary_en": "The garden is free from 18:00 to 21:30. The Hongfa Temple shuttle runs only from 07:00 to 18:00. Check walking routes and destination hours if arriving later.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "晚间入园与接驳",
+        "conditions": [
+          "仙湖植物园 晚间入园与接驳"
+        ],
+        "limitations": [
+          "不承诺寺院开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "园区18时至21:30免费开放，弘法寺穿梭巴士服务时段仅7至18时。",
+        "晚到先查可步行路线及目的地开放状态。"
+      ],
+      "actionable_steps_en": [
+        "The garden is free from 18:00 to 21:30. The Hongfa Temple shuttle runs only from 07:00 to 18:00.",
+        "Check walking routes and destination hours if arriving later."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺寺院开放。"
+      ],
+      "structured_facts": {
+        "venue_zh": "仙湖植物园",
+        "venue_en": "Fairy Lake Botanical Garden",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "仙湖植物园 晚间入园与接驳",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "bus_end": "18:00"
+      },
+      "sources": [
+        {
+          "url": "https://cgj.sz.gov.cn/xsmh/xhzwy/index.html",
+          "publisher": "深圳市城市管理和综合执法局",
+          "tier": "S1",
+          "excerpt": "免费开放时间：6:00-8:00及18:00-21:30"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "仙湖植物园",
+        "Fairy Lake Botanical Garden"
+      ]
+    },
+    {
+      "id": "cdx_a33.booking_rules.fairy-parking",
+      "domain": "booking_rules",
+      "subtopic": "fairy-parking",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "仙湖植物园 周末停车预约",
+      "title_en": "Weekend parking at Fairy Lake Botanical Garden",
+      "summary_zh": "正门外簕杜鹃停车场普通工作日无需预约，周末和法定节假日须预约成功。通过仙湖植物园或美丽深圳公众号核对，园区禁止社会车辆入内。",
+      "summary_en": "Parking outside the main gate requires booking on weekends and holidays, unlike ordinary weekdays. Check the garden or Beautiful Shenzhen WeChat account. Private vehicles cannot enter the park.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "周末停车预约",
+        "conditions": [
+          "仙湖植物园 周末停车预约"
+        ],
+        "limitations": [
+          "门票不代替车位预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "正门外簕杜鹃停车场普通工作日无需预约，周末和法定节假日须预约成功。",
+        "通过仙湖植物园或美丽深圳公众号核对，园区禁止社会车辆入内。"
+      ],
+      "actionable_steps_en": [
+        "Parking outside the main gate requires booking on weekends and holidays, unlike ordinary weekdays.",
+        "Check the garden or Beautiful Shenzhen WeChat account. Private vehicles cannot enter the park."
+      ],
+      "pitfalls_or_warnings": [
+        "门票不代替车位预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "仙湖植物园",
+        "venue_en": "Fairy Lake Botanical Garden",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "仙湖植物园 周末停车预约",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "weekend_booking": true
+      },
+      "sources": [
+        {
+          "url": "https://cgj.sz.gov.cn/xsmh/xhzwy/index.html",
+          "publisher": "深圳市城市管理和综合执法局",
+          "tier": "S1",
+          "excerpt": "周六、周日及法定节假日需在"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "仙湖植物园",
+        "Fairy Lake Botanical Garden"
+      ]
+    }
+  ]
+}

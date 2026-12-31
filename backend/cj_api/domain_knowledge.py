@@ -23,17 +23,24 @@ Key guarantees:
 """
 from __future__ import annotations
 
+import array
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime
 from functools import lru_cache
 import hashlib
 import importlib.util
+import math
 from pathlib import Path
 import re
 import sys
+import threading
 from types import MappingProxyType
-from typing import Any, Iterable, Mapping
+from typing import Any, Callable, Iterable, Mapping
+import unicodedata
 from zoneinfo import ZoneInfo
+
+from . import _multilingual_lexicon as mlex
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DOMAINS_ROOT = REPO_ROOT / 'knowledge' / 'domains'
@@ -42,7 +49,7 @@ SHANGHAI_TZ = ZoneInfo('Asia/Shanghai')
 VALID_EVIDENCE_LEVELS: frozenset[str] = frozenset(('official_fact', 'community_experience'))
 MAX_QUERY_CHARS = 512
 MAX_QUERY_TERMS = 64
-MAX_LIMIT = 5000
+MAX_LIMIT = 8000
 
 _TIER_RANK: dict[str, int] = {'S1': 3, 'S2': 2, 'S3': 1}
 _CONFIDENCE_RANK: dict[str, int] = {'high': 3, 'medium': 2, 'low': 1}
@@ -233,6 +240,50 @@ _CITY_ALIASES: dict[str, str] = {
     'yanji': 'yanji', '延吉': 'yanji',
     'zayu': 'zayu', 'chayu': 'zayu', '察隅': 'zayu',
     'zunyi': 'zunyi', '遵义': 'zunyi',
+    # R17 / PR #3779 newly covered cities & counties (43)
+    'bozhou': 'bozhou', '亳州': 'bozhou',
+    'changshu': 'changshu', '常熟': 'changshu',
+    'chuxiong': 'chuxiong', '楚雄': 'chuxiong',
+    'dandong': 'dandong', '丹东': 'dandong',
+    'dezhou': 'dezhou', '德州': 'dezhou',
+    'enshi': 'enshi', '恩施': 'enshi',
+    'hetian': 'hetian', 'hotan': 'hetian', '和田': 'hetian',
+    'hezhou': 'hezhou', '贺州': 'hezhou',
+    'huaian': 'huaian', "huai'an": 'huaian', 'huai-an': 'huaian', '淮安': 'huaian',
+    'huaihua': 'huaihua', '怀化': 'huaihua',
+    'jianshui': 'jianshui', '建水': 'jianshui',
+    'jiujiang': 'jiujiang', '九江': 'jiujiang',
+    'jixi': 'jixi', '绩溪': 'jixi', '鸡西': 'jixi',
+    'kunshan': 'kunshan', '昆山': 'kunshan',
+    'kuqa': 'kuqa', 'kucha': 'kuqa', 'kuche': 'kuqa', '库车': 'kuqa',
+    'libo': 'libo', '荔波': 'libo',
+    'linyi': 'linyi', '临沂': 'linyi',
+    'lvliang': 'lvliang', 'luliang': 'lvliang', 'lüliang': 'lvliang', '吕梁': 'lvliang',
+    'mangshi': 'mangshi', '芒市': 'mangshi',
+    'mengzi': 'mengzi', '蒙自': 'mengzi',
+    'moganshan': 'moganshan', '莫干山': 'moganshan',
+    'mohe': 'mohe', '漠河': 'mohe',
+    'nanchong': 'nanchong', '南充': 'nanchong',
+    'nyingchi': 'nyingchi', 'linzhi': 'nyingchi', '林芝': 'nyingchi',
+    'puer': 'puer', "pu'er": 'puer', 'pu-er': 'puer', '普洱': 'puer',
+    'putian': 'putian', '莆田': 'putian',
+    'rizhao': 'rizhao', '日照': 'rizhao',
+    'shaoshan': 'shaoshan', '韶山': 'shaoshan',
+    'shaxi': 'shaxi', '沙溪': 'shaxi',
+    'shennongjia': 'shennongjia', '神农架': 'shennongjia',
+    'shunde': 'shunde', '顺德': 'shunde',
+    'taizhou_js': 'taizhou_js', 'taizhou': 'taizhou_js', '泰州': 'taizhou_js',
+    'tongren': 'tongren', '铜仁': 'tongren',
+    'tunxi': 'tunxi', '屯溪': 'tunxi',
+    'wudangshan': 'wudangshan', 'wudang': 'wudangshan', '武当山': 'wudangshan',
+    'wuhu': 'wuhu', '芜湖': 'wuhu',
+    'wutaishan': 'wutaishan', 'wutai': 'wutaishan', '五台山': 'wutaishan',
+    'xidi': 'xidi', '西递': 'xidi',
+    'xuchang': 'xuchang', '许昌': 'xuchang',
+    'yichang': 'yichang', '宜昌': 'yichang',
+    'yuxi': 'yuxi', '玉溪': 'yuxi',
+    'zhongwei': 'zhongwei', '中卫': 'zhongwei',
+    'zibo': 'zibo', '淄博': 'zibo',
     'hong_kong': 'hong_kong', 'hongkong': 'hong_kong', 'hong kong': 'hong_kong',
     'hk': 'hong_kong', '香港': 'hong_kong',
     'macau': 'macau', 'macao': 'macau', 'mo': 'macau', '澳门': 'macau', '澳門': 'macau',
@@ -294,7 +345,6 @@ _REGION_CITY_SETS: dict[str, frozenset[str]] = {
 }
 
 _APOSTROPHE_IN_WORD_RE = re.compile(r"(?<=[a-z0-9])['’](?=[a-z0-9])")
-_SPLIT_TOKEN_RE = re.compile(r'[\s,，、;；/|·]+')
 _ASCII_TOKEN_RE = re.compile(r'[a-z0-9]+')
 _CJK_RUN_RE = re.compile(r'[\u4e00-\u9fff]+')
 _TAG_SPLIT_RE = re.compile(r'[._\-\s/]+')
@@ -546,6 +596,7 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
     }
     indexed_entries: list[IndexedEntry] = []
     entries_by_id: dict[str, IndexedEntry] = {}
+    lex = mlex.load_multilingual_lexicon()
 
     for pack in loaded_packs:
         expected_sha = indexed_files.get(pack.rel_path)
@@ -565,17 +616,26 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
                 pack_domain=pack.domain,
                 pack_id=pack.pack_id,
             )
-            title_blob = _normalize_ascii_text(f"{entry['title_zh']} {entry['title_en']}")
-            summary_blob = _normalize_ascii_text(f"{entry['summary_zh']} {entry['summary_en']}")
-            meta_blob = _normalize_ascii_text(' '.join((
-                eid,
-                pack.domain_dir,
-                pack.domain,
-                entry['domain'],
-                entry['subtopic'],
-                *entry['cities'],
-                *tags,
-            )))
+            title_blob = mlex.fold_traditional_to_simplified(
+                _normalize_ascii_text(f"{entry['title_zh']} {entry['title_en']}"),
+                lex,
+            )
+            summary_blob = mlex.fold_traditional_to_simplified(
+                _normalize_ascii_text(f"{entry['summary_zh']} {entry['summary_en']}"),
+                lex,
+            )
+            meta_blob = mlex.fold_traditional_to_simplified(
+                _normalize_ascii_text(' '.join((
+                    eid,
+                    pack.domain_dir,
+                    pack.domain,
+                    entry['domain'],
+                    entry['subtopic'],
+                    *entry['cities'],
+                    *tags,
+                ))),
+                lex,
+            )
             body_parts: list[str] = [
                 *entry['actionable_steps_zh'],
                 *entry['actionable_steps_en'],
@@ -586,7 +646,10 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
                 *entry['applicability']['limitations'],
                 *_flatten_json_strings(entry['structured_facts']),
             ]
-            body_blob = _normalize_ascii_text(' '.join(body_parts))
+            body_blob = mlex.fold_traditional_to_simplified(
+                _normalize_ascii_text(' '.join(body_parts)),
+                lex,
+            )
             rec = IndexedEntry(
                 entry_id=eid,
                 domain_dir=pack.domain_dir,
@@ -633,9 +696,306 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
     )
 
 
+@dataclass(frozen=True)
+class _CompactSearchIndex:
+    """Memory-compact, immutable BM25F inverted index + CJK char bitmasks (< 10 MiB extra RSS)."""
+
+    corpus_sha256: str
+    num_entries: int
+    all_mask: int
+    official_mask: int
+    ascii_pool: array.array
+    ascii_spans: Mapping[str, int]
+    stem_pool: array.array
+    stem_spans: Mapping[str, int]
+    title_len: array.array
+    meta_len: array.array
+    summary_len: array.array
+    body_len: array.array
+    avg_title_len: float
+    avg_meta_len: float
+    avg_summary_len: float
+    avg_body_len: float
+    cjk_char_masks: Mapping[str, int]
+    cjk_tms_masks: Mapping[str, int]
+    by_domain_mask: Mapping[str, int]
+    by_city_mask: Mapping[str, int]
+    title_meta_vocab: frozenset[str]
+    city_keys: frozenset[str]
+    pinyin_ko_rev: Mapping[str, tuple[str, ...]]
+    pinyin_ru_rev: Mapping[str, tuple[str, ...]]
+    entry_is_official: tuple[bool, ...]
+    entry_tier_rank: tuple[int, ...]
+    entry_conf_rank: tuple[int, ...]
+
+
+_SEARCH_INDEX_CACHE_MAX = 8
+_SEARCH_INDEX_LOCK = threading.Lock()
+_SEARCH_INDEX_CACHE: dict[tuple[str, str], _CompactSearchIndex] = {}
+_CACHE_CLEAR_HOOKS: list[Callable[[], None]] = []
+_SPAN_LEN_BITS = 20
+_SPAN_LEN_MASK = (1 << _SPAN_LEN_BITS) - 1
+
+
+def _register_cache_clear_hook(hook: Callable[[], None]) -> None:
+    """Register a downstream cache clear callback invoked by `clear_domain_kb_cache()`."""
+    with _SEARCH_INDEX_LOCK:
+        if hook not in _CACHE_CLEAR_HOOKS:
+            _CACHE_CLEAR_HOOKS.append(hook)
+
+
+def _iter_set_bits(mask: int) -> Iterable[int]:
+    while mask:
+        low = mask & -mask
+        yield low.bit_length() - 1
+        mask ^= low
+
+
+def _build_compact_search_index(kb: DomainKnowledgeBase) -> _CompactSearchIndex:
+    n = len(kb.entries)
+    n_bytes = (n + 7) // 8 if n else 1
+
+    # Phase 1a: Exact DF counting using pre-computed `IndexedEntry` token sets (zero temp posting buffers).
+    tok_counts: dict[str, int] = {}
+    stem_counts: dict[str, int] = {}
+    title_meta_vocab: set[str] = set()
+    by_domain_ba: dict[str, bytearray] = {}
+    by_city_ba: dict[str, bytearray] = {}
+    official_ba = bytearray(n_bytes)
+    is_official_list: list[bool] = []
+    tier_rank_list: list[int] = []
+    conf_rank_list: list[int] = []
+
+    for idx, rec in enumerate(kb.entries):
+        byte_idx = idx >> 3
+        byte_bit = 1 << (idx & 7)
+        is_off = rec.evidence_level == 'official_fact'
+        if is_off:
+            official_ba[byte_idx] |= byte_bit
+        is_official_list.append(is_off)
+        tier_rank_list.append(_TIER_RANK.get(rec.source_tier, 0))
+        conf_rank_list.append(_CONFIDENCE_RANK.get(rec.confidence, 0))
+
+        for dom_key in {rec.domain_dir, rec.pack_domain, rec.entry_domain}:
+            if dom_key:
+                ba = by_domain_ba.get(dom_key)
+                if ba is None:
+                    ba = bytearray(n_bytes)
+                    by_domain_ba[dom_key] = ba
+                ba[byte_idx] |= byte_bit
+        for city_key in rec.cities_canonical:
+            ba = by_city_ba.get(city_key)
+            if ba is None:
+                ba = bytearray(n_bytes)
+                by_city_ba[city_key] = ba
+            ba[byte_idx] |= byte_bit
+
+        for tok in rec.title_tokens:
+            if len(tok) >= 4 and tok.isalpha():
+                title_meta_vocab.add(sys.intern(tok))
+        for tok in rec.meta_tokens:
+            if len(tok) >= 4 and tok.isalpha():
+                title_meta_vocab.add(sys.intern(tok))
+        for tok in rec.summary_tokens:
+            if len(tok) >= 4 and tok.isalpha():
+                title_meta_vocab.add(sys.intern(tok))
+
+        all_toks = rec.title_tokens | rec.meta_tokens | rec.summary_tokens | rec.body_tokens
+        doc_stems: set[str] = set()
+        for tok in all_toks:
+            itok = sys.intern(tok)
+            tok_counts[itok] = tok_counts.get(itok, 0) + 1
+            st = mlex.stem_english_token(itok)
+            if st != itok:
+                doc_stems.add(sys.intern(st))
+        for st in doc_stems:
+            stem_counts[st] = stem_counts.get(st, 0) + 1
+
+    by_domain_mask = {k: int.from_bytes(by_domain_ba.pop(k), 'little') for k in list(by_domain_ba.keys())}
+    by_city_mask = {k: int.from_bytes(by_city_ba.pop(k), 'little') for k in list(by_city_ba.keys())}
+    official_mask = int.from_bytes(official_ba, 'little')
+    del by_domain_ba, by_city_ba, official_ba
+
+    # Allocate exact-sized contiguous posting pools ONCE with zero geometric over-allocation.
+    ascii_spans: dict[str, int] = {}
+    tok_write: dict[str, int] = {}
+    offset = 0
+    for tok, cnt in tok_counts.items():
+        tok_write[tok] = offset
+        ascii_spans[tok] = (offset << _SPAN_LEN_BITS) | cnt
+        offset += cnt
+    ascii_pool = array.array('I', [0]) * offset
+    del tok_counts
+
+    stem_spans: dict[str, int] = {}
+    stem_write: dict[str, int] = {}
+    soffset = 0
+    for st, cnt in stem_counts.items():
+        stem_write[st] = soffset
+        stem_spans[st] = (soffset << _SPAN_LEN_BITS) | cnt
+        soffset += cnt
+    stem_pool = array.array('I', [0]) * soffset
+    del stem_counts
+
+    # Phase 1b: Direct in-place scatter into `ascii_pool` and `stem_pool`.
+    title_len = array.array('H', [0] * n)
+    meta_len = array.array('H', [0] * n)
+    summary_len = array.array('H', [0] * n)
+    body_len = array.array('H', [0] * n)
+
+    for idx, rec in enumerate(kb.entries):
+        t_toks = _ASCII_TOKEN_RE.findall(rec.title_blob)
+        m_toks = _ASCII_TOKEN_RE.findall(rec.meta_blob)
+        s_toks = _ASCII_TOKEN_RE.findall(rec.summary_blob)
+        b_toks = _ASCII_TOKEN_RE.findall(rec.body_blob)
+        title_len[idx] = min(65535, len(t_toks))
+        meta_len[idx] = min(65535, len(m_toks))
+        summary_len[idx] = min(65535, len(s_toks))
+        body_len[idx] = min(65535, len(b_toks))
+
+        tf_t = Counter(t_toks)
+        tf_m = Counter(m_toks)
+        tf_s = Counter(s_toks)
+        tf_b = Counter(b_toks)
+
+        all_toks = rec.title_tokens | rec.meta_tokens | rec.summary_tokens | rec.body_tokens
+        stem_best: dict[str, list[int]] = {}
+        doc_shift = idx << 8
+        for tok in all_toks:
+            tt = min(3, tf_t.get(tok, 0))
+            tm = min(3, tf_m.get(tok, 0))
+            ts = min(3, tf_s.get(tok, 0))
+            tb = min(3, tf_b.get(tok, 0))
+            pos = tok_write[tok]
+            ascii_pool[pos] = doc_shift | (tt << 6) | (tm << 4) | (ts << 2) | tb
+            tok_write[tok] = pos + 1
+
+            st = mlex.stem_english_token(tok)
+            if st != tok:
+                cur = stem_best.get(st)
+                if cur is None:
+                    stem_best[st] = [tt, tm, ts, tb]
+                else:
+                    if tt > cur[0]:
+                        cur[0] = tt
+                    if tm > cur[1]:
+                        cur[1] = tm
+                    if ts > cur[2]:
+                        cur[2] = ts
+                    if tb > cur[3]:
+                        cur[3] = tb
+
+        for st, (tt, tm, ts, tb) in stem_best.items():
+            spos = stem_write[st]
+            stem_pool[spos] = doc_shift | (tt << 6) | (tm << 4) | (ts << 2) | tb
+            stem_write[st] = spos + 1
+    del tok_write, stem_write
+
+    # Phase 2: CJK character bitmasks (built after Phase 1 temporaries are released).
+    # Only high-frequency CJK chars (bit_count > 450) allocate a title/meta/summary bitmask.
+    cjk_char_ba: dict[str, bytearray] = {}
+    for idx, rec in enumerate(kb.entries):
+        byte_idx = idx >> 3
+        byte_bit = 1 << (idx & 7)
+        all_chars: set[str] = set()
+        for blob in (rec.title_blob, rec.meta_blob, rec.summary_blob, rec.body_blob):
+            for run in _CJK_RUN_RE.findall(blob):
+                all_chars.update(run)
+        for ch in all_chars:
+            ba = cjk_char_ba.get(ch)
+            if ba is None:
+                ba = bytearray(n_bytes)
+                cjk_char_ba[ch] = ba
+            ba[byte_idx] |= byte_bit
+
+    cjk_char_masks: dict[str, int] = {}
+    high_freq_cjk: set[str] = set()
+    for ch in list(cjk_char_ba.keys()):
+        m = int.from_bytes(cjk_char_ba.pop(ch), 'little')
+        cjk_char_masks[ch] = m
+        if m.bit_count() > 450:
+            high_freq_cjk.add(ch)
+    del cjk_char_ba
+
+    cjk_tms_ba: dict[str, bytearray] = {ch: bytearray(n_bytes) for ch in high_freq_cjk}
+    if high_freq_cjk:
+        for idx, rec in enumerate(kb.entries):
+            byte_idx = idx >> 3
+            byte_bit = 1 << (idx & 7)
+            seen_hf: set[str] = set()
+            for blob in (rec.title_blob, rec.meta_blob, rec.summary_blob):
+                for run in _CJK_RUN_RE.findall(blob):
+                    for ch in run:
+                        if ch in high_freq_cjk and ch not in seen_hf:
+                            seen_hf.add(ch)
+                            cjk_tms_ba[ch][byte_idx] |= byte_bit
+    cjk_tms_masks = {ch: int.from_bytes(cjk_tms_ba.pop(ch), 'little') for ch in list(cjk_tms_ba.keys())}
+    del cjk_tms_ba, high_freq_cjk
+
+    avg_t = (sum(title_len) / n) if n else 1.0
+    avg_m = (sum(meta_len) / n) if n else 1.0
+    avg_s = (sum(summary_len) / n) if n else 1.0
+    avg_b = (sum(body_len) / n) if n else 1.0
+    frozen_tm_vocab = frozenset(title_meta_vocab)
+    del title_meta_vocab
+    pinyin_ko_rev, pinyin_ru_rev = mlex.build_corpus_phonetic_tables(frozen_tm_vocab)
+
+    return _CompactSearchIndex(
+        corpus_sha256=kb.corpus_sha256,
+        num_entries=n,
+        all_mask=(1 << n) - 1,
+        official_mask=official_mask,
+        ascii_pool=ascii_pool,
+        ascii_spans=MappingProxyType(ascii_spans),
+        stem_pool=stem_pool,
+        stem_spans=MappingProxyType(stem_spans),
+        title_len=title_len,
+        meta_len=meta_len,
+        summary_len=summary_len,
+        body_len=body_len,
+        avg_title_len=avg_t or 1.0,
+        avg_meta_len=avg_m or 1.0,
+        avg_summary_len=avg_s or 1.0,
+        avg_body_len=avg_b or 1.0,
+        cjk_char_masks=MappingProxyType(cjk_char_masks),
+        cjk_tms_masks=MappingProxyType(cjk_tms_masks),
+        by_domain_mask=MappingProxyType(by_domain_mask),
+        by_city_mask=MappingProxyType(by_city_mask),
+        title_meta_vocab=frozen_tm_vocab,
+        city_keys=frozenset(by_city_mask.keys()),
+        pinyin_ko_rev=pinyin_ko_rev,
+        pinyin_ru_rev=pinyin_ru_rev,
+        entry_is_official=tuple(is_official_list),
+        entry_tier_rank=tuple(tier_rank_list),
+        entry_conf_rank=tuple(conf_rank_list),
+    )
+
+
+def _get_search_index(kb: DomainKnowledgeBase) -> _CompactSearchIndex:
+    cache_key = (str(kb.root), kb.corpus_sha256)
+    cached = _SEARCH_INDEX_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    with _SEARCH_INDEX_LOCK:
+        cached = _SEARCH_INDEX_CACHE.get(cache_key)
+        if cached is not None:
+            return cached
+        built = _build_compact_search_index(kb)
+        if len(_SEARCH_INDEX_CACHE) >= _SEARCH_INDEX_CACHE_MAX:
+            oldest = next(iter(_SEARCH_INDEX_CACHE))
+            _SEARCH_INDEX_CACHE.pop(oldest, None)
+        _SEARCH_INDEX_CACHE[cache_key] = built
+        return built
+
+
 def clear_domain_kb_cache() -> None:
-    """Clear the read-only domain KB cache (useful in isolated tests)."""
+    """Clear the read-only domain KB, search index, and registered downstream caches."""
     _load_domain_kb_cached.cache_clear()
+    with _SEARCH_INDEX_LOCK:
+        _SEARCH_INDEX_CACHE.clear()
+        hooks = tuple(_CACHE_CLEAR_HOOKS)
+    for hook in hooks:
+        hook()
 
 
 def load_domain_kb(root: str | Path | None = None, *, verify_index: bool = True) -> DomainKnowledgeBase:
@@ -708,137 +1068,410 @@ def _match_city(
     return False, 0.0
 
 
-def _compile_query(query: str) -> tuple[str, re.Pattern[str] | None, tuple[str, ...], tuple[str, ...]]:
-    """Compile bounded bilingual query terms (ASCII exact-word tokens + CJK runs/bigrams)."""
-    normalized = re.sub(r'\s+', ' ', _normalize_ascii_text(query.strip()))
-    if not normalized:
-        return '', None, (), ()
+def _resolve_city_masks(
+    sidx: _CompactSearchIndex,
+    city_filter: str,
+) -> tuple[int, int]:
+    raw = re.sub(r'\s+', ' ', city_filter.strip()).casefold()
+    region_key = raw.replace('-', '_').replace(' ', '_')
+    if raw in _REGION_CITY_SETS:
+        target_cities = _REGION_CITY_SETS[raw]
+    elif region_key in _REGION_CITY_SETS:
+        target_cities = _REGION_CITY_SETS[region_key]
+    else:
+        target_cities = frozenset((_normalize_city_key(raw),))
 
-    has_cjk = _CJK_RUN_RE.search(normalized) is not None
-    phrase_pattern: re.Pattern[str] | None = None
-    if not has_cjk and (' ' in normalized or '-' in normalized):
-        phrase_pattern = re.compile(r'(?<![a-z0-9])' + re.escape(normalized) + r'(?![a-z0-9])')
+    exact_mask = 0
+    for c in target_cities:
+        exact_mask |= sidx.by_city_mask.get(c, 0)
+    nw_mask = sidx.by_city_mask.get(_NATIONWIDE_CANONICAL, 0)
+    return exact_mask, nw_mask
 
-    ascii_terms: list[str] = []
-    seen_ascii: set[str] = set()
-    cjk_terms: list[str] = []
-    seen_cjk: set[str] = set()
 
-    def _total_terms() -> int:
-        return len(ascii_terms) + len(cjk_terms)
+def _prepare_bm25_query(
+    query: str,
+    sidx: _CompactSearchIndex,
+) -> tuple[
+    str,
+    tuple[tuple[str, float], ...],
+    tuple[tuple[str, float], ...],
+    tuple[str, ...],
+    re.Pattern[str] | None,
+    str | None,
+]:
+    """Classify language and prepare weighted BM25F English/CJK terms + soft city signals."""
+    query = unicodedata.normalize('NFC', query)
+    lex = mlex.load_multilingual_lexicon()
+    lang = mlex.detect_query_language(query, lex)
+    ascii_spans = sidx.ascii_spans
 
-    segments = [seg for seg in _SPLIT_TOKEN_RE.split(normalized) if seg]
-    for seg in segments:
-        if _total_terms() >= MAX_QUERY_TERMS:
-            break
-        for tok in _ASCII_TOKEN_RE.findall(seg):
-            if _total_terms() >= MAX_QUERY_TERMS:
-                break
-            if tok in _ENGLISH_STOP_WORDS:
-                continue
-            if len(tok) < 2 and not tok.isdigit():
-                continue
-            if tok not in seen_ascii:
-                seen_ascii.add(tok)
-                ascii_terms.append(tok)
-        for cjk_run in _CJK_RUN_RE.findall(seg):
-            if _total_terms() >= MAX_QUERY_TERMS:
-                break
-            if len(cjk_run) >= 2:
-                if cjk_run not in seen_cjk:
-                    seen_cjk.add(cjk_run)
-                    cjk_terms.append(cjk_run)
-                if len(cjk_run) > 2:
-                    for i in range(len(cjk_run) - 1):
-                        if _total_terms() >= MAX_QUERY_TERMS:
+    def _df(tok: str) -> int:
+        span = ascii_spans.get(tok)
+        return (span & _SPAN_LEN_MASK) if span is not None else 0
+
+    # Short foreign Latin phrases without stopwords (e.g. "Cité interdite", "Ciudad Prohibida")
+    # fall back cleanly to de/fr/es dictionary lookup ONLY when raw tokens mostly miss KB vocab.
+    if lang == 'en':
+        q_low = mlex.norm_surface(query)
+        latin_words = [
+            w for w in mlex._LATIN_WORD_RE.findall(q_low)
+            if w not in _ENGLISH_STOP_WORDS and len(w) >= 2
+        ]
+        norm_ascii = re.sub(r'\s+', ' ', _normalize_ascii_text(query.strip()))
+        raw_all = _ASCII_TOKEN_RE.findall(norm_ascii)
+        non_core_stop = [
+            t for t in raw_all
+            if t not in _ENGLISH_STOP_WORDS and (len(t) >= 2 or t.isdigit())
+        ]
+        if not non_core_stop and not latin_words:
+            return 'en', (), (), (), None, None
+
+        probe_words = latin_words if latin_words else non_core_stop
+        known_hits = sum(
+            1 for w in probe_words
+            if w.isascii() and (_df(w) > 0 or _df(mlex.stem_english_token(w)) > 0)
+        )
+        if known_hits == 0 or (len(probe_words) >= 2 and known_hits * 2 < len(probe_words)):
+            q_toks = mlex._normalize_phrase_tokens(q_low)
+            q_spaced = ' ' + ' '.join(q_toks) + ' ' if q_toks else ''
+            q_spaced_folded = mlex.fold_latin_accents(q_spaced)
+            probe_toks = [t for t in q_toks if len(t) >= 3]
+            best_lg = 'en'
+            best_score = 0
+            for cand_lg in ('fr', 'de', 'es'):
+                ex_m = lex.exact_map[cand_lg]
+                ph_m = lex.phrase_by_first[cand_lg]
+                hits_lg = 0
+                for pt in probe_toks:
+                    if pt in ex_m or (cand_lg in ('fr', 'es') and mlex.fold_latin_accents(pt) in ex_m):
+                        hits_lg += 1
+                    elif pt in ph_m and any(
+                        f' {phr}' in q_spaced or (cand_lg in ('fr', 'es') and f' {phr}' in q_spaced_folded)
+                        for phr, _ in ph_m[pt]
+                    ):
+                        hits_lg += 2
+                if hits_lg > best_score:
+                    best_score = hits_lg
+                    best_lg = cand_lg
+            if best_score >= 1:
+                lang = best_lg
+
+    if lang == 'en':
+        norm = re.sub(r'\s+', ' ', _normalize_ascii_text(query.strip()))
+        raw_toks = list(dict.fromkeys(
+            t for t in _ASCII_TOKEN_RE.findall(norm)
+            if t not in lex.stop_en and (len(t) >= 2 or t.isdigit())
+        ))
+        if not raw_toks:
+            # Fall back to the tighter core stopword list so explicit searches for words like "next" still work,
+            # while pure stopword queries ('an', 'the of and in') strictly return [].
+            raw_toks = list(dict.fromkeys(
+                t for t in _ASCII_TOKEN_RE.findall(norm)
+                if t not in _ENGLISH_STOP_WORDS and (len(t) >= 2 or t.isdigit())
+            ))
+        if not raw_toks:
+            return 'en', (), (), (), None, None
+        toks = raw_toks[:MAX_QUERY_TERMS]
+        en_terms = tuple(
+            (t, 0.25 if t in mlex._CALENDAR_YEAR_TOKENS else 1.0)
+            for t in toks
+        )
+        phrase_pat: re.Pattern[str] | None = None
+        if 2 <= len(toks) <= 6 and (' ' in norm or '-' in norm):
+            phrase_pat = re.compile(r'(?<![a-z0-9])' + re.escape(norm) + r'(?![a-z0-9])')
+        return 'en', en_terms, (), (), phrase_pat, None
+
+    if lang in ('zh', 'zh-Hant'):
+        q_work = query
+        if lang == 'zh-Hant':
+            q_work = mlex.fold_traditional_to_simplified(query, lex)
+            regional_extras: list[str] = []
+            for src, dst in lex.zh_hant_regional:
+                if src in query or src in q_work:
+                    regional_extras.append(dst)
+            if regional_extras:
+                q_work = q_work + ' ' + ' '.join(regional_extras)
+
+        norm = re.sub(r'\s+', ' ', _normalize_ascii_text(q_work.strip()))
+        en_raw = list(dict.fromkeys(
+            t for t in _ASCII_TOKEN_RE.findall(norm)
+            if t not in lex.stop_en and (len(t) >= 2 or t.isdigit())
+        ))[:24]
+        en_terms = tuple(
+            (
+                t,
+                0.20 if t in mlex._CALENDAR_YEAR_TOKENS
+                else (0.35 if t.isdigit() and len(t) <= 2 and t not in mlex._DOMAIN_NUMERIC_CODES else 1.0),
+            )
+            for t in en_raw
+        )
+
+        cjk_masks = sidx.cjk_char_masks
+        cands_z: list[tuple[int, str]] = []
+        fallback_z: list[tuple[int, str]] = []
+        seen_z: set[str] = set()
+        for run in _CJK_RUN_RE.findall(norm):
+            if len(run) >= 2:
+                if run not in seen_z:
+                    seen_z.add(run)
+                    m = -1
+                    for ch in run:
+                        m = cjk_masks.get(ch, 0) if m == -1 else (m & cjk_masks.get(ch, 0))
+                        if not m:
                             break
-                        bigram = cjk_run[i : i + 2]
-                        if bigram not in seen_cjk:
-                            seen_cjk.add(bigram)
-                            cjk_terms.append(bigram)
-            elif len(segments) == 1 and cjk_run not in seen_cjk:
-                seen_cjk.add(cjk_run)
-                cjk_terms.append(cjk_run)
+                    if m:
+                        target_lst = fallback_z if run in mlex.ZH_STOP_BIGRAMS else cands_z
+                        target_lst.append((m.bit_count(), run))
+                if len(run) > 2:
+                    for i in range(len(run) - 1):
+                        bg = run[i : i + 2]
+                        if bg not in seen_z:
+                            seen_z.add(bg)
+                            m = cjk_masks.get(bg[0], 0) & cjk_masks.get(bg[1], 0)
+                            if m:
+                                target_lst = fallback_z if bg in mlex.ZH_STOP_BIGRAMS else cands_z
+                                target_lst.append((m.bit_count(), bg))
+            elif len(norm) == 1 and run not in seen_z:
+                seen_z.add(run)
+                m = cjk_masks.get(run, 0)
+                if m:
+                    cands_z.append((m.bit_count(), run))
 
-    return normalized, phrase_pattern, tuple(ascii_terms), tuple(cjk_terms)
+        chosen_z = cands_z if cands_z else fallback_z
+        chosen_z.sort(key=lambda item: (item[0], -len(item[1])))
+        zh_terms = tuple((term, 1.0) for _, term in chosen_z[:MAX_QUERY_TERMS])
+        zh_phrase = norm if (zh_terms and len(norm) <= 24) else None
+        return lang, en_terms, zh_terms, (), None, zh_phrase
+
+    # Foreign languages: ko, ru, ja, de, fr, es
+    exp = mlex.expand_foreign_query(
+        query,
+        lang,
+        kb_df_fn=_df,
+        kb_title_meta_vocab=sidx.title_meta_vocab,
+        city_keys=sidx.city_keys,
+        pinyin_ko_rev=sidx.pinyin_ko_rev,
+        pinyin_ru_rev=sidx.pinyin_ru_rev,
+        normalize_ascii_fn=_normalize_ascii_text,
+        lex=lex,
+    )
+    return lang, exp.en_terms, exp.zh_terms, exp.detected_cities, None, None
 
 
-def _score_query(
-    rec: IndexedEntry,
-    normalized_query: str,
-    phrase_pattern: re.Pattern[str] | None,
-    ascii_terms: tuple[str, ...],
-    cjk_terms: tuple[str, ...],
-) -> float:
-    if not normalized_query or (not ascii_terms and not cjk_terms):
-        return 0.0
+def _score_bm25f_query(
+    kb: DomainKnowledgeBase,
+    sidx: _CompactSearchIndex,
+    *,
+    en_terms: tuple[tuple[str, float], ...],
+    zh_terms: tuple[tuple[str, float], ...],
+    scope_mask: int,
+    phrase_pattern: re.Pattern[str] | None = None,
+    zh_phrase: str | None = None,
+    soft_city_slugs: tuple[str, ...] = (),
+    as_of: date | None = None,
+    include_expired: bool = True,
+    k1: float = 1.2,
+) -> dict[int, float]:
+    """Compute BM25F relevance scores over the compact inverted index restricted to `scope_mask`."""
+    if scope_mask == 0 or (not en_terms and not zh_terms):
+        return {}
 
-    score = 0.0
-    # Full phrase exact match (word-bounded for pure ASCII multi-word queries; direct for CJK).
-    if phrase_pattern is not None:
-        if phrase_pattern.search(rec.title_blob):
-            score += 30.0
-        if phrase_pattern.search(rec.meta_blob):
-            score += 18.0
-        if phrase_pattern.search(rec.summary_blob):
-            score += 16.0
-        if phrase_pattern.search(rec.body_blob):
-            score += 8.0
-    elif cjk_terms:
-        if normalized_query in rec.title_blob:
-            score += 30.0
-        if normalized_query in rec.meta_blob:
-            score += 18.0
-        if normalized_query in rec.summary_blob:
-            score += 16.0
-        if normalized_query in rec.body_blob:
-            score += 8.0
+    n = sidx.num_entries
+    ascii_pool = sidx.ascii_pool
+    ascii_spans = sidx.ascii_spans
+    stem_pool = sidx.stem_pool
+    stem_spans = sidx.stem_spans
+    ascii_mv = memoryview(ascii_pool)
+    stem_mv = memoryview(stem_pool)
+    title_len = sidx.title_len
+    meta_len = sidx.meta_len
+    sum_len = sidx.summary_len
+    body_len = sidx.body_len
+    avg_t = sidx.avg_title_len
+    avg_m = sidx.avg_meta_len
+    avg_s = sidx.avg_summary_len
+    avg_b = sidx.avg_body_len
+    entries = kb.entries
+    is_full_scope = scope_mask == sidx.all_mask
 
-    matched_terms = 0
-    total_terms = len(ascii_terms) + len(cjk_terms)
+    scores: dict[int, float] = {}
+    matched_counts: dict[int, int] = {}
+    total_terms = len(en_terms) + len(zh_terms)
 
-    for term in ascii_terms:
+    for term, qw in en_terms:
         variants = _ascii_token_variants(term)
-        weight = 1.5 if len(term) >= 3 else 1.0
-        hit = False
-        if any(v in rec.title_tokens for v in variants):
-            score += 7.0 * weight
-            hit = True
-        if any(v in rec.meta_tokens for v in variants):
-            score += 4.5 * weight
-            hit = True
-        if any(v in rec.summary_tokens for v in variants):
-            score += 4.0 * weight
-            hit = True
-        if any(v in rec.body_tokens for v in variants):
-            score += 2.0 * weight
-            hit = True
-        if hit:
-            matched_terms += 1
+        merged_docs: dict[int, tuple[int, int, int, int, float]] = {}
+        exact_df_docs: set[int] = set()
 
-    for term in cjk_terms:
-        weight = 1.5 if len(term) >= 3 else 1.0
-        hit = False
-        if term in rec.title_blob:
-            score += 7.0 * weight
-            hit = True
-        if term in rec.meta_blob:
-            score += 4.5 * weight
-            hit = True
-        if term in rec.summary_blob:
-            score += 4.0 * weight
-            hit = True
-        if term in rec.body_blob:
-            score += 2.0 * weight
-            hit = True
-        if hit:
-            matched_terms += 1
+        for v in variants:
+            span = ascii_spans.get(v)
+            if span is None:
+                continue
+            off = span >> _SPAN_LEN_BITS
+            end = off + (span & _SPAN_LEN_MASK)
+            for packed in ascii_mv[off:end]:
+                doc = packed >> 8
+                exact_df_docs.add(doc)
+                if not is_full_scope and not ((scope_mask >> doc) & 1):
+                    continue
+                tt = (packed >> 6) & 3
+                tm = (packed >> 4) & 3
+                ts = (packed >> 2) & 3
+                tb = packed & 3
+                prev = merged_docs.get(doc)
+                if prev is None:
+                    merged_docs[doc] = (tt, tm, ts, tb, 1.0)
+                else:
+                    merged_docs[doc] = (
+                        tt if tt > prev[0] else prev[0],
+                        tm if tm > prev[1] else prev[1],
+                        ts if ts > prev[2] else prev[2],
+                        tb if tb > prev[3] else prev[3],
+                        1.0,
+                    )
 
-    if matched_terms == 0:
-        return score
-    coverage = matched_terms / total_terms
-    score += coverage * 10.0
-    return score
+        # Conservative inflectional stem fallback ONLY for length >= 5 alpha tokens
+        # (short tokens like 'bus' never stem-match 'business').
+        if len(term) >= 5 and term.isalpha():
+            st = mlex.stem_english_token(term)
+            for mv_src, span in ((stem_mv, stem_spans.get(st)), (ascii_mv, ascii_spans.get(st))):
+                if span is None:
+                    continue
+                off = span >> _SPAN_LEN_BITS
+                end = off + (span & _SPAN_LEN_MASK)
+                for packed in mv_src[off:end]:
+                    doc = packed >> 8
+                    exact_df_docs.add(doc)
+                    if doc in merged_docs:
+                        continue
+                    if not is_full_scope and not ((scope_mask >> doc) & 1):
+                        continue
+                    tt = (packed >> 6) & 3
+                    tm = (packed >> 4) & 3
+                    ts = (packed >> 2) & 3
+                    tb = packed & 3
+                    merged_docs[doc] = (tt, tm, ts, tb, 0.78)
+
+        df = len(exact_df_docs)
+        if df == 0 or not merged_docs:
+            continue
+        idf = math.log((n - df + 0.5) / (df + 0.5) + 1.0) * qw
+        for doc, (tt, tm, ts, tb, mult) in merged_docs.items():
+            pseudo_tf = (
+                (4.0 * tt / (0.5 + 0.5 * title_len[doc] / avg_t) if tt else 0.0)
+                + (2.5 * tm / (0.6 + 0.4 * meta_len[doc] / avg_m) if tm else 0.0)
+                + (2.0 * ts / (0.4 + 0.6 * sum_len[doc] / avg_s) if ts else 0.0)
+                + (1.0 * tb / (0.25 + 0.75 * body_len[doc] / avg_b) if tb else 0.0)
+            )
+            if pseudo_tf > 0.0:
+                scores[doc] = scores.get(doc, 0.0) + idf * mult * (pseudo_tf * (k1 + 1.0)) / (pseudo_tf + k1)
+                if phrase_pattern is not None or zh_phrase is not None:
+                    matched_counts[doc] = matched_counts.get(doc, 0) + 1
+
+    cjk_masks = sidx.cjk_char_masks
+    cjk_tms_masks = sidx.cjk_tms_masks
+    for term, qw in zh_terms:
+        mask = -1
+        for ch in term:
+            m = cjk_masks.get(ch, 0)
+            mask = m if mask == -1 else (mask & m)
+            if not mask:
+                break
+        if not mask:
+            continue
+        raw_bc = mask.bit_count()
+        scoped_mask = mask if is_full_scope else (mask & scope_mask)
+        if not scoped_mask:
+            continue
+        use_tms_only = scoped_mask.bit_count() > 450
+        if use_tms_only:
+            tm_mask = -1
+            for ch in term:
+                m = cjk_tms_masks.get(ch, 0)
+                tm_mask = m if tm_mask == -1 else (tm_mask & m)
+                if not tm_mask:
+                    break
+            scan_mask = tm_mask if is_full_scope else (tm_mask & scope_mask)
+        else:
+            scan_mask = scoped_mask
+        if not scan_mask:
+            continue
+
+        hits: list[tuple[int, float]] = []
+        tlen_w = 1.4 if len(term) >= 3 else 1.0
+        for doc in _iter_set_bits(scan_mask):
+            rec = entries[doc]
+            tf = 0.0
+            if term in rec.title_blob:
+                tf += 4.0
+            if term in rec.meta_blob:
+                tf += 2.5
+            if term in rec.summary_blob:
+                tf += 2.0
+            if not use_tms_only and term in rec.body_blob:
+                tf += 1.0
+            if tf > 0.0:
+                hits.append((doc, tf))
+
+        df = len(hits)
+        if df == 0:
+            continue
+        eff_df = max(df, raw_bc // 2) if use_tms_only else (df if is_full_scope else max(df, min(raw_bc, n)))
+        idf = math.log((n - eff_df + 0.5) / (eff_df + 0.5) + 1.0) * tlen_w * qw
+        for doc, tf in hits:
+            scores[doc] = scores.get(doc, 0.0) + idf * (tf * (k1 + 1.0)) / (tf + k1)
+            if phrase_pattern is not None or zh_phrase is not None:
+                matched_counts[doc] = matched_counts.get(doc, 0) + 1
+
+    if not scores:
+        return {}
+
+    # Filter expired (when requested) and apply exact phrase bonus on top matches.
+    if not include_expired and as_of is not None:
+        scores = {doc: sc for doc, sc in scores.items() if as_of < entries[doc].expires_on}
+        if not scores:
+            return {}
+
+    if phrase_pattern is not None:
+        for doc in list(scores.keys()):
+            if matched_counts.get(doc, 0) == total_terms:
+                rec = entries[doc]
+                bonus = 0.0
+                if phrase_pattern.search(rec.title_blob):
+                    bonus += 4.5
+                if phrase_pattern.search(rec.meta_blob):
+                    bonus += 2.5
+                if phrase_pattern.search(rec.summary_blob):
+                    bonus += 2.0
+                if phrase_pattern.search(rec.body_blob):
+                    bonus += 1.0
+                if bonus > 0.0:
+                    scores[doc] += bonus
+    elif zh_phrase is not None:
+        for doc in list(scores.keys()):
+            if matched_counts.get(doc, 0) >= max(1, total_terms // 2):
+                rec = entries[doc]
+                bonus = 0.0
+                if zh_phrase in rec.title_blob:
+                    bonus += 4.5
+                if zh_phrase in rec.meta_blob:
+                    bonus += 2.5
+                if zh_phrase in rec.summary_blob:
+                    bonus += 2.0
+                if zh_phrase in rec.body_blob:
+                    bonus += 1.0
+                if bonus > 0.0:
+                    scores[doc] += bonus
+
+    # Gentle single-city soft boost for multilingual queries (never excludes nationwide entries).
+    if len(soft_city_slugs) == 1:
+        cm = sidx.by_city_mask.get(soft_city_slugs[0], 0)
+        if cm:
+            for doc in list(scores.keys()):
+                if (cm >> doc) & 1:
+                    scores[doc] *= 1.08
+
+    return scores
 
 
 def search_domain_entries(
@@ -857,7 +1490,8 @@ def search_domain_entries(
     """Search verified vertical domain knowledge entries locally (zero network / fail-closed).
 
     Parameters:
-      - query: optional Chinese or English keywords (max 512 chars).
+      - query: optional multilingual keywords across zh, zh-Hant, en, ko, ru, ja, de, fr, es
+               (max 512 chars).
       - domain: optional validated domain directory slug (e.g. 'policies-and-safety') or domain
                 code (e.g. 'policies_safety', 'events_cruise_gba', 'booking_rules'). Unknown
                 domains fail closed with DomainKnowledgeError.
@@ -870,7 +1504,7 @@ def search_domain_entries(
       - include_expired: when False, excludes entries with `as_of >= expires_on`.
       - as_of: optional reference date (`date`, timezone-aware `datetime`, or `YYYY-MM-DD`);
                defaults to Asia/Shanghai today. Naive `datetime` raises DomainKnowledgeError.
-      - limit: maximum results to return (integer 1..5000, default 20).
+      - limit: maximum results to return (integer 1..8000, default 20).
     """
     if evidence_level is not None:
         if not isinstance(evidence_level, str) or evidence_level not in VALID_EVIDENCE_LEVELS:
@@ -922,36 +1556,67 @@ def search_domain_entries(
         domain_pair = _normalize_and_validate_domain(domain, domainlib)
 
     kb = load_domain_kb(root=root)
+    sidx = _get_search_index(kb)
+
+    scope_mask = sidx.all_mask
+    if evidence_level == 'official_fact':
+        scope_mask &= sidx.official_mask
+    elif evidence_level == 'community_experience':
+        scope_mask &= (sidx.all_mask ^ sidx.official_mask)
+
+    if domain_pair is not None:
+        dom_mask = (
+            sidx.by_domain_mask.get(domain_pair[0], 0)
+            | sidx.by_domain_mask.get(domain_pair[1], 0)
+        )
+        scope_mask &= dom_mask
+
+    city_exact_mask = 0
+    city_nw_mask = 0
+    if city is not None:
+        city_exact_mask, city_nw_mask = _resolve_city_masks(sidx, city)
+        city_allowed = (city_exact_mask | city_nw_mask) if include_nationwide else city_exact_mask
+        scope_mask &= city_allowed
+
+    entries = kb.entries
+    if required_tags and scope_mask:
+        req_set = frozenset(required_tags)
+        filtered_mask = 0
+        for doc in _iter_set_bits(scope_mask):
+            if req_set.issubset(entries[doc].tags_set):
+                filtered_mask |= (1 << doc)
+        scope_mask = filtered_mask
+
+    if scope_mask == 0:
+        return []
 
     query_clean = query.strip() if query is not None else ''
-    compiled_query = _compile_query(query_clean) if query_clean else None
     scored: list[tuple[tuple[Any, ...], float, IndexedEntry]] = []
 
-    for rec in kb.entries:
-        if evidence_level is not None and rec.evidence_level != evidence_level:
-            continue
-        is_expired = effective_as_of >= rec.expires_on
-        if not include_expired and is_expired:
-            continue
-        if domain_pair is not None and not _match_domain(rec, domain_pair[0], domain_pair[1]):
-            continue
-        city_bonus = 0.0
-        if city is not None:
-            matched_city, city_bonus = _match_city(rec, city, include_nationwide=include_nationwide)
-            if not matched_city:
-                continue
-        if required_tags and not all(tag in rec.tags_set for tag in required_tags):
-            continue
-
-        is_official = rec.evidence_level == 'official_fact'
-        tier_rank = _TIER_RANK.get(rec.source_tier, 0)
-        conf_rank = _CONFIDENCE_RANK.get(rec.confidence, 0)
-
-        if compiled_query is not None:
-            rel_score = _score_query(rec, *compiled_query)
-            if rel_score <= 0.0:
-                continue
-            authority_bonus = (6.0 if is_official else 0.0) + (tier_rank * 0.5)
+    if query_clean:
+        _, en_terms, zh_terms, soft_cities, phrase_pat, zh_phrase = _prepare_bm25_query(query_clean, sidx)
+        rel_scores = _score_bm25f_query(
+            kb,
+            sidx,
+            en_terms=en_terms,
+            zh_terms=zh_terms,
+            scope_mask=scope_mask,
+            phrase_pattern=phrase_pat,
+            zh_phrase=zh_phrase,
+            soft_city_slugs=() if city is not None else soft_cities,
+            as_of=effective_as_of,
+            include_expired=include_expired,
+        )
+        for doc, rel_score in rel_scores.items():
+            rec = entries[doc]
+            is_official = sidx.entry_is_official[doc]
+            tier_rank = sidx.entry_tier_rank[doc]
+            conf_rank = sidx.entry_conf_rank[doc]
+            is_expired = effective_as_of >= rec.expires_on
+            city_bonus = 0.0
+            if city is not None:
+                city_bonus = 2.0 if ((city_exact_mask >> doc) & 1) else 0.5
+            authority_bonus = (0.6 if is_official else 0.0) + (tier_rank * 0.1)
             total_score = rel_score + authority_bonus + city_bonus
             sort_key = (
                 -round(total_score, 4),
@@ -962,7 +1627,18 @@ def search_domain_entries(
                 rec.entry_id,
             )
             scored.append((sort_key, total_score, rec))
-        else:
+    else:
+        for doc in _iter_set_bits(scope_mask):
+            rec = entries[doc]
+            is_expired = effective_as_of >= rec.expires_on
+            if not include_expired and is_expired:
+                continue
+            is_official = sidx.entry_is_official[doc]
+            tier_rank = sidx.entry_tier_rank[doc]
+            conf_rank = sidx.entry_conf_rank[doc]
+            city_bonus = 0.0
+            if city is not None:
+                city_bonus = 2.0 if ((city_exact_mask >> doc) & 1) else 0.5
             total_score = (10.0 if is_official else 0.0) + tier_rank + city_bonus
             sort_key = (
                 0 if is_official else 1,

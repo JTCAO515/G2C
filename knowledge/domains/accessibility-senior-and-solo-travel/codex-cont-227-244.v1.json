@@ -1,0 +1,3497 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-cont-227-244-accessibility-senior-and-solo-travel",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a228.accessibility_senior_solo.bridge-approach",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "bridge-approach",
+      "cities": [
+        "libo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荔波小七孔古桥｜只看古桥先核短路线",
+      "title_en": "Xiaoqikong Bridge in Libo — Planning a short visit to the bridge",
+      "summary_zh": "文旅部介绍把小七孔古桥列在景区北端。若同行者走不远，先向景区问到古桥的最短开放路线。景区介绍的峡谷长约12公里。问清观光车下客点至古桥的步行距离和台阶，再决定是否前往。",
+      "summary_en": "The tourism ministry places Xiaoqikong Bridge at the northern end of the scenic area. Ask for the shortest open route if walking is difficult. The valley is described as roughly 12 km long. Check the distance and steps from the shuttle stop before setting out.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "只看古桥先核短路线",
+        "conditions": [
+          "荔波小七孔古桥 只看古桥先核短路线"
+        ],
+        "limitations": [
+          "地理方位不等于入口，未核无障碍通行、轮椅租借或步行距离。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "文旅部介绍把小七孔古桥列在景区北端。若同行者走不远，先向景区问到古桥的最短开放路线。",
+        "景区介绍的峡谷长约12公里。问清观光车下客点至古桥的步行距离和台阶，再决定是否前往。"
+      ],
+      "actionable_steps_en": [
+        "The tourism ministry places Xiaoqikong Bridge at the northern end of the scenic area. Ask for the shortest open route if walking is difficult.",
+        "The valley is described as roughly 12 km long. Check the distance and steps from the shuttle stop before setting out."
+      ],
+      "pitfalls_or_warnings": [
+        "地理方位不等于入口，未核无障碍通行、轮椅租借或步行距离。"
+      ],
+      "structured_facts": {
+        "venue_zh": "荔波小七孔古桥",
+        "venue_en": "Xiaoqikong Bridge in Libo",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "荔波小七孔古桥 只看古桥先核短路线",
+        "notice_date": "2024-09-23",
+        "source_dates": [
+          {
+            "notice_date": "2024-09-23",
+            "page_date": "2024-09-23"
+          }
+        ],
+        "bridge_location": "景区北首",
+        "valley_km": 12,
+        "step_free": null
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_xcygj/guizhou/detail_g7yU_1057/7524.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "因景区北首有一座建于道光十五年（1836）的小七孔古桥而得名"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "step_free"
+      ],
+      "tags": [
+        "荔波小七孔古桥",
+        "Xiaoqikong Bridge in Libo"
+      ]
+    },
+    {
+      "id": "cdx_a228.accessibility_senior_solo.rail-assistance",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "rail-assistance",
+      "cities": [
+        "libo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荔波站重点旅客｜独自乘高铁先问预约协助",
+      "title_en": "Assisted travel at Libo Station — Assistance for a solo rail trip",
+      "summary_zh": "贵州高铁的“黔行无碍”服务介绍列老年人和残疾人等重点旅客可预约陪护。从荔波站独自出发前，请铁路客服确认该站有无接应、会合位置和交接范围。",
+      "summary_en": "Guizhou’s Qianxing Wu’ai rail service describes bookable assistance for older passengers and people with disabilities. Before travelling alone from Libo, ask railway staff whether help is available, where to meet and how far it extends.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "独自乘高铁先问预约协助",
+        "conditions": [
+          "荔波站重点旅客 独自乘高铁先问预约协助"
+        ],
+        "limitations": [
+          "省级服务说明未列荔波站具体岗位、预约提前量或站外接送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "贵州高铁的“黔行无碍”服务介绍列老年人和残疾人等重点旅客可预约陪护。",
+        "从荔波站独自出发前，请铁路客服确认该站有无接应、会合位置和交接范围。"
+      ],
+      "actionable_steps_en": [
+        "Guizhou’s Qianxing Wu’ai rail service describes bookable assistance for older passengers and people with disabilities.",
+        "Before travelling alone from Libo, ask railway staff whether help is available, where to meet and how far it extends."
+      ],
+      "pitfalls_or_warnings": [
+        "省级服务说明未列荔波站具体岗位、预约提前量或站外接送。"
+      ],
+      "structured_facts": {
+        "venue_zh": "荔波站重点旅客",
+        "venue_en": "Assisted travel at Libo Station",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "荔波站重点旅客 独自乘高铁先问预约协助",
+        "notice_date": "2024-12-09",
+        "source_dates": [
+          {
+            "notice_date": "2024-12-09",
+            "page_date": "2024-12-09"
+          },
+          {
+            "notice_date": null,
+            "page_date": "2023-08-09"
+          }
+        ],
+        "service": "黔行无碍",
+        "local_station": "荔波站",
+        "meeting_point": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gzsuiyang.jcy.gov.cn/jyjl/202412/t20241231_6782626.shtml",
+          "publisher": "贵州省绥阳县人民检察院",
+          "tier": "S1",
+          "excerpt": "贵州高铁站无障碍服务“黔行无碍”品牌"
+        },
+        {
+          "url": "https://source.nra.gov.cn/xwzx/xwxx/xwlb/202308/t20230809_342730.shtml",
+          "publisher": "国家铁路局",
+          "tier": "S1",
+          "excerpt": "荔波站内检票上车"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "meeting_point"
+      ],
+      "tags": [
+        "荔波站重点旅客",
+        "Assisted travel at Libo Station"
+      ]
+    },
+    {
+      "id": "cdx_a229.accessibility_senior_solo.child-counter",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "child-counter",
+      "cities": [
+        "wudangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "十堰武当山机场东航｜儿童单独出行找哪里问",
+      "title_en": "China Eastern at Shiyan Wudangshan Airport — Asking about unaccompanied children",
+      "summary_zh": "东航十堰武当山机场指引列无成人陪伴儿童服务，爱心柜台与问讯售票柜台同处。出发前向航空公司核准年龄、航班及申请流程。再问当天实际交接地点。",
+      "summary_en": "China Eastern lists unaccompanied child services at Shiyan Wudangshan. Its assistance counter is at the information and ticket desk. Confirm the age, flight and application requirements with the airline first. Ask where the handover will take place.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "儿童单独出行找哪里问",
+        "conditions": [
+          "十堰武当山机场东航 儿童单独出行找哪里问"
+        ],
+        "limitations": [
+          "仅为服务和柜台线索，不能保证可当天申请、允许独自登机或在该柜台完成交接。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "东航十堰武当山机场指引列无成人陪伴儿童服务，爱心柜台与问讯售票柜台同处。",
+        "出发前向航空公司核准年龄、航班及申请流程。再问当天实际交接地点。"
+      ],
+      "actionable_steps_en": [
+        "China Eastern lists unaccompanied child services at Shiyan Wudangshan. Its assistance counter is at the information and ticket desk.",
+        "Confirm the age, flight and application requirements with the airline first. Ask where the handover will take place."
+      ],
+      "pitfalls_or_warnings": [
+        "仅为服务和柜台线索，不能保证可当天申请、允许独自登机或在该柜台完成交接。"
+      ],
+      "structured_facts": {
+        "venue_zh": "十堰武当山机场东航",
+        "venue_en": "China Eastern at Shiyan Wudangshan Airport",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "十堰武当山机场东航 儿童单独出行找哪里问",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "service": "无成人陪伴儿童",
+        "enquiry_desk": "航站楼问询售票柜台",
+        "handover": null
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/TravelTips/AirportInformation/airportinfo/S_Ariport/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "航站楼问询售票柜台"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "handover"
+      ],
+      "tags": [
+        "十堰武当山机场东航",
+        "China Eastern at Shiyan Wudangshan Airport"
+      ]
+    },
+    {
+      "id": "cdx_a229.accessibility_senior_solo.step-assistance",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "step-assistance",
+      "cities": [
+        "wudangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "十堰武当山机场东航｜能走短路但不能上登机梯",
+      "title_en": "China Eastern at Shiyan Wudangshan Airport — Help with aircraft stairs",
+      "summary_zh": "能走短距离但不能独自上下登机梯时，东航将这类需求列为机坪轮椅。至少在始发地计划起飞前24小时申请。十堰武当山机场指引列轮椅服务。联系东航确认两端机场、实际承运人及接应位置。",
+      "summary_en": "If you can walk short distances but cannot manage aircraft stairs unaided, ask for apron wheelchair assistance at least 24 hours before scheduled departure in local time. Shiyan Wudangshan Airport is listed for wheelchair assistance. Check both airports, the operating carrier and the meeting point with China Eastern.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "能走短路但不能上登机梯",
+        "conditions": [
+          "十堰武当山机场东航 能走短路但不能上登机梯"
+        ],
+        "limitations": [
+          "须为东航或上航实际承运并挂相应航班号。客舱轮椅另有48小时要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "能走短距离但不能独自上下登机梯时，东航将这类需求列为机坪轮椅。至少在始发地计划起飞前24小时申请。",
+        "十堰武当山机场指引列轮椅服务。联系东航确认两端机场、实际承运人及接应位置。"
+      ],
+      "actionable_steps_en": [
+        "If you can walk short distances but cannot manage aircraft stairs unaided, ask for apron wheelchair assistance at least 24 hours before scheduled departure in local time.",
+        "Shiyan Wudangshan Airport is listed for wheelchair assistance. Check both airports, the operating carrier and the meeting point with China Eastern."
+      ],
+      "pitfalls_or_warnings": [
+        "须为东航或上航实际承运并挂相应航班号。客舱轮椅另有48小时要求。"
+      ],
+      "structured_facts": {
+        "venue_zh": "十堰武当山机场东航",
+        "venue_en": "China Eastern at Shiyan Wudangshan Airport",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "十堰武当山机场东航 能走短路但不能上登机梯",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "service": "机坪轮椅",
+        "notice_hours": 24,
+        "cabin_hours": 48
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/en_static/Announcement/TravelTips/SpecialPassengerServiceNotice/wheelchairpassengers/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "Apron wheelchair: at least 24 hours"
+        },
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/TravelTips/AirportInformation/airportinfo/S_Ariport/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "轮椅旅客服务"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "十堰武当山机场东航",
+        "China Eastern at Shiyan Wudangshan Airport"
+      ]
+    },
+    {
+      "id": "cdx_a229.accessibility_senior_solo.stroller-check",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "stroller-check",
+      "cities": [
+        "wudangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "十堰武当山机场东航｜婴儿车登机口交运与带入客舱",
+      "title_en": "China Eastern at Shiyan Wudangshan Airport — Checking a stroller at the gate",
+      "summary_zh": "带婴儿乘东航国内航班时，便携折叠车折叠后长宽高不超过55、40、20厘米才符合所列客舱尺寸。超限要托运。十堰武当山机场列有登机口交运服务，先在值机时确认是否可用。",
+      "summary_en": "On a domestic China Eastern flight with an infant, the listed cabin dimensions for a foldable stroller are 55 × 40 × 20 cm when folded. A larger stroller needs to be checked. Shiyan Wudangshan lists gate checking. Ask at check-in whether it is available on your flight.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "婴儿车登机口交运与带入客舱",
+        "conditions": [
+          "十堰武当山机场东航 婴儿车登机口交运与带入客舱"
+        ],
+        "limitations": [
+          "仅限东航国内运输条件和该机场服务指引，未确认到达端可在登机口领取。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带婴儿乘东航国内航班时，便携折叠车折叠后长宽高不超过55、40、20厘米才符合所列客舱尺寸。",
+        "超限要托运。十堰武当山机场列有登机口交运服务，先在值机时确认是否可用。"
+      ],
+      "actionable_steps_en": [
+        "On a domestic China Eastern flight with an infant, the listed cabin dimensions for a foldable stroller are 55 × 40 × 20 cm when folded.",
+        "A larger stroller needs to be checked. Shiyan Wudangshan lists gate checking. Ask at check-in whether it is available on your flight."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限东航国内运输条件和该机场服务指引，未确认到达端可在登机口领取。"
+      ],
+      "structured_facts": {
+        "venue_zh": "十堰武当山机场东航",
+        "venue_en": "China Eastern at Shiyan Wudangshan Airport",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "十堰武当山机场东航 婴儿车登机口交运与带入客舱",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "folded_cm": [
+          55,
+          40,
+          20
+        ],
+        "gate_check_listed": true,
+        "arrival_pickup": null
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/TravelTips/AirportInformation/airportinfo/S_Ariport/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "轮椅、婴儿车登机口交运"
+        },
+        {
+          "url": "https://ecresource.ceair.com/oss-addservices/addserviceadmin/2026/1/19/66e1eb9438474d6d9ec2096b2a988bba.pdf#page=43",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "超过上述尺寸的婴儿车应作为托运行李运输"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "arrival_pickup"
+      ],
+      "tags": [
+        "十堰武当山机场东航",
+        "China Eastern at Shiyan Wudangshan Airport"
+      ]
+    },
+    {
+      "id": "cdx_a230.accessibility_senior_solo.bassinet-request",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "bassinet-request",
+      "cities": [
+        "mangshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "德宏芒市机场东航｜机上摇篮按尺寸和航班核对",
+      "title_en": "China Eastern at Dehong Mangshi Airport — Infant bassinet limits",
+      "summary_zh": "芒市机场东航服务清单列机上婴儿摇篮。申请须在始发地计划起飞前至少48小时，核实机型和舱位。身长不超过74厘米且体重不超过11千克的合龄婴儿可申请。起降阶段不能使用。",
+      "summary_en": "China Eastern lists bassinets at Mangshi. Apply at least 48 hours before scheduled departure in local time and check aircraft and cabin eligibility. Eligible infants must be no longer than 74 cm and weigh no more than 11 kg. Bassinets cannot be used during takeoff or landing.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "机上摇篮按尺寸和航班核对",
+        "conditions": [
+          "德宏芒市机场东航 机上摇篮按尺寸和航班核对"
+        ],
+        "limitations": [
+          "限已满14天未满2周岁、东航或上航实际承运并挂相应航班号，申请不保证配额。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "芒市机场东航服务清单列机上婴儿摇篮。申请须在始发地计划起飞前至少48小时，核实机型和舱位。",
+        "身长不超过74厘米且体重不超过11千克的合龄婴儿可申请。起降阶段不能使用。"
+      ],
+      "actionable_steps_en": [
+        "China Eastern lists bassinets at Mangshi. Apply at least 48 hours before scheduled departure in local time and check aircraft and cabin eligibility.",
+        "Eligible infants must be no longer than 74 cm and weigh no more than 11 kg. Bassinets cannot be used during takeoff or landing."
+      ],
+      "pitfalls_or_warnings": [
+        "限已满14天未满2周岁、东航或上航实际承运并挂相应航班号，申请不保证配额。"
+      ],
+      "structured_facts": {
+        "venue_zh": "德宏芒市机场东航",
+        "venue_en": "China Eastern at Dehong Mangshi Airport",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "德宏芒市机场东航 机上摇篮按尺寸和航班核对",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "length_cm_max": 74,
+        "weight_kg_max": 11,
+        "advance_hours": 48
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/TravelTips/SpecialPassengerServiceNotice/babyCribService/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "婴儿摇篮仅适用于身长不超过74厘米，且体重不超过11千克的婴儿旅客"
+        },
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/TravelTips/airportguide/airportinfo/D_Ariport/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "机上婴儿用摇篮"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "德宏芒市机场东航",
+        "China Eastern at Dehong Mangshi Airport"
+      ]
+    },
+    {
+      "id": "cdx_a230.accessibility_senior_solo.child-handover",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "child-handover",
+      "cities": [
+        "mangshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "德宏芒市机场东航｜孩子独自乘机送机人何时离开",
+      "title_en": "China Eastern at Dehong Mangshi Airport — When the accompanying adult can leave",
+      "summary_zh": "芒市机场列无成人陪伴儿童服务。东航国内直达航班须至少提前48小时申请，限满5岁未满12岁的儿童。接送双方带有效证件原件。办妥手续后，送机人仍须留在机场直到起飞。",
+      "summary_en": "Mangshi Airport lists unaccompanied child service. For a China Eastern domestic nonstop, apply at least 48 hours ahead for a child aged 5 to under 12. Both adults need original valid identification. The person dropping the child off must stay at the airport until takeoff.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "孩子独自乘机送机人何时离开",
+        "conditions": [
+          "德宏芒市机场东航 孩子独自乘机送机人何时离开"
+        ],
+        "limitations": [
+          "须符合东航或上航实际承运和航班号要求，未确认个别航班名额，不适用转机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "芒市机场列无成人陪伴儿童服务。东航国内直达航班须至少提前48小时申请，限满5岁未满12岁的儿童。",
+        "接送双方带有效证件原件。办妥手续后，送机人仍须留在机场直到起飞。"
+      ],
+      "actionable_steps_en": [
+        "Mangshi Airport lists unaccompanied child service. For a China Eastern domestic nonstop, apply at least 48 hours ahead for a child aged 5 to under 12.",
+        "Both adults need original valid identification. The person dropping the child off must stay at the airport until takeoff."
+      ],
+      "pitfalls_or_warnings": [
+        "须符合东航或上航实际承运和航班号要求，未确认个别航班名额，不适用转机。"
+      ],
+      "structured_facts": {
+        "venue_zh": "德宏芒市机场东航",
+        "venue_en": "China Eastern at Dehong Mangshi Airport",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "德宏芒市机场东航 孩子独自乘机送机人何时离开",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "service": "无成人陪伴儿童",
+        "domestic_advance_hours": 48,
+        "escort_until": "航班起飞"
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/TravelTips/SpecialPassengerServiceNotice/noAdtChildService/index.html",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "为无成人陪伴儿童办完乘机手续后，其送机人应停留在机场，直至航班起飞"
+        },
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/TravelTips/airportguide/airportinfo/D_Ariport/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "无成人陪伴儿童服务"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "德宏芒市机场东航",
+        "China Eastern at Dehong Mangshi Airport"
+      ]
+    },
+    {
+      "id": "cdx_a230.accessibility_senior_solo.stroller-arrival",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "stroller-arrival",
+      "cities": [
+        "mangshi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "德宏芒市机场东航｜抵达时在哪里接回推车",
+      "title_en": "China Eastern at Dehong Mangshi Airport — Collecting a stroller on arrival",
+      "summary_zh": "东航芒市机场到达服务列轮椅和婴儿车登机口交付。出发时先向值机人员提出到达端交付需求。落地后先问地服人员实际交付位置，再决定是否前往行李厅。",
+      "summary_en": "China Eastern lists gate delivery of wheelchairs and strollers at Mangshi. Ask at check-in before departure whether your item can be delivered there. After landing, ask ground staff where your item will be delivered before heading to baggage reclaim.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "抵达时在哪里接回推车",
+        "conditions": [
+          "德宏芒市机场东航 抵达时在哪里接回推车"
+        ],
+        "limitations": [
+          "仅核到达服务清单，未保证每班、每件物品可在机门取回。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "东航芒市机场到达服务列轮椅和婴儿车登机口交付。出发时先向值机人员提出到达端交付需求。",
+        "落地后先问地服人员实际交付位置，再决定是否前往行李厅。"
+      ],
+      "actionable_steps_en": [
+        "China Eastern lists gate delivery of wheelchairs and strollers at Mangshi. Ask at check-in before departure whether your item can be delivered there.",
+        "After landing, ask ground staff where your item will be delivered before heading to baggage reclaim."
+      ],
+      "pitfalls_or_warnings": [
+        "仅核到达服务清单，未保证每班、每件物品可在机门取回。"
+      ],
+      "structured_facts": {
+        "venue_zh": "德宏芒市机场东航",
+        "venue_en": "China Eastern at Dehong Mangshi Airport",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "德宏芒市机场东航 抵达时在哪里接回推车",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "arrival_service": "轮椅、婴儿车登机口交付",
+        "at_aircraft_door": null
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/TravelTips/airportguide/airportinfo/D_Ariport/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "轮椅、婴儿车登机口交付"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "at_aircraft_door"
+      ],
+      "tags": [
+        "德宏芒市机场东航",
+        "China Eastern at Dehong Mangshi Airport"
+      ]
+    },
+    {
+      "id": "cdx_a231.accessibility_senior_solo.brt-platform",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "brt-platform",
+      "cities": [
+        "zhongshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中山快速公交｜推车换乘先核站台",
+      "title_en": "Zhongshan BRT — Changing buses with a stroller",
+      "summary_zh": "市国资委介绍中山快速公交使用中央岛式站台，部分换乘可在同一站台完成。介绍列站台与公交车底板同一水平。带推车时先核所乘线路是否同台换乘及站台入口是否有台阶。",
+      "summary_en": "The city describes central island platforms on Zhongshan BRT, allowing some changes on the same platform. Platform and bus floors are described as level. Check the actual transfer and access to the platform before travelling with a stroller.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "推车换乘先核站台",
+        "conditions": [
+          "中山快速公交 推车换乘先核站台"
+        ],
+        "limitations": [
+          "仅限中山快速公交站台设计，不证明站外道路、所有车次或普通公交全程无台阶。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "市国资委介绍中山快速公交使用中央岛式站台，部分换乘可在同一站台完成。",
+        "介绍列站台与公交车底板同一水平。带推车时先核所乘线路是否同台换乘及站台入口是否有台阶。"
+      ],
+      "actionable_steps_en": [
+        "The city describes central island platforms on Zhongshan BRT, allowing some changes on the same platform.",
+        "Platform and bus floors are described as level. Check the actual transfer and access to the platform before travelling with a stroller."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限中山快速公交站台设计，不证明站外道路、所有车次或普通公交全程无台阶。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中山快速公交",
+        "venue_en": "Zhongshan BRT",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中山快速公交 推车换乘先核站台",
+        "notice_date": "2024-05-07",
+        "source_dates": [
+          {
+            "notice_date": "2024-05-07",
+            "page_date": "2024-05-07"
+          }
+        ],
+        "platform": "中央岛式",
+        "reported_boarding": "平层",
+        "approach": null
+      },
+      "sources": [
+        {
+          "url": "https://www.zs.gov.cn/zsgzw/gkmlpt/content/2/2400/post_2400539.html",
+          "publisher": "中山市国资委",
+          "tier": "S1",
+          "excerpt": "乘客上下车时无需上下台阶"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "approach"
+      ],
+      "tags": [
+        "中山快速公交",
+        "Zhongshan BRT"
+      ]
+    },
+    {
+      "id": "cdx_a231.accessibility_senior_solo.family-stamp-route",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "family-stamp-route",
+      "cities": [
+        "zhongshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "孙中山故居纪念馆｜带孩子找展点印章",
+      "title_en": "Museum of Dr. Sun Yat-sen — A stamp trail for young visitors",
+      "summary_zh": "中山市文旅局答复提到纪念馆用展点盖章引导青少年了解主要文物点。先问游客中心当天哪些展点有印章，再按孩子的体力选路线。",
+      "summary_en": "Zhongshan’s tourism bureau describes a stamp activity that guides young visitors to key exhibits. Ask the visitor center which exhibits have stamps today and choose a route that suits your child.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "带孩子找展点印章",
+        "conditions": [
+          "孙中山故居纪念馆 带孩子找展点印章"
+        ],
+        "limitations": [
+          "2024年介绍未列当期印章清单、兑奖、收费或开放时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "中山市文旅局答复提到纪念馆用展点盖章引导青少年了解主要文物点。",
+        "先问游客中心当天哪些展点有印章，再按孩子的体力选路线。"
+      ],
+      "actionable_steps_en": [
+        "Zhongshan’s tourism bureau describes a stamp activity that guides young visitors to key exhibits.",
+        "Ask the visitor center which exhibits have stamps today and choose a route that suits your child."
+      ],
+      "pitfalls_or_warnings": [
+        "2024年介绍未列当期印章清单、兑奖、收费或开放时刻。"
+      ],
+      "structured_facts": {
+        "venue_zh": "孙中山故居纪念馆",
+        "venue_en": "Museum of Dr. Sun Yat-sen",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "孙中山故居纪念馆 带孩子找展点印章",
+        "notice_date": "2024-07-11",
+        "source_dates": [
+          {
+            "notice_date": "2024-07-11",
+            "page_date": "2024-07-11"
+          }
+        ],
+        "activity": "展点盖章",
+        "purpose": "引导青少年了解文物点",
+        "current_stations": null
+      },
+      "sources": [
+        {
+          "url": "https://www.zs.gov.cn/zswgxj/attachment/0/517/517483/2447230.pdf#page=6",
+          "publisher": "中山市文化广电旅游局",
+          "tier": "S1",
+          "excerpt": "该馆已实施“展点盖章”引导模式"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_stations"
+      ],
+      "tags": [
+        "孙中山故居纪念馆",
+        "Museum of Dr. Sun Yat-sen"
+      ]
+    },
+    {
+      "id": "cdx_a231.accessibility_senior_solo.mobility-aids",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "mobility-aids",
+      "cities": [
+        "zhongshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "孙中山故居纪念馆｜长者借用辅助设备和押金",
+      "title_en": "Museum of Dr. Sun Yat-sen — Mobility aids and deposits for older visitors",
+      "summary_zh": "市文旅局答复列馆内轮椅、拐杖及老花眼镜等设施，带长者先向游客中心问当日可借物品。答复提到老年人租用设备时可以现金交押金。请现场确认适用设备及退还办法。",
+      "summary_en": "The tourism bureau lists wheelchairs, walking sticks and reading glasses. Ask the visitor center what is available for older visitors today. The reply says older visitors may use cash for equipment deposits. Confirm the items covered and how to get the deposit back.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "长者借用辅助设备和押金",
+        "conditions": [
+          "孙中山故居纪念馆 长者借用辅助设备和押金"
+        ],
+        "limitations": [
+          "仅限老年人设备租赁安排的2024年说明，未核押金金额、每件设备是否需交或无障碍路线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "市文旅局答复列馆内轮椅、拐杖及老花眼镜等设施，带长者先向游客中心问当日可借物品。",
+        "答复提到老年人租用设备时可以现金交押金。请现场确认适用设备及退还办法。"
+      ],
+      "actionable_steps_en": [
+        "The tourism bureau lists wheelchairs, walking sticks and reading glasses. Ask the visitor center what is available for older visitors today.",
+        "The reply says older visitors may use cash for equipment deposits. Confirm the items covered and how to get the deposit back."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限老年人设备租赁安排的2024年说明，未核押金金额、每件设备是否需交或无障碍路线。"
+      ],
+      "structured_facts": {
+        "venue_zh": "孙中山故居纪念馆",
+        "venue_en": "Museum of Dr. Sun Yat-sen",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "孙中山故居纪念馆 长者借用辅助设备和押金",
+        "notice_date": "2024-07-11",
+        "source_dates": [
+          {
+            "notice_date": "2024-07-11",
+            "page_date": "2024-07-11"
+          }
+        ],
+        "equipment": [
+          "轮椅",
+          "拐杖",
+          "老花眼镜"
+        ],
+        "cash_deposit": "老年人设备租赁"
+      },
+      "sources": [
+        {
+          "url": "https://www.zs.gov.cn/zswgxj/attachment/0/517/517483/2447230.pdf#page=6",
+          "publisher": "中山市文化广电旅游局",
+          "tier": "S1",
+          "excerpt": "轮椅、拐杖、老花眼镜等设备设施"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "孙中山故居纪念馆",
+        "Museum of Dr. Sun Yat-sen"
+      ]
+    },
+    {
+      "id": "cdx_a236.accessibility_senior_solo.planetarium-b-desk",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "planetarium-b-desk",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天文馆｜免费租借与押金",
+      "title_en": "Beijing Planetarium — Free loan and refundable deposit",
+      "summary_zh": "北京天文馆借轮椅去B馆服务台，出示有效证件。租借免费，押金100元，可用微信或支付宝，归还时退回。",
+      "summary_en": "At Beijing Planetarium, take valid identification to the Building B service desk to borrow a wheelchair. There is no rental fee. The CNY 100 deposit can be paid via WeChat Pay or Alipay and is returned when you hand the chair back.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "免费租借与押金",
+        "conditions": [
+          "北京天文馆 免费租借与押金"
+        ],
+        "limitations": [
+          "未明确护照是否可接受、现场余量或其他归还点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京天文馆借轮椅去B馆服务台，出示有效证件。",
+        "租借免费，押金100元，可用微信或支付宝，归还时退回。"
+      ],
+      "actionable_steps_en": [
+        "At Beijing Planetarium, take valid identification to the Building B service desk to borrow a wheelchair.",
+        "There is no rental fee. The CNY 100 deposit can be paid via WeChat Pay or Alipay and is returned when you hand the chair back."
+      ],
+      "pitfalls_or_warnings": [
+        "未明确护照是否可接受、现场余量或其他归还点。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京天文馆",
+        "venue_en": "Beijing Planetarium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京天文馆 免费租借与押金",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "desk": "B馆服务台",
+        "deposit_cny": 100,
+        "rental_fee": 0
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/cgzn/ykfw/index.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "轮椅、童车（含儿童座椅），租赁免费"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京天文馆",
+        "Beijing Planetarium"
+      ]
+    },
+    {
+      "id": "cdx_a236.accessibility_senior_solo.wheelchair-return-window",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "wheelchair-return-window",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "金鸡湖景区｜轮椅跨日归还与押金",
+      "title_en": "Jinji Lake — Returning a wheelchair the next day",
+      "summary_zh": "金鸡湖景区轮椅押金每辆800元，借用24小时内免租。预计跨日归还时，先核对借出时刻。24至48小时列每天40元，超过48小时未还押金不退。请向借出点核实归还地点及计费。",
+      "summary_en": "Jinji Lake lists a CNY 800 wheelchair deposit and free use for up to 24 hours. Note the checkout time if returning the next day. The 24–48 hour rate is CNY 40 per day. The deposit is forfeited if the chair is not back within 48 hours. Confirm the return point and billing with staff.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "轮椅跨日归还与押金",
+        "conditions": [
+          "金鸡湖景区 轮椅跨日归还与押金"
+        ],
+        "limitations": [
+          "仅限金鸡湖景区便民轮椅，未确认异点还车或不足一天如何计费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "金鸡湖景区轮椅押金每辆800元，借用24小时内免租。预计跨日归还时，先核对借出时刻。",
+        "24至48小时列每天40元，超过48小时未还押金不退。请向借出点核实归还地点及计费。"
+      ],
+      "actionable_steps_en": [
+        "Jinji Lake lists a CNY 800 wheelchair deposit and free use for up to 24 hours. Note the checkout time if returning the next day.",
+        "The 24–48 hour rate is CNY 40 per day. The deposit is forfeited if the chair is not back within 48 hours. Confirm the return point and billing with staff."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限金鸡湖景区便民轮椅，未确认异点还车或不足一天如何计费。"
+      ],
+      "structured_facts": {
+        "venue_zh": "金鸡湖景区",
+        "venue_en": "Jinji Lake",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "金鸡湖景区 轮椅跨日归还与押金",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "deposit_cny": 800,
+        "free_hours": 24,
+        "late_daily_cny": 40,
+        "deposit_forfeit_hours": 48
+      },
+      "sources": [
+        {
+          "url": "https://jinjilake.sipac.gov.cn/youkezhongxin-359.html",
+          "publisher": "苏州工业园区金鸡湖景区管理中心",
+          "tier": "S1",
+          "excerpt": "24小时内免费租借"
+        },
+        {
+          "url": "https://jinjilake.sipac.gov.cn/youkezhongxin-359.html",
+          "publisher": "苏州工业园区金鸡湖景区管理中心",
+          "tier": "S1",
+          "excerpt": "800元/辆"
+        },
+        {
+          "url": "https://jinjilake.sipac.gov.cn/youkezhongxin-359.html",
+          "publisher": "苏州工业园区金鸡湖景区管理中心",
+          "tier": "S1",
+          "excerpt": "40元/天"
+        },
+        {
+          "url": "https://jinjilake.sipac.gov.cn/youkezhongxin-359.html",
+          "publisher": "苏州工业园区金鸡湖景区管理中心",
+          "tier": "S1",
+          "excerpt": "如48小时内未归还，押金不予退还"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "金鸡湖景区",
+        "Jinji Lake"
+      ]
+    },
+    {
+      "id": "cdx_a236.accessibility_senior_solo.wuhan-wheelchair",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "wuhan-wheelchair",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉博物馆｜借轮椅和寄包分别问",
+      "title_en": "Wuhan Museum — Wheelchair loans and bag storage",
+      "summary_zh": "武汉市文旅局将武汉博物馆的轮椅和婴儿车借用列为服务项目，另有存包处。去青年路373号的武汉博物馆前，请馆方确认轮椅余量、借还点和证件要求。",
+      "summary_en": "Wuhan’s tourism bureau lists wheelchair and stroller loans at Wuhan Museum, separately from bag storage. Before visiting Wuhan Museum at 373 Qingnian Road, check availability, collection and return points and ID requirements.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "借轮椅和寄包分别问",
+        "conditions": [
+          "武汉博物馆 借轮椅和寄包分别问"
+        ],
+        "limitations": [
+          "限江汉区武汉博物馆，不保证湖北省博物馆相同，也未确认免费或免押金。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "武汉市文旅局将武汉博物馆的轮椅和婴儿车借用列为服务项目，另有存包处。",
+        "去青年路373号的武汉博物馆前，请馆方确认轮椅余量、借还点和证件要求。"
+      ],
+      "actionable_steps_en": [
+        "Wuhan’s tourism bureau lists wheelchair and stroller loans at Wuhan Museum, separately from bag storage.",
+        "Before visiting Wuhan Museum at 373 Qingnian Road, check availability, collection and return points and ID requirements."
+      ],
+      "pitfalls_or_warnings": [
+        "限江汉区武汉博物馆，不保证湖北省博物馆相同，也未确认免费或免押金。"
+      ],
+      "structured_facts": {
+        "venue_zh": "武汉博物馆",
+        "venue_en": "Wuhan Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "武汉博物馆 借轮椅和寄包分别问",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "address": "江汉区青年路373号",
+        "loans": [
+          "轮椅",
+          "婴儿车"
+        ],
+        "deposit": null
+      },
+      "sources": [
+        {
+          "url": "https://wlj.wuhan.gov.cn/zfxxgk/fdzdgknr/jgjj/zsdw/202008/t20200827_1437246.shtml",
+          "publisher": "武汉市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "轮椅、婴儿车借用服务"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit"
+      ],
+      "tags": [
+        "武汉博物馆",
+        "Wuhan Museum"
+      ]
+    },
+    {
+      "id": "cdx_a237.accessibility_senior_solo.child-ride-parking",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "child-ride-parking",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国儿童中心老牛儿童探索馆｜推车与个人物品分别放在哪里",
+      "title_en": "Lao Niu Children’s Discovery Museum — Stroller parking and lockers",
+      "summary_zh": "老牛儿童探索馆入馆须知列婴儿车、儿童代步车和大型行李箱可停在指定存放处。个人物品可放储存柜，贵重物品随身带。到馆问工作人员指定存放位置。",
+      "summary_en": "The Lao Niu Children’s Discovery Museum lists a designated area for strollers, children’s ride-ons and large suitcases. Use lockers for personal belongings and keep valuables with you. Ask staff where to park the stroller.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "推车与个人物品分别放在哪里",
+        "conditions": [
+          "中国儿童中心老牛儿童探索馆 推车与个人物品分别放在哪里"
+        ],
+        "limitations": [
+          "限探索馆，未列具体楼层、尺寸或寄存费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "老牛儿童探索馆入馆须知列婴儿车、儿童代步车和大型行李箱可停在指定存放处。",
+        "个人物品可放储存柜，贵重物品随身带。到馆问工作人员指定存放位置。"
+      ],
+      "actionable_steps_en": [
+        "The Lao Niu Children’s Discovery Museum lists a designated area for strollers, children’s ride-ons and large suitcases.",
+        "Use lockers for personal belongings and keep valuables with you. Ask staff where to park the stroller."
+      ],
+      "pitfalls_or_warnings": [
+        "限探索馆，未列具体楼层、尺寸或寄存费用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国儿童中心老牛儿童探索馆",
+        "venue_en": "Lao Niu Children’s Discovery Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国儿童中心老牛儿童探索馆 推车与个人物品分别放在哪里",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "designated": [
+          "婴儿车",
+          "儿童代步车",
+          "大型行李箱"
+        ],
+        "locker": "个人物品"
+      },
+      "sources": [
+        {
+          "url": "https://www.ccc.org.cn/col/col64/index.html",
+          "publisher": "中国儿童中心",
+          "tier": "S1",
+          "excerpt": "可将婴儿车、儿童代步车、大型行李箱停放指定存放处"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "中国儿童中心老牛儿童探索馆",
+        "Lao Niu Children’s Discovery Museum"
+      ]
+    },
+    {
+      "id": "cdx_a237.accessibility_senior_solo.stroller-deposit",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "stroller-deposit",
+      "cities": [
+        "xining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青海省科学技术馆｜进馆时婴儿车寄存在哪里",
+      "title_en": "Qinghai Science and Technology Museum — Stroller storage on arrival",
+      "summary_zh": "在西宁青海省科学技术馆，婴儿车须寄存。到一楼大厅东南角存包处免费办理。入馆配合安检，贵重物品随身带。不要把婴儿车寄存当成馆内借车。",
+      "summary_en": "At Qinghai Science and Technology Museum in Xining, leave your stroller at the free storage desk in the southeast corner of the first-floor lobby. Complete security screening and keep valuables with you. Stroller storage does not establish a loan service.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "进馆时婴儿车寄存在哪里",
+        "conditions": [
+          "青海省科学技术馆 进馆时婴儿车寄存在哪里"
+        ],
+        "limitations": [
+          "限婴儿车，滑板车、平衡车和儿童自行车等禁止入馆，未核借用名额。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在西宁青海省科学技术馆，婴儿车须寄存。到一楼大厅东南角存包处免费办理。",
+        "入馆配合安检，贵重物品随身带。不要把婴儿车寄存当成馆内借车。"
+      ],
+      "actionable_steps_en": [
+        "At Qinghai Science and Technology Museum in Xining, leave your stroller at the free storage desk in the southeast corner of the first-floor lobby.",
+        "Complete security screening and keep valuables with you. Stroller storage does not establish a loan service."
+      ],
+      "pitfalls_or_warnings": [
+        "限婴儿车，滑板车、平衡车和儿童自行车等禁止入馆，未核借用名额。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青海省科学技术馆",
+        "venue_en": "Qinghai Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青海省科学技术馆 进馆时婴儿车寄存在哪里",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "storage": "一楼大厅东南角",
+        "stroller_storage_required": true,
+        "free": true
+      },
+      "sources": [
+        {
+          "url": "https://www.qhskjg.org.cn/xwzx/fwztc/art/2023/art_d659abf52a4a4cc4bf06e40645d9acd3.html",
+          "publisher": "青海省科学技术馆",
+          "tier": "S1",
+          "excerpt": "婴儿车、随身包裹可免费寄存"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "青海省科学技术馆",
+        "Qinghai Science and Technology Museum"
+      ]
+    },
+    {
+      "id": "cdx_a237.accessibility_senior_solo.zoo-rental",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "zoo-rental",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都动物园｜从北门借车后去哪里还",
+      "title_en": "Chengdu Zoo — Where to return a borrowed stroller",
+      "summary_zh": "成都动物园游客中心介绍将借车服务列在北大门进门左前方。先确认当天有无童车。介绍要求园内使用、当天归还原借车处。若准备从其他门离开，先核实是否需要折返。",
+      "summary_en": "Chengdu Zoo’s visitor guide places the service center just inside the north entrance, ahead on the left. Check stroller availability first. The guide directs visitors to use the stroller inside the zoo and return it to the lending point that day. Check before planning a different exit.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "从北门借车后去哪里还",
+        "conditions": [
+          "成都动物园 从北门借车后去哪里还"
+        ],
+        "limitations": [
+          "2016年服务说明未证当前押金、异点归还或其他入口可借。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "成都动物园游客中心介绍将借车服务列在北大门进门左前方。先确认当天有无童车。",
+        "介绍要求园内使用、当天归还原借车处。若准备从其他门离开，先核实是否需要折返。"
+      ],
+      "actionable_steps_en": [
+        "Chengdu Zoo’s visitor guide places the service center just inside the north entrance, ahead on the left. Check stroller availability first.",
+        "The guide directs visitors to use the stroller inside the zoo and return it to the lending point that day. Check before planning a different exit."
+      ],
+      "pitfalls_or_warnings": [
+        "2016年服务说明未证当前押金、异点归还或其他入口可借。"
+      ],
+      "structured_facts": {
+        "venue_zh": "成都动物园",
+        "venue_en": "Chengdu Zoo",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "成都动物园 从北门借车后去哪里还",
+        "notice_date": "2016-12-25",
+        "source_dates": [
+          {
+            "notice_date": "2016-12-25",
+            "page_date": "2016-12-25"
+          }
+        ],
+        "location": "北大门进门左前方",
+        "return": "当天原借车处",
+        "other_gate": null
+      },
+      "sources": [
+        {
+          "url": "https://www.cdzoo.com.cn/travel/guide/93",
+          "publisher": "成都动物园",
+          "tier": "S1",
+          "excerpt": "当日将手推车退还到借车处"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "other_gate"
+      ],
+      "tags": [
+        "成都动物园",
+        "Chengdu Zoo"
+      ]
+    },
+    {
+      "id": "cdx_a238.accessibility_senior_solo.ping-shan-stair-lift",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "ping-shan-stair-lift",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "屏山邓族文物馆暨文物径访客中心｜到展览馆时找哪种升降设备",
+      "title_en": "Ping Shan Tang Clan Gallery and Heritage Trail Visitors Centre — Access from reception to the exhibition",
+      "summary_zh": "屏山邓族文物馆暨文物径访客中心户外有无障碍斜道，接待处有轮椅可用的服务柜台。去展览馆遇楼梯时，向接待处询问轮椅阶梯升降台的使用方法。",
+      "summary_en": "The Ping Shan visitor center lists an outdoor ramp and a wheelchair-accessible reception counter. Ask reception about the wheelchair stair lift on the stairs to the exhibition gallery.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "到展览馆时找哪种升降设备",
+        "conditions": [
+          "屏山邓族文物馆暨文物径访客中心 到展览馆时找哪种升降设备"
+        ],
+        "limitations": [
+          "只限访客中心场地，不证明文物径沿途无障碍或升降台即时可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "屏山邓族文物馆暨文物径访客中心户外有无障碍斜道，接待处有轮椅可用的服务柜台。",
+        "去展览馆遇楼梯时，向接待处询问轮椅阶梯升降台的使用方法。"
+      ],
+      "actionable_steps_en": [
+        "The Ping Shan visitor center lists an outdoor ramp and a wheelchair-accessible reception counter.",
+        "Ask reception about the wheelchair stair lift on the stairs to the exhibition gallery."
+      ],
+      "pitfalls_or_warnings": [
+        "只限访客中心场地，不证明文物径沿途无障碍或升降台即时可用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "屏山邓族文物馆暨文物径访客中心",
+        "venue_en": "Ping Shan Tang Clan Gallery and Heritage Trail Visitors Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "屏山邓族文物馆暨文物径访客中心 到展览馆时找哪种升降设备",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "approach": "户外斜道",
+        "gallery": "轮椅阶梯升降台"
+      },
+      "sources": [
+        {
+          "url": "https://www.amo.gov.hk/sc/visitor-centre/pingshan/barrier-free/index.html",
+          "publisher": "香港古物古迹办事处",
+          "tier": "S1",
+          "excerpt": "通往展览馆楼梯设有轮椅阶梯升降台"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "屏山邓族文物馆暨文物径访客中心",
+        "Ping Shan Tang Clan Gallery and Heritage Trail Visitors Centre"
+      ]
+    },
+    {
+      "id": "cdx_a238.accessibility_senior_solo.tactile-route",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "tactile-route",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港文化博物馆｜视障旅客上楼后怎样辨认位置",
+      "title_en": "Hong Kong Heritage Museum — Tactile guidance on different floors",
+      "summary_zh": "香港文化博物馆地下大堂、一楼和二楼均列触觉引路带和触觉平面图。升降机有凸字层数显示和语音广播。上楼后按本层触觉图寻找展厅。",
+      "summary_en": "Hong Kong Heritage Museum lists tactile guide paths and maps in the ground-floor lobby and on the first and second floors. Lifts have raised floor indicators and audio announcements. Use the tactile map on the destination floor to find the galleries.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "视障旅客上楼后怎样辨认位置",
+        "conditions": [
+          "香港文化博物馆 视障旅客上楼后怎样辨认位置"
+        ],
+        "limitations": [
+          "只限馆方列明设施，不保证引路带直达全部展品或设备实时可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "香港文化博物馆地下大堂、一楼和二楼均列触觉引路带和触觉平面图。",
+        "升降机有凸字层数显示和语音广播。上楼后按本层触觉图寻找展厅。"
+      ],
+      "actionable_steps_en": [
+        "Hong Kong Heritage Museum lists tactile guide paths and maps in the ground-floor lobby and on the first and second floors.",
+        "Lifts have raised floor indicators and audio announcements. Use the tactile map on the destination floor to find the galleries."
+      ],
+      "pitfalls_or_warnings": [
+        "只限馆方列明设施，不保证引路带直达全部展品或设备实时可用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港文化博物馆",
+        "venue_en": "Hong Kong Heritage Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港文化博物馆 视障旅客上楼后怎样辨认位置",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "tactile_floors": [
+          "地下大堂",
+          "一楼",
+          "二楼"
+        ],
+        "lift": [
+          "凸字层数显示",
+          "扬声广播"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.heritagemuseum.gov.hk/sc/visit/facilities_accessibility.html",
+          "publisher": "香港文化博物馆",
+          "tier": "S1",
+          "excerpt": "地下大堂，一楼及二楼设触觉引路带及触觉平面图"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港文化博物馆",
+        "Hong Kong Heritage Museum"
+      ]
+    },
+    {
+      "id": "cdx_a238.accessibility_senior_solo.tsuen-wan-access",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "tsuen-wan-access",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荃湾大会堂｜大堂和一楼展览馆",
+      "title_en": "Tsuen Wan Town Hall — Lobby or first-floor gallery",
+      "summary_zh": "荃湾大会堂大河道正门和侧门均列无障碍斜道，大堂有自动门和无障碍询问柜台。去一楼展览馆时，请工作人员指引展览馆外的轮椅楼梯升降台。",
+      "summary_en": "Tsuen Wan Town Hall lists ramps at the Tai Ho Road main entrance and the side entrance, with automatic lobby doors and an accessible information desk. For the first-floor gallery, ask staff to direct you to the wheelchair stair lift outside the gallery.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "大堂和一楼展览馆",
+        "conditions": [
+          "荃湾大会堂 大堂和一楼展览馆"
+        ],
+        "limitations": [
+          "大厅斜道不能证明通往展览馆全程平层，升降台实际使用另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "荃湾大会堂大河道正门和侧门均列无障碍斜道，大堂有自动门和无障碍询问柜台。",
+        "去一楼展览馆时，请工作人员指引展览馆外的轮椅楼梯升降台。"
+      ],
+      "actionable_steps_en": [
+        "Tsuen Wan Town Hall lists ramps at the Tai Ho Road main entrance and the side entrance, with automatic lobby doors and an accessible information desk.",
+        "For the first-floor gallery, ask staff to direct you to the wheelchair stair lift outside the gallery."
+      ],
+      "pitfalls_or_warnings": [
+        "大厅斜道不能证明通往展览馆全程平层，升降台实际使用另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "荃湾大会堂",
+        "venue_en": "Tsuen Wan Town Hall",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "荃湾大会堂 大堂和一楼展览馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "lobby": "正门及侧门斜道",
+        "gallery": "一楼展览馆外楼梯升降台"
+      },
+      "sources": [
+        {
+          "url": "https://www.lcsd.gov.hk/sc/twth/services/disabilities.html",
+          "publisher": "香港康乐及文化事务署",
+          "tier": "S1",
+          "excerpt": "一楼展览馆外设有专供轮椅使用者使用的楼梯升降台"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "荃湾大会堂",
+        "Tsuen Wan Town Hall"
+      ]
+    },
+    {
+      "id": "cdx_a239.accessibility_senior_solo.dawanglu-project",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "dawanglu-project",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京地铁大望路站｜加装电梯期间如何求助",
+      "title_en": "Dawanglu on Beijing Metro — Asking for help during lift works",
+      "summary_zh": "北京交通部门介绍大望路站1号线计划加装三部扶梯和一部直梯，分批投入使用。轮椅出行先约爱心服务或按招援按钮。向站员核实当日可用入口和直梯。",
+      "summary_en": "Beijing describes a staged installation of three escalators and one lift on Line 1 at Dawanglu. For wheelchair travel, book assistance or use a help button. Ask station staff which entrance and lift are available today.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "加装电梯期间如何求助",
+        "conditions": [
+          "北京地铁大望路站 加装电梯期间如何求助"
+        ],
+        "limitations": [
+          "2026年10月工程信息不保证新直梯已投用或各入口可达。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京交通部门介绍大望路站1号线计划加装三部扶梯和一部直梯，分批投入使用。",
+        "轮椅出行先约爱心服务或按招援按钮。向站员核实当日可用入口和直梯。"
+      ],
+      "actionable_steps_en": [
+        "Beijing describes a staged installation of three escalators and one lift on Line 1 at Dawanglu.",
+        "For wheelchair travel, book assistance or use a help button. Ask station staff which entrance and lift are available today."
+      ],
+      "pitfalls_or_warnings": [
+        "2026年10月工程信息不保证新直梯已投用或各入口可达。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京地铁大望路站",
+        "venue_en": "Dawanglu on Beijing Metro",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京地铁大望路站 加装电梯期间如何求助",
+        "notice_date": "2026-10-31",
+        "source_dates": [
+          {
+            "notice_date": "2026-10-31",
+            "page_date": "2026-10-31"
+          },
+          {
+            "notice_date": "2026-10-31",
+            "page_date": "2026-10-31"
+          }
+        ],
+        "line": "1号线",
+        "planned_escalators": 3,
+        "planned_lifts": 1,
+        "commissioning": "逐部投用"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202610/t20261031_4926407.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "按照建成一部、投用一部的工作要求"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202610/t20261031_4926407.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "爱心预约、轮椅渡板、招援按钮"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京地铁大望路站",
+        "Dawanglu on Beijing Metro"
+      ]
+    },
+    {
+      "id": "cdx_a239.accessibility_senior_solo.huangcun-lifts",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "huangcun-lifts",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州地铁21号线黄村站｜地面到站厅看D和H口",
+      "title_en": "Huangcun on Guangzhou Metro Line 21 — Lifts at entrances D and H",
+      "summary_zh": "广州地铁21号线黄村站无障碍表在地面至站厅栏列D、H两处电梯。若一处设备故障，请站员核实另一处是否可用。站厅至站台另有电梯信息。",
+      "summary_en": "The Line 21 accessibility table for Huangcun lists lifts at D and H between street level and the concourse. If one is out of order, ask staff whether the other can be used. The concourse-to-platform lift is listed separately.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "地面到站厅看D和H口",
+        "conditions": [
+          "广州地铁21号线黄村站 地面到站厅看D和H口"
+        ],
+        "limitations": [
+          "限21号线，未保证D和H口之间地面通路或设备实时状态。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "广州地铁21号线黄村站无障碍表在地面至站厅栏列D、H两处电梯。",
+        "若一处设备故障，请站员核实另一处是否可用。站厅至站台另有电梯信息。"
+      ],
+      "actionable_steps_en": [
+        "The Line 21 accessibility table for Huangcun lists lifts at D and H between street level and the concourse.",
+        "If one is out of order, ask staff whether the other can be used. The concourse-to-platform lift is listed separately."
+      ],
+      "pitfalls_or_warnings": [
+        "限21号线，未保证D和H口之间地面通路或设备实时状态。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州地铁21号线黄村站",
+        "venue_en": "Huangcun on Guangzhou Metro Line 21",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "广州地铁21号线黄村站 地面到站厅看D和H口",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "street_lift_exits": [
+          "D",
+          "H"
+        ],
+        "platform_lift_listed": true
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/attachment/7/7792/7792275/10648239.pdf#page=14",
+          "publisher": "广州市人民政府",
+          "tier": "S1",
+          "excerpt": "轮椅及电梯无障碍设施图标；出口 D。第二组：电梯无障碍设施图标；出口 H"
+        },
+        {
+          "url": "https://www.gz.gov.cn/attachment/7/7792/7792275/10648239.pdf#page=14",
+          "publisher": "广州市人民政府",
+          "tier": "S1",
+          "excerpt": "如遇设备故障不能正常使用，请直接联系车站工作人员"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "广州地铁21号线黄村站",
+        "Huangcun on Guangzhou Metro Line 21"
+      ]
+    },
+    {
+      "id": "cdx_a239.accessibility_senior_solo.tangdong-concourse",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "tangdong-concourse",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州地铁21号线棠东站｜地面至站厅的空白栏",
+      "title_en": "Tangdong on Guangzhou Metro Line 21 — What a blank street-access entry means",
+      "summary_zh": "广州地铁指南在棠东站21号线的站厅至站台栏标出电梯，地面至站厅栏是斜线。B、D口列在盲道栏。需要无台阶出站时请先问站员实际可用路线。",
+      "summary_en": "For Tangdong on Line 21, Guangzhou’s guide marks a concourse-to-platform lift but shows a slash for street-to-concourse access. B and D are listed under tactile paths. Ask staff to confirm a step-free route to the street.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "地面至站厅的空白栏",
+        "conditions": [
+          "广州地铁21号线棠东站 地面至站厅的空白栏"
+        ],
+        "limitations": [
+          "不能把盲道标记当电梯，也不能断言地面没有其他设施。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "广州地铁指南在棠东站21号线的站厅至站台栏标出电梯，地面至站厅栏是斜线。",
+        "B、D口列在盲道栏。需要无台阶出站时请先问站员实际可用路线。"
+      ],
+      "actionable_steps_en": [
+        "For Tangdong on Line 21, Guangzhou’s guide marks a concourse-to-platform lift but shows a slash for street-to-concourse access.",
+        "B and D are listed under tactile paths. Ask staff to confirm a step-free route to the street."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把盲道标记当电梯，也不能断言地面没有其他设施。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州地铁21号线棠东站",
+        "venue_en": "Tangdong on Guangzhou Metro Line 21",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "广州地铁21号线棠东站 地面至站厅的空白栏",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "street_lift": null,
+        "platform_lift_listed": true,
+        "tactile_exits": [
+          "B",
+          "D"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/attachment/7/7792/7792275/10648239.pdf#page=14",
+          "publisher": "广州市人民政府",
+          "tier": "S1",
+          "excerpt": "棠东 Tangdong"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "street_lift"
+      ],
+      "tags": [
+        "广州地铁21号线棠东站",
+        "Tangdong on Guangzhou Metro Line 21"
+      ]
+    },
+    {
+      "id": "cdx_a240.accessibility_senior_solo.beijing-ski-lift",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "beijing-ski-lift",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京滑雪场客运索道｜监护人须一路随行",
+      "title_en": "Beijing ski lifts — Supervision on ski lifts",
+      "summary_zh": "北京市场监管部门提示，儿童乘滑雪索道须由监护人全程陪同看护。请在排队前确认能一起搭乘。出发前可按设备“一台一码”核验检验有效期、运行前检查和试运行。",
+      "summary_en": "Beijing’s market regulator advises that a guardian must accompany and supervise a child throughout a ski lift ride. Confirm you can ride together before joining the queue. Before riding, scan the equipment code to check inspection validity, pre-operation checks and the test run.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "监护人须一路随行",
+        "conditions": [
+          "北京滑雪场客运索道 监护人须一路随行"
+        ],
+        "limitations": [
+          "限北京滑雪场安全提示，未核实某台索道营业或儿童票种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京市场监管部门提示，儿童乘滑雪索道须由监护人全程陪同看护。请在排队前确认能一起搭乘。",
+        "出发前可按设备“一台一码”核验检验有效期、运行前检查和试运行。"
+      ],
+      "actionable_steps_en": [
+        "Beijing’s market regulator advises that a guardian must accompany and supervise a child throughout a ski lift ride. Confirm you can ride together before joining the queue.",
+        "Before riding, scan the equipment code to check inspection validity, pre-operation checks and the test run."
+      ],
+      "pitfalls_or_warnings": [
+        "限北京滑雪场安全提示，未核实某台索道营业或儿童票种。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京滑雪场客运索道",
+        "venue_en": "Beijing ski lifts",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京滑雪场客运索道 监护人须一路随行",
+        "notice_date": "2026-12-14",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-14",
+            "page_date": "2026-12-14"
+          }
+        ],
+        "guardian": "全程陪同",
+        "equipment_check": "一台一码"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/xw/df/art/2026/art_6c26144812f540baa1c790c389852826.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "儿童乘坐索道必须由监护人全程陪同看护"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京滑雪场客运索道",
+        "Beijing ski lifts"
+      ]
+    },
+    {
+      "id": "cdx_a240.accessibility_senior_solo.guling-child",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "guling-child",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "福州鼓岭度假区缆车｜儿童免票能否单独乘坐",
+      "title_en": "Guling cable car in Fuzhou — Free child fares and adult accompaniment",
+      "summary_zh": "福州鼓岭度假区管委会答复，身高低于1.25米的儿童乘缆车免票，但须成人陪同。另列1.25至1.4米儿童半票。带孩子同行时按现场测量核对票种和乘坐条件。",
+      "summary_en": "Guling’s management committee says children below 1.25 m ride free but must be accompanied by an adult. The reply lists half fare for the 1.25–1.4 m range. Check the measured height and riding conditions at the counter.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "儿童免票能否单独乘坐",
+        "conditions": [
+          "福州鼓岭度假区缆车 儿童免票能否单独乘坐"
+        ],
+        "limitations": [
+          "仅限鼓岭管委会答复所涉缆车，未确认1.4米端点或其他票种的单独乘坐条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "福州鼓岭度假区管委会答复，身高低于1.25米的儿童乘缆车免票，但须成人陪同。",
+        "另列1.25至1.4米儿童半票。带孩子同行时按现场测量核对票种和乘坐条件。"
+      ],
+      "actionable_steps_en": [
+        "Guling’s management committee says children below 1.25 m ride free but must be accompanied by an adult.",
+        "The reply lists half fare for the 1.25–1.4 m range. Check the measured height and riding conditions at the counter."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限鼓岭管委会答复所涉缆车，未确认1.4米端点或其他票种的单独乘坐条件。"
+      ],
+      "structured_facts": {
+        "venue_zh": "福州鼓岭度假区缆车",
+        "venue_en": "Guling cable car in Fuzhou",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "福州鼓岭度假区缆车 儿童免票能否单独乘坐",
+        "notice_date": "2026-07-28",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-28",
+            "page_date": "2026-07-28"
+          }
+        ],
+        "free_under_m": 1.25,
+        "free_requires_adult": true,
+        "half_range": "1.25–1.4米"
+      },
+      "sources": [
+        {
+          "url": "https://www.fuzhou.gov.cn/zgfzhd/znhd/fzsgllydjqglwyh/jqzx/202607/t20260728_5351263.htm",
+          "publisher": "福州市鼓岭旅游度假区管理委员会",
+          "tier": "S1",
+          "excerpt": "儿童免票但需成人陪同乘坐缆车"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "福州鼓岭度假区缆车",
+        "Guling cable car in Fuzhou"
+      ]
+    },
+    {
+      "id": "cdx_a240.accessibility_senior_solo.sightseeing-seat",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "sightseeing-seat",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "泉州景区观光车｜儿童同行与座位限制",
+      "title_en": "Sightseeing vehicles in Quanzhou — Seating on sightseeing vehicles",
+      "summary_zh": "泉州市场监管部门转发的提示要求非公路旅游观光车一人一座。带儿童时先确认座位充足。儿童和老人应有监护人陪同。上车请遵守工作人员指引，车辆未停稳前不要下车。",
+      "summary_en": "Quanzhou’s safety notice calls for one seat per person on off-road tourist vehicles. Check that there are enough seats for everyone. Children and older visitors should be accompanied by a guardian. Follow staff directions and wait until the vehicle stops before getting off.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "儿童同行与座位限制",
+        "conditions": [
+          "泉州景区观光车 儿童同行与座位限制"
+        ],
+        "limitations": [
+          "限非公路旅游观光车辆安全提示，不代表儿童票价或普通公交规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "泉州市场监管部门转发的提示要求非公路旅游观光车一人一座。带儿童时先确认座位充足。",
+        "儿童和老人应有监护人陪同。上车请遵守工作人员指引，车辆未停稳前不要下车。"
+      ],
+      "actionable_steps_en": [
+        "Quanzhou’s safety notice calls for one seat per person on off-road tourist vehicles. Check that there are enough seats for everyone.",
+        "Children and older visitors should be accompanied by a guardian. Follow staff directions and wait until the vehicle stops before getting off."
+      ],
+      "pitfalls_or_warnings": [
+        "限非公路旅游观光车辆安全提示，不代表儿童票价或普通公交规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "泉州景区观光车",
+        "venue_en": "Sightseeing vehicles in Quanzhou",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "泉州景区观光车 儿童同行与座位限制",
+        "notice_date": "2024-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2024-04-30",
+            "page_date": "2024-04-30"
+          }
+        ],
+        "seating": "一人一座",
+        "accompaniment": "老人、儿童等须监护人陪同"
+      },
+      "sources": [
+        {
+          "url": "https://scjgj.quanzhou.gov.cn/xxgk/ztzl/xfts/xfjs/202404/t20240430_3033286.htm",
+          "publisher": "泉州市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "保持一人一座，不要乘坐超员的车辆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "泉州景区观光车",
+        "Sightseeing vehicles in Quanzhou"
+      ]
+    },
+    {
+      "id": "cdx_a244.accessibility_senior_solo.museum-guide-dog",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "museum-guide-dog",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州革命博物馆｜入馆例外及参观截止",
+      "title_en": "Suzhou Revolution Museum — Guide dog exception and last entry",
+      "summary_zh": "苏州革命博物馆谢绝携带宠物入馆，导盲犬除外。到馆时向工作人员说明辅助需要。常规开放日16时停止入馆，16:30闭馆。请提前到场。",
+      "summary_en": "Suzhou Revolution Museum excludes pets but makes an exception for guide dogs. Tell staff what assistance you need. On regular opening days, last admission is at 16:00 and closing is at 16:30. Arrive before the cutoff.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "入馆例外及参观截止",
+        "conditions": [
+          "苏州革命博物馆 入馆例外及参观截止"
+        ],
+        "limitations": [
+          "限苏州革命博物馆，未列外国证件要求，临时闭馆另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "苏州革命博物馆谢绝携带宠物入馆，导盲犬除外。到馆时向工作人员说明辅助需要。",
+        "常规开放日16时停止入馆，16:30闭馆。请提前到场。"
+      ],
+      "actionable_steps_en": [
+        "Suzhou Revolution Museum excludes pets but makes an exception for guide dogs. Tell staff what assistance you need.",
+        "On regular opening days, last admission is at 16:00 and closing is at 16:30. Arrive before the cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "限苏州革命博物馆，未列外国证件要求，临时闭馆另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州革命博物馆",
+        "venue_en": "Suzhou Revolution Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏州革命博物馆 入馆例外及参观截止",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "exception": "导盲犬",
+        "last_entry": "16:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.szgmbwg.org.cn/szgmbwg/kfxx/202502/bc489d813bae4e00a1509472b12cceba.shtml",
+          "publisher": "苏州革命博物馆",
+          "tier": "S1",
+          "excerpt": "携带宠物（导盲犬除外）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州革命博物馆",
+        "Suzhou Revolution Museum"
+      ]
+    },
+    {
+      "id": "cdx_a244.accessibility_senior_solo.restaurant-food-rooms",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "restaurant-food-rooms",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港食肆｜餐厅用餐区和食物室",
+      "title_en": "Hong Kong restaurants — Dining areas and food preparation rooms",
+      "summary_zh": "香港食环署说明，导盲犬属于食肆容许狗只新限制的豁免对象。到店时可向职员说明需要的协助。食物室仍禁止狗只进入，包括食物配制空间。",
+      "summary_en": "Hong Kong’s food authority lists guide dogs as exempt from the new restrictions for dogs in restaurants. Ask staff about any assistance you need. Food preparation rooms remain off limits to dogs, including guide dogs.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "餐厅用餐区和食物室",
+        "conditions": [
+          "香港食肆 餐厅用餐区和食物室"
+        ],
+        "limitations": [
+          "仅适用于为全盲或部分失明人士导行的狗只，普通宠物另核准许。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "香港食环署说明，导盲犬属于食肆容许狗只新限制的豁免对象。到店时可向职员说明需要的协助。",
+        "食物室仍禁止狗只进入，包括食物配制空间。"
+      ],
+      "actionable_steps_en": [
+        "Hong Kong’s food authority lists guide dogs as exempt from the new restrictions for dogs in restaurants. Ask staff about any assistance you need.",
+        "Food preparation rooms remain off limits to dogs, including guide dogs."
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用于为全盲或部分失明人士导行的狗只，普通宠物另核准许。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港食肆",
+        "venue_en": "Hong Kong restaurants",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港食肆 餐厅用餐区和食物室",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "exception": "导盲犬",
+        "excluded_area": "食物室"
+      },
+      "sources": [
+        {
+          "url": "https://www.fehd.gov.hk/tc_chi/licensing/dog_restaurants/statutory_requirements.html",
+          "publisher": "香港食物环境卫生署",
+          "tier": "S1",
+          "excerpt": "為全或局部失明人士充當嚮導的狗隻（導盲犬），但仍不得進入食物室"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港食肆",
+        "Hong Kong restaurants"
+      ]
+    },
+    {
+      "id": "cdx_a244.accessibility_senior_solo.shanghai-service-dogs",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "shanghai-service-dogs",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "上海公共汽车和电车｜服务犬与普通宠物的上车限制",
+      "title_en": "Shanghai buses and trolleybuses — Service dogs on public buses",
+      "summary_zh": "上海公共汽车和电车乘坐规则第12条一般禁止携带猫狗等动物，明列导盲犬、导听犬和辅助犬等服务犬例外。若是服务犬，请向公交运营方核实识别和证明要求。",
+      "summary_en": "Shanghai’s bus and trolleybus rule generally bars cats and dogs, with exceptions for guide, hearing and other assistance dogs. For a service dog, ask the operator how it verifies status and what documentation is required.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "服务犬与普通宠物的上车限制",
+        "conditions": [
+          "上海公共汽车和电车 服务犬与普通宠物的上车限制"
+        ],
+        "limitations": [
+          "只限上海公共汽车和电车，不推及地铁或普通宠物，未列外国证明是否认可。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "上海公共汽车和电车乘坐规则第12条一般禁止携带猫狗等动物，明列导盲犬、导听犬和辅助犬等服务犬例外。",
+        "若是服务犬，请向公交运营方核实识别和证明要求。"
+      ],
+      "actionable_steps_en": [
+        "Shanghai’s bus and trolleybus rule generally bars cats and dogs, with exceptions for guide, hearing and other assistance dogs.",
+        "For a service dog, ask the operator how it verifies status and what documentation is required."
+      ],
+      "pitfalls_or_warnings": [
+        "只限上海公共汽车和电车，不推及地铁或普通宠物，未列外国证明是否认可。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海公共汽车和电车",
+        "venue_en": "Shanghai buses and trolleybuses",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "上海公共汽车和电车 服务犬与普通宠物的上车限制",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "effective_from": "2026-12-28",
+        "effective_through": "2031-12-27",
+        "exempt": [
+          "导盲犬",
+          "导听犬",
+          "辅助犬"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/2026ngfxwj/20261224/1c4836e65e0547fa8e7d89604b14b96f.html",
+          "publisher": "上海市交通委员会",
+          "tier": "S1",
+          "excerpt": "导盲犬、导听犬、辅助犬等服务犬以及军警犬除外"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "上海公共汽车和电车",
+        "Shanghai buses and trolleybuses"
+      ]
+    },
+    {
+      "id": "cdx_a244.accessibility_senior_solo.stadium-seating",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "stadium-seating",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "伊利沙伯体育馆｜观众入座协助",
+      "title_en": "Queen Elizabeth Stadium — Help finding a seat",
+      "summary_zh": "香港伊利沙伯体育馆欢迎视障人士带导盲犬参加活动或观赏节目。已有门票并需要入座协助时，可事先通过场馆查询热线安排。",
+      "summary_en": "Queen Elizabeth Stadium welcomes visitors with visual impairments and their guide dogs for events and shows. If you have a ticket and need seating assistance, arrange it in advance through the venue’s enquiry line.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "观众入座协助",
+        "conditions": [
+          "伊利沙伯体育馆 观众入座协助"
+        ],
+        "limitations": [
+          "入座协助不保证特定座位或同行宠物入内。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "香港伊利沙伯体育馆欢迎视障人士带导盲犬参加活动或观赏节目。",
+        "已有门票并需要入座协助时，可事先通过场馆查询热线安排。"
+      ],
+      "actionable_steps_en": [
+        "Queen Elizabeth Stadium welcomes visitors with visual impairments and their guide dogs for events and shows.",
+        "If you have a ticket and need seating assistance, arrange it in advance through the venue’s enquiry line."
+      ],
+      "pitfalls_or_warnings": [
+        "入座协助不保证特定座位或同行宠物入内。"
+      ],
+      "structured_facts": {
+        "venue_zh": "伊利沙伯体育馆",
+        "venue_en": "Queen Elizabeth Stadium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "伊利沙伯体育馆 观众入座协助",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "guide_dog": true,
+        "seating_help": "持票者可预先联系"
+      },
+      "sources": [
+        {
+          "url": "https://www.lcsd.gov.hk/sc/qes/aboutus/accessibility/barrierfree.html",
+          "publisher": "香港康乐及文化事务署",
+          "tier": "S1",
+          "excerpt": "持票的轮椅使用者及导盲犬使用者如需场地职员协助入座"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "伊利沙伯体育馆",
+        "Queen Elizabeth Stadium"
+      ]
+    },
+    {
+      "id": "cdx_h228.accessibility_senior_solo.canyon-companion",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "canyon_companion",
+      "cities": [
+        "nyingchi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "雅鲁藏布大峡谷｜陪护人员能否享受门票减免",
+      "title_en": "Yarlung Tsangpo Grand Canyon: admission for companions",
+      "summary_zh": "西藏景区优惠通知对政府定价或指导价游览点列残疾人免门票，重度残疾人和盲人的一名陪护人员享同等待遇。雅鲁藏布大峡谷批复明确执行该通知。",
+      "summary_en": "Tibet’s rules for government-priced or guided-price attractions provide free admission for visitors with disabilities. One companion of a blind visitor or a visitor with a severe disability receives the same concession. The Grand Canyon pricing decision applies these rules.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "雅鲁藏布大峡谷"
+        ],
+        "limitations": [
+          "原文列残疾人证或可直接识别的肢体残疾，未明确境外证明如何核验。不能将优惠扩至所有同行者或车票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向景区核对本人的证件和陪护资格。",
+        "分别问门票、观光车及体验项目。"
+      ],
+      "actionable_steps_en": [
+        "Check documentation and companion eligibility with the park.",
+        "Ask separately about admission, sightseeing transport and activities."
+      ],
+      "pitfalls_or_warnings": [
+        "原文列残疾人证或可直接识别的肢体残疾，未明确境外证明如何核验。不能将优惠扩至所有同行者或车票。"
+      ],
+      "structured_facts": {
+        "published_on": "2026-07-10",
+        "scope": "景区门票",
+        "companion_limit": 1,
+        "eligible_companions": "重度残疾人和盲人的陪护人员",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.xizang.gov.cn/zwgk/xxfb/gsgg_428/202605/t20260507_538757.html",
+          "publisher": "西藏自治区人民政府",
+          "tier": "S1",
+          "excerpt": "门票优惠通知列免票对象、一名陪护及凭证条件。"
+        },
+        {
+          "url": "https://drc.xizang.gov.cn/fgdt/jggl/202611/t20261117_567176.html",
+          "publisher": "西藏自治区发展改革委",
+          "tier": "S1",
+          "excerpt": "大峡谷票价批复明确落实自治区门票优惠通知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "companion_limit",
+        "eligible_companions"
+      ],
+      "tags": [
+        "雅鲁藏布大峡谷",
+        "陪护人员",
+        "Yarlung Tsangpo Grand Canyon",
+        "companion admission"
+      ]
+    },
+    {
+      "id": "cdx_h228.accessibility_senior_solo.platform-two-lift",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "platform_two_lift",
+      "cities": [
+        "nyingchi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "林芝火车站｜二站台乘降电梯怎样核实",
+      "title_en": "Nyingchi station: checking the lift for platform 2",
+      "summary_zh": "林芝火车站二站台启用报道提到乘降电梯和验票闸机调试，以及工作人员在关键位置引导。",
+      "summary_en": "The opening report for platform 2 at Nyingchi railway station mentions testing passenger lifts and ticket gates, with staff guiding passengers at key points.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "林芝火车站"
+        ],
+        "limitations": [
+          "启用时的设备介绍不能保证当天电梯运行、无台阶通行或轮椅尺寸适配。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问车次是否使用二站台。",
+        "出发前向铁路客服确认当天乘降电梯能否使用及从哪里进入。"
+      ],
+      "actionable_steps_en": [
+        "Ask which platform your train will use.",
+        "Confirm lift availability and the route to it with railway staff before travelling."
+      ],
+      "pitfalls_or_warnings": [
+        "启用时的设备介绍不能保证当天电梯运行、无台阶通行或轮椅尺寸适配。"
+      ],
+      "structured_facts": {
+        "published_on": "2024-01-15",
+        "platform": 2,
+        "lift_status": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xwzx_69/xydt/202401/t20240115_398719.html",
+          "publisher": "西藏自治区文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "二站台启用报道列乘降电梯、闸机调试和工作人员引导。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "platform",
+        "lift_status"
+      ],
+      "tags": [
+        "林芝火车站",
+        "二站台",
+        "乘降电梯",
+        "Nyingchi platform 2"
+      ]
+    },
+    {
+      "id": "cdx_h228.accessibility_senior_solo.rail-visual-help",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "rail_visual_help",
+      "cities": [
+        "nyingchi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "林芝站｜视障旅客怎样询问进出站接送",
+      "title_en": "Nyingchi station: assistance for travellers with visual impairments",
+      "summary_zh": "拉林铁路“三站一途·天路导航”志愿服务介绍列林芝、山南、拉萨三站提供视障旅客预约、购票协助及进出站接送。",
+      "summary_en": "The Three Stations, One Journey volunteer programme lists advance requests, ticket assistance and station escorts for visually impaired passengers at Nyingchi, Shannan and Lhasa stations.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "林芝站"
+        ],
+        "limitations": [
+          "未列预约提前量、具体会合点及外语服务，不能保证当日有人或全程陪同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前向铁路客服说明车次、日期和是否需要出站接送。",
+        "问“林芝站有天路导航志愿服务吗？在哪里会合？”"
+      ],
+      "actionable_steps_en": [
+        "Tell railway staff your train, date and whether you need an escort on arrival.",
+        "Ask whether the Tianlu Navigation volunteers can meet you at Nyingchi and where."
+      ],
+      "pitfalls_or_warnings": [
+        "未列预约提前量、具体会合点及外语服务，不能保证当日有人或全程陪同。"
+      ],
+      "structured_facts": {
+        "published_on": "2024-12-12",
+        "stations": [
+          "拉萨",
+          "山南",
+          "林芝"
+        ],
+        "scope": "视障旅客",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://toutiao.xzdw.gov.cn/ms/202412/t20241212_533797.html",
+          "publisher": "西藏头条网",
+          "tier": "S1",
+          "excerpt": "拉林铁路志愿服务项目列三站视障旅客预约和进出站接送。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "stations",
+        "scope"
+      ],
+      "tags": [
+        "林芝站",
+        "三站一途",
+        "天路导航",
+        "Nyingchi station",
+        "visual impairment"
+      ]
+    },
+    {
+      "id": "cdx_h229.accessibility_senior_solo.deqing-basketball-access",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "deqing_basketball_access",
+      "cities": [
+        "moganshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "德清三人制篮球场馆｜轮椅观众走哪条路线",
+      "title_en": "Deqing 3x3 basketball venue: wheelchair access to seating",
+      "summary_zh": "地理信息小镇的德清三人制篮球场馆在观众入口设无障碍通道。场馆介绍的观赛路线经无障碍电梯和坡道抵达残疾人观赛区。",
+      "summary_en": "Deqing’s 3x3 basketball venue in the Geographic Information Town has an accessible spectator entrance. The described route to accessible seating uses a lift and a ramp.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "德清三人制篮球场馆"
+        ],
+        "limitations": [
+          "设施介绍未列赛事票种、陪同政策或具体门号。不能直接使用运动员通道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到观众入口找无障碍通道，向场馆确认当天开放入口。",
+        "提前询问轮椅席和同行座位如何安排。"
+      ],
+      "actionable_steps_en": [
+        "Ask which accessible spectator entrance is open on the day.",
+        "Check wheelchair seating and companion arrangements before booking."
+      ],
+      "pitfalls_or_warnings": [
+        "设施介绍未列赛事票种、陪同政策或具体门号。不能直接使用运动员通道。"
+      ],
+      "structured_facts": {
+        "venue": "德清三人制篮球场馆",
+        "path": [
+          "观众入口",
+          "无障碍电梯",
+          "坡道",
+          "残疾人观赛区"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hzcl.gov.cn/NewsInfo.aspx?Type=2&nid=19098",
+          "publisher": "湖州市残疾人联合会",
+          "tier": "S1",
+          "excerpt": "德清无障碍案例列观众通道及电梯坡道至观赛区的动线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "venue",
+        "path"
+      ],
+      "tags": [
+        "德清三人制篮球场馆",
+        "地理信息小镇",
+        "Deqing 3x3 basketball",
+        "accessible seating"
+      ]
+    },
+    {
+      "id": "cdx_h229.accessibility_senior_solo.deqing-basketball-rest",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "deqing_basketball_rest",
+      "cities": [
+        "moganshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "德清三人制篮球场馆｜中场休息及无障碍厕所",
+      "title_en": "Deqing 3x3 venue: rest areas and accessible toilet",
+      "summary_zh": "德清县残联介绍该篮球场馆在观赛区等主要人员聚散处设轮椅休息区域，馆内有一间无障碍厕所。",
+      "summary_en": "Deqing’s disability federation describes wheelchair rest areas near the seating area and other gathering points, and one accessible toilet inside the 3x3 basketball venue.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "德清三人制篮球场馆"
+        ],
+        "limitations": [
+          "未列具体楼层、设备借用或当日状态，不推定每层都有。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入场后先向工作人员询问距离座位最近的休息区。",
+        "确认无障碍厕所的具体位置和可达路线。"
+      ],
+      "actionable_steps_en": [
+        "Ask staff for the nearest rest area to your seats.",
+        "Check the location of the accessible toilet and the route to it."
+      ],
+      "pitfalls_or_warnings": [
+        "未列具体楼层、设备借用或当日状态，不推定每层都有。"
+      ],
+      "structured_facts": {
+        "venue": "德清三人制篮球场馆",
+        "accessible_toilets": 1,
+        "rest_area": "观赛区等主要人员聚散场",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hzcl.gov.cn/NewsInfo.aspx?Type=2&nid=19098",
+          "publisher": "湖州市残疾人联合会",
+          "tier": "S1",
+          "excerpt": "设施说明列轮椅休息区及无障碍厕所数量。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "venue",
+        "accessible_toilets",
+        "rest_area"
+      ],
+      "tags": [
+        "德清三人制篮球场馆",
+        "无障碍厕所",
+        "Deqing basketball venue",
+        "accessible toilet"
+      ]
+    },
+    {
+      "id": "cdx_h229.accessibility_senior_solo.deqing-bus-ramp",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "deqing_bus_ramp",
+      "cities": [
+        "moganshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "德清公交｜有无障碍车也要核站台",
+      "title_en": "Deqing buses: checking the stops as well as the vehicle",
+      "summary_zh": "德清县残联介绍当地投用无障碍公交车，并改造部分公交站台。改造站台增设坡道、轮椅席位标志及盲道衔接。",
+      "summary_en": "Deqing’s disability federation reports accessible buses and upgrades to some stops. The upgraded stops include ramps, wheelchair signs and connections to tactile paving.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "德清公交"
+        ],
+        "limitations": [
+          "报道未列逐站清单，不能保证全线无障碍或每班均有适配车辆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向公交运营方说明上车站、下车站及方向。",
+        "分别询问这班车能否接载轮椅和两端站台是否与车门衔接。"
+      ],
+      "actionable_steps_en": [
+        "Tell the operator your boarding stop, destination and direction.",
+        "Ask about wheelchair boarding on the specific bus and access at both stops."
+      ],
+      "pitfalls_or_warnings": [
+        "报道未列逐站清单，不能保证全线无障碍或每班均有适配车辆。"
+      ],
+      "structured_facts": {
+        "scope": "德清县改造站台",
+        "features": [
+          "坡道",
+          "轮椅席位标志",
+          "盲道衔接"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hzcl.gov.cn/NewsInfo.aspx?nid=14183&type=2",
+          "publisher": "湖州市残疾人联合会",
+          "tier": "S1",
+          "excerpt": "德清公交站台改造报道列坡道、盲道和轮椅标识，并说明部分站台衔接问题。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "features"
+      ],
+      "tags": [
+        "德清公交",
+        "无障碍",
+        "Deqing bus",
+        "wheelchair boarding"
+      ]
+    },
+    {
+      "id": "cdx_h230.accessibility_senior_solo.xushui-access",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "xushui_access",
+      "cities": [
+        "baoding"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "徐水服务区｜临时轮椅要在哪里问",
+      "title_en": "Xushui service area: asking about a wheelchair during a road trip",
+      "summary_zh": "河北文旅厅介绍京港澳高速徐水服务区配有轮椅。徐水区残联的辅具发放另属助残活动，不能当作旅客临时借用点。",
+      "summary_en": "Hebei’s tourism authority lists wheelchairs at Xushui service area on the Beijing–Hong Kong–Macao Expressway. The district disability federation’s equipment distribution programme is separate from visitor loans.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "徐水服务区"
+        ],
+        "limitations": [
+          "没有公开借还时段、押金或两侧配置详情，不保证即时可借。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问所在行驶方向的服务区工作人员是否有轮椅可用。",
+        "确认借用位置、归还和通行路线。"
+      ],
+      "actionable_steps_en": [
+        "Ask service-area staff on your side of the expressway whether a wheelchair is available.",
+        "Confirm collection, return and access routes."
+      ],
+      "pitfalls_or_warnings": [
+        "没有公开借还时段、押金或两侧配置详情，不保证即时可借。"
+      ],
+      "structured_facts": {
+        "published_on": "2026-08-31",
+        "location": "京港澳高速徐水服务区",
+        "equipment": "轮椅",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whly.hebei.gov.cn/c/2026-08-31/586247.html",
+          "publisher": "河北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "徐水服务区升级介绍列轮椅等便民设施。"
+        },
+        {
+          "url": "https://www.xushui.gov.cn/xw/xsxw/875871655592005.html",
+          "publisher": "保定市徐水区人民政府",
+          "tier": "S1",
+          "excerpt": "区残联辅具发放活动面向残疾人家庭，属于另一项服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "location",
+        "equipment"
+      ],
+      "tags": [
+        "徐水服务区",
+        "京港澳高速",
+        "Xushui service area",
+        "wheelchair"
+      ]
+    },
+    {
+      "id": "cdx_h230.accessibility_senior_solo.xushui-rest-stop",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "xushui_rest_stop",
+      "cities": [
+        "baoding"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "京港澳高速徐水服务区｜热水与手机充电",
+      "title_en": "Xushui service area: hot water and phone charging",
+      "summary_zh": "京港澳高速徐水服务区升级报道列16个开水龙头、免费充电插座和74个新能源车充电车位。",
+      "summary_en": "An upgrade report for Xushui service area lists 16 hot-water taps, free charging sockets and 74 electric-vehicle charging bays.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "京港澳高速徐水服务区"
+        ],
+        "limitations": [
+          "未核具体楼层、双向分布或连续无障碍动线，免费插座不代表车辆充电免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "给手机充电先问休息区附近的插座位置。",
+        "需要热水时询问开水点和无台阶路线。"
+      ],
+      "actionable_steps_en": [
+        "Ask where the phone charging sockets are near the rest area.",
+        "For hot water, ask for the nearest tap and a step-free route."
+      ],
+      "pitfalls_or_warnings": [
+        "未核具体楼层、双向分布或连续无障碍动线，免费插座不代表车辆充电免费。"
+      ],
+      "structured_facts": {
+        "published_on": "2026-08-31",
+        "hot_water_taps": 16,
+        "free_sockets": true,
+        "ev_bays": 74,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whly.hebei.gov.cn/c/2026-08-31/586247.html",
+          "publisher": "河北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "服务区设施介绍将开水龙头、免费插座和新能源车充电车位分别列明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hot_water_taps",
+        "free_sockets",
+        "ev_bays"
+      ],
+      "tags": [
+        "徐水服务区",
+        "免费充电",
+        "热水",
+        "Xushui rest stop",
+        "charging sockets"
+      ]
+    },
+    {
+      "id": "cdx_h231.accessibility_senior_solo.botanical-west-gate",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "botanical_west_gate",
+      "cities": [
+        "zibo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "淄博市植物园｜轮椅打气找西门",
+      "title_en": "Zibo Botanical Garden: wheelchair help at the west gate",
+      "summary_zh": "淄博市城市管理局介绍，植物园西门学雷锋志愿服务站的日常便民项目有打气筒和轮椅。园方也有帮助游客给轮椅充气的实例。",
+      "summary_en": "Zibo’s urban management department lists a pump and wheelchairs at the volunteer station by the botanical garden’s west gate. Staff have previously helped a visitor inflate a wheelchair tyre.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "淄博市植物园"
+        ],
+        "limitations": [
+          "未确认服务时段、轮椅借用条件或全园无障碍路线，不等于提供维修。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员问“西门学雷锋志愿服务站怎么走？有打气筒吗？”",
+        "先核实接口和设备使用方法。"
+      ],
+      "actionable_steps_en": [
+        "Ask how to reach the volunteer station at the west gate and whether a pump is available.",
+        "Check the valve type and how to use the equipment."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认服务时段、轮椅借用条件或全园无障碍路线，不等于提供维修。"
+      ],
+      "structured_facts": {
+        "published_on": "2025-08-15",
+        "gate": "西门",
+        "service": "学雷锋志愿服务站",
+        "equipment": [
+          "轮椅",
+          "打气筒"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://cg.zibo.gov.cn/art/2025/8/15/art_410_2943743.html",
+          "publisher": "淄博市城市管理局",
+          "tier": "S1",
+          "excerpt": "园区服务介绍列西门站点设备及轮椅充气实例。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "gate",
+        "service",
+        "equipment"
+      ],
+      "tags": [
+        "淄博市植物园",
+        "西门",
+        "Zibo Botanical Garden",
+        "wheelchair pump"
+      ]
+    },
+    {
+      "id": "cdx_h231.accessibility_senior_solo.senior-outpatient-desk",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "senior_outpatient_desk",
+      "cities": [
+        "zibo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "淄博市中心医院｜长者到门诊先问哪个服务点",
+      "title_en": "Zibo Central Hospital: where older visitors can ask for help",
+      "summary_zh": "淄博市卫健委介绍，市中心医院新时代文明实践站列轮椅、老花镜等服务；门诊综合服务中心处理咨询、报销及病历打印等事务。",
+      "summary_en": "Zibo’s health authority lists wheelchairs and reading glasses at the hospital’s volunteer service station, 新时代文明实践站. The outpatient service centre handles enquiries, reimbursement questions and printouts of medical records.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "淄博市中心医院"
+        ],
+        "limitations": [
+          "仅为服务分工说明，未列院区楼层、借还手续或外语接待。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认所在院区，请工作人员指引至所需服务点。",
+        "如需轮椅，先问是否有设备及归还位置。"
+      ],
+      "actionable_steps_en": [
+        "Confirm your campus and ask staff for the relevant service desk.",
+        "If you need a wheelchair, ask whether one is available and where to return it."
+      ],
+      "pitfalls_or_warnings": [
+        "仅为服务分工说明，未列院区楼层、借还手续或外语接待。"
+      ],
+      "structured_facts": {
+        "published_on": "2024-10-24",
+        "assist": "新时代文明实践站",
+        "admin": "门诊综合服务中心",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://ws.zibo.gov.cn/art/2024/10/24/art_815_2868278.html",
+          "publisher": "淄博市卫生健康委员会",
+          "tier": "S1",
+          "excerpt": "老年友善医院介绍分列辅助设备与门诊综合事务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "assist",
+        "admin"
+      ],
+      "tags": [
+        "淄博市中心医院",
+        "门诊综合服务中心",
+        "Zibo Central Hospital",
+        "wheelchair"
+      ]
+    },
+    {
+      "id": "cdx_r228.accessibility_senior_solo.tiansheng-family",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "亲子设施",
+      "tags": [
+        "亲子设施",
+        "天生桥带婴儿游客",
+        "第三卫生间"
+      ],
+      "cities": [
+        "shennongjia"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "神农架天生桥入口附近的婴儿护理台",
+      "title_en": "Baby changing facilities at Tianshengqiao in Shennongjia",
+      "summary_zh": "湖北文旅厅曾介绍，天生桥景区入口右侧的第三卫生间设婴儿护理台及儿童马桶。",
+      "summary_en": "Hubei’s tourism department described a family restroom to the right of the Tianshengqiao entrance with a baby changing table and child-sized toilet.",
+      "applicability": {
+        "who": "天生桥带婴儿游客",
+        "when": "神农架天生桥入口附近的婴儿护理台",
+        "conditions": [
+          "湖北文旅厅曾介绍，天生桥景区入口右侧的第三卫生间设婴儿护理台及儿童马桶。"
+        ],
+        "limitations": [
+          "2020年设施记录仅作找路参考，未确认当前开放、独立哺乳室或全程无障碍。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到入口先问第三卫生间是否开放，确认设施能否使用。",
+        "「请问入口右侧的第三卫生间现在能给宝宝换尿布吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask at the entrance whether the family restroom is open and the equipment usable.",
+        "“Is the changing table in the family restroom to the right of the entrance available?”"
+      ],
+      "pitfalls_or_warnings": [
+        "2020年设施记录仅作找路参考，未确认当前开放、独立哺乳室或全程无障碍。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "入口右侧的第三卫生间曾设婴儿护理台和儿童马桶",
+        "procedure": "仅是历史设施线索，需确认当日可用性"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/bmdt/xydt/202009/t20200916_2910039.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "2020年湖北文旅厅报道天生桥入口右侧第三卫生间内有婴儿护理台和儿童马桶。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r229.accessibility_senior_solo.laolongtou-wheelchair",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "轮椅路线",
+      "tags": [
+        "轮椅路线",
+        "山海关老龙头轮椅游客",
+        "助残活动"
+      ],
+      "cities": [
+        "qinhuangdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "秦皇岛老龙头轮椅登顶活动与日常通道",
+      "title_en": "Wheelchair access at Laolongtou outside organized events",
+      "summary_zh": "2015年秦皇岛老龙头的轮椅登顶记录来自全国助残日公益活动，参加者有志愿者协助。",
+      "summary_en": "The 2015 wheelchair ascent at Laolongtou in Qinhuangdao was an organized disability inclusion event with volunteer assistance.",
+      "applicability": {
+        "who": "山海关老龙头轮椅游客",
+        "when": "秦皇岛老龙头轮椅登顶活动与日常通道",
+        "conditions": [
+          "2015年秦皇岛老龙头的轮椅登顶记录来自全国助残日公益活动，参加者有志愿者协助。"
+        ],
+        "limitations": [
+          "公益活动不能证明日常通道全程无障碍或现场有人协助。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通到访前请向老龙头景区确认无台阶入口、可到达的观景点和是否需预约协助。",
+        "「我使用轮椅，今天不用走台阶能到哪个观景点？」"
+      ],
+      "actionable_steps_en": [
+        "For a regular visit, ask Laolongtou about step-free entrances, reachable viewpoints and whether assistance needs booking.",
+        "“Which viewpoints can I reach today without stairs in a wheelchair?”"
+      ],
+      "pitfalls_or_warnings": [
+        "公益活动不能证明日常通道全程无障碍或现场有人协助。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "照片可能对应有志愿者协助的公益活动",
+        "procedure": "不能据活动推定日常独自通行，须核无台阶路线与协助安排"
+      },
+      "sources": [
+        {
+          "url": "https://www.zyshgzb.gov.cn/n1/2025/0704/c460716-40514887.html",
+          "publisher": "中共中央社会工作部",
+          "tier": "S1",
+          "excerpt": "2025年报道回顾2015年全国助残日轮椅使用者在志愿者协助下登顶老龙头的公益活动。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r230.accessibility_senior_solo.garden-chair",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "轮椅协助",
+      "tags": [
+        "轮椅协助",
+        "中澳友谊花园访客",
+        "湛江市游客服务中心"
+      ],
+      "cities": [
+        "zhanjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "湛江中澳友谊花园游客服务中心的轮椅",
+      "title_en": "Wheelchairs at Zhanjiang’s China–Australia Friendship Garden",
+      "summary_zh": "中澳友谊花园内的湛江市游客服务中心升级后设无障碍通道，配备轻便折叠轮椅。",
+      "summary_en": "The visitor centre at Zhanjiang’s China–Australia Friendship Garden has an accessible passage and lightweight folding wheelchairs.",
+      "applicability": {
+        "who": "中澳友谊花园访客",
+        "when": "湛江中澳友谊花园游客服务中心的轮椅",
+        "conditions": [
+          "中澳友谊花园内的湛江市游客服务中心升级后设无障碍通道，配备轻便折叠轮椅。"
+        ],
+        "limitations": [
+          "只证实中心设施，未列借用手续、费用、库存及全园通行情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向中心确认轮椅是否可借及可通行的园内路线。",
+        "「这里有可用的轮椅吗？哪些园路可以走？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the centre whether a chair is available to borrow and which paths are accessible.",
+        "“Is a wheelchair available? Which garden paths can I use?”"
+      ],
+      "pitfalls_or_warnings": [
+        "只证实中心设施，未列借用手续、费用、库存及全园通行情况。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "园内游客服务中心配有折叠轮椅和无障碍通道",
+        "procedure": "借用条件及全园路线另核"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhanjiang.gov.cn/bmsd/content/post_2134347.html",
+          "publisher": "湛江市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "2025年12月中心改造报道列无障碍通道和轻便折叠轮椅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r230.accessibility_senior_solo.garden-nursery",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "母婴室",
+      "tags": [
+        "母婴室",
+        "湛江市游客服务中心家庭访客",
+        "中澳友谊花园"
+      ],
+      "cities": [
+        "zhanjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "湛江市游客服务中心的母婴室在哪里",
+      "title_en": "Baby care at Zhanjiang’s visitor centre",
+      "summary_zh": "中澳友谊花园内的湛江市游客服务中心设母婴室，配备婴儿护理台、换尿布设施和座椅。",
+      "summary_en": "The Zhanjiang visitor centre in China–Australia Friendship Garden has a baby care room with a changing station and seats.",
+      "applicability": {
+        "who": "湛江市游客服务中心家庭访客",
+        "when": "湛江市游客服务中心的母婴室在哪里",
+        "conditions": [
+          "中澳友谊花园内的湛江市游客服务中心设母婴室，配备婴儿护理台、换尿布设施和座椅。"
+        ],
+        "limitations": [
+          "未公布开放时段、用品供应或其他公园设施。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "沿园内指示牌找游客服务中心，询问母婴室是否开放。",
+        "「带宝宝换尿布，母婴室在什么位置？」"
+      ],
+      "actionable_steps_en": [
+        "Follow signs to the visitor centre and ask whether the room is open.",
+        "“Where is the baby changing room?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未公布开放时段、用品供应或其他公园设施。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "园内游客服务中心有母婴室",
+        "procedure": "有婴儿护理台、换尿布设施和座椅，开放另核"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhanjiang.gov.cn/bmsd/content/post_2134347.html",
+          "publisher": "湛江市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "中澳友谊花园内游客中心新增母婴室、护理台、换尿布设施和座椅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r230.accessibility_senior_solo.wuchuan-belt",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "行李协助",
+      "tags": [
+        "行李协助",
+        "湛江吴川机场特殊旅客",
+        "行李提取大厅"
+      ],
+      "cities": [
+        "zhanjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "湛江吴川机场到达后提取行李的协助",
+      "title_en": "Baggage collection assistance at Zhanjiang Wuchuan Airport",
+      "summary_zh": "广东省机场管理集团曾介绍，湛江吴川机场行查员可在行李提取大厅协助有需要的特殊旅客取行李。",
+      "summary_en": "Guangdong Airport Group described assistance from baggage service staff in the reclaim hall at Zhanjiang Wuchuan Airport for passengers needing extra help.",
+      "applicability": {
+        "who": "湛江吴川机场特殊旅客",
+        "when": "湛江吴川机场到达后提取行李的协助",
+        "conditions": [
+          "广东省机场管理集团曾介绍，湛江吴川机场行查员可在行李提取大厅协助有需要的特殊旅客取行李。"
+        ],
+        "limitations": [
+          "旧服务介绍未明确预约、费用或行李送到车上及离开机场后的服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到达前向航司确认安排，抵达后在行李提取大厅向工作人员说明所需帮助。",
+        "「我不方便提重物，可以请行查员帮忙取行李吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check arrangements with your airline before arrival and tell staff in baggage reclaim what help you need.",
+        "“Could a baggage service officer help me lift my suitcase?”"
+      ],
+      "pitfalls_or_warnings": [
+        "旧服务介绍未明确预约、费用或行李送到车上及离开机场后的服务。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "行李提取大厅可询问行查员协助取行李",
+        "procedure": "不保证送到车上，先核当班安排"
+      },
+      "sources": [
+        {
+          "url": "https://www.gdairport.com/xwzx/content/mpost_128.html",
+          "publisher": "广东省机场管理集团有限公司",
+          "tier": "S1",
+          "excerpt": "机场集团春风服务介绍吴川机场行查员在行李提取大厅帮助有需要的特殊旅客提取行李。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r231.accessibility_senior_solo.guanyin-senior",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "老人门票",
+      "tags": [
+        "老人门票",
+        "庐山观音桥老年游客",
+        "高龄免票"
+      ],
+      "cities": [
+        "jiujiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "庐山观音桥的老年免票年龄界线",
+      "title_en": "Senior admission at Lushan’s Guanyin Bridge",
+      "summary_zh": "庐山市发改委发布的观音桥景区门票通知列明，满70周岁的老年人免门票。",
+      "summary_en": "Lushan City’s Guanyin Bridge notice lists free admission for people aged 70 and over.",
+      "applicability": {
+        "who": "庐山观音桥老年游客",
+        "when": "庐山观音桥的老年免票年龄界线",
+        "conditions": [
+          "庐山市发改委发布的观音桥景区门票通知列明，满70周岁的老年人免门票。"
+        ],
+        "limitations": [
+          "只指观音桥入场门票，未说明外籍证件适用性或交通费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "比对到访日年龄和售票处当日公示，问清可接受的年龄证明。",
+        "「我已满70岁，能用护照证明年龄吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the posted terms on your visit date and ask which proof of age is accepted.",
+        "“I’m 70. Can I show my passport as proof of age?”"
+      ],
+      "pitfalls_or_warnings": [
+        "只指观音桥入场门票，未说明外籍证件适用性或交通费用。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "观音桥门票免票年龄含满70周岁",
+        "procedure": "通知未确定护照核验，须问售票处"
+      },
+      "sources": [
+        {
+          "url": "https://www.lushan.gov.cn/bmxzxxgk/bumeng/fgw/fdzdgknr_194951/zcwj/202406/t20240617_6582767.html",
+          "publisher": "庐山市发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "观音桥景区价格通知列七十周岁及以上老年人免收门票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r231.accessibility_senior_solo.lushan-slope",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "轮椅协助",
+      "tags": [
+        "轮椅协助",
+        "庐山景区轮椅游客",
+        "仙人洞",
+        "花径"
+      ],
+      "cities": [
+        "jiujiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "庐山仙人洞到花径的轮椅上坡与临时协助",
+      "title_en": "Wheelchair assistance between Xianrendong and Huajing on Lushan",
+      "summary_zh": "庐山市报道记录仙人洞至花径途中有上坡，景区管理服务人员曾临时接送轮椅游客到西线卡口停车场。",
+      "summary_en": "Lushan City describes an uphill section between Xianrendong and Huajing where staff once helped a wheelchair user reach the West Line checkpoint car park.",
+      "applicability": {
+        "who": "庐山景区轮椅游客",
+        "when": "庐山仙人洞到花径的轮椅上坡与临时协助",
+        "conditions": [
+          "庐山市报道记录仙人洞至花径途中有上坡，景区管理服务人员曾临时接送轮椅游客到西线卡口停车场。"
+        ],
+        "limitations": [
+          "个案不代表固定接驳、免费预约或全程可通行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问景管人员有没有适合轮椅的路线或可安排的协助。",
+        "「这段路有上坡，轮椅怎么走比较合适？」"
+      ],
+      "actionable_steps_en": [
+        "Ask staff in advance about an accessible route or available assistance.",
+        "“How can I get past this uphill section with a wheelchair?”"
+      ],
+      "pitfalls_or_warnings": [
+        "个案不代表固定接驳、免费预约或全程可通行。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "有上坡及临时协助到西线卡口停车场的案例",
+        "procedure": "先确认路线和当日协助，不能把个案当班车"
+      },
+      "sources": [
+        {
+          "url": "https://www.lushan.gov.cn/zwzx_194686/lsyw/t_7243736.html",
+          "publisher": "庐山市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年5月报道描述仙人洞到花径上坡处的轮椅游客曾获景管人员协助送至西线卡口停车场。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_t228.accessibility_senior_solo.tanziling_chair",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "accessible_entry",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "三峡大坝坛子岭，急用轮椅能否当常规租借",
+      "title_en": "Wheelchair assistance at Tanziling",
+      "summary_zh": "三峡集团2020年现场记录将急用轮椅定位在坛子岭问询处旁急救站门口。另有管理员在旅游区电梯入口协助游客上行的记录。",
+      "summary_en": "A 2020 operator report places an emergency wheelchair by the first-aid station next to the Tanziling information desk. It also describes staff helping visitors at a lift entrance.",
+      "applicability": {
+        "who": "坛子岭旅客",
+        "when": "三峡大坝坛子岭，急用轮椅能否当常规租借",
+        "conditions": [
+          "三峡集团2020年现场记录将急用轮椅定位在坛子岭问询处旁急救站门口"
+        ],
+        "limitations": [
+          "急用设备不等于租赁服务，不能保证仍在原位、全程无障碍或有陪同"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前询问坛子岭能否预约常规轮椅",
+        "确认从入口到观景点的可通行路线"
+      ],
+      "actionable_steps_en": [
+        "Ask Tanziling about booking a wheelchair for regular use",
+        "Check the accessible route to the lookout"
+      ],
+      "pitfalls_or_warnings": [
+        "急用设备不等于租赁服务，不能保证仍在原位、全程无障碍或有陪同"
+      ],
+      "structured_facts": {
+        "scope": "三峡集团2020年现场记录将急用轮椅定位在坛子岭问询处旁急救站门口",
+        "rule": "另有管理员在旅游区电梯入口协助游客上行的记录",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ctg.com.cn/sxjt/xwzx55/zhxw23/2024081106011634613/index.html",
+          "publisher": "中国三峡集团",
+          "tier": "S1",
+          "excerpt": "三峡集团2020年现场记录将急用轮椅定位在坛子岭问询处旁急救站门口。另有管理员在旅游区电梯入口协助游客上行的记录。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "坛子岭",
+        "三峡大坝",
+        "Tanziling"
+      ]
+    },
+    {
+      "id": "cdx_t243.accessibility_senior_solo.hkg_stroller",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "mobility_delivery",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场禁区免费推车和付费租车怎么区分",
+      "title_en": "Hong Kong airport stroller options",
+      "summary_zh": "香港机场列禁区内带行李空间的婴儿推车免费使用且无需预约。通过航空公司或ALLWAYS安排的婴儿车租用另收费。",
+      "summary_en": "Hong Kong airport lists free infant strollers with baggage space in the restricted area without a reservation. Hire arranged through an airline or ALLWAYS is a separate paid service.",
+      "applicability": {
+        "who": "香港国际机场旅客",
+        "when": "香港机场禁区免费推车和付费租车怎么区分",
+        "conditions": [
+          "香港机场列禁区内带行李空间的婴儿推车免费使用且无需预约"
+        ],
+        "limitations": [
+          "不能保证随时有车、跨区使用或在机门归还"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在禁区问可用推车位置",
+        "先问归还点及登机前交还方式"
+      ],
+      "actionable_steps_en": [
+        "Ask where free strollers are available airside",
+        "Check where to return one before boarding"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证随时有车、跨区使用或在机门归还"
+      ],
+      "structured_facts": {
+        "scope": "香港机场列禁区内带行李空间的婴儿推车免费使用且无需预约",
+        "rule": "通过航空公司或ALLWAYS安排的婴儿车租用另收费",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/infant-stroller-and-baby-stroller",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "香港机场列禁区内带行李空间的婴儿推车免费使用且无需预约。通过航空公司或ALLWAYS安排的婴儿车租用另收费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "香港国际机场",
+        "婴儿车",
+        "HKIA"
+      ]
+    }
+  ]
+}

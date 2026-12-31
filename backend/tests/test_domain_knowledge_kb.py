@@ -28,29 +28,29 @@ INDEX_PATH = DOMAINS_ROOT / 'index.v1.json'
 DOCKERFILE_PATH = REPO_ROOT / 'deploy' / 'Dockerfile'
 
 EXPECTED_DOMAIN_COUNTS = {
-    'accessibility-senior-and-solo-travel': 164,
-    'attractions-booking-master': 277,
-    'care-and-wellness': 125,
+    'accessibility-senior-and-solo-travel': 301,
+    'attractions-booking-master': 463,
+    'care-and-wellness': 137,
     'community-and-pitfalls': 81,
     'corridors-and-decisions': 107,
-    'events-cruise-gba': 106,
-    'experiences-nightlife-family': 159,
-    'food-and-allergens': 311,
-    'living-and-expat-ops': 499,
-    'payments-tax-refund-and-shopping': 261,
-    'policies-and-safety': 156,
-    'services-and-channels': 335,
-    'sourcing-and-trade-fairs': 97,
-    'transit-hubs-and-ports-240h': 74,
-    'transport': 281,
-    'winter-ski-and-outdoor': 109,
+    'events-cruise-gba': 108,
+    'experiences-nightlife-family': 197,
+    'food-and-allergens': 613,
+    'living-and-expat-ops': 575,
+    'payments-tax-refund-and-shopping': 439,
+    'policies-and-safety': 205,
+    'services-and-channels': 522,
+    'sourcing-and-trade-fairs': 96,
+    'transit-hubs-and-ports-240h': 83,
+    'transport': 605,
+    'winter-ski-and-outdoor': 144,
 }
 EXPECTED_TOTAL_DOMAINS = 16
-EXPECTED_TOTAL_FILES = 216
-EXPECTED_TOTAL_ENTRIES = 3142
-EXPECTED_OFFICIAL_FACT_COUNT = 2939
-EXPECTED_COMMUNITY_EXPERIENCE_COUNT = 203
-EXPECTED_SOURCE_TIER_COUNTS = {'S1': 2865, 'S2': 74, 'S3': 203}
+EXPECTED_TOTAL_FILES = 441
+EXPECTED_TOTAL_ENTRIES = 4676
+EXPECTED_OFFICIAL_FACT_COUNT = 4328
+EXPECTED_COMMUNITY_EXPERIENCE_COUNT = 348
+EXPECTED_SOURCE_TIER_COUNTS = {'S1': 4259, 'S2': 69, 'S3': 348}
 
 
 def _load_domainlib():
@@ -624,9 +624,9 @@ def test_domain_city_region_and_exact_tags_filtering():
     assert len(care_by_dir) == EXPECTED_DOMAIN_COUNTS['care-and-wellness']
     assert [e['id'] for e in care_by_dir] == [e['id'] for e in care_by_code]
 
-    booking_by_dir = dk.search_domain_entries(domain='attractions-booking-master', limit=500, as_of='2026-12-29')
-    booking_by_code = dk.search_domain_entries(domain='booking_rules', limit=500, as_of='2026-12-29')
-    assert len(booking_by_dir) == 279  # 277 in attractions-booking-master + 2 booking_rules entries in events-cruise-gba
+    booking_by_dir = dk.search_domain_entries(domain='attractions-booking-master', limit=1000, as_of='2026-12-29')
+    booking_by_code = dk.search_domain_entries(domain='booking_rules', limit=1000, as_of='2026-12-29')
+    assert len(booking_by_dir) == 465  # 463 in attractions-booking-master + 2 booking_rules entries in events-cruise-gba
     assert [e['id'] for e in booking_by_dir] == [e['id'] for e in booking_by_code]
     assert all(e['domain'] == 'booking_rules' for e in booking_by_code)
 
@@ -749,8 +749,8 @@ def test_domain_city_region_and_exact_tags_filtering():
 
 
 def test_evidence_level_honesty_and_authority_ranking():
-    # Mixed food-and-allergens domain (311 entries) sorts official_fact before community_experience.
-    mixed = dk.search_domain_entries(domain='food-and-allergens', limit=500, as_of='2026-12-29')
+    # Mixed food-and-allergens domain (613 entries) sorts official_fact before community_experience.
+    mixed = dk.search_domain_entries(domain='food-and-allergens', limit=1000, as_of='2026-12-29')
     assert len(mixed) == EXPECTED_DOMAIN_COUNTS['food-and-allergens']
     levels = [e['evidence_level'] for e in mixed]
     first_community = levels.index('community_experience')
@@ -791,12 +791,12 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
     with pytest.raises(dk.DomainKnowledgeError, match='timezone_aware_datetime_required'):
         dk.get_entry_by_id('care.hospital.beijing-pumch-ims', as_of=datetime(2027, 1, 28, 12, 0))
 
-    # Just before earliest Shanghai expiry midnight (2026-12-31 15:59Z == 2026-12-31 23:59+08:00): zero expired!
+    # Just before Shanghai midnight (2026-12-31 15:59Z == 2026-12-31 23:59+08:00): zero entries expired yet.
     before_jan1_utc = datetime(2026, 12, 31, 15, 59, tzinfo=timezone.utc)
     active_before_jan1 = dk.search_domain_entries(include_expired=False, as_of=before_jan1_utc, limit=dk.MAX_LIMIT)
     assert len(active_before_jan1) == EXPECTED_TOTAL_ENTRIES
 
-    # Across Shanghai midnight to 2027-01-01: Laoshan peak-season zone quota expires first.
+    # Across Shanghai midnight to 2027-01-01: 5 entries expire (incl. Zhongwei Dec-31 voucher promo).
     jan1_utc = datetime(2026, 12, 31, 16, 30, tzinfo=timezone.utc)
     jan1_sh = datetime(2027, 1, 1, 0, 30, tzinfo=ZoneInfo('Asia/Shanghai'))
     res_jan1_utc = dk.search_domain_entries(include_expired=True, as_of=jan1_utc, limit=dk.MAX_LIMIT)
@@ -807,7 +807,9 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
     assert [e['id'] for e in res_jan1_utc if e['is_expired']] == [
         'cdx_a3.booking_rules.laoshan-zone-quota',
         'cdx_a7.corridors_decisions.jinshan-shuttle',
+        'cdx_f227.services_channels.ticket-voucher',
         'cdx_t9.transport.hgh-yiwu-december',
+        'community_pitfalls.payment.200-rmb-threshold-and-3-percent-fee',
     ]
 
     # Across Shanghai midnight to 2027-01-22: Xiamen Gaoqi->Xiang'an relocation alert newly expires (7 -> 8).
@@ -834,7 +836,7 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
         (e['id'], e['is_expired'], e['as_of']) for e in mid_sh
     ]
     expired_on_jan28 = [e for e in mid_utc if e['is_expired']]
-    assert len(expired_on_jan28) == 328
+    assert len(expired_on_jan28) == 338
     assert all(e['as_of'] == '2027-01-28' and e['expires_on'] <= '2027-01-28' for e in expired_on_jan28)
 
     # Far future: all entries expired; include_expired=False returns empty.

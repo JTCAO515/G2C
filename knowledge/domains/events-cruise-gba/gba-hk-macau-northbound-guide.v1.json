@@ -454,19 +454,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "港珠澳大桥24小时通关与“金巴”穿梭巴士票价班次实操",
       "title_en": "Hong Kong–Zhuhai–Macao Bridge (HZMB): 24-Hour Clearance & 'Golden Bus' Shuttle Operations",
-      "summary_zh": "港珠澳大桥香港口岸与珠海公路口岸/澳门口岸之间开行24小时全天候穿梭巴士（俗称“金巴”），是往返香港（尤其香港国际机场、东涌、大屿山）与珠海、澳门及粤西（中山/江门/佛山）的最高频全天候通道。日间（06:00–23:59）约每5–10分钟一班，成人票价HK$65；夜间（00:00–05:59）约每15–30分钟一班，票价HK$70。港珠澳大桥珠海公路口岸亦自2025年11月5日起纳入240小时过境免签适用口岸。",
-      "summary_en": "Operating 24/7 across the Hong Kong–Zhuhai–Macao Bridge, the 'Golden Bus' shuttle links the HZMB Hong Kong Port (adjacent to HKIA and Tung Chung) with both Zhuhai Port and Macao Port around the clock. Buses depart every 5–10 minutes during daytime (06:00–23:59, HK$65 adult) and every 15–30 minutes overnight (00:00–05:59, HK$70 adult). Since November 5, 2025, the HZMB Zhuhai Port is also an official entry port for China's 240-hour visa-free transit scheme.",
+      "summary_zh": "港珠澳大桥穿梭巴士连接香港口岸与珠海、澳门口岸，24小时运营。成人票日间06:00至23:59为65港元，夜间00:00至05:59为70港元。班距按方向和时段查询。珠海往香港08:00至21:59约15至20分钟一班，香港往珠海08:00至23:59约5至10分钟一班。珠海公路口岸自2025年11月5日起纳入240小时过境免签适用口岸。",
+      "summary_en": "HZMB shuttles run around the clock between Hong Kong and Zhuhai or Macao. Adult fares are HKD 65 from 06:00 to 23:59 and HKD 70 from 00:00 to 05:59. From Zhuhai to Hong Kong, buses run every 15–20 minutes from 08:00 to 21:59. From Hong Kong to Zhuhai, they run every 5–10 minutes from 08:00 to 23:59. Zhuhai Port joined the 240-hour transit scheme on November 5, 2025.",
       "applicability": {
         "who": "往返香港（含香港机场落地直奔珠海/澳门）与珠海、澳门的各类旅客",
-        "when": "全年24小时运行（强台风8号或以上风球期间可能临时停运）",
+        "when": "通常24小时运行，遇恶劣天气查运营方公告。",
         "conditions": [
           "香港口岸与珠海/澳门口岸分别独立购票及排队，务必认清“往珠海（Zhuhai）”与“往澳门（Macao）”两条不同登车线",
-          "支持八达通、支付宝/微信、信用卡及现金在口岸售票机/柜台或官方公众号购票"
+          "按购票渠道确认支付方式及发车时间。"
         ],
         "limitations": [
           "珠海公路口岸位于人工岛，无直达地铁；出关后需搭珠海口岸专线巴士、出租车或网约车约15–25分钟赴珠海市区/拱北珠海站",
@@ -491,31 +491,37 @@
       ],
       "structured_facts": {
         "operating_hours": "24 hours daily",
-        "daytime_frequency_min": "5-10",
-        "nighttime_frequency_min": "15-30",
+        "daytime_frequency_min": null,
+        "nighttime_frequency_min": null,
         "daytime_adult_fare_hkd": 65,
         "nighttime_adult_fare_hkd": 70,
         "nighttime_window": "00:00-05:59",
-        "eligible_for_240h_transit_zhuhai_port": true
+        "eligible_for_240h_transit_zhuhai_port": true,
+        "headways_by_direction": {
+          "Zhuhai to Hong Kong 08:00–21:59": "15–20 min",
+          "Hong Kong to Zhuhai 08:00–23:59": "5–10 min",
+          "Hong Kong to Macao 09:00–23:59": "5–10 min",
+          "Macao to Hong Kong 08:00–23:59": "5–10 min"
+        }
       },
       "sources": [
         {
           "url": "https://www.hzmb.gov.hk/en/cross-boundary.html",
-          "publisher": "Hong Kong Transport Department — HZMB Official Site",
-          "tier": "S1",
-          "excerpt": "Official HZMB shuttle bus details: 24-hour operations, HK$65 daytime / HK$70 overnight fares, and daytime 5–10 min / overnight 15–30 min headways."
+          "publisher": "港珠澳大桥香港口岸",
+          "excerpt": "列穿梭巴士服务与日夜票价时段。",
+          "tier": "S1"
         },
         {
           "url": "https://www.hzmbus.com/en",
-          "publisher": "HZMB Shuttle Bus Official Operator (hzmbus.com)",
-          "tier": "S1",
-          "excerpt": "Official Golden Bus booking and 24/7 Hong Kong <-> Zhuhai / Macao service portal."
+          "publisher": "港珠澳大桥穿梭巴士",
+          "excerpt": "列香港、珠海、澳门各方向时段及班距。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.immd.gov.hk/publications/a_report_2023/en/chapter3.html",
-          "publisher": "Hong Kong Immigration Department",
-          "tier": "S1",
-          "excerpt": "Official confirmation of 24-hour clearance at the HZMB Hong Kong Control Point."
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
+          "publisher": "国家移民管理局",
+          "excerpt": "2025年11月5日起港珠澳大桥口岸列入240小时过境免签入境口岸。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],

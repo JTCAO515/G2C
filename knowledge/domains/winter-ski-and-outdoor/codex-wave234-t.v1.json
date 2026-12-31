@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "codex-wave234-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t234.winter_ski_and_outdoor.tea_seasons",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "tea_landscape",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "景迈山夏天去，能自己采古茶树的叶子吗",
+      "title_en": "Tea picking in summer at Jingmai Mountain",
+      "summary_zh": "景迈村2026年访谈介绍村民春秋两季采茶，夏季不采，古茶树保护纳入村规民约。翁基古寨报道的采茶制茶体验由当地村民带领。",
+      "summary_en": "A 2026 interview describes spring and autumn harvests in Jingmai Village, with no summer picking and village rules protecting old tea trees. A separate report describes a guided tea experience at Wengji.",
+      "applicability": {
+        "who": "景迈山旅客",
+        "when": "景迈山夏天去，能自己采古茶树的叶子吗",
+        "conditions": [
+          "景迈村2026年访谈介绍村民春秋两季采茶，夏季不采，古茶树保护纳入村规民约"
+        ],
+        "limitations": [
+          "不把当地村民的采茶习俗当作游客许可或所有村寨的统一开放日"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问村寨有无当期体验及指定茶园",
+        "未经许可不要自行采摘"
+      ],
+      "actionable_steps_en": [
+        "Ask about current activities and designated plots",
+        "Do not pick leaves without permission"
+      ],
+      "pitfalls_or_warnings": [
+        "不把当地村民的采茶习俗当作游客许可或所有村寨的统一开放日"
+      ],
+      "structured_facts": {
+        "scope": "景迈村2026年访谈介绍村民春秋两季采茶，夏季不采，古茶树保护纳入村规民约",
+        "rule": "翁基古寨报道的采茶制茶体验由当地村民带领",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zytzb.gov.cn/zytzb/2026-10/27/article_16209.shtml",
+          "publisher": "中央统战部",
+          "tier": "S1",
+          "excerpt": "景迈村2026年访谈介绍村民春秋两季采茶，夏季不采，古茶树保护纳入村规民约。"
+        },
+        {
+          "url": "https://www.ynxc.gov.cn/html/2025/ymkyn_1011/3030104.html",
+          "publisher": "云南省委宣传部",
+          "tier": "S1",
+          "excerpt": "翁基古寨报道的采茶制茶体验由当地村民带领。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景迈山",
+        "翁基古寨",
+        "古茶林"
+      ]
+    },
+    {
+      "id": "cdx_t234.winter_ski_and_outdoor.village_scope",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "tea_landscape",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "景迈山保护范围只在惠民镇两村吗",
+      "title_en": "Jingmai Mountain protection area beyond Huimin",
+      "summary_zh": "云南人大网介绍的景迈山保护条例范围包括惠民镇景迈村、芒景村和芒云村芒云老寨。保护范围还涉及糯福乡勐宋村等生态环境及传统建筑。",
+      "summary_en": "The Yunnan provincial legislature lists Jingmai, Mangjing and Mangyun Old Village in Huimin, as well as areas around Mengsong in Nuofu. Protection includes traditional buildings as well as natural features.",
+      "applicability": {
+        "who": "景迈山旅客",
+        "when": "景迈山保护范围只在惠民镇两村吗",
+        "conditions": [
+          "云南人大网介绍的景迈山保护条例范围包括惠民镇景迈村、芒景村和芒云村芒云老寨"
+        ],
+        "limitations": [
+          "保护范围说明不等于所有住宅可参观或所有路段禁入"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在村口确认允许进入的区域",
+        "参观传统民居前先征得住户同意"
+      ],
+      "actionable_steps_en": [
+        "Check permitted areas at the village entrance",
+        "Ask residents before entering a traditional home"
+      ],
+      "pitfalls_or_warnings": [
+        "保护范围说明不等于所有住宅可参观或所有路段禁入"
+      ],
+      "structured_facts": {
+        "scope": "云南人大网介绍的景迈山保护条例范围包括惠民镇景迈村、芒景村和芒云村芒云老寨",
+        "rule": "保护范围还涉及糯福乡勐宋村等生态环境及传统建筑",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ynrd.gov.cn/html/2022/gedirenda_1228/20131.html?show=2025new",
+          "publisher": "云南人大网",
+          "tier": "S1",
+          "excerpt": "保护范围涉及惠民镇景迈村、芒景村、芒云村芒云老寨及糯福乡勐宋村等区域的自然环境与传统建筑。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景迈山",
+        "芒云老寨",
+        "勐宋村"
+      ]
+    },
+    {
+      "id": "cdx_t234.winter_ski_and_outdoor.tea_guidance",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "tea_landscape",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "景迈山步道志愿者能领队带路吗",
+      "title_en": "What do Jingmai trail volunteers do?",
+      "summary_zh": "普洱市2026年志愿服务介绍列景迈山青年志愿者定期巡护古茶林和清扫游览步道。志愿者还向游客介绍世界文化遗产保护知识。",
+      "summary_en": "The 2026 volunteer programme describes regular tea forest patrols, trail cleaning and visitor education on World Heritage protection.",
+      "applicability": {
+        "who": "景迈山旅客",
+        "when": "景迈山步道志愿者能领队带路吗",
+        "conditions": [
+          "普洱市2026年志愿服务介绍列景迈山青年志愿者定期巡护古茶林和清扫游览步道"
+        ],
+        "limitations": [
+          "巡护不等于固定导览或陪同，也不能证明当日步道开放"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在游客服务点确认当日可走步道",
+        "如需导览，先询问是否另有预约服务"
+      ],
+      "actionable_steps_en": [
+        "Ask visitor staff which trails are open",
+        "Check separately whether a guided walk can be booked"
+      ],
+      "pitfalls_or_warnings": [
+        "巡护不等于固定导览或陪同，也不能证明当日步道开放"
+      ],
+      "structured_facts": {
+        "scope": "普洱市2026年志愿服务介绍列景迈山青年志愿者定期巡护古茶林和清扫游览步道",
+        "rule": "志愿者还向游客介绍世界文化遗产保护知识",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zyshgzb.gov.cn/n1/2026/1014/c462734-40814461.html",
+          "publisher": "中央社会工作部",
+          "tier": "S1",
+          "excerpt": "普洱市2026年志愿服务介绍列景迈山青年志愿者定期巡护古茶林和清扫游览步道。志愿者还向游客介绍世界文化遗产保护知识。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "景迈山",
+        "古茶林",
+        "志愿服务"
+      ]
+    }
+  ]
+}

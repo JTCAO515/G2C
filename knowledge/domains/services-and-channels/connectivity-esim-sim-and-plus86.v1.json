@@ -110,38 +110,38 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "国行 iPhone（CH/A）与海外版 eSIM 硬件及开通限制避坑（Apple 官方口径）",
-      "title_en": "China Mainland iPhone (CH/A) vs. International eSIM Hardware & Activation Rules (Apple Support)",
-      "summary_zh": "根据 Apple 官方技术文档，中国大陆版（型号尾缀 CH/A）旧款机型（如 iPhone 15/16 等传统双实体卡机型）仅配双实体 nano-SIM 卡槽且完全不具备 eSIM 硬件；仅特定新款国行核准机型（如 Apple 官方清单列明的 iPhone Air / iPhone 17e / iPhone Duo / iPhone 18 Pro 系列对应型号）支持国行运营商到店实名开通 eSIM，且海外购买的 iPhone 无法直接安装中国内地运营商的本地 eSIM。",
-      "summary_en": "Per Apple Support, legacy China mainland iPhone models (ending in CH/A) feature dual physical nano-SIM slots with no eSIM hardware. Only specific newer China-mainland-approved models listed by Apple support local carrier eSIMs (requiring in-store ID activation at China Mobile, China Unicom, or China Telecom), and iPhones purchased outside mainland China cannot install a mainland Chinese carrier eSIM profile.",
+      "title_zh": "中国大陆iPhone机型与本地运营商eSIM开通条件",
+      "title_en": "iPhone models and mainland China carrier eSIM activation",
+      "summary_zh": "Apple列明中国大陆支持本地运营商eSIM的机型为iPhone 18 Pro A3715、18 Pro Max A3718、Duo A3721、17e A3635和Air A3518。其他机型包括境外购买的iPhone不能安装内地运营商配置。支持机型在内地开通须到运营商门店。",
+      "summary_en": "Apple lists iPhone 18 Pro A3715, 18 Pro Max A3718, Duo A3721, 17e A3635 and Air A3518 for mainland carrier eSIMs. Other models, including iPhones purchased outside mainland China, cannot install local carrier profiles. Visit a carrier store to activate a supported model.",
       "applicability": {
         "who": "持有中国大陆版（CH/A）iPhone 或拟在华使用 eSIM 的海外 iPhone 用户",
         "when": "购买海外漫游 eSIM 或规划赴华实体卡/eSIM 方案前",
         "conditions": [
-          "通过“设置 > 通用 > 关于本机”核对型号尾缀（CH/A）及是否存在 EID 号码"
+          "在设置、通用、关于本机中点击型号号码旁的部件号码，显示具体型号。"
         ],
         "limitations": [
           "Apple 官方明确指出：在中国大陆以外购买的 iPhone 机型无法安装中国大陆本地运营商的 eSIM 配置文件",
-          "支持 eSIM 的特定国行新机型在中国大陆境内通常无法安装境外旅游 eSIM，且办理内地运营商 eSIM 须本人携带证件前往实体营业厅"
+          "中国大陆购买的支持机型在境外开通当地运营商eSIM须符合Apple及运营商条件。"
         ]
       },
       "actionable_steps_zh": [
-        "出发或购卡前打开 iPhone 的 Settings（设置）> General（通用）> About（关于本机），查看 Model Number（型号号码）末位字符及下方是否列出 EID。",
-        "若你的手机是无 EID 的国行 CH/A 双实体卡机型，切勿购买纯 eSIM 流量套餐，应使用实体漫游 SIM 卡或内地实体 SIM 卡。",
-        "若你持有海外购买的国际版 iPhone，切勿指望在内地营业厅为该机开通“中国移动/联通/电信本地 eSIM”；需要本地 +86 号码时须使用物理 nano-SIM 卡槽，或使用国际漫游 eSIM 获取数据。",
-        "若持有 Apple 官方清单内的特定国行 eSIM 新机型并需办理内地 eSIM，须携带有效证件原件前往三大运营商实体营业厅由柜员协助核验激活。"
+        "点击型号号码旁的部件号码查看A开头型号，与Apple清单核对。",
+        "Duo和Air仅通过eSIM激活，18 Pro、18 Pro Max和17e可用eSIM或实体nano-SIM。",
+        "境外购买的机型先向运营商咨询漫游或实体卡选项。",
+        "符合条件时向中国移动、中国电信或中国联通门店确认开通资料。"
       ],
       "actionable_steps_en": [
-        "Before buying any eSIM plan, check Settings > General > About for your Model Number suffix (CH/A indicates mainland China) and check whether an EID number is listed.",
-        "If you use a legacy CH/A iPhone with no EID, do not purchase eSIM-only travel plans—use physical nano-SIM cards instead.",
-        "If you bring an internationally purchased iPhone to China, do not expect mainland carrier stores to provision a domestic Chinese eSIM onto it; use a physical nano-SIM slot for a local +86 number or use an international roaming eSIM for data.",
-        "For specific newer China-mainland eSIM-eligible iPhone models, visit an official mainland carrier store in person with ID for eSIM activation."
+        "Tap the part number in Settings > General > About to reveal the model number and check Apple’s list.",
+        "Duo and Air activate only via eSIM. The listed 18 Pro, 18 Pro Max and 17e support eSIM or physical nano-SIM.",
+        "For overseas models, ask about roaming or physical SIM options.",
+        "Check activation documents with a China Mobile, China Telecom or China Unicom store."
       ],
       "pitfalls_or_warnings": [
-        "常见踩坑：误买 eSIM 后才发现手中的国行 CH/A 旧款 iPhone 没有 EID 无法扫码安装，且多数 eSIM 订单一经出码不予退款。",
+        "购买套餐前核对型号和运营商支持范围。",
         "同样常见踩坑：海外版 iPhone 用户误以为三大运营商已全面对海外版 iPhone 开放本地 eSIM 办理，实则 Apple 官方明确限定仅特定中国大陆核准型号可装内地运营商 eSIM。"
       ],
       "structured_facts": {
@@ -155,20 +155,14 @@
         ],
         "overseas_iphone_can_install_mainland_carrier_esim": false,
         "cha_esim_max_profiles": 2,
-        "verification_path_ios": "Settings > General > About (Model Number & EID)"
+        "verification_path_ios": "Settings > General > About > tap part number to reveal model number"
       },
       "sources": [
         {
           "url": "https://support.apple.com/en-us/123879",
-          "publisher": "Apple Support (Official Documentation)",
-          "tier": "S1",
-          "excerpt": "Lists exact China mainland iPhone models supporting eSIM, notes in-store carrier ID check requirement, and states iPhones bought outside China mainland cannot install mainland carrier eSIM profiles."
-        },
-        {
-          "url": "https://support.apple.com/en-us/108898",
-          "publisher": "Apple Support (Official Documentation)",
-          "tier": "S1",
-          "excerpt": "Official Apple guide on Using Dual SIM with two nano-SIM cards for China mainland, Hong Kong, and Macao physical dual-SIM models."
+          "publisher": "Apple Support",
+          "excerpt": "列中国大陆支持机型、门店开通、最多两份eSIM及境外旅行安装条件。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -634,80 +628,68 @@
       "domain": "services_channels",
       "subtopic": "public_wifi",
       "cities": [
-        "beijing",
-        "shanghai",
-        "guangzhou"
+        "beijing"
       ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "无 +86 号码连接中国国际机场免费 Wi-Fi（护照自助取号机与在线核验）",
-      "title_en": "Connecting to Free Airport Wi-Fi in China Without a +86 Number (Passport Kiosks & Online Login)",
-      "summary_zh": "中国多数咖啡馆与车站公共 Wi-Fi 需中国手机号收短信登录，但北京首都（PEK）、北京大兴（PKX）、上海浦东（PVG）及广州白云（CAN）等大型国际机场均配备“Wi-Fi 护照自助取号机（Wi-Fi Kiosk）”，外籍旅客扫描护照即可打印/显示临时登录账号密码；北京大兴机场亦支持在登录页直接拍照上传护照页线上核验上网。",
-      "summary_en": "While public Wi-Fi at cafés and train stations often requires a Chinese SMS code, major international airports—including PEK, PKX, PVG, and CAN—offer self-service passport Wi-Fi kiosks that scan your passport and generate a login code. Beijing Daxing (PKX) also supports direct passport-photo login on its Wi-Fi portal.",
+      "title_zh": "北京大兴机场免短信Wi-Fi认证",
+      "title_en": "Beijing Daxing Airport Wi-Fi Without SMS",
+      "summary_zh": "北京大兴机场免费Wi-Fi名称为BDIA-FREE-WIFI，可在认证页拍摄护照资料页，无须以短信作为唯一方式。北京首都机场也有免费Wi-Fi，认证方式请现场核实。",
+      "summary_en": "Beijing Daxing offers BDIA-FREE-WIFI with passport data page photography on the login screen as an alternative to SMS. Beijing Capital also provides free Wi-Fi. Check its authentication method on site.",
       "applicability": {
         "who": "落地机场尚未激活数据套餐、且无 +86 手机号的国际抵达/转机旅客",
         "when": "在 PEK、PKX、PVG、CAN 等国际机场航站楼候机或到达期间",
         "conditions": [
-          "需随身携带实体护照供自助机读取或拍照核验"
+          "在机场确认官方网络及登录选项。"
         ],
         "limitations": [
-          "机场 SSID 名称及自助取号机具体点位可能随航站楼改造微调，以现场指示牌及问讯台指引为准",
-          "机场免费公共 Wi-Fi 属于开放网络，不建议在未加密环境下操作敏感网银密码，且仍建议以个人蜂窝数据为主"
+          "具体条件及临时调整请向服务方核实。"
         ]
       },
       "actionable_steps_zh": [
-        "打开手机 Wi-Fi 连接官方免费网络：北京首都机场连接 `AIRPORT-FREE-WIFI-NEW`，北京大兴机场连接 `BDIA-FREE-WIFI`，上海浦东机场连接 `#AirportPVG-Free-WiFi`，广州白云机场连接 `AIRPORT-FREE-WIFI`。",
-        "若连接后未自动弹出认证网页，打开浏览器尝试访问任意普通网页触发认证门户（Captive Portal）。",
-        "无 +86 手机号时，前往航站楼登机口、到达厅或问讯台附近的“Free Wi-Fi 取号机”，将护照信息页朝下置于扫描区获取临时账号与密码，回填至认证页登录。",
-        "在北京大兴机场（PKX）可直接在认证页面选择护照在线认证拍照登录，或在到达厅“Beijing Service”综合柜台请工作人员协助连网；在上海浦东机场亦可通过微信内“上海机场”小程序一键认证。"
+        "在大兴选择BDIA-FREE-WIFI。",
+        "按认证页提示拍摄护照资料页。",
+        "可另查自助机或微信认证方式。"
       ],
       "actionable_steps_en": [
-        "Join the official airport SSID: 'AIRPORT-FREE-WIFI-NEW' at PEK, 'BDIA-FREE-WIFI' at PKX, '#AirportPVG-Free-WiFi' at PVG, or 'AIRPORT-FREE-WIFI' at CAN.",
-        "If the login portal does not open automatically, launch Safari or Chrome and open a non-cached web address to trigger the captive portal.",
-        "Without a +86 phone number, locate a self-service Wi-Fi kiosk near gates, arrivals, or information desks, scan your passport bio-page, and enter the printed login code on the portal.",
-        "At Beijing Daxing (PKX), you can alternatively upload a photo of your passport directly on the login page or ask staff at the Beijing Service desk; at PVG, WeChat users can also authenticate via the Shanghai Airports mini-program."
+        "Select BDIA-FREE-WIFI at Daxing.",
+        "Follow the login screen to photograph your passport data page.",
+        "Check kiosk or WeChat options if needed."
       ],
       "pitfalls_or_warnings": [
-        "市区高铁站、商场、星巴克以外的本地咖啡店公共 Wi-Fi 往往仅支持中国大陆手机号短信登录，不要把市区公共 Wi-Fi 当作稳定联网替代方案。",
-        "机场 Wi-Fi 单次登录通常有定时重连限制，转机期间建议拍照留存取号机打印的小票。"
+        "未确认自助机证件要求及点位。",
+        "避免在不明网络上传证件。"
       ],
       "structured_facts": {
         "known_ssids": {
-          "PEK": "AIRPORT-FREE-WIFI-NEW",
-          "PKX": "BDIA-FREE-WIFI",
-          "PVG": "#AirportPVG-Free-WiFi",
-          "CAN": "AIRPORT-FREE-WIFI"
+          "PKX": "BDIA-FREE-WIFI"
         },
-        "passport_kiosk_available": true,
-        "pkx_direct_passport_upload_login": true
+        "passport_kiosk_available": null,
+        "pkx_direct_passport_upload_login": true,
+        "pkx_kiosk_authentication": true
       },
       "sources": [
         {
           "url": "https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/getconnected/202408/t20240830_3785643.html",
-          "publisher": "Beijing Municipal Government Official Portal (english.beijing.gov.cn)",
+          "publisher": "北京市政府",
           "tier": "S1",
-          "excerpt": "Official guide on accessing free Wi-Fi at Beijing airports using self-service passport Wi-Fi dispensers without a local phone number."
+          "excerpt": "两座北京机场提供免费Wi-Fi。"
         },
         {
           "url": "https://english.beijing.gov.cn/latest/news/202512/t20251205_4322494.html",
-          "publisher": "Beijing Municipal Government Official Portal (english.beijing.gov.cn)",
+          "publisher": "北京市政府",
           "tier": "S1",
-          "excerpt": "Official update on Beijing Daxing International Airport (PKX) free Wi-Fi login via online passport verification."
-        },
-        {
-          "url": "https://www.reddit.com/r/beijing/comments/18kmzj1/wifi_in_daxing_pkx/",
-          "publisher": "Reddit r/beijing (Community Verification)",
-          "tier": "S3",
-          "excerpt": "Travelers confirm locating passport Wi-Fi kiosks inside Beijing Daxing Airport terminals."
+          "excerpt": "大兴机场支持护照拍照及其他认证方式。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "known_ssids"
+        "known_ssids",
+        "passport_kiosk_available"
       ]
     },
     {
@@ -720,48 +702,48 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "中国内地手机卡实名登记法定要求、单人办卡上限与自营营业厅选择",
-      "title_en": "Mainland China SIM Real-Name Registration Law, 5-Card Limit & Self-Operated Flagship Halls",
-      "summary_zh": "按中国电信实名制规定，所有中国内地手机卡（含短期旅游卡与长期套餐卡）均须本人凭有效护照原件或外国人永久居留身份证（五星卡）现场完成人像比对与实名登记，同一证件在每家基础运营商名下通常最多登记 5 个号码。市区办卡务必前往运营商大型“自营营业厅（Self-operated Business Hall）”，街边小型代理店通常无权录入外国护照。",
-      "summary_en": "Under mainland China's mandatory telecom real-name registration rules, every domestic SIM card requires in-person verification using an original passport or Foreign Permanent Resident ID Card (Five-Star Card) plus live photo capture. Individuals are generally capped at 5 numbers per carrier group. In city centers, always visit a major self-operated flagship business hall (自营营业厅), as small franchise shops often cannot process foreign passports.",
+      "title_zh": "中国内地手机卡实名登记与外籍证件",
+      "title_en": "Mainland China SIM registration and identity documents for foreign users",
+      "summary_zh": "手机卡须实名登记。外籍人士可持护照或外国人永久居留身份证到运营商服务网点咨询办理。中国移动实名指引列委托办理时须查验用户和受托人的有效证件原件及信息。具体业务能否代办、可办号码数量及网点能力先问运营商。",
+      "summary_en": "SIM cards require real-name registration. Foreign customers can ask a carrier service office about using a passport or foreign permanent resident ID. China Mobile’s registration guide describes authorized handling with original IDs and details for both parties. Confirm whether your service permits this, the number limit and branch capabilities.",
       "applicability": {
         "who": "计划在机场外（市区）办理中国移动、中国联通或中国电信手机卡的短期访客与长期外籍居民",
         "when": "首次市区开卡、补办 SIM 卡、更名或办理过户时",
         "conditions": [
-          "必须本人携护照原件或外国人永久居留身份证原件到场，不可代办",
-          "中国联通 4G/5G 频段历史上对部分海外机型兼容性较好，但当前三大运营商主流 4G/5G 频段均可兼容多数现代无锁旗舰机"
+          "按运营商要求提供有效身份证件及实名信息。",
+          "中国移动实名登记指引列委托办理条件，具体业务先向运营商核实。"
         ],
         "limitations": [
-          "偏远社区小型合作营业厅可能缺少外籍护照识读设备或英文服务，建议优先去市中心旗舰营业厅"
+          "不同网点的证件识读能力及可办业务可能不同。"
         ]
       },
       "actionable_steps_zh": [
-        "若未在机场购卡而需在市区办理，在地图 App 搜索“中国移动营业厅（自营）”“中国联通旗舰营业厅”或“中国电信主营业厅”，优先选择市中心或外籍聚居区大型自营网点。",
+        "先联系运营商，确认网点能否受理外国证件和拟办套餐。",
         "携带本人有效护照原件（常驻外籍人士建议一并携带居留许可页及近期住宿登记表备用）。",
-        "在柜台录入信息时，当场核对屏幕打印单上的姓名拼写、空格顺序（须与护照机读区 MRZ 完全一致）及护照号码。",
+        "核对登记的姓名和证件号码。",
         "确认每月基础套餐资费、是否含最低消费合约期（合约期）以及离境注销渠道后再签字激活。"
       ],
       "actionable_steps_en": [
-        "When buying a SIM in the city, search maps for a major self-operated flagship branch (自营营业厅) of China Mobile, China Unicom, or China Telecom rather than small authorized corner dealers.",
+        "Ask the carrier which office handles your ID and requested plan.",
         "Bring your original physical passport (plus residence permit or accommodation registration if staying long term).",
-        "Before signing or completing facial capture, inspect the clerk's printout to confirm your name spelling, spacing (matching your passport MRZ), and passport number are exact.",
+        "Check your name and document number on the registration record.",
         "Confirm monthly fees, contract lock-in terms (if any), and cancellation procedures before activation."
       ],
       "pitfalls_or_warnings": [
-        "营业厅录错护照姓名空格或颠倒姓/名顺序，将直接导致后续该手机号无法与内地银行卡或 12306 完成三要素核验。",
-        "若以往来华曾办过未注销的旧手机卡，可能会占用同一运营商的 5 张实名配额或遗留欠费黑名单。"
+        "姓名或证件号码有误时请及时向运营商更正。",
+        "已有号码、办卡数量及合约状态向对应运营商核实。"
       ],
       "structured_facts": {
         "accepted_foreign_ids": [
           "Original Foreign Passport",
           "Foreign Permanent Resident ID Card (Five-Star Card)"
         ],
-        "max_numbers_per_id_per_carrier": 5,
-        "third_party_registration_allowed": false,
-        "recommended_store_type": "carrier_self_operated_flagship_hall"
+        "max_numbers_per_id_per_carrier": null,
+        "third_party_registration_allowed": null,
+        "recommended_store_type": "Carrier office confirmed to support the required ID and service"
       },
       "sources": [
         {
@@ -781,6 +763,12 @@
           "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
           "tier": "S1",
           "excerpt": "Practical overview of major Chinese carriers (China Mobile, China Unicom, China Telecom) and device compatibility."
+        },
+        {
+          "url": "https://www.10086.cn/shimingdengji/",
+          "publisher": "中国移动",
+          "excerpt": "实名登记指引列外国公民护照以及受托人应提供双方有效证件原件和信息。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],

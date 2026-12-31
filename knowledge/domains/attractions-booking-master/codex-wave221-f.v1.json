@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave221-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f221.booking_rules.wuyang-cruise",
+      "domain": "booking_rules",
+      "subtopic": "wuyang_cruise",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "下舞阳河",
+        "Lower Wuyang River"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "下舞阳河｜游船与景区票",
+      "title_en": "Lower Wuyang River · Boat and admission",
+      "summary_zh": "贵州省发改委截至2025年12月底的价格目录列镇远下舞阳河景区门票40元，游船全程100元另列。购票前核对实际组合。",
+      "summary_en": "The Guizhou price list as of December 2025 lists CNY 40 for Lower Wuyang River admission and a separate CNY 100 full boat trip. Check the package before paying.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "下舞阳河｜游船与景区票",
+          "下舞阳河景区门票与游船分列"
+        ],
+        "limitations": [
+          "仅限下舞阳河，按目录参考，现行价格与航班以现场告示为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这张票包含下舞阳河全程游船吗？",
+        "仅限下舞阳河，按目录参考，现行价格与航班以现场告示为准。"
+      ],
+      "actionable_steps_en": [
+        "Does this ticket include the full Lower Wuyang River cruise?",
+        "Show staff in Chinese: \"这张票包含下舞阳河全程游船吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅限下舞阳河，按目录参考，现行价格与航班以现场告示为准。"
+      ],
+      "structured_facts": {
+        "scope": "下舞阳河｜游船与景区票",
+        "details": [
+          "下舞阳河景区门票与游船分列",
+          "目录列门票40元和游船全程100元"
+        ],
+        "show_staff_zh": "这张票包含下舞阳河全程游船吗？",
+        "staff_question_en": "Does this ticket include the full Lower Wuyang River cruise?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=5",
+          "publisher": "贵州省发展和改革委员会",
+          "excerpt": "下舞阳河景区 40 游船全程100元/人次",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f221.booking_rules.zhaoxing-shuttle",
+      "domain": "booking_rules",
+      "subtopic": "zhaoxing_shuttle",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "肇兴侗寨",
+        "Zhaoxing Dong Village"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "肇兴侗寨｜观光车单程与往返",
+      "title_en": "Zhaoxing Dong Village · One-way shuttle",
+      "summary_zh": "贵州截至2025年12月底的定价目录列黎平县肇兴侗寨门票80元、景区观光车单程10元。不能用这项票价判断从江高铁站接驳费。",
+      "summary_en": "Guizhou’s December 2025 list gives CNY 80 for admission to Zhaoxing Dong Village in Liping County and CNY 10 for a one-way ride inside the scenic area. This fare does not cover the railway coach from Congjiang.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "肇兴侗寨｜观光车单程与往返",
+          "景区内观光车目录价10元为单程，非往返"
+        ],
+        "limitations": [
+          "价格目录截至2025年12月底，往返票种和当天价格另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这是单程还是往返？",
+        "价格目录截至2025年12月底，往返票种和当天价格另核。"
+      ],
+      "actionable_steps_en": [
+        "Is this ticket one-way or return?",
+        "The price list is current to December 2025. Check the actual fare and any return ticket before boarding."
+      ],
+      "pitfalls_or_warnings": [
+        "价格目录截至2025年12月底，往返票种和当天价格另核。"
+      ],
+      "structured_facts": {
+        "scope": "肇兴侗寨｜观光车单程与往返",
+        "details": [
+          "景区内观光车目录价10元为单程，非往返",
+          "门票另列80元，从江站大巴费用另核"
+        ],
+        "show_staff_zh": "这是单程还是往返？",
+        "staff_question_en": "Is this ticket one-way or return?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=5",
+          "publisher": "贵州省发展和改革委员会",
+          "excerpt": "肇兴侗寨 80 观光车单程10元/人次",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f221.booking_rules.xijiang-ticket",
+      "domain": "booking_rules",
+      "subtopic": "xijiang_ticket",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "西江千户苗寨",
+        "Xijiang Miao Village"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "西江千户苗寨｜公众号预约后的证件核验",
+      "title_en": "Xijiang Miao Village · ID after booking",
+      "summary_zh": "铜仁网2022年介绍西江千户苗寨公众号实名预约和身份证核验。持外国护照应在付款前确认可用的预约方式及入园核验渠道。",
+      "summary_en": "A 2022 report describes real-name booking via Xijiang’s WeChat account and admission with a Chinese ID. Passport holders should check booking and identity verification before paying.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "西江千户苗寨｜公众号预约后的证件核验",
+          "报道列公众号实名预约和身份证核验"
+        ],
+        "limitations": [
+          "2022年报道仅说明身份证路径，未列外国护照自助核验条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "外国护照能在公众号预约吗？",
+        "2022年报道仅说明身份证路径，未列外国护照自助核验条件。"
+      ],
+      "actionable_steps_en": [
+        "Can I book with a foreign passport through the WeChat account?",
+        "The 2022 report only describes Chinese ID checks. Ask about passport verification before buying a ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "2022年报道仅说明身份证路径，未列外国护照自助核验条件。"
+      ],
+      "structured_facts": {
+        "scope": "西江千户苗寨｜公众号预约后的证件核验",
+        "details": [
+          "报道列公众号实名预约和身份证核验",
+          "护照办理另核"
+        ],
+        "show_staff_zh": "外国护照能在公众号预约吗？",
+        "staff_question_en": "Can I book with a foreign passport through the WeChat account?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.tongren.gov.cn/2022/0823/283908.shtml",
+          "publisher": "铜仁市政府门户网",
+          "excerpt": "西江千户苗寨景区微信公众号，线上实名制预约，线下凭身份证进入景区。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

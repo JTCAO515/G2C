@@ -1,0 +1,495 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave92-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h93.transport.d102",
+      "domain": "transport",
+      "subtopic": "d102",
+      "cities": [
+        "xining",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西宁至北京西｜D102是夜间卧铺还是普通座车",
+      "title_en": "Xining to Beijing West: D102 sleeper",
+      "summary_zh": "2026年7月首发报道列西宁至北京西D102为直达动卧，首发运行22小时51分。一等动卧设可上锁包厢及独立温控。",
+      "summary_en": "The July 2026 launch report describes D102 as a direct sleeper train from Xining to Beijing West, taking 22 hours 51 minutes. First-class sleeper compartments have locks and individual temperature controls.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "西宁至北京西"
+        ],
+        "limitations": [
+          "首发信息不保证每班时刻和库存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在12306按车次查看日期与席别。",
+        "订票前确认是否有一等动卧。"
+      ],
+      "actionable_steps_en": [
+        "Check the date and class on 12306.",
+        "Verify first-class sleeper availability."
+      ],
+      "pitfalls_or_warnings": [
+        "首发信息不保证每班时刻和库存。"
+      ],
+      "structured_facts": {
+        "train": "D102",
+        "duration": "22小时51分",
+        "class": "一等动卧",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xwzx_69/xydt/202607/t20260702_548093.html",
+          "publisher": "西藏自治区文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "2026年7月首发报道列西宁至北京西D102为直达动卧，首发运行22小时51分。一等动卧设可上锁包厢及独立温控。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "train",
+        "duration",
+        "class"
+      ]
+    },
+    {
+      "id": "cdx_h93.transport.baby-room",
+      "domain": "transport",
+      "subtopic": "baby_room",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南地铁｜济南西站和西广场都有母婴室吗",
+      "title_en": "Jinan Metro nursing rooms at West Station",
+      "summary_zh": "济南地铁列1号线济南西站和4号线济南西站西广场站均设母婴室。其他车站部分管理用房也能兼用。",
+      "summary_en": "Jinan Metro lists nursing rooms at Jinan West on Line 1 and Jinan West Station West Square on Line 4. Some other stations have staff rooms that can serve this purpose.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "济南地铁"
+        ],
+        "limitations": [
+          "限地铁站，未核铁路候车厅或当前占用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按所乘线路核对地铁站名。",
+        "在客服中心问母婴室位置。"
+      ],
+      "actionable_steps_en": [
+        "Match the station to your metro line.",
+        "Ask customer service for directions."
+      ],
+      "pitfalls_or_warnings": [
+        "限地铁站，未核铁路候车厅或当前占用。"
+      ],
+      "structured_facts": {
+        "line1": "济南西站",
+        "line4": "济南西站西广场站",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_351768506e3b4c1c8cadb7a46dd609d6.html",
+          "publisher": "济南市人民政府",
+          "tier": "S1",
+          "excerpt": "济南地铁列1号线济南西站和4号线济南西站西广场站均设母婴室。其他车站部分管理用房也能兼用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "line1",
+        "line4"
+      ]
+    },
+    {
+      "id": "cdx_h93.transport.rainbow-band",
+      "domain": "transport",
+      "subtopic": "rainbow_band",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南地铁｜带家人乘车怎样申请防走散手环",
+      "title_en": "Jinan Metro family contact wristbands",
+      "summary_zh": "各车站客服中心免费提供彩虹手环。可在手环上写姓名与联系方式，给同行儿童或家属佩戴，走散时供站员联络。",
+      "summary_en": "Customer service centres offer free Rainbow wristbands. Write a name and contact details for a child or relative to wear so staff can reach you if separated.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "济南地铁"
+        ],
+        "limitations": [
+          "依靠手环信息联系，未列定位功能。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向客服中心询问当天库存。",
+        "按个人意愿填写必要联系方式。"
+      ],
+      "actionable_steps_en": [
+        "Ask customer service about availability.",
+        "Add only the contact details you wish to share."
+      ],
+      "pitfalls_or_warnings": [
+        "依靠手环信息联系，未列定位功能。"
+      ],
+      "structured_facts": {
+        "point": "客服中心",
+        "fee": "免费",
+        "item": "彩虹手环",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_351768506e3b4c1c8cadb7a46dd609d6.html",
+          "publisher": "济南市人民政府",
+          "tier": "S1",
+          "excerpt": "各车站客服中心免费提供彩虹手环。可在手环上写姓名与联系方式，给同行儿童或家属佩戴，走散时供站员联络。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "point",
+        "fee",
+        "item"
+      ]
+    },
+    {
+      "id": "cdx_h93.transport.power",
+      "domain": "transport",
+      "subtopic": "power",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南地铁｜充电宝租用和车厢充电口有什么区别",
+      "title_en": "Jinan Metro charging options",
+      "summary_zh": "各站站厅层有扫码租用的共享充电宝。2、3、4、8号线及6号线东西段每节车厢端部列USB和Type-C口，1号线高架站候车室列插座。",
+      "summary_en": "Station concourses have rental power banks. Lines 2, 3, 4, 8 and both sections of Line 6 list USB and USB-C ports at carriage ends. Elevated Line 1 stations list waiting-room sockets.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "济南地铁"
+        ],
+        "limitations": [
+          "未列免费租借或所有列车均有插口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对线路和所需接口。",
+        "租用前查看费用及归还规则。"
+      ],
+      "actionable_steps_en": [
+        "Check the line and connector.",
+        "Review fees and return rules before renting."
+      ],
+      "pitfalls_or_warnings": [
+        "未列免费租借或所有列车均有插口。"
+      ],
+      "structured_facts": {
+        "rental": "站厅层",
+        "ports": "2、3、4、8号线及6号线东西段",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_351768506e3b4c1c8cadb7a46dd609d6.html",
+          "publisher": "济南市人民政府",
+          "tier": "S1",
+          "excerpt": "各站站厅层有扫码租用的共享充电宝。2、3、4、8号线及6号线东西段每节车厢端部列USB和Type-C口，1号线高架站候车室列插座。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "rental",
+        "ports"
+      ]
+    },
+    {
+      "id": "cdx_h93.transport.island-prefix",
+      "domain": "transport",
+      "subtopic": "island_prefix",
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "三亚｜海南环岛高铁为什么出现K字头",
+      "title_en": "Sanya: why do Hainan island trains have a K prefix?",
+      "summary_zh": "2026年12月28日零时起，海南环岛高铁动车组车次由C、D字头统一调整为K字头。",
+      "summary_en": "From midnight on 28 December 2026, Hainan island high-speed train numbers changed from C and D prefixes to K.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "三亚"
+        ],
+        "limitations": [
+          "仅海南环岛高铁动车组，不外推全国其他K字头列车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按出发地和目的地重新查询铁路12306。",
+        "核对车次、日期及到发时间。"
+      ],
+      "actionable_steps_en": [
+        "Search 12306 again using your origin and destination.",
+        "Verify the date, number and times."
+      ],
+      "pitfalls_or_warnings": [
+        "仅海南环岛高铁动车组，不外推全国其他K字头列车。"
+      ],
+      "structured_facts": {
+        "effective": "2026-12-28",
+        "previous": "C、D",
+        "current": "K",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.sanya.gov.cn/sanyasite/bmts/202612/e455ecafb96647bb878418c46e4b0032.shtml",
+          "publisher": "三亚市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年12月28日零时起，海南环岛高铁动车组车次由C、D字头统一调整为K字头。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective",
+        "previous",
+        "current"
+      ]
+    },
+    {
+      "id": "cdx_h93.transport.island-bus",
+      "domain": "transport",
+      "subtopic": "island_bus",
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "三亚｜去免税店和蜈支洲岛分别查哪些公交",
+      "title_en": "Sanya buses to Haitang Bay duty-free and Wuzhizhou",
+      "summary_zh": "三亚交通部门2026年中秋国庆提示列海棠湾免税店33、34、35路，蜈支洲岛景区28、352、371路。",
+      "summary_en": "Sanya’s 2026 holiday transport notice listed routes 33, 34 and 35 for Haitang Bay duty-free shopping and 28, 352 and 371 for Wuzhizhou.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "三亚"
+        ],
+        "limitations": [
+          "节日公告，不保证各线路从同一地点发车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按目的地在三亚云公交查询当日线路。",
+        "核对上车站、方向和回程。"
+      ],
+      "actionable_steps_en": [
+        "Look up your destination on Sanya Cloud Bus.",
+        "Check the stop, direction and return service."
+      ],
+      "pitfalls_or_warnings": [
+        "节日公告，不保证各线路从同一地点发车。"
+      ],
+      "structured_facts": {
+        "mall": "33、34、35",
+        "island": "28、352、371",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jt.sanya.gov.cn/jtjsite/tzgg/202609/8a3088f94046489f8236867d94558c5b.shtml",
+          "publisher": "三亚市交通运输局",
+          "tier": "S1",
+          "excerpt": "三亚交通部门2026年中秋国庆提示列海棠湾免税店33、34、35路，蜈支洲岛景区28、352、371路。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "mall",
+        "island"
+      ]
+    },
+    {
+      "id": "cdx_h93.transport.hankou-transfer",
+      "domain": "transport",
+      "subtopic": "hankou_transfer",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉地铁｜汉口站北广场换2号线有多久",
+      "title_en": "Wuhan Metro: transfer from Hankou North Square",
+      "summary_zh": "12号线汉口站北广场站与2号线汉口火车站属站外虚拟换乘。规定时间内重新进站按连续行程计费，该组合限45分钟。",
+      "summary_en": "Line 12 Hankou Station North Square and Line 2 Hankou Railway Station use an out-of-station transfer. Re-enter within 45 minutes for continuous fare calculation.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "武汉地铁"
+        ],
+        "limitations": [
+          "45分钟仅限这一组合，其他虚拟换乘通常为30分钟。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在北广场站出站后按换乘指引走。",
+        "在时限内进入对应的2号线车站。"
+      ],
+      "actionable_steps_en": [
+        "Follow signs after exiting North Square.",
+        "Enter the linked Line 2 station within the limit."
+      ],
+      "pitfalls_or_warnings": [
+        "45分钟仅限这一组合，其他虚拟换乘通常为30分钟。"
+      ],
+      "structured_facts": {
+        "limit_minutes": 45,
+        "from": "汉口站北广场站",
+        "to": "汉口火车站",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hubei.gov.cn/hbfb/rdgz/202610/t20261030_6043652.shtml",
+          "publisher": "湖北省人民政府",
+          "tier": "S1",
+          "excerpt": "12号线汉口站北广场站与2号线汉口火车站属站外虚拟换乘。规定时间内重新进站按连续行程计费，该组合限45分钟。"
+        },
+        {
+          "url": "https://fgw.hubei.gov.cn/fbjd/xxgkml/jgzn/nsjg/tlb/gzdt/202610/t20261030_6045898.shtml",
+          "publisher": "湖北省发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "12号线汉口站北广场站与2号线汉口火车站属站外虚拟换乘。规定时间内重新进站按连续行程计费，该组合限45分钟。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "limit_minutes",
+        "from",
+        "to"
+      ]
+    },
+    {
+      "id": "cdx_h93.transport.wuchang-transfer",
+      "domain": "transport",
+      "subtopic": "wuchang_transfer",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉地铁｜武昌站东广场换11号线要出站吗",
+      "title_en": "Wuhan Metro transfers at Wuchang Station East Square",
+      "summary_zh": "12号线武昌站东广场站换11号线走站内，换4号线或7号线武昌火车站走站外虚拟换乘。站外换乘限30分钟。",
+      "summary_en": "At Wuchang Station East Square, transfer from Line 12 to Line 11 inside the station. For Lines 4 and 7 at Wuchang Railway Station use the outside transfer within 30 minutes.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "武汉地铁"
+        ],
+        "limitations": [
+          "站外时限不适用于站内转11号线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按目标线路选择对应指引。",
+        "站外换乘时留意出站至再进站时间。"
+      ],
+      "actionable_steps_en": [
+        "Follow signs for the intended line.",
+        "Allow for the time between exit and re-entry."
+      ],
+      "pitfalls_or_warnings": [
+        "站外时限不适用于站内转11号线。"
+      ],
+      "structured_facts": {
+        "inside": "11号线",
+        "outside": "4、7号线",
+        "minutes": 30,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hubei.gov.cn/hbfb/rdgz/202610/t20261030_6043652.shtml",
+          "publisher": "湖北省人民政府",
+          "tier": "S1",
+          "excerpt": "12号线武昌站东广场站换11号线走站内，换4号线或7号线武昌火车站走站外虚拟换乘。站外换乘限30分钟。"
+        },
+        {
+          "url": "https://fgw.hubei.gov.cn/fbjd/xxgkml/jgzn/nsjg/tlb/gzdt/202610/t20261030_6045898.shtml",
+          "publisher": "湖北省发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "12号线武昌站东广场站换11号线走站内，换4号线或7号线武昌火车站走站外虚拟换乘。站外换乘限30分钟。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "inside",
+        "outside",
+        "minutes"
+      ]
+    }
+  ]
+}

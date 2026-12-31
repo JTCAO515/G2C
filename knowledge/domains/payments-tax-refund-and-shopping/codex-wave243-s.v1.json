@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave243-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s243.payments_tax_shopping.plaza-desk",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_plaza_desk",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海恒隆广场B2自助退税支付选项",
+      "title_en": "Plaza 66 refund kiosk options",
+      "summary_zh": "静安区2025年6月介绍恒隆广场B2集中退付点，适用于馆内即买即退定点商户。设备支持现金和支付宝扫码。",
+      "summary_en": "Jing’an’s June 2025 guide lists a B2 kiosk for participating advance-refund shops inside Plaza 66. It offers cash or Alipay QR refunds.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "上海恒隆广场即买即退商户"
+        ],
+        "limitations": [
+          "不保证所有商户或当日设备可用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "现场核定点商户资格及设备状态。"
+      ],
+      "actionable_steps_en": [
+        "Check merchant eligibility and kiosk availability."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证所有商户或当日设备可用"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "上海恒隆广场即买即退商户",
+        "details": [
+          "恒隆广场B2集中退付点",
+          "支持现金及支付宝扫码"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw15343/20250630/972a24588f0a4f2ea8030462b720050e.html",
+          "publisher": "上海市静安区人民政府",
+          "tier": "S1",
+          "excerpt": "静安区2025年6月介绍恒隆广场B2集中退付点，适用于馆内即买即退定点商户。设备支持现金和支付宝扫码。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "上海恒隆广场B2自助退税支付选项",
+        "Plaza 66 refund kiosk options"
+      ]
+    },
+    {
+      "id": "cdx_s243.payments_tax_shopping.paper-option",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_paper_option",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "电子退税单仍可向门店索取纸件",
+      "title_en": "Paper copies of departure refund documents",
+      "summary_zh": "税务总局要求退税商店在境外旅客需要纸质退税资料时予以提供。电子申请单与销售电子发票可在线流转。",
+      "summary_en": "The tax authority requires refund shops to supply paper copies on request. Electronic applications and sales invoices can circulate online.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "境外旅客在退税商店开单"
+        ],
+        "limitations": [
+          "不保证纸件代替海关手续"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离店前直接向退税商店提出需求。"
+      ],
+      "actionable_steps_en": [
+        "Request copies at the shop before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证纸件代替海关手续"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "境外旅客在退税商店开单",
+        "details": [
+          "可开电子申请单及电子发票",
+          "有需求时商店应提供纸质资料"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "税务总局要求退税商店在境外旅客需要纸质退税资料时予以提供。电子申请单与销售电子发票可在线流转。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "电子退税单仍可向门店索取纸件",
+        "Paper copies of departure refund documents"
+      ]
+    }
+  ]
+}

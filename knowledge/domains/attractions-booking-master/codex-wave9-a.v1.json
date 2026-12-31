@@ -433,8 +433,8 @@
       "update_cadence": "monthly",
       "title_zh": "中国长城博物馆免预约，到了会不会满？",
       "title_en": "Can the China Great Wall Museum fill up without reservations?",
-      "summary_zh": "2026年10月24日起的试运行安排为免费免预约，每日4000人，满额即止。持居民身份证以外的有效证件者须登记身份信息。",
-      "summary_en": "Under trial arrangements from 24 October 2026, free walk-in admission ends at 4,000 visitors per day. Visitors with valid documents other than a mainland resident ID must register their identity.",
+      "summary_zh": "中国长城博物馆2026年10月24日起试运行安排为免费免预约，每日限4000人，满额即止。14岁及以下须成年人陪同。持居民身份证以外的有效证件须登记身份信息。",
+      "summary_en": "The China Great Wall Museum’s trial arrangements from 24 October 2026 provide free admission without booking, capped at 4,000 per day. Visitors aged 14 or under must be accompanied by an adult. Those with valid ID other than a mainland resident ID must register their details.",
       "applicability": {
         "who": "延庆八达岭附近的博物馆访客",
         "when": "仅在馆方试运行规则仍有效时",
@@ -636,8 +636,8 @@
       "update_cadence": "monthly",
       "title_zh": "香港艺术馆免费公众导赏，到了就能参加吗？",
       "title_en": "Does free public guiding at Hong Kong Museum of Art guarantee a place?",
-      "summary_zh": "个人公众导赏通常免预约、先到先得，常规名额30。展厅外集合点提前30分钟领筹，提前10分钟领设备。",
-      "summary_en": "Free tours usually take walk-ins in arrival order, normally up to 30. Register outside the gallery 30 minutes before the tour and collect the device 10 minutes before.",
+      "summary_zh": "香港艺术馆免费公众导赏通常30人，先到先得。提前30分钟在展厅外领筹，提前10分钟领设备。个别特展只列20名，提前10分钟到场不保证有位。",
+      "summary_en": "Free public tours at Hong Kong Museum of Art normally have 30 places on a first-come basis. Collect a token outside the gallery 30 minutes before the tour and the device 10 minutes before. The Conversing Colours exhibition lists 20 places. Arriving 10 minutes early does not reserve a place.",
       "applicability": {
         "who": "个人观众",
         "when": "已查到当日导赏场次时",
@@ -678,7 +678,8 @@
         ],
         "regular_quota": 30,
         "token_lead_minutes": 30,
-        "device_lead_minutes": 10
+        "device_lead_minutes": 10,
+        "special_quota": 20
       },
       "sources": [
         {

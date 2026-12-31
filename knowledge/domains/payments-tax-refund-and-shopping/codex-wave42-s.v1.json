@@ -1,0 +1,638 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave42-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s43.payments_tax_shopping.changzhou-puzzle",
+      "domain": "payments_tax_shopping",
+      "subtopic": "changzhou_service",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常博日报拼图冰箱贴",
+      "title_en": "Changzhou Museum puzzle magnet",
+      "summary_zh": "常博日报款采用复古报纸框架。磁吸拼图一大四小共五块。",
+      "summary_en": "The newspaper-style magnet has five removable pieces, one large and four small.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "常州博物馆文创商店"
+        ],
+        "limitations": [
+          "未核库存"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核款名",
+        "清点拼片"
+      ],
+      "actionable_steps_en": [
+        "Check the product name",
+        "Count pieces"
+      ],
+      "pitfalls_or_warnings": [
+        "未核库存"
+      ],
+      "structured_facts": {
+        "scope": "常州博物馆文创商店",
+        "details": [
+          "常博日报款采用复古报纸框架",
+          "磁吸拼图一大四小共五块"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wglj.changzhou.gov.cn/html/wgxj/2026/EFADJFDC_0213/91294.html",
+          "publisher": "常州市文化广电和旅游局",
+          "tier": "S1",
+          "excerpt": "常博日报款采用复古报纸框架。磁吸拼图一大四小共五块。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "常博日报拼图冰箱贴",
+        "Changzhou Museum puzzle magnet"
+      ]
+    },
+    {
+      "id": "cdx_s43.payments_tax_shopping.changzhou-cicada",
+      "domain": "payments_tax_shopping",
+      "subtopic": "changzhou_service",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常博蝉形挂件材质",
+      "title_en": "Changzhou cicada charm",
+      "summary_zh": "设计灵感来自汉代蝉形玉琀。成品蝉身为锌合金，搭配编绳。",
+      "summary_en": "A Han jade cicada inspired the design. The charm itself has a zinc alloy body and braided cord.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "一鸣惊人手编挂件"
+        ],
+        "limitations": [
+          "不推断所有款均为合金"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核款名",
+        "看材料说明"
+      ],
+      "actionable_steps_en": [
+        "Verify the design",
+        "Read material details"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断所有款均为合金"
+      ],
+      "structured_facts": {
+        "scope": "一鸣惊人手编挂件",
+        "details": [
+          "设计灵感来自汉代蝉形玉琀",
+          "成品蝉身为锌合金，搭配编绳"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wglj.changzhou.gov.cn/html/wgxj/2026/EFADJFDC_0213/91294.html",
+          "publisher": "常州市文化广电和旅游局",
+          "tier": "S1",
+          "excerpt": "设计灵感来自汉代蝉形玉琀。成品蝉身为锌合金，搭配编绳。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "常博蝉形挂件材质",
+        "Changzhou cicada charm"
+      ]
+    },
+    {
+      "id": "cdx_s43.payments_tax_shopping.changzhou-fold",
+      "domain": "payments_tax_shopping",
+      "subtopic": "changzhou_service",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常博折本冰箱贴",
+      "title_en": "Changzhou folding artwork magnet",
+      "summary_zh": "折本款采用恽南田蔬果图。外形像折本，打开可见画面。",
+      "summary_en": "The folding magnet opens to reveal Yun Nantian’s fruit and vegetable painting.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "常州博物馆书画文创"
+        ],
+        "limitations": [
+          "不能推断画作版权或库存"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核名称",
+        "试开合"
+      ],
+      "actionable_steps_en": [
+        "Check the title",
+        "Inspect the fold"
+      ],
+      "pitfalls_or_warnings": [
+        "不能推断画作版权或库存"
+      ],
+      "structured_facts": {
+        "scope": "常州博物馆书画文创",
+        "details": [
+          "折本款采用恽南田蔬果图",
+          "外形像折本，打开可见画面"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wglj.changzhou.gov.cn/html/wgxj/2026/EFADJFDC_0213/91294.html",
+          "publisher": "常州市文化广电和旅游局",
+          "tier": "S1",
+          "excerpt": "折本款采用恽南田蔬果图。外形像折本，打开可见画面。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "常博折本冰箱贴",
+        "Changzhou folding artwork magnet"
+      ]
+    },
+    {
+      "id": "cdx_s43.payments_tax_shopping.comb-teeth",
+      "domain": "payments_tax_shopping",
+      "subtopic": "comb_service",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常州梳与篦的齿距",
+      "title_en": "Changzhou comb spacing",
+      "summary_zh": "梳齿相对疏，篦齿较密。传统梳多用木，篦多用竹。",
+      "summary_en": "Combs tend to have wider spacing and wooden bodies. Fine-toothed bi are usually bamboo.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "常州传统梳篦"
+        ],
+        "limitations": [
+          "不据外观鉴定手工"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核齿距",
+        "看材质"
+      ],
+      "actionable_steps_en": [
+        "Compare spacing",
+        "Check material"
+      ],
+      "pitfalls_or_warnings": [
+        "不据外观鉴定手工"
+      ],
+      "structured_facts": {
+        "scope": "常州传统梳篦",
+        "details": [
+          "梳齿相对疏，篦齿较密",
+          "传统梳多用木，篦多用竹"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/10742",
+          "publisher": "中国非物质文化遗产网",
+          "tier": "S1",
+          "excerpt": "梳齿相对疏，篦齿较密。传统梳多用木，篦多用竹。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "常州梳与篦的齿距",
+        "Changzhou comb spacing"
+      ]
+    },
+    {
+      "id": "cdx_s43.payments_tax_shopping.comb-material",
+      "domain": "payments_tax_shopping",
+      "subtopic": "comb_service",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常州梳篦工序比较",
+      "title_en": "Changzhou comb craftsmanship",
+      "summary_zh": "工艺介绍记载篦箕取壮竹竹青，约72道工序。木梳可用黄杨木、楠木或枣木，约28道工序。",
+      "summary_en": "The profile describes 72 steps for bamboo fine combs and 28 for wooden combs made from boxwood, nanmu or jujube.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "比较传统篦箕与木梳"
+        ],
+        "limitations": [
+          "工序数不等于定价依据"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问材料",
+        "核实际工序"
+      ],
+      "actionable_steps_en": [
+        "Ask about materials",
+        "Check actual production"
+      ],
+      "pitfalls_or_warnings": [
+        "工序数不等于定价依据"
+      ],
+      "structured_facts": {
+        "scope": "比较传统篦箕与木梳",
+        "details": [
+          "工艺介绍记载篦箕取壮竹竹青，约72道工序",
+          "木梳可用黄杨木、楠木或枣木，约28道工序"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/character_detail/8817.html",
+          "publisher": "中国非物质文化遗产网",
+          "tier": "S1",
+          "excerpt": "工艺介绍记载篦箕取壮竹竹青，约72道工序。木梳可用黄杨木、楠木或枣木，约28道工序。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "常州梳篦工序比较",
+        "Changzhou comb craftsmanship"
+      ]
+    },
+    {
+      "id": "cdx_s43.payments_tax_shopping.shell-colour",
+      "domain": "payments_tax_shopping",
+      "subtopic": "shell_service",
+      "cities": [
+        "beihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北海贝雕用色",
+      "title_en": "Beihai shell carving colours",
+      "summary_zh": "传统技艺利用贝壳和海螺天然色泽与纹理。工艺包括挑选、雕刻及镶嵌组装。",
+      "summary_en": "Traditional Beihai work uses natural shell colours and textures, with selection, carving and assembly.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "比较贝雕画"
+        ],
+        "limitations": [
+          "不能保证物种或出境资格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问染色与否",
+        "核镶嵌材料"
+      ],
+      "actionable_steps_en": [
+        "Ask about dyes",
+        "Check inlay materials"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证物种或出境资格"
+      ],
+      "structured_facts": {
+        "scope": "比较贝雕画",
+        "details": [
+          "传统技艺利用贝壳和海螺天然色泽与纹理",
+          "工艺包括挑选、雕刻及镶嵌组装"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/23552.html",
+          "publisher": "中国非物质文化遗产网",
+          "tier": "S1",
+          "excerpt": "传统技艺利用贝壳和海螺天然色泽与纹理。工艺包括挑选、雕刻及镶嵌组装。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "北海贝雕用色",
+        "Beihai shell carving colours"
+      ]
+    },
+    {
+      "id": "cdx_s43.payments_tax_shopping.shell-registry",
+      "domain": "payments_tax_shopping",
+      "subtopic": "shell_service",
+      "cities": [
+        "beihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北海贝雕项目编号",
+      "title_en": "Beihai shell carving register",
+      "summary_zh": "北海贝雕项目号为Ⅶ-137。名录列保护单位为北海市恒兴珠宝有限责任公司。",
+      "summary_en": "The register gives Ⅶ-137 and lists Beihai Hengxing Jewellery as safeguarding body.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "核非遗名录"
+        ],
+        "limitations": [
+          "项目编号不是商品证书"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核项目名称",
+        "另看实际作者"
+      ],
+      "actionable_steps_en": [
+        "Check project name",
+        "Verify maker separately"
+      ],
+      "pitfalls_or_warnings": [
+        "项目编号不是商品证书"
+      ],
+      "structured_facts": {
+        "scope": "核非遗名录",
+        "details": [
+          "北海贝雕项目号为Ⅶ-137",
+          "名录列保护单位为北海市恒兴珠宝有限责任公司"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/23552.html",
+          "publisher": "中国非物质文化遗产网",
+          "tier": "S1",
+          "excerpt": "北海贝雕项目号为Ⅶ-137。名录列保护单位为北海市恒兴珠宝有限责任公司。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "北海贝雕项目编号",
+        "Beihai shell carving register"
+      ]
+    },
+    {
+      "id": "cdx_s43.payments_tax_shopping.umbrella-material",
+      "domain": "payments_tax_shopping",
+      "subtopic": "umbrella_service",
+      "cities": [
+        "wuyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "婺源甲路纸伞用材",
+      "title_en": "Wuyuan Jialu umbrella materials",
+      "summary_zh": "传统伞骨用老竹。伞面用桑树皮纸并刷植物桐油。",
+      "summary_en": "Traditional Jialu umbrellas use mature bamboo ribs and mulberry bark paper finished with tung oil.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "甲路纸伞工艺"
+        ],
+        "limitations": [
+          "不保证装饰伞耐雨"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核伞骨",
+        "问伞面处理"
+      ],
+      "actionable_steps_en": [
+        "Check ribs",
+        "Ask about the canopy finish"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证装饰伞耐雨"
+      ],
+      "structured_facts": {
+        "scope": "甲路纸伞工艺",
+        "details": [
+          "传统伞骨用老竹",
+          "伞面用桑树皮纸并刷植物桐油"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/art/detail/id/23770.html",
+          "publisher": "中国非物质文化遗产网",
+          "tier": "S1",
+          "excerpt": "传统伞骨用老竹。伞面用桑树皮纸并刷植物桐油。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "婺源甲路纸伞用材",
+        "Wuyuan Jialu umbrella materials"
+      ]
+    },
+    {
+      "id": "cdx_s43.payments_tax_shopping.huizhou-carving",
+      "domain": "payments_tax_shopping",
+      "subtopic": "huizhou_service",
+      "cities": [
+        "wuyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "婺源徽州三雕材质",
+      "title_en": "Huizhou carving materials",
+      "summary_zh": "徽州三雕指砖雕、石雕和木雕。除建筑装饰外，也见于笔筒和果盘等工艺品。",
+      "summary_en": "Huizhou’s three carvings are brick, stone and wood. They appear in architecture and objects such as brush holders.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "婺源工艺纪念品"
+        ],
+        "limitations": [
+          "不凭纹样判断年代"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核基材",
+        "问雕刻方法"
+      ],
+      "actionable_steps_en": [
+        "Check material",
+        "Ask about carving"
+      ],
+      "pitfalls_or_warnings": [
+        "不凭纹样判断年代"
+      ],
+      "structured_facts": {
+        "scope": "婺源工艺纪念品",
+        "details": [
+          "徽州三雕指砖雕、石雕和木雕",
+          "除建筑装饰外，也见于笔筒和果盘等工艺品"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/11243/",
+          "publisher": "中国非物质文化遗产网",
+          "tier": "S1",
+          "excerpt": "徽州三雕指砖雕、石雕和木雕。除建筑装饰外，也见于笔筒和果盘等工艺品。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "婺源徽州三雕材质",
+        "Huizhou carving materials"
+      ]
+    },
+    {
+      "id": "cdx_s43.payments_tax_shopping.vinegar-age",
+      "domain": "payments_tax_shopping",
+      "subtopic": "vinegar_service",
+      "cities": [
+        "zhenjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "恒顺香醋储存与酿造",
+      "title_en": "Hengshun vinegar ageing",
+      "summary_zh": "工艺介绍将酿制和储存分开。储存用透气陶罐，所述周期从半年至八年。",
+      "summary_en": "The craft profile distinguishes brewing from storage in porous ceramic vessels for six months to eight years.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "镇江恒顺香醋工艺资料"
+        ],
+        "limitations": [
+          "不可推断每瓶陈酿年限"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核瓶身说明",
+        "问该批次陈酿时间"
+      ],
+      "actionable_steps_en": [
+        "Check the bottle",
+        "Ask about this batch"
+      ],
+      "pitfalls_or_warnings": [
+        "不可推断每瓶陈酿年限"
+      ],
+      "structured_facts": {
+        "scope": "镇江恒顺香醋工艺资料",
+        "details": [
+          "工艺介绍将酿制和储存分开",
+          "储存用透气陶罐，所述周期从半年至八年"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/14372",
+          "publisher": "中国非物质文化遗产网",
+          "tier": "S1",
+          "excerpt": "工艺介绍将酿制和储存分开。储存用透气陶罐，所述周期从半年至八年。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "恒顺香醋储存与酿造",
+        "Hengshun vinegar ageing"
+      ]
+    }
+  ]
+}

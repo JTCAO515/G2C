@@ -1,0 +1,484 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave91-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h92.transport.rail-check",
+      "domain": "transport",
+      "subtopic": "rail_check",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关｜两座火车站如何辨认",
+      "title_en": "Jiayuguan versus Jiayuguan South station",
+      "summary_zh": "嘉峪关南站是兰新高铁节点，嘉峪关站是另一座铁路枢纽。订票或接人时要看车票完整站名。",
+      "summary_en": "Jiayuguan South is a Lanzhou–Xinjiang high-speed rail stop. Jiayuguan station is a separate rail hub. Check the full station name.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "嘉峪关"
+        ],
+        "limitations": [
+          "不能仅以列车类型决定车站。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开铁路订单查看到发站。",
+        "给司机出示包括南字在内的完整站名。"
+      ],
+      "actionable_steps_en": [
+        "Open the rail booking and check the station.",
+        "Show the driver the full name, including 南 if indicated."
+      ],
+      "pitfalls_or_warnings": [
+        "不能仅以列车类型决定车站。"
+      ],
+      "structured_facts": {
+        "south": "嘉峪关南站",
+        "main": "嘉峪关站",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/zjjyg/jyggk/art/2022/art_d96d334ed95f4dcf9146ae35651b5e4a.html",
+          "publisher": "嘉峪关市人民政府",
+          "tier": "S1",
+          "excerpt": "嘉峪关南站是兰新高铁节点，嘉峪关站是另一座铁路枢纽。订票或接人时要看车票完整站名。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "south",
+        "main"
+      ]
+    },
+    {
+      "id": "cdx_h92.transport.night-bus",
+      "domain": "transport",
+      "subtopic": "night_bus",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大同｜冬季夜间公交3号线往返末班",
+      "title_en": "Datong night bus 3 in winter",
+      "summary_zh": "10月16日至次年4月30日，大同站发车时段为19:20至21:00，柳港园C区为19:50至21:30。法定节假日末班延至24时。",
+      "summary_en": "From 16 October to 30 April, bus 3 runs from Datong station at 19:20–21:00 and Liugangyuan C at 19:50–21:30. Public holidays extend the last service to midnight.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "大同"
+        ],
+        "limitations": [
+          "限夜间公交3号线，普通周末不自动套用节假日。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认乘车方向。",
+        "按当日是否法定节假日核对末班。"
+      ],
+      "actionable_steps_en": [
+        "Check the direction.",
+        "Verify the last departure and holiday schedule."
+      ],
+      "pitfalls_or_warnings": [
+        "限夜间公交3号线，普通周末不自动套用节假日。"
+      ],
+      "structured_facts": {
+        "from_station": "19:20–21:00",
+        "return": "19:50–21:30",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dt12345/rxdt1/202610/e202f5acf62d48cdbf731841bd088924.shtml",
+          "publisher": "大同12345",
+          "tier": "S1",
+          "excerpt": "10月16日至次年4月30日，大同站发车时段为19:20至21:00，柳港园C区为19:50至21:30。法定节假日末班延至24时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "from_station",
+        "return"
+      ]
+    },
+    {
+      "id": "cdx_h92.transport.old-town-last",
+      "domain": "transport",
+      "subtopic": "old_town_last",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大同古城｜冬天还能坐内环线夜游吗",
+      "title_en": "Datong Old Town sightseeing buses after dark",
+      "summary_zh": "内环线与景点接驳线在10月16日至次年4月30日列8至20时，5月1日至10月15日列8至24时。",
+      "summary_en": "The old town loop and attraction shuttle list 08:00–20:00 from 16 October through 30 April and 08:00–24:00 from 1 May through 15 October.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "大同古城"
+        ],
+        "limitations": [
+          "夜间公交的法定节假日延时规则不能直接套到古城专线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按日期查线路时段。",
+        "晚上离开景区前确认末班和站点。"
+      ],
+      "actionable_steps_en": [
+        "Check the date and route.",
+        "Confirm your stop and last bus before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "夜间公交的法定节假日延时规则不能直接套到古城专线。"
+      ],
+      "structured_facts": {
+        "winter": "08:00–20:00",
+        "summer": "08:00–24:00",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dt12345/rxdt1/202610/e202f5acf62d48cdbf731841bd088924.shtml",
+          "publisher": "大同12345",
+          "tier": "S1",
+          "excerpt": "内环线与景点接驳线在10月16日至次年4月30日列8至20时，5月1日至10月15日列8至24时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "winter",
+        "summer"
+      ]
+    },
+    {
+      "id": "cdx_h92.transport.wutai",
+      "domain": "transport",
+      "subtopic": "wutai",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大同古城｜五台山直通车往返上车点",
+      "title_en": "Datong Old Town and Wutai Mountain coach stops",
+      "summary_zh": "2025年开线介绍列古城上车点为和阳门广场对面钮顺酒店，返程在五台山广化寺地面停车场。",
+      "summary_en": "The 2025 launch notice listed Niushun Hotel opposite Heyangmen Square for departure and Guanghua Temple’s surface car park for the return.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "大同古城"
+        ],
+        "limitations": [
+          "开线公告未保证冬季班次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查询当日直通车是否运行。",
+        "按票面确认去程和回程站点。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the coach runs that day.",
+        "Confirm both stops against your tickets."
+      ],
+      "pitfalls_or_warnings": [
+        "开线公告未保证冬季班次。"
+      ],
+      "structured_facts": {
+        "origin": "钮顺酒店",
+        "return_stop": "广化寺地面停车场",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dt.gov.cn/dt12345/rxdt1/202506/d57ad6077812410db9512c3d0cd7d210.shtml",
+          "publisher": "大同12345",
+          "tier": "S1",
+          "excerpt": "2025年开线介绍列古城上车点为和阳门广场对面钮顺酒店，返程在五台山广化寺地面停车场。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "origin",
+        "return_stop"
+      ]
+    },
+    {
+      "id": "cdx_h92.transport.jingdezhen-coach",
+      "domain": "transport",
+      "subtopic": "jingdezhen_coach",
+      "cities": [
+        "nanchang",
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "景德镇至南昌昌北机场｜晚六点班车暂停",
+      "title_en": "Jingdezhen to Nanchang Changbei Airport: suspended 6 pm coach",
+      "summary_zh": "景德镇公告自2026年11月15日起暂停每日18时去昌北机场的直通车，其他原有班次当时保留。",
+      "summary_en": "Jingdezhen announced suspension of the daily 6 pm coach to Changbei Airport from 15 November 2026. Other scheduled departures were retained at that time.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "景德镇至南昌昌北机场"
+        ],
+        "limitations": [
+          "仅景德镇至机场方向，未确认恢复日期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看景德镇出行公告。",
+        "按航班时间另选可售班次。"
+      ],
+      "actionable_steps_en": [
+        "Check Jingdezhen transport notices.",
+        "Choose another available departure with time for your flight."
+      ],
+      "pitfalls_or_warnings": [
+        "仅景德镇至机场方向，未确认恢复日期。"
+      ],
+      "structured_facts": {
+        "start": "2026-11-15",
+        "suspended": "18:00",
+        "direction": "景德镇→昌北机场",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jdz.gov.cn/zwzx/ztbd/ggqsydw/gzdt/t1112697.shtml",
+          "publisher": "景德镇市人民政府",
+          "tier": "S1",
+          "excerpt": "景德镇公告自2026年11月15日起暂停每日18时去昌北机场的直通车，其他原有班次当时保留。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "start",
+        "suspended",
+        "direction"
+      ]
+    },
+    {
+      "id": "cdx_h92.transport.dinggong-transfer",
+      "domain": "transport",
+      "subtopic": "dinggong_transfer",
+      "cities": [
+        "nanchang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南昌｜机场与火车站去起凤路换乘站不同",
+      "title_en": "Nanchang: different transfers to Qifeng Road",
+      "summary_zh": "从昌北机场乘1号线至丁公路北站换4号线。南昌站和南昌东站乘2号线到丁公路南换4号线，南昌西站南广场可直接乘4号线。",
+      "summary_en": "For Qifeng Road, take Line 1 from Changbei Airport and change to Line 4 at Dinggong Road North. From Nanchang or Nanchang East railway station, take Line 2 and change at Dinggong Road South. West Station South Square has direct Line 4 service.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "南昌"
+        ],
+        "limitations": [
+          "仅去起凤路方向，临时调整以地铁公告为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认到达站。",
+        "换乘4号线鱼尾洲方向。"
+      ],
+      "actionable_steps_en": [
+        "Check the arrival station.",
+        "Take Line 4 towards Yuweizhou."
+      ],
+      "pitfalls_or_warnings": [
+        "仅去起凤路方向，临时调整以地铁公告为准。"
+      ],
+      "structured_facts": {
+        "airport": "丁公路北",
+        "rail": "丁公路南",
+        "west": "西站南广场",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.csrc.gov.cn/jiangxi/c104169/c7619632/content.shtml",
+          "publisher": "中国证监会江西监管局",
+          "tier": "S1",
+          "excerpt": "2026年面试公告分列机场及三个火车站到起凤路的交通方式，昌北机场方向在丁公路北换乘，南昌东站方向在丁公路南换乘。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport",
+        "rail",
+        "west"
+      ]
+    },
+    {
+      "id": "cdx_h92.transport.xinhai-dropoff",
+      "domain": "transport",
+      "subtopic": "xinhai_dropoff",
+      "cities": [
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "海口新海港｜网约车送客和自驾导航分开",
+      "title_en": "Haikou Xinhai Port: drop-off versus driving onto the ferry",
+      "summary_zh": "2026年10月过海提示列散客网约车走伏波路至GTC廊桥，即停即走。小客车过海当时走新海大道，春运提示曾列长滨北路。",
+      "summary_en": "October 2026 guidance directed ride-hail drop-offs via Fubo Road to the GTC bridge, with immediate departure. Car ferry access was via Xinhai Avenue, while a spring notice listed Changbin North Road.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "海口新海港"
+        ],
+        "limitations": [
+          "不同日期的自驾路线有变化，不能用旧提示决定今日路线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认是否带车上船。",
+        "自驾按最新短信与港区现场指示进港。"
+      ],
+      "actionable_steps_en": [
+        "Confirm whether the car travels with you.",
+        "Drivers should follow current port messages and signs."
+      ],
+      "pitfalls_or_warnings": [
+        "不同日期的自驾路线有变化，不能用旧提示决定今日路线。"
+      ],
+      "structured_facts": {
+        "ride": "伏波路→GTC廊桥",
+        "vehicle": "以当日指引为准",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zhanjiang.gov.cn/hygq/content/post_2233488.html",
+          "publisher": "湛江市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年10月过海提示列散客网约车走伏波路至GTC廊桥，即停即走。小客车过海当时走新海大道，春运提示曾列长滨北路。"
+        },
+        {
+          "url": "https://xzzf.sanya.gov.cn/zhxzjsite/hygq/202604/375fe045e36040f386a9ee8a5ce1c703.shtml",
+          "publisher": "三亚市综合行政执法局",
+          "tier": "S1",
+          "excerpt": "2026年10月过海提示列散客网约车走伏波路至GTC廊桥，即停即走。小客车过海当时走新海大道，春运提示曾列长滨北路。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ride",
+        "vehicle"
+      ]
+    },
+    {
+      "id": "cdx_h92.transport.ferry-check",
+      "domain": "transport",
+      "subtopic": "ferry_check",
+      "cities": [
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "海口出岛｜小客车和散客到港时限怎么分",
+      "title_en": "Haikou ferry departure: car versus walk-on deadlines",
+      "summary_zh": "2026年10月6日提示列过海小车开航前60至120分钟到港，散客开航前20分钟停止检票。",
+      "summary_en": "The 6 October 2026 notice listed a 60–120 minute arrival window for cars and a check-in cutoff 20 minutes before departure for foot passengers.",
+      "applicability": {
+        "who": "按所列线路出行的旅客",
+        "when": "出发前复核当日服务",
+        "conditions": [
+          "海口出岛"
+        ],
+        "limitations": [
+          "限该次假期提示，具体船班须另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看订单短信的到港要求。",
+        "散客须在检票截止前完成手续。"
+      ],
+      "actionable_steps_en": [
+        "Check the arrival instructions in your booking message.",
+        "Walk-on passengers should finish check-in before the cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "限该次假期提示，具体船班须另核。"
+      ],
+      "structured_facts": {
+        "published_on": "2026-10-06",
+        "car_window": "60–120分钟",
+        "walkon_cutoff": "20分钟",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zhanjiang.gov.cn/hygq/content/post_2233488.html",
+          "publisher": "湛江市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年10月6日提示列过海小车开航前60至120分钟到港，散客开航前20分钟停止检票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "car_window",
+        "walkon_cutoff"
+      ]
+    }
+  ]
+}

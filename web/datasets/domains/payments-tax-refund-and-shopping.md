@@ -7,12 +7,105 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/payments-tax-refund-and-shopping.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
-- **Domain SHA-256**: `fe8a125c9a897119993b99e94e575598bbd00eb03dfffbfa71b94baf328500ea`
-- **Entries**: 261 (19 packs · 257 official_fact · 4 community_experience · S1=256, S2=1, S3=4)
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
+- **Domain SHA-256**: `0f2c06fc7a9776288f7b7d3f9886a16ac89969d538ce708d730ec06092d03d5d`
+- **Entries**: 439 (52 packs · 435 official_fact · 4 community_experience · S1=434, S2=1, S3=4)
 - **Latest checked**: 2026-12-30
 
-## Entries (261)
+## Entries (439)
+
+### Departure tax refunds for purchases in Zhongshan — When Customs asks for the goods (中山购物离境退税｜电子退税是否还要出示实物)
+- **ID**: `cdx_a235.payments_tax_shopping.customs-prompt` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhongshan
+- **Summary (EN)**: Follow the system instructions at Zhongshan Passenger Port. If inspection is required, Customs checks valid ID, the goods and electronic documents. If the system expressly waives inspection, Customs need not inspect. An electronic form alone does not establish an exemption.
+- **Summary (ZH)**: 在中山客运口岸按系统提示办理。若提示需验核，海关要核对本人有效证件、退税物品和电子资料。若系统明确提示免验核，海关无需验核。不要仅凭电子申请单自行判断可以跳过。
+- **Actionable steps**:
+  - Follow the system instructions at Zhongshan Passenger Port. If inspection is required, Customs checks valid ID, the goods and electronic documents.
+  - If the system expressly waives inspection, Customs need not inspect. An electronic form alone does not establish an exemption.
+- **Pitfalls / warnings**:
+  - 仅限离境退税无纸化验核要求，不能承诺免验、退款或全部电子流程适用。
+- **Sources**:
+  - [S1] 国家税务总局: https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html
+  - [S1] 中山市商务局: https://www.zs.gov.cn/zsswj/gkmlpt/content/2/2630/post_2630233.html
+
+### Departure tax refunds for purchases in Zhongshan — Electronic forms and paper copies (中山购物离境退税｜电子资料与纸质备份)
+- **ID**: `cdx_a235.payments_tax_shopping.electronic-documents` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhongshan
+- **Summary (EN)**: The national tax notice allows refund shops to issue electronic applications and sales invoices. Ask the original shop for paper copies if you need them. Before going to Zhongshan Passenger Port, check both documents and ask the shop whether it has entered the transaction for a refund.
+- **Summary (ZH)**: 税务总局通知支持退税商店开电子申请单和电子销售发票。需要纸质资料时向原退税商店提出。去中山客运口岸前核对两项材料是否齐全，向店方确认交易已进入退税流程。
+- **Actionable steps**:
+  - The national tax notice allows refund shops to issue electronic applications and sales invoices. Ask the original shop for paper copies if you need them.
+  - Before going to Zhongshan Passenger Port, check both documents and ask the shop whether it has entered the transaction for a refund.
+- **Pitfalls / warnings**:
+  - 国家规则支持电子办理，未核中山具体门店系统及现场补打服务。
+- **Sources**:
+  - [S1] 国家税务总局: https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html
+  - [S1] 中山市商务局: https://www.zs.gov.cn/zsswj/gkmlpt/content/2/2630/post_2630233.html
+
+### Zhongshan Passenger Port — Where to ask for a tax refund before sailing (中山客运口岸｜水路离境找退税服务点)
+- **ID**: `cdx_a235.payments_tax_shopping.port-refund-point` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhongshan
+- **Summary (EN)**: Zhongshan’s commerce bureau reports that a departure tax refund point opened at Zhongshan Passenger Port on 1 July 2026. At the port, ask for the Customs verification area and the Bank of China refund agent’s counter. Follow the instructions for your claim.
+- **Summary (ZH)**: 中山市商务局公告称，2026年7月1日中山客运口岸启用离境退税服务点。到港先问海关验核区和中国银行退税代理服务窗口的位置，按具体业务指引办理。
+- **Actionable steps**:
+  - Zhongshan’s commerce bureau reports that a departure tax refund point opened at Zhongshan Passenger Port on 1 July 2026.
+  - At the port, ask for the Customs verification area and the Bank of China refund agent’s counter. Follow the instructions for your claim.
+- **Pitfalls / warnings**:
+  - 仅核新口岸服务点存在，未确认楼层、开放时间、当日航班或个案资格。
+- **Sources**:
+  - [S1] 中山市商务局: https://www.zs.gov.cn/zsswj/gkmlpt/content/2/2630/post_2630233.html
+
+### Kumoi Guangzhou · Baby lobster per piece (广州四季Kumoi｜小型龙虾规格与单只价)
+- **ID**: `cdx_f250.payments_tax_shopping.lobster-unit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: guangzhou
+- **Summary (EN)**: Kumoi’s dinner menu lists baby lobster at CNY 448 each for 250–300 g. It also notes a 10% service charge and VAT. Ask for the total before ordering.
+- **Summary (ZH)**: Kumoi晚餐单的Baby Lobster规格为250至300克，每只448元。菜单另注明10%服务费及增值税，点餐前问含费合计。
+- **Actionable steps**:
+  - Is this per lobster? What is the total including service and tax?
+  - Show staff in Chinese: "这是每只的价格吗？加服务费和税后一共多少？"
+- **Pitfalls / warnings**:
+  - 仅为该晚餐单标价，未列税率和当日实际规格。
+- **Sources**:
+  - [S1] 广州四季酒店Kumoi: https://www.fourseasons.com/guangzhou/dining/restaurants/kumoi/a-la-carte/
+
+### Kumoi Guangzhou · Sashimi portion sizes (广州四季Kumoi｜刺身单点与拼盘件数)
+- **ID**: `cdx_f250.payments_tax_shopping.sashimi-portions` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: guangzhou
+- **Summary (EN)**: Kumoi’s dinner menu gives three pieces for sashimi and nigiri unless stated otherwise. The sashimi platters list nine or eighteen pieces and the sushi platters six or twelve.
+- **Summary (ZH)**: Kumoi晚餐单的刺身及握寿司栏默认三件，另有标明件数的例外。刺身拼盘列9件和18件，寿司拼盘列6件和12件。
+- **Actionable steps**:
+  - How many pieces are on this sashimi platter? How many of each fish?
+  - Show staff in Chinese: "这份刺身拼盘有几件？能告诉我每种鱼有几件吗？"
+- **Pitfalls / warnings**:
+  - 不能从拼盘总件数推断每种鱼的份数。
+- **Sources**:
+  - [S1] 广州四季酒店Kumoi: https://www.fourseasons.com/guangzhou/dining/restaurants/kumoi/a-la-carte/
+
+### Starbucks China · Birthday reward window (星巴克中国｜生日星有礼有效期)
+- **ID**: `cdx_f252.payments_tax_shopping.birthday-benefit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: For members who received the birthday reward, the 14-day window starts on the birthday itself. Redeem a designated medium regular handcrafted drink or cake at the counter or through the Starbucks app or WeChat pickup service.
+- **Summary (ZH)**: 星享俱乐部常见问题2.17至2.18说明，已获得生日星有礼的会员从生日当天起算14天。可在柜台或星巴克App、微信小程序的啡快服务兑换指定中杯常规手工饮品或指定蛋糕。
+- **Actionable steps**:
+  - Is my birthday reward still valid today? Which cakes qualify?
+  - Show staff in Chinese: "这个生日礼今天还有效吗？能换哪款蛋糕？"
+- **Pitfalls / warnings**:
+  - 仅限账户已获权益，适用门店和产品查券面。
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/help/msr/
+
+### Starbucks China · Shanghai Roastery exclusions (星巴克中国｜上海烘焙工坊的好礼排除项)
+- **ID**: `cdx_f252.payments_tax_shopping.roastery-exclusions` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Starbucks China’s drink exclusion list covers all drinks sold at the Shanghai Roastery. For a separate voucher, check its eligible items and outlets.
+- **Summary (ZH)**: 星巴克中国的特定饮品排除清单列上海烘焙工坊全部饮品。另有专门抵用券时先查券面指定商品和门店。
+- **Actionable steps**:
+  - Can I use this voucher for this drink at the Roastery?
+  - Show staff in Chinese: "这张券能在烘焙工坊换这杯饮品吗？"
+- **Pitfalls / warnings**:
+  - 此清单针对星享俱乐部好礼的特定饮品，不能据此判断所有券或优惠叠加。
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/help/legal/stores-that-do-not-sell-specific-beverage/
 
 ### Starting a Dali return after arriving in Kunming (大理买的东西到了昆明才想退，联系哪里)
 - **ID**: `cdx_s.payments_tax_shopping.dali-kunming-contact` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
@@ -601,15 +694,16 @@
 ### Taking several Wuhan forms to Dream Plaza (武汉几家店分开购物，能一起拿到武商梦时代办理吗)
 - **ID**: `cdx_s13.payments_tax_shopping.dream-multi` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: wuhan
-- **Summary (EN)**: Central counters can review forms from both ordinary and instant-refund stores in Wuhan. Dream Plaza lists its Zone A service desk on level 1, 598 Wuluo Road, Wuchang. The published contact is 027-87490675.
-- **Summary (ZH)**: 武汉税务明确集中点可以受理本市一般退税商店及即买即退商店开出的申请单。武商梦时代在武昌区武珞路598号一楼A区服务台，可先咨询 027-87490675。
+- **Summary (EN)**: Wuhan’s central refund points can review forms from regular and instant-refund shops in the city. The Dream Plaza desk is in Zone A on level 1, 598 Wuluo Road, Wuchang.
+- **Summary (ZH)**: 武汉集中退付点可核对本市一般退税商店及即买即退商店开出的申请单。武商梦时代集中退付点在武昌区武珞路598号一楼A区服务台。
 - **Actionable steps**:
   - Group forms and invoices by seller. Bring your travel document and personal credit card supporting preauthorization.
   - Ask the Zone A desk to check each form and exclude transactions already advanced.
 - **Pitfalls / warnings**:
   - 集中受理不把多店消费合成一笔达到开单条件，未确认湖北其他城市单据可办。
 - **Sources**:
-  - [S1] 武汉税务（武汉市商务局发布的中英退付点表）: https://sw.wuhan.gov.cn/xwdt/mtbd/202511/W020251118349257656623_ORIGIN.png
+  - [S1] 武汉市商务局: https://sw.wuhan.gov.cn/xwdt/mtbd/202511/t20251119_2679875.shtml
+  - [S1] 武汉市商务局: https://sw.wuhan.gov.cn/xwdt/tzgg/202506/P020250618714809636452.pdf#page=1
   - [S1] 武汉税务（武汉市商务局发布）: https://sw.wuhan.gov.cn/xwdt/mtbd/202511/t20251118_2679306.shtml
   - [S1] 武汉市商务局: https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261008_2857383.shtml
   - [S1] 武汉市商务局即买即退指南: https://sw.wuhan.gov.cn/xwdt/gzdt/202507/t20250722_2623131.shtml
@@ -1587,6 +1681,102 @@
 - **Sources**:
   - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/xw/sj/art/2026/art_f505c48ef72a4883be8e06d240613525.html
 
+### Hangzhou transaction dispute channel (杭州放心消费商户交易记录投诉)
+- **ID**: `cdx_s236.payments_tax_shopping.hangzhou-dispute` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For eligible Hangzhou merchants, open the UnionPay transaction in Cloud QuickPass and choose 一键和解. Unsatisfactory handling can be escalated to an administrative complaint.
+- **Summary (ZH)**: 在杭州放心消费商户使用银联工具付款后，可从云闪付交易记录进入一键和解。对处理不满意可升级为行政投诉。
+- **Actionable steps**:
+  - Check the transaction for the dispute option.
+- **Pitfalls / warnings**:
+  - 不保证退款或所有商家支持
+- **Sources**:
+  - [S1] 中国银联: https://www.unionpay.com/upowhtml/cn/templates/newInfo-nosub/7885004da382485e8bde5a0ba000fdd3/20260311181942.html
+
+### Paid WeChat QR orders and refunds (微信主扫支付后商户关单能否退款)
+- **ID**: `cdx_s236.payments_tax_shopping.native-check` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For a WeChat Native QR order, the merchant may close an unpaid order. A successful payment requires a refund request if money is to be returned.
+- **Summary (ZH)**: 微信Native主扫交易未支付时可关单。支付成功后需要退回款项时，商户应发起退款，关单不会退回已付款。
+- **Actionable steps**:
+  - Ask the merchant to check the order and refund status.
+- **Pitfalls / warnings**:
+  - 不把付款码被扫或待处理扣款当作已成功支付
+- **Sources**:
+  - [S1] 微信支付商户文档中心: https://pay.wechatpay.cn/doc/v3/merchant/4054257695
+
+### Cardholder name when linking a card (微信与支付宝外卡绑定姓名核实)
+- **ID**: `cdx_s237.payments_tax_shopping.card-name` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Shanghai’s payment guide says the credit card name must match the registered WeChat or Alipay account name. Changing phone numbers does not fix a mismatch.
+- **Summary (ZH)**: 上海支付指南提示信用卡姓名须与微信或支付宝账户登记姓名一致。换手机号码不能解决持卡姓名不同。
+- **Actionable steps**:
+  - Check the name on your own card and account.
+- **Pitfalls / warnings**:
+  - 不保证同名即绑卡成功
+- **Sources**:
+  - [S1] 上海市人民政府英文网: https://english.shanghai.gov.cn/en-BankingServices/20231215/fe3a293d065f40e0a7f740aa88edb050.html
+
+### International SMS for Weixin Pay (境外号码注册微信支付的短信条件)
+- **ID**: `cdx_s237.payments_tax_shopping.sms-number` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Chaoyang’s guide says an international mobile number can be used if it receives SMS verification codes.
+- **Summary (ZH)**: 朝阳区外卡指南表示境外号码可使用，前提是能收短信验证码。
+- **Actionable steps**:
+  - Check if the number can receive verification texts.
+- **Pitfalls / warnings**:
+  - 不保证验证码送达或外卡成功
+- **Sources**:
+  - [S1] 北京市朝阳区政府: https://english.bjchy.gov.cn/overseas-bank-cards-accepted-weixin-pay-and-alipay
+
+### Shenzhen airport metro card tap (深圳机场站不装应用如何拍卡)
+- **ID**: `cdx_s238.payments_tax_shopping.metro-tap` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Shenzhen Metro’s airport station supports overseas Visa and other eligible cards at marked gates without an app.
+- **Summary (ZH)**: 深圳地铁机场站介绍支持境外Visa等银行卡在标有受理标识的闸机进出站，不必先下载应用。
+- **Actionable steps**:
+  - Look for acceptance signs and ask staff if needed.
+- **Pitfalls / warnings**:
+  - 不保证全部外卡支持
+- **Sources**:
+  - [S1] 深圳市交通运输局: https://jtys.sz.gov.cn/ydmh/jtzx/zyhy_1510/content/post_12948969.html
+
+### Shenzhen airport and bay payment desks (深圳机场与深圳湾支付咨询时段)
+- **ID**: `cdx_s238.payments_tax_shopping.shenzhen-arrivals` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The T3 international arrivals service centre east of the exit runs around the clock. Shenzhen Bay’s centre outside the arrivals hall lists 06:00–24:00. Both offer payment guidance.
+- **Summary (ZH)**: 深圳机场T3国际到达出口东侧综合服务中心全天运营，深圳湾口岸中心在入境厅外连廊，公布时段6至24时。两处可咨询外卡取现与兑换。
+- **Actionable steps**:
+  - Check the hours for your arrival point.
+- **Pitfalls / warnings**:
+  - 不保证现场换汇或临时开放调整
+- **Sources**:
+  - [S1] 深圳市人民政府: https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_12114303.html
+
+### ATM operator and issuer after capture (中行ATM吞卡先核哪家银行)
+- **ID**: `cdx_s239.payments_tax_shopping.atm-capture` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Bank of China advises contacting the machine operator first after confirmed card capture and then the issuer to check transactions.
+- **Summary (ZH)**: 中国银行自助设备说明建议确认吞卡后立即联系机具管理银行，再联系发卡行确认账户交易。
+- **Actionable steps**:
+  - Note the location and contact the banks through official channels.
+- **Pitfalls / warnings**:
+  - 不保证原卡能取回
+- **Sources**:
+  - [S1] 中国银行: https://www.bankofchina.com/custserv/cs7/cs72/201011/t20101126_1216705.html
+
+### HSBC HK temporary credit card block (香港汇丰信用卡临时锁卡后哪些付款仍可能发生)
+- **ID**: `cdx_s239.payments_tax_shopping.temporary-block` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: HSBC HK supports temporary credit card blocking online or in its app. Recurring payments and some contactless transactions may continue. After 60 days the card is reported lost.
+- **Summary (ZH)**: 香港汇丰信用卡临时锁卡可通过网银或应用操作。自动扣款和部分感应交易等仍可能继续，60天未解锁会自动报失。
+- **Actionable steps**:
+  - Review activity and the reported status.
+- **Pitfalls / warnings**:
+  - 不推断所有交易停止或其他卡适用
+- **Sources**:
+  - [S1] 香港汇丰银行: https://www.hsbc.com.hk/help/card-support/lost-or-stolen/
+
 ### PIN-dependent debit cards on Citybus (城巴借记卡要输密码，车上付不了怎么办)
 - **ID**: `cdx_s24.payments_tax_shopping.citybus-pin` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: hongkong
@@ -1743,6 +1933,246 @@
 - **Sources**:
   - [S1] Wise: https://wise.com/help/articles/4ajsQqVRam5WpQliOkfo6K/what-happens-when-you-report-a-wise-card-payment
 
+### Alipay batch refund after card closure (支付宝即时到账批量退款原卡注销)
+- **ID**: `cdx_s240.payments_tax_shopping.alipay-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For Alipay’s instant-payment batch refunds, failed returns after account closure can be redirected through the stated process to a valid new card or Alipay account.
+- **Summary (ZH)**: 支付宝即时到账批量退款说明中，因银行卡注销等原因充退失败时，买家可按指引提供有效新卡或支付宝账户办理充退转账。
+- **Actionable steps**:
+  - Check the refund options through official channels.
+- **Pitfalls / warnings**:
+  - 不外推所有外卡及交易类型
+- **Sources**:
+  - [S1] 支付宝服务大厅: https://help.alipay.com/support/help_detail.htm?help_id=489851
+
+### WeChat refund with a frozen bank card (微信退款处理中原卡冻结的去向)
+- **ID**: `cdx_s240.payments_tax_shopping.wallet-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: WeChat’s merchant guide says a pending refund that cannot return to a frozen or invalid card may be routed to wallet balance. A closed wallet leads to an exception for the merchant to handle.
+- **Summary (ZH)**: 微信商户退款指南列退款处理中原卡异常无法原路退时会先尝试微信零钱。零钱账户也已注销时转为退款异常，需商户处理。
+- **Actionable steps**:
+  - Ask the merchant to check the refund status.
+- **Pitfalls / warnings**:
+  - 不保证零钱到账或境外卡适用
+- **Sources**:
+  - [S1] 微信支付商户文档中心: https://pay.wechatpay.cn/doc/v3/merchant/4013071031
+
+### Beijing Capital arrivals change desk (首都机场国际到达B口换零钱)
+- **ID**: `cdx_s241.payments_tax_shopping.capital-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Beijing’s guide places the payment desk opposite international and regional arrivals exit B on level 2. It describes small notes of CNY 10 and 5 near the airport express ticket machine.
+- **Summary (ZH)**: 首都机场二层国际及港澳台到达B口对面有境外来宾支付服务中心。市政府介绍零钱包有10元和5元面额，旁边是机场线售票机。
+- **Actionable steps**:
+  - Ask at the counter about available denominations.
+- **Pitfalls / warnings**:
+  - 不保证当天零钱库存或所有柜台面额
+- **Sources**:
+  - [S1] 北京市人民政府: https://www.beijing.gov.cn/fuwu/lqfw/ztzl/jrfw/shrl/202404/t20240408_3611724.html
+
+### Pudong T2 small change (浦东机场T2零钱包与自助取零钞)
+- **ID**: `cdx_s241.payments_tax_shopping.pudong-cash` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Shanghai’s 2025 guide lists small-note exchanges at the Bank of China service desk in T2. Airport ATMs separately offer eligible foreign card withdrawals and small notes.
+- **Summary (ZH)**: 上海金融部门2025年介绍浦东机场T2综合服务中心由中行提供零钱包兑换。机场中行ATM另列外卡取现及10元零钞。
+- **Actionable steps**:
+  - Ask the centre about exchange options.
+- **Pitfalls / warnings**:
+  - 不保证单台设备支持或纸币库存
+- **Sources**:
+  - [S1] 上海市金融部门: https://jrj.sh.gov.cn/YX180/20250917/9d7b0f393d114ed1a08ef7c504d1485b.html
+
+### Kaiping annual card formats (开平碉楼年卡实体卡和电子卡退换)
+- **ID**: `cdx_s242.payments_tax_shopping.kaiping-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The December 2026 guide says physical annual cards are non-returnable. Electronic cards are not refunded after the activation deadline.
+- **Summary (ZH)**: 江门2026年12月开售说明列实体年卡售后不退不换，电子年卡逾期未激活不退款，两种均需按要求绑定。
+- **Actionable steps**:
+  - Check the format and activation deadline.
+- **Pitfalls / warnings**:
+  - 不推断到期前电子卡可退
+- **Sources**:
+  - [S1] 江门市人民政府: https://www.jiangmen.gov.cn/newzjqx/lyzy/lyzx/content/post_3595425.html
+
+### Sanming annual card refunds (三明旅游年卡未激活能退吗)
+- **ID**: `cdx_s242.payments_tax_shopping.sanming-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: An unactivated Sanming card may be refunded online to the original payment method within 90 days of purchase. Activation starts 365 days of validity and ends refund eligibility.
+- **Summary (ZH)**: 三明年卡购买后90天内未激活可在线申请原路退款。激活后不退不换，有效期从激活起365天。
+- **Actionable steps**:
+  - Check the purchase date and activation status.
+- **Pitfalls / warnings**:
+  - 不向普通游客外推办卡资格
+- **Sources**:
+  - [S1] 三明市人民政府: https://www.sm.gov.cn/zw/ztzl/qlhscwxf/fw/202310/t20231007_1960427.htm
+
+### Paper copies of departure refund documents (电子退税单仍可向门店索取纸件)
+- **ID**: `cdx_s243.payments_tax_shopping.paper-option` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The tax authority requires refund shops to supply paper copies on request. Electronic applications and sales invoices can circulate online.
+- **Summary (ZH)**: 税务总局要求退税商店在境外旅客需要纸质退税资料时予以提供。电子申请单与销售电子发票可在线流转。
+- **Actionable steps**:
+  - Request copies at the shop before leaving.
+- **Pitfalls / warnings**:
+  - 不保证纸件代替海关手续
+- **Sources**:
+  - [S1] 国家税务总局: https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html
+
+### Plaza 66 refund kiosk options (上海恒隆广场B2自助退税支付选项)
+- **ID**: `cdx_s243.payments_tax_shopping.plaza-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Jing’an’s June 2025 guide lists a B2 kiosk for participating advance-refund shops inside Plaza 66. It offers cash or Alipay QR refunds.
+- **Summary (ZH)**: 静安区2025年6月介绍恒隆广场B2集中退付点，适用于馆内即买即退定点商户。设备支持现金和支付宝扫码。
+- **Actionable steps**:
+  - Check merchant eligibility and kiosk availability.
+- **Pitfalls / warnings**:
+  - 不保证所有商户或当日设备可用
+- **Sources**:
+  - [S1] 上海市静安区人民政府: https://www.shanghai.gov.cn/nw15343/20250630/972a24588f0a4f2ea8030462b720050e.html
+
+### Refund application after returned goods (退货冲销发票后申请单是否仍有效)
+- **ID**: `cdx_s244.payments_tax_shopping.invoice-void` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For returned goods, voiding or reversing a sales invoice requires voiding the related refund application. An invoice already used for a completed departure refund cannot be voided or reversed.
+- **Summary (ZH)**: 退税申请单开出后，因退货需作废或红字冲销销售发票时，商店须同时作废对应退税申请单。已办理离境退税的发票不得作废或红冲。
+- **Actionable steps**:
+  - Check whether the departure refund has been completed.
+- **Pitfalls / warnings**:
+  - 不承诺退货或已退税交易可撤销
+- **Sources**:
+  - [S1] 国家税务总局: https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2025/4/7ba18c9199a34f739e8014f54b3260aa369.html
+
+### Unused goods at departure (离境退税购物拆封后使用条件)
+- **ID**: `cdx_s244.payments_tax_shopping.unused-goods` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Shanghai’s guide requires goods to be unused and unconsumed at departure and carried personally or checked on the same trip.
+- **Summary (ZH)**: 上海离境退税指引要求退税物品离境时未启用或消费，由本人随身携带或随行托运离境。
+- **Actionable steps**:
+  - Check eligibility with the goods at the port.
+- **Pitfalls / warnings**:
+  - 不把外包装情况作为唯一判断
+- **Sources**:
+  - [S1] 上海市税务局: https://shanghai.chinatax.gov.cn/tax/xwdt/ztzl/zcgll/ljts/zchb/201911/t449153.html
+
+### Duty-free pickup during a delay (市内免税品已取后航班延误临时离开)
+- **ID**: `cdx_s245.payments_tax_shopping.dutyfree-delay` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: If a delay requires leaving the departure area after collection, hand goods back to the pickup point for safekeeping and collect them upon re-entry.
+- **Summary (ZH)**: 提货后因延误需临时离开出境隔离区的，所购免税品应交提货点代管，再次进入隔离区后提取。
+- **Actionable steps**:
+  - Return to the collection point before leaving.
+- **Pitfalls / warnings**:
+  - 不适用于取消出境行程
+- **Sources**:
+  - [S1] 海关总署: https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2025/art_a972d3aa800343bc8ff6828faefe4664.html
+
+### Downtown duty-free pickup documents (市内免税店口岸提货凭证)
+- **ID**: `cdx_s245.payments_tax_shopping.dutyfree-holder` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Collect downtown duty-free goods in person with valid travel ID, purchase proof and flight or ferry documentation.
+- **Summary (ZH)**: 市内免税商品在口岸提货时核本人出入境有效证件、购物凭证和乘机或乘船凭证，购买与提货须同一人。
+- **Actionable steps**:
+  - Bring all three documents.
+- **Pitfalls / warnings**:
+  - 不适用于离岛免税代提
+- **Sources**:
+  - [S1] 海关总署: https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2025/art_a972d3aa800343bc8ff6828faefe4664.html
+
+### Shangbin concierge storage (上滨生活广场人工寄存晚取限制)
+- **ID**: `cdx_s246.payments_tax_shopping.concierge-storage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The 2024 guide lists free staffed storage at the B2 concierge desk. Complete a storage card and collect before 21:00.
+- **Summary (ZH)**: 虹口区2024年介绍上滨生活广场B2礼宾台免费人工寄存，填写寄存卡，须在21:00前取走。
+- **Actionable steps**:
+  - Confirm the collection cutoff.
+- **Pitfalls / warnings**:
+  - 不保证现时服务或夜取
+- **Sources**:
+  - [S1] 上海市虹口区人民政府: https://www.shhk.gov.cn/xwzx/002008/002008040/20240722/2ceba6ba-643a-44fa-97a4-87b43e627912.html
+
+### Sun Palace locker sizes (瑞虹天地太阳宫大箱与小柜分层)
+- **ID**: `cdx_s246.payments_tax_shopping.locker-size` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The 2024 guide lists medium and large lockers on LG and medium and small ones near lift hall A on L5. Contact customer service before overnight storage.
+- **Summary (ZH)**: 虹口区2024年指南列瑞虹天地太阳宫LG层中柜和大柜，L5层A电梯厅旁为中柜和小柜。过夜须提前联系客服。
+- **Actionable steps**:
+  - Check locker dimensions and availability.
+- **Pitfalls / warnings**:
+  - 不保证空柜或可过夜
+- **Sources**:
+  - [S1] 上海市虹口区人民政府: https://www.shhk.gov.cn/xwzx/002008/002008040/20240722/2ceba6ba-643a-44fa-97a4-87b43e627912.html
+
+### International EMS tracking and packing (国际EMS礼品追踪与包装)
+- **ID**: `cdx_s247.payments_tax_shopping.ems-tracking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: China Post lists tracking for international EMS and separate services such as packing and declared-value cover.
+- **Summary (ZH)**: 中国邮政国际及港澳台EMS提供跟踪查询，另列代客包装与保价等服务。
+- **Actionable steps**:
+  - Check destination eligibility and fees before sending.
+- **Pitfalls / warnings**:
+  - 不保证目的地受理或代包装免费
+- **Sources**:
+  - [S1] 中国邮政EMS: https://my.ems.com.cn/pcp-web/intl/shipping/product/product_1.html
+
+### Parcel identity checks for foreign senders (外国旅客交寄非信件物品实名)
+- **ID**: `cdx_s247.payments_tax_shopping.parcel-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Foreign passports are listed as valid ID. Non-letter shipments cannot be accepted if identification or registration is refused or the sender name does not match.
+- **Summary (ZH)**: 实名收寄办法列外国公民护照为有效证件。寄件人拒绝出示证件或登记身份，或详情单姓名与证件不符时，非信件邮件快件不得收寄。
+- **Actionable steps**:
+  - Use valid personal ID and enter matching details.
+- **Pitfalls / warnings**:
+  - 不保证物品符合国际寄递条件
+- **Sources**:
+  - [S1] 交通运输部: https://xxgk.mot.gov.cn/2020/jigou/fgs/202006/t20200623_3308114.html
+
+### Opening online purchases for inspection (网购拆封查验与商品完好)
+- **ID**: `cdx_s248.payments_tax_shopping.check-open` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Opening an online purchase for inspection does not automatically disqualify it. Check condition, completeness and exclusions.
+- **Summary (ZH)**: 北京市场监管指引解释查验商品而拆封不当然影响完好，须保持原有功能、外观和配件等，另核商品例外。
+- **Actionable steps**:
+  - Keep packaging, accessories and order evidence.
+- **Pitfalls / warnings**:
+  - 不保证已使用或特殊品类可退
+- **Sources**:
+  - [S1] 北京市市场监督管理局: https://scjgj.beijing.gov.cn/zwxx/scjgdt/202605/t20260506_4636434.html
+
+### Online and in-store change of mind (买衣服后悔，线下和网购差别)
+- **ID**: `cdx_s248.payments_tax_shopping.inperson-sale` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Beijing’s guide distinguishes online seven-day returns from in-store sales. Check store promises for the latter and condition and exclusions online.
+- **Summary (ZH)**: 北京市场监管指引区分网购七日无理由退货和实体店购买。实体店须看商家承诺，网购须核商品完好及例外。
+- **Actionable steps**:
+  - Keep the purchase record and return terms.
+- **Pitfalls / warnings**:
+  - 不承诺特定订单可退
+- **Sources**:
+  - [S1] 北京市市场监督管理局: https://scjgj.beijing.gov.cn/zwxx/scjgdt/202605/t20260506_4636434.html
+
+### Lenovo warranty registration for carried devices (个人联想电脑携带回国联保注册材料)
+- **ID**: `cdx_s249.payments_tax_shopping.lenovo-travel` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Lenovo’s China consumer warranty page lists purchase proof and travel document pages showing the photograph and visa or entry and exit stamps for carried devices.
+- **Summary (ZH)**: 联想个人及家庭全球联保中国页列旅游购机携带回国须备购机凭证、旅行证件照片页及签注或出入境盖章页。
+- **Actionable steps**:
+  - Check whether your model has international coverage.
+- **Pitfalls / warnings**:
+  - 不承诺机型覆盖或维修获准
+- **Sources**:
+  - [S1] 联想中国: https://consumerservice.lenovo.com.cn/iws.html
+
+### Think international hardware service (Think境外设备在中国大陆送修范围)
+- **ID**: `cdx_s249.payments_tax_shopping.think-support` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Think international warranty service in mainland China is carry-in hardware service. Software and bundled operating systems are excluded.
+- **Summary (ZH)**: 联想Think全球联保说明中国大陆提供送修，范围为硬件，不含软件或捆绑操作系统。
+- **Actionable steps**:
+  - Check model coverage and registration.
+- **Pitfalls / warnings**:
+  - 不保证到店可立即维修
+- **Sources**:
+  - [S1] 联想Think: https://think.lenovo.com.cn/support/htmls/other/detail_1262079812049.html
+
 ### Returning to China with a JD Global Sales item (全球售商品带回大陆能按七天随意换吗)
 - **ID**: `cdx_s25.payments_tax_shopping.global-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: nationwide
@@ -1898,6 +2328,416 @@
   - 酒店收件地本身不能据此确定管辖，具体由部门确认。
 - **Sources**:
   - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_e4d03a20c0fd49769e408c7bf3791ff5.html
+
+### Gold jewellery labels in Beijing (北京金饰价签按克和按件要看什么)
+- **ID**: `cdx_s250.payments_tax_shopping.gold-label` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Beijing’s guide distinguishes per-gram pricing, with unit, daily base price and workmanship, from fixed-price items, which list total, weight, purity and workmanship.
+- **Summary (ZH)**: 北京监管指引列按克销售须标计价单位、当日基础金价和工费。按件销售须列总价、克重、纯度和工费。
+- **Actionable steps**:
+  - Compare the label with the item before paying.
+- **Pitfalls / warnings**:
+  - 不判断真伪或市场最低价
+- **Sources**:
+  - [S1] 北京市市场监督管理局: https://scjgj.beijing.gov.cn/zwxx/scjgdt/202604/t20260407_4575174.html
+
+### Rice price units in Sanya (三亚市场大米行情按袋还是按斤)
+- **ID**: `cdx_s250.payments_tax_shopping.rice-unit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The 28 December 2026 Sanya price table uses per-bag prices for 30-jin packs and per-jin prices for premium northeast rice.
+- **Summary (ZH)**: 三亚2026年12月28日行情表分别列30斤装大米按袋、优质东北大米按斤报价。比较前先统一计价单位。
+- **Actionable steps**:
+  - Compare pack size and units first.
+- **Pitfalls / warnings**:
+  - 不代表当前价格或相同品种
+- **Sources**:
+  - [S1] 三亚市发展和改革委员会: https://fg.sanya.gov.cn/fgwsite/jgjc/202612/fb26d27896344d329bce6462382934b1.shtml
+
+### Meituan voucher expiry (美团团购券过期与现场核销)
+- **ID**: `cdx_s251.payments_tax_shopping.deal-expiry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Meituan’s terms state that a voucher expires after redemption or at the end of validity. An expired voucher cannot be used to demand service.
+- **Summary (ZH)**: 美团团购条款列团购券已兑换商品或服务、或有效期限届满后失效。过期券不能凭券要求商户提供服务。
+- **Actionable steps**:
+  - Check the order’s refund terms.
+- **Pitfalls / warnings**:
+  - 不推断过期自动退款
+- **Sources**:
+  - [S1] 美团: https://rules-center.meituan.com/m/detail/guize/1?activeRule=1
+
+### Meituan group deal refund tracking (美团团购退款入口和进度)
+- **ID**: `cdx_s251.payments_tax_shopping.deal-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For a refundable group deal, open the paid order and request a refund. Use order details to track progress where the refund is not instant.
+- **Summary (ZH)**: 支持退款的团购单在已付款订单打开详情，选择申请退款。部分订单可立即到账，其他订单看查看详情中的进度。
+- **Actionable steps**:
+  - Check the original order’s refund terms.
+- **Pitfalls / warnings**:
+  - 不保证立即到账或所有订单可退
+- **Sources**:
+  - [S1] 美团: https://i.meituan.com/help/pay/
+
+### Printed e-invoices and original records (电子发票打印后还需保留原电子件吗)
+- **ID**: `cdx_s252.payments_tax_shopping.printed-invoice` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: If a unit uses a printed copy of an electronic accounting voucher, it must also keep the electronic record. Electronic-only archiving is possible under specified conditions.
+- **Summary (ZH)**: 单位使用电子会计凭证的纸质打印件报销入账归档时，必须同时保存对应电子凭证。符合通知条件可仅用电子凭证。
+- **Actionable steps**:
+  - Submit the electronic original as required by your organisation.
+- **Pitfalls / warnings**:
+  - 不推定个人或境外公司报销政策
+- **Sources**:
+  - [S1] 财政部与国家档案局: https://www.mof.gov.cn/zcsjtsgb/gfxwj/202003/t20200323_3583778.htm
+
+### Electronic departure refund records (离境退税服务码何时查发票和申请单)
+- **ID**: `cdx_s252.payments_tax_shopping.tax-forms` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The departure refund code shows the application and sales invoice separately. Customs and the refund agent can retrieve the application by scanning the code.
+- **Summary (ZH)**: 税务总局离境退税服务码支持分别查看申请单和退税物品销售发票，海关验核和代理机构审核时可扫码调取申请单。
+- **Actionable steps**:
+  - Check that an application was issued.
+- **Pitfalls / warnings**:
+  - 不把发票当作申请单或退款确认
+- **Sources**:
+  - [S1] 国家税务总局: https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html
+
+### Shanghai hotline language access (上海政务热线俄语投诉时段)
+- **ID**: `cdx_s253.payments_tax_shopping.language-line` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Shanghai lists its public service hotline as available around the clock in Chinese and 18 other languages, including Russian and French.
+- **Summary (ZH)**: 上海政府英文热线页列12345全天服务，中文之外提供18种外语，包括俄语和法语。
+- **Actionable steps**:
+  - Describe the issue and ask which office handles it.
+- **Pitfalls / warnings**:
+  - 不保证即时解决或特定接线员
+- **Sources**:
+  - [S1] 上海市人民政府: https://english.shanghai.gov.cn/en/20231223/7b8359d283634bd99b4e7a2c5a89314c.html
+
+### Where to file an urgent tourism complaint (旅游纠纷需要马上制止时由哪里处理)
+- **ID**: `cdx_s253.payments_tax_shopping.tour-jurisdiction` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Tourism complaints normally fall under the operator’s home, contract or dispute location. When immediate intervention is needed, the authority where the dispute occurs handles it.
+- **Summary (ZH)**: 旅游投诉处理办法规定，一般由经营者住所地、合同签订地或纠纷发生地的县级以上机构管辖。需要立即制止或纠正损害时，由纠纷发生地处理。
+- **Actionable steps**:
+  - Describe the location and ongoing harm.
+- **Pitfalls / warnings**:
+  - 不承诺立案或立即退款
+- **Sources**:
+  - [S1] 文化和旅游部: https://zwgk.mct.gov.cn/zfxxgkml/zcfg/bmgz/202602/t20260211_964700.html
+
+### Power bank conversion efficiency (移动电源转换效率)
+- **ID**: `cdx_s28.payments_tax_shopping.bank-efficiency` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Efficiency compares usable output energy with rated cell energy. Guangzhou guidance suggests 65% or higher.
+- **Summary (ZH)**: 转换效率是有效输出能量与电芯额定能量的比值。广州指引建议选65%及以上。
+- **Actionable steps**:
+  - Ask for this model’s data
+  - Check both energy figures
+- **Pitfalls / warnings**:
+  - 建议值不能当强制门槛
+- **Sources**:
+  - [S1] 广州市市场监督管理局: https://scjgj.gz.gov.cn/zwgk/zwwgk/glgk/xfjs/content/post_10367030.html
+
+### Power bank output capacity (移动电源额定容量)
+- **ID**: `cdx_s28.payments_tax_shopping.bank-output` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Rated capacity refers to usable discharge capacity. Check output voltage and current on the case too.
+- **Summary (ZH)**: 额定容量指有效放电容量。外壳还有额定输出电压与电流信息。
+- **Actionable steps**:
+  - Match the model
+  - Read the case markings
+- **Pitfalls / warnings**:
+  - 不能据此保证登机
+- **Sources**:
+  - [S1] 广州市市场监督管理局: https://scjgj.gz.gov.cn/zwgk/zwwgk/glgk/xfjs/content/post_10367030.html
+
+### Toothbrush charging specifications (电动牙刷充电条件)
+- **ID**: `cdx_s28.payments_tax_shopping.brush-charge` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Compare battery capacity and charging time. For frequent use check operating time per charge.
+- **Summary (ZH)**: 比较电池容量与充电时间。经常使用可关注放电时间。
+- **Actionable steps**:
+  - Check the model
+  - Review the manual
+- **Pitfalls / warnings**:
+  - 不保证海外插头兼容
+- **Sources**:
+  - [S1] 许昌市市场监督管理局: https://scjg.xuchang.gov.cn/zwgk/002011/20220801/1cf8e3e5-5c44-43af-9fd7-6460eeaa1cc8.html
+
+### Toothbrush feature comparison (牙刷功能标识)
+- **ID**: `cdx_s28.payments_tax_shopping.brush-mode` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Some models prompt you to change zones. Some reduce vibration when pressure rises.
+- **Summary (ZH)**: 部分型号有分区计时提醒。部分产品的压力感应会降低振动频率。
+- **Actionable steps**:
+  - Ask for the exact model
+  - Check its feature list
+- **Pitfalls / warnings**:
+  - 不承诺每款都具备
+- **Sources**:
+  - [S1] 许昌市市场监督管理局: https://scjg.xuchang.gov.cn/zwgk/002011/20220801/1cf8e3e5-5c44-43af-9fd7-6460eeaa1cc8.html
+
+### Checking fitted lenses (定配镜片交付核对)
+- **ID**: `cdx_s28.payments_tax_shopping.optics-order` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Match the lens brand, index and coating to the order. Ask about a lensmeter check on the finished pair.
+- **Summary (ZH)**: 核对订单上的品牌、折射率和膜层。可与店家协商用焦度计测成镜参数。
+- **Actionable steps**:
+  - Review the order
+  - Check for gaps around the lenses
+- **Pitfalls / warnings**:
+  - 不保证现场免费测量
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/jls/fzjl/zxdt/art/2026/art_e8087f167ecb4cc0b804c11679f29f0f.html
+
+### Optician paperwork (配镜凭据)
+- **ID**: `cdx_s28.payments_tax_shopping.optics-proof` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Keep the prescription and order together with the invoice or receipt.
+- **Summary (ZH)**: 保留验光处方和配镜订单。另存发票或收据。
+- **Actionable steps**:
+  - Check order specifications
+  - Keep proof of purchase
+- **Pitfalls / warnings**:
+  - 不保证境外售后
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/jls/fzjl/zxdt/art/2026/art_e8087f167ecb4cc0b804c11679f29f0f.html
+
+### Shoe size conversion and inner length (鞋号换算与鞋内长度)
+- **ID**: `cdx_s28.payments_tax_shopping.shoes-fit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Compare sizes under GB/T 36935—2025. GB/T 46468.1—2025 covers measuring inside length separately.
+- **Summary (ZH)**: GB/T 36935—2025用于鞋号对照。GB/T 46468.1—2025另规定鞋内腔长度测量。
+- **Actionable steps**:
+  - Identify the sizing system
+  - Ask for the actual inside length
+- **Pitfalls / warnings**:
+  - 鞋号相同也无法保证合脚
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/xw/sj/art/2025/art_b79657950e75452da16b9ec7e5740a3f.html
+
+### Oil in non-fried snacks (非油炸零食的配料排序)
+- **ID**: `cdx_s28.payments_tax_shopping.snack-oil` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Ingredients appear in descending order by amount. Oil can still be among the first three in a non-fried snack.
+- **Summary (ZH)**: 配料按含量由高到低排列。非油炸产品仍可能把油脂列在前三位。
+- **Actionable steps**:
+  - Read the ingredient order
+  - Check the fat declaration
+- **Pitfalls / warnings**:
+  - 不能凭排序算出油脂克数
+- **Sources**:
+  - [S1] 北京市政府网: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202610/t20261027_4920733.html
+
+### Comparing snack portions (膨化零食按同重量比较)
+- **ID**: `cdx_s28.payments_tax_shopping.snack-unit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Convert per-serving and per-100 g figures to the same weight. Compare energy, fat and sodium.
+- **Summary (ZH)**: 一份和每100克的数字要统一重量后再比。核对能量、脂肪及钠的标示。
+- **Actionable steps**:
+  - Check serving weight
+  - Convert to one basis
+- **Pitfalls / warnings**:
+  - 不推断健康效果
+- **Sources**:
+  - [S1] 北京市政府网: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202610/t20261027_4920733.html
+
+### Spring tea grade labels (春茶包装等级)
+- **ID**: `cdx_s28.payments_tax_shopping.tea-grade` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Check grade and product standard number, then net weight, production date and shelf life.
+- **Summary (ZH)**: 先看质量等级和产品标准号。再核净含量、生产日期及保质期。
+- **Actionable steps**:
+  - Compare like labels
+  - Use a common weight
+- **Pitfalls / warnings**:
+  - 不能据此证明采摘日期
+- **Sources**:
+  - [S1] 青岛西海岸新区政务网: https://www.xihaian.gov.cn/zwgk/bmgk/scjg/gkml/zdgz/spyp/spaqxftsjs/202410/t20241010_8407457.shtml
+
+### Towel fibre and size (毛巾成分和规格)
+- **ID**: `cdx_s28.payments_tax_shopping.towel-fibre` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Compare size, model and fibre percentages. Check care instructions and the stated standard.
+- **Summary (ZH)**: 核标签上规格型号、纤维成分及含量。另看维护方法和执行标准。
+- **Actionable steps**:
+  - Read the packaging
+  - Check the care label
+- **Pitfalls / warnings**:
+  - 不凭手感认定成分
+- **Sources**:
+  - [S1] 福建省市场监督管理局: https://scjgj.fujian.gov.cn/zw/tzgg/202303/t20230301_6123123.htm
+
+### Towel seam inspection (毛巾交货检查)
+- **ID**: `cdx_s28.payments_tax_shopping.towel-seams` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Compare both sides for size and look for skipped stitches, loose threads and stains.
+- **Summary (ZH)**: 检查两边尺寸是否一致。留意跳针、脱线及色渍。
+- **Actionable steps**:
+  - Lay it flat
+  - Check edge stitching
+- **Pitfalls / warnings**:
+  - 不能据外观判定耐洗性
+- **Sources**:
+  - [S1] 福建省市场监督管理局: https://scjgj.fujian.gov.cn/zw/tzgg/202303/t20230301_6123123.htm
+
+### Cross-region refund review (异地线上审核分工)
+- **ID**: `cdx_s29.payments_tax_shopping.agent-online` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The issuing region can review uploaded ID online. The departure agent checks identity and completes the case.
+- **Summary (ZH)**: 开单地代理可通过上传的有效证件在线审核资料。离境地代理核身份并办结。
+- **Actionable steps**:
+  - Check participating agents
+  - Verify identity at departure
+- **Pitfalls / warnings**:
+  - 不保证任意两地互认
+- **Sources**:
+  - [S1] 国家税务总局（商务部退税平台）: https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html
+
+### Fujian and Guangdong recognition (福建与广东跨省办结)
+- **ID**: `cdx_s29.payments_tax_shopping.fujian-guangdong` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xiamen, shenzhen
+- **Summary (EN)**: Fujian including Xiamen and Guangdong including Shenzhen recognise the scheme at qualifying departure ports.
+- **Summary (ZH)**: 福建含厦门和广东含深圳实行互认。预付后可选两省内离境退税口岸。
+- **Actionable steps**:
+  - Verify the port
+  - Complete checks on time
+- **Pitfalls / warnings**:
+  - 普通边检口岸不能直接套用
+- **Sources**:
+  - [S1] 国家税务总局: https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5249543/content.html
+
+### Liaoning refund agent (辽宁预付金代理)
+- **ID**: `cdx_s29.payments_tax_shopping.liaoning-agent` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenyang
+- **Summary (EN)**: Bank of China’s Liaoning branch handles advances. A card supporting preauthorisation and signed consent are required.
+- **Summary (ZH)**: 代理为中国银行辽宁省分行。旅客应提供可作预授权担保的卡并签署知情同意书。
+- **Actionable steps**:
+  - Check the agent
+  - Check card capabilities
+- **Pitfalls / warnings**:
+  - 不能凭卡组织标识保证预授权
+- **Sources**:
+  - [S1] 辽宁省税务局: https://liaoning.chinatax.gov.cn/art/2026/12/25/art_2623_181304.html
+
+### Liaoning purchases in Shenyang (辽宁其他城市购物到沈阳先退)
+- **ID**: `cdx_s29.payments_tax_shopping.liaoning-scope` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenyang, dalian
+- **Summary (EN)**: Both Shenyang centres serve purchases from registered refund shops across Liaoning.
+- **Summary (ZH)**: 辽宁任一退税商店的购物可到集中点办理。沈阳中兴商业大厦和万象城均已启用。
+- **Actionable steps**:
+  - Verify registration
+  - Choose a centre
+- **Pitfalls / warnings**:
+  - 未证实外省购物也能受理
+- **Sources**:
+  - [S1] 辽宁省税务局: https://liaoning.chinatax.gov.cn/art/2026/12/25/art_2623_181304.html
+
+### National refund location lookup (全国退税平台查点)
+- **ID**: `cdx_s29.payments_tax_shopping.map-search` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The national platform has separate searches for advance centres and agent outlets, with a Russian option.
+- **Summary (ZH)**: 全国平台提供集中退付点和代理机构网点两个查询入口。页面可选俄语等语言。
+- **Actionable steps**:
+  - Select a language
+  - Choose the relevant directory
+- **Pitfalls / warnings**:
+  - 未核具体网点营业
+- **Sources**:
+  - [S1] 商务部全国离境退税综合信息服务平台: https://taxfree.mofcom.gov.cn/taxRefundCnPc/
+
+### Departing elsewhere after shopping in Nanjing (南京购物异地离境)
+- **ID**: `cdx_s29.payments_tax_shopping.nanjing-departure` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanjing
+- **Summary (EN)**: Nanjing confirms cross-city processing and a 28-day departure period.
+- **Summary (ZH)**: 南京税务局公布异地互认安排。离境期限统一为28天。
+- **Actionable steps**:
+  - Check the port
+  - Check the agreement deadline
+- **Pitfalls / warnings**:
+  - 具体口岸和协议需另核
+- **Sources**:
+  - [S1] 江苏省税务局: https://jiangsu.chinatax.gov.cn/art/2026/11/25/art_8267_1805616.html
+
+### Shenyang Palace gifts (沈阳故宫文创购物)
+- **ID**: `cdx_s29.payments_tax_shopping.palace-gift` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenyang
+- **Summary (EN)**: Liaoning’s tax authority lists the Shenyang Imperial Palace gift shop as a departure tax refund store. The spending threshold is RMB 200 in eligible goods bought by one overseas visitor at the same store on the same day.
+- **Summary (ZH)**: 辽宁省税务局介绍沈阳故宫馆内文创商店是离境退税商店。同一境外旅客同日同店购买退税物品满200元达到购物额门槛。
+- **Actionable steps**:
+  - Check same-day purchases at one shop
+  - Ask about the form
+- **Pitfalls / warnings**:
+  - 不推断每个摊位或门票适用
+- **Sources**:
+  - [S1] 辽宁省税务局: https://liaoning.chinatax.gov.cn/art/2026/11/3/art_2623_178040.html
+  - [S1] 辽宁省税务局: https://liaoning.chinatax.gov.cn/art/2025/5/16/art_99_146948.html
+
+### Requesting paper refund documents (无纸化后索取纸质资料)
+- **ID**: `cdx_s29.payments_tax_shopping.paper-request` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Stores can issue electronic forms and invoices. They must provide paper documents on request.
+- **Summary (ZH)**: 商店可出具电子申请单和电子发票。旅客需要纸质退税资料时商店应提供。
+- **Actionable steps**:
+  - Ask the issuing shop
+  - Check both documents
+- **Pitfalls / warnings**:
+  - 不保证机场可代补商店资料
+- **Sources**:
+  - [S1] 国家税务总局（商务部退税平台）: https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html
+
+### Shanghai advance purchase ceiling (上海预付金额上界)
+- **ID**: `cdx_s29.payments_tax_shopping.shanghai-cap` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai’s advance refund scheme lists RMB 200–222,200 in purchases by one eligible traveller at one shop on one day. This is not the refund amount. Goods must be unused. Have the invoice, refund form and a card for preauthorisation. The guide requires departure through Shanghai with the goods within 28 days of paperwork and no more than 183 days after entry.
+- **Summary (ZH)**: 上海即买即退的购物额为同一境外旅客同日同店200元至22.22万元，非退款金额。物品须未启用或消费，备发票、退税申请单和可预授权信用卡。上海指引列开单后28天内携物从上海口岸离境，距入境不超过183天。
+- **Actionable steps**:
+  - Check the sales invoice and departure tax refund form.
+  - Shanghai lists departure through a Shanghai port within 28 days of purchase paperwork, with goods carried or checked as accompanied baggage, and no more than 183 days since entry. Confirm any cross-region agreement separately.
+- **Pitfalls / warnings**:
+  - 该金额是购物额而非现金退税限额
+- **Sources**:
+  - [S1] 上海市税务局: https://shanghai.chinatax.gov.cn/zcfw/rdwd/202608/t481206.html
+
+### Missed Shanghai departure commitment (上海协议逾期追回)
+- **ID**: `cdx_s29.payments_tax_shopping.shanghai-missed` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The agent recovers the advance within three working days of the deadline. The departure agent reviews eligibility at actual departure.
+- **Summary (ZH)**: 代理在承诺期限届满起3个工作日内通过预授权追回预付金。实际离境时由离境地代理按规定重新审核。
+- **Actionable steps**:
+  - Check the agreement date
+  - Keep documents for actual departure
+- **Pitfalls / warnings**:
+  - 不保证重新审核通过
+- **Sources**:
+  - [S1] 上海市税务局: https://shanghai.chinatax.gov.cn/zcfw/rdwd/202608/t481206.html
+
+### Ineligible Shanghai advance (上海实物不符后的处理)
+- **ID**: `cdx_s29.payments_tax_shopping.shanghai-rejected` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The agent recovers the advance through card preauthorisation. No further refund is processed for that transaction.
+- **Summary (ZH)**: 代理通过信用卡预授权扣回预付金。该笔业务不再办理退税。
+- **Actionable steps**:
+  - Confirm the decision
+  - Check the card record
+- **Pitfalls / warnings**:
+  - 只限实质条件不符，非单纯改期
+- **Sources**:
+  - [S1] 上海市税务局: https://shanghai.chinatax.gov.cn/zcfw/rdwd/202608/t481206.html
+
+### Zhongxing Shenyang service desk (中兴沈阳商业大厦服务台)
+- **ID**: `cdx_s29.payments_tax_shopping.zhongxing-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenyang
+- **Summary (EN)**: The service desk handles advances. The documented transaction involved a receipt, passport, consent and card authorisation.
+- **Summary (ZH)**: 集中退付点设在商场服务台。现场案例使用小票和护照并签署知情同意书、完成信用卡预授权。
+- **Actionable steps**:
+  - Bring your passport, purchase invoice, tax refund form and a credit card supporting preauthorisation.
+  - Sign the consent form and arrange preauthorisation at the service desk.
+- **Pitfalls / warnings**:
+  - 小票单独不足以保证受理
+- **Sources**:
+  - [S1] 辽宁省人民政府: https://www.ln.gov.cn/web/ywdt/tjdt/2026122808460644114/index.shtml
+  - [S1] 辽宁省税务局: https://liaoning.chinatax.gov.cn/art/2026/12/25/art_2623_181304.html
 
 ### Cash purchases above CNY 1,000 at a mainland Apple Store (Apple 大陆实体店现金付款超过千元，退货能拿现金吗)
 - **ID**: `cdx_s3.payments_tax_shopping.apple-cash-refund-account` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
@@ -2148,6 +2988,1063 @@
   - [S1] 国家税务总局: https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html
   - [S1] 国务院台湾事务办公室新闻发布会: https://www.gwytb.gov.cn/xwdt/xwfb/xwfbh/202612/t20261216_12830317.htm
 
+### Changsha advance refund locations (长沙集中退付备选商圈)
+- **ID**: `cdx_s31.payments_tax_shopping.changsha-network` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changsha
+- **Summary (EN)**: Changsha IFS, Wanjiali Plaza and Gaoqiao Market are listed as advance refund locations.
+- **Summary (ZH)**: 长沙国金中心列为集中退税点。万家丽广场和高桥大市场也列有即买即退集中点。
+- **Actionable steps**:
+  - Check shop eligibility
+  - Ask for the counter
+- **Pitfalls / warnings**:
+  - 未核当前楼层和营业时间
+- **Sources**:
+  - [S1] 湖南省人民政府: https://www.hunan.gov.cn/hnszf/hnyw/szdt/202609/t20260906_34057554.html
+
+### Nikon data before inspection (尼康拆检前备份)
+- **ID**: `cdx_s31.payments_tax_shopping.nikon-backup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The centre may require the card. Back up data before service because the body or card may be reset.
+- **Summary (ZH)**: 网点必要时会要求存储卡。机身和卡可能被初始化，送修前先备份数据。
+- **Actionable steps**:
+  - Back up the camera and memory card.
+  - Remove the card and accessories before service. Supply the card separately if the centre asks.
+- **Pitfalls / warnings**:
+  - 不能保证原数据保留
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy
+
+### Nikon mail service delay (尼康寄到后进度未变)
+- **ID**: `cdx_s31.payments_tax_shopping.nikon-delay` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The centre logs intake within two to three working days after delivery. Call it if status is unchanged a week after mailing.
+- **Summary (ZH)**: 快递签收后2至3个工作日内网点在线接机。邮寄一周后状态仍未更新应电话联系网点。
+- **Actionable steps**:
+  - Check delivery
+  - Review the mini app
+- **Pitfalls / warnings**:
+  - 接机时限并非修复时间
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/customer_services/in-warranty.page
+
+### Nikon repair costs above estimate (尼康维修费超预估)
+- **ID**: `cdx_s31.payments_tax_shopping.nikon-extra` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The centre asks for approval. If refusal stops work, the customer bears quotation and return shipping costs.
+- **Summary (ZH)**: 网点会征求客户意见。拒绝加价且无法继续时客户承担报价手续费及回寄运费等。
+- **Actionable steps**:
+  - Request a revised breakdown
+  - Confirm repair or return
+- **Pitfalls / warnings**:
+  - 不推断额外收费金额
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy
+
+### Nikon mail booking expiry (尼康邮寄预约失效)
+- **ID**: `cdx_s31.payments_tax_shopping.nikon-mail` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: A booking closes after 24 hours without tracking details. Without the mini app, include a signed paper service form.
+- **Summary (ZH)**: 小程序预约下单后24小时内未填快递单号会自动关闭。未用小程序须随件寄签字纸质委托单。
+- **Actionable steps**:
+  - Confirm the service address
+  - Enter actual tracking
+- **Pitfalls / warnings**:
+  - 不保证跨境邮寄受理
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/customer_services/in-warranty.page
+
+### Nikon quote validity (尼康报价有效期)
+- **ID**: `cdx_s31.payments_tax_shopping.nikon-price` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Quotes last seven working days. If declined, the customer bears the quotation fee and return freight.
+- **Summary (ZH)**: 报价有效期为7个工作日。不同意服务时网点回寄，报价手续费及回寄运费由客户承担。
+- **Actionable steps**:
+  - Check quote date
+  - Confirm the return address
+- **Pitfalls / warnings**:
+  - 不推算具体费用
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy
+
+### Nikon fault inspection report (尼康性能故障退换检查单)
+- **ID**: `cdx_s31.payments_tax_shopping.nikon-report` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The 15 days run from the invoice date. Bring the complete package and contents, warranty card and invoice for inspection.
+- **Summary (ZH)**: 按购机发票日期计算15天。申请三包检查报告要备全套包装及内容物、保修卡和发票。
+- **Actionable steps**:
+  - Check dates
+  - Request an inspection
+- **Pitfalls / warnings**:
+  - 检查报告不代表获准退换
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/customer_services/repair_instructions.page?Category=service-and-support&Section=customer-services%2Frepair-instructions
+
+### Nikon Shanghai intake options (上海尼康到店和邮寄)
+- **ID**: `cdx_s31.payments_tax_shopping.nikon-shanghai` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai service headquarters takes mail-in appointments only. The Shanghai direct-store service point offers in-person appointments.
+- **Summary (ZH)**: 上海售后总部仅支持邮寄预约。上海直营店售后服务点支持到店预约。
+- **Actionable steps**:
+  - Verify the location
+  - Book the right service
+- **Pitfalls / warnings**:
+  - 不把总部当现场柜台
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/customer_services/in-warranty.page
+
+### Tracking a Nikon service order (尼康受理单追踪)
+- **ID**: `cdx_s31.payments_tax_shopping.nikon-trace` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hefei
+- **Summary (EN)**: Use the service order number and serial number in service progress. Pending bookings appear under My Appointments.
+- **Summary (ZH)**: 服务进度查询需要受理单编号和产品序列号。也可查看我的预约内待处理预约单。
+- **Actionable steps**:
+  - Open service progress
+  - Match the order
+- **Pitfalls / warnings**:
+  - 不在聊天索要序列号
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/customer_services/check-service-status.page
+
+### Nikon in-person appointment (尼康到店预约与附件)
+- **ID**: `cdx_s31.payments_tax_shopping.nikon-visit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian
+- **Summary (EN)**: Use 尼康售后服务通 on WeChat for an appointment. Bring the device, invoice, warranty card and relevant accessories.
+- **Summary (ZH)**: 微信搜尼康售后服务通并选择到店预约。带器材、发票、保修卡和引发故障的附件。
+- **Actionable steps**:
+  - Select the shop
+  - Prepare documents
+- **Pitfalls / warnings**:
+  - 不保证现场修好
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/customer_services/in-warranty.page
+
+### Xi’an advance and southwest departures (西安购物改从西南离境)
+- **ID**: `cdx_s31.payments_tax_shopping.xian-route` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian, kunming, chongqing, chengdu
+- **Summary (EN)**: Xi’an recognises eligible departures in Sichuan, Chongqing and Yunnan. Check the qualifying port before accepting the advance.
+- **Summary (ZH)**: 西安与四川、重庆、云南实行异地互认。办理预付后可在四地中选择合规离境口岸。
+- **Actionable steps**:
+  - Review the agreement
+  - Verify the departure port
+- **Pitfalls / warnings**:
+  - 不保证所有机场可以办理
+- **Sources**:
+  - [S1] 西安市人民政府: https://www.xa.gov.cn/gk/jghsf/jsjf/2052932109314564097.html
+
+### Xi’an SKP tap refund (西安SKP碰一下退税)
+- **ID**: `cdx_s31.payments_tax_shopping.xian-tap` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian
+- **Summary (EN)**: Tap the refund stand with an unlocked phone to open the Alipay visitor refund mini app. Enter travel details, show the code and authorise.
+- **Summary (ZH)**: 解锁手机碰退税台卡可打开支付宝入境人士退税小程序。填写出入境信息、展示退税码并办理预授权。
+- **Actionable steps**:
+  - Check merchant support
+  - Review authorisation
+- **Pitfalls / warnings**:
+  - 不保证到账时间
+- **Sources**:
+  - [S1] 西安市人民政府: https://www.xa.gov.cn/gk/jghsf/jsjf/2052932109314564097.html
+
+### IKEA warehouse collection proof (宜家仓库提货凭据)
+- **ID**: `cdx_s32.payments_tax_shopping.ikea-collect` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Follow the assigned store or warehouse instructions. Show the text or online order at collection.
+- **Summary (ZH)**: 按订单确认指示到商场或仓库自提点。提货处出示短信或线上订单页面。
+- **Actionable steps**:
+  - Check the pickup point and collect within 24 hours of the text or app notification. IKEA processes uncollected goods as returns.
+  - The pickup and delivery pages differ on fees. Check the checkout screen.
+- **Pitfalls / warnings**:
+  - 未确认护照单独可提或允许代取
+- **Sources**:
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/customer-service/services/click-collect/
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/customer-service/services/delivery/
+
+### IKEA mirrors and food delivery (宜家镜子与食品配送)
+- **ID**: `cdx_s32.payments_tax_shopping.ikea-mirror` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Food and mirrors are excluded from parcel delivery, except tabletop mirrors.
+- **Summary (ZH)**: 食品不在包裹配送范围。镜子系列也排除，桌面台式镜除外。
+- **Actionable steps**:
+  - Check items separately
+  - Review alternatives
+- **Pitfalls / warnings**:
+  - 例外不保证可配送
+- **Sources**:
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/customer-service/services/delivery/
+
+### IKEA missed delivery (宜家无人签收后再送)
+- **ID**: `cdx_s32.payments_tax_shopping.ikea-missed` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: A failed delivery caused by an incorrect address or missing recipient incurs another equivalent delivery fee. Contact the provider or support.
+- **Summary (ZH)**: 地址错误或无人签收等导致二次配送时加收与原单相同的配送费。可联系服务商重新约时间或找客服。
+- **Actionable steps**:
+  - Confirm the cause
+  - Arrange a new time
+- **Pitfalls / warnings**:
+  - 不承诺免费重送
+- **Sources**:
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/customer-service/services/delivery/
+
+### IKEA parcel limits (宜家包裹尺寸限制)
+- **ID**: `cdx_s32.payments_tax_shopping.ikea-parcel` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Each parcel must be under 30 kg, under 100 cm long, under 70 cm wide and high, and under 165 cm combined.
+- **Summary (ZH)**: 单件低于30公斤且外包装长低于100厘米。宽高各低于70厘米且三边和低于165厘米。
+- **Actionable steps**:
+  - Check packed sizes
+  - Review checkout
+- **Pitfalls / warnings**:
+  - 尺寸合格仍须核产品和地址
+- **Sources**:
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/customer-service/services/delivery/
+
+### IKEA truck rescheduling (宜家货车配送改期)
+- **ID**: `cdx_s32.payments_tax_shopping.ikea-reschedule` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Ask online support a day ahead for one postponement. Same-day changes cost another delivery fee equal to the original.
+- **Summary (ZH)**: 个人原因应提前一天联系线上客服，只可向后改一次。当天改期加收与原单相同的配送费。
+- **Actionable steps**:
+  - Contact online support
+  - Confirm the new date
+- **Pitfalls / warnings**:
+  - 小件包裹和极速达不能改期
+- **Sources**:
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/customer-service/services/delivery/
+
+### IKEA same-day delivery booking (宜家当天送货预约)
+- **ID**: `cdx_s32.payments_tax_shopping.ikea-sameday` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The same-day slot is 19:00–21:00. Check availability at checkout or with store staff.
+- **Summary (ZH)**: 当天配送时段为19至21时。线上结算页或线下商场员工可确认是否有该选项。
+- **Actionable steps**:
+  - Check stock and address
+  - Confirm recipient
+- **Pitfalls / warnings**:
+  - 不保证所有酒店可送
+- **Sources**:
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/customer-service/services/delivery/
+
+### Rescheduling JD delivery (京东配送延期确认)
+- **ID**: `cdx_s32.payments_tax_shopping.jd-delay` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Typical delays are 1–7 days for smaller parcels and 1–90 for large items. Check available dates and confirmation in tracking.
+- **Summary (ZH)**: 中小件一般可延后1至7天，大件一般1至90天。以修改页和订单跟踪成功提示为准。
+- **Actionable steps**:
+  - Choose a date
+  - Check tracking confirmation
+- **Pitfalls / warnings**:
+  - 不同地址可选范围不同
+- **Sources**:
+  - [S1] 京东帮助中心: https://help.jd.com/user/issue/75-244.html
+
+### JD pickup holding period (京东到点后保留期)
+- **ID**: `cdx_s32.payments_tax_shopping.jd-hold` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: JD holds goods at the point for three calendar days after arrival. Collect promptly after the text.
+- **Summary (ZH)**: 货物到达自提点后保留三个自然日。收到自提短信应尽快取件。
+- **Actionable steps**:
+  - Check arrival date
+  - Confirm the deadline
+- **Pitfalls / warnings**:
+  - 未核超期后退款或续存
+- **Sources**:
+  - [S1] 京东帮助中心: https://help.jd.com/user/issue/100-178.html
+
+### JD pickup near a hotel (京东酒店附近自提)
+- **ID**: `cdx_s32.payments_tax_shopping.jd-select` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Select a pickup point under recipient details. No listed point means pickup is unavailable for that address.
+- **Summary (ZH)**: 在收货人信息选附近自提点，配送方式显示上门自提。没有可选点时该地址暂不支持。
+- **Actionable steps**:
+  - Check the address
+  - Review delivery options
+- **Pitfalls / warnings**:
+  - 不能保证酒店代收
+- **Sources**:
+  - [S1] 京东帮助中心: https://help.jd.com/user/issue/100-965.html
+
+### Changing a JD hotel address (京东换酒店改地址)
+- **ID**: `cdx_s32.payments_tax_shopping.jd-switch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Look for the edit button in order details. Local address changes may be possible, but cross-region changes are excluded.
+- **Summary (ZH)**: 订单详情有修改订单按钮才可修改。一般可改末级和详细地址，跨区域不支持。
+- **Actionable steps**:
+  - Check the button
+  - Review the permitted area
+- **Pitfalls / warnings**:
+  - 不保证转到另一家酒店
+- **Sources**:
+  - [S1] 京东帮助中心: https://help.jd.com/user/issue/75-244.html
+
+### Xiaomi carrier tracking (小米第三方配送查件)
+- **ID**: `cdx_s32.payments_tax_shopping.mi-carrier` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Check My Orders or enter the waybill number on the carrier’s official site.
+- **Summary (ZH)**: 个人中心我的订单可查看物流。也可用运单号在承运公司官网查询。
+- **Actionable steps**:
+  - Identify the carrier
+  - Check current status
+- **Pitfalls / warnings**:
+  - 未核前台已签收
+- **Sources**:
+  - [S1] 小米商城: https://www.mi.com/c/service/help_center/delivery
+
+### Xiaomi store pickup text (小米商城米家自提短信)
+- **ID**: `cdx_s32.payments_tax_shopping.mi-shop` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Use the Mi Home location specified by text. Check delivery status in Xiaomi order details.
+- **Summary (ZH)**: 收到自提短信时按指定米家网点提货。小米商城订单详情可查物流状态。
+- **Actionable steps**:
+  - Find the order
+  - Match the text address
+- **Pitfalls / warnings**:
+  - 未核其他门店代取及证件
+- **Sources**:
+  - [S1] 小米商城: https://www.mi.com/c/service/help_center/delivery
+
+### Bike rental deposit deadline (共享单车押金退款周期)
+- **ID**: `cdx_s33.payments_tax_shopping.bike-term` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The platform must display its process and timing. The maximum deposit refund cycle is two working days.
+- **Summary (ZH)**: 平台应显著公示押金退还方式、程序和周期。最长退款周期不应超过2个工作日。
+- **Actionable steps**:
+  - Check the deposit entry
+  - Read the platform process
+- **Pitfalls / warnings**:
+  - 不适用于充值套餐或充电宝
+- **Sources**:
+  - [S1] 交通运输部: https://xxgk.mot.gov.cn/xzgfxwj/202212/t20221207_3720467.html
+
+### Car sharing deposit cycle (分时租车押金时限)
+- **ID**: `cdx_s33.payments_tax_shopping.car-term` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The maximum cycle is 15 working days. Deposit deductions must be specified in the service agreement.
+- **Summary (ZH)**: 分时租赁押金最长退款周期不应超过15个工作日。扣除条件应在服务协议中明确。
+- **Actionable steps**:
+  - Verify rental type
+  - Check deduction terms
+- **Pitfalls / warnings**:
+  - 普通长租或违章押金须另核
+- **Sources**:
+  - [S1] 交通运输部: https://xxgk.mot.gov.cn/xzgfxwj/202212/t20221207_3720467.html
+
+### Changed refund account for a deposit (押金原账户已变更)
+- **ID**: `cdx_s33.payments_tax_shopping.deposit-changed` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The operator supplies identity, original payment and refund account information. The bank and payment provider verify before refunding.
+- **Summary (ZH)**: 账户变化时运营方需提供身份、押金支付和退款账户信息。银行和支付机构核对认定后再退。
+- **Actionable steps**:
+  - Contact the operator
+  - Use official verification
+- **Pitfalls / warnings**:
+  - 不保证可任意指定他人账户
+- **Sources**:
+  - [S1] 交通运输部: https://xxgk.mot.gov.cn/xzgfxwj/202212/t20221207_3720467.html
+
+### Releasing a bank-held transport deposit (个人银行账户押金解冻)
+- **ID**: `cdx_s33.payments_tax_shopping.deposit-freeze` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The operator checks for deductions and submits a release request. The bank should unfreeze funds by the next day after submission and verification.
+- **Summary (ZH)**: 运营方核实无扣款情形后向合作银行提交解冻申请。银行核对后应在提交当日或最迟次日解冻。
+- **Actionable steps**:
+  - Identify the custody method
+  - Confirm the submission date
+- **Pitfalls / warnings**:
+  - 不按用户点击日期承诺解冻
+- **Sources**:
+  - [S1] 交通运输部: https://xxgk.mot.gov.cn/xzgfxwj/202212/t20221207_3720467.html
+
+### Refund from a dedicated deposit account (专用账户押金原路退还)
+- **ID**: `cdx_s33.payments_tax_shopping.deposit-route` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The operator submits the request after checking deductions. Verified refunds follow the original route by the next day after submission.
+- **Summary (ZH)**: 运营方确认无扣款后向存管行提交退款申请。核对后按原路退还，时限为提交当日或最迟次日。
+- **Actionable steps**:
+  - Check the payment account
+  - Ask for submission status
+- **Pitfalls / warnings**:
+  - 不保证境外发卡行入账日
+- **Sources**:
+  - [S1] 交通运输部: https://xxgk.mot.gov.cn/xzgfxwj/202212/t20221207_3720467.html
+
+### Refunding prepaid transport balances (交通平台预付余额申请)
+- **ID**: `cdx_s33.payments_tax_shopping.prepaid-balance` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Apply under the service agreement. If the original account is unchanged, the bank and payment provider verify and return the balance by the original route on the day of the operator’s submission or the next day. Account changes require separate verification.
+- **Summary (ZH)**: 按服务协议申请余额退还。原账户未变时，运营企业向存管行提交后，相关机构核对并在提交当日或最迟次日原路退还。账户变更须另行核实。
+- **Actionable steps**:
+  - Identify the balance
+  - Check the agreement
+- **Pitfalls / warnings**:
+  - 不等于套餐或赠券可退
+- **Sources**:
+  - [S1] 交通运输部: https://xxgk.mot.gov.cn/xzgfxwj/202212/t20221207_3720467.html
+
+### Counter agent’s rail scan slip (窗口代退票的扫码开票单)
+- **ID**: `cdx_s33.payments_tax_shopping.rail-agent` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For a refund handled for another traveller at the station, obtain the scan slip then and there with the traveller’s valid ID used for purchase. Use a ticket counter or machine.
+- **Summary (ZH)**: 在车站代旅客退票时须当场使用购票时所用的旅客本人有效身份证件申领扫码开票单。可用售票窗口或自动售票机。
+- **Actionable steps**:
+  - Confirm traveller ID
+  - Request the slip on site
+- **Pitfalls / warnings**:
+  - 不可套用线上代购开票方式
+- **Sources**:
+  - [S1] 国家税务总局: https://www.chinatax.gov.cn/chinatax/n810219/n810724/c5253375/content.html
+
+### Buyer issuing a rail fee invoice (代买铁路票后代开退票费票据)
+- **ID**: `cdx_s33.payments_tax_shopping.rail-buyer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The buyer can issue the invoice through 12306 within 180 days of fee payment or request a scan slip at the counter with buyer ID and order number.
+- **Summary (ZH)**: 支付退票费后180日内可经12306代开。也可带购票人有效证件和12306订单号到窗口申领扫码开票单。
+- **Actionable steps**:
+  - Check the order
+  - Verify invoice status
+- **Pitfalls / warnings**:
+  - 仅限原代办渠道
+- **Sources**:
+  - [S1] 中国铁路12306: https://kyfw.12306.cn/otn/gonggao/reimburseVoucher.html
+
+### Rail refund fee invoice (铁路退票费电子发票)
+- **ID**: `cdx_s33.payments_tax_shopping.rail-fee` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Issue the fee invoice on 12306 within 180 days of payment. Alternatively obtain a scan slip at a counter or machine with valid ID.
+- **Summary (ZH)**: 支付退票费后180日内可经铁路12306开电子发票。也可凭本人有效身份证件在窗口或自动售票机申领扫码开票单。
+- **Actionable steps**:
+  - Find the refund record
+  - Choose a channel
+- **Pitfalls / warnings**:
+  - 开票期限不等于退款到账期限
+- **Sources**:
+  - [S1] 中国铁路12306: https://kyfw.12306.cn/otn/gonggao/reimburseVoucher.html
+
+### Shanghai transit card deposit (上海交通联合卡押金)
+- **ID**: `cdx_s33.payments_tax_shopping.sh-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: A standard card has a refundable RMB 20 deposit. Commemorative cards are excluded.
+- **Summary (ZH)**: 普通卡底卡押金为20元，可退。纪念卡押金不可退。
+- **Actionable steps**:
+  - Check card type
+  - Ask the service centre
+- **Pitfalls / warnings**:
+  - 不推断卡内余额处理
+- **Sources**:
+  - [S1] 上海市交通委员会: https://jtw.sh.gov.cn/zsk/20220713/ddbe6ac2716b42c9970a638def68a92b.html?eqid=a3b3816e000269530000000464897b2f
+
+### Returning an out-of-town transit card (异地交通联合卡退卡)
+- **ID**: `cdx_s33.payments_tax_shopping.sh-foreign` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: An out-of-town card can be spent on Shanghai transit. Shanghai cannot process returns, repairs or balance transfers.
+- **Summary (ZH)**: 异地联合卡可在上海公交领域消费。上海不能办理退卡、坏卡维修或移资。
+- **Actionable steps**:
+  - Identify the issuer
+  - Contact it for options
+- **Pitfalls / warnings**:
+  - 不推广至其他交通产品
+- **Sources**:
+  - [S1] 上海市交通委员会: https://jtw.sh.gov.cn/zsk/20220713/ddbe6ac2716b42c9970a638def68a92b.html?eqid=a3b3816e000269530000000464897b2f
+
+### Shanghai excess fare payment (异地交通卡补票支付)
+- **ID**: `cdx_s33.payments_tax_shopping.sh-update` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai Metro service centres can update entry and exit records. If a non-local China T-Union card cannot cover an overtime or excess-distance fare, pay the amount in cash before exiting.
+- **Summary (ZH)**: 上海地铁服务中心可更新进出站记录。使用异地交通联合卡，余额不足以扣超时或超程费时，须付现金补票后出站。
+- **Actionable steps**:
+  - Visit the service centre
+  - Confirm the amount
+- **Pitfalls / warnings**:
+  - 不保证外卡刷付
+- **Sources**:
+  - [S1] 上海市交通委员会: https://jtw.sh.gov.cn/zsk/20220713/ddbe6ac2716b42c9970a638def68a92b.html?eqid=a3b3816e000269530000000464897b2f
+
+### Apple Alipay payment retry (Apple 支付宝补付)
+- **ID**: `cdx_s35.payments_tax_shopping.apple-alipay` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Guests can find the order with its number plus email or delivery postcode. Select Pay Now. Status may take an hour to update.
+- **Summary (ZH)**: 访客可在订单状态用订单号及邮箱或收货邮编查找。选择立即付款，订单状态最晚可能一小时才显示完成。
+- **Actionable steps**:
+  - Check status first
+  - Retry only unpaid orders
+- **Pitfalls / warnings**:
+  - 不保证实时显示
+- **Sources**:
+  - [S1] Apple 中国大陆: https://www.apple.com.cn/shop/help/payments
+
+### Apple mainland online card eligibility (大陆 Apple 网店信用卡范围)
+- **ID**: `cdx_s35.payments_tax_shopping.apple-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The listed Visa and Mastercard credit cards must be issued and authorised for use in mainland China.
+- **Summary (ZH)**: 信用卡列表列 Visa 和 Mastercard。条件是境内发行且允许境内使用。
+- **Actionable steps**:
+  - Check issuing region
+  - Review checkout
+- **Pitfalls / warnings**:
+  - 未证实境外卡直付或实体店规则
+- **Sources**:
+  - [S1] Apple 中国大陆: https://www.apple.com.cn/shop/help/payments
+
+### Verifying an Apple payment call (Apple 付款电话核实)
+- **ID**: `cdx_s35.payments_tax_shopping.apple-check` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Note the caller’s name and number. Verify via Apple at 400-666-8800 and keep verification codes private.
+- **Summary (ZH)**: 记录来电者姓名和号码。可拨Apple官方热线400-666-8800核实身份，勿交验证码。
+- **Actionable steps**:
+  - End the suspicious call
+  - Verify the number on Apple’s site
+- **Pitfalls / warnings**:
+  - 不认定来电者身份
+- **Sources**:
+  - [S1] Apple 中国大陆: https://www.apple.com.cn/shop/help/payments
+
+### Apple WeChat checkout failure (Apple 微信支付失败)
+- **ID**: `cdx_s35.payments_tax_shopping.apple-wechat` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Scan the desktop code in WeChat or follow the mobile redirect. If payment fails, return to order status for another method.
+- **Summary (ZH)**: 电脑下单用微信扫屏幕二维码，手机下单跳转微信。无法完成可回订单状态换其他方式。
+- **Actionable steps**:
+  - Check that the order is unpaid and review available options in Order Status.
+  - If there is no alternative, contact Apple before paying again.
+- **Pitfalls / warnings**:
+  - 不保证任何外卡绑定成功
+  - 同页通用规则限制已提交订单修改付款方式，按未支付订单的实际选项处理。
+- **Sources**:
+  - [S1] Apple 中国大陆: https://www.apple.com.cn/shop/help/payments
+
+### Apple personal transfer restrictions (Apple 个人转账限制)
+- **ID**: `cdx_s35.payments_tax_shopping.apple-wire` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Only mainland company transfers with matching registered names are accepted. Personal transfers lead to cancellation.
+- **Summary (ZH)**: 仅接受来自大陆的公司银行转账，账户名须与注册公司一致。个人账户汇款会导致订单取消。
+- **Actionable steps**:
+  - Check account type
+  - Review payment options
+- **Pitfalls / warnings**:
+  - 不预测退款时间
+- **Sources**:
+  - [S1] Apple 中国大陆: https://www.apple.com.cn/shop/help/payments
+
+### SF International product details (顺丰国际电子商品申报资料)
+- **ID**: `cdx_s35.payments_tax_shopping.sf-declare` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Provide item name, quantity, unit price, origin and brand. Declare materials and value accurately before dispatch.
+- **Summary (ZH)**: 下单列品名、数量、单价、原产地和品牌。寄前如实填写材质和价值等信息。
+- **Actionable steps**:
+  - Check invoice and model
+  - Declare actual contents
+- **Pitfalls / warnings**:
+  - 不推算关税或放行结果
+- **Sources**:
+  - [S1] 顺丰国际中国大陆: https://www.sf-international.com/cn/sc/consign
+
+### SF International electronics acceptance (顺丰国际电子产品收寄查询)
+- **ID**: `cdx_s35.payments_tax_shopping.sf-device` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Enter the route, sender and receiver types and item name under acceptance standards. Check battery conditions separately.
+- **Summary (ZH)**: 查收寄标准时输入流向、双方个人或公司类型及物品名称。带电物品另核托寄条件。
+- **Actionable steps**:
+  - Check destination
+  - Search by item
+- **Pitfalls / warnings**:
+  - 不能据通用页面保证收件
+- **Sources**:
+  - [S1] 顺丰国际中国大陆: https://www.sf-international.com/cn/sc/consign
+
+### Sony China service territory (索尼中国三包地区)
+- **ID**: `cdx_s35.payments_tax_shopping.sony-region` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Mainland three-guarantee service excludes Hong Kong, Macau and Taiwan. Check the sales invoice issue date and warranty card.
+- **Summary (ZH)**: 三包服务仅在大陆有效，排除港澳台。保修期一般自销售发票开具日计算，按三包或保修卡核实。
+- **Actionable steps**:
+  - Check proofs
+  - Ask the destination service centre
+- **Pitfalls / warnings**:
+  - 不推断其他国际服务
+- **Sources**:
+  - [S1] 索尼中国: https://service.sony.com.cn/content/casch/serviceinfo/servicepolicy.html
+
+### Sony China imaging warranty extension (索尼中国影像产品延保)
+- **ID**: `cdx_s35.payments_tax_shopping.sony-register` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Eligible mainland-distributed imaging products receive a one-year extension after registration on Sony China’s site. Check the invoice date.
+- **Summary (ZH)**: 在索尼中国官网注册符合条件的型号可享一年延保。按发票购机日期顺延相应保修服务。
+- **Actionable steps**:
+  - Check listed models
+  - Verify registration
+- **Pitfalls / warnings**:
+  - 不保证海外维修
+- **Sources**:
+  - [S1] 索尼中国: https://service.sony.com.cn/content/casch/serviceinfo/servicepolicy.html
+
+### UPS used phone battery rules (UPS 二手手机电池条件)
+- **ID**: `cdx_s35.payments_tax_shopping.ups-phone` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Switch the device off. The battery must be original and not refurbished, damaged, defective, recalled or at end of life.
+- **Summary (ZH)**: 设备须关机，电池须原装且未经翻新。损坏、有缺陷、召回或寿命终止的电池不符合条件。
+- **Actionable steps**:
+  - Check the battery
+  - Confirm routing with UPS
+  - Confirm battery charge, packaging and labelling requirements for this route with UPS.
+- **Pitfalls / warnings**:
+  - 不保证国际路线承运
+- **Sources**:
+  - [S1] UPS 中国大陆: https://www.ups.com/cn/zh/support/shipping-support/shipping-special-care-regulated-items/hazardous-materials-guide/how-to-ship-batteries
+
+### UPS device shipping checks (UPS 电子设备运输核验)
+- **ID**: `cdx_s35.payments_tax_shopping.ups-wh` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Check watt-hours and the applicable transport rules. Prevent movement, contact with other devices and accidental activation.
+- **Summary (ZH)**: 寄前核电池瓦时额定值及运输方式对应要求。包装须防移动、相互接触和意外开机。
+- **Actionable steps**:
+  - Check model and energy rating
+  - Verify carrier requirements
+  - Confirm battery charge, packaging and labelling requirements for this route with UPS.
+- **Pitfalls / warnings**:
+  - 不猜具体电量阈值
+- **Sources**:
+  - [S1] UPS 中国大陆: https://www.ups.com/cn/zh/support/shipping-support/shipping-special-care-regulated-items/hazardous-materials-guide/how-to-ship-batteries
+
+### Xiaomi 15 Ultra cross-market service (小米15 Ultra跨区服务)
+- **ID**: `cdx_s35.payments_tax_shopping.xiaomi-model` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The Taiwan policy requires authorised purchase and local activation or other published conditions. Japan and Taiwan are listed, mainland China is absent.
+- **Summary (ZH)**: 表列市场须经官方授权渠道购机并在当地激活或满足另列条件。该表列日本和台湾，未列中国大陆。
+- **Actionable steps**:
+  - Verify purchase region
+  - Check the relevant terms
+- **Pitfalls / warnings**:
+  - 不能据台湾页面保证大陆购机有联保
+- **Sources**:
+  - [S1] 小米台湾: https://www.mi.com/tw/support/policy/xiaomi15ultra-iws/
+
+### Anshun batik techniques (安顺蜡染工艺对照)
+- **ID**: `cdx_s36.payments_tax_shopping.anshun-batik` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: anshun
+- **Summary (EN)**: Anshun’s register describes Miao and Buyi batik. Both use a copper wax tool on white cloth before dyeing.
+- **Summary (ZH)**: 安顺项目分苗族和布依族两类。两者均可用铜蜡刀在白布上绘蜡后浸染。
+- **Actionable steps**:
+  - Ask about wax application
+  - Check fabric composition
+- **Pitfalls / warnings**:
+  - 工艺说明不能证明单件作者
+- **Sources**:
+  - [S1] 中国非物质文化遗产网: https://www.ihchina.cn/project_details/14301/
+
+### Zhenning Bobo candy varieties (镇宁波波糖口味与包装)
+- **ID**: `cdx_s36.payments_tax_shopping.anshun-candy` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: anshun
+- **Summary (EN)**: Zhenning candy comes in several sizes and flavours including sesame, tea, rose and meat floss.
+- **Summary (ZH)**: 镇宁波波糖由白芝麻味发展出绿茶、玫瑰、肉松等口味。地方介绍记载多种规格。
+- **Actionable steps**:
+  - Check ingredients
+  - Compare net weights
+- **Pitfalls / warnings**:
+  - 不推断当前库存或无肉配方
+- **Sources**:
+  - [S1] 铜仁市政府网: https://www.tongren.gov.cn/2022/0118/259447.shtml
+
+### Anshun Miao batik motifs (安顺苗族蜡染纹样)
+- **ID**: `cdx_s36.payments_tax_shopping.anshun-pattern` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: anshun
+- **Summary (EN)**: Anshun Miao batik often uses geometric designs. Large natural motifs are common in Danzhai.
+- **Summary (ZH)**: 安顺苗族蜡染以几何纹样为主。丹寨作品常见自然纹大花。
+- **Actionable steps**:
+  - Ask where it was made
+  - Review the process
+- **Pitfalls / warnings**:
+  - 图案无法独立证明产地
+- **Sources**:
+  - [S1] 中国非物质文化遗产网: https://www.ihchina.cn/project_details/14300.html
+
+### Kaifeng Baiji brand record (开封白记荟萃斋品牌核对)
+- **ID**: `cdx_s36.payments_tax_shopping.kaifeng-brand` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kaifeng
+- **Summary (EN)**: The register lists Henan Bainian Baiji Agricultural Development and a Henan time-honoured brand designation in 2017.
+- **Summary (ZH)**: 商务部数字博物馆列白记荟萃斋所属企业为河南省百年白记农业发展有限公司。2017年认定为河南老字号。
+- **Actionable steps**:
+  - Check the full name
+  - Compare the maker on the pack
+- **Pitfalls / warnings**:
+  - 不据品牌认定单件真伪
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/ad17b77b65d549728f0aff96cdc7a186
+
+### Kaifeng embroidery bookmarks (汴绣书签工艺询问)
+- **ID**: `cdx_s36.payments_tax_shopping.kaifeng-stitch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kaifeng
+- **Summary (EN)**: The Kaifeng embroidery factory documented 36 stitches and developed scarves, bookmarks and ornaments.
+- **Summary (ZH)**: 开封汴绣厂总结了36种针法。文创品包括丝巾、书签及桌面摆件。
+- **Actionable steps**:
+  - Ask about the stitch
+  - Check embroidery versus print
+- **Pitfalls / warnings**:
+  - 不能推断每件手绣
+- **Sources**:
+  - [S1] 开封市顺河回族区人民政府: https://www.shunhequ.gov.cn/kfsshhzqwz/c00216/pc/content/content_2119956607052476416.html
+
+### Baoning vinegar brand record (保宁醋老字号主体)
+- **ID**: `cdx_s36.payments_tax_shopping.langzhong-brand` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: langzhong
+- **Summary (EN)**: The directory lists Sichuan Baoning Vinegar and a November 2006 national recognition record.
+- **Summary (ZH)**: 老字号馆列四川保宁醋有限公司。商务部认定记录为2006年11月。
+- **Actionable steps**:
+  - Check the brand name
+  - Compare the producer
+- **Pitfalls / warnings**:
+  - 认定记录不证明单瓶质量
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/3a01a4541a7c496c8244b249936ef6ac
+
+### Baoning pressed wine in Langzhong (阆中保宁压酒与醋)
+- **ID**: `cdx_s36.payments_tax_shopping.langzhong-wine` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: langzhong
+- **Summary (EN)**: The heritage directory identifies Baoning pressed wine as aged alcohol made by Sichuan Baoning Pressed Wine.
+- **Summary (ZH)**: 老字号资料将保宁压酒列为陈年老酒。所属企业为四川保宁压酒有限公司。
+- **Actionable steps**:
+  - Check the name
+  - Read alcohol content
+- **Pitfalls / warnings**:
+  - 不能据同名推断为醋或允许携带
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/d66f6a3930a7495aa07344b83774e7c7
+
+### Tengchong jade returns (腾冲玉石退换线上渠道)
+- **ID**: `cdx_s36.payments_tax_shopping.tengchong-channel` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tengchong
+- **Summary (EN)**: Tengchong’s September 2026 report lists the Yunnan travel platform for January through September. September cases included jadeite, Huanglong jade and southern red agate.
+- **Summary (ZH)**: 腾冲2026年9月工作通报列出1至9月通过“一部手机游云南”受理的退换货诉求。9月涉及翡翠、黄龙玉和南红等。
+- **Actionable steps**:
+  - Keep purchase evidence
+  - Check the current platform
+- **Pitfalls / warnings**:
+  - 历史受理记录不能保证个案退款
+- **Sources**:
+  - [S1] 腾冲市人民政府: https://www.tengchong.gov.cn/info/21411/5921073.htm
+
+### Tengchong seller requirements (腾冲无理由退换商户条件)
+- **ID**: `cdx_s36.payments_tax_shopping.tengchong-seller` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tengchong
+- **Summary (EN)**: The 2019 notice describes fixed, licensed retailers and four acceptance conditions. The monitoring centre was set up at Tengchong Tourist Service Centre. Ask it about mobile stalls.
+- **Summary (ZH)**: 腾冲2019年挂牌公告列有固定经营场所且证照齐全的零售企业，还须满足四个受理条件。退货监理中心设于腾冲市旅游服务中心，流动摊位先问中心。
+- **Actionable steps**:
+  - Verify seller details
+  - Check intake requirements
+- **Pitfalls / warnings**:
+  - 设立公告不能证明流动摊位适用
+- **Sources**:
+  - [S1] 腾冲市人民政府: https://tengchong.gov.cn/info/21581/5031323.htm
+
+### Vinegar acidity units (食醋总酸单位)
+- **ID**: `cdx_s36.payments_tax_shopping.vinegar-unit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: langzhong
+- **Summary (EN)**: Total acidity is shown in grams per 100 ml. General vinegar and Shanxi aged vinegar have different standards.
+- **Summary (ZH)**: 监管提示以克每100毫升表示总酸。食醋与山西老陈醋的标准要求不同。
+- **Actionable steps**:
+  - Check product name
+  - Compare within one standard
+- **Pitfalls / warnings**:
+  - 不可直接套用山西老陈醋指标
+- **Sources**:
+  - [S1] 辽宁省市场监督管理局: https://scjg.ln.gov.cn/scjdglj/xw/mtbd/2D591661FE9D4EDFA8AABF0B4A35437B/index.shtml
+
+### Moutai seal generations (茅台胶帽版本差异)
+- **ID**: `cdx_s36.payments_tax_shopping.zunyi-cap` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zunyi
+- **Summary (EN)**: Moutai describes a Tianchen seal introduced in February 2009 and a new generation introduced in October 2023.
+- **Summary (ZH)**: 品牌介绍列2009年2月下旬启用的天臣胶帽。另列2023年10月启用的新一代胶帽。
+- **Actionable steps**:
+  - Record the batch
+  - Confirm the version with Moutai
+- **Pitfalls / warnings**:
+  - 不能单凭胶帽判断真伪
+- **Sources**:
+  - [S1] 茅台集团: https://www.moutai.com.cn/mtjt/2024-03/15/article_2024031511210875742.html
+
+### Moutai appraisal appointments (茅台酒便民鉴定预约)
+- **ID**: `cdx_s36.payments_tax_shopping.zunyi-check` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zunyi
+- **Summary (EN)**: Moutai lists 400-818-9999 for appraisal bookings, mainly at provincial capital outlets.
+- **Summary (ZH)**: 茅台公布便民鉴定预约电话400-818-9999。中心主要设在省会直营公司。
+- **Actionable steps**:
+  - Keep the invoice
+  - Confirm the location first
+- **Pitfalls / warnings**:
+  - 不保证遵义门店当天鉴定
+- **Sources**:
+  - [S1] 茅台集团: https://www.moutai.com.cn/mtjt/2024-03/15/article_2024031511210875742.html
+
+### Chinese industrial product labels (工业品包装中文信息)
+- **ID**: `cdx_s37.payments_tax_shopping.label-chinese` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Look for a conformity record and Chinese product name, factory name and address on the product or packaging.
+- **Summary (ZH)**: 产品或包装应有质量检验合格证明。中文标明产品名称、生产厂名及厂址。
+- **Actionable steps**:
+  - Inspect both
+  - Check maker details
+- **Pitfalls / warnings**:
+  - 不替代专项标识
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cc0398e33f8d4e4fb591940fde346cea.html
+
+### Time-limited product labels (限期用品日期标示)
+- **ID**: `cdx_s37.payments_tax_shopping.label-date` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The production date must be prominent and clear. Check the safe-use period or expiry date too.
+- **Summary (ZH)**: 生产日期应在显著位置清晰标出。还需标安全使用期或失效日期。
+- **Actionable steps**:
+  - Locate the date
+  - Check the period
+- **Pitfalls / warnings**:
+  - 不据批号推算期限
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cc0398e33f8d4e4fb591940fde346cea.html
+
+### Fragile goods handling labels (易碎品储运标识)
+- **ID**: `cdx_s37.payments_tax_shopping.label-fragile` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Packaging must meet relevant requirements. Look for warning marks or Chinese warnings and handling instructions.
+- **Summary (ZH)**: 包装质量须符合相应要求。按规定作警示标志或中文警示说明并标储运注意事项。
+- **Actionable steps**:
+  - Inspect packaging
+  - Check handling instructions
+- **Pitfalls / warnings**:
+  - 不保证承运或理赔
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cc0398e33f8d4e4fb591940fde346cea.html
+
+### Mismatch with a package standard (实物与包装标准不符)
+- **ID**: `cdx_s37.payments_tax_shopping.label-mismatch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Products must meet the standards stated on the product or its packaging. If they fall short, the seller is responsible for repair, replacement or return.
+- **Summary (ZH)**: 产品质量应符合包装或产品注明的标准。未达到时销售者负责修理、更换或退货。
+- **Actionable steps**:
+  - Keep packaging and receipt
+  - Report the discrepancy to the seller
+- **Pitfalls / warnings**:
+  - 不预判具体处理结果
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cc0398e33f8d4e4fb591940fde346cea.html
+
+### Sony service beyond statutory coverage (索尼三包目录外保修)
+- **ID**: `cdx_s37.payments_tax_shopping.sony-enterprise` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Sony China provides its own warranty outside the statutory list. The service centre may repair or replace a faulty product.
+- **Summary (ZH)**: 三包目录外由索尼中国自行提供企业保修。性能故障时网点可视情况修理或更换。
+- **Actionable steps**:
+  - Check the warranty card
+  - Ask an authorised centre
+- **Pitfalls / warnings**:
+  - 不承诺退货或海外服务
+- **Sources**:
+  - [S1] 索尼中国: https://service.sony.com.cn/content/casch/serviceinfo/servicepolicy.html
+
+### Industry and national product standards (商品行业标准与国标)
+- **ID**: `cdx_s37.payments_tax_shopping.standard-class` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: National standards may be mandatory or recommended. Industry standards are recommended. Mandatory standards must be followed.
+- **Summary (ZH)**: 国家标准有强制性和推荐性两类。行业标准属于推荐性，强制性标准必须执行。
+- **Actionable steps**:
+  - Check the full code
+  - Verify applicable standards
+- **Pitfalls / warnings**:
+  - 不从简称判断是否合规
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_d7040b9f1d0f4980a0e55089a57bf37d.html
+
+### Below a recommended benchmark (低于推荐标准的声明)
+- **ID**: `cdx_s37.payments_tax_shopping.standard-disclose` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Companies must disclose fewer indicators or lower performance than recommended standards in their declarations.
+- **Summary (ZH)**: 功能或性能项目少于推荐标准时应明示。指标低于推荐标准也应明示。
+- **Actionable steps**:
+  - Read the declaration
+  - Compare metrics and values
+- **Pitfalls / warnings**:
+  - 不得据此放宽强制标准
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cd0ac0e159904c65b60c67edf9719c10.html
+
+### Mandatory minimum requirements (企业指标和强制要求冲突)
+- **ID**: `cdx_s37.payments_tax_shopping.standard-floor` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Company and industry standards cannot undercut related mandatory national requirements. The same applies to local, group and recommended national standards.
+- **Summary (ZH)**: 企业标准技术要求不得低于相关强制性国标。行业、地方、团体和推荐性国标也受同一限制。
+- **Actionable steps**:
+  - Match the metric
+  - Review mandatory clauses
+- **Pitfalls / warnings**:
+  - 不裁定具体产品违法
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_d7040b9f1d0f4980a0e55089a57bf37d.html
+
+### Finding a company’s disclosure channel (品牌官网以外查企业标准)
+- **ID**: `cdx_s37.payments_tax_shopping.standard-link` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The national platform should identify alternative disclosure channels. Information must be accessible, traceable and protected from alteration.
+- **Summary (ZH)**: 统一企业标准信息公共服务平台可查企业明示的公开渠道。信息须可获取、可追溯并防篡改。
+- **Actionable steps**:
+  - Check company name
+  - Find disclosure channel
+- **Pitfalls / warnings**:
+  - 不保证每条标准有全文下载
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cd0ac0e159904c65b60c67edf9719c10.html
+
+### Testing a company specification (自定规格的测试方法)
+- **ID**: `cdx_s37.payments_tax_shopping.standard-method` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For products made under a company’s own or jointly developed standard, disclose functional and performance indicators and the corresponding test, inspection or evaluation methods.
+- **Summary (ZH)**: 企业执行自行或联合制定的企业标准时，须公开产品功能、性能指标和相应试验、检验或评价方法。
+- **Actionable steps**:
+  - Ask for the standard number
+  - Check test conditions
+- **Pitfalls / warnings**:
+  - 公开指标不能代替批次检测
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cd0ac0e159904c65b60c67edf9719c10.html
+
+### Who discloses an OEM standard? (贴牌加工的公开主体)
+- **ID**: `cdx_s37.payments_tax_shopping.standard-oem` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The commissioning party must publish the applicable standard before supplying the product.
+- **Summary (ZH)**: 委托方负责执行标准信息的自我声明公开。应在提供产品前完成。
+- **Actionable steps**:
+  - Identify the principal
+  - Check disclosure timing
+- **Pitfalls / warnings**:
+  - 不推断品牌等于加工厂
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_cd0ac0e159904c65b60c67edf9719c10.html
+
+### Nikon cleaning handover (广州北京直营清洁交接)
+- **ID**: `cdx_s39.payments_tax_shopping.nikon-clean` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing, guangzhou
+- **Summary (EN)**: On-site work covers exterior and sensor cleaning. Drop-off, payment and collection are in person.
+- **Summary (ZH)**: 现场清洁包括机身或镜头外观和机身传感器。送机、付款及取机均需到店。
+- **Actionable steps**:
+  - Beijing and Guangzhou list on-site cleaning on Wednesdays and Sundays from 10:00 to 18:00.
+  - Confirm holiday or temporary changes with the store.
+- **Pitfalls / warnings**:
+  - 节假日及维修项目另核
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/corporate_news/2024/Q4.tag/news/1663.dcr
+
+### Nikon Hong Kong and Macau purchases (港澳尼康机身在大陆送修)
+- **ID**: `cdx_s39.payments_tax_shopping.nikon-hk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Three-region warranty runs for one year. Register first for mainland service on Hong Kong or Macau purchases.
+- **Summary (ZH)**: 三地联保适用购机后一年内。港澳购机希望在大陆保修须先登记。
+- **Actionable steps**:
+  - Check seller eligibility
+  - Confirm registration
+- **Pitfalls / warnings**:
+  - 不适用其他地区版本
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy
+
+### Nikon kit warranty extension (尼康套机延保分件)
+- **ID**: `cdx_s39.payments_tax_shopping.nikon-kit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Apply separately for the body and kit lens. Use the Nikon service mini app to check each eligible model.
+- **Summary (ZH)**: 套机机身和镜头分别申请超值延保。通过尼康售后服务通选择可申请机型。
+- **Actionable steps**:
+  - Check purchase date
+  - Verify both items
+- **Pitfalls / warnings**:
+  - 不保证某款适用
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy
+
+### Other Nikon maintenance (尼康其他保养转送)
+- **ID**: `cdx_s39.payments_tax_shopping.nikon-other` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Only exterior and sensor cleaning are listed on site. Other maintenance can be forwarded to Shanghai headquarters.
+- **Summary (ZH)**: 现场服务列外观和传感器清洁。其他保养可由直营店接机送上海售后总部。
+- **Actionable steps**:
+  - Confirm the work
+  - Ask about collection
+- **Pitfalls / warnings**:
+  - 不保证当天完成
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/corporate_news/2024/Q4.tag/news/1663.dcr
+
+### Declining a Nikon repair after inspection (尼康拆检后放弃维修)
+- **ID**: `cdx_s39.payments_tax_shopping.nikon-part` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The centre reassembles the item before return. Existing damage may prevent restoration to its prior condition.
+- **Summary (ZH)**: 要求返还时网点会组装后返还。受损程度等因素可能使器材无法恢复拆机前状态。
+- **Actionable steps**:
+  - Confirm condition
+  - Check return arrangements
+- **Pitfalls / warnings**:
+  - 不承诺恢复原状
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy
+
+### Nikon seal after inspection (尼康报告后密封要求)
+- **ID**: `cdx_s39.payments_tax_shopping.nikon-seal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For Nikon’s inspection-report return process, leave the package and white sticker sealed. The sticker states that opening prevents a return or exchange. Contact the seller first.
+- **Summary (ZH)**: 尼康检查报告退换流程要求密封包装及白色贴纸完整。贴纸注明开封后无法退换，先联系购买方。
+- **Actionable steps**:
+  - Keep the report
+  - Ask the seller
+- **Pitfalls / warnings**:
+  - 不承诺已开封仍能退换
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/customer_services/report.page
+
+### Nikon substitute parts (尼康维修缺件通知)
+- **ID**: `cdx_s39.payments_tax_shopping.nikon-substitute` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The centre may use substitute parts if stock is unavailable. It must notify the customer beforehand.
+- **Summary (ZH)**: 缺货时网点可能使用代用零件。使用前应告知客户。
+- **Actionable steps**:
+  - Check availability
+  - Ask about substitutes
+- **Pitfalls / warnings**:
+  - 不保证原型号零件库存
+- **Sources**:
+  - [S1] 尼康中国: https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy
+
+### Postcard stamp boxes (明信片邮资图和贴票框)
+- **ID**: `cdx_s39.payments_tax_shopping.post-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The front may have prepaid postage or just a stamp box. It also provides space for sender and recipient details.
+- **Summary (ZH)**: 正面可能印邮资图或仅有贴邮票位置线框。正面还留有收寄双方姓名和地址格式。
+- **Actionable steps**:
+  - Check for a value
+  - Ask about extra postage
+- **Pitfalls / warnings**:
+  - 纪念戳不能直接当作足额邮资
+- **Sources**:
+  - [S1] 上海邮政分公司: https://shanghai.chinapost.com.cn/sh/folder/1809/60061-1.htm
+
+### Prepaid envelope postage (邮资封是否另贴邮票)
+- **ID**: `cdx_s39.payments_tax_shopping.post-envelope` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: A prepaid envelope has a postage imprint at top right. No extra stamp is needed if its value covers the mailing.
+- **Summary (ZH)**: 邮资封右上角印有邮资图。面值足够支付该次邮资时无需另贴邮票。
+- **Actionable steps**:
+  - Read the value
+  - Check the required postage
+- **Pitfalls / warnings**:
+  - 不推断国际邮资足额
+- **Sources**:
+  - [S1] 上海邮政分公司: https://shanghai.chinapost.com.cn/sh/folder/1809/60061-1.htm
+
+### Shanghai maritime postmarks (上海航海机戳系列)
+- **ID**: `cdx_s39.payments_tax_shopping.post-maritime` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The series has 24 designs matching solar terms with maritime themes. Each imprint includes postage, time and number.
+- **Summary (ZH)**: 这一系列共24枚，每枚对应节气与航海元素。戳面含邮资、时间和编号等信息。
+- **Actionable steps**:
+  - Check the design
+  - Ask about stamping
+- **Pitfalls / warnings**:
+  - 不保证旧戳可补盖
+- **Sources**:
+  - [S1] 上海邮政分公司: https://shanghai.chinapost.com.cn/sh/report/2603/3814-1.htm
+
 ### Tracing an Alipay refund missing from an international card (支付宝显示退款成功，国际卡上还没看到怎么办)
 - **ID**: `cdx_s4.payments_tax_shopping.alipay-card-trace` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: nationwide
@@ -2368,6 +4265,397 @@
 - **Sources**:
   - [S1] Wise Help Centre: https://wise.com/help/articles/2899605/why-was-my-wise-card-declined
   - [S1] Wise Help Centre: https://wise.com/help/articles/2935789/contactless-payments-arent-working-for-my-wise-card
+
+### Exchange agent transaction direction (外币代兑点业务方向)
+- **ID**: `cdx_s40.payments_tax_shopping.agent-cash` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Use valid personal ID for conversion to RMB. Overseas visitors may apply to reconvert unused RMB from the original exchange subject to rules.
+- **Summary (ZH)**: 持本人有效身份证件可办理外币兑人民币。境外个人原兑未用完人民币可按规定申请兑回。
+- **Actionable steps**:
+  - Confirm the hotel is a bank-authorised agent and handles reconversion.
+  - Normally bring valid ID and the original exchange slip, valid for 24 months from conversion. For a daily total up to USD 500 equivalent, valid ID alone may suffice.
+- **Pitfalls / warnings**:
+  - 不能按一般购汇办理
+- **Sources**:
+  - [S1] 国家外汇管理局北京分局: https://www.safe.gov.cn/beijing/file/file/20250901/866a2544656343c2b94ff2480ac527df.pdf#page=2
+  - [S1] 国家外汇管理局天津市分局: https://www.safe.gov.cn/tianjin/2026/0917/3134.html
+
+### Exchange agent receipts (代兑点凭证与牌价)
+- **ID**: `cdx_s40.payments_tax_shopping.agent-receipt` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Look for bank authorisation and posted rates. Keep the customer copy of the signed and stamped exchange slip.
+- **Summary (ZH)**: 营业场所应公示银行授权标识及兑换牌价。兑换水单经签名盖章确认并加盖代兑业务用章，客户留一联。
+- **Actionable steps**:
+  - Check rates
+  - Keep the receipt
+- **Pitfalls / warnings**:
+  - 不保证特定汇率
+- **Sources**:
+  - [S1] 国家外汇管理局北京分局: https://www.safe.gov.cn/beijing/file/file/20250901/866a2544656343c2b94ff2480ac527df.pdf#page=2
+
+### Anshun currency exchange directory (安顺查询外币兑换点)
+- **ID**: `cdx_s40.payments_tax_shopping.anshun-map` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: anshun
+- **Summary (EN)**: Open the overseas visitor payment section in 安旅通 to locate Anshun exchange points.
+- **Summary (ZH)**: 外汇局介绍安旅通小程序的境外来宾支付服务板块。可查市内兑换点地址及信息。
+- **Actionable steps**:
+  - Locate a branch
+  - Check currency and hours
+- **Pitfalls / warnings**:
+  - 查询入口不保证现场办成
+- **Sources**:
+  - [S1] 国家外汇管理局贵州省分局: https://www.safe.gov.cn/guizhou/2024/1128/1633.html
+
+### Ganzhou hotel cash exchange (赣州酒店现金兑换)
+- **ID**: `cdx_s40.payments_tax_shopping.ganzhou-hotel` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: ganzhou
+- **Summary (EN)**: A 2025 official visit documented cash exchange at Grand Skylight International Hotel and identified the Bank of China Ganzhou business office.
+- **Summary (ZH)**: 外汇局2025年记录该酒店代兑点办理外币现钞换人民币。另列中国银行赣州市分行营业部。
+- **Actionable steps**:
+  - Ask the hotel desk
+  - Confirm currency support
+- **Pitfalls / warnings**:
+  - 不保证酒店反向兑换
+- **Sources**:
+  - [S1] 国家外汇管理局江西省分局: https://www.safe.gov.cn/jiangxi/2025/0725/2782.html
+
+### Kaifeng exchange locations (开封外币代兑点)
+- **ID**: `cdx_s40.payments_tax_shopping.kaifeng-exchange` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kaifeng
+- **Summary (EN)**: Kaifeng’s notice lists Zhongzhou International Hotel and Qishengjiao in Longting. Bank of China’s local branch attended the launch.
+- **Summary (ZH)**: 当地外汇局公布中州国际饭店及龙亭区七盛角旅游休闲街区两个代兑点。挂牌活动有中国银行开封分行参加。
+- **Actionable steps**:
+  - Find the desk
+  - Verify authority and currency
+- **Pitfalls / warnings**:
+  - 2024年挂牌资料不保证今天营业
+- **Sources**:
+  - [S1] 国家外汇管理局河南省分局: https://www.safe.gov.cn/henan/2024/0617/1833.html
+
+### Kunming arrival exchange outlets (昆明长水国际到达兑换)
+- **ID**: `cdx_s40.payments_tax_shopping.kunming-arrival` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kunming
+- **Summary (EN)**: Travelex is listed at B1A013 and the Yuxin branch at B1AL11 in the T1 international arrivals hall.
+- **Summary (ZH)**: 通济隆国际到达店列B1A013。宇鑫昆明第一分公司列T1国际到达大厅B1AL11。
+- **Actionable steps**:
+  - Verify the operator
+  - Ask about currencies
+- **Pitfalls / warnings**:
+  - 名录不保证实时营业
+- **Sources**:
+  - [S1] 国家外汇管理局云南省分局: https://www.safe.gov.cn/yunnan/file/file/20260522/146f5b147241480d91f61bf4d2f9b763.pdf#page=1
+
+### Self-service exchange machine limits (自助兑换机方向及上限)
+- **ID**: `cdx_s40.payments_tax_shopping.machine-cash` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The machine only converts foreign notes to RMB cash, up to RMB 5,000 equivalent per person per day.
+- **Summary (ZH)**: 仅外币现钞单向兑人民币现钞。每人每天不超过等值5000元人民币。
+- **Actionable steps**:
+  - Check the machine
+  - Verify currencies
+- **Pitfalls / warnings**:
+  - 不套用银行卡ATM取现
+- **Sources**:
+  - [S1] 国家外汇管理局北京分局: https://www.safe.gov.cn/beijing/file/file/20250901/866a2544656343c2b94ff2480ac527df.pdf#page=2
+
+### Visa at Qufu Kongbo silk shop (曲阜孔博丝绸店外卡)
+- **ID**: `cdx_s40.payments_tax_shopping.qufu-visa` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qufu
+- **Summary (EN)**: A 2025 report records a CCB terminal and a successful inserted Visa transaction at Kongbo silk shop.
+- **Summary (ZH)**: 2025年报道记录建设银行曲阜支行布设外卡POS。曾有游客插Visa卡核金额后付款。
+- **Actionable steps**:
+  - Check card support
+  - Confirm the amount
+- **Pitfalls / warnings**:
+  - 不能保证非接触或其他卡可用
+- **Sources**:
+  - [S1] 武汉市政府金融部门: https://jrj.wuhan.gov.cn/ztzl_57/xyrd/dfljr/202511/t20251107_2673672.shtml
+
+### Yantai airport exchange floors (烟台蓬莱机场两层兑换)
+- **ID**: `cdx_s40.payments_tax_shopping.yantai-air` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yantai
+- **Summary (EN)**: Penglai T2 lists L1-HBDH001 on floor one and L3-HBDH002 on floor three.
+- **Summary (ZH)**: 蓬莱机场T2一层列L1-HBDH001。三层列L3-HBDH002。
+- **Actionable steps**:
+  - Check the terminal
+  - Verify opening
+- **Pitfalls / warnings**:
+  - 不推断安检内外
+- **Sources**:
+  - [S1] 国家外汇管理局山东省分局: https://www.safe.gov.cn/shandong/file/file/20261008/dffb6a762a104e469558d2b4863fc3d5.pdf#page=1
+
+### Yantai port exchange counter (烟台港客运站兑换)
+- **ID**: `cdx_s40.payments_tax_shopping.yantai-port` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yantai
+- **Summary (EN)**: The directory places Huiyuantong’s third branch in the international ticket hall at 22 Haigang Road.
+- **Summary (ZH)**: 上海汇元通烟台第三分公司在烟台港客运站国际售票厅。地址为芝罘区海港路22号。
+- **Actionable steps**:
+  - Locate the passenger terminal
+  - Check hours
+- **Pitfalls / warnings**:
+  - 非机场柜台，币种待核
+- **Sources**:
+  - [S1] 国家外汇管理局山东省分局: https://www.safe.gov.cn/shandong/file/file/20261008/dffb6a762a104e469558d2b4863fc3d5.pdf#page=1
+
+### Nonconforming batch delivery (分批交付某批不符)
+- **ID**: `cdx_s41.payments_tax_shopping.delivery-batches` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: If non-delivery or nonconforming delivery defeats the contract purpose for one batch, the buyer may cancel that batch. If it also defeats the purpose of later batches, the buyer may cancel that batch and the later batches.
+- **Summary (ZH)**: 若该批无法实现合同目的，可就该批解除。若导致后续批次无法实现合同目的，可涉及该批及后续批次。
+- **Actionable steps**:
+  - Review contract purpose
+  - Document affected batches
+- **Pitfalls / warnings**:
+  - 不自动解除整份订单
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html
+
+### Excess goods in a bulk order (批量到货多交处理)
+- **ID**: `cdx_s41.payments_tax_shopping.delivery-extra` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The buyer may accept excess goods at the agreed price or reject them and promptly notify the seller.
+- **Summary (ZH)**: 买方可接收或拒收多交部分。接收按约定价格付款，拒收应及时通知卖家。
+- **Actionable steps**:
+  - Count delivered goods
+  - Record your decision
+- **Pitfalls / warnings**:
+  - 不推定多交为赠品
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html
+
+### Company ordinary VAT invoice (企业普票识别号)
+- **ID**: `cdx_s41.payments_tax_shopping.invoice-company` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Supply the company taxpayer ID or unified social credit code. It goes in the buyer taxpayer ID field.
+- **Summary (ZH)**: 购买方应提供纳税人识别号或统一社会信用代码。卖方在购买方纳税人识别号栏填写。
+- **Actionable steps**:
+  - Check buyer identity
+  - Review the field
+- **Pitfalls / warnings**:
+  - 境外企业适用条件另核
+- **Sources**:
+  - [S1] 广西壮族自治区税务局: https://guangxi.chinatax.gov.cn/nsfw/nszx/rdwd/202607/t20260716_436105.html
+
+### Correcting invoice errors (发票品名或税率错误)
+- **ID**: `cdx_s41.payments_tax_shopping.invoice-correction` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The issuer should void or reverse the original invoice, then reissue it with the correct description and tax rate.
+- **Summary (ZH)**: 销售方应及时作废或红冲原发票。按实际业务重新开具正确品名和税率。
+- **Actionable steps**:
+  - Contact the issuer
+  - Match the replacement to the order
+- **Pitfalls / warnings**:
+  - 不得自行修改发票
+- **Sources**:
+  - [S1] 上海市税务局: https://shanghai.chinatax.gov.cn/zcfw/rdwd/202606/t480556.html
+
+### Personal VAT invoice details (个人购物普通发票信息)
+- **ID**: `cdx_s41.payments_tax_shopping.invoice-personal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: A personal ordinary VAT invoice requires no taxpayer ID, address, phone or bank details and no supporting certificates.
+- **Summary (ZH)**: 个人无需提供纳税人识别号、地址电话、开户行及账号。也无需提供相关证件或其他证明材料。
+- **Actionable steps**:
+  - State personal use
+  - Confirm invoice type
+- **Pitfalls / warnings**:
+  - 离境退税身份核验另办
+- **Sources**:
+  - [S1] 广西壮族自治区税务局: https://guangxi.chinatax.gov.cn/nsfw/nszx/rdwd/202607/t20260716_436105.html
+
+### Special VAT invoice information (增值税专票开票资料)
+- **ID**: `cdx_s41.payments_tax_shopping.invoice-special` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: A special VAT invoice requires a non-individual buyer name, tax ID, address, phone and bank details. A business licence copy is unnecessary.
+- **Summary (ZH)**: 购买方名称不得为自然人，需识别号、地址电话和开户行账号。无需另交营业执照等证明。
+- **Actionable steps**:
+  - Check eligibility
+  - Provide accurate details
+- **Pitfalls / warnings**:
+  - 不判断抵扣资格
+- **Sources**:
+  - [S1] 广西壮族自治区税务局: https://guangxi.chinatax.gov.cn/nsfw/nszx/rdwd/202607/t20260716_436105.html
+
+### Online listing and detail prices (网店首页和详情页价格)
+- **ID**: `cdx_s41.payments_tax_shopping.price-online` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Prominent listing prices must not undercut the detail page. Published promotion terms must match actual conditions.
+- **Summary (ZH)**: 首页等显著位置标价不得低于详情页标价。公布促销范围和规则须与实际一致。
+- **Actionable steps**:
+  - Check the same variant
+  - Keep listing and checkout records
+- **Pitfalls / warnings**:
+  - 不单凭截图认定欺诈
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html
+
+### Service bill before payment (先消费后付的服务清单)
+- **ID**: `cdx_s41.payments_tax_shopping.price-service` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The provider must display prices and give an itemised statement before payment, including services, prices and total.
+- **Summary (ZH)**: 经营者应明码标价并在结算前出具清单。清单列服务项目、价格及总收费金额。
+- **Actionable steps**:
+  - Check each service
+  - Match the total
+- **Pitfalls / warnings**:
+  - 不推断具体收费
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html
+
+### Suggested retail price comparisons (厂商建议零售价对比)
+- **ID**: `cdx_s41.payments_tax_shopping.price-suggested` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Identify the comparison price explicitly as the manufacturer’s suggested price and update changes immediately.
+- **Summary (ZH)**: 应明确标出比较基准为厂商建议零售价。建议价变动应立即更新。
+- **Actionable steps**:
+  - Check the label
+  - Ask for the source
+- **Pitfalls / warnings**:
+  - 不能认定为店内历史成交价
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html
+
+### Tiered retail and bulk offers (批量与单件阶梯报价)
+- **ID**: `cdx_s41.payments_tax_shopping.price-tier` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Prices must clearly identify the item or service. Each transaction condition must be linked to its price.
+- **Summary (ZH)**: 应显著标明对应商品或服务。不同交易条件及对应价格均应标明。
+- **Actionable steps**:
+  - Ask about quantity thresholds
+  - Check the applicable tier
+- **Pitfalls / warnings**:
+  - 不保证小额订单享批发价
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html
+
+### Changzhou cicada charm (常博蝉形挂件材质)
+- **ID**: `cdx_s43.payments_tax_shopping.changzhou-cicada` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changzhou
+- **Summary (EN)**: A Han jade cicada inspired the design. The charm itself has a zinc alloy body and braided cord.
+- **Summary (ZH)**: 设计灵感来自汉代蝉形玉琀。成品蝉身为锌合金，搭配编绳。
+- **Actionable steps**:
+  - Verify the design
+  - Read material details
+- **Pitfalls / warnings**:
+  - 不推断所有款均为合金
+- **Sources**:
+  - [S1] 常州市文化广电和旅游局: https://wglj.changzhou.gov.cn/html/wgxj/2026/EFADJFDC_0213/91294.html
+
+### Changzhou folding artwork magnet (常博折本冰箱贴)
+- **ID**: `cdx_s43.payments_tax_shopping.changzhou-fold` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changzhou
+- **Summary (EN)**: The folding magnet opens to reveal Yun Nantian’s fruit and vegetable painting.
+- **Summary (ZH)**: 折本款采用恽南田蔬果图。外形像折本，打开可见画面。
+- **Actionable steps**:
+  - Check the title
+  - Inspect the fold
+- **Pitfalls / warnings**:
+  - 不能推断画作版权或库存
+- **Sources**:
+  - [S1] 常州市文化广电和旅游局: https://wglj.changzhou.gov.cn/html/wgxj/2026/EFADJFDC_0213/91294.html
+
+### Changzhou Museum puzzle magnet (常博日报拼图冰箱贴)
+- **ID**: `cdx_s43.payments_tax_shopping.changzhou-puzzle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changzhou
+- **Summary (EN)**: The newspaper-style magnet has five removable pieces, one large and four small.
+- **Summary (ZH)**: 常博日报款采用复古报纸框架。磁吸拼图一大四小共五块。
+- **Actionable steps**:
+  - Check the product name
+  - Count pieces
+- **Pitfalls / warnings**:
+  - 未核库存
+- **Sources**:
+  - [S1] 常州市文化广电和旅游局: https://wglj.changzhou.gov.cn/html/wgxj/2026/EFADJFDC_0213/91294.html
+
+### Changzhou comb craftsmanship (常州梳篦工序比较)
+- **ID**: `cdx_s43.payments_tax_shopping.comb-material` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changzhou
+- **Summary (EN)**: The profile describes 72 steps for bamboo fine combs and 28 for wooden combs made from boxwood, nanmu or jujube.
+- **Summary (ZH)**: 工艺介绍记载篦箕取壮竹竹青，约72道工序。木梳可用黄杨木、楠木或枣木，约28道工序。
+- **Actionable steps**:
+  - Ask about materials
+  - Check actual production
+- **Pitfalls / warnings**:
+  - 工序数不等于定价依据
+- **Sources**:
+  - [S1] 中国非物质文化遗产网: https://www.ihchina.cn/character_detail/8817.html
+
+### Changzhou comb spacing (常州梳与篦的齿距)
+- **ID**: `cdx_s43.payments_tax_shopping.comb-teeth` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changzhou
+- **Summary (EN)**: Combs tend to have wider spacing and wooden bodies. Fine-toothed bi are usually bamboo.
+- **Summary (ZH)**: 梳齿相对疏，篦齿较密。传统梳多用木，篦多用竹。
+- **Actionable steps**:
+  - Compare spacing
+  - Check material
+- **Pitfalls / warnings**:
+  - 不据外观鉴定手工
+- **Sources**:
+  - [S1] 中国非物质文化遗产网: https://www.ihchina.cn/project_details/10742
+
+### Huizhou carving materials (婺源徽州三雕材质)
+- **ID**: `cdx_s43.payments_tax_shopping.huizhou-carving` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuyuan
+- **Summary (EN)**: Huizhou’s three carvings are brick, stone and wood. They appear in architecture and objects such as brush holders.
+- **Summary (ZH)**: 徽州三雕指砖雕、石雕和木雕。除建筑装饰外，也见于笔筒和果盘等工艺品。
+- **Actionable steps**:
+  - Check material
+  - Ask about carving
+- **Pitfalls / warnings**:
+  - 不凭纹样判断年代
+- **Sources**:
+  - [S1] 中国非物质文化遗产网: https://www.ihchina.cn/project_details/11243/
+
+### Beihai shell carving colours (北海贝雕用色)
+- **ID**: `cdx_s43.payments_tax_shopping.shell-colour` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beihai
+- **Summary (EN)**: Traditional Beihai work uses natural shell colours and textures, with selection, carving and assembly.
+- **Summary (ZH)**: 传统技艺利用贝壳和海螺天然色泽与纹理。工艺包括挑选、雕刻及镶嵌组装。
+- **Actionable steps**:
+  - Ask about dyes
+  - Check inlay materials
+- **Pitfalls / warnings**:
+  - 不能保证物种或出境资格
+- **Sources**:
+  - [S1] 中国非物质文化遗产网: https://www.ihchina.cn/project_details/23552.html
+
+### Beihai shell carving register (北海贝雕项目编号)
+- **ID**: `cdx_s43.payments_tax_shopping.shell-registry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beihai
+- **Summary (EN)**: The register gives Ⅶ-137 and lists Beihai Hengxing Jewellery as safeguarding body.
+- **Summary (ZH)**: 北海贝雕项目号为Ⅶ-137。名录列保护单位为北海市恒兴珠宝有限责任公司。
+- **Actionable steps**:
+  - Check project name
+  - Verify maker separately
+- **Pitfalls / warnings**:
+  - 项目编号不是商品证书
+- **Sources**:
+  - [S1] 中国非物质文化遗产网: https://www.ihchina.cn/project_details/23552.html
+
+### Wuyuan Jialu umbrella materials (婺源甲路纸伞用材)
+- **ID**: `cdx_s43.payments_tax_shopping.umbrella-material` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuyuan
+- **Summary (EN)**: Traditional Jialu umbrellas use mature bamboo ribs and mulberry bark paper finished with tung oil.
+- **Summary (ZH)**: 传统伞骨用老竹。伞面用桑树皮纸并刷植物桐油。
+- **Actionable steps**:
+  - Check ribs
+  - Ask about the canopy finish
+- **Pitfalls / warnings**:
+  - 不保证装饰伞耐雨
+- **Sources**:
+  - [S1] 中国非物质文化遗产网: https://www.ihchina.cn/art/detail/id/23770.html
+
+### Hengshun vinegar ageing (恒顺香醋储存与酿造)
+- **ID**: `cdx_s43.payments_tax_shopping.vinegar-age` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhenjiang
+- **Summary (EN)**: The craft profile distinguishes brewing from storage in porous ceramic vessels for six months to eight years.
+- **Summary (ZH)**: 工艺介绍将酿制和储存分开。储存用透气陶罐，所述周期从半年至八年。
+- **Actionable steps**:
+  - Check the bottle
+  - Ask about this batch
+- **Pitfalls / warnings**:
+  - 不可推断每瓶陈酿年限
+- **Sources**:
+  - [S1] 中国非物质文化遗产网: https://www.ihchina.cn/project_details/14372
 
 ### Does Canon cover a mainland lens in Hong Kong or Macao if it is refurbished? (佳能大陆镜头带到香港或澳门，新品和翻新品都能保修吗)
 - **ID**: `cdx_s5.payments_tax_shopping.canon-new-refurbished` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
@@ -3004,22 +5292,21 @@
   - [S1] 深圳市人民政府口岸办公室官网: https://ka.sz.gov.cn/ztzl/yhkayshjrgcs/news/content/post_12284067.html
   - [S1] 上海市人民政府英文官网（海关进境指南）: https://english.shanghai.gov.cn/en-CustomsRegulations/20231212/9a3c7f512d464e0798be3fc76c8dd6f2.html
 
-### China Customs Export Prohibitions for Souvenirs: Zero Ivory/CITES Wildlife & Mandatory Wax Seal for Antiques (中国海关出境纪念品禁限红线：禁止象牙及濒危物种、文物出境须“火漆印”与许可证)
-- **ID**: `dutyfree.customs.cultural-relics-endangered-species-prohibitions` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
+### Cultural relic export review and ivory or protected species restrictions (文物出境审核与象牙、濒危物种制品风险)
+- **ID**: `dutyfree.customs.cultural-relics-endangered-species-prohibitions` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-28
 - **Cities**: nationwide
-- **Summary (EN)**: Under GACC Order No. 43 (List of Prohibited and Restricted Articles), the Administrative Measures for Cultural Relics Entry/Exit Review, and CITES regulations, travelers buying souvenirs or art in China must observe two strict export red lines: (1) Ivory and endangered species products (ivory carvings/scroll rollers, rhino horn, pangolin, hawksbill tortoiseshell, protected coral/rosewood, etc.) are strictly prohibited from import/export without a valid CITES permit—violations trigger confiscation and criminal prosecution; (2) Precious cultural relics are banned from export and ordinary antiques/cultural relics are restricted—they MUST be pre-approved by a Cultural Relics Entry-Exit Review Office, stamped with an intact official wax seal (火漆印), and accompanied by a Cultural Relics Export Permit. Modern post-1949 crafts and museum replicas are not cultural relics and can be exported freely in reasonable personal quantities with receipts.
-- **Summary (ZH)**: 依据《中华人民共和国禁止、限制进出境物品表》（海关总署令第43号）、《文物进出境审核管理办法》及CITES公约与《野生动物保护法》，外籍旅客在华购买艺术品、古玩或传统工艺纪念品出境时必须严守两条高压红线：（1）象牙及濒危野生动植物制品（含象牙雕件/字画象牙轴、犀角、穿山甲鳞片、玳瑁、红珊瑚、部分濒危红木与沉香等）除持有国家濒管办合法允许进出口证明书外，绝对禁止携带或邮寄进出境；（2）中国对珍贵文物禁止出境，一般文物（通常涉及1949年以前旧物等法定审核年代标准）限制出境——必须提前经文物进出境审核机构鉴定准许、加盖完好“文物出境火漆标识（火漆印）”并凭《文物出境许可证》交海关验放；建国后制作的现代工艺瓷器/字画复仿制品不属于文物范畴，保留正规发票即可自用合理携带。
+- **Summary (EN)**: Cultural relics require export review. Approved items receive an export mark and permit. Customs checks the mark and releases the item against the permit. China has stopped commercial ivory processing and sales. Check restrictions on protected materials and avoid purchasing or transporting such items.
+- **Summary (ZH)**: 文物出境应先经审核。获准出境的文物由审核机构标明出境标识、发放许可证，海关查验标识后凭许可证放行。中国已停止商业性加工销售象牙及制品。涉及濒危物种材料时先核实适用限制，避免购买或携运。
 - **Actionable steps**:
   - Never buy any item claimed to contain ivory (including 'antique' ivory or scroll rollers), rhino horn, tortoiseshell, pangolin, or uncertified CITES-listed timber/coral/wildlife materials.
-  - When buying modern Jingdezhen ceramics, contemporary calligraphy, or museum replicas, obtain an official invoice clearly describing the piece as contemporary craft so Customs does not mistake it for an uncertified antique.
-  - For any genuine antique from a licensed relic dealer, ensure it undergoes official Cultural Relics Entry-Exit Review, receives an intact red wax seal (火漆印) and Export Permit, and is declared in the Red Channel upon exit.
+  - Keep receipts and ask the review authority whether the item requires clearance.
+  - Seek official review. For approved relics, present the export mark and permit to Customs.
 - **Pitfalls / warnings**:
-  - 切勿轻信古玩摊贩“这是老物件但你塞行李箱里海关看不出来”的怂恿——私带未经鉴定许可的真文物出境涉嫌走私文物罪；而若对方卖的是现代做旧赝品，则属于消费欺诈！
-  - 购买含濒危动植物成分的传统纪念品或贵重中药材不仅违反中国海关出口管制，在欧美澳新入境时也极易触发高额检疫罚款。
+  - 商家标签和发票不能代替法定审核手续。
+  - 涉及受保护动植物制品时核实出入境限制。
 - **Sources**:
-  - [S1] 国务院办公厅（国家卫健委政务公开转发：全面停止商业性加工销售象牙及制品通知）: https://www.nhc.gov.cn/bgt/gwywj2/201612/3773cd8b3f1d4d1881ada0c0f47f88d2.shtml
   - [S1] 中华人民共和国文化和旅游部官网（《文物进出境审核管理办法》）: https://zwgk.mct.gov.cn/zfxxgkml/zcfg/bmgz/202012/t20201204_905298.html
-  - [S1] 中国国际贸易单一窗口（海关总署令第43号管限目录）: https://npc.chinaport.gov.cn/npcdeclhome/home/pages/notice/%E7%AE%A1%E9%99%90%E7%9B%AE%E5%BD%95.html
+  - [S1] 国家林业和草原局转载国务院办公厅通知: https://www.forestry.gov.cn/c/www/gwywj/57561.jhtml
 
 ### China Customs Inbound Duty-Free Value Limits: CNY 2,000 for Foreign Non-Residents vs. CNY 5,000/8,000 for Residents (中国海关进境个人物品限值与口岸进境免税店额度：外籍非居民2,000元 vs 居民5,000/8,000元)
 - **ID**: `dutyfree.customs.inbound-personal-allowance-and-arrival-df` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -3241,22 +5528,21 @@
   - [S1] Alipay+ 官方消费者指南: https://www.alipayplus.com/consumer
   - [S1] 中国政府网英文版: https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html
 
-### Alipay & WeChat Pay Passport Real-Name Verification (KYC) & Risk-Control Appeal Process (支付宝/微信支付护照实名认证（KYC）要求与账户安全风控解封流程)
-- **ID**: `payments.mobile.passport-kyc-and-risk-control-unblocking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### Identity checks and payment issues in Alipay and Weixin Pay (支付宝与微信支付的身份核验和交易异常处理)
+- **ID**: `payments.mobile.passport-kyc-and-risk-control-unblocking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: nationwide
-- **Summary (EN)**: Under PBOC simplified payment guidelines, minor everyday transactions may work under basic tiers, but unlocking higher limits (up to US$5,000 per transaction / US$50,000 annually), transit QR codes, and full Mini Program checkout requires real-name verification using a valid passport photo page and facial scan. Automated anti-fraud controls may temporarily restrict newly registered overseas accounts upon sudden high-value charges, repeated bank declines, or unusual device changes; users must unlock via in-app verification appeals or official English customer support.
-- **Summary (ZH)**: 根据央行支付便利化规定，外籍来华旅客在支付宝与微信支付上进行小额简易消费可免填身份信息，但达到一定金额或使用乘车码、小程序购票及高额消费（最高单笔5,000美元、年累计50,000美元）时必须完成有效护照实名认证（上传护照信息页及人脸活体核验）。当境外新账号出现异常设备切换、发卡行拒付或大额突发消费时，平台反洗钱与反欺诈风控可能临时限制支付，须通过App内自助申诉或官方英文客服人工核验解封。
+- **Summary (EN)**: The PBOC described mobile payment limits for foreign visitors of USD 5,000 per transaction and USD 50,000 annually. Confirm actual limits and verification steps with the platform and card issuer. Use official support channels for restrictions.
+- **Summary (ZH)**: 人民银行介绍的外籍来华移动支付限额为单笔5000美元、年累计5万美元。实际可用额度和身份核验步骤按平台、账户和发卡行提示确认。遇到限制时通过官方应用或发卡行核实。
 - **Actionable steps**:
-  - Complete passport KYC well before departure in bright lighting, verifying that OCR accurately captures your passport number, full name spelling, and expiration date.
-  - Link cards in your own name matching your passport and ensure 3D Secure verification (via bank app push notification or roaming SMS) works while abroad.
-  - If a payment fails or an account restriction pops up, stop repeated retry attempts immediately and follow the in-app self-service appeal workflow to upload clear passport/card verification photos.
-  - If automated appeal fails, escalate through the official in-app English customer support center in Alipay or WeChat with your passport number, registered mobile number, and screenshots of the error message.
+  - Follow the official app’s identity checks.
+  - Confirm card permissions and issuer verification requirements.
+  - Check the order status before retrying and follow official prompts.
+  - Keep the transaction ID and contact official support or the issuer.
 - **Pitfalls / warnings**:
   - 切勿轻信社交平台上任何收费“代解封微信/支付宝”的第三方中介，提供护照或验证码存在严重盗刷与身份泄密风险。
-  - 短期内在同一商户反复尝试失败扣款，极易同时触发支付平台风控与境外发卡行锁卡。
+  - 遇到交易失败先查订单及扣款状态，避免重复付款。
 - **Sources**:
-  - [S1] 中国政府网英文版（PBOC官方支付指南）: https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html
-  - [S1] 中国驻美国大使馆官网（2026年7月官方支付指南）: https://us.china-embassy.gov.cn/eng/zytz/202607/P020260702100674512445.pdf
+  - [S1] 国务院客户端: https://app.www.gov.cn/govdata/gov/202403/02/512516/article.html
 
 ### WeChat Pay (Weixin Pay) International Card Rules: 7 Card Brands, CNY 200 Threshold & First-Time Promo (微信支付（Weixin Pay）绑境外七大卡组织规则、200元免手续费红线与首绑优惠)
 - **ID**: `payments.mobile.wechat-pay-foreign-card-fees-and-limits` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -3392,21 +5678,20 @@
   - [S1] 中华人民共和国文化和旅游部官网（《文物进出境审核管理办法》）: https://zwgk.mct.gov.cn/zfxxgkml/zcfg/bmgz/202012/t20201204_905298.html
 
 ### Buying Authentic Silk & Cashmere: Verifying GB/T 5296.4 Textile Fiber Labels & Avoiding Synthetic Lookalikes (采购正品真丝与羊绒核验法：查验GB/T 5296.4强制纺织品成分标与避开化纤“仿真丝”)
-- **ID**: `shopping.authentic.silk-cashmere-gb5296-fiber-labels` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
+- **ID**: `shopping.authentic.silk-cashmere-gb5296-fiber-labels` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-28
 - **Cities**: hangzhou, suzhou, shanghai, beijing
-- **Summary (EN)**: All compliant apparel and textiles sold in China follow national labeling standards (GB/T 5296.4-2012 for textile instructions and GB/T 18132 for silk garments). Genuine silk scarves, apparel, and cashmere goods must carry both a hangtag and a sewn-in care label stating exact fiber composition (e.g., '100% 桑蚕丝' for 100% mulberry silk, or '100% 山羊绒' for 100% cashmere), manufacturer name/address, GB 18401 safety category, and care symbols. Terms like 'imitation silk' (仿真丝), 'ice silk' (冰丝), or 'milk silk' (牛奶丝) denote synthetic polyester or regenerated fibers—not real silk.
-- **Summary (ZH)**: 中国对上市销售的纺织品和服装实行严格标签标识规范（《消费品使用说明 第4部分：纺织品和服装》GB/T 5296.4-2012及丝绸服装标准GB/T 18132等）。正品真丝丝巾、睡衣、服饰及山羊绒制品的吊牌及缝制水洗标上，必须明确标注纤维成分及精确含量（例如“100%桑蚕丝”或“100%山羊绒”）、制造商名称与地址、安全技术类别（GB 18401）及洗涤维护符号。市面上俗称“仿真丝”“冰丝”“牛奶丝”的产品实际为聚酯纤维/再生纤维素等化学纤维，绝非天然蚕丝。
+- **Summary (EN)**: Check fibre names, percentages and manufacturer details when buying silk or cashmere. GB/T 5296.4-2012 is a current recommended standard and ceased to be mandatory on March 23, 2017. Verify the applicable standard and material rather than relying on marketing names.
+- **Summary (ZH)**: 选购丝绸或羊绒时，核对商品标示的纤维名称、含量和生产者信息。GB/T 5296.4-2012为现行推荐性标准，自2017年3月23日起不再强制执行。核实商品采用的标准及材质，商品俗称不足以判断纤维成分。
 - **Actionable steps**:
-  - Inspect the sewn-in care label (not just removable stickers) for explicit wording: '100% 桑蚕丝' (100% Mulberry Silk) or '100% 山羊绒' (100% Cashmere), plus manufacturer details, standard code, and GB 18401 safety class.
+  - Compare fibre names and percentages with any claim of pure mulberry silk or cashmere.
   - Walk away from unlabelled street stalls or any item labeled '100% 聚酯纤维' (polyester) being verbally pitched as 'real silk' or 'ice silk.'
-  - For expensive silk quilts or garments, ensure the official VAT invoice specifies the exact fiber content ('100% mulberry silk') so you have airtight proof under China's triple-damages fraud rule if misrepresented.
+  - Keep receipts and material descriptions. Ask the relevant authority about disputes.
   - Avoid closed-door 'factory showroom' stops pushed by budget tour buses; buy from transparent department stores, museum shops, or established retail brands.
 - **Pitfalls / warnings**:
-  - “冰丝（Ice Silk）”、“仿真丝”、“雪纺丝”本质均为粘胶/聚酯等化纤材质，价格远低于天然桑蚕丝，切勿按真丝高价买单。
-  - 若标签写“桑蚕丝”但售价低得离谱（如二三十元一条大披肩）且无正规厂名水洗标，极可能是化纤冒充。
+  - 冰丝、仿真丝等俗称不能单独证明材料构成。
+  - 价格和标签均不能单独判定真伪。
 - **Sources**:
-  - [S1] 国家市场监督管理总局国家标准全文公开系统（GB/T 5296.4-2012）: https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=E143935EB536F1260D189F833BA98302
-  - [S1] 国务院令第778号《消费者权益保护法实施条例》: https://www.mee.gov.cn/zcwj/gwywj/202403/t20240320_1068830.shtml
+  - [S1] 全国标准信息公共服务平台: https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=E143935EB536F1260D189F833BA98302
 
 ### Shopping Etiquette in China: Fixed-Price Retail vs. Market Bargaining & How Chinese 'Zhe (折)' Discounts Work (在华购物文化实操：一口价场所vs传统集市议价礼仪，以及极易看反的中国“折”折扣算法)
 - **ID**: `shopping.community.fixed-price-vs-bargaining-and-zhe-discounts` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -3541,22 +5826,22 @@
   - [S1] 澳大利亚外交贸易部官网（Smartraveller）: https://www.smartraveller.gov.au/destinations/asia/china
   - [S1] 美国驻华大使馆及领事馆官网（Scams Advisory）: https://china.usembassy-china.org.cn/scams/
 
-### Mandatory Airport Sequence: Customs Inspection Before Bag Drop for Checked Goods, Airside Payout After Security (离境机场通关核心先后顺序：托运行李先验海关再值机、手提物品安检后领款)
-- **ID**: `taxrefund.airport.customs-before-checkin-sequence` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Airport departure refunds and checked baggage procedures (机场离境退税与托运行李的办理顺序)
+- **ID**: `taxrefund.airport.customs-before-checkin-sequence` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: nationwide
-- **Summary (EN)**: Airport departure tax refunds follow a strict two-stage sequence that cannot be reversed: (1) Customs Verification—if any tax-refundable goods (especially liquids over 100 ml, spirits, or bulky items) are going into checked luggage, you MUST present the physical sealed goods, passport, and forms at the landside (pre-security) Customs verification desk or kiosk BEFORE dropping your bags at check-in; (2) Refund Payout / Pre-Auth Release—after clearing security and immigration into the international airside lounge, visit the designated Tax Refund Agency counter to receive cash/transfer or release your instant-refund credit card hold.
-- **Summary (ZH)**: 在中国国际机场办理离境退税分为严格不可颠倒的两大环节：（1）海关验核环节：凡放入托运行李中的退税物品（特别是超100毫升液体化妆品、酒类、大件箱包等），必须在办理航司行李托运前先携带实物、护照及单据前往陆侧（安检前）海关离境退税申报/验核台或自助抽检终端完成验核；仅有纯手提登机退税物品的旅客则可按机场指引在陆侧或安检/边检后海关窗口核验。（2）退税领款/核销环节：通过安检与边防检查进入国际出发隔离区（空侧）后，前往指定退税代理机构柜台领取现金/办理转账或解除“即买即退”信用卡预授权。
+- **Summary (EN)**: Check airport locations and Customs instructions. If verification is required, present valid ID, goods and electronic records. If the system grants an exemption, Customs verification is unnecessary. Check procedures before handing over checked bags. Follow local instructions for agency review or advance refund settlement.
+- **Summary (ZH)**: 机场离境退税先核对口岸办理点及系统提示。需验核时，凭有效身份证件、退税物品和电子资料配合海关；提示免验核时海关无需验核。托运行李中的商品在交运行李前确认手续。按口岸指引到代理机构办理退税或即买即退核销。
 - **Actionable steps**:
-  - Pack all sealed tax-refund items near the top of your suitcase or in a separate bag so you can present them quickly if inspected.
-  - Do NOT surrender checked bags containing tax-refund items before Customs verification! Locate the landside Customs Tax Refund desk/kiosk first (if an airline requires a boarding pass first, tell the check-in agent 'Tax Refund' so they tag and hand back your suitcase for Customs inspection).
-  - Once Customs clears your claim digitally or stamps your form, drop your checked luggage, then proceed through security and immigration.
-  - Inside the airside international departure area, visit the Tax Refund Agency counter with your passport and verification record to collect cash/card/Alipay payout or release your instant-refund hold.
+  - Keep goods accessible for possible inspection.
+  - Check Customs instructions and baggage procedures before bag drop.
+  - Once goods are no longer needed for inspection, check the bag and proceed through security and border checks.
+  - Follow local directions to the refund agency and confirm payment or settlement.
 - **Pitfalls / warnings**:
-  - 绝对禁忌：先把装有退税商品的行李托运进航司传送带再去海关——一旦被要求实物查验而无法出示商品，海关将直接拒批退税！
+  - 如系统要求验核，提前交运行李可能导致无法出示实物。
   - 搭乘中国境内转机出境的联程航班时，务必将退税商品尽量随身携带或向航司确认能否在最终离境口岸海关查验，否则行李直挂导致无法出示实物将影响退税。
 - **Sources**:
   - [S1] 上海市人民政府英文官网（浦东机场海关退税验核指南）: https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20240313/55aec996b80949bc818fb4486ea2f50f.html
-  - [S1] 北京市人民政府英文官网（2025年4月29日）: https://english.beijing.gov.cn/latest/news/202504/t20250429_4077347.html
+  - [S1] 国家税务总局: https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html
 
 ### Traveler Community Tips: Airport Timing, Domestic-to-International Transfers & Late-Night Desks (海外旅客机场退税实战经验：时间预留、中转联程行李陷阱与晚间柜台应对)
 - **ID**: `taxrefund.community.airport-timing-and-common-mistakes` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -3726,23 +6011,22 @@
   - [S1] 上海市人民政府英文官网（离境退税网点目录）: https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20240926/c63374ea0ec74e6992012115038db097.html
   - [S1] 上海市人民政府英文官网（海关验核指引）: https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20240313/55aec996b80949bc818fb4486ea2f50f.html
 
-### Mandatory Unopened/Sealed-Bag Customs Rule, 'One Receipt One Bag' & July 2026 Under-CNY 10,000 Spot Checks (海关核验“未启用未消费”封袋硬规定、“一单一包”打码与2026年7月1万元以下小额抽检)
-- **ID**: `taxrefund.rules.unopened-sealed-bag-and-paperless-spot-check` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### Departure tax refund spot checks, electronic records and optional sealing in Shenzhen (离境退税小额抽检、无纸化及深圳封装验核)
+- **ID**: `taxrefund.rules.unopened-sealed-bag-and-paperless-spot-check` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: nationwide
-- **Summary (EN)**: Tax-refund merchandise must remain strictly unused and unconsumed until clearing departure customs. At stores implementing China's 'One Receipt, One Sealed Bag' (封装打码 / 一单一包) protocol, items are sealed in tamper-evident QR-coded bags that must NEVER be opened before customs clearance. Starting July 1, 2026, China adopted paperless verification via digital VAT invoices (数电发票) and risk-based random spot checks for claims under CNY 10,000—meaning non-selected claims skip manual bag opening, while claims of CNY 10,000 or more still undergo full physical inspection.
-- **Summary (ZH)**: 离境退税物品在通过口岸海关验核前，必须保持“尚未启用或未消费”状态；在推行“封装打码（一单一包）”的退税商店，店员会使用防拆封标准密封袋将退税商品与申请单二维码封装绑定，旅客出境前严禁自行拆封。自2026年7月1日起，中国离境退税迈入全面无纸化与分级查验时代：单笔申报金额在10,000元人民币以下的小额退税实行海关随机抽检（未中签者免人工开箱验核，直接放行），10,000元及以上仍须逐件实物验核；且依托数电发票系统数据互通，海关与代理机构在线调取电子单据，不再强制要求提交纸质申请单与纸质发票。
+- **Summary (EN)**: Goods must remain unused and unconsumed. Since July 1, 2026, applications with eligible sales below RMB 10,000 are randomly selected for physical verification. Each application at or above RMB 10,000 is physically checked. Electronic processing is supported. Shenzhen offers voluntary sealing with barcode verification. Customs may open damaged or questionable packages.
+- **Summary (ZH)**: 退税物品须尚未启用或消费。自2026年7月1日起，退税销售额低于1万元的申请单随机抽取进行实物验核，1万元及以上逐单实物验核。支持无纸化办理。深圳一单一包一码由旅客自愿选择，海关检查封装并读取申请单条形码，破损或有疑问时可开拆核实。
 - **Actionable steps**:
-  - Keep every tamper-evident tax-refund bag sealed, all retail price tags attached, and cosmetics/electronics factory-sealed and unactivated until you clear departure customs.
-  - Although paperless lookup took effect on July 1, 2026, save offline screenshots of your digital VAT invoice (数电发票) and tax refund QR code on your phone as backup.
-  - For claims under CNY 10,000 at airports equipped with self-service kiosks (such as PVG T2 Island F), scan your passport/QR code first to check if selected for inspection; for selected claims or claims of CNY 10,000+, present the sealed goods for physical customs verification.
+  - Keep the optional Shenzhen packaging intact.
+  - Keep the electronic application and invoice. Request paper documents from the store if needed.
+  - Follow system prompts. Applications below RMB 10,000 in eligible sales may be selected. At or above that amount, each application is physically checked.
 - **Pitfalls / warnings**:
-  - 切勿因“1万元以下实行随机抽检”就提前把新买的衣服穿在身上或拆开化妆品试用——一旦被系统随机抽中实物查验发现已拆封或已启用，海关将直接拒签退税单（即买即退还将被倒扣信用卡预授权）。
-  - 拆毁“封装打码”防拆袋封口条即丧失“免拆封秒级扫码验核”资格，甚至可能被认定为已启用。
+  - 免验核仍需符合未启用、未消费等条件。
+  - 深圳封装破损时海关可开拆核实，按现场指引处理。
 - **Sources**:
-  - [S1] 国家税务总局官网英文版（2026年5月22日）: https://fgk.chinatax.gov.cn/eng/c101269/c5250095/content.html
   - [S1] 深圳市财政局官网（封装打码通告）: https://szfb.sz.gov.cn/xwzx/tzgg/content/post_12377188.html
-  - [S1] 上海市人民政府官网（2025年5月15日）: https://www.shanghai.gov.cn/nw31406/20250515/d4cf113af9a9451ca8ce674aea497a51.html
-  - [S1] 国家税务总局江苏省税务局官网（2026年8月21日）: https://jiangsu.chinatax.gov.cn/art/2026/8/21/art_22643_1775582.html
+  - [S1] 商务部等六部门: https://www.mofcom.gov.cn/zfxxgk/gkml/art/2026/art_c588cb1b63c34184849ebf6a79027cf4.html
+  - [S1] 国家税务总局: https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html
 
 ---
 *Attribution: Go2China Open Datasets ([go2china.space/datasets](https://go2china.space/datasets)) — CC-BY-4.0. [Interactive tools](https://go2china.space/tools) · [City guides](https://go2china.space/cities) · [Ticket cards](https://go2china.space/tickets).*

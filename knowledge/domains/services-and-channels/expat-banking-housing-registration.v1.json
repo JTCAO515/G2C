@@ -92,55 +92,49 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "北上广深及全国外籍住宿登记官方线上自助申报入口汇总",
-      "title_en": "Official Online Self-Registration Portals for Foreigner Accommodation (NIA, Shanghai, Beijing, Guangdong)",
-      "summary_zh": "无需全部跑腿去派出所排队：国家移民管理局已推出“移民局 12367”App/微信及支付宝小程序（s.nia.gov.cn），上海可通过“随申办”国际版及境外人员住宿登记自助申报系统全流程网办，北京可通过北京市公安局网上住宿登记平台（zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/）或“北京公安出入境”微信端办理，广东/深圳亦有省市级政务小程序支持线上申报并下载电子凭证。",
-      "summary_en": "Many major Chinese cities allow foreigners staying in private housing to complete 24-hour residence registration online without visiting a police station: nationwide via the NIA 12367 app/mini-programs, in Shanghai via the Suishenban (随申办) International app/self-help web portal, in Beijing via the Beijing PSB online portal (zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/), and in Guangdong/Shenzhen via provincial digital service mini-programs.",
+      "title_zh": "外国人在中国内地的非旅馆住宿登记渠道",
+      "title_en": "Accommodation registration outside hotels in mainland China",
+      "summary_zh": "自2026年9月21日起，全国推广外国人非旅馆住宿网上登记。入住后24小时内由本人或留宿人办理，可用国家移民管理局政务服务网站、移民局12367应用程序、微信或支付宝小程序，或到居住地公安机关办理。旅馆负责为住客登记。",
+      "summary_en": "Since September 21, 2026, online registration for foreign nationals staying outside hotels is available nationwide. Within 24 hours of arrival, the guest or host can register through the NIA service website, NIA 12367 app, WeChat or Alipay mini-program, or with local police. Hotels register their guests.",
       "applicability": {
-        "who": "居住在支持线上住宿登记城市的私人住宅、出租屋或亲友家中的外籍人士",
-        "when": "入住或再次入境后 24 小时内",
+        "who": "在中国内地旅馆以外住所居住或住宿的外国人及留宿人",
+        "when": "入住后24小时内",
         "conditions": [
-          "须备好清晰护照资料页照片、有效签证/居留许可页照片、最新入境口岸与日期及精确中文门牌地址",
-          "多数地方线上系统需要一个可接收验证码的中国内地手机号"
+          "按所选渠道提示填写身份、入境和住宿信息。",
+          "由本人或留宿人办理。"
         ],
         "limitations": [
-          "免责声明：本条目为公开政务入口整理，不构成法律建议；若线上系统识别失败、地址未入库或审核被退回，仍须在 24 小时内携原件赴属地派出所人工办理",
-          "部分城市或特定类型房屋（如集体宿舍、涉外产权特殊房源）首次登记仍可能要求线下核验"
+          "线上办理和现场登记同等有效，线上遇阻及时联系居住地公安机关。",
+          "旅馆住宿由旅馆办理登记并报送信息。"
         ]
       },
       "actionable_steps_zh": [
         "上海：打开“随申办（Suishenban）”App 切换至 International 英文版，依次进入 Other Services > Accommodation Registration，或经 english.shanghai.gov.cn 进入境外人员住宿登记自助申报系统提交材料并下载电子回执。",
         "北京：访问北京市公安局在线申报平台 `zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/`，或在微信关注“北京公安出入境”> 咨询指南 > 网上住宿登记办理。",
-        "全国及其他试点城市：通过“移民局 12367”App / 微信或支付宝小程序查询本地是否支持线上直报；广东/深圳地区可在“粤省事”等地方公安出入境服务入口办理。",
-        "提交后及时跟进审核状态，确认收到“审核通过”通知并立即保存电子版《临时住宿登记表》PDF。"
+        "全国可用国家移民管理局政务服务网站、移民局12367应用程序、微信或支付宝小程序。也可向居住地公安机关办理。",
+        "按渠道提示确认登记完成，保存可用凭证。若未办妥，及时向居住地公安机关咨询。"
       ],
       "actionable_steps_en": [
         "Shanghai: Open the Suishenban (随申办) app in International mode (Other Services > Accommodation Registration) or access the Self-Help Declaration portal via english.shanghai.gov.cn.",
         "Beijing: Register via the Beijing Municipal PSB portal (zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/) or the '北京公安出入境' official WeChat account under Online Accommodation Registration.",
-        "Nationwide / Guangdong: Check the 'NIA 12367' app/mini-programs (s.nia.gov.cn) or provincial platforms such as Yue Sheng Shi (粤省事) in Guangdong.",
-        "Monitor approval status promptly and save the generated electronic Registration Form PDF; if rejected or unsupported for your address, go to the local police station in person before 24 hours expire."
+        "Nationwide, use the NIA service website, NIA 12367 app, WeChat or Alipay mini-program, or register with local police.",
+        "Confirm completion and keep any available receipt. Contact local police promptly if registration is incomplete."
       ],
       "pitfalls_or_warnings": [
         "切勿以为“提交完线上表单就万事大吉”：如未等审核通过且被系统因照片模糊或门牌号错误退回，未及时重提仍可能构成逾期未登记。",
         "部分系统上传的租房地址须与房产证标准地址一致，填写前先核对房东房产证上的规范门牌号。"
       ],
       "structured_facts": {
-        "national_channel": "NIA 12367 App / WeChat & Alipay Mini-programs",
+        "national_channel": "NIA service website, NIA 12367 App, WeChat or Alipay mini-programs, or local police",
         "shanghai_channel": "Suishenban (随申办) International App & Self-help Declaration System",
         "beijing_portal_url": "https://zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/",
-        "electronic_certificate_generated": true,
+        "electronic_certificate_generated": null,
         "legal_advice_disclaimer": "Informational overview only; not formal legal or immigration advice."
       },
       "sources": [
-        {
-          "url": "https://en.nia.gov.cn/n147413/c196926/content.html",
-          "publisher": "National Immigration Administration (NIA)",
-          "tier": "S1",
-          "excerpt": "Official NIA guide describing online accommodation registration channels including NIA 12367 app and mini-programs."
-        },
         {
           "url": "https://english.shanghai.gov.cn/en-OnlineServices/20231210/6f0c6f35a9fd482cb4dacaa25b28c339.html",
           "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
@@ -158,6 +152,12 @@
           "publisher": "Shenzhen Pingshan District Government Official Portal",
           "tier": "S1",
           "excerpt": "Official Shenzhen guidance on 24-hour accommodation registration requirements and temporary residence certificate use."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1806111/content.html",
+          "publisher": "国家移民管理局",
+          "excerpt": "自2026年9月21日起全国推广非旅馆住宿网上登记，保留线下渠道。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -249,73 +249,70 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "外籍人士在中国内地银行开户必备材料、签证门槛与 CRS 税号（TIN）申报",
-      "title_en": "Opening a Personal RMB Bank Account in China: Documents, Visa Eligibility & CRS/TIN Requirements",
-      "summary_zh": "据上海、北京官方指引及主要商业银行（中国银行、工商银行、建设银行、汇丰中国等）开户规范，外籍人士本人亲临支行开立常规功能人民币借记卡账户，通常需备齐：有效护照原件（或外国人永久居留身份证）、长期签证或居留许可（Z/X1/Q/R/S 等，持短期 L 旅游签一般难以开立全功能账户）、本人实名注册的 +86 手机号、《境外人员临时住宿登记表》、工作许可/在学证明，以及符合共同申报准则（CRS）的本国纳税人识别号（TIN）。",
-      "summary_en": "Per Shanghai/Beijing municipal guidelines and major banks (BOC, ICBC, CCB, HSBC China), opening a full-feature personal RMB debit account in person requires: an original valid passport (or Five-Star Permanent Resident Card), a long-term visa or residence permit (Z, X1, Q, R, S—short-term tourist L visas are generally ineligible for standard accounts), a real-name registered +86 mobile number, Temporary Residence Registration, work/student proof, and your home-country Tax Identification Number (TIN) for CRS tax residency declaration.",
+      "title_zh": "外籍人士在中国内地开立人民币借记账户的材料与税收居民声明",
+      "title_en": "Mainland China bank accounts for foreign applicants: documents and tax residency",
+      "summary_zh": "上海开户指南列有效护照或外国人永久居留身份证、内地实名手机号码。银行可按核验需要补充要求工作、住所或税号资料。新开账户按要求声明税收居民身份，非居民按表填写税收居民国或地区及税号等资料。签证、账户功能与限额须向拟开户网点确认。",
+      "summary_en": "Shanghai’s account guide lists a valid passport or foreign permanent resident ID and a mainland mobile number registered in your name. Banks may request employment, address or tax ID evidence. Declare tax residency as required and provide the relevant jurisdiction and TIN information if applicable. Check visa eligibility, account features and limits with the branch.",
       "applicability": {
         "who": "在中国内地工作、留学、创业或长期团聚居住拟开立本地银行卡的外籍人士",
-        "when": "取得中国内地实名 +86 手机号与《境外人员临时住宿登记表》之后",
+        "when": "准备开户时向网点核实资料要求。",
         "conditions": [
-          "必须本人亲临物理银行网点办理，不支持非居民纯线上远程开户",
-          "须现场签署《个人税收居民身份声明文件（CRS）》并填写本国税务居民纳税人识别号（TIN / SSN / NINO 等）"
+          "上海指南建议到银行网点办理，按银行要求填写税收居民身份声明。",
+          "非居民按声明表填写税收居民国或地区及税号等信息。"
         ],
         "limitations": [
-          "不同银行甚至同一银行的不同支行反欺诈审核松紧不一，个别支行可能额外要求劳动合同、在职证明或限定初始非柜面转账日限额",
-          "短期旅游（L 签）或免签停留访客通常无法开立常规全功能储蓄卡，建议直接使用外卡绑定支付宝/微信支付"
+          "各银行核验材料及账户功能可能不同。",
+          "短期旅游或免签访客先问网点是否受理及可开通的功能。"
         ]
       },
       "actionable_steps_zh": [
-        "优先按顺序办妥前置项：先完成 24 小时住宿登记 → 再到运营商自营营业厅办妥本人护照实名 +86 手机卡 → 最后前往银行开户。",
+        "先联系拟开户网点，说明证件、入境身份及开户用途，问清手机号码、预约和证明要求。",
         "选择市中心、使馆区、外企/高校集中区域的大型中国银行（BOC）、工商银行（ICBC）、招商银行（CMB）或外资行支行，提前致电确认当天是否受理外籍开户。",
-        "带齐核心资料袋：护照原件、有效长期签证/居留许可、工作许可/劳动合同（或高校录取与在读证明）、《境外人员临时住宿登记表》原件、实名 +86 手机，以及记好本国纳税识别号（TIN，如美国 SSN 等）。",
+        "携有效护照或外国人永久居留身份证及内地实名手机，按网点要求备好工作、住址等材料，按表填写税收居民信息。",
         "开户时主动向柜员申请开通手机银行（Mobile Banking）与快捷支付功能，并核实非柜面转账日限额是否满足日常房租与绑定支付宝/微信需求。"
       ],
       "actionable_steps_en": [
-        "Follow the optimal dependency order: complete 24-hour police registration first, register a real-name +86 SIM card second, and visit the bank third.",
+        "Ask the branch about your entry status, account purpose, mobile number, appointment and supporting documents.",
         "Choose a major downtown, university-district, or expat-area branch of Bank of China, ICBC, CCB, CMB, or HSBC China, and call ahead to confirm branch-level document policies.",
-        "Bring your physical passport, valid long-term visa/residence permit, work permit/employment letter (or university enrollment letter), Temporary Residence Registration form, active real-name +86 phone, and your home Tax Identification Number (TIN).",
+        "Bring a valid passport or foreign permanent resident ID, a mainland mobile number registered in your name and any supporting documents requested. Complete the tax residency declaration.",
         "Request mobile banking activation and verify your initial daily online/digital transfer cap so rent payments and Alipay/WeChat Pay work smoothly."
       ],
       "pitfalls_or_warnings": [
-        "切勿拿着无本地 +86 实名手机号的纯数据 eSIM 去银行开户，银行风控短信校验强制要求本人名下中国内地手机号。",
-        "受反电诈管控影响，新开账户初期网银/支付宝单日转账限额可能被设为较低额度（如 ¥5,000–¥10,000），付首笔“押一付三”房租前务必向柜员确认额度或携带劳动合同申请提额。"
+        "上海指南要求内地实名号码用作银行联系信息，纯数据卡未必能满足联系要求。",
+        "转账限额按银行和账户核验结果确定，付款前核实。"
       ],
       "structured_facts": {
-        "in_person_required": true,
-        "tourist_l_visa_typically_eligible_for_full_account": false,
-        "real_name_plus86_sim_required": true,
-        "crs_tin_declaration_required": true,
+        "in_person_required": null,
+        "tourist_l_visa_typically_eligible_for_full_account": null,
+        "real_name_plus86_sim_required": null,
+        "crs_tin_declaration_required": "Tax residency declaration required. TIN fields depend on the applicable declaration.",
         "core_documents": [
-          "Original Passport or Five-Star Card",
-          "Long-term Visa / Residence Permit",
-          "Real-name +86 Mobile Number",
-          "Temporary Residence Registration Form",
-          "Work Permit / Employment or Enrollment Proof",
-          "Home Tax Identification Number (TIN)"
+          "Valid passport or foreign permanent resident ID",
+          "Mainland real-name mobile number in the Shanghai guide",
+          "Additional evidence as requested by the bank"
         ]
       },
       "sources": [
         {
           "url": "https://english.shanghai.gov.cn/en-FAQHome/20231211/6f3c01f0ab144fa99b84c7c2da50cc89.html",
-          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
-          "tier": "S1",
-          "excerpt": "Official Shanghai FAQ detailing required identity, visa, residence, phone, and tax-residency documents for foreigners opening Chinese bank accounts."
+          "publisher": "上海市政府国际服务门户",
+          "excerpt": "列身份材料及银行难以核验身份时可要求的辅助资料。",
+          "tier": "S1"
         },
         {
           "url": "https://english.shanghai.gov.cn/en-BankingServices/20231215/eb8861160880437daba33cc89df8a393.html",
-          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
-          "tier": "S1",
-          "excerpt": "Official Shanghai banking guide covering passport and Five-Star Permanent Resident ID Card acceptance at commercial banks."
+          "publisher": "上海市政府国际服务门户",
+          "excerpt": "借记卡指南列内地实名手机号，工作证明、税号及住址证明视银行要求而定。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.hsbc.com.cn/content/dam/hsbc/cn/docs/mandatory-info/instructions-for-services-for-foreigners-entering-china-en.pdf",
-          "publisher": "HSBC China (Official Regulatory Service Guide)",
-          "tier": "S1",
-          "excerpt": "Official bank instructions detailing account opening eligibility, passport/Five-Star Card verification, and banking services for foreigners in China."
+          "url": "https://www.chinatax.gov.cn/n810341/n810760/c2620533/content.html",
+          "publisher": "国家税务总局",
+          "excerpt": "新开账户声明税收居民身份，非居民需填写税收居民国及税号等信息。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -410,44 +407,44 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "外籍合法税后薪酬跨境汇款（SAFE 规则与个人所得税 APP 完税证明开具）",
       "title_en": "Remitting Taxed Expat Salary Out of China (SAFE Rules & Official Bilingual IIT Tax Records)",
-      "summary_zh": "根据国家外汇管理局（SAFE）及上海/北京税务与政务指引，外籍人士在中国合法工作取得的税后净工资可 100% 合规购汇并跨境电汇回国（不受普通年度个人 5 万美元便利化额度限制）；前往银行办理购汇汇款时须携带护照、有效居留许可、劳动合同/工资单以及通过官方“个人所得税（IIT）”App 或电子税务局下载的双语《个人所得税纳税记录》。单笔对外支付等值超过 5 万美元时还须按规定完成在线税务备案。（本条目为公开流程常识，不构成执业税务或法律建议。）",
-      "summary_en": "Under SAFE rules and official municipal guidance, legally employed expats can convert and wire 100% of their verified net after-tax Chinese salary abroad (separate from standard personal FX quotas). Banks require your original passport, valid work residence permit, employment contract/payslips, and official bilingual Individual Income Tax Payment Records (个人所得税纳税记录) downloaded from the official IIT App or e-Tax portal. Single outbound transfers exceeding USD 50,000 equivalent also require online tax record-filing. (Informational overview only; not formal tax or legal advice.)",
+      "summary_zh": "境外个人可就中国境内合法工资收入向银行申请购汇汇出。天津外汇局说明银行可审核相关工资已合法纳税的证明，依法无需纳税的收入购汇可不提供税务凭证。上海指南介绍个人所得税App和税务网站获取纳税记录。具体资料和金额按银行审核确认。",
+      "summary_en": "Foreign individuals may apply to a bank to convert and remit lawful salary earned in China. SAFE Tianjin says banks may verify tax payment evidence. Income legally exempt from tax may be converted without tax documents. Shanghai explains how to obtain income tax records online or in the IIT app. Confirm documents and amounts with the bank.",
       "applicability": {
         "who": "在中国内地持合法工作许可与工作类居留许可、由用人单位依法代扣代缴个税的外籍雇员",
         "when": "定期将人民币工资存款兑换外币并电汇至海外本人账户时",
         "conditions": [
-          "首次注册“个人所得税”App 须先携护照到当地办税服务厅领取注册码（或通过外国人永久居留身份证直接注册）",
-          "汇出金额不得超过完税记录对应的合法税后净收入累计余额"
+          "向银行核实工资来源、纳税情况和可购汇金额。",
+          "依法无需纳税的收入按适用规则向银行说明。"
         ],
         "limitations": [
           "免责声明：本条目仅为外籍薪酬购汇公开办事常识，不构成注册税务师、会计师或律师意见；复杂股权激励、跨境双重征税或大额资产转移请咨询持牌财税顾问",
-          "银行柜员会逐字符核对护照、银行账户、劳动合同与个税完税记录上的英文姓名一致性，不符将被暂缓受理"
+          "按银行要求核对证件、工资证明及税务材料的身份信息。"
         ]
       },
       "actionable_steps_zh": [
-        "携护照原件前往公司所属区办税服务厅获取“个人所得税（IIT）”App 专属注册码，完成注册登录。",
-        "在官方“个人所得税”App 选择“纳税记录开具（Get Tax Payment Records）”（或登录上海市/北京市自然人电子税务局网页端），选择拟汇款薪酬对应的月份区间，生成带二维码的官方中英文《个人所得税纳税记录》PDF 并打印（同时备好密码）。",
-        "准备银行购汇合规材料包：护照原件、有效工作类居留许可（或五星卡）、劳动合同与盖章工资收入证明、官方个税纳税记录、以及海外收款银行名称、地址、SWIFT/BIC 与 IBAN/账号。",
-        "前往工资发放行或常用大型银行涉外网点办理购汇与跨境 SWIFT 电汇；如单笔汇款超过等值 50,000 美元，先按国家税务总局/SAFE 规定在线填写《服务贸易等项目对外支付税务备案表》。"
+        "先问银行需哪些收入及税务证明。",
+        "按上海指引登录自然人电子税务局，选择双语个人所得税纳税记录和所属期，按提示生成记录。也可查询个人所得税App。",
+        "按银行要求准备身份证件、收入证明、适用的税务资料和境外收款账户信息。",
+        "向银行申请购汇汇款，说明是个人汇出本人境内工资。请银行按业务性质核实所需手续。"
       ],
       "actionable_steps_en": [
-        "Visit your local tax bureau service hall with your passport to obtain a registration code for the official Individual Income Tax (IIT / 个人所得税) app (or register directly with a Five-Star Card).",
-        "In the IIT app (or municipal e-Tax portal), open '纳税记录开具' (Get Tax Payment Records), select the relevant payroll months, and download/print the official bilingual QR-coded PDF.",
-        "Bring to your bank branch: original passport, valid work residence permit, employment contract and stamped payslips/income statement, official IIT tax payment record, and full overseas beneficiary SWIFT/BIC + IBAN/account details.",
-        "Complete RMB-to-FX conversion and SWIFT wire at the bank counter; if any single transfer exceeds USD 50,000 equivalent, complete the online Service Trade & Other Items Tax Record-Filing Form first."
+        "Ask your bank which income and tax documents it needs.",
+        "In Shanghai, select the bilingual income tax record and the relevant period on the tax portal. The IIT app also provides tax records.",
+        "Prepare identification, income evidence, applicable tax records and recipient details as requested.",
+        "Explain that you are remitting your own salary and confirm the applicable procedure with the bank."
       ],
       "pitfalls_or_warnings": [
         "切勿通过私人地下换汇群或陌生人“对敲”换汇：此类渠道违法且极易导致境内外银行卡因涉案资金被司法冻结。",
         "用“个人所得税”App 下载完税证明时建议连接中国内地常规网络，并提前核对公司 HR 申报个税时的英文姓名拼写是否与银行卡户名完全一致。"
       ],
       "structured_facts": {
-        "after_tax_salary_remittance_cap_pct": 100,
-        "single_transfer_tax_filing_threshold_usd": 50000,
+        "after_tax_salary_remittance_cap_pct": null,
+        "single_transfer_tax_filing_threshold_usd": null,
         "official_tax_app_zh": "个人所得税 (IIT App)",
         "key_tax_document_zh": "个人所得税纳税记录",
         "tax_and_legal_advice_disclaimer": "Informational overview only; not formal tax, accounting, or legal advice."
@@ -460,10 +457,16 @@
           "excerpt": "Official Shanghai guide on obtaining bilingual Individual Income Tax Payment Records (个人所得税纳税记录) via the IIT app and municipal tax portal."
         },
         {
-          "url": "https://www.safe.gov.cn/en/2010/1230/714.html",
-          "publisher": "State Administration of Foreign Exchange (SAFE)",
-          "tier": "S1",
-          "excerpt": "Official SAFE framework governing foreign individuals' foreign exchange purchase and remittance of legitimate RMB income with tax documentation."
+          "url": "https://www.safe.gov.cn/tianjin/2025/0715/2834.html",
+          "publisher": "国家外汇管理局天津市分局",
+          "excerpt": "境外个人境内合法经常项目收入购汇可汇出，按规定无需纳税的可不提供税务凭证。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.safe.gov.cn/tianjin/2019/1205/1307.html",
+          "publisher": "国家外汇管理局天津市分局",
+          "excerpt": "境外个人境内工资收入购汇可审核相关合法纳税证明。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],

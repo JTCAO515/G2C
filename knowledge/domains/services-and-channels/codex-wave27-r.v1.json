@@ -1,0 +1,733 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave27-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r28.services_channels.bj-stop",
+      "domain": "services_channels",
+      "subtopic": "紧急停机",
+      "tags": [
+        "紧急停机",
+        "北京电信用户",
+        "10000"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京电信遗失后找回手机",
+      "title_en": "Reactivating a recovered Beijing Telecom phone",
+      "summary_zh": "北京电信10000自助语音可紧急停机，复话需要人工协助或本人持有效证件到厅。",
+      "summary_en": "Beijing Telecom's 10000 menu can suspend a line. For restoration ask an agent or visit a store with valid ID.",
+      "applicability": {
+        "who": "北京电信用户",
+        "when": "北京电信遗失后找回手机",
+        "conditions": [
+          "北京电信10000自助语音可紧急停机，复话需要人工协助或本人持有效证件到厅。"
+        ],
+        "limitations": [
+          "护照适用网点需先核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对复话状态，官网列办理后24小时内生效。",
+        "「我已找回手机，能办理复话吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check status. The carrier allows up to 24 hours after processing.",
+        "“Can you restore my recovered phone?”"
+      ],
+      "pitfalls_or_warnings": [
+        "护照适用网点需先核实。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "10000自助只能停机",
+        "procedure": "复话转人工或持证到厅"
+      },
+      "sources": [
+        {
+          "url": "https://bj.189.cn/iframe/business/lossReportDetail.action?bussinessName=GSJG&indexPage=INDEX2&internal_search=1",
+          "publisher": "北京电信",
+          "tier": "S1",
+          "excerpt": "电话自助仅停机，复话需人工或营业厅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r28.services_channels.bj-sms",
+      "domain": "services_channels",
+      "subtopic": "短信中断",
+      "tags": [
+        "短信中断",
+        "北京电信用户",
+        "保号"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京电信紧急停机还能收验证码吗",
+      "title_en": "SMS during emergency suspension in Beijing",
+      "summary_zh": "北京电信紧急停机期间不能收发短信，套餐及部分增值业务仍收费。",
+      "summary_en": "Emergency suspension blocks SMS. Plan and some add-on charges continue.",
+      "applicability": {
+        "who": "北京电信用户",
+        "when": "北京电信紧急停机还能收验证码吗",
+        "conditions": [
+          "北京电信紧急停机期间不能收发短信，套餐及部分增值业务仍收费。"
+        ],
+        "limitations": [
+          "仅指紧急停机，不推定所有保号产品相同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "尽快联系营业厅办正式停机或补卡。",
+        "「请帮我查当前停机状态。」"
+      ],
+      "actionable_steps_en": [
+        "Ask a store about formal suspension or SIM replacement promptly.",
+        "“Could you check my line status?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅指紧急停机，不推定所有保号产品相同。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "停机不能收发短信",
+        "procedure": "套餐等继续收费"
+      },
+      "sources": [
+        {
+          "url": "https://bj.189.cn/iframe/business/lossReportDetail.action?bussinessName=GSJG&indexPage=INDEX2&internal_search=1",
+          "publisher": "北京电信",
+          "tier": "S1",
+          "excerpt": "紧急停机期间不能收发短信，套餐等费用继续。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r28.services_channels.gd-report",
+      "domain": "services_channels",
+      "subtopic": "手机挂失",
+      "tags": [
+        "手机挂失",
+        "广东电信用户",
+        "欢go"
+      ],
+      "cities": [
+        "guangzhou",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广东电信手机丢了只有护照怎么办",
+      "title_en": "Reporting a lost Guangdong Telecom line with a passport",
+      "summary_zh": "广东电信网上营业厅挂失需客户密码，10000可选人工。柜台代办列双方身份证原件。",
+      "summary_en": "Guangdong Telecom requires a customer password online. Call 10000 for an agent. The proxy checklist specifies both original ID cards.",
+      "applicability": {
+        "who": "广东电信用户",
+        "when": "广东电信手机丢了只有护照怎么办",
+        "conditions": [
+          "广东电信网上营业厅挂失需客户密码，10000可选人工。柜台代办列双方身份证原件。"
+        ],
+        "limitations": [
+          "不保证代办可使用护照或照片。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向人工核实护照及办理方式。",
+        "「我只有外国护照，怎样核验？」"
+      ],
+      "actionable_steps_en": [
+        "Check passport acceptance with staff.",
+        "“How can I verify with a foreign passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证代办可使用护照或照片。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "可转10000人工",
+        "procedure": "代办列双方身份证原件，护照另核"
+      },
+      "sources": [
+        {
+          "url": "https://m.gd.189.cn/item/20100024.html?ssid=gdsb-sydhl-yw-jcfw-sjgs",
+          "publisher": "广东电信",
+          "tier": "S1",
+          "excerpt": "网上办需客户密码，电话用人工，现场代办列双方身份证原件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r28.services_channels.sm-hk",
+      "domain": "services_channels",
+      "subtopic": "境外挂失",
+      "tags": [
+        "境外挂失",
+        "SmarTone用户",
+        "数码通"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "在内地挂失香港数码通号码",
+      "title_en": "Reporting a lost SmarTone phone from mainland China",
+      "summary_zh": "数码通境外报失电话为+852 2880 2688，按2选英语，输入号码后按1报失。",
+      "summary_en": "Call +852 2880 2688 abroad. Press 2 for English, enter the number and press 1 to report loss.",
+      "applicability": {
+        "who": "SmarTone用户",
+        "when": "在内地挂失香港数码通号码",
+        "conditions": [
+          "数码通境外报失电话为+852 2880 2688，按2选英语，输入号码后按1报失。"
+        ],
+        "limitations": [
+          "不保证借用线路能拨国际电话。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "借电话联系运营商。",
+        "「我的手机遗失，请暂停服务。」"
+      ],
+      "actionable_steps_en": [
+        "Use another phone to reach the carrier.",
+        "“Please suspend my lost phone's service.”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证借用线路能拨国际电话。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "境外电话+852 2880 2688",
+        "procedure": "按2英语输入号码再按1"
+      },
+      "sources": [
+        {
+          "url": "https://5g.smartone.com/en/privileges_and_support/support/lost_or_stolen_phone/",
+          "publisher": "SmarTone",
+          "tier": "S1",
+          "excerpt": "境外电话按英语、号码、报失顺序操作。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r28.services_channels.sm-restore",
+      "domain": "services_channels",
+      "subtopic": "复话",
+      "tags": [
+        "复话",
+        "SmarTone用户",
+        "护照"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "数码通复话能带护照去任意门店吗",
+      "title_en": "SmarTone reactivation with a passport",
+      "summary_zh": "个人号码复话可到数码通任一门店出示香港身份证或护照。公司号码须带商业登记及公司印章。",
+      "summary_en": "For personal reactivation visit any SmarTone store with HKID or passport. Company lines require business registration and a company chop.",
+      "applicability": {
+        "who": "SmarTone用户",
+        "when": "数码通复话能带护照去任意门店吗",
+        "conditions": [
+          "个人号码复话可到数码通任一门店出示香港身份证或护照。公司号码须带商业登记及公司印章。"
+        ],
+        "limitations": [
+          "限香港运营商复话，不保证补卡或内地门店通办。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认登记主体。",
+        "「这个号码是公司名下，需要哪些证明？」"
+      ],
+      "actionable_steps_en": [
+        "Verify the registered owner.",
+        "“What do you need for a company line?”"
+      ],
+      "pitfalls_or_warnings": [
+        "限香港运营商复话，不保证补卡或内地门店通办。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "个人任一门店凭护照或港身份证",
+        "procedure": "公司带商业登记和印章"
+      },
+      "sources": [
+        {
+          "url": "https://5g.smartone.com/en/privileges_and_support/support/lost_or_stolen_phone/",
+          "publisher": "SmarTone",
+          "tier": "S1",
+          "excerpt": "复话可到任一门店出示港身份证或护照，公司名下另需商业登记及公司印章。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r28.services_channels.docomo-roam",
+      "domain": "services_channels",
+      "subtopic": "漫游报失",
+      "tags": [
+        "漫游报失",
+        "日本DOCOMO用户",
+        "WORLD WING"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "日本DOCOMO手机在华不能漫游还要停机吗",
+      "title_en": "Lost DOCOMO device without roaming",
+      "summary_zh": "即使旧机在海外不能用，DOCOMO仍要求尽快联系停机，UIM可能被换到其他手机使用。",
+      "summary_en": "DOCOMO advises prompt suspension even if the phone cannot roam. Its UIM may work in another handset.",
+      "applicability": {
+        "who": "日本DOCOMO用户",
+        "when": "日本DOCOMO手机在华不能漫游还要停机吗",
+        "conditions": [
+          "即使旧机在海外不能用，DOCOMO仍要求尽快联系停机，UIM可能被换到其他手机使用。"
+        ],
+        "limitations": [
+          "海外不支持おまかせロック及该运营商找机服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按海外联络页选报失项1。",
+        "「请暂停这张UIM卡。」"
+      ],
+      "actionable_steps_en": [
+        "Choose loss option 1 on the overseas hotline.",
+        "“Please suspend my UIM.”"
+      ],
+      "pitfalls_or_warnings": [
+        "海外不支持おまかせロック及该运营商找机服务。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "仍应联系停机",
+        "procedure": "卡可能换机使用"
+      },
+      "sources": [
+        {
+          "url": "https://www.docomo.ne.jp/service/world/roaming/support/os_inquiry/?icid=CRP_SUP_inquiry_lost_to_CRP_SER_world_roaming_support_os_inquiry",
+          "publisher": "NTT DOCOMO",
+          "tier": "S1",
+          "excerpt": "海外即使设备不能使用也应停机，UIM可被转用，海外不支持指定锁定及查找服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r28.services_channels.docomo-return",
+      "domain": "services_channels",
+      "subtopic": "补发UIM",
+      "tags": [
+        "补发UIM",
+        "日本DOCOMO用户",
+        "门店"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "DOCOMO换手机能否保留旧号码",
+      "title_en": "DOCOMO number retention after loss",
+      "summary_zh": "中断后恢复可保留旧号码，基本费和选项费在中断期间仍计收。",
+      "summary_en": "The same number can resume on a new device. Base and option charges continue during suspension.",
+      "applicability": {
+        "who": "日本DOCOMO用户",
+        "when": "DOCOMO换手机能否保留旧号码",
+        "conditions": [
+          "中断后恢复可保留旧号码，基本费和选项费在中断期间仍计收。"
+        ],
+        "limitations": [
+          "不保证在华补发或远程办妥。",
+          "ahamo用户按专门指引办理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "补发UIM须到DOCOMO门店出示合约人身份证明，官网列含税手续费4,950日元，次月计收。",
+        "「我需要新卡，能保留原号吗？」"
+      ],
+      "actionable_steps_en": [
+        "Visit a DOCOMO store with the subscriber’s ID for a replacement UIM. The guide lists a tax-inclusive fee of JPY 4,950 billed the following month. Check separate guidance for ahamo.",
+        "“Can I keep the number with a new SIM?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证在华补发或远程办妥。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "恢复可沿用原号",
+        "procedure": "重新发卡须到门店带合约人证明"
+      },
+      "sources": [
+        {
+          "url": "https://www.docomo.ne.jp/support/discontinuance/",
+          "publisher": "NTT DOCOMO",
+          "tier": "S1",
+          "excerpt": "恢复同号，新卡需门店及本人资料，中断期间仍收费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r28.services_channels.ee-loss",
+      "domain": "services_channels",
+      "subtopic": "境外报失",
+      "tags": [
+        "境外报失",
+        "英国EE用户",
+        "SIM"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "英国EE境外报失与补卡",
+      "title_en": "Reporting an EE loss abroad",
+      "summary_zh": "英国EE境外报失全天可拨+44 7953 966 150，按国际通话计费。",
+      "summary_en": "Call EE abroad at +44 7953 966 150 around the clock at international rates.",
+      "applicability": {
+        "who": "英国EE用户",
+        "when": "英国EE境外报失与补卡",
+        "conditions": [
+          "英国EE境外报失全天可拨+44 7953 966 150，按国际通话计费。"
+        ],
+        "limitations": [
+          "未证实境外寄件或在华门店补卡。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "要求停用并询问补卡，寄送收费，门店领取可免费。",
+        "「我在中国丢了手机，能先停机吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask about suspension and replacement. Delivery costs extra. In-store collection is free.",
+        "“Can you suspend my lost phone?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未证实境外寄件或在华门店补卡。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "境外全天+44 7953 966 150",
+        "procedure": "寄送收费，门店领取可免费"
+      },
+      "sources": [
+        {
+          "url": "https://ee.co.uk/help/mobile/fix-problem/my-device-has-been-lost-or-stolen?gclsrc=aw.ds",
+          "publisher": "EE",
+          "tier": "S1",
+          "excerpt": "境外电话全天，补卡寄送有费用，门店可免费领取。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r28.services_channels.ee-proof",
+      "domain": "services_channels",
+      "subtopic": "保险凭据",
+      "tags": [
+        "保险凭据",
+        "英国EE用户",
+        "proof of barring"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "英国EE遗失手机后找购买证明",
+      "title_en": "Finding proof of purchase after losing an EE handset",
+      "summary_zh": "英国EE无卡版手机可在EE应用查看订单作为购买证明。",
+      "summary_en": "For a SIM-free EE handset check orders in the EE app for purchase evidence.",
+      "applicability": {
+        "who": "英国EE用户",
+        "when": "英国EE遗失手机后找购买证明",
+        "conditions": [
+          "英国EE无卡版手机可在EE应用查看订单作为购买证明。"
+        ],
+        "limitations": [
+          "未保证保险认可或所有机型均有订单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "设备没有EE保障时可向EE询问购买凭证和停用证明。",
+        "「需要保险材料，能提供停用证明吗？」"
+      ],
+      "actionable_steps_en": [
+        "Without EE device cover ask for purchase and barring evidence.",
+        "“Can you provide proof of barring for insurance?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未保证保险认可或所有机型均有订单。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "应用订单可作购买证明",
+        "procedure": "无EE保障可询停用证明"
+      },
+      "sources": [
+        {
+          "url": "https://ee.co.uk/help/mobile/fix-problem/my-device-has-been-lost-or-stolen?gclsrc=aw.ds",
+          "publisher": "EE",
+          "tier": "S1",
+          "excerpt": "无运营商保障可询购买及停用证明，无卡版设备可查订单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r28.services_channels.tel-abroad",
+      "domain": "services_channels",
+      "subtopic": "海外恢复",
+      "tags": [
+        "海外恢复",
+        "澳洲Telstra用户",
+        "eSIM"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳洲Telstra在华丢机后专线能办什么",
+      "title_en": "Telstra's overseas restoration line",
+      "summary_zh": "澳洲Telstra境外支持可暂停服务或在兼容新机恢复eSIM。列有Boost等产品，排除JB Hi-Fi预付。",
+      "summary_en": "Telstra can suspend service or restore an eSIM on a compatible device abroad. Boost is included but JB Hi-Fi Pre-Paid is excluded.",
+      "applicability": {
+        "who": "澳洲Telstra用户",
+        "when": "澳洲Telstra在华丢机后专线能办什么",
+        "conditions": [
+          "澳洲Telstra境外支持可暂停服务或在兼容新机恢复eSIM。列有Boost等产品，排除JB Hi-Fi预付。"
+        ],
+        "limitations": [
+          "须核实本人资格和设备，不能保证激活。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拨+61 439 125 109询恢复，漫游及账单另找客服。",
+        "「我的备用机支持eSIM，能恢复吗？」"
+      ],
+      "actionable_steps_en": [
+        "Call +61 439 125 109 for restoration. Ask general support about roaming or bills.",
+        "“Can I restore service on this spare device?”"
+      ],
+      "pitfalls_or_warnings": [
+        "须核实本人资格和设备，不能保证激活。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "境外恢复专线+61 439 125 109",
+        "procedure": "兼容设备可问恢复，专线不处理账单"
+      },
+      "sources": [
+        {
+          "url": "https://www.telstra.com.au/support/mobiles-devices/lost-stolen-sim-device",
+          "publisher": "Telstra",
+          "tier": "S1",
+          "excerpt": "境外专线处理停用和兼容手机恢复，排除JB Hi-Fi预付，不处理漫游和账单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r28.services_channels.tel-my",
+      "domain": "services_channels",
+      "subtopic": "线上补卡",
+      "tags": [
+        "线上补卡",
+        "澳洲Telstra用户",
+        "My Telstra"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "改过邮箱后My Telstra不能补卡",
+      "title_en": "My Telstra replacement after changing email",
+      "summary_zh": "过去三个月内新入网、改账单地址或邮箱、同号申请补卡至少两次，均影响My Telstra自助补卡资格。",
+      "summary_en": "My Telstra replacement is restricted for recent signups, billing or email changes or two or more replacement requests in three months.",
+      "applicability": {
+        "who": "澳洲Telstra用户",
+        "when": "改过邮箱后My Telstra不能补卡",
+        "conditions": [
+          "过去三个月内新入网、改账单地址或邮箱、同号申请补卡至少两次，均影响My Telstra自助补卡资格。"
+        ],
+        "limitations": [
+          "不是所有账户都能在线办理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "有任一项联系运营商核实。",
+        "「我刚换了邮箱，能帮我核查补卡方式吗？」"
+      ],
+      "actionable_steps_en": [
+        "Contact Telstra if any apply.",
+        "“I changed email recently. How can I replace the SIM?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不是所有账户都能在线办理。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "近三个月改邮箱影响自助补卡",
+        "procedure": "应联系运营商"
+      },
+      "sources": [
+        {
+          "url": "https://www.telstra.com.au/support/mobiles-devices/replace-sim",
+          "publisher": "Telstra",
+          "tier": "S1",
+          "excerpt": "近三个月新入网、改地址邮箱或两次以上补卡申请须联系运营商。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r28.services_channels.tel-watch",
+      "domain": "services_channels",
+      "subtopic": "手表联动",
+      "tags": [
+        "手表联动",
+        "澳洲Telstra用户",
+        "智能手表"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳洲Telstra手机和手表一起丢失",
+      "title_en": "Losing a Telstra phone and smartwatch",
+      "summary_zh": "手机与智能手表同时遗失，Telstra要求立即联系。其封锁涉及手机和手表的SIM相关功能。",
+      "summary_en": "Contact Telstra immediately if both devices disappear. Its block covers the phone and SIM functions on the watch.",
+      "applicability": {
+        "who": "澳洲Telstra用户",
+        "when": "澳洲Telstra手机和手表一起丢失",
+        "conditions": [
+          "手机与智能手表同时遗失，Telstra要求立即联系。其封锁涉及手机和手表的SIM相关功能。"
+        ],
+        "limitations": [
+          "不推定手表所有功能均关闭。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "另核手表账号与其他功能。",
+        "「请确认手表上哪些功能已停用。」"
+      ],
+      "actionable_steps_en": [
+        "Check remaining watch functions separately.",
+        "“Which watch functions are suspended?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定手表所有功能均关闭。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "立即联系Telstra",
+        "procedure": "手表仅SIM相关功能受封锁"
+      },
+      "sources": [
+        {
+          "url": "https://www.telstra.com.au/support/mobiles-devices/lost-stolen-sim-device",
+          "publisher": "Telstra",
+          "tier": "S1",
+          "excerpt": "手机与手表均丢失需立即联系，封锁仅影响手表SIM相关功能。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

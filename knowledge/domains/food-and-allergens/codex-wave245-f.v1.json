@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave245-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f245.food_and_allergens.kool-halal",
+      "domain": "food_and_allergens",
+      "subtopic": "kool_halal",
+      "cities": [
+        "hongkong"
+      ],
+      "tags": [
+        "香港",
+        "Hong Kong",
+        "香港Café Kool",
+        "Hong Kong Café Kool"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港Café Kool｜餐厅标示与自助餐单品",
+      "title_en": "Hong Kong Café Kool · Halal dining scope",
+      "summary_zh": "国泰合作伙伴页称香港Café Kool为清真认证餐厅，并列自助餐中有清真菜肴可选。该说明不证明每道菜都获认证，请核对当天标示及现行证书范围。",
+      "summary_en": "Cathay describes Café Kool in Hong Kong as halal certified and says that the buffet includes a selection of halal dishes. Check the current certificate and individual dish labels rather than assuming that every item is covered.",
+      "applicability": {
+        "who": "在香港安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "香港Café Kool｜餐厅标示与自助餐单品",
+          "国泰合作伙伴页称餐厅获清真认证"
+        ],
+        "limitations": [
+          "国泰的介绍未列每道菜的认证范围及证书有效期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请问今天哪些菜有清真标示？可以看一下现行证书范围吗？",
+        "国泰的介绍未列每道菜的认证范围及证书有效期。"
+      ],
+      "actionable_steps_en": [
+        "Which dishes are marked halal today? May I see the current certificate scope?",
+        "Show staff in Chinese: \"请问今天哪些菜有清真标示？可以看一下现行证书范围吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "国泰的介绍未列每道菜的认证范围及证书有效期。"
+      ],
+      "structured_facts": {
+        "scope": "香港Café Kool｜餐厅标示与自助餐单品",
+        "details": [
+          "国泰合作伙伴页称餐厅获清真认证",
+          "只说有清真菜品可选，当前证书需向餐厅核实"
+        ],
+        "show_staff_zh": "请问今天哪些菜有清真标示？可以看一下现行证书范围吗？",
+        "staff_question_en": "Which dishes are marked halal today? May I see the current certificate scope?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.cathaypacific.com/cx/en_GB/our-partners/cafe-kool.html",
+          "publisher": "国泰航空",
+          "excerpt": "As a Halal certified restaurant",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

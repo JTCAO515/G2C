@@ -1,0 +1,832 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave35-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a36.booking_rules.pass-start",
+      "domain": "booking_rules",
+      "subtopic": "pass-start",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关关城景区 淡季晚到",
+      "title_en": "Late winter arrival at Jiayuguan Pass",
+      "summary_zh": "11月1日至次年4月30日9时开，17:30停售，18时停入。已购票先核入园截止，现场购票看售票截止。",
+      "summary_en": "From November to April the gate opens at 09:00, sales stop at 17:30 and entry stops at 18:00. Check the entry cutoff if already ticketed and the sales cutoff if buying on site.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "淡季晚到",
+        "conditions": [
+          "嘉峪关关城景区 淡季晚到"
+        ],
+        "limitations": [
+          "仅日场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "11月1日至次年4月30日9时开，17:30停售，18时停入。",
+        "已购票先核入园截止，现场购票看售票截止。"
+      ],
+      "actionable_steps_en": [
+        "From November to April the gate opens at 09:00, sales stop at 17:30 and entry stops at 18:00.",
+        "Check the entry cutoff if already ticketed and the sales cutoff if buying on site."
+      ],
+      "pitfalls_or_warnings": [
+        "仅日场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关关城景区",
+        "venue_en": "Jiayuguan Pass",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关关城景区 淡季晚到",
+        "notice_date": "2025-08-13",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-13",
+            "page_date": "2025-08-13"
+          }
+        ],
+        "sales": "17:30",
+        "entry": "18:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/wlj/xwdt/tzgg/art/2025/art_9ef6a22298a946268de62164b71dfe19.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "淡季：11月1日至次年的4月30日，9:00—18:00"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "嘉峪关关城景区",
+        "Jiayuguan Pass"
+      ]
+    },
+    {
+      "id": "cdx_a36.booking_rules.pass-guide",
+      "domain": "booking_rules",
+      "subtopic": "pass-guide",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关关城景区 团体讲解计费",
+      "title_en": "Guide fees at Jiayuguan Pass",
+      "summary_zh": "关城讲解接待部十人以内含十人收100元。超过十人按每人10元，另核讲解语言。",
+      "summary_en": "The pass guide desk charges CNY 100 for up to ten people. Larger parties pay CNY 10 per person. Ask about language availability.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "团体讲解计费",
+        "conditions": [
+          "嘉峪关关城景区 团体讲解计费"
+        ],
+        "limitations": [
+          "仅讲解费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "关城讲解接待部十人以内含十人收100元。",
+        "超过十人按每人10元，另核讲解语言。"
+      ],
+      "actionable_steps_en": [
+        "The pass guide desk charges CNY 100 for up to ten people.",
+        "Larger parties pay CNY 10 per person. Ask about language availability."
+      ],
+      "pitfalls_or_warnings": [
+        "仅讲解费。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关关城景区",
+        "venue_en": "Jiayuguan Pass",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关关城景区 团体讲解计费",
+        "notice_date": "2025-08-13",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-13",
+            "page_date": "2025-08-13"
+          }
+        ],
+        "base_cny": 100,
+        "threshold": 10
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/wlj/xwdt/tzgg/art/2025/art_9ef6a22298a946268de62164b71dfe19.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "10人（包含10人）以内收取讲解费100元"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "嘉峪关关城景区",
+        "Jiayuguan Pass"
+      ]
+    },
+    {
+      "id": "cdx_a36.booking_rules.pass-check",
+      "domain": "booking_rules",
+      "subtopic": "pass-check",
+      "cities": [
+        "jiayuguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "嘉峪关关城景区 免票证件核验",
+      "title_en": "Free admission checks at Jiayuguan Pass",
+      "summary_zh": "符合免票条件先备齐相关有效证明，在检票口查验。证件信息不全或过期不予办理。",
+      "summary_en": "Bring valid eligibility documents to the checkpoint for free admission. Incomplete or expired documents are not accepted.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "免票证件核验",
+        "conditions": [
+          "嘉峪关关城景区 免票证件核验"
+        ],
+        "limitations": [
+          "不推断境外证明适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "符合免票条件先备齐相关有效证明，在检票口查验。",
+        "证件信息不全或过期不予办理。"
+      ],
+      "actionable_steps_en": [
+        "Bring valid eligibility documents to the checkpoint for free admission.",
+        "Incomplete or expired documents are not accepted."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断境外证明适用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嘉峪关关城景区",
+        "venue_en": "Jiayuguan Pass",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "嘉峪关关城景区 免票证件核验",
+        "notice_date": "2025-08-13",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-13",
+            "page_date": "2025-08-13"
+          }
+        ],
+        "check": "检票口"
+      },
+      "sources": [
+        {
+          "url": "https://www.jyg.gov.cn/wlj/xwdt/tzgg/art/2025/art_9ef6a22298a946268de62164b71dfe19.html",
+          "publisher": "嘉峪关市文化和旅游局",
+          "tier": "S1",
+          "excerpt": "符合免票条件的游客，请带齐所需证件，到景区检票口查验证件"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "嘉峪关关城景区",
+        "Jiayuguan Pass"
+      ]
+    },
+    {
+      "id": "cdx_a36.booking_rules.volcano-last",
+      "domain": "booking_rules",
+      "subtopic": "volcano-last",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲火山公园 专线返城",
+      "title_en": "Volcano Park return bus at Tengchong Volcano Park",
+      "summary_zh": "腾冲通达指南列旅游客运站发火山公园末班18:30，公园返城区19:10。出发前核实当日班次及园区开放。",
+      "summary_en": "The operator’s guide lists 18:30 from the tourist terminal and 19:10 from Volcano Park. Check current departures and park access before leaving.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "专线返城",
+        "conditions": [
+          "腾冲火山公园 专线返城"
+        ],
+        "limitations": [
+          "2024指南未核实时班次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "腾冲通达指南列旅游客运站发火山公园末班18:30，公园返城区19:10。",
+        "出发前核实当日班次及园区开放。"
+      ],
+      "actionable_steps_en": [
+        "The operator’s guide lists 18:30 from the tourist terminal and 19:10 from Volcano Park.",
+        "Check current departures and park access before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "2024指南未核实时班次。"
+      ],
+      "structured_facts": {
+        "venue_zh": "腾冲火山公园",
+        "venue_en": "Tengchong Volcano Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "腾冲火山公园 专线返城",
+        "notice_date": "2024-08-06",
+        "source_dates": [
+          {
+            "notice_date": "2024-08-06",
+            "page_date": "2024-08-06"
+          }
+        ],
+        "out": "18:30",
+        "back": "19:10"
+      },
+      "sources": [
+        {
+          "url": "https://baoshan.gov.cn/info/7833/10124784.htm",
+          "publisher": "保山市人民政府",
+          "tier": "S1",
+          "excerpt": "火山公园19:10发往城区"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "腾冲火山公园",
+        "Tengchong Volcano Park"
+      ]
+    },
+    {
+      "id": "cdx_a36.booking_rules.rehai-return",
+      "domain": "booking_rules",
+      "subtopic": "rehai-return",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲热海 热海专线末班和收车",
+      "title_en": "Rehai last departure at Tengchong Rehai",
+      "summary_zh": "热海专线表列旅游客运站去程末班18:30，热海回程18:50。19:10是收车时刻，按当日公告核实。",
+      "summary_en": "The Rehai line lists 18:30 outbound and 18:50 back to the tourist station. 19:10 marks the end of service. Confirm the day’s schedule.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "热海专线末班和收车",
+        "conditions": [
+          "腾冲热海 热海专线末班和收车"
+        ],
+        "limitations": [
+          "2024指南不保证当日运行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "热海专线表列旅游客运站去程末班18:30，热海回程18:50。",
+        "19:10是收车时刻，按当日公告核实。"
+      ],
+      "actionable_steps_en": [
+        "The Rehai line lists 18:30 outbound and 18:50 back to the tourist station.",
+        "19:10 marks the end of service. Confirm the day’s schedule."
+      ],
+      "pitfalls_or_warnings": [
+        "2024指南不保证当日运行。"
+      ],
+      "structured_facts": {
+        "venue_zh": "腾冲热海",
+        "venue_en": "Tengchong Rehai",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "腾冲热海 热海专线末班和收车",
+        "notice_date": "2024-08-06",
+        "source_dates": [
+          {
+            "notice_date": "2024-08-06",
+            "page_date": "2024-08-06"
+          }
+        ],
+        "return": "18:50",
+        "finish": "19:10"
+      },
+      "sources": [
+        {
+          "url": "https://baoshan.gov.cn/info/7833/10124784.htm",
+          "publisher": "保山市人民政府",
+          "tier": "S1",
+          "excerpt": "18:50热海发旅游客运站,19:10收车"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "腾冲热海",
+        "Tengchong Rehai"
+      ]
+    },
+    {
+      "id": "cdx_a36.booking_rules.wetland-road",
+      "domain": "booking_rules",
+      "subtopic": "wetland-road",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北海湿地 湿地与黑鱼河方向",
+      "title_en": "Wetland and Heiyu River stops at Beihai Wetland",
+      "summary_zh": "13路往龙口列北海湿地景区，黑鱼河仅返程有站台。上车前问清方向和返程班次。",
+      "summary_en": "Route 13 toward Longkou lists Beihai Wetland. Heiyu River has a stop only on the return trip. Confirm direction and return service before boarding.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "湿地与黑鱼河方向",
+        "conditions": [
+          "北海湿地 湿地与黑鱼河方向"
+        ],
+        "limitations": [
+          "不保证中途自由下车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "13路往龙口列北海湿地景区，黑鱼河仅返程有站台。",
+        "上车前问清方向和返程班次。"
+      ],
+      "actionable_steps_en": [
+        "Route 13 toward Longkou lists Beihai Wetland. Heiyu River has a stop only on the return trip.",
+        "Confirm direction and return service before boarding."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证中途自由下车。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北海湿地",
+        "venue_en": "Beihai Wetland",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北海湿地 湿地与黑鱼河方向",
+        "notice_date": "2024-08-06",
+        "source_dates": [
+          {
+            "notice_date": "2024-08-06",
+            "page_date": "2024-08-06"
+          }
+        ],
+        "route": 13,
+        "heiyu": "return only"
+      },
+      "sources": [
+        {
+          "url": "https://baoshan.gov.cn/info/7833/10124784.htm",
+          "publisher": "保山市人民政府",
+          "tier": "S1",
+          "excerpt": "黑鱼河（仅返程才有站台）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北海湿地",
+        "Beihai Wetland"
+      ]
+    },
+    {
+      "id": "cdx_a36.booking_rules.heshun-stops",
+      "domain": "booking_rules",
+      "subtopic": "heshun-stops",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "和顺古镇 西部客运站出发",
+      "title_en": "Bus access from the west terminal at Heshun Old Town",
+      "summary_zh": "西部客运站往职教园区的6路列和顺东山脚、和顺古镇两站。去古镇先核对和顺古镇站，之后是大庄。",
+      "summary_en": "Route 6 from the west terminal toward the vocational campus lists Heshun East Foothill and Heshun Old Town. Ask for Heshun Old Town. Dazhuang follows it.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "西部客运站出发",
+        "conditions": [
+          "和顺古镇 西部客运站出发"
+        ],
+        "limitations": [
+          "站点不等于售票口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "西部客运站往职教园区的6路列和顺东山脚、和顺古镇两站。",
+        "去古镇先核对和顺古镇站，之后是大庄。"
+      ],
+      "actionable_steps_en": [
+        "Route 6 from the west terminal toward the vocational campus lists Heshun East Foothill and Heshun Old Town.",
+        "Ask for Heshun Old Town. Dazhuang follows it."
+      ],
+      "pitfalls_or_warnings": [
+        "站点不等于售票口。"
+      ],
+      "structured_facts": {
+        "venue_zh": "和顺古镇",
+        "venue_en": "Heshun Old Town",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "和顺古镇 西部客运站出发",
+        "notice_date": "2024-08-06",
+        "source_dates": [
+          {
+            "notice_date": "2024-08-06",
+            "page_date": "2024-08-06"
+          }
+        ],
+        "route": 6
+      },
+      "sources": [
+        {
+          "url": "https://baoshan.gov.cn/info/7833/10124784.htm",
+          "publisher": "保山市人民政府",
+          "tier": "S1",
+          "excerpt": "和顺东山脚→和顺古镇→大庄"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "和顺古镇",
+        "Heshun Old Town"
+      ]
+    },
+    {
+      "id": "cdx_a36.booking_rules.museum-call",
+      "domain": "booking_rules",
+      "subtopic": "museum-call",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲博物馆 讲解预约电话",
+      "title_en": "Booking a museum guide at Tengchong Museum",
+      "summary_zh": "云南2022年度备案表列腾冲博物馆咨询和讲解预约同号0875-5135009，咨询时间8:30至17:30。另核现行电话及开馆时间。",
+      "summary_en": "The 2022 Yunnan register lists 0875-5135009 for enquiries and tour bookings, with enquiry hours from 08:30 to 17:30. Verify the current number and opening hours.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "讲解预约电话",
+        "conditions": [
+          "腾冲博物馆 讲解预约电话"
+        ],
+        "limitations": [
+          "不保证外语讲解。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "云南2022年度备案表列咨询和讲解预约同号0875-5135009。",
+        "当时咨询时间8:30至17:30，另核现行安排。"
+      ],
+      "actionable_steps_en": [
+        "The 2022 Yunnan register lists 0875-5135009 for enquiries and tours.",
+        "Enquiry hours were 08:30 to 17:30. Confirm current arrangements."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证外语讲解。"
+      ],
+      "structured_facts": {
+        "venue_zh": "腾冲博物馆",
+        "venue_en": "Tengchong Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "腾冲博物馆 讲解预约电话",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "contact": "0875-5135009"
+      },
+      "sources": [
+        {
+          "url": "https://dct.yn.gov.cn/zfxxgk/fdzdgknr/ggwhfw/202307/P020251102459392069157.pdf#page=11",
+          "publisher": "云南省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "腾冲博物馆咨询、讲解预约电话：0875-5135009"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "腾冲博物馆",
+        "Tengchong Museum"
+      ]
+    },
+    {
+      "id": "cdx_a36.booking_rules.kline-return",
+      "domain": "booking_rules",
+      "subtopic": "kline-return",
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "郑开旅游K线 清明上河园返程",
+      "title_en": "Return coach from Qingming Riverside Park at Zhengzhou–Kaifeng Tourist K Line",
+      "summary_zh": "开通时刻表列清明上河园17时返程，去程从郑州火车站西广场出发。返程取消绿城广场青少年宫和碧沙岗西门两站，出发前向96606核实。",
+      "summary_en": "The launch schedule lists a 17:00 return from Qingming Riverside Park and outbound travel from Zhengzhou Station West Square. The return skips the Youth Palace and Bishagang West Gate. Call 96606 to confirm.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "清明上河园返程",
+        "conditions": [
+          "郑开旅游K线 清明上河园返程"
+        ],
+        "limitations": [
+          "开通公告不保证今日运行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "开通时刻表列清明上河园17时返程，去程从郑州火车站西广场出发。",
+        "返程取消绿城广场青少年宫和碧沙岗西门两站，出发前向96606核实。"
+      ],
+      "actionable_steps_en": [
+        "The launch schedule lists a 17:00 return from Qingming Riverside Park and outbound travel from Zhengzhou Station West Square.",
+        "The return skips the Youth Palace and Bishagang West Gate. Call 96606 to confirm."
+      ],
+      "pitfalls_or_warnings": [
+        "开通公告不保证今日运行。"
+      ],
+      "structured_facts": {
+        "venue_zh": "郑开旅游K线",
+        "venue_en": "Zhengzhou–Kaifeng Tourist K Line",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "郑开旅游K线 清明上河园返程",
+        "notice_date": "2025-04-21",
+        "source_dates": [
+          {
+            "notice_date": "2025-04-21",
+            "page_date": "2025-04-21"
+          }
+        ],
+        "return": "17:00",
+        "contact": "96606"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhengzhou.gov.cn/news1/9244041.jhtml",
+          "publisher": "郑州市人民政府",
+          "tier": "S1",
+          "excerpt": "返程发车时间为17:00，移除了绿城广场青少年宫、碧沙岗西门两个站点"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "郑开旅游K线",
+        "Zhengzhou–Kaifeng Tourist K Line"
+      ]
+    },
+    {
+      "id": "cdx_a36.booking_rules.dragon-boat",
+      "domain": "booking_rules",
+      "subtopic": "dragon-boat",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "龙宫风景名胜区 两段船票",
+      "title_en": "Two boat sections at Dragon Palace",
+      "summary_zh": "省定价表列一进龙宫35元、二进龙宫25元，漩塘10元，均按人次。购票前确认能否连乘及当天开放的段落。",
+      "summary_en": "The provincial schedule lists CNY 35 for the first section, 25 for the second and 10 for Xuantang per person per trip. Check which sections run and whether they connect before buying.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "两段船票",
+        "conditions": [
+          "龙宫风景名胜区 两段船票"
+        ],
+        "limitations": [
+          "截至2025年12月底，另核最新价格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "省定价表列一进龙宫35元、二进龙宫25元，漩塘10元，均按人次。",
+        "购票前确认能否连乘及当天开放的段落。"
+      ],
+      "actionable_steps_en": [
+        "The provincial schedule lists CNY 35 for the first section, 25 for the second and 10 for Xuantang per person per trip.",
+        "Check which sections run and whether they connect before buying."
+      ],
+      "pitfalls_or_warnings": [
+        "截至2025年12月底，另核最新价格。"
+      ],
+      "structured_facts": {
+        "venue_zh": "龙宫风景名胜区",
+        "venue_en": "Dragon Palace",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "龙宫风景名胜区 两段船票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "first_cny": 35,
+        "second_cny": 25,
+        "price_as_of": "2025-12-31"
+      },
+      "sources": [
+        {
+          "url": "https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=2",
+          "publisher": "贵州省发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "一进龙宫：35元/人次 二进龙宫：25元/人次"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "龙宫风景名胜区",
+        "Dragon Palace"
+      ]
+    },
+    {
+      "id": "cdx_a36.booking_rules.yunfeng",
+      "domain": "booking_rules",
+      "subtopic": "yunfeng",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "云峰景区 免费三处与云山",
+      "title_en": "Free sites and Yunshan at Yunfeng",
+      "summary_zh": "省表列屯堡文化博物馆、本寨和九溪免费，云山另列20元门票。观光车另列半程10元、全程25元，查最新服务。",
+      "summary_en": "The provincial list gives free entry to the Tunpu museum, Benzhai and Jiuxi. Yunshan is listed at CNY 20. Shuttles are listed separately at CNY 10 for a partial trip or 25 for the full trip.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "免费三处与云山",
+        "conditions": [
+          "云峰景区 免费三处与云山"
+        ],
+        "limitations": [
+          "截至2025年12月底，不推断免预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "省表列屯堡文化博物馆、本寨和九溪免费，云山另列20元门票。",
+        "观光车另列半程10元、全程25元，查最新服务。"
+      ],
+      "actionable_steps_en": [
+        "The provincial list gives free entry to the Tunpu museum, Benzhai and Jiuxi. Yunshan is listed at CNY 20.",
+        "Shuttles are listed separately at CNY 10 for a partial trip or 25 for the full trip."
+      ],
+      "pitfalls_or_warnings": [
+        "截至2025年12月底，不推断免预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "云峰景区",
+        "venue_en": "Yunfeng",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "云峰景区 免费三处与云山",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "price_as_of": "2025-12-31"
+      },
+      "sources": [
+        {
+          "url": "https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=2",
+          "publisher": "贵州省发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "云峰景区屯堡文化博物 馆、本寨、九溪三处景 点实行免费开放"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "云峰景区",
+        "Yunfeng"
+      ]
+    },
+    {
+      "id": "cdx_a36.booking_rules.tianlong",
+      "domain": "booking_rules",
+      "subtopic": "tianlong",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天龙屯堡景区 天台山与古镇",
+      "title_en": "Tiantai Mountain and the old town at Tianlong Tunpu",
+      "summary_zh": "省表列古镇35元含地戏表演、茶饮，天台山另列25元。观光车全程19元，分古镇10元及天台山9元。",
+      "summary_en": "The provincial list gives CNY 35 for the old town with Dixi opera and tea. Tiantai Mountain is listed separately at CNY 25. The full shuttle fare is CNY 19, split into 10 and 9 for the respective sections.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "天台山与古镇",
+        "conditions": [
+          "天龙屯堡景区 天台山与古镇"
+        ],
+        "limitations": [
+          "截至2025年12月底，场次、票价另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "省表列古镇35元含地戏表演、茶饮，天台山另列25元。",
+        "观光车全程19元，分古镇10元及天台山9元。"
+      ],
+      "actionable_steps_en": [
+        "The provincial list gives CNY 35 for the old town with Dixi opera and tea. Tiantai Mountain is listed separately at CNY 25.",
+        "The full shuttle fare is CNY 19, split into 10 and 9 for the respective sections."
+      ],
+      "pitfalls_or_warnings": [
+        "截至2025年12月底，场次、票价另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "天龙屯堡景区",
+        "venue_en": "Tianlong Tunpu",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "天龙屯堡景区 天台山与古镇",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "price_as_of": "2025-12-31"
+      },
+      "sources": [
+        {
+          "url": "https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=2",
+          "publisher": "贵州省发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "天台山景区25元 古镇门票35元"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "天龙屯堡景区",
+        "Tianlong Tunpu"
+      ]
+    }
+  ]
+}

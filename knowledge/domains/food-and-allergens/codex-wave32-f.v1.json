@@ -1,0 +1,997 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave32-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f33.food_and_allergens.spring-rebook",
+      "tags": [
+        "春秋航空",
+        "Spring Airlines",
+        "9C 改签带餐",
+        "9C rebooking"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airline_meal",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "春秋航空｜9C 改签带餐",
+      "title_en": "Spring Airlines · 9C rebooking",
+      "summary_zh": "春秋9C在起飞36小时前改票，餐饮可随票变更。改后须联系在线客服确认。",
+      "summary_en": "For 9C changes more than 36 hours before departure, a meal can move with the ticket. Check with online support after rebooking.",
+      "applicability": {
+        "who": "预订餐食的家庭或旅客",
+        "when": "订票、预订餐食或变更行程时",
+        "conditions": [
+          "春秋航空 · 9C 改签带餐",
+          "只适用于该承运人所述服务，核对实际航段与订餐状态"
+        ],
+        "limitations": [
+          "临近起飞适用情况需另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“改签后餐食已转到新航班吗？”",
+        "核实改签后的餐食状态，未确认时联系在线客服。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Has my meal moved to the new flight?”",
+        "Show staff in Chinese: \"改签后餐食已转到新航班吗？\"",
+        "Confirm the meal on the new flight with online support."
+      ],
+      "pitfalls_or_warnings": [
+        "临近起飞适用情况需另核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "春秋航空",
+        "venue_or_area_en": "Spring Airlines",
+        "source_scope": "airline_meal",
+        "item_zh": "9C 改签带餐",
+        "item_en": "9C rebooking",
+        "documented_components_zh": [
+          "起飞36小时前改票餐食可随票变更",
+          "改后咨询在线客服"
+        ],
+        "show_staff_zh": "改签后餐食已转到新航班吗？",
+        "staff_question_en": "Has my meal moved to the new flight?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "改签后餐食已转到新航班吗"
+        ],
+        "when_zh": "订票、预订餐食或变更行程时"
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/online-meals",
+          "tier": "S1",
+          "publisher": "春秋航空",
+          "excerpt": "起飞36小时前改票餐食可随票变更，改后咨询在线客服。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f33.food_and_allergens.spring-cancel",
+      "tags": [
+        "春秋航空",
+        "Spring Airlines",
+        "9C 正常航班换餐",
+        "9C meal changes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airline_meal",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "春秋航空｜9C 正常航班换餐",
+      "title_en": "Spring Airlines · 9C meal changes",
+      "summary_zh": "春秋航空订餐须知列换品种不能直接改，须于航班起飞前2天重新购买，再联系客服处理原餐退款。正常航班单独取消餐食的条件另核。",
+      "summary_en": "Spring Airlines says a meal choice cannot be changed directly. Buy a replacement two days before departure, then contact customer service about a refund for the original meal. Confirm any cancellation without a replacement separately.",
+      "applicability": {
+        "who": "预订餐食的家庭或旅客",
+        "when": "订票、预订餐食或变更行程时",
+        "conditions": [
+          "春秋航空 · 9C 正常航班换餐",
+          "只适用于该承运人所述服务，核对实际航段与订餐状态"
+        ],
+        "limitations": [
+          "仅限官网订餐规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实实际航段是否适用该订餐规则。",
+        "换餐先确认新餐可订，原餐退款联系航司。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the meal conditions for your flight.",
+        "Check replacement availability and contact the airline about the original meal."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限官网订餐规则。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "春秋航空",
+        "venue_or_area_en": "Spring Airlines",
+        "source_scope": "airline_meal",
+        "item_zh": "9C 正常航班换餐",
+        "item_en": "9C meal changes",
+        "documented_components_zh": [
+          "换品种须在起飞前2天重新购买，再联系客服处理原餐退款",
+          "单独取消的条件另核"
+        ],
+        "show_staff_zh": "想换餐，原餐该如何退款？如果只取消呢？",
+        "staff_question_en": "How do I request a refund for the old meal if I change it? Can I cancel without replacing it?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "换餐重新购买后如何处理原餐退款",
+          "只取消餐食的条件"
+        ],
+        "when_zh": "订票、预订餐食或变更行程时"
+      },
+      "sources": [
+        {
+          "url": "https://jp.ch.com/online-meals",
+          "publisher": "春秋航空",
+          "excerpt": "订餐须知第6项列换品种须提前2天重购后联系客服退款。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f33.food_and_allergens.spring-delay",
+      "tags": [
+        "春秋航空",
+        "Spring Airlines",
+        "9C 延误退餐",
+        "9C delay refunds"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airline_meal",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "春秋航空｜9C 延误退餐",
+      "title_en": "Spring Airlines · 9C delay refunds",
+      "summary_zh": "航司原因造成航班不正常可申请餐费退款，部分订制餐须延误至少3小时。可问在线客服；机上未享用可填写增值产品未使用单。",
+      "summary_en": "Airline-caused disruption can qualify for a refund request. Some custom meals require at least three hours’ delay. Ask support or complete the onboard unused-service form if the meal was missed.",
+      "applicability": {
+        "who": "预订餐食的家庭或旅客",
+        "when": "订票、预订餐食或变更行程时",
+        "conditions": [
+          "春秋航空 · 9C 延误退餐",
+          "只适用于该承运人所述服务，核对实际航段与订餐状态"
+        ],
+        "limitations": [
+          "不保证获退，另核原因及品种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这份订制餐有三小时门槛吗？能给我未使用单吗？”",
+        "向在线客服核实延误原因和具体餐品的适用门槛。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the three-hour threshold apply? Can I have the unused-service form?”",
+        "Show staff in Chinese: \"这份订制餐有三小时门槛吗？能给我未使用单吗？\"",
+        "Check the disruption reason and the threshold for your meal with support."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证获退，另核原因及品种。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "春秋航空",
+        "venue_or_area_en": "Spring Airlines",
+        "source_scope": "airline_meal",
+        "item_zh": "9C 延误退餐",
+        "item_en": "9C delay refunds",
+        "documented_components_zh": [
+          "航司原因航班不正常可申请",
+          "部分订制餐延误至少3小时，机上未用可填单"
+        ],
+        "show_staff_zh": "这份订制餐有三小时门槛吗？能给我未使用单吗？",
+        "staff_question_en": "Does the three-hour threshold apply? Can I have the unused-service form?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这份订制餐有三小时门槛吗",
+          "能给我未使用单吗"
+        ],
+        "when_zh": "订票、预订餐食或变更行程时"
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/online-meals",
+          "tier": "S1",
+          "publisher": "春秋航空",
+          "excerpt": "航司原因航班不正常可申请，部分订制餐延误至少3小时，机上未用可填单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f33.food_and_allergens.spring-seat",
+      "tags": [
+        "春秋航空",
+        "Spring Airlines",
+        "9C 座位与领餐",
+        "9C meal delivery"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airline_meal",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "春秋航空｜9C 座位与领餐",
+      "title_en": "Spring Airlines · 9C meal delivery",
+      "summary_zh": "平飞后按座位号发餐，可凭登机牌找乘务员确认。自行换座导致未领餐，餐费不退。",
+      "summary_en": "After level flight, meals are delivered by seat number. Check with the crew using your boarding pass. Missing a meal because you changed seats yourself is non-refundable.",
+      "applicability": {
+        "who": "预订餐食的家庭或旅客",
+        "when": "订票、预订餐食或变更行程时",
+        "conditions": [
+          "春秋航空 · 9C 座位与领餐",
+          "只适用于该承运人所述服务，核对实际航段与订餐状态"
+        ],
+        "limitations": [
+          "仅限9C已付款订单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我想换座，能先核对预订餐的座位吗？”",
+        "先与乘务员核对座位号，避免自行换座导致漏餐。"
+      ],
+      "actionable_steps_en": [
+        "Ask “May I check my meal seat before moving?”",
+        "Show staff in Chinese: \"我想换座，能先核对预订餐的座位吗？\"",
+        "Check the seat number with the crew before changing seats."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限9C已付款订单。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "春秋航空",
+        "venue_or_area_en": "Spring Airlines",
+        "source_scope": "airline_meal",
+        "item_zh": "9C 座位与领餐",
+        "item_en": "9C meal delivery",
+        "documented_components_zh": [
+          "平飞后按座位发餐，可凭登机牌核实",
+          "自行换座导致未领餐不退费"
+        ],
+        "show_staff_zh": "我想换座，能先核对预订餐的座位吗？",
+        "staff_question_en": "May I check my meal seat before moving?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "我想换座，能先核对预订餐的座位吗"
+        ],
+        "when_zh": "订票、预订餐食或变更行程时"
+      },
+      "sources": [
+        {
+          "url": "https://flights.ch.com/online-meals",
+          "tier": "S1",
+          "publisher": "春秋航空",
+          "excerpt": "平飞后按座位发餐，可凭登机牌核实，自行换座导致未领餐不退费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f33.food_and_allergens.ca-window",
+      "tags": [
+        "中国国际航空",
+        "Air China",
+        "国航订餐日期",
+        "Air China booking dates"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airline_meal",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "中国国际航空｜国航订餐日期",
+      "title_en": "Air China · Air China booking dates",
+      "summary_zh": "票号须999开头，限挂CA代码且国航实际承运的部分航班。按起飞地当地日期，16日航班从1日00:00起可订，国内至15日23:59，国际及地区至14日23:59。",
+      "summary_en": "Eligible flights require a ticket starting with 999, a CA code and Air China operation. Use the departure location’s local time. For a flight on the 16th, booking opens at 00:00 on the 1st and ends at 23:59 on the 15th domestically or the 14th internationally and regionally.",
+      "applicability": {
+        "who": "预订餐食的家庭或旅客",
+        "when": "订票、预订餐食或变更行程时",
+        "conditions": [
+          "中国国际航空 · 国航订餐日期",
+          "只适用于该承运人所述服务，核对实际航段与订餐状态"
+        ],
+        "limitations": [
+          "限该预订服务，系统展示为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这段是国航实际承运吗？当地日期的订餐截止日是哪天？”",
+        "按起飞地当地日历核对系统开放的日期。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this operated by Air China? What is the local booking deadline?”",
+        "Show staff in Chinese: \"这段是国航实际承运吗？当地日期的订餐截止日是哪天？\"",
+        "Check the booking window in the departure location’s time zone."
+      ],
+      "pitfalls_or_warnings": [
+        "限该预订服务，系统展示为准。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "中国国际航空",
+        "venue_or_area_en": "Air China",
+        "source_scope": "airline_meal",
+        "item_zh": "国航订餐日期",
+        "item_en": "Air China booking dates",
+        "documented_components_zh": [
+          "999票号且CA实际承运部分航班",
+          "国内提前15至1天，国际地区15至2天，按起飞地时间"
+        ],
+        "show_staff_zh": "这段是国航实际承运吗？当地日期的订餐截止日是哪天？",
+        "staff_question_en": "Is this operated by Air China? What is the local booking deadline?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这段是国航实际承运吗",
+          "当地日期的订餐截止日是哪天"
+        ],
+        "when_zh": "订票、预订餐食或变更行程时"
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/csyd/",
+          "tier": "S1",
+          "publisher": "中国国际航空",
+          "excerpt": "999票号且CA实际承运部分航班，国内提前15至1天，国际地区15至2天，按起飞地时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f33.food_and_allergens.ca-skip",
+      "tags": [
+        "中国国际航空",
+        "Air China",
+        "国航多餐航班弃餐",
+        "Skipping a meal"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airline_meal",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "中国国际航空｜国航多餐航班弃餐",
+      "title_en": "Air China · Skipping a meal",
+      "summary_zh": "多餐国际航班成功办理弃餐仅取消第一餐，后续照常。未成功预订而临时弃餐无里程奖励。奖励条件为成功预订且机上未实际用餐，非会员须先注册并绑定购票证件。",
+      "summary_en": "On international flights with several meals, confirmed opt-out cancels only the first. Declining without a confirmed booking earns no reward. The airline requires a confirmed opt-out and no actual meal consumption for mileage. Non-members must first register and link the ticket document.",
+      "applicability": {
+        "who": "预订餐食的家庭或旅客",
+        "when": "订票、预订餐食或变更行程时",
+        "conditions": [
+          "中国国际航空 · 国航多餐航班弃餐",
+          "只适用于该承运人所述服务，核对实际航段与订餐状态"
+        ],
+        "limitations": [
+          "非会员需注册绑定购票证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我的弃餐预订成功了吗？后续餐食照常吗？”",
+        "核实服务是否预订成功及是否符合里程条件。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is my opt-out confirmed? Will later meals still be served?”",
+        "Show staff in Chinese: \"我的弃餐预订成功了吗？后续餐食照常吗？\"",
+        "Check the confirmed opt-out and mileage eligibility."
+      ],
+      "pitfalls_or_warnings": [
+        "非会员需注册绑定购票证件。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "中国国际航空",
+        "venue_or_area_en": "Air China",
+        "source_scope": "airline_meal",
+        "item_zh": "国航多餐航班弃餐",
+        "item_en": "Skipping a meal",
+        "documented_components_zh": [
+          "多餐国际航班只取消第一餐",
+          "未成功预订临时弃餐无里程"
+        ],
+        "show_staff_zh": "我的弃餐预订成功了吗？后续餐食照常吗？",
+        "staff_question_en": "Is my opt-out confirmed? Will later meals still be served?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "我的弃餐预订成功了吗",
+          "后续餐食照常吗"
+        ],
+        "when_zh": "订票、预订餐食或变更行程时"
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/csyd/",
+          "tier": "S1",
+          "publisher": "中国国际航空",
+          "excerpt": "多餐国际航班只取消第一餐，未成功预订临时弃餐无里程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f33.food_and_allergens.ca-exclusive",
+      "tags": [
+        "中国国际航空",
+        "Air China",
+        "国航免费选餐与弃餐",
+        "Exclusive meal choices"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airline_meal",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "中国国际航空｜国航免费选餐与弃餐",
+      "title_en": "Air China · Exclusive meal choices",
+      "summary_zh": "同一旅客同航班只可预订一项。免费选餐、弃餐及特殊餐互斥，候补票不能预订机上餐食。",
+      "summary_en": "Each passenger can book just one service per flight. Free selection, opt-out and special meals are mutually exclusive. Waitlisted tickets cannot book meals.",
+      "applicability": {
+        "who": "预订餐食的家庭或旅客",
+        "when": "订票、预订餐食或变更行程时",
+        "conditions": [
+          "中国国际航空 · 国航免费选餐与弃餐",
+          "只适用于该承运人所述服务，核对实际航段与订餐状态"
+        ],
+        "limitations": [
+          "具体供应看系统。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这段已确认出票吗？特殊餐和免费选餐是否冲突？”",
+        "候补转为确认后再查询可选服务。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is my ticket confirmed? Does a special meal conflict with free meal selection?”",
+        "Show staff in Chinese: \"这段已确认出票吗？特殊餐和免费选餐是否冲突？\"",
+        "Check available options once the booking is confirmed."
+      ],
+      "pitfalls_or_warnings": [
+        "具体供应看系统。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "中国国际航空",
+        "venue_or_area_en": "Air China",
+        "source_scope": "airline_meal",
+        "item_zh": "国航免费选餐与弃餐",
+        "item_en": "Exclusive meal choices",
+        "documented_components_zh": [
+          "同航班三项服务只能选一",
+          "候补票不能订餐"
+        ],
+        "show_staff_zh": "这段已确认出票吗？特殊餐和免费选餐是否冲突？",
+        "staff_question_en": "Is my ticket confirmed? Does a special meal conflict with free meal selection?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这段已确认出票吗",
+          "特殊餐和免费选餐是否冲突"
+        ],
+        "when_zh": "订票、预订餐食或变更行程时"
+      },
+      "sources": [
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/cpjy/csyd/",
+          "tier": "S1",
+          "publisher": "中国国际航空",
+          "excerpt": "同航班三项服务只能选一，候补票不能订餐。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f33.food_and_allergens.hu-infant",
+      "tags": [
+        "海南航空",
+        "Hainan Airlines",
+        "海航婴儿餐",
+        "Hainan infant meal"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airline_meal",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "海南航空｜海航婴儿餐",
+      "title_en": "Hainan Airlines · Hainan infant meal",
+      "summary_zh": "海航将婴儿餐列为特餐，国内、国际及港澳台航班至少提前24小时预订。未预订时机上不单独供餐。可在APP餐食服务查航班，致电95339确认。",
+      "summary_en": "Hainan treats infant meals as special meals. Book at least 24 hours ahead on domestic, international and regional flights. No separate infant meal is supplied without advance booking. Check the app and call 95339.",
+      "applicability": {
+        "who": "预订餐食的家庭或旅客",
+        "when": "订票、预订餐食或变更行程时",
+        "conditions": [
+          "海南航空 · 海航婴儿餐",
+          "只适用于该承运人所述服务，核对实际航段与订餐状态"
+        ],
+        "limitations": [
+          "配餐能力与航班变动影响供应。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这段航班可以预订婴儿餐吗？申请已确认吗？”",
+        "先查航班，再拨95339核实是否可供应。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I book an infant meal on this flight? Is it confirmed?”",
+        "Show staff in Chinese: \"这段航班可以预订婴儿餐吗？申请已确认吗？\"",
+        "Check the flight and call 95339 to confirm availability."
+      ],
+      "pitfalls_or_warnings": [
+        "配餐能力与航班变动影响供应。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "海南航空",
+        "venue_or_area_en": "Hainan Airlines",
+        "source_scope": "airline_meal",
+        "item_zh": "海航婴儿餐",
+        "item_en": "Hainan infant meal",
+        "documented_components_zh": [
+          "婴儿餐须提前至少24小时",
+          "未订不单独供餐，APP查航班或电话确认"
+        ],
+        "show_staff_zh": "这段航班可以预订婴儿餐吗？申请已确认吗？",
+        "staff_question_en": "Can I book an infant meal on this flight? Is it confirmed?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这段航班可以预订婴儿餐吗",
+          "申请已确认吗"
+        ],
+        "when_zh": "订票、预订餐食或变更行程时"
+      },
+      "sources": [
+        {
+          "url": "https://www.hnair.com/dachenghaihang/kongzhong/canshi/tscs/201907/t20190724_42152.html",
+          "tier": "S1",
+          "publisher": "海南航空",
+          "excerpt": "婴儿餐须提前至少24小时，未订不单独供餐，APP查航班或电话确认。"
+        },
+        {
+          "url": "https://www.hnair.com/dachenghaihang/kongzhong/canshi/tscs/201907/t20190724_42151.html",
+          "tier": "S1",
+          "publisher": "海南航空",
+          "excerpt": "海航APP或微信小程序服务入口可查可选航班，官网和直属售票处也可预订。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f33.food_and_allergens.uo-preorder",
+      "tags": [
+        "香港快运",
+        "HK Express",
+        "香港快运预购",
+        "HK Express pre-orders"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airline_meal",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港快运｜香港快运预购",
+      "title_en": "HK Express · HK Express pre-orders",
+      "summary_zh": "官网预购入口要求至少提前24小时，优惠最高28%。品项随出发日期变化。",
+      "summary_en": "Use the pre-order link at least 24 hours before departure for savings of up to 28%. Menus depend on departure date.",
+      "applicability": {
+        "who": "预订餐食的家庭或旅客",
+        "when": "订票、预订餐食或变更行程时",
+        "conditions": [
+          "香港快运 · 香港快运预购",
+          "只适用于该承运人所述服务，核对实际航段与订餐状态"
+        ],
+        "limitations": [
+          "优惠不是固定折扣。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这天还能预订吗？这款实际优惠多少？”",
+        "按实际出发时间和所选餐品确认优惠。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I still pre-order for this date? What saving applies?”",
+        "Show staff in Chinese: \"这天还能预订吗？这款实际优惠多少？\"",
+        "Check departure time and the discount for the selected meal."
+      ],
+      "pitfalls_or_warnings": [
+        "优惠不是固定折扣。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港快运",
+        "venue_or_area_en": "HK Express",
+        "source_scope": "airline_meal",
+        "item_zh": "香港快运预购",
+        "item_en": "HK Express pre-orders",
+        "documented_components_zh": [
+          "至少提前24小时预购",
+          "最高优惠28%，菜品依日期变化"
+        ],
+        "show_staff_zh": "这天还能预订吗？这款实际优惠多少？",
+        "staff_question_en": "Can I still pre-order for this date? What saving applies?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这天还能预订吗",
+          "这款实际优惠多少"
+        ],
+        "when_zh": "订票、预订餐食或变更行程时"
+      },
+      "sources": [
+        {
+          "url": "https://www.hkexpress.com/en/plan-your-trip/food-and-drinks",
+          "tier": "S1",
+          "publisher": "香港快运",
+          "excerpt": "至少提前24小时预购，最高优惠28%，菜品依日期变化。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f33.food_and_allergens.uo-substitute",
+      "tags": [
+        "香港快运",
+        "HK Express",
+        "香港快运缺餐替代",
+        "HK Express substitutes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airline_meal",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港快运｜香港快运缺餐替代",
+      "title_en": "HK Express · HK Express substitutes",
+      "summary_zh": "如因运营或突发情况缺餐，航司提供同价值可用替代品。餐食可能有坚果、麸质、海鲜、蛋或乳品痕迹。",
+      "summary_en": "If operational or unforeseen issues affect a meal, the airline offers available alternatives of equal value. Traces of nuts, gluten, seafood, eggs or dairy may occur.",
+      "applicability": {
+        "who": "预订餐食的家庭或旅客",
+        "when": "订票、预订餐食或变更行程时",
+        "conditions": [
+          "香港快运 · 香港快运缺餐替代",
+          "只适用于该承运人所述服务，核对实际航段与订餐状态"
+        ],
+        "limitations": [
+          "替代品成分与退款政策另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“替代品有哪些成分？可以先核对包装吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What is in the substitute? May I check the packaging first?”",
+        "Show staff in Chinese: \"替代品有哪些成分？可以先核对包装吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "替代品成分与退款政策另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港快运",
+        "venue_or_area_en": "HK Express",
+        "source_scope": "airline_meal",
+        "item_zh": "香港快运缺餐替代",
+        "item_en": "HK Express substitutes",
+        "documented_components_zh": [
+          "缺餐提供同价值可用品",
+          "可能有坚果、蛋奶等痕迹"
+        ],
+        "show_staff_zh": "替代品有哪些成分？可以先核对包装吗？",
+        "staff_question_en": "What is in the substitute? May I check the packaging first?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "替代品有哪些成分",
+          "可以先核对包装吗"
+        ],
+        "when_zh": "订票、预订餐食或变更行程时"
+      },
+      "sources": [
+        {
+          "url": "https://www.hkexpress.com/en/plan-your-trip/food-and-drinks",
+          "tier": "S1",
+          "publisher": "香港快运",
+          "excerpt": "缺餐提供同价值可用品，可能有坚果、蛋奶等痕迹。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f33.food_and_allergens.uo-child",
+      "tags": [
+        "香港快运",
+        "HK Express",
+        "香港快运儿童进食",
+        "HK Express child dining"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airline_meal",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港快运｜香港快运儿童进食",
+      "title_en": "HK Express · HK Express child dining",
+      "summary_zh": "机上禁止食用外带食品和饮料。航司提示机上餐饮对五岁以下儿童尤其有噎食风险，进食须成人监督。",
+      "summary_en": "Outside food and drinks may not be consumed on board. HK Express highlights choking hazards especially for children under five and requires adult supervision.",
+      "applicability": {
+        "who": "预订餐食的家庭或旅客",
+        "when": "订票、预订餐食或变更行程时",
+        "conditions": [
+          "香港快运 · 香港快运儿童进食",
+          "只适用于该承运人所述服务，核对实际航段与订餐状态"
+        ],
+        "limitations": [
+          "页面未说明婴儿例外。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“孩子有特殊饮食需求，能在登机前确认餐饮安排吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can we confirm arrangements for my child's dietary needs before boarding?”",
+        "Show staff in Chinese: \"孩子有特殊饮食需求，能在登机前确认餐饮安排吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "页面未说明婴儿例外。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港快运",
+        "venue_or_area_en": "HK Express",
+        "source_scope": "airline_meal",
+        "item_zh": "香港快运儿童进食",
+        "item_en": "HK Express child dining",
+        "documented_components_zh": [
+          "机上禁止食用外带餐饮",
+          "五岁以下特别提示，进食需要成人监督"
+        ],
+        "show_staff_zh": "孩子有特殊饮食需求，能在登机前确认餐饮安排吗？",
+        "staff_question_en": "Can we confirm arrangements for my child's dietary needs before boarding?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "孩子有特殊饮食需求，能在登机前确认餐饮安排吗"
+        ],
+        "when_zh": "订票、预订餐食或变更行程时"
+      },
+      "sources": [
+        {
+          "url": "https://www.hkexpress.com/en/plan-your-trip/food-and-drinks",
+          "tier": "S1",
+          "publisher": "香港快运",
+          "excerpt": "机上禁止食用外带餐饮，五岁以下特别提示，进食需要成人监督。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f33.food_and_allergens.uo-payment",
+      "tags": [
+        "香港快运",
+        "HK Express",
+        "香港快运机上付款",
+        "HK Express onboard payment"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_airline_meal",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港快运｜香港快运机上付款",
+      "title_en": "HK Express · HK Express onboard payment",
+      "summary_zh": "机上接受八达通、Visa、Mastercard和JCB。八达通自动增值服务在机上不可用。",
+      "summary_en": "On board, HK Express accepts Octopus, Visa, Mastercard and JCB. Octopus automatic top-up is unavailable in flight.",
+      "applicability": {
+        "who": "预订餐食的家庭或旅客",
+        "when": "订票、预订餐食或变更行程时",
+        "conditions": [
+          "香港快运 · 香港快运机上付款",
+          "只适用于该承运人所述服务，核对实际航段与订餐状态"
+        ],
+        "limitations": [
+          "只限机上付款，不能推定预购渠道相同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“八达通余额不足，可以用这张卡付款吗？”",
+        "先核对八达通余额或可用银行卡。"
+      ],
+      "actionable_steps_en": [
+        "Ask “My Octopus balance is low. Can I use this card?”",
+        "Show staff in Chinese: \"八达通余额不足，可以用这张卡付款吗？\"",
+        "Check your Octopus balance or an accepted bank card."
+      ],
+      "pitfalls_or_warnings": [
+        "只限机上付款，不能推定预购渠道相同。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港快运",
+        "venue_or_area_en": "HK Express",
+        "source_scope": "airline_meal",
+        "item_zh": "香港快运机上付款",
+        "item_en": "HK Express onboard payment",
+        "documented_components_zh": [
+          "接受八达通及三种卡组织",
+          "机上不能自动增值"
+        ],
+        "show_staff_zh": "八达通余额不足，可以用这张卡付款吗？",
+        "staff_question_en": "My Octopus balance is low. Can I use this card?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "八达通余额不足，可以用这张卡付款吗"
+        ],
+        "when_zh": "订票、预订餐食或变更行程时"
+      },
+      "sources": [
+        {
+          "url": "https://www.hkexpress.com/en/plan-your-trip/food-and-drinks",
+          "tier": "S1",
+          "publisher": "香港快运",
+          "excerpt": "接受八达通及三种卡组织，机上不能自动增值。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

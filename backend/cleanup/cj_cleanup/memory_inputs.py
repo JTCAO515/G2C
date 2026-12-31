@@ -18,10 +18,23 @@ _LEGACY_FIELDS = {'messages', 'system'}
 _HK_FIELDS = _LEGACY_FIELDS | {'endpoint', 'model', 'synthetic_only', 'native_tools'}
 _HK_NATIVE_FIELDS = _HK_FIELDS | {'native_turn_profile', 'external_tools_disabled'}
 _HK_LIO_FIELDS = _HK_NATIVE_FIELDS | {'answer_format_profile'}
-# (endpoint, model) of each fixed M4 supplier. DeepSeek Flash answers when
-# CJ_MODEL_PROVIDER=deepseek (JT 2026-12-03, #2299 option A): STREAM@2 answer turns record DeepSeek.
+# (endpoint, model) of each fixed M4 supplier.
+# 2026-12-31 (#2969): all production AI traffic defaults to Alibaba Cloud DashScope Qwen
+# (cn-beijing or ap-southeast-1; allowlisted Qwen tiers). DeepSeek Flash stays registered for
+# historical erasure reconciliation & cold-standby compatibility.
+_DASHSCOPE_ENDPOINTS = (
+    'https://dashscope.aliyuncs.com/compatible-mode/v1',
+    'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
+)
+_DASHSCOPE_MODELS = (
+    'qwen3.8-flash',
+    'qwen-plus',
+    'qwen3.7-plus',
+    'qwen4-35b-a3b',
+    'qwen4-max',
+)
 REGISTERED_MODELS = frozenset({
-    ('https://dashscope.aliyuncs.com/compatible-mode/v1', 'qwen3.8-flash'),
+    *((endpoint, model) for endpoint in _DASHSCOPE_ENDPOINTS for model in _DASHSCOPE_MODELS),
     ('https://api.deepseek.com', 'deepseek-flash'),
 })
 _HK_NATIVE_PROFILES = (

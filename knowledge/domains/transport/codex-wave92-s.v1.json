@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave92-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s93.transport.quanzhou-white-one",
+      "domain": "transport",
+      "subtopic": "quanzhou_service",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "泉州古城小白一号线",
+      "title_en": "Quanzhou Old Town shuttle 1",
+      "summary_zh": "一号线从文化宫经南俊路、学府路及东街等回文化宫。单向行驶，沿途招手即停。",
+      "summary_en": "Route 1 loops one way from the Cultural Palace via Nanjun Road, Xuefu Road and East Street. Signal the driver along the route.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "古城小白专线一号线"
+        ],
+        "limitations": [
+          "不保证随处停车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核行驶方向",
+        "沿线示意乘车"
+      ],
+      "actionable_steps_en": [
+        "Check direction",
+        "Signal along the route"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证随处停车"
+      ],
+      "structured_facts": {
+        "scope": "古城小白专线一号线",
+        "details": [
+          "一号线从文化宫经南俊路、学府路及东街等回文化宫",
+          "单向行驶，沿途招手即停"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.qzlc.gov.cn/xxgk/gzdt/lcxw/202602/t20260206_3265135.htm",
+          "publisher": "泉州市鲤城区人民政府",
+          "tier": "S1",
+          "excerpt": "一号线从文化宫经南俊路、学府路及东街等回文化宫。单向行驶，沿途招手即停。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "泉州古城小白一号线",
+        "Quanzhou Old Town shuttle 1"
+      ]
+    },
+    {
+      "id": "cdx_s93.transport.quanzhou-white-two",
+      "domain": "transport",
+      "subtopic": "quanzhou_service",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "泉州源和堂小白二号线",
+      "title_en": "Quanzhou Yuanhetang shuttle 2",
+      "summary_zh": "二号线从源和堂1916经新门街、涂门街和中山南路等返回。沿途无固定站牌，招手即停。",
+      "summary_en": "Route 2 loops from Yuanhetang 1916 via Xinmen, Tumen and Zhongshan South. Hail it along the signed route without a fixed stop.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "古城小白专线二号线"
+        ],
+        "limitations": [
+          "不保证车厢有空位"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核线路号",
+        "沿线等车"
+      ],
+      "actionable_steps_en": [
+        "Confirm line",
+        "Wait along the route"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证车厢有空位"
+      ],
+      "structured_facts": {
+        "scope": "古城小白专线二号线",
+        "details": [
+          "二号线从源和堂1916经新门街、涂门街和中山南路等返回",
+          "沿途无固定站牌，招手即停"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.qzlc.gov.cn/xxgk/gzdt/lcxw/202602/t20260206_3265135.htm",
+          "publisher": "泉州市鲤城区人民政府",
+          "tier": "S1",
+          "excerpt": "二号线从源和堂1916经新门街、涂门街和中山南路等返回。沿途无固定站牌，招手即停。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "泉州源和堂小白二号线",
+        "Quanzhou Yuanhetang shuttle 2"
+      ]
+    },
+    {
+      "id": "cdx_s93.transport.quanzhou-last",
+      "domain": "transport",
+      "subtopic": "quanzhou_service",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "泉州两站末班公交",
+      "title_en": "Quanzhou late train connections",
+      "summary_zh": "公交末班与末班列车疏散联动。泉州站约零时、泉州南站约1时30分是末班公交到终点时间。",
+      "summary_en": "Last buses coordinate with the last trains. Midnight and 1:30 am are approximate terminal arrival times for Quanzhou and Quanzhou South respectively.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "泉州站与泉州南站"
+        ],
+        "limitations": [
+          "不能把终点到达时间当发车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实际车站",
+        "问末班发车"
+      ],
+      "actionable_steps_en": [
+        "Check station",
+        "Ask for departure time"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把终点到达时间当发车"
+      ],
+      "structured_facts": {
+        "scope": "泉州站与泉州南站",
+        "details": [
+          "公交末班与末班列车疏散联动",
+          "泉州站约零时、泉州南站约1时30分是末班公交到终点时间"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtj.quanzhou.gov.cn/zfxxgkzl/xxgkml/rddbjy/zxta/202606/t20260623_3302629.htm",
+          "publisher": "泉州市交通运输局",
+          "tier": "S1",
+          "excerpt": "公交末班与末班列车疏散联动。泉州站约零时、泉州南站约1时30分是末班公交到终点时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "泉州两站末班公交",
+        "Quanzhou late train connections"
+      ]
+    },
+    {
+      "id": "cdx_s93.transport.quanzhou-screen",
+      "domain": "transport",
+      "subtopic": "quanzhou_service",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "泉州站查公交换乘",
+      "title_en": "Quanzhou bus information",
+      "summary_zh": "现场有LED屏和电子站牌。泉州公交微信公众号可查实时公交和换乘。",
+      "summary_en": "Use the hub displays or the 泉州公交 WeChat account for live bus and transfer information.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "福厦铁路泉州站公交枢纽"
+        ],
+        "limitations": [
+          "不推断车次固定"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找公交枢纽",
+        "按终点查线路"
+      ],
+      "actionable_steps_en": [
+        "Locate the hub",
+        "Search by destination"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断车次固定"
+      ],
+      "structured_facts": {
+        "scope": "福厦铁路泉州站公交枢纽",
+        "details": [
+          "现场有LED屏和电子站牌",
+          "泉州公交微信公众号可查实时公交和换乘"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtj.quanzhou.gov.cn/zfxxgkzl/xxgkml/rddbjy/zxta/202606/t20260623_3302629.htm",
+          "publisher": "泉州市交通运输局",
+          "tier": "S1",
+          "excerpt": "现场有LED屏和电子站牌。泉州公交微信公众号可查实时公交和换乘。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "泉州站查公交换乘",
+        "Quanzhou bus information"
+      ]
+    },
+    {
+      "id": "cdx_s93.transport.xiamen-cruise",
+      "domain": "transport",
+      "subtopic": "xiamen_service",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "厦门北站快线到邮轮中心",
+      "title_en": "Xiamen North express to cruise terminal",
+      "summary_zh": "快线新增邮轮中心站。可在该站衔接鼓浪屿候船服务。",
+      "summary_en": "The express added a Cruise Center stop for connections to Gulangyu ferry waiting facilities.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "厦门北站快线"
+        ],
+        "limitations": [
+          "不等于保证船票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核船票码头",
+        "确认快线停站"
+      ],
+      "actionable_steps_en": [
+        "Check ferry terminal",
+        "Confirm the stop"
+      ],
+      "pitfalls_or_warnings": [
+        "不等于保证船票"
+      ],
+      "structured_facts": {
+        "scope": "厦门北站快线",
+        "details": [
+          "快线新增邮轮中心站",
+          "可在该站衔接鼓浪屿候船服务"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.fj.gov.cn/zwgk/jtyw/mtsy/202611/t20261126_7255252.htm",
+          "publisher": "福建省交通运输厅",
+          "tier": "S1",
+          "excerpt": "快线新增邮轮中心站。可在该站衔接鼓浪屿候船服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "厦门北站快线到邮轮中心",
+        "Xiamen North express to cruise terminal"
+      ]
+    },
+    {
+      "id": "cdx_s93.transport.xiamen-book",
+      "domain": "transport",
+      "subtopic": "xiamen_service",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "厦门北站快线购票",
+      "title_en": "Booking Xiamen North express",
+      "summary_zh": "快线接入闽福运平台。可线上查班次及扫码购票。",
+      "summary_en": "The express is listed on 闽福运 for timetable checks and online ticket purchase.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "厦门北站快线运营方升级后"
+        ],
+        "limitations": [
+          "不保证当前班次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查出发站",
+        "核班次"
+      ],
+      "actionable_steps_en": [
+        "Check departure point",
+        "Verify departure"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当前班次"
+      ],
+      "structured_facts": {
+        "scope": "厦门北站快线运营方升级后",
+        "details": [
+          "快线接入闽福运平台",
+          "可线上查班次及扫码购票"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.fj.gov.cn/zwgk/jtyw/mtsy/202611/t20261126_7255252.htm",
+          "publisher": "福建省交通运输厅",
+          "tier": "S1",
+          "excerpt": "快线接入闽福运平台。可线上查班次及扫码购票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "厦门北站快线购票",
+        "Booking Xiamen North express"
+      ]
+    },
+    {
+      "id": "cdx_s93.transport.xiamen-wenzao",
+      "domain": "transport",
+      "subtopic": "xiamen_service",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "文灶站换乘信息屏",
+      "title_en": "Wenzao transfer displays",
+      "summary_zh": "厦门文灶站2022年试点信息屏可同时显示地铁、BRT和公交到离站信息。试点覆盖地铁1号线文灶站及BRT和公交站台。",
+      "summary_en": "The 2022 pilot at Wenzao displayed metro, BRT and bus arrivals and departures together at Line 1, BRT and bus stops.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "厦门文灶试点设施"
+        ],
+        "limitations": [
+          "试点设施现状另核"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找换乘屏",
+        "核实时到站"
+      ],
+      "actionable_steps_en": [
+        "Find the display",
+        "Check live arrivals"
+      ],
+      "pitfalls_or_warnings": [
+        "试点设施现状另核"
+      ],
+      "structured_facts": {
+        "scope": "厦门文灶试点设施",
+        "details": [
+          "2022年试点可同屏查看地铁、BRT和公交到离站信息",
+          "试点包括地铁1号线文灶站及BRT和公交站台，现状另核"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202208/t20220817_5977518.htm",
+          "publisher": "福建省交通运输厅",
+          "tier": "S1",
+          "excerpt": "文灶站信息屏列地铁、BRT和公交到离站信息。试点包括地铁一号线文灶站及BRT和公交站台。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "文灶站换乘信息屏",
+        "Wenzao transfer displays"
+      ]
+    },
+    {
+      "id": "cdx_s93.transport.weifang-yantai",
+      "domain": "transport",
+      "subtopic": "weifang_service",
+      "cities": [
+        "weifang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "潍烟高铁与潍坊北站",
+      "title_en": "Weifang North connections",
+      "summary_zh": "潍烟高铁起自昌邑站。通过潍荣高铁连接潍坊北站，另有联络线连接烟台方向车站。",
+      "summary_en": "The line starts at Changyi and connects with Weifang North via the Weifang–Rongcheng line. Links also serve Yantai stations.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "从潍坊北去莱州或烟台"
+        ],
+        "limitations": [
+          "不承诺直达或车程"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核车票起点",
+        "查实际停站"
+      ],
+      "actionable_steps_en": [
+        "Check origin",
+        "Verify stops"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺直达或车程"
+      ],
+      "structured_facts": {
+        "scope": "从潍坊北去莱州或烟台",
+        "details": [
+          "潍烟高铁起自昌邑站",
+          "通过潍荣高铁连接潍坊北站，另有联络线连接烟台方向车站"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtt.shandong.gov.cn/art/2024/10/21/art_12549_10321631.html",
+          "publisher": "山东省交通运输厅",
+          "tier": "S1",
+          "excerpt": "潍烟高铁起自昌邑站。通过潍荣高铁连接潍坊北站，另有联络线连接烟台方向车站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "潍烟高铁与潍坊北站",
+        "Weifang North connections"
+      ]
+    }
+  ]
+}

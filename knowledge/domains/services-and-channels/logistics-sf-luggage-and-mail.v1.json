@@ -14,62 +14,62 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "中国寄递“实名收寄 + 开箱验视 + 过机安检”法定规则（外籍护照适用说明）",
-      "title_en": "Mandatory Real-Name Verification, Open-Box Inspection & X-Ray Screening for Couriers in China",
-      "summary_zh": "依据中国国家邮政局及交通运输部寄递安全法规，所有国内及跨境快递（含顺丰、中国邮政 EMS、京东等）均强制执行“实名收寄、开箱验视、过机安检”三项制度：外籍人士须出示有效护照原件登记，且寄件前不要提前封死箱子或拉链，快递员依法必须当面查看箱内物品后才可封箱收寄。",
-      "summary_en": "Under State Post Bureau and Ministry of Transport regulations, all domestic and international couriers in China (including SF Express and China Post EMS) enforce three mandatory checks: real-name registration (foreign passports are accepted), physical open-box inspection, and X-ray security screening. Do not tape boxes shut or lock suitcases before the courier arrives.",
+      "title_zh": "中国邮寄包裹的实名收寄、物品验视和安全检查",
+      "title_en": "China parcel rules: identity checks, contents inspection and security screening",
+      "summary_zh": "在中国交寄普通包裹，寄递企业核验寄件人身份、验视物品并实施安全检查。外国公民护照属于有效证件。请预留可开箱验视的包装，具体安检方式按寄递企业及适用规定执行。",
+      "summary_en": "For ordinary parcels in China, the carrier verifies the sender’s identity, inspects the contents and performs security checks. A foreign passport is accepted. Leave the parcel accessible for inspection and follow the carrier’s screening procedure.",
       "applicability": {
         "who": "在中国内地通过顺丰、中国邮政 EMS 或其他持牌快递寄送行李、包裹或样品的外籍旅客与商务人士",
         "when": "每次交寄国内或国际快件时",
         "conditions": [
-          "必须由寄件人当面出示有效护照原件（或外国人永久居留身份证）完成实名信息核验",
-          "外箱或行李箱在快递员验视前须保持可开启状态"
+          "寄件人出示有效身份证件，外国公民可用护照。委托交寄时核对双方证件信息。",
+          "按承运人要求配合验视物品和安检。"
         ],
         "limitations": [
-          "若拒绝配合开箱验视或未带证件原件，快递员依法必须拒收",
-          "含违禁液体、气雾剂、散装锂电池/充电宝的包裹会被当场拒收或在分拨中心过机安检拦截退回"
+          "交寄非信件时拒绝出示证件或登记身份信息，或运单姓名与证件不符，寄递企业不得收寄。",
+          "禁寄或限寄物品依品类和渠道核实，跨境还需了解目的地要求。"
         ]
       },
       "actionable_steps_zh": [
         "预约快递上门取件或前往快递网点前，保持纸箱未封口、行李箱密码锁打开，方便快递员逐项核验内装物品。",
         "随身准备好有效护照原件供快递员现场查验录入实名系统。",
-        "提前将充电宝、备用锂电池、打火机、香水/喷雾及贵重证件现金从托寄行李中取出随身携带。",
-        "验视完成并由快递员当面加贴封条/加固包装后，索取或核对电子运单号并截图保存。"
+        "先向承运人确认锂电池、液体和喷雾等物品的寄递限制，按要求剔除禁寄物品。",
+        "完成验视及包装后，核对运单号并留存凭据。"
       ],
       "actionable_steps_en": [
         "Leave cardboard boxes untaped and suitcases unlocked until the courier completes the mandatory open-box visual check.",
         "Have your original physical passport ready for courier real-name scanning/entry.",
-        "Remove power banks, spare lithium batteries, lighters, aerosols/perfumes, passports, and cash to carry with you personally.",
-        "Once inspection and sealing finish, save a screenshot of the 12-digit tracking/waybill number."
+        "Check restrictions on batteries, liquids and aerosols with the carrier and remove prohibited items.",
+        "After inspection and packing, retain the waybill number and receipt."
       ],
       "pitfalls_or_warnings": [
-        "不要把快递员要求开箱检查误解为刻意刁难，这是中国法律强制执行的寄递安全合规步骤。",
-        "部分快递员无法自行在小程序端手动录入外籍护照号时，可改为由酒店前台协助下单或前往顺丰/中国邮政实体营业点人工核验。"
+        "物品验视和安全检查是不同环节。包装已封好时按要求打开供验视。",
+        "护照录入遇到问题时联系寄递企业官方网点，代寄也需核对双方证件。"
       ],
       "structured_facts": {
         "three_mandatory_checks": [
           "real_name_registration",
-          "open_box_inspection",
-          "xray_security_screening"
+          "contents_inspection",
+          "security_screening"
         ],
         "foreign_passport_legally_accepted": true,
-        "pre_sealed_parcels_accepted": false
+        "pre_sealed_parcels_accepted": null
       },
       "sources": [
         {
-          "url": "https://english.www.gov.cn/news/202305/15/content_WS6461936ac6d03ffcca6ed081.html",
-          "publisher": "The State Council of the PRC (english.www.gov.cn)",
-          "tier": "S1",
-          "excerpt": "Official release highlighting China's nationwide courier real-name registration, open-box inspection, and machine security screening enforcement."
+          "url": "https://xxgk.mot.gov.cn/2020/gz/202401/t20240111_3981659.html",
+          "publisher": "交通运输部",
+          "excerpt": "邮政业寄递安全监督管理办法第九、十、十二条规定实名收寄、物品验视及安全检查。",
+          "tier": "S1"
         },
         {
-          "url": "https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20250925/3c88e77555e84dd3b515eaa0c9b02ca9.html",
-          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
-          "tier": "S1",
-          "excerpt": "Official guidance on postal security inspection and outbound/inbound mail compliance for foreign residents and students."
+          "url": "https://sc.spb.gov.cn/scsyzglj/c105644/c105649/202309/54ff56e11f4949aca8e3cb232d913b4c.shtml",
+          "publisher": "国家邮政局地方机构",
+          "excerpt": "邮件快件实名收寄管理办法列外国公民护照、受托交寄和拒收条件。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -236,40 +236,36 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "铁路 12306 官方“轻装行”同城行李门到站/站到门服务规则",
       "title_en": "China Railway 12306 Official 'Travel Light' (轻装行) Same-City Luggage Delivery Service",
-      "summary_zh": "中国铁路通过中铁快运推出官方“轻装行”服务，覆盖全国主要高铁枢纽站（服务范围一般为距车站 35 公里内同城区域）：已购票旅客可在铁路 12306 App 或微信小程序预约“出发地门到站”或“到达站到目的地门”的行李接送，支持送到站内寄存柜或直接送至站台交接，但注意该服务为同城接驳而非跨省跨城托运。",
-      "summary_en": "Operated via China Railway Express and bookable inside the official Railway 12306 app/mini-program, 'Travel Light' (轻装行) provides same-city door-to-station and station-to-door luggage pickup/delivery within roughly 35 km of major participating railway stations. Travelers with valid train tickets can choose locker drop-off or platform handoff—note that it covers local station transfers, not cross-city shipping.",
+      "summary_zh": "铁路轻装行为同城行李接驳。2026年1月试点说明列距车站35公里内门到站或站到门服务，已购票旅客可通过铁路12306 App、微信小程序或中铁快运微信小程序预约。",
+      "summary_en": "Travel Light handles local baggage transfers. The January 2026 trial notice lists door-to-station or station-to-door service within 35 km in the same city. Ticket holders can book via the 12306 app, WeChat mini-program or China Railway Express mini-program.",
       "applicability": {
         "who": "已购妥参与试点火车站车票、希望轻装往返酒店与高铁站之间的中外旅客",
         "when": "发车前按预约截止时间提前下单，或列车抵达前提前预约接驳",
         "conditions": [
-          "必须已持有开通“轻装行”服务的对应火车站有效车票",
-          "收寄地址须在对应车站约 35 公里同城服务半径内，且单件行李符合铁路随身携带重量尺寸与安检规定"
+          "确认站点、地址、行李尺寸重量及安检要求。"
         ],
         "limitations": [
-          "仅提供同城“门到站”与“站到门”两段式接驳，不会帮你把行李跨城运到另一省份（跨城寄行李请改用顺丰等快递）",
-          "预约页面以中文界面为主，外籍旅客可配合翻译工具或请酒店前台协助下单；具体定价以 12306 实时展示为准"
+          "具体条件及临时调整请向服务方核实。"
         ]
       },
       "actionable_steps_zh": [
-        "在铁路 12306 App 购妥车票后，搜索或点击车票订单页中的“轻装行”服务入口（亦可通过“中铁快运”微信小程序进入）。",
-        "根据行程选择“出发旅客（门到站：送到车站服务柜或直接送到指定站台）”或“到达旅客（站到门：站台或服务柜交接后直达酒店）”。",
-        "核对预约截单时间与单件行李限重限尺标准，移除违禁品，留好酒店详细地址与联络方式。",
-        "若行程需要从 A 城市直接把行李寄去 B 城市酒店且本人不随车带箱，请改用顺丰速运而非“轻装行”。"
+        "在官方入口核对车票和服务范围。",
+        "选择服务柜或站台交接。",
+        "试点门到站提前48至4小时预约，站到门提前24至1小时预约。核对最新价格及时间。"
       ],
       "actionable_steps_en": [
-        "After purchasing a ticket in the Railway 12306 app, search for '轻装行' (or open the luggage service option on your ticket order / China Railway Express mini-program).",
-        "Select either 'Door-to-Station' (pickup from hotel to station locker or platform handoff) or 'Station-to-Door' (dropoff at station/platform for delivery to your local hotel).",
-        "Verify booking cutoff windows and standard railway size/weight rules, and provide accurate Chinese hotel address details.",
-        "If you want your bag shipped between two different cities without taking it aboard the train at all, use SF Express instead of '轻装行'."
+        "Check your ticket and coverage through official booking channels.",
+        "Choose a service locker or platform handover.",
+        "Trial windows were 48 to 4 hours before departure and 24 to 1 hour before arrival respectively. Confirm current fees and times."
       ],
       "pitfalls_or_warnings": [
-        "最大误区：把“轻装行”误当成跨城托运行李，实际到达出发站后行李仍需随你乘车带走（除非你在到达站再订一段站到门）。",
-        "务必留足预约提前量，临近开车前下单可能超出当日同城取件截单时间。"
+        "跨城段需自行携带行李。",
+        "到达后的服务须另约。"
       ],
       "structured_facts": {
         "service_name_zh": "轻装行",
@@ -280,21 +276,17 @@
       },
       "sources": [
         {
-          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250701/d117d4dd1bef48aabeaa0fce8b51a28f.html",
-          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "url": "https://www.tj.gov.cn/sy/tjxw/202601/t20260117_7225650.html",
+          "publisher": "天津市政府",
           "tier": "S1",
-          "excerpt": "Official Shanghai announcement detailing China Railway's 'Travel Light' (轻装行) door-to-station and station-to-door luggage service within 35 km of major stations via 12306."
-        },
-        {
-          "url": "https://www.reddit.com/r/travelchina/comments/1xbiktd/luggage_forwarding_services/",
-          "publisher": "Reddit r/travelchina (Community Discussion)",
-          "tier": "S3",
-          "excerpt": "Travelers clarify how 12306 station luggage services work alongside hotel-to-hotel SF Express."
+          "excerpt": "中铁快运试点说明列站点、同城半径、交接方式、费用及预约时限。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "service_fee_cny"
+        "service_fee_cny",
+        "current_station_coverage",
+        "booking_windows"
       ]
     },
     {
@@ -549,19 +541,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "中国海关个人寄递物品限值规则（出境 ¥1,000/¥800 与 2024 进境 ¥2,000 新规）",
       "title_en": "China Customs Personal Postal Value Limits (Outbound RMB 1,000/800 & Updated Inbound RMB 2,000)",
-      "summary_zh": "根据中国海关总署 2024 年第 176 号公告及现行个人邮递物品监管规定：寄往中国内地以外（非港澳台）国家的出境个人邮包每次限值仍为 1,000 元人民币、寄往港澳台每次限值 800 元人民币；而自非港澳台境外寄入中国内地的进境个人邮包限值已上调至 2,000 元人民币（港澳台寄入仍为 800 元）。若包裹内仅有一件不可分割的自用物品，超限值经海关审核确属个人自用仍可按个人物品通关；进境应征税额 ≤ 50 元免征。",
-      "summary_en": "Under China Customs rules (including the 2024 GACC Announcement No. 176 update), outbound personal postal parcels sent from mainland China remain capped at RMB 1,000 per shipment (or RMB 800 to Hong Kong, Macao, and Taiwan), while inbound personal parcels from overseas (outside HK/Macao/Taiwan) were raised to RMB 2,000 per shipment (RMB 800 from HK/Macao/Taiwan). Single indivisible items for verified personal use may still clear as personal articles; inbound calculated duty of RMB 50 or less is waived.",
+      "summary_zh": "个人自境外寄入中国内地的物品每次限值为2000元，包括自港澳台寄入。内地寄往港澳台每次限值800元，寄往其他国家和地区1000元。单件不可分割物品超限，经海关审核确属个人自用仍可按个人物品通关。进境个人寄递物品应纳税额不超过50元时免征。",
+      "summary_en": "Personal items mailed into mainland China, including from Hong Kong, Macao and Taiwan, have a RMB 2,000 limit per shipment. Outbound limits are RMB 800 to those three destinations and RMB 1,000 elsewhere. Customs may clear a single indivisible item above the limit after verifying personal use. Inbound tax due of RMB 50 or less is waived.",
       "applicability": {
         "who": "通过中国邮政 EMS 或国际快递以“个人自用邮递物品”名义收寄跨境包裹的旅客与在华外籍居民",
         "when": "从中国寄送个人纪念品/衣物回国，或让家人从海外寄个人物品至中国时",
         "conditions": [
           "须严格符合“自用、合理数量”原则，不得包含明显商业批量货品",
-          "多件物品总值超过限值须办理退运或按正式商业货物报关（缴商业关税并由报关行清关）"
+          "多件物品总值超限应退运或按货物办理通关。"
         ],
         "limitations": [
           "非居民旅客随身携带进境并拟留在中国境内的自用免税物品限值为 2,000 元人民币，与邮寄限值属不同监管类别",
@@ -569,48 +561,48 @@
         ]
       },
       "actionable_steps_zh": [
-        "从中国邮寄多件个人纪念品/衣物回国时，尽量控制单箱申报总值在 1,000 元人民币以内（寄港澳台 800 元以内），超额多件可合理分箱分别邮寄。",
+        "寄出个人物品前核对目的地对应限值，如实申报。多件物品超限时先向海关或承运人核实货物申报手续。",
         "若邮寄单件高价不可分割个人物品（如一台自用物品或一件工艺品），务必在单箱内仅放该单一物品，并保留正规购买发票备查。",
-        "让海外亲友寄个人物品进中国内地时，确认非港澳台起运单箱总值控制在 2,000 元人民币以内，并提前向承运商（如顺丰国际）上传收件人护照信息配合清关。",
+        "从境外寄入内地时，包括港澳台起运，按每次2000元限值核对总值。承运人要求补充清关资料时，使用其官方渠道。",
         "若系外贸商业样品，直接按 B2B 正式商业发票流程走商业快件申报，切勿混入个人邮包通道逃避限值。"
       ],
       "actionable_steps_en": [
-        "When mailing multi-item personal souvenirs or clothes out of China, keep each parcel's declared value within RMB 1,000 (RMB 800 to HK/Macao/Taiwan) or split into separate parcels.",
+        "Check the outbound limit for the destination and declare the actual value. Ask Customs or the carrier about goods clearance for multiple items over the limit.",
         "If sending one indivisible item exceeding the cap, pack it alone in the parcel and retain purchase receipts to prove personal use.",
-        "When receiving personal parcels from outside HK/Macao/Taiwan into China, stay within the RMB 2,000 per-shipment limit and upload your passport copy via the courier's clearance portal if requested.",
+        "For inbound shipments, including from Hong Kong, Macao and Taiwan, check the RMB 2,000 limit. Submit any requested clearance documents through the carrier’s official channel.",
         "For commercial business samples, declare formally via B2B commercial invoice channels rather than personal mail limits."
       ],
       "pitfalls_or_warnings": [
-        "常见混淆：2024 年底上调至 2,000 元的是“境外寄入中国内地”的进境个人邮包限值，中国内地寄往海外的出境个人邮包仍执行 1,000 元（非港澳台）/ 800 元（港澳台）限值。",
+        "寄入和寄出限值不同。2000元是进境个人物品价值限值，50元是应纳税额免征门槛。",
         "进境包裹若申报超过 2,000 元且内含多件物品，海关将要求退运或委托报关公司按货物报关，成本高且耗时长。"
       ],
       "structured_facts": {
         "outbound_personal_mail_limit_other_cny": 1000,
         "outbound_personal_mail_limit_hmt_cny": 800,
         "inbound_personal_mail_limit_other_cny": 2000,
-        "inbound_personal_mail_limit_hmt_cny": 800,
+        "inbound_personal_mail_limit_hmt_cny": 2000,
         "inbound_duty_waiver_threshold_cny": 50,
         "single_indivisible_item_exception": true,
         "non_resident_inbound_luggage_duty_free_cny": 2000
       },
       "sources": [
         {
+          "url": "https://www.jining.gov.cn/art/2024/12/4/art_77111_2891119.html",
+          "publisher": "海关总署（济宁市政府转载）",
+          "excerpt": "2024年第176号公告第一项统一进境限值为2000元，寄往港澳台及其他地区分别为800元和1000元。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://gss.mof.gov.cn/gzdt/zhengcejiedu/202411/t20241129_3948545.htm",
+          "publisher": "财政部关税司",
+          "excerpt": "进境寄递物品原800元和1000元两档统一调整为2000元，非居民行李物品免税额度另列。",
+          "tier": "S1"
+        },
+        {
           "url": "https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20250925/3c88e77555e84dd3b515eaa0c9b02ca9.html",
-          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
-          "tier": "S1",
-          "excerpt": "Official Shanghai FAQ summarizing updated China Customs personal postal limits (2,000 RMB inbound / 1,000 RMB outbound for non-HK/Macao/Taiwan; 800 RMB for HK/Macao/Taiwan; 50 RMB duty exemption)."
-        },
-        {
-          "url": "https://english.www.gov.cn/services/visitchina/202008/04/content_WS5f2905dec6d029c1c26372f0.html",
-          "publisher": "The State Council of the PRC (english.www.gov.cn)",
-          "tier": "S1",
-          "excerpt": "Official Visit China customs postal and baggage guidance on personal-use reasonable quantities and single-item exceptions."
-        },
-        {
-          "url": "https://english.shanghai.gov.cn/en-FAQs-LivinginShanghai/20231214/bf71137c7df04bc2b087b1dbaa26436f.html",
-          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
-          "tier": "S1",
-          "excerpt": "Confirms RMB 2,000 duty-free personal-use threshold for non-resident passengers' inbound baggage remaining in China."
+          "publisher": "上海市政府国际服务门户",
+          "excerpt": "个人自用合理数量、超限退运或货物通关与单件不可分割物品例外。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],

@@ -588,57 +588,74 @@
       "update_cadence": "monthly",
       "title_zh": "北京钟楼和鼓楼有单楼票吗？",
       "title_en": "Separate Bell and Drum Tower tickets in Beijing",
-      "summary_zh": "北京市英文网列钟楼单票10元、鼓楼单票20元，两楼联票30元。用北京钟鼓楼公众号核对要登的楼和票种。",
-      "summary_en": "Beijing lists CNY 10 for the Bell Tower, 20 for the Drum Tower and 30 for both. Check the selected towers on the 北京钟鼓楼 WeChat account.",
+      "summary_zh": "北京市政府2026年11月的中轴线游览资料列钟楼全价单票15元、鼓楼20元、两楼联票30元。只登钟楼选钟楼单票，两楼都登可选联票。出行前在“北京钟鼓楼”公众号核对当天票种和价格。",
+      "summary_en": "The city’s November 2026 guide lists CNY 15 for the Bell Tower, CNY 20 for the Drum Tower and CNY 30 for a combined full-price ticket. Pick the Bell Tower ticket for that tower alone or the combined ticket for both. Confirm the price for your date on the 北京钟鼓楼 WeChat account.",
       "applicability": {
-        "who": "散客",
-        "when": "选择两楼票种时",
+        "who": "比较钟楼、鼓楼或两楼联票的散客",
+        "when": "按北京市政府2026年11月公布的全价票说明核对",
         "conditions": [
-          "北京钟楼和鼓楼有单楼票吗？"
+          "区分单楼与两楼联票，并区分全价和半价。"
         ],
         "limitations": [
-          "单楼票不可推断覆盖另一楼。"
+          "以参观日票务页为准，早期复开报道与11月资料的钟楼单价不同。"
         ]
       },
       "actionable_steps_zh": [
-        "北京市英文网列钟楼单票10元、鼓楼单票20元，两楼联票30元。",
-        "用北京钟鼓楼公众号核对要登的楼和票种。"
+        "先确定每个人想登哪座楼。",
+        "在“北京钟鼓楼”公众号核对参观日票种、适用价格与入场时段。"
       ],
       "actionable_steps_en": [
-        "Beijing lists CNY 10 for the Bell Tower, 20 for the Drum Tower and 30 for both.",
-        "Check the selected towers on the 北京钟鼓楼 WeChat account."
+        "Choose the tower or towers for each traveler.",
+        "Confirm the ticket type, price and entry time for your date on the 北京钟鼓楼 WeChat account."
       ],
       "pitfalls_or_warnings": [
-        "单楼票不可推断覆盖另一楼。"
+        "一张单楼票不能推断可以登另一座楼。",
+        "票价以当期官方售票页为准。"
       ],
       "structured_facts": {
         "venue_zh": "北京钟鼓楼",
         "venue_en": "Beijing Bell and Drum Towers",
         "official_only": true,
         "partner_links": false,
-        "product_zh": "北京钟楼和鼓楼有单楼票吗？",
-        "notice_date": "2026-07-28",
+        "product_zh": "北京钟鼓楼全价参观票",
+        "notice_date": null,
         "source_dates": [
           {
-            "notice_date": "2026-07-28",
-            "page_date": "2026-07-28"
+            "notice_date": null,
+            "page_date": "2026-11-09"
+          },
+          {
+            "notice_date": null,
+            "page_date": "2026-11-16"
           }
         ],
-        "bell": 10,
+        "bell": 15,
         "drum": 20,
         "both": 30,
         "currency": "CNY"
       },
       "sources": [
         {
-          "url": "https://english.beijing.gov.cn/travellinginbeijing/events/202607/t20260728_4794062.html",
+          "url": "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938357.html",
           "publisher": "北京市人民政府英文网",
           "tier": "S1",
-          "excerpt": "Joint ticket for the Bell and Drum Towers"
+          "excerpt": "11月中轴线游览资料在票价栏区分钟楼、鼓楼和两楼联票。"
+        },
+        {
+          "url": "https://korean.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261116_4947965.html",
+          "publisher": "北京市人民政府韩文网",
+          "tier": "S1",
+          "excerpt": "韩语版本同列三种全价票及半价票，属同一政府信息的语言版本。"
         }
       ],
-      "conflicts": [],
-      "needs_recheck_fields": [],
+      "conflicts": [
+        "7月复开报道与11月的中轴线资料列出的钟楼单价不同。保留当日票务页核验要求。"
+      ],
+      "needs_recheck_fields": [
+        "bell",
+        "drum",
+        "both"
+      ],
       "tags": [
         "北京钟鼓楼",
         "Beijing Bell and Drum Towers"

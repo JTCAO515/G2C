@@ -406,62 +406,57 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "外籍旅客持护照赴公立医院实名建档：人工窗口与移动端/自助机实操动线",
-      "title_en": "Foreign Passport Real-Name Registration at Chinese Public Hospitals: Manual Counter vs. Kiosks & Apps",
-      "summary_zh": "中国公立医院全面实行实名制建档与就诊，外籍人士首次前往医院必须携带有效护照原件（或外国人永久居留身份证）。由于多数公立医院院内自助机默认识读二代居民身份证芯片且部分线上小程序需中国内地手机号验证，持普通外国护照的首次就诊者通常应优先前往门诊大厅“人工建卡/建档窗口”或国际医疗部服务台建立唯一就诊ID档案，并在后续挂号与复诊中始终保持护照英文姓名拼写完全一致。",
-      "summary_en": "Chinese public hospitals enforce strict real-name patient profiles. First-time foreign visitors must present an original valid passport (or Foreign Permanent Resident ID). Because many self-service kiosks only scan Chinese national ID chips and some mobile mini-programs require mainland phone verification, first-time passport holders should generally go to the hospital's Manual Registration/Card-Issuing Counter (人工建档窗口) or International Department reception to create a single patient ID, keeping passport name spelling identical on all future visits.",
+      "title_zh": "外籍旅客在公立医院预约与建档：证件、线上渠道和人工窗口",
+      "title_en": "Hospital Registration for Foreign Visitors: ID, Online Booking and Counters",
+      "summary_zh": "首次就诊先向目标医院核实受理的证件、建档方式和到院核验要求。北京外办2025年7月介绍了护照及外国人永久居留身份证在预约渠道的应用，以及京通小程序114英文版在部分医院试点的情况。能预约不代表已建档。",
+      "summary_en": "Ask the hospital which ID it accepts, how to create a patient record and what to show on arrival. In July 2025 Beijing reported use of passports and foreign permanent resident IDs for booking and an English-language Jingtong 114 pilot at selected hospitals. A booking alone does not confirm registration.",
       "applicability": {
         "who": "持外国护照首次或再次前往中国公立医院挂号、体检或复诊的境外访客",
         "when": "首次到院建档及每次挂号取号环节",
         "conditions": [
-          "必须出示护照原件，照片或复印件通常无法完成首次实名建档",
-          "如已在北京“京通”114英文版或医院官方国际部APP线上填报护照信息，现场仍须携带原件取号核验"
+          "核对具体医院和院区接受的证件、是否需原件及现场验证方式。"
         ],
         "limitations": [
-          "不同医院信息系统对护照姓名中“姓/名顺序、中间名与空格”的录入规范不尽相同，复诊时携带首次建档的实体就诊卡或电子条形码最稳妥"
+          "北京试点仅为预约实例，医院和挂号渠道可能变化。"
         ]
       },
       "actionable_steps_zh": [
-        "首次赴院前务必随身携带有效护照原件、中国本地可接听电话（或酒店前台联系方式）以及当前住宿中文地址。",
-        "进入公立医院门诊大厅后，如自助机仅提示刷中国身份证或医保卡，切勿反复尝试，直接持护照前往“人工挂号/建档窗口”或咨询台（导医台）说明“外籍护照首次建档”。",
+        "向医院确认可用的证件、是否需要原件和可接收通知的联系方式。",
+        "若自助机无法读取护照，向导医台询问人工窗口或其他建档渠道。",
         "建档完成后妥善保存院方发放的就诊卡、病历号或电子就诊二维码，并在卡套/手机备忘录中记录医院系统录入的英文姓名精确格式（例如全大写无空格或姓在前）。",
         "后续在线上复诊预约、取检查报告和打印电子发票时，严格沿用同一就诊号与完全一致的姓名格式，防止系统生成重复档案导致历史检验记录无法关联。"
       ],
       "actionable_steps_en": [
-        "Bring your original valid passport, a reachable local phone number (or hotel contact), and your hotel address written in Chinese.",
-        "If lobby self-service kiosks only read Chinese national ID cards, go directly to the Manual Registration/Profile Window (人工挂号/建档窗口) or Information Desk with your passport to create your patient profile.",
+        "Ask the hospital which ID, original documents and contact details it needs.",
+        "If the kiosk cannot read your passport, ask the information desk for a staffed counter or another registration channel.",
         "Save the issued patient card, hospital ID number, or electronic QR barcode, and note the exact spelling/order/capitalization entered into the hospital system.",
         "Reuse that exact patient ID and name format for follow-up bookings, report printing, and e-invoice retrieval so your records are not split across duplicate profiles."
       ],
       "pitfalls_or_warnings": [
-        "线上预约时若姓名顺序（Given Name / Surname）与医院窗口首次建档不一致，会导致现场无法识别预约号源。",
-        "部分医院已取消实体就诊卡改为纯电子就诊二维码，办理完人工建档后当场请窗口工作人员协助扫码绑定或打印条形码凭条。"
+        "预约姓名与已有档案不一致时请医院核对，避免重复建档。",
+        "在院方确认前，勿假定有实体就诊卡或电子二维码。"
       ],
       "structured_facts": {
-        "original_passport_required": true,
-        "first_visit_recommended_path": "门诊大厅人工建档窗口或国际医疗部接待台",
-        "name_consistency_rule": "建档、挂号、取报告与电子票据须保持护照号及英文姓名拼写顺序完全一致",
+        "original_passport_required": null,
+        "first_visit_recommended_path": "先询问目标医院；自助机不支持时向导医台询问人工窗口",
+        "name_consistency_rule": "复诊时核对姓名与既有就诊号",
         "compliance_boundary": "non_clinical_wayfinding_only"
       },
       "sources": [
         {
           "url": "https://wb.beijing.gov.cn/home/dwhz/zczx/lqjs/202507/t20250728_4160417.html",
-          "publisher": "北京市人民政府外事办公室官网",
+          "publisher": "北京市人民政府外事办公室",
           "tier": "S1",
-          "excerpt": "官方说明推进护照与外国人永久居留证在挂号与就医渠道的实名建档便利化及现场窗口办理方式。"
-        },
-        {
-          "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/index.html",
-          "publisher": "北京市人民政府英文网",
-          "tier": "S1",
-          "excerpt": "外籍人士在京就医指南明确持护照实名登记与窗口取号流程。"
+          "excerpt": "2025年7月介绍护照、外国人永居证在预约渠道的应用及京通114英文版试点医院。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "hospital_specific_id_and_registration"
+      ]
     },
     {
       "id": "care.wayfinding.guangzhou-health-portals-foreign-id-rules",

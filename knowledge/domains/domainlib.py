@@ -82,7 +82,7 @@ ENTRY_REQUIRED_KEYS: frozenset[str] = frozenset((
     'applicability', 'actionable_steps_zh', 'actionable_steps_en', 'pitfalls_or_warnings',
     'structured_facts', 'sources', 'conflicts', 'needs_recheck_fields',
 ))
-ENTRY_OPTIONAL_KEYS: frozenset[str] = frozenset(('tags',))
+ENTRY_OPTIONAL_KEYS: frozenset[str] = frozenset(('tags', 'dual_verified'))
 APPLICABILITY_KEYS: frozenset[str] = frozenset(('who', 'when', 'conditions', 'limitations'))
 SOURCE_KEYS: frozenset[str] = frozenset(('url', 'publisher', 'tier', 'excerpt'))
 
@@ -225,6 +225,11 @@ COMPLIANCE_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
 ALLERGEN_STRICT_FILES: frozenset[str] = frozenset((
     'food-and-allergens/regional-cuisine-allergen-matrix.v1.json',
     'food-and-allergens/vegetarian-vegan-buddhist-dining.v1.json',
+    'food-and-allergens/kb52-cuisine-beijing-shandong-dongbei-shanxi.v1.json',
+    'food-and-allergens/kb52-cuisine-cantonese-dimsum-chaoshan-fujian.v1.json',
+    'food-and-allergens/kb52-cuisine-jiangnan-huaiyang-hangzhou-anhui.v1.json',
+    'food-and-allergens/kb52-cuisine-sichuan-chongqing-hunan-guizhou.v1.json',
+    'food-and-allergens/kb52-cuisine-xinjiang-northwest-yunnan-streetfood.v1.json',
 ))
 ALLERGEN_SUBTOPIC_MARKERS: tuple[str, ...] = (
     'allergen', 'allergy', 'gluten', 'celiac', 'peanut', 'sesame', 'shellfish', 'nut_allerg',
@@ -402,6 +407,8 @@ def _needs_allergen_disclaimer(rel_path: str, entry: dict[str, Any]) -> bool:
         return True
     eid = str(entry.get('id', '')).lower()
     subtopic = str(entry.get('subtopic', '')).lower()
+    if subtopic == 'cuisine_menu_decoder':
+        return True
     if '.allergens.' in eid or eid.endswith('-allergens'):
         return True
     if subtopic == 'allergens_dietary' and '.dietary.' in eid:
@@ -451,6 +458,8 @@ def validate_entry(
         _check_non_empty_str_list(
             entry.get('tags'), field='tags', context=ctx, errors=errors, allow_empty=True, unique=True
         )
+    if 'dual_verified' in entry and not isinstance(entry.get('dual_verified'), bool):
+        errors.append(f'{ctx}: dual_verified must be a boolean, got {entry.get("dual_verified")!r}')
 
     evidence_type = entry.get('evidence_type')
     if evidence_type not in VALID_EVIDENCE_TYPES:

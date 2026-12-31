@@ -441,42 +441,42 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-06-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
       "update_cadence": "semiannual",
       "title_zh": "采购正品真丝与羊绒核验法：查验GB/T 5296.4强制纺织品成分标与避开化纤“仿真丝”",
       "title_en": "Buying Authentic Silk & Cashmere: Verifying GB/T 5296.4 Textile Fiber Labels & Avoiding Synthetic Lookalikes",
-      "summary_zh": "中国对上市销售的纺织品和服装实行严格标签标识规范（《消费品使用说明 第4部分：纺织品和服装》GB/T 5296.4-2012及丝绸服装标准GB/T 18132等）。正品真丝丝巾、睡衣、服饰及山羊绒制品的吊牌及缝制水洗标上，必须明确标注纤维成分及精确含量（例如“100%桑蚕丝”或“100%山羊绒”）、制造商名称与地址、安全技术类别（GB 18401）及洗涤维护符号。市面上俗称“仿真丝”“冰丝”“牛奶丝”的产品实际为聚酯纤维/再生纤维素等化学纤维，绝非天然蚕丝。",
-      "summary_en": "All compliant apparel and textiles sold in China follow national labeling standards (GB/T 5296.4-2012 for textile instructions and GB/T 18132 for silk garments). Genuine silk scarves, apparel, and cashmere goods must carry both a hangtag and a sewn-in care label stating exact fiber composition (e.g., '100% 桑蚕丝' for 100% mulberry silk, or '100% 山羊绒' for 100% cashmere), manufacturer name/address, GB 18401 safety category, and care symbols. Terms like 'imitation silk' (仿真丝), 'ice silk' (冰丝), or 'milk silk' (牛奶丝) denote synthetic polyester or regenerated fibers—not real silk.",
+      "summary_zh": "选购丝绸或羊绒时，核对商品标示的纤维名称、含量和生产者信息。GB/T 5296.4-2012为现行推荐性标准，自2017年3月23日起不再强制执行。核实商品采用的标准及材质，商品俗称不足以判断纤维成分。",
+      "summary_en": "Check fibre names, percentages and manufacturer details when buying silk or cashmere. GB/T 5296.4-2012 is a current recommended standard and ceased to be mandatory on March 23, 2017. Verify the applicable standard and material rather than relying on marketing names.",
       "applicability": {
         "who": "在杭州、苏州、上海、北京等地选购丝绸围巾、蚕丝被或羊绒衫的外籍旅客",
         "when": "全年适用",
         "conditions": [
-          "合法标签必须同时在缝制耐久性水洗标上清晰印明纤维成分与含量，切勿仅凭口头承诺“纯真丝”付款",
-          "购买蚕丝被（桑蚕丝/柞蚕丝）时，正规产品均留有检测口可查看内部长丝纤维并附带明确标注“填充物成分：100%桑蚕丝（长丝绵/中长丝绵）”与净重的合格证"
+          "核对标签、吊牌及商品说明中的纤维名称与含量。",
+          "蚕丝被另核填充物成分及净重。"
         ],
         "limitations": [
-          "切勿在商店内自行用火烧线头测试真伪（既危险又损坏商品），应通过正规品牌渠道、缝制GB/T 5296.4成分标及发票列明材质来保障维权依据"
+          "标签不能单独证实真伪。保留购物凭据，不自行烧线测试。"
         ]
       },
       "actionable_steps_zh": [
-        "选购丝绸或羊绒制品时，翻开内侧缝制水洗标与吊牌，逐字核对是否明确标注“100%桑蚕丝（Mulberry Silk）”或“100%山羊绒（Cashmere）”，同时检查制造商厂名厂址、执行标准与安全类别是否齐全。",
+        "核对标签和商品说明，若声称纯桑蚕丝或纯山羊绒，检查标示成分与含量是否一致。",
         "遇到无中文水洗标、无厂名厂址的“三无”摊位丝巾，或者水洗标写着“100%聚酯纤维（Polyester）”却口头叫卖“真丝/仿真丝”的商户，直接放弃购买。",
-        "购买高价蚕丝被或丝绸成衣时，要求商家在正规增值税发票品名中明确写清“100%桑蚕丝”等材质描述，一旦事后送检发现虚假标注，可凭发票直接依法主张《消保法》第55条“退一赔三”。",
+        "保留发票及商家对材质的说明，有争议时向有关部门咨询。",
         "避开低价旅游团强制停留的封闭式“丝绸工厂展示厅”，优先选择市中心正规百货商场专柜、中华老字号直营店或博物馆文创商店。"
       ],
       "actionable_steps_en": [
-        "Inspect the sewn-in care label (not just removable stickers) for explicit wording: '100% 桑蚕丝' (100% Mulberry Silk) or '100% 山羊绒' (100% Cashmere), plus manufacturer details, standard code, and GB 18401 safety class.",
+        "Compare fibre names and percentages with any claim of pure mulberry silk or cashmere.",
         "Walk away from unlabelled street stalls or any item labeled '100% 聚酯纤维' (polyester) being verbally pitched as 'real silk' or 'ice silk.'",
-        "For expensive silk quilts or garments, ensure the official VAT invoice specifies the exact fiber content ('100% mulberry silk') so you have airtight proof under China's triple-damages fraud rule if misrepresented.",
+        "Keep receipts and material descriptions. Ask the relevant authority about disputes.",
         "Avoid closed-door 'factory showroom' stops pushed by budget tour buses; buy from transparent department stores, museum shops, or established retail brands."
       ],
       "pitfalls_or_warnings": [
-        "“冰丝（Ice Silk）”、“仿真丝”、“雪纺丝”本质均为粘胶/聚酯等化纤材质，价格远低于天然桑蚕丝，切勿按真丝高价买单。",
-        "若标签写“桑蚕丝”但售价低得离谱（如二三十元一条大披肩）且无正规厂名水洗标，极可能是化纤冒充。"
+        "冰丝、仿真丝等俗称不能单独证明材料构成。",
+        "价格和标签均不能单独判定真伪。"
       ],
       "structured_facts": {
-        "labeling_standard": "GB/T 5296.4-2012《消费品使用说明 第4部分：纺织品和服装》",
+        "labeling_standard": "GB/T 5296.4-2012《消费品使用说明 第4部分：纺织品和服装》，推荐性标准",
         "silk_garment_standard": "GB/T 18132《丝绸服装》",
         "authentic_chinese_label_keywords": [
           "100%桑蚕丝（100% Mulberry Silk）",
@@ -485,23 +485,16 @@
         "synthetic_misleading_terms_to_avoid": [
           "仿真丝",
           "冰丝",
-          "牛奶丝",
-          "聚酯纤维（Polyester）"
+          "牛奶丝"
         ],
         "verified_avg_retail_price_per_scarf_cny": null
       },
       "sources": [
         {
           "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=E143935EB536F1260D189F833BA98302",
-          "publisher": "国家市场监督管理总局国家标准全文公开系统（GB/T 5296.4-2012）",
-          "tier": "S1",
-          "excerpt": "官方发布纺织品和服装使用说明国家标准，规范纤维成分、含量标注、制造者信息与洗涤维护符号。"
-        },
-        {
-          "url": "https://www.mee.gov.cn/zcwj/gwywj/202403/t20240320_1068830.shtml",
-          "publisher": "国务院令第778号《消费者权益保护法实施条例》",
-          "tier": "S1",
-          "excerpt": "保障消费者对商品真实成分信息的知情权及遭遇虚假标注欺诈时的法定维权赔偿途径。"
+          "publisher": "全国标准信息公共服务平台",
+          "excerpt": "标准现行，备注明确自2017年3月23日起转为推荐性标准。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],

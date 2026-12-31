@@ -1088,8 +1088,8 @@
       "update_cadence": "quarterly",
       "title_zh": "乌鲁木齐高铁站智选假日酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Holiday Inn Express Urumqi Station — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "洲际 IHG 官网确认：详细地址为乌鲁木齐高铁南四路 99 号高铁明珠小区创客大厦 1 号楼，电话 +86-0991-5263333；入住 14:00、退房 12:00（可申请延迟退房），最低入住年龄 18 岁。含免费中西自助早餐（07:30–10:30）；支持 Visa、Mastercard、Amex 与银联卡；提供连通房（按需）、无障碍客房（含无障碍电梯、前台、卫生间改造及坡道）、行李寄存服务及约 60 个地上/地下车位；无机场及区域班车，不可携宠。押金、行李寄存免费细则、停车费、加床及酒廊未公开，须提前确认。",
-      "summary_en": "IHG S1 pages confirm exact address (Maker Building 1, HSR Pearl Residential Area No. 99, HSR South Fourth Road, Urumqi 830026), phone +86-0991-5263333, 14:00 check-in, 12:00 check-out (late check-out available), and minimum age 18. Includes complimentary Chinese/Western breakfast buffet (07:30–10:30), accepts Visa, Mastercard, Amex, and China UnionPay, and offers connecting rooms on request, accessible rooms (ADA elevators, accessible desk, bathroom modifications, ramps), luggage storage, and ~60 on-site parking spaces. No airport or local shuttle; no pets. Deposit, free luggage storage terms, parking fees, extra-bed, and lounge policies require confirmation.",
+      "summary_zh": "洲际 IHG 官网确认：详细地址为乌鲁木齐高铁南四路 99 号高铁明珠小区创客大厦 1 号楼，电话 +86-0991-5263333；入住 14:00、退房 12:00（可申请延迟退房），最低入住年龄 18 岁。含免费中西自助早餐（开餐时间有冲突，10:30结束）；支持 Visa、Mastercard、Amex 与银联卡；提供连通房（按需）、无障碍客房（含无障碍电梯、前台、卫生间改造及坡道）、行李寄存服务及停车设施（车位数有冲突）；无机场及区域班车，不可携宠。押金、行李寄存免费细则、停车费、加床及酒廊未公开，须提前确认。分店列英语为接待语言，具体岗位及当班情况须另问。",
+      "summary_en": "IHG S1 pages confirm exact address (Maker Building 1, HSR Pearl Residential Area No. 99, HSR South Fourth Road, Urumqi 830026), phone +86-0991-5263333, 14:00 check-in, 12:00 check-out (late check-out available), and minimum age 18. Includes complimentary Chinese/Western breakfast buffet (conflicting start times, ends at 10:30), accepts Visa, Mastercard, Amex, and China UnionPay, and offers connecting rooms on request, accessible rooms (ADA elevators, accessible desk, bathroom modifications, ramps), luggage storage, and parking with conflicting space counts. No airport or local shuttle; no pets. Deposit, free luggage storage terms, parking fees, extra-bed, and lounge policies require confirmation. English is listed as a hotel language. Confirm staff and shift availability.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -1103,19 +1103,19 @@
       "actionable_steps_zh": [
         "无机场与区域班车，抵离地窝堡机场或乌鲁木齐高铁站请自行打车，向司机出示官网精确地址“高铁南四路 99 号高铁明珠小区创客大厦 1 号楼”。",
         "办理入住可使用 Visa、Mastercard、Amex 或银联卡，并提前致电 +86-0991-5263333 核实押金预授权、停车收费及行李寄存免费政策。",
-        "早餐时间为北京时间 07:30–10:30，如搭乘早班动车早于 07:30 离店，请在前一晚询问前台是否可安排打包简餐。",
+        "FAQ列08:00–10:30，餐饮页列07:30–10:30。赶早班前先确认开餐及打包安排。",
         "如需连通房或无障碍房，预订时直接备注并提前向酒店确认房态。"
       ],
       "actionable_steps_en": [
         "Arrange taxi or ride-hailing from URC Airport or Urumqi Station (no airport or local shuttle), using the exact address 'Maker Building 1, No. 99 HSR South Fourth Road'.",
         "Pay with Visa, Mastercard, Amex, or UnionPay, and call +86-0991-5263333 to verify deposit, parking fee, and luggage storage terms.",
-        "Note breakfast is served 07:30–10:30 Beijing Time; check with the front desk the night before if departing earlier for a morning train.",
+        "The FAQ lists 08:00–10:30, dining lists 07:30–10:30. Confirm before an early departure.",
         "Request connecting rooms or accessible rooms in advance, as connecting rooms are subject to availability."
       ],
       "pitfalls_or_warnings": [
         "不提供机场班车与区域短驳车；高铁片区楼宇较多，打车务必核对“创客大厦 1 号楼 / 高铁南四路 99 号”。",
-        "早餐 07:30 开餐（北京时间），赶早班高铁或早班机可能错过堂食时段。",
-        "IHG 官网虽列有约 60 个现场车位及行李寄存服务，但未明确标注是否免费，须到店前核实。"
+        "两页开餐时间有差异，请向前台核实。",
+        "车位数字存在差异，另问收费。"
       ],
       "structured_facts": {
         "main_place_id": "pl_urc_hie_urumqi_station",
@@ -1123,7 +1123,7 @@
         "hotel_name_en": "Holiday Inn Express Urumqi Station",
         "brand_group": "IHG Hotels & Resorts",
         "official_url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/urumqi/urcqi/hoteldetail",
-        "address_zh": "新疆维吾尔自治区乌鲁木齐市头屯河区经开区高铁片区（近乌鲁木齐站与万达广场）",
+        "address_zh": "新疆维吾尔自治区乌鲁木齐市高铁南四路99号高铁明珠小区创客大厦1号楼",
         "address_en": "Maker Building 1, HSR Pearl Residential Area No. 99, HSR South Fourth Road, Urumqi, Xinjiang, 830026, Mainland China",
         "phone": "+86-0991-5263333",
         "check_in_time": "14:00",
@@ -1150,11 +1150,11 @@
         "free_luggage_storage": null,
         "luggage_storage_notes": "IHG amenities page confirms storage space / luggage services available on-site, without stating complimentary/duration terms.",
         "family_extra_bed_policy": null,
-        "breakfast_policy": "Complimentary Chinese and Western buffet breakfast included with stay, served 07:30–10:30 per IHG dining page.",
+        "breakfast_policy": "免费早餐，FAQ列08:00–10:30，餐饮页列07:30–10:30。",
         "accessible_rooms": {
           "available": true,
           "features": [
-            "Accessible guest rooms with bathroom modifications",
+            "官方列1间无障碍客房，浴室配置须另核实",
             "ADA-compliant elevators",
             "Accessible registration desk",
             "Accessible parking spaces and ramps to hotel and restaurant"
@@ -1166,39 +1166,50 @@
           "name": null,
           "access_notes": null
         },
-        "parking_policy": "On-site outdoor and underground parking garage (~60 spaces total) with accessible spaces; IHG page does not explicitly specify free vs paid terms — confirm at check-in.",
+        "parking_policy": "设施说明列地下60位，设施总位及交通页列30位，核实供应和收费。",
         "pet_policy": "Pets not allowed on-site.",
-        "english_service_signal": true
+        "english_service_signal": null,
+        "english_scope": "language"
       },
       "sources": [
         {
           "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/urumqi/urcqi/hoteldetail",
-          "publisher": "IHG Hotels & Resorts",
+          "publisher": "IHG",
           "tier": "S1",
-          "excerpt": "Confirms exact address (Maker Building 1, HSR Pearl Residential Area No. 99, HSR South Fourth Road, Urumqi 830026), phone (+86-0991-5263333), free daily buffet breakfast, free Wi-Fi, on-site outdoor and underground parking."
+          "excerpt": "总览FAQ列免费早餐08:00–10:30及禁宠。"
         },
         {
           "url": "https://www.ihg.com/holidayinnexpress/hotels/cn/zh/urumqi/urcqi/hoteldetail/amenities",
-          "publisher": "IHG Hotels & Resorts",
+          "publisher": "IHG",
           "tier": "S1",
-          "excerpt": "Confirms 14:00 check-in / 12:00 check-out (late check-out available), min age 18, accepted cards (Amex, China UnionPay, MasterCard, Visa), ~60 parking spaces, no airport/local shuttle, luggage storage available, no pets, accessible rooms/ADA elevators/desk/ramps, connecting rooms on request."
+          "excerpt": "设施页列接待语言英语和停车数量冲突。"
         },
         {
           "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/urumqi/urcqi/hoteldetail/dining",
           "publisher": "IHG Hotels & Resorts",
           "tier": "S1",
           "excerpt": "Confirms complimentary Chinese and Western breakfast served 07:30–10:30."
+        },
+        {
+          "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/urumqi/urcqi/hoteldetail/directions",
+          "publisher": "IHG",
+          "tier": "S1",
+          "excerpt": "交通页列30车位及无机场和地区班车。"
         }
       ],
       "conflicts": [
-        "Main repo address_en is area-level ('High-Speed Rail District'), whereas IHG official hoteldetail specifies 'Maker Building 1, HSR Pearl Residential Area No. 99, HSR South Fourth Road, Urumqi, Xinjiang, 830026, Mainland China'."
+        "早餐开餐时间分别为07:30和08:00，结束均为10:30。",
+        "地下车位说明60个，另栏总数30个。"
       ],
       "needs_recheck_fields": [
         "deposit_preauth_policy",
         "free_luggage_storage",
         "family_extra_bed_policy",
         "executive_lounge",
-        "parking_policy.fee_terms"
+        "parking_policy.fee_terms",
+        "breakfast_policy",
+        "parking_policy.count",
+        "english_service_signal"
       ]
     },
     {
@@ -1216,8 +1227,8 @@
       "update_cadence": "quarterly",
       "title_zh": "乌鲁木齐希尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Hilton Urumqi — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "希尔顿官网确认：地址为米东区红光山路 1237 号，电话 +86 991 783 8888（邮箱 Urumqi.info@Hilton.com），入住 15:00、退房 12:00，最低入住年龄 18 岁；不提供机场班车（距地窝堡机场约 20 公里）。支持 Visa、Mastercard、Amex、银联、Diners Club、JCB 刷卡；设有行政酒廊、无障碍客房（如 Accessible King Guest Bedroom）、婴儿床、1 楼 U Cafe 付费自助早餐及住客免费自助停车（带充电桩，无代客泊车）；不提供可确认连通房。酒店允许携带 26 公斤以下宠物（须提前至少 24 小时通知），但官网宠物费存在 ¥30 与 ¥300 两处冲突表述，须提前核实。押金及免费行李寄存细则未公开。",
-      "summary_en": "Hilton S1 pages confirm 1237 Hongguang Hill Road, Midong District, Urumqi 830017, phone +86 991 783 8888 (Urumqi.info@Hilton.com), 15:00 check-in, 12:00 check-out, minimum age 18, and no airport shuttle (approx. 20 km from URC). Accepts Visa, Mastercard, Amex, UnionPay, Diners Club, and JCB. Features Executive Lounge, accessible rooms (Accessible King Guest Bedroom), cribs, paid buffet breakfast at U Cafe (1F), complimentary in-house self-parking with EV charging (no valet), and no confirmed connecting rooms. Pet-friendly up to 26 kg with 24h advance notice, though Hilton's page prints conflicting non-refundable pet fees (¥30 vs ¥300). Deposit and luggage storage policies require direct verification.",
+      "summary_zh": "希尔顿官网确认：地址为米东区红光山路 1237 号，电话 +86 991 783 8888（邮箱 Urumqi.info@Hilton.com），入住 15:00、退房 12:00，最低入住年龄 18 岁；不提供机场班车（距地窝堡机场约 20 公里）。支持 Visa、Mastercard、Amex、银联、Diners Club、JCB 刷卡；设有行政酒廊、无障碍客房（如 Accessible King Guest Bedroom）、婴儿床、1 楼 U Cafe 付费自助早餐及自助停车每日30元，总览另列住客免费（带充电桩，无代客泊车）；不提供可确认连通房。酒店允许携带 26 公斤以内宠物（须提前至少 24 小时通知），宠物费300元不可退。押金及免费行李寄存细则未公开。员工英语服务未确认。",
+      "summary_en": "Hilton S1 pages confirm 1237 Hongguang Hill Road, Midong District, Urumqi 830017, phone +86 991 783 8888 (Urumqi.info@Hilton.com), 15:00 check-in, 12:00 check-out, minimum age 18, and no airport shuttle (approx. 20 km from URC). Accepts Visa, Mastercard, Amex, UnionPay, Diners Club, and JCB. Features Executive Lounge, accessible rooms (Accessible King Guest Bedroom), cribs, paid buffet breakfast at U Cafe (1F), self-parking at CNY 30 daily with complimentary guest parking noted separately, EV charging (no valet), and no confirmed connecting rooms. Pet-friendly up to 26 kg with 24h advance notice, with a CNY 300 non-refundable pet fee. Deposit and luggage storage policies require direct verification. Staff English is unconfirmed.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -1231,19 +1242,18 @@
       "actionable_steps_zh": [
         "酒店位于米东区红光山片区且无机场班车，从地窝堡机场（约 20 公里）或市区往返请自行安排打车/包车。",
         "入住支持 6 种主流卡种（Visa/Mastercard/Amex/Diners/JCB/银联），行前致电 +86 991 783 8888 或致信 Urumqi.info@Hilton.com 确认押金、行李寄存与加床政策。",
-        "如携宠物入住，须提前至少 24 小时通知酒店，并当面/邮件核对实际一次性宠物费（官网存在 ¥30 与 ¥300 矛盾标注）。",
+        "如携宠物入住，须提前至少 24 小时通知酒店，宠物费300元不可退。",
         "家庭同行需注意官网标示无连通房；如需无障碍大床房或行政酒廊礼遇，预订时选择对应房型。"
       ],
       "actionable_steps_en": [
         "Arrange taxi or private car from URC Airport (approx. 20 km), as no airport shuttle is provided.",
         "Bring an accepted international card (Visa, Mastercard, Amex, Diners Club, JCB, or UnionPay) and verify deposit, luggage storage, and rollaway terms via +86 991 783 8888 or Urumqi.info@Hilton.com.",
-        "If traveling with a pet (up to 26 kg), give at least 24 hours advance notice and confirm the exact non-refundable fee due to the ¥30 vs ¥300 discrepancy on Hilton's page.",
+        "If traveling with a pet (up to 26 kg), give at least 24 hours advance notice and check the CNY 300 non-refundable fee.",
         "Note confirmed connecting rooms are unavailable; book Accessible King Guest Bedroom or Executive rooms directly when needed."
       ],
       "pitfalls_or_warnings": [
-        "官网宠物政策同一页面出现 ¥30.00 与 ¥300.00 两种不可退费用表述，携宠入住前务必书面核实。",
-        "不提供可确认连通房，也不提供机场班车与代客泊车。",
-        "主库原记录 official_url 为日文定位子页（/ja/.../hotel-location/），预订与条款查询应以英文主站为准。"
+        "停车日价30元，官网另列住客免费，核实适用条件。",
+        "不提供可确认连通房，也不提供机场班车与代客泊车。"
       ],
       "structured_facts": {
         "main_place_id": "pl_urc_hilton_urumqi",
@@ -1293,33 +1303,34 @@
           "name": "Executive Lounge",
           "access_notes": "Executive Lounge available on-site per Hilton hotel-info; confirm eligible room categories, Hilton Honors access, and hours at check-in."
         },
-        "parking_policy": "Self-parking listed at ¥30.00/day and complimentary for in-house guests; valet parking not available; EV charging available on-site.",
-        "pet_policy": "Pets allowed (max weight 26 kg / medium size; at least 24 hours advance notice requested; rooms include dog bed, bowls, scooper, waste bags). Note Hilton page shows conflicting non-refundable fee text (¥30.00 vs ¥300.00) — confirm exact fee directly.",
-        "english_service_signal": true
+        "parking_policy": "自助停车每日30元，住客免费说明另列，核实适用条件。无代客泊车，设充电桩。",
+        "pet_policy": "Pets up to 26 kg. Give at least 24 hours notice. Non-refundable fee CNY 300.",
+        "english_service_signal": null,
+        "english_scope": "unspecified"
       },
       "sources": [
         {
           "url": "https://www.hilton.com/en/hotels/urchhhi-hilton-urumqi/",
-          "publisher": "Hilton",
+          "publisher": "希尔顿",
           "tier": "S1",
-          "excerpt": "Confirms address (1237 Hongguang Hill Road, Midong District, Urumqi 830017), phone (+86 991 783 8888), email (Urumqi.info@Hilton.com), 15:00 check-in / 12:00 check-out, no airport shuttle (20 km to URC), accessible rooms (Accessible King Guest Bedroom), pet policy (max 26 kg, 24h notice, conflicting ¥30/¥300 fee text)."
+          "excerpt": "总览列每日停车费30元及住客免费说明、宠物费300元。"
         },
         {
           "url": "https://www.hilton.com/en/hotels/urchhhi-hilton-urumqi/hotel-info/",
-          "publisher": "Hilton",
+          "publisher": "希尔顿",
           "tier": "S1",
-          "excerpt": "Confirms min age 18, accepted cards (Visa, MasterCard, Amex, UnionPay, Diners Club, JCB), no confirmed connecting rooms, cribs available, Executive Lounge, paid buffet breakfast at U Cafe, self-parking free for in-house guests (¥30/day listed), EV charging, no valet."
+          "excerpt": "政策页列停车、宠物费、重量和通知要求。"
         }
       ],
       "conflicts": [
-        "Main repo official_url uses a Japanese locale subpage (/ja/hotels/urchhhi-hilton-urumqi/hotel-location/); canonical English official URL is https://www.hilton.com/en/hotels/urchhhi-hilton-urumqi/.",
-        "Hilton's pet policy text displays two conflicting non-refundable fee figures (¥30.00 vs ¥300.00); confirm exact fee directly with the hotel."
+        "停车日价30元与住客免费说明同时列出。"
       ],
       "needs_recheck_fields": [
         "deposit_preauth_policy",
         "free_luggage_storage",
         "family_extra_bed_policy.rollaway_terms",
-        "pet_policy.exact_fee"
+        "parking_policy.guest_terms",
+        "english_service_signal"
       ]
     },
     {
@@ -1575,8 +1586,8 @@
       "update_cadence": "quarterly",
       "title_zh": "喀什古城voco酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "voco Kashgar Ancient Town — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "洲际 IHG 官网（directions / accessibility / hotel-offers）确认：登记地址为喀什市天南路 105 号（邮编 844000，近喀什古城），退房时间 12:00；不提供喀什徕宁国际机场（KHG）班车及区域班车；提供现场免费每日自助停车及无障碍配套选项。官网未在检索页面公开本地前台直拨电话、标准入住时间、最低入住年龄、外卡网络、押金、行李寄存、早餐、家庭加床、连通房、行政酒廊及宠物政策，须通过 IHG 官方渠道提前核实。",
-      "summary_en": "IHG S1 pages (directions, accessibility, hotel-offers) confirm No. 105 Tiannan Road, Kashgar 844000 (near Kashgar Ancient Town), 12:00 check-out, no airport shuttle to/from Kashgar Laining International Airport (KHG), no local area shuttle, complimentary daily on-site self-parking, and accessibility options. Local direct phone, check-in time, minimum age, foreign card networks, deposit, luggage storage, breakfast, extra-bed, exact accessible-room specs, connecting rooms, lounge, and pet policies are not confirmed on retrieved S1 pages and require direct verification.",
+      "summary_zh": "IHG列天南路105号，14:00入住、12:00退房，前台+86-0998-6855888。无机场或区域班车，免费自助停车场在场外，列130个车位。提供连通房、4间无障碍房及七种支付卡。宠物细则只允许导盲犬和服务动物，须先核实。员工英语服务未确认。",
+      "summary_en": "IHG lists No. 105 Tiannan Road, check-in 14:00, check-out 12:00 and front desk +86-0998-6855888. No airport or local shuttle. Free self-parking is off-site with 130 spaces. Connecting rooms, four accessible rooms and seven card networks are listed. The detailed policy limits animals to guide dogs and service animals. Confirm before travel. Staff English is unconfirmed.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -1589,20 +1600,19 @@
       },
       "actionable_steps_zh": [
         "无喀什机场与区域班车，抵离 KHG 机场请直接安排出租车或网约车。",
-        "由于 IHG 不同子页存在“天南路 105 号”与“Ordaxik Road”两处道路名称表述，到店前务必通过 IHG 官方预订确认单或客服核对准确落客点及本地直拨电话。",
-        "预订前通过 IHG 官网或 App 核实当日标准入住时间、含早方案、外卡刷卡（Visa/Mastercard/Amex）、押金及免费行李寄存政策。",
-        "如有无障碍客房、连通房或家庭加床需求，须提前向酒店书面确认具体房型规格。"
+        "按天南路105号核对落客点，电话+86-0998-6855888。",
+        "向酒店询问最低年龄、早餐、押金及寄存。",
+        "提前申请无障碍房或连通房，确认房态及规格。"
       ],
       "actionable_steps_en": [
         "Arrange taxi or ride-hailing from Kashgar Laining International Airport (KHG), as no airport or local shuttle is offered.",
-        "Verify the exact taxi drop-off address and local front-desk phone via your IHG booking confirmation, noting that IHG subpages show both 'No. 105 Tiannan Road' and 'Ordaxik Road'.",
-        "Confirm check-in time, breakfast inclusion, foreign credit card acceptance, deposit, and luggage storage directly through IHG channels before arrival.",
-        "Request written confirmation of accessible room bathroom specs, connecting rooms, and extra-bed rules if required."
+        "Confirm drop-off at No. 105 Tiannan Road by phone at +86-0998-6855888.",
+        "Ask about minimum age, breakfast, deposits and luggage storage.",
+        "Request accessible or connecting rooms and confirm features."
       ],
       "pitfalls_or_warnings": [
-        "IHG 官网不同子页地址不一致：directions 页为 No. 105 Tiannan Road，hotel-offers 页为 Ordaxik Road，抵店前务必确认准确位置。",
-        "官网公开实操字段较少（入住时间、本地电话、外卡、押金、早餐、宠物均未公开），外宾行前须通过 IHG 官方渠道逐项确认。",
-        "主库原记录 official_url 指向 /rooms 子页，规范主页应为 https://www.ihg.com/voco/hotels/us/en/kashgar/khgst/hoteldetail。"
+        "停车为场外自助。",
+        "宠物总览称欢迎宠物，细则仅允导盲犬和服务动物，另列1000元损坏押金，适用条件须确认。"
       ],
       "structured_facts": {
         "main_place_id": "pl_khg_voco_kashgar",
@@ -1610,10 +1620,10 @@
         "hotel_name_en": "voco Kashgar Ancient Town",
         "brand_group": "IHG Hotels & Resorts",
         "official_url": "https://www.ihg.com/voco/hotels/us/en/kashgar/khgst/hoteldetail",
-        "address_zh": "新疆维吾尔自治区喀什地区喀什市喀什古城核心周边片区",
+        "address_zh": "新疆维吾尔自治区喀什地区喀什市天南路105号",
         "address_en": "No. 105 Tiannan Road, Kashgar, Xinjiang, 844000, Mainland China",
-        "phone": null,
-        "check_in_time": null,
+        "phone": "+86-0998-6855888",
+        "check_in_time": "14:00",
         "check_out_time": "12:00",
         "min_check_in_age": null,
         "airport_hsr_shuttle": {
@@ -1625,11 +1635,16 @@
           "notes": "IHG directions page confirms neither airport shuttle to/from KHG nor local area shuttle is available."
         },
         "foreign_cards_accepted": {
-          "visa": null,
-          "mastercard": null,
-          "amex": null,
-          "other_cards": null,
-          "notes": null
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China Union Pay",
+            "Diners Club",
+            "Discover",
+            "JCB"
+          ],
+          "notes": "IHG amenities"
         },
         "deposit_preauth_policy": null,
         "free_luggage_storage": null,
@@ -1637,58 +1652,56 @@
         "family_extra_bed_policy": null,
         "breakfast_policy": null,
         "accessible_rooms": {
-          "available": null,
+          "available": true,
           "features": [
-            "IHG official accessibility page confirms dedicated accessibility options exist, but exact accessible room inventory and bathroom specifications require direct verification"
+            "4间无障碍客房，具体配置需核实"
           ]
         },
-        "connecting_rooms": null,
+        "connecting_rooms": true,
         "executive_lounge": {
           "available": null,
           "name": null,
           "access_notes": null
         },
-        "parking_policy": "Complimentary daily on-site self-parking per IHG directions page.",
-        "pet_policy": null,
-        "english_service_signal": true
+        "parking_policy": "免费每日场外自助停车，列130位。",
+        "pet_policy": "细则仅允许导盲犬和服务动物，损坏押金1000元是否适用另核实。",
+        "english_service_signal": null,
+        "english_scope": "unspecified"
       },
       "sources": [
         {
           "url": "https://www.ihg.com/voco/hotels/us/en/kashgar/khgst/hoteldetail/directions",
-          "publisher": "IHG Hotels & Resorts",
+          "publisher": "IHG",
           "tier": "S1",
-          "excerpt": "Confirms address (No. 105 Tiannan Road, Kashgar 844000), 12:00 PM check-out, complimentary daily on-site self-parking, no airport shuttle to/from KHG, and no local area shuttle."
+          "excerpt": "交通页列天南路105号、电话、入住退房及场外停车。"
         },
         {
-          "url": "https://www.ihg.com/voco/hotels/tw/zh/kashgar/khgst/hoteldetail/accessibility",
-          "publisher": "IHG Hotels & Resorts",
+          "url": "https://www.ihg.com/voco/hotels/us/en/kashgar/khgst/hoteldetail/amenities",
+          "publisher": "IHG",
           "tier": "S1",
-          "excerpt": "Confirms dedicated accessibility options are provided at voco Kashgar Ancient Town."
+          "excerpt": "设施页列卡种、连通房、4间无障碍房及宠物政策。"
         },
         {
-          "url": "https://www.ihg.com/voco/hotels/us/en/kashgar/khgst/hoteldetail/hotel-offers",
-          "publisher": "IHG Hotels & Resorts",
+          "url": "https://www.ihg.com/voco/hotels/us/en/kashgar/khgst/hoteldetail",
+          "publisher": "IHG",
           "tier": "S1",
-          "excerpt": "Lists alternate road reference 'Ordaxik Road, Kashgar, Xinjiang' near Kashgar Old City and IHG customer service line."
+          "excerpt": "总览宠物问答与详细限制存在冲突。"
         }
       ],
       "conflicts": [
-        "Main repo official_url links to subpage (/hoteldetail/rooms); canonical property URL is https://www.ihg.com/voco/hotels/us/en/kashgar/khgst/hoteldetail.",
-        "IHG directions page lists 'No. 105 Tiannan Road, Kashgar, Mainland China, 844000', whereas IHG hotel-offers copy references 'Ordaxik Road, Kashgar' — verify exact drop-off address with hotel before arrival."
+        "宠物总览和细则表述不同，须向酒店核实。",
+        "原记录提及Ordaxik Road，当前交通和总览均列天南路105号，落客点另核实。"
       ],
       "needs_recheck_fields": [
-        "phone",
-        "check_in_time",
         "min_check_in_age",
-        "foreign_cards_accepted",
         "deposit_preauth_policy",
         "free_luggage_storage",
         "family_extra_bed_policy",
         "breakfast_policy",
-        "accessible_rooms",
-        "connecting_rooms",
         "executive_lounge",
-        "pet_policy"
+        "pet_policy",
+        "animal_deposit",
+        "english_service_signal"
       ]
     },
     {
@@ -1944,8 +1957,8 @@
       "update_cadence": "quarterly",
       "title_zh": "伊宁万豪万枫酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Fairfield by Marriott Yining — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "万豪官网 overview 确认：详细地址为伊宁市深圳路 449 号（邮编 835000），入住 15:00、退房 12:00；含万枫餐厅免费早餐（含本地/清真风味选项）、免费现场停车、自助洗衣区及 100% 无烟环境，不可携宠；配备完善的行动无障碍设施与客房（无障碍淋浴/转运淋浴、手持花洒、防滑扶手、轮椅高度坐便器、无障碍台盆、低位插座/门锁、拨杆门把及视觉猫眼，公区出入口/餐厅/健身房均无障碍）。前台直拨电话、最低入住年龄、机场接驳、外卡卡种、押金、行李寄存、加床、连通房及行政酒廊未在万豪官网检索内容中确认，须提前通过万豪官方渠道核实。",
-      "summary_en": "Marriott S1 overview confirms exact address No. 449 Shenzhen Road, Yining 835000, 15:00 check-in, 12:00 check-out, complimentary breakfast at Fairfield Restaurant (noting local/halal options), complimentary on-site parking, self-service laundry, 100% smoke-free environment, no pets, and comprehensive mobility-accessible rooms and public spaces (roll-in/transfer showers, grab rails, wheelchair-height toilets, accessible vanities, lowered outlets/deadbolts, lever handles, visual viewports). Direct phone, minimum age, airport shuttle, foreign card networks, deposit, luggage storage, extra-bed, connecting rooms, and lounge policies are not verified on retrieved S1 pages and must be confirmed directly.",
+      "summary_zh": "万豪官网 overview 确认：详细地址为伊宁市深圳路 449 号（邮编 835000），入住 15:00、退房 12:00；FAQ明确不提供免费早餐或机场班车、免费现场停车、自助洗衣区及 100% 无烟环境，不可携宠；配备完善的行动无障碍设施与客房（无障碍淋浴/转运淋浴、手持花洒、防滑扶手、轮椅高度坐便器、无障碍台盆、低位插座/门锁、拨杆门把及视觉猫眼，公区出入口/餐厅/健身房均无障碍）。员工可用中英文，入住年龄18岁，酒店电话+86 0999-8166668，提供行李寄存。外卡卡种、押金、寄存收费、加床、连通房及行政酒廊未在万豪官网检索内容中确认，须提前通过万豪官方渠道核实。",
+      "summary_en": "Marriott S1 overview confirms exact address No. 449 Shenzhen Road, Yining 835000, 15:00 check-in, 12:00 check-out, no free breakfast or airport shuttle per the FAQ, complimentary on-site parking, self-service laundry, 100% smoke-free environment, no pets, and comprehensive mobility-accessible rooms and public spaces (roll-in/transfer showers, grab rails, wheelchair-height toilets, accessible vanities, lowered outlets/deadbolts, lever handles, visual viewports). Staff speak Chinese and English. Minimum check-in age is 18. Call +86 0999-8166668. Luggage storage is available. foreign card networks, deposit, storage fees, extra-bed, connecting rooms, and lounge policies are not verified on retrieved S1 pages and must be confirmed directly.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -1958,20 +1971,20 @@
       },
       "actionable_steps_zh": [
         "抵店导航与打车请使用万豪官网精确地址“伊宁市深圳路 449 号”。",
-        "预订后通过万豪 Bonvoy App 或客服确认当地前台直拨电话、机场/火车站接驳政策、外卡刷卡（Visa/Mastercard/Amex）及押金预授权标准。",
+        "酒店无伊宁机场班车，另安排交通。致电酒店确认外卡、押金及寄存收费。",
         "行动不便旅客可直接通过万豪官网预订无障碍房型（具备无障碍淋浴、扶手及全公区无障碍通道）。",
-        "入住含免费早餐及自助洗衣区，伊犁环线长途自驾可享免费现场停车。"
+        "有自助洗衣和免费现场停车。早餐费用及清真要求请另核实。"
       ],
       "actionable_steps_en": [
         "Use the verified Marriott address 'No. 449 Shenzhen Road, Yining' for taxi or navigation.",
-        "Use the Marriott Bonvoy app or Marriott reservations to confirm the direct hotel phone, airport shuttle availability, foreign credit card networks, deposit, and luggage storage before arrival.",
+        "Arrange transport separately as there is no Yining Airport shuttle. Confirm card networks, deposit and storage fees.",
         "Book mobility-accessible rooms directly on Marriott.com if roll-in/transfer showers and bathroom grab rails are needed.",
-        "Make use of complimentary breakfast, free on-site parking, and self-service laundry during Ili valley itineraries."
+        "Self-service laundry and free parking are available. Verify breakfast prices and halal requirements separately."
       ],
       "pitfalls_or_warnings": [
-        "万豪官网未明确是否有机场班车及外卡具体卡种，抵达伊宁前务必核实并备妥移动支付与当地打车方案。",
-        "酒店为 100% 无烟酒店且不可携宠。",
-        "主库原记录 official_url 指向 /rooms/ 子页，规范主页应为 https://www.marriott.com/en-us/hotels/yinfi-fairfield-yining/overview/。"
+        "官网标题与FAQ对免费早餐表述不一致，按分店FAQ先确认收费。",
+        "不可携宠，服务动物按官网说明可入住。",
+        "支持信用卡，具体卡种请向酒店确认。"
       ],
       "structured_facts": {
         "main_place_id": "pl_yn_fairfield_yining",
@@ -1979,32 +1992,32 @@
         "hotel_name_en": "Fairfield by Marriott Yining",
         "brand_group": "Marriott International",
         "official_url": "https://www.marriott.com/en-us/hotels/yinfi-fairfield-yining/overview/",
-        "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市深圳北路片区",
-        "address_en": "No. 449 Shenzhen Road, Yining, Xinjiang, China, 835000",
-        "phone": null,
+        "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市经济开发区深圳路449号",
+        "address_en": "No. 449 Shenzhen Road, Economic Development Zone, Yining, Xinjiang, China, 835000",
+        "phone": "+86 0999-8166668",
         "check_in_time": "15:00",
         "check_out_time": "12:00",
-        "min_check_in_age": null,
+        "min_check_in_age": 18,
         "airport_hsr_shuttle": {
-          "offered": null,
-          "type": null,
-          "hubs_and_terminals": null,
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Yining Airport (YIN)",
           "advance_booking_notice": null,
           "fee_summary": null,
-          "notes": null
+          "notes": "No hotel shuttle to Yining Airport."
         },
         "foreign_cards_accepted": {
           "visa": null,
           "mastercard": null,
           "amex": null,
           "other_cards": null,
-          "notes": null
+          "notes": "Credit cards accepted. Confirm card networks."
         },
         "deposit_preauth_policy": null,
         "free_luggage_storage": null,
-        "luggage_storage_notes": null,
+        "luggage_storage_notes": "Security monitored luggage storage listed. Confirm fees.",
         "family_extra_bed_policy": null,
-        "breakfast_policy": "Complimentary breakfast served at Fairfield Restaurant (with local/halal selections noted on Marriott official page).",
+        "breakfast_policy": "FAQ明确不提供免费早餐，另核实收费与餐食。",
         "accessible_rooms": {
           "available": true,
           "features": [
@@ -2023,31 +2036,28 @@
           "access_notes": null
         },
         "parking_policy": "Complimentary on-site parking.",
-        "pet_policy": "Pets not allowed.",
+        "pet_policy": "Pets not allowed. Service animals welcome without fee or documentation.",
         "english_service_signal": true
       },
       "sources": [
         {
           "url": "https://www.marriott.com/en-us/hotels/yinfi-fairfield-yining/overview/",
-          "publisher": "Marriott International",
+          "publisher": "万豪伊宁万枫",
           "tier": "S1",
-          "excerpt": "Confirms address (No. 449 Shenzhen Road, Yining 835000), 15:00 check-in / 12:00 check-out, complimentary breakfast at Fairfield Restaurant (with local/halal selections), free on-site parking, 100% smoke-free, pets not allowed, self-service laundry, and full mobility-accessible room and public-area features."
+          "excerpt": "总览列深圳路449号、电话、年龄、员工中英语种及寄存；FAQ称无免费早餐或伊宁机场班车。"
         }
       ],
       "conflicts": [
-        "Main repo official_url points to subpage (/rooms/); canonical property URL is https://www.marriott.com/en-us/hotels/yinfi-fairfield-yining/overview/.",
-        "Main repo address_en is area-level ('Shenzhen North Road area'), whereas Marriott official overview provides 'No. 449 Shenzhen Road, Yining, Xinjiang, China, 835000'."
+        "官方标题写免费早餐，分店FAQ明确否定，以具体问答为准，核实所订房价。"
       ],
       "needs_recheck_fields": [
-        "phone",
-        "min_check_in_age",
-        "airport_hsr_shuttle",
         "foreign_cards_accepted",
         "deposit_preauth_policy",
         "free_luggage_storage",
         "family_extra_bed_policy",
         "connecting_rooms",
-        "executive_lounge"
+        "executive_lounge",
+        "breakfast_policy"
       ]
     },
     {

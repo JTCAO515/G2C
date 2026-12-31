@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave249-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t249.transport.lost_ticket",
+      "domain": "transport",
+      "subtopic": "ferry_tickets",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "实名船票丢了，能否免费补办",
+      "title_en": "Replacing a lost named ferry ticket",
+      "summary_zh": "交通运输部水路实名制规定第五条列乘船人遗失实名船票，经核实身份后经营者或受托售票单位应免费补办。取票及登船查验须出示乘船人有效身份证件原件。",
+      "summary_en": "Under article 5, the ferry operator or authorised seller must replace a lost named ticket free of charge after identity verification. Bring the traveller’s original valid ID for collection and boarding.",
+      "applicability": {
+        "who": "实名船票旅客",
+        "when": "实名船票丢了，能否免费补办",
+        "conditions": [
+          "交通运输部水路实名制规定第五条列乘船人遗失实名船票，经核实身份后经营者或受托售票单位应免费补办"
+        ],
+        "limitations": [
+          "仅适用实名制航线，不保证仅凭照片补票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向承运人或受托售票点说明遗失",
+        "出示本人有效证件原件核验"
+      ],
+      "actionable_steps_en": [
+        "Report the loss to the operator or authorised seller",
+        "Present your original valid ID"
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用实名制航线，不保证仅凭照片补票"
+      ],
+      "structured_facts": {
+        "scope": "交通运输部水路实名制规定第五条列乘船人遗失实名船票，经核实身份后经营者或受托售票单位应免费补办",
+        "rule": "取票及登船查验须出示乘船人有效身份证件原件",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633460.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "交通运输部水路实名制规定第五条列乘船人遗失实名船票，经核实身份后经营者或受托售票单位应免费补办。取票及登船查验须出示乘船人有效身份证件原件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "实名船票",
+        "遗失补票",
+        "水路客运"
+      ]
+    },
+    {
+      "id": "cdx_t249.transport.child_ferry",
+      "domain": "transport",
+      "subtopic": "ferry_tickets",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "实名船班免费儿童也需要票吗",
+      "title_en": "Free child tickets on named ferry services",
+      "summary_zh": "水路实名制规定第五条要求符合免费乘船条件的儿童凭有效证件原件申领免费实名船票。第六条要求登船核验票、人、证一致。",
+      "summary_en": "Article 5 requires eligible children to obtain a free named ticket using original valid ID. Article 6 requires the ticket, passenger and identification to match at boarding.",
+      "applicability": {
+        "who": "实名船票旅客",
+        "when": "实名船班免费儿童也需要票吗",
+        "conditions": [
+          "水路实名制规定第五条要求符合免费乘船条件的儿童凭有效证件原件申领免费实名船票"
+        ],
+        "limitations": [
+          "不推定任何年龄自动免费，具体证件向承运人核对"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向承运人核实儿童免费资格",
+        "按售票方要求为儿童办理实名票"
+      ],
+      "actionable_steps_en": [
+        "Check the child’s eligibility with the operator",
+        "Obtain the child’s named ticket before boarding"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定任何年龄自动免费，具体证件向承运人核对"
+      ],
+      "structured_facts": {
+        "scope": "水路实名制规定第五条要求符合免费乘船条件的儿童凭有效证件原件申领免费实名船票",
+        "rule": "第六条要求登船核验票、人、证一致",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633460.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "水路实名制规定第五条要求符合免费乘船条件的儿童凭有效证件原件申领免费实名船票。第六条要求登船核验票、人、证一致。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "实名船票",
+        "儿童",
+        "免费乘船"
+      ]
+    }
+  ]
+}

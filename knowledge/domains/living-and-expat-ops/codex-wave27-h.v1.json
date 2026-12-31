@@ -1,0 +1,893 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave27-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h28.living_and_expat_ops.wangjing-late",
+      "domain": "living_and_expat_ops",
+      "subtopic": "wangjing_late",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京望京凯悦酒店｜凌晨到店与次日下午房晚",
+      "title_en": "Hyatt Regency Beijing Wangjing — After midnight or early for the next booking",
+      "summary_zh": "前台全天，明确可午夜后办理。常规15点入住、12点退房，早到看房态，礼宾可免费寄存入住前和退房后行李。",
+      "summary_en": "The 24-hour desk accepts arrivals after midnight. Standard times are 15:00 and noon. Early check-in depends on availability. Concierge storage is free before check-in and after checkout.",
+      "applicability": {
+        "who": "夜间抵达或提前寄送物品的住客",
+        "when": "出发前及到店时",
+        "conditions": [
+          "北京望京凯悦酒店的具体订单"
+        ],
+        "limitations": [
+          "只订到达日的房间，凌晨拿房须另确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单上的首夜和实际抵达日期。",
+        "若凌晨抵达当天才起订，先问能否早入或寄存。"
+      ],
+      "actionable_steps_en": [
+        "Check the first booked night against your arrival date.",
+        "For a booking starting that day, request early access or storage."
+      ],
+      "pitfalls_or_warnings": [
+        "只订到达日的房间，凌晨拿房须另确认。"
+      ],
+      "structured_facts": {
+        "name_zh": "北京望京凯悦酒店",
+        "name_en": "Hyatt Regency Beijing Wangjing",
+        "scope": "property",
+        "check_in": "15:00",
+        "check_out": "12:00",
+        "storage": "free concierge"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/nayrw-hyatt-regency-beijing-wangjing/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "前台全天，明确可午夜后办理。常规15点入住、12点退房，早到看房态，礼宾可免费寄存入住前和退房后行李。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/zh-CN/nayrw-hyatt-regency-beijing-wangjing",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名与地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "check_in",
+        "check_out",
+        "storage"
+      ],
+      "tags": [
+        "北京望京凯悦酒店",
+        "Hyatt Regency Beijing Wangjing"
+      ]
+    },
+    {
+      "id": "cdx_h28.living_and_expat_ops.shiyuan-regency",
+      "domain": "living_and_expat_ops",
+      "subtopic": "shiyuan_regency",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京世园凯悦酒店｜延庆晚到后能否多睡一会",
+      "title_en": "Hyatt Regency Beijing Shiyuan — Late arrival and a later departure",
+      "summary_zh": "可午夜后办入住，标准15点起、12点前退。早入住看房态，延退由前台现场答复，旺日更难安排。",
+      "summary_en": "Check-in after midnight is available. The usual window starts at 15:00 and ends at noon on checkout day. Early entry depends on rooms and late departure on the desk’s decision, especially at peaks.",
+      "applicability": {
+        "who": "夜间抵达或提前寄送物品的住客",
+        "when": "出发前及到店时",
+        "conditions": [
+          "北京世园凯悦酒店的具体订单"
+        ],
+        "limitations": [
+          "晚到不会自动延长退房时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单上的首夜和实际抵达日期。",
+        "按订单离店日申请延退。"
+      ],
+      "actionable_steps_en": [
+        "Check the first booked night against your arrival date.",
+        "Request an extension for the booked departure date."
+      ],
+      "pitfalls_or_warnings": [
+        "晚到不会自动延长退房时刻。"
+      ],
+      "structured_facts": {
+        "name_zh": "北京世园凯悦酒店",
+        "name_en": "Hyatt Regency Beijing Shiyuan",
+        "scope": "property",
+        "desk": "24h",
+        "checkout": "12:00",
+        "extension": "on-site decision"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/nayrs-hyatt-regency-beijing-shiyuan/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "可午夜后办入住，标准15点起、12点前退。早入住看房态，延退由前台现场答复，旺日更难安排。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/zh-CN/nayrs-hyatt-regency-beijing-shiyuan",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名与地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "desk",
+        "checkout",
+        "extension"
+      ],
+      "tags": [
+        "北京世园凯悦酒店",
+        "Hyatt Regency Beijing Shiyuan"
+      ]
+    },
+    {
+      "id": "cdx_h28.living_and_expat_ops.wuzhen-holiday",
+      "domain": "living_and_expat_ops",
+      "subtopic": "wuzhen_holiday",
+      "cities": [
+        "jiaxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "阿丽拉乌镇｜假日午夜到，次日能延退吗",
+      "title_en": "Alila Wuzhen — Holiday arrival after midnight",
+      "summary_zh": "前台全天可办理午夜后入住。假日及旺期不能延退，平日按离店当日房态；另提供行李寄存。",
+      "summary_en": "The 24-hour desk accepts check-in after midnight. Late checkout is unavailable on holidays and peak dates. On regular dates it depends on availability that day. Storage is offered.",
+      "applicability": {
+        "who": "夜间抵达或提前寄送物品的住客",
+        "when": "出发前及到店时",
+        "conditions": [
+          "阿丽拉乌镇的具体订单"
+        ],
+        "limitations": [
+          "假日延退限制独立于办理入住时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单上的首夜和实际抵达日期。",
+        "按离店日期核对旺期，需多留时先问寄存。"
+      ],
+      "actionable_steps_en": [
+        "Check the first booked night against your arrival date.",
+        "Check peak status for departure day and ask about storage."
+      ],
+      "pitfalls_or_warnings": [
+        "假日延退限制独立于办理入住时间。"
+      ],
+      "structured_facts": {
+        "name_zh": "阿丽拉乌镇",
+        "name_en": "Alila Wuzhen",
+        "scope": "property",
+        "late_checkout_peak": false,
+        "storage": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/alila-hotels-and-resorts/en-US/hghaw-alila-wuzhen/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "前台全天可办理午夜后入住。假日及旺期不能延退，平日按离店当日房态；另提供行李寄存。"
+        },
+        {
+          "url": "https://www.hyatt.com/alila-hotels-and-resorts/zh-CN/hghaw-alila-wuzhen",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名与地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "late_checkout_peak",
+        "storage"
+      ],
+      "tags": [
+        "阿丽拉乌镇",
+        "Alila Wuzhen"
+      ]
+    },
+    {
+      "id": "cdx_h28.living_and_expat_ops.deqing-rack",
+      "domain": "living_and_expat_ops",
+      "subtopic": "deqing_rack",
+      "cities": [
+        "huzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "德清凯悦嘉轩酒店｜寄件和夜间外卖去哪里",
+      "title_en": "Hyatt Place Deqing — Packages and late takeaway",
+      "summary_zh": "酒店可在抵达前代收包裹，写预订姓名和日期。外卖统一到酒店外卖架自取。全天前台可办午夜后入住。",
+      "summary_en": "Label advance parcels with the reservation name and date. Collect takeaway from the hotel rack. The 24-hour desk accepts check-ins after midnight.",
+      "applicability": {
+        "who": "夜间抵达或提前寄送物品的住客",
+        "when": "出发前及到店时",
+        "conditions": [
+          "德清凯悦嘉轩酒店的具体订单"
+        ],
+        "limitations": [
+          "未列通宵供餐或柜架保管时长。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "包裹写预订姓名和日期，向前台问具体领取点。",
+        "外卖到酒店外卖架自取，先核实架位和送达时间。"
+      ],
+      "actionable_steps_en": [
+        "Label the parcel with your booking name and date. Ask the front desk where to collect it.",
+        "Pick up food at the hotel takeaway rack. Confirm the location and delivery time."
+      ],
+      "pitfalls_or_warnings": [
+        "未列通宵供餐或柜架保管时长。"
+      ],
+      "structured_facts": {
+        "name_zh": "德清凯悦嘉轩酒店",
+        "name_en": "Hyatt Place Deqing",
+        "scope": "property",
+        "parcel": [
+          "name",
+          "date"
+        ],
+        "takeaway": "rack",
+        "desk": "24h"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-place/en-US/hghzm-hyatt-place-deqing/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "酒店可在抵达前代收包裹，写预订姓名和日期。外卖统一到酒店外卖架自取。全天前台可办午夜后入住。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-place/zh-CN/hghzm-hyatt-place-deqing",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名与地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "parcel",
+        "takeaway",
+        "desk"
+      ],
+      "tags": [
+        "德清凯悦嘉轩酒店",
+        "Hyatt Place Deqing"
+      ]
+    },
+    {
+      "id": "cdx_h28.living_and_expat_ops.nanhu-express",
+      "domain": "living_and_expat_ops",
+      "subtopic": "nanhu_express",
+      "cities": [
+        "jiaxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "嘉兴南湖凯悦酒店｜凌晨到店后赶早车",
+      "title_en": "Hyatt Regency Jiaxing Nanhu — Early departure after a late arrival",
+      "summary_zh": "午夜后仍能办理，常规15点入住、12点前退房。设快速退房，另可寄存入住前或退房后的行李。",
+      "summary_en": "The desk accepts arrivals after midnight. Standard times are 15:00 and noon. Express checkout and luggage storage before or after the stay are available.",
+      "applicability": {
+        "who": "夜间抵达或提前寄送物品的住客",
+        "when": "出发前及到店时",
+        "conditions": [
+          "嘉兴南湖凯悦酒店的具体订单"
+        ],
+        "limitations": [
+          "快速退房未列自动结清或寄存截止时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单上的首夜和实际抵达日期。",
+        "抵达时先问早班结账和取件方式。"
+      ],
+      "actionable_steps_en": [
+        "Check the first booked night against your arrival date.",
+        "Confirm early settlement and bag retrieval on arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "快速退房未列自动结清或寄存截止时间。"
+      ],
+      "structured_facts": {
+        "name_zh": "嘉兴南湖凯悦酒店",
+        "name_en": "Hyatt Regency Jiaxing Nanhu",
+        "scope": "property",
+        "express_checkout": true,
+        "storage": true,
+        "checkout": "12:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/hghrj-hyatt-regency-jiaxing-nanhu/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "午夜后仍能办理，常规15点入住、12点前退房。设快速退房，另可寄存入住前或退房后的行李。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/zh-CN/hghrj-hyatt-regency-jiaxing-nanhu",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名与地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "express_checkout",
+        "storage",
+        "checkout"
+      ],
+      "tags": [
+        "嘉兴南湖凯悦酒店",
+        "Hyatt Regency Jiaxing Nanhu"
+      ]
+    },
+    {
+      "id": "cdx_h28.living_and_expat_ops.lishui-bag-log",
+      "domain": "living_and_expat_ops",
+      "subtopic": "lishui_bag_log",
+      "cities": [
+        "foshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "佛山里水凯悦嘉轩酒店｜晚到前先通知，寄箱要登记",
+      "title_en": "Hyatt Place Foshan Lishui — Late notice and bag registration",
+      "summary_zh": "前台全天可办午夜后入住，建议预先通知。常规14点起入住，12点退房。入住前或离店后找前台寄存，所有寄存行李都要登记。",
+      "summary_en": "The desk accepts midnight arrivals and recommends advance notice. Standard times are 14:00 and noon. The desk registers all bags held before or after a stay.",
+      "applicability": {
+        "who": "夜间抵达或提前寄送物品的住客",
+        "when": "出发前及到店时",
+        "conditions": [
+          "佛山里水凯悦嘉轩酒店的具体订单"
+        ],
+        "limitations": [
+          "登记不能代替确认过夜保管。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单上的首夜和实际抵达日期。",
+        "报预计到店时间，寄箱时核取件凭据。"
+      ],
+      "actionable_steps_en": [
+        "Check the first booked night against your arrival date.",
+        "Send your ETA and check collection procedures."
+      ],
+      "pitfalls_or_warnings": [
+        "登记不能代替确认过夜保管。"
+      ],
+      "structured_facts": {
+        "name_zh": "佛山里水凯悦嘉轩酒店",
+        "name_en": "Hyatt Place Foshan Lishui",
+        "scope": "property",
+        "notice": "recommended",
+        "check_in": "14:00",
+        "bag_registration": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-place/en-US/canzf-hyatt-place-foshan-lishui/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "前台全天可办午夜后入住，建议预先通知。常规14点起入住，12点退房。入住前或离店后找前台寄存，所有寄存行李都要登记。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-place/zh-CN/canzf-hyatt-place-foshan-lishui",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名与地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "notice",
+        "check_in",
+        "bag_registration"
+      ],
+      "tags": [
+        "佛山里水凯悦嘉轩酒店",
+        "Hyatt Place Foshan Lishui"
+      ]
+    },
+    {
+      "id": "cdx_h28.living_and_expat_ops.shiyuan-place",
+      "domain": "living_and_expat_ops",
+      "subtopic": "shiyuan_place",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京世园凯悦嘉轩酒店｜跨日到达能否改成早入住",
+      "title_en": "Hyatt Place Beijing Shiyuan — When arrival falls on the booking date",
+      "summary_zh": "全天前台可接待午夜后到达，常规15点起入住、12点退。提前入住看房态，旺日不提供延退。",
+      "summary_en": "The 24-hour desk accepts arrivals after midnight. Standard check-in starts at 15:00, checkout is noon, early check-in depends on space and peak dates exclude late checkout.",
+      "applicability": {
+        "who": "夜间抵达或提前寄送物品的住客",
+        "when": "出发前及到店时",
+        "conditions": [
+          "北京世园凯悦嘉轩酒店的具体订单"
+        ],
+        "limitations": [
+          "跨日到店服务与新订单提前入住条件分开。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单上的首夜和实际抵达日期。",
+        "问清首晚是否已覆盖凌晨，如未覆盖先申请早入。"
+      ],
+      "actionable_steps_en": [
+        "Check the first booked night against your arrival date.",
+        "Check the booked night and request early access if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "跨日到店服务与新订单提前入住条件分开。"
+      ],
+      "structured_facts": {
+        "name_zh": "北京世园凯悦嘉轩酒店",
+        "name_en": "Hyatt Place Beijing Shiyuan",
+        "scope": "property",
+        "check_in": "15:00",
+        "peak_extension": false,
+        "early": "availability"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-place/en-US/pekzs-hyatt-place-beijing-shiyuan/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "全天前台可接待午夜后到达，常规15点起入住、12点退。提前入住看房态，旺日不提供延退。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-place/zh-CN/pekzs-hyatt-place-beijing-shiyuan",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名与地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "check_in",
+        "peak_extension",
+        "early"
+      ],
+      "tags": [
+        "北京世园凯悦嘉轩酒店",
+        "Hyatt Place Beijing Shiyuan"
+      ]
+    },
+    {
+      "id": "cdx_h28.living_and_expat_ops.bay-departure",
+      "domain": "living_and_expat_ops",
+      "subtopic": "bay_departure",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳湾安达仕酒店｜晚到后怎么申请快速离店",
+      "title_en": "Andaz Shenzhen Bay — Express departure after midnight check-in",
+      "summary_zh": "前台全天可办理午夜后入住。标准下午3点后入住，正午前退房。快速退房找宾客服务中心，提前入住须先联系并看当日房态。",
+      "summary_en": "The 24-hour desk accepts post-midnight arrivals. Standard check-in is after 15:00 and checkout by noon. Contact Guest Services for express checkout. Request early access ahead, subject to availability.",
+      "applicability": {
+        "who": "夜间抵达或提前寄送物品的住客",
+        "when": "出发前及到店时",
+        "conditions": [
+          "深圳湾安达仕酒店的具体订单"
+        ],
+        "limitations": [
+          "快速退房不保证免核消费或立即退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单上的首夜和实际抵达日期。",
+        "夜到时请服务中心确认早班退房步骤。"
+      ],
+      "actionable_steps_en": [
+        "Check the first booked night against your arrival date.",
+        "Confirm the express procedure with Guest Services."
+      ],
+      "pitfalls_or_warnings": [
+        "快速退房不保证免核消费或立即退款。"
+      ],
+      "structured_facts": {
+        "name_zh": "深圳湾安达仕酒店",
+        "name_en": "Andaz Shenzhen Bay",
+        "scope": "property",
+        "express": "Guest Service Center",
+        "checkout": "12:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/andaz/en-US/szxaz-andaz-shenzhen-bay/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "前台全天可办理午夜后入住。标准下午3点后入住，正午前退房。快速退房找宾客服务中心，提前入住须先联系并看当日房态。"
+        },
+        {
+          "url": "https://www.hyatt.com/andaz/zh-CN/szxaz-andaz-shenzhen-bay",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名与地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "express",
+        "checkout"
+      ],
+      "tags": [
+        "深圳湾安达仕酒店",
+        "Andaz Shenzhen Bay"
+      ]
+    },
+    {
+      "id": "cdx_h28.living_and_expat_ops.xintiandi-original",
+      "domain": "living_and_expat_ops",
+      "subtopic": "xintiandi_original",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海新天地安达仕酒店｜夜间入住带原件，特殊延退找谁",
+      "title_en": "Andaz Xintiandi, Shanghai — Original ID and exceptional late departure",
+      "summary_zh": "午夜后可办理，须出示有效证件原件。常规15点入住、12点前退房，旺期不提供延退，特殊情况可致电宾客服务中心咨询。",
+      "summary_en": "Post-midnight check-in requires original valid ID. Standard times are 15:00 and noon. Peak dates exclude late checkout. Contact Guest Services about special circumstances.",
+      "applicability": {
+        "who": "夜间抵达或提前寄送物品的住客",
+        "when": "出发前及到店时",
+        "conditions": [
+          "上海新天地安达仕酒店的具体订单"
+        ],
+        "limitations": [
+          "咨询特殊情况不代表已获延退。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入住须出示有效证件原件，不能仅凭护照照片办理。",
+        "旺期不提供延退，特殊情况可致电宾客服务中心咨询。"
+      ],
+      "actionable_steps_en": [
+        "Bring the original valid ID for check-in. A passport photo alone does not meet the stated requirement.",
+        "Late checkout is unavailable on peak dates. Contact Guest Services about special circumstances."
+      ],
+      "pitfalls_or_warnings": [
+        "咨询特殊情况不代表已获延退。"
+      ],
+      "structured_facts": {
+        "name_zh": "上海新天地安达仕酒店",
+        "name_en": "Andaz Xintiandi, Shanghai",
+        "scope": "property",
+        "original_id": true,
+        "peak_late_checkout": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/andaz/en-US/shaaz-andaz-xintiandi-shanghai/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "午夜后可办理，须出示有效证件原件。常规15点入住、12点前退房，旺期不提供延退，特殊情况可致电宾客服务中心咨询。"
+        },
+        {
+          "url": "https://www.hyatt.com/andaz/zh-CN/shaaz-andaz-xintiandi-shanghai",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名与地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "original_id",
+        "peak_late_checkout"
+      ],
+      "tags": [
+        "上海新天地安达仕酒店",
+        "Andaz Xintiandi, Shanghai"
+      ]
+    },
+    {
+      "id": "cdx_h28.living_and_expat_ops.fila-parcel",
+      "domain": "living_and_expat_ops",
+      "subtopic": "fila_parcel",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海斐乐酒店｜早寄快递遇到两个门牌",
+      "title_en": "FILA HOUSE Shanghai — Conflicting addresses for advance parcels",
+      "summary_zh": "酒店提前收件需预订姓名、确认号和预计抵达日。中文主页及英文页眉列蟠和路555号，英文问答正文列Panzhong Road 518号。寄件前向酒店核对完整地址。",
+      "summary_en": "Advance parcels need the booking name, confirmation number and expected arrival date. The Chinese homepage and English FAQ header show 555 Panhe Road. The FAQ body gives 518 Panzhong Road. Verify the full delivery address before sending.",
+      "applicability": {
+        "who": "夜间抵达或提前寄送物品的住客",
+        "when": "出发前及到店时",
+        "conditions": [
+          "上海斐乐酒店的具体订单"
+        ],
+        "limitations": [
+          "两个地址有冲突，不能自行指定寄送门牌。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向酒店索取完整中文收件地址及收件人信息。",
+        "确认地址后再写预订姓名、确认号及预计抵达日期。"
+      ],
+      "actionable_steps_en": [
+        "Ask the hotel for the full delivery address in Chinese and recipient details.",
+        "After confirming the address, include the booking name, confirmation number and expected arrival date."
+      ],
+      "pitfalls_or_warnings": [
+        "两个地址有冲突，不能自行指定寄送门牌。"
+      ],
+      "structured_facts": {
+        "name_zh": "上海斐乐酒店",
+        "name_en": "FILA HOUSE Shanghai",
+        "scope": "property",
+        "parcel": [
+          "name",
+          "confirmation",
+          "arrival date"
+        ],
+        "address_conflict": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/jdv-by-hyatt/en-US/shajd-fila-house-shanghai/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "酒店可提前收件，需预订姓名、确认号、预计抵达日。中文主页列蟠和路555号，英文问答列Panzhong Road 518号。前台全天，晚到建议预告。"
+        },
+        {
+          "url": "https://www.hyatt.com/jdv-by-hyatt/zh-CN/shajd-fila-house-shanghai",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名与地址。"
+        }
+      ],
+      "conflicts": [
+        "中英文页面地址不一致，需核实收件地点。"
+      ],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "parcel",
+        "address_conflict"
+      ],
+      "tags": [
+        "上海斐乐酒店",
+        "FILA HOUSE Shanghai"
+      ]
+    },
+    {
+      "id": "cdx_h28.living_and_expat_ops.zhaolong-lost",
+      "domain": "living_and_expat_ops",
+      "subtopic": "zhaolong_lost",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "首北兆龙饭店｜离店后发现遗失物品",
+      "title_en": "BEI Zhaolong Hotel — Lost items after a late stay",
+      "summary_zh": "午夜后可照常办入住，标准14点入住、12点前退房。失物约可保管三个月，联系前台说明物品特征和遗失日期。",
+      "summary_en": "After-midnight check-in is available. Standard times are 14:00 and noon. Lost items may be held for about three months. Describe the item and loss date to reception.",
+      "applicability": {
+        "who": "夜间抵达或提前寄送物品的住客",
+        "when": "出发前及到店时",
+        "conditions": [
+          "首北兆龙饭店的具体订单"
+        ],
+        "limitations": [
+          "失物保管期不适用于主动寄存的行李。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "尽快联系前台，说明手表特征及实际遗失日期。",
+        "询问找回和领取方式，约三个月是失物保管期。"
+      ],
+      "actionable_steps_en": [
+        "Contact the front desk promptly with a description of the watch and the actual date of loss.",
+        "Ask about recovery and collection. The approximate three-month period applies to lost property."
+      ],
+      "pitfalls_or_warnings": [
+        "失物保管期不适用于主动寄存的行李。"
+      ],
+      "structured_facts": {
+        "name_zh": "首北兆龙饭店",
+        "name_en": "BEI Zhaolong Hotel",
+        "scope": "property",
+        "lost_items": "about 3 months",
+        "desk": "24h"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/jdv-by-hyatt/en-US/pekal-jdv-bei-zhaolong-hotel/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "午夜后可照常办入住，标准14点入住、12点前退房。失物约可保管三个月，联系前台说明物品特征和遗失日期。"
+        },
+        {
+          "url": "https://www.hyatt.com/jdv-by-hyatt/zh-CN/pekal-jdv-bei-zhaolong-hotel",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名与地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "lost_items",
+        "desk"
+      ],
+      "tags": [
+        "首北兆龙饭店",
+        "BEI Zhaolong Hotel"
+      ]
+    },
+    {
+      "id": "cdx_h28.living_and_expat_ops.caption-early-fee",
+      "domain": "living_and_expat_ops",
+      "subtopic": "caption_early_fee",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海中山公园凯悦嘉荟酒店｜凌晨早到收费与陪客寄存",
+      "title_en": "Caption by Hyatt Zhongshan Park Shanghai — Very early arrival and visitor bags",
+      "summary_zh": "前台列全天服务，提前入住看房态，极早抵达可能收费。免费寄存限已登记的住店客人入住前或退房后使用，非住店访客不提供。",
+      "summary_en": "The desk lists 24-hour service. Early access depends on availability and very early arrivals may incur a fee. Free storage before or after a stay is for registered guests only.",
+      "applicability": {
+        "who": "夜间抵达或提前寄送物品的住客",
+        "when": "出发前及到店时",
+        "conditions": [
+          "上海中山公园凯悦嘉荟酒店的具体订单"
+        ],
+        "limitations": [
+          "全天值守未明确保证凌晨交房或陪客存箱。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单上的首夜和实际抵达日期。",
+        "报到店钟点问可用房和费用。"
+      ],
+      "actionable_steps_en": [
+        "Check the first booked night against your arrival date.",
+        "Ask about availability and charges for your arrival time."
+      ],
+      "pitfalls_or_warnings": [
+        "全天值守未明确保证凌晨交房或陪客存箱。"
+      ],
+      "structured_facts": {
+        "name_zh": "上海中山公园凯悦嘉荟酒店",
+        "name_en": "Caption by Hyatt Zhongshan Park Shanghai",
+        "scope": "property",
+        "early_fee": "possible",
+        "storage": "registered guests only"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/caption-by-hyatt/en-US/shacp-caption-by-hyatt-zhongshan-park-shanghai/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "前台列全天服务，提前入住看房态，极早抵达可能收费。免费寄存限已登记的住店客人入住前或退房后使用，非住店访客不提供。"
+        },
+        {
+          "url": "https://www.hyatt.com/caption-by-hyatt/zh-CN/shacp-caption-by-hyatt-zhongshan-park-shanghai",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "分店中文名与地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "early_fee",
+        "storage"
+      ],
+      "tags": [
+        "上海中山公园凯悦嘉荟酒店",
+        "Caption by Hyatt Zhongshan Park Shanghai"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave238-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s238.payments_tax_shopping.shenzhen-arrivals",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_shenzhen_arrivals",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳机场与深圳湾支付咨询时段",
+      "title_en": "Shenzhen airport and bay payment desks",
+      "summary_zh": "深圳机场T3国际到达出口东侧综合服务中心全天运营，深圳湾口岸中心在入境厅外连廊，公布时段6至24时。两处可咨询外卡取现与兑换。",
+      "summary_en": "The T3 international arrivals service centre east of the exit runs around the clock. Shenzhen Bay’s centre outside the arrivals hall lists 06:00–24:00. Both offer payment guidance.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "深圳境外来宾服务点"
+        ],
+        "limitations": [
+          "不保证现场换汇或临时开放调整"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按口岸位置查询当天时段。"
+      ],
+      "actionable_steps_en": [
+        "Check the hours for your arrival point."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证现场换汇或临时开放调整"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "深圳境外来宾服务点",
+        "details": [
+          "T3国际到达出口东侧",
+          "中心全天开放"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_12114303.html",
+          "publisher": "深圳市人民政府",
+          "tier": "S1",
+          "excerpt": "深圳机场T3国际到达出口东侧综合服务中心全天运营，深圳湾口岸中心在入境厅外连廊，公布时段6至24时。两处可咨询外卡取现与兑换。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "深圳机场与深圳湾支付咨询时段",
+        "Shenzhen airport and bay payment desks"
+      ]
+    },
+    {
+      "id": "cdx_s238.payments_tax_shopping.metro-tap",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_metro_tap",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳机场站不装应用如何拍卡",
+      "title_en": "Shenzhen airport metro card tap",
+      "summary_zh": "深圳地铁机场站介绍支持境外Visa等银行卡在标有受理标识的闸机进出站，不必先下载应用。",
+      "summary_en": "Shenzhen Metro’s airport station supports overseas Visa and other eligible cards at marked gates without an app.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "深圳机场站乘地铁"
+        ],
+        "limitations": [
+          "不保证全部外卡支持"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找受理标识并向客服核卡。"
+      ],
+      "actionable_steps_en": [
+        "Look for acceptance signs and ask staff if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证全部外卡支持"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "深圳机场站乘地铁",
+        "details": [
+          "标有受理标识的闸机可拍卡",
+          "支持境外Visa等卡"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/ydmh/jtzx/zyhy_1510/content/post_12948969.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "深圳地铁机场站介绍支持境外Visa等银行卡在标有受理标识的闸机进出站，不必先下载应用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "深圳机场站不装应用如何拍卡",
+        "Shenzhen airport metro card tap"
+      ]
+    }
+  ]
+}

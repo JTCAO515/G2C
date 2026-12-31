@@ -8,7 +8,7 @@
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Canonical attribution**: Go2China Open Datasets (https://go2china.space/datasets)
 - **Last verified**: 2026-12-30
-- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
 - **Evidence counts**: 49 official_fact · 0 community_experience
 
 > **Scope & compliance notice**: ADR-0018 neutrality lock: 30 official-only venues (commercial_policy = official_only_zero_commission) link exclusively to their own official booking channels with zero affiliate commissions or proxy scalping. Live ticket prices are intentionally omitted — confirm directly on official portals.

@@ -101,18 +101,18 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "杭州西湖龙井茶文化：中国茶叶博物馆（双峰/龙井双馆区）、龙井村与梅家坞实操",
       "title_en": "Hangzhou West Lake Longjing Tea Culture: China National Tea Museum (Two Campuses), Longjing Village & Meijiawu",
-      "summary_zh": "体验西湖龙井茶文化最正规的起点是中国茶叶博物馆（免费开放，含双峰馆区·西湖区龙井路88号与龙井馆区·西湖区翁家山268号，开放时间 09:00–16:30，16:00止入），可免费了解制茶工艺与茶具史后再漫步免费开放的龙井村与梅家坞梯田茶园（梅灵南路1号）。注意：不同公开来源对中国茶叶博物馆周闭馆日存在周一 vs 周二的差异记载，行前须以官方当日公告为准。",
-      "summary_en": "The most authoritative starting point for West Lake Longjing tea culture is the free China National Tea Museum, split across two scenic West Lake hills campuses: Shuangfeng (88 Longjing Road, tea history/utensils) and Longjing (268 Wengjiashan, surrounded by active plantations), open 09:00–16:30 (last entry 16:00). Pair it with free public walks through Longjing Village and Meijiawu Tea Village (1 Meiling South Road). Note a documented source discrepancy on whether the museum's weekly closure falls on Monday or Tuesday—confirm before visiting.",
+      "summary_zh": "杭州中国茶叶博物馆双峰馆区位于龙井路88号，龙井馆区位于翁家山268号。馆方参观指南列9:00–16:30，常规周二闭馆，节假日照常开放。出发前核实最新通知、票价和最后入场时间。可顺游龙井村与梅家坞茶园。",
+      "summary_en": "China National Tea Museum in Hangzhou lists Shuangfeng at 88 Longjing Road and Longjing at 268 Wengjiashan. The museum guide gives 09:00–16:30, closed Tuesdays except holidays. Check current notices, admission fees and last entry before visiting. Consider Longjing Village and Meijiawu tea terraces as well.",
       "applicability": {
         "who": "喜爱茶园徒步、茶史展览与绿茶品饮的外籍旅客",
-        "when": "全年开放；3月下旬至4月中旬清明前后为春茶采摘炒制黄金期，春秋徒步气候最宜人",
+        "when": "馆方常规周二闭馆，节假日照常开放。清明前后可关注春茶采摘。",
         "conditions": [
-          "中国茶叶博物馆两馆区及龙井村、梅家坞公共步道均免门票",
+          "分馆核实参观费用、入场时间与预约方式。",
           "山坡茶园徒步穿防滑运动鞋"
         ],
         "limitations": [
@@ -121,30 +121,31 @@
         ]
       },
       "actionable_steps_zh": [
-        "先赴中国茶叶博物馆双峰馆区（龙井路88号）或龙井馆区（翁家山268号）免费参观（09:00–16:30，16:00止入），系统看懂西湖龙井分级与冲泡法；出发前一天核实当周闭馆日（周一或周二）。",
-        "从龙井村步行经十里琅珰/九溪十八涧茶山步道或直接前往梅家坞茶文化村（西湖区梅灵南路1号），欣赏层叠梯田茶园。",
+        "先选双峰馆区（龙井路88号）或龙井馆区（翁家山268号）。馆方列9:00–16:30，周二闭馆，节假日照常开放。",
+        "可从龙井村沿茶山步道步行，或前往梅家坞茶文化村。出发前核实步道开放情况。",
         "在龙井村或梅家坞坐下品茶前，先确认按杯/按位收费的明码茶单，不要在未询价情况下让商家开封高档散装茶罐。",
         "购买西湖龙井干茶优先选择带地理标志保护包装及清晰克重标价的正规品牌门店或馆内文创商店。"
       ],
       "actionable_steps_en": [
-        "Start at the free China National Tea Museum—either Shuangfeng Campus (88 Longjing Rd) or Longjing Campus (268 Wengjiashan), open 09:00–16:30 (last entry 16:00); verify the current weekly closure day (Monday vs. Tuesday) before going.",
-        "Walk the public tea-terrace trails of Longjing Village and Meijiawu Tea Village (1 Meiling South Rd) for scenic views at no entry fee.",
+        "Choose Shuangfeng (88 Longjing Road) or Longjing (268 Wengjiashan). The museum lists 09:00–16:30 and Tuesday closure except holidays.",
+        "Check trail access before walking the tea terraces at Longjing Village and Meijiawu.",
         "Before sitting down for tea in village courtyards, confirm exact per-cup/per-person prices on a printed menu rather than accepting unpriced 'private tastings.'",
         "If buying West Lake Longjing leaves, favor sealed, clearly labeled packages with explicit gram weights from reputable shops rather than aggressive roadside touts."
       ],
       "pitfalls_or_warnings": [
         "警惕西湖景区内黑车司机或茶村路边大妈热情带路去“自家核心产区茶厂”高价推销所谓明前狮峰龙井，常存在外地绿茶冒充与按两（50克）虚高报价。",
-        "避开未确认闭馆日而在周一或周二扑空中国茶叶博物馆。"
+        "旧英文介绍的周一闭馆及收费信息与馆方现行参观指南的内容不同，参观前核对馆方最新通知。"
       ],
       "structured_facts": {
         "china_national_tea_museum": {
           "shuangfeng_campus_address_zh": "浙江省杭州市西湖区龙井路88号",
           "longjing_campus_address_zh": "浙江省杭州市西湖区翁家山268号",
-          "hours": "09:00-16:30 (last entry 16:00)",
-          "admission_free": true,
-          "closed_weekday_conflict": "Municipal/China Daily pages cite Monday closure; recent visitor guides cite Tuesday closure—verify on official channel prior to visit"
+          "hours": "09:00–16:30. Confirm last admission with the museum.",
+          "admission_free": null,
+          "closed_weekday_conflict": "Museum guide: Tuesday closure except holidays. Older Zhejiang listing: Monday.",
+          "closed_weekday": "Tuesday except holidays"
         },
-        "longjing_village_entry_free": true,
+        "longjing_village_entry_free": null,
         "meijiawu_address_zh": "浙江省杭州市西湖区梅灵南路1号"
       },
       "sources": [
@@ -164,14 +165,23 @@
           "url": "https://regional.chinadaily.com.cn/ezhejiang/2021-07/19/c_643668.htm",
           "publisher": "China Daily (eZhejiang)",
           "tier": "S2",
-          "excerpt": "Lists both Shuangfeng (88 Longjing Rd) and Longjing (268 Wengjiashan) branches of China National Tea Museum with free admission."
+          "excerpt": "Older Zhejiang listing names both campuses, Monday closure and a general admission fee. Check current terms with the museum."
+        },
+        {
+          "url": "https://www.teamuseum.cn/mobile/basicIntroduction.htm",
+          "publisher": "中国茶叶博物馆",
+          "tier": "S1",
+          "excerpt": "参观指南列双峰及龙井馆区地址、开放时间和周二闭馆规则。"
         }
       ],
       "conflicts": [
-        "China Daily / older Hangzhou municipal listings state China National Tea Museum closes Mondays, whereas newer 2025/2026 visitor guides report Tuesday closures (except national holidays). Travelers should verify the exact weekly closure day via official WeChat notices before heading up the hill."
+        "馆方参观指南列周二闭馆，旧浙江英文页面列周一。旧页面列30元，当前馆方指南未注明费用。"
       ],
       "needs_recheck_fields": [
-        "china_national_tea_museum.closed_weekday_conflict"
+        "china_national_tea_museum.admission_free",
+        "china_national_tea_museum.last_entry",
+        "longjing_village_entry_free",
+        "meijiawu_address_zh"
       ]
     },
     {
@@ -871,49 +881,47 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "防高价茶托（Cha Tuo）红线指南：“练英语/美术生茶道体验”经典骗局拆解与反制",
-      "title_en": "Tea-House & Art-Student Scam ('Cha Tuo') Prevention Red Lines in Beijing, Shanghai & Major Hubs",
-      "summary_zh": "“茶托骗局（Tea Scam）”及其变种“学生画展骗局”是英美使领馆旅行安全指南重点点名的涉外高发消费骗局，高频出现于北京天安门/王府井/前门、上海外滩/南京东路/人民广场/豫园及各大热门步行街。骗子通常以一男一女或两名年轻“英语/艺术专业学生”形象主动搭讪独行外籍旅客，热情邀约去附近“免费或平价传统茶道体验/学生画展”，带入偏僻小茶室包间后按每口或每克开出数百至数千美元天价账单并恐吓结账。",
-      "summary_en": "Highlighted in official UK FCDO and U.S. Embassy advisories, the 'Tea Scam' (and its 'Art Student Exhibition' variant) targets solo foreign travelers around Beijing's Tiananmen/Wangfujing, Shanghai's Bund/East Nanjing Road/People's Square/Yu Garden, and busy tourist strips. Friendly strangers posing as local students practicing English invite you to a nearby 'traditional tea ceremony' or 'student gallery,' leading you into a private back room where tiny cups of tea generate bills of hundreds or thousands of dollars backed by intimidation.",
+      "title_zh": "陌生人邀约饮茶、酒吧或按摩时怎样防范高额收费？",
+      "title_en": "Avoiding excessive charges after invitations to tea, bars or massages",
+      "summary_zh": "英国政府旅行安全指引提醒，热门旅游区可能有人主动邀你去茶馆、酒吧或按摩店，随后索取高额费用，甚至威胁、施暴或进行信用卡欺诈。自行选店，消费前确认计价单位与总价。",
+      "summary_en": "UK travel advice warns that strangers in tourist areas may invite visitors to tea, bars or massages. A large bill may follow, along with threats, violence or card fraud. Choose the venue yourself and confirm how charges are calculated before ordering.",
       "applicability": {
-        "who": "所有在中国热门步行街与景区独自或结伴步行的外籍旅客（独行客为最高危目标）",
+        "who": "在热门旅游区活动的旅客",
         "when": "全年日间与傍晚均可能发生",
         "conditions": [
-          "凡陌生人主动用流利英语搭讪并在 5–15 分钟内提议“一起去附近某家茶馆/画廊/餐厅”均须立即触发红色警报"
+          "遇陌生人坚持带你到指定消费场所时，提高警惕。"
         ],
         "limitations": [
-          "真正友善的普通中国路人很少会在旅游区主动坚持带你去某家特定消费小店；礼貌拒绝绝不失礼"
+          "未确认消费内容与总价时可拒绝。"
         ]
       },
       "actionable_steps_zh": [
-        "零容忍铁律：只要陌生人在街头主动搭讪并提议带你去“附近的茶馆、茶艺课、画展或小酒吧”，立刻干脆说“No, thank you”并继续大步前行，不要停下来纠缠或觉得不好意思。",
-        "自主选店：想喝中国茶只去你自己提前查好的博物馆茶室（如中国茶叶博物馆）、百年老字号（如鹤鸣茶社、陶陶居、湖心亭）或地图高分透明连锁茶空间。",
-        "绝不进无价单包间：任何茶馆落座后，必须先看到清晰标明“每壶/每位/每杯”人民币总价的纸质菜单；凡是只说“很便宜/一会算”就开始倒茶的，立刻起身离开。",
+        "遇陌生人邀你去指定场所，可礼貌拒绝并离开。",
+        "自行选店，查看明码标价。",
+        "确认每壶、每杯或每位收费、附加费和总价后再点单。",
         "如已落入陷阱：首要保障人身安全、切勿肢体冲突；立刻拨打 110 报警求助；如因遭威胁被迫刷卡脱身，离开至安全区域后马上拨打 110 报案留底、联系信用卡发卡行申诉欺诈拒付，并致电 12345 投诉涉事门店。"
       ],
       "actionable_steps_en": [
-        "Zero-exception rule: If a friendly stranger approaches you on a tourist street speaking good English and suggests going together to a 'nearby tea ceremony,' 'student art show,' or restaurant, say 'No, thank you' and keep walking immediately.",
-        "Always choose your own tea house in advance using maps and verified reviews—stick to public museums, established heritage landmarks (e.g., Heming Tea House, Tao Tao Ju), or transparent storefronts.",
-        "Never enter a private back room without seeing a printed menu listing exact per-pot or per-person RMB prices before a single cup is poured.",
+        "Politely decline invitations from strangers to a specific venue if you feel unsure.",
+        "Choose a venue with transparent prices.",
+        "Check the rate per pot, cup or person, any extra fees and the total before ordering.",
         "If cornered with an exorbitant bill: keep calm, avoid physical escalation, and call 110 police immediately. If coerced into paying by card for your physical safety, report it to 110 once safe, dispute the fraudulent charge with your bank immediately, and report the venue to 12345."
       ],
       "pitfalls_or_warnings": [
-        "经典话术包括：“We are university students visiting from another city, can we take a photo / practice English? Let's go to a traditional tea ceremony together!”",
-        "骗子往往会先假装 AA 付款甚至掏出少量现金迷惑你，随后消失或让你刷卡承担全额天价账单。"
+        "不要仅凭对方的身份介绍判断收费是否可信。",
+        "如受威胁，优先确保人身安全，必要时拨110报警。"
       ],
       "structured_facts": {
         "primary_hotspots": [
-          "Beijing: Tiananmen Square perimeter, Wangfujing, Qianmen, major temples",
-          "Shanghai: The Bund, East Nanjing Road, People's Square, Yu Garden",
-          "Other major tourist pedestrian streets (e.g., Chengdu Chunxi Road)"
+          "Popular tourist areas"
         ],
         "scam_variants": [
-          "Traditional tea ceremony scam",
-          "Art student exhibition scam",
-          "Bar/KTV shill scam"
+          "Tea tasting",
+          "Bar invitation",
+          "Massage invitation"
         ],
         "emergency_numbers": {
           "police": "110",
@@ -928,16 +936,10 @@
           "excerpt": "Explicitly warns travelers about 'tea tasting' invitations by friendly strangers leading to massive bills, intimidation, threats of violence, or credit card fraud."
         },
         {
-          "url": "https://china.usembassy-china.org.cn/scams/",
-          "publisher": "U.S. Embassy & Consulates in China (Official)",
+          "url": "https://english.www.gov.cn/policies/latestreleases/202205/16/content_WS62823770c6d02e533532ac27.html",
+          "publisher": "国务院英文网",
           "tier": "S1",
-          "excerpt": "Details the tea house and art student scams targeting foreign visitors in Chinese tourist hubs."
-        },
-        {
-          "url": "https://www.reddit.com/r/shanghai/comments/11n1pvv/can_anyone_explain_tea_scam_to_me_in_detail_thank/",
-          "publisher": "Reddit (r/shanghai)",
-          "tier": "S3",
-          "excerpt": "Community breakdown of exact street-approach scripts and private-room billing traps used by tea scammers."
+          "excerpt": "说明110报警和12345非警务政务服务的职责。"
         }
       ],
       "conflicts": [],
@@ -957,13 +959,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "正规买中国散茶避坑（“两 50g”与“斤 500g”10倍价差）及干茶叶出入境海关须知",
       "title_en": "Buying Chinese Loose-Leaf Tea (50g Liang vs. 500g Jin Trap) & International Customs Rules for Tea Leaves",
-      "summary_zh": "在中国茶店购买散装干茶，最大标价陷阱在于传统市制重量单位：**1 两（Liang）= 50 克，1 斤（Jin）= 500 克（即 10 两）**。景区高档茶常按“每两（50克）”标价，若误以为是整斤或整罐价，总价会瞬间暴涨 10 倍。携带中国茶叶出入境方面，美国农业部（USDA APHIS）与海关（CBP）等主流海关通常允许旅客携带商业封装干燥纯茶树叶（Camellia sinensis，含绿茶、红茶、乌龙、白茶、普洱等）入境，但**必须如实向海关申报**，且应避免含柑橘皮、果干、种子或不明草本配料的花果拼配茶。",
-      "summary_en": "When buying loose-leaf tea in China, watch the traditional weight trap: **1 Liang (两) = 50 grams** while **1 Jin (斤) = 500 grams (10 liang)**. Premium teas are often priced per 50g liang so sticker prices look lower—ordering a full jin multiplies the bill tenfold. For international customs (e.g., US USDA APHIS / CBP), dried, processed, commercially packaged pure tea leaves from Camellia sinensis (green, black, oolong, white, Pu'er) are generally permitted in passenger baggage, **provided you declare all agricultural/food products** and avoid herbal blends containing prohibited citrus leaves, fruit pieces, or seeds.",
+      "summary_zh": "按市制一两50克，一斤500克（十两）。购买散茶前确认每份克数、包装费和总价。入境美国时须申报茶叶等农产品。美国农业部允许仅含茶树叶的茶，草本或果料混合茶须按具体成分、包装及处理方式另核。",
+      "summary_en": "One standard liang is 50 g and one jin is 500 g or ten liang. Confirm the weight, packaging cost and total before buying. Declare tea and other agricultural products on arrival in the United States. USDA permits products made solely of tea leaves. Check ingredients, packaging and processing for herbal and fruit blends.",
       "applicability": {
         "who": "计划在华采购中国原叶茶作为伴手礼并乘国际航班带回国的旅客",
         "when": "全年适用",
@@ -978,18 +980,18 @@
       },
       "actionable_steps_zh": [
         "买散茶必问三句话：（1）这个价钱是 50 克（一两）还是 500 克（一斤）？（2）我要买 XX 克，总价一共多少元？（3）包装盒/铁罐是否另收费？确认总价后再让店员称重封口。",
-        "优先选购商业密封、印有明确成分表（100% 茶叶 / Camellia sinensis）及净含量的正规零售包装，便于目的国海关快速放行。",
-        "避开含干陈皮（柑橘皮）、干果块、花苞或草本种子的“代用茶/花果拼配茶”，此类成分在美澳等国海关极易被农业检疫拦截没收。",
-        "返程填写入境申报单时，**务必勾选携带食品/农产品并主动向海关官员声明携带商业包装干茶叶**，主动申报的合规纯茶叶通常直接放行，隐瞒不报则可能面临高额罚款。"
+        "保留原包装、成分表与购物小票，以便核对产地和配料。",
+        "含柑橘皮的草本茶须符合美国农业部列明的商业包装及冲泡准备条件，或标明已按要求热处理。其他混合配料逐项核对。",
+        "入境美国时主动向海关申报所有农产品，包括茶叶，并配合查验。"
       ],
       "actionable_steps_en": [
         "Before the shop weighs or seals loose tea, confirm three numbers: (1) whether the displayed price is per liang (50g) or per jin (500g), (2) the exact total RMB for the gram weight you want, and (3) whether tins/gift boxes cost extra.",
-        "Choose commercially sealed retail packages clearly labeled as 100% pure tea leaves (Camellia sinensis) rather than unlabeled bulk bags.",
-        "Avoid blends containing dried citrus peel (e.g., stuffed tangerine Pu'er / 小青柑), dried fruit, seeds, or unregulated herbal botanicals, which trigger strict agricultural prohibitions in countries like the US and Australia.",
-        "Always declare dried tea on arrival customs forms (e.g., US CBP declaration) and keep your receipts—declaring permitted pure tea avoids fines."
+        "Keep the original packaging, ingredient list and receipt to help verify the contents and origin.",
+        "For herbal teas containing citrus peel, check USDA conditions for commercially packaged, ready-to-brew products or labeling showing the required heat treatment. Check other ingredients separately.",
+        "Declare all agricultural products, including tea, to US customs and follow inspection instructions."
       ],
       "pitfalls_or_warnings": [
-        "小青柑普洱（含柑橘皮）及含水果干/草药的花草茶在部分国家农业检疫中属高风险禁限品，带出国前务必核对目的国检疫规定。",
+        "不同国家和配料的要求不同，出发前查目的地规定。",
         "部分不良茶商在你不注意时直接把高档散茶倒进昂贵礼盒罐称重，切记“未确认总价不让开罐称重”。"
       ],
       "structured_facts": {
@@ -999,8 +1001,8 @@
           "liang_per_jin": 10
         },
         "customs_guidance_us_reference": {
-          "pure_camellia_sinensis_dried": "Generally permitted when dried, processed, and commercially packaged",
-          "herbal_citrus_fruit_blends": "Subject to strict agricultural restrictions or prohibition",
+          "pure_camellia_sinensis_dried": "Products composed solely of tea leaves are permitted. Declare at entry.",
+          "herbal_citrus_fruit_blends": "Check ingredient-specific packaging and processing restrictions.",
           "declaration_mandatory": true
         }
       },
@@ -1009,13 +1011,19 @@
           "url": "https://www.aphis.usda.gov/traveling-with-ag-products/coffee-tea-honey-nuts-spices",
           "publisher": "USDA APHIS (Official)",
           "tier": "S1",
-          "excerpt": "Official USDA APHIS guidance stating commercially packaged, dried tea leaves (Camellia sinensis) are generally admissible when declared, while blends with citrus or prohibited plant parts face restrictions."
+          "excerpt": "USDA APHIS lists pure tea leaves and separate conditions for herbal infusions. All agricultural goods must be declared."
         },
         {
           "url": "https://www.help.cbp.gov/s/article/Article1124?language=en_US",
           "publisher": "U.S. Customs and Border Protection (Official)",
           "tier": "S1",
-          "excerpt": "Official CBP rule requiring travelers to declare all food and agricultural items including tea upon entry."
+          "excerpt": "CBP服务页面只显示脚本错误，美国入境申报和配料条件按USDA APHIS核实。"
+        },
+        {
+          "url": "https://www.tinghu.gov.cn/art/2023/12/22/art_31891_4125023.html",
+          "tier": "S1",
+          "publisher": "盐城市亭湖区人民政府",
+          "excerpt": "科普专栏说明市制十两为一斤，一两50克。"
         }
       ],
       "conflicts": [],

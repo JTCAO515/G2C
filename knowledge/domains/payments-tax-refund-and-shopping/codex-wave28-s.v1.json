@@ -1,0 +1,779 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave28-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s29.payments_tax_shopping.liaoning-scope",
+      "domain": "payments_tax_shopping",
+      "subtopic": "liaoning_service",
+      "cities": [
+        "shenyang",
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "辽宁其他城市购物到沈阳先退",
+      "title_en": "Liaoning purchases in Shenyang",
+      "summary_zh": "辽宁任一退税商店的购物可到集中点办理。沈阳中兴商业大厦和万象城均已启用。",
+      "summary_en": "Both Shenyang centres serve purchases from registered refund shops across Liaoning.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "辽宁退税商店购物"
+        ],
+        "limitations": [
+          "未证实外省购物也能受理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核门店备案",
+        "选集中点"
+      ],
+      "actionable_steps_en": [
+        "Verify registration",
+        "Choose a centre"
+      ],
+      "pitfalls_or_warnings": [
+        "未证实外省购物也能受理"
+      ],
+      "structured_facts": {
+        "scope": "辽宁退税商店购物",
+        "details": [
+          "辽宁任一退税商店的购物可到集中点办理",
+          "沈阳中兴商业大厦和万象城均已启用"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://liaoning.chinatax.gov.cn/art/2026/12/25/art_2623_181304.html",
+          "publisher": "辽宁省税务局",
+          "tier": "S1",
+          "excerpt": "辽宁任一退税商店的购物可到集中点办理。沈阳中兴商业大厦和万象城均已启用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "辽宁其他城市购物到沈阳先退",
+        "Liaoning purchases in Shenyang"
+      ]
+    },
+    {
+      "id": "cdx_s29.payments_tax_shopping.zhongxing-desk",
+      "domain": "payments_tax_shopping",
+      "subtopic": "zhongxing_service",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中兴沈阳商业大厦服务台",
+      "title_en": "Zhongxing Shenyang service desk",
+      "summary_zh": "集中退付点设在商场服务台。现场案例使用小票和护照并签署知情同意书、完成信用卡预授权。",
+      "summary_en": "The service desk handles advances. The documented transaction involved a receipt, passport, consent and card authorisation.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "2026年12月21日起"
+        ],
+        "limitations": [
+          "小票单独不足以保证受理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带本人护照、购物发票和退税申请单，确认信用卡可预授权。",
+        "在服务台签署知情同意书并办理预授权。"
+      ],
+      "actionable_steps_en": [
+        "Bring your passport, purchase invoice, tax refund form and a credit card supporting preauthorisation.",
+        "Sign the consent form and arrange preauthorisation at the service desk."
+      ],
+      "pitfalls_or_warnings": [
+        "小票单独不足以保证受理"
+      ],
+      "structured_facts": {
+        "scope": "2026年12月21日起",
+        "details": [
+          "集中退付点设在商场服务台",
+          "现场案例使用小票和护照并签署知情同意书、完成信用卡预授权"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ln.gov.cn/web/ywdt/tjdt/2026122808460644114/index.shtml",
+          "publisher": "辽宁省人民政府",
+          "tier": "S1",
+          "excerpt": "集中退付点设在商场服务台。现场案例使用小票和护照并签署知情同意书、完成信用卡预授权。"
+        },
+        {
+          "url": "https://liaoning.chinatax.gov.cn/art/2026/12/25/art_2623_181304.html",
+          "publisher": "辽宁省税务局",
+          "tier": "S1",
+          "excerpt": "辽宁省税务局列本人护照、购物发票、退税申请单、预授权担保及知情同意书。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "中兴沈阳商业大厦服务台",
+        "Zhongxing Shenyang service desk"
+      ]
+    },
+    {
+      "id": "cdx_s29.payments_tax_shopping.liaoning-agent",
+      "domain": "payments_tax_shopping",
+      "subtopic": "liaoning_service",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "辽宁预付金代理",
+      "title_en": "Liaoning refund agent",
+      "summary_zh": "代理为中国银行辽宁省分行。旅客应提供可作预授权担保的卡并签署知情同意书。",
+      "summary_en": "Bank of China’s Liaoning branch handles advances. A card supporting preauthorisation and signed consent are required.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "辽宁即买即退"
+        ],
+        "limitations": [
+          "不能凭卡组织标识保证预授权"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对代理名称",
+        "核卡片功能"
+      ],
+      "actionable_steps_en": [
+        "Check the agent",
+        "Check card capabilities"
+      ],
+      "pitfalls_or_warnings": [
+        "不能凭卡组织标识保证预授权"
+      ],
+      "structured_facts": {
+        "scope": "辽宁即买即退",
+        "details": [
+          "代理为中国银行辽宁省分行",
+          "旅客应提供可作预授权担保的卡并签署知情同意书"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://liaoning.chinatax.gov.cn/art/2026/12/25/art_2623_181304.html",
+          "publisher": "辽宁省税务局",
+          "tier": "S1",
+          "excerpt": "代理为中国银行辽宁省分行。旅客应提供可作预授权担保的卡并签署知情同意书。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "辽宁预付金代理",
+        "Liaoning refund agent"
+      ]
+    },
+    {
+      "id": "cdx_s29.payments_tax_shopping.palace-gift",
+      "domain": "payments_tax_shopping",
+      "subtopic": "palace_service",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "沈阳故宫文创购物",
+      "title_en": "Shenyang Palace gifts",
+      "summary_zh": "辽宁省税务局介绍沈阳故宫馆内文创商店是离境退税商店。同一境外旅客同日同店购买退税物品满200元达到购物额门槛。",
+      "summary_en": "Liaoning’s tax authority lists the Shenyang Imperial Palace gift shop as a departure tax refund store. The spending threshold is RMB 200 in eligible goods bought by one overseas visitor at the same store on the same day.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "沈阳故宫文创商店"
+        ],
+        "limitations": [
+          "不推断每个摊位或门票适用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核同日同店金额",
+        "向店员确认开单"
+      ],
+      "actionable_steps_en": [
+        "Check same-day purchases at one shop",
+        "Ask about the form"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断每个摊位或门票适用"
+      ],
+      "structured_facts": {
+        "scope": "沈阳故宫文创商店",
+        "details": [
+          "沈阳故宫馆内文创商店属于退税商店",
+          "同一境外旅客同日同店购买退税物品满200元"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://liaoning.chinatax.gov.cn/art/2026/11/3/art_2623_178040.html",
+          "publisher": "辽宁省税务局",
+          "tier": "S1",
+          "excerpt": "税务局介绍馆内文创商店属于退税商店。现场辅导说明满200元的购物门槛。"
+        },
+        {
+          "url": "https://liaoning.chinatax.gov.cn/art/2025/5/16/art_99_146948.html",
+          "publisher": "辽宁省税务局",
+          "excerpt": "第七项列同一境外旅客同日同店购买退税物品的金额门槛。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "沈阳故宫文创购物",
+        "Shenyang Palace gifts"
+      ]
+    },
+    {
+      "id": "cdx_s29.payments_tax_shopping.shanghai-cap",
+      "domain": "payments_tax_shopping",
+      "subtopic": "shanghai_service",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海预付金额上界",
+      "title_en": "Shanghai advance purchase ceiling",
+      "summary_zh": "上海即买即退的购物额为同一境外旅客同日同店200元至22.22万元，非退款金额。物品须未启用或消费，备发票、退税申请单和可预授权信用卡。上海指引列开单后28天内携物从上海口岸离境，距入境不超过183天。",
+      "summary_en": "Shanghai’s advance refund scheme lists RMB 200–222,200 in purchases by one eligible traveller at one shop on one day. This is not the refund amount. Goods must be unused. Have the invoice, refund form and a card for preauthorisation. The guide requires departure through Shanghai with the goods within 28 days of paperwork and no more than 183 days after entry.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "上海即买即退"
+        ],
+        "limitations": [
+          "该金额是购物额而非现金退税限额"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对销售发票及离境退税申请单。",
+        "上海问答列开单后28天内本人随身或随行托运物品从上海口岸离境，离境日距入境日不超过183天。异地办理须另核协议。"
+      ],
+      "actionable_steps_en": [
+        "Check the sales invoice and departure tax refund form.",
+        "Shanghai lists departure through a Shanghai port within 28 days of purchase paperwork, with goods carried or checked as accompanied baggage, and no more than 183 days since entry. Confirm any cross-region agreement separately."
+      ],
+      "pitfalls_or_warnings": [
+        "该金额是购物额而非现金退税限额"
+      ],
+      "structured_facts": {
+        "scope": "上海即买即退",
+        "details": [
+          "同人同日同店购物额200元至22.22万元",
+          "商品未启用、信用卡可预授权，备发票和申请单",
+          "按上海指引开单后28天内携物经上海口岸离境，入境至离境不超过183天"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/rdwd/202608/t481206.html",
+          "publisher": "上海市税务局",
+          "tier": "S1",
+          "excerpt": "同一旅客同日同一退税商店购物金额为200元至22.22万元。还需未启用或消费的物品和可预授权信用卡。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "上海预付金额上界",
+        "Shanghai advance purchase ceiling"
+      ]
+    },
+    {
+      "id": "cdx_s29.payments_tax_shopping.shanghai-missed",
+      "domain": "payments_tax_shopping",
+      "subtopic": "shanghai_service",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海协议逾期追回",
+      "title_en": "Missed Shanghai departure commitment",
+      "summary_zh": "代理在承诺期限届满起3个工作日内通过预授权追回预付金。实际离境时由离境地代理按规定重新审核。",
+      "summary_en": "The agent recovers the advance within three working days of the deadline. The departure agent reviews eligibility at actual departure.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "逾期或未从协议指定口岸离境"
+        ],
+        "limitations": [
+          "不保证重新审核通过"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核协议日期",
+        "保留资料到实际口岸"
+      ],
+      "actionable_steps_en": [
+        "Check the agreement date",
+        "Keep documents for actual departure"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证重新审核通过"
+      ],
+      "structured_facts": {
+        "scope": "逾期或未从协议指定口岸离境",
+        "details": [
+          "代理在承诺期限届满起3个工作日内通过预授权追回预付金",
+          "实际离境时由离境地代理按规定重新审核"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/rdwd/202608/t481206.html",
+          "publisher": "上海市税务局",
+          "tier": "S1",
+          "excerpt": "代理在承诺期限届满起3个工作日内通过预授权追回预付金。实际离境时由离境地代理按规定重新审核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "上海协议逾期追回",
+        "Missed Shanghai departure commitment"
+      ]
+    },
+    {
+      "id": "cdx_s29.payments_tax_shopping.shanghai-rejected",
+      "domain": "payments_tax_shopping",
+      "subtopic": "shanghai_service",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海实物不符后的处理",
+      "title_en": "Ineligible Shanghai advance",
+      "summary_zh": "代理通过信用卡预授权扣回预付金。该笔业务不再办理退税。",
+      "summary_en": "The agent recovers the advance through card preauthorisation. No further refund is processed for that transaction.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "按期在指定口岸离境但不符合退税规定"
+        ],
+        "limitations": [
+          "只限实质条件不符，非单纯改期"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核审核结论",
+        "查预授权记录"
+      ],
+      "actionable_steps_en": [
+        "Confirm the decision",
+        "Check the card record"
+      ],
+      "pitfalls_or_warnings": [
+        "只限实质条件不符，非单纯改期"
+      ],
+      "structured_facts": {
+        "scope": "按期在指定口岸离境但不符合退税规定",
+        "details": [
+          "代理通过信用卡预授权扣回预付金",
+          "该笔业务不再办理退税"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/rdwd/202608/t481206.html",
+          "publisher": "上海市税务局",
+          "tier": "S1",
+          "excerpt": "代理通过信用卡预授权扣回预付金。该笔业务不再办理退税。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "上海实物不符后的处理",
+        "Ineligible Shanghai advance"
+      ]
+    },
+    {
+      "id": "cdx_s29.payments_tax_shopping.paper-request",
+      "domain": "payments_tax_shopping",
+      "subtopic": "paper_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "无纸化后索取纸质资料",
+      "title_en": "Requesting paper refund documents",
+      "summary_zh": "商店可出具电子申请单和电子发票。旅客需要纸质退税资料时商店应提供。",
+      "summary_en": "Stores can issue electronic forms and invoices. They must provide paper documents on request.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "离境退税商店开单"
+        ],
+        "limitations": [
+          "不保证机场可代补商店资料"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向开单商店提出需求",
+        "核对两份资料"
+      ],
+      "actionable_steps_en": [
+        "Ask the issuing shop",
+        "Check both documents"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证机场可代补商店资料"
+      ],
+      "structured_facts": {
+        "scope": "离境退税商店开单",
+        "details": [
+          "商店可出具电子申请单和电子发票",
+          "旅客需要纸质退税资料时商店应提供"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html",
+          "publisher": "国家税务总局（商务部退税平台）",
+          "tier": "S1",
+          "excerpt": "商店可出具电子申请单和电子发票。旅客需要纸质退税资料时商店应提供。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "无纸化后索取纸质资料",
+        "Requesting paper refund documents"
+      ]
+    },
+    {
+      "id": "cdx_s29.payments_tax_shopping.agent-online",
+      "domain": "payments_tax_shopping",
+      "subtopic": "agent_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "异地线上审核分工",
+      "title_en": "Cross-region refund review",
+      "summary_zh": "开单地代理可通过上传的有效证件在线审核资料。离境地代理核身份并办结。",
+      "summary_en": "The issuing region can review uploaded ID online. The departure agent checks identity and completes the case.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "2026年9月1日起，跨区代理协商一致且合规"
+        ],
+        "limitations": [
+          "不保证任意两地互认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核跨区协议",
+        "到离境地核身份"
+      ],
+      "actionable_steps_en": [
+        "Check participating agents",
+        "Verify identity at departure"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证任意两地互认"
+      ],
+      "structured_facts": {
+        "scope": "2026年9月1日起，跨区代理协商一致且合规",
+        "details": [
+          "开单地代理可通过上传的有效证件在线审核资料",
+          "离境地代理核身份并办结"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html",
+          "publisher": "国家税务总局（商务部退税平台）",
+          "tier": "S1",
+          "excerpt": "开单地代理可通过上传的有效证件在线审核资料。离境地代理核身份并办结。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "异地线上审核分工",
+        "Cross-region refund review"
+      ]
+    },
+    {
+      "id": "cdx_s29.payments_tax_shopping.map-search",
+      "domain": "payments_tax_shopping",
+      "subtopic": "map_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "全国退税平台查点",
+      "title_en": "National refund location lookup",
+      "summary_zh": "全国平台提供集中退付点和代理机构网点两个查询入口。页面可选俄语等语言。",
+      "summary_en": "The national platform has separate searches for advance centres and agent outlets, with a Russian option.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "查找退税服务"
+        ],
+        "limitations": [
+          "未核具体网点营业"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选择语言",
+        "按业务查点"
+      ],
+      "actionable_steps_en": [
+        "Select a language",
+        "Choose the relevant directory"
+      ],
+      "pitfalls_or_warnings": [
+        "未核具体网点营业"
+      ],
+      "structured_facts": {
+        "scope": "查找退税服务",
+        "details": [
+          "全国平台提供集中退付点和代理机构网点两个查询入口",
+          "页面可选俄语等语言"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://taxfree.mofcom.gov.cn/taxRefundCnPc/",
+          "publisher": "商务部全国离境退税综合信息服务平台",
+          "tier": "S1",
+          "excerpt": "全国平台提供集中退付点和代理机构网点两个查询入口。页面可选俄语等语言。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "全国退税平台查点",
+        "National refund location lookup"
+      ]
+    },
+    {
+      "id": "cdx_s29.payments_tax_shopping.nanjing-departure",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nanjing_service",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南京购物异地离境",
+      "title_en": "Departing elsewhere after shopping in Nanjing",
+      "summary_zh": "南京税务局公布异地互认安排。离境期限统一为28天。",
+      "summary_en": "Nanjing confirms cross-city processing and a 28-day departure period.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "南京即买即退"
+        ],
+        "limitations": [
+          "具体口岸和协议需另核"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核离境口岸",
+        "核协议期限"
+      ],
+      "actionable_steps_en": [
+        "Check the port",
+        "Check the agreement deadline"
+      ],
+      "pitfalls_or_warnings": [
+        "具体口岸和协议需另核"
+      ],
+      "structured_facts": {
+        "scope": "南京即买即退",
+        "details": [
+          "南京税务局公布异地互认安排",
+          "离境期限统一为28天"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jiangsu.chinatax.gov.cn/art/2026/11/25/art_8267_1805616.html",
+          "publisher": "江苏省税务局",
+          "tier": "S1",
+          "excerpt": "南京税务局公布异地互认安排。离境期限统一为28天。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "南京购物异地离境",
+        "Departing elsewhere after shopping in Nanjing"
+      ]
+    },
+    {
+      "id": "cdx_s29.payments_tax_shopping.fujian-guangdong",
+      "domain": "payments_tax_shopping",
+      "subtopic": "fujian_service",
+      "cities": [
+        "xiamen",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "福建与广东跨省办结",
+      "title_en": "Fujian and Guangdong recognition",
+      "summary_zh": "福建含厦门和广东含深圳实行互认。预付后可选两省内离境退税口岸。",
+      "summary_en": "Fujian including Xiamen and Guangdong including Shenzhen recognise the scheme at qualifying departure ports.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "2026年4月1日起两省即买即退"
+        ],
+        "limitations": [
+          "普通边检口岸不能直接套用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核指定口岸",
+        "按时办理验核"
+      ],
+      "actionable_steps_en": [
+        "Verify the port",
+        "Complete checks on time"
+      ],
+      "pitfalls_or_warnings": [
+        "普通边检口岸不能直接套用"
+      ],
+      "structured_facts": {
+        "scope": "2026年4月1日起两省即买即退",
+        "details": [
+          "福建含厦门和广东含深圳实行互认",
+          "预付后可选两省内离境退税口岸"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5249543/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "福建含厦门和广东含深圳实行互认。预付后可选两省内离境退税口岸。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "福建与广东跨省办结",
+        "Fujian and Guangdong recognition"
+      ]
+    }
+  ]
+}

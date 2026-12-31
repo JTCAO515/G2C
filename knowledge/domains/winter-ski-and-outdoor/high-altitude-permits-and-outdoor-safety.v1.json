@@ -188,13 +188,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "外籍人士在华限制进入与需批复区域法定红线（《出境入境管理法》第44条与240小时过境免签边界）",
       "title_en": "Restricted Areas & Legal Boundaries for Foreign Travelers in China (Exit-Entry Law Art. 44 & 240-Hour TWOV Scope)",
-      "summary_zh": "《中华人民共和国出境入境管理法》第四十四条明文规定：“未经批准，外国人不得进入限制外国人进入的区域。”外籍户外及冰雪旅行者必须客观核实三道合规边界：一是军事管理区、保密设施周边及未对外国人开放的边境/特定县域严禁未经批复擅入；二是自然保护区与国家公园核心保护区依法对中外人员一律禁入；三是中国240小时过境免签政策（截至2025年11月扩大至55国公民、24个省区市65个口岸）仅限规定省区跨省停留，新疆与西藏均不在适用范围内。",
-      "summary_en": "Article 44 of the Exit and Entry Administration Law of the PRC stipulates that foreigners shall not enter areas restricted to foreigners without approval. Inbound ski and outdoor travelers must respect three objective legal lines: (1) military zones, sensitive installations, and non-open border/restricted counties require prior government authorization; (2) core protection zones of national parks and nature reserves are closed to all unauthorized entrants; and (3) China's 240-hour transit visa-free policy (covering 55 countries across 24 provinces and 65 ports as of November 2025) does NOT include Xinjiang or Tibet.",
+      "summary_zh": "出入境管理法第四十四条要求外国人进入限制区域须获批准。普通旅游不得擅入国家公园核心保护区或自然保护区未开放区域。国家公园核心保护区的法定例外包括管护和应急救援等。240小时过境免签现适用57国、24省份65个开放口岸，须在指定区域停留，新疆及西藏不在适用区内。",
+      "summary_en": "Article 44 of the Exit and Entry Administration Law requires approval for access to areas restricted to foreigners. Do not enter national park core zones or closed reserve areas for ordinary tourism. Statutory exceptions include conservation and emergency rescue. The 240-hour transit policy covers 57 nationalities and 65 designated ports in 24 provincial-level areas. Stay within the authorized area, which excludes Xinjiang and Tibet.",
       "applicability": {
         "who": "计划深入中国西部高原、边境地区、滑雪大区或偏远山地县域的全体外籍旅客",
         "when": "全年长期有效（240小时过境免签口岸与停留省区清单按国家移民管理局最新公告动态更新）",
@@ -207,28 +207,28 @@
         ]
       },
       "actionable_steps_zh": [
-        "核对签证与停留地域：如目的地包含新疆（阿勒泰/喀纳斯/帕米尔）或西藏，务必行前办妥常规中国旅游签证（L字）或确认所属国籍享有双边/单方面免签入境资格，切勿试图持240小时过境免签前往。",
+        "核实国籍、普通护照、确定日期和行程的第三国或地区联程票及允许停留区域。去新疆或西藏另核入境及当地手续。",
         "行前通过官方热线核实偏远目的地：对靠近国境线、军事设施或冷门县域的徒步与自驾目的地，出发前致电国家移民管理局 12367 或目的地公安局出入境管理部门确认外籍人员准入要求。",
-        "遵守检查站与住宿实名法定义务：途经公安检查站主动配合核验护照原件，切勿拍摄军事设施、边防检查站或哨所；入住偏远城镇优先确认酒店具备涉外住宿登记能力并在24小时内按法完成住宿登记。"
+        "配合检查和证件核验。住旅馆由旅馆办理住宿登记，住其他住所由本人或留宿人在入住后24小时内向当地公安机关登记。"
       ],
       "actionable_steps_en": [
-        "Verify visa scope before booking domestic flights: obtain a standard Chinese visa or confirm bilateral/unilateral visa-free eligibility before traveling to Xinjiang (Altay/Kanas/Kashgar) or Tibet, as neither is covered by the 240-hour transit visa-free policy.",
+        "Check nationality, ordinary passport, confirmed onward ticket to a third country or region and permitted areas. Verify separate arrangements for Xinjiang or Tibet.",
         "Confirm openness of remote border or minority counties in advance by calling NIA 12367 or contacting the local PSB Exit-Entry office.",
-        "Cooperate promptly with passport checks at highway checkpoints, never photograph military sites or border checkpoints, and stay at lodging able to complete mandatory 24-hour foreigner accommodation registration."
+        "Cooperate with ID checks. Hotels register guests. At other accommodation the visitor or host must register with local police within 24 hours of arrival."
       ],
       "pitfalls_or_warnings": [
-        "切勿相信网络传言或过时摘要声称“240小时过境免签已覆盖新疆乌鲁木齐/喀什口岸”；经核对国家移民管理局2024年12月及2025年11月第4号官方公告原文，240小时过境免签的24个省区市不包含新疆与西藏。",
+        "过境免签仅限指定活动区域。改变目的地前向12367核实。",
         "擅自进入未对外国人开放区域或未经批准跨出过境免签停留范围，将依《出境入境管理法》面临警告、罚款、拘留或限期出境等行政处罚。"
       ],
       "structured_facts": {
         "primary_law": "《中华人民共和国出境入境管理法》第四十四条",
-        "twov_240h_verified_scope_nov_2025": "55国公民，24个省（自治区、直辖市）65个对外开放口岸（2025-11-05新增广东5个口岸）",
         "xinjiang_in_240h_twov": false,
         "tibet_in_240h_twov": false,
         "nia_hotline": "12367",
         "verified_complete_county_level_nonopen_list": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "twov_240h_verified_scope_aug_2026": "57国公民，24个省份65个开放口岸，限规定区域停留活动不超过240小时。"
       },
       "sources": [
         {
@@ -241,7 +241,7 @@
           "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
           "publisher": "国家移民管理局官网（2025年第4号公告，2025-11-03）",
           "tier": "S1",
-          "excerpt": "明确2025年11月5日起240小时过境免签扩展至55国公民、24个省（区、市）65个口岸（新增广东5口岸），新疆与西藏不在24个适用省区范围内。"
+          "excerpt": "2025年11月公告列55国及65个口岸。2026年8月新增两国，当前以新公告为准。"
         },
         {
           "url": "https://www.nia.gov.cn/n897453/c1688948/content.html",
@@ -251,7 +251,7 @@
         }
       ],
       "conflicts": [
-        "部分非官方旅行网站或自动化检索摘要误称新疆口岸已纳入240小时过境免签；经实测查验国家移民管理局2024年12月及2025年11月原文公告，240小时过境免签覆盖24省65口岸，不包含新疆或西藏。"
+        "2025年11月公告列55国。2026年8月20日起增至57国。"
       ],
       "needs_recheck_fields": [
         "verified_complete_county_level_nonopen_list"
@@ -530,49 +530,50 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "国家公园、自然保护区、景区与边境无人机禁飞红线及2026年新《治安管理处罚法》拘留处罚",
-      "title_en": "Drone No-Fly Zones (National Parks, Reserves, Borders & Scenic Areas) & 2026 Public Security Detention Penalties",
-      "summary_zh": "自2026年1月1日起施行的最新修订版《中华人民共和国治安管理处罚法》首次将无人机违反空域管理规定“黑飞”正式纳入妨害公共安全行为，情节较重者可处5日以上10日以下行政拘留！同时，国家公园核心保护区、自然保护区、国界线/边境线向我方一侧一定范围、机场净空区、军事管理区、不可移动文物及人员密集的重点5A山地景区均属法定管制空域或管理禁飞区，未经空管与管理机构双重审批严禁起飞。",
-      "summary_en": "Effective January 1, 2026, China's newly revised Public Security Administration Punishments Law explicitly classifies unauthorized drone airspace violations ('black flying') as endangering public safety, introducing 5 to 10 days of administrative detention for serious offenses alongside fines and equipment seizure. National park core protection zones, nature reserves, border strips, airport approaches, military areas, heritage monuments, and crowded scenic parks are heavily restricted or blanket no-fly zones where launching without official airspace and park authorization is strictly illegal.",
+      "title_zh": "无人机管制空域、景区管理要求与违法飞行处罚",
+      "title_en": "Drone airspace controls, site restrictions and penalties",
+      "summary_zh": "无人驾驶航空器飞行管理暂行条例第十九条列真高120米以上及机场、边境、军事管理区和重要不可移动文物周边一定范围等管制空域。未经空中交通管理机构批准不得在管制空域飞行。另查景区禁飞和禁带规定。2026年起施行的治安管理处罚法第四十六条规定，违反飞行空域管理规定且情节较重的，可处5至10日拘留。",
+      "summary_en": "Article 19 of the interim drone regulations covers controlled airspace at or above 120 m above ground and designated areas near airports, borders, military sites and important immovable cultural relics. Flight in controlled airspace requires air traffic approval. Check local site restrictions separately. Article 46 of the revised public security law provides for 5–10 days of detention for serious airspace violations.",
       "applicability": {
         "who": "计划在中国国家公园、雪场、名山景区（黄山、华山、张家界、亚丁、四姑娘山等）及新疆/西藏边境带使用航拍无人机的全体飞手",
-        "when": "2026年1月1日起新《治安管理处罚法》与《国家公园法》同步生效后全链条从严执法",
+        "when": "核实当地现行及临时管制公告。",
         "conditions": [
-          "即便无人机已在UOM实名登记且重量低于250克，进入法定管制空域或景区明令禁飞区仍必须事先获批，否则即构成违法飞行"
+          "实名登记不代替管制空域审批。景区另有禁飞、禁带或许可要求时按现场规定处理。"
         ],
         "limitations": [
-          "许多5A山地景区及滑雪场基于索道缆绳安全、游客隐私、文物与野生动物保护，在安检门即禁止携带无人机入园或设现场寄存点"
+          "各景区限制范围和适用设备不同，先确认能否携带及使用。"
         ]
       },
       "actionable_steps_zh": [
-        "核实双重许可：在任何山地景区、滑雪场或自然保护地放飞前，既要通过UOM查询是否属法定管制空域（尤其喀纳斯/禾木/塔县/西藏等边境带和机场周边），也要事先核实景区管理方的禁飞规定。",
+        "通过官方平台核对当地管制空域和临时限制，再核对景区管理规定。未经批准不在管制空域放飞。",
         "远离生态敏感与人群区域：严禁在国家公园核心保护区、野生动物栖息地、滑雪缆车/索道下方及景区观景台人群密集处起降无人机。",
         "遵守入园禁带与现场劝阻：若景区入口安检明确禁止携带无人机入园，应配合使用景区官方寄存服务或留存酒店，切勿藏匿带入“偷飞”。"
       ],
       "actionable_steps_en": [
-        "Verify dual compliance before every flight: check both UOM official airspace boundaries (especially near Xinjiang/Tibet borders and airports) and the specific scenic park or ski resort's internal drone ban.",
+        "Check current airspace notices and local rules before flying. Do not fly in controlled airspace without approval.",
         "Never fly over national park core zones, wildlife habitats, ski lift/cableway lines, or crowded scenic viewpoints.",
         "If a scenic park bans drones at security gates, leave the aircraft at your hotel or official luggage storage rather than attempting covert launches."
       ],
       "pitfalls_or_warnings": [
-        "2026年1月1日起，在禁飞区或未经批准的管制空域“黑飞”已不再只是口头警告或小额罚款，情节较重可依法处5至10日行政拘留并没收设备，外籍人员违法记录还将影响后续签证与在华居留。",
+        "违反空域管理规定且情节较重的，依法处5至10日拘留。深圳警方另有罚款和没收设备个案，具体按违法事实处理。",
         "滑雪场缆车索道密集且山区切变风强，无人机撞击缆绳或伤及滑雪者将引发严重民事与公共安全追责。"
       ],
       "structured_facts": {
         "revised_public_security_law_effective": "2026-01-01",
         "serious_airspace_violation_detention": "处五日以上十日以下行政拘留",
         "statutory_controlled_or_prohibited_zones": [
-          "真高120米以上空域及机场净空保护区",
+          "真高120米以上及机场周边一定范围",
           "国界线、实际控制线、边境线向我方一侧一定范围",
-          "军事禁区、军事管理区及涉密设施周边",
-          "国家公园核心保护区与各级自然保护区核心区",
-          "重要不可移动文物周边及景区明令禁飞人流密集区"
+          "军事禁区、军事管理区及涉密单位周边一定范围",
+          "重要不可移动文物周边一定范围",
+          "其他依法划设的管制空域"
         ],
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "site_restrictions": "景区禁带、禁飞和审批要求按当地公告核实。"
       },
       "sources": [
         {
@@ -598,6 +599,18 @@
           "publisher": "国家林业和草原局官网",
           "tier": "S1",
           "excerpt": "载明《国家公园法》2026年1月1日正式施行及核心保护区严格分区管控制度。"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202306/28/504796/article.html",
+          "tier": "S1",
+          "publisher": "中国政府网",
+          "excerpt": "无人驾驶航空器飞行管理暂行条例第十九条列管制空域和审批条件。"
+        },
+        {
+          "url": "https://www.lnsjw.gov.cn/lnsjwwz/cyfl/202608/5e861075af2444b097117fd6cabef806.shtml",
+          "tier": "S1",
+          "publisher": "陇南市纪委监委转载中央纪委国家监委网站",
+          "excerpt": "治安管理处罚法第四十六条列违反空域管理规定情节较重的拘留期限。"
         }
       ],
       "conflicts": [],
@@ -697,70 +710,81 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
-      "title_zh": "中国户外与景区紧急求助流程（110/119/120/112分工联动）与山地S.T.O.P.定位自救规范",
-      "title_en": "China Outdoor & Scenic Park Emergency Rescue — 110/119/120/112 Coordination & S.T.O.P. Mountain SOS Protocol",
-      "summary_zh": "在中国山地景区、滑雪场或户外徒步中遭遇迷路、被困、外伤或恶劣天气险情时，须准确调用官方应急救援分工：110（公安报警，牵头失联人员搜救与多部门联动）、119（应急管理部领导下的国家综合性消防救援队伍，承担悬崖/山地/水域专业搜救主力）、120（医疗急救）及112（无SIM服务/弱信号时依托任意可用基站呼救）。如身处正规景区，还应同步拨打景区应急救援值班电话并报出身边救援桩号与手机GPS经纬度，同时遵循S.T.O.P.原地避险原则等待搜救。",
-      "summary_en": "When lost, stranded, injured, or caught in severe weather in China's mountains or ski resorts, use official emergency channels accurately: 110 (Police — missing-person intake and multi-agency search coordination), 119 (National Fire & Rescue Service under the Ministry of Emergency Management — primary technical mountain/cliff rescue force), 120 (medical ambulance), and 112 (weak-signal / cross-carrier mobile emergency fallback). Inside managed parks, also contact the park's rescue hotline, report nearby trail rescue-pole numbers or smartphone GPS coordinates, and follow the S.T.O.P. stay-put survival protocol.",
+      "title_zh": "中国户外紧急求助：110、119、120与山地定位",
+      "title_en": "Outdoor emergencies in China: 110, 119, 120 and location reporting",
+      "summary_zh": "发生山地险情时及时求助。110公安报警，119消防救援，120医疗急救。报告地点、险情及伤情，能定位时提供经纬度和附近标志。联系景区工作人员，按救援人员指示在相对安全且易发现处等待。",
+      "summary_en": "Request help promptly in mountain emergencies. Call 110 for police, 119 for fire and rescue or 120 for medical emergencies. Report the location, danger and injuries. Share coordinates and nearby landmarks when available. Contact park staff and follow rescuers’ instructions while waiting somewhere relatively safe and visible.",
       "applicability": {
         "who": "在中国境内参与滑雪、国家公园游览或户外徒步并需掌握突发应急求助流程的境内外旅客",
         "when": "全年7×24小时全天候有效",
         "conditions": [
-          "偏远县级110/119/120接线中心普遍以中文为主，外籍游客建议在手机备忘录预先存好中英文双语定位求助模板及当前景区救援电话"
+          "出行前保存景区救援电话、离线地图和双语求助信息。"
         ],
         "limitations": [
           "高海拔深山或峡谷底部常存在移动通信盲区，切勿完全依赖常规手机网络信号；进入高风险合法路线前须备离线地图并将行程告知留守联系人"
         ]
       },
       "actionable_steps_zh": [
-        "第一时间正确拨号并精准报位：迷路或失联拨 110，悬崖被困/山地技术搜救拨 119，严重外伤或急症拨 120（三部门在重大山地险情中会联动协同）；若身处正规景区同步拨打门票背面的景区24小时救援电话。",
-        "提取并发送精确坐标：立即打开手机指南针或地图应用截图/抄录当前经纬度（北纬/东经），同时寻找附近景区步道的救援标桩编号、电线杆编号或显眼地理标志；信号极弱时优先通过短信向亲友及警方发送文字坐标（短信比语音更易穿透弱信号）。",
-        "执行S.T.O.P.原地避险原则：一旦确认迷路或天色将暗，立即停止盲目乱走或冒险下切溪谷（Stop），冷静评估现状（Think），观察寻找避风无落石庇护点（Observe），制定保暖等待方案（Plan）。",
-        "省电与求救信号配合：手机开启极速省电模式、贴身保暖防低温掉电；听到搜救声音或见无人机时，用高频口哨（国际通用短吹6声间隔1分钟重复）或手电筒发出三短三长三短SOS光信号并展示鲜艳外衣。"
+        "按险情拨110、119或120，报告地点、人数、伤情及危险。景区内同时联系工作人员。",
+        "参考手机指南针、地图坐标、步道标识及地标提供位置，保持电话畅通。",
+        "迷路时停止盲目行走，在相对安全且易发现的位置等待，听从救援人员指示。",
+        "保持通信，夜间可用手电发出三短三长三短的求救信号。"
       ],
       "actionable_steps_en": [
-        "Dial the right line immediately: 110 for police/missing-person coordination, 119 for technical mountain/cliff fire-and-rescue teams, 120 for urgent medical ambulances (the agencies cross-dispatch on major rescues), plus the scenic park's printed 24-hour rescue number if inside a managed park.",
-        "Share exact coordinates: read latitude/longitude from your phone's compass or map app and note any numbered scenic rescue poles or landmarks; under weak reception, send coordinates via SMS (more reliable than voice calls).",
-        "Follow S.T.O.P. (Stop, Think, Observe, Plan): stop wandering or blindly descending gorges once lost or approaching dusk, shelter from wind and rockfall, and preserve body heat and energy.",
-        "Conserve phone battery in low-power mode inside a warm inner pocket, and signal approaching rescuers or drones with a whistle (6 short blasts per minute), flashlight SOS flashes, or bright outer garments."
+        "Call 110, 119 or 120 as appropriate. Report the location, number of people, injuries and hazards. Contact park staff if present.",
+        "Use coordinates from a phone compass or map, trail signs and landmarks to identify your position. Keep your phone available.",
+        "Stop wandering. Wait in a relatively safe and visible place and follow responders’ instructions.",
+        "Keep communication open. At night, use a flashlight for three short, three long and three short signals."
       ],
       "pitfalls_or_warnings": [
-        "盲目沿溪谷下切寻路或夜幕降临后强行摸黑赶路是山地迷路导致坠崖和失温的首要诱因，确认迷失方向后原地避险比盲目移动安全得多。",
-        "国家救援力量秉持生命至上原则实施救援，但依据《旅游法》第82条，凡因违规擅入未开发未开放区域引发的搜救，事后将依法面临有偿救援费用追偿与行政处罚。"
+        "不要盲目下切溪谷或在夜间试走陌生路径。",
+        "遇险及时求助。获救后依法承担应由个人支付的费用，具体按当地规定核实。"
       ],
       "structured_facts": {
         "emergency_numbers": {
-          "police_search_coordination": "110",
-          "fire_and_mountain_technical_rescue": "119",
-          "medical_ambulance": "120",
-          "weak_signal_mobile_emergency_fallback": "112"
+          "police": "110",
+          "fire_and_rescue": "119",
+          "medical_ambulance": "120"
         },
-        "lost_protocol": "S.T.O.P.（停下 Stop、思考 Think、观察 Observe、规划 Plan）",
-        "weak_signal_tip": "短信发送经纬度坐标成功率高于语音通话；景区内优先报出救援桩/步游道编号",
+        "lost_protocol": "Follow rescue instructions. Wait in a relatively safe, visible location and avoid wandering.",
+        "weak_signal_tip": "Do not rely on network coverage. Note landmarks and coordinates and maintain contact when possible.",
         "verified_nationwide_english_119_coverage": null,
         "official_only": true,
         "partner_links": false
       },
       "sources": [
         {
-          "url": "https://www.mem.gov.cn/jg/",
-          "publisher": "中华人民共和国应急管理部官网",
-          "tier": "S1",
-          "excerpt": "官方明确国家综合性消防救援队伍（119）承担自然灾害及山地/应急综合救援主力职责。"
-        },
-        {
-          "url": "https://ga.sz.gov.cn/ZWGK/QT/YJGJ/content/post_8981042.html",
-          "publisher": "深圳市公安局官网",
-          "tier": "S1",
-          "excerpt": "官方应急指引明确110、119、120突发事件求助分工及报警报清地点、人数与险情的标准化流程。"
-        },
-        {
           "url": "https://www.news.cn/politics/20250403/c485a4ed23c444f8b450b3d7041d0c42/c.html",
           "publisher": "新华网（户外登山安全指南）",
           "tier": "S2",
-          "excerpt": "汇总山地迷路停止盲目移动、保持通信电量、利用定位与哨子/灯光求救及配合专业救援规范。"
+          "excerpt": "户外登山安全指南列及时报警、避免盲目移动及手电三短三长三短求救信号。"
+        },
+        {
+          "url": "https://www.fjjn.gov.cn/zwgk/zdlyxxgk/yjgl/yjcs/202502/t20250219_2101312.htm",
+          "publisher": "建宁县应急管理局",
+          "tier": "S1",
+          "excerpt": "常用紧急报警求助电话及报告位置、险情和伤情的要点。"
+        },
+        {
+          "url": "https://www.bjmtg.gov.cn/bjmtg/ztzl/gzxf/202603/0654ba7d6d814e3b918bc3ad9abcc67f.shtml",
+          "tier": "S1",
+          "publisher": "北京市门头沟区人民政府",
+          "excerpt": "消防山地救援案例使用119和手机指南针经纬度定位。"
+        },
+        {
+          "url": "https://js.119.gov.cn/202510/jsxfww-menu-gzdt_c_d1b09a99068746fc907d.html",
+          "tier": "S1",
+          "publisher": "江苏省消防救援总队",
+          "excerpt": "山中迷路救援案例提醒辨认周边特征，停留在安全、易发现区域。"
+        },
+        {
+          "url": "https://zwfw.mct.gov.cn/flagship/zcfg/zcfgDetail?uuid=1",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "旅游法第八十二条规定个人应承担的救援费用。"
         }
       ],
       "conflicts": [],

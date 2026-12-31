@@ -1,0 +1,1030 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave31-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f32.food_and_allergens.beloning-oat",
+      "tags": [
+        "宜家中国",
+        "IKEA China",
+        "BELÖNING 燕麦焦糖巧克力排",
+        "Oat caramel chocolate bars"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_retail_product",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "宜家中国｜BELÖNING 燕麦焦糖巧克力排",
+      "title_en": "IKEA China · Oat caramel chocolate bars",
+      "summary_zh": "宜家中国同名款105.251.68为240克，905.251.69为40克。均描述燕麦饼干、焦糖和牛奶巧克力，官网要求看包装的完整过敏原资料。",
+      "summary_en": "IKEA China lists 240 g under 105.251.68 and 40 g under 905.251.69. Both describe oat biscuit, caramel and milk chocolate. Check each pack for allergens.",
+      "applicability": {
+        "who": "购买零食与茶饮的旅客",
+        "when": "下单前",
+        "conditions": [
+          "宜家中国 · BELÖNING 燕麦焦糖巧克力排",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "不推定规格间配方完全相同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“可以看这两个货号的配料和过敏原表吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “May I see the ingredients and allergens for both articles?”",
+        "Show staff in Chinese: \"可以看这两个货号的配料和过敏原表吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定规格间配方完全相同。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "宜家中国",
+        "venue_or_area_en": "IKEA China",
+        "source_scope": "retail_product",
+        "item_zh": "BELÖNING 燕麦焦糖巧克力排",
+        "item_en": "Oat caramel chocolate bars",
+        "documented_components_zh": [
+          "105.251.68为240克，905.251.69为40克",
+          "均列燕麦饼干焦糖牛奶巧克力，完整标示看包装"
+        ],
+        "show_staff_zh": "可以看这两个货号的配料和过敏原表吗？",
+        "staff_question_en": "May I see the ingredients and allergens for both articles?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "可以看这两个货号的配料和过敏原表吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/p/10525168/",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "105.251.68为240克，905.251.69为40克。"
+        },
+        {
+          "url": "https://www.ikea.cn/cn/zh/p/beloening-niu-nai-wei-qiao-ke-li-pai-yan-mai-he-jiao-tang-yu-lin-lian-meng-ren-zheng-90525169/",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "905.251.69 为40克，完整配料和过敏原请看包装。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f32.food_and_allergens.kafferep-fillings",
+      "tags": [
+        "宜家中国",
+        "IKEA China",
+        "KAFFEREP 夹心饼干",
+        "Filled biscuits"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_retail_product",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "宜家中国｜KAFFEREP 夹心饼干",
+      "title_en": "IKEA China · Filled biscuits",
+      "summary_zh": "005.242.11字母饼干176克，列巧克力味夹心。205.243.90燕麦饼干600克，列黑巧克力夹心。",
+      "summary_en": "The 176 g alphabet biscuits have chocolate-flavoured filling. The 600 g oat biscuits have dark chocolate filling.",
+      "applicability": {
+        "who": "购买零食与茶饮的旅客",
+        "when": "下单前",
+        "conditions": [
+          "宜家中国 · KAFFEREP 夹心饼干",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "黑巧不能证明无乳。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“哪款是燕麦饼干？黑巧夹心有奶粉吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which is the oat biscuit? Does the dark filling contain milk powder?”",
+        "Show staff in Chinese: \"哪款是燕麦饼干？黑巧夹心有奶粉吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "黑巧不能证明无乳。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "宜家中国",
+        "venue_or_area_en": "IKEA China",
+        "source_scope": "retail_product",
+        "item_zh": "KAFFEREP 夹心饼干",
+        "item_en": "Filled biscuits",
+        "documented_components_zh": [
+          "005.242.11字母款176克",
+          "205.243.90燕麦款600克，黑巧夹心"
+        ],
+        "show_staff_zh": "哪款是燕麦饼干？黑巧夹心有奶粉吗？",
+        "staff_question_en": "Which is the oat biscuit? Does the dark filling contain milk powder?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "哪款是燕麦饼干",
+          "黑巧夹心有奶粉吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/p/kafferep-qia-fu-lei-pu-zi-mu-bing-gan-jia-qiao-ke-li-wei-jia-xin-yu-lin-lian-meng-ren-zheng-00524211/",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "005.242.11字母款176克。"
+        },
+        {
+          "url": "https://www.ikea.cn/cn/zh/p/kafferep-qia-fu-lei-pu-yan-mai-bing-gan-jia-qiao-ke-li-yu-lin-lian-meng-ren-zheng-20524390/",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "205.243.90 为600克燕麦饼干，黑巧克力夹心。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f32.food_and_allergens.ginger-slices",
+      "tags": [
+        "宜家中国",
+        "IKEA China",
+        "薄片生姜饼干",
+        "Thin ginger biscuits"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_retail_product",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "宜家中国｜薄片生姜饼干",
+      "title_en": "IKEA China · Thin ginger biscuits",
+      "summary_zh": "宜家中国两款薄片生姜饼干的页面都提到丁香。温特萨加 VINTERSAGA 706.119.74 为300克，介绍姜、肉桂与丁香。卡弗雷普 KAFFEREP 203.749.27 为600克，短介绍写姜味，产品故事还提到肉桂、豆蔻、姜和丁香。实际配料以所购包装为准。",
+      "summary_en": "Both IKEA China pages mention cloves. VINTERSAGA 706.119.74 weighs 300 g and describes ginger, cinnamon and cloves. KAFFEREP 203.749.27 weighs 600 g. Its short description mentions ginger and the product story also mentions cinnamon, cardamom and cloves. Check the actual pack for the full ingredients.",
+      "applicability": {
+        "who": "购买零食与茶饮的旅客",
+        "when": "下单前",
+        "conditions": [
+          "宜家中国 · 薄片生姜饼干",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "未列香料不代表未使用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“两包都用肉桂和丁香吗？能看完整配料吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Do both use cinnamon and cloves? May I see the full lists?”",
+        "Show staff in Chinese: \"两包都用肉桂和丁香吗？能看完整配料吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "以在售包装的配料和警示信息为准，文字描述不能排除过敏原或交叉接触。",
+        "Check the current label and allergy information. A flavor description cannot rule out allergens or cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "宜家中国",
+        "venue_or_area_en": "IKEA China",
+        "source_scope": "retail_product",
+        "item_zh": "薄片生姜饼干",
+        "item_en": "Thin ginger biscuits",
+        "documented_components_zh": [
+          "温特萨加300克的产品介绍列姜、肉桂与丁香。",
+          "卡弗雷普600克的产品故事涉及肉桂、豆蔻、姜和丁香，不能只看首段。"
+        ],
+        "show_staff_zh": "两包都用肉桂和丁香吗？能看完整配料吗？",
+        "staff_question_en": "Do both use cinnamon and cloves? May I see the full lists?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "两包都用肉桂和丁香吗",
+          "能看完整配料吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/p/vintersaga-wen-te-sa-jia-bo-pian-sheng-jiang-bing-gan-70611974/",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "温特萨加300克列肉桂和丁香。"
+        },
+        {
+          "url": "https://www.ikea.cn/cn/zh/p/kafferep-bo-pian-sheng-jiang-bing-gan-20374927/",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "页面列203.749.27和600克，产品故事谈到肉桂、豆蔻、姜及丁香。风味文字不能代替配料表。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f32.food_and_allergens.mork-cocoa",
+      "tags": [
+        "宜家中国",
+        "IKEA China",
+        "CHOKLAD MÖRK",
+        "Dark chocolate"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_retail_product",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "宜家中国｜CHOKLAD MÖRK",
+      "title_en": "IKEA China · Dark chocolate",
+      "summary_zh": "货号105.247.48黑巧注明可可至少60%。系列另有LJUS牛奶巧克力和NÖT榛子夹心款。",
+      "summary_en": "MÖRK 105.247.48 lists at least 60% cocoa. LJUS is milk chocolate and NÖT is the hazelnut-filled version.",
+      "applicability": {
+        "who": "购买零食与茶饮的旅客",
+        "when": "下单前",
+        "conditions": [
+          "宜家中国 · CHOKLAD MÖRK",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "可可比例无法说明乳和坚果状态。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“黑巧这包有没有乳或榛子共线提示？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this dark chocolate have milk or shared-line hazelnut warnings?”",
+        "Show staff in Chinese: \"黑巧这包有没有乳或榛子共线提示？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "可可比例无法说明乳和坚果状态。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "宜家中国",
+        "venue_or_area_en": "IKEA China",
+        "source_scope": "retail_product",
+        "item_zh": "CHOKLAD MÖRK",
+        "item_en": "Dark chocolate",
+        "documented_components_zh": [
+          "MÖRK可可至少60%",
+          "NÖT为榛子夹心，LJUS为牛奶巧克力"
+        ],
+        "show_staff_zh": "黑巧这包有没有乳或榛子共线提示？",
+        "staff_question_en": "Does this dark chocolate have milk or shared-line hazelnut warnings?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "黑巧这包有没有乳或榛子共线提示"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/p/choklad-moerk-hei-qiao-ke-li-yu-lin-lian-meng-ren-zheng-10524748/",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "MÖRK可可至少60%，NÖT为榛子夹心，LJUS为牛奶巧克力。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f32.food_and_allergens.pejoy-wine",
+      "tags": [
+        "上海江崎格力高",
+        "Glico China",
+        "百醇红酒巧克力味",
+        "Pejoy red wine chocolate flavour"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_retail_product",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海江崎格力高｜百醇红酒巧克力味",
+      "title_en": "Glico China · Pejoy red wine chocolate flavour",
+      "summary_zh": "百醇红酒巧克力味常规款列全麦注心饼干棒、两袋分装。另有犒享装，需看包装版本。红酒是风味名，未说明实际酒精或葡萄酒用量。",
+      "summary_en": "The standard Pejoy red wine chocolate flavour is a whole-wheat filled biscuit stick in two pouches. Check which pack you have because a separate larger pack exists. The flavour name does not establish actual wine or alcohol content.",
+      "applicability": {
+        "who": "购买零食与茶饮的旅客",
+        "when": "下单前",
+        "conditions": [
+          "上海江崎格力高 · 百醇红酒巧克力味",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "仅限国内该口味。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这盒配料里有葡萄酒或食用酒精吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this box list wine or food-grade alcohol?”",
+        "Show staff in Chinese: \"这盒配料里有葡萄酒或食用酒精吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限国内该口味。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海江崎格力高",
+        "venue_or_area_en": "Glico China",
+        "source_scope": "retail_product",
+        "item_zh": "百醇红酒巧克力味",
+        "item_en": "Pejoy red wine chocolate flavour",
+        "documented_components_zh": [
+          "全麦注心饼干棒，两袋分装",
+          "红酒是风味名，未确认实际酒精"
+        ],
+        "show_staff_zh": "这盒配料里有葡萄酒或食用酒精吗？",
+        "staff_question_en": "Does this box list wine or food-grade alcohol?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这盒配料里有葡萄酒或食用酒精吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://global.glico.com.cn/product/pejoy/",
+          "tier": "S1",
+          "publisher": "上海江崎格力高",
+          "excerpt": "全麦注心饼干棒，两袋分装，红酒是风味名，未确认实际酒精。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f32.food_and_allergens.pejoy-rose",
+      "tags": [
+        "上海江崎格力高",
+        "Glico China",
+        "百醇玫瑰树莓味",
+        "Pejoy rose raspberry"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_retail_product",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海江崎格力高｜百醇玫瑰树莓味",
+      "title_en": "Glico China · Pejoy rose raspberry",
+      "summary_zh": "花果系列玫瑰树莓味介绍将水果风味巧克力注入花香饼干棒，列全麦粉及烟酰胺。",
+      "summary_en": "The fruit and flower range describes fruit-flavoured chocolate inside a floral biscuit stick, with whole-wheat flour and niacinamide.",
+      "applicability": {
+        "who": "购买零食与茶饮的旅客",
+        "when": "下单前",
+        "conditions": [
+          "上海江崎格力高 · 百醇玫瑰树莓味",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "不确认果肉或花瓣含量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款饼干有全麦粉吗？夹心用什么原料？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this biscuit contain whole-wheat flour? What is in the filling?”",
+        "Show staff in Chinese: \"这款饼干有全麦粉吗？夹心用什么原料？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不确认果肉或花瓣含量。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海江崎格力高",
+        "venue_or_area_en": "Glico China",
+        "source_scope": "retail_product",
+        "item_zh": "百醇玫瑰树莓味",
+        "item_en": "Pejoy rose raspberry",
+        "documented_components_zh": [
+          "水果风味巧克力注心",
+          "添加全麦粉和烟酰胺"
+        ],
+        "show_staff_zh": "这款饼干有全麦粉吗？夹心用什么原料？",
+        "staff_question_en": "Does this biscuit contain whole-wheat flour? What is in the filling?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款饼干有全麦粉吗",
+          "夹心用什么原料"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://global.glico.com.cn/product/pejoy/",
+          "tier": "S1",
+          "publisher": "上海江崎格力高",
+          "excerpt": "水果风味巧克力注心，添加全麦粉和烟酰胺。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f32.food_and_allergens.pocky-nut",
+      "tags": [
+        "上海江崎格力高",
+        "Glico China",
+        "扁桃仁脆与榛子脆百奇",
+        "Almond and hazelnut Pocky"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_retail_product",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海江崎格力高｜扁桃仁脆与榛子脆百奇",
+      "title_en": "Glico China · Almond and hazelnut Pocky",
+      "summary_zh": "同为巧克力味，扁桃仁脆款涂层列巴旦木果仁，榛子脆款列榛子颗粒。",
+      "summary_en": "The almond chocolate coating lists almond pieces. The hazelnut chocolate version lists hazelnut pieces.",
+      "applicability": {
+        "who": "购买零食与茶饮的旅客",
+        "when": "下单前",
+        "conditions": [
+          "上海江崎格力高 · 扁桃仁脆与榛子脆百奇",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "其他坚果和共线情况另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是扁桃仁还是榛子款？能核对共线标识吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this the almond or hazelnut version? May I check shared-line warnings?”",
+        "Show staff in Chinese: \"这是扁桃仁还是榛子款？能核对共线标识吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "其他坚果和共线情况另查。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海江崎格力高",
+        "venue_or_area_en": "Glico China",
+        "source_scope": "retail_product",
+        "item_zh": "扁桃仁脆与榛子脆百奇",
+        "item_en": "Almond and hazelnut Pocky",
+        "documented_components_zh": [
+          "扁桃仁款列巴旦木",
+          "榛子款列榛子颗粒"
+        ],
+        "show_staff_zh": "这是扁桃仁还是榛子款？能核对共线标识吗？",
+        "staff_question_en": "Is this the almond or hazelnut version? May I check shared-line warnings?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这是扁桃仁还是榛子款",
+          "能核对共线标识吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://global.glico.com.cn/product/pocky/43169/",
+          "tier": "S1",
+          "publisher": "上海江崎格力高",
+          "excerpt": "扁桃仁款列巴旦木，榛子款列榛子颗粒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f32.food_and_allergens.pocky-share",
+      "tags": [
+        "上海江崎格力高",
+        "Glico China",
+        "百奇巧克力分享装",
+        "Pocky chocolate sharing pack"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_retail_product",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海江崎格力高｜百奇巧克力分享装",
+      "title_en": "Glico China · Pocky chocolate sharing pack",
+      "summary_zh": "巧克力味分享装一盒8小袋，涂巧克力风味酱。双重巧克力味则注明饼干棒本身也是巧克力风味。",
+      "summary_en": "The sharing box contains eight small bags with chocolate-flavoured coating. Double Chocolate also specifies a chocolate-flavoured biscuit stick.",
+      "applicability": {
+        "who": "购买零食与茶饮的旅客",
+        "when": "下单前",
+        "conditions": [
+          "上海江崎格力高 · 百奇巧克力分享装",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "不推定两款配料一致。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是八小袋分享装吗？饼干棒本身也是巧克力味吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this the eight-bag pack? Is the biscuit itself chocolate-flavoured?”",
+        "Show staff in Chinese: \"这是八小袋分享装吗？饼干棒本身也是巧克力味吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定两款配料一致。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海江崎格力高",
+        "venue_or_area_en": "Glico China",
+        "source_scope": "retail_product",
+        "item_zh": "百奇巧克力分享装",
+        "item_en": "Pocky chocolate sharing pack",
+        "documented_components_zh": [
+          "分享装一盒8小袋",
+          "双重巧克力款连棒体也是巧克力风味"
+        ],
+        "show_staff_zh": "这是八小袋分享装吗？饼干棒本身也是巧克力味吗？",
+        "staff_question_en": "Is this the eight-bag pack? Is the biscuit itself chocolate-flavoured?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这是八小袋分享装吗",
+          "饼干棒本身也是巧克力味吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://global.glico.com.cn/product/pocky/43169/",
+          "tier": "S1",
+          "publisher": "上海江崎格力高",
+          "excerpt": "分享装一盒8小袋，双重巧克力款连棒体也是巧克力风味。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f32.food_and_allergens.pocky-vanilla",
+      "tags": [
+        "上海江崎格力高",
+        "Glico China",
+        "扁桃仁脆百奇香草牛奶味",
+        "Vanilla milk almond Pocky"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_retail_product",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海江崎格力高｜扁桃仁脆百奇香草牛奶味",
+      "title_en": "Glico China · Vanilla milk almond Pocky",
+      "summary_zh": "香草牛奶味扁桃仁脆百奇的涂层是香草牛奶风味白巧克力酱，混有大颗粒巴旦木。",
+      "summary_en": "The vanilla milk almond Pocky coating is described as vanilla milk-flavoured white chocolate with almond pieces.",
+      "applicability": {
+        "who": "购买零食与茶饮的旅客",
+        "when": "下单前",
+        "conditions": [
+          "上海江崎格力高 · 扁桃仁脆百奇香草牛奶味",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "不适用普通牛奶味百奇。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“白色涂层也有巴旦木吗？完整乳制品配料在哪里？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the white coating also contain almonds? Where is the full dairy list?”",
+        "Show staff in Chinese: \"白色涂层也有巴旦木吗？完整乳制品配料在哪里？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用普通牛奶味百奇。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海江崎格力高",
+        "venue_or_area_en": "Glico China",
+        "source_scope": "retail_product",
+        "item_zh": "扁桃仁脆百奇香草牛奶味",
+        "item_en": "Vanilla milk almond Pocky",
+        "documented_components_zh": [
+          "涂层为香草牛奶风味白巧克力酱",
+          "含巴旦木颗粒"
+        ],
+        "show_staff_zh": "白色涂层也有巴旦木吗？完整乳制品配料在哪里？",
+        "staff_question_en": "Does the white coating also contain almonds? Where is the full dairy list?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "白色涂层也有巴旦木吗",
+          "完整乳制品配料在哪里"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://global.glico.com.cn/product/pocky/43169/",
+          "tier": "S1",
+          "publisher": "上海江崎格力高",
+          "excerpt": "涂层为香草牛奶风味白巧克力酱，含巴旦木颗粒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f32.food_and_allergens.berry-black-tea",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "冰摇红莓黑加仑茶",
+        "Iced berry black tea"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜冰摇红莓黑加仑茶",
+      "title_en": "Starbucks China · Iced berry black tea",
+      "summary_zh": "中国菜单列红莓黑加仑果汁配冰红茶。果汁混合比例及甜味剂未列。",
+      "summary_en": "The China menu pairs raspberry and blackcurrant juice with iced black tea. It does not detail juice ratios or sweeteners.",
+      "applicability": {
+        "who": "购买零食与茶饮的旅客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 冰摇红莓黑加仑茶",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "不推断纯果汁或无咖啡因。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“红莓和黑加仑是预混汁吗？茶底能分开吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the berries premixed in the juice? Can the tea be separate?”",
+        "Show staff in Chinese: \"红莓和黑加仑是预混汁吗？茶底能分开吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断纯果汁或无咖啡因。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "chain_menu",
+        "item_zh": "冰摇红莓黑加仑茶",
+        "item_en": "Iced berry black tea",
+        "documented_components_zh": [
+          "红莓与黑加仑果汁",
+          "搭配冰红茶"
+        ],
+        "show_staff_zh": "红莓和黑加仑是预混汁吗？茶底能分开吗？",
+        "staff_question_en": "Are the berries premixed in the juice? Can the tea be separate?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "红莓和黑加仑是预混汁吗",
+          "茶底能分开吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/beverages/teavana/iced-shaken-blackcurrant-raspberry-juiced-tea/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "红莓与黑加仑果汁，搭配冰红茶。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f32.food_and_allergens.peach-pieces",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "冰摇桃桃乌龙茶",
+        "Iced peach oolong"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜冰摇桃桃乌龙茶",
+      "title_en": "Starbucks China · Iced peach oolong",
+      "summary_zh": "星巴克中国列原榨桃汁与大颗白桃果肉，名称标乌龙茶。去果肉仍须问果汁。",
+      "summary_en": "The China listing names oolong, pressed peach juice and large white peach pieces. Removing pieces leaves the juice to check.",
+      "applicability": {
+        "who": "购买零食与茶饮的旅客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 冰摇桃桃乌龙茶",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "未证明可分开或无糖。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“白桃果肉和桃汁分开加吗？能只要乌龙茶吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the peach pieces and juice added separately? Can I order just the oolong?”",
+        "Show staff in Chinese: \"白桃果肉和桃汁分开加吗？能只要乌龙茶吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未证明可分开或无糖。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "chain_menu",
+        "item_zh": "冰摇桃桃乌龙茶",
+        "item_en": "Iced peach oolong",
+        "documented_components_zh": [
+          "乌龙茶配桃汁",
+          "另有白桃果肉"
+        ],
+        "show_staff_zh": "白桃果肉和桃汁分开加吗？能只要乌龙茶吗？",
+        "staff_question_en": "Are the peach pieces and juice added separately? Can I order just the oolong?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "白桃果肉和桃汁分开加吗",
+          "能只要乌龙茶吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/beverages/teavana/iced-shaken-peach-green-tea/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "乌龙茶配桃汁，另有白桃果肉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f32.food_and_allergens.mango-passion",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "芒果西番莲果茶星冰乐",
+        "Mango passion fruit Frappuccino"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜芒果西番莲果茶星冰乐",
+      "title_en": "Starbucks China · Mango passion fruit Frappuccino",
+      "summary_zh": "官网描述花草茶、芒果西番莲果汁与冰块。没有列出完整基底或搅拌器清洁方式。",
+      "summary_en": "The menu describes herbal tea, mango and passion fruit juice and ice. It gives no full base list or blender policy.",
+      "applicability": {
+        "who": "购买零食与茶饮的旅客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 芒果西番莲果茶星冰乐",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "限该星冰乐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“基底含奶吗？搅拌机与奶饮共用吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is there dairy in the base? Is the blender shared with milk drinks?”",
+        "Show staff in Chinese: \"基底含奶吗？搅拌机与奶饮共用吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限该星冰乐。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "chain_menu",
+        "item_zh": "芒果西番莲果茶星冰乐",
+        "item_en": "Mango passion fruit Frappuccino",
+        "documented_components_zh": [
+          "花草茶配芒果西番莲果汁",
+          "另有冰块，奶基底未明"
+        ],
+        "show_staff_zh": "基底含奶吗？搅拌机与奶饮共用吗？",
+        "staff_question_en": "Is there dairy in the base? Is the blender shared with milk drinks?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "基底含奶吗",
+          "搅拌机与奶饮共用吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/beverages/frappuccino-blended-beverage/mango-passion-fruit-frappuccino/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "花草茶配芒果西番莲果汁，另有冰块，奶基底未明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

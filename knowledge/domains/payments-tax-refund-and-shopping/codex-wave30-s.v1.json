@@ -1,0 +1,767 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave30-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s31.payments_tax_shopping.nikon-visit",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康到店预约与附件",
+      "title_en": "Nikon in-person appointment",
+      "summary_zh": "微信搜尼康售后服务通并选择到店预约。带器材、发票、保修卡和引发故障的附件。",
+      "summary_en": "Use 尼康售后服务通 on WeChat for an appointment. Bring the device, invoice, warranty card and relevant accessories.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "中国大陆特约维修店保修内或延保送修"
+        ],
+        "limitations": [
+          "不保证现场修好"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选网点",
+        "备好凭证"
+      ],
+      "actionable_steps_en": [
+        "Select the shop",
+        "Prepare documents"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证现场修好"
+      ],
+      "structured_facts": {
+        "scope": "中国大陆特约维修店保修内或延保送修",
+        "details": [
+          "微信搜尼康售后服务通并选择到店预约",
+          "带器材、发票、保修卡和引发故障的附件"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/customer_services/in-warranty.page",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "微信搜尼康售后服务通并选择到店预约。带器材、发票、保修卡和引发故障的附件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康到店预约与附件",
+        "Nikon in-person appointment"
+      ]
+    },
+    {
+      "id": "cdx_s31.payments_tax_shopping.nikon-report",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康性能故障退换检查单",
+      "title_en": "Nikon fault inspection report",
+      "summary_zh": "按购机发票日期计算15天。申请三包检查报告要备全套包装及内容物、保修卡和发票。",
+      "summary_en": "The 15 days run from the invoice date. Bring the complete package and contents, warranty card and invoice for inspection.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "购机后15天内性能故障退换"
+        ],
+        "limitations": [
+          "检查报告不代表获准退换"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核日期",
+        "申请检查报告"
+      ],
+      "actionable_steps_en": [
+        "Check dates",
+        "Request an inspection"
+      ],
+      "pitfalls_or_warnings": [
+        "检查报告不代表获准退换"
+      ],
+      "structured_facts": {
+        "scope": "购机后15天内性能故障退换",
+        "details": [
+          "按购机发票日期计算15天",
+          "申请三包检查报告要备全套包装及内容物、保修卡和发票"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/customer_services/repair_instructions.page?Category=service-and-support&Section=customer-services%2Frepair-instructions",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "按购机发票日期计算15天。申请三包检查报告要备全套包装及内容物、保修卡和发票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康性能故障退换检查单",
+        "Nikon fault inspection report"
+      ]
+    },
+    {
+      "id": "cdx_s31.payments_tax_shopping.nikon-mail",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康邮寄预约失效",
+      "title_en": "Nikon mail booking expiry",
+      "summary_zh": "小程序预约下单后24小时内未填快递单号会自动关闭。未用小程序须随件寄签字纸质委托单。",
+      "summary_en": "A booking closes after 24 hours without tracking details. Without the mini app, include a signed paper service form.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "中国大陆保修内邮寄预约"
+        ],
+        "limitations": [
+          "不保证跨境邮寄受理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核邮寄网点",
+        "提交真实运单号"
+      ],
+      "actionable_steps_en": [
+        "Confirm the service address",
+        "Enter actual tracking"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证跨境邮寄受理"
+      ],
+      "structured_facts": {
+        "scope": "中国大陆保修内邮寄预约",
+        "details": [
+          "小程序预约下单后24小时内未填快递单号会自动关闭",
+          "未用小程序须随件寄签字纸质委托单"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/customer_services/in-warranty.page",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "小程序预约下单后24小时内未填快递单号会自动关闭。未用小程序须随件寄签字纸质委托单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康邮寄预约失效",
+        "Nikon mail booking expiry"
+      ]
+    },
+    {
+      "id": "cdx_s31.payments_tax_shopping.nikon-delay",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康寄到后进度未变",
+      "title_en": "Nikon mail service delay",
+      "summary_zh": "快递签收后2至3个工作日内网点在线接机。邮寄一周后状态仍未更新应电话联系网点。",
+      "summary_en": "The centre logs intake within two to three working days after delivery. Call it if status is unchanged a week after mailing.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "保修内邮寄送修"
+        ],
+        "limitations": [
+          "接机时限并非修复时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查签收",
+        "核小程序状态"
+      ],
+      "actionable_steps_en": [
+        "Check delivery",
+        "Review the mini app"
+      ],
+      "pitfalls_or_warnings": [
+        "接机时限并非修复时间"
+      ],
+      "structured_facts": {
+        "scope": "保修内邮寄送修",
+        "details": [
+          "快递签收后2至3个工作日内网点在线接机",
+          "邮寄一周后状态仍未更新应电话联系网点"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/customer_services/in-warranty.page",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "快递签收后2至3个工作日内网点在线接机。邮寄一周后状态仍未更新应电话联系网点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康寄到后进度未变",
+        "Nikon mail service delay"
+      ]
+    },
+    {
+      "id": "cdx_s31.payments_tax_shopping.nikon-trace",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康受理单追踪",
+      "title_en": "Tracking a Nikon service order",
+      "summary_zh": "服务进度查询需要受理单编号和产品序列号。也可查看我的预约内待处理预约单。",
+      "summary_en": "Use the service order number and serial number in service progress. Pending bookings appear under My Appointments.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "已取得受理单"
+        ],
+        "limitations": [
+          "不在聊天索要序列号"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开服务进度查询",
+        "核对应订单"
+      ],
+      "actionable_steps_en": [
+        "Open service progress",
+        "Match the order"
+      ],
+      "pitfalls_or_warnings": [
+        "不在聊天索要序列号"
+      ],
+      "structured_facts": {
+        "scope": "已取得受理单",
+        "details": [
+          "服务进度查询需要受理单编号和产品序列号",
+          "也可查看我的预约内待处理预约单"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/customer_services/check-service-status.page",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "服务进度查询需要受理单编号和产品序列号。也可查看我的预约内待处理预约单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康受理单追踪",
+        "Tracking a Nikon service order"
+      ]
+    },
+    {
+      "id": "cdx_s31.payments_tax_shopping.nikon-price",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康报价有效期",
+      "title_en": "Nikon quote validity",
+      "summary_zh": "报价有效期为7个工作日。不同意服务时网点回寄，报价手续费及回寄运费由客户承担。",
+      "summary_en": "Quotes last seven working days. If declined, the customer bears the quotation fee and return freight.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "普通售后报价"
+        ],
+        "limitations": [
+          "不推算具体费用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核报价日期",
+        "确认回寄地址"
+      ],
+      "actionable_steps_en": [
+        "Check quote date",
+        "Confirm the return address"
+      ],
+      "pitfalls_or_warnings": [
+        "不推算具体费用"
+      ],
+      "structured_facts": {
+        "scope": "普通售后报价",
+        "details": [
+          "报价有效期为7个工作日",
+          "不同意服务时网点回寄，报价手续费及回寄运费由客户承担"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "报价有效期为7个工作日。不同意服务时网点回寄，报价手续费及回寄运费由客户承担。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康报价有效期",
+        "Nikon quote validity"
+      ]
+    },
+    {
+      "id": "cdx_s31.payments_tax_shopping.nikon-extra",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康维修费超预估",
+      "title_en": "Nikon repair costs above estimate",
+      "summary_zh": "网点会征求客户意见。拒绝加价且无法继续时客户承担报价手续费及回寄运费等。",
+      "summary_en": "The centre asks for approval. If refusal stops work, the customer bears quotation and return shipping costs.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "修理过程中费用可能增加"
+        ],
+        "limitations": [
+          "不推断额外收费金额"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请网点列明变化",
+        "确认继续或回寄"
+      ],
+      "actionable_steps_en": [
+        "Request a revised breakdown",
+        "Confirm repair or return"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断额外收费金额"
+      ],
+      "structured_facts": {
+        "scope": "修理过程中费用可能增加",
+        "details": [
+          "网点会征求客户意见",
+          "拒绝加价且无法继续时客户承担报价手续费及回寄运费等"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "网点会征求客户意见。拒绝加价且无法继续时客户承担报价手续费及回寄运费等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康维修费超预估",
+        "Nikon repair costs above estimate"
+      ]
+    },
+    {
+      "id": "cdx_s31.payments_tax_shopping.nikon-backup",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康拆检前备份",
+      "title_en": "Nikon data before inspection",
+      "summary_zh": "网点必要时会要求存储卡。机身和卡可能被初始化，送修前先备份数据。",
+      "summary_en": "The centre may require the card. Back up data before service because the body or card may be reset.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "提交机身及故障相关存储卡"
+        ],
+        "limitations": [
+          "不能保证原数据保留"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备份机身及存储卡数据。",
+        "送修前取下存储卡和附件，网点需要时再按要求提供。"
+      ],
+      "actionable_steps_en": [
+        "Back up the camera and memory card.",
+        "Remove the card and accessories before service. Supply the card separately if the centre asks."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证原数据保留"
+      ],
+      "structured_facts": {
+        "scope": "提交机身及故障相关存储卡",
+        "details": [
+          "网点必要时会要求存储卡",
+          "机身和卡可能被初始化，送修前先备份数据"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "网点必要时会要求存储卡。机身和卡可能被初始化，送修前先备份数据。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康拆检前备份",
+        "Nikon data before inspection"
+      ]
+    },
+    {
+      "id": "cdx_s31.payments_tax_shopping.nikon-shanghai",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海尼康到店和邮寄",
+      "title_en": "Nikon Shanghai intake options",
+      "summary_zh": "上海售后总部仅支持邮寄预约。上海直营店售后服务点支持到店预约。",
+      "summary_en": "Shanghai service headquarters takes mail-in appointments only. The Shanghai direct-store service point offers in-person appointments.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "保修内或延保服务"
+        ],
+        "limitations": [
+          "不把总部当现场柜台"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核网点名称",
+        "按方式预约"
+      ],
+      "actionable_steps_en": [
+        "Verify the location",
+        "Book the right service"
+      ],
+      "pitfalls_or_warnings": [
+        "不把总部当现场柜台"
+      ],
+      "structured_facts": {
+        "scope": "保修内或延保服务",
+        "details": [
+          "上海售后总部仅支持邮寄预约",
+          "上海直营店售后服务点支持到店预约"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/customer_services/in-warranty.page",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "上海售后总部仅支持邮寄预约，直营店售后服务点支持到店预约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "上海尼康到店和邮寄",
+        "Nikon Shanghai intake options"
+      ]
+    },
+    {
+      "id": "cdx_s31.payments_tax_shopping.xian-tap",
+      "domain": "payments_tax_shopping",
+      "subtopic": "xian_service",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西安SKP碰一下退税",
+      "title_en": "Xi’an SKP tap refund",
+      "summary_zh": "解锁手机碰退税台卡可打开支付宝入境人士退税小程序。填写出入境信息、展示退税码并办理预授权。",
+      "summary_en": "Tap the refund stand with an unlocked phone to open the Alipay visitor refund mini app. Enter travel details, show the code and authorise.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "西安SKP已上线的商户"
+        ],
+        "limitations": [
+          "不保证到账时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认商户支持",
+        "核预授权状态"
+      ],
+      "actionable_steps_en": [
+        "Check merchant support",
+        "Review authorisation"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证到账时间"
+      ],
+      "structured_facts": {
+        "scope": "西安SKP已上线的商户",
+        "details": [
+          "解锁手机碰退税台卡可打开支付宝入境人士退税小程序",
+          "填写出入境信息、展示退税码并办理预授权"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.xa.gov.cn/gk/jghsf/jsjf/2052932109314564097.html",
+          "publisher": "西安市人民政府",
+          "tier": "S1",
+          "excerpt": "解锁手机碰退税台卡可打开支付宝入境人士退税小程序。填写出入境信息、展示退税码并办理预授权。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "西安SKP碰一下退税",
+        "Xi’an SKP tap refund"
+      ]
+    },
+    {
+      "id": "cdx_s31.payments_tax_shopping.xian-route",
+      "domain": "payments_tax_shopping",
+      "subtopic": "xian_service",
+      "cities": [
+        "xian",
+        "kunming",
+        "chongqing",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西安购物改从西南离境",
+      "title_en": "Xi’an advance and southwest departures",
+      "summary_zh": "西安与四川、重庆、云南实行异地互认。办理预付后可在四地中选择合规离境口岸。",
+      "summary_en": "Xi’an recognises eligible departures in Sichuan, Chongqing and Yunnan. Check the qualifying port before accepting the advance.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "西安即买即退试点"
+        ],
+        "limitations": [
+          "不保证所有机场可以办理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核办理协议",
+        "核具体口岸"
+      ],
+      "actionable_steps_en": [
+        "Review the agreement",
+        "Verify the departure port"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证所有机场可以办理"
+      ],
+      "structured_facts": {
+        "scope": "西安即买即退试点",
+        "details": [
+          "西安与四川、重庆、云南实行异地互认",
+          "办理预付后可在四地中选择合规离境口岸"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.xa.gov.cn/gk/jghsf/jsjf/2052932109314564097.html",
+          "publisher": "西安市人民政府",
+          "tier": "S1",
+          "excerpt": "西安与四川、重庆、云南实行异地互认。办理预付后可在四地中选择合规离境口岸。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "西安购物改从西南离境",
+        "Xi’an advance and southwest departures"
+      ]
+    },
+    {
+      "id": "cdx_s31.payments_tax_shopping.changsha-network",
+      "domain": "payments_tax_shopping",
+      "subtopic": "changsha_service",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长沙集中退付备选商圈",
+      "title_en": "Changsha advance refund locations",
+      "summary_zh": "长沙国金中心列为集中退税点。万家丽广场和高桥大市场也列有即买即退集中点。",
+      "summary_en": "Changsha IFS, Wanjiali Plaza and Gaoqiao Market are listed as advance refund locations.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "2026年9月湖南省公开信息"
+        ],
+        "limitations": [
+          "未核当前楼层和营业时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核商户资格",
+        "向场所询问柜台"
+      ],
+      "actionable_steps_en": [
+        "Check shop eligibility",
+        "Ask for the counter"
+      ],
+      "pitfalls_or_warnings": [
+        "未核当前楼层和营业时间"
+      ],
+      "structured_facts": {
+        "scope": "2026年9月湖南省公开信息",
+        "details": [
+          "长沙国金中心列为集中退税点",
+          "万家丽广场和高桥大市场也列有即买即退集中点"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202609/t20260906_34057554.html",
+          "publisher": "湖南省人民政府",
+          "tier": "S1",
+          "excerpt": "长沙国金中心列为集中退税点。万家丽广场和高桥大市场也列有即买即退集中点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "长沙集中退付备选商圈",
+        "Changsha advance refund locations"
+      ]
+    }
+  ]
+}

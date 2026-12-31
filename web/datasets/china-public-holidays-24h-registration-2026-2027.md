@@ -8,7 +8,7 @@
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Canonical attribution**: Go2China Open Datasets (https://go2china.space/datasets)
 - **Last verified**: 2026-12-30
-- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
 - **Evidence counts**: 20 official_fact · 3 community_experience
 
 > **Scope & compliance notice**: Informational reference compiled from official government announcements — not formal legal advice. Confirm local police filing portals directly or contact NIA hotline 12367.
@@ -53,11 +53,7 @@ China’s adjusted holiday schedules convert specific adjacent Saturdays or Sund
 - https://en.bjhd.gov.cn/workinginhaidian/supportingservices/publicholidays/202512/t20251211_4797062.shtml
 - https://english.beijing.gov.cn/latest/news/202611/t20261109_4937887.html
 - https://www.chinadaily.com.cn/a/202602/21/WS69991d74a310d6866eb39b58.html
-- https://english.www.gov.cn/news/202501/28/content_WS67981869c6d0868f4e8ef3b5.html
-- https://english.www.gov.cn/news/202602/22/content_WS699a5258c6d00ca5f9a09330.html
-- https://www.reddit.com/r/travelchina/comments/1yd4z4d/solo_hijabi_china_9_day_itinerary/
-- https://www.reddit.com/r/chinatravel/comments/1ybkf6c/2_weeks_in_china_during_may_holiday/
-- https://www.reddit.com/r/travelchina/comments/1lihr09/is_the_golden_week_that_unsurvivable/
+- https://www.mot.gov.cn/xinwen/xinwenfabuhui/202601/t20260130_4199352.html
 - https://www.reddit.com/r/chinatravel/comments/1ycs25k/3_weeks_in_china_in_august_2027_beijing_to/
 - https://www.chinadaily.com.cn/a/202508/22/WS68a8328da310851ffdb4f9f7.html
 - https://www.reddit.com/r/travelchina/comments/1yd6bip/itinerary_for_july_august_2027/
@@ -70,7 +66,7 @@ China’s adjusted holiday schedules convert specific adjacent Saturdays or Sund
 - https://www.chinadaily.com.cn/a/202606/23/WS6a39cbf9a310986e2b4614ce.html
 - https://www.chinadaily.com.cn/a/202608/27/WS6a8f74c4e4b06d4aa055aa68.html
 - https://www.chinadailyhk.com/hk/article/637629
-- https://english.www.gov.cn/news/page_35.html
+- https://www.cma.gov.cn/zfxxgk/gknr/flfgbz/gz/202005/P020220628619411458474.pdf#page=8
 - https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html
 - https://english.www.gov.cn/services/visitchina/202603/21/content_WS69ce124cc6d00ca5f9a0a368.html
 - https://en.nia.gov.cn/n147418/n147468/c237295/content.html
@@ -83,6 +79,10 @@ China’s adjusted holiday schedules convert specific adjacent Saturdays or Sund
 - https://s.nia.gov.cn/mps/zcjd/202601/t20260750_1011.html
 - https://www.nia.gov.cn/n741440/n741577/c1771613/content.html
 - https://www.gz.gov.cn/gz12345/kmInterfGov/kmPointDetail?id=140293
+- https://www.szlh.gov.cn/English/Luohu-International-Block/Luohu-Services-Center/Newcomer/content/post_9623623.html
+- https://www.hzzx.gov.cn/cshz/content/2023-01/09/content_8443860.htm
+- https://www.china-briefing.com/news/temporary-residence-registration-in-china-a-guide-for-foreign-residents-and-visitors/
+- https://en.moj.gov.cn/2025-08/07/c_1115214.htm
 
 ## Interactive Go2China tools & attribution
 

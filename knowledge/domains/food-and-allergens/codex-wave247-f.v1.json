@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave247-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f247.food_and_allergens.salmon-lunch",
+      "domain": "food_and_allergens",
+      "subtopic": "salmon_lunch",
+      "cities": [
+        "guangzhou"
+      ],
+      "tags": [
+        "广州",
+        "Guangzhou",
+        "广州四季Kumoi",
+        "Kumoi Guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州四季Kumoi｜三文鱼丼与烤鱼御膳",
+      "title_en": "Kumoi Guangzhou · Salmon bowl or grilled fish",
+      "summary_zh": "Kumoi午餐单的三文鱼丼列三文鱼刺身和鱼籽。烤鱼御膳可选三文鱼、鳕鱼或鲭鱼。避开生食时可询问烤鱼套餐的熟度和配菜。",
+      "summary_en": "Kumoi’s lunch menu lists salmon sashimi and roe in the salmon bowl. The grilled fish set offers salmon, cod or mackerel. Check doneness and sides if avoiding raw food.",
+      "applicability": {
+        "who": "在广州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "广州四季Kumoi｜三文鱼丼与烤鱼御膳",
+          "三文鱼丼另列刺身"
+        ],
+        "limitations": [
+          "不能仅靠去掉鱼籽判断鱼肉熟度。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请问烤三文鱼能全熟吗？配菜里有生鱼或生蛋吗？",
+        "不能仅靠去掉鱼籽判断鱼肉熟度。"
+      ],
+      "actionable_steps_en": [
+        "Can the grilled salmon be fully cooked? Are any sides made with raw fish or egg?",
+        "Show staff in Chinese: \"请问烤三文鱼能全熟吗？配菜里有生鱼或生蛋吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不能仅靠去掉鱼籽判断鱼肉熟度。"
+      ],
+      "structured_facts": {
+        "scope": "广州四季Kumoi｜三文鱼丼与烤鱼御膳",
+        "details": [
+          "三文鱼丼另列刺身",
+          "去鱼籽仍有刺身，可询问烤鱼套餐"
+        ],
+        "show_staff_zh": "请问烤三文鱼能全熟吗？配菜里有生鱼或生蛋吗？",
+        "staff_question_en": "Can the grilled salmon be fully cooked? Are any sides made with raw fish or egg?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/guangzhou/dining/restaurants/kumoi/lunch-set/",
+          "publisher": "广州四季酒店Kumoi",
+          "excerpt": "Salmon donburi Salmon Sashimi, Salmon Roe",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f247.food_and_allergens.tartare",
+      "domain": "food_and_allergens",
+      "subtopic": "tartare",
+      "cities": [
+        "guangzhou"
+      ],
+      "tags": [
+        "广州",
+        "Guangzhou",
+        "广州四季Kumoi",
+        "Kumoi Guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州四季Kumoi｜中脂金枪鱼塔塔的炸饭",
+      "title_en": "Kumoi Guangzhou · Fried rice with chutoro tartare",
+      "summary_zh": "Kumoi晚餐单列中脂金枪鱼塔塔，搭配海胆、鱼子酱、黑松露和炸寿司饭。油炸字样只修饰寿司饭，鱼肉和海胆的处理方式要另问。",
+      "summary_en": "Kumoi’s dinner menu lists chutoro tartare with sea urchin, caviar, black truffle and deep-fried sushi rice. The frying description applies to the rice. Ask how the fish and sea urchin are prepared.",
+      "applicability": {
+        "who": "在广州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "广州四季Kumoi｜中脂金枪鱼塔塔的炸饭",
+          "油炸指寿司饭"
+        ],
+        "limitations": [
+          "菜单未注明鱼肉加热程度或去除配料的安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "炸的是米饭吗？金枪鱼和海胆有加热吗？",
+        "菜单未注明鱼肉加热程度或去除配料的安排。"
+      ],
+      "actionable_steps_en": [
+        "Is only the rice fried? Are the tuna and sea urchin cooked?",
+        "Show staff in Chinese: \"炸的是米饭吗？金枪鱼和海胆有加热吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "菜单未注明鱼肉加热程度或去除配料的安排。"
+      ],
+      "structured_facts": {
+        "scope": "广州四季Kumoi｜中脂金枪鱼塔塔的炸饭",
+        "details": [
+          "油炸指寿司饭",
+          "另列海胆和鱼子酱，鱼肉熟度须询问"
+        ],
+        "show_staff_zh": "炸的是米饭吗？金枪鱼和海胆有加热吗？",
+        "staff_question_en": "Is only the rice fried? Are the tuna and sea urchin cooked?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/guangzhou/dining/restaurants/kumoi/a-la-carte/",
+          "publisher": "广州四季酒店Kumoi",
+          "excerpt": "Chutoro Tartare Sea Urchin, Caviar, Black Truffle, Deep-Fried Sushi Rice",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

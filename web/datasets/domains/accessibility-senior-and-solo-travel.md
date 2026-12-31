@@ -7,12 +7,12 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/accessibility-senior-and-solo-travel.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
-- **Domain SHA-256**: `c2cd8bd5788bcb443178ec85b6851f8bf913a338227dd8d37f8236ac66a686fd`
-- **Entries**: 164 (12 packs · 155 official_fact · 9 community_experience · S1=153, S2=2, S3=9)
+- **Corpus SHA-256**: `56160ac94d3952095cc1a2a6a4f462f057debf1c8208394b21af63482ca3d1c7`
+- **Domain SHA-256**: `b5785c6451c9333692613b9791db4e706cc12ccfa00dd140bc696a1c2f1f0287`
+- **Entries**: 301 (31 packs · 292 official_fact · 9 community_experience · S1=290, S2=2, S3=9)
 - **Latest checked**: 2026-12-30
 
-## Entries (164)
+## Entries (301)
 
 ### Beijing Capital (PEK) & Daxing (PKX) International Airports — PRM Wheelchair Assistance Guide (北京首都（PEK）与大兴（PKX）国际机场 PRM 特殊旅客轮椅协助预约)
 - **ID**: `access.aviation.pek-pkx-prm-wheelchair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -253,41 +253,596 @@
   - [S1] 中国铁路 12306 官网: https://kyfw.12306.cn/otn/gonggao/luggage.html
   - [S1] 中国铁路 12306 官网: https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html
 
-### Foreign Mobility-Impaired Rail Passengers — Station Entry, Passport Verification & Wide Manual Gates (外籍行动不便旅客高铁站进站通道、护照核验与人工宽闸机实操)
-- **ID**: `access.rail.station-barrier-free-navigation-and-foreign-passport-gates` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Railway Manual Checks and Assistance for Foreign Travelers (外籍行动不便旅客铁路人工通道与重点服务预约)
+- **ID**: `access.rail.station-barrier-free-navigation-and-foreign-passport-gates` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: nationwide
-- **Summary (EN)**: China's high-speed rail stations use paperless e-tickets, so foreign mobility-impaired passengers do not need printed tickets to board. However, standard narrow turnstiles often cannot accommodate wheelchairs or non-chip foreign passports; travelers should head directly to the staffed 'Manual / Passport & Wide Accessible Lane' at every entrance and boarding gate, arriving 45–60 minutes early for security and elevator access.
-- **Summary (ZH)**: 中国高铁站全面实行电子客票实名核验。外籍行动不便或轮椅旅客无需打印纸质车票即可进站，但部分仅识别中国二代身份证的常规窄闸机无法供轮椅与外国护照直接通行；须直接走各进站口与检票口最侧边的「人工检票/护照及无障碍宽通道」，并提前 45–60 分钟到站完成安检与候车直梯转乘。
+- **Summary (EN)**: For tickets purchased with a foreign passport, present the original at the staffed channel under 12306 entry and exit guidance. Ask the station for an accessible route. Eligible wheelchair users can request assistance.
+- **Summary (ZH)**: 凭外国护照购票时按12306进出站公告持购票证件原件走人工通道。轮椅旅客请向车站核实无障碍路线，符合条件可申请特殊重点旅客服务。
 - **Actionable steps**:
-  - Verify that your passport status shows 'Verified' in the 12306 app before travel, and screenshot your train number, coach, seat, and boarding gate in Chinese.
-  - Arrive 45–60 minutes before departure; bypass narrow automated ID turnstiles and proceed directly to the staffed 'Care / Manual / Passport Wide Gate' for passport verification and hand-held security screening.
-  - Wait in the Priority Passenger Waiting Area inside the concourse; if you reserved 12306 assistance, staff will escort you via elevator onto the platform 20–30 minutes before departure for early boarding.
-  - At your destination, allow the initial rush to disembark, then exit via platform elevators and the staffed wide manual gate with your passport.
+  - Check your train, booking ID and station gate closing time.
+  - Request assistance online or by 12306 hotline at least six hours before departure from your station. For an in-person station request, arrive and apply at least 60 minutes ahead.
+  - Meet staff at the confirmed point and time. Ask about lifts and staffed lanes.
+  - Request boarding and alighting assistance and follow station directions.
 - **Pitfalls / warnings**:
-  - 切勿在发车前 15 分钟才抵达大型高铁站，外籍护照人工核验加直梯候梯极易因停止检票而误车。
-  - 自助取票机通常无法识读普通外国护照，如需报销凭证或人工改签须前往人工售票窗口。
+  - 申请时限不等同于统一到站要求。
+  - 临时申请或迟到时可能无法获得服务。
 - **Sources**:
-  - [S1] 中国铁路 12306 官网: https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html
+  - [S1] 中国铁路12306: https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html
+  - [S1] 中国铁路12306: https://kyfw.12306.cn/otn/gonggao/enterAndExit.html
   - [S1] 北京市人民政府外事办公室官网: https://wb.beijing.gov.cn/home/index/wsjx/202401/t20240115_3535596.html
-  - [S1] 北京市人民政府官方英文网（english.beijing.gov.cn）: https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635102.html
 
 ### Short-Term Wheelchair Borrowing, Urban Equipment Centers (e.g. Shanghai Hub) & Hotel Loan Verification (外籍旅客在华短期轮椅借用、城市专业租借中心与酒店借用核实规则)
-- **ID**: `access.services.airport-and-city-wheelchair-equipment-rental` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
+- **ID**: `access.services.airport-and-city-wheelchair-equipment-rental` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-29
 - **Cities**: shanghai, beijing, nationwide
-- **Summary (EN)**: Major Chinese airports, rail stations, 5A public attractions, and top museums offer free on-site wheelchairs (for within-venue use only). For multi-day citywide mobility, Shanghai has launched China's first one-stop wheelchair service center on Quyang Road (Hongkou District) providing rentals, repairs, and smart electric models; in other cities, travelers should arrange folding chairs from home or confirm temporary hotel loans in advance.
-- **Summary (ZH)**: 中国主要国际机场、高铁站与 5A 级国有景区/国家一级博物馆均配备免费场内轮椅借用（限于场馆/站区内部使用，须原址或指定口归还）；若需跨景点多日随行使用，上海已在虹口区曲阳路启用全国首家一站式轮椅服务中心提供展示、租赁、维修与智能电动轮椅体验，其余城市则需提前通过正规康养租借渠道或中高星酒店礼宾核实短期借用。
+- **Summary (EN)**: The Summer Palace offers free wheelchair loans at six gates and the East Palace Gate visitor center, with a CNY 500 deposit and limited stock. Shanghai’s Quyang Road center in Hongkou reported rentals and repairs during trial operations. Verify other venues, transport hubs and hotels separately.
+- **Summary (ZH)**: 颐和园六个门区及东宫门游客服务中心提供免费轮椅借用，押金500元，数量有限。上海虹口区曲阳路轮椅服务中心试运营时提供租赁与维修。其他场馆、交通枢纽和酒店需分别确认。
 - **Actionable steps**:
-  - If wheelchair use is continuous, bring your own properly fitted lightweight folding chair from home (airlines carry personal mobility aids outside standard baggage allowance, and China Railway exempts folding wheelchairs from the 20 kg limit).
-  - If only needed for sprawling landmarks (Forbidden City, Summer Palace, Terracotta Warriors), borrow a free chair immediately at the entrance visitor center with your passport before fatigue sets in.
-  - In Shanghai, travelers needing multi-day rental, maintenance, or repair can visit the one-stop wheelchair service center on Quyang Road, Hongkou District.
-  - Email upscale/international hotel concierges ahead of arrival to check whether an in-house loaner wheelchair can be reserved.
+  - Ask the carrier about size, battery and baggage requirements before bringing a wheelchair.
+  - The Summer Palace accepts cash or electronic deposits. Check pickup and return points.
+  - Confirm operating status and rental duration with the Quyang Road center.
+  - Ask your hotel about reservations, charges and permitted use.
 - **Pitfalls / warnings**:
   - 部分大型景区（如颐和园、故宫）多个门区相距甚远，借用前必须明确是否允许“南门借、北门还”，避免游览结束时不得不折返归还轮椅取回押金。
-  - 自带电动轮椅登机前须核查电池类型（干电池/防漏液电池/锂电池额定瓦时数），提前至少 48 小时向承运航司申报批准。
+  - 电动轮椅提前向承运人核对申报时限及电池要求。
 - **Sources**:
-  - [S1] 上海市人民政府官方英文网（english.shanghai.gov.cn）: https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260508/5eaf714728784a0dbcbd5976b1b51152.html
-  - [S1] 中国铁路 12306 官网: https://kyfw.12306.cn/otn/gonggao/gsgxdp.html
-  - [S1] 北京市颐和园管理处官网: https://www.summerpalace.net.cn/single/detail/508.html
+  - [S1] 上海市政府: https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260508/5eaf714728784a0dbcbd5976b1b51152.html
+  - [S1] 颐和园: https://www.summerpalace.net.cn/single/detail/508.html
+
+### Xiaoqikong Bridge in Libo — Planning a short visit to the bridge (荔波小七孔古桥｜只看古桥先核短路线)
+- **ID**: `cdx_a228.accessibility_senior_solo.bridge-approach` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: libo
+- **Summary (EN)**: The tourism ministry places Xiaoqikong Bridge at the northern end of the scenic area. Ask for the shortest open route if walking is difficult. The valley is described as roughly 12 km long. Check the distance and steps from the shuttle stop before setting out.
+- **Summary (ZH)**: 文旅部介绍把小七孔古桥列在景区北端。若同行者走不远，先向景区问到古桥的最短开放路线。景区介绍的峡谷长约12公里。问清观光车下客点至古桥的步行距离和台阶，再决定是否前往。
+- **Actionable steps**:
+  - The tourism ministry places Xiaoqikong Bridge at the northern end of the scenic area. Ask for the shortest open route if walking is difficult.
+  - The valley is described as roughly 12 km long. Check the distance and steps from the shuttle stop before setting out.
+- **Pitfalls / warnings**:
+  - 地理方位不等于入口，未核无障碍通行、轮椅租借或步行距离。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/xcss2024_xcygj/guizhou/detail_g7yU_1057/7524.html
+
+### Assisted travel at Libo Station — Assistance for a solo rail trip (荔波站重点旅客｜独自乘高铁先问预约协助)
+- **ID**: `cdx_a228.accessibility_senior_solo.rail-assistance` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: libo
+- **Summary (EN)**: Guizhou’s Qianxing Wu’ai rail service describes bookable assistance for older passengers and people with disabilities. Before travelling alone from Libo, ask railway staff whether help is available, where to meet and how far it extends.
+- **Summary (ZH)**: 贵州高铁的“黔行无碍”服务介绍列老年人和残疾人等重点旅客可预约陪护。从荔波站独自出发前，请铁路客服确认该站有无接应、会合位置和交接范围。
+- **Actionable steps**:
+  - Guizhou’s Qianxing Wu’ai rail service describes bookable assistance for older passengers and people with disabilities.
+  - Before travelling alone from Libo, ask railway staff whether help is available, where to meet and how far it extends.
+- **Pitfalls / warnings**:
+  - 省级服务说明未列荔波站具体岗位、预约提前量或站外接送。
+- **Sources**:
+  - [S1] 贵州省绥阳县人民检察院: https://www.gzsuiyang.jcy.gov.cn/jyjl/202412/t20241231_6782626.shtml
+  - [S1] 国家铁路局: https://source.nra.gov.cn/xwzx/xwxx/xwlb/202308/t20230809_342730.shtml
+
+### China Eastern at Shiyan Wudangshan Airport — Asking about unaccompanied children (十堰武当山机场东航｜儿童单独出行找哪里问)
+- **ID**: `cdx_a229.accessibility_senior_solo.child-counter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wudangshan
+- **Summary (EN)**: China Eastern lists unaccompanied child services at Shiyan Wudangshan. Its assistance counter is at the information and ticket desk. Confirm the age, flight and application requirements with the airline first. Ask where the handover will take place.
+- **Summary (ZH)**: 东航十堰武当山机场指引列无成人陪伴儿童服务，爱心柜台与问讯售票柜台同处。出发前向航空公司核准年龄、航班及申请流程。再问当天实际交接地点。
+- **Actionable steps**:
+  - China Eastern lists unaccompanied child services at Shiyan Wudangshan. Its assistance counter is at the information and ticket desk.
+  - Confirm the age, flight and application requirements with the airline first. Ask where the handover will take place.
+- **Pitfalls / warnings**:
+  - 仅为服务和柜台线索，不能保证可当天申请、允许独自登机或在该柜台完成交接。
+- **Sources**:
+  - [S1] 中国东方航空: https://global.ceair.com/global/static/Announcement/TravelTips/AirportInformation/airportinfo/S_Ariport/
+
+### China Eastern at Shiyan Wudangshan Airport — Help with aircraft stairs (十堰武当山机场东航｜能走短路但不能上登机梯)
+- **ID**: `cdx_a229.accessibility_senior_solo.step-assistance` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wudangshan
+- **Summary (EN)**: If you can walk short distances but cannot manage aircraft stairs unaided, ask for apron wheelchair assistance at least 24 hours before scheduled departure in local time. Shiyan Wudangshan Airport is listed for wheelchair assistance. Check both airports, the operating carrier and the meeting point with China Eastern.
+- **Summary (ZH)**: 能走短距离但不能独自上下登机梯时，东航将这类需求列为机坪轮椅。至少在始发地计划起飞前24小时申请。十堰武当山机场指引列轮椅服务。联系东航确认两端机场、实际承运人及接应位置。
+- **Actionable steps**:
+  - If you can walk short distances but cannot manage aircraft stairs unaided, ask for apron wheelchair assistance at least 24 hours before scheduled departure in local time.
+  - Shiyan Wudangshan Airport is listed for wheelchair assistance. Check both airports, the operating carrier and the meeting point with China Eastern.
+- **Pitfalls / warnings**:
+  - 须为东航或上航实际承运并挂相应航班号。客舱轮椅另有48小时要求。
+- **Sources**:
+  - [S1] 中国东方航空: https://global.ceair.com/global/en_static/Announcement/TravelTips/SpecialPassengerServiceNotice/wheelchairpassengers/
+  - [S1] 中国东方航空: https://global.ceair.com/global/static/Announcement/TravelTips/AirportInformation/airportinfo/S_Ariport/
+
+### China Eastern at Shiyan Wudangshan Airport — Checking a stroller at the gate (十堰武当山机场东航｜婴儿车登机口交运与带入客舱)
+- **ID**: `cdx_a229.accessibility_senior_solo.stroller-check` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wudangshan
+- **Summary (EN)**: On a domestic China Eastern flight with an infant, the listed cabin dimensions for a foldable stroller are 55 × 40 × 20 cm when folded. A larger stroller needs to be checked. Shiyan Wudangshan lists gate checking. Ask at check-in whether it is available on your flight.
+- **Summary (ZH)**: 带婴儿乘东航国内航班时，便携折叠车折叠后长宽高不超过55、40、20厘米才符合所列客舱尺寸。超限要托运。十堰武当山机场列有登机口交运服务，先在值机时确认是否可用。
+- **Actionable steps**:
+  - On a domestic China Eastern flight with an infant, the listed cabin dimensions for a foldable stroller are 55 × 40 × 20 cm when folded.
+  - A larger stroller needs to be checked. Shiyan Wudangshan lists gate checking. Ask at check-in whether it is available on your flight.
+- **Pitfalls / warnings**:
+  - 仅限东航国内运输条件和该机场服务指引，未确认到达端可在登机口领取。
+- **Sources**:
+  - [S1] 中国东方航空: https://global.ceair.com/global/static/Announcement/TravelTips/AirportInformation/airportinfo/S_Ariport/
+  - [S1] 中国东方航空: https://ecresource.ceair.com/oss-addservices/addserviceadmin/2026/1/19/66e1eb9438474d6d9ec2096b2a988bba.pdf#page=43
+
+### China Eastern at Dehong Mangshi Airport — Infant bassinet limits (德宏芒市机场东航｜机上摇篮按尺寸和航班核对)
+- **ID**: `cdx_a230.accessibility_senior_solo.bassinet-request` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: mangshi
+- **Summary (EN)**: China Eastern lists bassinets at Mangshi. Apply at least 48 hours before scheduled departure in local time and check aircraft and cabin eligibility. Eligible infants must be no longer than 74 cm and weigh no more than 11 kg. Bassinets cannot be used during takeoff or landing.
+- **Summary (ZH)**: 芒市机场东航服务清单列机上婴儿摇篮。申请须在始发地计划起飞前至少48小时，核实机型和舱位。身长不超过74厘米且体重不超过11千克的合龄婴儿可申请。起降阶段不能使用。
+- **Actionable steps**:
+  - China Eastern lists bassinets at Mangshi. Apply at least 48 hours before scheduled departure in local time and check aircraft and cabin eligibility.
+  - Eligible infants must be no longer than 74 cm and weigh no more than 11 kg. Bassinets cannot be used during takeoff or landing.
+- **Pitfalls / warnings**:
+  - 限已满14天未满2周岁、东航或上航实际承运并挂相应航班号，申请不保证配额。
+- **Sources**:
+  - [S1] 中国东方航空: https://global.ceair.com/global/static/Announcement/TravelTips/SpecialPassengerServiceNotice/babyCribService/
+  - [S1] 中国东方航空: https://global.ceair.com/global/static/Announcement/TravelTips/airportguide/airportinfo/D_Ariport/
+
+### China Eastern at Dehong Mangshi Airport — When the accompanying adult can leave (德宏芒市机场东航｜孩子独自乘机送机人何时离开)
+- **ID**: `cdx_a230.accessibility_senior_solo.child-handover` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: mangshi
+- **Summary (EN)**: Mangshi Airport lists unaccompanied child service. For a China Eastern domestic nonstop, apply at least 48 hours ahead for a child aged 5 to under 12. Both adults need original valid identification. The person dropping the child off must stay at the airport until takeoff.
+- **Summary (ZH)**: 芒市机场列无成人陪伴儿童服务。东航国内直达航班须至少提前48小时申请，限满5岁未满12岁的儿童。接送双方带有效证件原件。办妥手续后，送机人仍须留在机场直到起飞。
+- **Actionable steps**:
+  - Mangshi Airport lists unaccompanied child service. For a China Eastern domestic nonstop, apply at least 48 hours ahead for a child aged 5 to under 12.
+  - Both adults need original valid identification. The person dropping the child off must stay at the airport until takeoff.
+- **Pitfalls / warnings**:
+  - 须符合东航或上航实际承运和航班号要求，未确认个别航班名额，不适用转机。
+- **Sources**:
+  - [S1] 中国东方航空: https://global.ceair.com/global/static/Announcement/TravelTips/SpecialPassengerServiceNotice/noAdtChildService/index.html
+  - [S1] 中国东方航空: https://global.ceair.com/global/static/Announcement/TravelTips/airportguide/airportinfo/D_Ariport/
+
+### China Eastern at Dehong Mangshi Airport — Collecting a stroller on arrival (德宏芒市机场东航｜抵达时在哪里接回推车)
+- **ID**: `cdx_a230.accessibility_senior_solo.stroller-arrival` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: mangshi
+- **Summary (EN)**: China Eastern lists gate delivery of wheelchairs and strollers at Mangshi. Ask at check-in before departure whether your item can be delivered there. After landing, ask ground staff where your item will be delivered before heading to baggage reclaim.
+- **Summary (ZH)**: 东航芒市机场到达服务列轮椅和婴儿车登机口交付。出发时先向值机人员提出到达端交付需求。落地后先问地服人员实际交付位置，再决定是否前往行李厅。
+- **Actionable steps**:
+  - China Eastern lists gate delivery of wheelchairs and strollers at Mangshi. Ask at check-in before departure whether your item can be delivered there.
+  - After landing, ask ground staff where your item will be delivered before heading to baggage reclaim.
+- **Pitfalls / warnings**:
+  - 仅核到达服务清单，未保证每班、每件物品可在机门取回。
+- **Sources**:
+  - [S1] 中国东方航空: https://global.ceair.com/global/static/Announcement/TravelTips/airportguide/airportinfo/D_Ariport/
+
+### Zhongshan BRT — Changing buses with a stroller (中山快速公交｜推车换乘先核站台)
+- **ID**: `cdx_a231.accessibility_senior_solo.brt-platform` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhongshan
+- **Summary (EN)**: The city describes central island platforms on Zhongshan BRT, allowing some changes on the same platform. Platform and bus floors are described as level. Check the actual transfer and access to the platform before travelling with a stroller.
+- **Summary (ZH)**: 市国资委介绍中山快速公交使用中央岛式站台，部分换乘可在同一站台完成。介绍列站台与公交车底板同一水平。带推车时先核所乘线路是否同台换乘及站台入口是否有台阶。
+- **Actionable steps**:
+  - The city describes central island platforms on Zhongshan BRT, allowing some changes on the same platform.
+  - Platform and bus floors are described as level. Check the actual transfer and access to the platform before travelling with a stroller.
+- **Pitfalls / warnings**:
+  - 仅限中山快速公交站台设计，不证明站外道路、所有车次或普通公交全程无台阶。
+- **Sources**:
+  - [S1] 中山市国资委: https://www.zs.gov.cn/zsgzw/gkmlpt/content/2/2400/post_2400539.html
+
+### Museum of Dr. Sun Yat-sen — A stamp trail for young visitors (孙中山故居纪念馆｜带孩子找展点印章)
+- **ID**: `cdx_a231.accessibility_senior_solo.family-stamp-route` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhongshan
+- **Summary (EN)**: Zhongshan’s tourism bureau describes a stamp activity that guides young visitors to key exhibits. Ask the visitor center which exhibits have stamps today and choose a route that suits your child.
+- **Summary (ZH)**: 中山市文旅局答复提到纪念馆用展点盖章引导青少年了解主要文物点。先问游客中心当天哪些展点有印章，再按孩子的体力选路线。
+- **Actionable steps**:
+  - Zhongshan’s tourism bureau describes a stamp activity that guides young visitors to key exhibits.
+  - Ask the visitor center which exhibits have stamps today and choose a route that suits your child.
+- **Pitfalls / warnings**:
+  - 2024年介绍未列当期印章清单、兑奖、收费或开放时刻。
+- **Sources**:
+  - [S1] 中山市文化广电旅游局: https://www.zs.gov.cn/zswgxj/attachment/0/517/517483/2447230.pdf#page=6
+
+### Museum of Dr. Sun Yat-sen — Mobility aids and deposits for older visitors (孙中山故居纪念馆｜长者借用辅助设备和押金)
+- **ID**: `cdx_a231.accessibility_senior_solo.mobility-aids` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhongshan
+- **Summary (EN)**: The tourism bureau lists wheelchairs, walking sticks and reading glasses. Ask the visitor center what is available for older visitors today. The reply says older visitors may use cash for equipment deposits. Confirm the items covered and how to get the deposit back.
+- **Summary (ZH)**: 市文旅局答复列馆内轮椅、拐杖及老花眼镜等设施，带长者先向游客中心问当日可借物品。答复提到老年人租用设备时可以现金交押金。请现场确认适用设备及退还办法。
+- **Actionable steps**:
+  - The tourism bureau lists wheelchairs, walking sticks and reading glasses. Ask the visitor center what is available for older visitors today.
+  - The reply says older visitors may use cash for equipment deposits. Confirm the items covered and how to get the deposit back.
+- **Pitfalls / warnings**:
+  - 仅限老年人设备租赁安排的2024年说明，未核押金金额、每件设备是否需交或无障碍路线。
+- **Sources**:
+  - [S1] 中山市文化广电旅游局: https://www.zs.gov.cn/zswgxj/attachment/0/517/517483/2447230.pdf#page=6
+
+### Beijing Planetarium — Free loan and refundable deposit (北京天文馆｜免费租借与押金)
+- **ID**: `cdx_a236.accessibility_senior_solo.planetarium-b-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: At Beijing Planetarium, take valid identification to the Building B service desk to borrow a wheelchair. There is no rental fee. The CNY 100 deposit can be paid via WeChat Pay or Alipay and is returned when you hand the chair back.
+- **Summary (ZH)**: 北京天文馆借轮椅去B馆服务台，出示有效证件。租借免费，押金100元，可用微信或支付宝，归还时退回。
+- **Actionable steps**:
+  - At Beijing Planetarium, take valid identification to the Building B service desk to borrow a wheelchair.
+  - There is no rental fee. The CNY 100 deposit can be paid via WeChat Pay or Alipay and is returned when you hand the chair back.
+- **Pitfalls / warnings**:
+  - 未明确护照是否可接受、现场余量或其他归还点。
+- **Sources**:
+  - [S1] 北京天文馆: https://www.bjp.org.cn/cgzn/ykfw/index.shtml
+
+### Jinji Lake — Returning a wheelchair the next day (金鸡湖景区｜轮椅跨日归还与押金)
+- **ID**: `cdx_a236.accessibility_senior_solo.wheelchair-return-window` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Jinji Lake lists a CNY 800 wheelchair deposit and free use for up to 24 hours. Note the checkout time if returning the next day. The 24–48 hour rate is CNY 40 per day. The deposit is forfeited if the chair is not back within 48 hours. Confirm the return point and billing with staff.
+- **Summary (ZH)**: 金鸡湖景区轮椅押金每辆800元，借用24小时内免租。预计跨日归还时，先核对借出时刻。24至48小时列每天40元，超过48小时未还押金不退。请向借出点核实归还地点及计费。
+- **Actionable steps**:
+  - Jinji Lake lists a CNY 800 wheelchair deposit and free use for up to 24 hours. Note the checkout time if returning the next day.
+  - The 24–48 hour rate is CNY 40 per day. The deposit is forfeited if the chair is not back within 48 hours. Confirm the return point and billing with staff.
+- **Pitfalls / warnings**:
+  - 仅限金鸡湖景区便民轮椅，未确认异点还车或不足一天如何计费。
+- **Sources**:
+  - [S1] 苏州工业园区金鸡湖景区管理中心: https://jinjilake.sipac.gov.cn/youkezhongxin-359.html
+  - [S1] 苏州工业园区金鸡湖景区管理中心: https://jinjilake.sipac.gov.cn/youkezhongxin-359.html
+  - [S1] 苏州工业园区金鸡湖景区管理中心: https://jinjilake.sipac.gov.cn/youkezhongxin-359.html
+  - [S1] 苏州工业园区金鸡湖景区管理中心: https://jinjilake.sipac.gov.cn/youkezhongxin-359.html
+
+### Wuhan Museum — Wheelchair loans and bag storage (武汉博物馆｜借轮椅和寄包分别问)
+- **ID**: `cdx_a236.accessibility_senior_solo.wuhan-wheelchair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wuhan
+- **Summary (EN)**: Wuhan’s tourism bureau lists wheelchair and stroller loans at Wuhan Museum, separately from bag storage. Before visiting Wuhan Museum at 373 Qingnian Road, check availability, collection and return points and ID requirements.
+- **Summary (ZH)**: 武汉市文旅局将武汉博物馆的轮椅和婴儿车借用列为服务项目，另有存包处。去青年路373号的武汉博物馆前，请馆方确认轮椅余量、借还点和证件要求。
+- **Actionable steps**:
+  - Wuhan’s tourism bureau lists wheelchair and stroller loans at Wuhan Museum, separately from bag storage.
+  - Before visiting Wuhan Museum at 373 Qingnian Road, check availability, collection and return points and ID requirements.
+- **Pitfalls / warnings**:
+  - 限江汉区武汉博物馆，不保证湖北省博物馆相同，也未确认免费或免押金。
+- **Sources**:
+  - [S1] 武汉市文化和旅游局: https://wlj.wuhan.gov.cn/zfxxgk/fdzdgknr/jgjj/zsdw/202008/t20200827_1437246.shtml
+
+### Lao Niu Children’s Discovery Museum — Stroller parking and lockers (中国儿童中心老牛儿童探索馆｜推车与个人物品分别放在哪里)
+- **ID**: `cdx_a237.accessibility_senior_solo.child-ride-parking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The Lao Niu Children’s Discovery Museum lists a designated area for strollers, children’s ride-ons and large suitcases. Use lockers for personal belongings and keep valuables with you. Ask staff where to park the stroller.
+- **Summary (ZH)**: 老牛儿童探索馆入馆须知列婴儿车、儿童代步车和大型行李箱可停在指定存放处。个人物品可放储存柜，贵重物品随身带。到馆问工作人员指定存放位置。
+- **Actionable steps**:
+  - The Lao Niu Children’s Discovery Museum lists a designated area for strollers, children’s ride-ons and large suitcases.
+  - Use lockers for personal belongings and keep valuables with you. Ask staff where to park the stroller.
+- **Pitfalls / warnings**:
+  - 限探索馆，未列具体楼层、尺寸或寄存费用。
+- **Sources**:
+  - [S1] 中国儿童中心: https://www.ccc.org.cn/col/col64/index.html
+
+### Qinghai Science and Technology Museum — Stroller storage on arrival (青海省科学技术馆｜进馆时婴儿车寄存在哪里)
+- **ID**: `cdx_a237.accessibility_senior_solo.stroller-deposit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xining
+- **Summary (EN)**: At Qinghai Science and Technology Museum in Xining, leave your stroller at the free storage desk in the southeast corner of the first-floor lobby. Complete security screening and keep valuables with you. Stroller storage does not establish a loan service.
+- **Summary (ZH)**: 在西宁青海省科学技术馆，婴儿车须寄存。到一楼大厅东南角存包处免费办理。入馆配合安检，贵重物品随身带。不要把婴儿车寄存当成馆内借车。
+- **Actionable steps**:
+  - At Qinghai Science and Technology Museum in Xining, leave your stroller at the free storage desk in the southeast corner of the first-floor lobby.
+  - Complete security screening and keep valuables with you. Stroller storage does not establish a loan service.
+- **Pitfalls / warnings**:
+  - 限婴儿车，滑板车、平衡车和儿童自行车等禁止入馆，未核借用名额。
+- **Sources**:
+  - [S1] 青海省科学技术馆: https://www.qhskjg.org.cn/xwzx/fwztc/art/2023/art_d659abf52a4a4cc4bf06e40645d9acd3.html
+
+### Chengdu Zoo — Where to return a borrowed stroller (成都动物园｜从北门借车后去哪里还)
+- **ID**: `cdx_a237.accessibility_senior_solo.zoo-rental` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: Chengdu Zoo’s visitor guide places the service center just inside the north entrance, ahead on the left. Check stroller availability first. The guide directs visitors to use the stroller inside the zoo and return it to the lending point that day. Check before planning a different exit.
+- **Summary (ZH)**: 成都动物园游客中心介绍将借车服务列在北大门进门左前方。先确认当天有无童车。介绍要求园内使用、当天归还原借车处。若准备从其他门离开，先核实是否需要折返。
+- **Actionable steps**:
+  - Chengdu Zoo’s visitor guide places the service center just inside the north entrance, ahead on the left. Check stroller availability first.
+  - The guide directs visitors to use the stroller inside the zoo and return it to the lending point that day. Check before planning a different exit.
+- **Pitfalls / warnings**:
+  - 2016年服务说明未证当前押金、异点归还或其他入口可借。
+- **Sources**:
+  - [S1] 成都动物园: https://www.cdzoo.com.cn/travel/guide/93
+
+### Ping Shan Tang Clan Gallery and Heritage Trail Visitors Centre — Access from reception to the exhibition (屏山邓族文物馆暨文物径访客中心｜到展览馆时找哪种升降设备)
+- **ID**: `cdx_a238.accessibility_senior_solo.ping-shan-stair-lift` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: The Ping Shan visitor center lists an outdoor ramp and a wheelchair-accessible reception counter. Ask reception about the wheelchair stair lift on the stairs to the exhibition gallery.
+- **Summary (ZH)**: 屏山邓族文物馆暨文物径访客中心户外有无障碍斜道，接待处有轮椅可用的服务柜台。去展览馆遇楼梯时，向接待处询问轮椅阶梯升降台的使用方法。
+- **Actionable steps**:
+  - The Ping Shan visitor center lists an outdoor ramp and a wheelchair-accessible reception counter.
+  - Ask reception about the wheelchair stair lift on the stairs to the exhibition gallery.
+- **Pitfalls / warnings**:
+  - 只限访客中心场地，不证明文物径沿途无障碍或升降台即时可用。
+- **Sources**:
+  - [S1] 香港古物古迹办事处: https://www.amo.gov.hk/sc/visitor-centre/pingshan/barrier-free/index.html
+
+### Hong Kong Heritage Museum — Tactile guidance on different floors (香港文化博物馆｜视障旅客上楼后怎样辨认位置)
+- **ID**: `cdx_a238.accessibility_senior_solo.tactile-route` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Hong Kong Heritage Museum lists tactile guide paths and maps in the ground-floor lobby and on the first and second floors. Lifts have raised floor indicators and audio announcements. Use the tactile map on the destination floor to find the galleries.
+- **Summary (ZH)**: 香港文化博物馆地下大堂、一楼和二楼均列触觉引路带和触觉平面图。升降机有凸字层数显示和语音广播。上楼后按本层触觉图寻找展厅。
+- **Actionable steps**:
+  - Hong Kong Heritage Museum lists tactile guide paths and maps in the ground-floor lobby and on the first and second floors.
+  - Lifts have raised floor indicators and audio announcements. Use the tactile map on the destination floor to find the galleries.
+- **Pitfalls / warnings**:
+  - 只限馆方列明设施，不保证引路带直达全部展品或设备实时可用。
+- **Sources**:
+  - [S1] 香港文化博物馆: https://www.heritagemuseum.gov.hk/sc/visit/facilities_accessibility.html
+
+### Tsuen Wan Town Hall — Lobby or first-floor gallery (荃湾大会堂｜大堂和一楼展览馆)
+- **ID**: `cdx_a238.accessibility_senior_solo.tsuen-wan-access` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Tsuen Wan Town Hall lists ramps at the Tai Ho Road main entrance and the side entrance, with automatic lobby doors and an accessible information desk. For the first-floor gallery, ask staff to direct you to the wheelchair stair lift outside the gallery.
+- **Summary (ZH)**: 荃湾大会堂大河道正门和侧门均列无障碍斜道，大堂有自动门和无障碍询问柜台。去一楼展览馆时，请工作人员指引展览馆外的轮椅楼梯升降台。
+- **Actionable steps**:
+  - Tsuen Wan Town Hall lists ramps at the Tai Ho Road main entrance and the side entrance, with automatic lobby doors and an accessible information desk.
+  - For the first-floor gallery, ask staff to direct you to the wheelchair stair lift outside the gallery.
+- **Pitfalls / warnings**:
+  - 大厅斜道不能证明通往展览馆全程平层，升降台实际使用另核。
+- **Sources**:
+  - [S1] 香港康乐及文化事务署: https://www.lcsd.gov.hk/sc/twth/services/disabilities.html
+
+### Dawanglu on Beijing Metro — Asking for help during lift works (北京地铁大望路站｜加装电梯期间如何求助)
+- **ID**: `cdx_a239.accessibility_senior_solo.dawanglu-project` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Beijing describes a staged installation of three escalators and one lift on Line 1 at Dawanglu. For wheelchair travel, book assistance or use a help button. Ask station staff which entrance and lift are available today.
+- **Summary (ZH)**: 北京交通部门介绍大望路站1号线计划加装三部扶梯和一部直梯，分批投入使用。轮椅出行先约爱心服务或按招援按钮。向站员核实当日可用入口和直梯。
+- **Actionable steps**:
+  - Beijing describes a staged installation of three escalators and one lift on Line 1 at Dawanglu.
+  - For wheelchair travel, book assistance or use a help button. Ask station staff which entrance and lift are available today.
+- **Pitfalls / warnings**:
+  - 2026年10月工程信息不保证新直梯已投用或各入口可达。
+- **Sources**:
+  - [S1] 北京市人民政府: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202610/t20261031_4926407.html
+  - [S1] 北京市人民政府: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202610/t20261031_4926407.html
+
+### Huangcun on Guangzhou Metro Line 21 — Lifts at entrances D and H (广州地铁21号线黄村站｜地面到站厅看D和H口)
+- **ID**: `cdx_a239.accessibility_senior_solo.huangcun-lifts` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: The Line 21 accessibility table for Huangcun lists lifts at D and H between street level and the concourse. If one is out of order, ask staff whether the other can be used. The concourse-to-platform lift is listed separately.
+- **Summary (ZH)**: 广州地铁21号线黄村站无障碍表在地面至站厅栏列D、H两处电梯。若一处设备故障，请站员核实另一处是否可用。站厅至站台另有电梯信息。
+- **Actionable steps**:
+  - The Line 21 accessibility table for Huangcun lists lifts at D and H between street level and the concourse.
+  - If one is out of order, ask staff whether the other can be used. The concourse-to-platform lift is listed separately.
+- **Pitfalls / warnings**:
+  - 限21号线，未保证D和H口之间地面通路或设备实时状态。
+- **Sources**:
+  - [S1] 广州市人民政府: https://www.gz.gov.cn/attachment/7/7792/7792275/10648239.pdf#page=14
+  - [S1] 广州市人民政府: https://www.gz.gov.cn/attachment/7/7792/7792275/10648239.pdf#page=14
+
+### Tangdong on Guangzhou Metro Line 21 — What a blank street-access entry means (广州地铁21号线棠东站｜地面至站厅的空白栏)
+- **ID**: `cdx_a239.accessibility_senior_solo.tangdong-concourse` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: For Tangdong on Line 21, Guangzhou’s guide marks a concourse-to-platform lift but shows a slash for street-to-concourse access. B and D are listed under tactile paths. Ask staff to confirm a step-free route to the street.
+- **Summary (ZH)**: 广州地铁指南在棠东站21号线的站厅至站台栏标出电梯，地面至站厅栏是斜线。B、D口列在盲道栏。需要无台阶出站时请先问站员实际可用路线。
+- **Actionable steps**:
+  - For Tangdong on Line 21, Guangzhou’s guide marks a concourse-to-platform lift but shows a slash for street-to-concourse access.
+  - B and D are listed under tactile paths. Ask staff to confirm a step-free route to the street.
+- **Pitfalls / warnings**:
+  - 不能把盲道标记当电梯，也不能断言地面没有其他设施。
+- **Sources**:
+  - [S1] 广州市人民政府: https://www.gz.gov.cn/attachment/7/7792/7792275/10648239.pdf#page=14
+
+### Beijing ski lifts — Supervision on ski lifts (北京滑雪场客运索道｜监护人须一路随行)
+- **ID**: `cdx_a240.accessibility_senior_solo.beijing-ski-lift` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Beijing’s market regulator advises that a guardian must accompany and supervise a child throughout a ski lift ride. Confirm you can ride together before joining the queue. Before riding, scan the equipment code to check inspection validity, pre-operation checks and the test run.
+- **Summary (ZH)**: 北京市场监管部门提示，儿童乘滑雪索道须由监护人全程陪同看护。请在排队前确认能一起搭乘。出发前可按设备“一台一码”核验检验有效期、运行前检查和试运行。
+- **Actionable steps**:
+  - Beijing’s market regulator advises that a guardian must accompany and supervise a child throughout a ski lift ride. Confirm you can ride together before joining the queue.
+  - Before riding, scan the equipment code to check inspection validity, pre-operation checks and the test run.
+- **Pitfalls / warnings**:
+  - 限北京滑雪场安全提示，未核实某台索道营业或儿童票种。
+- **Sources**:
+  - [S1] 国家市场监督管理总局: https://www.samr.gov.cn/xw/df/art/2026/art_6c26144812f540baa1c790c389852826.html
+
+### Guling cable car in Fuzhou — Free child fares and adult accompaniment (福州鼓岭度假区缆车｜儿童免票能否单独乘坐)
+- **ID**: `cdx_a240.accessibility_senior_solo.guling-child` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: fuzhou
+- **Summary (EN)**: Guling’s management committee says children below 1.25 m ride free but must be accompanied by an adult. The reply lists half fare for the 1.25–1.4 m range. Check the measured height and riding conditions at the counter.
+- **Summary (ZH)**: 福州鼓岭度假区管委会答复，身高低于1.25米的儿童乘缆车免票，但须成人陪同。另列1.25至1.4米儿童半票。带孩子同行时按现场测量核对票种和乘坐条件。
+- **Actionable steps**:
+  - Guling’s management committee says children below 1.25 m ride free but must be accompanied by an adult.
+  - The reply lists half fare for the 1.25–1.4 m range. Check the measured height and riding conditions at the counter.
+- **Pitfalls / warnings**:
+  - 仅限鼓岭管委会答复所涉缆车，未确认1.4米端点或其他票种的单独乘坐条件。
+- **Sources**:
+  - [S1] 福州市鼓岭旅游度假区管理委员会: https://www.fuzhou.gov.cn/zgfzhd/znhd/fzsgllydjqglwyh/jqzx/202607/t20260728_5351263.htm
+
+### Sightseeing vehicles in Quanzhou — Seating on sightseeing vehicles (泉州景区观光车｜儿童同行与座位限制)
+- **ID**: `cdx_a240.accessibility_senior_solo.sightseeing-seat` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: quanzhou
+- **Summary (EN)**: Quanzhou’s safety notice calls for one seat per person on off-road tourist vehicles. Check that there are enough seats for everyone. Children and older visitors should be accompanied by a guardian. Follow staff directions and wait until the vehicle stops before getting off.
+- **Summary (ZH)**: 泉州市场监管部门转发的提示要求非公路旅游观光车一人一座。带儿童时先确认座位充足。儿童和老人应有监护人陪同。上车请遵守工作人员指引，车辆未停稳前不要下车。
+- **Actionable steps**:
+  - Quanzhou’s safety notice calls for one seat per person on off-road tourist vehicles. Check that there are enough seats for everyone.
+  - Children and older visitors should be accompanied by a guardian. Follow staff directions and wait until the vehicle stops before getting off.
+- **Pitfalls / warnings**:
+  - 限非公路旅游观光车辆安全提示，不代表儿童票价或普通公交规则。
+- **Sources**:
+  - [S1] 泉州市市场监督管理局: https://scjgj.quanzhou.gov.cn/xxgk/ztzl/xfts/xfjs/202404/t20240430_3033286.htm
+
+### Suzhou Revolution Museum — Guide dog exception and last entry (苏州革命博物馆｜入馆例外及参观截止)
+- **ID**: `cdx_a244.accessibility_senior_solo.museum-guide-dog` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Suzhou Revolution Museum excludes pets but makes an exception for guide dogs. Tell staff what assistance you need. On regular opening days, last admission is at 16:00 and closing is at 16:30. Arrive before the cutoff.
+- **Summary (ZH)**: 苏州革命博物馆谢绝携带宠物入馆，导盲犬除外。到馆时向工作人员说明辅助需要。常规开放日16时停止入馆，16:30闭馆。请提前到场。
+- **Actionable steps**:
+  - Suzhou Revolution Museum excludes pets but makes an exception for guide dogs. Tell staff what assistance you need.
+  - On regular opening days, last admission is at 16:00 and closing is at 16:30. Arrive before the cutoff.
+- **Pitfalls / warnings**:
+  - 限苏州革命博物馆，未列外国证件要求，临时闭馆另核。
+- **Sources**:
+  - [S1] 苏州革命博物馆: https://www.szgmbwg.org.cn/szgmbwg/kfxx/202502/bc489d813bae4e00a1509472b12cceba.shtml
+
+### Hong Kong restaurants — Dining areas and food preparation rooms (香港食肆｜餐厅用餐区和食物室)
+- **ID**: `cdx_a244.accessibility_senior_solo.restaurant-food-rooms` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Hong Kong’s food authority lists guide dogs as exempt from the new restrictions for dogs in restaurants. Ask staff about any assistance you need. Food preparation rooms remain off limits to dogs, including guide dogs.
+- **Summary (ZH)**: 香港食环署说明，导盲犬属于食肆容许狗只新限制的豁免对象。到店时可向职员说明需要的协助。食物室仍禁止狗只进入，包括食物配制空间。
+- **Actionable steps**:
+  - Hong Kong’s food authority lists guide dogs as exempt from the new restrictions for dogs in restaurants. Ask staff about any assistance you need.
+  - Food preparation rooms remain off limits to dogs, including guide dogs.
+- **Pitfalls / warnings**:
+  - 仅适用于为全盲或部分失明人士导行的狗只，普通宠物另核准许。
+- **Sources**:
+  - [S1] 香港食物环境卫生署: https://www.fehd.gov.hk/tc_chi/licensing/dog_restaurants/statutory_requirements.html
+
+### Shanghai buses and trolleybuses — Service dogs on public buses (上海公共汽车和电车｜服务犬与普通宠物的上车限制)
+- **ID**: `cdx_a244.accessibility_senior_solo.shanghai-service-dogs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai’s bus and trolleybus rule generally bars cats and dogs, with exceptions for guide, hearing and other assistance dogs. For a service dog, ask the operator how it verifies status and what documentation is required.
+- **Summary (ZH)**: 上海公共汽车和电车乘坐规则第12条一般禁止携带猫狗等动物，明列导盲犬、导听犬和辅助犬等服务犬例外。若是服务犬，请向公交运营方核实识别和证明要求。
+- **Actionable steps**:
+  - Shanghai’s bus and trolleybus rule generally bars cats and dogs, with exceptions for guide, hearing and other assistance dogs.
+  - For a service dog, ask the operator how it verifies status and what documentation is required.
+- **Pitfalls / warnings**:
+  - 只限上海公共汽车和电车，不推及地铁或普通宠物，未列外国证明是否认可。
+- **Sources**:
+  - [S1] 上海市交通委员会: https://jtw.sh.gov.cn/2026ngfxwj/20261224/1c4836e65e0547fa8e7d89604b14b96f.html
+
+### Queen Elizabeth Stadium — Help finding a seat (伊利沙伯体育馆｜观众入座协助)
+- **ID**: `cdx_a244.accessibility_senior_solo.stadium-seating` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Queen Elizabeth Stadium welcomes visitors with visual impairments and their guide dogs for events and shows. If you have a ticket and need seating assistance, arrange it in advance through the venue’s enquiry line.
+- **Summary (ZH)**: 香港伊利沙伯体育馆欢迎视障人士带导盲犬参加活动或观赏节目。已有门票并需要入座协助时，可事先通过场馆查询热线安排。
+- **Actionable steps**:
+  - Queen Elizabeth Stadium welcomes visitors with visual impairments and their guide dogs for events and shows.
+  - If you have a ticket and need seating assistance, arrange it in advance through the venue’s enquiry line.
+- **Pitfalls / warnings**:
+  - 入座协助不保证特定座位或同行宠物入内。
+- **Sources**:
+  - [S1] 香港康乐及文化事务署: https://www.lcsd.gov.hk/sc/qes/aboutus/accessibility/barrierfree.html
+
+### Banshengdong terminal · Wheelchairs and strollers (半升洞客运码头｜共享轮椅与童车)
+- **ID**: `cdx_f228.accessibility_senior_solo.banshengdong-aids` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhoushan
+- **Summary (EN)**: A September 2024 guide lists shared wheelchairs, strollers and lockers at Banshengdong Passenger Terminal. Check availability, fees and return arrangements with the terminal, and ask the operator about taking equipment onboard.
+- **Summary (ZH)**: 浙江英文网2024年9月介绍舟山半升洞客运码头设共享轮椅、婴儿推车和行李柜。先问当前库存、收费、借用及归还规定，是否能带上船由承运方确认。
+- **Actionable steps**:
+  - Where can we borrow a wheelchair and must it be returned before boarding?
+  - The terminal listing does not confirm availability, fees or permission to take equipment aboard.
+- **Pitfalls / warnings**:
+  - 2024年客运站介绍未说明免费、库存或可否带上船。
+- **Sources**:
+  - [S1] 浙江省政府英文网: https://www.ezhejiang.gov.cn/2024-09/30/c_1029534.htm
+
+### Mount Putuo · Beach or summit (普陀山｜带家人去海滩还是山顶)
+- **ID**: `cdx_f228.accessibility_senior_solo.putuo-walk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhoushan
+- **Summary (EN)**: The official Mount Putuo guide lists Baibusha and Qianbusha beaches separately from summit viewpoints. Ask about beach access if climbing is difficult.
+- **Summary (ZH)**: 普陀山景区介绍分别列百步沙、千步沙及山上观景位置。同行者不便登高时可先问海滩入口和步行路况。
+- **Actionable steps**:
+  - Are there steps on the route to Baibusha beach?
+  - Show staff in Chinese: "到百步沙的路上有台阶吗？"
+- **Pitfalls / warnings**:
+  - 景点名称不能证明无台阶、轮椅可达或开放游泳。
+- **Sources**:
+  - [S1] 文化和旅游部: https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34880
+
+### Wugongzhi Pier · Walking sticks and carts (蜈蚣峙码头｜便民服务屋与手杖)
+- **ID**: `cdx_f228.accessibility_senior_solo.wugongzhi-house` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhoushan
+- **Summary (EN)**: During the May Day holiday in 2025, Zhoushan set up service huts at Wugongzhi Pier and other locations with walking sticks, luggage carts and wheelchairs. Check current availability at the pier.
+- **Summary (ZH)**: 2025年五一期间，舟山在蜈蚣峙码头等处设置便民服务屋，提供手杖、行李车和轮椅等。日常是否提供须到码头确认。
+- **Actionable steps**:
+  - Can I borrow a walking stick or luggage cart today?
+  - The holiday service does not guarantee that equipment is available today.
+- **Pitfalls / warnings**:
+  - 节假日服务实例不能保证常态配置和设备可用。
+- **Sources**:
+  - [S1] 舟山市政府新闻办英文网: https://www.ezhejiang.gov.cn/zhoushan/2025-07/10/c_1107632.htm
+
+### Qiandongnan · Fabric dyeing and silversmithing (黔东南｜儿童染布与银饰制作展示)
+- **ID**: `cdx_f229.accessibility_senior_solo.craft-workshop` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kaili
+- **Summary (EN)**: An April 2026 report describes children dyeing fabric and watching silversmiths in Qiandongnan. Ask the workshop whether children can try batik and how to book.
+- **Summary (ZH)**: 2026年4月黔东南研学报道列儿童为白布染出蓝色花纹、观看银匠制作。向具体工坊询问是否可做蜡染及儿童参与条件。
+- **Actionable steps**:
+  - Can children try batik here?
+  - Ask which workshops accept children, whether booking is required and what they can try.
+- **Pitfalls / warnings**:
+  - 活动报道只证实儿童染布及观摩，不能推定任何村寨均有蜡染课程。
+- **Sources**:
+  - [S1] 玉屏县政府门户网: https://yp.gov.cn/contents/2026/04/09/receive-092cb32a-701c-4597-b3b6-40ece353d4ef.html
+
+### Langde Upper Village · Family learning stops (郎德上寨｜亲子科普与非遗街)
+- **ID**: `cdx_f229.accessibility_senior_solo.langde-learning` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kaili
+- **Summary (EN)**: The tourism guide lists a heritage street and the Langde learning centre, a provincial science education base. Ask about individual family visits.
+- **Summary (ZH)**: 文旅部路线列郎德上寨非遗街和郎德研学基地，后者为贵州省科普教育基地。亲子散客出发前先核是否接待个人。
+- **Actionable steps**:
+  - Does the learning centre accept individual families today?
+  - Show staff in Chinese: "研学基地今天接待家庭散客吗？"
+- **Pitfalls / warnings**:
+  - 不承诺当天有课程或儿童免票。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/xczgshsh2023/syxj/detail_shi/3823.html
+
+### Zhenyuan Old Town · Meeting across the river (镇远古城｜两岸分开会合)
+- **ID**: `cdx_f229.accessibility_senior_solo.zhenyuan-banks` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kaili
+- **Summary (EN)**: The Wuyang River separates the old prefectural town on the north bank from the former garrison town on the south. Confirm the bank before arranging a meeting point.
+- **Summary (ZH)**: 㵲阳河将镇远古城分开，北岸为旧府城，南岸为旧卫城。带行动不便家人出行可先核会合点所在河岸。
+- **Actionable steps**:
+  - Which bank is the old prefectural town on?
+  - Show staff in Chinese: "旧府城在河的哪一边？"
+- **Pitfalls / warnings**:
+  - 未核桥面、坡道及具体无障碍路线。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/xcss2024_xcygj/guizhou/detail/7184.html
+
+### Handan attractions · Accessibility feedback (邯郸景区｜无障碍设施反馈)
+- **ID**: `cdx_f230.accessibility_senior_solo.accessible-feedback` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: handan
+- **Summary (EN)**: Hebei’s tourism department lists the 12345 service hotline for accessibility issues. Give the exact venue and location when reporting a problem in Handan.
+- **Summary (ZH)**: 河北省文旅厅2026年7月答复列12345作为无障碍游览投诉建议收集渠道。在邯郸遇到设施问题时，说明具体景点和位置。
+- **Actionable steps**:
+  - Where can I report an accessibility problem at this entrance?
+  - Show staff in Chinese: "这个入口的无障碍设施问题应该找谁反馈？"
+- **Pitfalls / warnings**:
+  - 省级渠道适用于河北，未证任何单一景区的设备配置或现场响应。
+- **Sources**:
+  - [S1] 河北省文化和旅游厅: https://whly.hebei.gov.cn/c/2026-07-15/586457.html
+
+### Handan Idiom Museum · Children’s science activities (成语博物馆｜带孩子找自然科学体验)
+- **ID**: `cdx_f230.accessibility_senior_solo.handan-children` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: handan
+- **Summary (EN)**: The February 2026 opening notice lists Handan Idiom Museum at 45 Zhonghua North Street and describes its children’s science gallery.
+- **Summary (ZH)**: 河北文旅厅2026年2月开馆介绍列邯郸成语博物馆在丛台区中华北大街45号，并介绍以成语为主题的自然科学儿童体验馆。
+- **Actionable steps**:
+  - Is the children's activity gallery open today?
+  - Show staff in Chinese: "儿童体验馆今天开放吗？"
+- **Pitfalls / warnings**:
+  - 未列体验年龄、当天开放或预约方式。
+- **Sources**:
+  - [S1] 河北省文化和旅游厅: https://whly.hebei.gov.cn/c/2026-02-11/584197.html
+
+### Handan study route · Two museum stops (邯郸亲子研学｜两个博物馆分开定位)
+- **ID**: `cdx_f230.accessibility_senior_solo.handan-learning-route` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: handan
+- **Summary (EN)**: Handan’s idiom study route lists the city museum and the idiom museum as separate stops, along with Congtai Park. Check each venue's entrance.
+- **Summary (ZH)**: 邯郸发布的成语研学路线将邯郸市博物馆和成语博物馆列为两个点位，另列丛台公园。陪孩子参观前分别核对各馆入口。
+- **Actionable steps**:
+  - Is today's activity at the city museum or the idiom museum?
+  - Show staff in Chinese: "今天活动在市博物馆还是成语博物馆？"
+- **Pitfalls / warnings**:
+  - 研学线路不代表两馆合并预约或提供带队接送。
+- **Sources**:
+  - [S1] 河北省文化和旅游厅: https://whly.hebei.gov.cn/c/2025-12-04/583433.html
+
+### North Changtan · Family sketching (北长滩村｜亲子写生地点)
+- **ID**: `cdx_f231.accessibility_senior_solo.changtan-sketch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhongwei
+- **Summary (EN)**: The tourism guide lists a riverside campsite in North Changtan with educational visits and sketching. Check access and site rules before planning a family stop.
+- **Summary (ZH)**: 文旅部线路列北长滩村临河的自驾车营地，介绍研学与写生活动。家庭想停留写生可先核对营地开放和使用条件。
+- **Actionable steps**:
+  - Can we sketch at the campsite today?
+  - Show staff in Chinese: "今天能在营地安排写生活动吗？"
+- **Pitfalls / warnings**:
+  - 不推断可随意露营、进入临水区域或现场有课程。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/xczgshsh2023/syxj/detail_shi/3832.html
+
+### Zhouta, Zhongning · Goji picking and learning (中宁舟塔｜采摘与种植科普)
+- **ID**: `cdx_f231.accessibility_senior_solo.goji-family` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhongwei
+- **Summary (EN)**: The ministry’s 2022 guide places the Zhouta goji picking garden in Shangqiao Village, Zhouta Township, Zhongning. The site has separate picking and cultivation education areas. Confirm access and seasonal dates.
+- **Summary (ZH)**: 文旅部2022年中宁研学路线将舟塔特色枸杞采摘园定位于舟塔乡上桥村。园内设采摘体验园和种植科普园，出发前核实采摘季和参观安排。
+- **Actionable steps**:
+  - Which educational activity can children join?
+  - Confirm the picking season and access to the educational displays before visiting.
+- **Pitfalls / warnings**:
+  - 不承诺当季可采摘或可直接入园。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/xcszbwg2022/ningxia/detail/2022.html
+
+### Shapotou · Desert field study (沙坡头｜学生治沙研学体验)
+- **ID**: `cdx_f231.accessibility_senior_solo.shapotou-lesson` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhongwei
+- **Summary (EN)**: A forestry authority report describes desert walking and straw-grid making by students at Shapotou. Ask about family access and walking requirements.
+- **Summary (ZH)**: 国家林草局报道中卫沙坡头学生研学包括沙漠徒步和扎草方格。家庭行程可向景区询问课程形式及体力要求。
+- **Actionable steps**:
+  - Can families book this activity?
+  - Show staff in Chinese: "这项课程接受家庭报名吗？"
+- **Pitfalls / warnings**:
+  - 2024年学生团活动实例，不能当作家庭常规开放。
+- **Sources**:
+  - [S1] 国家林业和草原局: https://www.forestry.gov.cn/c/www/xxgcjqmtgz/566273.jhtml
 
 ### Hong Kong Coliseum wheelchair platforms and minder tickets (香港体育馆的轮椅平台和陪同票怎样买)
 - **ID**: `cdx_h11.accessibility_senior_solo.coliseum-platform` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-15
@@ -448,8 +1003,8 @@
 ### Checking drop-off access and theatre seating at Shanghai Disney Resort (上海迪士尼从下客区到剧场，坡道和轮椅席怎么确认)
 - **ID**: `cdx_h11.accessibility_senior_solo.shanghai-resort-theatre` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-15
 - **Cities**: shanghai
-- **Summary (EN)**: A December 2024 resort release describes accessible lifts and ramps at major drop-offs and theatres, designated theatre wheelchair seating and advance reservations for free Chinese Sign Language interpretation at selected live shows.
-- **Summary (ZH)**: 度假区 2024 年 12 月资料列主要下客区和剧场的无障碍电梯、坡道，剧场另有专用轮椅席。部分现场表演可提前预约免费中国手语翻译。
+- **Summary (EN)**: The resort’s December 2024 release lists accessible lifts and ramps at major drop-off areas and theatres, plus wheelchair seating in theatres. Guests with hearing disabilities can reserve free Chinese Sign Language interpretation for selected live shows.
+- **Summary (ZH)**: 上海迪士尼度假区2024年12月资料列主要下客区及剧场有无障碍电梯和坡道，剧场有专用轮椅席。听障旅客可提前预约部分现场表演的免费中国手语翻译。
 - **Actionable steps**:
   - Give the show name and confirm the drop-off, accessible route and wheelchair seating separately.
   - Ask whether Chinese Sign Language is available at that performance and obtain confirmation.
@@ -822,30 +1377,15 @@
 ### Finding a meeting point at Xi’an North with a flat phone (西安北站手机没电，怎样先找到会合点)
 - **ID**: `cdx_h17.accessibility_senior_solo.xian-no-phone` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: xian
-- **Summary (EN)**: The plaza guide lists paper maps with station levels, gates, meeting points, toilets and storage. A Spring Festival guide also lists bilingual transport notes.
-- **Summary (ZH)**: 广场管理中心资料列南北广场可取手绘图，正面有站房楼层、检票口、会合点、卫生间和寄存位置。春运指引另列中英双语乘车便签。
+- **Summary (EN)**: The Xi’an North station plaza management centre described free paper maps in September 2024. The front shows three station levels, entrances and exits, ticket gates, meeting points, storage and toilets.
+- **Summary (ZH)**: 西安北客站广场管理中心2024年9月介绍免费发放手绘地图，正面列站房三层、各进出站口、检票口、会合点、寄存处和卫生间。
 - **Actionable steps**:
   - Ask on your current plaza for a paper map and mark the meeting level.
   - If unavailable request written directions.
 - **Pitfalls / warnings**:
-  - 双语印刷品不代表当班英语服务。
+  - 未核当前发放点或数量，另向现场工作人员确认。
 - **Sources**:
-  - [S1] 西安北客站广场管理中心: https://xetdz.xa.gov.cn/xwzx/jkdt/1843474711789547522.html
-  - [S1] 西安经开区: https://xetdz.xa.gov.cn/xwzx/jkdt/2018933810441252865.html
-
-### Coordinating rail and metro assistance at Xi’an North (西安北站从铁路换乘地铁，轮椅交接怎么问)
-- **ID**: `cdx_h17.accessibility_senior_solo.xian-transfer-aid` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
-- **Cities**: xian
-- **Summary (EN)**: The district described staffed railway–metro handovers for stroller and wheelchair users during Spring Festival travel. The plaza passenger service number is 029-86105930.
-- **Summary (ZH)**: 经开区春运说明介绍铁路、地铁专人衔接的婴儿车及轮椅接驳服务。站区旅客服务中心热线029-86105930。
-- **Actionable steps**:
-  - Provide train, plaza and transfer direction.
-  - Confirm current availability and both meeting points.
-- **Pitfalls / warnings**:
-  - 春运报道不证明全年同班次有人或可借出站。
-- **Sources**:
-  - [S1] 西安经开区: https://xetdz.xa.gov.cn/xwzx/jkdt/2018933810441252865.html
-  - [S1] 西安北客站广场管理中心: https://xetdz.xa.gov.cn/xwzx/jkdt/1843474711789547522.html
+  - [S1] 西安经济技术开发区管委会: https://xetdz.xa.gov.cn/zwgk/ggwhfw/1834035030392369153.html
 
 ### Air China ground versus boarding wheelchairs (国航地面轮椅和登机轮椅怎样选)
 - **ID**: `cdx_h2.accessibility_senior_solo.air-china-ground-or-boarding` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -1005,6 +1545,85 @@
   - [S1] 北京环球度假区: https://www.universalbeijingresort.com/zh_CN/service/yingercheyulunyizulintingchechang
   - [S1] Universal Beijing Resort: https://www.universalbeijingresort.com/en/service/stroller-wheelchair-rental-hollywood
 
+### Yarlung Tsangpo Grand Canyon: admission for companions (雅鲁藏布大峡谷｜陪护人员能否享受门票减免)
+- **ID**: `cdx_h228.accessibility_senior_solo.canyon-companion` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nyingchi
+- **Summary (EN)**: Tibet’s rules for government-priced or guided-price attractions provide free admission for visitors with disabilities. One companion of a blind visitor or a visitor with a severe disability receives the same concession. The Grand Canyon pricing decision applies these rules.
+- **Summary (ZH)**: 西藏景区优惠通知对政府定价或指导价游览点列残疾人免门票，重度残疾人和盲人的一名陪护人员享同等待遇。雅鲁藏布大峡谷批复明确执行该通知。
+- **Actionable steps**:
+  - Check documentation and companion eligibility with the park.
+  - Ask separately about admission, sightseeing transport and activities.
+- **Pitfalls / warnings**:
+  - 原文列残疾人证或可直接识别的肢体残疾，未明确境外证明如何核验。不能将优惠扩至所有同行者或车票。
+- **Sources**:
+  - [S1] 西藏自治区人民政府: https://www.xizang.gov.cn/zwgk/xxfb/gsgg_428/202605/t20260507_538757.html
+  - [S1] 西藏自治区发展改革委: https://drc.xizang.gov.cn/fgdt/jggl/202611/t20261117_567176.html
+
+### Nyingchi station: checking the lift for platform 2 (林芝火车站｜二站台乘降电梯怎样核实)
+- **ID**: `cdx_h228.accessibility_senior_solo.platform-two-lift` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nyingchi
+- **Summary (EN)**: The opening report for platform 2 at Nyingchi railway station mentions testing passenger lifts and ticket gates, with staff guiding passengers at key points.
+- **Summary (ZH)**: 林芝火车站二站台启用报道提到乘降电梯和验票闸机调试，以及工作人员在关键位置引导。
+- **Actionable steps**:
+  - Ask which platform your train will use.
+  - Confirm lift availability and the route to it with railway staff before travelling.
+- **Pitfalls / warnings**:
+  - 启用时的设备介绍不能保证当天电梯运行、无台阶通行或轮椅尺寸适配。
+- **Sources**:
+  - [S1] 西藏自治区文化和旅游厅: https://wlt.xizang.gov.cn/xwzx_69/xydt/202401/t20240115_398719.html
+
+### Nyingchi station: assistance for travellers with visual impairments (林芝站｜视障旅客怎样询问进出站接送)
+- **ID**: `cdx_h228.accessibility_senior_solo.rail-visual-help` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nyingchi
+- **Summary (EN)**: The Three Stations, One Journey volunteer programme lists advance requests, ticket assistance and station escorts for visually impaired passengers at Nyingchi, Shannan and Lhasa stations.
+- **Summary (ZH)**: 拉林铁路“三站一途·天路导航”志愿服务介绍列林芝、山南、拉萨三站提供视障旅客预约、购票协助及进出站接送。
+- **Actionable steps**:
+  - Tell railway staff your train, date and whether you need an escort on arrival.
+  - Ask whether the Tianlu Navigation volunteers can meet you at Nyingchi and where.
+- **Pitfalls / warnings**:
+  - 未列预约提前量、具体会合点及外语服务，不能保证当日有人或全程陪同。
+- **Sources**:
+  - [S1] 西藏头条网: https://toutiao.xzdw.gov.cn/ms/202412/t20241212_533797.html
+
+### Deqing 3x3 basketball venue: wheelchair access to seating (德清三人制篮球场馆｜轮椅观众走哪条路线)
+- **ID**: `cdx_h229.accessibility_senior_solo.deqing-basketball-access` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: moganshan
+- **Summary (EN)**: Deqing’s 3x3 basketball venue in the Geographic Information Town has an accessible spectator entrance. The described route to accessible seating uses a lift and a ramp.
+- **Summary (ZH)**: 地理信息小镇的德清三人制篮球场馆在观众入口设无障碍通道。场馆介绍的观赛路线经无障碍电梯和坡道抵达残疾人观赛区。
+- **Actionable steps**:
+  - Ask which accessible spectator entrance is open on the day.
+  - Check wheelchair seating and companion arrangements before booking.
+- **Pitfalls / warnings**:
+  - 设施介绍未列赛事票种、陪同政策或具体门号。不能直接使用运动员通道。
+- **Sources**:
+  - [S1] 湖州市残疾人联合会: https://www.hzcl.gov.cn/NewsInfo.aspx?Type=2&nid=19098
+
+### Deqing 3x3 venue: rest areas and accessible toilet (德清三人制篮球场馆｜中场休息及无障碍厕所)
+- **ID**: `cdx_h229.accessibility_senior_solo.deqing-basketball-rest` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: moganshan
+- **Summary (EN)**: Deqing’s disability federation describes wheelchair rest areas near the seating area and other gathering points, and one accessible toilet inside the 3x3 basketball venue.
+- **Summary (ZH)**: 德清县残联介绍该篮球场馆在观赛区等主要人员聚散处设轮椅休息区域，馆内有一间无障碍厕所。
+- **Actionable steps**:
+  - Ask staff for the nearest rest area to your seats.
+  - Check the location of the accessible toilet and the route to it.
+- **Pitfalls / warnings**:
+  - 未列具体楼层、设备借用或当日状态，不推定每层都有。
+- **Sources**:
+  - [S1] 湖州市残疾人联合会: https://www.hzcl.gov.cn/NewsInfo.aspx?Type=2&nid=19098
+
+### Deqing buses: checking the stops as well as the vehicle (德清公交｜有无障碍车也要核站台)
+- **ID**: `cdx_h229.accessibility_senior_solo.deqing-bus-ramp` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: moganshan
+- **Summary (EN)**: Deqing’s disability federation reports accessible buses and upgrades to some stops. The upgraded stops include ramps, wheelchair signs and connections to tactile paving.
+- **Summary (ZH)**: 德清县残联介绍当地投用无障碍公交车，并改造部分公交站台。改造站台增设坡道、轮椅席位标志及盲道衔接。
+- **Actionable steps**:
+  - Tell the operator your boarding stop, destination and direction.
+  - Ask about wheelchair boarding on the specific bus and access at both stops.
+- **Pitfalls / warnings**:
+  - 报道未列逐站清单，不能保证全线无障碍或每班均有适配车辆。
+- **Sources**:
+  - [S1] 湖州市残疾人联合会: https://www.hzcl.gov.cn/NewsInfo.aspx?nid=14183&type=2
+
 ### Admiralty station by lift with a baby (金钟站｜携婴儿车进站与换片分开找)
 - **ID**: `cdx_h23.accessibility_senior_solo.admiralty-family` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: hongkong
@@ -1163,6 +1782,59 @@
   - [S1] 陕西历史博物馆: https://www.sxhm.com/info/announcement/detail/16110.html
   - [S1] 陕西历史博物馆: https://www.sxhm.com/info/announcement/detail/15861.html
   - [S1] 陕西历史博物馆: https://www.sxhm.com/guide.html
+
+### Xushui service area: asking about a wheelchair during a road trip (徐水服务区｜临时轮椅要在哪里问)
+- **ID**: `cdx_h230.accessibility_senior_solo.xushui-access` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: baoding
+- **Summary (EN)**: Hebei’s tourism authority lists wheelchairs at Xushui service area on the Beijing–Hong Kong–Macao Expressway. The district disability federation’s equipment distribution programme is separate from visitor loans.
+- **Summary (ZH)**: 河北文旅厅介绍京港澳高速徐水服务区配有轮椅。徐水区残联的辅具发放另属助残活动，不能当作旅客临时借用点。
+- **Actionable steps**:
+  - Ask service-area staff on your side of the expressway whether a wheelchair is available.
+  - Confirm collection, return and access routes.
+- **Pitfalls / warnings**:
+  - 没有公开借还时段、押金或两侧配置详情，不保证即时可借。
+- **Sources**:
+  - [S1] 河北省文化和旅游厅: https://whly.hebei.gov.cn/c/2026-08-31/586247.html
+  - [S1] 保定市徐水区人民政府: https://www.xushui.gov.cn/xw/xsxw/875871655592005.html
+
+### Xushui service area: hot water and phone charging (京港澳高速徐水服务区｜热水与手机充电)
+- **ID**: `cdx_h230.accessibility_senior_solo.xushui-rest-stop` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: baoding
+- **Summary (EN)**: An upgrade report for Xushui service area lists 16 hot-water taps, free charging sockets and 74 electric-vehicle charging bays.
+- **Summary (ZH)**: 京港澳高速徐水服务区升级报道列16个开水龙头、免费充电插座和74个新能源车充电车位。
+- **Actionable steps**:
+  - Ask where the phone charging sockets are near the rest area.
+  - For hot water, ask for the nearest tap and a step-free route.
+- **Pitfalls / warnings**:
+  - 未核具体楼层、双向分布或连续无障碍动线，免费插座不代表车辆充电免费。
+- **Sources**:
+  - [S1] 河北省文化和旅游厅: https://whly.hebei.gov.cn/c/2026-08-31/586247.html
+
+### Zibo Botanical Garden: wheelchair help at the west gate (淄博市植物园｜轮椅打气找西门)
+- **ID**: `cdx_h231.accessibility_senior_solo.botanical-west-gate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zibo
+- **Summary (EN)**: Zibo’s urban management department lists a pump and wheelchairs at the volunteer station by the botanical garden’s west gate. Staff have previously helped a visitor inflate a wheelchair tyre.
+- **Summary (ZH)**: 淄博市城市管理局介绍，植物园西门学雷锋志愿服务站的日常便民项目有打气筒和轮椅。园方也有帮助游客给轮椅充气的实例。
+- **Actionable steps**:
+  - Ask how to reach the volunteer station at the west gate and whether a pump is available.
+  - Check the valve type and how to use the equipment.
+- **Pitfalls / warnings**:
+  - 未确认服务时段、轮椅借用条件或全园无障碍路线，不等于提供维修。
+- **Sources**:
+  - [S1] 淄博市城市管理局: https://cg.zibo.gov.cn/art/2025/8/15/art_410_2943743.html
+
+### Zibo Central Hospital: where older visitors can ask for help (淄博市中心医院｜长者到门诊先问哪个服务点)
+- **ID**: `cdx_h231.accessibility_senior_solo.senior-outpatient-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zibo
+- **Summary (EN)**: Zibo’s health authority lists wheelchairs and reading glasses at the hospital’s volunteer service station, 新时代文明实践站. The outpatient service centre handles enquiries, reimbursement questions and printouts of medical records.
+- **Summary (ZH)**: 淄博市卫健委介绍，市中心医院新时代文明实践站列轮椅、老花镜等服务；门诊综合服务中心处理咨询、报销及病历打印等事务。
+- **Actionable steps**:
+  - Confirm your campus and ask staff for the relevant service desk.
+  - If you need a wheelchair, ask whether one is available and where to return it.
+- **Pitfalls / warnings**:
+  - 仅为服务分工说明，未列院区楼层、借还手续或外语接待。
+- **Sources**:
+  - [S1] 淄博市卫生健康委员会: https://ws.zibo.gov.cn/art/2024/10/24/art_815_2868278.html
 
 ### Wide gates and family facilities on Macau LRT (澳门轻轨｜推婴儿车找宽闸和哺乳室)
 - **ID**: `cdx_h25.accessibility_senior_solo.barra-family` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
@@ -1326,6 +1998,827 @@
   - 清单不说明每个街口都有连续引路径或预约接送。
 - **Sources**:
   - [S1] 澳门轻轨股份有限公司: https://www.mlm.com.mo/sc/station_factilities.html
+
+### Booking an accessible Disney resort room (香港迪士尼度假区酒店｜怎样指定淋浴座椅)
+- **ID**: `cdx_h29.accessibility_senior_solo.disney-bench` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: hongkong
+- **Summary (EN)**: Select Accessible Rooms online. Possible features include wider bathroom doors, roll-in showers, benches and an emergency button. Call +852 183-0830 with parental or guardian permission if under 18.
+- **Summary (ZH)**: 网上预订须选择 Accessible Rooms。可能设施包括宽浴室门、可推入式淋浴、座椅和紧急按钮。可拨 +852 183-0830，未满18岁致电须获父母或监护人同意。
+- **Actionable steps**:
+  - Select the accessible category.
+  - Confirm the bench for your hotel and dates.
+- **Pitfalls / warnings**:
+  - 可能配置并非每间都有。
+- **Sources**:
+  - [S1] Hong Kong Disneyland Resort: https://www.hongkongdisneyland.com/guest-services/guests-with-disabilities-hotel-services/
+
+### The Castle Hotel, a Luxury Collection Hotel, Dalian — Business centre access and showers (大连一方城堡豪华精选酒店｜商务中心路线与洗浴)
+- **ID**: `cdx_h29.accessibility_senior_solo.dlc-castle-hotel-castle-bath` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: dalian
+- **Summary (EN)**: The public entrance has an accessible route to the business centre. Room features separately list roll-in and transfer showers.
+- **Summary (ZH)**: 公共入口到商务中心有无障碍路线。客房清单另列轮椅可推入式淋浴和移位式淋浴。
+- **Actionable steps**:
+  - Tell the hotel which fittings you need.
+  - Specify roll-in access if you cannot transfer.
+- **Pitfalls / warnings**:
+  - 两种淋浴未注明对应房号。
+- **Sources**:
+  - [S1] Marriott Bonvoy: https://www.marriott.com/en-us/hotels/dlclc-the-castle-hotel-a-luxury-collection-hotel-dalian/overview/
+
+### The Westin Fuzhou Minjiang — Valet service for an adapted vehicle (福州威斯汀酒店｜轮椅驾驶者到店停车)
+- **ID**: `cdx_h29.accessibility_senior_solo.fz-westin-valet-vehicle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: fuzhou
+- **Summary (EN)**: Valet service is listed for vehicles adapted for wheelchair drivers, alongside accessible van parking. Pool access lists a self-operated lift or sloped entry.
+- **Summary (ZH)**: 酒店列改装供轮椅使用者驾驶的车辆可用代客泊车，另有无障碍厢式车位。泳池入口列无障碍，入水设备为自助升降或坡道。
+- **Actionable steps**:
+  - Tell the hotel which fittings you need.
+  - Describe vehicle modifications and pool access needs.
+- **Pitfalls / warnings**:
+  - 入水设备类型和车位净高需另问。
+- **Sources**:
+  - [S1] Marriott Bonvoy: https://www.marriott.com/en-us/hotels/focfi-the-westin-fuzhou-minjiang/overview/
+
+### The Ritz-Carlton, Harbin — Lower door fittings and bath rails (哈尔滨富力丽思卡尔顿酒店｜低位门扣与浴缸扶手)
+- **ID**: `cdx_h29.accessibility_senior_solo.hrb-ritz-carlton-door-and-bath` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: harbin
+- **Summary (EN)**: The hotel lists lowered door viewers, deadbolts and night guards, plus bathtub rails and transfer showers.
+- **Summary (ZH)**: 酒店列低位门镜、门闩和夜间安全扣，另列浴缸扶手和移位式淋浴。
+- **Actionable steps**:
+  - Tell the hotel which fittings you need.
+  - Check latch height and shower seating.
+- **Pitfalls / warnings**:
+  - 不能凭移位式淋浴断言可推入。
+- **Sources**:
+  - [S1] The Ritz-Carlton: https://www.ritzcarlton.com/en/hotels/hrbrz-the-ritz-carlton-harbin/overview/
+
+### Shantou Marriott Hotel — Reaching the night guard (汕头国厦万豪酒店｜坐姿能否够到安全扣)
+- **ID**: `cdx_h29.accessibility_senior_solo.st-shantou-marriott-night-lock` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: shantou
+- **Summary (EN)**: Lowered deadbolts and night guards are listed, along with bathroom grab rails and roll-in showers.
+- **Summary (ZH)**: 房门列低位门闩及夜间安全扣，浴室列防滑扶手和可推入式淋浴。
+- **Actionable steps**:
+  - Tell the hotel which fittings you need.
+  - Check reach height and clear width.
+- **Pitfalls / warnings**:
+  - 未公布门扣高度或淋浴净宽。
+- **Sources**:
+  - [S1] Marriott Bonvoy: https://www.marriott.com/en-us/hotels/swams-shantou-marriott-hotel/overview/
+
+### Sheraton Shantou Hotel — Gym entry and the guest vanity (汕头龙光喜来登酒店｜健身房入口与客房洗脸台)
+- **ID**: `cdx_h29.accessibility_senior_solo.st-sheraton-shantou-fitness-vanity` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: shantou
+- **Summary (EN)**: An accessible route leads to the gym entrance. Room features list accessible vanities, adjustable showers and wheelchair-height toilets.
+- **Summary (ZH)**: 公共入口通往健身中心列无障碍路线。房内列无障碍洗脸台、可调高度花洒及轮椅高度座便器。
+- **Actionable steps**:
+  - Tell the hotel which fittings you need.
+  - Check knee and footrest clearance under the sink.
+- **Pitfalls / warnings**:
+  - 未列洗脸台下方净空或健身器材适配。
+- **Sources**:
+  - [S1] Marriott Bonvoy: https://www.marriott.com/en-us/hotels/swasi-sheraton-shantou-hotel/overview/
+
+### JW Marriott Hotel Taiyuan — Bathroom access after swimming (太原JW万豪酒店｜从泳池回房洗浴)
+- **ID**: `cdx_h29.accessibility_senior_solo.tyn-jw-marriott-taiyuan-pool-to-room` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: taiyuan
+- **Summary (EN)**: The pool entrance is accessible, with a self-operated lift or slope into the water. Room features list adjustable handheld showers and wheelchair-height toilets.
+- **Summary (ZH)**: 泳池入口列无障碍，下水列自助升降或坡道。房间清单列可调高度手持花洒和轮椅高度座便器。
+- **Actionable steps**:
+  - Tell the hotel which fittings you need.
+  - Check pool entry and shower thresholds separately.
+- **Pitfalls / warnings**:
+  - 入水设备不说明客房淋浴可推入。
+- **Sources**:
+  - [S1] Marriott Bonvoy: https://www.marriott.com/en-us/hotels/tynjw-jw-marriott-hotel-taiyuan/overview/
+
+### Wuxi Marriott Hotel Lihu Lake — Van parking and hearing support (无锡鲁能万豪酒店｜厢式车与听障设备)
+- **ID**: `cdx_h29.accessibility_senior_solo.wx-marriott-lihu-van-hearing` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: wuxi
+- **Summary (EN)**: Accessible van parking is listed. Room features include hearing-accessible rooms and/or kits, flashing knocks and lowered peepholes.
+- **Summary (ZH)**: 分店列无障碍厢式车停车位，客房列听障适配房及／或设备包、闪光敲门和低位门镜。
+- **Actionable steps**:
+  - Tell the hotel which fittings you need.
+  - Give vehicle height and check what the kit includes.
+- **Pitfalls / warnings**:
+  - 未说明设备包明细和车辆净高。
+- **Sources**:
+  - [S1] Marriott Bonvoy: https://www.marriott.com/en-us/hotels/wuxml-wuxi-marriott-hotel-lihu-lake/overview/
+
+### The St. Regis Zhuhai — Spa entrance and bathroom thresholds (珠海瑞吉酒店｜水疗入口和房间门槛)
+- **ID**: `cdx_h29.accessibility_senior_solo.zuh-st-regis-zhuhai-spa-shower` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: zhuhai
+- **Summary (EN)**: The spa entrance has an accessible route and van-accessible parking is listed. Room features include roll-in and transfer showers and lowered night guards.
+- **Summary (ZH)**: 分店列从公共入口到水疗入口的无障碍路线，另有厢式车无障碍停车。客房列可推入及移位式淋浴、低位夜间安全扣。
+- **Actionable steps**:
+  - Tell the hotel which fittings you need.
+  - Confirm shower type and changing facilities.
+- **Pitfalls / warnings**:
+  - 到水疗入口不代表更衣区可达。
+- **Sources**:
+  - [S1] Marriott Bonvoy: https://www.marriott.com/en-us/hotels/zuhxr-the-st-regis-zhuhai/overview/
+
+### JW Marriott Hotel Zhengzhou — Checking reach and shower access (郑州绿地JW万豪酒店｜门镜、插座和淋浴如何一起核实)
+- **ID**: `cdx_h29.accessibility_senior_solo.zz-jw-marriott-reach-shower` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: zhengzhou
+- **Summary (EN)**: Lowered viewers, deadbolts and sockets are listed, alongside roll-in and transfer showers. The pool entrance has an accessible route.
+- **Summary (ZH)**: 客房列低位门镜、门闩与插座，同时列可推入和移位两种淋浴。酒店泳池入口有无障碍路线。
+- **Actionable steps**:
+  - Ask the hotel to confirm a lowered peephole and roll-in shower in the same room.
+  - Explain that you cannot transfer. Verify shower width and threshold before choosing a room.
+- **Pitfalls / warnings**:
+  - 设施列表不能锁定同一间客房。
+- **Sources**:
+  - [S1] Marriott Bonvoy: https://www.marriott.com/en-us/hotels/cgojw-jw-marriott-hotel-zhengzhou/overview/
+
+### Collecting bags late at HKIA (香港机场抵港｜凌晨取箱要看哪个时段)
+- **ID**: `cdx_h31.accessibility_senior_solo.arrival-bag-clock` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: T1’s public arrivals hall A on L5 lists storage from 05:30 to 01:30 next day. Pay on collection. The pre-immigration enquiry point is separate.
+- **Summary (ZH)**: 一号楼非限制区L5接机大堂A列寄存服务05:30至次日01:30，领取时付款。入境检查前问询点与寄存柜台分开。
+- **Actionable steps**:
+  - Complete arrival formalities.
+  - Call +852 2261 0110 to confirm the last pickup.
+- **Pitfalls / warnings**:
+  - 服务时段未单列最后取件时间。
+- **Sources**:
+  - [S1] Airport Authority Hong Kong: https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/baggage-storage
+  - [S1] 香港国际机场: https://www.hongkongairport.com/sc/passenger-guide/airport-facilities-services/customer-services-centres
+
+### Wheelchair arrangements before immigration (香港机场入境前｜接机人能代办轮椅吗)
+- **ID**: `cdx_h31.accessibility_senior_solo.arrival-wheelchair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: hongkong
+- **Summary (EN)**: An enquiry point is before immigration on L5. Arrange a complimentary wheelchair through the airline, handler or travel agent. ALLWAYS offers a paid option.
+- **Summary (ZH)**: L5入境检查大堂前设问询点。免费轮椅可经航司、地服或旅行社安排，另有ALLWAYS收费服务。
+- **Actionable steps**:
+  - Ask the airline before travel.
+  - Seek help on your side of immigration.
+- **Pitfalls / warnings**:
+  - 接机人不能凭问询点信息进入受限区域。
+- **Sources**:
+  - [S1] 香港国际机场: https://www.hongkongairport.com/sc/passenger-guide/airport-facilities-services/customer-services-centres
+  - [S1] Airport Authority Hong Kong: https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/mobility-assistance
+
+### Shared chairs and China Southern assistance at Urumqi (乌鲁木齐天山机场｜共享轮椅与南航陪护)
+- **ID**: `cdx_h31.accessibility_senior_solo.chair-versus-airline` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: urumqi
+- **Summary (EN)**: Eligible travellers can borrow a wheelchair free at the departures equipment point. China Southern separately describes assistance through check-in, screening and boarding.
+- **Summary (ZH)**: 出发厅残联共享点供行动不便旅客免费借轮椅。南航特殊旅客服务台另有陪护安排，涉及值机、安检和登机引导。
+- **Actionable steps**:
+  - Confirm where to return the chair.
+  - Ask China Southern about booking and handover.
+- **Pitfalls / warnings**:
+  - 未列共享轮椅可过安检或交给登机口，陪护须核实当班安排。
+- **Sources**:
+  - [S1] 新疆自治区政府: https://www.xinjiang.gov.cn/xinjiang/dzdt/202612/63898ebe0dfb46afa8dc564615d1dab1.shtml
+  - [S1] 新疆交通运输厅: https://jtyst.xinjiang.gov.cn/xjjtysj/mtkjt/202603/fca85b2132a240f6becfb7211846adce.shtml
+
+### Porter assistance at HKIA departures (香港机场E行段｜下车后能否请人搬箱)
+- **ID**: `cdx_h31.accessibility_senior_solo.e-porter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: hongkong
+- **Summary (EN)**: The L7 desk by aisle E answers facility enquiries. ALLWAYS offers paid porter assistance from departure drop-off points to check-in. Call +852 2275 0000, a 24-hour hotline.
+- **Summary (ZH)**: L7 E行段前旅客服务中心提供设施问询。收费搬运另向ALLWAYS预约或询问，范围包括离港落客处至办票柜台，24小时热线 +852 2275 0000。
+- **Actionable steps**:
+  - Give the drop-off point and bag count.
+  - Check further assistance after check-in.
+- **Pitfalls / warnings**:
+  - 热线全天不保证即到或送至登机口。
+- **Sources**:
+  - [S1] 香港国际机场: https://www.hongkongairport.com/sc/passenger-guide/airport-facilities-services/customer-services-centres
+  - [S1] Airport Authority Hong Kong: https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/baggage-porter-service
+
+### Wheelchairs and strollers at Hong Kong Palace Museum (香港故宫｜借来的轮椅能否推到街外)
+- **ID**: `cdx_h31.accessibility_senior_solo.hkpm-borrow` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: hongkong
+- **Summary (EN)**: G/F Information lends manual wheelchairs and strollers free on a first-come basis. Both must stay inside the building.
+- **Summary (ZH)**: 地面层咨询处免费出借手动轮椅和婴儿车，先到先得。两类设备限馆内使用，不能带出建筑。
+- **Actionable steps**:
+  - Check stock on arrival.
+  - Ask where to return equipment before leaving.
+- **Pitfalls / warnings**:
+  - 未列延时交还或预约保留。
+- **Sources**:
+  - [S1] Hong Kong Palace Museum: https://www.hkpm.org.hk/en/visit/plan-your-visit/
+
+### Hong Kong Palace Museum locker collection (香港故宫｜闭馆后多久要清柜)
+- **ID**: `cdx_h31.accessibility_senior_solo.hkpm-clear` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: hongkong
+- **Summary (EN)**: Lockers are self-service and first come, first served. Empty them on the same visit day within 30 minutes after closing. The museum may open overdue lockers and dispose of contents.
+- **Summary (ZH)**: 自助柜先到先得，须参观当日清空，最迟闭馆后30分钟内取回全部物品。逾期馆方可开柜处理。
+- **Actionable steps**:
+  - Contact the museum immediately with the locker and item details.
+  - Collect the item within 30 minutes after closing on the day of your visit. If the deadline has passed, ask whether recovery is still possible.
+- **Pitfalls / warnings**:
+  - 取件期限不延长展厅开放。
+- **Sources**:
+  - [S1] Hong Kong Palace Museum: https://www.hkpm.org.hk/en/terms-and-conditions-for-the-use-of-electronic-locker
+
+### Hearing assistance at Hong Kong Palace Museum (香港故宫｜助听器使用者在哪层问路)
+- **ID**: `cdx_h31.accessibility_senior_solo.hkpm-hearing` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: hongkong
+- **Summary (EN)**: G/F Information and LG/F Reception have induction loops for compatible hearing aids. Accessible lifts connect all floors and have audio announcements and Braille signs.
+- **Summary (ZH)**: 地面层咨询处与低层接待处均设感应线圈，适用带感应线圈的助听器。各层无障碍电梯有语音提示及点字标识。
+- **Actionable steps**:
+  - Use the nearer desk.
+  - Ask for help with your device.
+- **Pitfalls / warnings**:
+  - 未列借用助听器或手语服务。
+- **Sources**:
+  - [S1] Hong Kong Palace Museum: https://www.hkpm.org.hk/en/visit/plan-your-visit/
+
+### Ilha Verde Library after 20:00 (青洲坊图书馆｜晚上八点后还有馆员吗)
+- **ID**: `cdx_h31.accessibility_senior_solo.qingzhou-late` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: macau
+- **Summary (EN)**: During extended hours after 20:00 there are no librarians. Reading and self-service remain available and the children’s area closes. Public holidays generally have no librarians, but the branch footnote lists children’s hours of 08:00–20:00 except Lunar New Year closures. Check the date.
+- **Summary (ZH)**: 青洲坊延长开放时段20点后无馆员，仍可阅览和自助操作，儿童阅览区暂停。公众假期一般也无馆员，但该馆表格脚注列儿童区08:00至20:00开放，农历新年休馆日另核。
+- **Actionable steps**:
+  - Check the day’s schedule for staffed service.
+  - Verify children’s section hours.
+- **Pitfalls / warnings**:
+  - 遇休馆日不能按延长开放前往。
+- **Sources**:
+  - [S1] 澳门公共图书馆: https://www.library.gov.mo/zh-hans/service-guide/opening-hours
+
+### Renewal before leaving Macau (青洲坊图书馆｜离开澳门前续借失败)
+- **ID**: `cdx_h31.accessibility_senior_solo.qingzhou-renew` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: macau
+- **Summary (EN)**: Renew once before expiry for 15 days from renewal. A reservation, overdue item, unpaid fine, damage needing repair, a library recall or a second renewal can prevent renewal. Try online at least two days before the due date.
+- **Summary (ZH)**: 借期届满前可续一次，从办理日计算15天。被预约、逾期、未缴清罚款、损毁待修、馆方临时需要或第二次续借均不能办。建议到期前至少两天尝试网上续借。
+- **Actionable steps**:
+  - Check reservations and fines.
+  - Allow time for an in-person return if needed.
+- **Pitfalls / warnings**:
+  - 提前两天是建议，不能延长原到期日。
+- **Sources**:
+  - [S1] 澳门公共图书馆: https://www.library.gov.mo/zh-hans/service-guide/reader-guide/loan-service
+  - [S1] 澳门公共图书馆: https://www.library.gov.mo/zh-hans/service-guide/opening-hours
+
+### Lost locker code at Seac Pai Van Library (石排湾图书馆｜储物柜密码遗失)
+- **ID**: `cdx_h31.accessibility_senior_solo.seac-code` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: macau
+- **Summary (EN)**: Store bags at the entrance or designated point. For a lost code, register at the loans desk, open the locker with staff and verify items together. No librarian service after 20:00 in extended hours.
+- **Summary (ZH)**: 入馆背包须存入口柜或指定点。忘记密码须在借还书处登记，与馆员一起开锁并当面核物。晚上八点后延长开放时无馆员服务。
+- **Actionable steps**:
+  - At 21:00 ask security to contact the library. Reporting a fault is separate from a forgotten code.
+  - Register at the loans desk and open the locker with staff to verify the contents. Check when this can be done and how clearing at closing is handled.
+- **Pitfalls / warnings**:
+  - 保安可接报故障，未列代办遗失密码开锁。
+- **Sources**:
+  - [S1] 澳门公共图书馆: https://www.library.gov.mo/zh-hans/service-guide/reader-guide/locker
+  - [S1] 澳门公共图书馆: https://www.library.gov.mo/zh-hans/service-guide/opening-hours
+
+### Returning books at another Macau branch (石排湾图书馆｜另一分馆借的书能否在这里还)
+- **ID**: `cdx_h31.accessibility_senior_solo.seac-loans` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: macau
+- **Summary (EN)**: Public library books and audiovisual items can be returned at another branch except the Senate Library. Seac Pai Van is listed. Do not reshelve items yourself.
+- **Summary (ZH)**: 澳门公共图书馆允许跨馆还书及影音资料，议事亭藏书楼除外。石排湾是列名分馆。归还时不可自行上架或随意放置。
+- **Actionable steps**:
+  - Verify the return channel.
+  - Keep the return record.
+- **Pitfalls / warnings**:
+  - 延长开放时段未保证每项归还设备可用。
+- **Sources**:
+  - [S1] 澳门公共图书馆: https://www.library.gov.mo/zh-hans/service-guide/reader-guide/loan-service
+  - [S1] 澳门公共图书馆: https://www.library.gov.mo/zh-hans/service-guide/opening-hours
+
+### Retrieving belongings at Areia Preta Park Library (黑沙环公园黄营均图书馆｜离馆后可否回来拿包)
+- **ID**: `cdx_h31.accessibility_senior_solo.south-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: macau
+- **Summary (EN)**: Retrieve items before leaving. Lockers are cleared after closing and valuables go to police. If the director authorises temporary custody, show ID and verify the item to reclaim it.
+- **Summary (ZH)**: 公共图书馆要求离馆前取物，每日闭馆后清柜。遗留物不负责保管，贵重物交警方。经馆长同意暂存的物品，领取时要出示身份证明并核物。
+- **Actionable steps**:
+  - Contact the library promptly. Lockers are cleared after closing and valuables go to police.
+  - If the director authorised temporary custody and the library confirms it has the item, bring ID and verify the contents to collect it.
+- **Pitfalls / warnings**:
+  - 不保证次日仍在柜内。
+- **Sources**:
+  - [S1] 澳门公共图书馆: https://www.library.gov.mo/zh-hans/service-guide/reader-guide/locker
+  - [S1] 澳门公共图书馆: https://www.library.gov.mo/zh-hans/service-guide/opening-hours
+
+### Child admission and seat rules at Mount Tai (泰山｜幼儿免票还要看是否占座)
+- **ID**: `cdx_h37.accessibility_senior_solo.child-seat` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: taian
+- **Summary (EN)**: Admission is waived for children under six or below 1.4 m. Free travel on the two named sightseeing buses requires height under 1.4 m and no seat.
+- **Summary (ZH)**: 门票列6周岁以下或身高1.4米以下儿童免票。天外村至中天门、桃花峪至桃花源旅游车要求身高低于1.4米且不占座才免车票。
+- **Actionable steps**:
+  - Check height and seating needs.
+  - Ask about a ticket for a separate seat.
+- **Pitfalls / warnings**:
+  - 门票年龄条件不能代替车票条件。
+- **Sources**:
+  - [S1] 泰山风景名胜区管理委员会: https://tsgw.taian.gov.cn/art/2025/4/7/art_363478_10320177.html
+
+### Planning a split visit to Mount Hua (华山｜分开游览前先认清峰名)
+- **ID**: `cdx_h37.accessibility_senior_solo.huashan-peaks` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: weinan
+- **Summary (EN)**: The tourism ministry identifies East Peak for sunrise, South Peak as the highest, and West Peak with the Chenxiang legend. The five peaks are steep and include challenging sections such as the Plank Walk.
+- **Summary (ZH)**: 文旅部列东峰为观日点，南峰为最高峰，西峰与沉香传说相关。五峰地势陡峭，山上另有长空栈道等险段。
+- **Actionable steps**:
+  - Agree on the specific peak.
+  - Ask staff for a return route avoiding exposed sections.
+- **Pitfalls / warnings**:
+  - 不据景点介绍判断开放、索道或无障碍通行。
+- **Sources**:
+  - [S1] 文化和旅游部: https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35093
+
+### Reaching Huatai from Chizhou station (九华山花台｜从池州站需要换几次)
+- **ID**: `cdx_h37.accessibility_senior_solo.huatai-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: chizhou
+- **Summary (EN)**: The tourism route places the visitor centre about 35 km from Chizhou station. Take public transport there, change to a scenic shuttle for Huatai cableway station and then board the cableway.
+- **Summary (ZH)**: 文旅部路线列池州站到九华山游客服务中心约35公里，先乘公共交通到中心，再换景区交通车到花台索道站，最后乘索道。
+- **Actionable steps**:
+  - Check walking distances at both transfers.
+  - Verify return service and wheelchair access.
+- **Pitfalls / warnings**:
+  - 无当期班次及轮椅上车承诺。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/mmyghcyt2023/hjgn/detail/4988.html
+
+### Meeting at Jiuhua Mountain Visitor Centre (九华山｜自驾会合点选游客服务中心)
+- **ID**: `cdx_h37.accessibility_senior_solo.jiuhua-drive` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: chizhou
+- **Summary (EN)**: The guide puts the visitor centre about 25 km from G50 Jiuhuashan exit and 22 km from G3 Qingyang exit. Continue by scenic transport to the Huatai cableway.
+- **Summary (ZH)**: 文旅部线路列G50九华山出口到游客服务中心约25公里，G3青阳出口约22公里。花台索道站还需从中心换景区交通。
+- **Actionable steps**:
+  - Name the exit and meeting point.
+  - Verify parking and transfers.
+- **Pitfalls / warnings**:
+  - 不默认私家车可直达索道。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/xcss2024_shjlzzxc/anhui/detail/6818.html
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/mmyghcyt2023/hjgn/detail/4988.html
+
+### Mobile ramps at Chengde historic sites (承德避暑山庄｜古建台阶可否用活动坡道)
+- **ID**: `cdx_h37.accessibility_senior_solo.mobile-ramp` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: chengde
+- **Summary (EN)**: Chengde describes movable ramps for steps at the Mountain Resort and surrounding temples. Accessible facilities do not cover all routes. The visitor centre also lists wheelchairs, walking aids and seating. Ask about the specific entrance.
+- **Summary (ZH)**: 承德市政府答复记录避暑山庄及周围寺庙设有可移动台阶坡道，但无障碍设施未全覆盖。山庄游客中心另列轮椅、拐杖和休息座椅。请按所去入口核实调配。
+- **Actionable steps**:
+  - Name the temple and entrance.
+  - Ask about ramp deployment and loan arrangements.
+- **Pitfalls / warnings**:
+  - 2020至2021年设施资料未明确各门配置和实时服务。
+- **Sources**:
+  - [S1] 承德市政府: https://www.chengde.gov.cn/art/2021/11/24/art_9949_836761.html
+  - [S1] 承德市政府: https://www.chengde.gov.cn/art/2020/9/29/art_362_648364.html
+
+### Returning rented walking poles at another exit (泰山｜登山杖租借后想换出口)
+- **ID**: `cdx_h37.accessibility_senior_solo.rental-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: taian
+- **Summary (EN)**: The park describes rentals of poles and warm clothing linked to the Lutong code, with returns across participating shops. The platform also offers visitor enquiries and help.
+- **Summary (ZH)**: 景区平台介绍通过鲁通码关联登山杖及御寒服等租售店铺，支持参与商户间通租通还。平台另提供旅游咨询与求助。
+- **Actionable steps**:
+  - Check the return shop before paying.
+  - Keep the rental record and confirm the deadline.
+- **Pitfalls / warnings**:
+  - 未列全部商户和外籍证件适用性。
+- **Sources**:
+  - [S1] 泰山风景名胜区管理委员会: https://tsgw.taian.gov.cn/art/2024/9/20/art_363469_10322356.html
+
+### Senior entry and bus fares at Mount Tai (泰山｜长者免门票后还要买车票吗)
+- **ID**: `cdx_h37.accessibility_senior_solo.senior-bus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: taian
+- **Summary (EN)**: The park lists free admission from age 60. The Tianwai Village–Zhongtianmen and Taohuayu–Taohuayuan buses are half price, with separate uphill and downhill tickets.
+- **Summary (ZH)**: 60周岁及以上列免景区门票。天外村至中天门及桃花峪至桃花源两条专线车为半价，上下山分列。
+- **Actionable steps**:
+  - Verify proof of age.
+  - Check the ticket for each direction.
+- **Pitfalls / warnings**:
+  - 不将专线优惠延伸至索道和其他车线。
+- **Sources**:
+  - [S1] 泰山风景名胜区管理委员会: https://tsgw.taian.gov.cn/art/2025/4/7/art_363478_10320177.html
+
+### Taohuayu entrance versus cableway station (桃花峪｜入口和索道站相隔多远)
+- **ID**: `cdx_h37.accessibility_senior_solo.taohuayu-stops` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: taian
+- **Summary (EN)**: The entrance is about 13 km from Taohuayuan. The route passes Diaoyutai, Bifeng Temple, Caishixi, Chilinxi and Hongyuchuan before the cableway terminus.
+- **Summary (ZH)**: 桃花峪入口距桃花源约13公里。线路依次经过钓鱼台、碧峰寺、彩石溪、赤鳞溪、红雨川，终点桃花源设索道。
+- **Actionable steps**:
+  - Check intermediate stops before boarding.
+  - Verify cableway service at the terminus.
+- **Pitfalls / warnings**:
+  - 景区线路图不等于当日班车停站表。
+- **Sources**:
+  - [S1] 泰山风景名胜区管理委员会: https://tsgw.taian.gov.cn/art/2021/5/26/art_363479_10320186.html
+
+### Choosing a Tianping Lake shuttle (天平湖｜同行人去不同索道如何分车)
+- **ID**: `cdx_h37.accessibility_senior_solo.tianping-choice` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: taian
+- **Summary (EN)**: Gandang shuttles from Tianping Lake Visitor Centre serve Zhongtianmen and Taohuayuan separately, with return routes. The guide describes a tourist bus connection from Tai’an high-speed station.
+- **Summary (ZH)**: 天平湖游客中心的敢当号分中天门、桃花源两路，均有返回中心方向。高铁泰安站可换旅游公交前往中心。
+- **Actionable steps**:
+  - Check the mountain stop.
+  - Verify return departures on the day.
+- **Pitfalls / warnings**:
+  - 2024年开通说明仅用于路线，班次及价格另核。
+- **Sources**:
+  - [S1] 泰山风景名胜区管理委员会: https://tsgw.taian.gov.cn/art/2024/7/3/art_48270_10312934.html
+
+### Changing to the cableway at Tianwai Village (天外村｜少爬台阶从哪里换乘)
+- **ID**: `cdx_h37.accessibility_senior_solo.tianwai-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: taian
+- **Summary (EN)**: Take the road shuttle from Tianwai Village Square to Zhongtianmen, then the cableway toward the summit area. The road section is about 14.35 km and the cableway 2,078 m.
+- **Summary (ZH)**: 景区游览线从天外村广场乘车至中天门，再换索道往岱顶。前段公路约14.35公里，后段索道约2078米。
+- **Actionable steps**:
+  - Check cableway operations.
+  - Ask about transfers and the final walk.
+- **Pitfalls / warnings**:
+  - 路线说明未承诺无台阶到玉皇顶。
+- **Sources**:
+  - [S1] 泰山风景名胜区管理委员会: https://tsgw.taian.gov.cn/art/2026/1/21/art_363479_10320191.html
+
+### Finding the Changfeng Park Wharf counter (普陀区长风公园码头旅游咨询服务中心｜码头咨询点具体在哪栋楼)
+- **ID**: `cdx_h39.accessibility_senior_solo.changfeng-room` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: shanghai
+- **Summary (EN)**: The wharf information point is in Building 3 of Changfengwan Community Service Centre. The district cultural campaign lists 09:00–16:30.
+- **Summary (ZH)**: 长风湾党群服务中心3号楼是码头咨询点所在建筑。普陀文旅活动名单列开放9:00至16:30。
+- **Actionable steps**:
+  - Look for the Banma Suhe station.
+  - Check same-day staffing before going late.
+- **Pitfalls / warnings**:
+  - 活动时段不保证当日开放或登船。
+- **Sources**:
+  - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20260901/4d9e6bea53354317aaea2e5a64fd7629.html
+  - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20250617/ed66e1dc2b694844a799f6b81a8c9be7.html
+
+### Souvenir stamps on Changshou Road (普陀区长寿路旅游咨询服务中心｜长寿路的集章服务)
+- **ID**: `cdx_h39.accessibility_senior_solo.changshou-stamp` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: shanghai
+- **Summary (EN)**: Putuo lists regular stamping activities including multicolour Suzhou Creek and cultural stamps. The Changshou Road service centre is a listed stop.
+- **Summary (ZH)**: 普陀区旅游服务中心介绍常态集章，列半马苏河套色章和文化主题章，长寿路457号为所列地点之一。
+- **Actionable steps**:
+  - Bring a stamp book.
+  - Check current designs.
+- **Pitfalls / warnings**:
+  - 旧活动介绍不保证特定限量章或库存。
+- **Sources**:
+  - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20250617/ed66e1dc2b694844a799f6b81a8c9be7.html
+
+### The Shanghai souvenir passport (外滩陈毅广场旅游咨询服务中心｜文旅护照和旅行证件)
+- **ID**: `cdx_h39.accessibility_senior_solo.chenyi-passport` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: shanghai
+- **Summary (EN)**: Chen Yi Square is listed as a stamp stop for the Shanghai souvenir passport. The booklet is a collectible initially sold at two sightseeing bus booths.
+- **Summary (ZH)**: 陈毅广场咨询中心列为魔都路引文旅护照集章点。该册为文旅纪念品，首批售卖点为两处都市观光服务亭。
+- **Actionable steps**:
+  - Check stamp and purchase locations.
+  - Ask about stock at a sales booth.
+- **Pitfalls / warnings**:
+  - 未列咨询点售册或证件办理服务。
+- **Sources**:
+  - [S1] 上海市文化和旅游局: https://cmp.whlyj.sh.gov.cn/CMP/tpr_view.ac?id=269c1a91303e40e5819e662d6e6a8871
+
+### Holiday shuttle versus cableway hours (泰山景区游客换乘中心｜节假日换乘和索道时段)
+- **ID**: `cdx_h39.accessibility_senior_solo.municipal-holiday` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: taian
+- **Summary (EN)**: The holiday shuttle from the municipal east car park to Zhongtianmen runs 07:00–16:00 in the guide. At 16:30 its published hours have ended. The holiday cableway hours are 06:30–18:30. Check current transport options.
+- **Summary (ZH)**: 泰安文旅指南列市政中心东侧生态停车场往中天门专线节假日7:00至16:00，16:30已超时。中天门索道节假日6:30至18:30，另核当天交通。
+- **Actionable steps**:
+  - Check the date’s service.
+  - Allow time for the earlier bus cutoff.
+- **Pitfalls / warnings**:
+  - 非普通工作日承诺，未列末班检票时刻。
+- **Sources**:
+  - [S1] 泰安市文化和旅游局: https://whlyj.taian.gov.cn/art/2026/4/13/art_366266_10312091.html
+
+### Changing a booked entrance (泰山桃花峪游客中心｜换进山口如何处理原预约)
+- **ID**: `cdx_h39.accessibility_senior_solo.peach-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: taian
+- **Summary (EN)**: Mount Tai’s 2026 May holiday guidance requires the booked entrance and time. To switch entrances, cancel and rebook through the original channel before the original window ends. Overseas visitors need their passport for entry.
+- **Summary (ZH)**: 泰山2026年五一提示要求按预约入口和时段入园。换进山口须在原时段截止前通过原渠道退票并重新预约。境外游客须携护照检票。
+- **Actionable steps**:
+  - Check available Taohuayu slots.
+  - Confirm the new booking first.
+- **Pitfalls / warnings**:
+  - 假期规则仅作操作参考，未保证有余票或免手续费。
+- **Sources**:
+  - [S1] 泰安高新区政府: https://gxq.taian.gov.cn/art/2026/4/29/art_350045_10332904.html
+
+### Asking about temporary storage in Qufu (曲阜三孔景区游客中心｜三孔节日期间能否暂存物品)
+- **ID**: `cdx_h39.accessibility_senior_solo.qufu-volunteer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: qufu
+- **Summary (EN)**: Jining describes both fixed and mobile holiday posts offering services such as hot water and storage. Volunteers gave directions at the visitor centre.
+- **Summary (ZH)**: 济宁报道三孔假期服务点有固定岗和流动岗，部分便民项目包括热水和物品寄存。游客中心有志愿者提供路线指引。
+- **Actionable steps**:
+  - Ask where to deposit items that day.
+  - Confirm receipt and final pickup before handing items over.
+- **Pitfalls / warnings**:
+  - 2025年假期报道未明确每一岗都能寄存。
+- **Sources**:
+  - [S1] 济宁市政府: https://www.jining.gov.cn/art/2025/10/10/art_107378_2915268.html
+
+### Stairs on the Red Gate route (泰山红门游客中心｜徒步路线的台阶负担)
+- **ID**: `cdx_h39.accessibility_senior_solo.red-stairs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: taian
+- **Summary (EN)**: Red Gate covers about 9.5 km with over 7,000 steps and little level ground. East Imperial Road starts at Shangliyuan and still has over 4,000 steps in about 5 km. If stairs are impossible, ask about vehicle access instead.
+- **Summary (ZH)**: 红门御道全程约9.5公里，七千多级台阶，少有平路。东御道自上梨园出发，约5公里，四千余级台阶，坡度相对平缓。不能走台阶时应另问乘车路线。
+- **Actionable steps**:
+  - Check whether everyone can manage stairs.
+  - Ask about transport alternatives.
+- **Pitfalls / warnings**:
+  - 不把较缓坡度当轮椅路线。
+- **Sources**:
+  - [S1] 泰山风景名胜区管理委员会: https://tsgw.taian.gov.cn/art/2019/4/28/art_363479_10320190.html
+  - [S1] 泰安市文化和旅游局: https://whlyj.taian.gov.cn/art/2026/4/13/art_366342_10312047.html
+
+### Help on the sunrise shuttle (泰山红门游客中心｜夜间观日出专线如何求助)
+- **ID**: `cdx_h39.accessibility_senior_solo.sunrise-assist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: taian
+- **Summary (EN)**: During VIP sunrise shuttle operation, the operator lists a night desk at Red Gate, boarding guidance and priority assistance for older visitors, children and people with limited mobility.
+- **Summary (ZH)**: 泰山客运介绍VIP观日出专线运营期间在红门游客中心设夜间专项窗口，为长者、儿童及行动不便游客提供乘车引导及优先上下车协助。
+- **Actionable steps**:
+  - Check if the shuttle runs.
+  - Ask about walking after alighting.
+- **Pitfalls / warnings**:
+  - 2025年服务介绍未保证当前有班次或全程陪同。
+- **Sources**:
+  - [S1] 泰山风景名胜区管理委员会: https://tsgw.taian.gov.cn/art/2025/8/1/art_48271_10318062.html
+
+### Finding a rest point at the Confucian sites (曲阜三孔景区游客中心｜走累了怎样找休息点)
+- **ID**: `cdx_h39.accessibility_senior_solo.three-audio` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: qufu
+- **Summary (EN)**: The Three Confucian Sites WeChat account lists an AI guide in its bottom menu. Inside, location-based commentary can identify rest stops and toilets.
+- **Summary (ZH)**: 景区公众号底部菜单有AI导游，入园后按定位触发讲解，并提示休息点及卫生间。
+- **Actionable steps**:
+  - Verify your entrance at the centre.
+  - Check rest points inside.
+- **Pitfalls / warnings**:
+  - 未确认境外手机、英语讲解或设备兼容。
+- **Sources**:
+  - [S1] 曲阜文化建设示范区推进办公室: https://qfwhjssfq.jining.gov.cn/art/2024/3/28/art_31774_2704678.html
+
+### Meeting by car or high-speed rail (泰山天平湖游客中心｜自驾接人和高铁接人怎样约)
+- **ID**: `cdx_h39.accessibility_senior_solo.tianping-drive` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: taian
+- **Summary (EN)**: The centre is around 7 km from Tai’an high-speed station near the west and north toll stations. The guide lists 3,474 parking spaces.
+- **Summary (ZH)**: 中心距高铁泰安站约7公里，邻近泰安西、泰安北收费站。公开指南列3474个停车位。
+- **Actionable steps**:
+  - Meet at the centre rather than the station.
+  - Check parking and drop-off.
+- **Pitfalls / warnings**:
+  - 配置数量不等于空位或无障碍位数量。
+- **Sources**:
+  - [S1] 泰安市文化和旅游局: https://whlyj.taian.gov.cn/art/2026/4/13/art_366352_10312057.html
+
+### Strollers and baggage at Black Tiger Spring (黑虎泉码头｜推车和行李如何安排)
+- **ID**: `cdx_h41.accessibility_senior_solo.boat-device` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: jinan
+- **Summary (EN)**: Black Tiger Spring pier does not currently store luggage. Personal bags may be taken aboard. For a stroller or wheelchair on moat or lake boats, ask staff on site for assistance.
+- **Summary (ZH)**: 护城河黑虎泉码头暂不提供寄存，随身包或行李可带上船。护城河和大明湖的婴儿车、轮椅需现场说明，工作人员按情况协助。
+- **Actionable steps**:
+  - Describe the device and folding needs.
+  - Confirm boarding and stowage beforehand.
+- **Pitfalls / warnings**:
+  - 未保证轮椅直接登船或大件可带。
+- **Sources**:
+  - [S1] 济南市政府: https://www.jinan.gov.cn/col/col118356/art/2026/art_59cc186e16804473ae87dfd122bb24b6.html
+
+### Private feeding space at Chenshan Botanical Garden (辰山植物园｜需要独立哺乳空间)
+- **ID**: `cdx_h41.accessibility_senior_solo.chenshan-baby` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: shanghai
+- **Summary (EN)**: Songjiang lists private nursing bays with curtains, a cot and temperature-controlled drinking water in the renovated baby care room.
+- **Summary (ZH)**: 松江区介绍改造后的母婴室设独立哺乳位、私密隔帘、婴儿床和恒温饮水设备。
+- **Actionable steps**:
+  - Ask for the nearest baby care room.
+  - Check availability and opening hours.
+- **Pitfalls / warnings**:
+  - 未列托管服务或每个入口的房间配置。
+- **Sources**:
+  - [S1] 上海市松江区政府: https://www.songjiang.gov.cn/xwzx/001001/20261125/dd18330f-27a0-41eb-b94e-a14c863ee1c0.html
+
+### Daming Lake cruises at age 65 (大明湖游船｜65岁能否独自购票)
+- **ID**: `cdx_h41.accessibility_senior_solo.lake-guardian` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: jinan
+- **Summary (EN)**: Daming Lake requires a guardian for passengers aged 65 or older and disabled passengers unable to care for themselves. Senior and disability cards do not discount the boat ticket.
+- **Summary (ZH)**: 济南文旅集团列65周岁及以上老人、生活不能自理的残疾人须有监护人陪同才可购票乘船。老年证、残疾证不享船票优惠。
+- **Actionable steps**:
+  - Check guardian eligibility.
+  - Confirm tickets for each passenger.
+- **Pitfalls / warnings**:
+  - 限游船，普通同伴能否符合要求先问。
+- **Sources**:
+  - [S1] 济南市政府: https://www.jinan.gov.cn/col/col118356/art/2026/art_59cc186e16804473ae87dfd122bb24b6.html
+
+### From the north to the south gate by boat (大明湖北门到南门｜中间要换船吗)
+- **ID**: `cdx_h41.accessibility_senior_solo.lake-north` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: jinan
+- **Summary (EN)**: There is no stop at the main north gate or Beiji Pavilion. Weather permitting, walk west to Tiegong Shrine pier, change boats at Lixia Pavilion Island for Jiaxuan Shrine, then walk east about five minutes to the south gate.
+- **Summary (ZH)**: 大明湖正北门和北极阁无乘船点。天气允许时从北门西行至铁公祠码头，乘交通摆渡船经历下亭岛换乘至稼轩祠，再向东步行约5分钟到南门。
+- **Actionable steps**:
+  - Check weather and transfers.
+  - Ask about the final walk if needed.
+- **Pitfalls / warnings**:
+  - 不保证无台阶换船或直达。
+- **Sources**:
+  - [S1] 济南市政府: https://www.jinan.gov.cn/col/col118356/art/2026/art_59cc186e16804473ae87dfd122bb24b6.html
+
+### Infants and toddlers on the moat cruise (护城河游船｜婴儿和幼儿如何计票)
+- **ID**: `cdx_h41.accessibility_senior_solo.moat-infant` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: Each adult may bring one child under 1.2 m. A zero-price ticket normally applies, with an exception for infants under one year.
+- **Summary (ZH)**: 每位成人限带一名身高低于1.2米的儿童。该身高段通常办0元船票，问答另列1岁内婴儿无需办0元票。
+- **Actionable steps**:
+  - Give age and height.
+  - Check the exact first birthday with the desk.
+- **Pitfalls / warnings**:
+  - 不把免票当作不限人数。
+- **Sources**:
+  - [S1] 济南市政府: https://www.jinan.gov.cn/col/col118356/art/2026/art_59cc186e16804473ae87dfd122bb24b6.html
+
+### Returning a wheelchair on Pingjiang Road (平江路｜能否异点还轮椅)
+- **ID**: `cdx_h41.accessibility_senior_solo.pingjiang-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: suzhou
+- **Summary (EN)**: Initial sites are the south information point at 8 Pingjiang Road and the community centre at 6 Zhongzhangjia Lane. Register identity details for a free wheelchair or stroller loan and return across sites.
+- **Summary (ZH)**: 首批点为平江路8号南游客咨询点和中张家巷6号党群服务中心。登记个人身份信息后免费借轮椅或童车，点位间可通借通还。
+- **Actionable steps**:
+  - Confirm both opening times.
+  - Check the return deadline.
+- **Pitfalls / warnings**:
+  - 北游客中心在原文仅列计划增设。
+- **Sources**:
+  - [S1] 苏州市姑苏区政府: https://www.gusu.gov.cn/gsq/zwyw/202410/bea44d861f5d4fe58266e241c21c4c09.shtml
+
+### Audio guidance in Xuanwu Lake’s accessible garden (玄武湖情侣园｜视障同行者怎样听讲解)
+- **ID**: `cdx_h41.accessibility_senior_solo.xuanwu-audio` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: nanjing
+- **Summary (EN)**: The accessible garden in Lovers’ Garden on the eastern shore has a loop, Braille handrails and seats. Green buttons near some plant signs play audio.
+- **Summary (ZH)**: 东岸情侣园内的无障碍花园设环形步道、盲文扶手和座椅。部分植物牌旁有绿色按钮可听语音导览。
+- **Actionable steps**:
+  - Find the accessible garden first.
+  - Follow the rails to the audio signs.
+- **Pitfalls / warnings**:
+  - 不同介绍对步道长度有差异，未核语种。
+- **Sources**:
+  - [S1] 南京市政府: https://www.nanjing.gov.cn/zgnjsjb/jrtt/202401/t20240104_4137589.html
+  - [S1] 南京市政府: https://www.nanjing.gov.cn/zgnjsjb/jrtt/202305/t20230531_3924407.html
+  - [S1] 南京市政府: https://www.nanjing.gov.cn/msxx/202305/t20230526_5125904.html
+
+### Where to ask for a stroller at Xuanwu Lake (玄武湖｜问路点能否借婴儿车)
+- **ID**: `cdx_h41.accessibility_senior_solo.xuanwu-family` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: nanjing
+- **Summary (EN)**: Two full visitor centres list wheelchair and stroller loans, storage and baby care. Jiefang Gate, Lovers’ Garden and Huangceku have separate information points. Ask at Jiefang Gate for the nearest equipped centre. The notice gives no exact addresses for the two centres.
+- **Summary (ZH)**: 玄武湖两处综合游客中心列轮椅、婴儿车借用、寄存与母婴护理。情侣园、解放门、黄册库另设咨询点。到解放门先问最近可借车和哺乳的综合中心，原文未列这两处中心的具体地址。
+- **Actionable steps**:
+  - Ask for the nearest full centre.
+  - Confirm where to return the stroller.
+- **Pitfalls / warnings**:
+  - 未保证咨询点有同样设备。
+- **Sources**:
+  - [S1] 南京市文旅局: https://wlj.nanjing.gov.cn/whyw/202612/t20261207_6057355.html
+
+### Mobility aids near the Sun Yat-sen Mausoleum (钟山｜中山陵商业街入口可借什么)
+- **ID**: `cdx_h41.accessibility_senior_solo.zhongshan-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: nanjing
+- **Summary (EN)**: The Zhongshan centre at the commercial street entrance lists wheelchair, stroller and walking stick rentals and small-item storage. Call 025-85769047, Mon 08:00–17:00 or Tue–Sun 08:00–17:30.
+- **Summary (ZH)**: 钟山游客中心在中山陵商业街入口，列轮椅、童车、拐杖租赁及小件寄存。电话025-85769047，周一列8至17点，周二至周日8至17:30。
+- **Actionable steps**:
+  - Check availability and price by phone.
+  - Confirm the return deadline.
+- **Pitfalls / warnings**:
+  - 电话时段不等同景点开放或取件时间。
+- **Sources**:
+  - [S1] 南京市中山陵园管理局: https://zschina.nanjing.gov.cn/fjms/fwzn/ykzx/202303/t20230310_3859254.html
+
+### Wheelchair rentals and emergency help in Zhujiajiao (朱家角古镇｜借轮椅与紧急求助分开)
+- **ID**: `cdx_h41.accessibility_senior_solo.zhujiajiao-aids` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: shanghai
+- **Summary (EN)**: The visitor centre lists wheelchair rental and luggage storage. A separately signed Red Cross first-aid station is inside.
+- **Summary (ZH)**: 古镇游客服务中心列轮椅租赁及行李寄存。中心内另设红十字救护站，门口有标识。
+- **Actionable steps**:
+  - Ask at the rental desk.
+  - Look for the first-aid sign when needed.
+- **Pitfalls / warnings**:
+  - 救护站器具不作为游览租赁承诺。
+- **Sources**:
+  - [S1] 上海市文旅局: https://whlyj.sh.gov.cn/gqfc/20221104/903422ce332e44f58544f7a414983b03.html
+  - [S1] 青浦区红十字会: https://qpredcross.shqp.gov.cn/qpredcross/tpxw/20221107/1039823.html
+
+### Large bags at Couple’s Retreat Garden (耦园｜大件取回的时间)
+- **ID**: `cdx_h43.accessibility_senior_solo.couple-bags` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: The visitor centre takes large bags free. Drop-off and collection are listed for 07:30–16:30. At 17:00 the published collection window has ended. Arrange earlier pickup.
+- **Summary (ZH)**: 耦园游客中心免费寄存支持大件，存取时段列7:30至16:30。17时已超出公布时段，先安排提前取件。
+- **Actionable steps**:
+  - Agree to meet at the deposit point.
+  - Confirm the last collection and proxy requirements before storing.
+- **Pitfalls / warnings**:
+  - 未列具体尺寸或逾时保管。
+- **Sources**:
+  - [S1] 苏州市政府: https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml
+
+### Routing luggage from Huangshan North (黄山北站｜分头去东门和南门，行李送哪)
+- **ID**: `cdx_h43.accessibility_senior_solo.huangshan-delivery` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: huangshan
+- **Summary (EN)**: Scan at the Fengchao lockers on the covered exit walkway at Huangshan North. Listed destinations include the south gate, east gate and partner hotels. Scan to collect.
+- **Summary (ZH)**: 黄山北站出站口风雨长廊丰巢柜可扫码下单。项目列南大门、东大门及合作酒店柜到柜配送，目的地扫码取件。
+- **Actionable steps**:
+  - Confirm the destination locker.
+  - Ask the operator about authorised pickup.
+- **Pitfalls / warnings**:
+  - 未保证跨柜或代领，不按宣传推断当日送达时刻。
+- **Sources**:
+  - [S1] 安徽省邮政管理局: https://ah.spb.gov.cn/ahsyzglj/c100057/c100061/202609/a501c79d2577478b846fc4306cbbdd47.shtml
+
+### Large luggage and evening plans at Humble Administrator’s Garden (拙政园｜大箱和晚场分开安排)
+- **ID**: `cdx_h43.accessibility_senior_solo.humble-large` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: The free storage point beside the service hall accepts large bags and backpacks from 07:30 to 16:00. Collection after an evening visit would fall outside the published hours. Arrange earlier pickup.
+- **Summary (ZH)**: 拙政园综合服务厅旁免费寄存点列7:30至16:00，可存大件和背包。夜场结束再取会超出公布服务时段，先确认能否提前取件。
+- **Actionable steps**:
+  - Agree to meet at the deposit point.
+  - Confirm the last collection and proxy requirements before storing.
+- **Pitfalls / warnings**:
+  - 不能按夜游时段取件。
+- **Sources**:
+  - [S1] 苏州市政府: https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml
+
+### Meeting at Lingering Garden (留园｜主入口右侧取箱)
+- **ID**: `cdx_h43.accessibility_senior_solo.lingering-side` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Free storage is at the visitor station to the right of the main entrance. Hours are 07:30–17:30 in peak season and 07:30–17:00 off season. The guide lists capacity for at least 30 bags.
+- **Summary (ZH)**: 主入口右侧游客服务站设免费寄存。旺季7:30至17:30，淡季7:30至17:00，介绍列能容纳30件以上。
+- **Actionable steps**:
+  - Agree to meet at the deposit point.
+  - Confirm the last collection and proxy requirements before storing.
+- **Pitfalls / warnings**:
+  - 未列季节分界或实时空位。
+- **Sources**:
+  - [S1] 苏州市政府: https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml
+
+### Lion Grove’s car park storage desk (狮子林｜误把停车场当入口)
+- **ID**: `cdx_h43.accessibility_senior_solo.lion-parking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Free storage is inside the car park visitor centre. Hours are 07:30–17:00 in peak season and 07:30–16:30 otherwise. At 17:00 the service has ended off season and is at closing time in peak season. Collect earlier.
+- **Summary (ZH)**: 狮子林免费寄存点在停车场游客中心内。旺季7:30至17:00，淡季7:30至16:30。17时已超过淡季服务时间，也到旺季结束时刻，请提前取回。
+- **Actionable steps**:
+  - Agree to meet at the deposit point.
+  - Confirm the last collection and proxy requirements before storing.
+- **Pitfalls / warnings**:
+  - 未列离园后回到停车场的路线。
+- **Sources**:
+  - [S1] 苏州市政府: https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml
+
+### Master of the Nets Garden meeting place (网师园｜取包会合在哪侧)
+- **ID**: `cdx_h43.accessibility_senior_solo.master-net` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Free storage and route maps are available west of the south gate ticket checkpoint. Hours are 07:30–17:30 in peak season and 07:30–17:00 off season.
+- **Summary (ZH)**: 南门检票口西侧有免费寄存点，另可取游园路线图。旺季7:30至17:30，淡季7:30至17:00。
+- **Actionable steps**:
+  - Agree to meet at the deposit point.
+  - Confirm the last collection and proxy requirements before storing.
+- **Pitfalls / warnings**:
+  - 门区位置不证明可逆行过闸。
+- **Sources**:
+  - [S1] 苏州市政府: https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml
+
+### Forwarding a bag from a Suzhou Metro locker (苏州地铁｜逛完园林不想折返取箱)
+- **ID**: `cdx_h43.accessibility_senior_solo.metro-forward` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: suzhou
+- **Summary (EN)**: The Suzhou Metro and Fengchao service allows forwarding from the order page 15 minutes after deposit, including to hotels, stations, airports and attractions. The April 2026 report lists 36 participating stations. Check your order for eligibility.
+- **Summary (ZH)**: 苏州地铁与顺丰丰巢的服务列存包15分钟后可从订单页发起转寄，目的地包括火车站、机场、酒店或景点。2026年4月报道列36座车站已上线，请确认原订单支持。
+- **Actionable steps**:
+  - Check whether the order supports forwarding.
+  - Confirm the fee and destination.
+- **Pitfalls / warnings**:
+  - 不是园林寄存柜通用功能，未承诺代领。
+- **Sources**:
+  - [S1] 苏州市政府: https://www.suzhou.gov.cn/szsrmzf/mszx/202604/bfe4f074355d4df39f3106fbda012167.shtml
+
+### Shangfang Mountain zoo and forest park (上方山｜动物园与森林公园各自取件)
+- **ID**: `cdx_h43.accessibility_senior_solo.shangfang-distinct` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: The zoo’s main ticket gate lists free drop-off and pickup from 08:30 to 18:00. Forest park lockers north of the visitor centre list storage from 07:00 to 17:30. At 18:00 the forest park’s published window is over and the zoo’s window ends.
+- **Summary (ZH)**: 上方山森林动物世界正门检票口免费寄存存取8:30至18:00。国家森林公园游客中心北侧自助柜列寄存7:00至17:30。18时已超出森林公园公布时段，动物世界也正值结束时刻。
+- **Actionable steps**:
+  - Agree to meet at the deposit point.
+  - Confirm the last collection and proxy requirements before storing.
+- **Pitfalls / warnings**:
+  - 不能把动物园取件时间套到森林公园。
+- **Sources**:
+  - [S1] 苏州市政府: https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml
+
+### Tianping Mountain lockers after hours (天平山｜自存柜全天能否入园)
+- **ID**: `cdx_h43.accessibility_senior_solo.tianping-locker` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Free self-service lockers of different sizes are listed as available 24 hours in the main entrance square.
+- **Summary (ZH)**: 景区大门口广场有免费自助柜，可按物品大小选格。官网介绍列自存柜24小时可用。
+- **Actionable steps**:
+  - Agree to meet at the deposit point.
+  - Confirm the last collection and proxy requirements before storing.
+- **Pitfalls / warnings**:
+  - 未明确最长存期、代领及夜间广场通行，不能推定景区全天开放。
+- **Sources**:
+  - [S1] 苏州市政府: https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml
+
+### Tiger Hill’s two bag checks (虎丘｜南门存能否从北门取)
+- **ID**: `cdx_h43.accessibility_senior_solo.tiger-two` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Free baggage storage is listed at both the north and south gate service halls during park hours.
+- **Summary (ZH)**: 南门和北门综合服务厅都列免费寄存，服务与景区开放同步。
+- **Actionable steps**:
+  - Agree to meet at the deposit point.
+  - Confirm the last collection and proxy requirements before storing.
+- **Pitfalls / warnings**:
+  - 两处都有寄存不代表能跨门提取，未列代领。
+- **Sources**:
+  - [S1] 苏州市政府: https://www.suzhou.gov.cn/szsrmzf/szyw/202508/8cee5bfeb6a642489c143b607a6fcf4b.shtml
 
 ### Ramp and lift exits at Austin Station (柯士甸站坡道和直梯分别在哪些出口)
 - **ID**: `cdx_h5.accessibility_senior_solo.austin-ramp` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
@@ -1736,6 +3229,312 @@
 - **Sources**:
   - [S1] 上海机场集团: https://www.shanghaiairport.com/hongqiao/cjrfw/index.html
 
+### Baby changing facilities at Tianshengqiao in Shennongjia (神农架天生桥入口附近的婴儿护理台)
+- **ID**: `cdx_r228.accessibility_senior_solo.tiansheng-family` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shennongjia
+- **Summary (EN)**: Hubei’s tourism department described a family restroom to the right of the Tianshengqiao entrance with a baby changing table and child-sized toilet.
+- **Summary (ZH)**: 湖北文旅厅曾介绍，天生桥景区入口右侧的第三卫生间设婴儿护理台及儿童马桶。
+- **Actionable steps**:
+  - Ask at the entrance whether the family restroom is open and the equipment usable.
+  - “Is the changing table in the family restroom to the right of the entrance available?”
+- **Pitfalls / warnings**:
+  - 2020年设施记录仅作找路参考，未确认当前开放、独立哺乳室或全程无障碍。
+- **Sources**:
+  - [S1] 湖北省文化和旅游厅: https://wlt.hubei.gov.cn/bmdt/xydt/202009/t20200916_2910039.shtml
+
+### Wheelchair access at Laolongtou outside organized events (秦皇岛老龙头轮椅登顶活动与日常通道)
+- **ID**: `cdx_r229.accessibility_senior_solo.laolongtou-wheelchair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qinhuangdao
+- **Summary (EN)**: The 2015 wheelchair ascent at Laolongtou in Qinhuangdao was an organized disability inclusion event with volunteer assistance.
+- **Summary (ZH)**: 2015年秦皇岛老龙头的轮椅登顶记录来自全国助残日公益活动，参加者有志愿者协助。
+- **Actionable steps**:
+  - For a regular visit, ask Laolongtou about step-free entrances, reachable viewpoints and whether assistance needs booking.
+  - “Which viewpoints can I reach today without stairs in a wheelchair?”
+- **Pitfalls / warnings**:
+  - 公益活动不能证明日常通道全程无障碍或现场有人协助。
+- **Sources**:
+  - [S1] 中共中央社会工作部: https://www.zyshgzb.gov.cn/n1/2025/0704/c460716-40514887.html
+
+### Wheelchairs at Zhanjiang’s China–Australia Friendship Garden (湛江中澳友谊花园游客服务中心的轮椅)
+- **ID**: `cdx_r230.accessibility_senior_solo.garden-chair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhanjiang
+- **Summary (EN)**: The visitor centre at Zhanjiang’s China–Australia Friendship Garden has an accessible passage and lightweight folding wheelchairs.
+- **Summary (ZH)**: 中澳友谊花园内的湛江市游客服务中心升级后设无障碍通道，配备轻便折叠轮椅。
+- **Actionable steps**:
+  - Ask the centre whether a chair is available to borrow and which paths are accessible.
+  - “Is a wheelchair available? Which garden paths can I use?”
+- **Pitfalls / warnings**:
+  - 只证实中心设施，未列借用手续、费用、库存及全园通行情况。
+- **Sources**:
+  - [S1] 湛江市人民政府门户网站: https://www.zhanjiang.gov.cn/bmsd/content/post_2134347.html
+
+### Baby care at Zhanjiang’s visitor centre (湛江市游客服务中心的母婴室在哪里)
+- **ID**: `cdx_r230.accessibility_senior_solo.garden-nursery` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhanjiang
+- **Summary (EN)**: The Zhanjiang visitor centre in China–Australia Friendship Garden has a baby care room with a changing station and seats.
+- **Summary (ZH)**: 中澳友谊花园内的湛江市游客服务中心设母婴室，配备婴儿护理台、换尿布设施和座椅。
+- **Actionable steps**:
+  - Follow signs to the visitor centre and ask whether the room is open.
+  - “Where is the baby changing room?”
+- **Pitfalls / warnings**:
+  - 未公布开放时段、用品供应或其他公园设施。
+- **Sources**:
+  - [S1] 湛江市人民政府门户网站: https://www.zhanjiang.gov.cn/bmsd/content/post_2134347.html
+
+### Baggage collection assistance at Zhanjiang Wuchuan Airport (湛江吴川机场到达后提取行李的协助)
+- **ID**: `cdx_r230.accessibility_senior_solo.wuchuan-belt` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhanjiang
+- **Summary (EN)**: Guangdong Airport Group described assistance from baggage service staff in the reclaim hall at Zhanjiang Wuchuan Airport for passengers needing extra help.
+- **Summary (ZH)**: 广东省机场管理集团曾介绍，湛江吴川机场行查员可在行李提取大厅协助有需要的特殊旅客取行李。
+- **Actionable steps**:
+  - Check arrangements with your airline before arrival and tell staff in baggage reclaim what help you need.
+  - “Could a baggage service officer help me lift my suitcase?”
+- **Pitfalls / warnings**:
+  - 旧服务介绍未明确预约、费用或行李送到车上及离开机场后的服务。
+- **Sources**:
+  - [S1] 广东省机场管理集团有限公司: https://www.gdairport.com/xwzx/content/mpost_128.html
+
+### Senior admission at Lushan’s Guanyin Bridge (庐山观音桥的老年免票年龄界线)
+- **ID**: `cdx_r231.accessibility_senior_solo.guanyin-senior` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiujiang
+- **Summary (EN)**: Lushan City’s Guanyin Bridge notice lists free admission for people aged 70 and over.
+- **Summary (ZH)**: 庐山市发改委发布的观音桥景区门票通知列明，满70周岁的老年人免门票。
+- **Actionable steps**:
+  - Check the posted terms on your visit date and ask which proof of age is accepted.
+  - “I’m 70. Can I show my passport as proof of age?”
+- **Pitfalls / warnings**:
+  - 只指观音桥入场门票，未说明外籍证件适用性或交通费用。
+- **Sources**:
+  - [S1] 庐山市发展和改革委员会: https://www.lushan.gov.cn/bmxzxxgk/bumeng/fgw/fdzdgknr_194951/zcwj/202406/t20240617_6582767.html
+
+### Wheelchair assistance between Xianrendong and Huajing on Lushan (庐山仙人洞到花径的轮椅上坡与临时协助)
+- **ID**: `cdx_r231.accessibility_senior_solo.lushan-slope` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiujiang
+- **Summary (EN)**: Lushan City describes an uphill section between Xianrendong and Huajing where staff once helped a wheelchair user reach the West Line checkpoint car park.
+- **Summary (ZH)**: 庐山市报道记录仙人洞至花径途中有上坡，景区管理服务人员曾临时接送轮椅游客到西线卡口停车场。
+- **Actionable steps**:
+  - Ask staff in advance about an accessible route or available assistance.
+  - “How can I get past this uphill section with a wheelchair?”
+- **Pitfalls / warnings**:
+  - 个案不代表固定接驳、免费预约或全程可通行。
+- **Sources**:
+  - [S1] 庐山市人民政府: https://www.lushan.gov.cn/zwzx_194686/lsyw/t_7243736.html
+
+### Dandong airport mobility assistance (丹东机场行动不便旅客向哪里求助)
+- **ID**: `cdx_s229.accessibility_senior_solo.airport-assist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dandong
+- **Summary (EN)**: The airport police report identifies service signs at the entrance and security and describes help with luggage for travellers with limited mobility.
+- **Summary (ZH)**: 警方复航报道列旅客入口和安检口的公安服务点提示牌，并记载民警协助行动不便旅客搬运行李。
+- **Actionable steps**:
+  - Look for police service signs first.
+- **Pitfalls / warnings**:
+  - 不保证轮椅借用或预订接送
+- **Sources**:
+  - [S1] 丹东市公安局: https://dd110.dandong.gov.cn/html/DDGAJ/202604/0177701527225767.html
+
+### Senior fare enquiries in Dandong (丹东老年人公交优惠看什么证件)
+- **ID**: `cdx_s229.accessibility_senior_solo.senior-bus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dandong
+- **Summary (EN)**: Liaoning’s transport authority describes senior bus concessions through local senior cards and valid documents such as resident IDs.
+- **Summary (ZH)**: 辽宁交通厅说明各市按省级安排实施老年公交优惠，符合条件可办公交老年卡。省级条文列居民身份证等有效证件。
+- **Actionable steps**:
+  - Check accepted documents with the bus operator.
+- **Pitfalls / warnings**:
+  - 不保证外国护照可办或仅凭年龄免费
+- **Sources**:
+  - [S1] 辽宁省交通运输厅: https://jtt.ln.gov.cn/jtt/zfxxgk/fdzdgknr/jyta/srddbjy/sssjrdschy2025n/2025090916421669501/index.shtml
+
+### Dongguan park wheelchair access (东莞公园无障碍设施和轮椅租借)
+- **ID**: `cdx_s230.accessibility_senior_solo.park-rental` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dongguan
+- **Summary (EN)**: Dongguan park rules require accessibility features at entrances and along main paths. Wheelchair and stroller rentals are encouraged where feasible.
+- **Summary (ZH)**: 东莞公园管理办法列公园出入口、主要园路等应设无障碍设施。轮椅及婴儿车租借属于鼓励有条件公园提供的服务。
+- **Actionable steps**:
+  - Ask the park where rentals are available.
+- **Pitfalls / warnings**:
+  - 不保证每园可租
+- **Sources**:
+  - [S1] 东莞市人民政府: https://www.dg.gov.cn/zwgk/zfxxgkml/szfbgs/zcwj/gz/content/post_3449969.html
+
+### Dongguan senior card replacement (东莞敬老卡停发后旧卡还能用吗)
+- **ID**: `cdx_s230.accessibility_senior_solo.senior-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dongguan
+- **Summary (EN)**: From 1 December 2026, Dongguan no longer issues traditional senior cards. Valid existing cards remain usable. Eligible applicants replace lost or invalid cards through the social security card process.
+- **Summary (ZH)**: 2026年12月1日起停发传统敬老卡，已持有的有效卡仍可用。失效或遗失不再补发传统卡，符合条件者按社保敬老卡流程申领。
+- **Actionable steps**:
+  - Confirm replacement eligibility with the local office.
+- **Pitfalls / warnings**:
+  - 不推断外国游客具备申领资格
+- **Sources**:
+  - [S1] 东莞市民政局: https://mzj.dg.gov.cn/zfxxgkml/qt/tzgg/content/post_4611651.html
+
+### Tongren South coach terminal accessibility (铜仁汽车南站无障碍设施)
+- **ID**: `cdx_s231.accessibility_senior_solo.coach-access` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tongren
+- **Summary (EN)**: The 2023 report lists a passenger help desk, nursing room and accessible passage and toilet at Tongren South coach terminal.
+- **Summary (ZH)**: 万山区交通部门2023年介绍铜仁汽车南站增设乘客引导台，改造了母婴室、无障碍通道及卫生间。
+- **Actionable steps**:
+  - Ask the assistance desk for directions.
+- **Pitfalls / warnings**:
+  - 不套用铜仁南高铁站
+- **Sources**:
+  - [S1] 铜仁市万山区交通运输局: https://www.tongren.gov.cn/2023/0922/306666.shtml
+
+### Accessible reading in Tongren (铜仁视障阅览室和盲文设备)
+- **ID**: `cdx_s231.accessibility_senior_solo.reading-aids` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tongren
+- **Summary (EN)**: The library guide lists accessible reading rooms in Yinjiang and Dejiang, and Braille learning equipment and computers for blind users in Bijiang.
+- **Summary (ZH)**: 铜仁市图书馆服务介绍列印江和德江县图书馆设视障阅览室，碧江区图书馆配有盲文学习机及盲人电脑。
+- **Actionable steps**:
+  - Check access requirements with the branch.
+- **Pitfalls / warnings**:
+  - 不保证实时可用或需否办证
+- **Sources**:
+  - [S1] 铜仁网: https://www.tongren.gov.cn/2022/1125/290720.shtml
+
+### Tongren senior bus pass limits (铜仁中心城区老年公交卡次数)
+- **ID**: `cdx_s231.accessibility_senior_solo.senior-pass` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tongren
+- **Summary (EN)**: The 2024 report lists 84 free monthly central-city bus rides for eligible riders aged 70 or over using a third-generation social security card with transit activated.
+- **Summary (ZH)**: 铜仁2024年报道列满70岁优惠人员凭已开通公交账户的第三代社保卡免费乘中心城区公交，每月84次。
+- **Actionable steps**:
+  - Check card eligibility and remaining rides.
+- **Pitfalls / warnings**:
+  - 不推断游客可办或县域通用
+- **Sources**:
+  - [S1] 铜仁网: https://www.tongren.gov.cn/2024/0418/316716.shtml
+
+### Accessible entry at Yichang Museum (宜昌博物馆无障碍入口与免预约是否绑定)
+- **ID**: `cdx_t228.accessibility_senior_solo.museum_access` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yichang
+- **Summary (EN)**: Hubei’s 2023 holiday report describes an accessible entrance at Yichang Museum. The waiver of advance booking was specific to that holiday period.
+- **Summary (ZH)**: 湖北省文旅厅2023年中秋国庆报道记录宜昌博物馆提供无障碍进馆通道。同一报道的免预约措施限定当时节假日。
+- **Actionable steps**:
+  - Confirm the accessible entrance with the museum
+  - Check booking requirements for your date separately
+- **Pitfalls / warnings**:
+  - 不能把旧假日安排延续至平日或保证全馆无障碍
+- **Sources**:
+  - [S1] 湖北省文化和旅游厅: https://wlt.hubei.gov.cn/bmdt/xydt/202310/t20231007_4878799.shtml
+
+### Wheelchair assistance at Tanziling (三峡大坝坛子岭，急用轮椅能否当常规租借)
+- **ID**: `cdx_t228.accessibility_senior_solo.tanziling_chair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yichang
+- **Summary (EN)**: A 2020 operator report places an emergency wheelchair by the first-aid station next to the Tanziling information desk. It also describes staff helping visitors at a lift entrance.
+- **Summary (ZH)**: 三峡集团2020年现场记录将急用轮椅定位在坛子岭问询处旁急救站门口。另有管理员在旅游区电梯入口协助游客上行的记录。
+- **Actionable steps**:
+  - Ask Tanziling about booking a wheelchair for regular use
+  - Check the accessible route to the lookout
+- **Pitfalls / warnings**:
+  - 急用设备不等于租赁服务，不能保证仍在原位、全程无障碍或有陪同
+- **Sources**:
+  - [S1] 中国三峡集团: https://www.ctg.com.cn/sxjt/xwzx55/zhxw23/2024081106011634613/index.html
+
+### Children’s fares on the Longjiang First Bend sightseeing bus (带孩子坐龙江第一湾观光车，门票半价能沿用吗)
+- **ID**: `cdx_t229.accessibility_senior_solo.bend_bus_age` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: mohe
+- **Summary (EN)**: The First Bend admission ruling lists half-price entry for visitors over six through age 18 with valid proof. The bus ruling separately exempts children up to 1.2 m tall or up to age six with valid proof. It does not list a general half-price schoolchild fare.
+- **Summary (ZH)**: 龙江第一湾门票批复列超过6周岁至18周岁未成年人凭有效证件享受半价。观光车批复另列身高不超过1.2米儿童或凭有效证件6周岁及以下儿童免车票，未列普通学龄儿童半价车票。
+- **Actionable steps**:
+  - Check the child rules for each ticket separately
+  - Confirm acceptable proof of age and the bus fare
+- **Pitfalls / warnings**:
+  - 不承诺外籍证件优惠或婴儿车可随车携带
+- **Sources**:
+  - [S1] 大兴安岭地区行政公署: https://dxal.gov.cn/dxal/c100053/202508/c13_317377.shtml
+  - [S1] 大兴安岭地区行政公署: https://www.dxal.gov.cn/dxal/c100053/202512/c13_325399.shtml
+
+### Finding Braille books at Pu’er City Library (普洱市图书馆，视障读者怎样找盲文书)
+- **ID**: `cdx_t230.accessibility_senior_solo.braille_corner` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: puer
+- **Summary (EN)**: Pu’er City Library’s accessible reading corner has a voice-operated terminal for locating Braille books and adjustable desks. The Braille collection includes children’s picture books and literature.
+- **Summary (ZH)**: 普洱市图书馆无障碍阅读角设盲用智能检索终端，视障读者可用语音查询盲文书位置。阅读角有升降阅览桌，盲文专区包括少儿绘本和文学作品。
+- **Actionable steps**:
+  - Ask staff where the accessible reading corner is
+  - Check the terminal language and the title you want
+- **Pitfalls / warnings**:
+  - 不能保证特定外语书籍、语音操作语言或全馆无障碍
+- **Sources**:
+  - [S1] 中国全民阅读网: https://www.nationalreading.gov.cn/ydzg/dfdt/202605/t20260506_988363.html
+
+### Lower steps on selected Linfen buses (临汾公交能否降低上车踏步)
+- **ID**: `cdx_t231.accessibility_senior_solo.bus_step` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: linfen
+- **Summary (EN)**: The 2023 provincial report describes selected senior-friendly Linfen buses with adjustable body height, tilt and a lowered first step. It lists a dedicated area for disabled riders and seating at 202 city shelters at the time.
+- **Summary (ZH)**: 山西省2023年适老交通报道引临汾公交介绍，敬老爱老主题车可调车身高度、倾斜及降低一级踏步。车辆设残疾人专属区，临汾市区当时202个候车亭配座椅。
+- **Actionable steps**:
+  - Check the route and vehicle with Linfen public transport
+  - Ask the driver about the lower step before boarding
+- **Pitfalls / warnings**:
+  - 不能推定所有线路或各站设施相同，未核轮椅坡板和乘车优惠
+- **Sources**:
+  - [S1] 浑源县人民政府: https://www.hunyuan.gov.cn/hyxrmzfz/sxyw/202309/fe8d933b387d4b4ea461a9a0ac80630f.shtml
+
+### Which Linfen-area library lists a reading room for blind visitors? (临汾市图书馆和曲沃县图书馆，哪家列有盲人图书室)
+- **ID**: `cdx_t231.accessibility_senior_solo.quwo_library` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: linfen
+- **Summary (EN)**: A 2023 visit report covers both Linfen City Library and Quwo County Library. It explicitly identifies a reading room for blind visitors and digital equipment at Quwo County Library.
+- **Summary (ZH)**: 湖南省文旅厅2023年实地调研分别介绍临汾市图书馆和曲沃县图书馆。其中明确列盲人图书室及数字化设备的是曲沃县图书馆。
+- **Actionable steps**:
+  - Confirm hours and access with Quwo County Library
+  - Ask Linfen City Library separately about its facilities
+- **Pitfalls / warnings**:
+  - 资料未列市馆同类设施不表示没有，不能保证设备语言或借书资格
+- **Sources**:
+  - [S1] 湖南省文化和旅游厅: https://whhlyt.hunan.gov.cn/whhlyt/news/gzdt/202311/t20231127_32449672.html
+
+### Strollers and wheelchairs at Yunqiu Mountain (临汾云丘山带婴儿和老人，哪里问推车)
+- **ID**: `cdx_t231.accessibility_senior_solo.yunqiu_family` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: linfen
+- **Summary (EN)**: The 2020 Yunqiu Mountain profile lists wheelchairs and strollers at the visitor centre. It also describes a baby care room, a senior rest room and family toilets at the attraction.
+- **Summary (ZH)**: 国家发展改革委2020年云丘山介绍列游客中心为特殊人群准备轮椅和童车。景区另列母婴室、老年人休息室及第三卫生间。
+- **Actionable steps**:
+  - Ask the visitor centre about current equipment and loan terms
+  - Check rest room locations and stroller-friendly routes separately
+- **Pitfalls / warnings**:
+  - 旧设施介绍不证明现时库存、费用、全程可推车或所有设施同址
+- **Sources**:
+  - [S1] 国家发展改革委: https://www.ndrc.gov.cn/xwdt/gdzt/qgxcly/202004/t20200423_1301882.html
+
+### Cathay wheelchair assistance for groups (国泰团体轮椅服务提前多久联系)
+- **ID**: `cdx_t243.accessibility_senior_solo.cx_group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: nationwide
+- **Summary (EN)**: Cathay advises contacting customer service early. Groups with at least ten people needing wheelchairs must contact the airline at least 48 hours before scheduled departure. Personal wheelchairs may go to the gate, with aircraft door access subject to airport facilities.
+- **Summary (ZH)**: 国泰建议乘客尽早联系客户服务安排轮椅服务，团体有10人或以上需轮椅时须至少提前48小时联系。自带手动或电动轮椅可至登机闸口，能否到机门取决于机场设施。
+- **Actionable steps**:
+  - Give the number of people needing wheelchairs
+  - Confirm handover and arrival collection points
+- **Pitfalls / warnings**:
+  - 不能把团队门槛套给所有个人，不能保证机门交接
+- **Sources**:
+  - [S1] 国泰航空: https://www.cathaypacific.com/cx/sc_CN/prepare-trip/help-for-passengers/disability-and-mobility-assistance/mobility-assistance.html?cxsource=LANGUAGE_SELECTOR_QUICKLINK_EN_CN
+
+### China Southern stroller cabin limits (南航婴儿推车折好就能随身登机吗)
+- **ID**: `cdx_t243.accessibility_senior_solo.cz_stroller` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: nationwide
+- **Summary (EN)**: China Southern lists non-folding strollers for free checked carriage only. A folding stroller must also be checked free of charge if the designated cabin space is insufficient.
+- **Summary (ZH)**: 南航婴儿服务问答列非折叠式婴儿车只能免费托运。折叠式婴儿车若客舱指定储存空间不足，也只能免费托运。
+- **Actionable steps**:
+  - Check folded dimensions and available space at check-in
+  - Ask where to hand over and collect the stroller if checked
+- **Pitfalls / warnings**:
+  - 不能保证登机口交车或落地机门提取
+- **Sources**:
+  - [S1] 中国南方航空: https://www.csair.com/cn/tourguide/faq/special-assistance/infants.shtml
+
+### Hong Kong airport stroller options (香港机场禁区免费推车和付费租车怎么区分)
+- **ID**: `cdx_t243.accessibility_senior_solo.hkg_stroller` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hongkong
+- **Summary (EN)**: Hong Kong airport lists free infant strollers with baggage space in the restricted area without a reservation. Hire arranged through an airline or ALLWAYS is a separate paid service.
+- **Summary (ZH)**: 香港机场列禁区内带行李空间的婴儿推车免费使用且无需预约。通过航空公司或ALLWAYS安排的婴儿车租用另收费。
+- **Actionable steps**:
+  - Ask where free strollers are available airside
+  - Check where to return one before boarding
+- **Pitfalls / warnings**:
+  - 不能保证随时有车、跨区使用或在机门归还
+- **Sources**:
+  - [S1] 香港国际机场: https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/infant-stroller-and-baby-stroller
+
 ### Solo Female Travelers in China — Community Realities on Night Safety, Photo Requests & Dating-App Boundaries (外籍女性独行赴华社区实测体感：深夜治安现实、被好奇合影应对与社交软件约见边界)
 - **ID**: `safety.community.solo-female-china-realities` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
 - **Cities**: beijing, shanghai, chengdu, xian, guangzhou
@@ -1826,23 +3625,21 @@
   - [S1] 国家移民管理局官网: https://www.nia.gov.cn/Enquiry/publish/showQuestion.jsp?MZ=NyvKvOJIiJ92BIahe95J%2BA%3D%3D
   - [S1] 英国外交、联邦及发展事务部（UK FCDO）官网: https://www.gov.uk/foreign-travel-advice/china/safety-and-security
 
-### Hotel Security & Compliance in China — 24-Hour Registration, Keycard Elevators & Strict Visitor ID Control (在华涉外酒店住宿安保规范：24 小时实名登记、电梯刷卡门禁与访客实名核验)
-- **ID**: `safety.hotel.foreigner-registration-and-access-control` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
+### Foreign Guest Registration and Hotel Visitor Rules (外国人在华住宿登记与酒店访客管理核实)
+- **ID**: `safety.hotel.foreigner-registration-and-access-control` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-29
 - **Cities**: nationwide
-- **Summary (EN)**: Under Article 39 of China's Exit and Entry Administration Law and Hotel Security Management Regulations, licensed hotels register all foreign guests with local police within 24 hours via passport scan (and joint 2024 national guidance prohibits refusing foreigners for lacking special licenses). Mainstream mid-to-upscale and branded hotels also enforce keycard-restricted floor elevators, 24-hour lobby staffing/CCTV, and mandatory front-desk ID registration for any outside visitor—giving solo female travelers strong nighttime security.
-- **Summary (ZH)**: 依据《中华人民共和国出境入境管理法》第 39 条及《旅馆业治安管理办法》，中国境内正规旅馆实行全员 24 小时内实名住宿登记（外籍入住凭护照原件由前台自动上报公安系统，且三部门 2024 年明确旅馆业不得以无涉外资质拒收外籍旅客），同时绝大多数中高星及连锁品牌酒店执行电梯刷卡分层门禁、大堂 24 小时安保监控及外来访客必须在前台登记身份证件方可上楼的制度，为独行女性提供极高的夜间住宿安保底座。
+- **Summary (EN)**: Hotels register foreign guests and report to local police. For non-hotel stays, the guest or host must register within 24 hours of arrival. Check access, visitor and delivery rules with each hotel.
+- **Summary (ZH)**: 外国人入住旅馆，由旅馆办理住宿登记并向当地公安机关报送。入住旅馆以外住所，由本人或留宿人在入住后24小时内登记。酒店门禁、访客与配送要求须逐店核对。
 - **Actionable steps**:
-  - Choose branded mid-to-upscale hotels with 24-hour staffed lobbies, keycard-controlled elevators, visitor ID logging, and robot food-delivery lockers, ideally within a 5–8 minute walk of main roads and metro exits.
+  - Check overnight staffing, access and visitor rules before booking.
   - Upon check-in, verify the physical deadbolt/security latch inside your room and avoid stating your room number aloud in busy lobbies.
-  - For late-night food delivery, note 'Leave at lobby / delivery robot' so couriers never come to your room door.
+  - Confirm where deliveries should be left.
   - Meet newly made acquaintances or local guides in public lobby lounges rather than guest rooms, and respect hotel visitor registration rules.
 - **Pitfalls / warnings**:
-  - 切勿在非正规渠道租住未履行实名住宿登记的“日租房”，不仅缺乏基本楼层门禁安保，且逾期未办 24 小时住宿登记可能违反《出境入境管理法》面临警告或罚款。
+  - 入住非旅馆住所时核实登记完成状态，勿将旅馆代办方式套用到私人住宿。
   - 遇有人敲门自称“客房维护/送东西”且未预先通知时，先致电总台核实身份再开门。
 - **Sources**:
-  - [S1] 国家移民管理局英文官网（en.nia.gov.cn）: https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html
-  - [S1] 中国政府网英文版（english.www.gov.cn）: https://english.www.gov.cn/services/visitchina/202603/21/content_WS69ce124cc6d00ca5f9a0a368.html
-  - [S2] 新华网: https://www.news.cn/government/20250716/b8ee6b49c5814c17b007815fd3f6b5d9/c.html
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n897453/c1806111/content.html
 
 ### Essential Legal Compliance for Foreign Travelers in China — Carrying Passport, Restricted Photography & Zero-Tolerance Laws (外籍独行旅客在华基本法治边界：随身带护照查验、禁拍涉密区、涉毒零容忍与合法维权)
 - **ID**: `safety.legal.local-law-compliance-and-exit-awareness` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
@@ -1862,22 +3659,20 @@
   - [S1] 美国驻华大使馆官网: https://china.usembassy-china.org.cn/travel-advisory-china-october-2026/
   - [S1] 国家移民管理局英文官网（en.nia.gov.cn）: https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html
 
-### High-Speed Rail 'Quiet Carriages' & Overnight Sleeper Real-Name Security / Train Police Protocols (高铁「静音车厢」官方选座礼仪规定与夜间卧铺实名安保/乘警巡逻机制)
-- **ID**: `safety.rail.quiet-carriages-and-overnight-sleeper-security` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
+### High-Speed Rail Quiet Carriage Preferences and Rules (高铁静音车厢席位偏好与乘车约定)
+- **ID**: `safety.rail.quiet-carriages-and-overnight-sleeper-security` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-29
 - **Cities**: nationwide
-- **Summary (EN)**: On high-speed trains marked with '静' (Quiet), China Railway offers free Quiet Carriage preference selection in Second Class (no standing tickets sold, announcements lowered to 30–40%, no loud trolley sales, free earplugs on request; phones must be silent and calls taken in the vestibule). On overnight sleepers, strict real-name ID gating, station security screening, dedicated carriage attendants, and onboard railway police patrols maintain high security—though berths are assigned randomly without gender-segregated compartments.
-- **Summary (ZH)**: 中国铁路在标有「静」字的部分高铁二等座车厢免费提供「静音车厢」意向勾选（不发售无座票、车载广播音量调低至 30%–40%、乘务员轻声服务且停止叫卖、可索取耳塞，乘客须手机静音且接打电话须离席至连接处）。在夜间动卧与普速卧铺列车上，全线执行实名制刷证进站、安检违禁品拦截、每节车厢专职列车员值守及驻车乘警常态化巡逻；须注意卧铺铺位系统随机分配，不按性别分包厢。
+- **Summary (EN)**: 12306 marks trains with quiet carriages using 静. Booking a quiet seat requires accepting the rules. Some trains offer preferences for or against quiet seats, subject to availability.
+- **Summary (ZH)**: 12306对提供静音车厢的车次标注“静”。购买静音车厢车票须同意静音约定。部分车次可选优先分配或不分配静音席位，受余票限制。
 - **Actionable steps**:
-  - On daytime HSR, look for the '静' badge in 12306 and check 'Prioritize Quiet Carriage' at no extra charge; keep devices silent, use headphones, and step into the vestibule for phone calls.
-  - For overnight sleeper trains, solo female travelers generally prefer 4-berth Soft Sleepers (with lockable compartment door) or 2-berth Deluxe Sleepers over open 6-berth Hard Sleepers; alternatively choose daytime high-speed rail if gender-mixed compartments feel uncomfortable.
-  - Sleep with your passport, phone, and wallet tucked on the wall side of your pillow or in a body pouch; if anyone behaves inappropriately, alert your carriage attendant or onboard railway police immediately.
-  - Pack earplugs and an eye mask for corridor nightlights and fellow passengers' snoring.
+  - Check train and seat preferences.
+  - Keep quiet, mute devices or set them to vibrate, and leave the carriage for calls or conversation.
+  - Ask staff for disposable earplugs if needed.
 - **Pitfalls / warnings**:
-  - 不要误以为预订了 4 人软卧包厢就会自动按女性同性别配房；如完全无法接受与异性陌生人同处一室，建议改搭日间高铁或提前确认有 2 人包厢/纵向动卧独立帘隔车次。
-  - 动卧列车停站时间短，切勿在经停中间站下车闲逛导致错过发车。
+  - 选项出现与否以页面为准，选择不分配仍可能被分配到静音车厢。
 - **Sources**:
   - [S2] 新华网: https://app.xinhuanet.com/news/article.html?articleId=1f092a360e2feace124a8cb49eb775d7
-  - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1r2dxyq/sleeper_train_sleeper_1st_class_vs_soft_and_solo/
+  - [S1] 北京市政府: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261203_4964908.html
 
 ### DiDi Ride-Hailing Safety Center — Trip Sharing, One-Tap 110 SOS, Encrypted Audio Recording & Number Masking (滴滴出行（DiDi）官方安全中心实操：行程分享、一键报警 110、加密录音保护与号码保护)
 - **ID**: `safety.ridehailing.didi-safety-center-features` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -1916,23 +3711,21 @@
   - [S1] 澳大利亚外交贸易部（Smartraveller）官网: https://www.smartraveller.gov.au/while-overseas/protecting-yourself-crime/scams-affect-travellers
   - [S1] 美国国务院海外安全咨询委员会（OSAC）官网: https://www.osac.gov/Content/Report/77b1dc96-82d6-497f-9836-1c4f67baa024
 
-### Avoiding Unlicensed Taxis & Terminal Touts at Chinese Airports and Rail Stations (机场/高铁站「黑车拉客（Unlicensed Taxis）」与不打表宰客防范及维权指南)
-- **ID**: `safety.scam.unlicensed-taxis-airport-touts-and-bar-overcharging` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
-- **Cities**: beijing, shanghai, guangzhou, chengdu, xian
-- **Summary (EN)**: Unofficial touts occasionally approach arriving passengers inside airport or rail concourses murmuring 'Taxi? Didi? Hotel?'. Official advisories (e.g., Smartraveller) and hub rules stress that licensed drivers never solicit inside terminals: ignore all indoor touts, follow overhead signs strictly to the Official Taxi Stand (insisting on the meter and printed receipt) or the designated E-Hailing Pickup Zone using DiDi.
-- **Summary (ZH)**: 国际到达大厅与大型高铁站出站通道内，偶尔出现非制服人员低声兜客喊话“Taxi? Didi? Hotel?”——这些均属于无营运资质黑车或违规议价私车。官方安全警示（Smartraveller 等）及枢纽规范明确提醒：正规出租车司机严禁离车进航站楼拉客，独行旅客一律无视室内喊客者，只按头顶官方指示牌前往“出租车排队候车区（Official Taxi Stand）”要求打表并索取机打发票，或前往“网约车指定上车区（E-Hailing Pickup Zone）”通过滴滴下单。
+### Shanghai Transport Hub Taxi and Ride-Hailing Pickup and Fares (上海交通枢纽出租车与网约车上客及收费)
+- **ID**: `safety.scam.unlicensed-taxis-airport-touts-and-bar-overcharging` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-29
+- **Cities**: shanghai
+- **Summary (EN)**: At Shanghai transport hubs use the taxi rank or designated ride-hailing area. Street taxis charge by meter and issue invoices or explain how to download an electronic invoice. Ride-hailing follows platform orders and prices. Offline solicitation by ride-hailing drivers is prohibited.
+- **Summary (ZH)**: 上海机场、火车站等枢纽设巡游出租车营业站和网约车专用上客区。巡游出租车按计价设备收费并开票或告知电子发票下载方式。网约车按平台订单和计价规则办理，禁止线下揽客。
 - **Actionable steps**:
-  - Walk past anyone soliciting 'Taxi? Didi? Hotel?' inside airport arrivals or train station exits without engaging.
-  - For taxis, follow overhead signs to the official outdoor Taxi Stand; verify the taxi roof light and running meter, and always request the printed receipt (which lists the plate number, fare, and timestamps for complaints or lost items).
-  - For ride-hailing, walk to the signed E-Hailing Pickup Zone before requesting a DiDi, match the plate and driver photo before boarding, and never cancel the app trip to pay cash offline.
-  - Report metered-taxi refusal or overcharging with your receipt and driver ID photo via local hotline 12345; if threatened or locked in, dial 110 immediately.
+  - Follow signs to the appropriate pickup area.
+  - Check the meter and invoice for a taxi, or booking and plate for a ride-hail.
+  - Keep records and use the hotline on the invoice or app for disputes.
 - **Pitfalls / warnings**:
-  - 切勿在黑车上相信所谓“口头便宜一口价”，常见套路为下车时狡辩报价系“每人价格”或索要外币、高额“过路费/夜间附加费”。
-  - 使用现金支付出租车费时，注意当面清点真伪与找零，优先使用支付宝/微信扫码支付既留电子凭证又无假币隐患。
+  - 勿跟随不明揽客人员离开指定区域。
+  - 上客点可能调整，请以现场公告为准。
 - **Sources**:
-  - [S1] 澳大利亚外交贸易部（Smartraveller）官网: https://www.smartraveller.gov.au/while-overseas/protecting-yourself-crime/scams-affect-travellers
-  - [S1] 滴滴出行官网（DiDi Global）: https://www.didiglobal.com/science/security
-  - [S1] 上海市人民政府官方英文网（english.shanghai.gov.cn）: https://english.shanghai.gov.cn/en/20231223/7b8359d283634bd99b4e7a2c5a89314c.html
+  - [S1] 上海市交通委员会: https://jtw.sh.gov.cn/2026ngfxwj/20261217/1f3cf12c897b42f388ed78e493ca13f5.html
+  - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20261007/09a2936df1a5475da9b8ecab2e38b251.html
 
 ### Solo Female Practicalities in China — High-Speed Rail Sanitary Pad Supply Realities, Staff Help & Urban Retail (女性独行旅客在华实用保障：高铁列车卫生巾供应差异、应急求助与商超便利店采购)
 - **ID**: `safety.solo.womens-hygiene-and-public-facilities` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
@@ -1952,8 +3745,8 @@
 ### Late-Night Metro Cutoffs, Weekend Extended Service & Night-Bus/Ride-Hailing Handoffs in Major Chinese Cities (中国一线及新一线城市夜间地铁末班车规律、周末延时运营与夜间公交/网约车衔接)
 - **ID**: `safety.transport.late-night-metro-and-night-bus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
 - **Cities**: beijing, shanghai, guangzhou, shenzhen, chengdu
-- **Summary (EN)**: Regular weekday last trains on metro networks in Beijing, Shanghai, Guangzhou, Shenzhen, and Chengdu typically depart between 22:30 and 23:30 (with select trunk lines passing midnight). Shanghai routinely extends Friday/Saturday service on Lines 1, 7, 8, 9, 10, and 13 toward midnight, and all five cities announce targeted holiday extensions. After metro close, municipal night buses and airport night shuttles remain available alongside 24/7 licensed ride-hailing (DiDi) and official taxi stands.
-- **Summary (ZH)**: 北京、上海、广州、深圳、成都等城市地铁常规工作日末班车普遍集中于 22:30–23:30 区间（少数核心线路过零点），且上海 1/7/8/9/10/13 号线在周五、周六常态化延时至零点前后，各城在元旦、五一、国庆及大型活动期间亦按公告加开延时或枢纽定点班次。末班车停运后，主要城区开行官方“夜”字头夜班公交（如北京夜 1/夜 6 路等）及机场夜宵巴士，独行旅客亦可无缝衔接正规网约车（滴滴）或官方出租车候车区返程。
+- **Summary (EN)**: Check the last train at your boarding station for your direction and date, including each transfer. Shanghai lines 1, 7, 8, 9, 10 and 13 normally run later on Fridays and Saturdays. Guangzhou extends metro service by 90 minutes on December 31, 2026, with another 30 minutes on selected lines. Check the station notice for New Year’s Eve and local night bus or taxi options if you miss the last train.
+- **Summary (ZH)**: 查末班车时，请按出发站、方向和乘车日期核对，换乘也要逐段查。上海1、7、8、9、10、13号线有周五、周六延时安排。广州2026年12月31日全网延长1.5小时，部分线路再延长半小时。跨年夜请查当晚车站公告，错过末班车再核对当地夜班公交或出租车服务。
 - **Actionable steps**:
   - Before heading out at night, verify the last-train times for EVERY transfer leg on your return route via official transit portals/apps (bjsubway.com, Shanghai Metro Daduhui, Guangzhou/Shenzhen/Chengdu Metro apps, or MTR Shenzhen).
   - On Friday and Saturday nights in Shanghai, take advantage of regular extended hours on Lines 1, 7, 8, 9, 10, and 13; otherwise aim to enter metro stations before 22:30.
@@ -2043,23 +3836,22 @@
   - [S1] 中山大学附属第一医院英文官网: https://www.fahsysu.org.cn/en/basic/5855
   - [S1] 四川大学华西医院官网: https://www.wchscu.cn/public/suggestions/442.html
 
-### Senior Foreign Travelers' Hotel Rights (No Refusal Policy) & Age-Friendly Room Checklist (银发外籍旅客在华酒店接待权益（不得以无涉外资质拒收）与适老化选房核查)
-- **ID**: `senior.hospitality.hotel-accessibility-and-senior-room-requests` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
+### Hotel Registration and Room Checks for Older Foreign Guests (外籍长者住宿接待、登记与选房核实)
+- **ID**: `senior.hospitality.hotel-accessibility-and-senior-room-requests` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-29
 - **Cities**: nationwide
-- **Summary (EN)**: Under joint 2024 guidance from China's Ministry of Public Security, Ministry of Commerce, and National Immigration Administration (alongside Article 39 of the Exit and Entry Administration Law), hotels in China may not refuse foreign guests on the grounds of lacking 'foreign-guest qualification,' and the hotel handles mandatory 24-hour registration at check-in. For senior travelers, prioritize properties with full elevator access, walk-in showers (avoiding high tub walls), non-slip mats, and quiet rooms close to elevators rather than walk-up heritage guesthouses.
-- **Summary (ZH)**: 依据公安部、商务部、国家移民管理局 2024 年联合回应及《出境入境管理法》第 39 条，中国境内旅馆业不得以“无涉外资质”为由拒绝接待外籍旅客，入住时由酒店前台依法完成 24 小时内住宿登记即可。对银发长者而言，选房应优先确认有全楼直梯、无浴缸高跨门槛的步入式淋浴间、防滑垫与近电梯低楼层，避免入住无电梯的历史老宅或步梯民宿。
+- **Summary (EN)**: Local authorities and platforms should not impose qualification barriers on accommodation providers hosting overseas guests. Hotels handle registration and reporting. For non-hotel stays the guest or host registers within 24 hours of moving in. Ask about lifts, shower thresholds and slip-resistant features.
+- **Summary (ZH)**: 地方部门和平台不应以资质门槛限制住宿经营者接待境外人员。旅馆负责住宿登记并报送。非旅馆住所由本人或留宿人在入住后24小时内登记。长者可向酒店核实电梯、浴室门槛与防滑设施。
 - **Actionable steps**:
-  - Choose modern mid-to-upscale chains or international brands with full elevator access, walk-in showers (avoiding high-walled bathtubs), and 24-hour reception.
+  - Ask the property about lifts, showers and reception.
   - Add a bilingual booking note requesting a quiet, non-smoking room near the elevator plus a non-slip bathroom mat or shower stool if available.
-  - Present original passports for every guest at check-in so the hotel files mandatory 24-hour registration automatically; request a printed registration slip if needed for visa errands.
-  - If an otherwise lawful hotel refuses check-in citing lack of foreign-guest eligibility, contact local hotline 12345 or the 24/7 NIA 12367 platform for guidance.
+  - Confirm registration and ask about proof if required.
+  - For disputes retain the booking and ask the platform or local authority for guidance.
 - **Pitfalls / warnings**:
-  - 切勿在古镇或景区老宅仅凭漂亮照片预订民宿，很多二三层木楼既无电梯又伴随陡窄楼梯与潮湿石阶，对银发长者跌倒风险极高。
-  - 部分酒店默认不提供浴室防滑垫或需单独向客房部索取，入住第一晚洗澡前务必先检查地面防滑与夜间起夜地脚灯。
+  - 照片与品牌不能保证房间配置。
+  - 提前核实防滑垫或淋浴凳供应。
 - **Sources**:
-  - [S1] 国家移民管理局英文官网（en.nia.gov.cn）: https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html
-  - [S1] 中国政府网英文版（english.www.gov.cn）: https://english.www.gov.cn/services/visitchina/202603/21/content_WS69ce124cc6d00ca5f9a0a368.html
-  - [S2] 新华网: https://www.news.cn/government/20250716/b8ee6b49c5814c17b007815fd3f6b5d9/c.html
+  - [S1] 商务部: https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_10ddb29858c24ece86b3f575bda1d9c4.html
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n897453/c1806111/content.html
 
 ### Low-Fatigue Multi-City Itinerary Pacing for Foreign Senior Travelers in China (外籍银发长者赴华慢节奏防疲劳行程设计原则（城市选型、日均强度与高铁替代短途航班）)
 - **ID**: `senior.pacing.multi-city-low-fatigue-itinerary` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
@@ -2152,21 +3944,22 @@
   - [S1] 慕田峪长城英文官网: https://en.mutianyugreatwall.com/reservation-center/tickets
 
 ### Urban Senior Transit Cards vs. Short-Term Foreign Visitors — Beijing Senior Card & Shanghai Cash-Subsidy Reform (大城市公交地铁敬老卡对短期外籍长者的真实限制（北京养老助残卡 vs 上海敬老津贴改革）)
-- **ID**: `senior.tickets.public-transit-senior-cards-limits` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
+- **ID**: `senior.tickets.public-transit-senior-cards-limits` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-29
 - **Cities**: beijing, shanghai, nationwide
-- **Summary (EN)**: Short-term foreign senior visitors are generally ineligible for local free senior transit cards in Chinese cities. Beijing's 'Beijing Tong Senior & Disability Card' covers ground buses only (not the subway) and requires foreign applicants to hold Permanent Residence or 6+ months of local residence registration. Shanghai abolished free senior bus/metro transit in May 2016 in favor of a cash allowance restricted strictly to Shanghai-hukou residents aged 65+. Foreign senior tourists must pay standard fares via contactless cards, transit QR codes, or regular transit passes.
-- **Summary (ZH)**: 短期访华的 60+/65+/70+ 外籍长者一般无法享受中国城市的本地公交地铁免费乘车优待：北京市「北京通—养老助残卡」仅免费乘坐地面公交（不含地铁），且外籍申请者须持外国人永久居留证或满足 6 个月以上常住登记等条件；上海市更已于 2016 年 5 月起全面取消原 70 岁以上免费乘车制度，改为仅面向上海户籍 65 岁以上老人的现金“老年综合津贴”。短期外籍银发旅客乘公交地铁须按常规购票、刷外卡或扫码。
+- **Summary (EN)**: Beijing lists an original passport, foreign permanent residence card and either a residence permit or temporary accommodation registration covering at least six months. The senior benefit covers ground buses, while rail travel requires credit. Shanghai’s allowance applies to local household registrants aged 65 or older. Short-term visitors should plan for standard fares.
+- **Summary (ZH)**: 北京通养老助残卡办卡指南列外国公民须提供护照原件、外国人永久居留证原件，以及居住证或居住6个月以上的临时住宿登记表原件。持卡优待涵盖地面公交，轨道交通须充值。上海自2016年建立老年综合津贴制度，现行通知适用沪籍65岁及以上老人。短期旅客按普通票准备。
 - **Actionable steps**:
-  - Do not spend travel time attempting to apply for local municipal senior welfare cards (such as Beijing's Senior Card or Shanghai's Senior Allowance Card) during a short tourist stay.
-  - Pay regular fares seamlessly using contactless Visa/Mastercard Tap-to-Ride (in Beijing/Shanghai), a regular Beijing Pass or Shanghai Public Transportation Card, or Alipay/WeChat transit QR codes.
-  - Foreign seniors remain fully welcome to use onboard priority seating ('Care Seats') and free metro accessibility/escort services.
+  - Plan for ordinary tickets on a short visit.
+  - Check accepted payment methods at the station.
+  - Ask station staff about accessibility assistance.
 - **Pitfalls / warnings**:
-  - 即便拥有北京通—养老助残卡的本地常住老人，乘坐北京地铁亦不免费（仅免地面常规公交，且不含定制公交/旅游专线）。
+  - 北京地面公交优待不等于轨道交通免费。
   - 切勿听信“70 岁以上持护照可在上海免费坐地铁”的过时传言，该政策已于 2016 年废止。
 - **Sources**:
-  - [S1] 北京市人民政府门户网站: https://www.beijing.gov.cn/fuwu/bmfw/bmzt/ylzck/
+  - [S1] 北京市政府: https://www.beijing.gov.cn/fuwu/bmfw/bmzt/ylzck/
   - [S1] 北京市民政局官网: https://mzj.beijing.gov.cn/art/2018/11/29/art_10690_504.html
   - [S1] 上海市人民政府门户网站: https://www.shanghai.gov.cn/nw12344/20240207/007114e744bc43e7a4cfecd422837f2a.html
+  - [S1] 上海市政府: https://www.shanghai.gov.cn/nw9820/20200906/0001-9820_1120221.html
 
 ### Shanghai, Hangzhou & Suzhou Attractions (Yu Garden, Shanghai Museum, Lingyin Feilaifeng, Humble Administrator's Garden) — Foreign Senior Rules (上海、杭州、苏州核心公立景区（豫园、上海博物馆、灵隐飞来峰、拙政园）外籍长者票务实核)
 - **ID**: `senior.tickets.shanghai-hangzhou-suzhou-foreign-seniors` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -2189,23 +3982,22 @@
   - [S1] 苏州市人民政府官网: https://www.suzhou.gov.cn/szsrmzf/dstx/202508/c1b8b03346fa48c88609dfd2abc416bb.shtml
 
 ### Terracotta Warriors, Chengdu Panda Base, Huangshan & Zhangjiajie — Foreign Senior Ticket Verification (西安兵马俑、成都大熊猫基地、黄山与张家界外籍 60+/65+ 长者门票政策核实)
-- **ID**: `senior.tickets.xian-chengdu-huangshan-zhangjiajie-foreign-seniors` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `senior.tickets.xian-chengdu-huangshan-zhangjiajie-foreign-seniors` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: xian, chengdu, huangshan, zhangjiajie
-- **Summary (EN)**: Age cutoffs vary sharply across major western/central China icons: Xi'an's Terracotta Warriors offers free entry only for ages 65+ (ages 60–64 pay full 120 RMB adult fare); Chengdu Research Base of Giant Panda Breeding grants free entry to ages 60+ with original foreign passport via the dedicated Passport & Other Documents lane (reservation-exempt for seniors, though younger companions must pre-book); Huangshan and Zhangjiajie state-owned parks generally grant half-price main admission for ages 60–64 and free main admission for ages 65+ with foreign passports, excluding all cable cars, elevators, and shuttle buses.
-- **Summary (ZH)**: 四大中西部热点景区对 60–64 岁与 65+ 岁年龄线划分差异显著：西安秦始皇帝陵博物院（兵马俑）仅 65 周岁及以上免费，60–64 岁须购成人全价票（120 元）；成都大熊猫繁育研究基地（含熊猫谷）60 周岁及以上即免门票且支持外籍护照免预约走护照专用通道核验入园；黄山风景区与张家界国有核心景区普遍执行 60–64 岁首道大门票半价、65 周岁及以上免首道大门票（均支持外籍护照，但不含索道、电梯与环保车）。
+- **Summary (EN)**: The Terracotta Warriors ticket notice specifies Chinese nationals aged 65 or older for free reservations. Foreign seniors should confirm their ticket category. Chengdu Panda Base lists free entry without booking for seniors aged 60 or older with original ID. Panda Valley has separate rules. Foreign senior concessions at Huangshan and Zhangjiajie require confirmation.
+- **Summary (ZH)**: 秦始皇帝陵博物院列65周岁及以上中国籍老人免费预约，外籍长者须另核实票种。成都大熊猫繁育研究基地列60周岁及以上老人免票、免预约，凭本人证件原件核验。熊猫谷另有票务说明。黄山和张家界外籍长者优惠待核实。
 - **Actionable steps**:
-  - Terracotta Warriors: If aged 65+, reserve a free ticket on bmy.com.cn with your passport; if aged 60–64, book a standard 120 RMB adult ticket to avoid entry denial.
-  - Chengdu Panda Base: Seniors aged 60+ present their original passport at the 'Lane for Passport & Other Documents' for free entry; younger companions must still book online in advance.
-  - Huangshan: Pre-book 60–64 half-price (approx. 95 RMB peak / 75 RMB winter) or 65+ free main admission via the official Huangshan platform using your passport, and purchase full-price cable car and shuttle tickets separately.
-  - Zhangjiajie: Reserve 60–64 half-price or 65+ free main park entry with your passport and verify exact shuttle, cable-car, and Bailong Elevator fares at official ticket counters.
+  - Reserve in advance for the Terracotta Warriors. Confirm foreign ticket eligibility and bring the original ID used for booking.
+  - Seniors aged 60 or older should present original ID at Chengdu Panda Base. Companions should check their own ticket rules. See separate Panda Valley details.
+  - Confirm foreign senior discounts, booking and transport charges with Huangshan.
+  - Check those details with the specific Zhangjiajie attraction.
 - **Pitfalls / warnings**:
-  - 切勿将兵马俑（65 岁才免、60–64 岁全价）与成都熊猫基地（60 岁即免）混淆，订票前务必以护照公历出生日期精确核算周岁。
-  - 黄山实行全网分时预约且现场不售票，65 岁以上免票老人同样必须提前线上锁定 0 元预约名额。
+  - 不要把中国籍老人免票条件直接套用至外国护照。
+  - 无预约要求不等于免证件核验。
 - **Sources**:
-  - [S1] 秦始皇帝陵博物院官网: https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html
-  - [S1] 成都大熊猫繁育研究基地官网: https://m.panda.org.cn/cn/pandavalley/tickets/
-  - [S1] 成都大熊猫繁育研究基地官网: https://www.panda.org.cn/yd/service/
-  - [S1] 黄山旅游发展股份有限公司（黄山景区官网）: https://www.huangshan.com.cn/detail/ticket?id=7019&m_id=730&page=1
+  - [S1] 秦始皇帝陵博物院: https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html
+  - [S1] 成都大熊猫繁育研究基地: https://www.panda.org.cn/yd/service/
+  - [S1] 成都大熊猫繁育研究基地熊猫谷: https://m.panda.org.cn/cn/pandavalley/tickets/
 
 ### Compliant Dual-SIM Setup Playbook for China — Matching Trip Length Across Home SIM, Roaming eSIM & Local +86 SIM (外籍赴华旅客双卡合规组合实测指南：按停留天数精准搭配母国卡、合规漫游 eSIM 与本地 +86 短期卡)
 - **ID**: `telecom.community.dual-sim-best-practice-for-foreign-visitors` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
@@ -2278,22 +4070,19 @@
   - [S1] 北京市人民政府官方英文网（english.beijing.gov.cn）: https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635102.html
   - [S1] 中国铁路 12306 官网: https://kyfw.12306.cn/otn/regist/init
 
-### +86 vs. Foreign Phone Number on DiDi — Signup, Driver Messaging & Airport Pickups (+86 手机号 vs 境外手机号在滴滴出行（DiDi）注册、司机联络与机场接驾中的真实差异)
-- **ID**: `telecom.number.plus86-vs-foreign-number-didi-and-ridehailing` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### DiDi App Registration with an Overseas Phone Number (滴滴独立App境外手机号注册与上车点核实)
+- **ID**: `telecom.number.plus86-vs-foreign-number-didi-and-ridehailing` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: nationwide
-- **Summary (EN)**: DiDi is one of the most foreign-number-friendly daily apps in China: both the standalone English DiDi app and the English DiDi mini-programs inside Alipay and WeChat fully support overseas mobile numbers, foreign-card payments, and real-time auto-translated in-app driver chat. The only practical friction arises at chaotic airport or rail pickup bays where drivers habituated to calling passengers cannot dial overseas numbers—in those moments, sending your exact pillar/bay number via the auto-translated in-app chat resolves pickup smoothly.
-- **Summary (ZH)**: 滴滴出行（DiDi）是对境外手机号兼容性最高的中国日常应用之一：无论是独立英文版 DiDi App 还是支付宝/微信内嵌英文滴滴小程序，均全面支持使用境外母国手机号注册，且内置中英文文字消息自动翻译，司机可直接通过应用内聊天确认位置，无需通话即可顺畅上车。唯一轻微差异出现在部分大型机场/高铁站拥挤上客区：习惯电话确认车门号的国内司机拨打境外号可能因国际通话受限无法直拨，此时主动在 App 聊天窗发送具体立柱编号或使用虚拟号语音最为有效。
+- **Summary (EN)**: Hunan’s English guide says the DiDi Travel app supports registration with an overseas phone number and bank card. WeChat and Alipay also offer ride booking. Check account and driver contact options in each interface.
+- **Summary (ZH)**: 湖南政府英文指南介绍DiDi Travel App支持境外手机号和银行卡注册。微信和支付宝另有叫车入口。各入口的账号注册及联系司机方式请按界面核实。
 - **Actionable steps**:
-  - Use the English DiDi mini-program inside Alipay or WeChat (or the standalone international DiDi app) with your home phone number and linked foreign card.
-  - Immediately after a driver accepts your ride at an airport, train station, or busy street, send an in-app chat message (automatically translated into Chinese), e.g., 'I am at Pillar B12 wearing a red jacket. Please message here rather than calling.'
-  - When the driver asks for the 4-digit boarding confirmation code, state or show the last 4 digits of the phone number registered on your DiDi/Alipay account.
-  - Even if you hold a local +86 SIM, in-app translated text chat is often clearer than rapid Chinese voice calls for non-Chinese speakers.
+  - Register in the standalone app with an overseas phone number.
+  - Confirm pickup, destination and vehicle type.
+  - Follow the booking prompts to confirm the pickup point with the driver.
 - **Pitfalls / warnings**:
-  - 切勿因司机来电未接通就原地久等不发消息，超时司机可能判定乘客爽约取消订单并产生取消费。
-  - 核对最后 4 位手机号验证码时，若你用境外号注册支付宝内滴滴，千万不要错报酒店前台电话或临时买的新 +86 号码后四位。
+  - 不预设自动翻译、来电或尾号验证。
 - **Sources**:
-  - [S1] 北京市人民政府官方英文网（english.beijing.gov.cn）: https://english.beijing.gov.cn/livinginbeijing/transportation/202005/t20200513_1895911.html
-  - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1wzmnvj/do_tourists_need_a_local_number_for_their_trip_to/
+  - [S1] 湖南省政府: https://enghunan.gov.cn/hneng/Services/Live/Transportation/UrbanTransport/202606/t20260608_33692321.html
 
 ### +86 vs. Foreign Phone Number for Meituan, Ele.me Food Delivery & Restaurant Queuing — Real Friction & Fixes (+86 手机号 vs 境外手机号在美团/饿了么外卖下单与餐厅线上排号中的真实差异与破解)
 - **ID**: `telecom.number.plus86-vs-foreign-number-food-delivery-and-dining` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
@@ -2331,23 +4120,21 @@
   - [S1] 北京市人民政府官方英文网（12345 热点答复）: https://english.beijing.gov.cn/12345hotline/faqs/all/202506/t20250620_4117980.html
   - [S1] 故宫博物院英文官网: https://young.dpm.org.cn/en/category/279
 
-### 72-Hour Pre-Departure Compliant Telecom & Essential App Readiness Checklist for China (外籍旅客赴华登机前 72 小时合法通信与基础应用核查总清单)
-- **ID**: `telecom.prep.pre-departure-compliant-digital-checklist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Pre-travel Connectivity and App Checklist for China (外籍旅客赴华行前通信与基础应用核查清单)
+- **ID**: `telecom.prep.pre-departure-compliant-digital-checklist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: nationwide
-- **Summary (EN)**: Synthesizing official Beijing and Shanghai municipal arrival portals, completing six compliant digital checks 72 hours before departure eliminates most first-day friction in China: (1) verify carrier-unlocked status and SIM/eSIM hardware type; (2) finalize your compliant connectivity path (home roaming pass, pre-installed licensed roaming eSIM, or passport-ready airport +86 SIM); (3) register, passport-verify, and link foreign cards to both Alipay and WeChat Pay; (4) complete 12306 email signup and passport verification; (5) download offline Chinese-English translation packs; and (6) save airport Wi-Fi SSIDs plus 12367/110/120 offline.
-- **Summary (ZH)**: 结合北京与上海两市政府官方英文入境门户指引，外籍旅客在起飞前 72 小时完成六项基础数字与合规通信准备，可消除 90% 以上落地首日通信障碍：① 确认手机无运营商网络锁并核对 eSIM/物理卡槽型号；② 确定合法通信路线（母国漫游包、境外持牌漫游 eSIM 预装，或准备落地机场柜台办 +86 实体卡）；③ 用母国手机号提前注册实名支付宝与微信支付并双绑外卡；④ 在 12306 英文版完成邮箱注册与护照在线核验；⑤ 下载离线中英翻译包与城市英文地图；⑥ 保存机场免费 Wi-Fi 名称及 12367/110/120 紧急号码。
+- **Summary (EN)**: Before departure check device model, carrier lock, roaming or SIM options, payment and rail accounts, offline translation and contacts. Apple requires a supported iPhone and carrier store identity checks for mainland carrier eSIMs. Allowing 72 hours is a planning suggestion.
+- **Summary (ZH)**: 出发前核查手机型号、运营商锁、漫游或SIM方案、支付和铁路账户、离线翻译及联络资料。Apple说明中国内地运营商eSIM须使用支持的机型并到运营商门店验证身份。提前72小时是准备建议，实际开通时间因服务而异。
 - **Actionable steps**:
-  - 7 days out: set a China travel notice with your card issuers, verify your phone is unlocked, and finalize your compliant connectivity plan (pre-install and register any licensed overseas roaming eSIM 24–48 hours before flying).
-  - 3 days out: complete passport verification and foreign-card linking in both Alipay and WeChat Pay, confirm the DiDi mini-program loads, and finish 12306 email signup and passport verification.
-  - 24 hours out: download offline Chinese-English translation packs, save screenshots of your hotel's Chinese name/address and airport Wi-Fi instructions, and confirm your power bank meets airline lithium-battery marking rules.
-  - Upon landing: activate your pre-configured roaming plan—or connect to free airport Wi-Fi via passport login to submit your digital arrival card—then visit an official carrier counter in arrivals if you also want a +86 visitor SIM.
+  - Ask your bank and carrier about travel requirements and check device compatibility.
+  - Verify payment and 12306 accounts and any required authentication.
+  - Save offline translation, lodging address and contacts. Check airport Wi-Fi and airline rules.
+  - Connect using your confirmed plan. Check local carrier locations and signup requirements.
 - **Pitfalls / warnings**:
-  - 切勿把支付宝绑卡、12306 护照核验或境外漫游 eSIM 下载留到落地中国机场候机厅再仓促操作。
-  - 本指南全程仅提供完全合法合规的基础电信与公共 Wi-Fi 配置方案，不涉及任何非合规网络连接工具。
+  - 中国内地运营商eSIM与境外漫游服务分别确认。
+  - 部分境外购入的iPhone无法安装中国内地运营商eSIM。
 - **Sources**:
-  - [S1] 北京市人民政府官方英文网（english.beijing.gov.cn）: https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/getconnected/202408/t20240830_3785643.html
-  - [S1] 上海市人民政府官方英文网（Easy Shanghai）: https://english.shanghai.gov.cn/en-EasyShanghai/index.html
-  - [S1] Apple 官方技术支持文档（support.apple.com）: https://support.apple.com/en-us/123879
+  - [S1] Apple: https://support.apple.com/en-us/123879
 
 ### Licensed Home-Carrier International Roaming in China (e.g., AT&T, T-Mobile) — Compliant Connectivity & Cost Controls (境外母国持牌运营商正规国际漫游方案（如 AT&T / T-Mobile 等）合规使用与资费核查)
 - **ID**: `telecom.roaming.home-carrier-international-roaming` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -2405,20 +4192,20 @@
   - [S2] 新华网: https://www.xinhuanet.com/20250120/5ecc2eebc38a4b16a6fae69131b76fb3/c.html
 
 ### Mandatory Passport Real-Name Registration (MIIT Order No. 25) & Proper SIM Cancellation Before Leaving China (外籍护照办理境内电话卡的法定实名登记（工信部 25 号令）与离境前合规销户规则)
-- **ID**: `telecom.sim.passport-realname-registration-and-cancellation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-29
+- **ID**: `telecom.sim.passport-realname-registration-and-cancellation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-29
 - **Cities**: nationwide
-- **Summary (EN)**: Under Article 7 of MIIT's Provisions on Registration of True Identity Information of Telephone Users (Order No. 25), a valid foreign passport is a statutory ID for telecom signup, and every mainland SIM card requires in-person passport scanning and biometric verification—no anonymous or proxy activations are allowed. While dedicated short-term visitor SIMs often auto-expire, standard monthly plans must be formally closed at an official carrier hall or designated channel before leaving China to avoid ongoing charges or idle-number liabilities.
-- **Summary (ZH)**: 依据工信部《电话用户真实身份信息登记规定》（工信部令第 25 号）第 7 条，外国公民护照属于法定入网有效证件，所有在华办理的境内电话卡（无论短期游客卡或长期套餐）均须凭本人有效护照原件完成现场实名扫描与活体人脸核验，严禁代办或匿名开卡。若办理的是非自动注销类普通月租套餐，离境前务必前往运营商自有营业厅或官方指定渠道正式销户，防止持续扣费欠费或号码闲置引发安全隐患。
+- **Summary (EN)**: MIIT Order 25 requires real-name registration and accepts foreign passports. Article 6 covers authorized representatives, who must show valid IDs and provide identity details for both parties. Verify product and proxy procedures with the carrier and check renewal and cancellation terms before departure.
+- **Summary (ZH)**: 工信部第25号令要求实名登记，外国公民护照属于有效证件。第六条规定委托办理时受托人应出示双方有效证件并提供双方真实身份信息。具体套餐和代办方式向运营商核实，离境前查清续费和销户规则。
 - **Actionable steps**:
   - Clearly state at the counter that you are a short-term visitor and specifically request a prepaid visitor SIM that auto-expires without recurring monthly billing.
-  - Complete in-person passport scanning, facial verification, and contract signature, checking that your passport number and spelling are entered accurately.
+  - Ask which checks apply and verify your registered details.
   - Never lend, sell, or give away a SIM card registered under your passport—the registered holder bears legal responsibility for the line.
-  - If you signed up for a standard monthly plan, visit an official self-operated carrier service hall 1–2 days before departing China with your passport to settle the balance and obtain a formal cancellation receipt.
+  - Confirm the cancellation channel, processing time and balance settlement. Keep the receipt.
 - **Pitfalls / warnings**:
-  - 部分短期游客在市区营业厅未沟通清楚，误办了带 12 个月合约期的普通套餐，离境后持续产生月租欠费并影响日后再次赴华同运营商开户。
+  - 核实合约期限、续费和到期处理。
   - 严禁在网上购买声称“免实名认证”的非正规二手黑卡，该类卡片随时会被停机且涉嫌违法。
 - **Sources**:
-  - [S1] 中华人民共和国司法部官网: https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/201311/t20131119_145359.html
+  - [S1] 工业和信息化部: https://www.miit.gov.cn/zcfg/xxtxl/art/2013/art_bb45cac6192b4d00980734c39154f91d.html
   - [S1] 深圳市福田区人民政府官网: https://www.szft.gov.cn/bmxx/qfzhggj/gzdt/content/post_10934388.html
 
 ### Free Airport & High-Speed Rail Wi-Fi in China — Passport Photo Auth, Self-Service Kiosks & SMS Workarounds (中国主要国际机场与高铁站免费公共 Wi-Fi 实名认证：护照拍照/自助取号机与短信验证码痛点破解)

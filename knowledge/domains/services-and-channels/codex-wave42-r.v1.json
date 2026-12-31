@@ -1,0 +1,613 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave42-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r43.services_channels.birth-web",
+      "domain": "services_channels",
+      "subtopic": "出生登记",
+      "tags": [
+        "出生登记",
+        "香港出生记录申请人",
+        "网上取件"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港出生登记副本网申后怎样取",
+      "title_en": "Collecting a Hong Kong birth entry after online filing",
+      "summary_zh": "网上申请香港出生登记核证副本须由申请人亲到所选登记处领取。",
+      "summary_en": "Online applicants collect in person at the chosen registry.",
+      "applicability": {
+        "who": "香港出生记录申请人",
+        "when": "香港出生登记副本网申后怎样取",
+        "conditions": [
+          "网上申请香港出生登记核证副本须由申请人亲到所选登记处领取。"
+        ],
+        "limitations": [
+          "不能推断自动邮寄。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留确认回条或申请编号，申请日起六个月未领会取消。",
+        "「我选了哪个登记处？」"
+      ],
+      "actionable_steps_en": [
+        "Save the receipt or reference. Uncollected results are cancelled six months after application.",
+        "“Which registry did I select?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能推断自动邮寄。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "本人到指定处领",
+        "procedure": "保留编号，六个月未取取消"
+      },
+      "sources": [
+        {
+          "url": "https://www.immd.gov.hk/eng/services/birth-death/Application_for_Search_of_Birth_Records_and_Certified_Copy_of_Birth_Entry.html",
+          "publisher": "香港入境事务处",
+          "tier": "S1",
+          "excerpt": "网申本人取件，保存编号及登记处，六个月未取取消。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r43.services_channels.birth-authority",
+      "domain": "services_channels",
+      "subtopic": "授权领取",
+      "tags": [
+        "授权领取",
+        "香港出生记录申请人",
+        "书面同意"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港获授权者领取出生资料需哪些原件",
+      "title_en": "Collecting Hong Kong birth records with written consent",
+      "summary_zh": "按书面同意申请出生记录者，取件时须出示同意书原件及当事人或相关人士香港身份证或有效旅行证件副本。",
+      "summary_en": "A consent-based applicant must bring original written consent and a copy of the relevant party's HKID or valid travel document.",
+      "applicability": {
+        "who": "香港出生记录申请人",
+        "when": "香港获授权者领取出生资料需哪些原件",
+        "conditions": [
+          "按书面同意申请出生记录者，取件时须出示同意书原件及当事人或相关人士香港身份证或有效旅行证件副本。"
+        ],
+        "limitations": [
+          "不保证仅凭照片取件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带本人证件及申请编号。",
+        "「原件需要交哪一份？」"
+      ],
+      "actionable_steps_en": [
+        "Bring your own ID and reference.",
+        "“Which original do you need?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证仅凭照片取件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "同意书原件",
+        "procedure": "相关人身份证或旅行证件副本"
+      },
+      "sources": [
+        {
+          "url": "https://www.immd.gov.hk/eng/services/birth-death/Application_for_Search_of_Birth_Records_and_Certified_Copy_of_Birth_Entry.html",
+          "publisher": "香港入境事务处",
+          "tier": "S1",
+          "excerpt": "获同意者须携原同意书及当事人证件副本。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r43.services_channels.birth-post",
+      "domain": "services_channels",
+      "subtopic": "邮寄申请",
+      "tags": [
+        "邮寄申请",
+        "香港出生记录申请人",
+        "银行汇票"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "境外邮寄香港出生记录申请",
+      "title_en": "Postal birth record applications from overseas",
+      "summary_zh": "香港出生记录邮寄申请可由部门邮寄结果或核证副本。",
+      "summary_en": "Postal applications receive the result or certified copy by post.",
+      "applicability": {
+        "who": "香港出生记录申请人",
+        "when": "境外邮寄香港出生记录申请",
+        "conditions": [
+          "香港出生记录邮寄申请可由部门邮寄结果或核证副本。"
+        ],
+        "limitations": [
+          "仅邮寄途径，不承诺投递时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "境外邮寄申请可用港币银行汇票，也可等入境处联系后按统一线上方式缴费。勿寄现金，先核邮资及回邮地址。",
+        "「能确认境外邮费吗？」"
+      ],
+      "actionable_steps_en": [
+        "For overseas postal applications use a Hong Kong dollar bank draft or wait for the department’s online payment instructions. Do not post cash. Check postage and the return address.",
+        "“Can you confirm overseas postage?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅邮寄途径，不承诺投递时间。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "邮寄申请可邮寄结果",
+        "procedure": "境外用港币银行汇票"
+      },
+      "sources": [
+        {
+          "url": "https://www.immd.gov.hk/eng/services/birth-death/Application_for_Search_of_Birth_Records_and_Certified_Copy_of_Birth_Entry.html",
+          "publisher": "香港入境事务处",
+          "tier": "S1",
+          "excerpt": "邮寄结果寄回，境外申请用港币银行汇票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r43.services_channels.marriage-post",
+      "domain": "services_channels",
+      "subtopic": "婚姻记录",
+      "tags": [
+        "婚姻记录",
+        "香港婚姻记录申请人",
+        "邮政"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港婚姻查册邮寄后还要缴费吗",
+      "title_en": "Payment after a Hong Kong postal marriage search",
+      "summary_zh": "邮递申请香港婚姻查册，找到所需记录后会通知缴付结婚证书核证副本费用及适用航空邮费。",
+      "summary_en": "When a postal search finds the record the registry requests the certified copy fee and applicable airmail postage.",
+      "applicability": {
+        "who": "香港婚姻记录申请人",
+        "when": "香港婚姻查册邮寄后还要缴费吗",
+        "conditions": [
+          "邮递申请香港婚姻查册，找到所需记录后会通知缴付结婚证书核证副本费用及适用航空邮费。"
+        ],
+        "limitations": [
+          "不保证查到记录。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按通知补缴后等待邮递。",
+        "「请问现在是查册还是副本缴费？」"
+      ],
+      "actionable_steps_en": [
+        "Follow the notice for mailing.",
+        "“Is this the search fee or the copy fee?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证查到记录。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "查到后通知补缴副本费用",
+        "procedure": "适用航空邮费后寄出"
+      },
+      "sources": [
+        {
+          "url": "https://www.immd.gov.hk/eng/services/marriage/Searching_Marriage_Records_and_Certified_Copy_of_Marriage_Entry.html",
+          "publisher": "香港入境事务处",
+          "tier": "S1",
+          "excerpt": "邮寄查册找到记录后另通知缴副本费及适用邮资。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r43.services_channels.marriage-web",
+      "domain": "services_channels",
+      "subtopic": "婚姻查册",
+      "tags": [
+        "婚姻查册",
+        "香港婚姻记录申请人",
+        "网上付款"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港婚姻记录网申付款与取件",
+      "title_en": "Payment and pickup for online marriage records",
+      "summary_zh": "网上申请婚姻纪录查册费线上支付，核证副本费在指定婚姻登记处领取时支付。",
+      "summary_en": "Pay for the online search online and the copy at the selected registry when collecting.",
+      "applicability": {
+        "who": "香港婚姻记录申请人",
+        "when": "香港婚姻记录网申付款与取件",
+        "conditions": [
+          "网上申请婚姻纪录查册费线上支付，核证副本费在指定婚姻登记处领取时支付。"
+        ],
+        "limitations": [
+          "不将网上付款当作远程送达。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留确认回条或编号，申请人本人到场。自申请日起六个月内未领的结果或副本会被取消。",
+        "「我已付查册费，还需付副本费吗？」"
+      ],
+      "actionable_steps_en": [
+        "Keep the reference and attend personally. Uncollected results or copies are cancelled six months after application.",
+        "“Is the copy fee still due?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不将网上付款当作远程送达。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "查册网上付款",
+        "procedure": "副本人到所选登记处领取时付"
+      },
+      "sources": [
+        {
+          "url": "https://www.immd.gov.hk/eng/services/marriage/Searching_Marriage_Records_and_Certified_Copy_of_Marriage_Entry.html",
+          "publisher": "香港入境事务处",
+          "tier": "S1",
+          "excerpt": "网申查册费线上缴，副本在选定处领取时缴。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r43.services_channels.au-bj",
+      "domain": "services_channels",
+      "subtopic": "签名见证",
+      "tags": [
+        "签名见证",
+        "澳洲文件申请人",
+        "澳大利亚驻华使馆"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳大利亚驻北京使馆能凭复印件认证吗",
+      "title_en": "Original documents at Australia's Beijing embassy",
+      "summary_zh": "澳大利亚驻华使馆要求原件和当前姓名及签名证明，例如护照。",
+      "summary_en": "The Australian embassy requires originals and evidence of current name and signature, such as a passport.",
+      "applicability": {
+        "who": "澳洲文件申请人",
+        "when": "澳大利亚驻北京使馆能凭复印件认证吗",
+        "conditions": [
+          "澳大利亚驻华使馆要求原件和当前姓名及签名证明，例如护照。"
+        ],
+        "limitations": [
+          "不保证复印件、代办或即时服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "使馆列周一至周五14:00–15:30。紧急或无法在该时段到访时，先联系使馆约时间。",
+        "收费以人民币现金支付，金额先问使馆。",
+        "「我需要带原件到场吗？」"
+      ],
+      "actionable_steps_en": [
+        "The embassy lists Monday to Friday 14:00–15:30. Contact it for an appointment in an emergency or if these times do not work.",
+        "Confirm the fee first. Payment is in RMB cash only.",
+        "“Do I need the original?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证复印件、代办或即时服务。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "须原件",
+        "procedure": "护照等姓名及签名证明"
+      },
+      "sources": [
+        {
+          "url": "https://china.embassy.gov.au/bjng/Consular4_1.html",
+          "publisher": "澳大利亚驻华大使馆",
+          "tier": "S1",
+          "excerpt": "北京使馆列原件、姓名签名证明及无法在时段到访时联系预约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r43.services_channels.au-gz-sign",
+      "domain": "services_channels",
+      "subtopic": "见证文件",
+      "tags": [
+        "见证文件",
+        "澳洲文件申请人",
+        "广州总领馆"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州澳大利亚总领馆见证签字前先发什么",
+      "title_en": "Preparing a Guangzhou Australian notarial appointment",
+      "summary_zh": "澳大利亚驻广州总领馆要求至少提前一周发待办公证文件以确认服务。",
+      "summary_en": "Email documents to Australia's Guangzhou consulate at least a week before the appointment.",
+      "applicability": {
+        "who": "澳洲文件申请人",
+        "when": "广州澳大利亚总领馆见证签字前先发什么",
+        "conditions": [
+          "澳大利亚驻广州总领馆要求至少提前一周发待办公证文件以确认服务。"
+        ],
+        "limitations": [
+          "不保证每种文件都能见证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预约后携带显示当前姓名和签名的照片证件。",
+        "「可否确认这份文件能见证吗？」"
+      ],
+      "actionable_steps_en": [
+        "Bring photo ID with current name and signature.",
+        "“Can you confirm this service?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每种文件都能见证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "至少提前一周发文件",
+        "procedure": "带姓名和签名的照片证件"
+      },
+      "sources": [
+        {
+          "url": "https://guangzhou.china.embassy.gov.au/gzho/Notarial_Service.html",
+          "publisher": "澳大利亚驻广州总领事馆",
+          "tier": "S1",
+          "excerpt": "提前一周发文件，带显示姓名签名的照片证件，须预约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r43.services_channels.au-gz-time",
+      "domain": "services_channels",
+      "subtopic": "预约分类",
+      "tags": [
+        "预约分类",
+        "澳洲文件申请人",
+        "授权书"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳大利亚驻广州馆授权书和普通副本同一时段吗",
+      "title_en": "Power of attorney appointment times in Guangzhou",
+      "summary_zh": "澳大利亚驻广州馆普通原件核证副本列周一至五14:00–16:00。",
+      "summary_en": "Guangzhou lists ordinary certified copies Monday to Friday 14:00–16:00.",
+      "applicability": {
+        "who": "澳洲文件申请人",
+        "when": "澳大利亚驻广州馆授权书和普通副本同一时段吗",
+        "conditions": [
+          "澳大利亚驻广州馆普通原件核证副本列周一至五14:00–16:00。"
+        ],
+        "limitations": [
+          "不保证当周号源。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "两类服务均须预约，至少提前一周发文件。授权书及宣誓服务列周四13:30–16:00。",
+        "「我该预约哪一种服务？」"
+      ],
+      "actionable_steps_en": [
+        "Both services require an appointment. Email the documents at least a week ahead. Powers of attorney and oaths are listed Thursday 13:30–16:00.",
+        "“Which service should I book?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当周号源。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "授权书周四预约",
+        "procedure": "普通核证副本周一至五"
+      },
+      "sources": [
+        {
+          "url": "https://guangzhou.china.embassy.gov.au/gzho/Notarial_Service.html",
+          "publisher": "澳大利亚驻广州总领事馆",
+          "tier": "S1",
+          "excerpt": "普通核证周一至五，授权书及宣誓另列周四。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r43.services_channels.au-gz-land",
+      "domain": "services_channels",
+      "subtopic": "房产签字",
+      "tags": [
+        "房产签字",
+        "澳洲文书申请人",
+        "抵押文件"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州办理澳洲房产签字后谁负责寄回",
+      "title_en": "Sending Australian property documents after witnessing",
+      "summary_zh": "澳大利亚驻广州馆受理部分房产文件见证，须带澳方律师、持牌过户服务方或抵押方书面指示和所需份数。",
+      "summary_en": "For eligible property documents bring written instructions and copy counts from the Australian lawyer, conveyancer or mortgagee.",
+      "applicability": {
+        "who": "澳洲文书申请人",
+        "when": "广州办理澳洲房产签字后谁负责寄回",
+        "conditions": [
+          "澳大利亚驻广州馆受理部分房产文件见证，须带澳方律师、持牌过户服务方或抵押方书面指示和所需份数。"
+        ],
+        "limitations": [
+          "须预审具体文件，领馆不代寄。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "见证前勿签，办后自行寄给代表。",
+        "「这份文件要当面签吗？」"
+      ],
+      "actionable_steps_en": [
+        "Do not sign beforehand. Send completed papers to your representative yourself.",
+        "“Should I sign here?”"
+      ],
+      "pitfalls_or_warnings": [
+        "须预审具体文件，领馆不代寄。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "书面指示列份数",
+        "procedure": "不能预签，办后自行寄送"
+      },
+      "sources": [
+        {
+          "url": "https://guangzhou.china.embassy.gov.au/gzho/Notarial_Service.html",
+          "publisher": "澳大利亚驻广州总领事馆",
+          "tier": "S1",
+          "excerpt": "澳洲房产材料需书面指示，注明份数，勿预签，办后本人寄送。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r43.services_channels.au-gz-photo",
+      "domain": "services_channels",
+      "subtopic": "照片证明",
+      "tags": [
+        "照片证明",
+        "澳洲文书申请人",
+        "身份核实"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州澳大利亚领馆能证明照片是本人吗",
+      "title_en": "Photo endorsement at Australia's Guangzhou consulate",
+      "summary_zh": "澳大利亚驻广州馆要求到场出示照片身份证件，但领事人员不能在照片上证明它是申请人本人。",
+      "summary_en": "The Australian consulate requires photo ID but cannot endorse a photograph as a true likeness.",
+      "applicability": {
+        "who": "澳洲文书申请人",
+        "when": "广州澳大利亚领馆能证明照片是本人吗",
+        "conditions": [
+          "澳大利亚驻广州馆要求到场出示照片身份证件，但领事人员不能在照片上证明它是申请人本人。"
+        ],
+        "limitations": [
+          "不推断其他机构权限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向要求证明的机构核对可接受的签署人。",
+        "「谁可以为我的照片作证明？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the requesting organisation about acceptable witnesses.",
+        "“Who can endorse the photograph?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断其他机构权限。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "须照片证件核验",
+        "procedure": "领馆不能证明照片是本人"
+      },
+      "sources": [
+        {
+          "url": "https://guangzhou.china.embassy.gov.au/gzho/Notarial_Service.html",
+          "publisher": "澳大利亚驻广州总领事馆",
+          "tier": "S1",
+          "excerpt": "领馆不能证明照片为本人，见证须出示照片身份证件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

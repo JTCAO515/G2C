@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave217-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t217.transport.beiji_station",
+      "domain": "transport",
+      "subtopic": "arrival_connections",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "漠河站下车去北极村，火车站是始发站吗",
+      "title_en": "Mohe railway station to Beiji Village",
+      "summary_zh": "漠河市2023年客运表把漠河列为北极村方向始发地，火车站和前哨列为途经站。市政府景区介绍称北极村距漠河市区约77公里。",
+      "summary_en": "Mohe’s 2023 coach table shows Mohe as the origin and the railway station and Qianshao as intermediate stops. The municipal guide places Beiji Village about 77 km from town.",
+      "applicability": {
+        "who": "漠河站旅客",
+        "when": "漠河站下车去北极村，火车站是始发站吗",
+        "conditions": [
+          "漠河市2023年客运表把漠河列为北极村方向始发地，火车站和前哨列为途经站"
+        ],
+        "limitations": [
+          "旧表不证明当前站点和发车时间，不能按始发时刻在中途站候车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在车站问清当日是否仍停火车站及上车位置",
+        "若不经火车站，先问实际始发点再安排接驳"
+      ],
+      "actionable_steps_en": [
+        "Ask whether today’s coach still stops at the railway station and where to board",
+        "If it skips the station, confirm the departure point before arranging a transfer"
+      ],
+      "pitfalls_or_warnings": [
+        "旧表不证明当前站点和发车时间，不能按始发时刻在中途站候车"
+      ],
+      "structured_facts": {
+        "scope": "漠河市2023年客运表把漠河列为北极村方向始发地，火车站和前哨列为途经站",
+        "rule": "市政府景区介绍称北极村距漠河市区约77公里",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://mohe.gov.cn/mohe/c101276/202307/c13_215786.shtml",
+          "publisher": "漠河市人民政府",
+          "tier": "S1",
+          "excerpt": "漠河市2023年客运表把漠河列为北极村方向始发地，火车站和前哨列为途经站。"
+        },
+        {
+          "url": "https://www.mohe.gov.cn/mohe/c101210/202309/c13_258538.shtml",
+          "publisher": "漠河市人民政府",
+          "tier": "S1",
+          "excerpt": "市政府景区介绍称北极村距漠河市区约77公里。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "漠河站",
+        "北极村",
+        "Beiji Village"
+      ]
+    },
+    {
+      "id": "cdx_t217.transport.gulian_air",
+      "domain": "transport",
+      "subtopic": "arrival_connections",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "漠河古莲机场和古莲班车终点有何区别",
+      "title_en": "Mohe Gulian Airport versus the Gulian bus terminus",
+      "summary_zh": "漠河市通航报道将漠河机场称为漠河古莲机场。市政府2023年客运表把漠河至古莲的飞机场列为途经站，古莲才是终点。",
+      "summary_en": "The city calls its airport Mohe Gulian Airport. Its 2023 coach table shows the airport as an intermediate stop on the route to Gulian, not the terminus.",
+      "applicability": {
+        "who": "漠河古莲机场旅客",
+        "when": "漠河古莲机场和古莲班车终点有何区别",
+        "conditions": [
+          "漠河市通航报道将漠河机场称为漠河古莲机场"
+        ],
+        "limitations": [
+          "旧表只用于辨别站名，不能据此承诺现有班车、机场专线或候机楼停靠"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去机场时问当日古莲方向班车是否停候机楼",
+        "让司机明确机场下车点，再按航班时间安排"
+      ],
+      "actionable_steps_en": [
+        "Confirm whether today’s Gulian coach stops at the terminal",
+        "Ask where to get off and plan around your flight"
+      ],
+      "pitfalls_or_warnings": [
+        "旧表只用于辨别站名，不能据此承诺现有班车、机场专线或候机楼停靠"
+      ],
+      "structured_facts": {
+        "scope": "漠河市通航报道将漠河机场称为漠河古莲机场",
+        "rule": "市政府2023年客运表把漠河至古莲的飞机场列为途经站，古莲才是终点",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mohe.gov.cn/mohe/c101071/202307/c13_144991.shtml",
+          "publisher": "漠河市人民政府",
+          "tier": "S1",
+          "excerpt": "漠河市通航报道将漠河机场称为漠河古莲机场。"
+        },
+        {
+          "url": "https://mohe.gov.cn/mohe/c101276/202307/c13_215786.shtml",
+          "publisher": "漠河市人民政府",
+          "tier": "S1",
+          "excerpt": "市政府2023年客运表把漠河至古莲的飞机场列为途经站，古莲才是终点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "漠河古莲机场",
+        "古莲镇",
+        "Mohe Gulian Airport"
+      ]
+    },
+    {
+      "id": "cdx_t217.transport.villages",
+      "domain": "transport",
+      "subtopic": "arrival_connections",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北极镇酒店写北红村，能在北极村下车吗",
+      "title_en": "Beihong and Beiji are separate villages in Beiji Town",
+      "summary_zh": "漠河市行政区划将北极村和北红村分列为北极镇下辖村。大兴安岭行程示例把北极村、北红村和龙江第一湾列作依次到访的不同地点。",
+      "summary_en": "Mohe lists Beiji and Beihong as distinct villages in Beiji Town. The regional itinerary lists Beiji Village, Beihong Village and the First Bend of the Heilongjiang as separate stops.",
+      "applicability": {
+        "who": "北极镇旅客",
+        "when": "北极镇酒店写北红村，能在北极村下车吗",
+        "conditions": [
+          "漠河市行政区划将北极村和北红村分列为北极镇下辖村"
+        ],
+        "limitations": [
+          "行政归属和推荐行程不能证明有直达班车或步行可达"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向住宿方索取具体村名和接车位置",
+        "另问北红村至龙江第一湾的交通"
+      ],
+      "actionable_steps_en": [
+        "Ask your host for the village name and pickup point",
+        "Check onward transport from Beihong to the river bend separately"
+      ],
+      "pitfalls_or_warnings": [
+        "行政归属和推荐行程不能证明有直达班车或步行可达"
+      ],
+      "structured_facts": {
+        "scope": "漠河市行政区划将北极村和北红村分列为北极镇下辖村",
+        "rule": "大兴安岭行程示例把北极村、北红村和龙江第一湾列作依次到访的不同地点",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://mohe.gov.cn/mohe/c101220/list_lmtt.shtml",
+          "publisher": "漠河市人民政府",
+          "tier": "S1",
+          "excerpt": "漠河市行政区划将北极村和北红村分列为北极镇下辖村。"
+        },
+        {
+          "url": "https://dxal.gov.cn/dxal/c100144/202408/c13_291133.shtml",
+          "publisher": "大兴安岭地区行政公署",
+          "tier": "S1",
+          "excerpt": "大兴安岭行程示例把北极村、北红村和龙江第一湾列作依次到访的不同地点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "北极镇",
+        "北红村",
+        "北极村",
+        "Beihong Village"
+      ]
+    }
+  ]
+}

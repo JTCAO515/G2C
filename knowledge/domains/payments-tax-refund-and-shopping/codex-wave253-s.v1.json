@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave253-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s253.payments_tax_shopping.tour-jurisdiction",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_tour_jurisdiction",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "旅游纠纷需要马上制止时由哪里处理",
+      "title_en": "Where to file an urgent tourism complaint",
+      "summary_zh": "旅游投诉处理办法规定，一般由经营者住所地、合同签订地或纠纷发生地的县级以上机构管辖。需要立即制止或纠正损害时，由纠纷发生地处理。",
+      "summary_en": "Tourism complaints normally fall under the operator’s home, contract or dispute location. When immediate intervention is needed, the authority where the dispute occurs handles it.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "旅游经营者纠纷"
+        ],
+        "limitations": [
+          "不承诺立案或立即退款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明事发地点及正在发生的损害。"
+      ],
+      "actionable_steps_en": [
+        "Describe the location and ongoing harm."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺立案或立即退款"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "旅游经营者纠纷",
+        "details": [
+          "紧急制止由纠纷发生地处理",
+          "一般可按经营者住所地、签约地或事发地"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://zwgk.mct.gov.cn/zfxxgkml/zcfg/bmgz/202602/t20260211_964700.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "旅游投诉处理办法规定，一般由经营者住所地、合同签订地或纠纷发生地的县级以上机构管辖。需要立即制止或纠正损害时，由纠纷发生地处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "旅游纠纷需要马上制止时由哪里处理",
+        "Where to file an urgent tourism complaint"
+      ]
+    },
+    {
+      "id": "cdx_s253.payments_tax_shopping.language-line",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_language_line",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海政务热线俄语投诉时段",
+      "title_en": "Shanghai hotline language access",
+      "summary_zh": "上海政府英文热线页列12345全天服务，中文之外提供18种外语，包括俄语和法语。",
+      "summary_en": "Shanghai lists its public service hotline as available around the clock in Chinese and 18 other languages, including Russian and French.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "上海非紧急政务投诉"
+        ],
+        "limitations": [
+          "不保证即时解决或特定接线员"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明纠纷事实并询问受理部门。"
+      ],
+      "actionable_steps_en": [
+        "Describe the issue and ask which office handles it."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证即时解决或特定接线员"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "上海非紧急政务投诉",
+        "details": [
+          "上海12345全天服务",
+          "俄语在列"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en/20231223/7b8359d283634bd99b4e7a2c5a89314c.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "上海政府英文热线页列12345全天服务，中文之外提供18种外语，包括俄语和法语。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "上海政务热线俄语投诉时段",
+        "Shanghai hotline language access"
+      ]
+    }
+  ]
+}

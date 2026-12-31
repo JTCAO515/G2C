@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave229-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f229.accessibility_senior_solo.langde-learning",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "langde_learning",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "郎德上寨",
+        "Langde Upper Village"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "郎德上寨｜亲子科普与非遗街",
+      "title_en": "Langde Upper Village · Family learning stops",
+      "summary_zh": "文旅部路线列郎德上寨非遗街和郎德研学基地，后者为贵州省科普教育基地。亲子散客出发前先核是否接待个人。",
+      "summary_en": "The tourism guide lists a heritage street and the Langde learning centre, a provincial science education base. Ask about individual family visits.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "郎德上寨｜亲子科普与非遗街",
+          "郎德上寨列非遗街及研学基地"
+        ],
+        "limitations": [
+          "不承诺当天有课程或儿童免票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "研学基地今天接待家庭散客吗？",
+        "不承诺当天有课程或儿童免票。"
+      ],
+      "actionable_steps_en": [
+        "Does the learning centre accept individual families today?",
+        "Show staff in Chinese: \"研学基地今天接待家庭散客吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺当天有课程或儿童免票。"
+      ],
+      "structured_facts": {
+        "scope": "郎德上寨｜亲子科普与非遗街",
+        "details": [
+          "郎德上寨列非遗街及研学基地",
+          "家庭散客能否参加另核"
+        ],
+        "show_staff_zh": "研学基地今天接待家庭散客吗？",
+        "staff_question_en": "Does the learning centre accept individual families today?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xczgshsh2023/syxj/detail_shi/3823.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "郎德研学基地，贵州省科普教育基地。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f229.accessibility_senior_solo.zhenyuan-banks",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "zhenyuan_banks",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "镇远古城",
+        "Zhenyuan Old Town"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "镇远古城｜两岸分开会合",
+      "title_en": "Zhenyuan Old Town · Meeting across the river",
+      "summary_zh": "㵲阳河将镇远古城分开，北岸为旧府城，南岸为旧卫城。带行动不便家人出行可先核会合点所在河岸。",
+      "summary_en": "The Wuyang River separates the old prefectural town on the north bank from the former garrison town on the south. Confirm the bank before arranging a meeting point.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "镇远古城｜两岸分开会合",
+          "旧府城在北岸"
+        ],
+        "limitations": [
+          "未核桥面、坡道及具体无障碍路线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "旧府城在河的哪一边？",
+        "未核桥面、坡道及具体无障碍路线。"
+      ],
+      "actionable_steps_en": [
+        "Which bank is the old prefectural town on?",
+        "Show staff in Chinese: \"旧府城在河的哪一边？\""
+      ],
+      "pitfalls_or_warnings": [
+        "未核桥面、坡道及具体无障碍路线。"
+      ],
+      "structured_facts": {
+        "scope": "镇远古城｜两岸分开会合",
+        "details": [
+          "旧府城在北岸",
+          "旧卫城在南岸，通行路线另核"
+        ],
+        "show_staff_zh": "旧府城在河的哪一边？",
+        "staff_question_en": "Which bank is the old prefectural town on?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_xcygj/guizhou/detail/7184.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "北岸为旧府城，南岸为旧卫城。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f229.accessibility_senior_solo.craft-workshop",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "craft_workshop",
+      "cities": [
+        "kaili"
+      ],
+      "tags": [
+        "凯里（黔东南）",
+        "Kaili (Qiandongnan)",
+        "黔东南",
+        "Qiandongnan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "黔东南｜儿童染布与银饰制作展示",
+      "title_en": "Qiandongnan · Fabric dyeing and silversmithing",
+      "summary_zh": "2026年4月黔东南研学报道列儿童为白布染出蓝色花纹、观看银匠制作。向具体工坊询问是否可做蜡染及儿童参与条件。",
+      "summary_en": "An April 2026 report describes children dyeing fabric and watching silversmiths in Qiandongnan. Ask the workshop whether children can try batik and how to book.",
+      "applicability": {
+        "who": "在凯里（黔东南）安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "黔东南｜儿童染布与银饰制作展示",
+          "报道有儿童染布与观看银饰制作"
+        ],
+        "limitations": [
+          "活动报道只证实儿童染布及观摩，不能推定任何村寨均有蜡染课程。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "孩子可以亲手做蜡染吗？",
+        "活动报道只证实儿童染布及观摩，不能推定任何村寨均有蜡染课程。"
+      ],
+      "actionable_steps_en": [
+        "Can children try batik here?",
+        "Ask which workshops accept children, whether booking is required and what they can try."
+      ],
+      "pitfalls_or_warnings": [
+        "活动报道只证实儿童染布及观摩，不能推定任何村寨均有蜡染课程。"
+      ],
+      "structured_facts": {
+        "scope": "黔东南｜儿童染布与银饰制作展示",
+        "details": [
+          "报道有儿童染布与观看银饰制作",
+          "各工坊参与条件分别核实"
+        ],
+        "show_staff_zh": "孩子可以亲手做蜡染吗？",
+        "staff_question_en": "Can children try batik here?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://yp.gov.cn/contents/2026/04/09/receive-092cb32a-701c-4597-b3b6-40ece353d4ef.html",
+          "publisher": "玉屏县政府门户网",
+          "excerpt": "蜡染、苗绣、银饰在村落、工坊、研学基地中触手可及。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

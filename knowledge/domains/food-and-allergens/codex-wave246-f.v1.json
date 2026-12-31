@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave246-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f246.food_and_allergens.ipanema",
+      "domain": "food_and_allergens",
+      "subtopic": "ipanema",
+      "cities": [
+        "hangzhou"
+      ],
+      "tags": [
+        "杭州",
+        "Hangzhou",
+        "杭州西子湖四季",
+        "Hangzhou West Lake"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "杭州西子湖四季｜Ipanema无酒精调饮栏",
+      "title_en": "Hangzhou West Lake · Ipanema mocktail",
+      "summary_zh": "杭州西子湖四季酒店客房饮品单把Ipanema放在Mocktails栏，列橙、百香果、菠萝和焦糖。严格避酒时问焦糖调味和现场配方。",
+      "summary_en": "The Four Seasons Hangzhou at West Lake room menu lists Ipanema under mocktails with orange, passion fruit, pineapple and caramel. Check the flavouring and recipe if avoiding alcohol strictly.",
+      "applicability": {
+        "who": "在杭州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "杭州西子湖四季｜Ipanema无酒精调饮栏",
+          "Ipanema列于Mocktails栏"
+        ],
+        "limitations": [
+          "菜单没有列调味料完整成分或酒精检测结果。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这杯有含酒精的香料或糖浆吗？",
+        "菜单没有列调味料完整成分或酒精检测结果。"
+      ],
+      "actionable_steps_en": [
+        "Does this drink use any alcohol-based flavourings or syrups?",
+        "Show staff in Chinese: \"这杯有含酒精的香料或糖浆吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "菜单没有列调味料完整成分或酒精检测结果。"
+      ],
+      "structured_facts": {
+        "scope": "杭州西子湖四季｜Ipanema无酒精调饮栏",
+        "details": [
+          "Ipanema列于Mocktails栏",
+          "列橙、百香果、菠萝和焦糖，调味另核"
+        ],
+        "show_staff_zh": "这杯有含酒精的香料或糖浆吗？",
+        "staff_question_en": "Does this drink use any alcohol-based flavourings or syrups?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhou/dining/in_room_dining/in_room_dining/in-room-beverages-menu/",
+          "publisher": "杭州西子湖四季酒店",
+          "excerpt": "Ipanema Orange, Passion Fruit, Pineapple, Caramel",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f246.food_and_allergens.aperitif-na",
+      "domain": "food_and_allergens",
+      "subtopic": "aperitif_na",
+      "cities": [
+        "hangzhou"
+      ],
+      "tags": [
+        "杭州",
+        "Hangzhou",
+        "杭州西子湖四季",
+        "Hangzhou West Lake"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "杭州西子湖四季｜开胃饮品的NA标记",
+      "title_en": "Hangzhou West Lake · NA on the aperitif list",
+      "summary_zh": "客房饮品单的按杯开胃饮品中，BLÅ标NA，菜单释义为无酒精；同栏Negroni列金酒、金巴利和甜味美思。按单品标记点单。",
+      "summary_en": "The in-room aperitif list marks BLÅ as NA, defined as non-alcoholic. The Negroni in the same section lists gin, Campari and sweet vermouth. Check the individual drink.",
+      "applicability": {
+        "who": "在杭州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "杭州西子湖四季｜开胃饮品的NA标记",
+          "BLÅ标NA，释义无酒精"
+        ],
+        "limitations": [
+          "仅限这份客房菜单，不能把整栏理解成无酒精。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请给我标NA的BLÅ，能确认这杯的成分吗？",
+        "仅限这份客房菜单，不能把整栏理解成无酒精。"
+      ],
+      "actionable_steps_en": [
+        "I’d like the BLÅ marked NA. Can you confirm the ingredients?",
+        "Show staff in Chinese: \"请给我标NA的BLÅ，能确认这杯的成分吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅限这份客房菜单，不能把整栏理解成无酒精。"
+      ],
+      "structured_facts": {
+        "scope": "杭州西子湖四季｜开胃饮品的NA标记",
+        "details": [
+          "BLÅ标NA，释义无酒精",
+          "尼格罗尼列金酒等酒类"
+        ],
+        "show_staff_zh": "请给我标NA的BLÅ，能确认这杯的成分吗？",
+        "staff_question_en": "I’d like the BLÅ marked NA. Can you confirm the ingredients?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhou/dining/in_room_dining/in_room_dining/in-room-beverages-menu/",
+          "publisher": "杭州西子湖四季酒店",
+          "excerpt": "BLÅ (NA) Jasmine and White Tea or Copenhagen",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

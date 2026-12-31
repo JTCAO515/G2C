@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "codex-wave233-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t233.winter_ski_and_outdoor.ice_warning",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "winter_activities",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "北极村冰上活动与天然江面的边界",
+      "title_en": "Ice activities versus the frozen river at Beiji Village",
+      "summary_zh": "漠河北极镇2026年12月检查要求冰上经营者巡查冰面、设置警示并提醒游客。漠河市旅游须知指出北极村处于边境区，冬季结冰江面有误越境风险。",
+      "summary_en": "Beiji Town’s December 2026 inspection calls for ice checks, warning signs and visitor guidance at commercial venues. Mohe’s visitor notice warns that the frozen river near Beiji Village is a border area.",
+      "applicability": {
+        "who": "北极镇旅客",
+        "when": "北极村冰上活动与天然江面的边界",
+        "conditions": [
+          "漠河北极镇2026年12月检查要求冰上经营者巡查冰面、设置警示并提醒游客"
+        ],
+        "limitations": [
+          "营业点检查不证明江面开放或任何地点安全，也不代判边境许可"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向经营方核实是否开放及活动边界",
+        "遵守现场警示，勿自行走上江面"
+      ],
+      "actionable_steps_en": [
+        "Confirm opening and activity boundaries with the operator",
+        "Follow warnings and stay off the river outside the designated venue"
+      ],
+      "pitfalls_or_warnings": [
+        "营业点检查不证明江面开放或任何地点安全，也不代判边境许可"
+      ],
+      "structured_facts": {
+        "scope": "漠河北极镇2026年12月检查要求冰上经营者巡查冰面、设置警示并提醒游客",
+        "rule": "漠河市旅游须知指出北极村处于边境区，冬季结冰江面有误越境风险",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://mohe.gov.cn/mohe/c101157/202612/c13_350584.shtml",
+          "publisher": "漠河市人民政府",
+          "tier": "S1",
+          "excerpt": "漠河北极镇2026年12月检查要求冰上经营者巡查冰面、设置警示并提醒游客。"
+        },
+        {
+          "url": "https://www.mohe.gov.cn/mohe/c101206/202307/c13_213580.shtml",
+          "publisher": "漠河市文旅局",
+          "tier": "S1",
+          "excerpt": "漠河市旅游须知指出北极村处于边境区，冬季结冰江面有误越境风险。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "北极镇",
+        "北极村",
+        "冰上活动"
+      ]
+    },
+    {
+      "id": "cdx_t233.winter_ski_and_outdoor.aurora_dome",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "winter_activities",
+      "cities": [
+        "mohe"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "漠河北极村的球幕极光和实地观测怎么区分",
+      "title_en": "Dome projection or real aurora in Beiji Village",
+      "summary_zh": "漠河市介绍北极村神鹿极光馆球幕影院使用投影设备呈现极光影像。黑龙江省景区介绍另将北极村列为自然极光观测地。",
+      "summary_en": "The Shenlu Aurora Hall in Beiji Village uses projectors for its dome show. Heilongjiang’s destination guide separately describes Beiji Village as a place for natural aurora viewing.",
+      "applicability": {
+        "who": "神鹿极光馆旅客",
+        "when": "漠河北极村的球幕极光和实地观测怎么区分",
+        "conditions": [
+          "漠河市介绍北极村神鹿极光馆球幕影院使用投影设备呈现极光影像"
+        ],
+        "limitations": [
+          "球幕影像不能证明当晚有自然极光，不承诺场次和能见度"
+        ]
+      },
+      "actionable_steps_zh": [
+        "订票前确认是否仅为球幕影片",
+        "户外观测另看当日天气和临场安排"
+      ],
+      "actionable_steps_en": [
+        "Check whether your ticket covers only the dome film",
+        "Check local weather and outdoor arrangements separately"
+      ],
+      "pitfalls_or_warnings": [
+        "球幕影像不能证明当晚有自然极光，不承诺场次和能见度"
+      ],
+      "structured_facts": {
+        "scope": "漠河市介绍北极村神鹿极光馆球幕影院使用投影设备呈现极光影像",
+        "rule": "黑龙江省景区介绍另将北极村列为自然极光观测地",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://mohe.gov.cn/mohe/c101071/202506/c13_313834.shtml",
+          "publisher": "漠河市人民政府",
+          "tier": "S1",
+          "excerpt": "漠河市介绍北极村神鹿极光馆球幕影院使用投影设备呈现极光影像。"
+        },
+        {
+          "url": "https://hlj.gov.cn/hlj/c108519/202503/c00_31464405.shtml",
+          "publisher": "黑龙江省人民政府",
+          "tier": "S1",
+          "excerpt": "黑龙江省景区介绍另将北极村列为自然极光观测地。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "神鹿极光馆",
+        "北极村",
+        "球幕影院"
+      ]
+    }
+  ]
+}

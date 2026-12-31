@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "domain": "transit_hubs_240h",
+  "pack_id": "codex-wave237-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t237.transit_hubs_240h.mu_3u_pvg",
+      "domain": "transit_hubs_240h",
+      "subtopic": "international_domestic",
+      "cities": [
+        "shanghai",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "澳新经浦东转川航去成都，哪些出发地列入直挂",
+      "title_en": "Eastern to Sichuan Airlines via Pudong",
+      "summary_zh": "东航2026年6月1日起列悉尼、墨尔本、布里斯班、奥克兰始发，东航或上航经浦东转川航至成都天府或双流。指定联程票可始发地一次值机并直挂终点，在浦东按中转指引配合海关监管。",
+      "summary_en": "From 1 June 2026, Eastern lists designated connections from Sydney, Melbourne, Brisbane and Auckland via Pudong to either Chengdu airport. Through tickets pairing Eastern or Shanghai Airlines with Sichuan Airlines allow one check-in and through baggage. Follow transfer and customs instructions.",
+      "applicability": {
+        "who": "上海浦东旅客",
+        "when": "澳新经浦东转川航去成都，哪些出发地列入直挂",
+        "conditions": [
+          "东航2026年6月1日起列悉尼、墨尔本、布里斯班、奥克兰始发，东航或上航经浦东转川航至成都天府或双流"
+        ],
+        "limitations": [
+          "不推定其他始发地或分开票也有直挂"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认属于指定联程",
+        "核对行李牌终点和续程登机牌"
+      ],
+      "actionable_steps_en": [
+        "Confirm eligibility",
+        "Check the bag tag and onward boarding pass"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定其他始发地或分开票也有直挂"
+      ],
+      "structured_facts": {
+        "scope": "东航2026年6月1日起列悉尼、墨尔本、布里斯班、奥克兰始发，东航或上航经浦东转川航至成都天府或双流",
+        "rule": "指定联程票可始发地一次值机并直挂终点，在浦东按中转指引配合海关监管",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/chinaeasternnewstest/202606/t20260601_29989.html",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "东航2026年6月1日起列悉尼、墨尔本、布里斯班、奥克兰始发，东航或上航经浦东转川航至成都天府或双流。指定联程票可始发地一次值机并直挂终点，在浦东按中转指引配合海关监管。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "上海浦东",
+        "四川航空",
+        "东航"
+      ]
+    },
+    {
+      "id": "cdx_t237.transit_hubs_240h.mu_ho_pvg",
+      "domain": "transit_hubs_240h",
+      "subtopic": "international_domestic",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "温哥华经浦东转吉祥到兰州是否列入扩容",
+      "title_en": "Vancouver to Lanzhou via Pudong on Eastern and Juneyao",
+      "summary_zh": "东航2026年6月16日起的浦东扩容公告列兰州与温哥华双向行程。两段分别乘东航或上航与吉祥航空的联程旅客可在始发地一次值机和直挂终点。",
+      "summary_en": "The June 2026 expansion lists Vancouver and Lanzhou both ways. Eligible itineraries pairing Eastern or Shanghai Airlines with Juneyao allow check-in and baggage tagging to the final stop at origin.",
+      "applicability": {
+        "who": "上海浦东旅客",
+        "when": "温哥华经浦东转吉祥到兰州是否列入扩容",
+        "conditions": [
+          "东航2026年6月16日起的浦东扩容公告列兰州与温哥华双向行程"
+        ],
+        "limitations": [
+          "不能把指定组合外推到所有国内站或免除入境检查"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在温哥华核对两段值机和行李牌",
+        "抵达浦东按中转标识走"
+      ],
+      "actionable_steps_en": [
+        "Check both boarding passes and the bag tag in Vancouver",
+        "Follow transfer signs at Pudong"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把指定组合外推到所有国内站或免除入境检查"
+      ],
+      "structured_facts": {
+        "scope": "东航2026年6月16日起的浦东扩容公告列兰州与温哥华双向行程",
+        "rule": "两段分别乘东航或上航与吉祥航空的联程旅客可在始发地一次值机和直挂终点",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/chinaeasternnewstest/202606/t20260618_30045.html",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "东航2026年6月16日起的浦东扩容公告列兰州与温哥华双向行程。两段分别乘东航或上航与吉祥航空的联程旅客可在始发地一次值机和直挂终点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "上海浦东",
+        "吉祥航空",
+        "联程"
+      ]
+    },
+    {
+      "id": "cdx_t237.transit_hubs_240h.cz_can",
+      "domain": "transit_hubs_240h",
+      "subtopic": "international_domestic",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "广州南航国际转国内，直挂后还要等什么",
+      "title_en": "China Southern baggage clearance in Guangzhou",
+      "summary_zh": "南航广州国际转国内说明要求已有续程登机牌和行李牌，入境后联系中转人员再确认托运行李通关。英文指南列在海关指定中转区域等工作人员处理行李查验，完成后再继续。",
+      "summary_en": "China Southern requires an onward boarding pass and bag tag for hands-free transfer. After immigration, contact staff and wait at the designated customs area for baggage clearance.",
+      "applicability": {
+        "who": "广州白云旅客",
+        "when": "广州南航国际转国内，直挂后还要等什么",
+        "conditions": [
+          "南航广州国际转国内说明要求已有续程登机牌和行李牌，入境后联系中转人员再确认托运行李通关"
+        ],
+        "limitations": [
+          "直挂不代表免查验或免入境手续"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示行李牌和续程登机牌",
+        "向中转人员确认放行后再走"
+      ],
+      "actionable_steps_en": [
+        "Show the bag tag and boarding pass",
+        "Wait for confirmation of clearance"
+      ],
+      "pitfalls_or_warnings": [
+        "直挂不代表免查验或免入境手续"
+      ],
+      "structured_facts": {
+        "scope": "南航广州国际转国内说明要求已有续程登机牌和行李牌，入境后联系中转人员再确认托运行李通关",
+        "rule": "英文指南列在海关指定中转区域等工作人员处理行李查验，完成后再继续",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://csair.com/sg/zh/tourguide/airport_service/transfers/flightsTwo_hub/chengnuo/",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航广州国际转国内说明要求已有续程登机牌和行李牌，入境后联系中转人员再确认托运行李通关。"
+        },
+        {
+          "url": "https://www.csair.com/newh5/en/tourguide/transit_flow/flightsTwo_hub/luggage_transport/",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "英文指南列在海关指定中转区域等工作人员处理行李查验，完成后再继续。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "广州白云",
+        "南航",
+        "通关再确认"
+      ]
+    }
+  ]
+}

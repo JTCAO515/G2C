@@ -166,45 +166,40 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "珠三角高频商贸验厂轨道走廊：广深港高铁 + 大湾区“四线贯通”公交化城际（广州–佛山–东莞–深圳）",
-      "title_en": "Pearl River Delta Sourcing Rail Corridor: GZ–SZ HSR & GBA Metro-Style Intercity (Guangzhou–Foshan–Dongguan–Shenzhen)",
-      "summary_zh": "珠三角制造业核心带已形成高度密集的高铁+城际“公交化”商贸走廊，使境外买家能以广州或深圳为基地在数日内密集走访四城工厂：（1）广深港高铁高速串联广州南 <-> 虎门（东莞电子/服装/五金/玩具带，约15–20分钟）<-> 深圳北（最快约29–35分钟）<-> 福田（最快约45分钟）；（2）2024年5月26日开通“四线贯通”（广佛南环、佛莞城际衔接佛肇、莞惠，全长258公里39站）并叠加2025年9月29日开通的广州东环/琶莲城际，实现番禺（广州南）/琶洲30分钟直达佛山与东莞中心城区，且支持羊城通/岭南通/交通一卡通随到随走免提前抢票。",
-      "summary_en": "The Pearl River Delta manufacturing belt operates a dense HSR + metro-style intercity rail grid ideal for multi-city factory tours: (1) the Guangzhou–Shenzhen–Hong Kong HSR links Guangzhou South <-> Humen/Dongguan (~15–20 min) <-> Shenzhen North (as fast as ~29–35 min) <-> Futian (~45 min); and (2) the 258km, 39-station GBA Four-Line Intercity network (opened May 26, 2024, linking Zhaoqing–Foshan–Guangzhou–Dongguan–Huizhou) plus the Guangzhou East Ring & Palian Intercity lines (opened Sept 29, 2025) run metro-style 'tap-and-go' trains linking Panyu/Pazhou to Foshan and Dongguan urban cores in ~30 minutes.",
+      "title_zh": "珠三角验厂交通：广东城际四线贯通与广深港高铁",
+      "title_en": "Pearl River Delta Rail Travel: Guangdong Intercity and Guangzhou–Shenzhen–Hong Kong HSR",
+      "summary_zh": "广东城际四线贯通于2024年5月26日开通，开通时为258公里、39站，连接肇庆、佛山、广州、东莞和惠州。前往深圳须另查广深港高铁等线路。广州长隆至佛山西、西平西的快车约30分钟为开通前测算，实际以班次为准。",
+      "summary_en": "The Guangdong four-line intercity service opened on 26 May 2024 with 39 stations over 258 km linking Zhaoqing, Foshan, Guangzhou, Dongguan and Huizhou. Check separate services to Shenzhen, including the Guangzhou–Shenzhen–Hong Kong HSR. The 30-minute estimate from Guangzhou Chimelong to Foshan West or Xiping West was a pre-opening estimate for express trains.",
       "applicability": {
         "who": "在广交会间隙或专项考察期间往返广州、佛山（家具/陶瓷/家电）、东莞（消费电子/模具/玩具/服装）与深圳（硬件研发/华强北）验厂的境外采购商",
-        "when": "全年常规高频开行（广交会期间及周五晚/周日下午高铁票紧张，广深港高铁建议提前通过铁路12306锁定）",
+        "when": "行前核对实际班次和停站",
         "conditions": [
-          "广深港高铁（G/D字头国铁）须持护照原件在官方铁路12306（www.12306.cn）实名购票刷证进站",
-          "广东城际“四线贯通”及广州东环/琶莲城际除12306购票外，亦支持全国交通一卡通、羊城通、岭南通及实名开通的广州地铁城际乘车码免预约刷码随到随走"
+          "广深港高铁和广东城际分别查询购票要求。",
+          "广东城际另有多元支付方式，须先核实证件实名验证。"
         ],
         "limitations": [
-          "珠三角众多制造工厂位于镇街工业区（如顺德龙江/北滘、东莞长安/虎门/塘厦/松山湖、深圳宝安/龙华/坪山），高铁/城际下站后仍须预留25–45分钟网约车或工厂接驳车程"
+          "下站后另查工厂接驳。"
         ]
       },
       "actionable_steps_zh": [
-        "按产业带方向高效串联行程：例——Day 1 广州（琶洲/中大/白马）-> Day 2 乘大湾区城际或广佛地铁赴佛山（乐从家具/禅城陶瓷/顺德家电）-> Day 3 乘广深港高铁或佛莞城际赴东莞（虎门站/西平西站走访长安、松山湖电子模具与玩具厂）-> Day 4 乘高铁17–20分钟直达深圳北/福田（华强北元器件或宝安/龙华硬件工厂），最后经深圳机场或西九龙高铁/蛇口港无缝返港离境。",
-        "购买广深港高铁票务必认准唯一官方渠道中国铁路12306（www.12306.cn / 英文版Railway 12306 App）完成护照核验；搭乘广东城际“站站停/大站快车”时优先查看站台电子屏区分大站快车与普车，节省20分钟以上。",
-        "每日安排实地验厂上限控制在同片区2家（最多3家同镇区），切忌跨市把佛山工厂和深圳坪山工厂排在同一天导致大半时间耗在高速公路。"
+        "按工厂所在镇区选择合适车站，前往深圳另查高铁等线路。",
+        "核对车次、停站、实名购票和换乘要求，区分快车和站站停。",
+        "按实际行程预留验厂与接驳时间。"
       ],
       "actionable_steps_en": [
-        "Sequence PRD factory tours linearly without backtracking: Guangzhou (Canton Fair / textile-apparel hubs) -> Foshan via GBA Intercity/Metro (furniture, ceramics, appliances) -> Dongguan via HSR/Foguan Intercity (molds, electronics, toys, apparel) -> Shenzhen North/Futian (Huaqiangbei & hardware plants), then exit via Shenzhen Airport, Baiyun Airport, or West Kowloon HSR.",
-        "Book G/D-series HSR tickets strictly on official China Railway 12306 (www.12306.cn / Railway 12306 English App) with passport verification; on Guangdong Intercity lines, check platform boards for express ('大站快车') vs. local trains.",
-        "Cap daily visits at 2 factories in the same town/district (building in 30–45 min last-mile rides from HSR stations to industrial parks)."
+        "Choose stations near each factory. Check separate rail options for Shenzhen.",
+        "Verify stops, booking, identification and transfers. Distinguish expresses from local trains.",
+        "Allow time for site visits and local transfers."
       ],
       "pitfalls_or_warnings": [
-        "切勿混淆“广州南站（番禺高铁枢纽，广深港高铁始发）”与“广州东站（天河，广深城际和谐号）”及“广州白云站”，下单预约接站前务必向工厂准确报出车站全称。",
+        "城际番禺站与铁路广州南站相邻，换乘高铁需重新安检。",
         "东莞拥有虎门站、东莞站、东莞南站、东莞东站及城际西平西/松山湖北等多座车站，选站前必须先在地图上核对离目标工厂所在镇区最近的一座。"
       ],
       "structured_facts": {
-        "prd_hsr_fastest_durations": {
-          "guangzhou_south_to_humen_min": "15–20",
-          "guangzhou_south_to_shenzhen_north_min": "29–35",
-          "guangzhou_south_to_futian_min": "approx. 45",
-          "humen_to_shenzhen_north_min": "17–20"
-        },
+        "prd_hsr_fastest_durations": null,
         "gba_four_line_intercity": {
           "opened_date": "2024-05-26",
           "total_length_km": 258,
@@ -216,7 +211,8 @@
             "Dongguan",
             "Huizhou"
           ],
-          "boarding_mode": "Metro-style tap-and-go (Transit Card / Lingnan Pass / Metro QR / 12306)"
+          "boarding_mode": "12306或经实名验证的城际支付方式，核实证件支持",
+          "station_count_scope": "开通时"
         },
         "official_rail_booking_portal": "https://www.12306.cn/",
         "current_second_class_exact_fares_cny": null,
@@ -226,32 +222,28 @@
       "sources": [
         {
           "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_9648821.html",
-          "publisher": "广州市人民政府门户网站（广佛南环/佛莞城际四线贯通官方指引）",
+          "publisher": "广州市政府",
           "tier": "S1",
-          "excerpt": "官方通报2024年5月26日四线贯通运营，全长258公里39座车站，实行“站站停+大站快车”公交化运营与多元刷卡乘车。"
+          "excerpt": "开通前报道列39站、五城、两种票务方式及番禺站换乘。"
         },
         {
-          "url": "https://www.ndrc.gov.cn/wsdwhfz/202510/t20251030_1401266.html",
-          "publisher": "国家发展改革委官网（大湾区轨道交通一体化报道）",
+          "url": "https://www.dg.gov.cn/jjdz/dzyw/content/post_4208080.html",
+          "publisher": "东莞市政府",
           "tier": "S1",
-          "excerpt": "官方总结大湾区城际四线贯通及258公里跨五城公交化轨道走廊建设成果。"
+          "excerpt": "2024年5月26日四线贯通安排及五城范围。"
         },
         {
           "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/mpost_11119830.html",
-          "publisher": "深圳市人民政府门户网站",
+          "publisher": "深圳市政府",
           "tier": "S1",
-          "excerpt": "官方介绍广深港高铁串联广州南、虎门/东莞、深圳北、福田与香港西九龙的高频通勤格局。"
-        },
-        {
-          "url": "https://www.12306.cn/",
-          "publisher": "中国铁路12306官方网站",
-          "tier": "S1",
-          "excerpt": "中国铁路唯一官方时刻查询、实时票价与外籍护照实名购票渠道。"
+          "excerpt": "广深港高铁内地车站清单包含广州南、虎门、深圳北、福田。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "current_second_class_exact_fares_cny"
+        "current_second_class_exact_fares_cny",
+        "prd_hsr_fastest_durations",
+        "current_intercity_stops"
       ]
     },
     {

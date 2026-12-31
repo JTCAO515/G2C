@@ -378,10 +378,10 @@
       },
       "sources": [
         {
-          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/chaozhou/swacg/hoteldetail/amenities",
+          "url": "https://www.ihg.com/crowneplaza/hotels/cn/zh/chaozhou/swacg/hoteldetail/amenities",
+          "publisher": "IHG 潮州腾瑞皇冠假日酒店",
           "tier": "S1",
-          "publisher": "IHG Hotels & Resorts",
-          "excerpt": "设施栏列单间无障碍房、连通房和轮椅，交通栏列邻门下客、机场无班车。"
+          "excerpt": "无障碍客房1间，另列轮椅、连通房、入口旁下客及无机场班车。"
         }
       ],
       "conflicts": [],

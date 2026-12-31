@@ -1,0 +1,788 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "codex-wave40-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.ice-free",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ice-free",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨冰雪大世界 免票入园",
+      "title_en": "Free entry registration at Harbin Ice and Snow World",
+      "summary_zh": "第28届免票人群须在官方微信公众号购票通道提前登记。入园携带有效证件供核验。",
+      "summary_en": "For the 28th edition register in advance under ticketing on the official WeChat account. Bring valid ID for entry checks.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "免票入园",
+        "conditions": [
+          "哈尔滨冰雪大世界 免票入园"
+        ],
+        "limitations": [
+          "免票资格另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第28届免票人群须在官方微信公众号购票通道提前登记。",
+        "入园携带有效证件供核验。"
+      ],
+      "actionable_steps_en": [
+        "For the 28th edition register in advance under ticketing on the official WeChat account.",
+        "Bring valid ID for entry checks."
+      ],
+      "pitfalls_or_warnings": [
+        "免票资格另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈尔滨冰雪大世界",
+        "venue_en": "Harbin Ice and Snow World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "哈尔滨冰雪大世界 免票入园",
+        "notice_date": "2026-12-21",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-21",
+            "page_date": "2026-12-21"
+          }
+        ],
+        "edition": 28,
+        "booking": true
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114169/202612/c00_32006449.shtml",
+          "publisher": "黑龙江省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "免票人群需在“哈尔滨冰雪大世界”官方微信公众号“购票通道”提前完成预约登记"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "哈尔滨冰雪大世界",
+        "Harbin Ice and Snow World"
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.ice-stage",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ice-stage",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨冰雪大世界 烟花与观演指南",
+      "title_en": "Fireworks and show listings at Harbin Ice and Snow World",
+      "summary_zh": "第28届答疑列冰雪奇缘主题区19:30烟花。哈冰秀和巡游查官方公众号观演指南。",
+      "summary_en": "The 28th edition guide lists fireworks at 19:30 in the 冰雪奇缘 themed area. Use the official WeChat show guide for the ice show and parade.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "烟花与观演指南",
+        "conditions": [
+          "哈尔滨冰雪大世界 烟花与观演指南"
+        ],
+        "limitations": [
+          "按现场安排，未确认天气取消规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第28届答疑列冰雪奇缘主题区19:30烟花。",
+        "哈冰秀和巡游查官方公众号观演指南。"
+      ],
+      "actionable_steps_en": [
+        "Look for the 冰雪奇缘 themed area for the 19:30 fireworks.",
+        "Check the official WeChat show guide for the parade and ice show."
+      ],
+      "pitfalls_or_warnings": [
+        "按现场安排，未确认天气取消规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈尔滨冰雪大世界",
+        "venue_en": "Harbin Ice and Snow World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "哈尔滨冰雪大世界 烟花与观演指南",
+        "notice_date": "2026-12-21",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-21",
+            "page_date": "2026-12-21"
+          }
+        ],
+        "edition": 28,
+        "fireworks": "19:30"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114169/202612/c00_32006449.shtml",
+          "publisher": "黑龙江省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "冰雪奇缘主题区域每晚19时30分上演烟花秀"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "哈尔滨冰雪大世界",
+        "Harbin Ice and Snow World"
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.warm-house",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "warm-house",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨冰雪大世界 室内休息与充电",
+      "title_en": "Indoor breaks at Harbin Ice and Snow World",
+      "summary_zh": "第28届园内冰雪美食馆、四季游乐馆设休息区。热水免费，充电宝可租用。",
+      "summary_en": "The food hall and Four Seasons amusement hall have rest areas this season. Hot water is free and power banks are available to rent.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "室内休息与充电",
+        "conditions": [
+          "哈尔滨冰雪大世界 室内休息与充电"
+        ],
+        "limitations": [
+          "不保证空位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第28届园内冰雪美食馆、四季游乐馆设休息区。",
+        "热水免费，充电宝可租用。"
+      ],
+      "actionable_steps_en": [
+        "The food hall and Four Seasons amusement hall have rest areas this season.",
+        "Hot water is free and power banks are available to rent."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证空位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈尔滨冰雪大世界",
+        "venue_en": "Harbin Ice and Snow World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "哈尔滨冰雪大世界 室内休息与充电",
+        "notice_date": "2026-12-21",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-21",
+            "page_date": "2026-12-21"
+          }
+        ],
+        "edition": 28,
+        "power_bank": "rental"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114169/202612/c00_32006449.shtml",
+          "publisher": "黑龙江省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "免费提供热水、可租赁使用的共享充电宝"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "哈尔滨冰雪大世界",
+        "Harbin Ice and Snow World"
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.ice-change",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ice-change",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨冰雪大世界 门票改期确认",
+      "title_en": "Changing a visit date at Harbin Ice and Snow World",
+      "summary_zh": "第28届退改按购票时对应票种的说明执行。先核原订单，疑问咨询400-639-1999。",
+      "summary_en": "Changes depend on the terms shown for the ticket type at purchase. Check the original order or call 400-639-1999.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "门票改期确认",
+        "conditions": [
+          "哈尔滨冰雪大世界 门票改期确认"
+        ],
+        "limitations": [
+          "不保证天气变化可免费改期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第28届退改按购票时对应票种的说明执行。",
+        "先核原订单，疑问咨询400-639-1999。"
+      ],
+      "actionable_steps_en": [
+        "Changes depend on the terms shown for the ticket type at purchase.",
+        "Check the original order or call 400-639-1999."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证天气变化可免费改期。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈尔滨冰雪大世界",
+        "venue_en": "Harbin Ice and Snow World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "哈尔滨冰雪大世界 门票改期确认",
+        "notice_date": "2026-12-21",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-21",
+            "page_date": "2026-12-21"
+          }
+        ],
+        "edition": 28,
+        "change": null
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114169/202612/c00_32006449.shtml",
+          "publisher": "黑龙江省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "不同票种规则不同，购票页面会写明退改说明"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "change"
+      ],
+      "tags": [
+        "哈尔滨冰雪大世界",
+        "Harbin Ice and Snow World"
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.baixi",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "baixi",
+      "cities": [
+        "baishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长白山西景区白溪漂流 冬漂集合区域",
+      "title_en": "Winter rafting area at Baixi rafting",
+      "summary_zh": "长白山西景区白溪漂流位于白溪游客中心北侧。冬季报道列防寒防水装备、护航人员及接送车辆，先问当日开放、接送和装备安排。",
+      "summary_en": "Baixi rafting is north of the Baixi Visitor Centre in the west area. The winter report lists cold-weather waterproof gear, safety escorts and transfer vehicles. Confirm operating conditions and services for the day.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "冬漂集合区域",
+        "conditions": [
+          "长白山西景区白溪漂流 冬漂集合区域"
+        ],
+        "limitations": [
+          "未证接送范围、儿童条件或费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "西景区白溪漂流位于白溪游客中心北侧。",
+        "冬季介绍列防寒防水装备和接送车辆，先问当日服务。"
+      ],
+      "actionable_steps_en": [
+        "Baixi rafting is north of the Baixi Visitor Centre in the west area.",
+        "The winter guide lists cold-weather gear and transfers. Check availability first."
+      ],
+      "pitfalls_or_warnings": [
+        "未证接送范围、儿童条件或费用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "长白山西景区白溪漂流",
+        "venue_en": "Baixi rafting",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "长白山西景区白溪漂流 冬漂集合区域",
+        "notice_date": "2026-12-17",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-17",
+            "page_date": "2026-12-17"
+          }
+        ],
+        "winter": "2026-2027"
+      },
+      "sources": [
+        {
+          "url": "https://www.changbaishan.gov.cn/zbsly/lydt/202612/t20261217_272639.html",
+          "publisher": "长白山保护开发区管理委员会",
+          "tier": "S1",
+          "excerpt": "西景区白溪游客中心北侧的白溪漂流"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "长白山西景区白溪漂流",
+        "Baixi rafting"
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.ice-cube",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ice-cube",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "冰立方欢乐冰场 除夕与租鞋",
+      "title_en": "Lunar New Year’s Eve at Ice Cube rink",
+      "summary_zh": "水立方南广场西侧入口，冰场本季11月29日至次年2月28日每日10至20时，除夕关闭。冰鞋护具可租用，核实余量。",
+      "summary_en": "Use the west entrance of the south plaza. Hours are 10:00–20:00 through 28 February 2027 except Lunar New Year’s Eve. Skates and protective equipment are available to rent.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "除夕与租鞋",
+        "conditions": [
+          "冰立方欢乐冰场 除夕与租鞋"
+        ],
+        "limitations": [
+          "不保证免费或有合适尺码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "水立方南广场西侧入口，冰场本季11月29日至次年2月28日每日10至20时，除夕关闭。",
+        "冰鞋护具可租用，核实余量。"
+      ],
+      "actionable_steps_en": [
+        "Use the west entrance of the south plaza. Hours are 10:00–20:00 through 28 February 2027 except Lunar New Year’s Eve.",
+        "Skates and protective equipment are available to rent."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证免费或有合适尺码。"
+      ],
+      "structured_facts": {
+        "venue_zh": "冰立方欢乐冰场",
+        "venue_en": "Ice Cube rink",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "冰立方欢乐冰场 除夕与租鞋",
+        "notice_date": "2026-12-17",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-17",
+            "page_date": "2026-12-17"
+          }
+        ],
+        "effective_from": "2026-11-29",
+        "effective_through": "2027-02-28"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261217_4998464.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年11月29日-2027年2月28日（除夕不开放）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "冰立方欢乐冰场",
+        "Ice Cube rink"
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.hiice",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "hiice",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "五棵松HI-ICE冰乐园 日夜场和辅具",
+      "title_en": "Day and evening access at Wukesong HI-ICE",
+      "summary_zh": "本季至2027年2月28日列10至22时，单票不分日夜场。冰鞋和滑冰助手免费提供。",
+      "summary_en": "Through 28 February 2027 one ticket covers 10:00–22:00 without separate day and night sessions. Skates and skating aids are provided free.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "日夜场和辅具",
+        "conditions": [
+          "五棵松HI-ICE冰乐园 日夜场和辅具"
+        ],
+        "limitations": [
+          "不保证离场再入。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本季至2027年2月28日列10至22时，单票不分日夜场。",
+        "冰鞋和滑冰助手免费提供。"
+      ],
+      "actionable_steps_en": [
+        "Through 28 February 2027 one ticket covers 10:00–22:00 without separate day and night sessions.",
+        "Skates and skating aids are provided free."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证离场再入。"
+      ],
+      "structured_facts": {
+        "venue_zh": "五棵松HI-ICE冰乐园",
+        "venue_en": "Wukesong HI-ICE",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "五棵松HI-ICE冰乐园 日夜场和辅具",
+        "notice_date": "2026-12-17",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-17",
+            "page_date": "2026-12-17"
+          }
+        ],
+        "effective_through": "2027-02-28",
+        "single_session": true
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261217_4998464.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "一票制，无日夜场之分"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "五棵松HI-ICE冰乐园",
+        "Wukesong HI-ICE"
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.tangu",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "tangu",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "檀谷冰雪季 雪圈与购票",
+      "title_en": "Snow tubing at Tangu Ice and Snow Season",
+      "summary_zh": "2026年12月12日至2027年2月22日，檀谷慢闪公园列雪圈滑道等项目。查檀谷与小站公园小程序的具体票种。",
+      "summary_en": "Tangu’s park lists tubing from 12 December 2026 to 22 February 2027. Check ticket types in the 檀谷&小站公园 mini app.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "雪圈与购票",
+        "conditions": [
+          "檀谷冰雪季 雪圈与购票"
+        ],
+        "limitations": [
+          "未证全项目通用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "2026年12月12日至2027年2月22日，檀谷慢闪公园列雪圈滑道等项目。",
+        "查檀谷与小站公园小程序的具体票种。"
+      ],
+      "actionable_steps_en": [
+        "Tangu’s park lists tubing from 12 December 2026 to 22 February 2027.",
+        "Check ticket types in the 檀谷&小站公园 mini app."
+      ],
+      "pitfalls_or_warnings": [
+        "未证全项目通用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "檀谷冰雪季",
+        "venue_en": "Tangu Ice and Snow Season",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "檀谷冰雪季 雪圈与购票",
+        "notice_date": "2026-12-17",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-17",
+            "page_date": "2026-12-17"
+          }
+        ],
+        "effective_from": "2026-12-12",
+        "effective_through": "2027-02-22"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261217_4998464.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "购票：“檀谷&小站公园”小程序"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "檀谷冰雪季",
+        "Tangu Ice and Snow Season"
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.bund-skate",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "bund-skate",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "北外滩江畔冰雪季 江上冰场装备",
+      "title_en": "Riverside skating gear at North Bund riverside ice season",
+      "summary_zh": "本季码头驳船上的冰场门票含冰鞋、头盔和护具。旁边玻璃房可换鞋休息，一对一指导另核。",
+      "summary_en": "The barge rink includes skates, helmets and protective gear with admission. Use the glass room to change and rest. Check private coaching separately.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "江上冰场装备",
+        "conditions": [
+          "北外滩江畔冰雪季 江上冰场装备"
+        ],
+        "limitations": [
+          "不推断教练免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本季码头驳船上的冰场门票含冰鞋、头盔和护具。",
+        "旁边玻璃房可换鞋休息，一对一指导另核。"
+      ],
+      "actionable_steps_en": [
+        "The barge rink includes skates, helmets and protective gear with admission.",
+        "Use the glass room to change and rest. Check private coaching separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断教练免费。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北外滩江畔冰雪季",
+        "venue_en": "North Bund riverside ice season",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北外滩江畔冰雪季 江上冰场装备",
+        "notice_date": "2026-12-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-24",
+            "page_date": "2026-12-24"
+          }
+        ],
+        "effective_from": "2026-12-25",
+        "effective_through": "2027-02-21"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20261224/41f38365db074c98b7f9aacf943f1489.html",
+          "publisher": "虹口区人民政府",
+          "tier": "S1",
+          "excerpt": "冰鞋、头盔、护具等包含在内"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北外滩江畔冰雪季",
+        "North Bund riverside ice season"
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.bund-workshop",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "bund-workshop",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "北外滩江畔冰雪季 手作及冰雪游戏",
+      "title_en": "Workshop participation at North Bund riverside ice season",
+      "summary_zh": "购票后在现场领取活动船票，完成打卡及指定任务。完成后可参加手作及冰雪游戏，指定商户可用船票优惠。",
+      "summary_en": "Collect the activity pass on site after buying a ticket and complete the listed tasks. Then join workshops and games. Selected vendors offer discounts.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "手作及冰雪游戏",
+        "conditions": [
+          "北外滩江畔冰雪季 手作及冰雪游戏"
+        ],
+        "limitations": [
+          "活动凭证不等于实际游船票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票后在现场领取活动船票，完成打卡及指定任务。",
+        "完成后可参加手作及冰雪游戏，指定商户可用船票优惠。"
+      ],
+      "actionable_steps_en": [
+        "Collect the activity pass on site after buying a ticket and complete the listed tasks.",
+        "Then join workshops and games. Selected vendors offer discounts."
+      ],
+      "pitfalls_or_warnings": [
+        "活动凭证不等于实际游船票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北外滩江畔冰雪季",
+        "venue_en": "North Bund riverside ice season",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北外滩江畔冰雪季 手作及冰雪游戏",
+        "notice_date": "2026-12-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-24",
+            "page_date": "2026-12-24"
+          }
+        ],
+        "effective_from": "2026-12-25",
+        "effective_through": "2027-02-21"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20261224/41f38365db074c98b7f9aacf943f1489.html",
+          "publisher": "虹口区人民政府",
+          "tier": "S1",
+          "excerpt": "购票之后，到现场领取船票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北外滩江畔冰雪季",
+        "North Bund riverside ice season"
+      ]
+    },
+    {
+      "id": "cdx_a41.winter_ski_and_outdoor.lake-child",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "lake-child",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "金鸡湖游船 游船儿童票",
+      "title_en": "Child tickets on the lake at Jinji Lake cruise",
+      "summary_zh": "金鸡湖景区旧公告列开放式景区不收大门票，游船另售。历史公告对儿童票和乘船限制的写法不同。80厘米及140厘米儿童应按当日船型向码头核实购票及乘船条件。",
+      "summary_en": "Earlier Jinji Lake notices list free access to the lake area and separate boat tickets. Child fares and boarding restrictions vary across notices. Ask the pier about the 80 cm and 140 cm children for the chosen boat and day.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "游船儿童票",
+        "conditions": [
+          "金鸡湖游船 游船儿童票"
+        ],
+        "limitations": [
+          "历史公告不能证明当前票价或各船型条件一致。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在码头区分普通游船和快艇，逐一说明两名儿童身高。",
+        "核对当日票种、身高临界值及乘船限制。"
+      ],
+      "actionable_steps_en": [
+        "Identify the boat type and give both children’s heights at the pier.",
+        "Check the current child tickets, height thresholds and boarding restrictions."
+      ],
+      "pitfalls_or_warnings": [
+        "快艇与普通游船的条件不同，旧公告不足以确认临界身高票种。"
+      ],
+      "structured_facts": {
+        "venue_zh": "金鸡湖游船",
+        "venue_en": "Jinji Lake cruise",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "金鸡湖游船 游船儿童票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": "2020-09-18",
+            "page_date": "2020-09-18"
+          },
+          {
+            "notice_date": "2020-04-30",
+            "page_date": "2020-04-30"
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "free_cm": null,
+        "child_max": null
+      },
+      "sources": [
+        {
+          "url": "https://jinjilake.sipac.gov.cn/zuixinzixun_article-342-3707.html",
+          "publisher": "金鸡湖景区",
+          "tier": "S1",
+          "excerpt": "开放式景区不售大门票，游船另收费。"
+        },
+        {
+          "url": "https://jinjilake.sipac.gov.cn/zuixinzixun_article-342-3572.html",
+          "publisher": "金鸡湖景区",
+          "tier": "S1",
+          "excerpt": "旧公告列船票身高界线及快艇乘坐限制。"
+        },
+        {
+          "url": "https://jinjilake.sipac.gov.cn/zuixinzixun_article-342-4296.html",
+          "publisher": "金鸡湖景区",
+          "tier": "S1",
+          "excerpt": "月光码头和望湖阁码头列不同游船或快艇票种。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "金鸡湖游船",
+        "Jinji Lake cruise"
+      ]
+    }
+  ]
+}

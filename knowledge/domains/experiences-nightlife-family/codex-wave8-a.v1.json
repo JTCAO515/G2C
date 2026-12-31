@@ -494,10 +494,10 @@
       },
       "sources": [
         {
-          "url": "https://wticket.chncpa.org/orderDetail.html",
+          "url": "https://wticket.chncpa.org/confirm.html?stu=0",
           "publisher": "国家大剧院",
           "tier": "S1",
-          "excerpt": "售票窗口18:00-19:30仅支持取当日演出票"
+          "excerpt": "现场取票9:00至19:30，售票窗口18:00至19:30仅支持当日票，自助取票机可使用二维码或预留身份证。"
         }
       ],
       "conflicts": [],

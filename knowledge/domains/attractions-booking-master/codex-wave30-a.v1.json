@@ -1,0 +1,843 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave30-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a31.booking_rules.desk",
+      "domain": "booking_rules",
+      "subtopic": "desk",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州科技馆 没本地手机号如何购票",
+      "title_en": "Buying without a local mobile at Suzhou Science Museum",
+      "summary_zh": "不熟悉线上预约可持有效证件到线下售票窗口。窗口仅预留少量票，售完即止。",
+      "summary_en": "For offline purchases bring valid ID to the ticket window. Only a small allocation is reserved for walk-ups.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "没本地手机号如何购票",
+        "conditions": [
+          "苏州科技馆 没本地手机号如何购票"
+        ],
+        "limitations": [
+          "未明确护照或境外号码兼容。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不熟悉线上预约可持有效证件到线下售票窗口。",
+        "窗口仅预留少量票，售完即止。"
+      ],
+      "actionable_steps_en": [
+        "For offline purchases bring valid ID to the ticket window.",
+        "Only a small allocation is reserved for walk-ups."
+      ],
+      "pitfalls_or_warnings": [
+        "未明确护照或境外号码兼容。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州科技馆",
+        "venue_en": "Suzhou Science Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏州科技馆 没本地手机号如何购票",
+        "notice_date": "2026-03-18",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-18",
+            "page_date": "2026-03-18"
+          }
+        ],
+        "walkup": "limited",
+        "passport": null
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202603/1a1b15bad3b5442f91eb21ea5e0fbc49.shtml",
+          "publisher": "苏州市人民政府",
+          "tier": "S1",
+          "excerpt": "线下售票窗口将预留少量门票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passport"
+      ],
+      "tags": [
+        "苏州科技馆",
+        "Suzhou Science Museum"
+      ]
+    },
+    {
+      "id": "cdx_a31.booking_rules.manual",
+      "domain": "booking_rules",
+      "subtopic": "manual",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州科技馆 已约但没带实体证件",
+      "title_en": "Booked without physical ID at Suzhou Science Museum",
+      "summary_zh": "已预约者通常持实名有效证件入馆。未带实体证件可凭预约信息走人工通道。",
+      "summary_en": "Booked visitors normally use their registered ID. Without the physical document take the booking details to the staffed lane.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "已约但没带实体证件",
+        "conditions": [
+          "苏州科技馆 已约但没带实体证件"
+        ],
+        "limitations": [
+          "不能替代预约或证明截图获准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "已预约者通常持实名有效证件入馆。",
+        "未带实体证件可凭预约信息走人工通道。"
+      ],
+      "actionable_steps_en": [
+        "Booked visitors normally use their registered ID.",
+        "Without the physical document take the booking details to the staffed lane."
+      ],
+      "pitfalls_or_warnings": [
+        "不能替代预约或证明截图获准。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州科技馆",
+        "venue_en": "Suzhou Science Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏州科技馆 已约但没带实体证件",
+        "notice_date": "2026-03-18",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-18",
+            "page_date": "2026-03-18"
+          }
+        ],
+        "manual": true
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202603/1a1b15bad3b5442f91eb21ea5e0fbc49.shtml",
+          "publisher": "苏州市人民政府",
+          "tier": "S1",
+          "excerpt": "无实体有效证件者，可凭预约信息前往人工通道处入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州科技馆",
+        "Suzhou Science Museum"
+      ]
+    },
+    {
+      "id": "cdx_a31.booking_rules.station",
+      "domain": "booking_rules",
+      "subtopic": "station",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州科技馆 从地铁到三号口",
+      "title_en": "Metro access to entrance three at Suzhou Science Museum",
+      "summary_zh": "从狮子山站8号口步行前往科技馆3号口。若约在1号口则从7号口出站。",
+      "summary_en": "Walk from Shizishan Station exit 8 to museum entrance 3. Use exit 7 for a meeting at entrance 1.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "从地铁到三号口",
+        "conditions": [
+          "苏州科技馆 从地铁到三号口"
+        ],
+        "limitations": [
+          "不保证指定门当日开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从狮子山站8号口步行前往科技馆3号口。",
+        "若约在1号口则从7号口出站。"
+      ],
+      "actionable_steps_en": [
+        "Walk from Shizishan Station exit 8 to museum entrance 3.",
+        "Use exit 7 for a meeting at entrance 1."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证指定门当日开放。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州科技馆",
+        "venue_en": "Suzhou Science Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏州科技馆 从地铁到三号口",
+        "notice_date": "2026-03-18",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-18",
+            "page_date": "2026-03-18"
+          }
+        ],
+        "metro8": 3,
+        "metro7": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202603/1a1b15bad3b5442f91eb21ea5e0fbc49.shtml",
+          "publisher": "苏州市人民政府",
+          "tier": "S1",
+          "excerpt": "从狮子山站8号口出站，步行可到达科技馆3号口"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州科技馆",
+        "Suzhou Science Museum"
+      ]
+    },
+    {
+      "id": "cdx_a31.booking_rules.cutoff",
+      "domain": "booking_rules",
+      "subtopic": "cutoff",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州科技馆 下午最后入馆时间",
+      "title_en": "Last admission at Suzhou Science Museum",
+      "summary_zh": "2026年7月起普通周三至周日9至17时开放，16时停止入馆。周一周二闭馆，法定假期查特别通知。",
+      "summary_en": "From July 2026 regular Wednesday to Sunday hours are 09:00–17:00 with last entry at 16:00. Monday and Tuesday are closed. Check holiday notices.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "下午最后入馆时间",
+        "conditions": [
+          "苏州科技馆 下午最后入馆时间"
+        ],
+        "limitations": [
+          "不推断末场电影时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "2026年7月起普通周三至周日9至17时开放，16时停止入馆。",
+        "周一周二闭馆，法定假期查特别通知。"
+      ],
+      "actionable_steps_en": [
+        "From July 2026 regular Wednesday to Sunday hours are 09:00–17:00 with last entry at 16:00.",
+        "Monday and Tuesday are closed. Check holiday notices."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断末场电影时间。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州科技馆",
+        "venue_en": "Suzhou Science Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏州科技馆 下午最后入馆时间",
+        "notice_date": "2026-03-18",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-18",
+            "page_date": "2026-03-18"
+          }
+        ],
+        "last_entry": "16:00",
+        "film": null
+      },
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202603/1a1b15bad3b5442f91eb21ea5e0fbc49.shtml",
+          "publisher": "苏州市人民政府",
+          "tier": "S1",
+          "excerpt": "周三至周日：9:00–17:00（16:00停止入馆）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "film"
+      ],
+      "tags": [
+        "苏州科技馆",
+        "Suzhou Science Museum"
+      ]
+    },
+    {
+      "id": "cdx_a31.booking_rules.zhengzhou-cutoff",
+      "domain": "booking_rules",
+      "subtopic": "zhengzhou-cutoff",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "郑州博物馆 临近闭馆还能预约吗",
+      "title_en": "Booking near closing at Zhengzhou Museum",
+      "summary_zh": "文翰街9号馆15:50停止预约，16时停止入馆。17时闭馆，普通周二闭馆。",
+      "summary_en": "At 9 Wenhan Street bookings stop at 15:50 and entry at 16:00. Closing is 17:00. Ordinary Tuesdays are closed.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "临近闭馆还能预约吗",
+        "conditions": [
+          "郑州博物馆 临近闭馆还能预约吗"
+        ],
+        "limitations": [
+          "不保证当日有余票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "文翰街9号馆15:50停止预约，16时停止入馆。",
+        "17时闭馆，普通周二闭馆。"
+      ],
+      "actionable_steps_en": [
+        "At 9 Wenhan Street bookings stop at 15:50 and entry at 16:00.",
+        "Closing is 17:00. Ordinary Tuesdays are closed."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当日有余票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "郑州博物馆",
+        "venue_en": "Zhengzhou Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "郑州博物馆 临近闭馆还能预约吗",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          }
+        ],
+        "booking_end": "15:50",
+        "entry_end": "16:00"
+      },
+      "sources": [
+        {
+          "url": "https://wwj.zhengzhou.gov.cn/mtgz/10028139.jhtml",
+          "publisher": "郑州市文物局",
+          "tier": "S1",
+          "excerpt": "15:50停止预约，16:00停止入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "郑州博物馆",
+        "Zhengzhou Museum"
+      ]
+    },
+    {
+      "id": "cdx_a31.booking_rules.foreign-group",
+      "domain": "booking_rules",
+      "subtopic": "foreign-group",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "郑州博物馆 海外团队通道",
+      "title_en": "Overseas group access at Zhengzhou Museum",
+      "summary_zh": "2024年郑州文物局答复郑州博物馆为开放海外团队预约的场馆之一。该答复列有团队专属通道，出发前请馆方确认当天集合点。",
+      "summary_en": "The city’s 2024 response lists Zhengzhou Museum as accepting overseas group reservations. It lists a dedicated group lane. Confirm the meeting point for your day.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "海外团队通道",
+        "conditions": [
+          "郑州博物馆 海外团队通道"
+        ],
+        "limitations": [
+          "2024年答复未列具体门号或外语讲解。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "市级答复列郑州博物馆为开放海外团队预约的场馆之一。",
+        "该答复列有团队专属通道，出发前请馆方确认当天集合点。"
+      ],
+      "actionable_steps_en": [
+        "The city lists Zhengzhou Museum as accepting overseas group reservations.",
+        "It lists a dedicated group lane. Confirm the meeting point for your day."
+      ],
+      "pitfalls_or_warnings": [
+        "2024年答复未列具体门号或外语讲解。"
+      ],
+      "structured_facts": {
+        "venue_zh": "郑州博物馆",
+        "venue_en": "Zhengzhou Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "郑州博物馆 海外团队通道",
+        "notice_date": "2024-08-28",
+        "source_dates": [
+          {
+            "notice_date": "2024-08-28",
+            "page_date": "2024-08-28"
+          }
+        ],
+        "group_lane": true,
+        "language": null
+      },
+      "sources": [
+        {
+          "url": "https://public.zhengzhou.gov.cn/D1102X/8806959.jhtml",
+          "publisher": "郑州市文物局",
+          "tier": "S1",
+          "excerpt": "只有郑州博物馆有团队预约专属游客入园通道"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "language"
+      ],
+      "tags": [
+        "郑州博物馆",
+        "Zhengzhou Museum"
+      ]
+    },
+    {
+      "id": "cdx_a31.booking_rules.shang-group",
+      "domain": "booking_rules",
+      "subtopic": "shang-group",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "郑州商代都城遗址博物院 海外团队与散客入口",
+      "title_en": "Group and individual entrances at Zhengzhou Shang Dynasty Capital Site Museum",
+      "summary_zh": "2024年郑州文物局答复该馆可接受海外游客团队预约。当时与散客共用通道，按预约确认核实现场入口。",
+      "summary_en": "The city’s 2024 response lists this museum for overseas group reservations. The group used the regular visitor lane under this guidance. Check your confirmation.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "海外团队与散客入口",
+        "conditions": [
+          "郑州商代都城遗址博物院 海外团队与散客入口"
+        ],
+        "limitations": [
+          "不能套用郑州博物馆专门通道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "市级答复列该馆可接受海外游客团队预约。",
+        "当时与散客共用通道，按预约确认核实现场入口。"
+      ],
+      "actionable_steps_en": [
+        "The city lists this museum for overseas group reservations.",
+        "The group used the regular visitor lane under this guidance. Check your confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "不能套用郑州博物馆专门通道。"
+      ],
+      "structured_facts": {
+        "venue_zh": "郑州商代都城遗址博物院",
+        "venue_en": "Zhengzhou Shang Dynasty Capital Site Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "郑州商代都城遗址博物院 海外团队与散客入口",
+        "notice_date": "2024-08-28",
+        "source_dates": [
+          {
+            "notice_date": "2024-08-28",
+            "page_date": "2024-08-28"
+          }
+        ],
+        "group_lane": false
+      },
+      "sources": [
+        {
+          "url": "https://public.zhengzhou.gov.cn/D1102X/8806959.jhtml",
+          "publisher": "郑州市文物局",
+          "tier": "S1",
+          "excerpt": "其他博物馆暂没有专门通道，需要和普通游客共用一个通道"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "郑州商代都城遗址博物院",
+        "Zhengzhou Shang Dynasty Capital Site Museum"
+      ]
+    },
+    {
+      "id": "cdx_a31.booking_rules.hakka-free",
+      "domain": "booking_rules",
+      "subtopic": "hakka-free",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "郑州瞻世客家文化博物馆 现场散客参观",
+      "title_en": "Walk-in admission at Zhengzhou Zhanshi Hakka Culture Museum",
+      "summary_zh": "市文物局列免费免预约，按福华大厦西门北侧找馆。普通周一闭馆，法定节假日另核。",
+      "summary_en": "The city lists free walk-in admission north of Fuhua’s west entrance. Ordinary Mondays are closed. Check public holidays separately.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "现场散客参观",
+        "conditions": [
+          "郑州瞻世客家文化博物馆 现场散客参观"
+        ],
+        "limitations": [
+          "未明确护照登记与团队规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "市文物局列免费免预约，按福华大厦西门北侧找馆。",
+        "普通周一闭馆，法定节假日另核。"
+      ],
+      "actionable_steps_en": [
+        "The city lists free walk-in admission north of Fuhua’s west entrance.",
+        "Ordinary Mondays are closed. Check public holidays separately."
+      ],
+      "pitfalls_or_warnings": [
+        "未明确护照登记与团队规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "郑州瞻世客家文化博物馆",
+        "venue_en": "Zhengzhou Zhanshi Hakka Culture Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "郑州瞻世客家文化博物馆 现场散客参观",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          }
+        ],
+        "booking": false,
+        "free": true
+      },
+      "sources": [
+        {
+          "url": "https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml",
+          "publisher": "郑州市文物局",
+          "tier": "S1",
+          "excerpt": "实行免费开放、免预约参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "郑州瞻世客家文化博物馆",
+        "Zhengzhou Zhanshi Hakka Culture Museum"
+      ]
+    },
+    {
+      "id": "cdx_a31.booking_rules.silk-last",
+      "domain": "booking_rules",
+      "subtopic": "silk-last",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "郑州市丝路文化博物馆 最后入场与步行时间",
+      "title_en": "Last entry and walking time at Zhengzhou Silk Road Culture Museum",
+      "summary_zh": "普通周二至周日16时停止入馆，16:30闭馆。姚庄站B口步行约900米，预留约15分钟。",
+      "summary_en": "Tuesday to Sunday last entry is 16:00 and closing is 16:30. Allow about 15 minutes for the 900 m walk from Yaozhuang exit B.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "最后入场与步行时间",
+        "conditions": [
+          "郑州市丝路文化博物馆 最后入场与步行时间"
+        ],
+        "limitations": [
+          "步行时间为参考。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通周二至周日16时停止入馆，16:30闭馆。",
+        "姚庄站B口步行约900米，预留约15分钟。"
+      ],
+      "actionable_steps_en": [
+        "Tuesday to Sunday last entry is 16:00 and closing is 16:30.",
+        "Allow about 15 minutes for the 900 m walk from Yaozhuang exit B."
+      ],
+      "pitfalls_or_warnings": [
+        "步行时间为参考。"
+      ],
+      "structured_facts": {
+        "venue_zh": "郑州市丝路文化博物馆",
+        "venue_en": "Zhengzhou Silk Road Culture Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "郑州市丝路文化博物馆 最后入场与步行时间",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          }
+        ],
+        "last_entry": "16:00",
+        "walk_m": 900
+      },
+      "sources": [
+        {
+          "url": "https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml",
+          "publisher": "郑州市文物局",
+          "tier": "S1",
+          "excerpt": "周二至周日9：30—16:30（16：00停止入馆）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "郑州市丝路文化博物馆",
+        "Zhengzhou Silk Road Culture Museum"
+      ]
+    },
+    {
+      "id": "cdx_a31.booking_rules.bojin-break",
+      "domain": "booking_rules",
+      "subtopic": "bojin-break",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "郑州博金书画艺术博物馆 午间到馆",
+      "title_en": "Midday break at Zhengzhou Bojin Calligraphy and Painting Museum",
+      "summary_zh": "周二至周日上午9至12时、下午14至17:30开放。午间抵达请等下午开馆，另查当日通知。",
+      "summary_en": "Tuesday to Sunday hours are 09:00–12:00 and 14:00–17:30. Wait for afternoon opening if arriving over lunch.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "午间到馆",
+        "conditions": [
+          "郑州博金书画艺术博物馆 午间到馆"
+        ],
+        "limitations": [
+          "未公布末场或再入条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "周二至周日上午9至12时、下午14至17:30开放。",
+        "午间抵达请等下午开馆，另查当日通知。"
+      ],
+      "actionable_steps_en": [
+        "Tuesday to Sunday hours are 09:00–12:00 and 14:00–17:30.",
+        "Wait for afternoon opening if arriving over lunch."
+      ],
+      "pitfalls_or_warnings": [
+        "未公布末场或再入条件。"
+      ],
+      "structured_facts": {
+        "venue_zh": "郑州博金书画艺术博物馆",
+        "venue_en": "Zhengzhou Bojin Calligraphy and Painting Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "郑州博金书画艺术博物馆 午间到馆",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          }
+        ],
+        "midday": [
+          "12:00",
+          "14:00"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml",
+          "publisher": "郑州市文物局",
+          "tier": "S1",
+          "excerpt": "上午9：00-12：00,下午14：00-17：30"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "郑州博金书画艺术博物馆",
+        "Zhengzhou Bojin Calligraphy and Painting Museum"
+      ]
+    },
+    {
+      "id": "cdx_a31.booking_rules.wood-last",
+      "domain": "booking_rules",
+      "subtopic": "wood-last",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "郑州红木文化博物馆 木作展最后入场",
+      "title_en": "Last entry for woodworking displays at Zhengzhou Hardwood Culture Museum",
+      "summary_zh": "普通周二至周日17时停止入馆，17:30闭馆。博览中心站3号线走G口，6号线走F口。",
+      "summary_en": "Tuesday to Sunday last entry is 17:00 and closing is 17:30. At Bolan Zhongxin use exit G for line 3 or F for line 6.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "木作展最后入场",
+        "conditions": [
+          "郑州红木文化博物馆 木作展最后入场"
+        ],
+        "limitations": [
+          "不保证体验项目同一截止时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通周二至周日17时停止入馆，17:30闭馆。",
+        "博览中心站3号线走G口，6号线走F口。"
+      ],
+      "actionable_steps_en": [
+        "Tuesday to Sunday last entry is 17:00 and closing is 17:30.",
+        "At Bolan Zhongxin use exit G for line 3 or F for line 6."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证体验项目同一截止时间。"
+      ],
+      "structured_facts": {
+        "venue_zh": "郑州红木文化博物馆",
+        "venue_en": "Zhengzhou Hardwood Culture Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "郑州红木文化博物馆 木作展最后入场",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          }
+        ],
+        "entry_end": "17:00"
+      },
+      "sources": [
+        {
+          "url": "https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml",
+          "publisher": "郑州市文物局",
+          "tier": "S1",
+          "excerpt": "17：00游客停止入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "郑州红木文化博物馆",
+        "Zhengzhou Hardwood Culture Museum"
+      ]
+    },
+    {
+      "id": "cdx_a31.booking_rules.gazetteer",
+      "domain": "booking_rules",
+      "subtopic": "gazetteer",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "吉林省方志馆 查阅登记",
+      "title_en": "Reading room registration at Jilin Gazetteer Library",
+      "summary_zh": "免费查阅，携有效身份证件现场登记。工作日15:30停止入馆，周末及法定节假日闭馆。",
+      "summary_en": "Reading is free with on-site registration using valid ID. Last entry on working days is 15:30. Weekends and public holidays are closed.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "查阅登记",
+        "conditions": [
+          "吉林省方志馆 查阅登记"
+        ],
+        "limitations": [
+          "护照及本地号码要求未列。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "免费查阅，携有效身份证件现场登记。",
+        "工作日15:30停止入馆，周末及法定节假日闭馆。"
+      ],
+      "actionable_steps_en": [
+        "Reading is free with on-site registration using valid ID.",
+        "Last entry on working days is 15:30. Weekends and public holidays are closed."
+      ],
+      "pitfalls_or_warnings": [
+        "护照及本地号码要求未列。"
+      ],
+      "structured_facts": {
+        "venue_zh": "吉林省方志馆",
+        "venue_en": "Jilin Gazetteer Library",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "吉林省方志馆 查阅登记",
+        "notice_date": "2025-08-26",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-26",
+            "page_date": "2025-08-26"
+          }
+        ],
+        "registration": "onsite",
+        "passport": null
+      },
+      "sources": [
+        {
+          "url": "https://dfz.jl.gov.cn/fzg/202508/t20250829_9312951.html",
+          "publisher": "吉林省地方志编纂委员会",
+          "tier": "S1",
+          "excerpt": "观众需持有效身份证件在现场登记后入馆查阅"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passport"
+      ],
+      "tags": [
+        "吉林省方志馆",
+        "Jilin Gazetteer Library"
+      ]
+    }
+  ]
+}

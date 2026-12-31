@@ -882,8 +882,8 @@
       "update_cadence": "monthly",
       "title_zh": "代理买的东航联程已经飞了一段，后段取消如何核账",
       "title_en": "Partly flown China Eastern ticket bought through an agent",
-      "summary_zh": "向缔约承运人或其销售代理确认后，通过原购票渠道办理。符合非自愿退票的部分已用票，核退未用航段相应票价、可退税费及燃油附加费。已收的变更手续费及政府规定不可退的税费不退。",
-      "summary_en": "Confirm with the contracting carrier or its agent and use the original sales channel. For an eligible involuntary refund on a partly used ticket, ask for unused flight value, refundable taxes and fuel surcharge. Earlier change fees and nonrefundable government charges are excluded.",
+      "summary_zh": "东航国内客票符合非自愿退票时，通常须一次退全部未用航段。需要保留第三段，先找原购票代理或缔约承运人确认。已用首段不退，核退未用段相应票价、可退税费及燃油附加费；已收变更手续费和不可退税费除外。",
+      "summary_en": "For an eligible involuntary refund, China Eastern generally requires all unused legs to be refunded together. Ask the original agent or contracting carrier about keeping the third leg before submitting anything. The refund covers unused fares, refundable taxes and fuel surcharges, excluding change fees already paid and nonrefundable taxes.",
       "applicability": {
         "who": "通过代理购买东航国内普通票的人",
         "when": "首段已用，后段被取消时",
@@ -895,8 +895,8 @@
         ]
       },
       "actionable_steps_zh": [
-        "让原售票方列明所有未用票联，确认是否仍需保留其他航段。",
-        "要求按非自愿规则列退款明细，核对后再提交。"
+        "联系原购票代理或缔约承运人，先确认第三段能否保留。",
+        "核对运价、剩余票联状态和非自愿退款清单后再经原购票渠道办理。"
       ],
       "actionable_steps_en": [
         "Ask the original agent to list every unused segment. Check before proceeding if you need to retain one, as unused segments are normally refunded together.",
@@ -911,7 +911,7 @@
           "4.2.4.3"
         ],
         "channel": "原购票渠道",
-        "scope": "未用航段相应票价、可退税费及燃油附加费",
+        "scope": "通常一次处理全部未用航段，按未用段核退票价、可退税费及燃油附加费",
         "excluded": [
           "已收变更手续费",
           "不可退税费"

@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave241-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t241.transport.mu_claim",
+      "domain": "transport",
+      "subtopic": "baggage_reports",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "东航托运行李损坏或迟到，书面申请何时起算",
+      "title_en": "China Eastern baggage claims after delivery",
+      "summary_zh": "东航行李说明要求托运行李未到或损坏时向行李服务专柜申报。损坏索赔最迟从收到托运行李之日起7天内书面提交，延误索赔从交付旅客之日起21天内书面提交。",
+      "summary_en": "China Eastern asks passengers to report missing or damaged bags at the baggage desk. Written damage claims are due within seven days of receipt and delay claims within 21 days of delivery to the passenger.",
+      "applicability": {
+        "who": "东航旅客",
+        "when": "东航托运行李损坏或迟到，书面申请何时起算",
+        "conditions": [
+          "东航行李说明要求托运行李未到或损坏时向行李服务专柜申报"
+        ],
+        "limitations": [
+          "不能把柜台申报视为已提交书面索赔，不能保证赔偿"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留行李牌及报告",
+        "按问题类型尽快向东航书面提交"
+      ],
+      "actionable_steps_en": [
+        "Keep your baggage tag and report",
+        "Send a written claim promptly for the relevant issue"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把柜台申报视为已提交书面索赔，不能保证赔偿"
+      ],
+      "structured_facts": {
+        "scope": "东航行李说明要求托运行李未到或损坏时向行李服务专柜申报",
+        "rule": "损坏索赔最迟从收到托运行李之日起7天内书面提交，延误索赔从交付旅客之日起21天内书面提交",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://globalgt.ceair.com/global/static/Announcement/BaggageService/baggageDelay/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "东航行李说明要求托运行李未到或损坏时向行李服务专柜申报。损坏索赔最迟从收到托运行李之日起7天内书面提交，延误索赔从交付旅客之日起21天内书面提交。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "东航",
+        "行李损坏",
+        "行李延误"
+      ]
+    },
+    {
+      "id": "cdx_t241.transport.hkg_bag",
+      "domain": "transport",
+      "subtopic": "baggage_reports",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场行李转盘未见托运箱，先去哪里",
+      "title_en": "Missing checked bags at Hong Kong airport",
+      "summary_zh": "香港机场失物招领页指引，托运行李未到可向行李认领大堂的行李询问处求助。也可向代表所乘航空公司的旅客服务代理查询。",
+      "summary_en": "For missing checked baggage, ask at the Baggage Enquiry Desk in the reclaim hall or contact the passenger handling agent for your airline.",
+      "applicability": {
+        "who": "香港国际机场旅客",
+        "when": "香港机场行李转盘未见托运箱，先去哪里",
+        "conditions": [
+          "香港机场失物招领页指引，托运行李未到可向行李认领大堂的行李询问处求助"
+        ],
+        "limitations": [
+          "托运行李查询不能与公共区失物认领混用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离开认领区前出示行李牌",
+        "请工作人员确认后续申报手续"
+      ],
+      "actionable_steps_en": [
+        "Show your baggage tag before leaving reclaim",
+        "Ask staff how to submit a report"
+      ],
+      "pitfalls_or_warnings": [
+        "托运行李查询不能与公共区失物认领混用"
+      ],
+      "structured_facts": {
+        "scope": "香港机场失物招领页指引，托运行李未到可向行李认领大堂的行李询问处求助",
+        "rule": "也可向代表所乘航空公司的旅客服务代理查询",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/detail.page?dcrPath=lost-and-found",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "未见托运行李时，可联系行李认领大堂询问处或相关航空公司代理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "香港国际机场",
+        "行李询问处",
+        "HKIA"
+      ]
+    },
+    {
+      "id": "cdx_t241.transport.bag_paper",
+      "domain": "transport",
+      "subtopic": "baggage_reports",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "托运箱到了但箱内物品不见，如何现场申报",
+      "title_en": "Reporting missing contents from a checked bag",
+      "summary_zh": "鄂州公开乘机指南列箱内物品遗失、行李破损及未提到托运行李均可向航司行李查询处申报。现场准备客票、登机牌、行李牌和身份证件，协助填写行李运输事故登记单。",
+      "summary_en": "The Ezhou passenger guide recommends reporting missing contents, damage or missing bags to the airline baggage desk. Prepare your ticket, boarding pass, bag tag and ID for the incident report.",
+      "applicability": {
+        "who": "行李查询旅客",
+        "when": "托运箱到了但箱内物品不见，如何现场申报",
+        "conditions": [
+          "鄂州公开乘机指南列箱内物品遗失、行李破损及未提到托运行李均可向航司行李查询处申报"
+        ],
+        "limitations": [
+          "该指南为流程参考，不能保证认定责任或赔偿"
+        ]
+      },
+      "actionable_steps_zh": [
+        "当场说明缺失物品及箱子状况",
+        "向柜台索取登记凭证并询问后续要求"
+      ],
+      "actionable_steps_en": [
+        "Describe missing items and bag condition at the desk",
+        "Get a report reference and ask about follow-up"
+      ],
+      "pitfalls_or_warnings": [
+        "该指南为流程参考，不能保证认定责任或赔偿"
+      ],
+      "structured_facts": {
+        "scope": "鄂州公开乘机指南列箱内物品遗失、行李破损及未提到托运行李均可向航司行李查询处申报",
+        "rule": "现场准备客票、登机牌、行李牌和身份证件，协助填写行李运输事故登记单",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://lkwlzx.ezhou.gov.cn/ztzl/wlbk/202403/t20240313_616230.html",
+          "publisher": "鄂州市临空文旅部门",
+          "tier": "S1",
+          "excerpt": "鄂州公开乘机指南列箱内物品遗失、行李破损及未提到托运行李均可向航司行李查询处申报。现场准备客票、登机牌、行李牌和身份证件，协助填写行李运输事故登记单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "行李查询",
+        "行李运输事故登记单",
+        "托运行李"
+      ]
+    }
+  ]
+}

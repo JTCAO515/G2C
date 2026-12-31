@@ -1,0 +1,700 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-wave42-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a43.experiences_nightlife_family.yanbian-guide",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "yanbian-guide",
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "延边博物馆 讲解预约咨询",
+      "title_en": "Booking a guided tour at Yanbian Museum",
+      "summary_zh": "省文旅厅指南列讲解预约咨询0433-4311033及0433-4311028。办公电话另列，先问语言、场次及电话是否仍有效。",
+      "summary_en": "The provincial guide lists 0433-4311033 and 0433-4311028 for guided visits. Confirm language, availability and current numbers before travelling.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "讲解预约咨询",
+        "conditions": [
+          "延边博物馆 讲解预约咨询"
+        ],
+        "limitations": [
+          "2017指南，未证韩语讲解。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "省文旅厅指南列讲解预约咨询0433-4311033及0433-4311028。",
+        "办公电话另列，先问语言、场次及电话是否仍有效。"
+      ],
+      "actionable_steps_en": [
+        "The provincial guide lists 0433-4311033 and 0433-4311028 for guided visits.",
+        "Confirm language, availability and current numbers before travelling."
+      ],
+      "pitfalls_or_warnings": [
+        "2017指南，未证韩语讲解。"
+      ],
+      "structured_facts": {
+        "venue_zh": "延边博物馆",
+        "venue_en": "Yanbian Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "延边博物馆 讲解预约咨询",
+        "notice_date": "2017-05-12",
+        "source_dates": [
+          {
+            "notice_date": "2017-05-12",
+            "page_date": "2017-05-12"
+          }
+        ],
+        "languages": null
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201705/t20170512_3117725.html",
+          "publisher": "吉林省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "0433-4311033 、4311028（讲解预约咨询电话）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "languages"
+      ],
+      "tags": [
+        "延边博物馆",
+        "Yanbian Museum"
+      ]
+    },
+    {
+      "id": "cdx_a43.experiences_nightlife_family.yanbian-folk",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "yanbian-folk",
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "延边博物馆 朝鲜族民俗陈列",
+      "title_en": "Korean folk exhibits at Yanbian Museum",
+      "summary_zh": "吉林省文旅厅2017年指南列延边博物馆基本陈列包括朝鲜族民俗和延边出土文物。地址为长白西路8627号，公交28路须核当前停站。",
+      "summary_en": "The 2017 provincial guide lists Korean folk culture and local archaeological finds among Yanbian Museum’s core displays. It gives 8627 Changbai West Road and bus 28. Check current stops.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "朝鲜族民俗陈列",
+        "conditions": [
+          "延边博物馆 朝鲜族民俗陈列"
+        ],
+        "limitations": [
+          "临展与乘车当日另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "延边博物馆基本陈列包括朝鲜族民俗和延边出土文物。",
+        "省指南列长白西路8627号，公交28路可查。"
+      ],
+      "actionable_steps_en": [
+        "Core displays cover Korean folk culture and local archaeological finds.",
+        "The guide gives 8627 Changbai West Road and bus 28."
+      ],
+      "pitfalls_or_warnings": [
+        "临展与乘车当日另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "延边博物馆",
+        "venue_en": "Yanbian Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "延边博物馆 朝鲜族民俗陈列",
+        "notice_date": "2017-05-12",
+        "source_dates": [
+          {
+            "notice_date": "2017-05-12",
+            "page_date": "2017-05-12"
+          }
+        ],
+        "bus": 28
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201705/t20170512_3117725.html",
+          "publisher": "吉林省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "基本陈列有朝鲜族民俗陈列"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "延边博物馆",
+        "Yanbian Museum"
+      ]
+    },
+    {
+      "id": "cdx_a43.experiences_nightlife_family.yanji-route",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "yanji-route",
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "延吉市博物馆 天池路公交到馆",
+      "title_en": "Bus access to Tianchi Road at Yanji City Museum",
+      "summary_zh": "吉林省文旅厅2017年指南列延吉市博物馆在天池路，毗邻金达莱广场，列9、44、48和50路。出发前确认当前停站。",
+      "summary_en": "The 2017 provincial guide places Yanji City Museum on Tianchi Road near Jindalai Square. It lists buses 9, 44, 48 and 50. Check current stops before travelling.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "天池路公交到馆",
+        "conditions": [
+          "延吉市博物馆 天池路公交到馆"
+        ],
+        "limitations": [
+          "旧指南未列具体站名。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "市博物馆在天池路，毗邻金达莱广场。",
+        "指南列9、44、48和50路，出发前确认停站。"
+      ],
+      "actionable_steps_en": [
+        "The city museum is near Jindalai Square on Tianchi Road.",
+        "Check routes 9, 44, 48 and 50 for current stops."
+      ],
+      "pitfalls_or_warnings": [
+        "旧指南未列具体站名。"
+      ],
+      "structured_facts": {
+        "venue_zh": "延吉市博物馆",
+        "venue_en": "Yanji City Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "延吉市博物馆 天池路公交到馆",
+        "notice_date": "2017-05-12",
+        "source_dates": [
+          {
+            "notice_date": "2017-05-12",
+            "page_date": "2017-05-12"
+          }
+        ],
+        "routes": [
+          9,
+          44,
+          48,
+          50
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201705/t20170512_3114532.html",
+          "publisher": "吉林省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "乘车线路: 9、44、48、50路"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "延吉市博物馆",
+        "Yanji City Museum"
+      ]
+    },
+    {
+      "id": "cdx_a43.experiences_nightlife_family.digital-art",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "digital-art",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常州市文化馆 线上艺术课",
+      "title_en": "Online art lessons at Changzhou Cultural Centre",
+      "summary_zh": "常州文化馆公众号列学才艺数字课程库。课程含书法、舞蹈及非遗，现场体验另查报名。",
+      "summary_en": "The centre’s WeChat account lists the 学才艺 digital course library. It includes calligraphy, dance and heritage arts. Check on-site registration separately.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "线上艺术课",
+        "conditions": [
+          "常州市文化馆 线上艺术课"
+        ],
+        "limitations": [
+          "不保证外语字幕。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "常州文化馆公众号列学才艺数字课程库。",
+        "课程含书法、舞蹈及非遗，现场体验另查报名。"
+      ],
+      "actionable_steps_en": [
+        "The centre’s WeChat account lists the 学才艺 digital course library.",
+        "It includes calligraphy, dance and heritage arts. Check on-site registration separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证外语字幕。"
+      ],
+      "structured_facts": {
+        "venue_zh": "常州市文化馆",
+        "venue_en": "Changzhou Cultural Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "常州市文化馆 线上艺术课",
+        "notice_date": "2025-02-11",
+        "source_dates": [
+          {
+            "notice_date": "2025-02-11",
+            "page_date": "2025-02-11"
+          }
+        ],
+        "menu": "学才艺"
+      },
+      "sources": [
+        {
+          "url": "https://wglj.changzhou.gov.cn/html/wgxj/2025/EFABJFDB_0211/89842.html",
+          "publisher": "常州市文化广电和旅游局",
+          "tier": "S1",
+          "excerpt": "点击“学才艺”板块进行线上学习"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "常州市文化馆",
+        "Changzhou Cultural Centre"
+      ]
+    },
+    {
+      "id": "cdx_a43.experiences_nightlife_family.industrial-book",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "industrial-book",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常州市档案博览中心 工业档案展预约",
+      "title_en": "Industrial archive exhibition booking at Changzhou Archives Exhibition Centre",
+      "summary_zh": "运河五号创意街区7号楼二层免费展馆须在线预约。选择常州市档案博览中心百年工商档案展，十人起免费讲解需提前一天预约。",
+      "summary_en": "Book the free gallery online for building 7, floor two, at Canal No. 5. Select 常州市档案博览中心百年工商档案展. Groups of ten or more book a free tour one day ahead.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "工业档案展预约",
+        "conditions": [
+          "常州市档案博览中心 工业档案展预约"
+        ],
+        "limitations": [
+          "不套用弘汇路展厅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "运河五号创意街区7号楼二层免费展馆须在线预约。",
+        "选择百年工商档案展，十人起免费讲解需提前一天预约。"
+      ],
+      "actionable_steps_en": [
+        "Book the free gallery online for building 7, floor two, at Canal No. 5.",
+        "Select the business archives exhibition. Groups of ten or more book a free tour one day ahead."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用弘汇路展厅。"
+      ],
+      "structured_facts": {
+        "venue_zh": "常州市档案博览中心",
+        "venue_en": "Changzhou Archives Exhibition Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "常州市档案博览中心 工业档案展预约",
+        "notice_date": "2026-03-10",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-10",
+            "page_date": "2026-03-10"
+          }
+        ],
+        "guide_min": 10
+      },
+      "sources": [
+        {
+          "url": "https://dag.changzhou.gov.cn/html/daj/2026/QBQCJEIJ_0310/19455.html",
+          "publisher": "常州市档案博览中心",
+          "tier": "S1",
+          "excerpt": "选择“常州市档案博览中心百年工商档案展”"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "常州市档案博览中心",
+        "Changzhou Archives Exhibition Centre"
+      ]
+    },
+    {
+      "id": "cdx_a43.experiences_nightlife_family.archive-check",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "archive-check",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常州市档案馆 弘汇路入馆登记",
+      "title_en": "Admission record on Honghui Road at Changzhou Archives",
+      "summary_zh": "弘汇路26号B座二层展厅免费，预约选常州市档案馆常州档案文化展。到馆凭预约记录登记并安检。",
+      "summary_en": "Book 常州市档案馆常州档案文化展 for the free gallery at 26 Honghui Road, block B, floor two. Register with your booking record and pass security.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "弘汇路入馆登记",
+        "conditions": [
+          "常州市档案馆 弘汇路入馆登记"
+        ],
+        "limitations": [
+          "未证截图或替代证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "弘汇路26号B座二层展厅免费，预约选常州档案文化展。",
+        "到馆凭预约记录登记并安检。"
+      ],
+      "actionable_steps_en": [
+        "Book the Changzhou archives exhibition for the free gallery at 26 Honghui Road, block B, floor two.",
+        "Register with your booking record and pass security."
+      ],
+      "pitfalls_or_warnings": [
+        "未证截图或替代证件。"
+      ],
+      "structured_facts": {
+        "venue_zh": "常州市档案馆",
+        "venue_en": "Changzhou Archives",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "常州市档案馆 弘汇路入馆登记",
+        "notice_date": "2026-03-10",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-10",
+            "page_date": "2026-03-10"
+          }
+        ],
+        "booking_record": true
+      },
+      "sources": [
+        {
+          "url": "https://dag.changzhou.gov.cn/html/daj/2026/QBQCJEIJ_0310/19454.html",
+          "publisher": "常州市档案馆",
+          "tier": "S1",
+          "excerpt": "观众参观须凭预约记录登记入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "常州市档案馆",
+        "Changzhou Archives"
+      ]
+    },
+    {
+      "id": "cdx_a43.experiences_nightlife_family.archive-child",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "archive-child",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常州市档案博览中心 幼童陪同与午间闭馆",
+      "title_en": "Young children and midday break at Changzhou Archives Exhibition Centre",
+      "summary_zh": "幼童进入展馆须有人陪同，按要求接受安检。周二至周日11:30至13:30午间休息，下午16:30停止进展厅。",
+      "summary_en": "Young children need a companion and must pass security. Tuesday to Sunday the midday break is 11:30–13:30 and last entry is 16:30.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "幼童陪同与午间闭馆",
+        "conditions": [
+          "常州市档案博览中心 幼童陪同与午间闭馆"
+        ],
+        "limitations": [
+          "年龄界线未列。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "幼童进入展馆须有人陪同，按要求接受安检。",
+        "周二至周日11:30至13:30午间休息，下午16:30停止进展厅。"
+      ],
+      "actionable_steps_en": [
+        "Young children need a companion and must pass security.",
+        "Tuesday to Sunday the midday break is 11:30–13:30 and last entry is 16:30."
+      ],
+      "pitfalls_or_warnings": [
+        "年龄界线未列。"
+      ],
+      "structured_facts": {
+        "venue_zh": "常州市档案博览中心",
+        "venue_en": "Changzhou Archives Exhibition Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "常州市档案博览中心 幼童陪同与午间闭馆",
+        "notice_date": "2026-03-10",
+        "source_dates": [
+          {
+            "notice_date": "2026-03-10",
+            "page_date": "2026-03-10"
+          }
+        ],
+        "companion": true
+      },
+      "sources": [
+        {
+          "url": "https://dag.changzhou.gov.cn/html/daj/2026/QBQCJEIJ_0310/19455.html",
+          "publisher": "常州市档案博览中心",
+          "tier": "S1",
+          "excerpt": "幼童、高龄老人、行动不便者需有陪同人员陪伴进入展馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "常州市档案博览中心",
+        "Changzhou Archives Exhibition Centre"
+      ]
+    },
+    {
+      "id": "cdx_a43.experiences_nightlife_family.dual-labels",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "dual-labels",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨市博物馆 外文指示与双语展板",
+      "title_en": "Foreign-language signs at Harbin Museum",
+      "summary_zh": "馆方介绍列公共区域外文标识和展厅双语解说词。先按现场标识查展厅，具体语言和人工导览另问。",
+      "summary_en": "The museum reports foreign-language signs in public spaces and bilingual display panels. Use the signs for navigation and ask about specific languages and guided tours.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "外文指示与双语展板",
+        "conditions": [
+          "哈尔滨市博物馆 外文指示与双语展板"
+        ],
+        "limitations": [
+          "不保证每厅或随时有翻译。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "馆方介绍列公共区域外文标识和展厅双语解说词。",
+        "先按现场标识查展厅，具体语言和人工导览另问。"
+      ],
+      "actionable_steps_en": [
+        "The museum reports foreign-language signs in public spaces and bilingual display panels.",
+        "Use the signs for navigation and ask about specific languages and guided tours."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每厅或随时有翻译。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈尔滨市博物馆",
+        "venue_en": "Harbin Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "哈尔滨市博物馆 外文指示与双语展板",
+        "notice_date": "2025-05-28",
+        "source_dates": [
+          {
+            "notice_date": "2025-05-28",
+            "page_date": "2025-05-28"
+          }
+        ],
+        "signage": true,
+        "spoken": null
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114164/202505/c00_31844722.shtml",
+          "publisher": "黑龙江省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "增设公共场所外文标识及展馆展板双语解说词"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "spoken"
+      ],
+      "tags": [
+        "哈尔滨市博物馆",
+        "Harbin Museum"
+      ]
+    },
+    {
+      "id": "cdx_a43.experiences_nightlife_family.print-week",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "print-week",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "哈药六版画博物馆 暑期后周一闭馆",
+      "title_en": "After the summer schedule at Harbin Pharma No. 6 Print Museum",
+      "summary_zh": "2026年8月31日起恢复普通周一闭馆。周二至周日16:30停止入馆，法定假期另查。",
+      "summary_en": "Regular Monday closures resumed on 31 August 2026. Last entry Tuesday to Sunday is 16:30. Check public holidays separately.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "暑期后周一闭馆",
+        "conditions": [
+          "哈药六版画博物馆 暑期后周一闭馆"
+        ],
+        "limitations": [
+          "不沿用暑期周一开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "2026年8月31日起恢复普通周一闭馆。",
+        "周二至周日16:30停止入馆，法定假期另查。"
+      ],
+      "actionable_steps_en": [
+        "Regular Monday closures resumed on 31 August 2026.",
+        "Last entry Tuesday to Sunday is 16:30. Check public holidays separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不沿用暑期周一开放。"
+      ],
+      "structured_facts": {
+        "venue_zh": "哈药六版画博物馆",
+        "venue_en": "Harbin Pharma No. 6 Print Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "哈药六版画博物馆 暑期后周一闭馆",
+        "notice_date": "2026-08-31",
+        "source_dates": [
+          {
+            "notice_date": "2026-08-31",
+            "page_date": "2026-08-31"
+          }
+        ],
+        "last_entry": "16:30"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114169/202608/c00_31970909.shtml",
+          "publisher": "黑龙江省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "每周二至周日 9:00 至 17:00 开放（16:30 停止入馆）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "哈药六版画博物馆",
+        "Harbin Pharma No. 6 Print Museum"
+      ]
+    },
+    {
+      "id": "cdx_a43.experiences_nightlife_family.tea-rooms",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "tea-rooms",
+      "cities": [
+        "wuyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "林生有机茶文化生态研学基地 茶艺观看与手工制茶",
+      "title_en": "Tea performance and hands-on processing at Linsheng Tea Education Centre",
+      "summary_zh": "农业农村部线路将茶艺表演厅和手工制茶厅列为基地综合楼内不同空间。体验游提到功夫泡茶与手工制茶，提前问能否参加。",
+      "summary_en": "The ministry itinerary lists separate performance and tea processing halls in the main building. Ask whether you can join the brewing and processing activities.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "茶艺观看与手工制茶",
+        "conditions": [
+          "林生有机茶文化生态研学基地 茶艺观看与手工制茶"
+        ],
+        "limitations": [
+          "2020线路介绍，未证当前场次或单项费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "农业农村部线路将茶艺表演厅和手工制茶厅列为基地综合楼内不同空间。",
+        "体验游提到功夫泡茶与手工制茶，提前问能否参加。"
+      ],
+      "actionable_steps_en": [
+        "The ministry itinerary lists separate performance and tea processing halls in the main building.",
+        "Ask whether you can join the brewing and processing activities."
+      ],
+      "pitfalls_or_warnings": [
+        "2020线路介绍，未证当前场次或单项费用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "林生有机茶文化生态研学基地",
+        "venue_en": "Linsheng Tea Education Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "林生有机茶文化生态研学基地 茶艺观看与手工制茶",
+        "notice_date": "2020-05-19",
+        "source_dates": [
+          {
+            "notice_date": "2020-05-19",
+            "page_date": "2020-05-19"
+          }
+        ],
+        "walkin": null
+      },
+      "sources": [
+        {
+          "url": "https://gjcr.moa.gov.cn/cty/202005/t20200519_6344515.htm",
+          "publisher": "农业农村部茶产业专题",
+          "tier": "S1",
+          "excerpt": "手工制茶厅（国家非物质文化遗产项目）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "walkin"
+      ],
+      "tags": [
+        "林生有机茶文化生态研学基地",
+        "Linsheng Tea Education Centre"
+      ]
+    }
+  ]
+}

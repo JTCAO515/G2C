@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-cont-227-244-payments-tax-refund-and-shopping",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a235.payments_tax_shopping.customs-prompt",
+      "domain": "payments_tax_shopping",
+      "subtopic": "customs-prompt",
+      "cities": [
+        "zhongshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中山购物离境退税｜电子退税是否还要出示实物",
+      "title_en": "Departure tax refunds for purchases in Zhongshan — When Customs asks for the goods",
+      "summary_zh": "在中山客运口岸按系统提示办理。若提示需验核，海关要核对本人有效证件、退税物品和电子资料。若系统明确提示免验核，海关无需验核。不要仅凭电子申请单自行判断可以跳过。",
+      "summary_en": "Follow the system instructions at Zhongshan Passenger Port. If inspection is required, Customs checks valid ID, the goods and electronic documents. If the system expressly waives inspection, Customs need not inspect. An electronic form alone does not establish an exemption.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "电子退税是否还要出示实物",
+        "conditions": [
+          "中山购物离境退税 电子退税是否还要出示实物"
+        ],
+        "limitations": [
+          "仅限离境退税无纸化验核要求，不能承诺免验、退款或全部电子流程适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在中山客运口岸按系统提示办理。若提示需验核，海关要核对本人有效证件、退税物品和电子资料。",
+        "若系统明确提示免验核，海关无需验核。不要仅凭电子申请单自行判断可以跳过。"
+      ],
+      "actionable_steps_en": [
+        "Follow the system instructions at Zhongshan Passenger Port. If inspection is required, Customs checks valid ID, the goods and electronic documents.",
+        "If the system expressly waives inspection, Customs need not inspect. An electronic form alone does not establish an exemption."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限离境退税无纸化验核要求，不能承诺免验、退款或全部电子流程适用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中山购物离境退税",
+        "venue_en": "Departure tax refunds for purchases in Zhongshan",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中山购物离境退税 电子退税是否还要出示实物",
+        "notice_date": "2026-07-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-13",
+            "page_date": "2026-07-13"
+          },
+          {
+            "notice_date": "2026-07-02",
+            "page_date": "2026-07-02"
+          }
+        ],
+        "inspection_trigger": "系统提示需验核",
+        "items": [
+          "有效身份证件",
+          "退税物品",
+          "电子资料"
+        ],
+        "waiver_trigger": "系统提示免于验核"
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "对于系统提示需验核的，海关凭境外旅客有效身份证件、退税物品及电子资料即可开展线上验核"
+        },
+        {
+          "url": "https://www.zs.gov.cn/zsswj/gkmlpt/content/2/2630/post_2630233.html",
+          "publisher": "中山市商务局",
+          "tier": "S1",
+          "excerpt": "中山客运口岸离境退税服务点正式启用"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "中山购物离境退税",
+        "Departure tax refunds for purchases in Zhongshan"
+      ]
+    },
+    {
+      "id": "cdx_a235.payments_tax_shopping.electronic-documents",
+      "domain": "payments_tax_shopping",
+      "subtopic": "electronic-documents",
+      "cities": [
+        "zhongshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中山购物离境退税｜电子资料与纸质备份",
+      "title_en": "Departure tax refunds for purchases in Zhongshan — Electronic forms and paper copies",
+      "summary_zh": "税务总局通知支持退税商店开电子申请单和电子销售发票。需要纸质资料时向原退税商店提出。去中山客运口岸前核对两项材料是否齐全，向店方确认交易已进入退税流程。",
+      "summary_en": "The national tax notice allows refund shops to issue electronic applications and sales invoices. Ask the original shop for paper copies if you need them. Before going to Zhongshan Passenger Port, check both documents and ask the shop whether it has entered the transaction for a refund.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "电子资料与纸质备份",
+        "conditions": [
+          "中山购物离境退税 电子资料与纸质备份"
+        ],
+        "limitations": [
+          "国家规则支持电子办理，未核中山具体门店系统及现场补打服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "税务总局通知支持退税商店开电子申请单和电子销售发票。需要纸质资料时向原退税商店提出。",
+        "去中山客运口岸前核对两项材料是否齐全，向店方确认交易已进入退税流程。"
+      ],
+      "actionable_steps_en": [
+        "The national tax notice allows refund shops to issue electronic applications and sales invoices. Ask the original shop for paper copies if you need them.",
+        "Before going to Zhongshan Passenger Port, check both documents and ask the shop whether it has entered the transaction for a refund."
+      ],
+      "pitfalls_or_warnings": [
+        "国家规则支持电子办理，未核中山具体门店系统及现场补打服务。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中山购物离境退税",
+        "venue_en": "Departure tax refunds for purchases in Zhongshan",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中山购物离境退税 电子资料与纸质备份",
+        "notice_date": "2026-07-13",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-13",
+            "page_date": "2026-07-13"
+          },
+          {
+            "notice_date": "2026-07-02",
+            "page_date": "2026-07-02"
+          }
+        ],
+        "documents": [
+          "离境退税电子申请单",
+          "退税物品销售电子发票"
+        ],
+        "paper_request": "退税商店"
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "若境外旅客有获取纸质离境退税资料的需求，退税商店应予以提供"
+        },
+        {
+          "url": "https://www.zs.gov.cn/zsswj/gkmlpt/content/2/2630/post_2630233.html",
+          "publisher": "中山市商务局",
+          "tier": "S1",
+          "excerpt": "中山客运口岸离境退税服务点正式启用"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "中山购物离境退税",
+        "Departure tax refunds for purchases in Zhongshan"
+      ]
+    },
+    {
+      "id": "cdx_a235.payments_tax_shopping.port-refund-point",
+      "domain": "payments_tax_shopping",
+      "subtopic": "port-refund-point",
+      "cities": [
+        "zhongshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中山客运口岸｜水路离境找退税服务点",
+      "title_en": "Zhongshan Passenger Port — Where to ask for a tax refund before sailing",
+      "summary_zh": "中山市商务局公告称，2026年7月1日中山客运口岸启用离境退税服务点。到港先问海关验核区和中国银行退税代理服务窗口的位置，按具体业务指引办理。",
+      "summary_en": "Zhongshan’s commerce bureau reports that a departure tax refund point opened at Zhongshan Passenger Port on 1 July 2026. At the port, ask for the Customs verification area and the Bank of China refund agent’s counter. Follow the instructions for your claim.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "水路离境找退税服务点",
+        "conditions": [
+          "中山客运口岸 水路离境找退税服务点"
+        ],
+        "limitations": [
+          "仅核新口岸服务点存在，未确认楼层、开放时间、当日航班或个案资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "中山市商务局公告称，2026年7月1日中山客运口岸启用离境退税服务点。",
+        "到港先问海关验核区和中国银行退税代理服务窗口的位置，按具体业务指引办理。"
+      ],
+      "actionable_steps_en": [
+        "Zhongshan’s commerce bureau reports that a departure tax refund point opened at Zhongshan Passenger Port on 1 July 2026.",
+        "At the port, ask for the Customs verification area and the Bank of China refund agent’s counter. Follow the instructions for your claim."
+      ],
+      "pitfalls_or_warnings": [
+        "仅核新口岸服务点存在，未确认楼层、开放时间、当日航班或个案资格。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中山客运口岸",
+        "venue_en": "Zhongshan Passenger Port",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中山客运口岸 水路离境找退税服务点",
+        "notice_date": "2026-07-02",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-02",
+            "page_date": "2026-07-02"
+          }
+        ],
+        "effective_from": "2026-07-01",
+        "services": [
+          "海关验核区",
+          "中国银行退税代理窗口"
+        ],
+        "floor": null
+      },
+      "sources": [
+        {
+          "url": "https://www.zs.gov.cn/zsswj/gkmlpt/content/2/2630/post_2630233.html",
+          "publisher": "中山市商务局",
+          "tier": "S1",
+          "excerpt": "海关验核区和中国银行退税代理服务窗口"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "floor"
+      ],
+      "tags": [
+        "中山客运口岸",
+        "Zhongshan Passenger Port"
+      ]
+    }
+  ]
+}

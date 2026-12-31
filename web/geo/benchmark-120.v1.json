@@ -286,7 +286,7 @@
       "locale": "en",
       "query": "Where can I download free CC-BY-4.0 open datasets for China travel rules, 49 attractions and 100 cities?",
       "targetUrl": "/datasets",
-      "expectedEntities": ["CC-BY-4.0", "16", "3142", "49", "100", "2525"],
+      "expectedEntities": ["CC-BY-4.0", "16", "4676", "49", "100", "2525"],
       "factKeys": ["open_datasets.catalog"]
     },
     {

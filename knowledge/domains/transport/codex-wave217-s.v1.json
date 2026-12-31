@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave217-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s217.transport.night-bus",
+      "domain": "transport",
+      "subtopic": "dandong_night_bus",
+      "cities": [
+        "dandong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "丹东高铁夜到要查哪两路公交",
+      "title_en": "Dandong late train buses",
+      "summary_zh": "辽宁文旅厅2025年3月报道丹东高铁接驳加开102路、303路夜间班次。先核当天末班和去向。",
+      "summary_en": "Liaoning’s March 2025 report identifies extra evening departures on Dandong routes 102 and 303. Check the last departure and destination for your date.",
+      "applicability": {
+        "who": "在丹东旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "高铁夜间到达丹东"
+        ],
+        "limitations": [
+          "不保证当日增班或固定等待时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到站看公交站牌，核实去向。"
+      ],
+      "actionable_steps_en": [
+        "Check the direction at the bus stop."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当日增班或固定等待时间"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "高铁夜间到达丹东",
+        "details": [
+          "报道列102路及303路",
+          "当天末班另查"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://whly.ln.gov.cn/whly/gsxw/2025032511224831827/index.shtml",
+          "publisher": "辽宁省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "辽宁文旅厅2025年3月报道丹东高铁接驳加开102路、303路夜间班次。先核当天末班和去向。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "丹东高铁夜到要查哪两路公交",
+        "Dandong late train buses"
+      ]
+    },
+    {
+      "id": "cdx_s217.transport.g331-start",
+      "domain": "transport",
+      "subtopic": "dandong_g331_start",
+      "cities": [
+        "dandong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "丹东站去虎山和河口自驾方向",
+      "title_en": "Dandong station to Hushan and Hekou",
+      "summary_zh": "辽宁省2026年8月报道列G331丹东段起于丹东火车站，途经虎山长城、河口景区，止于浑江桥。",
+      "summary_en": "The August 2026 report traces the Dandong section of G331 from Dandong railway station past Hushan Great Wall and Hekou to Hunjiang Bridge.",
+      "applicability": {
+        "who": "在丹东旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "自驾走G331丹东段"
+        ],
+        "limitations": [
+          "不推断沿线客运班次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按景点全名设置导航并核路况。"
+      ],
+      "actionable_steps_en": [
+        "Check full destination names and road conditions."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断沿线客运班次"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "自驾走G331丹东段",
+        "details": [
+          "G331丹东段起于丹东站",
+          "途经虎山长城和河口景区"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ln.gov.cn/web/ywdt/zymtkln/2026082808323058127/index.shtml",
+          "publisher": "辽宁省人民政府",
+          "tier": "S1",
+          "excerpt": "辽宁省2026年8月报道列G331丹东段起于丹东火车站，途经虎山长城、河口景区，止于浑江桥。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "丹东站去虎山和河口自驾方向",
+        "Dandong station to Hushan and Hekou"
+      ]
+    },
+    {
+      "id": "cdx_s217.transport.station-hub",
+      "domain": "transport",
+      "subtopic": "dandong_station_hub",
+      "cities": [
+        "dandong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "丹东站前旅游集散中心可问什么",
+      "title_en": "Dandong tourist transport enquiries",
+      "summary_zh": "辽宁国资委2021年介绍站前广场旅游集散中心，主要提供咨询，散客发团班车为辅助服务。",
+      "summary_en": "The 2021 description places the tourist centre in the station square. Its main function is advice, with group departures for individual visitors as a secondary service.",
+      "applicability": {
+        "who": "在丹东旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "到站咨询旅游接驳"
+        ],
+        "limitations": [
+          "不保证当前班车或现场售票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认集散中心当前地点和班次。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the centre’s current location and departures."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当前班车或现场售票"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "到站咨询旅游接驳",
+        "details": [
+          "站前广场曾设旅游集散中心",
+          "咨询为主，散客发团班车另核"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://gzw.ln.gov.cn/gzw/wzsy/sxsm/gqgg/FB8F2259CCE24776B420166DF6DFEAE7/index.shtml",
+          "publisher": "辽宁省国资委",
+          "tier": "S1",
+          "excerpt": "辽宁国资委2021年介绍站前广场旅游集散中心，主要提供咨询，散客发团班车为辅助服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "丹东站前旅游集散中心可问什么",
+        "Dandong tourist transport enquiries"
+      ]
+    }
+  ]
+}

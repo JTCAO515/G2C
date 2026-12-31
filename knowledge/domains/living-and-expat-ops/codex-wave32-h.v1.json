@@ -1,0 +1,856 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave32-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h33.living_and_expat_ops.jinan-pre",
+      "domain": "living_and_expat_ops",
+      "subtopic": "jinan_pre",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南｜预申报后还要等上门吗",
+      "title_en": "Jinan pre-registration and follow-up",
+      "summary_zh": "济南公安支持本人或代办人预申报并打印凭证。中文提示三个工作日内上门核实，英文写三天，保持电话畅通。须登记时应在入住后24小时内办理，不要等上门再申报。",
+      "summary_en": "Jinan police allow the guest or agent to pre-register and print a receipt. The Chinese notice says an in-person check within three working days, while the English notice says three days. Keep your phone reachable. Register within 24 hours of moving in when required.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，须登记时限入住后24小时内"
+        ],
+        "limitations": [
+          "三个工作日是核实安排，不延长申报时限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按时申报并留存凭证。",
+        "若失败，联系住所辖区派出所现场办理。"
+      ],
+      "actionable_steps_en": [
+        "File on time and retain the receipt.",
+        "If unsuccessful, visit the local police station."
+      ],
+      "pitfalls_or_warnings": [
+        "三个工作日是核实安排，不延长申报时限。"
+      ],
+      "structured_facts": {
+        "verification": "3 working days",
+        "stage": "pre-registration",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://wjw.jnga.jinan.gov.cn/pages/churujing/jwryzsNotice.html",
+          "publisher": "济南公安",
+          "tier": "S1",
+          "excerpt": "济南公安页面支持本人或代办人预申报并打印凭证。中文提示民警将在三个工作日内上门核实，保持电话畅通。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [
+        "济南公安中文提示三个工作日，英文提示三天，核实时间按当地公安答复确认。"
+      ],
+      "needs_recheck_fields": [
+        "verification",
+        "stage",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h33.living_and_expat_ops.zhuhai-proof",
+      "domain": "living_and_expat_ops",
+      "subtopic": "zhuhai_proof",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "珠海｜急需临时住宿证明",
+      "title_en": "Urgent proof of stay in Zhuhai",
+      "summary_zh": "非旅馆住客可通过珠海公安微信公众号的业务办理、出入境业务、境外人员临时住宿登记办理。急需证明时当地公安指引前往派出所。 需登记时在入住后24小时内办理。",
+      "summary_en": "Use Zhuhai Public Security on WeChat, then Services, Exit-Entry and Temporary Accommodation Registration. For urgent proof, the local police direct you to the police station. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，须登记时限入住后24小时内"
+        ],
+        "limitations": [
+          "未列即时签发或固定等候时长。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系住所辖区派出所。",
+        "说明已提交的记录和需要证明的时间。"
+      ],
+      "actionable_steps_en": [
+        "Contact the police station for the address.",
+        "Explain what you submitted and when proof is needed."
+      ],
+      "pitfalls_or_warnings": [
+        "未列即时签发或固定等候时长。"
+      ],
+      "structured_facts": {
+        "urgent": "local police station",
+        "channel": "珠海公安",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://ga.zhuhai.gov.cn/hdjl/rdwt/crj/content/post_3948584.html",
+          "publisher": "珠海市公安局",
+          "tier": "S1",
+          "excerpt": "非旅馆住客可通过珠海公安微信公众号的业务办理、出入境业务、境外人员临时住宿登记办理。急需证明时当地公安指引前往派出所。"
+        },
+        {
+          "url": "https://crj.ga.zhuhai.gov.cn/jwry/",
+          "publisher": "珠海市公安局",
+          "tier": "S1",
+          "excerpt": "急需证明时到当地派出所。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "urgent",
+        "channel",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h33.living_and_expat_ops.fuzhou-module",
+      "domain": "living_and_expat_ops",
+      "subtopic": "fuzhou_module",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "福州｜朋友家住宿登记找不到菜单",
+      "title_en": "Finding the Fuzhou registration menu",
+      "summary_zh": "福州公安微信小程序列境外人口住宿登记模块。线下可到居住地派出所。首次在朋友家办理国家平台登记时由留宿人协助。 需登记时在入住后24小时内办理。",
+      "summary_en": "The Fuzhou police WeChat mini-program lists an overseas resident accommodation module. The local police station accepts in-person registration. For a first stay on the national platform, use the host route. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，须登记时限入住后24小时内"
+        ],
+        "limitations": [
+          "地方菜单与国家平台各按其提示操作。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查福州公安的境外人口住宿登记。",
+        "页面失败及时到属地派出所。"
+      ],
+      "actionable_steps_en": [
+        "Find the local registration module.",
+        "If unsuccessful, visit the local station promptly."
+      ],
+      "pitfalls_or_warnings": [
+        "地方菜单与国家平台各按其提示操作。"
+      ],
+      "structured_facts": {
+        "local": "福州公安",
+        "module": "境外人口住宿登记",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fuzhou.gov.cn/zgfzhd/znhd/sgaj/crj/202607/t20260703_5342498.htm",
+          "publisher": "福州市政府",
+          "tier": "S1",
+          "excerpt": "福州公安微信小程序列境外人口住宿登记模块。线下可到居住地派出所。首次在朋友家办理国家平台登记时由留宿人协助。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local",
+        "module",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h33.living_and_expat_ops.burqin-family",
+      "domain": "living_and_expat_ops",
+      "subtopic": "burqin_family",
+      "cities": [
+        "altay"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "布尔津县｜探亲住家用哪个本地入口",
+      "title_en": "Family stays in Burqin County",
+      "summary_zh": "布尔津公安介绍新疆公安微警务微信小程序的境外人员住宿登记申报功能。当地接待境外亲属的家属可用该功能。 需登记时在入住后24小时内办理。",
+      "summary_en": "Burqin police point families hosting overseas relatives to the accommodation declaration feature in the Xinjiang Police WeChat mini-program. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，须登记时限入住后24小时内"
+        ],
+        "limitations": [
+          "限布尔津县明确介绍的亲属住家场景。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "由家属核对实际住址后提交。",
+        "未成功时去住所辖区派出所。"
+      ],
+      "actionable_steps_en": [
+        "Have the host verify the address and submit.",
+        "Visit the local station if unsuccessful."
+      ],
+      "pitfalls_or_warnings": [
+        "限布尔津县明确介绍的亲属住家场景。"
+      ],
+      "structured_facts": {
+        "county": "布尔津县",
+        "module": "境外人员住宿登记申报",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://gat.xinjiang.gov.cn/gat/xjgawjw/202512/7ea0290086a44cb3859880864d74dba6.shtml",
+          "publisher": "新疆公安厅",
+          "tier": "S1",
+          "excerpt": "布尔津公安介绍新疆公安微警务微信小程序的境外人员住宿登记申报功能。当地接待境外亲属的家属可用该功能。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "county",
+        "module",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h33.living_and_expat_ops.shenyang-return",
+      "domain": "living_and_expat_ops",
+      "subtopic": "shenyang_return",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "沈阳｜持居留证回到原长期租住处",
+      "title_en": "Returning to a long-term rental in Shenyang",
+      "summary_zh": "沈阳公安列明已登记的经常住所，持居留或永久居留证件，在同一证件有效期内旅行后返回可免再次登记。长期指在境内居留超过180日。 需登记时在入住后24小时内办理。",
+      "summary_en": "Shenyang police describe an exemption for returning to a registered habitual residence after travel under the same valid residence or permanent residence document. Long-term means more than 180 days in China. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，须登记时限入住后24小时内"
+        ],
+        "limitations": [
+          "短期借住或更换证件不能直接套用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "原经常住所须已登记，且旅行返回在同一居留证件有效期内。换证后不能直接套用该豁免。",
+        "尽快向居住地公安或12367核实，须登记时按入住后24小时办理。"
+      ],
+      "actionable_steps_en": [
+        "The exemption requires a registered habitual residence and return under the same valid residence document. Do not assume it applies after renewal.",
+        "Confirm with local police or 12367 promptly. If registration is required, do it within 24 hours of moving in."
+      ],
+      "pitfalls_or_warnings": [
+        "短期借住或更换证件不能直接套用。"
+      ],
+      "structured_facts": {
+        "residence": "habitual",
+        "days_more_than": 180,
+        "same_document": true,
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://gaj.shenyang.gov.cn/zwgk/fdzdgknr/zcjd/202611/t20261124_5122156.html",
+          "publisher": "沈阳市公安局",
+          "tier": "S1",
+          "excerpt": "沈阳公安列明已登记的经常住所，持居留或永久居留证件，在同一证件有效期内旅行后返回可免再次登记。长期指在境内居留超过180日。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "residence",
+        "days_more_than",
+        "same_document",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h33.living_and_expat_ops.changzhou-owned",
+      "domain": "living_and_expat_ops",
+      "subtopic": "changzhou_owned",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常州｜回配偶自有住所需要重登吗",
+      "title_en": "Returning to a spouse’s home in Changzhou",
+      "summary_zh": "常州外办转发的解读把本人或配偶在境内所有的住所列为自有住所。按规定登记后旅行返回同一自有住所，可免再次登记。 需登记时在入住后24小时内办理。",
+      "summary_en": "The Changzhou notice includes a spouse’s property in the definition of an owned home. After registration, returning to that same home from travel does not require a new filing. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，须登记时限入住后24小时内"
+        ],
+        "limitations": [
+          "配偶租住的房子不能据此当作自有。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对原登记和产权关系。",
+        "首次办理时按平台指引上传产权或购房材料及婚姻登记证书。"
+      ],
+      "actionable_steps_en": [
+        "Check prior registration and ownership.",
+        "For a first filing upload ownership or purchase proof and the marriage certificate."
+      ],
+      "pitfalls_or_warnings": [
+        "配偶租住的房子不能据此当作自有。"
+      ],
+      "structured_facts": {
+        "owner": "self or spouse",
+        "same_address": true,
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.changzhou.gov.cn/gi_news/705179006030586",
+          "publisher": "常州市外办",
+          "tier": "S1",
+          "excerpt": "常州外办转发的解读把本人或配偶在境内所有的住所列为自有住所。按规定登记后旅行返回同一自有住所，可免再次登记。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbbszy/wgrcrj/wgrzsdj/20260310/t20260310_1004.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "自有住所首次登记的材料说明。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "owner",
+        "same_address",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h33.living_and_expat_ops.dalian-host",
+      "domain": "living_and_expat_ops",
+      "subtopic": "dalian_host",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大连｜外国朋友能否做留宿人",
+      "title_en": "A foreign host in Dalian",
+      "summary_zh": "辽宁省政府说明租住民居和寄宿亲友家的办事渠道。国家解读允许中国公民或外国人作为留宿人，首次由留宿人协助办理。 需登记时在入住后24小时内办理。",
+      "summary_en": "Liaoning lists private rentals and stays with friends. NIA guidance allows Chinese or foreign hosts and directs first-time registration through the host. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，须登记时限入住后24小时内"
+        ],
+        "limitations": [
+          "不保证每种证件都能完成线上认证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请实际留宿人在国家平台选代为登记。境外留宿人首次在该地址办理须上传不动产权证书或购房合同，配偶住所另需婚姻登记证书。",
+        "不能完成时到住址辖区派出所，须登记时按入住后24小时办理。"
+      ],
+      "actionable_steps_en": [
+        "Ask the actual host to use the NIA host route. A foreign host registering at this address for the first time needs a property ownership certificate or purchase contract. A spouse’s home also requires a marriage registration certificate.",
+        "If unsuccessful, go to the local police station. Register within 24 hours of moving in when required."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每种证件都能完成线上认证。"
+      ],
+      "structured_facts": {
+        "host": "Chinese or foreign",
+        "first": "host",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ln.gov.cn/web/qmzx/yhyshjzt/dt/2026052510050818245/index.shtml",
+          "publisher": "辽宁省政府",
+          "tier": "S1",
+          "excerpt": "辽宁省政府说明租住民居和寄宿亲友家的办事渠道。国家解读允许中国公民或外国人作为留宿人，首次由留宿人协助办理。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbbszy/wgrcrj/wgrzsdj/20260310/t20260310_1002.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "境外留宿人另有操作步骤。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "host",
+        "first",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h33.living_and_expat_ops.wuhan-venue",
+      "domain": "living_and_expat_ops",
+      "subtopic": "wuhan_venue",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉｜单位协助后怎样确认登记",
+      "title_en": "Checking a Wuhan filing after help from an employer",
+      "summary_zh": "武汉江汉区北湖街派出所曾指导外籍演出人员登记。国家平台办理后在登记记录查询查看记录。遇到困难可咨询12367或向属地派出所求助。 需登记时在入住后24小时内办理。",
+      "summary_en": "Beihu police in Jianghan assisted visiting performers. Check the national platform’s Registration Record Inquiry. For problems call 12367 or ask the police station for your address. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，须登记时限入住后24小时内"
+        ],
+        "limitations": [
+          "上门指导案例不保证其他单位有相同服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对实际住宿地址。",
+        "未成功时尽快现场办理。"
+      ],
+      "actionable_steps_en": [
+        "Check the actual address.",
+        "If unsuccessful, register in person promptly."
+      ],
+      "pitfalls_or_warnings": [
+        "上门指导案例不保证其他单位有相同服务。"
+      ],
+      "structured_facts": {
+        "check": "登记记录查询",
+        "help": "12367",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://gat.hubei.gov.cn/bmdt/dtyw/202604/t20260407_5908393.shtml",
+          "publisher": "湖北省公安厅",
+          "tier": "S1",
+          "excerpt": "武汉江汉区北湖街派出所曾指导外籍演出人员登记。国家平台办理后在登记记录查询查看记录。遇到困难可咨询12367或向属地派出所求助。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795784/c1812634/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "网上未成功应到派出所。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "check",
+        "help",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h33.living_and_expat_ops.host-address",
+      "domain": "living_and_expat_ops",
+      "subtopic": "host_address",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "留宿人｜选了地区仍无法提交",
+      "title_en": "When a host has selected a district but cannot submit",
+      "summary_zh": "内地居民代办时，选省市区县及街道后还要手动填详细地址。页面按街道或乡镇列出派出所，按实际管辖选择。 需登记时在入住后24小时内办理。",
+      "summary_en": "A mainland resident hosting a guest must add the detailed address after selecting the district and street. Select the police station serving that address from the displayed list. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，须登记时限入住后24小时内"
+        ],
+        "limitations": [
+          "不随意选择邻近派出所。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对门牌和房号。",
+        "找不到对应辖区时咨询12367或到属地派出所。"
+      ],
+      "actionable_steps_en": [
+        "Verify street and unit details.",
+        "Call 12367 or visit local police if unsure."
+      ],
+      "pitfalls_or_warnings": [
+        "不随意选择邻近派出所。"
+      ],
+      "structured_facts": {
+        "address": "manual details",
+        "station": "jurisdiction",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/mbbszy/wgrcrj/wgrzsdj/20260310/t20260310_1002.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "内地居民代办时，选省市区县及街道后还要手动填详细地址。页面按街道或乡镇列出派出所，按实际管辖选择。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "address",
+        "station",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h33.living_and_expat_ops.host-id",
+      "domain": "living_and_expat_ops",
+      "subtopic": "host_id",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "留宿人｜证件识别错误怎样修改",
+      "title_en": "Correcting a guest document scan",
+      "summary_zh": "内地居民代办时上传住客证件资料页照片，系统自动回填，错误可手改。留宿人自己的信息有误须回首页我的、个人资料修改。 需登记时在入住后24小时内办理。",
+      "summary_en": "A mainland host uploads the guest’s document data page. Incorrect autofilled details can be edited. To correct host information, return to My Profile on the platform. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，须登记时限入住后24小时内"
+        ],
+        "limitations": [
+          "只在官方平台上传，无法更正时现场求助。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分住客和留宿人字段。",
+        "校对红色必填项再确认。"
+      ],
+      "actionable_steps_en": [
+        "Separate guest and host fields.",
+        "Check required red-marked fields before confirming."
+      ],
+      "pitfalls_or_warnings": [
+        "只在官方平台上传，无法更正时现场求助。"
+      ],
+      "structured_facts": {
+        "guest": "manual edit",
+        "host": "profile",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/mbbszy/wgrcrj/wgrzsdj/20260310/t20260310_1002.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "内地居民代办时上传住客证件资料页照片，系统自动回填，错误可手改。留宿人自己的信息有误须回首页我的、个人资料修改。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "guest",
+        "host",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h33.living_and_expat_ops.repeat-code",
+      "domain": "living_and_expat_ops",
+      "subtopic": "repeat_code",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同址再次登记｜验证码发给谁",
+      "title_en": "Verification codes for repeat registration",
+      "summary_zh": "在国家平台同址再登记，住在他人住所的住客自行办理时，验证码发到留宿人预留手机号。自有住所发到本人预留手机。 需登记时在入住后24小时内办理。",
+      "summary_en": "For repeat self-registration at the same address on the NIA platform, a guest staying with someone else uses a code sent to the host’s registered mobile. At an owned home it goes to the guest’s number. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，须登记时限入住后24小时内"
+        ],
+        "limitations": [
+          "不能将旧址验证码用于新址登记。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "借住他人住所时请留宿人配合核验，自有住所时核对本人预留手机。",
+        "无法接收时联系辖区派出所。"
+      ],
+      "actionable_steps_en": [
+        "For a hosted stay, ask the host to assist with verification. For your own home, check your registered phone.",
+        "If the code cannot be received, contact the local police station."
+      ],
+      "pitfalls_or_warnings": [
+        "不能将旧址验证码用于新址登记。"
+      ],
+      "structured_facts": {
+        "hosted": "host phone",
+        "owned": "guest phone",
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/mbbszy/wgrcrj/wgrzsdj/20260310/t20260310_1005.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "在国家平台同址再登记，住在他人住所的住客自行办理时，验证码发到留宿人预留手机号。自有住所发到本人预留手机。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hosted",
+        "owned",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    },
+    {
+      "id": "cdx_h33.living_and_expat_ops.repeat-dates",
+      "domain": "living_and_expat_ops",
+      "subtopic": "repeat_dates",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "再次登记｜自动回填后还要改什么",
+      "title_en": "Checking autofill on a repeat filing",
+      "summary_zh": "国家平台再次登记会回填证件、身份和住宿地址等七项。入住日期、住宿时长、住所性质要手填。 需登记时在入住后24小时内办理。",
+      "summary_en": "Repeat filing fills seven fields including document, identity and address details. Enter the new arrival date, duration and accommodation type manually. When required, register within 24 hours of moving in.",
+      "applicability": {
+        "who": "在中国内地旅馆以外住宿的外国人及留宿人",
+        "when": "2026-12-30核实，办理前复核",
+        "conditions": [
+          "非旅馆住宿，须登记时限入住后24小时内"
+        ],
+        "limitations": [
+          "换住处不能沿用旧地址记录。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认仍为相同地址。",
+        "核对这次实际入住日期和租借情况。"
+      ],
+      "actionable_steps_en": [
+        "Verify the same address.",
+        "Enter the current stay dates and tenancy status."
+      ],
+      "pitfalls_or_warnings": [
+        "换住处不能沿用旧地址记录。"
+      ],
+      "structured_facts": {
+        "autofill": 7,
+        "manual": [
+          "arrival",
+          "duration",
+          "type"
+        ],
+        "deadline_if_required": "24h after moving in",
+        "policy_date": "2026-09-21",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/mbbszy/wgrcrj/wgrzsdj/20260310/t20260310_1005.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "国家平台再次登记会回填证件、身份和住宿地址等七项。入住日期、住宿时长、住所性质要手填。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国推广政策解读列时限、网办资格、简化情形和线下协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "autofill",
+        "manual",
+        "deadline_if_required",
+        "policy_date"
+      ]
+    }
+  ]
+}

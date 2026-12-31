@@ -443,50 +443,45 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
       "title_zh": "广交会常态化线上平台与展馆现场知识产权/贸易纠纷投诉接待站官方服务",
       "title_en": "Canton Fair Year-Round Online Platform & On-Site IP / Trade Dispute Complaint Center",
-      "summary_zh": "广交会官网（cantonfair.org.cn）除线下展期外已实现全年常态化线上运营，境外采购商可随时检索官方核验参展商、发起供采对接与预约展位洽谈。线下开展期间，广交会在展馆A/B/C/D区均设有“知识产权和贸易纠纷投诉接待站”，由国家及省市知识产权专家和华南国际经济贸易仲裁委员会等调解专家现场进驻，受理当届线下展品涉嫌专利/商标/版权侵权投诉及在广交会签约引发的贸易履约纠纷调解。",
-      "summary_en": "Beyond the physical sessions, the official Canton Fair digital platform (cantonfair.org.cn) operates year-round for verified exhibitor lookup, sourcing requests, and booth appointment scheduling. During physical fairs, the Canton Fair operates dedicated Intellectual Property and Trade Dispute Complaint Centers across Areas A–D staffed by government IP experts and commercial mediation specialists (including SCIA/South China International Economic and Trade Arbitration experts) to process on-site IP infringement complaints and trade-contract mediation.",
+      "summary_zh": "广交会线下展期线上24小时接收知识产权投诉，并设现场接待站。常态化期间线上继续接收。官网另有贸易纠纷入口，现场分区及受理范围须按当届指引核实。",
+      "summary_en": "During physical Canton Fair sessions, IP complaints are accepted online around the clock and desks operate on site. Online submissions continue between sessions. Trade disputes have a separate entry point. Verify the current venue and scope for each complaint.",
       "applicability": {
         "who": "在线寻源、开展现场维权或处理广交会签约履约争议的境外采购商及知识产权权利人",
-        "when": "线上平台及线上知识产权投诉系统全年24小时开放；现场接待站于每届线下展期同步驻场办公",
+        "when": "展期线上24小时接收知识产权投诉，非展期继续接收，现场以当届公告为准",
         "conditions": [
-          "线下知识产权投诉必须由持有效广交会证件的权利人或其已办理“投诉代理人证件”的授权代表，先在线上系统上传材料并携原件到对应展区接待站核验，不接受单纯电话或电邮投诉",
-          "现场知识产权投诉仅受理当届当期展馆内展品、包装或展位展示物涉嫌侵权的争议"
+          "核实投诉主体、材料、时限和渠道。",
+          "区分线上展示与现场展品。"
         ],
         "limitations": [
           "投诉接待站主要依据《广交会涉嫌侵犯知识产权的投诉及处理办法》采取撤展、整改、通报或扣减展位等展会行政/自律措施，涉及经济赔偿诉求仍需通过调解、仲裁或法院诉讼解决"
         ]
       },
       "actionable_steps_zh": [
-        "出发前利用广交会官方线上平台按HS编码或关键词筛选目标供应商，核对其实体展位号并提前预约展期面谈时段，同时可核查企业参展年限与官方认证标签。",
-        "如权利人在展馆现场发现展位陈列涉嫌侵犯中国有效专利、商标或著作权的展品，立即记录准确展位号、展商名称并保留现场证据，通过广交会官网知识产权投诉系统提交《提请投诉书》，随后携带权属证明原件前往所在展区（A/B/C/D区）投诉接待站现场核对。",
-        "如就广交会签约订单产生质量或履约争议，可前往展馆指定区域（如A区、B区）的贸易纠纷投诉工作点申请由进驻调解专家介入调解，展后亦可通过官网渠道向大会反映监控。"
+        "查广交会官网当前投诉指引。",
+        "记录展位、展商和相关材料，按指引提交权属证明。",
+        "贸易纠纷先核实受理范围和指定工作点。"
       ],
       "actionable_steps_en": [
-        "Use cantonfair.org.cn year-round before flying to search exhibitors by keyword or HS code, confirm exact booth numbers, verify participation history, and schedule booth meetings in advance.",
-        "If an IP rights holder spots suspected patent, trademark, or copyright infringement at a booth, record the booth number and exhibitor details, submit the formal complaint via the Canton Fair online IP complaint portal, and present original ownership documents in person at the zone's Complaint Center (Areas A–D).",
-        "For contract or quality disputes arising from Canton Fair orders, seek on-site commercial mediation at the Trade Dispute Complaint desk or lodge a post-fair follow-up via the official Canton Fair portal."
+        "Check current complaint instructions on the official Canton Fair website.",
+        "Record booth and exhibitor details and submit proof of rights as directed.",
+        "Confirm the designated desk and scope for trade disputes."
       ],
       "pitfalls_or_warnings": [
         "切勿在展位现场与展商发生肢体冲突或擅自强行拿走展品作为“证据”，应通过官方投诉接待站按法定程序固证处理。",
-        "拟在中国展馆发起专利或商标投诉的境外品牌方，务必提前备妥经中国国家知识产权局（CNIPA）登记或依法受中国法律保护的有效权属文件，避免仅凭境外单一法域注册证无法满足当场立案条件。"
+        "分区知识产权服务不代表均受理贸易纠纷。"
       ],
       "structured_facts": {
         "official_digital_platform": "https://www.cantonfair.org.cn/",
-        "online_ip_complaint_availability": "24/7 year-round",
-        "on_site_ip_desks_coverage": [
-          "Area A",
-          "Area B",
-          "Area C",
-          "Area D"
-        ],
-        "on_site_mediation_partner": "South China International Economic and Trade Arbitration / official mediation specialists",
-        "phone_or_email_only_ip_complaint_accepted": false,
-        "respondent_objection_window_working_days": 1,
+        "online_ip_complaint_availability": "展期24小时接收，常态化期间继续接收",
+        "on_site_ip_desks_coverage": [],
+        "on_site_mediation_partner": null,
+        "phone_or_email_only_ip_complaint_accepted": null,
+        "respondent_objection_window_working_days": null,
         "on_site_luggage_storage_exact_fee_cny": null,
         "official_only": true,
         "partner_links": false
@@ -494,26 +489,17 @@
       "sources": [
         {
           "url": "https://cief.cantonfair.org.cn/cn/exhibitor/CodeofConduct/index.aspx?oid=55705",
-          "publisher": "广交会官网（知识产权保护和贸易纠纷处理专题）",
+          "publisher": "广交会官网",
           "tier": "S1",
-          "excerpt": "官方发布线上24小时知识产权投诉入口及线下A/B/C/D区知识产权和贸易纠纷投诉接待站工作规则。"
-        },
-        {
-          "url": "https://cospub.cantonfair.org.cn/461100754573217792/1728553000373-cd259f2b-254a-45ef-b437-b549efd03475.pdf",
-          "publisher": "广交会官方管理办法PDF（cantonfair.org.cn）",
-          "tier": "S1",
-          "excerpt": "详述现场核对原件、专家进驻研判、撤展整改处罚以及联合调解专家处理广交会签约贸易纠纷的程序。"
-        },
-        {
-          "url": "https://ipr.mofcom.gov.cn/article/gnxw/zfbm/zfbmdf/gd/202310/1981968.html",
-          "publisher": "商务部中国保护知识产权网（ipr.mofcom.gov.cn）",
-          "tier": "S1",
-          "excerpt": "确认国家及省市知识产权局专家驻点广交会投诉接待站提供权威侵权研判支撑。"
+          "excerpt": "知识产权处理规范列线上投诉及线下接待站，另列贸易纠纷入口。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "on_site_luggage_storage_exact_fee_cny"
+        "on_site_luggage_storage_exact_fee_cny",
+        "on_site_ip_desks_coverage",
+        "trade_dispute_desk_locations",
+        "respondent_objection_window_working_days"
       ]
     },
     {
@@ -604,43 +590,43 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "中国义乌国际小商品博览会（义博会）展期、境外采购商免费预注册与商贸城联动攻略",
       "title_en": "China Yiwu International Commodities Fair (Yiwu Fair): Dates, Free Overseas Buyer Registration & Market Linkage",
-      "summary_zh": "中国义乌国际小商品博览会（义博会）固定于每年10月21日–24日在义乌国际博览中心举办（2025年第31届、2026年第32届均在10月21–24日），恰逢广交会秋季一期与二期之间的换展衔接窗口。展会聚焦五金机电、日用消费品、电子电器、工艺礼品、玩具、文化办公与体育休闲等日用消费品源头供应链；境外采购商通过义博会官方英文门户预注册可免费换证入场，并可无缝联动距展馆不远的义乌国际商贸城实体市场同步采购。",
-      "summary_en": "The China Yiwu International Commodities Fair (Yiwu Fair) runs annually October 21–24 at the Yiwu International Expo Center (verified for both the 31st edition in 2025 and 32nd in 2026), neatly overlapping the changeover window between Autumn Canton Fair Phases 1 and 2. Focused on hardware, daily consumer goods, electronics, crafts, toys, stationery, and sporting goods, it offers free admission for pre-registered overseas buyers via en.yiwufair.com and pairs directly with visits to Yiwu International Trade City.",
+      "summary_zh": "官方公告列2025年第31届和2026年第32届义博会均为10月21日至24日，地点为义乌国际博览中心。境外采购商办证页列预登记及免费领取采购商证方式。下一届展期及办证条件另核实。",
+      "summary_en": "The 31st and 32nd Yiwu Fair notices list 21–24 October in 2025 and 2026 respectively at Yiwu International Expo Center. The overseas buyer page describes pre-registration and free badges. Confirm dates and badge conditions for the next edition.",
       "applicability": {
         "who": "采购日用消费品、五金、文体、玩具、礼品及小家电的境外B2B买家与跨境电商选品团队",
-        "when": "每年10月21日–24日（前3日通常为08:30–17:00，末日24日提前至14:00左右闭馆，具体以当届官网公告为准）",
+        "when": "2025与2026届资料，下一届以新公告为准",
         "conditions": [
-          "境外采购商须通过官方入口在线填写护照及企业信息完成预注册，并携带护照原件、名片与确认回执码至展馆境外采购商登记处免费换领贸易证件"
+          "按官网说明准备护照、名片和确认函。"
         ],
         "limitations": [
-          "义博会末日（10月24日）下午多数展商提前撤展，核心商务洽谈应集中安排在10月21日–23日"
+          "末日闭馆时间请查当届公告。"
         ]
       },
       "actionable_steps_zh": [
-        "在规划秋季中国采购行程时，可将“广州广交会一期（10月15–19日）-> 飞/乘高铁赴义乌逛义博会（10月21–24日）及义乌国际商贸城 -> 视需要返回广交会二/三期”串联成高效采购环线。",
-        "出发前访问义博会官方英文门户（en.yiwufair.com）的Overseas Buyer Badge入口在线免费预注册，保存邮件发送的确认回执/二维码。",
-        "抵达义乌国际博览中心后，前往“Overseas Buyers Registration Spot（境外采购商登记处）”出示护照原件、名片和预注册回执码换领免费买家证；若已持有有效广交会采购商证，亦可向现场外商服务台咨询是否适用当届快捷核验通道。",
+        "核对义博会和广交会各自展期后安排行程。",
+        "使用官方办证页预登记，保存确认函。",
+        "向境外采购商登记处出示护照、名片和确认函，持广交会采购商证者按官网指引办理。",
         "预留至少1–2天在义博会前后走访义乌国际商贸城1–5区及2025年新开的全球数贸中心，对比展馆新品与常设档口现货起订量（MOQ）。"
       ],
       "actionable_steps_en": [
-        "Consider linking Autumn Canton Fair Phase 1 (Oct 15–19) with the Yiwu Fair (Oct 21–24) and Yiwu International Trade City in one continuous sourcing loop.",
-        "Pre-register free online at en.yiwufair.com/buyer/badge/ using your passport and company details, and save the confirmation email/QR code.",
-        "At Yiwu International Expo Center, go to the Overseas Buyers Registration Spot with your original passport, business card, and pre-registration receipt to pick up your free trade badge.",
-        "Concentrate booth visits on Oct 21–23 (as booths close early on Oct 24 around 14:00) and budget extra days to cross-check permanent stalls at Yiwu International Trade City."
+        "Check both fairs’ current dates before arranging travel.",
+        "Pre-register via the official badge page and retain the confirmation letter.",
+        "Present your passport, business card and confirmation at the overseas buyer desk. Check the option for Canton Fair badge holders.",
+        "Allow time for visits to Yiwu International Trade City."
       ],
       "pitfalls_or_warnings": [
-        "10月下旬义博会叠加秋季外贸旺季，义乌国际商贸城及博览中心周边酒店房源紧张且价格上涨，务必提前预订。",
-        "切勿在10月24日下午才抵达义博会主会场，展馆通常于14:00左右闭馆撤展。"
+        "确认当届展馆和交通安排。",
+        "不要沿用往届收展时间。"
       ],
       "structured_facts": {
         "official_english_portal": "https://en.yiwufair.com/",
         "official_buyer_badge_page": "https://en.yiwufair.com/buyer/badge/",
-        "annual_fixed_dates": "October 21–24 annually",
+        "annual_fixed_dates": null,
         "verified_editions": [
           "31st Yiwu Fair: 2025-10-21 to 2025-10-24",
           "32nd Yiwu Fair: 2026-10-21 to 2026-10-24"
@@ -665,15 +651,16 @@
           "excerpt": "官方公布义博会每年10月21日–24日在义乌国际博览中心举办的展期与展品大类信息。"
         },
         {
-          "url": "https://en.yiwufair.com/Enews/t50312.html",
-          "publisher": "中国义乌国际小商品博览会官网",
+          "url": "https://www.yiwufair.com/attend/xsfw/about/",
+          "publisher": "义博会官网",
           "tier": "S1",
-          "excerpt": "官方提供境外采购商线上登记系统入口及参会服务说明。"
+          "excerpt": "第32届公告列2026年10月21日至24日及义乌国际博览中心。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "expo_shuttle_routes_current_year"
+        "expo_shuttle_routes_current_year",
+        "next_edition_dates_and_badge_conditions"
       ]
     },
     {
@@ -686,19 +673,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "中国国际高新技术成果交易会（高交会 / CHTF）深圳宝安新馆迁址纠偏与境外买家入场实操",
       "title_en": "China Hi-Tech Fair (CHTF, Shenzhen): Venue Shift to Shenzhen World (Bao'an) & Overseas Buyer Entry Rules",
-      "summary_zh": "被誉为“中国科技第一展”的中国国际高新技术成果交易会（高交会 / CHTF）通常于每年11月中旬在深圳举办，聚焦人工智能与机器人、半导体集成电路、消费电子、储能电池、低空经济、智能制造与高端医疗器械。关键最新纠偏：近年高交会主会场已由旧版攻略常提及的福田深圳会展中心迁至位于宝安区的“深圳国际会展中心（宝安展馆，展城路1号）”，须乘深圳地铁12号线或20号线至“国展站”/“国展北站”直达；外籍及港澳台访客须提前通过唯一官网 chtf.com 预登记，并到南登录大厅人工服务柜台核验护照入场。",
-      "summary_en": "Held annually around mid-November in Shenzhen, the China Hi-Tech Fair (CHTF) showcases AI, robotics, semiconductors, consumer electronics, energy storage/batteries, low-altitude economy, smart manufacturing, and medtech. Critical current-venue correction: CHTF has relocated its main venue from the older Futian Convention Center to Shenzhen World Exhibition & Convention Center (Bao'an, No. 1 Zhancheng Rd), accessible via Shenzhen Metro Lines 12 and 20 ('Guozhan' / 'Guozhanbei' stations). Foreign and HK/Macao/Taiwan visitors must pre-register at chtf.com and complete passport verification at the South Lobby Manual Service Counter.",
+      "summary_zh": "2026年高交会入场须知列深圳国际会展中心（宝安区福海街道和平社区展城路1号），地铁12、20号线国展站和国展北站分别通南、北登录大厅。外籍及港澳台人员入场事务请到观众服务处咨询。下一届须核实公告。",
+      "summary_en": "The 2026 CHTF guide lists Shenzhen World Exhibition & Convention Center at 1 Zhancheng Road, Bao’an. Metro lines 12 and 20 serve Guozhan for the South Lobby and Guozhanbei for the North Lobby. Overseas and Hong Kong, Macao and Taiwan visitors should consult Visitor Services about entry. Confirm the next edition separately.",
       "applicability": {
         "who": "采购消费电子、AI硬件、机器人、新能源储能与工业科技方案的境外科技买家与投资机构",
-        "when": "每年11月中旬（具体每年3–5天展期以官网 chtf.com 公告为准）",
+        "when": "2026届资料供参考，下一届以新公告为准",
         "conditions": [
-          "仅通过高交会唯一官方网站（www.chtf.com）完成实名登记、购票或专业买家预审",
-          "持外国护照、港澳回乡证或台胞证的国际访客，到馆后须携原件前往南登录大厅人工服务柜台办理实名核验入场"
+          "按本届官方入口核对登记及证件要求。",
+          "外籍及港澳台人员向观众服务处咨询。"
         ],
         "limitations": [
           "深圳国际会展中心（宝安）距福田中心区及华强北较远（地铁车程约1小时以上），切勿误按旧攻略预订福田展馆周边并假设步行可达",
@@ -706,18 +693,18 @@
         ]
       },
       "actionable_steps_zh": [
-        "出发前务必在唯一官网 www.chtf.com 核实当届准确日期、门票/专业观众免费预登记截止时间及同期“全球采购对接大会”报名入口。",
+        "在主办方网站核实当届展期、场馆、购票和登记要求。",
         "预订酒店与交通时严格认准“深圳国际会展中心（宝安区福海街道展城路1号，英文 Shenzhen World Exhibition & Convention Center）”，紧邻深圳宝安国际机场，便于衔接香港或国际航班。",
-        "乘地铁12号线或20号线至“国展站”（C1/C2口直达南登录大厅）或“国展北站”（直达北登录大厅）；外籍与港澳台访客优先在“国展站”下车直奔南登录大厅人工服务柜台出示护照原件完成核验。"
+        "2026年交通指引列国展站C1/C2通南登录大厅，国展北站C1/C2通北登录大厅。前往观众服务处确认入场。"
       ],
       "actionable_steps_en": [
-        "Confirm current-session dates, free pre-registration deadlines, and Global Sourcing Matchmaking sign-ups strictly on the sole official website (www.chtf.com).",
+        "Check dates, venue, tickets and registration rules on the organizer’s website.",
         "Confirm venue location as Shenzhen World Exhibition & Convention Center (Bao'an, 1 Zhancheng Rd)—near Shenzhen Bao'an International Airport—not the older Futian Convention Center.",
-        "Ride Shenzhen Metro Line 12 or Line 20 to Guozhan Station (Exits C1/C2 directly into the South Lobby) where foreign and HK/Macao/Taiwan visitors complete passport verification at the Manual Service Counter."
+        "The 2026 guide lists exits C1/C2 at Guozhan for the South Lobby and Guozhanbei for the North Lobby. Ask Visitor Services about entry."
       ],
       "pitfalls_or_warnings": [
         "切勿将“深圳会展中心（福田，地铁1/4号线会展中心站）”与“深圳国际会展中心（宝安，地铁12/20号线国展站）”混淆，两座展馆相距约40公里。",
-        "高交会官网明确提示谨防第三方非官方票务或展位网站误导，所有证件与公告均以 www.chtf.com 为准。"
+        "主办方官网有独立预登记入口，按当届链接操作。"
       ],
       "structured_facts": {
         "official_website": "https://www.chtf.com/",
@@ -728,34 +715,32 @@
           "Guozhan Station (Lines 12 & 20 — Exits C1/C2 to South Lobby)",
           "Guozhanbei Station (Lines 12 & 20 — North Lobby)"
         ],
-        "foreign_visitor_verification_desk": "South Lobby Manual Service Counter (南登录大厅人工服务柜台)",
+        "foreign_visitor_verification_desk": null,
         "next_edition_exact_dates_and_ticket_price_cny": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "foreign_visitor_information": "2026届观众服务处咨询",
+        "venue_reference_edition": 2026
       },
       "sources": [
         {
           "url": "https://www.chtf.com/",
-          "publisher": "中国国际高新技术成果交易会官方网站（chtf.com）",
+          "publisher": "高交会官网",
           "tier": "S1",
-          "excerpt": "官方主站发布高交会核心科技展区、全球采购对接大会及唯一官方入口提示。"
+          "excerpt": "官网列2026届信息并链接预登记服务。"
         },
         {
           "url": "https://www.chtf.com/canguanzhiyin/ruchangxuzhiX/",
-          "publisher": "高交会官网（入场须知与交通指引）",
+          "publisher": "高交会官网",
           "tier": "S1",
-          "excerpt": "明确展馆为深圳国际会展中心（宝安区展城路1号）、地铁12/20号线国展站/国展北站以及港澳台和外籍国际访客须至南登录大厅人工服务柜台办理入场核验。"
-        },
-        {
-          "url": "https://www.news.cn/tech/20251114/6ed5676e5f9340d9a5a4603c8dbdf21c/c.html",
-          "publisher": "新华网（官方通讯社报道）",
-          "tier": "S2",
-          "excerpt": "官方报道高交会在深圳国际会展中心举办，汇聚AI机器人、半导体、低空经济与高端制造前沿成果。"
+          "excerpt": "2026年入场须知列场馆、地铁出口及外籍人士咨询地点。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "next_edition_exact_dates_and_ticket_price_cny"
+        "next_edition_exact_dates_and_ticket_price_cny",
+        "foreign_visitor_verification_desk",
+        "current_venue_name_zh"
       ]
     },
     {
