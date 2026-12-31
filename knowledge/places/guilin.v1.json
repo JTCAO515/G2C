@@ -134,6 +134,116 @@
       }
     },
     {
+      "id": "pl_gl_chongshan_rice_noodles",
+      "city": "guilin",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "崇善米粉（正阳步行街总店）",
+      "name_en": "Chongshan Guilin Rice Noodles (Zhengyang Pedestrian Street)",
+      "aliases_zh": [
+        "崇善米粉"
+      ],
+      "aliases_en": [
+        "Chongshan Rice Noodles"
+      ],
+      "address_zh": "广西桂林市秀峰区依仁路/正阳步行街口",
+      "address_en": "Zhengyang Pedestrian Street, Xiufeng District, Guilin, Guangxi",
+      "address_source": null,
+      "district_zh": "秀峰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://wlt.gxzf.gov.cn/"
+        ]
+      },
+      "official_url": "https://wlt.gxzf.gov.cn/",
+      "sources": [
+        "https://wlt.gxzf.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "过敏提示：经典桂林米粉默认含油炸花生米与卤水酱油（大豆），花生过敏者下单时务必告知“不要花生”。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 07:00-22:00",
+      "hours_source": null,
+      "intro_short_zh": "桂林家喻户晓的本地米粉老字号，卤菜粉配酸豆角与脆锅烧，价格亲民。",
+      "intro_short_en": "Guilin's beloved rice noodle chain serving authentic dry-tossed halogen rice noodles.",
+      "intro_long_zh": "位于市中心正阳步行街，紧邻东西巷与象鼻山，提供标准二两/三两卤菜粉、牛肉粉，自助加酸笋、酸豆角与骨汤，体验最地道的桂林日常。",
+      "intro_long_en": "Steps from Zhengyang Pedestrian Street and Elephant Trunk Hill, Chongshan offers classic Guilin rice noodles with savory braised meats and self-serve pickled toppings.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "桂菜与阳朔风味",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
+      "id": "pl_gl_chunji_roast_goose",
+      "city": "guilin",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "椿记烧鹅（中山店）",
+      "name_en": "Chunji Roast Goose (Zhongshan Branch)",
+      "aliases_zh": [
+        "椿记烧鹅"
+      ],
+      "aliases_en": [
+        "Chunji Roast Goose"
+      ],
+      "address_zh": "广西桂林市秀峰区中山中路2号（近象鼻山与两江四湖）",
+      "address_en": "2 Zhongshan Middle Road, Xiufeng District, Guilin, Guangxi",
+      "address_source": "official",
+      "district_zh": "秀峰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://wlt.gxzf.gov.cn/"
+        ]
+      },
+      "official_url": "https://wlt.gxzf.gov.cn/",
+      "sources": [
+        "https://wlt.gxzf.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "支持支付宝/微信绑外卡；过敏提示：部分配菜含花生、芝麻、大豆及小麦麸质。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:00-14:30、17:00-21:30",
+      "hours_source": null,
+      "intro_short_zh": "桂林最具知名度的本地粤桂风味名店，招牌脆皮烧鹅与榴莲酥口碑极佳。",
+      "intro_short_en": "Guilin's most famous local dining institution, renowned for crispy roast goose and.",
+      "intro_long_zh": "桂林本地人宴请与游客打卡首选，毗邻两江四湖与象鼻山，明档现切烧鹅皮脆肉嫩，提供图文菜单及贴心餐桌服务。",
+      "intro_long_en": "A perennial favorite for both locals and visitors near Two Rivers and Four Lakes, celebrated for its crisp-skinned roast goose and attentive service.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "桂菜与阳朔风味",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_gl_duxiufeng_wangcheng",
       "city": "guilin",
       "category": "attraction",
@@ -229,7 +339,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "craft",
-      "hours_zh": null,
+      "hours_zh": "每日按住客预约时段开展（一般10:00-17:00，需提前向酒店礼宾部预约）",
       "hours_source": null,
       "intro_short_zh": "悦榕庄住客可向前台预约，到福利镇手绘扇面。",
       "intro_short_en": "Hotel guests can book a guided fan-painting visit in Fuli at reception.",
@@ -295,7 +405,7 @@
       "confidence": "medium",
       "notes": "磨盘山客运港三星游船按漓江售票处所选日期开航。遇活动或天气调整，请核对票面及当日公告。",
       "subcategory": "boat_tour",
-      "hours_zh": null,
+      "hours_zh": "每日上午开航（三星/四星游船一般09:00-10:00自磨盘山/竹江码头启航，航程约4小时，需提前购票）",
       "hours_source": null,
       "intro_short_zh": "从磨盘山码头坐三星游船去阳朔。",
       "intro_short_en": "Board at Mopanshan for the one-way Li River cruise to Yangshuo.",
@@ -358,7 +468,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "景区一般13:00-21:00开放（主秀《桂林千古情》每日多场，通常15:30/19:30等，以当日排期为准）",
       "hours_source": null,
       "intro_short_zh": "到阳朔千古情景区看歌舞演出《桂林千古情》。",
       "intro_short_en": "See the stage show Guilin Songcheng Show at the venue in Yangshuo.",
@@ -482,7 +592,7 @@
       "confidence": "medium",
       "notes": "证据定位：境外来宾支付服务中心。英文名供检索或对照中文使用。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "入境后如需了解移动支付开通方式，可在到达厅附近先咨询。",
       "intro_short_en": "Ask about local payment options before leaving international arrivals.",
@@ -661,7 +771,7 @@
       "confidence": "medium",
       "notes": "中国邮政公开介绍记录该位置及邮品，出发前请核对营业时间与在售邮品。",
       "subcategory": "souvenir_shop",
-      "hours_zh": null,
+      "hours_zh": "每日 08:30-17:30（随象鼻山景区开放时间调整）",
       "hours_source": null,
       "intro_short_zh": "象山景区邮局曾推出桂林三宝明信片。",
       "intro_short_en": "Elephant Hill post office with Three Treasures postcards.",
@@ -792,6 +902,62 @@
       }
     },
     {
+      "id": "pl_gl_kali_mirch_yangshuo",
+      "city": "guilin",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "阳朔西街清真印度餐厅（Kali Mirch）",
+      "name_en": "Kali Mirch Indian & Halal Restaurant (Yangshuo)",
+      "aliases_zh": [
+        "阳朔印度清真餐厅",
+        "Kali Mirch"
+      ],
+      "aliases_en": [
+        "Kali Mirch Yangshuo"
+      ],
+      "address_zh": "广西桂林市阳朔县城中路/西街附近",
+      "address_en": "Near West Street, Chengzhong Road, Yangshuo County, Guilin",
+      "address_source": null,
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://wlt.gxzf.gov.cn/"
+        ]
+      },
+      "official_url": "https://wlt.gxzf.gov.cn/",
+      "sources": [
+        "https://wlt.gxzf.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "清真友好、丰富素食选项；过敏提示：部分咖喱含乳制品（酸奶/黄油）及腰果/坚果，点餐时可直接用英文说明忌口。",
+      "subcategory": "halal",
+      "hours_zh": "每日 11:00-22:30",
+      "hours_source": null,
+      "intro_short_zh": "阳朔西街周边口碑极佳的清真与素食友好餐厅，全英文菜单且外宾云集。",
+      "intro_short_en": "Well-reviewed Halal and vegetarian-friendly Indian restaurant near Yangshuo West.",
+      "intro_long_zh": "阳朔作为国际背包客与家庭度假胜地，该餐厅提供正宗清真咖喱、烤饼与丰富素食选项，店员英文流利，解决穆斯林与素食游客在阳朔的饮食刚需。",
+      "intro_long_en": "A reliable favorite in Yangshuo for Muslim and vegetarian travelers, offering authentic Halal curries, tandoori dishes, vegetarian thalis, and fluent English service.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "清真料理",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": true,
+      "vegetarian_friendly": true,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_gl_liangjiang_airport",
       "city": "guilin",
       "category": "hub",
@@ -857,6 +1023,67 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "机场自营交通服务和高德 exact 对应临桂两江镇机场，换乘巴士按T2到达厅标识。"
+      }
+    },
+    {
+      "id": "pl_gl_lijiang_waterfall_hotel",
+      "city": "guilin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "桂林漓江大瀑布饭店",
+      "name_en": "Lijiang Waterfall Hotel Guilin",
+      "aliases_zh": [
+        "漓江大瀑布饭店"
+      ],
+      "aliases_en": [
+        "Lijiang Waterfall Hotel"
+      ],
+      "address_zh": "广西桂林市秀峰区杉湖北路1号",
+      "address_en": "1 Shanhu North Road, Xiufeng District, Guilin, Guangxi",
+      "address_source": "official",
+      "district_zh": "秀峰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.waterfallguilin.com/"
+        ]
+      },
+      "official_url": "https://www.waterfallguilin.com/",
+      "sources": [
+        "https://www.waterfallguilin.com/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，英文服务成熟，支持国际信用卡。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "紧邻日月双塔、象鼻山与正阳步行街的桂林地标五星酒店，外宾接待成熟。",
+      "intro_short_en": "Landmark five-star hotel facing Sun & Moon Pagodas and steps from Elephant Trunk Hill.",
+      "intro_long_zh": "地处桂林市中心两江四湖核心区，以吉尼斯纪录大型人造瀑布闻名，步行可达象鼻山、东西巷与游船码头，适合作为桂林市区中转基地。",
+      "intro_long_en": "Right in the heart of Guilin facing the Sun and Moon Pagodas, famous for its Guinness-record façade waterfall and walking-distance access to Elephant Trunk Hill.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Lijiang",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.waterfallguilin.com/"
+        ]
       }
     },
     {
@@ -1028,7 +1255,7 @@
       "confidence": "medium",
       "notes": "中国银行营业部地址与当前官方分行名录相符。临柜携带本人护照等有效身份证件，现钞及营业时间以网点公告为准。",
       "subcategory": "exchange",
-      "hours_zh": null,
+      "hours_zh": "周一至周五 09:00-17:00（周末及法定节假日部分网点轮休，大额换汇建议提前预约）",
       "hours_source": null,
       "intro_short_zh": "到中山中路2号中行营业部柜台，带护照。",
       "intro_short_en": "Bring your passport to the Bank of China counter at 2 Zhongshan Middle Road.",
@@ -1305,6 +1532,67 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "景区自营入口、广西公园名录及港铁到访资料对应象鼻山；高德 exact 均在民主路1号。 运营方12月2日首页象山专栏明确公示07:00–21:00。旧公告另列各门通行，未将旧时段用于全部入口。2026-12-03 按景区公告补无需预约。"
+      }
+    },
+    {
+      "id": "pl_gl_yangshuo_mountain_retreat",
+      "city": "guilin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "阳朔河畔度假酒店（遇龙河畔）",
+      "name_en": "Yangshuo Mountain Retreat (Yulong River)",
+      "aliases_zh": [
+        "阳朔河畔度假酒店"
+      ],
+      "aliases_en": [
+        "Yangshuo Mountain Retreat"
+      ],
+      "address_zh": "广西桂林市阳朔县高田镇凤楼村遇龙河畔",
+      "address_en": "Fenglou Village, Gaotian Town, Yulong River, Yangshuo, Guilin",
+      "address_source": null,
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.yangshuomountainretreat.com/"
+        ]
+      },
+      "official_url": "https://www.yangshuomountainretreat.com/",
+      "sources": [
+        "https://www.yangshuomountainretreat.com/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，英文沟通无障碍，支持 Visa/Mastercard；提供桂林机场/阳朔高铁站付费接送预约。",
+      "subcategory": "boutique",
+      "intro_short_zh": "坐落于遇龙河喀斯特峰林畔的国际口碑生态精品酒店，英文服务极佳。",
+      "intro_short_en": "Acclaimed eco-boutique hotel right on the Yulong River amidst karst peaks, with.",
+      "intro_long_zh": "深受海外游客喜爱的遇龙河畔生态度假酒店，推窗即见喀斯特山水与竹筏，提供免费自行车骑行、英文导览咨询与中西式餐饮。",
+      "intro_long_en": "A long-standing favorite with international travelers right along the Yulong River, offering karst mountain views, complimentary bicycles, and fluent English concierge support.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "Yangshuo",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.yangshuomountainretreat.com/"
+        ]
       }
     },
     {

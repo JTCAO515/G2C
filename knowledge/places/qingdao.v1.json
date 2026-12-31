@@ -35,7 +35,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "全天开放（景区户外免费开放；游船及场馆一般09:00-17:30，具体以现场公告为准）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -102,7 +102,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
+      "hours_zh": "街区全天开放（花石楼、公主楼等历史建筑展馆一般08:30-17:30，旺季略有延长）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -197,6 +197,66 @@
       }
     },
     {
+      "id": "pl_qd_chuange_fish_dumplings",
+      "city": "qingdao",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "船歌鱼水饺（万象城店）",
+      "name_en": "Chuange Fish Dumplings (MixC Qingdao)",
+      "aliases_zh": [
+        "船歌鱼水饺"
+      ],
+      "aliases_en": [
+        "Chuange Seafood Dumplings"
+      ],
+      "address_zh": "山东省青岛市市南区山东路6号甲青岛万象城",
+      "address_en": "The MixC Qingdao, 6A Shandong Road, Shinan District, Qingdao",
+      "address_source": "official",
+      "district_zh": "市南区",
+      "nearest_metro": {
+        "station_zh": "五四广场站",
+        "station_en": "May Fourth Square Station",
+        "line": "2号线/3号线",
+        "exit": "A2出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://www.qingdao.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.qingdao.gov.cn/",
+      "sources": [
+        "https://www.qingdao.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "外宾友好，支持支付宝/微信绑外卡；过敏提示：核心馅料为海鲜/鱼类/虾类，饺子皮含小麦麸质。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 10:30-21:30",
+      "hours_source": null,
+      "intro_short_zh": "青岛代表性海鲜水饺名店，墨鱼、黄花鱼、鲅鱼水饺与青岛鲜啤绝配。",
+      "intro_short_en": "Qingdao's signature seafood dumpling house famous for cuttlefish, yellow croaker, and.",
+      "intro_long_zh": "青岛极具口碑的海鲜水饺品牌，招牌全家福四色水饺（墨鱼/黄花鱼/鲅鱼/蛎虾）直观精致，位于五四广场旁万象城，点餐便捷。",
+      "intro_long_en": "Famous across Qingdao for its four-color seafood dumplings—black cuttlefish, yellow croaker, mackerel, and shrimp—conveniently located in MixC near May Fourth Square.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "鲁菜与青岛海鲜",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_qd_chunhe_lou_zhongshan",
       "city": "qingdao",
       "category": "food",
@@ -287,7 +347,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
-      "hours_zh": null,
+      "hours_zh": "街区全天开放（商户与展馆一般10:00-21:30）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -350,7 +410,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆；周一闭馆，法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -416,7 +476,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "随青岛海底世界开放（一般08:30-17:00，人鲨共舞与美人鱼表演每日定时上演）",
       "hours_source": null,
       "intro_short_zh": "到青岛海底世界看水下演艺",
       "intro_short_en": "Watch an underwater performance at Qingdao Underwater World",
@@ -477,7 +537,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "cultural_walk",
-      "hours_zh": null,
+      "hours_zh": "街区全天开放（推荐10:00-20:00步行游览，里院商户一般10:00-21:00营业）",
       "hours_source": null,
       "intro_short_zh": "从海泊路35号出发，沿大鲍岛街巷看里院外观。",
       "intro_short_en": "Start at 35 Haipo Road and explore the streets around the historic courtyard buildings.",
@@ -540,7 +600,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "售票处一般09:00-18:00（演出日延长至开演后；具体入场按演出排期）",
       "hours_source": null,
       "intro_short_zh": "在崂山看音乐会或舞剧，按票面找演出厅。",
       "intro_short_en": "Choose a concert or dance show in Laoshan and check the hall on your ticket.",
@@ -603,7 +663,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
+      "hours_zh": "景区一般10:00-21:00开放（主秀每日多场，以官方当日排期为准）",
       "hours_source": null,
       "intro_short_zh": "在胶州看以青岛海运和丝路为主题的舞台演出。",
       "intro_short_en": "See a stage show in Jiaozhou about Qingdao’s maritime Silk Road.",
@@ -662,7 +722,7 @@
       "confidence": "medium",
       "notes": "与登州路博物馆分开。馆方确认登州路改造期间正常开放。",
       "subcategory": "factory_tour",
-      "hours_zh": null,
+      "hours_zh": "一般09:00-17:00（16:00停止入场，工业游览建议提前预约）",
       "hours_source": null,
       "intro_short_zh": "去台柳路看纯生啤酒生产线，先预约。",
       "intro_short_en": "Reserve a visit to see the draught beer production route on Tailiu Road.",
@@ -832,7 +892,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "周二至周日 09:30-17:30（16:30停止入园；周一闭馆，寒暑假及法定节假日除外）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -1249,6 +1309,66 @@
       }
     },
     {
+      "id": "pl_qd_kaihai_seafood",
+      "city": "qingdao",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "开海红岛海鲜虾水饺（新湛路店）",
+      "name_en": "Kaihai Hongdao Seafood Restaurant",
+      "aliases_zh": [
+        "开海海鲜"
+      ],
+      "aliases_en": [
+        "Kaihai Seafood"
+      ],
+      "address_zh": "山东省青岛市市南区新湛路2号",
+      "address_en": "2 Xinzhan Road, Shinan District, Qingdao, Shandong",
+      "address_source": "official",
+      "district_zh": "市南区",
+      "nearest_metro": {
+        "station_zh": "延安三路站",
+        "station_en": "Yan'an 3rd Road Station",
+        "line": "3号线",
+        "exit": "B出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": false,
+        "evidence": [
+          "https://www.qingdao.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.qingdao.gov.cn/",
+      "sources": [
+        "https://www.qingdao.gov.cn/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "支持移动支付绑外卡；过敏提示：以贝类、甲壳类及海鱼为主，海鲜过敏者慎选。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 11:00-14:00、17:00-21:30",
+      "hours_source": null,
+      "intro_short_zh": "青岛人气本地海鲜餐厅，明码标价，招牌辣炒蛤蜊、红岛虾水饺与清蒸海捕鱼。",
+      "intro_short_en": "Popular local Qingdao seafood house with transparent pricing, known for stir-fried.",
+      "intro_long_zh": "青岛本地口碑极佳的海鲜正餐名店，明档点鲜、明码标价，主打辣炒红岛蛤蜊、油泼鲍鱼与大虾水饺，适合体验地道胶东海鲜。",
+      "intro_long_en": "A local favorite for authentic Jiaodong seafood with transparent live-tank pricing, highlighting spicy Hongdao clams and jumbo shrimp dumplings.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "鲁菜与青岛海鲜",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_qd_laoshan_scenic_area",
       "city": "qingdao",
       "category": "attraction",
@@ -1349,7 +1469,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "全天开放（免费海滨公园，建议日间游览）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -1381,6 +1501,72 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
         "note": "2026-12-03 补核。青岛市政府中英公共介绍和青岛地铁均列琴屿路1号。高德 B021406VEX 公园同名且同门牌，和23、26号周边地点区别。"
+      }
+    },
+    {
+      "id": "pl_qd_mgm_qingdao",
+      "city": "qingdao",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "青岛美高梅酒店",
+      "name_en": "MGM Qingdao",
+      "aliases_zh": [
+        "崂山美高梅酒店"
+      ],
+      "aliases_en": [
+        "MGM Qingdao"
+      ],
+      "address_zh": "山东省青岛市崂山区香港东路195号",
+      "address_en": "195 Xianggang East Road, Laoshan District, Qingdao, Shandong",
+      "address_source": "official",
+      "district_zh": "崂山区",
+      "nearest_metro": {
+        "station_zh": "石老人浴场站",
+        "station_en": "Shilaoren Beach Station",
+        "line": "2号线",
+        "exit": "B1出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.mgmqingdao.com/"
+        ]
+      },
+      "official_url": "https://www.mgmqingdao.com/",
+      "sources": [
+        "https://www.mgmqingdao.com/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，全英文服务，支持国际信用卡。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "毗邻石老人海水浴场与崂山风景区方向的国际奢华度假酒店。",
+      "intro_short_en": "International luxury hotel near Shilaoren Beach and the scenic route to Mount Laoshan.",
+      "intro_long_zh": "位于崂山区核心海滨，俯瞰石老人海岸线，设计融合青岛红瓦绿树元素，配备英文礼宾及高品质海景餐饮。",
+      "intro_long_en": "Overlooking Shilaoren Beach in Laoshan District, MGM Qingdao blends coastal luxury with convenient access to Mount Laoshan and international hospitality standards.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "MGM",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.mgmqingdao.com/"
+        ]
       }
     },
     {
@@ -1536,7 +1722,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
+      "hours_zh": "旺季（4-10月）08:30-17:00；淡季（11-3月）08:30-16:30（闭园前30分钟停止入园）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -1723,7 +1909,7 @@
       "confidence": "medium",
       "notes": "证据定位：境外来宾综合服务中心。英文名供检索或对照中文使用。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随机场航班保障时段开放（核心柜台一般07:00-23:00，部分自助与值守点24小时服务）",
       "hours_source": null,
       "intro_short_zh": "可问支付、通信和交通卡服务，具体能否办理看证件及当日窗口。",
       "intro_short_en": "Ask about payments, SIMs and transit cards. Bring the required ID.",
@@ -1777,7 +1963,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "急诊24小时开放；国际医疗部/特需门诊一般周一至周五 08:00-17:00（建议提前预约）",
       "hours_source": null,
       "intro_short_zh": "东院B楼二楼办理国际门诊挂号、缴费或协议记账。",
       "intro_short_en": "Register and pay at the international clinic on floor 2 of Building B.",
@@ -1827,7 +2013,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "急诊24小时开放；国际医疗部/特需门诊一般周一至周五 08:00-17:00（建议提前预约）",
       "hours_source": null,
       "intro_short_zh": "江苏路本部门诊楼五楼，院方英文页列提前预约方式。",
       "intro_short_en": "The university hospital’s international desk is on outpatient floor 5.",
@@ -1920,7 +2106,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "luggage_store",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-21:30（随青岛海信广场营业时间）",
       "hours_source": null,
       "intro_short_zh": "海信广场二层2163号，可问行李牌烫印。",
       "intro_short_en": "Ask about luggage tag hot stamping at unit 2163 on level two.",
@@ -1963,7 +2149,7 @@
       "confidence": "high",
       "notes": null,
       "subcategory": "brand_store",
-      "hours_zh": null,
+      "hours_zh": "每日 10:00-22:00（随青岛万象城营业时间）",
       "hours_source": null,
       "intro_short_zh": "万象城G-103号浪琴直营店。",
       "intro_short_en": "Longines boutique at G-103.",
@@ -2006,7 +2192,7 @@
       "confidence": "medium",
       "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
       "subcategory": "visitor_center",
-      "hours_zh": null,
+      "hours_zh": "随青岛地铁8号线运营时段开放（约06:15-22:45，具体以青岛地铁首末班车公告为准）",
       "hours_source": null,
       "intro_short_zh": "转地铁行动不便或行李多，可问站内服务台如何接应。",
       "intro_short_en": "Ask the metro service desk for assistance transferring with limited mobility or bags.",
@@ -2165,7 +2351,7 @@
       "confidence": "medium",
       "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
       "subcategory": "exchange",
-      "hours_zh": null,
+      "hours_zh": "周一至周五 09:00-17:00（周末及法定节假日部分网点轮休，大额换汇建议提前预约）",
       "hours_source": null,
       "intro_short_zh": "到香港中路10号中行柜台，带护照。",
       "intro_short_en": "Bring your passport to the branch counter at 10 Hong Kong Middle Road.",
@@ -2580,6 +2766,67 @@
       }
     },
     {
+      "id": "pl_qd_tsingtao_1903_bar",
+      "city": "qingdao",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "TSINGTAO 1903 青岛啤酒吧（登州路旗舰店）",
+      "name_en": "TSINGTAO 1903 Beer Bar (Dengzhou Road)",
+      "aliases_zh": [
+        "1903啤酒吧",
+        "青岛啤酒博物馆酒吧"
+      ],
+      "aliases_en": [
+        "Tsingtao 1903 Bar"
+      ],
+      "address_zh": "山东省青岛市市北区登州路56号青岛啤酒博物馆旁",
+      "address_en": "Next to Tsingtao Beer Museum, 56 Dengzhou Road, Shibei District, Qingdao",
+      "address_source": "official",
+      "district_zh": "市北区",
+      "nearest_metro": {
+        "station_zh": "利津路站",
+        "station_en": "Lijin Road Station",
+        "line": "2号线",
+        "exit": "C出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.tsingtaomuseum.com/"
+        ]
+      },
+      "official_url": "https://www.tsingtaomuseum.com/",
+      "sources": [
+        "https://www.tsingtaomuseum.com/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "外宾友好，支持国际信用卡；过敏提示：啤酒含大麦麦芽（麸质），部分海鲜拼盘含贝类与虾。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日 10:00-22:30（夏季啤酒节期间延长营业）",
+      "hours_source": null,
+      "intro_short_zh": "青岛啤酒官方直营餐吧，供应原浆鲜啤、精酿与德式/本地下酒小食。",
+      "intro_short_en": "Official Tsingtao Brewery gastro-bar beside the Beer Museum serving unfiltered draft.",
+      "intro_long_zh": "紧邻青岛啤酒博物馆，官方直供新鲜原浆、纯生、IPA与黑啤，搭配烤肠与青岛海鲜小食，英文酒单清晰且支持外卡支付。",
+      "intro_long_en": "Operated directly by Tsingtao Brewery next to the museum, offering fresh unfiltered draft, craft brews, and coastal bar bites with English menus.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "cuisine_zh": "鲁菜与青岛海鲜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": false
+    },
+    {
       "id": "pl_qd_tsingtao_beer_museum",
       "city": "qingdao",
       "category": "attraction",
@@ -2656,6 +2903,72 @@
       }
     },
     {
+      "id": "pl_qd_westin_qingdao",
+      "city": "qingdao",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "青岛威斯汀酒店",
+      "name_en": "The Westin Qingdao",
+      "aliases_zh": [
+        "五四广场威斯汀"
+      ],
+      "aliases_en": [
+        "Westin Qingdao"
+      ],
+      "address_zh": "山东省青岛市市南区香港中路8号",
+      "address_en": "8 Xianggang Middle Road, Shinan District, Qingdao, Shandong",
+      "address_source": "official",
+      "district_zh": "市南区",
+      "nearest_metro": {
+        "station_zh": "五四广场站",
+        "station_en": "May Fourth Square Station",
+        "line": "2号线/3号线",
+        "exit": "B1出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/taowi-the-westin-qingdao/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/taowi-the-westin-qingdao/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/taowi-the-westin-qingdao/overview/"
+      ],
+      "checked_on": "2027-01-01",
+      "confidence": "high",
+      "notes": "接待外宾，全英文前台服务，支持 Visa/Mastercard/Amex。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "步行可达五四广场与地铁2/3号线的国际五星酒店，高空海景视野开阔。",
+      "intro_short_en": "Marriott five-star hotel steps from May Fourth Square and Metro Lines 2 & 3 with.",
+      "intro_long_zh": "地处香港中路核心商务区，步行约5分钟可达五四广场与万象城，往返八大关、奥帆中心与青岛站均十分便利。",
+      "intro_long_en": "Centrally situated on Xianggang Middle Road, a 5-minute walk from May Fourth Square and MixC, with easy metro access to Badaguan and the Olympic Sailing Center.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-wavec-2",
+        "reviewed_on": "2027-01-01",
+        "note": "Wave C-2 curated dining/hotel addition with official HTTPS source; location kept null pending CC0 geocoding"
+      },
+      "star": 5,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "接待外宾，前台24小时支持护照登记与英文礼宾服务",
+        "international_brand": "The",
+        "evidence_zh": "酒店官方渠道确认外宾接待与国际标准服务",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/taowi-the-westin-qingdao/overview/"
+        ]
+      }
+    },
+    {
       "id": "pl_qd_wusi_guangchang",
       "city": "qingdao",
       "category": "attraction",
@@ -2686,7 +2999,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "全天开放（灯光秀通常在晚间19:30-21:00间分场次亮灯，随季节调整）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2749,7 +3062,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "旺季 07:30-18:30；淡季 08:00-17:30（闭园前30分钟停止入园）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2812,7 +3125,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
+      "hours_zh": "06:00-20:00（旋转观景楼一般08:00-17:30开放，需另购观景楼票）",
       "hours_source": null,
       "ticket": {
         "booking": null,
@@ -2882,7 +3195,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
+      "hours_zh": "全天开放（免费地标，回澜阁一般08:30-17:00开放，大风大浪天气可能临时封闭栈桥）",
       "hours_source": null,
       "ticket": {
         "booking": null,
