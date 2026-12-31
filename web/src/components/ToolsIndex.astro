@@ -11,6 +11,12 @@ import { TOOLS_W3_UI } from '../data/tools-w3-ui';
 import { TOOLS_B110_UI } from '../data/tools-b110-ui';
 import { TOOL_HUB_CTA_LABELS } from '../data/tools-b110-i18n-labels';
 import { TOOLS_W3_SHARED_I18N } from '../data/tools-w3-shared-i18n';
+import { TOOLS_INDEX_15_I18N, type ToolCategoryId } from '../data/tools/tools-index-15.i18n';
+import { UNILATERAL_VISA_I18N } from '../data/tools/unilateral-visa.i18n';
+import { CAAC_3C_I18N } from '../data/tools/caac-3c.i18n';
+import { RAIL_12306_I18N } from '../data/tools/rail-12306.i18n';
+import { HOLIDAY_CROWD_I18N } from '../data/tools/holiday-crowd.i18n';
+import { ACCOMMODATION_REG_I18N } from '../data/tools/accommodation-reg.i18n';
 import {
   GUIDE_LOCALES,
   PAGE_LOCALES,
@@ -36,6 +42,7 @@ const w3 = TOOLS_W3_UI[locale];
 const b110 = TOOLS_B110_UI[locale];
 const hubCtas = TOOL_HUB_CTA_LABELS[locale];
 const shared = TOOLS_W3_SHARED_I18N[locale];
+const idx15 = TOOLS_INDEX_15_I18N[locale];
 const homeHref = PAGE_LOCALES[locale].path;
 const guideLocale: GuideLocaleCode = (GUIDE_LOCALES as readonly string[]).includes(locale)
   ? (locale as GuideLocaleCode)
@@ -45,46 +52,165 @@ const alternates = alternateLinksForSubpath('/tools', TOOL_LOCALES);
 const langRoutes = toolLangRoutesFor('/tools');
 
 const simCopy = CHINA_SIM_UI[locale];
-const simHref = localizedSubpath(locale, '/sim');
 const layoverCopy = LAYOVER_FLASH_UI[locale];
-const layoverHref = localizedSubpath(locale, '/layover');
 const careCopy = CARE_BRIDGE_UI[locale];
-const careHref = localizedSubpath(locale, '/care');
-const visaHref = localizedSubpath(locale, '/tools/visa-free-checker');
-const ticketHref = localizedSubpath(locale, '/tools/china-ticket-release-calculator');
-const feeHref = localizedSubpath(locale, '/tools/alipay-wechat-fee-calculator');
-const transitHref = localizedSubpath(locale, '/tools/china-train-vs-flight');
-const taxiHref = localizedSubpath(locale, '/tools/chinese-taxi-address-card');
-const taxRefundHref = localizedSubpath(locale, '/tools/china-tax-refund-calculator');
-const esimHref = localizedSubpath(locale, '/tools/china-esim-compatibility-checker');
-const allergyHref = localizedSubpath(locale, '/tools/chinese-allergy-halal-card');
+const u30Copy = UNILATERAL_VISA_I18N[locale];
+const caac3cCopy = CAAC_3C_I18N[locale];
+const rail12306Copy = RAIL_12306_I18N[locale];
+const holidayCopy = HOLIDAY_CROWD_I18N[locale];
+const accomCopy = ACCOMMODATION_REG_I18N[locale];
 
-const cards = [
-  { href: simHref, eyebrow: simCopy.eyebrow, heading: simCopy.heading, desc: simCopy.seoDesc },
-  { href: layoverHref, eyebrow: layoverCopy.eyebrow, heading: layoverCopy.heading, desc: layoverCopy.seoDesc },
-  { href: careHref, eyebrow: careCopy.eyebrow, heading: careCopy.heading, desc: careCopy.seoDesc },
-  { href: visaHref, eyebrow: ui.visa.eyebrow, heading: ui.visa.heading, desc: ui.visa.seoDesc },
-  { href: ticketHref, eyebrow: ui.ticket.eyebrow, heading: ui.ticket.heading, desc: ui.ticket.seoDesc },
-  { href: feeHref, eyebrow: w3.fee.eyebrow, heading: w3.fee.heading, desc: w3.fee.seoDesc },
-  { href: transitHref, eyebrow: w3.transit.eyebrow, heading: w3.transit.heading, desc: w3.transit.seoDesc },
-  { href: taxiHref, eyebrow: b110.taxi.eyebrow, heading: b110.taxi.heading, desc: b110.taxi.seoDesc },
-  { href: taxRefundHref, eyebrow: b110.taxRefund.eyebrow, heading: b110.taxRefund.heading, desc: b110.taxRefund.seoDesc },
-  { href: esimHref, eyebrow: b110.esim.eyebrow, heading: b110.esim.heading, desc: b110.esim.seoDesc },
-  { href: allergyHref, eyebrow: b110.allergyHalal.eyebrow, heading: b110.allergyHalal.heading, desc: b110.allergyHalal.seoDesc },
+interface ToolHubCard {
+  href: string;
+  eyebrow: string;
+  heading: string;
+  desc: string;
+  isNew?: boolean;
+}
+
+const categoryGroups: Array<{ id: ToolCategoryId; cards: ToolHubCard[] }> = [
+  {
+    id: 'entry_visa',
+    cards: [
+      {
+        href: localizedSubpath(locale, '/tools/visa-free-checker'),
+        eyebrow: ui.visa.eyebrow,
+        heading: ui.visa.heading,
+        desc: ui.visa.seoDesc,
+      },
+      {
+        href: localizedSubpath(locale, '/tools/china-30-day-visa-free-checker'),
+        eyebrow: u30Copy.eyebrow,
+        heading: u30Copy.heading,
+        desc: u30Copy.seoDesc,
+        isNew: true,
+      },
+      {
+        href: localizedSubpath(locale, '/tools/china-24h-accommodation-registration'),
+        eyebrow: accomCopy.eyebrow,
+        heading: accomCopy.heading,
+        desc: accomCopy.seoDesc,
+        isNew: true,
+      },
+    ],
+  },
+  {
+    id: 'payments_tax',
+    cards: [
+      {
+        href: localizedSubpath(locale, '/tools/alipay-wechat-fee-calculator'),
+        eyebrow: w3.fee.eyebrow,
+        heading: w3.fee.heading,
+        desc: w3.fee.seoDesc,
+      },
+      {
+        href: localizedSubpath(locale, '/tools/china-tax-refund-calculator'),
+        eyebrow: b110.taxRefund.eyebrow,
+        heading: b110.taxRefund.heading,
+        desc: b110.taxRefund.seoDesc,
+      },
+    ],
+  },
+  {
+    id: 'rail_tickets_calendar',
+    cards: [
+      {
+        href: localizedSubpath(locale, '/tools/12306-ticket-release-calendar'),
+        eyebrow: rail12306Copy.eyebrow,
+        heading: rail12306Copy.heading,
+        desc: rail12306Copy.seoDesc,
+        isNew: true,
+      },
+      {
+        href: localizedSubpath(locale, '/tools/china-ticket-release-calculator'),
+        eyebrow: ui.ticket.eyebrow,
+        heading: ui.ticket.heading,
+        desc: ui.ticket.seoDesc,
+      },
+      {
+        href: localizedSubpath(locale, '/tools/china-holiday-crowd-calendar'),
+        eyebrow: holidayCopy.eyebrow,
+        heading: holidayCopy.heading,
+        desc: holidayCopy.seoDesc,
+        isNew: true,
+      },
+      {
+        href: localizedSubpath(locale, '/tools/china-train-vs-flight'),
+        eyebrow: w3.transit.eyebrow,
+        heading: w3.transit.heading,
+        desc: w3.transit.seoDesc,
+      },
+      {
+        href: localizedSubpath(locale, '/layover'),
+        eyebrow: layoverCopy.eyebrow,
+        heading: layoverCopy.heading,
+        desc: layoverCopy.seoDesc,
+      },
+    ],
+  },
+  {
+    id: 'connectivity_security',
+    cards: [
+      {
+        href: localizedSubpath(locale, '/tools/china-3c-powerbank-security-checker'),
+        eyebrow: caac3cCopy.eyebrow,
+        heading: caac3cCopy.heading,
+        desc: caac3cCopy.seoDesc,
+        isNew: true,
+      },
+      {
+        href: localizedSubpath(locale, '/tools/china-esim-compatibility-checker'),
+        eyebrow: b110.esim.eyebrow,
+        heading: b110.esim.heading,
+        desc: b110.esim.seoDesc,
+      },
+    ],
+  },
+  {
+    id: 'street_cards_survival',
+    cards: [
+      {
+        href: localizedSubpath(locale, '/tools/chinese-taxi-address-card'),
+        eyebrow: b110.taxi.eyebrow,
+        heading: b110.taxi.heading,
+        desc: b110.taxi.seoDesc,
+      },
+      {
+        href: localizedSubpath(locale, '/tools/chinese-allergy-halal-card'),
+        eyebrow: b110.allergyHalal.eyebrow,
+        heading: b110.allergyHalal.heading,
+        desc: b110.allergyHalal.seoDesc,
+      },
+      {
+        href: localizedSubpath(locale, '/sim'),
+        eyebrow: simCopy.eyebrow,
+        heading: simCopy.heading,
+        desc: simCopy.seoDesc,
+      },
+      {
+        href: localizedSubpath(locale, '/care'),
+        eyebrow: careCopy.eyebrow,
+        heading: careCopy.heading,
+        desc: careCopy.seoDesc,
+      },
+    ],
+  },
 ];
+
+const allCards = categoryGroups.flatMap((g) => g.cards);
 
 const jsonLd = buildToolsIndexJsonLd({
   locale,
-  title: ui.indexSeoTitle,
-  description: ui.indexSeoDesc,
+  title: idx15.seoTitle,
+  description: idx15.seoDesc,
   toolsLabel: ui.toolsLabel,
-  items: cards.map((c) => ({ name: c.heading, url: canonicalUrl(c.href) })),
+  items: allCards.map((c) => ({ name: c.heading, url: canonicalUrl(c.href) })),
 });
 ---
 <BaseLayout
   locale={locale}
-  title={ui.indexSeoTitle}
-  description={ui.indexSeoDesc}
+  title={idx15.seoTitle}
+  description={idx15.seoDesc}
   canonical={canonical}
   alternates={alternates}
   langRoutes={langRoutes}
@@ -93,9 +219,9 @@ const jsonLd = buildToolsIndexJsonLd({
   <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
   <main class="wrap doc-shell">
     <section class="index-hero">
-      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{ui.indexEyebrow}</span>
-      <h1>{ui.indexHeading}</h1>
-      <p class="doc-lede">{ui.indexLede}</p>
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{idx15.eyebrow}</span>
+      <h1>{idx15.heading}</h1>
+      <p class="doc-lede">{idx15.lede}</p>
       {ui.reviewNote && (
         <p class="legal-review-note">
           {ui.reviewNote}{' '}
@@ -104,16 +230,27 @@ const jsonLd = buildToolsIndexJsonLd({
       )}
     </section>
 
-    <section class="tool-card-grid">
-      {cards.map((card) => (
-        <article class="guide-card tool-card">
-          <span class="guide-cat">{card.eyebrow}</span>
-          <h2><a href={card.href}>{card.heading}</a></h2>
-          <p>{card.desc}</p>
-          <a class="btn btn-primary btn-sm" href={card.href}>{ui.openTool} <span class="dir-arrow" aria-hidden="true">→</span></a>
-        </article>
-      ))}
-    </section>
+    {categoryGroups.map((group) => (
+      <section class="tools-cat-section" data-tool-category={group.id}>
+        <div class="tools-cat-head">
+          <h2>{idx15.categories[group.id].title}</h2>
+          <p>{idx15.categories[group.id].subtitle}</p>
+        </div>
+        <div class="tool-card-grid">
+          {group.cards.map((card) => (
+            <article class="guide-card tool-card">
+              <div class="tool-card-meta">
+                <span class="guide-cat">{card.eyebrow}</span>
+                {card.isNew && <span class="tool-new-pill">{idx15.newBadge}</span>}
+              </div>
+              <h3><a href={card.href}>{card.heading}</a></h3>
+              <p>{card.desc}</p>
+              <a class="btn btn-primary btn-sm" href={card.href}>{ui.openTool} <span class="dir-arrow" aria-hidden="true">→</span></a>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
 
     <aside class="tool-callout">
       <h2>{ui.roadmapHeading}</h2>
@@ -121,6 +258,7 @@ const jsonLd = buildToolsIndexJsonLd({
       <div class="guide-cta-actions">
         <a class="btn btn-primary btn-sm" href="/concierge">{hubCtas.concierge} <span class="dir-arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-glass btn-sm" href={localizedSubpath(guideLocale, '/guides')}>{ui.guidesLabel} <span class="dir-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-glass btn-sm" href="/datasets">{idx15.datasetCta} <span class="dir-arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-glass btn-sm" href="/cities">{hubCtas.cities} <span class="dir-arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-glass btn-sm" href="/tickets">{hubCtas.tickets} <span class="dir-arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-glass btn-sm" href="/compare">{hubCtas.compare} <span class="dir-arrow" aria-hidden="true">→</span></a>
@@ -129,3 +267,62 @@ const jsonLd = buildToolsIndexJsonLd({
   </main>
   <Footer copy={siteCopy} />
 </BaseLayout>
+
+<style>
+  .tools-cat-section {
+    margin-top: 28px;
+  }
+
+  .tools-cat-head {
+    margin-bottom: 14px;
+    padding-inline-start: 14px;
+    border-inline-start: 3px solid var(--crimson);
+    text-align: start;
+  }
+
+  .tools-cat-head h2 {
+    font-size: clamp(20px, 2.4vw, 24px);
+    margin-bottom: 4px;
+  }
+
+  .tools-cat-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .tool-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .tool-new-pill {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 2px;
+    padding-inline: 8px;
+    border-radius: 999px;
+    background: var(--crimson);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .tool-card h3 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .tool-card h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .tool-card h3 a:hover {
+    color: var(--crimson);
+  }
+</style>

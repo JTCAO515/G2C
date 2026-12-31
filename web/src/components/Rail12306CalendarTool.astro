@@ -1,0 +1,427 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import ToolConversionCta from './ToolConversionCta.astro';
+import { getToolChromeCopy } from '../data/tools-chrome';
+import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_W3_SHARED_I18N } from '../data/tools-w3-shared-i18n';
+import { RAIL_12306_I18N } from '../data/tools/rail-12306.i18n';
+import { W4_CHECKED_ON, W4_DATASET_REFS } from '../lib/w4-tool-facts';
+import {
+  RAIL_12306_S1_URLS,
+  STATION_RELEASE_TIME_OPTIONS,
+  calculateRail12306Fee,
+  calculateRail12306Release,
+} from '../lib/rail-12306-calendar';
+import {
+  GUIDE_LOCALES,
+  PAGE_LOCALES,
+  TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+  toolLangRoutesFor,
+  type GuideLocaleCode,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const meta = PAGE_LOCALES[locale];
+const siteCopy = getToolChromeCopy(locale);
+const ui = TOOLS_UI[locale];
+const shared = TOOLS_W3_SHARED_I18N[locale];
+const t = RAIL_12306_I18N[locale];
+
+const subpath = '/tools/12306-ticket-release-calendar';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const homeHref = meta.path;
+const guideLocale: GuideLocaleCode = (GUIDE_LOCALES as readonly string[]).includes(locale)
+  ? (locale as GuideLocaleCode)
+  : 'en';
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const trainFlightHref = localizedSubpath(locale, '/tools/china-train-vs-flight');
+const guideHref = localizedSubpath(guideLocale, '/guides/china-high-speed-train-12306');
+const langRoutes = toolLangRoutesFor(subpath);
+
+const defaultRelease = calculateRail12306Release({ travelDateIso: '2027-05-15' });
+const defaultFee = calculateRail12306Fee({
+  hoursBeforeDeparture: 36,
+  ticketPriceCny: 553,
+  action: 'refund',
+  isCrossBorderHk: false,
+});
+
+const clientLabels = {
+  formatLocale: meta.htmlLang,
+  defaultHourNotice: t.defaultHourNotice,
+  feeTierBadges: t.feeTierBadges,
+  notAllowedLabel: t.notAllowedLabel,
+  min2RmbNote: t.min2RmbNote,
+  nonRefundableAfterChangeNote: t.nonRefundableAfterChangeNote,
+  antiArbitrage5PctNote: t.antiArbitrage5PctNote,
+  charCountFmt: t.charCountFmt,
+  warnOver30Chars: t.warnOver30Chars,
+  warnDiacritics: t.warnDiacritics,
+  warnPunctuation: t.warnPunctuation,
+  luggageOkBadge: t.luggageOkBadge,
+  luggageWarnBadge: t.luggageWarnBadge,
+  luggageSumFmt: t.luggageSumFmt,
+  luggageWeightWarn: t.luggageWeightWarn,
+  luggageSize130Warn: t.luggageSize130Warn,
+  luggageHkExcessFmt: t.luggageHkExcessFmt,
+};
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: '12306-ticket-release-calendar',
+  title: t.heading,
+  description: t.seoDesc,
+  datePublished: '2026-12-30',
+  dateModified: W4_CHECKED_ON.rail12306,
+  toolsLabel: ui.toolsLabel,
+  featureList: [
+    'Inclusive 15-day China Railway 12306 release calendar (T-14) with timezone conversion and .ics export',
+    'Official 12306 refund (0/5/10/20%) vs reschedule (0/5/15/40%) fee comparator with missed-train & HK West Kowloon rules',
+    '100% browser-local foreign passport name ASCII/MRZ format preview with zero upload',
+    '20 kg / 130 cm high-speed rail free carry-on baggage verifier',
+  ],
+  dataset: W4_DATASET_REFS.rail12306,
+  faqs: t.faqs,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={t.seoTitle}
+  description={t.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-rail-12306-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
+        <span class="verified-chip">{t.lastVerifiedLabel}: <time datetime={W4_CHECKED_ON.rail12306} dir="ltr">{W4_CHECKED_ON.rail12306}</time></span>
+      </div>
+      <h1>{t.heading}</h1>
+      <p class="doc-lede">{t.answerFirst}</p>
+
+      {ui.reviewNote && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>{shared.common.enVerifiedLinkLabel}</a>.
+        </p>
+      )}
+
+      <section class="doc-section">
+        <h2>{t.releaseHeading}</h2>
+        <p>{t.releaseDesc}</p>
+        <div class="tool-panel">
+          <div class="tool-two-col">
+            <div class="tool-step">
+              <label for="r12306-travel-date">{t.travelDateLabel}</label>
+              <input id="r12306-travel-date" class="tool-input" type="date" value="2027-05-15" dir="ltr" />
+            </div>
+            <div class="tool-step">
+              <label for="r12306-station-hour">{t.stationHourLabel}</label>
+              <select id="r12306-station-hour" class="tool-input">
+                {STATION_RELEASE_TIME_OPTIONS.map((opt) => (
+                  <option value={opt}>{opt ? `${opt} CST (UTC+8)` : t.stationHourDefaultOption}</option>
+                ))}
+              </select>
+              <span class="result-meta">{t.stationHourHint}</span>
+            </div>
+          </div>
+
+          <div class="allergy-actions">
+            <button type="button" class="btn btn-primary" id="r12306-calc-release-btn">{t.calcReleaseBtn}</button>
+            <button type="button" class="btn btn-glass btn-sm" id="r12306-ics-btn">{t.exportIcsBtn}</button>
+          </div>
+
+          <div id="r12306-release-result" class="tool-result" data-tone="ok" aria-live="polite">
+            <span class="result-badge">{t.releaseDateLabel}</span>
+            <div class="ticket-times-grid">
+              <div class="time-tile">
+                <span class="time-tile-label">{t.beijingTimeLabel}</span>
+                <strong id="r12306-bj-time" class="bidi-ltr" dir="ltr">{defaultRelease.releaseDateIso} 08:00 CST</strong>
+              </div>
+              <div class="time-tile">
+                <span class="time-tile-label">{t.localTimeLabel}</span>
+                <strong id="r12306-local-time" class="bidi-ltr" dir="ltr">{defaultRelease.releaseDateIso} 08:00 CST</strong>
+              </div>
+            </div>
+            <p class="result-meta" id="r12306-default-hour-note">{t.defaultHourNotice}</p>
+            <h3>{t.waitlistHeading}</h3>
+            <div class="stat-strip">
+              <div class="stat-tile">
+                <span>{t.waitlistWave8d}</span>
+                <strong id="r12306-wave-8d" class="bidi-ltr" dir="ltr">{defaultRelease.waitlistWave8dIso}</strong>
+              </div>
+              <div class="stat-tile">
+                <span>{t.waitlistWave48h}</span>
+                <strong id="r12306-wave-48h" class="bidi-ltr" dir="ltr">{defaultRelease.waitlistWave48hIso}</strong>
+              </div>
+              <div class="stat-tile">
+                <span>{t.waitlistWave24h}</span>
+                <strong id="r12306-wave-24h" class="bidi-ltr" dir="ltr">{defaultRelease.waitlistWave24hIso}</strong>
+              </div>
+            </div>
+            <p class="result-meta">{t.waitlistCutoffNote}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>{t.feeHeading}</h2>
+        <p>{t.feeDesc}</p>
+        <div class="tool-panel">
+          <div class="tool-two-col">
+            <div class="tool-step">
+              <label for="r12306-hours">{t.hoursBeforeLabel}</label>
+              <input id="r12306-hours" class="tool-input" type="number" min="-48" max="720" step="1" value="36" inputmode="numeric" dir="ltr" />
+              <span class="result-meta">{t.hoursBeforeHint}</span>
+            </div>
+            <div class="tool-step">
+              <label for="r12306-price">{t.ticketPriceLabel}</label>
+              <input id="r12306-price" class="tool-input" type="number" min="1" max="5000" step="1" value="553" inputmode="decimal" dir="ltr" />
+            </div>
+          </div>
+
+          <div class="tool-two-col">
+            <div class="tool-step">
+              <label for="r12306-action">{t.actionLabel}</label>
+              <select id="r12306-action" class="tool-input">
+                <option value="refund" selected>{t.actionRefund}</option>
+                <option value="change_same_or_earlier_day">{t.actionChangeSameDay}</option>
+                <option value="change_later_date">{t.actionChangeLater}</option>
+              </select>
+            </div>
+            <div class="tool-step">
+              <label class="tool-radio" style="margin-top:26px;">
+                <input type="checkbox" id="r12306-hk" />
+                <span>{t.crossBorderHkLabel}</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="r12306-calc-fee-btn">{t.calcFeeBtn}</button>
+
+          <div id="r12306-fee-result" class="tool-result" data-tone="info" aria-live="polite">
+            <span class="result-badge" id="r12306-fee-badge">{t.feeTierBadges[defaultFee.tierCode]}</span>
+            <p id="r12306-hk-banner" class="closed-banner" data-tone="closed" hidden>{t.hkSpecialBanner}</p>
+            <div id="r12306-fee-compare-wrap" class="method-table-wrap">
+              <table class="method-table">
+                <thead>
+                  <tr>
+                    <th>{t.feeColAction}</th>
+                    <th>{t.feeColRate}</th>
+                    <th>{t.feeColAmount}</th>
+                    <th>{t.feeColNet}</th>
+                    <th>{t.feeColNote}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-fee-row="refund" data-selected="true">
+                    <td><strong>{t.actionRefund}</strong></td>
+                    <td><bdi dir="ltr" data-fee-rate="refund">10%</bdi></td>
+                    <td><bdi dir="ltr" data-fee-amt="refund">¥55.30</bdi></td>
+                    <td><bdi dir="ltr" data-fee-net="refund">¥497.70</bdi></td>
+                    <td data-fee-note="refund">—</td>
+                  </tr>
+                  <tr data-fee-row="change_same">
+                    <td><strong>{t.actionChangeSameDay}</strong></td>
+                    <td><bdi dir="ltr" data-fee-rate="change_same">0%</bdi></td>
+                    <td><bdi dir="ltr" data-fee-amt="change_same">¥0.00</bdi></td>
+                    <td><bdi dir="ltr" data-fee-net="change_same">¥553.00</bdi></td>
+                    <td data-fee-note="change_same">—</td>
+                  </tr>
+                  <tr data-fee-row="change_later">
+                    <td><strong>{t.actionChangeLater}</strong></td>
+                    <td><bdi dir="ltr" data-fee-rate="change_later">5%</bdi></td>
+                    <td><bdi dir="ltr" data-fee-amt="change_later">¥27.65</bdi></td>
+                    <td><bdi dir="ltr" data-fee-net="change_later">¥525.35</bdi></td>
+                    <td data-fee-note="change_later">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>{t.passportHeading}</h2>
+        <p class="result-meta">{t.passportPrivacyNote}</p>
+        <div class="tool-panel">
+          <div class="tool-two-col">
+            <div class="tool-step">
+              <label for="r12306-surname">{t.surnameLabel}</label>
+              <input id="r12306-surname" class="tool-input" type="text" autocomplete="off" placeholder="DOE" dir="ltr" />
+            </div>
+            <div class="tool-step">
+              <label for="r12306-given">{t.givenNamesLabel}</label>
+              <input id="r12306-given" class="tool-input" type="text" autocomplete="off" placeholder="JOHN MICHAEL" dir="ltr" />
+            </div>
+          </div>
+          <div class="tool-result" data-tone="info">
+            <span class="result-badge">{t.mrzPreviewLabel}</span>
+            <p class="bidi-ltr" dir="ltr" style="font-family:var(--mono,monospace);font-size:1.15rem;font-weight:700;" id="r12306-mrz-out">DOE JOHN MICHAEL</p>
+            <p class="result-meta" id="r12306-mrz-count"></p>
+            <p class="result-meta" id="r12306-mrz-warns" hidden></p>
+            <p class="result-meta">{t.manualLaneNote}</p>
+          </div>
+
+          <h3>{t.luggageHeading}</h3>
+          <div class="tool-two-col">
+            <div class="tool-step">
+              <label for="r12306-lug-w">{t.weightLabel}</label>
+              <input id="r12306-lug-w" class="tool-input" type="number" min="0" max="60" step="0.5" value="15" inputmode="decimal" dir="ltr" />
+            </div>
+            <div class="tool-step">
+              <label for="r12306-lug-l">{t.lengthLabel}</label>
+              <input id="r12306-lug-l" class="tool-input" type="number" min="0" max="200" step="1" value="55" inputmode="numeric" dir="ltr" />
+            </div>
+          </div>
+          <div class="tool-two-col">
+            <div class="tool-step">
+              <label for="r12306-lug-wi">{t.widthLabel}</label>
+              <input id="r12306-lug-wi" class="tool-input" type="number" min="0" max="200" step="1" value="40" inputmode="numeric" dir="ltr" />
+            </div>
+            <div class="tool-step">
+              <label for="r12306-lug-h">{t.heightLabel}</label>
+              <input id="r12306-lug-h" class="tool-input" type="number" min="0" max="200" step="1" value="25" inputmode="numeric" dir="ltr" />
+            </div>
+          </div>
+          <div id="r12306-lug-result" class="tool-result" data-tone="ok" aria-live="polite">
+            <span class="result-badge" id="r12306-lug-badge">{t.luggageOkBadge}</span>
+            <p id="r12306-lug-summary">{t.luggageSumFmt.replace('{sum}', '120')}</p>
+            <p class="result-meta" id="r12306-lug-notes" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>{t.feeMatrixHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.feeMatrixHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {t.feeMatrixRows.map((row) => (
+                <tr>
+                  <td><strong>{row[0]}</strong></td>
+                  <td>{row[1]}</td>
+                  <td>{row[2]}</td>
+                  <td>{row[3]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>{t.rulesTableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.rulesTableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {t.rulesTableRows.map((row) => (
+                <tr>
+                  <td><strong>{row[0]}</strong></td>
+                  <td>{row[1]}</td>
+                  <td>{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="verified-summary warn-box">
+        <h2>{t.disclaimerHeading}</h2>
+        <p>{t.disclaimerBody}</p>
+        <div class="vs-sources">
+          <ul>
+            {[
+              RAIL_12306_S1_URLS.officialFaqEn,
+              RAIL_12306_S1_URLS.luggageNotice,
+              RAIL_12306_S1_URLS.refundWarmTips,
+              RAIL_12306_S1_URLS.changeAtWindow,
+              RAIL_12306_S1_URLS.hkCrossBorder12306,
+              RAIL_12306_S1_URLS.mtrCrossBorder,
+            ].map((url) => (
+              <li>
+                <a href={url} rel="noopener noreferrer" target="_blank">
+                  {t.sourceLabels[url] || url}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <ToolConversionCta locale={locale} toolId="rail-12306" />
+
+      <aside class="tool-callout">
+        <h2>{t.relatedHeading}</h2>
+        <p>{t.relatedDesc}</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-primary btn-sm" href={trainFlightHref}>
+            {t.relatedTrainFlightBtn} <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-glass btn-sm" href={guideHref}>
+            {t.relatedGuideBtn} <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{shared.common.faqHeading}</h2>
+        <div class="faq-list">
+          {t.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script is:inline id="r12306-labels-data" type="application/json" set:html={JSON.stringify(clientLabels).replace(/</g, '\\u003c')} />
+  <script src="../scripts/tools/12306-ticket-release-calendar.client.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>
+
+<style>
+  tr[data-selected="true"] {
+    background: rgba(154, 42, 69, 0.08);
+  }
+</style>

@@ -1,0 +1,333 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import ToolConversionCta from './ToolConversionCta.astro';
+import { getToolChromeCopy } from '../data/tools-chrome';
+import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_W3_SHARED_I18N } from '../data/tools-w3-shared-i18n';
+import { UNILATERAL_VISA_I18N } from '../data/tools/unilateral-visa.i18n';
+import arrivalRules from '../data/facts/arrival_rules.snapshot.json';
+import { W4_CHECKED_ON, W4_DATASET_REFS } from '../lib/w4-tool-facts';
+import {
+  ALL_CHECKER_COUNTRY_CODES,
+  UNILATERAL_30D_REGIONS,
+  UNILATERAL_S1_URLS,
+} from '../lib/unilateral-visa';
+import {
+  GUIDE_LOCALES,
+  PAGE_LOCALES,
+  TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
+  alternateLinksForSubpath,
+  buildToolJsonLd,
+  canonicalUrl,
+  localizedSubpath,
+  toolLangRoutesFor,
+  type GuideLocaleCode,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const meta = PAGE_LOCALES[locale];
+const siteCopy = getToolChromeCopy(locale);
+const ui = TOOLS_UI[locale];
+const shared = TOOLS_W3_SHARED_I18N[locale];
+const t = UNILATERAL_VISA_I18N[locale];
+
+const subpath = '/tools/china-30-day-visa-free-checker';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const homeHref = meta.path;
+const guideLocale: GuideLocaleCode = (GUIDE_LOCALES as readonly string[]).includes(locale)
+  ? (locale as GuideLocaleCode)
+  : 'en';
+const toolsIndexHref = localizedSubpath(locale, '/tools');
+const transitToolHref = localizedSubpath(locale, '/tools/visa-free-checker');
+const guideHref = localizedSubpath(guideLocale, '/guides/china-visa-free-240-hour-transit');
+const langRoutes = toolLangRoutesFor(subpath);
+
+let regionDisplay: Intl.DisplayNames | null = null;
+try {
+  regionDisplay = new Intl.DisplayNames([meta.htmlLang], { type: 'region' });
+} catch {
+  regionDisplay = null;
+}
+
+const ISO_DATE_ONLY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const isIsoDateOnly = (value: string): boolean => ISO_DATE_ONLY_RE.test(value);
+
+const arrivalNameByCode = new Map(arrivalRules.countries.map((c) => [c.code, c.name]));
+
+function localizedCountryName(code: string): string {
+  const fromSnap = arrivalNameByCode.get(code);
+  if (locale === 'zh' && fromSnap?.zh) return fromSnap.zh;
+  const intlName = regionDisplay?.of(code);
+  if (intlName && intlName !== code) return intlName;
+  return fromSnap?.en || code;
+}
+
+const countryNamesMap: Record<string, string> = {};
+const sortedCountries = ALL_CHECKER_COUNTRY_CODES.map((code) => {
+  const label = localizedCountryName(code);
+  countryNamesMap[code] = label;
+  return { code, label };
+}).sort((a, b) => a.label.localeCompare(b.label, meta.htmlLang));
+
+const unilateralRegions = [
+  { key: 'europe_35' as const, codes: UNILATERAL_30D_REGIONS.europe_35 },
+  { key: 'asia_7' as const, codes: UNILATERAL_30D_REGIONS.asia_7 },
+  { key: 'americas_6' as const, codes: UNILATERAL_30D_REGIONS.americas_6 },
+  { key: 'oceania_2' as const, codes: UNILATERAL_30D_REGIONS.oceania_2 },
+];
+
+const clientLabels = {
+  daysUnit: t.daysUnit,
+  clockStartLabel: t.clockStartLabel,
+  exitDeadlineLabel: t.exitDeadlineLabel,
+  validUntilLabel: t.validUntilLabel,
+  validFromLabel: t.validFromLabel,
+  openEndedLabel: t.openEndedLabel,
+  bilateralQuotaFmt: t.bilateralQuotaFmt,
+  also240hHint: t.also240hHint,
+  alsoHainanHint: t.alsoHainanHint,
+  otherOptionLabel: t.otherOption,
+  countryNames: countryNamesMap,
+  sourceLabels: t.sourceLabels,
+  outcomes: t.outcomes,
+};
+
+const jsonLd = buildToolJsonLd({
+  locale,
+  slug: 'china-30-day-visa-free-checker',
+  title: t.heading,
+  description: t.seoDesc,
+  datePublished: '2026-12-30',
+  dateModified: W4_CHECKED_ON.unilateralVisa,
+  toolsLabel: ui.toolsLabel,
+  featureList: [
+    '50-country China 30-day unilateral visa-free eligibility check (49 extended to 2028-12-31 + Brunei)',
+    'Bilateral mutual visa-free 30-day / 90-in-180-day cumulative quota check',
+    'Hainan 30-day regional visa-free (81 dedicated countries) and 57-country 240h transit routing',
+    'Browser-local next-day 30-day exit deadline .ics calendar export',
+  ],
+  dataset: W4_DATASET_REFS.unilateralVisa,
+  faqs: t.faqs,
+});
+---
+<BaseLayout
+  locale={locale}
+  title={t.seoTitle}
+  description={t.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{ui.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsIndexHref}>{ui.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t.heading}</span>
+    </nav>
+
+    <article class="doc-card" data-unilateral-visa-tool>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
+        <span class="verified-chip">{t.lastVerifiedLabel}: <time datetime={W4_CHECKED_ON.unilateralVisa} dir="ltr">{W4_CHECKED_ON.unilateralVisa}</time></span>
+      </div>
+      <h1>{t.heading}</h1>
+      <p class="doc-lede">{t.answerFirst}</p>
+
+      {ui.reviewNote && (
+        <p class="legal-review-note">
+          {ui.reviewNote}{' '}
+          <a href={subpath}>{shared.common.enVerifiedLinkLabel}</a>.
+        </p>
+      )}
+
+      <div class="tool-panel">
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="u30-country">{t.stepCountry}</label>
+            <select id="u30-country" class="tool-input">
+              <option value="">{t.countryPlaceholder}</option>
+              {sortedCountries.map((c) => (
+                <option value={c.code}>{c.label} ({c.code})</option>
+              ))}
+              <option value="OTHER">{t.otherOption}</option>
+            </select>
+          </div>
+          <div class="tool-step">
+            <label for="u30-passport">{t.stepPassport}</label>
+            <select id="u30-passport" class="tool-input">
+              <option value="ordinary" selected>{t.passportOrdinary}</option>
+              <option value="diplomatic_service">{t.passportDiplomatic}</option>
+              <option value="emergency_temp">{t.passportEmergency}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="u30-purpose">{t.stepPurpose}</label>
+            <select id="u30-purpose" class="tool-input">
+              <option value="tourism_business_family_exchange_transit" selected>{t.purposeAllowed}</option>
+              <option value="work_study_journalism">{t.purposeRestricted}</option>
+            </select>
+          </div>
+          <div class="tool-step">
+            <label for="u30-entry-date">{t.stepEntryDate}</label>
+            <input id="u30-entry-date" class="tool-input" type="date" dir="ltr" />
+          </div>
+        </div>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
+            <label for="u30-stay-days">{t.stepStayDays}</label>
+            <div class="tool-days-row">
+              <input id="u30-stay-days" class="tool-input" type="number" min="1" max="365" value="14" inputmode="numeric" dir="ltr" />
+              <span>{t.daysUnit}</span>
+            </div>
+          </div>
+          <div class="tool-step">
+            <label for="u30-prior-180">{t.stepPrior180}</label>
+            <input id="u30-prior-180" class="tool-input" type="number" min="0" max="180" value="0" inputmode="numeric" dir="ltr" />
+            <span class="result-meta">{t.prior180Hint}</span>
+          </div>
+        </div>
+
+        <div class="allergy-actions">
+          <button type="button" class="btn btn-primary" id="u30-check-btn">{t.checkBtn}</button>
+          <button type="button" class="btn btn-glass btn-sm" id="u30-ics-btn" disabled>{t.exportIcsBtn}</button>
+        </div>
+        <p class="result-meta">{t.icsHint}</p>
+
+        <div id="u30-result" class="tool-result" hidden aria-live="polite">
+          <span class="result-badge" id="u30-badge"></span>
+          <h2 id="u30-title"></h2>
+          <p id="u30-body"></p>
+          <p class="result-meta" id="u30-deadline" hidden></p>
+          <p class="result-meta" id="u30-meta" hidden></p>
+          <div class="guide-cta-actions">
+            <a id="u30-transit-link" class="btn btn-glass btn-sm" href={transitToolHref} hidden>
+              {t.open240hToolBtn} <span class="dir-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <ul class="result-sources" id="u30-sources"></ul>
+        </div>
+      </div>
+
+      <section class="doc-section">
+        <h2>{t.policyTableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {t.policyTableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {t.policyTableRows.map((row) => (
+                <tr>
+                  <td><strong>{row[0]}</strong></td>
+                  <td>{row[1]}</td>
+                  <td>{row[2]}</td>
+                  <td>{isIsoDateOnly(row[3]) ? <bdi dir="ltr">{row[3]}</bdi> : row[3]}</td>
+                  <td>{row[4]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>{t.countriesTableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                <th>{t.countriesTableHeaders[0]}</th>
+                <th>{t.countriesTableHeaders[1]}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {unilateralRegions.map((reg) => (
+                <tr>
+                  <td><strong>{t.regionHeaders[reg.key]}</strong></td>
+                  <td>
+                    {reg.codes
+                      .map((code) => `${localizedCountryName(code)} (${code})`)
+                      .join(' · ')}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="result-meta" style="margin-top:10px;">{t.ukCaNote} {t.bruneiNote}</p>
+      </section>
+
+      <aside class="verified-summary warn-box">
+        <h2>{t.disclaimerHeading}</h2>
+        <p>{t.disclaimerBody}</p>
+        <div class="vs-sources">
+          <ul>
+            {[
+              UNILATERAL_S1_URLS.mfa49Extension,
+              UNILATERAL_S1_URLS.nia49Extension,
+              UNILATERAL_S1_URLS.nia50FaqBrunei,
+              UNILATERAL_S1_URLS.niaEnUnilateral,
+              UNILATERAL_S1_URLS.mfaConsular,
+            ].map((url) => (
+              <li>
+                <a href={url} rel="noopener noreferrer" target="_blank">
+                  {t.sourceLabels[url] || url}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <ToolConversionCta locale={locale} toolId="visa-30d" />
+
+      <aside class="tool-callout">
+        <h2>{t.relatedHeading}</h2>
+        <p>{t.relatedDesc}</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-primary btn-sm" href={transitToolHref}>
+            {t.relatedTransitBtn} <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-glass btn-sm" href={guideHref}>
+            {t.relatedGuideBtn} <span class="dir-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{shared.common.faqHeading}</h2>
+        <div class="faq-list">
+          {t.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script is:inline id="u30-labels-data" type="application/json" set:html={JSON.stringify(clientLabels).replace(/</g, '\\u003c')} />
+  <script src="../scripts/tools/china-30-day-visa-free-checker.client.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>

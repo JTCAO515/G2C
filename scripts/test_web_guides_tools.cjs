@@ -65,6 +65,11 @@ const TOOL_SLUGS = [
   "china-tax-refund-calculator",
   "china-esim-compatibility-checker",
   "chinese-allergy-halal-card",
+  "china-30-day-visa-free-checker",
+  "china-3c-powerbank-security-checker",
+  "12306-ticket-release-calendar",
+  "china-holiday-crowd-calendar",
+  "china-24h-accommodation-registration",
 ];
 
 const COMPARE_SLUGS = [
