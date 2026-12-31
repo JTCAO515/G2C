@@ -1223,10 +1223,35 @@ class TestMigration0087Postgres17RLS(unittest.TestCase):
                                         """,
                                         (generate_event_id(), scope_a, f'bad:{generate_event_id()}', bad_json),
                                     )
-                        # Runtime cannot TRUNCATE
-                        with self.assertRaises(psycopg.Error):
-                            with conn.transaction():
-                                conn.execute('TRUNCATE public.cj_proactive_events')
+                        # Runtime cannot DELETE or TRUNCATE any proactive table
+                        for forbidden_sql in (
+                            'DELETE FROM public.cj_proactive_preferences',
+                            'DELETE FROM public.cj_proactive_device_tokens',
+                            'DELETE FROM public.cj_proactive_events',
+                            'TRUNCATE public.cj_proactive_events',
+                        ):
+                            with self.assertRaises(psycopg.Error):
+                                with conn.transaction():
+                                    conn.execute(forbidden_sql)
+
+                    # Hard invariant (foundation_pg.py): cj_m1_runtime holds zero DELETE/TRUNCATE table grants
+                    # and zero permissive FOR DELETE/ALL policies on cj_proactive_*
+                    self.assertEqual(
+                        conn.execute(
+                            "SELECT count(*) FROM information_schema.role_table_grants "
+                            "WHERE grantee = 'cj_m1_runtime' AND privilege_type IN ('DELETE', 'TRUNCATE')"
+                        ).fetchone()[0],
+                        0,
+                    )
+                    self.assertEqual(
+                        conn.execute(
+                            "SELECT count(*) FROM pg_policies "
+                            "WHERE schemaname = 'public' AND tablename LIKE 'cj_proactive_%' "
+                            "AND 'cj_m1_runtime' = ANY(roles) AND cmd IN ('DELETE', 'ALL') "
+                            "AND permissive = 'PERMISSIVE'"
+                        ).fetchone()[0],
+                        0,
+                    )
 
                     # Switch to scope_b -> must see 0 rows of scope_a
                     with conn.transaction():

@@ -365,8 +365,18 @@ REVOKE ALL ON public.cj_proactive_device_tokens,
               public.cj_proactive_advisories
     FROM PUBLIC;
 
--- 1. cj_proactive_device_tokens: runtime manages own non-erased tokens; no DELETE.
-CREATE POLICY proactive_tokens_runtime ON public.cj_proactive_device_tokens TO cj_m1_runtime
+-- 1. cj_proactive_device_tokens: runtime manages own non-erased tokens via SELECT/INSERT/UPDATE only; no DELETE/TRUNCATE.
+CREATE POLICY proactive_tokens_runtime_select ON public.cj_proactive_device_tokens FOR SELECT TO cj_m1_runtime
+    USING (
+        scope = nullif(pg_catalog.current_setting('cj.message_scope', true), '')
+        AND erased_at IS NULL
+    );
+CREATE POLICY proactive_tokens_runtime_insert ON public.cj_proactive_device_tokens FOR INSERT TO cj_m1_runtime
+    WITH CHECK (
+        scope = nullif(pg_catalog.current_setting('cj.message_scope', true), '')
+        AND erased_at IS NULL
+    );
+CREATE POLICY proactive_tokens_runtime_update ON public.cj_proactive_device_tokens FOR UPDATE TO cj_m1_runtime
     USING (
         scope = nullif(pg_catalog.current_setting('cj.message_scope', true), '')
         AND erased_at IS NULL
@@ -420,17 +430,41 @@ CREATE POLICY proactive_tokens_cleanup_erase ON public.cj_proactive_device_token
 GRANT SELECT ON public.cj_proactive_device_tokens TO cj_local_cleanup;
 GRANT UPDATE (apns_token, revoked_at, erased_at) ON public.cj_proactive_device_tokens TO cj_local_cleanup;
 
--- 2. cj_proactive_preferences: runtime owns its preference row (DELETE allowed on opt-out -> Track A only).
-CREATE POLICY proactive_prefs_runtime ON public.cj_proactive_preferences TO cj_m1_runtime
+-- 2. cj_proactive_preferences: runtime manages its preference row via SELECT/INSERT/UPDATE only (opt-out disables via UPDATE; no runtime DELETE/TRUNCATE; physical DELETE reserved for cj_local_cleanup).
+CREATE POLICY proactive_prefs_runtime_select ON public.cj_proactive_preferences FOR SELECT TO cj_m1_runtime
+    USING (scope = nullif(pg_catalog.current_setting('cj.message_scope', true), ''));
+CREATE POLICY proactive_prefs_runtime_insert ON public.cj_proactive_preferences FOR INSERT TO cj_m1_runtime
+    WITH CHECK (scope = nullif(pg_catalog.current_setting('cj.message_scope', true), ''));
+CREATE POLICY proactive_prefs_runtime_update ON public.cj_proactive_preferences FOR UPDATE TO cj_m1_runtime
     USING (scope = nullif(pg_catalog.current_setting('cj.message_scope', true), ''))
     WITH CHECK (scope = nullif(pg_catalog.current_setting('cj.message_scope', true), ''));
 CREATE POLICY account_retired ON public.cj_proactive_preferences AS RESTRICTIVE TO cj_m1_runtime
     USING (public.cj_account_scope_current(scope))
     WITH CHECK (public.cj_account_scope_current(scope));
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.cj_proactive_preferences TO cj_m1_runtime;
+GRANT SELECT ON public.cj_proactive_preferences TO cj_m1_runtime;
+GRANT INSERT (
+    scope, remote_push_enabled, live_activity_push_enabled, all_push_paused,
+    quiet_start_min, quiet_end_min, quiet_tz, enabled_scenarios, muted_scenarios, updated_at
+) ON public.cj_proactive_preferences TO cj_m1_runtime;
+GRANT UPDATE (
+    remote_push_enabled, live_activity_push_enabled, all_push_paused,
+    quiet_start_min, quiet_end_min, quiet_tz, enabled_scenarios, muted_scenarios, updated_at
+) ON public.cj_proactive_preferences TO cj_m1_runtime;
 
-CREATE POLICY proactive_prefs_cleanup ON public.cj_proactive_preferences FOR ALL TO cj_local_cleanup
+CREATE POLICY proactive_prefs_cleanup_select ON public.cj_proactive_preferences FOR SELECT TO cj_local_cleanup
+    USING (
+        scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
+        AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
+        AND EXISTS (
+            SELECT 1 FROM public.cj_cleanup_operation o
+            WHERE o.subject_digest = nullif(pg_catalog.current_setting('cj.cleanup_subject', true), '')
+              AND o.operation_id = nullif(pg_catalog.current_setting('cj.cleanup_operation', true), '')
+              AND o.purpose = 'account'
+              AND NOT o.blocked
+        )
+    );
+CREATE POLICY proactive_prefs_cleanup_delete ON public.cj_proactive_preferences FOR DELETE TO cj_local_cleanup
     USING (
         scope = nullif(pg_catalog.current_setting('cj.cleanup_scope', true), '')
         AND pg_catalog.current_setting('cj.cleanup_purpose', true) = 'account'
@@ -444,8 +478,18 @@ CREATE POLICY proactive_prefs_cleanup ON public.cj_proactive_preferences FOR ALL
     );
 GRANT SELECT, DELETE ON public.cj_proactive_preferences TO cj_local_cleanup;
 
--- 3. cj_proactive_events: runtime reads/writes own non-erased events; no DELETE.
-CREATE POLICY proactive_events_runtime ON public.cj_proactive_events TO cj_m1_runtime
+-- 3. cj_proactive_events: runtime reads/writes own non-erased events via SELECT/INSERT/UPDATE only; no DELETE/TRUNCATE.
+CREATE POLICY proactive_events_runtime_select ON public.cj_proactive_events FOR SELECT TO cj_m1_runtime
+    USING (
+        scope = nullif(pg_catalog.current_setting('cj.message_scope', true), '')
+        AND erased_at IS NULL
+    );
+CREATE POLICY proactive_events_runtime_insert ON public.cj_proactive_events FOR INSERT TO cj_m1_runtime
+    WITH CHECK (
+        scope = nullif(pg_catalog.current_setting('cj.message_scope', true), '')
+        AND erased_at IS NULL
+    );
+CREATE POLICY proactive_events_runtime_update ON public.cj_proactive_events FOR UPDATE TO cj_m1_runtime
     USING (
         scope = nullif(pg_catalog.current_setting('cj.message_scope', true), '')
         AND erased_at IS NULL

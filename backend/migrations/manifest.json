@@ -695,7 +695,7 @@
       "version": 87,
       "name": "proactive_2_0",
       "file": "backend/migrations/0087_proactive_2_0.sql",
-      "sha256": "c4284eb15f65562e0c4dd8db9cdc87144bf10e6a475527aff6c9b3ea6cc66c97",
+      "sha256": "1bcd807bd4903268fa8b76b4d9f5b32d4aca38b41dbb0ebd33e1c0a351d64f34",
       "down": "backend/migrations/down/0087_proactive_2_0.down.sql",
       "down_sha256": "123b7ee8f00da1ce51ec94d555eedefad47b223f5b513c134688f13b597f3a58"
     }
