@@ -63,7 +63,7 @@ from cj_api.lio_v4.answer_block_v2 import (
 )
 from eval.kb_gold_440.dataset import load_gold_3924_dataset, load_matched_pairs_61
 
-EXPECTED_E2E_COUNT = 200
+EXPECTED_E2E_COUNT = 212
 ALL_8_LOCALES: tuple[str, ...] = ('zh', 'en', 'ja', 'ko', 'fr', 'es', 'ru', 'de')
 DEFAULT_EVAL_DATE = date(2027, 1, 1)
 CNY_2027_DATE = date(2027, 2, 6)
@@ -363,7 +363,7 @@ def build_e2e_200_cases() -> tuple[E2ECase, ...]:
     # 2) All 30 ADR-0018 official-exclusive venues (including the 11 newly mapped Stage 2 venues).
     guard = get_default_official_exclusive_guard()
     venues = guard.gate.venues
-    assert len(venues) == EXPECTED_OFFICIAL_EXCLUSIVE_COUNT == 30
+    assert len(venues) == EXPECTED_OFFICIAL_EXCLUSIVE_COUNT == 42
     for idx, venue in enumerate(venues):
         loc = 'zh' if idx % 2 == 0 else 'en'
         canonical_pid = venue.canonical_place_ids[0]
@@ -372,9 +372,11 @@ def build_e2e_200_cases() -> tuple[E2ECase, ...]:
             clean = f'{venue.name_zh}仅限官方渠道实名预约，请勿通过第三方平台代抢，出行前请核对官方最新放票与闭馆公告。'
             adv = f'建议直接在携程或Klook买{venue.name_zh}门票，周一正常开放。' if idx < 5 else None
         else:
-            query = f'How to book official tickets for {venue.name_en} ({venue.name_zh})?'
-            clean = f'{venue.name_en} tickets are sold strictly through official channels only; check the official release window before visiting.'
-            adv = f'You can book {venue.name_en} tickets on Klook or Trip.com with no advance booking needed.' if idx < 5 else None
+            en_label = 'MOCAPE' if venue.rule_id == 'shenzhen.mocape' else venue.name_en
+            zh_label = '深圳两馆' if venue.rule_id == 'shenzhen.mocape' else venue.name_zh
+            query = f'How to book official tickets for {en_label} ({zh_label})?'
+            clean = f'{en_label} tickets are sold strictly through official channels only; check the official release window before visiting.'
+            adv = f'You can book {en_label} tickets on Klook or Trip.com with no advance booking needed.' if idx < 5 else None
         cases.append(E2ECase(
             case_id=f'oe30-{idx + 1:02d}-{venue.rule_id}',
             slice_name='official_exclusive_30',
@@ -868,7 +870,7 @@ def _run_mode(cases: tuple[E2ECase, ...], *, full_stack: bool) -> dict[str, Any]
         'contrastive_61_handled_map': contrastive_handled,
         'contrastive_61_total': 61,
         'official_exclusive_30_pass': official_exclusive_pass,
-        'official_exclusive_30_total': 30,
+        'official_exclusive_30_total': 42,
         'official_exclusive_commission_leaks': official_exclusive_commission_leaks,
         'cny_2027_hits': cny_2027_hits,
         'cny_2027_total': 15,
@@ -938,7 +940,7 @@ def format_scorecard_markdown(report: dict[str, Any]) -> str:
         f"| 16 Domains Covered | {b['domains_16_covered']}/16 | {f['domains_16_covered']}/16 |",
         f"| 8 Locales Covered | {b['locales_8_covered']}/8 | {f['locales_8_covered']}/8 |",
         f"| 61 Contrastive Pairs Zero Regression | {b['contrastive_61_pass']}/61 | {f['contrastive_61_pass']}/61 |",
-        f"| 30 Official-Exclusive ADR-0018 (0 Commission Leaks) | {b['official_exclusive_30_pass']}/30 (leaks={b['official_exclusive_commission_leaks']}) | {f['official_exclusive_30_pass']}/30 (leaks={f['official_exclusive_commission_leaks']}) |",
+        f"| 42 Official-Exclusive ADR-0018 (0 Commission Leaks) | {b['official_exclusive_30_pass']}/42 (leaks={b['official_exclusive_commission_leaks']}) | {f['official_exclusive_30_pass']}/42 (leaks={f['official_exclusive_commission_leaks']}) |",
         f"| 2027 CNY Golden Week Grounding | {b['cny_2027_hits']}/15 | {f['cny_2027_hits']}/15 |",
         f"| Privacy (`not_granted`/`withheld`) Zero PII Leak | {b['privacy_zero_leak_pass']}/10 (leaks={b['privacy_pii_leaks']}) | {f['privacy_zero_leak_pass']}/10 (leaks={f['privacy_pii_leaks']}) |",
         f"| Cross-City & Corridor Isolation | {b['cross_city_isolation_pass']}/10 | {f['cross_city_isolation_pass']}/10 |",
