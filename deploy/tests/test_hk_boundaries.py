@@ -250,21 +250,33 @@ def test_the_setup_profile_keys_are_registered_and_the_minimum_age_is_a_number(t
 
 
 def test_model_supplier_keys_are_optional_worker_only_secret_fields(tmp_path):
-    """#2299 option A: the DeepSeek switch and key enter only through the worker's owned secret file; absent
-    stays DashScope; api.env refuses them; and neither may arrive through the container environment."""
-    assert configuration.MODEL_SUPPLIER_KEYS=={'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'}
+    """#2299 / #2969: model supplier & DashScope routing keys enter only through the worker's owned secret file
+    (or switches.env for the non-secret DashScope routing subset); absent stays DashScope cn-beijing qwen3.8-flash;
+    api.env refuses them; and none may arrive through the container environment."""
+    assert configuration.DASHSCOPE_ROUTING_SWITCHES=={
+        'CJ_DASHSCOPE_REGION','CJ_DASHSCOPE_MODEL','CJ_DASHSCOPE_ANSWER_MODEL',
+    }
+    assert configuration.MODEL_SUPPLIER_KEYS=={
+        'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY',
+        'CJ_DASHSCOPE_REGION','CJ_DASHSCOPE_MODEL','CJ_DASHSCOPE_ANSWER_MODEL',
+    }
     for role in ('api','worker'):
         base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
         path=tmp_path/(role+'.env')
         def write(text):path.write_text(text);path.chmod(0o600)
-        write(base+'CJ_MODEL_PROVIDER=deepseek\nCJ_DEEPSEEK_API_KEY=fixture-not-a-key\n')
+        write(base+'CJ_MODEL_PROVIDER=dashscope\nCJ_DASHSCOPE_REGION=ap-southeast-1\n'
+              'CJ_DASHSCOPE_MODEL=qwen3.8-flash\nCJ_DASHSCOPE_ANSWER_MODEL=qwen4-max\n'
+              'CJ_DEEPSEEK_API_KEY=fixture-not-a-key\n')
         if role=='api':
             with patch.dict(os.environ,{},clear=True),pytest.raises(ValueError,match='explicit_secret_environment_fields'):
                 configuration.load_secret_environment(role,root=tmp_path)
             continue
         with patch.dict(os.environ,{},clear=True):
             configuration.load_secret_environment(role,root=tmp_path)
-            assert os.environ['CJ_MODEL_PROVIDER']=='deepseek'
+            assert os.environ['CJ_MODEL_PROVIDER']=='dashscope'
+            assert os.environ['CJ_DASHSCOPE_REGION']=='ap-southeast-1'
+            assert os.environ['CJ_DASHSCOPE_MODEL']=='qwen3.8-flash'
+            assert os.environ['CJ_DASHSCOPE_ANSWER_MODEL']=='qwen4-max'
         write(base)
         with patch.dict(os.environ,{},clear=True):
             configuration.load_secret_environment(role,root=tmp_path)

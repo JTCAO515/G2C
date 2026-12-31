@@ -7,21 +7,41 @@ every model call, against DAILY_CALLS of its own and against SUBLIMIT, where an 
 The row holds no card text, trip or account.
 """
 import hashlib
+import os
 import re
 from zoneinfo import ZoneInfo
 
 from .authorization_budget import (
-    CNY_SCALE, LIMITS, MODEL_STOP_CNY, MODEL_TOTAL_CNY, _price_receipt, authorization_usage, canonical, check_model_budget, m4_limit,
+    CNY_SCALE, DASHSCOPE_BEIJING_ENDPOINT, DASHSCOPE_SINGAPORE_ENDPOINT, LIMITS,
+    MODEL_STOP_CNY, MODEL_TOTAL_CNY, _price_receipt, authorization_usage, canonical, check_model_budget, m4_limit,
 )
 from .metered_exit import BudgetUnknown
 
 SERVICE = 'reminder.1'
 DAILY_CALLS = 200
 SUBLIMIT = 30 * CNY_SCALE
-MODEL = 'deepseek-flash'
-REGION = 'cn-mainland'
-ENDPOINT = 'https://api.deepseek.com'
+MODEL = 'qwen3.8-flash'
+DEFAULT_REGION = 'cn-beijing'
+REGION_ENDPOINTS = {
+    'cn-beijing': DASHSCOPE_BEIJING_ENDPOINT,
+    'ap-southeast-1': DASHSCOPE_SINGAPORE_ENDPOINT,
+}
+REGION = DEFAULT_REGION
+ENDPOINT = REGION_ENDPOINTS[DEFAULT_REGION]
 BEIJING = ZoneInfo('Asia/Shanghai')
+
+
+def resolve_region(region=None, *, environ=None):
+    """Resolve and strictly validate the DashScope region (fail-closed on unknown values)."""
+    if region is None:
+        source = os.environ if environ is None else environ
+        raw = source.get('CJ_DASHSCOPE_REGION')
+        if raw is None:
+            return DEFAULT_REGION
+        region = raw
+    if type(region) is not str or region not in REGION_ENDPOINTS:
+        raise ValueError('unsupported CJ_DASHSCOPE_REGION: expected cn-beijing or ap-southeast-1')
+    return region
 
 
 class ReminderLimit(BudgetUnknown):
@@ -42,8 +62,10 @@ def _charged(db):
 
 
 class ReminderBudget:
-    def __init__(self, authorization):
+    def __init__(self, authorization, *, region=None, environ=None):
         self.authorization = authorization
+        self.region = resolve_region(region, environ=environ)
+        self.endpoint = REGION_ENDPOINTS[self.region]
 
     def begin(self, key):
         """Reserve exactly one upstream call for the card `key` (64 hex) and return its attempt id."""
@@ -52,7 +74,7 @@ class ReminderBudget:
             raise BudgetUnknown('invalid reminder advice key')
         day = self.authorization.clock().astimezone(BEIJING).date().isoformat()
         attempt = f'{SERVICE}:{day}:{key}'
-        record = canonical(dict(service=SERVICE, day=day, model_id=MODEL))
+        record = canonical(dict(service=SERVICE, day=day, model_id=MODEL, region=self.region))
         check_model_budget()
         with self.authorization.mutation() as db:
             if db.execute('SELECT 1 FROM attempt WHERE id=?', (attempt,)).fetchone():
@@ -75,5 +97,5 @@ class ReminderBudget:
         """Settle with the supplier's reply id and its `prompt_tokens`, `completion_tokens`, `total_tokens`. The receipt
         names the model, region and endpoint `authorization_budget.MODEL_PRICES` prices."""
         self.authorization.finish(attempt, dict(
-            service=SERVICE, model_id=MODEL, region=REGION, endpoint=ENDPOINT,
+            service=SERVICE, model_id=MODEL, region=self.region, endpoint=self.endpoint,
             receipt_sha256=hashlib.sha256(f'{MODEL}:{supplier_id}'.encode()).hexdigest(), usage=usage))
