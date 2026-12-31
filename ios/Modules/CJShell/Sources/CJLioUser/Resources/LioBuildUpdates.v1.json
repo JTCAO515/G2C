@@ -91,11 +91,11 @@
           "items": {
             "zh": [
               "香港内测主模型切换为阿里云通义千问（DashScope Qwen），上线 125 城 3,438 地点 / 4,676 域库条与韩俄多语 BM25F 索引（Recall@5 90.6%）。",
-              "后端合入 Call Lio qwen-audio-4-live 网关、Voice Wallet 账本（0088）与 Proactive 2.0 / Live Pulse 引擎（均受灰度开关门控，CJ_COMMERCE_* 关闭）；103 远程通道不对 110 开放。"
+              "Call Lio 实时语音、语音时长包记录以及 Proactive 2.0 / Live Pulse 云端提醒服务已就绪，将按内测节奏分阶段逐步开放，全程不产生真实扣款；103 远程通道不对 110 开放。"
             ],
             "en": [
               "HK beta routes primary AI traffic to Alibaba Cloud DashScope Qwen with 125-city 3,438 places, 4,676 domains & Ko/Ru BM25F index (90.6% Recall@5).",
-              "Backend ships Call Lio qwen-audio-4-live gateway, Voice Wallet (0088), and Proactive 2.0 / Live Pulse engines (server-flag gated; CJ_COMMERCE_* off); build 103 remote channel is inactive in 110."
+              "Online support for Call Lio realtime voice, voice minute packs, Proactive 2.0, and Live Pulse is ready and rolls out in stages for internal beta with no real charges; build 103 remote channel is inactive in 110."
             ]
           }
         }
