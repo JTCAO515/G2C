@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave249-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f249.services_channels.mcd-prep",
+      "domain": "services_channels",
+      "subtopic": "mcd_prep",
+      "cities": [
+        "nationwide"
+      ],
+      "tags": [
+        "中国内地",
+        "Mainland China",
+        "麦当劳中国",
+        "McDonald’s China"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "麦当劳中国｜实时单与预约单备餐",
+      "title_en": "McDonald’s China · Immediate and scheduled orders",
+      "summary_zh": "麦当劳中国官方平台条款2.3区分实时和预约。到店取餐和麦乐送实时单支付成功后，餐厅接单即制作。预约单在所选取餐时间前适时制作。",
+      "summary_en": "Section 2.3 covers both pickup and McDelivery. For paid immediate orders, preparation starts when the restaurant accepts the order. Scheduled orders are prepared ahead of the selected time.",
+      "applicability": {
+        "who": "在中国内地安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "麦当劳中国｜实时单与预约单备餐",
+          "实时单支付成功后接单即制作"
+        ],
+        "limitations": [
+          "未给统一提前分钟数，接单并开始配餐后不能再改餐厅、修改或取消订单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "我这单是实时还是预约？已经开始做了吗？",
+        "未给统一提前分钟数，接单并开始配餐后不能再改餐厅、修改或取消订单。"
+      ],
+      "actionable_steps_en": [
+        "Is this an immediate or scheduled order? Has preparation started?",
+        "Show staff in Chinese: \"我这单是实时还是预约？已经开始做了吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "未给统一提前分钟数，接单并开始配餐后不能再改餐厅、修改或取消订单。"
+      ],
+      "structured_facts": {
+        "scope": "麦当劳中国｜实时单与预约单备餐",
+        "details": [
+          "实时单支付成功后接单即制作",
+          "预约单才按所选时间提前备餐"
+        ],
+        "show_staff_zh": "我这单是实时还是预约？已经开始做了吗？",
+        "staff_question_en": "Is this an immediate or scheduled order? Has preparation started?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mcdonalds.com.cn/page/McDonalds-Internet-Site-Terms-and-Conditions/",
+          "publisher": "麦当劳中国",
+          "excerpt": "餐厅会在接单后即刻为您制作",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f249.services_channels.mcd-stock",
+      "domain": "services_channels",
+      "subtopic": "mcd_stock",
+      "cities": [
+        "nationwide"
+      ],
+      "tags": [
+        "中国内地",
+        "Mainland China",
+        "麦当劳中国",
+        "McDonald’s China"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "麦当劳中国｜接单后单品售罄",
+      "title_en": "McDonald’s China · Item sold out after acceptance",
+      "summary_zh": "按官方平台条款2.6，门店接单后若所购商品售罄或缺货，餐厅将取消整笔订单。查看订单状态再决定是否重下。",
+      "summary_en": "Under section 2.6, if a purchased item sells out after acceptance, the restaurant cancels the whole order. Check the status before placing another order.",
+      "applicability": {
+        "who": "在中国内地安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "麦当劳中国｜接单后单品售罄",
+          "按门店实际供应量"
+        ],
+        "limitations": [
+          "规则限官方平台订单，未说明具体退款到账时限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这笔订单已经全部取消了吗？我需要重新下单吗？",
+        "规则限官方平台订单，未说明具体退款到账时限。"
+      ],
+      "actionable_steps_en": [
+        "Has the whole order been cancelled? Do I need to order again?",
+        "Show staff in Chinese: \"这笔订单已经全部取消了吗？我需要重新下单吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "规则限官方平台订单，未说明具体退款到账时限。"
+      ],
+      "structured_facts": {
+        "scope": "麦当劳中国｜接单后单品售罄",
+        "details": [
+          "按门店实际供应量",
+          "接单后所购商品缺货会取消整单"
+        ],
+        "show_staff_zh": "这笔订单已经全部取消了吗？我需要重新下单吗？",
+        "staff_question_en": "Has the whole order been cancelled? Do I need to order again?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mcdonalds.com.cn/page/McDonalds-Internet-Site-Terms-and-Conditions/",
+          "publisher": "麦当劳中国",
+          "excerpt": "餐厅将不得不取消您的整笔订单",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

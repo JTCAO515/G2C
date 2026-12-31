@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
-  "domain_sha256": "f90451d217247b97abff0b2f429d4b3b868fa8d613a45cff0a8722050bcc4464",
+  "corpus_sha256": "907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2",
+  "domain_sha256": "9fea94d0c70b9ffda4c7332af6559870358277cbb56c3b35a9687b62b195897b",
   "pack_count": 7,
   "entry_count": 107,
   "latest_checked_on": "2026-12-30",
@@ -18,8 +18,8 @@
     "community_experience": 19
   },
   "source_tier_counts": {
-    "S1": 80,
-    "S2": 8,
+    "S1": 82,
+    "S2": 6,
     "S3": 19
   },
   "entries": [
@@ -2492,42 +2492,39 @@
         "huangshan"
       ],
       "evidence_type": "official_fact",
-      "source_tier": "S2",
+      "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "华东江南水乡与徽派山水「上海—苏州—杭州—黄山/宏村」8–10 天走廊",
       "title_en": "Jiangnan Water Towns & Yellow Mountain Loop: Shanghai – Suzhou – Hangzhou – Huangshan (8–10 Days)",
-      "summary_zh": "依托密集的长三角高铁网与杭黄高铁（杭州至黄山北最快约1小时13分-1小时30分），将上海摩登都会、苏州古典园林、杭州西湖茶山与世界双遗产黄山/徽州宏村无缝连线，单程仅由浦东/虹桥进出即可成环。",
-      "summary_en": "Uses dense Yangtze Delta rail and the scenic Hangzhou-Huangshan HSR (~1h13m-1h30m fastest) to pair Shanghai, Suzhou gardens, Hangzhou West Lake, and Mt. Huangshan / Hongcun in a single-gateway 8-10 day loop.",
+      "summary_zh": "上海、苏州、杭州和黄山可分段规划8至10天行程。杭黄铁路开通时的最快运行时间仅作历史参考，各段按当日列车及接驳核实。",
+      "summary_en": "Consider an eight- to ten-day itinerary through Shanghai, Suzhou, Hangzhou and Huangshan. Historical travel times are not current schedules. Check trains and onward transport for each leg.",
       "applicability": {
-        "who": "经上海PVG进出、希望一次集齐都市+园林+茶山+名山的8-10天旅客或240小时过境免签客",
-        "when": "最佳为3-5月（避五一）与10月中旬-11月下旬（赏秋）；6月中-7月中避开梅雨、7-9月留意华东台风",
+        "who": "计划分段游览上海、苏州、杭州和黄山的旅客。",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "江南水乡古镇（乌镇/西塘/周庄/朱家角）风格高度同质，全程精选1个即可，避免审美疲劳",
-          "黄山山顶看日出云海须提前锁定山上有限酒店床位，大件行李寄存山下汤口镇酒店"
+          "按各段列车和景点时间安排。"
         ],
         "limitations": [
-          "黄山登山台阶强度大且高海拔索道遇雷暴/大风可能临时停运",
-          "西湖与苏州热门园林（如拙政园、苏州博物馆）周末及节假日须提前实名预约"
+          "过境免签须另核入境口岸、获准范围及离境时限。"
         ]
       },
       "actionable_steps_zh": [
-        "Day 1-3（上海）：外滩、陆家嘴、豫园、前法租界步游（可选朱家角半日水乡或留给乌镇/西塘二选一）。",
-        "Day 4（苏州）：上海虹桥高铁约30分钟赴苏州，游拙政园/留园、苏州博物馆（提前预约，周一闭馆）与平江路。",
-        "Day 5-6（杭州）：高铁约1.5小时抵杭州，乘游船或电瓶车漫游西湖、灵隐寺与龙井茶园。",
-        "Day 7-9（杭州→黄山/宏村→返沪）：乘杭黄高铁约1.5小时抵黄山北站，乘景区班车赴汤口镇寄存大件行李；上黄山住1晚看日落日出，下山后游徽派古村宏村/西递，最后由黄山北站乘直达高铁（约2.5-3h）返上海虹桥。"
+        "上海可选外滩或豫园。",
+        "苏州可选园林或博物馆，先核实预约。",
+        "杭州可选西湖或茶园。",
+        "从杭州赴黄山北后核实进山或前往宏村的交通，按返程票安排返回上海。"
       ],
       "actionable_steps_en": [
-        "Days 1-3 (Shanghai): The Bund, Lujiazui, Yuyuan Garden, and former French Concession.",
-        "Day 4 (Suzhou): 30-min HSR from Shanghai Hongqiao for Humble Administrator's Garden, Suzhou Museum (book ahead, closed Mondays), and Pingjiang Road.",
-        "Days 5-6 (Hangzhou): ~1.5h HSR to Hangzhou for West Lake boat cruise, Lingyin Temple, and Longjing tea terraces.",
-        "Days 7-9 (Huangshan & Hongcun -> Shanghai): Ride Hangzhou-Huangshan HSR (~1.5h) to Huangshan North; store large suitcases in Tangkou before ascending Mt. Huangshan for 1 summit night; visit Hongcun/Xidi villages then return directly to Shanghai Hongqiao by HSR."
+        "Choose the Bund or Yuyuan Garden in Shanghai.",
+        "Check reservations for Suzhou gardens or museums.",
+        "Consider West Lake or tea gardens in Hangzhou.",
+        "Check onward transport from Huangshan North to the mountain or Hongcun and confirm your return ticket."
       ],
       "pitfalls_or_warnings": [
-        "切勿把大号行李箱扛上黄山缆车与山顶台阶，务必仅背1-2天轻装双肩包上山。",
-        "苏州博物馆为免费实名高热度场馆，须提前官方渠道预约并避开周一闭馆。"
+        "核实具体车站和景区接驳，进山前查询天气和开放状态。"
       ],
       "structured_facts": {
         "recommended_days": {
@@ -2536,14 +2533,8 @@
           "max": 10
         },
         "hangzhou_huangshan_hsr": {
-          "fastest_minutes_range": [
-            73,
-            90
-          ],
-          "typical_hours_range": [
-            1.5,
-            2.5
-          ],
+          "fastest_minutes_range": null,
+          "typical_hours_range": null,
           "arrival_station": "Huangshan North"
         },
         "water_town_dedup_rule": "Pick at most 1 water town (e.g., Zhujiajiao, Wuzhen, or Xitang) to avoid repetition",
@@ -2551,22 +2542,22 @@
       },
       "sources": [
         {
-          "url": "https://regional.chinadaily.com.cn/en/2024-12/23/c_1058115.htm",
-          "publisher": "China Daily",
-          "tier": "S2",
-          "excerpt": "Hangzhou-Huangshan high-speed railway connects Hangzhou with Huangshan North across Qiandao Lake scenic belt in ~1.5 hours."
-        },
-        {
-          "url": "https://english.shanghai.gov.cn/en-CIIE2025Service-Transport/20251017/c6c5ca124ee74e92a37244280c0983b9.html",
-          "publisher": "Shanghai Municipal Government",
+          "url": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201901/t20190130_1148057.html",
+          "publisher": "国家发展改革委",
           "tier": "S1",
-          "excerpt": "Shanghai public transport contactless card and QR readiness for inbound travelers."
+          "excerpt": "杭黄铁路通车及黄山北站连接情况。"
         },
         {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1vosu8j/trip_report_from_an_american_traveling_with/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "West Lake seated boat/electric shuttle options and pacing guidance for Jiangnan sightseeing."
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-01/03/content_8835855.htm",
+          "publisher": "杭州政协网",
+          "tier": "S1",
+          "excerpt": "长三角环线开行时途经杭州西、黄山北、苏州等站。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "240小时过境免签适用口岸及活动范围。"
         }
       ]
     },
@@ -2581,42 +2572,39 @@
         "shenyang"
       ],
       "evidence_type": "official_fact",
-      "source_tier": "S2",
+      "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "seasonal",
       "title_zh": "冰雪北国冬季走廊「北京—天津—哈尔滨（+亚布力/雪乡可选）」8–12 天",
       "title_en": "Winter Ice & Snow Corridor: Beijing – Tianjin – Harbin (+Optional Yabuli/Snow Town) 8–12 Days",
-      "summary_zh": "依托京哈高铁（北京朝阳至哈尔滨西最快约4小时35分，常规4.5-6.5小时），将冬季淡季错峰的北京皇城、天津欧式街区与12月中下旬至次年2月底开放的世界最大冰雪主题园「哈尔滨冰雪大世界」连成一线。",
-      "summary_en": "Built on the 350 km/h Beijing-Harbin HSR (~4h35m fastest, 4.5-6.5h typical), pairing uncrowded winter Beijing and Tianjin with Harbin Ice and Snow World (outdoor season mid-Dec to late Feb).",
+      "summary_zh": "冬季可规划北京、天津及哈尔滨8至12天行程。京哈高铁车次和用时以当日列车为准。第二十八届哈尔滨冰雪大世界公告开园时间为2026年12月16日10时。",
+      "summary_en": "Consider an eight- to twelve-day winter trip to Beijing, Tianjin and Harbin. Check current Beijing–Harbin trains. The announced opening of the 28th Harbin Ice and Snow World was December 16, 2026 at 10:00.",
       "applicability": {
-        "who": "专程体验冰雪节、滑雪与东北民俗的冬季入境旅客（尤其适合东南亚/港澳/澳新暖带旅客）",
-        "when": "室外冰雪大世界黄金窗口为12月下旬至次年2月中旬（具体开闭园视气温与官方公告）；避开春节初二至初六超高溢价期",
+        "who": "计划冬季游览北京、天津和哈尔滨的旅客。",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "须配备耐-20°C至-30°C严寒三层穿衣与防滑保暖雪地靴（亦可抵京/哈后现场购置）",
-          "提前准备手机保温与防冷凝措施，避免在室外瞬间断电导致无法出示付款码或门票码"
+          "按实际天气和活动安排准备保暖防滑用品。"
         ],
         "limitations": [
-          "12月初室外大冰雕尚未完工、2月下旬升温后可能提前闭园，非此时段仅能参观室内冰雪馆",
-          "前往亚布力滑雪场或雪乡遇暴雪天气可能临时封闭高速，建议优先选用铁路至亚布力西站"
+          "冰雪景点开放期按当届公告核对。"
         ]
       },
       "actionable_steps_zh": [
-        "Day 1-4（北京+可选天津）：享受冬季北京故宫/颐和园淡季少人红利与什刹海冰场；可选北京南站30分钟京津城际一日游天津五大道与意式风情区。",
-        "Day 5（京哈高铁北上）：从北京朝阳站乘京哈高铁（最快约4小时35分）抵哈尔滨西站（注意：北京朝阳站地铁接驳与进站时间需提前核实并预留缓冲）。",
-        "Day 6-8（哈尔滨核心）：圣索菲亚教堂、中央大街、松花江冰面、太阳岛雪博会；冰雪大世界建议14:30-15:00入园兼看白昼冰雕与16:00后亮灯夜景，热门超级冰滑梯与摩天轮须按园区实名规则早预约。",
-        "Day 9-11（可选延伸）：动车赴亚布力滑雪或延展沈阳故宫/长白山天池（冬季天池是否开放视山顶风雪当日决定），最后由哈尔滨太平机场或返京离境。"
+        "北京游览后可选天津一日游。",
+        "查北京朝阳往哈尔滨方向各车次的到达站和用时。",
+        "哈尔滨可选中央大街、冰雪大世界，先核实当日开放和预约。",
+        "若加亚布力或雪乡，先确认天气和交通。"
       ],
       "actionable_steps_en": [
-        "Days 1-4 (Beijing + Optional Tianjin): Enjoy lower winter crowds at Beijing's imperial palaces and Shichahai ice rink; optionally take a 30-min intercity train to Tianjin's Five Great Avenues.",
-        "Day 5 (Beijing -> Harbin HSR): Depart Beijing Chaoyang Station on the Beijing-Harbin HSR (~4h35m fastest to Harbin West; check transit time to Chaoyang Station in advance).",
-        "Days 6-8 (Harbin): Visit St. Sophia Cathedral, Central Street, frozen Songhua River, and Sun Island Snow Expo; enter Harbin Ice and Snow World around 14:30-15:00 to catch daylight and dusk illumination.",
-        "Days 9-11 (Optional Extensions): Ride rail to Yabuli ski resort or add Shenyang/Changbai Mountain (weather-dependent), then fly out via Harbin or return to Beijing."
+        "Consider a Tianjin day trip from Beijing.",
+        "Check the destination station and travel time of trains from Beijing Chaoyang to Harbin.",
+        "Consider Central Street and Ice and Snow World. Check entry times and reservations.",
+        "Check weather and transport before adding Yabuli or Snow Town."
       ],
       "pitfalls_or_warnings": [
-        "哈尔滨严寒夜间常跌至-20°C至-30°C，站立排队观冰雕比滑雪更易失温，务必杜绝贴身纯棉内衣并穿大半码至一码的保暖靴配美利奴羊毛袜。",
-        "锂电池低温掉电极快，须将手机与充电宝放贴身内袋、可贴暖宝宝于手机壳外侧，进温暖室内前装入密封袋防镜头和主板结露。"
+        "切勿以旧时刻安排换乘或以固定日期推定闭园时间。"
       ],
       "structured_facts": {
         "recommended_days": {
@@ -2626,43 +2614,32 @@
         },
         "beijing_harbin_hsr": {
           "departure_hub": "Beijing Chaoyang",
-          "arrival_hub": "Harbin West",
-          "fastest_hours": 4.58,
-          "typical_hours_range": [
-            4.5,
-            6.5
-          ],
-          "max_design_speed_kmh": 350
+          "arrival_hub": null,
+          "fastest_hours": null,
+          "typical_hours_range": null,
+          "max_design_speed_kmh": null
         },
         "ice_and_snow_world_window": {
-          "typical_outdoor_open": "Mid-to-late December",
-          "typical_outdoor_close": "Late February (temperature-dependent)",
-          "indoor_pavilion_all_year": true,
-          "winter_night_temp_c_range": [
-            -30,
-            -20
-          ],
-          "ticket_price_cny": null
+          "typical_outdoor_open": null,
+          "typical_outdoor_close": null,
+          "indoor_pavilion_all_year": null,
+          "winter_night_temp_c_range": null,
+          "ticket_price_cny": null,
+          "announced_28th_opening": "2026-12-16 10:00"
         }
       },
       "sources": [
         {
-          "url": "https://www.chinadaily.com.cn/a/202101/23/WS600b66c9a31024ad0baa48c8.html",
-          "publisher": "China Daily",
-          "tier": "S2",
-          "excerpt": "Beijing-Harbin high-speed railway links Beijing Chaoyang and Harbin in under 5 hours at speeds up to 350 km/h."
+          "url": "https://www.hlj.gov.cn/hlj/c107856/202612/c00_32004580.shtml",
+          "publisher": "黑龙江省政府",
+          "tier": "S1",
+          "excerpt": "第二十八届冰雪大世界公告开园时间。"
         },
         {
-          "url": "https://www.chinadaily.com.cn/a/202610/13/WS6acd984de4b06d4aa05627c4.html",
-          "publisher": "China Daily",
-          "tier": "S2",
-          "excerpt": "Harbin Ice and Snow World covers over 1 million sq meters with super ice slides, Ferris wheel, and seasonal winter operations."
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1y1qkf4/going_to_harbin_or_the_northeast_this_winter_from/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Travelers report -20°C to -30°C standing cold at Ice and Snow World, rapid phone drain, and ziplock anti-condensation tactics."
+          "url": "https://www.hlj.gov.cn/hlj/c107856/202601/c00_31907106.shtml",
+          "publisher": "黑龙江省政府",
+          "tier": "S1",
+          "excerpt": "2026年调图涉及北京朝阳至哈尔滨方向车次。"
         }
       ]
     },
@@ -2807,19 +2784,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "西南自然与美食大环线「成都—九寨沟—重庆—张家界」12–16 天高铁走廊",
-      "title_en": "Southwest Nature & Culinary Loop: Chengdu – Jiuzhaigou – Chongqing – Zhangjiajie (12–16 Days)",
-      "summary_zh": "依托2024年通车的川青铁路黄龙九寨站（成都东约1.5-2.5小时）与2025年贯通的渝厦高铁渝黔段（重庆至张家界最快约2小时），昔日需要长途大巴的西南双世界自然遗产已实现全高铁高效串联。",
-      "summary_en": "Enabled by the Huanglongjiuzhai railway station (opened Aug 2024, ~1.5-2.5h from Chengdu) and direct Chongqing-Zhangjiajie HSR (~2h fastest since mid-2025), this loop links giant pandas, Jiuzhaigou alpine lakes, Chongqing's skyline, and Zhangjiajie's karst pillars entirely by rail.",
+      "title_zh": "成都—九寨沟—重庆—张家界12至16天铁路与接驳行程建议",
+      "title_en": "Suggested 12–16 day Chengdu–Jiuzhaigou–Chongqing–Zhangjiajie itinerary with rail and transfers",
+      "summary_zh": "成都至黄龙九寨站可乘川青铁路，车站在松潘县川主寺镇，赴九寨沟景区还需地面接驳。重庆至张家界有高铁，开通报道列最快2小时2分。按出行日查询车次、接驳和景区预约。",
+      "summary_en": "Take the Sichuan–Qinghai railway from Chengdu to Huanglongjiuzhai in Chuanzhusi, Songpan. Jiuzhaigou requires onward road transport. High-speed rail connects Chongqing with Zhangjiajie. The inaugural report listed a fastest journey of 2 hours 2 minutes. Check trains, transfers and park reservations for the travel date.",
       "applicability": {
         "who": "喜爱自然奇观、大熊猫与川渝美食的12-16天中长线旅客",
         "when": "最佳为4-5月、9月下旬-11月上旬（九寨彩林黄金期）；避开7-8月重庆酷暑与国庆极度拥堵",
         "conditions": [
-          "九寨沟须提前在官方平台实名预约门票+观光车票，现场已取消窗口售票",
-          "黄龙九寨站海拔约2977米，出站后仍需换乘景区直通车约1.5-2小时抵九寨沟口"
+          "九寨沟所有游客须实名预约并带有效证件原件，优惠及免票者另带资格凭证。",
+          "黄龙九寨站到景区需地面接驳。"
         ],
         "limitations": [
           "九寨沟海拔2000-3100米，高反敏感者须控制步速并预留适应时间",
@@ -2828,20 +2805,20 @@
       },
       "actionable_steps_zh": [
         "Day 1-3（成都）：大熊猫繁育研究基地（务必开园即入看清晨进食）、宽窄巷子/人民公园茶馆与川菜；可选三星堆（official_only提前预约）或都江堰。",
-        "Day 4-6（成都⇄九寨沟）：成都东站乘川青铁路动车约1.5-2.5小时至黄龙九寨站，换乘官方接驳大巴赴九寨沟；游玩九寨沟1整天（官方实名提前至多14天预约），次日可选黄龙景区或返回成都。",
+        "第4至6天可由成都东乘动车至黄龙九寨站，核对接驳巴士至九寨沟景区。先预约景区门票并核对观光车安排，次日可选黄龙或返成都。",
         "Day 7-9（成都→重庆）：成渝高铁约1-1.5小时抵重庆，安排解放碑/洪崖洞夜景、李子坝轻轨、磁器口或武隆喀斯特一日游。",
-        "Day 10-14（重庆→张家界）：重庆东站乘直达高铁（最快约2小时-2小时10分）至张家界西站；用4日有效实名套票分2-3天游览武陵源国家森林公园（袁家界/天子山/金鞭溪），另加1天游天门山。"
+        "第10至14天可从重庆乘高铁前往张家界，核对当日车站和时刻。武陵源、天门山分开核对预约、票种及有效期。"
       ],
       "actionable_steps_en": [
         "Days 1-3 (Chengdu): Visit Chengdu Panda Base right at opening for active morning feeding, plus People's Park teahouses and Sichuan cuisine; optional Dujiangyan or Sanxingdui.",
-        "Days 4-6 (Chengdu <-> Jiuzhaigou): Ride Sichuan-Qinghai HSR from Chengdu East to Huanglongjiuzhai Station (~1.5-2.5h, elevation ~2,977m), then transfer by scenic shuttle (~1.5-2h) to Jiuzhaigou; pre-book passport-linked entry + eco-bus online up to 14 days ahead.",
+        "Days 4–6: Take a train from Chengdu East to Huanglongjiuzhai and check the bus connection to Jiuzhaigou. Reserve park admission and check sightseeing bus arrangements. Consider Huanglong or return to Chengdu.",
         "Days 7-9 (Chengdu -> Chongqing): Take intercity HSR (~1-1.5h) to Chongqing for Hongyadong skyline, Liziba monorail, spicy hotpot, and optional Wulong Karst day trip.",
-        "Days 10-14 (Chongqing -> Zhangjiajie): Board direct HSR from Chongqing East to Zhangjiajie West (~2h-2h10m fastest); spend 2-3 days inside Wulingyuan using the standard 4-day passport-linked park pass plus 1 day at Tianmen Mountain."
+        "Days 10–14: Check the train and stations for Chongqing to Zhangjiajie. Verify tickets, validity and booking for Wulingyuan and Tianmen Mountain separately."
       ],
       "pitfalls_or_warnings": [
-        "九寨沟旺季与红叶季每日限流，未在官方平台（jiuzhai.com / 九寨沟旅游官方平台 / 阿坝旅游网）预约成功切勿盲目乘车前往。",
-        "黄龙九寨站地处高原（约2977米），冬季可能降雪降温，动车出站接驳车票宜与铁路车次同步预订。",
-        "张家界武陵源4日票需按预约时段从指定大门入园，景区内百龙天梯与索道常需另购且旺季排队久。"
+        "九寨沟先按官方微信公众号预约，核对票种和证件。",
+        "黄龙九寨站地处高原，冬季留意天气和接驳班次。",
+        "张家界景区门票、索道及电梯收费按所选产品核实。"
       ],
       "structured_facts": {
         "recommended_days": {
@@ -2853,12 +2830,7 @@
           {
             "from": "Chengdu East",
             "to": "Huanglongjiuzhai",
-            "fastest_minutes": 93,
-            "typical_hours_range": [
-              1.5,
-              2.5
-            ],
-            "station_elevation_m": 2977
+            "onward_transfer": "Road connection needed to Jiuzhaigou."
           },
           {
             "from": "Chengdu",
@@ -2869,23 +2841,17 @@
             ]
           },
           {
-            "from": "Chongqing East",
-            "to": "Zhangjiajie West",
-            "fastest_hours_range": [
-              2,
-              2.2
-            ],
-            "standard_hours_range": [
-              2,
-              4
-            ]
+            "from": "Chongqing",
+            "to": "Zhangjiajie",
+            "opening_report_fastest_minutes": 122
           }
         ],
         "scenic_booking_rules": {
-          "jiuzhaigou_advance_days": 14,
-          "jiuzhaigou_onsite_window_sales": false,
-          "zhangjiajie_nfp_validity_days": 4,
-          "passport_required": true
+          "jiuzhaigou_reservation_required": true,
+          "jiuzhaigou_advance_days": null,
+          "jiuzhaigou_onsite_window_sales": null,
+          "zhangjiajie_nfp_validity_days": null,
+          "passport_required": null
         },
         "ticket_prices_cny": null
       },
@@ -2913,6 +2879,24 @@
           "publisher": "China Daily",
           "tier": "S2",
           "excerpt": "Daily visitor caps apply at Jiuzhaigou during summer and autumn peak seasons."
+        },
+        {
+          "url": "https://www.songpan.gov.cn/spxrmzf/zzfxx/202608/61f879f6a24746718025c78e2c42777e.shtml",
+          "publisher": "松潘县人民政府",
+          "tier": "S1",
+          "excerpt": "黄龙九寨站位于川主寺镇，铁路部门与地方交通部门安排景区接驳巴士。"
+        },
+        {
+          "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202506/t20250627_349122.shtml",
+          "publisher": "国家铁路局转载人民网",
+          "tier": "S1",
+          "excerpt": "渝厦高铁重庆东至黔江段开通后重庆至张家界最快2小时2分。"
+        },
+        {
+          "url": "https://www.jiuzhai.com/intelligent-service/tickets",
+          "publisher": "九寨沟景区",
+          "tier": "S1",
+          "excerpt": "景区票务页列实名预约、原件核验、优惠证件和观光车票。"
         }
       ]
     },
@@ -2929,19 +2913,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "云南「风花雪月」全高铁阶梯适应走廊（昆明—大理—丽江—香格里拉 10–14 天）",
-      "title_en": "Yunnan Gradual-Ascent HSR Corridor: Kunming – Dali – Lijiang – Shangri-La (10–14 Days)",
-      "summary_zh": "丽香铁路通车后，从昆明（约1900m）→大理（约2000m，高铁2-2.5h）→丽江（约2400m，铁路1.5-2h）→香格里拉（约3280m，动车1h12m-1h50m）可全程乘列车阶梯抬升海拔，大幅降低直飞高原引发高反的风险。",
-      "summary_en": "With the Lijiang-Shangri-La railway operational, travelers can climb gradually by rail from Kunming (~1,900m) -> Dali (~2,000m, 2-2.5h) -> Lijiang (~2,400m, 1.5-2h) -> Shangri-La (~3,280m, 1h12m-1h50m), supporting safer acclimatization than flying straight to high altitude.",
+      "title_zh": "云南昆明—大理—丽江—香格里拉10至14天铁路行程建议",
+      "title_en": "Suggested 10–14 day Yunnan rail itinerary: Kunming, Dali, Lijiang and Shangri-La",
+      "summary_zh": "昆明经大理、丽江可乘列车到香格里拉。丽香铁路开通时公布最快1小时18分，按当日车次查询。规划时关注实际过夜海拔、上升速度及个人适应情况，给高海拔行程留出适应时间。",
+      "summary_en": "Travel by train from Kunming via Dali and Lijiang to Shangri-La. The opening announcement listed a fastest Lijiang–Shangri-La journey of 1 hour 18 minutes. Check current schedules. Consider overnight elevation, rate of ascent and individual response, and allow time for acclimatization.",
       "applicability": {
         "who": "喜爱多元民族文化、雪山峡谷与高原湖泊的10-14天旅客（亦适合夏季避暑与冬季暖阳）",
         "when": "全年可游；3-5月与9-11月天朗气清最佳；6-8月为雨季但气温凉爽宜避暑",
         "conditions": [
-          "务必按「低→高」顺序（昆→大→丽→香）阶梯推进，每个海拔台阶至少住2晚",
-          "香格里拉（约3280米）及玉龙雪山冰川公园索道顶站属于高海拔区，须遵循循序渐进原则"
+          "可按昆明、大理、丽江、香格里拉顺序规划，住宿天数按实际行程决定。",
+          "高海拔活动前核实过夜地点和景点海拔，预留适应时间。"
         ],
         "limitations": [
           "丽江玉龙雪山大索道票实行实名限流预约且易受大风停运影响，须提前抢票并留天气弹性",
@@ -2949,19 +2933,19 @@
         ]
       },
       "actionable_steps_zh": [
-        "Day 1-2（昆明，约1900m）：落地缓和时差与初步适应高原，游翠湖、斗南花市或石林。",
-        "Day 3-5（昆明→大理，约2000m）：乘高铁约2-2.5小时抵大理；骑行/环游洱海、喜洲古镇、崇圣寺三塔与沙溪古镇（可选1晚）。",
-        "Day 6-8（大理→丽江，约2400m）：乘列车约1.5-2小时至丽江；游束河/白沙古镇避开大研核心商业喧嚣，择晴天游玉龙雪山+蓝月谷，或在丽江—香格里拉中途停靠虎跳峡徒步。",
-        "Day 9-12（丽江→香格里拉，约3280m）：乘丽香铁路复兴号动车约1小时12分-1小时50分抵香格里拉；首日放慢节奏不剧烈奔跑、不饮酒，游独克宗古城、松赞林寺与普达措国家公园；末日乘直达动车返昆明（约4h45m-5h+）或香格里拉/丽江飞离。"
+        "第1至2天在昆明休息，可安排翠湖、斗南花市或石林。",
+        "第3至5天可乘火车从昆明到大理，游洱海、喜洲古镇、崇圣寺三塔或沙溪。",
+        "第6至8天从大理乘车至丽江，游束河或白沙。玉龙雪山和虎跳峡分别核对天气、路线和接驳。",
+        "第9至12天可乘丽香铁路至香格里拉。按体力安排独克宗、松赞林寺或普达措，返昆明另查列车。"
       ],
       "actionable_steps_en": [
-        "Days 1-2 (Kunming, ~1,900m): Recover from jet lag and start gentle elevation acclimatization around Green Lake or Stone Forest.",
-        "Days 3-5 (Kunming -> Dali, ~2,000m): Take HSR (~2-2.5h) to Dali; cycle Erhai Lake, explore Xizhou ancient town, Three Pagodas, and optionally Shaxi.",
-        "Days 6-8 (Dali -> Lijiang, ~2,400m): Rail (~1.5-2h) to Lijiang; base near quieter Baisha/Shuhe old towns, visit Jade Dragon Snow Mountain & Blue Moon Valley on a clear morning, or pause at Tiger Leaping Gorge en route north.",
-        "Days 9-12 (Lijiang -> Shangri-La, ~3,280m): Board the Lijiang-Shangri-La Fuxing train (~1h12m-1h50m); keep first 48h low-exertion and alcohol-free while seeing Dukezong Old Town, Songzanlin Monastery, and Pudacuo; return to Kunming (~4h45m-5h+ rail) or fly out."
+        "Days 1–2: Start in Kunming and allow time to rest. Consider Green Lake, Dounan Flower Market or the Stone Forest.",
+        "Days 3–5: Take the train to Dali for Erhai Lake, Xizhou, the Three Pagodas or Shaxi.",
+        "Days 6–8: Take a train to Lijiang. Visit Shuhe or Baisha. Check weather, access and transfers separately for Jade Dragon Snow Mountain and Tiger Leaping Gorge.",
+        "Days 9–12: Take the Lijiang–Shangri-La train. Choose Dukezong, Songzanlin or Pudacuo according to how you feel. Check return trains to Kunming."
       ],
       "pitfalls_or_warnings": [
-        "切忌落地中国直接飞抵香格里拉（约3280米）或抵丽江当天冲刺玉龙雪山4500米+冰川索道，极易诱发急性高原反应。",
+        "过夜海拔和个人适应情况影响风险，乘车不能保证避免高原反应。医疗问题咨询专业医生。",
         "云南高原紫外线强、昼夜温差极大（夏季清晨与晚间也需防风抓绒/薄羽绒），须按洋葱分层穿衣。"
       ],
       "structured_facts": {
@@ -2974,48 +2958,37 @@
           {
             "city": "kunming",
             "elevation_m": 1900,
-            "min_nights": 1
+            "suggested_nights": 2
           },
           {
             "city": "dali",
             "elevation_m": 2000,
-            "min_nights": 2
+            "suggested_nights": 2
           },
           {
             "city": "lijiang",
             "elevation_m": 2400,
-            "min_nights": 2
+            "suggested_nights": 2
           },
           {
             "city": "shangrila",
             "elevation_m": 3280,
-            "min_nights": 2
+            "suggested_nights": 2
           }
         ],
         "rail_segments": [
           {
             "from": "Kunming",
-            "to": "Dali",
-            "hours_range": [
-              2,
-              2.5
-            ]
+            "to": "Dali"
           },
           {
             "from": "Dali",
-            "to": "Lijiang",
-            "hours_range": [
-              1.5,
-              2
-            ]
+            "to": "Lijiang"
           },
           {
             "from": "Lijiang",
             "to": "Shangri-La",
-            "hours_range": [
-              1.2,
-              1.85
-            ],
+            "opening_report_fastest_minutes": 78,
             "max_line_elevation_m": 3328
           }
         ],
@@ -3026,13 +2999,19 @@
           "url": "https://www.globaltimes.cn/page/202311/1302700.shtml",
           "publisher": "Global Times",
           "tier": "S2",
-          "excerpt": "Lijiang-Shangri-La railway reaches ~3,280m at Shangri-La station (max line elevation 3,328m), linking Lijiang and Shangri-La by Fuxing rail."
+          "excerpt": "丽香铁路报道列线路最高海拔3328米，非个人过夜海拔。"
         },
         {
           "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
           "publisher": "U.S. CDC Yellow Book",
           "tier": "S1",
           "excerpt": "Gradual ascent above 2,500m, limiting sleeping elevation gain above 3,000m, and light exertion during the first 48 hours reduce altitude illness risk."
+        },
+        {
+          "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202311/t20231127_343786.shtml",
+          "publisher": "国家铁路局转载新华社",
+          "tier": "S1",
+          "excerpt": "丽香铁路开通报道列最快1小时18分，设计时速140公里，昆明经大理、丽江可直达。"
         }
       ]
     },
@@ -4926,40 +4905,37 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "广州白云 CAN 12–24 小时南航免费中转住宿与西关沙面珠江夜游路线",
       "title_en": "Guangzhou Baiyun (CAN) 12–24h Layover: China Southern Free Transit Hotel & Xiguan / Shamian / Pearl River Route",
-      "summary_zh": "经广州中转的南方航空符合条件联程客（通常国际/地区联程衔接≥6-8小时且≤30-48小时）可通过南航官网/App提前预订免费1晚中转酒店+机场班车；12-24小时白天+夜间可深入老广州西关（永庆坊、陈家祠、沙面岛）并乘珠江夜游。",
-      "summary_en": "Eligible China Southern Airlines connecting passengers at CAN (typically >=6-8h up to 30-48h depending on route/fare) can pre-book a complimentary 1-night transit hotel with airport shuttle via csair.com; 12-24h windows easily cover Old Xiguan, Shamian Island, and a Pearl River night cruise.",
+      "summary_zh": "南航在文旅部发布会上确认符合隔夜中转政策的广州国际、地区转机旅客可享一晚免费住宿。12至24小时只是行程规划参考，具体资格、住宿与接送请向南航核实。",
+      "summary_en": "China Southern confirmed at a Ministry of Culture and Tourism briefing that qualifying overnight international or regional connections in Guangzhou may receive one free night. A 12–24-hour layover is only a planning example. Confirm eligibility and transfers with the airline.",
       "applicability": {
         "who": "在白云机场CAN中转12-24小时的国际旅客（尤其是乘坐中国南方航空联程航班者）",
-        "when": "全年适用；4-9月广州湿热多阵雨须备折叠伞",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "南航免费中转住宿须满足特定航线、舱位与中转时长条件，强烈建议起飞前在csair.com或南航App「中转住宿」在线预订（现场柜台视房态）",
-          "非南航旅客可选择地铁3号线沿线（珠江新城/天河）或机场附近酒店过夜"
+          "以南航对具体客票的确认及入境资格为准。"
         ],
         "limitations": [
-          "免费中转酒店通常位于花都/机场周边，往返老城区荔湾（西关）单程地铁或打车约需50-70分钟，须预留夜间回酒店交通时间",
-          "具体免费住宿适用舱位与合作酒店名单由航司动态调整，出票后以csair.com核验为准"
+          "酒店服务与入境资格分开核实。"
         ]
       },
       "actionable_steps_zh": [
-        "出发前预订：若为南航联程，登录csair.com或南航App查询资格并锁房；抵CAN清关后先办妥酒店入住/寄存行李。",
-        "午后老广州文化段（荔湾西关）：游览陈家祠（岭南建筑雕刻精粹）→永庆坊（骑楼老街与粤剧艺术博物馆）→沙面岛（欧陆历史建筑步行岛）→顺路品尝西关艇仔粥、肠粉与双皮奶。",
-        "晚间珠江夜景段：步行至天字码头或大沙头码头乘约1小时珠江夜游船，或至海心沙/猎德大桥拍广州塔夜景。",
-        "次日返场：乘坐南航免费酒店班车或地铁3号线，确保起飞前至少2.5-3小时抵达正确航站楼。"
+        "先向南航确认联程、舱位、住宿和接送安排。",
+        "入境许可和时间充足时可考虑西关、沙面。",
+        "晚间可选珠江沿岸，另核夜游船班。",
+        "按航司要求返回正确航站楼并预留安检时间。"
       ],
       "actionable_steps_en": [
-        "Pre-Trip Hotel Check: China Southern connecting flyers should verify eligibility and pre-book complimentary transit accommodation on csair.com or the CSAir app.",
-        "Afternoon Old Canton (Liwan/Xiguan): Visit Chen Clan Academy -> Yongqing Fang historic arcades -> Shamian Island, sampling Cantonese congee, cheung fun, and ginger milk pudding.",
-        "Evening Skyline: Board a 1-hour Pearl River night cruise from Tianzi/Dashatou Pier or photograph illuminated Canton Tower from Haixinsha.",
-        "Next-Day Return: Take the hotel airport shuttle or Metro Line 3 to arrive at your departure terminal >=2.5-3h before flight time."
+        "Confirm ticket, fare class, hotel and transfers with China Southern.",
+        "If entry is permitted and time allows, consider Xiguan and Shamian.",
+        "For an evening visit, check Pearl River cruise schedules.",
+        "Return to the correct terminal with time for security."
       ],
       "pitfalls_or_warnings": [
-        "切勿未提前在线预订就默认抵场一定有免费南航单间，广交会与旺季机场周边房态紧俏。",
-        "沙面岛及永庆坊距白云机场较远，若翌晨08:00前早班机，务必提前一晚22:30前返回机场酒店休息。"
+        "不可按中转时长直接推定免费住宿资格。"
       ],
       "structured_facts": {
         "layover_hours_range": [
@@ -4968,38 +4944,21 @@
         ],
         "csair_free_transit_hotel": {
           "airline": "China Southern Airlines",
-          "typical_layover_hours_window": [
-            8,
-            48
-          ],
+          "typical_layover_hours_window": null,
           "inclusions": [
-            "1 night hotel",
-            "airport round-trip shuttle",
-            "breakfast (varies by hotel)"
+            "One night for qualifying overnight connections"
           ],
-          "advance_online_booking_recommended": true,
+          "advance_online_booking_recommended": null,
           "eligibility_fare_classes": null
         },
-        "hard_return_before_flight_hours": 2.5
+        "hard_return_before_flight_hours": null
       },
       "sources": [
         {
-          "url": "https://www.csair.com/sg/en/tourguide/airport_service/transit_flow/free/",
-          "publisher": "China Southern Airlines Official",
+          "url": "https://www.mct.gov.cn/vipchat/home/site/2/469/",
+          "publisher": "文化和旅游部",
           "tier": "S1",
-          "excerpt": "Official China Southern free transit hotel program rules and online booking entry via csair.com/app."
-        },
-        {
-          "url": "https://www.csair.com/hk/en/tourguide/airport_service/transit_flow/flightsTwo_hub/free_accommodations/",
-          "publisher": "China Southern Airlines Official (Guangzhou Hub)",
-          "tier": "S1",
-          "excerpt": "Guangzhou hub connecting passenger accommodation eligibility, shuttle inclusion, and transfer counter procedures."
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1oflsay/22hour_layover_in_guangzhou_solo_female_traveler/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "22-hour Guangzhou layover trip report validating metro navigation, evening exploring, and solo safety."
+          "excerpt": "南航代表介绍广州等地符合隔夜政策的转机旅客可享一晚免费住宿。"
         }
       ]
     },
@@ -5013,37 +4972,37 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "monthly",
-      "title_zh": "广州白云 CAN 6–10 小时官方免费中转游与地铁 3 号线早茶广州塔闪电路线",
-      "title_en": "Guangzhou Baiyun (CAN) 6–10h Layover: Official Free Transit Tour & Metro Line 3 Dim Sum / Canton Tower Loop",
-      "summary_zh": "广州白云机场（CAN）为中转≥8小时国际旅客提供官方免费半日游（含花城广场、陈家祠/越秀公园与广式早茶点心，T2国际到达指定柜台登记）；自主6.5-10小时中转可乘地铁3号线北延段直达珠江新城/体育西路，高效完成早茶+广州塔外观打卡。",
-      "summary_en": "CAN offers an official complimentary half-day transit tour for international layovers >=8h (Huacheng Square, Chen Clan Academy/Yuexiu Park, and Cantonese dim sum); independent 6.5-10h travelers can ride Metro Line 3 straight to Zhujiang New Town for dim sum and Canton Tower views.",
+      "title_zh": "广州白云机场中转：免费半日游旧公告、航站楼接驳与进城时间",
+      "title_en": "Guangzhou Baiyun transit: earlier tour eligibility and terminal connections",
+      "summary_zh": "广州2024年公布的免费半日游面向持外国护照及联程登机牌、中转超过8小时的国际旅客，从T2出发。先核实当日是否开团及集合地。自行进城须具备入境资格并核实航班截止时间和往返交通。",
+      "summary_en": "Guangzhou’s 2024 free half-day tour announcement covered international passengers with foreign passports, onward boarding passes and stopovers strictly over eight hours. It departed from T2. Confirm current availability and meeting point. For independent trips, check entry eligibility, flight deadlines and return connections.",
       "applicability": {
         "who": "在广州白云国际机场CAN中转6.5-10小时且具备入境资格的国际旅客",
-        "when": "日间及傍晚（地铁3号线早晚高峰07:30-09:30与17:30-19:30体育西路极度拥挤，务必避开携大件行李挤高峰）",
+        "when": "按航班日期、口岸手续、地铁和城际时刻决定能否出行。",
         "conditions": [
-          "官方免费中转一日游须满足国际中转≥8小时，并在T2国际到达指定柜台登记（或提前电邮查询）",
-          "注意区分T1/T2/T3航站楼地铁接驳：机场北站对应T2、机场南站对应T1；若抵离T3须按机场指引乘免费楼间穿梭巴士/城际接驳"
+          "旧公告列中转超过8小时，须另查当前活动。",
+          "T2对应机场北站，T3对应城际白云机场东站。按登机牌核对航站楼。"
         ],
         "limitations": [
-          "地铁3号线机场北至体育西路/广州塔全程约40-50分钟，但高峰限流排队可能额外增加15-20分钟",
-          "广州塔登塔需实名分时购票且排队久，6-8小时中转仅建议在花城广场隔江拍全景，不建议登塔"
+          "扣除入境、交通、安检及登机所需时间再规划。",
+          "时间紧张时优先留在机场。"
         ]
       },
       "actionable_steps_zh": [
-        "选项A（官方免费中转游，≥8h）：入境后前往T2国际到达厅中转游柜台登记（或提前通过官方公布邮箱咨询班次），随英文导游乘免费大巴游览核心地标并享广式点心。",
-        "选项B（6.5-10h 自主美食天际线）：从机场北（T2）或机场南（T1）乘地铁3号线至体育西路/珠江新城（约40-45分），品尝正宗广式早茶（点都德/陶陶居/老字号茶楼），漫步花城广场远眺广州塔与广东省博物馆外景。",
-        "返场死线：若逢17:30-19:30下班高峰，提前3.5小时动身返场（或在珠江新城打车避开地铁极限拥挤）；常规时段起飞前3小时动身，确保提前2.5小时回到正确航站楼。"
+        "向机场核实免费中转游是否运营。2024年活动从T2国际到达厅登记，8:30出发，14:00返回。",
+        "若时间充足，可从T2机场北站乘地铁3号线前往珠江新城，游览花城广场远眺广州塔。",
+        "预留返程、楼间换乘、值机、出境和安检时间。以航司截止时间为准。"
       ],
       "actionable_steps_en": [
-        "Option A (Official Free Transit Tour, >=8h): Register at the Transit Tour counter in T2 International Arrivals (or inquire in advance) for the complimentary guided bus tour and Cantonese dim sum lunch.",
-        "Option B (Independent 6.5-10h Dim Sum & Skyline): Take Metro Line 3 from Airport North (T2) or Airport South (T1) to Tiyu Xilu / Zhujiang New Town (~40-45 min); enjoy Cantonese dim sum and walk Huacheng Square for Canton Tower views.",
-        "Hard Return Cutoff: Leave downtown 3.5h pre-flight during weekday rush hours (17:30-19:30) or 3h off-peak to reach the correct CAN terminal >=2.5h before departure."
+        "Ask whether the free transit tour still operates. The 2024 program used T2 International Arrivals, departed at 08:30 and returned at 14:00.",
+        "If time allows, take Metro Line 3 from Airport North at T2 to Zhujiang New Town for Canton Tower views from Huacheng Square.",
+        "Allow for the return trip, terminal transfers, check-in, border formalities and screening. Follow your airline’s deadlines."
       ],
       "pitfalls_or_warnings": [
-        "白云机场T1、T2与新投运的T3间跨航站楼转移耗时可观，返程地铁务必核清登机牌对应的航站楼站点，切勿坐错机场南/机场北。",
+        "T3使用城际白云机场东站。机场北地铁站出站后可凭机票乘免费穿梭巴士前往T3。",
         "体育西路站被称为广州最繁忙换乘站，携行李遇晚高峰极易进站限流，非必要尽量留在3号线主线免换乘。"
       ],
       "structured_facts": {
@@ -5052,9 +5011,11 @@
           10
         ],
         "official_free_tour": {
-          "min_layover_hours": 8,
-          "registration_desk": "T2 International Arrival Hall Transit Tour Counter",
-          "inquiry_email": "portvisa@gzl.com.cn",
+          "historical_notice": "2024-07",
+          "eligibility": "International transit with foreign passport, stopover strictly over 8 hours, connecting boarding pass. Verify current operation and admission rules.",
+          "min_layover_hours": null,
+          "registration_desk": "2024 notice: T2 International Arrival Hall",
+          "inquiry_email": null,
           "inclusions": [
             "guided bus tour",
             "Cantonese dim sum",
@@ -5062,18 +5023,16 @@
           ],
           "cost_cny": 0
         },
-        "metro_line3_minutes_to_downtown": [
-          40,
-          50
-        ],
-        "hard_return_before_flight_hours": 2.5
+        "metro_line3_minutes_to_downtown": null,
+        "hard_return_before_flight_hours": null,
+        "terminal_3_access": "Intercity Baiyun Airport East Station. From Airport North metro, transfer to intercity rail or airport shuttle with flight ticket."
       },
       "sources": [
         {
           "url": "https://www.gz.gov.cn/guangzhouinternational/businessenvironmentoptimization/businessnews/content/post_9757103.html",
           "publisher": "Guangzhou Municipal Government (gz.gov.cn)",
           "tier": "S1",
-          "excerpt": "Official complimentary Guangzhou transit tour for >=8h international layovers covering city landmarks and dim sum."
+          "excerpt": "2024年英文报道列超过8小时、T2国际到达厅及护照和联程登机牌。"
         },
         {
           "url": "https://www.gz.gov.cn/guangzhouinternational/home/headline/content/post_10509533.html",
@@ -5085,13 +5044,13 @@
           "url": "https://www.baiyunairport.com/",
           "publisher": "Guangzhou Baiyun International Airport",
           "tier": "S1",
-          "excerpt": "Official airport hub portal for terminal transport and passenger services."
+          "excerpt": "Airport homepage only. Tour schedule and availability require confirmation."
         },
         {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1oflsay/22hour_layover_in_guangzhou_solo_female_traveler/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Solo traveler feedback confirming CAN Line 3 direct metro ease and safety into central Guangzhou."
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/mpost_11132091.html",
+          "publisher": "广州市交通运输局",
+          "tier": "S1",
+          "excerpt": "2026年12月交通指引列T3城际白云机场东站及机场北地铁站接驳。"
         }
       ]
     },
@@ -5109,90 +5068,62 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "monthly",
-      "title_zh": "国际中转闪电进城净时长门槛与不误机安全边界总决策树（6h/8h/12h/24h）",
-      "title_en": "International Layover Net-Time Thresholds & Zero-Miss-Flight Safety Buffer Framework (6h/8h/12h/24h)",
-      "summary_zh": "建立可计算的「有效进城净时长 = 航班间隔 − 下机边检/临时入境许可办理（60-120分）− 行李寄存/取出（30分）− 机场市区往返交通 − 提前返场值机安检出境（150-180分）」，明确何种时长严禁出机场，以及临时入境许可签发边界。",
-      "summary_en": "Defines the exact net sightseeing time formula: Layover − (Deplaning + Temporary Entry Permit/Immigration 60-120m) − (Baggage drop/pickup 30m) − (Round-trip transfer) − (Pre-departure return buffer 150-180m), setting strict go/no-go cutoffs.",
+      "title_zh": "中国内地国际中转进城：入境条件与实际可用时间",
+      "title_en": "Mainland China layovers: entry eligibility and time available for sightseeing",
+      "summary_zh": "先核实能否离开口岸限定区。按24小时过境免签政策需离开限定区时，应先向口岸边检申请临时入境许可。240小时过境免签另核国籍、联程票、口岸和允许活动范围。用航班间隔扣除实际手续、行李、往返交通及返场所需时间，再决定是否进城。",
+      "summary_en": "Confirm permission to leave the port’s restricted area. For 24-hour visa-free transit, obtain a temporary entry permit from border inspection before leaving. For 240-hour transit, check nationality, onward ticket, port and permitted area. Subtract actual formalities, baggage, travel and return requirements from the layover before deciding.",
       "applicability": {
-        "who": "在PVG/PEK/PKX/CAN/TFU/HKG进行6-24小时国际中转并希望进城观光的旅客",
-        "when": "全年适用（须单独校验夜间轨道停运时段22:00-06:00）",
+        "who": "在中国内地机场国际中转并考虑进城的旅客",
+        "when": "依据航班及当日运营时段判断。",
         "conditions": [
-          "免签国或已持有效签证旅客清关较快；需现场申请24/240小时临时入境许可者须额外预留30-60分钟边检审核",
-          "联程直挂行李可省去提取再托运，非联程分拆票须自行取行李并重新在值机截载前（通常起飞前60分钟）办理托运"
+          "核实入境资格及口岸手续。",
+          "确认行李是否直挂及下一程值机、托运和登机截止时间。"
         ],
         "limitations": [
-          "边检是否签发24小时临时入境许可（允许离开隔离区）由口岸边检机关现场依法裁量；部分超短中转（<6-8小时）可能被劝阻留在中转隔离区",
-          "夜间落地（如22:00-05:00）除餐饮景点闭门外，机场快线/磁浮均停运，仅建议过夜入住机场周边酒店"
+          "香港等地另核入境及转机规定。",
+          "夜间或航班延误时重新核对交通和可用时间。"
         ]
       },
       "actionable_steps_zh": [
-        "硬门槛1（<6小时）：内地四大枢纽（PVG/PEK/PKX/CAN/TFU）原则上**严禁出机场**，留在隔离区休息；仅HKG凭极速机场快线（24分）+免签/快捷清关在接近6小时且无托运行李时可谨慎做东涌短停。",
-        "硬门槛2（6-8小时）：仅在「日间+行李直挂+无需长排队」条件下适合PVG（磁浮+陆家嘴）、PEK（首都机场线+雍和宫/胡同）、CAN（3号线+花城广场）、HKG（机场快线+中环）；PKX与TFU因距核心景点远，建议≥8-9小时再进城。",
-        "硬门槛3（8-12小时）：可参与PVG/PEK/CAN官方免费中转半日游（通常门槛≥8小时）或自由行单核心商圈，严禁跨城或远郊（如PEK 8小时硬冲长城）。",
-        "硬门槛4（12-24小时）：可从容完成市区经典线+夜景或机场酒店过夜；PEK日间≥12小时可考虑包车单冲慕田峪长城。",
-        "返场死线：国际出境航班务必于起飞前**至少2.5-3小时**回到出发航站楼（非联程需取存包并重新托运者按3小时计），在手机设「最晚启程返场闹钟」。"
+        "确认口岸许可及可活动区域。",
+        "核对行李提取、寄存和再托运流程。",
+        "核算往返交通及航站楼换乘时间。",
+        "若参加中转团，另核活动资格、出发及返回时间。",
+        "按航司截止时间倒推返程并加余量。时间不足时留在机场。"
       ],
       "actionable_steps_en": [
-        "Cutoff <6h: Do NOT leave mainland airports (PVG/PEK/PKX/CAN/TFU); stay airside. Even at HKG, <6h only allows minimal Tung Chung excursion if bags are checked through.",
-        "Cutoff 6-8h: Viable only during daytime with checked-through bags at PVG (Maglev + Lujiazui), PEK (Airport Express + Dongzhimen/Hutong), CAN (Line 3 + Huacheng Sq), or HKG (Airport Express + Central); avoid downtown runs from PKX or TFU under 8h.",
-        "Cutoff 8-12h: Qualifies for official free half-day layover tours at PVG, PEK, and CAN (>=8h threshold) or one focused central district independently.",
-        "Cutoff 12-24h: Supports full city circuit + night skyline or overnight airport hotel; daytime >=12h at PEK allows private door-to-door Mutianyu Great Wall excursion.",
-        "Hard Return Alarm: Be back inside your departure terminal at least 2.5-3 hours before international boarding (3h if collecting stored bags and re-checking on separate tickets)."
+        "Confirm permission and the permitted area.",
+        "Check baggage collection, storage and re-check arrangements.",
+        "Allow for round-trip travel and terminal transfers.",
+        "For transit tours, confirm eligibility, departure and return times.",
+        "Work back from airline deadlines and allow extra time. Stay at the airport if time is short."
       ],
       "pitfalls_or_warnings": [
-        "切勿把「航班间隔」当「可玩时长」：8小时中转扣除入境1.5小时+往返交通1.5小时+提前2.5小时返场后，市区净停留仅剩约2.5小时。",
-        "240小时过境免签须备妥已打印或离线保存的下一程确认机票行程单，以及在边检现场/智能终端填妥外国人入境卡。"
+        "航班间隔只是总时间。延误、排队或交通变化会压缩可用时间。",
+        "过境免签和中转团各有条件，不能仅按小时数判断。"
       ],
       "structured_facts": {
-        "fixed_overhead_minutes": {
-          "deplane_and_immigration_permit": [
-            60,
-            120
-          ],
-          "luggage_storage_drop_and_pickup": [
-            20,
-            35
-          ],
-          "international_predeparture_return_buffer": [
-            150,
-            180
-          ]
-        },
-        "minimum_safe_layover_hours_by_hub": {
-          "HKG": 6,
-          "PVG": 6,
-          "PEK": 6.5,
-          "CAN": 6.5,
-          "PKX": 8,
-          "TFU": 8.5
-        },
-        "official_free_tour_min_layover_hours": {
-          "PVG": 8,
-          "PEK": 8,
-          "CAN": 8
-        }
+        "planning_method": "Layover minus actual border procedures, baggage handling, round-trip transfers and time needed before airline deadlines.",
+        "fixed_overhead_minutes": null,
+        "minimum_safe_layover_hours_by_hub": null,
+        "official_free_tour_min_layover_hours": null,
+        "temporary_entry_permit": "Required to leave the restricted area under 24-hour visa-free transit."
       },
       "sources": [
         {
           "url": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
           "publisher": "National Immigration Administration of China (NIA)",
           "tier": "S1",
-          "excerpt": "Temporary entry permit requires valid passport, confirmed onward ticket to a third country/region, and completed arrival/departure card."
+          "excerpt": "NIA: the 24-hour visa-free transit policy requires a temporary entry permit before leaving the restricted area. The 240-hour policy has separate eligibility and regional limits."
         },
         {
           "url": "https://en.nia.gov.cn/n147413/c187308/content.html",
           "publisher": "National Immigration Administration of China (NIA)",
           "tier": "S1",
           "excerpt": "Port arrival card and expanded 65-port visa-free transit procedures."
-        },
-        {
-          "url": "https://www.reddit.com/r/travel/comments/1xch3gm/12hour_layover_in_beijing_worth_going_out_or/",
-          "publisher": "Reddit r/travel",
-          "tier": "S3",
-          "excerpt": "Travelers emphasize factoring immigration queues and avoiding rushing distant sights like the Great Wall on short layovers."
         }
       ]
     },
@@ -5207,38 +5138,37 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "香港国际机场 HKG 12–24 小时双路线（近机场昂坪大屿山低风险线 vs 维港过夜线）与跨境红线",
-      "title_en": "Hong Kong (HKG) 12–24h Layover: Low-Risk Lantau / Ngong Ping 360 vs. Victoria Harbour Overnight & Cross-Border Rules",
-      "summary_zh": "12-24小时经香港中转既可选择紧邻机场的零堵车大屿山线（东涌+昂坪360缆车+天坛大佛+大澳水乡），亦可进港岛/九龙过夜看维港幻彩咏香江；特别明确昂坪缆车严苛行李尺寸上限（4kg/48×34×23cm）及「不可随便当日往返深圳」的签证与240h过境边界。",
-      "summary_en": "12-24h HKG layovers offer two clean tracks: the ultra-close Lantau/Ngong Ping 360/Tai O loop next to the airport, or an overnight Victoria Harbour city stay. Covers strict Ngong Ping cabin luggage caps (4 kg, 48x34x23 cm) and why day-tripping into Shenzhen breaks 240h TWOV rules.",
+      "title_zh": "香港机场中转游览昂坪或维港及跨境条件",
+      "title_en": "Hong Kong layover: Ngong Ping, Victoria Harbour and border requirements",
+      "summary_zh": "香港中转可考虑昂坪或维港。昂坪360车厢行李尺寸上限为48×34×23厘米，重量上限4公斤。香港往深圳后直接回香港不符合240小时过境免签前往第三国或地区的条件。",
+      "summary_en": "Consider Ngong Ping or Victoria Harbour during a Hong Kong layover. Ngong Ping 360 limits cabin baggage to 48 × 34 × 23 cm and 4 kg. A Hong Kong–Shenzhen–Hong Kong trip does not meet the onward destination requirement for 240-hour transit.",
       "applicability": {
         "who": "在HKG中转12-24小时的国际旅客",
-        "when": "全年适用（昂坪360遇强风/台风或定期检修可能停运，出行前必查官网运营状态）",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "昂坪360缆车车厢严禁携带超过48cm×34cm×23cm或重超4kg的行李，须于东涌缆车站寄存（约HK$100/件）或寄存在HKG机场",
-          "大屿山线（东涌站）距HKG仅10-15分钟S1巴士/的士车程，是极低误机风险方案"
+          "确认可以离开机场及重新入境。",
+          "缆车行李按尺寸及重量限制办理。"
         ],
         "limitations": [
-          "若从东涌存包上昂坪山，务必于缆车收班前返回东涌柜台取包，切勿从大澳直接去机场而遗忘行李",
-          "无内地免签/多次签证者，**不可**借240小时过境免签从香港进深圳逛一天再原路回香港登机（违反「A地→内地→不同第三地」原则）"
+          "按当日交通和航班时间预留返程。"
         ]
       },
       "actionable_steps_zh": [
-        "路线A（大屿山极低误机风险线）：大件行李存HKG T1（或东涌缆车站）→乘S1巴士/的士10-15分钟至东涌→乘昂坪360缆车观机场与海景→游天坛大佛、宝莲禅寺，时间充裕可搭巴士21号赴大澳水乡→傍晚下山15分钟即回HKG或入住东涌/机场酒店。",
-        "路线B（维港深度过夜线）：机场快线入中环/九龙住1晚→Day 1傍晚太平山顶+20:00维港夜景+庙街/铜锣湾夜市→Day 2清晨茶餐厅+星光大道，起飞前3小时搭机场快线返场。",
-        "跨境深圳警示校验：仅当护照享有中国内地30天单方面免签或持有效多次中国签证、且中转≥16-24小时时，才考虑经西九龙高铁北上深圳；若仅靠240h过境免签，严禁做「香港⇄深圳」当日折返。"
+        "先确认香港入境资格、缆车运行及往返交通。",
+        "昂坪行程可在东涌缆车站或昂坪360资讯中心寄存，按营业时间取件。",
+        "维港行程须按航班时间安排回程，去深圳另核内地入境及返港资格。"
       ],
       "actionable_steps_en": [
-        "Track A (Ultra-Low-Risk Lantau): Leave suitcases at HKG T1 (or Tung Chung cable car counter) -> 10-15 min S1 bus/taxi to Tung Chung -> Ngong Ping 360 cable car -> Tian Tan Buddha & Po Lin Monastery (+ optional Bus 21 to Tai O fishing village) -> return to HKG in 15 min.",
-        "Track B (Victoria Harbour Overnight): Airport Express into Central/Kowloon -> evening Victoria Peak + 20:00 harbour lights + night markets -> morning cha chaan teng -> Airport Express back 3h pre-flight.",
-        "Shenzhen Cross-Border Check: Only attempt a Shenzhen side trip if your passport holds 30-day unilateral mainland visa-free access or a multiple-entry Chinese visa with >=16-24h spare; 240h TWOV prohibits Hong Kong -> Shenzhen -> Hong Kong round-trips."
+        "Confirm Hong Kong entry, cable car operations and return transport.",
+        "Check storage at Tung Chung Cable Car Terminal or the Holidays 360 Information Center and collect before closing.",
+        "Allow time to return from Victoria Harbour. Check mainland and Hong Kong entry requirements separately for Shenzhen."
       ],
       "pitfalls_or_warnings": [
-        "昂坪360车厢严格执行4 kg与48×34×23 cm行李上限，且东涌与昂坪两端寄存不互通，在东涌存包必须回到东涌取包。",
-        "香港→深圳→香港往返不符合中国240小时过境免签「第三国/地区」要求，切勿误闯西九龙边检。"
+        "寄存费每件100港元，须在缆车收班前取件。",
+        "香港往深圳再回香港不能凭240小时过境免签。"
       ],
       "structured_facts": {
         "layover_hours_range": [
@@ -5255,7 +5185,7 @@
           ]
         },
         "hk_sz_hk_daytrip_twov_allowed": false,
-        "hard_return_before_flight_hours": 2.5
+        "hard_return_before_flight_hours": null
       },
       "sources": [
         {
@@ -5271,10 +5201,10 @@
           "excerpt": "240-hour visa-free transit via West Kowloon requires onward travel to a third country/region different from the origin."
         },
         {
-          "url": "https://www.reddit.com/r/HongKong/comments/1k6koy2/carryon_luggage_on_ngong_ping_360/",
-          "publisher": "Reddit r/HongKong",
-          "tier": "S3",
-          "excerpt": "Travelers note strict 48x34x23 cm / 4 kg cabin baggage enforcement on Ngong Ping 360 cable cars."
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "过境免签要求前往第三国或地区。"
         }
       ]
     },
@@ -5380,38 +5310,36 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京首都 PEK 12–24 小时官方免费中转游与慕田峪长城双选走廊",
       "title_en": "Beijing Capital (PEK) 12–24h Layover: Official Free 'Beijing Express' Tour vs. Mutianyu Great Wall",
-      "summary_zh": "首都机场PEK为中转≥8小时国际旅客提供官方合作「Beijing Express」免费半日游（含长城线与北京中轴线市区线，T3国际到达指定柜台先到先得）；12-24小时日间中转亦可自主包车点对点直奔慕田峪长城（位于北京东北郊，距PEK近于市中心）。",
-      "summary_en": "PEK operates the official 'Beijing Express' free transit tour for >=8h international layovers (Great Wall or Central Axis routes, T3 International Arrivals counter, first-come first-served); daytime 12-24h travelers can also hire direct private transport to nearby Mutianyu Great Wall.",
+      "summary_zh": "北京首都机场国际中转旅客可查询北京快线免费中转团。北京服务页列八达岭长城和中轴线半日游，集合点为T3携程柜台。自行前往慕田峪须另核交通、开放和返程时间。",
+      "summary_en": "International transit passengers can ask about free Beijing Express tours at PEK. Beijing lists Badaling and a Central Axis half-day tour meeting at the T3 Ctrip counter. Check transport, opening and return times separately for Mutianyu.",
       "applicability": {
-        "who": "在PEK中转12-24小时（或≥8小时且恰好匹配官方免费团发车时段）的国际旅客",
-        "when": "慕田峪长城仅限日间开放时段；夜间抵离则改走城区夜景+过夜酒店",
+        "who": "经北京首都机场中转的国际旅客。",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "参加官方免费「Beijing Express」须先完成入境/临时入境许可，并赶上上午/午后固定集合时间",
-          "自主前往慕田峪长城建议日间中转≥11-12小时，并选专车门到门（避免市区公交多次换乘耗尽时间）"
+          "离开机场前确认入境资格及实际报名条件。"
         ],
         "limitations": [
-          "官方免费游每日发车班次与名额有限，旺季可能满员，须备好独立进城B计划",
-          "工作日早07:30-09:30与晚17:00-19:30北京东北方向机场高速/京承高速易拥堵，返程务必提前预留45分钟堵车余量"
+          "免费团行程及集合时间按当日安排。"
         ]
       },
       "actionable_steps_zh": [
-        "选项A（官方免费「Beijing Express」）：清关后在T3国际到达大厅指定集合点（Trip.com合作柜台）核验护照与联程机票，可选长城半日游（八达岭/慕田峪视班次）或中轴线精华游（天坛/前门/天安门外围），免费含车、英文导游与门票。",
-        "选项B（12h+自主慕田峪长城）：从PEK直接乘预约专车沿京承高速东北行（无堵车约1-1.2小时，无需绕进北京市区），乘缆车上长城游览2.5-3小时，乘滑道下山后直接回PEK。",
-        "选项C（16-24h 过夜线）：先游天坛/前门/胡同，宿东直门或首都机场周边酒店，次日轻松值机。"
+        "先核实入境条件、报名和返场时间。",
+        "咨询T3携程柜台，核对八达岭或中轴线行程和实际名额。",
+        "自行游览慕田峪或市区时，按航班时间确认往返交通及预约。"
       ],
       "actionable_steps_en": [
-        "Option A (Official Free 'Beijing Express'): After clearing immigration at PEK T3, head to the International Arrivals registration desk to join the complimentary Great Wall or Central Axis half-day tour (transport, English guide, entry included; limited seats).",
-        "Option B (Independent 12h+ Mutianyu Great Wall): Book direct round-trip car transfer straight from PEK northeast to Mutianyu (~1-1.2h each way off-peak, bypassing downtown traffic), spend 2.5-3h on the wall via cable car/toboggan, and return directly to PEK.",
-        "Option C (16-24h Overnight): Combine Temple of Heaven, Qianmen, and hutongs with a night near Dongzhimen or PEK."
+        "Confirm entry, registration and return time.",
+        "Ask at the T3 Ctrip counter about Badaling or Central Axis tours and availability.",
+        "For independent Mutianyu or city visits, verify transport and reservations against your flight."
       ],
       "pitfalls_or_warnings": [
-        "切勿从PEK进北京市区后再转大巴去八达岭长城，往返折腾耗时极长且遇高峰高速拥堵极易误机。",
-        "若计划次日进故宫或天安门广场核心区，仍须提前通过官方渠道实名预约（official_only: true）且避开周一。"
+        "免费项目列八达岭，不应把慕田峪当作同一团的站点。",
+        "预留返程与安检时间。"
       ],
       "structured_facts": {
         "layover_hours_range": [
@@ -5420,38 +5348,29 @@
         ],
         "official_free_tour": {
           "program_name": "Beijing Express",
-          "min_layover_hours": 8,
-          "registration_terminal": "PEK Terminal 3 International Arrivals",
+          "min_layover_hours": null,
+          "registration_terminal": "PEK Terminal 3 Ctrip counter",
           "routes": [
-            "Great Wall Tour",
-            "Beijing Central Axis Highlights Tour"
+            "Badaling Great Wall",
+            "Beijing Central Axis"
           ],
           "cost_cny": 0
         },
-        "mutianyu_direct_from_pek_drive_minutes_offpeak": [
-          60,
-          75
-        ],
-        "hard_return_before_flight_hours": 3
+        "mutianyu_direct_from_pek_drive_minutes_offpeak": null,
+        "hard_return_before_flight_hours": null
       },
       "sources": [
         {
           "url": "https://english.beijing.gov.cn/specials/beijingservice/pek/freebeijing/",
           "publisher": "Beijing Municipal Government",
           "tier": "S1",
-          "excerpt": "Official Beijing Express free layover tour portal for PEK international transit passengers (>=8h layover)."
+          "excerpt": "北京快线列八达岭及北京中轴线、T3携程柜台。"
         },
         {
-          "url": "https://english.beijing.gov.cn/travellinginbeijing/144hourvisafreetransit/index.html",
-          "publisher": "Beijing Municipal Government",
+          "url": "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019779.html",
+          "publisher": "北京市政府国际服务门户",
           "tier": "S1",
-          "excerpt": "Official Beijing visa-free transit eligibility and port arrival guide."
-        },
-        {
-          "url": "https://www.reddit.com/r/travel/comments/1xch3gm/12hour_layover_in_beijing_worth_going_out_or/",
-          "publisher": "Reddit r/travel",
-          "tier": "S3",
-          "excerpt": "Travelers note 12h PEK layovers can work for either Mutianyu direct transfer or central Beijing depending on arrival hour and traffic."
+          "excerpt": "北京快线免费服务及半日游路线。"
         }
       ]
     },
@@ -5705,38 +5624,38 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "上海浦东 PVG 12–24 小时官方免费中转游与经典浦西深度路线",
       "title_en": "Shanghai Pudong (PVG) 12–24h Layover: Official Free 'Shanghai Express' Tour & Classic Puxi Circuit",
-      "summary_zh": "浦东机场PVG面向中转≥8小时国际旅客提供与上海市文旅及携程合作运营的「Shanghai Express」官方免费半日游（含往返大巴、英文导游、景点门票与临时上网，先到先得）；12-24小时自由行亦可从容组合外滩+豫园+前法租界武康路及过夜体验。",
-      "summary_en": "PVG offers the official 'Shanghai Express' free half-day transit tour for international layovers >=8h (includes bus transport, English guide, attraction entry, first-come first-served); 12-24h independent travelers can combine The Bund, Yuyuan Garden, and former French Concession.",
+      "summary_zh": "上海浦东机场免费半日游面向中转超过8小时且符合入境条件的国际旅客。2024年Shanghai Express介绍列交通、英文导览、上网及部分景点门票。2026年8月市政府仍列三条路线。参加前核实场次、名额和集合点。自由行可按可用时间选择外滩、豫园或武康路。",
+      "summary_en": "Pudong’s free half-day tours require an international layover of more than eight hours and eligibility to enter China. The 2024 Shanghai Express guide listed transport, English guides, internet and selected admissions. Shanghai still listed three routes in August 2026. Confirm departures, capacity and meeting point. For independent travel, choose the Bund, Yuyuan or Wukang Road if time permits.",
       "applicability": {
-        "who": "浦东机场PVG国际中转8-24小时且具备合法入境资格（免签或24/240小时临时入境许可）的旅客",
-        "when": "官方免费中转游分早/午/夜多个固定班次（具体发车时间以现场柜台为准）；自主路线全年适用",
+        "who": "上海浦东国际中转旅客，参加免费团须中转超过8小时并符合入境要求。",
+        "when": "先核实当日是否开团及返场时间。",
         "conditions": [
-          "官方免费中转游名额有限（每团通常10-30人左右，先到先得），清关后须第一时间前往T2出发层指定柜台报名",
+          "2024年介绍列每条线路10人、先到先得，现行安排另核。",
           "12-24小时含过夜旅客可优先选住地铁2号线沿线（南京东路/人民广场/世纪大道）或浦东机场内/周边带班车酒店"
         ],
         "limitations": [
-          "官方免费中转游路线、班次与合作柜台位置可能按季度微调，出发前须核对上海政务网或现场指引",
-          "外滩与陆家嘴景观灯光通常晚间22:00-23:00间关闭（随冬夏季调整），勿过晚抵达"
+          "核实航站楼、班次和集合位置。",
+          "夜间出行核实末班车、景点及灯光开放情况。"
         ]
       },
       "actionable_steps_zh": [
-        "方案A（省心官方免费半日游，≥8h）：过边检后直奔T2航站楼3楼出发层A岛附近指定报名柜台，出示护照与下一程登机牌/行程单，按抵港时段选择「外滩+豫园精华游」「武康路+南京东路+外滩城市漫步」或「浦江夜游+豫园线」。",
-        "方案B（12-24h 自主深度线）：磁浮+地铁2号线抵南京东路→步行豫园商城及老城厢→午后地铁赴前法租界（武康路/安福路/新天地）→傍晚回外滩看18:00-19:00亮灯瞬间。",
-        "过夜早班机返场策略：若次日早08:00前起飞，建议前一晚乘末班磁浮/地铁2号线返回浦东机场酒店过夜，避免清晨打车风险。"
+        "符合入境条件且中转超过8小时，先核实当日团次。2024年公告列T2三楼出发层A岛靠近21号门的携程外币兑换柜台。",
+        "可按时间选择外滩、豫园或武康路，预留返程及口岸手续时间。",
+        "早班机可考虑机场附近住宿，另核末班车及接驳。"
       ],
       "actionable_steps_en": [
-        "Option A (Official Free Tour, >=8h): After immigration, go straight to the designated T2 Departure Hall (3F, Island A area) registration counter with passport and onward flight ticket to join morning (Yuyuan + Bund), daytime (Wukang Rd + Nanjing Rd + Bund), or evening (Huangpu cruise + Yuyuan) departures.",
-        "Option B (Independent 12-24h): Maglev + Metro Line 2 to East Nanjing Road -> Yuyuan Bazaar -> afternoon stroll in former French Concession (Wukang/Anfu Roads) -> sunset return to The Bund for evening skyline lights.",
-        "Early-Morning Flight Rule: If your onward flight departs before 08:00, return to an airport-area hotel the night before rather than relying on pre-dawn cross-city transit."
+        "Check tour availability if eligible to enter China and transiting for more than eight hours. The 2024 notice listed the Ctrip exchange counter at T2, level 3, Island A near Gate 21.",
+        "Choose the Bund, Yuyuan or Wukang Road based on available time. Allow for return travel and border procedures.",
+        "Consider a hotel near the airport before an early flight. Check the last train and transfer options."
       ],
       "pitfalls_or_warnings": [
-        "浦东机场T1与T2步行通道较长（约10-15分钟），T1国际到达若前往T2报名免费游须预留步行时间。",
-        "豫园景区内小巷（老城厢）与外滩在周末傍晚客流极密，警惕陌生人搭讪「喝茶/看画展」消费陷阱。"
+        "跨航站楼需预留步行或接驳时间。",
+        "留意客流，陌生人邀约消费时先核实价格。"
       ],
       "structured_facts": {
         "layover_hours_range": [
@@ -5745,17 +5664,18 @@
         ],
         "official_free_tour": {
           "program_name": "Shanghai Express",
-          "min_layover_hours": 8,
-          "registration_area": "PVG Terminal 2, 3F Departure Hall, Island A area",
+          "min_layover_hours": null,
+          "registration_area": "2024 notice: T2 departure level 3, Island A near Gate 21. Verify current desk.",
           "inclusions": [
             "round-trip shuttle",
             "English guide",
             "selected attraction entry"
           ],
-          "allocation": "first-come, first-served",
-          "cost_cny": 0
+          "allocation": "2024 notice: 10 per route, first come first served. Confirm current capacity.",
+          "cost_cny": 0,
+          "eligibility": "International transit at PVG strictly over 8 hours and eligible for entry."
         },
-        "hard_return_before_flight_hours": 2.5
+        "hard_return_before_flight_hours": null
       },
       "sources": [
         {
@@ -5771,10 +5691,10 @@
           "excerpt": "Shanghai Express free transit tour includes transport, guide, and core Shanghai landmarks."
         },
         {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1w6129h/flights_changed_we_now_have_28hour_layover_in_pvg/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Community trip reports on 16-28h PVG layovers combining Maglev/Metro Line 2 with The Bund and French Concession."
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260807/8797f93e18e24e86ad35f46e1202dbea.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年8月介绍列浦东中转超过8小时、符合入境条件及三条免费半日游线路。"
         }
       ]
     },
@@ -6040,66 +5960,53 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
-      "update_cadence": "event_driven",
-      "title_zh": "广交会（Canton Fair）境外轻买手三期品类匹配、办证与大湾区串联决策树",
-      "title_en": "Canton Fair Overseas Buyer Decision Tree: Phases 1–3 Matching, Badge Registration & GBA Extension",
-      "summary_zh": "广交会每年春秋两季（4-5月及10-11月）在广州琶洲分三期举办：一期电子家电机械五金车辆、二期家居礼品建材家具、三期玩具服饰纺织文具食品健康。境外采购商务必提前在官方Buyer Service System（buyer.cantonfair.org.cn）免费预注册生成二维码与邀请函，并在机场/码头/合作酒店提前领实体证避开开馆首日长队。",
-      "summary_en": "Held biannually in Guangzhou Pazhou (Apr/May & Oct/Nov) across 3 industry phases—Phase 1 (electronics/machinery/hardware), Phase 2 (homewares/gifts/building materials/furniture), Phase 3 (toys/fashion/textiles/stationery/food)—overseas buyers should pre-register free via buyer.cantonfair.org.cn and collect badges at airport/hotel counters to skip Day 1 queues.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广交会境外采购商预注册与分期安排",
+      "title_en": "Canton Fair overseas buyer registration and exhibition phases",
+      "summary_zh": "广交会境外采购商须核实当届预注册安排。第139届通知要求新老采购商均提前预注册。广州市商务局公布第141届计划分三期，2027年4月15至19日、4月23至27日、5月1至5日。",
+      "summary_en": "Check the current Canton Fair registration instructions. The 139th session required advance registration for both new and returning overseas buyers. Guangzhou lists the planned 141st session phases as April 15–19, April 23–27 and May 1–5, 2027.",
       "applicability": {
         "who": "赴广州参加广交会看厂选品的境外采购商、电商轻买手与商务旅客",
-        "when": "春季（4月中旬-5月上旬）与秋季（10月中旬-11月上旬），每期约5天、期与期间隔数天换展",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "官方境外采购商预注册与电子邀请函均免费（无需付费找第三方代办），领证须带护照原件、预注册二维码回执与纸质名片",
-          "需M商务签证者可通过官方系统免费自助生成广交会邀请函（若属30天单方面免签国普通护照可按免签商务入境）"
+          "按当届境外采购商通知办理。"
         ],
         "limitations": [
-          "广交会期间琶洲及珠江新城酒店价格通常飙涨2-4倍且早晚高峰8号线极度拥挤，务必提前2-3个月订房",
-          "展馆A/B/C/D四区体量巨大，单期至少需安排3-4整天并提前锁定目标展位号"
+          "第141届日期来自展位申请通知，实际安排以当届发布为准。"
         ]
       },
       "actionable_steps_zh": [
-        "行前30-60天：按采购品类精准匹配期次（一期电子/家电/五金/照明；二期日用/礼品/建材/家具；三期服装/鞋包/玩具/纺织/办公/食品），登陆官方系统（buyer.cantonfair.org.cn，避免使用易拒收验证邮件的Yahoo邮箱）免费预注册并下载邀请函与QR回执。",
-        "抵穗领证捷径：落地白云机场CAN、广州南站、琶洲客运港或指定合作酒店的广交会境外采购商办证点直接免费换领实体采购商证（该证历届长期有效，切勿遗失，补办收费），彻底避开开馆首日展馆入口数小时排队。",
-        "通勤住宿避堵策略：选住地铁8号线（新港东/琶洲站直达）或带免费广交会穿梭巴士的珠江新城/海珠/番禺酒店，闭馆高峰（17:00-18:30）可改在展馆咖啡区晚走40分钟避地铁人潮。",
-        "展后大湾区轻串联（+3-5天）：顺游佛山（家具/陶瓷/顺德工厂带与美食）→高铁抵深圳（华强北电子/供应链）→西九龙高铁抵香港国际枢纽离境。"
+        "在广交会官网或官方App核对届次及采购品类。",
+        "通过官方采购商系统确认参会和办证，按当届通知核实证件、收费和领取地点。",
+        "按期次安排通勤和住宿，留意换展空档。",
+        "展后行程另核跨境入境条件。"
       ],
       "actionable_steps_en": [
-        "30-60 Days Prior: Match your product category to Phase 1 (electronics/appliances/hardware/machinery), Phase 2 (housewares/gifts/furniture/building), or Phase 3 (fashion/toys/textiles/food); register free at buyer.cantonfair.org.cn (avoid Yahoo emails per official tip) for QR receipt & M-visa invitation letter.",
-        "Skip Day-1 Queues: Collect your physical Buyer Badge upon arrival at CAN airport, Pazhou ferry terminal, or partner hotel desks with original passport, QR receipt, and business card (keep the badge—it remains reusable across future sessions).",
-        "Hotel & Commute Hack: Book 2-3 months ahead near Metro Line 8 or hotels providing free Canton Fair shuttles; avoid the 17:00-18:30 exit crush.",
-        "Post-Fair GBA Factory/City Loop (+3-5d): Extend to Foshan (furniture/ceramics/Shunde cuisine), Shenzhen (electronics ecosystem), and Hong Kong via West Kowloon HSR."
+        "Check the session and product categories through the official Canton Fair website or app.",
+        "Use the official buyer service system and verify documents, fees and collection locations.",
+        "Plan accommodation and transport around the exhibition dates.",
+        "Check cross-border requirements separately for onward travel."
       ],
       "pitfalls_or_warnings": [
-        "官方预注册与邀请函完全免费，切勿向非官方收费代理网站支付高额「广交会办证费」。",
-        "广交会三期之间有换展空档期，切忌买错机票导致抵达时正好落入换展闭馆日或错配品类期次。"
+        "勿把往届采购商证件、收费或领取地点直接套用至新一届。"
       ],
       "structured_facts": {
-        "official_registration_portal": "https://buyer-h5.cantonfair.org.cn/register/buyer/email?source_type=16",
-        "registration_fee_cny": 0,
+        "official_registration_portal": null,
+        "registration_fee_cny": null,
         "phases": {
-          "phase_1": "Electronics, home appliances, machinery, hardware, vehicles, lighting",
-          "phase_2": "Housewares, gifts, decorations, building materials, furniture",
-          "phase_3": "Toys, maternity/kids, fashion/apparel, home textiles, stationery, food, health/recreation"
+          "phase_1": "2027-04-15 to 2027-04-19",
+          "phase_2": "2027-04-23 to 2027-04-27",
+          "phase_3": "2027-05-01 to 2027-05-05"
         },
         "seasons": [
           "Spring (Apr-May)",
           "Autumn (Oct-Nov)"
         ],
-        "required_badge_documents": [
-          "Original passport",
-          "Pre-registration QR receipt",
-          "Business card"
-        ]
+        "required_badge_documents": null
       },
       "sources": [
-        {
-          "url": "https://buyer-h5.cantonfair.org.cn/register/buyer/email?source_type=16",
-          "publisher": "Canton Fair Official Buyer Service System",
-          "tier": "S1",
-          "excerpt": "Official free overseas buyer pre-registration portal for Phases 1-3 and badge QR generation."
-        },
         {
           "url": "https://gd.china-embassy.gov.cn/eng/fwxx_1/jhhz/202602/t20260224_11862233.htm",
           "publisher": "Chinese Embassy Official Notice",
@@ -6107,10 +6014,10 @@
           "excerpt": "Official diplomatic guidance confirming Canton Fair overseas buyer registration via the official Buyer Service System."
         },
         {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1xbkhxe/china_tips_for_a_very_lastminute_canton_fair_visit/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Buyers emphasize pre-registering online before arrival to avoid multi-hour Day 1 registration lines."
+          "url": "https://sw.gz.gov.cn/ztzl/hzcj/gjh/141j/content/post_11095863.html",
+          "publisher": "广州市商务局",
+          "tier": "S1",
+          "excerpt": "第141届出口展展位通知列三期计划日期。"
         }
       ]
     },
@@ -6126,103 +6033,53 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "义乌国际商贸城（一至五区）合规小商品轻买手选品与长三角高铁串联决策树",
-      "title_en": "Yiwu International Trade City (Districts 1–5) Compliant Small-Commodity Buyer & Yangtze HSR Decision Tree",
-      "summary_zh": "义乌国际商贸城（官方数字平台Chinagoods）按1-5区清晰划分全球常规日用百货、饰品玩具、五金箱包、文体美妆、鞋袜纺织与进口商品批发品类，距上海虹桥高铁仅约1小时19分-1小时45分（杭州东约30-40分），适合低MOQ正规小商品选品；仅面向正规自主品牌/白牌与合法知识产权贸易采购。",
-      "summary_en": "Yiwu International Trade City (official Chinagoods directory) organizes tens of thousands of compliant wholesale booths across Districts 1–5, just 1h19m–1h45m by HSR from Shanghai Hongqiao. Ideal for small-commodity and lower-MOQ sourcing focused strictly on legitimate, IP-compliant official trade.",
+      "title_zh": "义乌国际商贸城五区采购与出行核对",
+      "title_en": "Yiwu International Trade City: sourcing and transport checks",
+      "summary_zh": "义乌国际商贸城由五个相连的市场区组成。按采购品类确认具体展区和商户，出行前核实营业日期与铁路班次。",
+      "summary_en": "Yiwu International Trade City comprises five connected market districts. Confirm the relevant district, supplier, opening dates and train schedule before travelling.",
       "applicability": {
         "who": "跨境电商卖家、礼品/日用百货/饰品文具等正规小商品轻买手与长三角商旅结合客",
-        "when": "全年营业（仅春节前后约2-3周集中休市停业，节前1周至正月十二切勿空跑）",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "出发前先按1-5区官方品类分区锁定1-2个目标区，单区动辄数千摊位，1天绝无可能逛完五个区",
-          "仅采购具合法自主知识产权、无商标侵权之正规白牌/OEM小商品，出口须走正规报关与合规物流"
+          "按实际采购需求确认营业和品类分布。"
         ],
         "limitations": [
-          "多数展位属批发展示厅（MOQ起订量多在1箱起，不主打单件零售），纯游客零买体验有限",
-          "摊主英语水平参差不齐，深度议价、打样与装柜拼箱常需配备中文翻译 App 或当地合规采购代理"
+          "各商户销售条件可能不同。"
         ]
       },
       "actionable_steps_zh": [
-        "行前按区定向（官方Chinagoods品类地图）：一区（玩具/仿真花/饰品/节庆工艺品）；二区（箱包伞具/五金工具/小家电厨卫/钟表）；三区（眼镜/办公文具/体育户外/美妆/画框）；四区（袜类/日用百货/鞋帽围巾内衣）；五区（进口商品馆/家纺床品/宠物用品/汽配）。",
-        "高铁极速串联：上海虹桥站乘高频G字头高铁约1小时19分-1小时45分直达义乌站（或杭州东约35分钟），轻选品建议在义乌安排至少2-4天住商贸城附近酒店，穿极舒适运动鞋日行2万步。",
-        "现场高效选品法：按「拍照记录展位号门牌+索要微信/名片+记录单价/MOQ/交期/纸箱体积」标准化建表；切勿在未核实知识产权资质的情况下采购任何疑似知名品牌外观/Logo商品。",
-        "商旅收官：选品结束后高铁1.5h返上海或35分钟抵杭州西湖休闲2-3天，从上海PVG/萧山HGH离境。"
+        "按商品品类向市场查询所在区和商户。",
+        "查往返义乌的当日车次及接驳。",
+        "询问起订量、报价、交期及授权资料。",
+        "按照适用法规核实报关、知识产权和物流要求。"
       ],
       "actionable_steps_en": [
-        "Pre-Target Official Districts (Chinagoods): District 1 (toys, artificial flowers, fashion jewelry, festival crafts); District 2 (bags/luggage, umbrellas, hardware, small appliances, kitchenware); District 3 (eyewear, stationery, sports, cosmetics); District 4 (hosiery, daily necessities, shoes/hats/apparel); District 5 (imported goods, bedding, pet supplies, auto accessories).",
-        "HSR Access & Minimum Stay: Ride direct HSR from Shanghai Hongqiao to Yiwu (~1h19m-1h45m) or Hangzhou East (~35 min); allocate 2-4 days for real sourcing (1 day barely covers a single district) and wear cushioned walking shoes.",
-        "Compliant Sourcing Workflow: Photograph booth numbers, collect WeChat contacts, log unit price/MOQ/carton specs, and verify IP compliance for legitimate white-label/OEM products.",
-        "Leisure Pair-Up: Return by HSR to Hangzhou West Lake or Shanghai for 2-3 relaxation days before flying home."
+        "Ask the market about the district and supplier for your product.",
+        "Check trains and onward connections.",
+        "Confirm minimum orders, prices, delivery and licensing.",
+        "Verify applicable customs, IP and logistics requirements."
       ],
       "pitfalls_or_warnings": [
-        "春节期间（农历腊月下旬至正月十二左右）义乌国际商贸城全面休市，务必避开春节前后3周安排选品行程。",
-        "合规红线：绝不触碰任何侵犯商标权或著作权的商品，确保采购与出口报关100%符合中国及目的国知识产权法规。"
+        "节假日先确认各区休市安排。",
+        "采购前核实商品授权及来源。"
       ],
       "structured_facts": {
-        "official_directory": "https://tz.chinagoods.com/entitymarket",
-        "hsr_from_shanghai_hongqiao_hours_range": [
-          1.3,
-          1.75
-        ],
-        "districts_summary": {
-          "district_1": [
-            "Toys",
-            "Artificial flowers",
-            "Fashion jewelry",
-            "Festival/decorative crafts"
-          ],
-          "district_2": [
-            "Bags & luggage",
-            "Umbrellas",
-            "Hardware & tools",
-            "Small appliances & kitchenware"
-          ],
-          "district_3": [
-            "Eyewear",
-            "Stationery & office",
-            "Sports & leisure",
-            "Cosmetics & frames"
-          ],
-          "district_4": [
-            "Socks & hosiery",
-            "Daily necessities",
-            "Shoes & towels",
-            "Hats, scarves & apparel"
-          ],
-          "district_5": [
-            "Imported commodities",
-            "Bedding & home textiles",
-            "Pet supplies",
-            "Auto accessories"
-          ]
-        },
-        "recommended_min_sourcing_days": [
-          2,
-          4
-        ],
-        "compliant_licensed_wholesale_only": true
+        "official_directory": null,
+        "hsr_from_shanghai_hongqiao_hours_range": null,
+        "districts_summary": null,
+        "recommended_min_sourcing_days": null,
+        "compliant_licensed_wholesale_only": true,
+        "connected_districts": 5
       },
       "sources": [
         {
-          "url": "https://tz.chinagoods.com/entitymarket",
-          "publisher": "Yiwu China Commodity City Official Platform (Chinagoods)",
+          "url": "https://zhejiang.chinatax.gov.cn/art/2024/10/8/art_13230_625625.html",
+          "publisher": "浙江省税务局",
           "tier": "S1",
-          "excerpt": "Official entity market directory detailing Yiwu International Trade City Districts 1 to 5 product zoning."
-        },
-        {
-          "url": "https://tz.chinagoods.com/",
-          "publisher": "Yiwu China Commodity City Official Platform (Chinagoods)",
-          "tier": "S1",
-          "excerpt": "Official floor-by-floor trade service and market zone catalog."
-        },
-        {
-          "url": "https://www.reddit.com/r/travelchina/comments/1nxzapm/firsttime_china_trip_for_canton_fair_need_travel/",
-          "publisher": "Reddit r/travelchina",
-          "tier": "S3",
-          "excerpt": "Sourcing travelers note Yiwu requires at least 3-4 days for serious product discovery due to its enormous multi-district scale."
+          "excerpt": "义乌国际商贸城由五个区连接组成。"
         }
       ]
     },
@@ -6619,40 +6476,40 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "带娃家庭（学龄前/小学生）行程节奏、城市取舍与 12306 儿童票官方规则决策树",
       "title_en": "Family-with-Kids China Decision Tree: Pacing, City Picks & Official 12306 Child Ticket Rules",
-      "summary_zh": "带娃2周行程核心原则是「最多3大落脚点（每城3-5晚）+ 高互动低徒步场景」，首选成都（大熊猫）+ 上海（迪士尼+磁浮）+ 北京（环球影城+慕田峪滑道）或港广（香港迪士尼/广州长隆）；铁路12306已全面按**乘车当日周岁年龄**计票（<6岁免票需申报、6-14岁儿童优惠票、≥14岁成人票），所有儿童均须持护照原件实名核验。",
-      "summary_en": "For 2-week family trips, cap bases at 3 hubs (3-5 nights each) prioritizing interactive, low-trek cities: Chengdu (pandas) + Shanghai (Disneyland + Maglev) + Beijing (Universal + Mutianyu toboggan) or HK/Guangzhou. China Railway 12306 prices child tickets strictly by age on travel date (<6 free w/ declaration, 6-13 discount, 14+ adult), requiring each child's passport.",
+      "summary_zh": "两周家庭行程可考虑两至三个落脚点，每城留出休息时间。铁路按乘车日年龄计算。每名持票成人可免费带一名未满6岁且不单独占座的儿童，购票时须申明。超额或需单独座位须购儿童优惠票。满6岁未满14岁购儿童优惠票，满14岁购全价票。",
+      "summary_en": "For a two-week family trip, consider two or three bases with time to rest. Rail tickets use age on the travel date. Each ticketed adult may declare one child under 6 traveling free without a separate seat. Extra children or a separate seat require a child discount ticket. Buy a child discount ticket from age 6 to under 14 and full fare from age 14.",
       "applicability": {
         "who": "携0-14岁儿童入境中国旅行的亲子家庭",
         "when": "全年适用（强烈建议避开五一5月1-5日与国庆10月1-7日，人流拥挤极不适合童车与幼童）",
         "conditions": [
-          "12306铁路规则：每名购票成年人仅可免费携带1名未满6周岁且不单独占座的儿童，须在购票时申报免费儿童并登记儿童护照；超额或需单独占座则购买儿童优惠票",
-          "已满6周岁且未满14周岁须购儿童优惠票（二等/一等座通常约为成人公布票价5折）；满14周岁购全价成人票"
+          "未满14岁一般须随成人乘车，通勤上学及铁路同意旅途监护的例外另核。",
+          "儿童优惠票乘车日期、车次、席别须与成人相同，到站不能更远。"
         ],
         "limitations": [
-          "景区/地铁儿童免票仍多按身高（如1.2m/1.3m/1.4m）与年龄双轨标准，与铁路12306纯按年龄制不同，需逐一核查",
-          "高海拔地区（香格里拉/拉萨/稻城）与极端台阶山岳（张家界长线徒步/黄山）不建议携学龄前低龄幼童前往"
+          "景区和地铁儿童票按各自规则核实。",
+          "高海拔及台阶密集地区按家庭体力规划。"
         ]
       },
       "actionable_steps_zh": [
         "2周黄金亲子三角：北京4-5天（慕田峪长城缆车上+滑道下、北京环球影城、故宫半日轻览）→高铁/航班→成都3-4天（开园即入大熊猫基地、川剧变脸）→航班→上海4天（上海迪士尼1-2天、磁浮列车、自然博物馆/潮玩Pop Mart）。",
         "华南暖冬亲子替代：香港（香港迪士尼/海洋公园/天星小轮）+ 广州/珠海长隆野生动物与海洋度假区。",
-        "12306儿童票实操：为每位儿童（含怀抱免票婴儿）准备独立护照信息并在12306或授权购票平台提前申报/购儿童票，乘车走人工核验通道或刷护照进站。",
+        "购票时申明免费儿童，登记每名儿童有效身份证件。外籍旅客可用有效护照，乘车时带好登记证件。",
         "体力防崩节奏：每日仅排1个核心景点+1个轻松互动点，预订含泳池或近地铁的家庭房/连通房，推车选用轻量一键折叠伞车（景区与地铁安检频次高）。"
       ],
       "actionable_steps_en": [
         "2-Week Gold Family Trio: Beijing (4-5d: Mutianyu cable car + toboggan, Universal Beijing, light Forbidden City) -> Chengdu (3-4d: Panda Base at opening, Sichuan opera) -> Shanghai (4d: Shanghai Disneyland, Maglev, pop-culture stores).",
         "Warm-Winter Family Alternative: Hong Kong (Disneyland/Ocean Park/Star Ferry) + Guangzhou/Zhuhai Chimelong parks.",
-        "12306 Rail Rules Execution: Register every child's passport (even free lap children under 6) during booking; buy child discount tickets for ages 6-13 or any under-6 child needing a dedicated seat.",
+        "Declare free children when booking. Foreign travelers may use valid passports. Carry the registered ID for each child. Discount tickets must match the accompanying adult’s date, train and class, with no farther destination.",
         "Pacing & Stroller Gear: Cap days at 1 major sight + 1 light activity; bring an ultra-light foldable stroller for frequent metro/rail X-ray checkpoints."
       ],
       "pitfalls_or_warnings": [
-        "未提前在12306申报免票6岁以下儿童，进站时会被要求到车站窗口补办实名申报，耽误检票时间。",
-        "切勿在五一或国庆期间带娃硬挤故宫、西湖或兵马俑；成都熊猫基地务必清晨开园入园，午后酷热熊猫几乎全在室内睡觉。"
+        "免费儿童须购票时申明，超额或单独占座须购儿童优惠票。",
+        "节假日高峰留出排队、换乘和休息时间。"
       ],
       "structured_facts": {
         "china_railway_12306_child_rules": {
@@ -6660,9 +6517,11 @@
           "under_6_free_quota_per_adult": 1,
           "under_6_seat_occupied_rule": "Must buy child discount ticket if occupying a seat or exceeding 1 free child per adult",
           "under_6_advance_declaration_required": true,
-          "age_6_to_under_14": "Child discount ticket (~50% off adult seat fare)",
+          "age_6_to_under_14": "Child discount ticket, age 6 inclusive to under 14",
           "age_14_and_over": "Full adult ticket",
-          "child_passport_required_for_all_ages": true
+          "child_passport_required_for_all_ages": null,
+          "identity_document": "Valid document used for booking or declaration. Foreign passengers may use valid passports.",
+          "accompaniment": "Under 14 normally travel with an adult. Exceptions for school commutes or carrier-approved supervision."
         },
         "recommended_max_bases_for_14d": 3,
         "avoid_with_toddlers": [
@@ -6676,19 +6535,13 @@
           "url": "https://www.12306.cn/en/faq.html",
           "publisher": "China Railway 12306 Official English FAQ",
           "tier": "S1",
-          "excerpt": "Official 12306 age-based child ticket rules: under 6 free (1 per adult, no seat), 6 to under 14 child discount ticket, 14+ adult ticket."
+          "excerpt": "12306英文FAQ列护照可用于外籍旅客实名购票，儿童年龄边界以中文运输规程第十五条为准。"
         },
         {
-          "url": "https://govt.chinadaily.com.cn/s/202501/20/WS678db121498eec7e1f72da92/tips-for-high-speed-train-travel-with-children.html",
-          "publisher": "China Daily (Government Portal)",
-          "tier": "S2",
-          "excerpt": "All children including free-riding infants must be declared with valid ID (passport for foreign children) to pass station gates."
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1yexyu6/17_nights_in_china_with_an_11yearoldwhere_between/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Family travelers advise max 3 bases in 2 weeks (Beijing, Chengdu, Shanghai), early Panda Base arrival, and Mutianyu toboggan."
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "国铁集团铁路旅客运输规程第十五条规定儿童年龄、免费名额、申明和席位规则。"
         }
       ]
     },
@@ -6790,103 +6643,78 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "银发长辈与行动不便/轮椅旅客无障碍城市取舍与 12306/故宫服务决策树",
-      "title_en": "Senior & Wheelchair-Accessible China Decision Tree: Flat-Terrain Cities, 12306 Assistance & Palace Museum Ramps",
-      "summary_zh": "银发与轮椅旅客优先选择平坦现代或游船观景城市（上海、杭州西湖电瓶船、桂林漓江大船、北京中轴线无障碍通道），规避重庆极端坡梯、张家界长陡阶与3000米+高原；高铁可提前≥6小时在12306「重点旅客预约」申请免费轮椅、绿色通道与站车交接，故宫午门提供免费轮椅租借与中轴坡道/升降梯。",
-      "summary_en": "Prioritizes flat modern hubs and seated-scenery options (Shanghai, Hangzhou West Lake electric boats, Guilin Li River cruises, Beijing's barrier-free Central Axis) while avoiding Chongqing's stairs, Zhangjiajie treks, and >3,000m altitude. Leverages China Railway 12306 Key Passenger wheelchair assistance (>=6h ahead) and Palace Museum free Meridian Gate wheelchair loans & ramps.",
+      "title_zh": "行动不便旅客的12306特殊重点服务和故宫轮椅",
+      "title_en": "12306 special assistance and Palace Museum wheelchairs",
+      "summary_zh": "12306特殊重点旅客预约适用于旅行中依靠辅助器具行动等需特殊照顾者。申请成功后可获站内免费轮椅及协助乘降。故宫观众服务中心列免费轮椅服务，午门通道和归还地点按现场确认。",
+      "summary_en": "12306 special assistance is for eligible passengers requiring additional care, including mobility aid users. Approved requests include free station wheelchairs and boarding assistance. The Palace Museum visitor service center lists free wheelchairs. Confirm access and return arrangements on site.",
       "applicability": {
-        "who": "65岁以上银发长辈、膝关节不便者、需使用轮椅或助行器的入境旅客及其陪同家人",
-        "when": "强烈推荐春秋平季（4月中下或10月中旬-11月），避开严寒结冰、酷暑与国内节假日人潮",
+        "who": "有行动辅助需求的旅客及陪同人员。",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "12306重点旅客预约服务建议于发车前≥6小时在线提交（不足6小时须提前≥60分钟到发车站服务台现场办理）",
-          "故宫午门免费轮椅先到先得（可发邮件至gugong@dpm.org.cn咨询预约），须经午门西侧无障碍通道与中轴坡道/升降梯游览，神武门左侧坡道离园"
+          "铁路服务需符合条件且申请成功。",
+          "故宫设施和轮椅供应按现场安排核实。"
         ],
         "limitations": [
-          "虽高铁站、机场与现代地铁普遍有无障碍电梯，但老街区路缘坡道与古建青石板路仍较颠簸，且部分古殿高门槛限制室内进入",
-          "景区与铁路高频安检要求过机与人工手检，轮椅或助行器通行耗时明显多于普通旅客"
+          "站内免费轮椅与车内设施分开确认。"
         ]
       },
       "actionable_steps_zh": [
-        "城市红黑榜：首选上海（全域平坦+地铁电梯完善）、杭州西湖（电瓶船/观光车代步）、桂林（漓江大型四星游船坐看山水）、北京（故宫中轴无障碍线+颐和园游船+慕田峪缆车段）；黑榜慎选重庆、张家界核心陡阶、黄山及高海拔香格里拉/拉萨。",
-        "铁路12306重点旅客预约：在12306 App「温馨服务→重点旅客预约」填报乘车人信息与轮椅需求（自带折叠轮椅一般不计入常规行李限额），享优先安检、提前登车与复兴号无障碍车厢。",
-        "故宫无障碍实操：走午门西侧坡道与优先通道→租用午门免费轮椅（押证件/押金）→沿中轴线坡道经金水桥、太和门广场外景→使用乾清门西侧升降梯入内廷与御花园→从神武门左侧永久坡道出园并还车。",
-        "每日节奏铁律：每日最多排1-2个轻松景点，中间强制留2小时茶馆/回酒店午休，市内短途优先用网约车（专车/商务车）减少地铁长走廊换乘步行。"
+        "在12306提交有效车票、需求和证明材料。",
+        "乘车前至少6小时线上提交，不足6小时到乘车站现场申请，最迟开车前60分钟办理。",
+        "故宫先向观众服务中心询问轮椅领取与归还，向午门工作人员确认无障碍入口。",
+        "按实际通行条件预留休息及换乘时间。"
       ],
       "actionable_steps_en": [
-        "City Green/Red List: Favor Shanghai (flat & elevator-equipped), Hangzhou West Lake (seated electric boats), Guilin (large Li River cruise vessels), and Beijing's accessible Central Axis; avoid Chongqing's steep stairways, Zhangjiajie/Huangshan climbs, and >3,000m altitude.",
-        "12306 Key Passenger Service: Reserve wheelchair/escort assistance via 12306 ('Warm Services -> Key Passenger') at least 6h before departure (or at station counter >=60 min prior) for priority gates, boarding help, and Fuxing accessible carriages.",
-        "Palace Museum Barrier-Free Route: Enter west side of Meridian Gate (Wumen) for priority ramp & free wheelchair loan (advance inquiries: gugong@dpm.org.cn) -> stick to Central Axis ramps and Gate of Heavenly Purity west lift -> exit Shenwumen left ramp.",
-        "Daily Pacing: Limit to 1-2 gentle stops per day with a midday hotel/teahouse rest; use ride-hailing cars to eliminate long metro corridor walks."
+        "Submit ticket details, needs and supporting records via 12306.",
+        "Apply online at least six hours before travel. Within six hours, apply at the station no later than 60 minutes before departure.",
+        "Ask the Palace Museum visitor service center about wheelchairs and check accessibility at Meridian Gate.",
+        "Allow time for rest and transfers."
       ],
       "pitfalls_or_warnings": [
-        "雨雪天气古建筑石板与木坡道极易打滑，轮椅出行务必选晴干日造访故宫与古典园林。",
-        "切勿仅因某景点「有缆车」就默认全程无障碍——多数山区缆车上下站之间仍有百余级石阶，出行前务必核实是否全程无台阶。"
+        "核实全程无障碍通道、临时关闭与换乘安排。"
       ],
       "structured_facts": {
         "railway_12306_key_passenger_service": {
           "advance_online_hours": 6,
           "fallback_station_counter_minutes": 60,
           "includes": [
-            "priority security/gates",
-            "station wheelchair or escort",
-            "early boarding",
-            "Fuxing accessible carriage & restroom"
+            "Priority security and ticket checks",
+            "Station wheelchair",
+            "Boarding assistance"
           ],
-          "foldable_personal_wheelchair_exempt_from_baggage_limit": true
+          "foldable_personal_wheelchair_exempt_from_baggage_limit": null
         },
         "palace_museum_accessibility": {
           "official_only": true,
           "partner_links": false,
-          "wheelchair_loan": "Free at Meridian Gate (Wumen), return at Shenwumen",
-          "advance_email": "gugong@dpm.org.cn",
-          "recommended_route": "Main Central Axis ramps + Gate of Heavenly Purity west lift"
+          "wheelchair_loan": "Free at visitor service center, confirm availability and return",
+          "advance_email": null,
+          "recommended_route": null
         },
-        "senior_friendly_cities": [
-          "Shanghai",
-          "Hangzhou",
-          "Guilin (river cruise)",
-          "Beijing (central axis)"
-        ],
-        "high_barrier_destinations": [
-          "Chongqing",
-          "Zhangjiajie",
-          "Huangshan",
-          "High-altitude Tibet/West Sichuan"
-        ]
+        "senior_friendly_cities": null,
+        "high_barrier_destinations": null
       },
       "sources": [
         {
-          "url": "https://www.dpm.org.cn/classify_detail/158538.html",
-          "publisher": "The Palace Museum Official (dpm.org.cn)",
+          "url": "https://kyfw.12306.cn/otn/view/icentre_qxyyInfo.html",
+          "publisher": "中国铁路12306",
           "tier": "S1",
-          "excerpt": "Official Palace Museum visitor route and barrier-free accessibility information."
+          "excerpt": "特殊重点旅客申请条件、时限及站内免费轮椅。"
         },
         {
-          "url": "https://www.dpm.org.cn/Visit.html",
-          "publisher": "The Palace Museum Official (dpm.org.cn)",
+          "url": "https://www.mct.gov.cn/preview/whzx/zsdw/ggbwy/202407/t20240723_954279.html",
+          "publisher": "文化和旅游部",
           "tier": "S1",
-          "excerpt": "Official Palace Museum visit policies, opening rules, and accessibility/concession entry details."
+          "excerpt": "暑期服务报道提到午门轮椅爱心通道。"
         },
         {
-          "url": "https://www.12306.cn/en/faq.html",
-          "publisher": "China Railway 12306 Official English FAQ",
+          "url": "https://young.dpm.org.cn/node/123",
+          "publisher": "故宫博物院",
           "tier": "S1",
-          "excerpt": "Official 12306 passenger service guidelines for special/reduced-mobility travelers."
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1vosu8j/trip_report_from_an_american_traveling_with/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Trip report traveling with elderly parents advising 1-2 sights/day, West Lake seated boats, and Palace Museum wheelchair help."
-        },
-        {
-          "url": "https://www.reddit.com/r/travelchina/comments/1pirvny/wheelchair_friendly_destination_in_china/",
-          "publisher": "Reddit r/travelchina",
-          "tier": "S3",
-          "excerpt": "Community guidance on wheelchair-friendly vs high-stair destinations across China."
+          "excerpt": "观众服务中心列免费轮椅服务。"
         }
       ]
     },
@@ -7388,7 +7216,8 @@
         ],
         "limitations": [
           "冬季白昼短（哈尔滨16:00即天黑、北京约17:00天黑），每日户外景点数量须压缩约25%",
-          "张家界与黄山冬季偶遇结冰封路或大雾白茫茫，高海拔西北/川西部分山口积雪封闭"
+          "张家界与黄山冬季偶遇结冰封路或大雾白茫茫，高海拔西北/川西部分山口积雪封闭",
+          "Plan snow activities, warmer destinations or historic sites separately. The 28th Harbin Ice and Snow World opened on December 16, 2026. Beijing’s Palace Museum lists admission at CNY 60 in peak season and CNY 40 in low season. Check local weather, opening hours and availability for your dates, especially during holidays."
         ]
       },
       "actionable_steps_zh": [
@@ -7405,7 +7234,8 @@
       ],
       "pitfalls_or_warnings": [
         "切勿低估华东与川渝「湿冷无暖气」的体感温度：5°C高湿室内往往比北方-10°C有暖气的酒店更难熬。",
-        "哈尔滨12月20日之前冰雪大世界可能仍在施工或刚试运营，赴冰雕节切忌定得过早。"
+        "哈尔滨12月20日之前冰雪大世界可能仍在施工或刚试运营，赴冰雕节切忌定得过早。",
+        "冬季可按目的地分别安排冰雪、避寒或古迹行程。哈尔滨冰雪大世界第28届于2026年12月16日开园。北京故宫博物院公布的门票为旺季60元、淡季40元。请按出行日期确认当地天气、场馆开放和预约余量，尤其是节假日。"
       ],
       "structured_facts": {
         "months": [
@@ -7475,43 +7305,38 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
-      "update_cadence": "event_driven",
-      "title_zh": "春运（40 天）与春节假期（9 天）出行红黑榜与反向红利策略",
-      "title_en": "Chunyun (40-Day Travel Rush) & Spring Festival Holiday: Crowd Matrix & Reverse-Flow Strategy",
-      "summary_zh": "春运横跨除夕前约15天至节后约25天（共40天），为全球最大规模跨区域人员流动（2026春节官方9天假：2月15-23日；2027春节官方9天假：2月5-13日）。除夕至初二一线大城街头清静但小餐馆/独立商铺大量歇业，初三起热门旅游地与返程干线全面爆满。",
-      "summary_en": "Chunyun spans ~40 days around Lunar New Year (official 9-day Spring Festival holidays: Feb 15-23, 2026; Feb 5-13, 2027). Big cities quiet down on Eve through Day 2 (many small eateries close), while tourist landmarks and return rail routes surge from Day 3 onward.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "2026及2027年春节假期与出行安排",
+      "title_en": "2026 and 2027 Spring Festival holidays and travel planning",
+      "summary_zh": "春节假期为2026年2月15至23日，2027年2月5至13日，各9天。补班日为2026年2月14日及28日，2027年1月31日及2月14日。2026年春运为2月2日至3月13日，共40天。",
+      "summary_en": "Spring Festival holidays run Feb 15–23, 2026 and Feb 5–13, 2027, 9 days each. Make-up workdays are Feb 14 and 28, 2026 and Jan 31 and Feb 14, 2027. In 2026, the travel rush ran from February 2 to March 13, 40 days.",
       "applicability": {
-        "who": "行程落在1月下旬-3月上旬（农历腊月十五至正月廿五）的入境旅客",
-        "when": "2026年约1月底-3月初（核心2月15-23日）；2027年约1月中旬-2月下旬（核心2月5-13日）",
+        "who": "计划在春运或春节假期出行的旅客。",
+        "when": "2026年2月15至23日，2027年2月5至13日",
         "conditions": [
-          "节前7-10天由「北上广深→中西部/东北」方向火车票一票难求；节后初五-初八反向「中西部→北上广深」一票难求",
-          "除夕夜与大年初一诸多家庭独立餐馆、个体小店歇业，连锁商场、酒店餐厅与便利店正常营业"
+          "按个人行程核实车次、住宿和景点预约。"
         ],
         "limitations": [
-          "具体春运起止40天日期由交通运输部于每年冬季正式公布",
-          "部分博物馆在除夕当天闭馆或提前闭馆（如故宫历年常规除夕闭馆，须以当年公告核实）"
+          "补班安排不能直接推定客流或营业情况。"
         ]
       },
       "actionable_steps_zh": [
-        "黑榜规避：尽量避免在除夕前5天从北上广深乘高铁去成都/重庆/西安/武汉/郑州等劳务返乡大省，亦避免初五至初八返程高峰跨省坐火车。",
-        "红榜反向红利：利用「反向春运」——除夕前逆向飞入上海、北京、广州或深圳，机票往往大幅打折，除夕-初二可感受难得清静的魔都/帝都与庙会年味（餐饮备选大型商场与高星酒店）。",
-        "初三-初七防堵：此阶段国内家庭出游井喷（哈尔滨、三亚、西安、大理、杭州极度拥挤），此时段宜坚守单一城市深度游或逛冷门社区公园。",
-        "抢票纪律：12306提前15天开售瞬间即抢，同步开启官方候补购票，并提前确认目标博物馆除夕/初一开放公告。"
+        "核对休假日期及补班日。",
+        "比较实际车票、房价和景点可预约时段。",
+        "查看当日开放公告及交通调整。"
       ],
       "actionable_steps_en": [
-        "Avoid Peak Flows: Do not book outbound trains from Beijing/Shanghai/Guangzhou toward inland provinces 5-7 days before Eve, nor inbound returns on Days 5-8.",
-        "Leverage Reverse-Chunyun: Flying INTO Beijing, Shanghai, or Guangzhou just before Eve often yields lower fares and unusually calm streets on Eve through Day 2 (plan meals around malls/hotel restaurants as indie shops close).",
-        "Survive Days 3-7: Domestic holidaymakers flood Harbin, Sanya, Xi'an, Dali, and Hangzhou; stay rooted in one hub rather than hopping provinces.",
-        "Booking Discipline: Book rail tickets the minute the 15-day window opens on 12306 and double-check museum Eve/Day 1 closures."
+        "Check official holidays and make-up workdays.",
+        "Compare ticket availability, hotel prices and reservation slots.",
+        "Check opening notices and transport changes."
       ],
       "pitfalls_or_warnings": [
-        "除夕与初一许多街头小馆与地方夜市停业，不要把网红独立老店探店排在除夕和初一。",
-        "春节期间热门旅游城市（三亚/哈尔滨/大理/丽江/西安）酒店价格可较平日上涨2-4倍。"
+        "按具体景点核对开放时间及预约要求。",
+        "节假日不代表所有场所统一营业或休息。"
       ],
       "structured_facts": {
-        "chunyun_duration_days": 40,
         "official_spring_festival_windows": {
           "2026": {
             "holiday": "2026-02-15..2026-02-23",
@@ -7530,25 +7355,10 @@
             ]
           }
         },
-        "phase_dynamics": {
-          "pre_eve_7d": "Extreme outbound rail shortage from Tier-1 cities",
-          "eve_to_day2": "Quiet Tier-1 streets, many small shops/eateries closed, some museums closed on Eve",
-          "day3_to_day7": "Extreme tourist-site crowding & hotel surge in Harbin/Sanya/Xi'an/Yunnan"
-        }
+        "chunyun_duration_days": 40,
+        "chunyun_2026": "2026-02-02..2026-03-13"
       },
       "sources": [
-        {
-          "url": "https://english.www.gov.cn/news/202501/28/content_WS67981869c6d0868f4e8ef3b5.html",
-          "publisher": "State Council English Portal (english.www.gov.cn)",
-          "tier": "S1",
-          "excerpt": "Official 40-day Chunyun Spring Festival travel rush transport coordination."
-        },
-        {
-          "url": "https://english.www.gov.cn/news/202602/22/content_WS699a5258c6d00ca5f9a09330.html",
-          "publisher": "State Council English Portal (english.www.gov.cn)",
-          "tier": "S1",
-          "excerpt": "2026 Chunyun record multi-billion cross-regional passenger trips."
-        },
         {
           "url": "https://en.bjhd.gov.cn/workinginhaidian/supportingservices/publicholidays/202512/t20251211_4797062.shtml",
           "publisher": "Beijing Haidian District Government",
@@ -7562,10 +7372,10 @@
           "excerpt": "Official 2027 Spring Festival 9-day schedule (Feb 5-13)."
         },
         {
-          "url": "https://www.reddit.com/r/travelchina/comments/1yd4z4d/solo_hijabi_china_9_day_itinerary/",
-          "publisher": "Reddit r/travelchina",
-          "tier": "S3",
-          "excerpt": "Community consensus warning of Spring Festival rail sell-outs, closed small shops on CNY days, and tourist surges."
+          "url": "https://www.mot.gov.cn/xinwen/xinwenfabuhui/202601/t20260130_4199352.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "2026年春运起止及40天安排。"
         }
       ]
     },
@@ -7584,37 +7394,36 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "event_driven",
-      "title_zh": "五一劳动节 5 天连休（5 月 1–5 日）拥挤红黑榜与调休错峰战术",
-      "title_en": "May Day / Labor Day 5-Day Holiday (May 1–5): Crowd Red/Green Matrix & Make-Up Workday Hack",
-      "summary_zh": "2026与2027年五一均为5天官方连休（5月1日-5日，含前后调休补班），因全中国气候最佳叠加5天时长，成为密度不亚于国庆的「人山人海」高峰。杭州西湖、故宫、西安兵马俑、重庆洪崖洞与张家界进入极限预警；紧随其后的调休补班周末（如5月8/9日）客流断崖回落，是绝佳错峰红利。",
-      "summary_en": "Both 2026 and 2027 run 5-day Labor Day breaks (May 1–5). Peak nationwide spring weather drives 'people mountain, people sea' congestion at West Lake, Forbidden City, Terracotta Army, Hongyadong, and Zhangjiajie—while the make-up workday weekend right after (May 8/9) sees crowds plummet.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "2026及2027年劳动节假期与出行安排",
+      "title_en": "2026 and 2027 Labor Day holidays and travel planning",
+      "summary_zh": "劳动节假期为2026年和2027年均为5月1至5日，各5天。补班日为2026年5月9日，2027年5月8日。",
+      "summary_en": "Labor Day holidays run May 1–5 in both 2026 and 2027, 5 days each. Make-up workdays are May 9, 2026 and May 8, 2027.",
       "applicability": {
         "who": "4月底至5月中旬在华旅行的国际旅客",
-        "when": "高危峰段：4月30日下午至5月5日晚（2026补班5月9日周六；2027补班5月8日周六）",
+        "when": "2026年和2027年均为5月1至5日",
         "conditions": [
-          "五一期间周一闭馆规则通常暂停（多数国立博物馆正常开放），但门票开售即秒空",
-          "4月30日傍晚至5月1日上午为出城铁路/高速拥堵极限，5月5日下午为返城极限"
+          "按个人行程核实车次、住宿和景点预约。"
         ],
         "limitations": [
-          "热门网红景区在5月1-4日可能临时实施只出不进限流与外围交通管制"
+          "补班安排不能直接推定客流或营业情况。"
         ]
       },
       "actionable_steps_zh": [
-        "最优解（避峰）：把国际行程错开在4月15-28日或5月6-25日，直接跳过5月1-5日。",
-        "若行程不可避免覆盖5月1-5日：①坚守单一非极端网红城市（如上海/广州冷门艺术区、香港郊野/离岛或二三线小众古镇），绝不在5月1日与5月5日乘跨省高铁；②每天改逛社区公园、现代美术馆或早07:00前先抢占清晨1.5小时空窗。",
-        "调休红利战术：利用补班周六（2026年5月9日 / 2027年5月8日）全国上班族照常办公的特点，把原本人满为患的热门景区排在5月6日-9日畅游。"
+        "核对休假日期及补班日。",
+        "比较实际车票、房价和景点可预约时段。",
+        "查看当日开放公告及交通调整。"
       ],
       "actionable_steps_en": [
-        "Best Strategy: Schedule China travel April 15-28 or May 6-25 to bypass May 1-5 entirely.",
-        "If Locked into May 1-5: Anchor yourself in one city (avoid intercity HSR on Apr 30-May 1 and May 5), trade top-tier icons for local neighborhood parks/museums/malls, or visit open landmarks before 07:00.",
-        "Make-Up Workday Hack: Because domestic workers report to offices on the post-holiday make-up Saturday (May 9, 2026 / May 8, 2027), May 6-9 delivers dramatically lighter queues."
+        "Check official holidays and make-up workdays.",
+        "Compare ticket availability, hotel prices and reservation slots.",
+        "Check opening notices and transport changes."
       ],
       "pitfalls_or_warnings": [
-        "社区强烈劝退带婴幼儿推车或轮椅长辈在5月1-5日挤西湖断桥、洪崖洞、长城或兵马俑，排队与限流极易导致严重疲惫。",
-        "5月1-4日景区周边酒店常较平日涨价1.5-3倍，若必须出行须提前至少4-6周锁房。"
+        "按具体景点核对开放时间及预约要求。",
+        "节假日不代表所有场所统一营业或休息。"
       ],
       "structured_facts": {
         "official_may_day_windows": {
@@ -7628,19 +7437,7 @@
             "days": 5,
             "makeup_workday": "2027-05-08"
           }
-        },
-        "extreme_crowd_blacklist": [
-          "Hangzhou West Lake",
-          "Beijing Forbidden City & Great Wall",
-          "Xi'an Terracotta Army",
-          "Chongqing Hongyadong",
-          "Zhangjiajie Wulingyuan"
-        ],
-        "lower_stress_alternatives": [
-          "Hong Kong outlying islands/trails",
-          "Shanghai/Guangzhou neighborhood districts & galleries",
-          "Staying fixed in one city without HSR hops"
-        ]
+        }
       },
       "sources": [
         {
@@ -7654,12 +7451,6 @@
           "publisher": "Beijing Municipal Government",
           "tier": "S1",
           "excerpt": "2027 Labor Day holiday: May 1-5 (5 days), make-up workday Saturday May 8."
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1ybkf6c/2_weeks_in_china_during_may_holiday/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Travelers confirm May 1-5 features severe crowds/traffic while make-up workdays immediately afterward bring steep drops in crowds."
         }
       ]
     },
@@ -7680,38 +7471,36 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
-      "update_cadence": "event_driven",
-      "title_zh": "国庆黄金周（10 月 1–7 日）全年极限拥挤红黑榜与绕峰决策",
-      "title_en": "National Day Golden Week (Oct 1–7): China's Peak Crowd Redline & Survival Playbook",
-      "summary_zh": "10月1日至7日（2026、2027均为7天官假）为中国全年单周旅游拥挤度绝对天花板：全国核心5A景区与高铁站达到设计承载极限、酒店溢价2-4倍、高速公路拥堵。国际旅客头号决策是**尽量绕开10月1-7日**，把黄金秋游落在9月下旬或10月9日之后。",
-      "summary_en": "October 1–7 (official 7-day holiday in both 2026 and 2027) marks China's absolute annual peak for domestic tourism crowding, sold-out trains, 2-4x hotel pricing, and scenic-area capacity caps. Inbound travelers should shift trips to late September or after Oct 8 whenever possible.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "2026及2027年国庆节假期与出行安排",
+      "title_en": "2026 and 2027 National Day holidays and travel planning",
+      "summary_zh": "国庆节假期为2026年和2027年均为10月1至7日，各7天。补班日为2026年9月20日及10月10日，2027年9月26日及10月9日。",
+      "summary_en": "National Day holidays run October 1–7 in both 2026 and 2027, 7 days each. Make-up workdays are Sep 20 and Oct 10, 2026 and Sep 26 and Oct 9, 2027.",
       "applicability": {
         "who": "计划9月底至10月中旬赴华的所有国际旅客",
-        "when": "2026年10月1-7日（补班9月20日、10月10日）；2027年10月1-7日（补班9月26日、10月9日）",
+        "when": "2026年和2027年均为10月1至7日",
         "conditions": [
-          "若假期只能落在10月初，优先将10月1-6日安排在香港/澳门/周边海外国家，10月8日起再入境中国内地",
-          "必须在内地度过国庆者，严守「零跨省移动+避开顶级5A+提前2个月锁房」原则"
+          "按个人行程核实车次、住宿和景点预约。"
         ],
         "limitations": [
-          "10月1日-5日故宫、外滩、西湖、兵马俑、张家界、黄山、九寨沟均处于极限人流与交通管制状态",
-          "10月1日及7日全国高铁票开售数秒内即告售罄"
+          "补班安排不能直接推定客流或营业情况。"
         ]
       },
       "actionable_steps_zh": [
-        "首选方案（错开黄金周）：将入境日期定在10月8日或9日——10月9/10日调休补班后全国景区瞬间恢复空旷，同时完整享受10月全年最佳秋色。",
-        "折中方案（跨境绕峰）：若10月初已放假，10月1-6日先游日本/韩国/新加坡或香港离岛，10月7日晚或8日飞入北京/上海/成都开启内地行程。",
-        "保底生存方案（必须在内地过国庆）：全程锁定单一城市不坐跨省高铁；避开外滩/故宫/西湖等核心地标，改逛城市郊野公园、当代艺术区、小众老街与美食商圈；任何必须去的景点提前卡秒抢实名票。"
+        "核对休假日期及补班日。",
+        "比较实际车票、房价和景点可预约时段。",
+        "查看当日开放公告及交通调整。"
       ],
       "actionable_steps_en": [
-        "Top Choice (Shift Dates): Land Oct 8 or 9—crowds collapse right as domestic workers return for the make-up Saturday, leaving China's best autumn weather nearly crowd-free.",
-        "Split-Region Hack: Spend Oct 1-6 outside the Mainland (e.g., Japan, Korea, or Hong Kong outlying trails), then enter Beijing/Shanghai/Chengdu from Oct 8.",
-        "In-Country Survival Mode: Stay fixed in one city with zero HSR transfers Oct 1-7; skip AAAAA icons for local parks, galleries, and dining neighborhoods; book hotels 6-8 weeks early."
+        "Check official holidays and make-up workdays.",
+        "Compare ticket availability, hotel prices and reservation slots.",
+        "Check opening notices and transport changes."
       ],
       "pitfalls_or_warnings": [
-        "带幼童推车或银发轮椅旅客在10月1-6日切勿强闯外滩、天安门、西湖或兵马俑，极端人流不仅毫无体验且存在挤压疲惫风险。",
-        "国庆期间上海外滩、重庆解放碑等核心夜景带常于傍晚启动地铁飞站（甩站不停）与单向步行管制。"
+        "按具体景点核对开放时间及预约要求。",
+        "节假日不代表所有场所统一营业或休息。"
       ],
       "structured_facts": {
         "official_national_day_windows": {
@@ -7731,9 +7520,7 @@
               "2027-10-09"
             ]
           }
-        },
-        "crowd_relief_date": "October 8-9 onward",
-        "intercity_rail_risk": "Extreme sell-out on Sep 30 – Oct 2 and Oct 6 – Oct 7"
+        }
       },
       "sources": [
         {
@@ -7747,12 +7534,6 @@
           "publisher": "Beijing Municipal Government",
           "tier": "S1",
           "excerpt": "Official 2027 National Day Golden Week: Oct 1-7; make-up workdays Sep 26 and Oct 9."
-        },
-        {
-          "url": "https://www.reddit.com/r/travelchina/comments/1lihr09/is_the_golden_week_that_unsurvivable/",
-          "publisher": "Reddit r/travelchina",
-          "tier": "S3",
-          "excerpt": "Community Golden Week survival guidance: stay put in one city, avoid AAAAA landmarks, and shift to neighborhood sights."
         }
       ]
     },
@@ -8020,39 +7801,39 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "华东梅雨季（6–7 月）与东南沿海台风季（7–9 月）预警分级与穿衣应急决策树",
       "title_en": "Yangtze Meiyu Rainy Season (Jun–Jul) & Coastal Typhoon (Jul–Sep) Warning Tiers & Gear Decision Tree",
-      "summary_zh": "中国气象局对台风与暴雨实行蓝→黄→橙→红四级预警（红色最高，对应应急响应IV→I级）。华东6-7月梅雨闷湿连阴雨需备速干防滑装备；东南沿海7-9月遇橙/红色台风预警时，高铁停运、渡轮停航、景区关闭与航班大面积取消属常态，须立刻切室内预案并留足离境弹性。",
-      "summary_en": "China's Meteorological Administration uses a four-tier color warning scale (Blue -> Yellow -> Orange -> Red, Red highest). Meiyu rains soak the Yangtze basin in June–July, while Orange/Red typhoon warnings along Southeast coasts (Jul–Sep) trigger rail suspensions, ferry halts, and flight cancellations.",
+      "summary_zh": "中国气象局的台风、暴雨预警信号均分蓝、黄、橙、红四级。各地应急响应另看公告，交通停运和退改按运营方通知。华东梅雨与沿海台风季出行时，按当地预警及防御指南安排户外行程。",
+      "summary_en": "China’s meteorological warning system uses blue, yellow, orange and red signals for typhoons and rainstorms. Check separate local emergency response notices and operator updates for cancellations or ticket changes. Follow local safety advice when planning outdoor trips.",
       "applicability": {
         "who": "6-9月到访华东（沪苏杭宁黄山）与东南/华南沿海（厦门/广深港/海南）的旅客",
         "when": "梅雨季通常6月中旬-7月中旬；台风高发季7月-9月下旬（偶延至10月）",
         "conditions": [
-          "收到气象台台风/暴雨橙色或红色预警时，严禁前往海滩、山地峡谷（如黄山/武夷山/香港麦理浩径）或出海坐船",
-          "铁路因台风官方停运车次在12306可免手续费全额退票"
+          "按当地防御指南停止受影响的户外或水上活动。",
+          "查询铁路、航司和渡轮实际运营与退改规则。"
         ],
         "limitations": [
-          "香港采用独立的香港天文台风球分级（1/3/8/9/10号风球），挂8号风球时全港公共交通大面积停运、机场航班严峻延误",
-          "每年入梅、出梅日期与台风登陆点高度随机，须临行前72小时持续追踪官方天气预警"
+          "香港另查香港天文台信号及交通公告。",
+          "入梅、出梅和台风影响日期随年份变化。"
         ]
       },
       "actionable_steps_zh": [
-        "预警决策树：蓝色/黄色预警→正常市区行程但改室内备份+紧盯航班/高铁动态；橙色/红色预警（或香港8号及以上风球）→立即取消所有海岛/登山/户外及跨城车船，留守酒店室内待解除。",
-        "高铁与航班应急：12306 App开启消息推送，遇台风前24-48小时可提前免费改签避开登陆时段；国际回程航班如落台风季，尽量前一晚抵达离境枢纽城避免当日动车停运误机。",
+        "收到预警后立即查防御指南。即使蓝色台风预警也要停止露天集体活动和高空等危险作业。遇强风暴雨按当地指引避险。",
+        "关注12306和航司通知，按实际停运及退改规则调整行程。",
         "梅雨防潮穿衣装备：摒弃纯棉牛仔裤与帆布鞋（阴雨极难干透），选速干衣裤+轻薄透气防泼水外套+防滑涉水凉鞋或Gore-Tex徒步鞋+防风折叠伞+手机/护照防水袋。",
-        "室内B计划库：上海（上海博物馆东馆/浦东美术馆/静安商圈）、杭州（中国丝绸博物馆/南宋德寿宫遗址）、广州（广东省博物馆/南越王博物院）、香港（M+/故宫文化博物馆，注意8号风球亦闭馆）。"
+        "室内场所也可能临时关闭，出行前确认开放及交通安全。"
       ],
       "actionable_steps_en": [
-        "Warning Action Tree: Blue/Yellow -> continue urban sightseeing with indoor backups and monitor transit; Orange/Red (or HK Signal 8+) -> cancel all hikes, ferries, beaches, and intercity transfers and shelter indoors.",
-        "Transit Buffer: Enable 12306/airline alerts; arrive in your international departure hub city the night before during typhoon season so a coastal HSR halt cannot strand you.",
+        "Follow the warning’s safety instructions. Even a blue typhoon warning calls for stopping outdoor group activities and hazardous work at heights. Seek shelter as advised during severe weather.",
+        "Check 12306 or airline notices for service and ticket changes.",
         "Meiyu Packing: Skip heavy denim and canvas sneakers (they stay damp); pack quick-dry clothes, breathable rain shell, non-slip waterproof footwear, windproof umbrella, and waterproof pouch for passport/phone.",
-        "Indoor Backups: Pre-save museum/mall alternatives in Shanghai, Hangzhou, Guangzhou, and Hong Kong."
+        "Confirm indoor venues are open and travel is safe before leaving."
       ],
       "pitfalls_or_warnings": [
-        "强降雨及台风过境后24小时内山区仍存在滑坡与落石次生灾害风险，切勿见雨停就立刻进山徒步。",
+        "雨停后仍留意滑坡、落石风险和道路、景区关闭公告。",
         "夏季高温叠加暴雨时室外极闷，厚重不透气塑料雨衣易导致闷热虚脱。"
       ],
       "structured_facts": {
@@ -8062,14 +7843,9 @@
           "Orange (Tier 3)",
           "Red (Tier 4 - Highest)"
         ],
-        "emergency_response_levels_ascending": [
-          "Level IV",
-          "Level III",
-          "Level II",
-          "Level I (Maximum)"
-        ],
         "meiyu_typical_window": "Mid-June to mid-July (Yangtze River basin)",
-        "typhoon_peak_window": "July to September (Southeast & South China coast)"
+        "typhoon_peak_window": "July to September (Southeast & South China coast)",
+        "emergency_response": "Check the separate response notice. No fixed mapping from warning color to response level."
       },
       "sources": [
         {
@@ -8089,6 +7865,12 @@
           "publisher": "China Daily Hong Kong",
           "tier": "S2",
           "excerpt": "Orange/Red typhoon warnings and corresponding emergency response mobilization tiers."
+        },
+        {
+          "url": "https://www.cma.gov.cn/zfxxgk/gknr/flfgbz/gz/202005/P020220628619411458474.pdf#page=8",
+          "publisher": "中国气象局",
+          "tier": "S1",
+          "excerpt": "气象灾害预警信号及防御指南列台风、暴雨各四级及对应防御措施。"
         }
       ]
     },
@@ -8106,37 +7888,37 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "华北与西北春季沙尘（3–5 月）预警应对与防护装备指南",
       "title_en": "North & Northwest China Spring Sandstorms (Mar–May): Official Warnings & Protective Gear Guide",
-      "summary_zh": "受春季冷空气大风横扫戈壁与干旱沙源地影响，3-5月华北（北京/西安）与西北（甘肃敦煌/张掖/新疆/内蒙古）偶发扬沙或沙尘暴，中央气象台同步发布蓝/黄/橙/红四级沙尘预警。沙尘通常随冷锋过境持续1-2天即明显散去，预留室内弹性与基础物理防尘装备即可从容应对。",
-      "summary_en": "Spring cold fronts sweeping arid basins trigger occasional blowing dust or sandstorms across Northwest and North China (Mar–May), tracked via China's 4-tier color warning system. Events typically pass within 1–2 days; basic physical dust protection and indoor schedule flexibility manage disruption cleanly.",
+      "summary_zh": "华北、西北春季出行留意当地沙尘天气。中国气象局沙尘暴预警信号分黄色、橙色、红色三级。按当地预警、能见度及交通公告调整路线。橙色停止露天活动，红色留在防风防尘处。持续时间以实况和预报为准。",
+      "summary_en": "Check local dust conditions when traveling in northern and northwestern China in spring. China’s sandstorm warning signals are yellow, orange and red. Adjust travel to warnings, visibility and transport notices. Stop outdoor activities at orange and stay sheltered from wind and dust at red. Check forecasts for duration.",
       "applicability": {
         "who": "3-5月造访北京、西安及丝路河西走廊（兰州/张掖/嘉峪关/敦煌）的旅客",
-        "when": "3月上旬至5月中旬（以3月下旬-4月最易发）",
+        "when": "春季出发前及旅途中关注当地预警。",
         "conditions": [
           "沙尘天气下戈壁公路能见度骤降，包车赴敦煌雅丹/玉门关或张掖丹霞须听从交警与景区临时管控",
           "本条目仅涉及行程切换与物理防护装备，严守非医疗红线：有基础呼吸道敏感者出发前请咨询本人医生"
         ],
         "limitations": [
-          "沙尘持续时间与强度取决于冷空气路径，一般1-3天内随风转清，非全月持续现象"
+          "沙尘持续时间随天气变化，以预报和现场情况为准。"
         ]
       },
       "actionable_steps_zh": [
-        "行前与当地监测：关注中央气象台/本地气象官方预警与实时AQI，遇沙尘黄色及以上预警立即把长城/鸣沙山/丹霞等纯户外日与博物馆室内日对调。",
-        "物理防尘装备：随身备密合度良好的防颗粒物口罩（如N95/KN95级别）、防风太阳镜或护目镜（避免隐形眼镜进沙磨眼）、防风头巾/冲锋衣帽及高保湿护唇膏。",
-        "器材与交通保护：沙尘日切勿在戈壁户外更换相机镜头以防细沙入传感器；西北荒漠自驾/包车遇沙尘暴降低车速或就近入服务区避险，勿强行赶路。"
+        "关注当地预警和空气质量。黄色预警下对风沙敏感者避免户外活动，橙色停止露天活动，红色留在防风防尘处。",
+        "备妥口罩、护目镜等防尘用品。",
+        "遇低能见度按交通部门指引调整行程，避免强行赶路。"
       ],
       "actionable_steps_en": [
-        "Alert-Driven Swap: Monitor official NMC dust warnings and live AQI; if a Yellow+ sandstorm alert hits, swap open-air days (Great Wall, Mingsha dunes, Danxia) with indoor museums.",
-        "Physical Gear: Carry well-fitted particulate masks (N95/KN95), wrap-around sunglasses/goggles (avoid contact lenses in blowing dust), windproof hood/scarf, and moisturizing lip balm.",
-        "Camera & Road Safety: Never change camera lenses outdoors during dust events; pause desert highway transfers if visibility drops under official advisories."
+        "Monitor local warnings and air quality. People sensitive to dust should avoid going outdoors on yellow. Stop open-air activities on orange and take shelter on red.",
+        "Carry a mask and protective eyewear for dust.",
+        "Follow traffic advisories in low visibility and postpone travel if needed."
       ],
       "pitfalls_or_warnings": [
-        "沙尘天佩戴隐形眼镜易因细尘滞留角膜引发眼部不适，建议改戴框架眼镜加防风镜。",
-        "鸣沙山与雅丹地貌遇强风沙尘可能临时闭园或停飞沙漠观光项目，河西走廊建议预留半天弹性缓冲。"
+        "口罩和护目镜不能替代避险措施。",
+        "按当地公告核对景区关闭和交通调整，预留改期空间。"
       ],
       "structured_facts": {
         "peak_months": [
@@ -8145,28 +7927,28 @@
           5
         ],
         "most_affected_corridors": [
-          "Hexi Silk Road (Dunhuang/Zhangye/Jiayuguan)",
-          "Beijing & North China",
-          "Inner Mongolia / Xinjiang"
+          "Examples: Hexi Corridor, Beijing and northern China, Inner Mongolia and Xinjiang"
         ],
-        "typical_event_duration_days": [
-          1,
-          2
-        ],
-        "medical_disclaimer": "Non-medical travel/gear guidance only; travelers with respiratory conditions should consult their physician prior to departure."
+        "typical_event_duration_days": null,
+        "medical_disclaimer": "Non-medical travel/gear guidance only; travelers with respiratory conditions should consult their physician prior to departure.",
+        "sandstorm_warning_signals": [
+          "Yellow",
+          "Orange",
+          "Red"
+        ]
       },
       "sources": [
         {
           "url": "https://www.chinadaily.com.cn/a/202602/21/WS69991d74a310d6866eb39b58.html",
           "publisher": "China Daily",
           "tier": "S2",
-          "excerpt": "National Meteorological Center issues four-tier color warnings for spring strong winds and sandstorms across Northwest and North China."
+          "excerpt": "2026年2月沙尘天气及应急响应报道，预警信号等级按气象局防御指南。"
         },
         {
-          "url": "https://english.www.gov.cn/news/page_35.html",
-          "publisher": "State Council English Portal (english.www.gov.cn)",
+          "url": "https://www.cma.gov.cn/zfxxgk/gknr/flfgbz/gz/202005/P020220628619411458474.pdf#page=8",
+          "publisher": "中国气象局",
           "tier": "S1",
-          "excerpt": "Official government environmental and meteorological news coverage on spring sandstorms and shelterbelt mitigation."
+          "excerpt": "气象灾害预警信号及防御指南第六项明确沙尘暴三级信号及对应措施。"
         }
       ]
     }

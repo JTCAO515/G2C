@@ -401,8 +401,8 @@
       "update_cadence": "monthly",
       "title_zh": "MSC分时登船和游艇会截止有何不同",
       "title_en": "MSC check-in slots and Yacht Club limits",
-      "summary_zh": "MSC普通旅客按船票分配时段到达，网上值船可视余位另选，太早可能在外等候。值船和登船在计划开航前2小时结束，游艇会可在运营时间内灵活到场也须遵守此限。",
-      "summary_en": "Use the assigned MSC slot or choose an available alternative online. Early arrivals may wait outside. Check-in and boarding close two hours before scheduled sailing, including the Yacht Club deadline despite flexible arrival.",
+      "summary_zh": "MSC普通旅客按船票时段值船，网上值船可视余位改选，提前到场可能要在外等候。游艇会客人可在船方运营时段内灵活到场，但不得晚于开航前2小时。",
+      "summary_en": "MSC assigns check-in slots to regular guests. An alternative may be available online and early arrivals may have to wait outside. Yacht Club guests may arrive flexibly within operating hours, but no later than two hours before departure.",
       "applicability": {
         "who": "适用MSC国际指南旅客",
         "when": "安排抵港时",
@@ -426,7 +426,7 @@
       ],
       "structured_facts": {
         "scope": "MSC普通旅客按船票分配时段到达，网上值船可视余位另选，太早可能在外等候",
-        "rule": "值船和登船在计划开航前2小时结束，游艇会可在运营时间内灵活到场也须遵守此限"
+        "rule": "游艇会可在运营时间内灵活到场，最晚开航前2小时"
       },
       "sources": [
         {

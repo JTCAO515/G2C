@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave237-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s237.payments_tax_shopping.card-name",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_card_name",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "微信与支付宝外卡绑定姓名核实",
+      "title_en": "Cardholder name when linking a card",
+      "summary_zh": "上海支付指南提示信用卡姓名须与微信或支付宝账户登记姓名一致。换手机号码不能解决持卡姓名不同。",
+      "summary_en": "Shanghai’s payment guide says the credit card name must match the registered WeChat or Alipay account name. Changing phone numbers does not fix a mismatch.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "上海外卡支付指南"
+        ],
+        "limitations": [
+          "不保证同名即绑卡成功"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实本人卡片和账户姓名。"
+      ],
+      "actionable_steps_en": [
+        "Check the name on your own card and account."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证同名即绑卡成功"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "上海外卡支付指南",
+        "details": [
+          "信用卡姓名需匹配账户登记姓名",
+          "换手机不能解决姓名不符"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-BankingServices/20231215/fe3a293d065f40e0a7f740aa88edb050.html",
+          "publisher": "上海市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "上海支付指南提示信用卡姓名须与微信或支付宝账户登记姓名一致。换手机号码不能解决持卡姓名不同。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "微信与支付宝外卡绑定姓名核实",
+        "Cardholder name when linking a card"
+      ]
+    },
+    {
+      "id": "cdx_s237.payments_tax_shopping.sms-number",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_sms_number",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "境外号码注册微信支付的短信条件",
+      "title_en": "International SMS for Weixin Pay",
+      "summary_zh": "朝阳区外卡指南表示境外号码可使用，前提是能收短信验证码。",
+      "summary_en": "Chaoyang’s guide says an international mobile number can be used if it receives SMS verification codes.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "微信支付咨询"
+        ],
+        "limitations": [
+          "不保证验证码送达或外卡成功"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实号码接收短信能力。"
+      ],
+      "actionable_steps_en": [
+        "Check if the number can receive verification texts."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证验证码送达或外卡成功"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "微信支付咨询",
+        "details": [
+          "境外号码可用",
+          "须能接收验证码"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.bjchy.gov.cn/overseas-bank-cards-accepted-weixin-pay-and-alipay",
+          "publisher": "北京市朝阳区政府",
+          "tier": "S1",
+          "excerpt": "朝阳区外卡指南表示境外号码可使用，前提是能收短信验证码。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "境外号码注册微信支付的短信条件",
+        "International SMS for Weixin Pay"
+      ]
+    }
+  ]
+}

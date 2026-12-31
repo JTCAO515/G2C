@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave230-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t230.accessibility_senior_solo.braille_corner",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "accessible_reading",
+      "cities": [
+        "puer"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "普洱市图书馆，视障读者怎样找盲文书",
+      "title_en": "Finding Braille books at Pu’er City Library",
+      "summary_zh": "普洱市图书馆无障碍阅读角设盲用智能检索终端，视障读者可用语音查询盲文书位置。阅读角有升降阅览桌，盲文专区包括少儿绘本和文学作品。",
+      "summary_en": "Pu’er City Library’s accessible reading corner has a voice-operated terminal for locating Braille books and adjustable desks. The Braille collection includes children’s picture books and literature.",
+      "applicability": {
+        "who": "普洱市图书馆旅客",
+        "when": "普洱市图书馆，视障读者怎样找盲文书",
+        "conditions": [
+          "普洱市图书馆无障碍阅读角设盲用智能检索终端，视障读者可用语音查询盲文书位置"
+        ],
+        "limitations": [
+          "不能保证特定外语书籍、语音操作语言或全馆无障碍"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向馆员询问无障碍阅读角位置",
+        "请馆员确认终端支持的语言和目标书目"
+      ],
+      "actionable_steps_en": [
+        "Ask staff where the accessible reading corner is",
+        "Check the terminal language and the title you want"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证特定外语书籍、语音操作语言或全馆无障碍"
+      ],
+      "structured_facts": {
+        "scope": "普洱市图书馆无障碍阅读角设盲用智能检索终端，视障读者可用语音查询盲文书位置",
+        "rule": "阅读角有升降阅览桌，盲文专区包括少儿绘本和文学作品",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nationalreading.gov.cn/ydzg/dfdt/202605/t20260506_988363.html",
+          "publisher": "中国全民阅读网",
+          "tier": "S1",
+          "excerpt": "普洱市图书馆无障碍阅读角设盲用智能检索终端，视障读者可用语音查询盲文书位置。阅读角有升降阅览桌，盲文专区包括少儿绘本和文学作品。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "普洱市图书馆",
+        "无障碍阅读角",
+        "Pu’er Library"
+      ]
+    }
+  ]
+}

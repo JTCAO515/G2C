@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave227-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t227.services_channels.xi_help",
+      "domain": "services_channels",
+      "subtopic": "visitor_support",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "自驾去隰县小西天，高速口问路点是否常设",
+      "title_en": "Visitor help at Xi County expressway exits",
+      "summary_zh": "山西2024年国庆报道列隰县四个高速口设置便民服务站。当时由交通部门及乡镇人员提供分流引导和免费咨询。",
+      "summary_en": "A 2024 National Day report describes visitor posts at four Xi County expressway access points. Local staff provided traffic guidance and free enquiries during that holiday.",
+      "applicability": {
+        "who": "隰县旅客",
+        "when": "自驾去隰县小西天，高速口问路点是否常设",
+        "conditions": [
+          "山西2024年国庆报道列隰县四个高速口设置便民服务站"
+        ],
+        "limitations": [
+          "节日保障不能推为常设窗口或景区售票点"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前询问本次假期是否设点",
+        "向景区核对当日预约和停车安排"
+      ],
+      "actionable_steps_en": [
+        "Check whether the posts are staffed on your dates",
+        "Confirm reservations and parking with the attraction"
+      ],
+      "pitfalls_or_warnings": [
+        "节日保障不能推为常设窗口或景区售票点"
+      ],
+      "structured_facts": {
+        "scope": "山西2024年国庆报道列隰县四个高速口设置便民服务站",
+        "rule": "当时由交通部门及乡镇人员提供分流引导和免费咨询",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.pingcheng.gov.cn/pcqrmzfz/sxyw/202410/35f52187f4614e63896dd86b2698ae25.shtml",
+          "publisher": "平城区人民政府",
+          "tier": "S1",
+          "excerpt": "山西2024年国庆报道列隰县四个高速口设置便民服务站。当时由交通部门及乡镇人员提供分流引导和免费咨询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "隰县",
+        "小西天",
+        "高速口便民服务站"
+      ]
+    },
+    {
+      "id": "cdx_t227.services_channels.urgent_report",
+      "domain": "services_channels",
+      "subtopic": "visitor_support",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "临汾旅游纠纷正在发生，应找合同签订地吗",
+      "title_en": "Where to take an urgent travel complaint in Linfen",
+      "summary_zh": "2026年3月15日起施行的旅游投诉处理办法第五条列经营者住所地、合同签订地或纠纷发生地的县级以上处理机构。若需立即制止或纠正经营者损害行为，由纠纷发生地机构管辖。",
+      "summary_en": "Article 5 of the rules effective 15 March 2026 lists the operator’s domicile, contract signing location or dispute location for ordinary complaints. Urgent action to stop or correct harmful conduct falls to the authority where the dispute occurs.",
+      "applicability": {
+        "who": "临汾旅客",
+        "when": "临汾旅游纠纷正在发生，应找合同签订地吗",
+        "conditions": [
+          "2026年3月15日起施行的旅游投诉处理办法第五条列经营者住所地、合同签订地或纠纷发生地的县级以上处理机构"
+        ],
+        "limitations": [
+          "全国办法仅用于临汾发生的旅游经营纠纷，不代判责任或保证立即处理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明纠纷在临汾何地发生及为何需立即处理",
+        "向当地文旅部门核对管辖机构和投诉要求"
+      ],
+      "actionable_steps_en": [
+        "Describe the location in Linfen and why immediate action is needed",
+        "Ask the local tourism authority which office handles the complaint"
+      ],
+      "pitfalls_or_warnings": [
+        "全国办法仅用于临汾发生的旅游经营纠纷，不代判责任或保证立即处理"
+      ],
+      "structured_facts": {
+        "scope": "2026年3月15日起施行的旅游投诉处理办法第五条列经营者住所地、合同签订地或纠纷发生地的县级以上处理机构",
+        "rule": "若需立即制止或纠正经营者损害行为，由纠纷发生地机构管辖",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zwgk.mct.gov.cn/zfxxgkml/zcfg/bmgz/202602/t20260211_964700.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "2026年3月15日起施行的旅游投诉处理办法第五条列经营者住所地、合同签订地或纠纷发生地的县级以上处理机构。若需立即制止或纠正经营者损害行为，由纠纷发生地机构管辖。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "临汾",
+        "旅游投诉",
+        "旅游纠纷发生地"
+      ]
+    },
+    {
+      "id": "cdx_t227.services_channels.xiaoxitian_invoice",
+      "domain": "services_channels",
+      "subtopic": "visitor_support",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "隰县小西天购票后要开票该先找谁",
+      "title_en": "Asking for a receipt at Xiaoxitian in Xi County",
+      "summary_zh": "隰县税务局介绍列小西天景区服务中心及景区财务人员处理发票业务。税务部门提供的是发票增量和扩版辅导。",
+      "summary_en": "Xi County’s tax office describes invoice administration by the Xiaoxitian attraction’s finance staff. The tax office advised on invoice capacity and format.",
+      "applicability": {
+        "who": "隰县小西天旅客",
+        "when": "隰县小西天购票后要开票该先找谁",
+        "conditions": [
+          "隰县税务局介绍列小西天景区服务中心及景区财务人员处理发票业务"
+        ],
+        "limitations": [
+          "税务辅导不等于代开发票，未证实补开期限或线上入口"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向实际售票方询问开票渠道",
+        "若在景区购买，向服务中心核实对接人员"
+      ],
+      "actionable_steps_en": [
+        "Ask your ticket seller about invoicing first",
+        "For an on-site purchase, ask the service centre who handles it"
+      ],
+      "pitfalls_or_warnings": [
+        "税务辅导不等于代开发票，未证实补开期限或线上入口"
+      ],
+      "structured_facts": {
+        "scope": "隰县税务局介绍列小西天景区服务中心及景区财务人员处理发票业务",
+        "rule": "税务部门提供的是发票增量和扩版辅导",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://shanxi.chinatax.gov.cn/son/detail/lf-11426-3393-1798509",
+          "publisher": "山西省税务局",
+          "tier": "S1",
+          "excerpt": "隰县税务局介绍列小西天景区服务中心及景区财务人员处理发票业务。税务部门提供的是发票增量和扩版辅导。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "隰县小西天",
+        "景区服务中心",
+        "发票"
+      ]
+    }
+  ]
+}

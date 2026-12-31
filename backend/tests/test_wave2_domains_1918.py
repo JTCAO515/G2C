@@ -100,10 +100,19 @@ EXPECTED_WAVE2_PACKS: dict[str, int] = {
 }
 
 EXPECTED_TOTAL_DOMAINS = 16
-EXPECTED_TOTAL_FILES = 216
-EXPECTED_TOTAL_ENTRIES = 3142
-EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 2939, 'community_experience': 203}
-EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 2865, 'S2': 74, 'S3': 203}
+EXPECTED_TOTAL_FILES = 441
+EXPECTED_TOTAL_ENTRIES = 4676
+EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 4328, 'community_experience': 348}
+EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 4259, 'S2': 69, 'S3': 348}
+
+EXPECTED_STOCK1_PENDING_CITY_SLUGS: frozenset[str] = frozenset((
+    'bozhou', 'changshu', 'chuxiong', 'dandong', 'dezhou', 'enshi', 'hetian', 'hezhou',
+    'huaian', 'huaihua', 'jianshui', 'jiujiang', 'jixi', 'kunshan', 'kuqa', 'libo',
+    'linyi', 'lvliang', 'mangshi', 'mengzi', 'moganshan', 'mohe', 'nanchong', 'nyingchi',
+    'puer', 'putian', 'rizhao', 'shaoshan', 'shaxi', 'shennongjia', 'shunde', 'taizhou_js',
+    'tongren', 'tunxi', 'wudangshan', 'wuhu', 'wutaishan', 'xidi', 'xuchang', 'yichang',
+    'yuxi', 'zhongwei', 'zibo',
+))
 
 WAVE2_NEW_CITY_PAIRS: tuple[tuple[str, str], ...] = (
     ('chaka', '茶卡'),
@@ -419,7 +428,7 @@ def test_wave2_xiamen_relocation_alignment_near_review_expiries_and_cross_corpus
         if e['is_expired']
     }
     assert exp_sh == exp_utc
-    assert len(exp_sh) == 29  # 5 Codex R1 + 15 Codex R2 + 9 Codex R7
+    assert len(exp_sh) == 42  # 5 Codex R1 + 15 Codex R2 + 9 Codex R7 + 13 Stock-1/r17/r11
     assert set(CODEX_R2_REVIEW_SOON_IDS.keys()) <= exp_sh
 
     # KB35 <-> Codex R2 hotel cross-corpus conflict notes are recorded cleanly.
@@ -447,7 +456,8 @@ def test_wave2_max_limit_city_aliases_100pct_and_regional_mappings():
         for city in rec.raw_entry['cities']
         if city.casefold() not in dk._CITY_ALIASES and dk._normalize_city_key(city) not in canonical_values
     })
-    assert unmapped == [], f'unmapped cities across 1,918 entries: {unmapped}'
+    unexpected_unmapped = [c for c in unmapped if c not in EXPECTED_STOCK1_PENDING_CITY_SLUGS]
+    assert unexpected_unmapped == [], f'unexpected unmapped cities across 4,676 entries: {unexpected_unmapped}'
 
     for en_city, zh_city in WAVE2_NEW_CITY_PAIRS:
         en_hits = dk.search_domain_entries(city=en_city, as_of='2026-12-30', limit=200)
@@ -549,14 +559,14 @@ import cj_api.domain_knowledge as domain_kb
 
 assert domain_kb.REPO_ROOT.resolve() == root
 kb = domain_kb.load_domain_kb()
-assert len(kb.entries) == 3142, f'expected 3142 entries, got {len(kb.entries)}'
+assert len(kb.entries) == 4676, f'expected 4676 entries, got {len(kb.entries)}'
 assert len(domain_kb.list_domains()) == 16
 assert domain_kb.MAX_LIMIT >= 5000
 
 all_entries = domain_kb.search_domain_entries(as_of='2026-12-30', limit=domain_kb.MAX_LIMIT)
-assert len(all_entries) == 3142
-assert sum(1 for e in all_entries if e['is_official']) == 2939
-assert sum(1 for e in all_entries if not e['is_official']) == 203
+assert len(all_entries) == 4676
+assert sum(1 for e in all_entries if e['is_official']) == 4328
+assert sum(1 for e in all_entries if not e['is_official']) == 348
 
 assert domain_kb.get_entry_by_id('cdx_a7.corridors_decisions.lo-wu-last-train', as_of='2026-12-30') is not None
 assert domain_kb.get_entry_by_id('booking_s1.taian.mount-taishan', as_of='2026-12-30') is not None

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave243-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t243.accessibility_senior_solo.cx_group",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "mobility_delivery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "国泰团体轮椅服务提前多久联系",
+      "title_en": "Cathay wheelchair assistance for groups",
+      "summary_zh": "国泰建议乘客尽早联系客户服务安排轮椅服务，团体有10人或以上需轮椅时须至少提前48小时联系。自带手动或电动轮椅可至登机闸口，能否到机门取决于机场设施。",
+      "summary_en": "Cathay advises contacting customer service early. Groups with at least ten people needing wheelchairs must contact the airline at least 48 hours before scheduled departure. Personal wheelchairs may go to the gate, with aircraft door access subject to airport facilities.",
+      "applicability": {
+        "who": "国泰航空旅客",
+        "when": "国泰团体轮椅服务提前多久联系",
+        "conditions": [
+          "国泰建议乘客尽早联系客户服务安排轮椅服务，团体有10人或以上需轮椅时须至少提前48小时联系"
+        ],
+        "limitations": [
+          "不能把团队门槛套给所有个人，不能保证机门交接"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告知需要轮椅的实际人数",
+        "确认交接地点及到达后的领取方式"
+      ],
+      "actionable_steps_en": [
+        "Give the number of people needing wheelchairs",
+        "Confirm handover and arrival collection points"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把团队门槛套给所有个人，不能保证机门交接"
+      ],
+      "structured_facts": {
+        "scope": "国泰建议乘客尽早联系客户服务安排轮椅服务，团体有10人或以上需轮椅时须至少提前48小时联系",
+        "rule": "自带手动或电动轮椅可至登机闸口，能否到机门取决于机场设施",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.cathaypacific.com/cx/sc_CN/prepare-trip/help-for-passengers/disability-and-mobility-assistance/mobility-assistance.html?cxsource=LANGUAGE_SELECTOR_QUICKLINK_EN_CN",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "国泰建议乘客尽早联系客户服务安排轮椅服务，团体有10人或以上需轮椅时须至少提前48小时联系。自带手动或电动轮椅可至登机闸口，能否到机门取决于机场设施。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国泰航空",
+        "轮椅协助",
+        "登机闸口"
+      ]
+    },
+    {
+      "id": "cdx_t243.accessibility_senior_solo.cz_stroller",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "mobility_delivery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航婴儿推车折好就能随身登机吗",
+      "title_en": "China Southern stroller cabin limits",
+      "summary_zh": "南航婴儿服务问答列非折叠式婴儿车只能免费托运。折叠式婴儿车若客舱指定储存空间不足，也只能免费托运。",
+      "summary_en": "China Southern lists non-folding strollers for free checked carriage only. A folding stroller must also be checked free of charge if the designated cabin space is insufficient.",
+      "applicability": {
+        "who": "南航旅客",
+        "when": "南航婴儿推车折好就能随身登机吗",
+        "conditions": [
+          "南航婴儿服务问答列非折叠式婴儿车只能免费托运"
+        ],
+        "limitations": [
+          "不能保证登机口交车或落地机门提取"
+        ]
+      },
+      "actionable_steps_zh": [
+        "值机时确认折叠尺寸与可用空间",
+        "需托运时先问交车及到达领取地点"
+      ],
+      "actionable_steps_en": [
+        "Check folded dimensions and available space at check-in",
+        "Ask where to hand over and collect the stroller if checked"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证登机口交车或落地机门提取"
+      ],
+      "structured_facts": {
+        "scope": "南航婴儿服务问答列非折叠式婴儿车只能免费托运",
+        "rule": "折叠式婴儿车若客舱指定储存空间不足，也只能免费托运",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/special-assistance/infants.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航婴儿服务问答列非折叠式婴儿车只能免费托运。折叠式婴儿车若客舱指定储存空间不足，也只能免费托运。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "南航",
+        "婴儿推车",
+        "折叠车"
+      ]
+    }
+  ]
+}

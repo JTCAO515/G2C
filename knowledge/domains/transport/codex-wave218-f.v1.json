@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave218-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f218.transport.guangfu-bus",
+      "domain": "transport",
+      "subtopic": "guangfu_bus",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "广府古城",
+        "Guangfu Ancient Town"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广府古城｜邯郸市区出发的公交",
+      "title_en": "Guangfu Ancient Town · Bus from Handan",
+      "summary_zh": "文旅部2023年线路列从邯郸乘605路到广府古城，811路到广平汽车站，809路到魏县站。出行前按现行公交线路核对。",
+      "summary_en": "The 2023 tourism guide lists bus 605 for Guangfu Ancient Town, 811 for Guangping Coach Station and 809 for Weixian. Check current stops before boarding.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "广府古城｜邯郸市区出发的公交",
+          "指南列605路到广府古城"
+        ],
+        "limitations": [
+          "按2023年线路资料辨认目的地，出发前核实实际线路和站点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这班605路到广府古城吗？",
+        "按2023年线路资料辨认目的地，出发前核实实际线路和站点。"
+      ],
+      "actionable_steps_en": [
+        "Does this 605 bus go to Guangfu Ancient Town?",
+        "Check the current route and stop names before boarding. The guide dates from 2023."
+      ],
+      "pitfalls_or_warnings": [
+        "按2023年线路资料辨认目的地，出发前核实实际线路和站点。"
+      ],
+      "structured_facts": {
+        "scope": "广府古城｜邯郸市区出发的公交",
+        "details": [
+          "指南列605路到广府古城",
+          "811路对应广平汽车站"
+        ],
+        "show_staff_zh": "这班605路到广府古城吗？",
+        "staff_question_en": "Does this 605 bus go to Guangfu Ancient Town?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/rxhmxjgn2022/beijing/detail_g7yU_506/3364.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "邯郸乘坐605路广府古城下。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f218.transport.wuan-air-route",
+      "domain": "transport",
+      "subtopic": "wuan_air_route",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "武安",
+        "Wu’an"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武安｜城市空中巴士与地面公交",
+      "title_en": "Wu’an · Air sightseeing versus city buses",
+      "summary_zh": "河北省文旅厅2025年10月15日介绍武安低空旅游时提及连接邯郸机场和邯郸东站的城市空中巴士。该介绍属于低空旅游项目。",
+      "summary_en": "Hebei’s tourism department describes the air bus as part of Wu’an’s low-altitude tourism programme linking Handan Airport and Handan East station. The article gives no ground shuttle timetable.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "武安｜城市空中巴士与地面公交",
+          "空中巴士为武安低空旅游项目"
+        ],
+        "limitations": [
+          "未列地面公交线路或常规接驳时刻，按实际目的地另查交通。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这是低空体验还是地面接驳？",
+        "未列地面公交线路或常规接驳时刻，按实际目的地另查交通。"
+      ],
+      "actionable_steps_en": [
+        "Is this an air tour or ground transportation?",
+        "Show staff in Chinese: \"这是低空体验还是地面接驳？\""
+      ],
+      "pitfalls_or_warnings": [
+        "未列地面公交线路或常规接驳时刻，按实际目的地另查交通。"
+      ],
+      "structured_facts": {
+        "scope": "武安｜城市空中巴士与地面公交",
+        "details": [
+          "空中巴士为武安低空旅游项目",
+          "介绍列邯郸机场和邯郸东站，未证实地面班车"
+        ],
+        "show_staff_zh": "这是低空体验还是地面接驳？",
+        "staff_question_en": "Is this an air tour or ground transportation?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whly.hebei.gov.cn/c/2025-10-15/582939.html",
+          "publisher": "河北省文化和旅游厅",
+          "excerpt": "武安推出多条低空旅游航线，串联东太行、京娘湖等景区。2条城市空中巴士连接邯郸机场、邯郸东站。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f218.transport.shexian-station",
+      "domain": "transport",
+      "subtopic": "shexian_station",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "涉县方向",
+        "Shexian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "涉县方向｜邯郸站与邯郸东站",
+      "title_en": "Shexian · Handan or Handan East",
+      "summary_zh": "雄安官网2023年开通介绍中的邯郸南线游为普速列车，从北京西到涉县，沿途列邯郸站。核对当日车票上的出发站全名。",
+      "summary_en": "The original southern tourist route was a conventional train from Beijing West to Shexian via Handan Station. Check the full departure station name on your current ticket.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "涉县方向｜邯郸站与邯郸东站",
+          "开通资料列普速列车经邯郸站至涉县"
+        ],
+        "limitations": [
+          "开通报道仅供识别旧介绍的站名，不证明现在仍运行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这趟车到底从邯郸站还是邯郸东站出发？",
+        "开通报道仅供识别旧介绍的站名，不证明现在仍运行。"
+      ],
+      "actionable_steps_en": [
+        "Does this train depart from Handan or Handan East?",
+        "Show staff in Chinese: \"这趟车到底从邯郸站还是邯郸东站出发？\""
+      ],
+      "pitfalls_or_warnings": [
+        "开通报道仅供识别旧介绍的站名，不证明现在仍运行。"
+      ],
+      "structured_facts": {
+        "scope": "涉县方向｜邯郸站与邯郸东站",
+        "details": [
+          "开通资料列普速列车经邯郸站至涉县",
+          "核当日车票全名，不能自动转成邯郸东"
+        ],
+        "show_staff_zh": "这趟车到底从邯郸站还是邯郸东站出发？",
+        "staff_question_en": "Does this train depart from Handan or Handan East?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.xiongan.gov.cn/2023-04/29/c_1212172786.htm",
+          "publisher": "河北雄安新区管理委员会官网",
+          "excerpt": "邯郸地区南线游列车为普速绿皮车。列车由北京西站首发，经停涿州、保定、定州、石家庄、邢台、邯郸、涉县。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

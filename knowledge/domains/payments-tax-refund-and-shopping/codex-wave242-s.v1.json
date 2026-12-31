@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave242-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s242.payments_tax_shopping.sanming-card",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_sanming_card",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "三明旅游年卡未激活能退吗",
+      "title_en": "Sanming annual card refunds",
+      "summary_zh": "三明年卡购买后90天内未激活可在线申请原路退款。激活后不退不换，有效期从激活起365天。",
+      "summary_en": "An unactivated Sanming card may be refunded online to the original payment method within 90 days of purchase. Activation starts 365 days of validity and ends refund eligibility.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "符合三明年卡办卡条件者"
+        ],
+        "limitations": [
+          "不向普通游客外推办卡资格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对购买日及激活状态。"
+      ],
+      "actionable_steps_en": [
+        "Check the purchase date and activation status."
+      ],
+      "pitfalls_or_warnings": [
+        "不向普通游客外推办卡资格"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "符合三明年卡办卡条件者",
+        "details": [
+          "购卡90天内未激活可在线申请",
+          "退原支付渠道"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.sm.gov.cn/zw/ztzl/qlhscwxf/fw/202310/t20231007_1960427.htm",
+          "publisher": "三明市人民政府",
+          "tier": "S1",
+          "excerpt": "三明年卡购买后90天内未激活可在线申请原路退款。激活后不退不换，有效期从激活起365天。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "三明旅游年卡未激活能退吗",
+        "Sanming annual card refunds"
+      ]
+    },
+    {
+      "id": "cdx_s242.payments_tax_shopping.kaiping-card",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_kaiping_card",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "开平碉楼年卡实体卡和电子卡退换",
+      "title_en": "Kaiping annual card formats",
+      "summary_zh": "江门2026年12月开售说明列实体年卡售后不退不换，电子年卡逾期未激活不退款，两种均需按要求绑定。",
+      "summary_en": "The December 2026 guide says physical annual cards are non-returnable. Electronic cards are not refunded after the activation deadline.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "开平碉楼年卡"
+        ],
+        "limitations": [
+          "不推断到期前电子卡可退"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看卡种和激活期限。"
+      ],
+      "actionable_steps_en": [
+        "Check the format and activation deadline."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断到期前电子卡可退"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "开平碉楼年卡",
+        "details": [
+          "实体卡售出不退不换",
+          "电子卡逾期未激活不退款"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.jiangmen.gov.cn/newzjqx/lyzy/lyzx/content/post_3595425.html",
+          "publisher": "江门市人民政府",
+          "tier": "S1",
+          "excerpt": "江门2026年12月开售说明列实体年卡售后不退不换，电子年卡逾期未激活不退款，两种均需按要求绑定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "开平碉楼年卡实体卡和电子卡退换",
+        "Kaiping annual card formats"
+      ]
+    }
+  ]
+}

@@ -8,7 +8,12 @@
       "id": "community_pitfalls.scams.tea-house-ceremony-trap",
       "domain": "community_pitfalls",
       "subtopic": "scams_touts",
-      "cities": ["beijing", "shanghai", "xian", "chengdu"],
+      "cities": [
+        "beijing",
+        "shanghai",
+        "xian",
+        "chengdu"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -49,7 +54,13 @@
         "通过刷卡或扫码自愿输入密码付款后，事后向发卡行申请拒付（chargeback）往往举证困难。"
       ],
       "structured_facts": {
-        "hotspot_areas": ["Wangfujing (Beijing)", "Tiananmen / Jingshan Park (Beijing)", "Nanluoguxiang (Beijing)", "Nanjing East Road (Shanghai)", "The Bund / People's Square (Shanghai)"],
+        "hotspot_areas": [
+          "Wangfujing (Beijing)",
+          "Tiananmen / Jingshan Park (Beijing)",
+          "Nanluoguxiang (Beijing)",
+          "Nanjing East Road (Shanghai)",
+          "The Bund / People's Square (Shanghai)"
+        ],
         "pricing_trick": "per-gram tea leaf billing or unpriced tasting rounds",
         "emergency_numbers": {
           "police": "110",
@@ -83,7 +94,10 @@
       "id": "community_pitfalls.scams.art-student-gallery-trap",
       "domain": "community_pitfalls",
       "subtopic": "scams_touts",
-      "cities": ["beijing", "shanghai"],
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -120,9 +134,20 @@
         "对方常以\"已经为你现场题名\"为由制造尴尬，利用西方礼貌文化迫使成交。"
       ],
       "structured_facts": {
-        "persona_variants": ["art student", "art graduate", "art teacher"],
-        "hotspot_areas": ["Wangfujing", "Tiananmen Square vicinity", "People's Square (Shanghai)"],
-        "sales_goods": ["mass-produced calligraphy scrolls", "low-grade landscape paintings"]
+        "persona_variants": [
+          "art student",
+          "art graduate",
+          "art teacher"
+        ],
+        "hotspot_areas": [
+          "Wangfujing",
+          "Tiananmen Square vicinity",
+          "People's Square (Shanghai)"
+        ],
+        "sales_goods": [
+          "mass-produced calligraphy scrolls",
+          "low-grade landscape paintings"
+        ]
       },
       "sources": [
         {
@@ -151,7 +176,10 @@
       "id": "community_pitfalls.scams.dating-app-bar-shill-trap",
       "domain": "community_pitfalls",
       "subtopic": "scams_touts",
-      "cities": ["shanghai", "beijing"],
+      "cities": [
+        "shanghai",
+        "beijing"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -190,9 +218,22 @@
         "部分场所先上酒水零食再给天价账单，甚至在开瓶后才宣称按高价计费。"
       ],
       "structured_facts": {
-        "apps_reported": ["Tinder", "Bumble", "Tantan", "WeChat (pivot)"],
-        "red_flags": ["immediate meetup push", "refusal of mainstream venues", "insistence on specific obscure bar/teahouse"],
-        "hotspot_areas": ["People's Square (Shanghai)", "Nanjing East Road (Shanghai)", "Wangfujing (Beijing)"]
+        "apps_reported": [
+          "Tinder",
+          "Bumble",
+          "Tantan",
+          "WeChat (pivot)"
+        ],
+        "red_flags": [
+          "immediate meetup push",
+          "refusal of mainstream venues",
+          "insistence on specific obscure bar/teahouse"
+        ],
+        "hotspot_areas": [
+          "People's Square (Shanghai)",
+          "Nanjing East Road (Shanghai)",
+          "Wangfujing (Beijing)"
+        ]
       },
       "sources": [
         {
@@ -221,7 +262,13 @@
       "id": "community_pitfalls.scams.airport-station-black-taxi-touts",
       "domain": "community_pitfalls",
       "subtopic": "scams_touts",
-      "cities": ["beijing", "shanghai", "guangzhou", "chengdu", "xian"],
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chengdu",
+        "xian"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -260,8 +307,16 @@
         "黑车不受市政出租车计价器与平台行程录音监管，事后维权取证极难。"
       ],
       "structured_facts": {
-        "common_hubs_reported": ["Beijing Capital (PEK)", "Shanghai Pudong (PVG)", "Guangzhou Baiyun (CAN)"],
-        "safe_channels": ["Official staffed airport taxi queue", "Didi mini-program inside Alipay/WeChat at designated ride-hailing zone", "Airport metro / Airport Express / Airport Link Line"]
+        "common_hubs_reported": [
+          "Beijing Capital (PEK)",
+          "Shanghai Pudong (PVG)",
+          "Guangzhou Baiyun (CAN)"
+        ],
+        "safe_channels": [
+          "Official staffed airport taxi queue",
+          "Didi mini-program inside Alipay/WeChat at designated ride-hailing zone",
+          "Airport metro / Airport Express / Airport Link Line"
+        ]
       },
       "sources": [
         {
@@ -290,7 +345,9 @@
       "id": "community_pitfalls.scams.taxi-meter-rigging-and-detours",
       "domain": "community_pitfalls",
       "subtopic": "scams_touts",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -330,7 +387,13 @@
       ],
       "structured_facts": {
         "complaint_hotline": "12345",
-        "evidence_to_capture": ["dashboard driver license card photo", "license plate", "printed fapiao receipt", "Amap/Apple Maps GPS track", "Alipay/WeChat transaction ID"],
+        "evidence_to_capture": [
+          "dashboard driver license card photo",
+          "license plate",
+          "printed fapiao receipt",
+          "Amap/Apple Maps GPS track",
+          "Alipay/WeChat transaction ID"
+        ],
         "didi_tip": "Select Express/Premier rather than metered Taxi tier"
       },
       "sources": [
@@ -354,7 +417,9 @@
       "id": "community_pitfalls.scams.taxi-cash-counterfeit-bill-switch",
       "domain": "community_pitfalls",
       "subtopic": "scams_touts",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -414,45 +479,46 @@
       "id": "community_pitfalls.phishing.fake-paid-nia-arrival-card",
       "domain": "community_pitfalls",
       "subtopic": "phishing_tickets",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "monthly",
-      "title_zh": "假冒收费中国入境卡（NIA Arrival Card）钓鱼网站防骗通告",
-      "title_en": "Fake Paid China Online Arrival Card Phishing Websites Warning",
-      "summary_zh": "国家移民管理局（NIA）提供的外国人线上入境卡填报服务完全免费。搜索引擎广告位存在大量仿冒网站，以\"入境卡代填/加急处理费\"名义收取 30–80 美元以上费用并盗取护照与信用卡信息，且其生成的二维码不被中国边检认可。",
-      "summary_en": "China's National Immigration Administration (NIA) online Arrival Card service is 100% FREE. Fraudulent third-party look-alike websites appearing in paid search ads charge $30–$80+ processing fees, harvest passport and card data, and issue invalid QR codes rejected by Chinese border control.",
+      "title_zh": "外国人入境卡仿冒收费网站警示",
+      "title_en": "Fraudulent Fee Requests for China’s Arrival Card",
+      "summary_zh": "国家移民管理局提示，外国人入境卡线上填报免费，已有仿冒网站骗取费用。若网站索要填报费用，停止操作并通过官方渠道核实。",
+      "summary_en": "The National Immigration Administration says online arrival card filing is free and warns of counterfeit websites charging travelers. Stop if asked for a filing fee and verify the official channel.",
       "applicability": {
         "who": "所有入境中国内地且需填报外国人入境卡的海外旅客",
         "when": "行前搜索\"China Arrival Card\"或机场候机填报时",
         "conditions": [
-          "通过搜索引擎点击带有 Sponsored/Ad 标识的非 `.gov.cn` 商业域名",
-          "网站在提交入境卡环节要求输入信用卡付费"
+          "网页要求为官方填报服务支付费用时须警惕。"
         ],
         "limitations": [
           "线上入境卡入口网址及免填适用情形以国家移民管理局最新公告为准；如遇网络问题，仍可在抵达口岸现场扫码填报或填写纸质入境卡"
         ]
       },
       "actionable_steps_zh": [
-        "牢记：中国官方入境卡填报（线上及口岸纸质）100% 免费，凡是要求付费的网站一律立即关闭。",
+        "牢记：中国官方入境卡填报线上 免费，要求支付填报费的网站一律立即关闭。",
         "仅认准官方免费渠道：国家移民管理局官网线上入口（https://s.nia.gov.cn/ArrivalCardFillingPC/）、\"移民局12367\"（NIA 12367）官方 App 或微信/支付宝官方小程序。",
         "切勿轻信搜索引擎顶部商业广告位链接，务必核对域名后缀为 `nia.gov.cn`。",
         "如行前未填或担心点错链接，完全无需焦虑——抵达中国口岸后可使用边检厅官方智能终端或免费领取传统纸质入境卡填写。",
-        "如已误在钓鱼网站输入信用卡号，立即联系发卡行挂失锁卡并申请争议退款。"
+        "如已误在钓鱼网站输入信用卡号，立即联系发卡行挂失锁卡并咨询争议处理。"
       ],
       "actionable_steps_en": [
-        "Remember: China's official Arrival Card is 100% FREE. Close any site that asks for payment or a 'processing fee.'",
+        "Remember: China's official online Arrival Card filing is 100% FREE. Close any site that asks for payment or a 'processing fee.'",
         "Use only official NIA channels: https://s.nia.gov.cn/ArrivalCardFillingPC/, the official 'NIA 12367' app, or the official NIA WeChat/Alipay mini-programs.",
-        "Skip sponsored search engine ads and verify the exact `.gov.cn` domain before entering passport information.",
+        "Skip sponsored search engine ads and verify the official `nia.gov.cn` address before entering passport information.",
         "Online pre-filing is optional: if unsure, simply use official kiosks or fill out a free paper arrival card upon landing at the port of entry.",
         "If you already submitted card details on a phishing site, contact your bank immediately to freeze/replace the card."
       ],
       "pitfalls_or_warnings": [
-        "钓鱼站常模仿政府蓝白配色与国徽/边检字样，且用\"Mandatory Paid Digital Arrival Card\"等误导性文案制造紧迫感。",
-        "虚假网站不仅骗取费用，还会造成护照号与行程隐私泄露。"
+        "网页外观不能证明其为官方渠道。",
+        "避免向不明网站提交证件或支付信息。"
       ],
       "structured_facts": {
         "official_fee_cny": 0,
@@ -463,27 +529,21 @@
           "Official NIA WeChat / Alipay mini-programs",
           "Port-of-entry smart kiosks or paper arrival card"
         ],
-        "scam_fee_range_usd": "30-80+",
+        "scam_fee_range_usd": null,
         "nia_helpline": "12367"
       },
       "sources": [
         {
           "url": "https://en.nia.gov.cn/n147418/n147463/c191530/content.html",
-          "publisher": "National Immigration Administration (NIA)",
+          "publisher": "国家移民管理局",
           "tier": "S1",
-          "excerpt": "Official NIA announcement detailing free online Arrival Card filling via s.nia.gov.cn, NIA 12367 app, WeChat/Alipay mini-programs, or port-of-entry kiosks and paper cards."
+          "excerpt": "英文警示明确网上填报免费并列官方渠道。"
         },
         {
-          "url": "https://www.visaforchina.cn/GOT4_EN/qianzhengyewu/jichuzhishi/changjianwenti/552367505428058164.html",
-          "publisher": "Chinese Visa Application Service Center",
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1755806/content.html",
+          "publisher": "国家移民管理局",
           "tier": "S1",
-          "excerpt": "Official FAQ confirming online arrival card filling channels and directing applicants exclusively to official NIA platforms."
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1nn2ohc/china_digital_arrival_card_is_a_scam/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Traveler alert warning about paid third-party phishing sites charging fees for China's free digital arrival card and issuing unrecognized QR codes."
+          "excerpt": "中文警示列官方直链和口岸现场设备、纸质替代方式。"
         }
       ],
       "conflicts": [],
@@ -493,23 +553,29 @@
       "id": "community_pitfalls.phishing.official-only-venue-scalpers",
       "domain": "community_pitfalls",
       "subtopic": "phishing_tickets",
-      "cities": ["beijing", "xian", "chengdu", "suzhou", "nanjing", "lhasa"],
+      "cities": [
+        "beijing",
+        "xian",
+        "chengdu",
+        "suzhou",
+        "nanjing",
+        "lhasa"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "monthly",
-      "title_zh": "官方独家实名场馆高价黄牛票与\"免费馆收费代约\"骗局",
-      "title_en": "Official-Only Real-Name Venue Scalpers & Fake Paid Bookings for Free Museums",
-      "summary_zh": "故宫博物院、中国国家博物馆、天安门广场、陕西历史博物馆、秦始皇帝陵博物院（兵马俑）、三星堆博物馆、苏州博物馆、南京博物院、布达拉宫等顶级场馆均严格实行官方独家实名预约（且多座国家一级博物馆基础门票免费）。未经授权的黄牛、社交群代抢或高价转售链接不仅加价数百美元，更常因护照信息不匹配导致闸机核验失败、当场被拒入园且无处退款。",
-      "summary_en": "Top Chinese cultural sites—including the Palace Museum (Forbidden City), National Museum of China, Tiananmen Square, Shaanxi History Museum, Terracotta Army, Sanxingdui Museum, Suzhou Museum, Nanjing Museum, and Potala Palace—enforce strict official real-name passport reservations (with general entry free at several). Unofficial scalpers or third-party resellers charge steep markups and risk outright entry denial when passport details fail gate verification.",
+      "title_zh": "场馆实名预约与收费代订风险",
+      "title_en": "Venue Reservations and Paid Booking Risks",
+      "summary_zh": "政府网曾通报打击博物馆等预约名额倒卖。秦始皇帝陵博物院列官方网站和两个官方公众号，苏州博物馆说明免费开放和另收费讲解。按各馆公告核实预约方式及费用。",
+      "summary_en": "Authorities have reported action against resale of museum slots. The Terracotta Warriors museum lists its website and two official WeChat accounts. Suzhou Museum lists free admission and separately priced tours. Verify booking methods and fees for each venue.",
       "applicability": {
         "who": "计划参观中国顶级博物馆与核心文物场馆的海外自由行游客",
         "when": "全年，寒暑假与法定节假日黄牛加价及诈骗最高发",
         "conditions": [
-          "在官方售罄后轻信社交媒体私信、门口黄牛或非官方高价\"保进\"网页",
-          "向收费网站购买本身免费预约的博物馆门票（如国家博物馆、苏州博物馆、南京博物院、陕西历史博物馆基础馆）"
+          "核实预约渠道及是否存在额外服务费。"
         ],
         "limitations": [
           "各场馆放票天数、外籍护照入口与季节淡旺季票价可能调整，出行前须以对应场馆官方渠道当日公告为准"
@@ -517,15 +583,15 @@
       },
       "actionable_steps_zh": [
         "严格仅通过各场馆官方渠道实名预约（严禁向景区外黄牛或非授权个人购买加价票）。",
-        "核实基础门票是否免费：中国国家博物馆、苏州博物馆本馆、南京博物院、陕西历史博物馆基本陈列均实行免费实名预约，凡以\"门票费\"名义收取高额费用的个人代理均需高度警惕。",
-        "下单前务必提前在官方入口注册账号并预填与护照资料页逐字符一致的姓名与护照号，开票瞬间准点抢票。",
-        "入园必须携带原件实体护照刷闸机或走人工核验通道，仅凭截图或黄牛提供的他人二维码将被拒绝入园。"
+        "区别基础门票和讲解、特展等收费项目。",
+        "向场馆核实预约时间与证件要求。",
+        "按场馆要求携带证件，核实订单姓名和证件号。"
       ],
       "actionable_steps_en": [
         "Book strictly through each venue's official reservation channel—never buy marked-up tickets from street touts or unauthorized social-media brokers.",
-        "Verify whether base admission is free: general entry to the National Museum of China, Suzhou Museum, Nanjing Museum, and Shaanxi History Museum main halls is free with reservation; treat high fees for 'free tickets' as a red flag.",
-        "Pre-register your official account and passport details matching your passport data page character-for-character before the exact UTC+8 ticket release time.",
-        "Always carry your original physical passport to the turnstiles; mismatched names or third-party QR screenshots result in entry denial."
+        "Distinguish admission from tours and special exhibitions.",
+        "Check reservation times and ID requirements with the venue.",
+        "Bring the required ID and verify the name and number on the booking."
       ],
       "pitfalls_or_warnings": [
         "中国公安与文旅部门持续严打抢票外挂与黄牛倒票，涉黄牛订单存在被系统拦截作废风险。",
@@ -535,18 +601,9 @@
         "official_only": true,
         "partner_links": false,
         "official_only_venues": [
-          "Palace Museum (Forbidden City)",
-          "National Museum of China",
-          "Tiananmen Square",
-          "Shaanxi History Museum",
-          "Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Army)",
-          "Sanxingdui Museum",
-          "Suzhou Museum",
-          "Nanjing Museum",
-          "Potala Palace"
+          "Emperor Qinshihuang’s Mausoleum Site Museum"
         ],
         "verified_official_urls": {
-          "national_museum_en": "https://pcticket.chnmuseum.cn/museum-en/",
           "suzhou_museum_en": "https://www.szmuseum.com/En/News/Index/EnOpenGuide",
           "terracotta_army": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html"
         }
@@ -554,37 +611,35 @@
       "sources": [
         {
           "url": "https://english.www.gov.cn/news/202410/03/content_WS66fe902ec6d0868f4e8eb80e.html",
-          "publisher": "State Council of the People's Republic of China (Gov.cn)",
+          "publisher": "中国政府网",
           "tier": "S1",
-          "excerpt": "Official announcement on nationwide police and tourism crackdowns against automated ticket scalping at popular museums and scenic sites."
+          "excerpt": "2024年报道打击博物馆等场所预约名额倒卖。"
         },
         {
-          "url": "https://english.news.cn/20240824/01eb8e7b9f8f4296a613a3b5a5a0c0f1/c.html",
-          "publisher": "Xinhua News Agency",
-          "tier": "S2",
-          "excerpt": "Report on anti-scalping measures and official advance reservation policies at the National Museum of China and top Beijing attractions."
+          "url": "https://www.szmuseum.com/En/News/Index/EnOpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "参观指南说明免费开放，讲解另收费。"
         },
         {
-          "url": "https://www.chinadaily.com.cn/a/202408/23/WS66c7ea07a31060630b924918.html",
-          "publisher": "China Daily",
-          "tier": "S2",
-          "excerpt": "Coverage of real-name ticketing enforcement and warnings against unauthorized ticket brokers across major Chinese museums."
-        },
-        {
-          "url": "https://www.sixthtone.com/news/1013464",
-          "publisher": "Sixth Tone",
-          "tier": "S2",
-          "excerpt": "Reporting on Palace Museum and top museum scalper markups and strict official real-name identity verification."
+          "url": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html",
+          "publisher": "秦始皇帝陵博物院",
+          "tier": "S1",
+          "excerpt": "官方网站和两个官方公众号接受实名预约。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "venue_specific_channels_and_fees"
+      ]
     },
     {
       "id": "community_pitfalls.scams.street-fake-qr-sticker-quishing",
       "domain": "community_pitfalls",
       "subtopic": "phishing_tickets",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -622,8 +677,16 @@
         "部分假二维码会在正常解锁码旁多贴一个\"微信扫码领红包/免押骑行\"贴纸混淆视线。"
       ],
       "structured_facts": {
-        "common_targets": ["shared bikes", "street parking meters/signs", "unattended promotional stands"],
-        "red_flags": ["layered paper sticker", "personal P2P transfer screen", "external app download prompt"]
+        "common_targets": [
+          "shared bikes",
+          "street parking meters/signs",
+          "unattended promotional stands"
+        ],
+        "red_flags": [
+          "layered paper sticker",
+          "personal P2P transfer screen",
+          "external app download prompt"
+        ]
       },
       "sources": [
         {
@@ -646,7 +709,9 @@
       "id": "community_pitfalls.scams.great-wall-low-cost-shopping-tours",
       "domain": "community_pitfalls",
       "subtopic": "scams_touts",
-      "cities": ["beijing"],
+      "cities": [
+        "beijing"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -685,8 +750,16 @@
         "部分低价团甚至会把游客带往非主流商业仿建长城段（如\"水关长城\"）充当八达岭。"
       ],
       "structured_facts": {
-        "common_detour_stops": ["jade factory", "tea ceremony shop", "silk museum", "traditional medicine clinic"],
-        "diy_alternatives": ["Mutianyu official tourist bus / Didi", "High-speed rail to Badaling Great Wall Station"]
+        "common_detour_stops": [
+          "jade factory",
+          "tea ceremony shop",
+          "silk museum",
+          "traditional medicine clinic"
+        ],
+        "diy_alternatives": [
+          "Mutianyu official tourist bus / Didi",
+          "High-speed rail to Badaling Great Wall Station"
+        ]
       },
       "sources": [
         {
@@ -715,7 +788,11 @@
       "id": "community_pitfalls.scams.closed-gate-fake-guide-and-monk-blessings",
       "domain": "community_pitfalls",
       "subtopic": "scams_touts",
-      "cities": ["beijing", "xian", "shanghai"],
+      "cities": [
+        "beijing",
+        "xian",
+        "shanghai"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -752,7 +829,11 @@
         "部分黑导游声称带走\"VIP免排队通道\"，实则是把你带去高价购物点或收费私营观景台。"
       ],
       "structured_facts": {
-        "common_pretexts": ["Main gate is closed today", "Official cable car is broken", "Free blessing amulet / photo"],
+        "common_pretexts": [
+          "Main gate is closed today",
+          "Official cable car is broken",
+          "Free blessing amulet / photo"
+        ],
         "verification_rule": "Walk directly to official visitor center signage or check official mini-program"
       },
       "sources": [
@@ -776,7 +857,12 @@
       "id": "community_pitfalls.scams.seafood-market-short-weight-and-swap",
       "domain": "community_pitfalls",
       "subtopic": "scams_touts",
-      "cities": ["sanya", "qingdao", "xiamen", "beihai"],
+      "cities": [
+        "sanya",
+        "qingdao",
+        "xiamen",
+        "beihai"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
@@ -820,7 +906,10 @@
           "500g_unit": "斤 (jīn)",
           "50g_unit": "两 (liǎng)"
         },
-        "reporting_hotlines": ["12345", "12315"]
+        "reporting_hotlines": [
+          "12345",
+          "12315"
+        ]
       },
       "sources": [
         {

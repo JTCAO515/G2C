@@ -71,16 +71,69 @@
         },
         "eligible_countries_by_region": {
           "europe_40": [
-            "Albania", "Austria", "Belarus", "Belgium", "Bosnia and Herzegovina", "Bulgaria", "Croatia", "Cyprus", "Czech Republic", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy", "Latvia", "Lithuania", "Luxembourg", "Malta", "Monaco", "Montenegro", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Russia", "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Ukraine", "United Kingdom"
+            "Albania",
+            "Austria",
+            "Belarus",
+            "Belgium",
+            "Bosnia and Herzegovina",
+            "Bulgaria",
+            "Croatia",
+            "Cyprus",
+            "Czech Republic",
+            "Denmark",
+            "Estonia",
+            "Finland",
+            "France",
+            "Germany",
+            "Greece",
+            "Hungary",
+            "Iceland",
+            "Ireland",
+            "Italy",
+            "Latvia",
+            "Lithuania",
+            "Luxembourg",
+            "Malta",
+            "Monaco",
+            "Montenegro",
+            "Netherlands",
+            "North Macedonia",
+            "Norway",
+            "Poland",
+            "Portugal",
+            "Romania",
+            "Russia",
+            "Serbia",
+            "Slovakia",
+            "Slovenia",
+            "Spain",
+            "Sweden",
+            "Switzerland",
+            "Ukraine",
+            "United Kingdom"
           ],
           "americas_6": [
-            "United States", "Canada", "Brazil", "Mexico", "Argentina", "Chile"
+            "United States",
+            "Canada",
+            "Brazil",
+            "Mexico",
+            "Argentina",
+            "Chile"
           ],
           "oceania_2": [
-            "Australia", "New Zealand"
+            "Australia",
+            "New Zealand"
           ],
           "asia_9": [
-            "Brunei", "Indonesia", "Japan", "Kyrgyzstan", "Qatar", "Singapore", "South Korea", "United Arab Emirates", "Vietnam"
+            "Brunei",
+            "Indonesia",
+            "Japan",
+            "Kyrgyzstan",
+            "Qatar",
+            "Singapore",
+            "South Korea",
+            "United Arab Emirates",
+            "Vietnam"
           ]
         },
         "permitted_purposes": [
@@ -128,7 +181,8 @@
       "conflicts": [
         "部分2024年底至2025年旧版中文与英文攻略仍标注“54国”或“55国”；本条目已按NIA 2026年8月20日最新公告更新为57国。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "dual_verified": true
     },
     {
       "id": "transit240h.policy.240h-65-ports-and-24-provinces-cross-travel",
@@ -196,30 +250,84 @@
         ],
         "nov2025_effective_date": "2025-11-05",
         "province_wide_18": [
-          "Beijing", "Tianjin", "Hebei", "Liaoning", "Shanghai", "Jiangsu", "Zhejiang", "Anhui", "Fujian", "Shandong", "Henan", "Hubei", "Hunan", "Guangdong", "Hainan", "Chongqing", "Guizhou", "Shaanxi"
+          "Beijing",
+          "Tianjin",
+          "Hebei",
+          "Liaoning",
+          "Shanghai",
+          "Jiangsu",
+          "Zhejiang",
+          "Anhui",
+          "Fujian",
+          "Shandong",
+          "Henan",
+          "Hubei",
+          "Hunan",
+          "Guangdong",
+          "Hainan",
+          "Chongqing",
+          "Guizhou",
+          "Shaanxi"
         ],
         "city_restricted_6": {
           "Shanxi": [
-            "Taiyuan", "Datong"
+            "Taiyuan",
+            "Datong"
           ],
           "Heilongjiang": [
             "Harbin"
           ],
           "Jiangxi": [
-            "Nanchang", "Jingdezhen"
+            "Nanchang",
+            "Jingdezhen"
           ],
           "Sichuan_11_cities": [
-            "Chengdu", "Zigong", "Luzhou", "Deyang", "Suining", "Neijiang", "Leshan", "Yibin", "Ya'an", "Meishan", "Ziyang"
+            "Chengdu",
+            "Zigong",
+            "Luzhou",
+            "Deyang",
+            "Suining",
+            "Neijiang",
+            "Leshan",
+            "Yibin",
+            "Ya'an",
+            "Meishan",
+            "Ziyang"
           ],
           "Yunnan_9_cities_prefectures": [
-            "Kunming", "Yuxi", "Chuxiong", "Honghe", "Wenshan", "Pu'er", "Xishuangbanna", "Dali", "Lijiang"
+            "Kunming",
+            "Yuxi",
+            "Chuxiong",
+            "Honghe",
+            "Wenshan",
+            "Pu'er",
+            "Xishuangbanna",
+            "Dali",
+            "Lijiang"
           ],
           "Guangxi_12_cities": [
-            "Nanning", "Liuzhou", "Guilin", "Wuzhou", "Beihai", "Fangchenggang", "Qinzhou", "Guigang", "Yulin", "Hezhou", "Hechi", "Laibin"
+            "Nanning",
+            "Liuzhou",
+            "Guilin",
+            "Wuzhou",
+            "Beihai",
+            "Fangchenggang",
+            "Qinzhou",
+            "Guigang",
+            "Yulin",
+            "Hezhou",
+            "Hechi",
+            "Laibin"
           ]
         },
         "excluded_provinces_regions_7": [
-          "Inner Mongolia", "Jilin", "Gansu", "Qinghai", "Ningxia", "Xinjiang", "Tibet"
+          "Inner Mongolia",
+          "Jilin",
+          "Gansu",
+          "Qinghai",
+          "Ningxia",
+          "Xinjiang",
+          "Tibet"
         ],
         "official_only": true,
         "partner_links": false
@@ -253,7 +361,8 @@
       "conflicts": [
         "部分第三方媒体误将四川、黑龙江等简写为“全省”，以国家移民管理局及深圳市口岸办公示的城市级限区为准。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "dual_verified": true
     },
     {
       "id": "transit240h.policy.240h-onward-ticket-third-region-rule",
@@ -340,7 +449,8 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "dual_verified": true
     },
     {
       "id": "transit240h.policy.digital-arrival-card-and-temp-entry-permit",
@@ -481,10 +591,27 @@
         "baggage_through_check_required": true,
         "total_exempt_inspection_airports": 19,
         "original_9_airports": [
-          "PEK", "PKX", "PVG", "HGH", "XMN", "CAN", "SZX", "TFU", "XIY"
+          "PEK",
+          "PKX",
+          "PVG",
+          "HGH",
+          "XMN",
+          "CAN",
+          "SZX",
+          "TFU",
+          "XIY"
         ],
         "nov2025_added_10_airports": [
-          "TSN", "DLC", "NKG", "FOC", "TAO", "WUH", "NNG", "HAK", "CKG", "KMG"
+          "TSN",
+          "DLC",
+          "NKG",
+          "FOC",
+          "TAO",
+          "WUH",
+          "NNG",
+          "HAK",
+          "CKG",
+          "KMG"
         ],
         "expansion_effective_date": "2025-11-05",
         "official_only": true,
@@ -534,8 +661,8 @@
       "update_cadence": "monthly",
       "title_zh": "中国30天单方面免签政策最新动态：涵盖50国，49国已延长至2028年12月31日",
       "title_en": "China 30-Day Unilateral Visa-Free Policy: 50 Eligible Countries, Extended Through December 31, 2028",
-      "summary_zh": "截至2026年12月，中国30天单方面免签政策已覆盖50个国家（含2025年11月新增瑞典、2026年2月17日新增英国与加拿大、俄罗斯及拉美/海湾多国）。2026年12月1日，外交部与国家移民管理局正式宣布将49国单方面免签延长至2028年12月31日24时（文莱为常态化无期限安排），适用于全国所有对外开放海陆空口岸，无需第三国联程客票。",
-      "summary_en": "As of December 2026, China's 30-day unilateral visa-free policy covers 50 countries (including Sweden added Nov 2025, the UK and Canada effective Feb 17, 2026, Russia, GCC states, and Latin American nations). On December 1, 2026, MFA and NIA officially extended the policy for 49 countries through December 31, 2028 (Brunei remains open-ended), permitting entry via all open ports without a third-country onward ticket requirement.",
+      "summary_zh": "截至2026年12月1日，50国符合条件的普通护照持有人可按单方面免签政策来华经商、旅游、探亲访友、交流访问或过境，停留不超过30个自然日，自入境次日起算。49国政策延至2028年12月31日24时，文莱未设期限。适用对外国人开放的海陆空口岸，法律法规或双边安排另有规定除外。请备好行程或邀请材料，入境以边检查验为准。",
+      "summary_en": "As of December 1, 2026, eligible ordinary passport holders from 50 countries may visit China visa-free for business, tourism, visits to relatives or friends, exchanges or transit for up to 30 calendar days starting the day after entry. The policy runs through December 31, 2028 for 49 countries. Brunei has no stated end date. It covers ports open to foreigners, subject to legal and bilateral exceptions. Carry evidence of your travel purpose. Entry is subject to border checks.",
       "applicability": {
         "who": "持50个单方面免签国家普通护照人员",
         "when": "2026年12月1日公告延长至2028年12月31日24时（文莱无截止期）",
@@ -578,20 +705,71 @@
         "sweden_effective_date": "2025-11-10",
         "countries_by_region": {
           "europe_35": [
-            "Andorra", "Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy", "Latvia", "Liechtenstein", "Luxembourg", "Malta", "Monaco", "Montenegro", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Russia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "United Kingdom"
+            "Andorra",
+            "Austria",
+            "Belgium",
+            "Bulgaria",
+            "Croatia",
+            "Cyprus",
+            "Denmark",
+            "Estonia",
+            "Finland",
+            "France",
+            "Germany",
+            "Greece",
+            "Hungary",
+            "Iceland",
+            "Ireland",
+            "Italy",
+            "Latvia",
+            "Liechtenstein",
+            "Luxembourg",
+            "Malta",
+            "Monaco",
+            "Montenegro",
+            "Netherlands",
+            "North Macedonia",
+            "Norway",
+            "Poland",
+            "Portugal",
+            "Romania",
+            "Russia",
+            "Slovakia",
+            "Slovenia",
+            "Spain",
+            "Sweden",
+            "Switzerland",
+            "United Kingdom"
           ],
           "asia_7": [
-            "Bahrain", "Brunei Darussalam", "Japan", "Kuwait", "Oman", "Republic of Korea", "Saudi Arabia"
+            "Bahrain",
+            "Brunei Darussalam",
+            "Japan",
+            "Kuwait",
+            "Oman",
+            "Republic of Korea",
+            "Saudi Arabia"
           ],
           "americas_6": [
-            "Argentina", "Brazil", "Canada", "Chile", "Peru", "Uruguay"
+            "Argentina",
+            "Brazil",
+            "Canada",
+            "Chile",
+            "Peru",
+            "Uruguay"
           ],
           "oceania_2": [
-            "Australia", "New Zealand"
+            "Australia",
+            "New Zealand"
           ]
         },
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "verified_date_window": {
+          "event_from": null,
+          "event_through": "2028-12-31",
+          "status_as_of_2026_12_30": "dated"
+        }
       },
       "sources": [
         {
@@ -622,7 +800,8 @@
       "conflicts": [
         "2025年11月公告原定截至2026年12月31日，且部分早先资料标注俄罗斯截至2027年；2026年12月1日最新官方公告已统一将49国延长至2028年12月31日。"
       ],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "dual_verified": true
     },
     {
       "id": "transit240h.policy.mutual-visa-free-ordinary-passports-2026",
@@ -671,7 +850,34 @@
         "policy_code": "MFA_BILATERAL_MUTUAL_VISA_FREE",
         "treaty_nature": "permanent_bilateral_unless_terminated",
         "representative_ordinary_passport_countries": [
-          "Singapore", "Thailand", "Malaysia", "United Arab Emirates", "Kazakhstan", "Georgia", "Qatar", "Azerbaijan", "Serbia", "Maldives", "Belarus", "Armenia", "Uzbekistan", "Bosnia and Herzegovina", "Antigua and Barbuda", "San Marino", "Bahamas", "Barbados", "Grenada", "Dominica", "Ecuador", "Suriname", "Mauritius", "Seychelles", "Fiji", "Tonga", "Samoa", "Solomon Islands"
+          "Singapore",
+          "Thailand",
+          "Malaysia",
+          "United Arab Emirates",
+          "Kazakhstan",
+          "Georgia",
+          "Qatar",
+          "Azerbaijan",
+          "Serbia",
+          "Maldives",
+          "Belarus",
+          "Armenia",
+          "Uzbekistan",
+          "Bosnia and Herzegovina",
+          "Antigua and Barbuda",
+          "San Marino",
+          "Bahamas",
+          "Barbados",
+          "Grenada",
+          "Dominica",
+          "Ecuador",
+          "Suriname",
+          "Mauritius",
+          "Seychelles",
+          "Fiji",
+          "Tonga",
+          "Samoa",
+          "Solomon Islands"
         ],
         "typical_single_stay_days": 30,
         "typical_cumulative_limit": "90 days within any 180-day period (varies by treaty)",
@@ -760,12 +966,37 @@
         "latest_expansion_announcement": "NIA Announcement No. 9 of 2026 (2026年第9号)",
         "latest_expansion_effective_date": "2026-12-18",
         "newly_added_20_countries_dec2026": [
-          "Moldova", "Laos", "Timor-Leste", "Nepal", "Jordan", "Papua New Guinea", "Cook Islands", "Micronesia", "Vanuatu", "Niue", "Nauru", "Kiribati", "Trinidad and Tobago", "Nicaragua", "Bolivia", "Guyana", "Jamaica", "Tunisia", "Tanzania", "Zambia"
+          "Moldova",
+          "Laos",
+          "Timor-Leste",
+          "Nepal",
+          "Jordan",
+          "Papua New Guinea",
+          "Cook Islands",
+          "Micronesia",
+          "Vanuatu",
+          "Niue",
+          "Nauru",
+          "Kiribati",
+          "Trinidad and Tobago",
+          "Nicaragua",
+          "Bolivia",
+          "Guyana",
+          "Jamaica",
+          "Tunisia",
+          "Tanzania",
+          "Zambia"
         ],
         "max_stay_days": 30,
         "permitted_zone": "Hainan Province only",
         "permitted_purposes": [
-          "tourism", "business", "visits", "family_reunion", "exhibitions", "medical", "sports"
+          "tourism",
+          "business",
+          "visits",
+          "family_reunion",
+          "exhibitions",
+          "medical",
+          "sports"
         ],
         "can_airport_24h_transfer_effective_date": "2027-02-01",
         "hk_macau_hainan_group_policy": {
@@ -867,7 +1098,19 @@
         "must_depart_same_cruise_ship": true,
         "eligible_ports_count": 13,
         "eligible_cruise_ports_13": [
-          "Tianjin", "Dalian", "Shanghai", "Lianyungang", "Wenzhou", "Zhoushan", "Xiamen", "Qingdao", "Guangzhou", "Shenzhen", "Beihai", "Haikou", "Sanya"
+          "Tianjin",
+          "Dalian",
+          "Shanghai",
+          "Lianyungang",
+          "Wenzhou",
+          "Zhoushan",
+          "Xiamen",
+          "Qingdao",
+          "Guangzhou",
+          "Shenzhen",
+          "Beihai",
+          "Haikou",
+          "Sanya"
         ],
         "permitted_stay_area": "Coastal provinces, autonomous regions, municipalities, and Beijing",
         "official_only": true,
@@ -945,7 +1188,15 @@
         "hk_gd_hk_loop_allowed": true,
         "agency_registration_location": "Hong Kong SAR or Macao SAR",
         "zone_a_gba_9_cities": [
-          "Guangzhou", "Shenzhen", "Zhuhai", "Foshan", "Dongguan", "Zhongshan", "Jiangmen", "Zhaoqing", "Huizhou"
+          "Guangzhou",
+          "Shenzhen",
+          "Zhuhai",
+          "Foshan",
+          "Dongguan",
+          "Zhongshan",
+          "Jiangmen",
+          "Zhaoqing",
+          "Huizhou"
         ],
         "zone_b_separate_city": "Shantou (must enter/exit via Shantou port only)",
         "official_only": true,
@@ -1018,7 +1269,16 @@
         "clock_start_rule": "00:00 on the calendar day following entry",
         "min_group_size": 2,
         "eligible_countries_10": [
-          "Malaysia", "Indonesia", "Thailand", "Philippines", "Singapore", "Brunei", "Vietnam", "Laos", "Myanmar", "Cambodia"
+          "Malaysia",
+          "Indonesia",
+          "Thailand",
+          "Philippines",
+          "Singapore",
+          "Brunei",
+          "Vietnam",
+          "Laos",
+          "Myanmar",
+          "Cambodia"
         ],
         "eligible_ports_3": [
           "Xishuangbanna Gasa International Airport",
@@ -1050,94 +1310,52 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "2026外籍旅客来华入境免签决策优先级矩阵（全站决策引擎与Transit Flash标准路径）",
-      "title_en": "2026 China Visa-Free Entry Decision Precedence Matrix (Engine Routing Logic for #B01 Transit Flash)",
-      "summary_zh": "面对双边互免、50国30天单方面免签、海南81国30天免签、57国240小时过境免签、19机场24小时直接过境与区域团签的多层叠加体系，旅客与产品引擎应按“全国全口岸免签 -> 区域独立免签 -> 240h第三国过境 -> 24h纯空侧直转 -> 区域跟团免签 -> 预先办签”的严格优先级顺序判定，避免把本可直接30天免签的旅客误导入苛刻的240h过境规则。",
-      "summary_en": "With overlapping frameworks — bilateral mutual exemption, 50-country 30-day unilateral exemption, Hainan 81-country regional exemption, 57-country 240h TWOV, 19-airport 24h airside transit, and regional tour-group waivers — travelers and decision engines must evaluate eligibility strictly from broadest to narrowest to avoid unnecessarily forcing 30-day visa-free nationals into stricter 240h TWOV rules.",
+      "title_zh": "来华入境、过境与区域免签条件核对",
+      "title_en": "Checking entry, transit and regional visa exemptions for China",
+      "summary_zh": "按护照、国籍、目的、行程、口岸、停留时间和活动范围分别核实免签或签证条件。双边互免、单方面免签、海南免签、过境及团体免签各有适用条件。多项符合时向边检核实实际入境类别。",
+      "summary_en": "Compare entry options by passport, nationality, purpose, itinerary, port, length of stay and permitted area. Bilateral, unilateral, Hainan, transit and group exemptions have separate conditions. Confirm the applicable entry category with border officers.",
       "applicability": {
         "who": "所有规划经中国中转或短期访问的外籍旅客与入境资格校验工具",
         "when": "2026年12月现行政策全量生效口径",
         "conditions": [
-          "按护照国籍、入出境口岸、行程路径（A->中国->C 或 A->中国->A）、出行形式（自由行或跟团）与停留城市5个维度依次判定"
+          "按国籍、证件、出行目的、口岸、行程、停留时间、活动区域和是否随团分别核实。"
         ],
         "limitations": [
           "工作、长期留学、常驻记者等非短期访问事由均须跳过免签矩阵，直接申办对应种类签证",
-          "多重政策叠加时以中国边检现场核准的法定最有利且符合行程事实的入境类别为准"
+          "最终按边检查验结果及获准停留条件执行。"
         ]
       },
       "actionable_steps_zh": [
-        "第1级（最优）：核对国籍是否在“双边普通护照互免”或“50国30天单方面免签（延长至2028-12-31）”名单内；若命中且停留<=30天，可走全国任意开放口岸、支持往返且不限跨省。",
-        "第2级：若目的地仅限海南省且停留<=30天，核对国籍是否在“海南81国专项免签（2026-12-18起）”名单内。",
-        "第3级：若非全国免签国籍（如美国、墨西哥、印尼、越南、乌克兰、塞尔维亚/波黑等非30天单免国按需核对），检查是否满足“57国 + 65口岸 + 24省限区 + A->中国->C联程票 <= 240小时”。",
-        "第4级：若停留<=24小时且纯空侧不取行李，核查是否经19个免边检机场直转（不限国籍）；否则评估邮轮15天/广东144h/西双版纳6天团签或提前申办中国签证。"
+        "按国籍和护照类型核实双边协定或单方面免签名单、目的及期限。",
+        "海南免签按现行81国名单及区域限制核实。经广州白云机场中转的新增安排自2027年2月1日起实施。",
+        "240小时过境须核对57国普通护照、指定口岸、第三国或地区联程客票与活动范围。",
+        "24小时直接过境须核实联程与限定区域。免办边检查验仅限指定机场和符合条件的直接转机。团体免签须另核行程和组织条件。"
       ],
       "actionable_steps_en": [
-        "Tier 1 (Broadest): Check bilateral ordinary-passport mutual exemption or the 50-country 30-day unilateral policy (valid through Dec 31, 2028); if matched and stay <= 30 days, use any open port nationwide including round trips.",
-        "Tier 2: If visiting Hainan Province only for <= 30 days, check Hainan's 81-country dedicated exemption (effective Dec 18, 2026).",
-        "Tier 3: If not nationally visa-free (e.g., US, Mexico, Indonesia, Vietnam, Ukraine), evaluate 57-country 240-hour TWOV (65 ports, 24 provincial stay zones, confirmed A -> China -> C onward ticket).",
-        "Tier 4: For <= 24-hour airside connections with through-checked bags, evaluate 24h direct transit across 19 airports (all nationalities); otherwise evaluate Cruise 15d / Guangdong 144h / Xishuangbanna 6d group waivers or apply for a Chinese visa in advance."
+        "Check the relevant bilateral agreement or unilateral exemption, including passport, purpose and duration.",
+        "Check the 81-country Hainan list and regional limits. The Guangzhou Baiyun connection arrangement takes effect on February 1, 2027.",
+        "For 240-hour transit, check the 57-country list, ordinary passport, designated ports, confirmed onward travel and permitted area.",
+        "For 24-hour transit, verify onward travel and the restricted area. Inspection exemptions apply only at designated airports for eligible direct connections. Check group conditions separately."
       ],
       "pitfalls_or_warnings": [
-        "典型错误：英国、加拿大、澳大利亚、法国、德国、日本、韩国护照旅客在2026年仍以为自己必须凑“第三国联程票”走240h过境免签——实际上这50国已享30天单方面免签，可直接往返且全口岸通用。",
-        "反之，美国护照目前仍不在30天单方面免签名单内，240小时过境免签（含港澳台作为C）仍是美国短期免签旅客的核心主力路径。"
+        "不同免签政策的口岸、活动范围和停留期限不能互相套用。",
+        "没有适用免签安排时应提前办理相应签证。"
       ],
       "structured_facts": {
-        "decision_precedence_order": [
-          {
-            "rank": 1,
-            "policy": "Bilateral Mutual Visa-Free (Ordinary Passports)",
-            "stay": "Typically 30d (max 90d/180d)",
-            "ports": "All open ports",
-            "third_country_required": false
-          },
-          {
-            "rank": 2,
-            "policy": "Unilateral 30-Day Visa-Free (50 countries; 49 valid through 2028-12-31 + Brunei open-ended)",
-            "stay": "30 days",
-            "ports": "All open ports",
-            "third_country_required": false
-          },
-          {
-            "rank": 3,
-            "policy": "Hainan 30-Day Regional Visa-Free (81 countries effective 2026-12-18)",
-            "stay": "30 days (Hainan only)",
-            "ports": "Hainan open ports (plus CAN 24h transfer from 2027-02-01)",
-            "third_country_required": false
-          },
-          {
-            "rank": 4,
-            "policy": "240-Hour Visa-Free Transit (57 countries, 65 ports, 24 provinces)",
-            "stay": "240 hours from 00:00 next day",
-            "ports": "65 designated ports",
-            "third_country_required": true
-          },
-          {
-            "rank": 5,
-            "policy": "24-Hour Airside Direct Transit (all nationalities, 19 no-inspection airports)",
-            "stay": "24 hours airside",
-            "ports": "19 airports (no border inspection)",
-            "third_country_required": true
-          },
-          {
-            "rank": 6,
-            "policy": "Regional Tour Group Waivers (Cruise 15d / Guangdong 144h / Hainan HKM 144h / Xishuangbanna ASEAN 6d)",
-            "stay": "6-15 days (group only)",
-            "ports": "Policy-specific ports",
-            "third_country_required": false
-          },
-          {
-            "rank": 7,
-            "policy": "Pre-arranged Chinese Visa (L/M/F/Q/X/Z etc.)",
-            "stay": "Per visa endorsement",
-            "ports": "All open ports",
-            "third_country_required": false
-          }
-        ],
+        "decision_precedence_order": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "policy_checks": [
+          "Bilateral and unilateral exemptions",
+          "Hainan regional exemption",
+          "240-hour transit",
+          "24-hour transit and designated direct-transfer airports",
+          "Group exemptions",
+          "Visa requirements"
+        ]
       },
       "sources": [
         {
@@ -1153,16 +1371,16 @@
           "excerpt": "57国65口岸240小时过境免签政策核心适用标准。"
         },
         {
-          "url": "https://en.nia.gov.cn/n147413/c188188/content.html",
-          "publisher": "National Immigration Administration (English Portal)",
-          "tier": "S1",
-          "excerpt": "24-hour direct transit expansion to 10 more airports effective November 5, 2025."
+          "url": "https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.html",
+          "publisher": "国家移民管理局",
+          "excerpt": "海南81国名单及广州白云机场中转措施生效日期。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.news.cn/politics/20261217/f971798cf6ab403e865fdb7f4306535a/c.html",
-          "publisher": "新华网",
-          "tier": "S2",
-          "excerpt": "2026年12月18日起海南30天入境免签扩大至81国，叠加全国免签共108国。"
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
+          "publisher": "国家移民管理局",
+          "excerpt": "公告第五、六项分别规定24小时直接过境免办查验与240小时过境政策。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],

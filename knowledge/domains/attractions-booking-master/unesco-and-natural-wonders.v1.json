@@ -14,41 +14,40 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-01-28",
       "update_cadence": "monthly",
-      "title_zh": "莫高窟 A类/B类（应急）/C类门票外籍护照官方实名预约规则",
-      "title_en": "Mogao Caves (Dunhuang) Type A/B/Emergency Official Foreign Passport Booking Rules",
-      "summary_zh": "莫高窟实行全网官方实名分时预约，未授权任何第三方代理。A类常规票（旺季238元，含两部数字电影+8个实体窟）可提前30天预约；B类应急票（100元，4个实体窟、不含数字电影）在A类票售罄后视客流启动。外籍护照须通过「莫高窟参观预约网」英文Ticket Booking专区预约，当日提前30分钟携护照原件先赴数字展示中心核验换单，切勿直奔崖壁窟区。",
-      "summary_en": "Mogao Caves uses mandatory official-only real-name timed booking (no authorized third-party agents). Type A regular tickets (238 CNY peak: 2 digital films + 8 caves) open up to 30 days ahead; Type B emergency tickets (100 CNY: 4 caves, no films) release when Type A sells out. Foreign passport holders book via the official '莫高窟参观预约网' Ticket Booking portal and must arrive at the Digital Exhibition Center (not the cave cliff) 30 minutes early with original passports.",
+      "title_zh": "莫高窟常规、应急和特窟参观及外籍护照预约",
+      "title_en": "Mogao Caves regular, emergency and special cave visits with a foreign passport",
+      "summary_zh": "莫高窟实行实名分时预约。2026年公告列常规参观含展1馆数字电影和8个实体窟，应急参观含4窟，旺季按需启动。外籍护照及港澳台通行证游客通过“莫高窟参观预约网”微信服务号的“预约购票”菜单选择Ticket Booking。提前30分钟到数字展示中心。",
+      "summary_en": "Book a timed visit under your real name. The 2026 notice lists a digital film in Exhibition Hall 1 and eight caves for regular visits. Emergency visits cover four caves and operate only as needed in peak season. Foreign passport holders and eligible Hong Kong, Macao or Taiwan permit holders use Ticket Booking in the official 莫高窟参观预约网 WeChat service account. Arrive at the Digital Exhibition Center 30 minutes early.",
       "applicability": {
         "who": "所有散客及持外籍护照/港澳台证件入境旅客",
-        "when": "全年开放（旺季4-11月客流极高，淡季12月1日-次年3月31日余票较宽裕；遇强沙尘或暴雨可能临时闭窟并全额退票）",
+        "when": "2026年公告列旺季4月1日至11月30日08:00–18:00，16:10停检。淡季12月1日至次年3月31日09:00–17:00，15:10停检。",
         "conditions": [
-          "仅通过官网 mgk.org.cn 或官方微信服务号/小程序「莫高窟参观预约网」实名预约",
-          "外籍护照通过官方微信服务号菜单「预约购票 -> Ticket Booking」通道注册购票",
-          "参观当日须携带购票所用护照原件，人、证、票一致"
+          "个人通过官方微信服务号或小程序预约。外籍护照通过服务号Ticket Booking购票。",
+          "参观时携带购票用证件原件及相应优惠凭证。"
         ],
         "limitations": [
-          "莫高窟崖壁窟区不设售票处与游客停车场，必须先到阳关东路8899号数字展示中心核验换取购票信息单并乘摆渡车入窟",
-          "淡旺季票价及每日精确放票时刻以官方系统实时公告为准"
+          "先到阳关东路8899号数字展示中心。常规参观及优惠票须换纸质购票信息单。",
+          "应急全价票公告只列二代身份证核验，持外籍护照请先向馆方核实。"
         ]
       },
       "actionable_steps_zh": [
-        "旺季（尤其7-10月）务必提前30天关注「莫高窟参观预约网」官方微信服务号或 mgk.org.cn 抢订 A 类正常参观票。",
+        "通过官方微信服务号或小程序核对当次预售期与票价。",
         "外籍旅客在「莫高窟参观预约网」菜单进入「Ticket Booking」专区，用护照信息完成实名注册与支付。",
-        "若 A 类票售罄，留意官方启动的 B 类应急参观票（仅4个实体窟+往返交通车，无数字电影）。",
-        "参观当日比预约时段提前至少30分钟携带护照原件抵达莫高窟数字展示中心办理核验、观影及乘车。"
+        "旺季如启动应急参观，先确认适用证件及核验方式。特窟需完成当日常规或应急参观后按开放时段办理。",
+        "提前30分钟携证件原件到数字展示中心。常规及优惠票须换纸质购票信息单并妥善保留。"
       ],
       "actionable_steps_en": [
-        "For peak season (especially Jul-Oct), book Type A regular tickets 30 days ahead via the official '莫高窟参观预约网' WeChat service account or mgk.org.cn.",
+        "Check the current advance booking window and price via official WeChat channels.",
         "Foreign passport holders should select 'Ticket Booking' under the official WeChat menu to register and pay with passport details.",
-        "If Type A is sold out, watch for official Type B emergency tickets (4 caves + shuttle bus, no digital films).",
-        "Arrive at the Mogao Caves Digital Exhibition Center at least 30 minutes before your slot with your original passport for check-in, films, and shuttle transfer."
+        "Confirm eligible IDs if emergency visits are activated. Apply for special caves after completing your regular or emergency visit that day.",
+        "Arrive at the Digital Exhibition Center 30 minutes early with original ID. Regular and concession visitors must collect and keep the paper ticket information slip."
       ],
       "pitfalls_or_warnings": [
         "敦煌研究院严正声明未授权任何第三方机构或个人代理门票，严禁购买黄牛或高价代抢票。",
-        "千万不要直接打车前往悬崖石窟区，必须先到市区方向的莫高窟数字展示中心换单检票。",
+        "先到数字展示中心办理手续。窟区无售票处和游客停车场。",
         "窟内严禁拍照摄像及携带大件行李，须按现场安检要求寄存。"
       ],
       "structured_facts": {
@@ -68,11 +67,11 @@
           "Dunhuang Caves"
         ],
         "requirement": "required",
-        "window_days": 30,
+        "window_days": null,
         "release_time": null,
         "passport_accepted": true,
         "passport_required": true,
-        "passport_entry_mode": "manual_window_exchange_at_digital_center",
+        "passport_entry_mode": "regular_visit_paper_slip_at_digital_center",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "official_channel": {
@@ -83,46 +82,49 @@
         },
         "official_only": true,
         "partner_links": false,
-        "opening_hours_zh": "按预约场次入园（须提前30分钟抵达数字展示中心，淡旺季首末场以官方公告为准）",
-        "ticket_price_cny": {
-          "type_a_peak": 238,
-          "type_b_emergency": 100
-        },
+        "opening_hours_zh": "2026年公告列旺季08:00–18:00，16:10停检。淡季09:00–17:00，15:10停检。",
+        "ticket_price_cny": null,
         "validity_days": 1,
         "ticket_tiers": {
-          "type_a": "两部数字电影 + 往返交通车 + 8个实体洞窟 + 专职讲解",
-          "type_b_emergency": "往返交通车 + 4个实体洞窟（不含数字电影）",
-          "special_caves": "现场视当日开放名额另购特窟票（不在线预售）"
+          "regular": "展1馆数字电影及8窟，单日限6000张。",
+          "emergency": "旺季按需启动，4窟，单日限12000张。",
+          "special_caves": "当日常规或应急参观完成后，于特窟开放时段到窟区办理。"
         }
       },
       "sources": [
         {
           "url": "https://www.dha.ac.cn/info/1020/7498.htm",
-          "publisher": "敦煌研究院官网",
+          "publisher": "敦煌研究院",
           "tier": "S1",
-          "excerpt": "莫高窟参观预约唯一官方平台为 mgk.org.cn 及「莫高窟参观预约网」微信服务号/小程序，外籍护照可通过「Ticket Booking」专区预约，未授权任何第三方代理。"
+          "excerpt": "2026年公告列参观模式、旺淡季时间、实名预约、护照购票及取单要求。"
         },
         {
           "url": "https://www.dha.ac.cn/skxl/mgk.htm",
-          "publisher": "敦煌研究院官网",
+          "publisher": "敦煌研究院",
           "tier": "S1",
-          "excerpt": "莫高窟旺季A类正常参观票238元/人、B类应急参观票100元/人，须提前实名预约。"
+          "excerpt": "莫高窟简介。"
         },
         {
           "url": "https://www.mgk.org.cn/",
           "publisher": "莫高窟参观预约网（官方）",
           "tier": "S1",
           "excerpt": "敦煌研究院莫高窟官方预约与票务公告总入口。"
+        },
+        {
+          "url": "https://www.dha.ac.cn/info/1018/7786.htm",
+          "tier": "S1",
+          "publisher": "敦煌研究院",
+          "excerpt": "2026年7月声明列官方购票平台，未授权任何第三方代理。"
         }
       ],
-      "conflicts": [
-        "非官方攻略中对A类票每日放票时刻有07:00与08:00两种说法，敦煌研究院官网未统一写死单一分钟点，故将 release_time 置为 null 并标注复核。"
-      ],
+      "conflicts": [],
       "needs_recheck_fields": [
+        "window_days",
         "release_time",
-        "type_a_offpeak_price_cny",
-        "opening_hours_seasonal_exact"
-      ]
+        "ticket_price_cny",
+        "emergency_passport_eligibility"
+      ],
+      "dual_verified": true
     },
     {
       "id": "booking_rules.nature.jiuzhaigou-scenic-area",
@@ -228,7 +230,8 @@
         "release_time",
         "opening_hours_zh",
         "ticket_price_cny"
-      ]
+      ],
+      "dual_verified": true
     },
     {
       "id": "booking_rules.nature.zhangjiajie-national-forest-park",
@@ -335,7 +338,8 @@
         "release_time",
         "opening_hours_zh",
         "ticket_price_cny"
-      ]
+      ],
+      "dual_verified": true
     },
     {
       "id": "booking_rules.nature.zhangjiajie-tianmen-mountain",
@@ -658,7 +662,8 @@
         "ticket_price_cny",
         "opening_hours_zh",
         "annual_quota_limit_per_passport"
-      ]
+      ],
+      "dual_verified": true
     },
     {
       "id": "booking_rules.nature.li-river-star-cruise",
@@ -671,34 +676,34 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "seasonal",
       "title_zh": "桂林漓江星级游船（三星/四星）官方实名购票、码头区分与护照登船规则",
       "title_en": "Guilin Li River Star-Rated Cruise (3-Star/4-Star) Official Booking, Pier Split & Passport Rules",
-      "summary_zh": "桂林至阳朔漓江星级游船实行一人一证严格实名制，官方唯一微信服务号为「漓江售票处」，常规提前5天滚动放票（常见每日11:00更新余票），码头现场基本不售当日散客票。三星游船（参考215元，餐费自理）从磨盘山客运港发船，四星游船（参考360元，一般含自助午餐）从竹江码头发船，外籍旅客须填准确护照号并携原件人证票一致核验登船。",
-      "summary_en": "Official Guilin-to-Yangshuo Li River star-rated cruises enforce strict real-name boarding via the official '漓江售票处' WeChat service account, releasing tickets ~5 days ahead (typically updated at 11:00 CST) with virtually no walk-up pier tickets. 3-star boats (~215 CNY) depart Mopanshan Pier; 4-star boats (~360 CNY, usually with buffet lunch) depart Zhujiang Pier. Foreign travelers must bring original passports matching their booking.",
+      "summary_zh": "桂林至阳朔漓江星级游船通过“漓江售票处”微信服务号实名预约，官方公告列每日11:00和16:00更新余票。现场仅有少量退票候补。三星船从磨盘山码头出发，四星船从竹江码头出发。外籍游客可拨19167711091核实购票和登船证件。",
+      "summary_en": "Book Guilin–Yangshuo Li River cruises under your real name via the 漓江售票处 WeChat service account. Official notices list availability updates at 11:00 and 16:00. Only a few returned tickets may be available at the pier. Three-star cruises depart Mopanshan and four-star cruises depart Zhujiang. Foreign visitors can call 19167711091 to confirm booking and ID requirements.",
       "applicability": {
         "who": "所有乘坐桂林—阳朔漓江精华段星级游船的散客（含外籍护照/港澳台证件旅客）",
         "when": "全年开航（枯水期或暴雨洪水期航线及发船时间可能按海事调度调整）",
         "conditions": [
-          "须通过官方微信服务号「漓江售票处」或正规授权渠道实名购票",
-          "登船严格核查人、票、证一致，外籍旅客必须携带护照原件"
+          "通过漓江售票处实名预约，按票面核对码头及时间。",
+          "携带购票所用有效证件，持护照游客先核实购票及核验方式。"
         ],
         "limitations": [
           "三星船（磨盘山码头）与四星船（竹江码头）发船码头完全不同，跑错码头极易误船",
-          "航程为桂林至阳朔单程约4小时，不返回桂林市区"
+          "航程和票价以所选班次为准。"
         ]
       },
       "actionable_steps_zh": [
-        "提前5天于每日11:00关注官方微信服务号「漓江售票处」（或 liriver.com.cn 公告指引）选购三星或四星游船。",
-        "外籍旅客填写护照号码及与护照一致的英文姓名完成实名下单，留意出票显示的发船码头（三星=磨盘山码头，四星=竹江码头）及开航时刻。",
-        "开航当日提前至少60分钟从桂林市区出发前往对应码头（车程约40-50分钟），携护照原件过安检并完成人证票核验登船。"
+        "在漓江售票处查看目标日期预售期及余票。2025年端午提前7日，2026年春节提前20日。",
+        "三星船选磨盘山码头，四星船选竹江码头。外籍购票咨询19167711091。",
+        "按预约班次提前到码头候船，带好本人有效证件，逾时无法登船。"
       ],
       "actionable_steps_en": [
-        "Check the official '漓江售票处' WeChat service account 5 days ahead (around 11:00 CST) to book a 3-star or 4-star cruise.",
-        "Enter your exact passport number and English name; double-check your departure pier (Mopanshan for 3-star, Zhujiang for 4-star) and boarding time.",
-        "Leave central Guilin at least 60+ minutes before departure (40-50 min drive) and present your original passport at pier security for ID-ticket matching."
+        "Check the booking window for your date. The 2025 Dragon Boat Festival opened seven days ahead and the 2026 Spring Festival opened twenty days ahead.",
+        "Check the pier: Mopanshan for three-star and Zhujiang for four-star. Foreign-ticket enquiries: 19167711091.",
+        "Reach the correct pier before the booked departure with valid ID. Late passengers cannot board."
       ],
       "pitfalls_or_warnings": [
         "切勿轻信码头拉客黄牛或模糊标注「漓江游船」的短途竹筏/市内两江四湖替代船，务必核对为桂林至阳朔官方星级游船。",
@@ -721,11 +726,11 @@
           "Li River Cruise"
         ],
         "requirement": "required",
-        "window_days": 5,
-        "release_time": "11:00",
-        "passport_accepted": true,
-        "passport_required": true,
-        "passport_entry_mode": "direct_passport_check_at_pier",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": null,
+        "passport_required": null,
+        "passport_entry_mode": null,
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "official_channel": {
@@ -736,16 +741,22 @@
         },
         "official_only": true,
         "partner_links": false,
-        "opening_hours_zh": "上午集中发航（桂林至阳朔单程约4小时，具体开航时刻以出票班次为准）",
+        "opening_hours_zh": "按照预约班次提前到码头候船。",
         "ticket_price_cny": {
           "three_star_ref": 215,
-          "four_star_ref": 360
+          "four_star_ref": 360,
+          "reference_date": "2024-06-14"
         },
         "validity_days": 1,
         "pier_mapping": {
           "three_star_departure": "磨盘山客运港 (Mopanshan Pier)",
           "four_star_departure": "竹江码头 (Zhujiang Pier)"
-        }
+        },
+        "availability_updates": [
+          "11:00",
+          "16:00"
+        ],
+        "foreign_ticket_hotline": "19167711091"
       },
       "sources": [
         {
@@ -759,12 +770,38 @@
           "publisher": "桂林漓江景区官网",
           "tier": "S1",
           "excerpt": "漓江星级游船票务放票时间（每日11:00及假期增补时段）与实名制乘船须知。"
+        },
+        {
+          "url": "https://www.liriver.com.cn/mobile/article/lyfw.zxrx",
+          "tier": "S1",
+          "publisher": "桂林漓江景区",
+          "excerpt": "官方热线列外籍购票专线19167711091。"
+        },
+        {
+          "url": "https://www.liriver.com.cn/page/article/zxlj.jqdt/128",
+          "tier": "S1",
+          "publisher": "桂林漓江景区",
+          "excerpt": "码头取票指南明确三星磨盘山、四星竹江。"
+        },
+        {
+          "url": "https://www.liriver.com.cn/mobile/article/zxlj.tzgg/163",
+          "tier": "S1",
+          "publisher": "桂林漓江景区",
+          "excerpt": "2024年6月价格表列三星215元、四星360元。"
+        },
+        {
+          "url": "https://www.liriver.com.cn/page/article/zxlj.tzgg/173",
+          "tier": "S1",
+          "publisher": "桂林漓江景区",
+          "excerpt": "2026年春节提前20天预售，11时和16时更新。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
         "ticket_price_cny_seasonal_adjustment",
-        "low_water_season_schedule"
+        "low_water_season_schedule",
+        "window_days",
+        "passport_entry_mode"
       ]
     },
     {
@@ -1811,38 +1848,38 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "seasonal",
-      "title_zh": "贵州黄果树瀑布提前15天预约、水帘洞「安旅通」独立免费预约与护照入园规则",
-      "title_en": "Huangguoshu Waterfall 15-Day Booking, Separate Water-Curtain Cave Slot & Passport Rules",
-      "summary_zh": "黄果树风景区实行「无预约、不旅游」，现场不售当日票，可提前1-15天通过「安旅通」或「一码游贵州」微信/支付宝小程序预约大门票+必选50元观光车。核心红线：大瀑布内的「水帘洞」因通道狭窄实行免费但独立的每日限流分时预约（约6000人/日），即便通过第三方买了大门票，仍必须登录「安旅通」单独补约水帘洞时段且仅当日有效。外籍旅客选护照下单并携原件经人工通道核验入园。",
-      "summary_en": "Huangguoshu Waterfall enforces strict advance real-name booking (1-15 days ahead; no walk-up same-day tickets) via the official '安旅通' or '一码游贵州' WeChat/Alipay mini-programs, bundling mandatory 50 CNY sightseeing buses. CRITICAL RULE: Entering Water-Curtain Cave requires a SEPARATE free timed reservation on '安旅通' (capped at ~6,000/day and valid only on the booked date)—even if your base ticket came from an OTA. Foreign passport holders enter via manual inspection lanes with original passports.",
+      "title_zh": "黄果树景区提前预约与水帘洞分时名额",
+      "title_en": "Huangguoshu advance reservations and Water-Curtain Cave timed slots",
+      "summary_zh": "黄果树景区实行分时预约，建议提前1至15天在微信或支付宝“安旅通”预约门票及水帘洞时段。水帘洞每日限6000人，预约仅当日有效。景区公告列线下窗口售票时间，现场可售范围及护照核验需另问。",
+      "summary_en": "Reserve Huangguoshu admission and a separate Water-Curtain Cave slot 1–15 days ahead through 安旅通 on WeChat or Alipay. The cave is limited to 6,000 visitors daily and its reservation is valid only on the booked date. The operator lists ticket counter hours. Check walk-up availability and passport procedures separately.",
       "applicability": {
         "who": "所有游览黄果树大瀑布、天星桥、陡坡塘及水帘洞的散客（含外籍持护照旅客）",
-        "when": "全年开放（6-9月丰水期与暑期最壮观也最难约；枯水期水量较小）",
+        "when": "按当日开放公告及预约时段参观。",
         "conditions": [
-          "须至少提前1天（最早提前15天）通过「安旅通」或「一码游贵州」实名预约大门票+50元观光车",
-          "进入水帘洞必须在「安旅通」免费单独预约具体游览时段",
-          "外籍旅客携护照原件走景区人工通道核验"
+          "提前1至15天通过安旅通预约景区门票。",
+          "水帘洞须选独立时段。",
+          "外籍游客向景区核实护照购票与核验方式。"
         ],
         "limitations": [
-          "大门票虽常有多日有效政策，但水帘洞预约名额仅限预约当日对应时段有效",
-          "水帘洞预约全程免费，官方严禁第三方有偿代约"
+          "2026年6月9日公告列景区门票十天有效，水帘洞仅预约当日有效。",
+          "线下售票时间不保证有当日名额。"
         ]
       },
       "actionable_steps_zh": [
-        "提前5-15天打开微信/支付宝「安旅通」或「一码游贵州」小程序，使用护照实名预约黄果树大门票+50元观光车票。",
-        "预约成功大门票后，立即在「安旅通」小程序内免费勾选「水帘洞」并锁定具体入洞时段（通过第三方购票者亦须到「安旅通」补约）。",
-        "游览当日携带护照原件经人工检票通道入园，并按时段前往大瀑布景区穿行水帘洞（备雨衣与防滑鞋）。"
+        "提前1至15天在微信或支付宝安旅通预约门票，核对观光车收费和适用条件。",
+        "预约门票后在安旅通选择水帘洞时段。其他平台购买的门票也需在安旅通补约。",
+        "带好原件按时入园，备雨衣和防滑鞋。证件要求可咨询400-800-9998。"
       ],
       "actionable_steps_en": [
-        "5-15 days ahead, open the official '安旅通' or '一码游贵州' WeChat/Alipay mini-program and book Huangguoshu admission + mandatory 50 CNY sightseeing bus with Passport ID.",
-        "Immediately add a free timed slot for Water-Curtain Cave inside '安旅通' (required even if you bought admission via an OTA).",
-        "Bring your original passport to the manual gate lane on visit day and pack a poncho and non-slip shoes for the wet cave walkway."
+        "Reserve admission 1–15 days ahead via 安旅通 on WeChat or Alipay. Check shuttle fares and requirements.",
+        "Select a Water-Curtain Cave slot on 安旅通 even when admission was booked elsewhere.",
+        "Confirm document checks with the scenic area. Bring original ID, rain protection and non-slip shoes."
       ],
       "pitfalls_or_warnings": [
-        "黄果树三大片区（大瀑布、天星桥、陡坡塘）分散在不同山谷，必须乘观光车往返，不可纯步行。",
+        "三大片区距离较远，先核实观光车安排。",
         "水帘洞未在「安旅通」单独约到时仍可游览大瀑布全景及另两大片区，切勿轻信黄牛收费代约水帘洞。"
       ],
       "structured_facts": {
@@ -1863,9 +1900,9 @@
         "requirement": "required",
         "window_days": 15,
         "release_time": null,
-        "passport_accepted": true,
-        "passport_required": true,
-        "passport_entry_mode": "manual_lane_passport_check",
+        "passport_accepted": null,
+        "passport_required": null,
+        "passport_entry_mode": null,
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "official_channel": {
@@ -1876,19 +1913,21 @@
         },
         "official_only": false,
         "partner_links": true,
-        "opening_hours_zh": null,
-        "ticket_price_cny": {
-          "sightseeing_bus": 50,
-          "water_curtain_cave_addon": 0
-        },
-        "validity_days": null
+        "opening_hours_zh": "2026年6月22日起7:00检票，7至8月6:30，17:00停检。线下窗口6:30–16:00。关注后续公告。",
+        "ticket_price_cny": null,
+        "validity_days": 10,
+        "water_curtain_cave": {
+          "daily_limit": 6000,
+          "validity_days": 1,
+          "booking": "安旅通另选时段。"
+        }
       },
       "sources": [
         {
           "url": "https://www.thepaper.cn/newsDetail_forward_32638681",
           "publisher": "澎湃新闻（转引安顺黄果树景区官方公告）",
           "tier": "S2",
-          "excerpt": "黄果树景区实行「无预约、不旅游」，提前1-15天通过官方小程序「安旅通」实名预约，水帘洞每日限流分时免费预约。"
+          "excerpt": "安旅通实名预约及水帘洞分时预约说明。其他平台购票者须补约；如有余量可按现场指引办理水帘洞预约。"
         },
         {
           "url": "https://www.thepaper.cn/newsDetail_forward_33345329",
@@ -1900,15 +1939,24 @@
           "url": "https://cn.chinadaily.com.cn/a/201908/01/WS5d42c46ca31099ab995d6c1b.html",
           "publisher": "中国日报网",
           "tier": "S2",
-          "excerpt": "黄果树景区推行全网实名制分时预约入园，取消现场售票窗口。"
+          "excerpt": "2019年旧报道列取消现场售票窗口，现行以2026年6月公告和景区最新指引为准。"
+        },
+        {
+          "url": "https://m.thepaper.cn/newsDetail_forward_33431546",
+          "tier": "S2",
+          "publisher": "黄果树发布（安顺旅游集团公告）",
+          "excerpt": "2026年6月22日起检票时段、线下售票时段和安旅通提前预约提示。"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        "2019年报道列取消现场售票，2026年6月通告列线下售票时段。现场售票范围另核。"
+      ],
       "needs_recheck_fields": [
         "release_time",
-        "base_admission_peak_offpeak_cny",
-        "opening_hours_zh",
-        "foreign_passport_anlvtong_flow"
+        "ticket_price_cny",
+        "foreign_passport_anlvtong_flow",
+        "onsite_sale_scope",
+        "current_hours"
       ]
     }
   ]

@@ -144,19 +144,20 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "邮轮散客独立下船合规路径：单方面30天免签 vs 240小时过境免签 vs 15天邮轮团签",
       "title_en": "Independent Shore Access Decision Matrix: 30-Day Unilateral Visa-Free vs. 240-Hour Visa-Free Transit vs. 15-Day Cruise Group Exemption",
-      "summary_zh": "外籍邮轮旅客若希望不跟团独立下船游览或离船中转，须依据国籍与航线选择正确通道：（1）属于中国单方面30天免签或互免签证国家持普通护照者，可自由独立下船并在全国合规通行；（2）符合过境免签国籍且航线满足“A国/地区→中国适用口岸→第三国/地区（含港澳）”联程条件者，可申请2024年12月17日起升级的240小时（10天）过境免签并允许跨24省区市活动；（3）不满足前两项者，须提前办妥中国旅游签证（L签）或加入境内旅行社组织接待的15天邮轮免签旅游团。",
-      "summary_en": "Foreign cruise passengers wishing to disembark independently without a Chinese-agency tour group must qualify under a separate legal pathway: (1) nationals eligible for China's 30-day unilateral or mutual visa-free entry may explore independently; (2) eligible nationals on an A-to-China-to-C itinerary (Hong Kong and Macao qualify as distinct regions) with confirmed onward tickets may use the 240-hour (10-day) visa-free transit policy launched December 17, 2024 across designated ports and 24 provincial regions; (3) all others must hold a pre-arranged Chinese visa or join a registered 15-day cruise tour group.",
+      "summary_zh": "邮轮散客须按护照、航线、停留及口岸核实适用的免签或签证条件，按边检及船方安排下船。240小时过境须符合国籍、普通护照、指定口岸和前往第三国或地区的确定联程要求。邮轮团体免签限至少两人、境内旅行社组织接待、整团入境并随原船离境，最长15天。",
+      "summary_en": "Cruise passengers must check entry eligibility and follow border and ship procedures before going ashore. The 240-hour policy requires eligible nationality, an ordinary passport, a designated port and confirmed onward travel to a third country or region. The separate 15-day cruise group waiver requires at least two people, a mainland travel agency, group entry and departure aboard the same ship.",
       "applicability": {
         "who": "计划在中国邮轮靠泊港自主岸上游或下船转机/换乘的外籍旅客",
         "when": "2024年12月17日240小时过境免签施行及2025年11月5日扩至65口岸后适用",
         "conditions": [
-          "240小时过境免签必须持有效国际旅行证件及已确定日期、座位的240小时内前往第三国（地区）联程客票（含船票/机票/车票）",
-          "2024年5月15日起已将大连、连云港、温州、舟山、广州、深圳、北海7个邮轮口岸纳入过境免签适用范围"
+          "240小时过境须持本人普通护照及确定日期和行程的联程客票前往第三国或地区。",
+          "2024年5月15日起已将大连、连云港、温州、舟山、广州、深圳、北海7个邮轮口岸纳入过境免签适用范围",
+          "邮轮团体免签按指定口岸、团体行程和原船离境条件办理。"
         ],
         "limitations": [
           "往返同一海外母港且不经停第三国/地区（例如日本→上海→日本）的闭环邮轮不符合240小时过境免签的“前往第三国（地区）”要件",
@@ -166,12 +167,12 @@
       "actionable_steps_zh": [
         "登船前先确认自己护照是否属于中国最新单方面30天免签或互免签证国家。",
         "若拟用240小时过境免签，核查邮轮前一港与下一离境港是否分属两个不同国家或地区（港澳台可作为第三地区），并准备纸质联程行程单或船票确认件。",
-        "若走闭环往返同一国航线且无单方面免签资格，必须提前在出发地申请中国签证或预订含15天邮轮团签资质的岸上游团队。"
+        "闭环航线先核实独立入境资格，若无适用免签资格应提前办妥签证。拟参加邮轮免签团时确认整团入境及随原船离境安排。"
       ],
       "actionable_steps_en": [
         "Verify whether your ordinary passport qualifies for China's current 30-day unilateral or mutual visa-free lists before sailing.",
         "For 240-hour visa-free transit, confirm that the port before China and the destination after China are two different countries or regions (Hong Kong, Macao, and Taiwan count as distinct regions) and carry printed confirmed onward tickets.",
-        "If sailing a round-trip closed-loop voyage returning directly to the same country without unilateral visa-free eligibility, obtain a Chinese visa in advance or book a qualified 15-day cruise group excursion."
+        "For a round trip, check independent entry eligibility or obtain the appropriate visa in advance. For a cruise group waiver, verify group entry and departure on the same ship."
       ],
       "pitfalls_or_warnings": [
         "切勿在闭环航线（如东京→上海→冲绳）下误以为可以走240小时过境免签独立下船，边检会因前后均为同一国家而拒绝过境免签入境。",
@@ -192,26 +193,23 @@
           "Beihai"
         ],
         "closed_loop_same_country_eligible_for_transit": false,
-        "current_eligible_nationalities_list": null
+        "current_eligible_nationalities_list": null,
+        "cruise_group_minimum_people": 2,
+        "cruise_group_max_stay_days": 15,
+        "cruise_group_same_ship_departure": true
       },
       "sources": [
-        {
-          "url": "https://en.nia.gov.cn/n147413/c183100/content.html",
-          "publisher": "National Immigration Administration (NIA)",
-          "tier": "S1",
-          "excerpt": "NIA expanded and optimized the visa-free transit policy to 240 hours (10 days) with cross-provincial travel permitted across 24 provincial-level regions."
-        },
-        {
-          "url": "https://www.nia.gov.cn/n897453/c1751138/content.html",
-          "publisher": "国家移民管理局",
-          "tier": "S1",
-          "excerpt": "自2025年11月5日起新增5个广东省毗邻港澳口岸为240小时过境免签入境口岸，全国适用口岸总数增至65个。"
-        },
         {
           "url": "https://us.china-embassy.gov.cn/eng/lsfw/zj/qz2021/202405/t20240515_11305184.htm",
           "publisher": "Embassy of the PRC in the United States",
           "tier": "S1",
           "excerpt": "Seven cruise ports—Dalian, Lianyungang, Wenzhou, Zhoushan, Guangzhou, Shenzhen, and Beihai—were newly added to China's visa-free transit port list alongside the 15-day cruise tour group policy."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "excerpt": "过境免签政策列57国普通护照、确定日期及行程的联程客票和指定入境口岸。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -451,35 +449,35 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "厦门国际邮轮中心（东渡）下船接驳与鼓浪屿轮渡实名购票实操",
       "title_en": "Xiamen International Cruise Center (Dongdu): Metro Line 2 Access & Gulangyu Ferry Real-Name Booking",
-      "summary_zh": "厦门国际邮轮中心（东渡码头）位于厦门岛内西侧，已建成启用新航站楼并由厦门地铁2号线“邮轮中心站”直达。该枢纽同时承担国际邮轮母港与游客日间前往鼓浪屿（三丘田码头/内厝澳码头）的核心过渡功能，邮轮旅客下船即可零跨城接驳鼓浪屿；但外籍旅客乘厦鼓轮渡须提前凭实体护照在线实名购票，且日间游客航线一般运营至傍晚约17:30，夜间游客航线切换至老城区轮渡码头2号厅发船。",
-      "summary_en": "Located on the western side of Xiamen Island and served directly by Xiamen Metro Line 2 (Cruise Center Station), the Xiamen International Cruise Center (Dongdu) operates both international cruise berths and the primary daytime tourist ferries to Gulangyu Island (Sanqiutian and Neicuo'ao wharves). Cruise visitors can transition directly to Gulangyu without crossing the city, but foreign passengers must pre-book real-name ferry tickets with their physical passport and note that daytime Dongdu departures end around 17:30 before shifting to downtown Lundu Wharf Hall 2 in the evening.",
+      "summary_zh": "东渡客运码头日间游客船前往鼓浪屿三丘田或内厝澳。旅客凭护照等有效证件实名购票，验票时票证人一致。轮渡公司列线上、窗口和自助机购票渠道，护照适用渠道先问现场。自2026年11月16日起东渡首末班7:30和17:30，厦门轮渡码头2号厅夜航17:50首班，按售票系统和现场公告核实。",
+      "summary_en": "Daytime ferries from Dongdu serve Sanqiutian and Neicuo’ao. Buy a real-name ticket with valid ID such as a passport and present matching ID at boarding. The operator lists online sales, windows and machines. Confirm passport support. Since November 16, 2026, Dongdu departures run from 07:30 to 17:30, with night departures from Lundu Hall 2 starting at 17:50. Check live schedules.",
       "applicability": {
         "who": "挂靠或始发于厦门国际邮轮中心并计划赴鼓浪屿或厦门市区1日游的旅客",
         "when": "全年适用（节假日及周末鼓浪屿船票常提前售罄）",
         "conditions": [
-          "赴鼓浪屿须提前通过官方渠道（如厦门轮渡有限公司官网或官方小程序“屿见厦门”）凭护照实名购票",
+          "凭有效证件实名购票，现场验票时票证人一致。",
           "独立离港游览须具备有效签证、单方面免签或合规过境免签资格"
         ],
         "limitations": [
-          "鼓浪屿船票按精确开航班次检票，过点作废，且旺季现场买不到当日即时票",
-          "17:30后（具体随冬/夏季时刻微调）东渡邮轮中心停止游客赴鼓浪屿发船，须改赴轮渡码头2号厅"
+          "按船票班次和现场安排乘船，旺季提前查余票。",
+          "夜间游客航线由厦门轮渡码头2号厅发船。"
         ]
       },
       "actionable_steps_zh": [
-        "靠港前数日即通过“屿见厦门”微信小程序/支付宝小程序或厦门轮渡官网，使用实体护照信息提前锁定去程班次（推荐三丘田码头，距主要景点近）。",
-        "下船过关后按标识步行至相邻的厦鼓游客候船大厅，持实体护照原件走人工核验通道检票登船。",
-        "鼓浪屿全岛禁行机动车且坡道多，返程船票20天内可灵活乘三丘田返程船，但务必至少在邮轮 All-Aboard 前90–120分钟自三丘田码头排队乘船返回东渡，避开下午15:30–17:00离岛排队长龙。",
+        "查询厦门轮渡官方售票渠道和余票，确认护照可用渠道。",
+        "入境后按标识前往游客候船厅，持购票证件检票。",
+        "核对返程票有效期及到达码头，按邮轮要求提前返船。",
         "若不去鼓浪屿，直接从地铁2号线邮轮中心站进城前往中山路、南普陀寺或沙坡尾。"
       ],
       "actionable_steps_en": [
-        "Book your Gulangyu tourist ferry days in advance via the official Xiamen Ferry portal or 'Yujian Xiamen' mini-program using your exact passport details (Sanqiutian Wharf is closest to core sights).",
-        "After clearing cruise immigration, walk to the adjacent daytime ferry hall and use your physical passport at the manual verification lane to board.",
-        "Gulangyu is car-free and hilly; queue for your return ferry from Sanqiutian back to Dongdu at least 90–120 minutes before cruise all-aboard to beat afternoon departure queues.",
+        "Check official ticket availability and confirm which sales channel accepts your passport.",
+        "After entry clearance, follow signs to the ferry hall and present the document used for booking.",
+        "Check return ticket validity and terminal. Allow enough time for cruise boarding.",
         "For mainland Xiamen sights (Zhongshan Road, Nanputuo Temple, Shapowei), board Metro Line 2 directly at Cruise Center Station."
       ],
       "pitfalls_or_warnings": [
@@ -494,9 +492,10 @@
           "Neicuo'ao Wharf (内厝澳码头)"
         ],
         "standard_roundtrip_ferry_fare_cny_from": 35,
-        "daytime_cutoff_approx": "17:30 (seasonal adjustment applies)",
+        "daytime_cutoff_approx": "17:30 from November 16, 2026, subject to live notices",
         "evening_departure_terminal": "Lundu Ferry Terminal Hall 2 (轮渡码头2号厅)",
-        "passport_required_for_ferry": true
+        "passport_required_for_ferry": null,
+        "night_first_departure_local": "17:50"
       },
       "sources": [
         {
@@ -510,6 +509,30 @@
           "publisher": "厦门轮渡有限公司官网",
           "tier": "S1",
           "excerpt": "Official ferry booking notices, Dongdu Cruise Center daytime terminal rules, and seasonal schedule updates."
+        },
+        {
+          "url": "https://xmferry.com/xwzx/zxgg/32752.htm",
+          "publisher": "厦门轮渡有限公司",
+          "excerpt": "2026年11月16日起统一东渡首末班及轮渡码头夜航首班时间。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.xmferry.com/mtjjt/ylzhxmt/hxjpj/25335.htm",
+          "publisher": "厦门轮渡有限公司",
+          "excerpt": "东渡票价公示牌列证件、实名验票与线上线下渠道。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://www.xmferry.com/mtjjt/shmldmt/mtjj/index.htm",
+          "publisher": "厦门轮渡有限公司",
+          "excerpt": "厦门轮渡码头2号厅夜间游客通道。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://m.xmferry.com/hxjpj/yk/index.htm",
+          "publisher": "厦门轮渡有限公司",
+          "excerpt": "游客航线列表列东渡往返三丘田和内厝澳票价35元起。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -529,34 +552,34 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "深圳蛇口邮轮母港（太子湾）地铁12号线直达与香港机场海天码头联运实操",
       "title_en": "Shenzhen Shekou Cruise Home Port (Prince Bay): Metro Line 12 Access & HKIA SkyPier Sea-Air Transfer",
-      "summary_zh": "深圳蛇口邮轮母港位于南山区太子湾，深圳地铁12号线“太子湾站”（A口步行约370米）直达航站楼，附近亦衔接地铁2/8号线蛇口港站。除邮轮靠泊与1日游直通南山/福田外，蛇口母港同时运营高频跨境高速客轮直达香港国际机场海天客运码头（SkyPier，航程约40分钟）及香港上环/澳门外港与氹仔码头；使用海天码头空海联运时，抵港航班旅客严禁办理香港入境手续，且须预留至少60分钟办理值船或行李直挂。",
-      "summary_en": "Located in Nanshan District's Prince Bay, Shenzhen Shekou Cruise Home Port is directly served by Shenzhen Metro Line 12 (Taiziwan Station, Exit A ~370 m walk) with nearby Line 2/8 access at Shekou Port Station. Beyond seamless subway access into Shenzhen, the terminal operates high-speed ferries (~40 min) directly to Hong Kong International Airport (HKIA) SkyPier as well as Hong Kong Sheung Wan and Macao. Passengers using HKIA SkyPier sea-air transfer must never pass through Hong Kong immigration and must observe 60-minute check-in/baggage deadlines.",
+      "summary_zh": "蛇口邮轮母港距地铁12号线太子湾站A口约370米。飞抵香港机场转蛇口快船时勿过香港入境或提取行李，前往E2办理。距开船至少60分钟到柜台，无托运行李至少30分钟。反向由蛇口赴香港机场应另核船班及航空公司条件。",
+      "summary_en": "Shekou Cruise Home Port is about 370 m from Exit A of Taiziwan Station on Line 12. Flying into HKIA for the ferry to Shekou, stay airside and go to E2 without collecting luggage. Arrive at least 60 minutes before sailing with checked luggage or 30 minutes without it. Check separate conditions for the reverse journey.",
       "applicability": {
         "who": "在深圳蛇口邮轮母港登离船的邮轮旅客，及经香港机场海天码头直转蛇口/经蛇口直飞香港机场的跨境旅客",
-        "when": "全年适用（日常船班大致分布在08:15–21:30，以当日船期为准）",
+        "when": "按实际航班及船班确认",
         "conditions": [
-          "经蛇口赴香港机场海天码头须搭乘参与海天海空联运的航空公司航班，且一般需在开船前至少60分钟到母港2楼值机柜台办理",
+          "蛇口赴香港机场的行李直挂限参与航空公司的直飞航班，先核实资格和办理时间。",
           "经香港机场抵港转蛇口客轮须为同日抵港且不得过香港入境关口，须在E2转机区提前60分钟（有托运行李）或30分钟（无托运行李）购票换登船证"
         ],
         "limitations": [
-          "一旦在香港机场误过香港入境边检并提取行李，将永久失去进入海天码头乘船的资格，只能改走陆路口岸",
-          "非参与海天联运航司的旅客无法在蛇口母港直接办理登机牌与行李直挂"
+          "抵港转船旅客通过香港入境后无法返回该转船区，须另查交通方案。",
+          "非参与航司及中转航程不适用母港该项直挂服务。"
         ]
       },
       "actionable_steps_zh": [
-        "靠港进深圳1日游：出航站楼步行约370米至地铁12号线太子湾站（支持外卡非接拍卡或乘车码），快速直达海上世界、后海、南山科技园或换乘赴福田CBD。",
-        "邮轮终到后直飞离境（蛇口→香港机场）：提前在招商蛇口邮轮母港官方渠道核查航班所属航司是否支持海天码头联运，至少提前60–90分钟至母港2楼值机柜台办托运与登船证。",
-        "飞抵香港机场后直奔蛇口登邮轮（香港机场→蛇口）：下机后按“往内地/澳门快船”指示直奔E2转机柜台，出示护照、联程行李牌与船票，切勿走向香港入境大厅。"
+        "按港口标识步行约370米往太子湾站A口乘地铁12号线。",
+        "蛇口赴香港机场时，符合条件的直飞旅客可在母港二楼办理值船及直挂，抵机场海天中转大楼后到航司柜台办理值机和领取登机牌。",
+        "飞抵香港机场转蛇口船时直接前往E2，有托运行李提前至少60分钟并出示行李牌，无托运提前至少30分钟。"
       ],
       "actionable_steps_en": [
-        "For Shenzhen city shore excursions, walk ~370 m to Taiziwan Station (Metro Line 12, accepting contactless foreign cards and transit QR codes) to reach Sea World, Houhai, or Futian.",
-        "For post-cruise flights via HKIA SkyPier (Shekou -> HKG), confirm your airline participates in SkyPier Sea-Air service on cmskchp.com and arrive at Shekou Level 2 check-in at least 60–90 minutes before ferry departure.",
-        "Arriving at HKIA to join a cruise at Shekou (HKG -> Shekou), follow 'Mainland/Macao Ferries' signs directly to Transfer Desk E2 with your baggage claim tags—never clear Hong Kong immigration."
+        "Walk about 370 m to Taiziwan Station Exit A for Line 12.",
+        "For eligible direct flights, arrange baggage transfer at Shekou Level 2. Complete airline check-in and collect the boarding pass at SkyPier.",
+        "For HKIA to Shekou, go to E2 at least 60 minutes before departure with checked bags and tags, or 30 minutes without checked bags."
       ],
       "pitfalls_or_warnings": [
         "海天码头（SkyPier）与香港上环港澳码头是两条完全不同的航线：去搭飞机买“香港国际机场（海天码头）”，去香港市区游玩买“香港上环（港澳码头）”，严禁买错。",
@@ -565,11 +588,12 @@
       "structured_facts": {
         "nearest_metro_station": "Taiziwan Station (Line 12, Exit A ~370m / 太子湾站)",
         "secondary_metro_station": "Shekou Port Station (Line 2/8 / 蛇口港站)",
-        "ferry_to_hkia_skypier_min": 40,
+        "ferry_to_hkia_skypier_min": null,
         "skypier_checkin_cutoff_with_baggage_min": 60,
         "skypier_checkin_cutoff_carryon_only_min": 30,
         "hkia_transfer_desk": "Transfer Area E2 (airside, before HK immigration)",
-        "current_ferry_fare_cny": null
+        "current_ferry_fare_cny": null,
+        "transfer_cutoff_scope": "HKIA airport arrival to ferry only"
       },
       "sources": [
         {
@@ -585,10 +609,10 @@
           "excerpt": "Official Level 2 sea-air check-in and through-baggage procedures for participating airlines departing Shekou to HKIA SkyPier."
         },
         {
-          "url": "https://www.sz.gov.cn/en_szgov/life/transport/shekou/",
-          "publisher": "Shenzhen Municipal People's Government (sz.gov.cn)",
-          "tier": "S1",
-          "excerpt": "Official transport overview for Shekou Port and Shekou Cruise Home Port connectivity."
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_12633224.html",
+          "publisher": "深圳市政府",
+          "excerpt": "太子湾站A出口步行370米至港口。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],

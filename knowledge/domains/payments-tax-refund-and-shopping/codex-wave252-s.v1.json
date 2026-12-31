@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave252-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s252.payments_tax_shopping.printed-invoice",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_printed_invoice",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "电子发票打印后还需保留原电子件吗",
+      "title_en": "Printed e-invoices and original records",
+      "summary_zh": "单位使用电子会计凭证的纸质打印件报销入账归档时，必须同时保存对应电子凭证。符合通知条件可仅用电子凭证。",
+      "summary_en": "If a unit uses a printed copy of an electronic accounting voucher, it must also keep the electronic record. Electronic-only archiving is possible under specified conditions.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "单位报销归档"
+        ],
+        "limitations": [
+          "不推定个人或境外公司报销政策"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按单位要求提交电子原件。"
+      ],
+      "actionable_steps_en": [
+        "Submit the electronic original as required by your organisation."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定个人或境外公司报销政策"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "单位报销归档",
+        "details": [
+          "打印件作为归档依据",
+          "必须同时保存电子凭证"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mof.gov.cn/zcsjtsgb/gfxwj/202003/t20200323_3583778.htm",
+          "publisher": "财政部与国家档案局",
+          "tier": "S1",
+          "excerpt": "单位使用电子会计凭证的纸质打印件报销入账归档时，必须同时保存对应电子凭证。符合通知条件可仅用电子凭证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "电子发票打印后还需保留原电子件吗",
+        "Printed e-invoices and original records"
+      ]
+    },
+    {
+      "id": "cdx_s252.payments_tax_shopping.tax-forms",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_tax_forms",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "离境退税服务码何时查发票和申请单",
+      "title_en": "Electronic departure refund records",
+      "summary_zh": "税务总局离境退税服务码支持分别查看申请单和退税物品销售发票，海关验核和代理机构审核时可扫码调取申请单。",
+      "summary_en": "The departure refund code shows the application and sales invoice separately. Customs and the refund agent can retrieve the application by scanning the code.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "使用全国离境退税服务码"
+        ],
+        "limitations": [
+          "不把发票当作申请单或退款确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看申请单是否已生成。"
+      ],
+      "actionable_steps_en": [
+        "Check that an application was issued."
+      ],
+      "pitfalls_or_warnings": [
+        "不把发票当作申请单或退款确认"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "使用全国离境退税服务码",
+        "details": [
+          "销售发票和申请单分别查看",
+          "海关可调取申请单"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102424/c5251103/content.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "税务总局离境退税服务码支持分别查看申请单和退税物品销售发票，海关验核和代理机构审核时可扫码调取申请单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "离境退税服务码何时查发票和申请单",
+        "Electronic departure refund records"
+      ]
+    }
+  ]
+}

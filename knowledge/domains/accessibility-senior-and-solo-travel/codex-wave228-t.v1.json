@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave228-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t228.accessibility_senior_solo.museum_access",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "accessible_entry",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜昌博物馆无障碍入口与免预约是否绑定",
+      "title_en": "Accessible entry at Yichang Museum",
+      "summary_zh": "湖北省文旅厅2023年中秋国庆报道记录宜昌博物馆提供无障碍进馆通道。同一报道的免预约措施限定当时节假日。",
+      "summary_en": "Hubei’s 2023 holiday report describes an accessible entrance at Yichang Museum. The waiver of advance booking was specific to that holiday period.",
+      "applicability": {
+        "who": "宜昌博物馆旅客",
+        "when": "宜昌博物馆无障碍入口与免预约是否绑定",
+        "conditions": [
+          "湖北省文旅厅2023年中秋国庆报道记录宜昌博物馆提供无障碍进馆通道"
+        ],
+        "limitations": [
+          "不能把旧假日安排延续至平日或保证全馆无障碍"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向馆方确认当前无障碍入口位置",
+        "另核参观日预约要求"
+      ],
+      "actionable_steps_en": [
+        "Confirm the accessible entrance with the museum",
+        "Check booking requirements for your date separately"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把旧假日安排延续至平日或保证全馆无障碍"
+      ],
+      "structured_facts": {
+        "scope": "湖北省文旅厅2023年中秋国庆报道记录宜昌博物馆提供无障碍进馆通道",
+        "rule": "同一报道的免预约措施限定当时节假日",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/bmdt/xydt/202310/t20231007_4878799.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "湖北省文旅厅2023年中秋国庆报道记录宜昌博物馆提供无障碍进馆通道。同一报道的免预约措施限定当时节假日。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "宜昌博物馆",
+        "无障碍通道",
+        "Yichang Museum"
+      ]
+    }
+  ]
+}

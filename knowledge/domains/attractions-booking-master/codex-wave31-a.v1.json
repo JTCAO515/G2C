@@ -1,0 +1,846 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave31-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a32.booking_rules.plan-days",
+      "domain": "booking_rules",
+      "subtopic": "plan-days",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
+      "update_cadence": "event_driven",
+      "title_zh": "北京市规划展览馆 元旦开放日",
+      "title_en": "New Year opening days at Beijing Planning Exhibition Hall",
+      "summary_zh": "2027年1月1日至3日正常开放。周五至周日均在公告内，具体时段另查。",
+      "summary_en": "The hall opens normally from 1 to 3 January 2027. All three days from Friday to Sunday are included. Confirm hours separately.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "元旦开放日",
+        "conditions": [
+          "北京市规划展览馆 元旦开放日"
+        ],
+        "limitations": [
+          "公告未列预约或夜场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "2027年1月1日至3日正常开放。",
+        "周五至周日均在公告内，具体时段另查。"
+      ],
+      "actionable_steps_en": [
+        "The hall opens normally from 1 to 3 January 2027.",
+        "All three days from Friday to Sunday are included. Confirm hours separately."
+      ],
+      "pitfalls_or_warnings": [
+        "公告未列预约或夜场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京市规划展览馆",
+        "venue_en": "Beijing Planning Exhibition Hall",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京市规划展览馆 元旦开放日",
+        "notice_date": "2026-12-29",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-29",
+            "page_date": "2026-12-28"
+          }
+        ],
+        "effective_from": "2027-01-01",
+        "effective_through": "2027-01-03"
+      },
+      "sources": [
+        {
+          "url": "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202612/t20261228_5023479.html",
+          "publisher": "北京市规划展览馆",
+          "tier": "S1",
+          "excerpt": "元旦放假期间，北京市规划展览馆正常开放"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京市规划展览馆",
+        "Beijing Planning Exhibition Hall"
+      ]
+    },
+    {
+      "id": "cdx_a32.booking_rules.bus-days",
+      "domain": "booking_rules",
+      "subtopic": "bus-days",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
+      "update_cadence": "event_driven",
+      "title_zh": "北京公交馆 元旦闭馆及讲解",
+      "title_en": "New Year closures and talks at Beijing Public Transport Museum",
+      "summary_zh": "北京公交馆2027年1月1日、2日闭馆。1月3日9:00至11:30、13:00至16:00开放，11:00和15:30停止入馆；公众讲解9:30和13:30。",
+      "summary_en": "Beijing Public Transport Museum closes on 1 and 2 January 2027. On 3 January it opens 09:00–11:30 and 13:00–16:00, with last admission at 11:00 and 15:30. Public tours start at 09:30 and 13:30.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "元旦闭馆及讲解",
+        "conditions": [
+          "北京公交馆 元旦闭馆及讲解"
+        ],
+        "limitations": [
+          "不保证外语服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "2027年1月1日和2日闭馆，3日正常开放。",
+        "开放日列9:30和13:30公众讲解。"
+      ],
+      "actionable_steps_en": [
+        "Closed on 1 and 2 January 2027, open on 3 January.",
+        "Public tours are listed for 09:30 and 13:30 on the open day."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证外语服务。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京公交馆",
+        "venue_en": "Beijing Public Transport Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京公交馆 元旦闭馆及讲解",
+        "notice_date": "2026-12-24",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-24",
+            "page_date": "2026-12-25"
+          }
+        ],
+        "effective_from": "2027-01-01",
+        "effective_through": "2027-01-03",
+        "verified_date_window": {
+          "event_from": "2027-01-01",
+          "event_through": "2027-01-03",
+          "status_as_of_2026_12_30": "future"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261225_5016670.html",
+          "publisher": "北京公交集团",
+          "tier": "S1",
+          "excerpt": "2027年1月3日正常开放；2027年1月1日、1月2日闭馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京公交馆",
+        "Beijing Public Transport Museum"
+      ]
+    },
+    {
+      "id": "cdx_a32.booking_rules.creek-final",
+      "domain": "booking_rules",
+      "subtopic": "creek-final",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-04",
+      "update_cadence": "event_driven",
+      "title_zh": "苏州河工业文明展示馆 何以中国展末日",
+      "title_en": "Last day of the exhibition at Suzhou Creek Industrial Heritage Gallery",
+      "summary_zh": "何以中国展期至2027年1月3日，16时停止入场。周一闭馆，前往光复西路2690号。",
+      "summary_en": "The exhibition ends on 3 January 2027 with last entry at 16:00. Closed Mondays. Visit 2690 Guangfu West Road.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "何以中国展末日",
+        "conditions": [
+          "苏州河工业文明展示馆 何以中国展末日"
+        ],
+        "limitations": [
+          "不推断特展延长。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "何以中国展期至2027年1月3日，16时停止入场。",
+        "周一闭馆，前往光复西路2690号。"
+      ],
+      "actionable_steps_en": [
+        "The exhibition ends on 3 January 2027 with last entry at 16:00.",
+        "Closed Mondays. Visit 2690 Guangfu West Road."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断特展延长。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州河工业文明展示馆",
+        "venue_en": "Suzhou Creek Industrial Heritage Gallery",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏州河工业文明展示馆 何以中国展末日",
+        "notice_date": "2026-12-10",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-10",
+            "page_date": "2026-12-10"
+          }
+        ],
+        "effective_from": null,
+        "effective_through": "2027-01-03"
+      },
+      "sources": [
+        {
+          "url": "https://www.shpt.gov.cn/bm-ms/20261210/975087.html",
+          "publisher": "上海市普陀区人民政府",
+          "tier": "S1",
+          "excerpt": "即日起-2027年1月3日（周一闭馆，16:00停止入场）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州河工业文明展示馆",
+        "Suzhou Creek Industrial Heritage Gallery"
+      ]
+    },
+    {
+      "id": "cdx_a32.booking_rules.han-week",
+      "domain": "booking_rules",
+      "subtopic": "han-week",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京韩美林艺术馆 周一例外及免费预约",
+      "title_en": "Monday exceptions and booking at Han Meilin Art Museum",
+      "summary_zh": "平时周一闭馆，法定节假日除外，16:30停止入馆。免费参观需在北京韩美林艺术馆小程序个人预约。",
+      "summary_en": "Ordinary Mondays are closed except statutory holidays. Last entry is 16:30. Reserve a free visit in the museum’s WeChat mini app.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "周一例外及免费预约",
+        "conditions": [
+          "北京韩美林艺术馆 周一例外及免费预约"
+        ],
+        "limitations": [
+          "以特殊公告为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "平时周一闭馆，法定节假日除外，16:30停止入馆。",
+        "免费参观需在北京韩美林艺术馆小程序个人预约。"
+      ],
+      "actionable_steps_en": [
+        "Ordinary Mondays are closed except statutory holidays. Last entry is 16:30.",
+        "Reserve a free visit in the museum’s WeChat mini app."
+      ],
+      "pitfalls_or_warnings": [
+        "以特殊公告为准。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京韩美林艺术馆",
+        "venue_en": "Han Meilin Art Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京韩美林艺术馆 周一例外及免费预约",
+        "notice_date": "2026-12-25",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-25",
+            "page_date": "2026-12-25"
+          }
+        ],
+        "free": true,
+        "advance": true
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261225_5017696.html",
+          "publisher": "文旅北京",
+          "tier": "S1",
+          "excerpt": "16:30停止入馆，逢星期一闭馆，法定节假日除外"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京韩美林艺术馆",
+        "Han Meilin Art Museum"
+      ]
+    },
+    {
+      "id": "cdx_a32.booking_rules.datong-no-show",
+      "domain": "booking_rules",
+      "subtopic": "datong-no-show",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大同市博物馆总馆 失约累计规则",
+      "title_en": "Missed reservations at Datong Museum",
+      "summary_zh": "同账号30天内八次预约未到且未按时退票，触发限制。系统限制预约180天，不能前往时及时退票。",
+      "summary_en": "Eight missed bookings without timely cancellation in 30 days trigger a restriction on that account. The booking block lasts 180 days. Cancel promptly if unable to attend.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "失约累计规则",
+        "conditions": [
+          "大同市博物馆总馆 失约累计规则"
+        ],
+        "limitations": [
+          "不推断具体退票截止时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "同账号30天内八次预约未到且未按时退票，触发限制。",
+        "系统限制预约180天，不能前往时及时退票。"
+      ],
+      "actionable_steps_en": [
+        "Eight missed bookings without timely cancellation in 30 days trigger a restriction on that account.",
+        "The booking block lasts 180 days. Cancel promptly if unable to attend."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断具体退票截止时间。"
+      ],
+      "structured_facts": {
+        "venue_zh": "大同市博物馆总馆",
+        "venue_en": "Datong Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "大同市博物馆总馆 失约累计规则",
+        "notice_date": "2024-08-28",
+        "source_dates": [
+          {
+            "notice_date": "2024-08-28",
+            "page_date": "2024-08-30"
+          }
+        ],
+        "days": 30,
+        "missed": 8,
+        "block": 180
+      },
+      "sources": [
+        {
+          "url": "https://www.pingcheng.gov.cn/pcqrmzfz/zfrxzcwj/202408/3b1efe27fc824d9990110e56d995da05.shtml",
+          "publisher": "大同市博物馆",
+          "tier": "S1",
+          "excerpt": "同一账号30天内8次预约但未履约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "大同市博物馆总馆",
+        "Datong Museum"
+      ]
+    },
+    {
+      "id": "cdx_a32.booking_rules.datong-branch",
+      "domain": "booking_rules",
+      "subtopic": "datong-branch",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大同市博物馆分馆临时限流",
+      "title_en": "Branch capacity notices at Datong Museum",
+      "summary_zh": "梁思成纪念馆和北朝博物馆等列明的分馆免预约，现场核有效证件。达当日最大承载量七成时发提示，必要时限流。",
+      "summary_en": "Listed branches including Liang Sicheng Memorial and Northern Dynasties Museum check ID without advance booking. Notices appear at 70% of daily capacity, with restrictions as needed.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "分馆临时限流",
+        "conditions": [
+          "梁思成纪念馆等列明分馆"
+        ],
+        "limitations": [
+          "总馆仍须预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "梁思成纪念馆和北朝博物馆等列明的分馆免预约，现场核有效证件。",
+        "达当日最大承载量七成时发提示，必要时限流。"
+      ],
+      "actionable_steps_en": [
+        "Listed branches including Liang Sicheng Memorial and Northern Dynasties Museum check ID without advance booking.",
+        "Notices appear at 70% of daily capacity, with restrictions as needed."
+      ],
+      "pitfalls_or_warnings": [
+        "总馆仍须预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "梁思成纪念馆",
+        "venue_en": "Liang Sicheng Memorial Hall",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "大同市博物馆分馆临时限流",
+        "notice_date": "2024-08-28",
+        "source_dates": [
+          {
+            "notice_date": "2024-08-28",
+            "page_date": "2024-08-30"
+          }
+        ],
+        "notice_pct": 70
+      },
+      "sources": [
+        {
+          "url": "https://www.pingcheng.gov.cn/pcqrmzfz/zfrxzcwj/202408/3b1efe27fc824d9990110e56d995da05.shtml",
+          "publisher": "大同市博物馆",
+          "tier": "S1",
+          "excerpt": "当馆内参观人数达到当日最大承载量70％时"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "大同市博物馆总馆",
+        "Datong Museum"
+      ]
+    },
+    {
+      "id": "cdx_a32.booking_rules.guide-cancel",
+      "domain": "booking_rules",
+      "subtopic": "guide-cancel",
+      "cities": [
+        "bozhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "博州博物馆 讲解取消与人数变化",
+      "title_en": "Cancelling group tours at Bortala Museum",
+      "summary_zh": "取消讲解请提前电话告知。人数增减超过10%也应提前说明，以免影响入馆。",
+      "summary_en": "Call ahead to cancel a guided visit. Report changes greater than 10% ahead to avoid access problems.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "讲解取消与人数变化",
+        "conditions": [
+          "博州博物馆 讲解取消与人数变化"
+        ],
+        "limitations": [
+          "未列罚期或具体时限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "取消讲解请提前电话告知。",
+        "人数增减超过10%也应提前说明，以免影响入馆。"
+      ],
+      "actionable_steps_en": [
+        "Call ahead to cancel a guided visit.",
+        "Report changes greater than 10% ahead to avoid access problems."
+      ],
+      "pitfalls_or_warnings": [
+        "未列罚期或具体时限。"
+      ],
+      "structured_facts": {
+        "venue_zh": "博州博物馆",
+        "venue_en": "Bortala Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "博州博物馆 讲解取消与人数变化",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "change_pct": 10
+      },
+      "sources": [
+        {
+          "url": "https://www.xjboz.gov.cn/xjboz/c125981/202508/07cac52c69f44d318882200f8da5cbd9.shtml",
+          "publisher": "博尔塔拉蒙古自治州人民政府",
+          "tier": "S1",
+          "excerpt": "如需取消预约，请提前致电告知"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "博州博物馆",
+        "Bortala Museum"
+      ]
+    },
+    {
+      "id": "cdx_a32.booking_rules.fireboat-holiday",
+      "domain": "booking_rules",
+      "subtopic": "fireboat-holiday",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "葛量洪号灭火轮展览馆 春节前后开放",
+      "title_en": "Lunar New Year visits at Fireboat Alexander Grantham Exhibition Gallery",
+      "summary_zh": "农历除夕10时至17时开放，初一初二闭馆。普通周二休馆，公众假期除外。",
+      "summary_en": "Lunar New Year’s Eve hours are 10:00–17:00. Days one and two are closed. Ordinary Tuesdays are closed except public holidays.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "春节前后开放",
+        "conditions": [
+          "葛量洪号灭火轮展览馆 春节前后开放"
+        ],
+        "limitations": [
+          "另查当日临时公告。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "农历除夕10时至17时开放，初一初二闭馆。",
+        "普通周二休馆，公众假期除外。"
+      ],
+      "actionable_steps_en": [
+        "Lunar New Year’s Eve hours are 10:00–17:00. Days one and two are closed.",
+        "Ordinary Tuesdays are closed except public holidays."
+      ],
+      "pitfalls_or_warnings": [
+        "另查当日临时公告。"
+      ],
+      "structured_facts": {
+        "venue_zh": "葛量洪号灭火轮展览馆",
+        "venue_en": "Fireboat Alexander Grantham Exhibition Gallery",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "葛量洪号灭火轮展览馆 春节前后开放",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "eve_close": "17:00",
+        "closed": [
+          1,
+          2
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://hk.history.museum/en/web/mh/about-us/fireboat-alexander-grantham-exhibition-gallery.html",
+          "publisher": "香港历史博物馆",
+          "tier": "S1",
+          "excerpt": "Christmas Eve and Chinese New Year's Eve: 10am - 5pm"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "葛量洪号灭火轮展览馆",
+        "Fireboat Alexander Grantham Exhibition Gallery"
+      ]
+    },
+    {
+      "id": "cdx_a32.booking_rules.group-no-show",
+      "domain": "booking_rules",
+      "subtopic": "group-no-show",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天文馆 团队取消预约",
+      "title_en": "Group cancellations at Beijing Planetarium",
+      "summary_zh": "团体取消须至少提前一天电话告知。累计爽约三次，90天内无法预约。",
+      "summary_en": "Cancel group visits by phone at least one day in advance. Three missed bookings lead to a 90-day block.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "团队取消预约",
+        "conditions": [
+          "北京天文馆 团队取消预约"
+        ],
+        "limitations": [
+          "不套用个人剧场退票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "团体取消须至少提前一天电话告知。",
+        "累计爽约三次，90天内无法预约。"
+      ],
+      "actionable_steps_en": [
+        "Cancel group visits by phone at least one day in advance.",
+        "Three missed bookings lead to a 90-day block."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用个人剧场退票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京天文馆",
+        "venue_en": "Beijing Planetarium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京天文馆 团队取消预约",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          }
+        ],
+        "lead_days": 1,
+        "block": 90
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/xwzx/gndt/4028c1369dd5b6c5019dd807c1260019.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "如需取消预约，请至少提前1天电话告知"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京天文馆",
+        "Beijing Planetarium"
+      ]
+    },
+    {
+      "id": "cdx_a32.booking_rules.zhenghong-week",
+      "domain": "booking_rules",
+      "subtopic": "zhenghong-week",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "正弘博物馆 周末与节假日",
+      "title_en": "Weekend and holiday closures at Zhenghong Museum",
+      "summary_zh": "普通周二至周六9至16时开放。节假日闭馆，周日也不在开放日内。",
+      "summary_en": "Ordinary Tuesday through Saturday hours are 09:00–16:00. Public holidays are closed and Sundays fall outside the schedule.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "周末与节假日",
+        "conditions": [
+          "正弘博物馆 周末与节假日"
+        ],
+        "limitations": [
+          "不推断节假日补开。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通周二至周六9至16时开放。",
+        "节假日闭馆，周日也不在开放日内。"
+      ],
+      "actionable_steps_en": [
+        "Ordinary Tuesday through Saturday hours are 09:00–16:00.",
+        "Public holidays are closed and Sundays fall outside the schedule."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断节假日补开。"
+      ],
+      "structured_facts": {
+        "venue_zh": "正弘博物馆",
+        "venue_en": "Zhenghong Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "正弘博物馆 周末与节假日",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          }
+        ],
+        "sunday": false,
+        "holiday": false
+      },
+      "sources": [
+        {
+          "url": "https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml",
+          "publisher": "郑州市文物局",
+          "tier": "S1",
+          "excerpt": "周二至周六开放9:00-16:00，节假日闭馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "正弘博物馆",
+        "Zhenghong Museum"
+      ]
+    },
+    {
+      "id": "cdx_a32.booking_rules.observatory-week",
+      "domain": "booking_rules",
+      "subtopic": "observatory-week",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "古观象台 周二与节日例外",
+      "title_en": "Tuesday holiday exception at Beijing Ancient Observatory",
+      "summary_zh": "古观象台普通周二闭馆，国家法定节假日除外。通常9时至16:30开放，16时停止入馆。",
+      "summary_en": "The observatory closes on ordinary Tuesdays except statutory holidays. Regular hours are 09:00–16:30 with last entry at 16:00.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "周二与节日例外",
+        "conditions": [
+          "古观象台 周二与节日例外"
+        ],
+        "limitations": [
+          "节日另核时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "古观象台普通周二闭馆，国家法定节假日除外。",
+        "通常9时至16:30开放，16时停止入馆。"
+      ],
+      "actionable_steps_en": [
+        "The observatory closes on ordinary Tuesdays except statutory holidays.",
+        "Regular hours are 09:00–16:30 with last entry at 16:00."
+      ],
+      "pitfalls_or_warnings": [
+        "节日另核时段。"
+      ],
+      "structured_facts": {
+        "venue_zh": "古观象台",
+        "venue_en": "Beijing Ancient Observatory",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "古观象台 周二与节日例外",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          }
+        ],
+        "closed": "Tuesday",
+        "last_entry": "16:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/xwzx/gndt/4028c1369dd5b6c5019dd807c1260019.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "周二例行闭馆（国家法定节假日除外）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "古观象台",
+        "Beijing Ancient Observatory"
+      ]
+    },
+    {
+      "id": "cdx_a32.booking_rules.tianhou-week",
+      "domain": "booking_rules",
+      "subtopic": "tianhou-week",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天后博物馆 周一民俗例外",
+      "title_en": "Monday festival exceptions at Tianhou Museum",
+      "summary_zh": "赤湾天后博物馆周一闭馆，重大法定节假日、传统民俗节庆及初一、十五、十六除外。初一及十五列8时至16时，特殊情况另查。",
+      "summary_en": "Monday closures exclude major statutory holidays, folk festivals and lunar days one, fifteen and sixteen. Days one and fifteen list 08:00–16:00. Check special notices.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "周一民俗例外",
+        "conditions": [
+          "天后博物馆 周一民俗例外"
+        ],
+        "limitations": [
+          "不套用南山主馆夜间时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "赤湾天后博物馆周一闭馆，重大法定节假日、传统民俗节庆及初一、十五、十六除外。",
+        "初一及十五列8时至16时，特殊情况另查。"
+      ],
+      "actionable_steps_en": [
+        "Monday closures exclude major statutory holidays, folk festivals and lunar days one, fifteen and sixteen.",
+        "Days one and fifteen list 08:00–16:00. Check special notices."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用南山主馆夜间时段。"
+      ],
+      "structured_facts": {
+        "venue_zh": "天后博物馆",
+        "venue_en": "Tianhou Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "天后博物馆 周一民俗例外",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "exceptions": [
+          1,
+          15,
+          16
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.szns.gov.cn/mlns/whns/whcg/content/post_12588499.html",
+          "publisher": "深圳市南山区人民政府",
+          "tier": "S1",
+          "excerpt": "逢周一闭馆（国家法定重大节假日及传统民俗节庆、初一、十五、十六除外）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "天后博物馆",
+        "Tianhou Museum"
+      ]
+    }
+  ]
+}

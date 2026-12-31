@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave38-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s39.payments_tax_shopping.nikon-seal",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康报告后密封要求",
+      "title_en": "Nikon seal after inspection",
+      "summary_zh": "尼康检查报告退换流程要求密封包装及白色贴纸完整。贴纸注明开封后无法退换，先联系购买方。",
+      "summary_en": "For Nikon’s inspection-report return process, leave the package and white sticker sealed. The sticker states that opening prevents a return or exchange. Contact the seller first.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "购机15天内开具检查报告且已密封"
+        ],
+        "limitations": [
+          "不承诺已开封仍能退换"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留报告",
+        "核购买方流程"
+      ],
+      "actionable_steps_en": [
+        "Keep the report",
+        "Ask the seller"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺已开封仍能退换"
+      ],
+      "structured_facts": {
+        "scope": "购机15天内开具检查报告且已密封",
+        "details": [
+          "保留器材密封包装和白色贴纸完好",
+          "联系购买方办理退换"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/customer_services/report.page",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "保留器材密封包装和白色贴纸完好。联系购买方办理退换。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康报告后密封要求",
+        "Nikon seal after inspection"
+      ]
+    },
+    {
+      "id": "cdx_s39.payments_tax_shopping.nikon-clean",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "beijing",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州北京直营清洁交接",
+      "title_en": "Nikon cleaning handover",
+      "summary_zh": "现场清洁包括机身或镜头外观和机身传感器。送机、付款及取机均需到店。",
+      "summary_en": "On-site work covers exterior and sensor cleaning. Drop-off, payment and collection are in person.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "广州正佳与北京三里屯直营店现场清洁"
+        ],
+        "limitations": [
+          "节假日及维修项目另核"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京、广州现场清洁列周三和周日10:00至18:00。",
+        "节假日或临时调整先问门店。"
+      ],
+      "actionable_steps_en": [
+        "Beijing and Guangzhou list on-site cleaning on Wednesdays and Sundays from 10:00 to 18:00.",
+        "Confirm holiday or temporary changes with the store."
+      ],
+      "pitfalls_or_warnings": [
+        "节假日及维修项目另核"
+      ],
+      "structured_facts": {
+        "scope": "广州正佳与北京三里屯直营店现场清洁",
+        "details": [
+          "现场清洁包括机身或镜头外观和机身传感器",
+          "送机、付款及取机均需到店"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/corporate_news/2024/Q4.tag/news/1663.dcr",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "现场清洁包括机身或镜头外观和机身传感器。送机、付款及取机均需到店。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "广州北京直营清洁交接",
+        "Nikon cleaning handover"
+      ]
+    },
+    {
+      "id": "cdx_s39.payments_tax_shopping.nikon-other",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康其他保养转送",
+      "title_en": "Other Nikon maintenance",
+      "summary_zh": "现场服务列外观和传感器清洁。其他保养可由直营店接机送上海售后总部。",
+      "summary_en": "Only exterior and sensor cleaning are listed on site. Other maintenance can be forwarded to Shanghai headquarters.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "直营店现场清洁之外的保养"
+        ],
+        "limitations": [
+          "不保证当天完成"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核项目",
+        "问预计取机方式"
+      ],
+      "actionable_steps_en": [
+        "Confirm the work",
+        "Ask about collection"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当天完成"
+      ],
+      "structured_facts": {
+        "scope": "直营店现场清洁之外的保养",
+        "details": [
+          "现场服务列外观和传感器清洁",
+          "其他保养可由直营店接机送上海售后总部"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/corporate_news/2024/Q4.tag/news/1663.dcr",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "现场服务列外观和传感器清洁。其他保养可由直营店接机送上海售后总部。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康其他保养转送",
+        "Other Nikon maintenance"
+      ]
+    },
+    {
+      "id": "cdx_s39.payments_tax_shopping.nikon-hk",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港澳尼康机身在大陆送修",
+      "title_en": "Nikon Hong Kong and Macau purchases",
+      "summary_zh": "三地联保适用购机后一年内。港澳购机希望在大陆保修须先登记。",
+      "summary_en": "Three-region warranty runs for one year. Register first for mainland service on Hong Kong or Macau purchases.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "港澳特约经销商购买的尼康数码相机行货"
+        ],
+        "limitations": [
+          "不适用其他地区版本"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核购机渠道",
+        "确认登记状态"
+      ],
+      "actionable_steps_en": [
+        "Check seller eligibility",
+        "Confirm registration"
+      ],
+      "pitfalls_or_warnings": [
+        "不适用其他地区版本"
+      ],
+      "structured_facts": {
+        "scope": "港澳特约经销商购买的尼康数码相机行货",
+        "details": [
+          "三地联保适用购机后一年内",
+          "港澳购机希望在大陆保修须先登记"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "三地联保适用购机后一年内。港澳购机希望在大陆保修须先登记。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "港澳尼康机身在大陆送修",
+        "Nikon Hong Kong and Macau purchases"
+      ]
+    },
+    {
+      "id": "cdx_s39.payments_tax_shopping.nikon-kit",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康套机延保分件",
+      "title_en": "Nikon kit warranty extension",
+      "summary_zh": "套机机身和镜头分别申请超值延保。通过尼康售后服务通选择可申请机型。",
+      "summary_en": "Apply separately for the body and kit lens. Use the Nikon service mini app to check each eligible model.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "大陆指定全新机型在标准保修期内"
+        ],
+        "limitations": [
+          "限个人及家庭日常自用，职业摄影、商业用途等不适用。机身和镜头均需分别核实资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核购买日期",
+        "分件查资格"
+      ],
+      "actionable_steps_en": [
+        "Check purchase date",
+        "Verify both items"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证某款适用"
+      ],
+      "structured_facts": {
+        "scope": "大陆指定全新机型在标准保修期内",
+        "details": [
+          "套机机身和镜头分别申请超值延保",
+          "通过尼康售后服务通选择可申请机型"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "套机机身和镜头分别申请超值延保。通过尼康售后服务通选择可申请机型。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康套机延保分件",
+        "Nikon kit warranty extension"
+      ]
+    },
+    {
+      "id": "cdx_s39.payments_tax_shopping.nikon-part",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康拆检后放弃维修",
+      "title_en": "Declining a Nikon repair after inspection",
+      "summary_zh": "要求返还时网点会组装后返还。受损程度等因素可能使器材无法恢复拆机前状态。",
+      "summary_en": "The centre reassembles the item before return. Existing damage may prevent restoration to its prior condition.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "网点已拆机检查"
+        ],
+        "limitations": [
+          "不承诺恢复原状"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核当前状态",
+        "确认回寄条件"
+      ],
+      "actionable_steps_en": [
+        "Confirm condition",
+        "Check return arrangements"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺恢复原状"
+      ],
+      "structured_facts": {
+        "scope": "网点已拆机检查",
+        "details": [
+          "要求返还时网点会组装后返还",
+          "受损程度等因素可能使器材无法恢复拆机前状态"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "要求返还时网点会组装后返还。受损程度等因素可能使器材无法恢复拆机前状态。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康拆检后放弃维修",
+        "Declining a Nikon repair after inspection"
+      ]
+    },
+    {
+      "id": "cdx_s39.payments_tax_shopping.nikon-substitute",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康维修缺件通知",
+      "title_en": "Nikon substitute parts",
+      "summary_zh": "缺货时网点可能使用代用零件。使用前应告知客户。",
+      "summary_en": "The centre may use substitute parts if stock is unavailable. It must notify the customer beforehand.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "维修时零部件缺货"
+        ],
+        "limitations": [
+          "不保证原型号零件库存"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核原件供应",
+        "请网点说明替代品"
+      ],
+      "actionable_steps_en": [
+        "Check availability",
+        "Ask about substitutes"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证原型号零件库存"
+      ],
+      "structured_facts": {
+        "scope": "维修时零部件缺货",
+        "details": [
+          "缺货时网点可能使用代用零件",
+          "使用前应告知客户"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy",
+          "publisher": "尼康中国",
+          "tier": "S1",
+          "excerpt": "缺货时网点可能使用代用零件。使用前应告知客户。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "尼康维修缺件通知",
+        "Nikon substitute parts"
+      ]
+    },
+    {
+      "id": "cdx_s39.payments_tax_shopping.post-envelope",
+      "domain": "payments_tax_shopping",
+      "subtopic": "post_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "邮资封是否另贴邮票",
+      "title_en": "Prepaid envelope postage",
+      "summary_zh": "邮资封右上角印有邮资图。面值足够支付该次邮资时无需另贴邮票。",
+      "summary_en": "A prepaid envelope has a postage imprint at top right. No extra stamp is needed if its value covers the mailing.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "购买邮资信封寄信"
+        ],
+        "limitations": [
+          "不推断国际邮资足额"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查面值",
+        "请柜台核目的地邮资"
+      ],
+      "actionable_steps_en": [
+        "Read the value",
+        "Check the required postage"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断国际邮资足额"
+      ],
+      "structured_facts": {
+        "scope": "购买邮资信封寄信",
+        "details": [
+          "邮资封右上角印有邮资图",
+          "面值足够支付该次邮资时无需另贴邮票"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinapost.com.cn/sh/folder/1809/60061-1.htm",
+          "publisher": "上海邮政分公司",
+          "tier": "S1",
+          "excerpt": "邮资封右上角印有邮资图。面值足够支付该次邮资时无需另贴邮票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "邮资封是否另贴邮票",
+        "Prepaid envelope postage"
+      ]
+    },
+    {
+      "id": "cdx_s39.payments_tax_shopping.post-card",
+      "domain": "payments_tax_shopping",
+      "subtopic": "post_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "明信片邮资图和贴票框",
+      "title_en": "Postcard stamp boxes",
+      "summary_zh": "正面可能印邮资图或仅有贴邮票位置线框。正面还留有收寄双方姓名和地址格式。",
+      "summary_en": "The front may have prepaid postage or just a stamp box. It also provides space for sender and recipient details.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "购买普通明信片"
+        ],
+        "limitations": [
+          "纪念戳不能直接当作足额邮资"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核是否有面值",
+        "问柜台是否需补邮资"
+      ],
+      "actionable_steps_en": [
+        "Check for a value",
+        "Ask about extra postage"
+      ],
+      "pitfalls_or_warnings": [
+        "纪念戳不能直接当作足额邮资"
+      ],
+      "structured_facts": {
+        "scope": "购买普通明信片",
+        "details": [
+          "正面可能印邮资图或仅有贴邮票位置线框",
+          "正面还留有收寄双方姓名和地址格式"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinapost.com.cn/sh/folder/1809/60061-1.htm",
+          "publisher": "上海邮政分公司",
+          "tier": "S1",
+          "excerpt": "正面可能印邮资图或仅有贴邮票位置线框。正面还留有收寄双方姓名和地址格式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "明信片邮资图和贴票框",
+        "Postcard stamp boxes"
+      ]
+    },
+    {
+      "id": "cdx_s39.payments_tax_shopping.post-maritime",
+      "domain": "payments_tax_shopping",
+      "subtopic": "post_service",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海航海机戳系列",
+      "title_en": "Shanghai maritime postmarks",
+      "summary_zh": "这一系列共24枚，每枚对应节气与航海元素。戳面含邮资、时间和编号等信息。",
+      "summary_en": "The series has 24 designs matching solar terms with maritime themes. Each imprint includes postage, time and number.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "2026年2月4日至2027年1月20日"
+        ],
+        "limitations": [
+          "不保证旧戳可补盖"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核当期图样",
+        "问现场加盖条件"
+      ],
+      "actionable_steps_en": [
+        "Check the design",
+        "Ask about stamping"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证旧戳可补盖"
+      ],
+      "structured_facts": {
+        "scope": "2026年2月4日至2027年1月20日",
+        "details": [
+          "这一系列共24枚，每枚对应节气与航海元素",
+          "戳面含邮资、时间和编号等信息"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinapost.com.cn/sh/report/2603/3814-1.htm",
+          "publisher": "上海邮政分公司",
+          "tier": "S1",
+          "excerpt": "这一系列共24枚，每枚对应节气与航海元素。戳面含邮资、时间和编号等信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "上海航海机戳系列",
+        "Shanghai maritime postmarks"
+      ]
+    }
+  ]
+}

@@ -91,16 +91,16 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
       "title_zh": "公立医院体检空腹、饮食清淡及憋尿项目行政准备清单",
       "title_en": "Public Hospital Checkup Administrative Prep: Fasting Windows, Diet & Bladder-Filling Notices",
-      "summary_zh": "根据北京协和医院、香港大学深圳医院等公立三甲医院体检中心官方须知，常规体检中涉及抽血及上腹部超声等项目通常要求在上午空腹完成（一般禁食至少6至12小时，具体小时数严格以预约医院发出的《体检须知》为准），体检前数日宜清淡饮食并避免饮酒；部分下腹/泌尿或盆腔超声项目则需在完成空腹项目后饮水憋尿。",
-      "summary_en": "Per official checkup center instructions published by Grade-A Tertiary hospitals (including PUMCH and HKU-SZH), morning blood draws and upper-abdominal ultrasound exams generally require fasting (commonly 6 to 12 hours depending on the hospital's specific written notice) and avoiding alcohol or heavy meals beforehand. Pelvic/urinary ultrasound items typically require drinking water to fill the bladder after fasting items are finished.",
+      "summary_zh": "按本人预约医院及项目的正式体检须知确认饮食、饮水和检查顺序。香港大学深圳医院列抽血和空腹彩超禁食6小时，碳13呼气试验禁食禁水2小时。不同医院和项目须分别确认。",
+      "summary_en": "Check your own hospital’s instructions for food, water and test order. HKU-Shenzhen Hospital lists six hours without food for blood draws and fasting ultrasound and two hours without food or water for the carbon-13 breath test. Confirm the requirements for each appointment.",
       "applicability": {
         "who": "已预约中国公立医院常规体检的境内外访客",
-        "when": "体检前 1-3 天及体检当日早晨",
+        "when": "预约后至体检当天，按医院须知提前准备",
         "conditions": [
           "具体禁食与禁水起止小时数、呼吸试验准备要求等，必须以本人预约医院签发的正式书面/电子《体检须知》为准"
         ],
@@ -109,15 +109,15 @@
         ]
       },
       "actionable_steps_zh": [
-        "在体检前 1-3 天仔细阅读医院预约确认页或短信附带的官方《体检须知》，核对空腹禁食/禁水时间点（如香港大学深圳医院公开须知要求抽血与空腹彩超禁食6小时以上）。",
-        "体检前晚避免饮酒与油腻宵夜，保证正常作息；体检当日早晨按院方导检顺序先完成空腹抽血、上腹部超声等项目。",
-        "若包含需要膀胱充盈（憋尿）的下腹/泌尿或盆腔超声，待空腹项目全部结束后再按现场护士指引饮水或进食。",
+        "核对本人项目的禁食、禁水时间和专项准备。",
+        "港大深圳医院要求体检前3天清淡饮食，避免大量饮酒，检查次序按现场指引。",
+        "需膀胱充盈的项目应向医护确认何时饮水及与空腹项目如何衔接。",
         "若有日常规律处方用药或既往慢性病史，务必在体检前主动向院方医护人员书面或口头说明，严格遵从执业医师当面指导。"
       ],
       "actionable_steps_en": [
-        "Read the exact official checkup notice issued with your booking 1-3 days ahead to confirm the required fasting window (e.g., HKU-SZH's published notice requires fasting for at least 6 hours before blood draws and fasting abdominal ultrasound).",
-        "Avoid alcohol and heavy late-night meals the evening before, and complete fasting lab draws and upper-abdominal ultrasound first upon morning check-in.",
-        "If your package includes urinary or pelvic ultrasound requiring a full bladder, wait until staff confirm fasting tests are done before drinking water or eating.",
+        "Confirm the food and water restrictions and any special preparation for each test.",
+        "HKU-Shenzhen Hospital advises light meals for three days before the checkup and avoiding heavy drinking. Follow staff for test order.",
+        "Ask staff when to drink water for a full-bladder examination and how to coordinate fasting tests.",
         "If you take regular prescribed medications or have ongoing medical conditions, proactively inform hospital medical staff before the appointment and follow a licensed physician's direct instructions—never adjust medications on your own."
       ],
       "pitfalls_or_warnings": [
@@ -129,23 +129,17 @@
           "空腹采血项目",
           "肝胆胰脾等上腹部超声检查"
         ],
-        "verified_fasting_example_hkuszh": "抽血和空腹彩超需禁食6小时以上；碳13呼气试验需禁食禁水2小时以上（具体以院方当日须知为准）",
-        "bladder_filling_items_note": "泌尿系统或盆腔超声通常需待空腹项目结束后饮水憋尿至充盈状态",
+        "verified_fasting_example_hkuszh": "抽血及空腹彩超禁食6小时；碳13呼气试验禁食禁水2小时，另有专项要求",
+        "bladder_filling_items_note": "港大深圳医院部分膀胱、前列腺及子宫附件B超须膀胱充盈，按院方指引安排",
         "medication_rule": "严禁自行停药或调药，须提前直接向院方医护或本人主治医师确认",
         "compliance_boundary": "non_clinical_administrative_logistics_only"
       },
       "sources": [
         {
           "url": "https://www.hku-szh.org/xgdxszyy/ylfw/zlzx/tjzx/tjxz/content/post_777114.html",
-          "publisher": "香港大学深圳医院官网（体检中心须知）",
+          "publisher": "香港大学深圳医院",
           "tier": "S1",
-          "excerpt": "公开列明抽血/空腹彩超禁食6小时以上、呼气试验禁食禁水要求及泌尿/盆腔B超憋尿行政指引。"
-        },
-        {
-          "url": "https://www.pumch.cn/detail/12386.html",
-          "publisher": "北京协和医院官网",
-          "tier": "S1",
-          "excerpt": "公开健康管理体检行前饮食、空腹及到院登记须知。"
+          "excerpt": "体检须知第3、5项列饮食、禁食禁水与膀胱充盈要求。"
         }
       ],
       "conflicts": [],
@@ -606,19 +600,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
-      "title_zh": "公立医院病历资料复印法定范围、护照核验与代办授权委托书规范",
-      "title_en": "Hospital Medical Record Copying Rules: Passport Verification & Power of Attorney for Third-Party Pickup",
-      "summary_zh": "依据国家卫生健康委《医疗机构病历管理规定》（2013年版），医疗机构依法向患者本人或其合法委托代理人提供门（急）诊病历、入院记录、检验检查报告单、出院记录、医学影像资料等客观病历资料复制服务。外籍人士可使用有效护照原件办理；如委托他人（如家属或合规陪诊机构人员）代为复印领取，必须提供双方有效证件原件及患者亲笔签名的《授权委托书》。",
-      "summary_en": "Under the National Health Commission's Regulations on Medical Record Management in Medical Institutions (2013 edition), hospitals provide copies of statutory medical records (outpatient records, admission/discharge summaries, lab/pathology/imaging reports, consent forms, etc.) to patients or their authorized representatives. Foreign visitors verify identity using an original valid passport; any third-party proxy pickup requires both parties' valid IDs and a written Authorization Letter signed by the patient.",
+      "title_zh": "公立医院病历复制与代理申请材料",
+      "title_en": "Hospital Medical Record Copies and Proxy Documentation",
+      "summary_zh": "按《医疗机构病历管理规定》（2013年版）第十八条，患者本人申请复制病历须提供有效身份证明。代理人须提供双方有效身份证明、代理关系的法定证明材料和授权委托书。外籍患者应向医院确认护照及原件要求。",
+      "summary_en": "Article 18 of the 2013 medical record rules requires valid identification for a patient requesting copies. A proxy must provide valid identification for both parties, legally recognized proof of the agency relationship and written authorization. Ask the hospital about passport acceptance and originals.",
       "applicability": {
         "who": "需要复印留存中国公立医院门诊/住院病历用于境外理赔或个人归档的患者本人及其合法委托代理人",
         "when": "门诊结束后或住院病历完成归档质控后（住院归档通常需出院后若干工作日，以各院病案室公告为准）",
         "conditions": [
-          "必须携带有效法定身份证件原件（外籍人士为护照原件）",
-          "代办人必须同时出示患者证件、代办人证件及载明具体委托事项与权限的亲笔签名授权委托书（部分医院提供官方制式委托书PDF下载）"
+          "向病案室确认身份证明类型、是否需原件及有效期。",
+          "代办须备双方有效身份证明、代理关系法定证明材料和授权委托书。"
         ],
         "limitations": [
           "医疗机构仅允许依法复制规定范围内的病历资料，且通常会收取按地方物价部门核定的复印工本费",
@@ -627,25 +621,26 @@
       },
       "actionable_steps_zh": [
         "离院前向医院病案室（Medical Records Office）或国际部前台确认病历归档周期、窗口办公时间及复印收费方式。",
-        "本人办理时携带护照原件及住院号/就诊卡号前往病案室窗口；如本人已离境或不便到场，提前下载该医院官方制式《病历复印授权委托书》（例如港大深圳医院官网提供标准委托书模板），由患者本人亲笔签名并明确限定委托权限仅为复印领取病历。",
-        "代理人携双方有效身份证件原件及签署完毕的授权委托书到院核验领取，核对页数与病案室盖章完整。"
+        "询问病案室是否接受护照、是否需要就诊号及院方委托书模板。香港大学深圳医院提供复印病历委托书样本。",
+        "代理人按院方清单提交双方身份证明、代理关系法定证明材料和授权委托书，核对领取范围和页数。"
       ],
       "actionable_steps_en": [
         "Before leaving the hospital, ask the Medical Records Office (病案室) or IMC desk about record-archiving lead times, counter hours, and copying fees.",
-        "For in-person pickup, present your original valid passport and patient/admission ID. For third-party proxy pickup, download the hospital's official Authorization Letter template (such as the template published on HKU-SZH's website), sign it personally, and specify the exact scope (copying/collecting records only).",
-        "The authorized proxy must bring both original valid IDs and the signed Authorization Letter, and verify that all copied pages bear the hospital's official medical-records stamp."
+        "Ask whether the hospital accepts your passport and requires a patient ID or its own form. HKU-SZH publishes a sample authorization form.",
+        "Provide both IDs, legally recognized proof of the agency relationship and authorization. Check the pages received."
       ],
       "pitfalls_or_warnings": [
-        "切勿将空白签名纸或宽泛的“全权代理书”交给陌生人或陪诊员；委托书必须限定为具体医院、具体日期的“病历资料复印与领取”。",
-        "口头委托或仅凭微信聊天截图无法通过公立医院病案室法定核验。"
+        "不要交出空白签名纸，明确委托事项和权限。",
+        "请院方确认代理关系证明材料及委托书的具体形式。"
       ],
       "structured_facts": {
         "governing_regulation": "《医疗机构病历管理规定》（2013年版）",
-        "passport_accepted_as_valid_id": true,
+        "passport_accepted_as_valid_id": null,
         "proxy_required_documents": [
-          "患者本人有效身份证件（护照）",
-          "代理人有效身份证件原件",
-          "患者本人亲笔签名的书面授权委托书（载明委托事项与权限）"
+          "患者有效身份证明",
+          "代理人有效身份证明",
+          "代理关系的法定证明材料",
+          "授权委托书"
         ],
         "statutory_copyable_records": [
           "门（急）诊病历",
@@ -658,26 +653,28 @@
       },
       "sources": [
         {
-          "url": "https://www.nhc.gov.cn/yzygj/c100068/201312/c9955f0471c04450a9f9ab74648fbdd4.shtml",
-          "publisher": "国家卫生健康委员会官网",
+          "url": "https://www.jinan.gov.cn/col/col118356/art/2026/art_af6ab101a4c14dc1a021f13f1b429748.html",
+          "publisher": "济南市人民政府",
           "tier": "S1",
-          "excerpt": "官方发布《医疗机构病历管理规定》（2013年版），明文规定申请主体、有效身份证明、委托代理手续及可复制病历资料清单。"
+          "excerpt": "济南市人民医院问答列明双方有效身份证明、代理关系法定证明材料和授权委托书。"
+        },
+        {
+          "url": "https://www.weihai.gov.cn/art/2024/5/15/art_131218_4569405.html",
+          "publisher": "威海市卫生健康委",
+          "tier": "S1",
+          "excerpt": "按《医疗机构病历管理规定》2013年版第十八条解释申请人和代理人的证明材料。"
         },
         {
           "url": "https://www.hku-szh.org/attachment/0/71/71902/776793.pdf",
           "publisher": "香港大学深圳医院官网",
           "tier": "S1",
           "excerpt": "医院官方提供的病历资料复印代办授权委托书标准范本。"
-        },
-        {
-          "url": "https://www.bjdth.com.cn/Html/News/Articles/6771.html",
-          "publisher": "首都医科大学附属北京地坛医院官网",
-          "tier": "S1",
-          "excerpt": "公立三甲医院病历复印窗口须知，明确护照作为有效证件及代理人授权委托书实操要求。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "hospital_id_and_proxy_form_requirements"
+      ]
     },
     {
       "id": "care.insurance.international-payment-methods-at-public-hospitals",

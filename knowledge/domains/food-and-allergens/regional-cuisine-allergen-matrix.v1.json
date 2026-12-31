@@ -90,7 +90,8 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "gb7718_2025_enforcement_notices_post_2027_03"
-      ]
+      ],
+      "dual_verified": true
     },
     {
       "id": "food_allergens.cuisine.celiac-wheat-soy-sauce-gluten",
@@ -797,71 +798,62 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "滇菜安全与过敏原图谱：云南野生菌“见手青”煮熟炒透红线、羊奶乳饼、核桃花生与火腿猪油",
       "title_en": "Yunnan Cuisine Safety & Allergen Matrix: Wild Mushroom ('Jianshouqing') Cooking Rules, Goat Cheese (Rubing), Nuts & Ham/Lard",
-      "summary_zh": "云南疾控中心与深圳卫健委等官方提示：云南野生菌（尤以“见手青”等牛肝菌为代表）属条件可食用菌，未彻底炒熟煮透（官方建议切薄片、重油大火持续翻炒 20 分钟以上）可致剧烈肠胃道反应与致幻神经中毒，严禁冷吃/隔夜复热、严禁食菌前后饮酒；此外滇菜亦含乳扇/乳饼（乳制品）、宣威火腿/猪油、烤核桃/花生碎及部分菜品中的食用花卉与腐乳。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
-      "summary_en": "Official advisories from Yunnan CDC and Shenzhen Health Commission warn that Yunnan wild mushrooms—especially blue-bruising boletes ('Jianshouqing')—are toxic if undercooked and must be thinly sliced and cooked thoroughly (20+ minutes high-heat stir-fry or timed hotpot boiling), never eaten cold/leftover, and never paired with alcohol. Yunnan cuisine also hides dairy (rushan/rubing goat cheese), pork ham/lard, walnuts/peanuts, and edible flowers. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "summary_zh": "云南疾控提示，不吃不认识的野生菌，见手青不可生吃或凉拌。深圳疾控建议切薄片烹饪20分钟以上，全部炒熟后趁热吃。冷藏后必须重新彻底加热，不能隔夜冷吃。食菌时不喝酒，出现不适尽快就医。滇菜的乳制品、坚果及肉类配料逐店核实。",
+      "summary_en": "Yunnan CDC warns against unidentified wild mushrooms and raw or cold-dressed jianshouqing. Shenzhen CDC advises cooking thin slices for at least 20 minutes until fully cooked and serving hot. Never eat overnight leftovers cold. Refrigerated portions require thorough recooking. Avoid alcohol with wild mushrooms and seek prompt care for any symptoms. Check dairy, nuts and meat ingredients with each kitchen.",
       "applicability": {
         "who": "前往昆明、大理、丽江、香格里拉、西双版纳体验滇菜与野生菌火锅的外籍旅客",
-        "when": "全年适用，6 月至 10 月雨季野生菌上市高峰期为最高风险时段",
+        "when": "全年，尤其雨季野生菌上市期间",
         "conditions": [
-          "食用野生菌须选择正规持证餐馆，严格遵循店员定时（沙漏/计时器）并保留餐品信息",
-          "老人、儿童、孕妇及肠胃脆弱人群官方建议少吃或不吃见手青等野生菌"
+          "不吃无法识别的野生菌，不能仅凭计时确定安全。"
         ],
         "limitations": [
           "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡",
-          "不同少数民族支系（白族、傣族、纳西族）调味差异大，傣味常含花生碎、酸角与鱼露/虾酱"
+          "各店调味与配菜可能不同。"
         ]
       },
       "actionable_steps_zh": [
-        "点食云南野生菌火锅或炒见手青时：务必等待服务员计时结束（常见火锅收走筷子待沸腾定时 15–20 分钟以上）并确认彻底熟透后方可动筷，绝不提前尝味、绝不打包隔夜或放凉复热。",
-        "食用野生菌当日及前后 24 小时内严禁饮酒，避免加速潜在毒素吸收；餐后如出现头晕、恶心、腹泻、视物变形或幻觉，无论轻重务必立即前往正规医院急诊并携带剩余菌类照片或样本。",
+        "不尝未熟的菌类，不吃无法确认品种或是否彻底熟透的菜。尽量现做现吃，不留剩菜。",
+        "食菌时不饮酒。误食毒菌或出现不适立即求助就医，保留菜品照片或样本。",
         "乳制品过敏/乳糖不耐者警惕大理“烤乳扇”“煎乳饼”（牛/羊奶酪）；花粉/食用花过敏者留意鲜花饼（玫瑰花馅且常含猪油/小麦/蜂蜜）与茉莉花炒蛋。",
         "坚果/花生/海鲜过敏者在西双版纳品尝傣味舂鸡脚、包烧与蘸水（喃咪）时，务必核查花生碎、鱼露、虾酱与香茅草。"
       ],
       "actionable_steps_en": [
-        "When eating Yunnan wild mushroom hotpot or stir-fried Jianshouqing, strictly follow staff timers (staff often withhold chopsticks until full 15–20+ minute boiling finishes); never taste mid-cook, never take leftovers, and never reheat chilled leftovers.",
-        "Avoid alcohol on the day of and within 24 hours around eating wild mushrooms; if nausea, vomiting, dizziness, or visual/auditory hallucinations occur, seek emergency hospital care immediately and show photos of the dish.",
+        "Do not taste partially cooked mushrooms. Skip dishes if the species or thorough cooking is uncertain. Eat freshly cooked portions and avoid leftovers.",
+        "Avoid alcohol with wild mushrooms. Seek urgent care for suspected poisoning or symptoms and retain a photo or sample of the dish.",
         "Dairy-allergic diners must watch for Dali grilled milk fans (烤乳扇) and goat cheese (乳饼); flower-allergic diners should note Rose Flower Cakes (鲜花饼, also often made with pork lard and wheat).",
         "In Xishuangbanna, verify Dai-style pounded salads and dipping pastes (喃咪) for crushed peanuts, fish sauce, and shrimp paste."
       ],
       "pitfalls_or_warnings": [
         "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
         "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
-        "疾控提示：见手青半生不熟（炒 7–8 分钟）时毒性反而较高，且炒熟放凉隔夜后毒素可能重新恢复活性导致二次中毒。",
-        "正宗云南过桥米线汤底传统覆盖一层滚烫鸡油/猪油且以老鸡筒骨熬制，并非素食，且需防烫伤口腔。"
+        "深圳疾控提示家庭灶具炒制7–8分钟时可能处于毒性高峰，不能用计时保证安全。",
+        "过桥米线请核实汤底、油脂和肉类配料，小心烫伤。"
       ],
       "structured_facts": {
         "cuisine_zh": "滇菜",
         "cuisine_en": "Yunnan Cuisine",
         "official_wild_mushroom_rules": {
-          "minimum_stir_fry_minutes": 20,
+          "minimum_stir_fry_minutes": null,
+          "shenzhen_cdc_suggested_minutes": 20,
           "leftovers_or_cold_reheat_safe": false,
-          "alcohol_window_avoid_hours": 24,
-          "high_risk_groups_advised_to_avoid": [
-            "老人",
-            "儿童",
-            "孕妇",
-            "肠胃耐受差人群"
-          ]
+          "refrigerated_portions": "不得冷吃，必须彻底重新加热烹饪",
+          "alcohol_window_avoid_hours": null,
+          "alcohol": "食菌时不饮酒"
         },
         "allergen_risk_levels": {
-          "peanut_and_peanut_oil": "moderate_high_in_dai_cuisine",
-          "sesame_oil_and_paste": "moderate",
-          "soy_and_wheat_gluten": "moderate_to_high",
-          "shellfish_oyster_sauce": "low_except_dai_fish_shrimp_paste",
-          "lard_or_beef_tallow": "high",
-          "dairy_goat_cheese": "high_in_dali_lijiang"
+          "status": "未经分级，逐店核实配料及交叉接触"
         },
         "signature_high_risk_dishes_zh": [
           "炒见手青/野生菌火锅（未熟透致毒风险）",
           "大理烤乳扇/煎乳饼（乳制品）",
           "鲜花饼（小麦/猪油/食用玫瑰/蜂蜜）",
           "傣味舂菜与蘸水（花生碎/鱼露/虾酱）",
-          "过桥米线（大骨鸡汤/鸡油猪油/生肉片需滚汤烫熟）"
+          "过桥米线（大骨鸡汤/鸡油猪油/核实肉类是否已熟透）"
         ],
         "common_cooking_oils_zh": [
           "菜籽油",
@@ -878,9 +870,9 @@
         },
         {
           "url": "https://wjw.sz.gov.cn/szcdc/jkjy/jkzt/content/post_12893035.html",
-          "publisher": "深圳市卫生健康委员会 / 深圳市疾控中心",
+          "publisher": "深圳市疾控中心",
           "tier": "S1",
-          "excerpt": "明确提示见手青半生不熟毒性高、不可隔夜冷吃复热，切勿混杂多种不认识的野生菌及同食饮酒。"
+          "excerpt": "建议切薄片烹饪20分钟以上，趁热吃，不能隔夜冷吃，冷藏后必须重新彻底加热。"
         }
       ],
       "conflicts": [],

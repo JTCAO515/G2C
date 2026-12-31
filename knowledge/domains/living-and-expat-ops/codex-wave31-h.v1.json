@@ -1,0 +1,833 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave31-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h32.living_and_expat_ops.sy-park-hyatt-sunny-bay-sunny-express",
+      "domain": "living_and_expat_ops",
+      "subtopic": "sunny_express",
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "三亚太阳湾柏悦酒店｜加急收衣后多久送回",
+      "title_en": "Park Hyatt Sanya Sunny Bay Resort — Laundry and collection",
+      "summary_zh": "每天可洗衣和干洗，房间电话按0。加急另收50%，9至17点收衣四小时内送回，17点后收衣次日12点前返还。",
+      "summary_en": "Dial 0 for daily laundry and dry cleaning. Express costs 50% extra. Items collected 09:00–17:00 return within four hours. Later pickups return by noon next day.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "三亚太阳湾柏悦酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "按实际收衣时间计算，未列9点前规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拨房内电话0联系宾客服务，先确认是否按加急处理。",
+        "按实际收衣时间确认费用及送回时间，18点收衣属于次日中午前返还档。"
+      ],
+      "actionable_steps_en": [
+        "Dial 0 from the room and confirm the express service.",
+        "Check the fee and return time against actual collection. A pickup at 18:00 falls in the next-day noon return window."
+      ],
+      "pitfalls_or_warnings": [
+        "按实际收衣时间计算，未列9点前规则。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sy_park_hyatt_sunny_bay",
+        "name_zh": "三亚太阳湾柏悦酒店",
+        "name_en": "Park Hyatt Sanya Sunny Bay Resort",
+        "scope": "property",
+        "express_surcharge": 50,
+        "pickup": "09:00–17:00",
+        "return_hours": 4
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/en-US/sanph-park-hyatt-sanya/faqs",
+          "tier": "S1",
+          "publisher": "Hyatt",
+          "excerpt": "每天可洗衣和干洗，房间电话按0。加急另收50%，9至17点收衣四小时内送回，17点后收衣次日12点前返还。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "express_surcharge",
+        "pickup",
+        "return_hours"
+      ],
+      "tags": [
+        "三亚太阳湾柏悦酒店",
+        "Park Hyatt Sanya Sunny Bay Resort"
+      ]
+    },
+    {
+      "id": "cdx_h32.living_and_expat_ops.lz-hyatt-regency-lanzhou-six",
+      "domain": "living_and_expat_ops",
+      "subtopic": "lanzhou_six",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "兰州凯悦酒店｜六楼自助洗衣能否免费使用",
+      "title_en": "Hyatt Regency Lanzhou — Laundry and collection",
+      "summary_zh": "住客可免费使用六楼全天自助洗衣房。酒店另有每日洗衣和干洗服务。",
+      "summary_en": "In-house guests have free 24-hour self-service laundry on level six. Daily laundry and dry cleaning are offered separately.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "兰州凯悦酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未明示烘干设备、验证方式或代洗免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出门前核实计费方式。",
+        "带湿衣物前询问烘干机和操作方式。"
+      ],
+      "actionable_steps_en": [
+        "Check charges before leaving.",
+        "Check dryer and access requirements before taking wet clothes upstairs."
+      ],
+      "pitfalls_or_warnings": [
+        "未明示烘干设备、验证方式或代洗免费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_lz_hyatt_regency",
+        "name_zh": "兰州凯悦酒店",
+        "name_en": "Hyatt Regency Lanzhou",
+        "scope": "property",
+        "floor": 6,
+        "guest_self_service": "free 24h"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/lhwrl-hyatt-regency-lanzhou/faqs",
+          "tier": "S1",
+          "publisher": "Hyatt",
+          "excerpt": "住客可免费使用六楼全天自助洗衣房。酒店另有每日洗衣和干洗服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "floor",
+        "guest_self_service"
+      ],
+      "tags": [
+        "兰州凯悦酒店",
+        "Hyatt Regency Lanzhou"
+      ]
+    },
+    {
+      "id": "cdx_h32.living_and_expat_ops.jdz-hyatt-place-taoxichuan-taoxi-drawer",
+      "domain": "living_and_expat_ops",
+      "subtopic": "taoxi_drawer",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "景德镇陶溪川凯悦嘉轩酒店｜找抽屉里的价目表",
+      "title_en": "Hyatt Place Jingdezhen Taoxichuan — Laundry and collection",
+      "summary_zh": "陶溪川嘉轩可洗衣及干洗，客房抽屉有洗衣袋和价目表。",
+      "summary_en": "Hyatt Place offers laundry and dry cleaning. Look in the room drawer for the bag and price list.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "景德镇陶溪川凯悦嘉轩酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未列洗烘时限，也不能套用相邻酒店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出门前核实计费方式。",
+        "先确认收衣及送回钟点。"
+      ],
+      "actionable_steps_en": [
+        "Check charges before leaving.",
+        "Check pickup and return times."
+      ],
+      "pitfalls_or_warnings": [
+        "未列洗烘时限，也不能套用相邻酒店。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_jdz_hyatt_place_taoxichuan",
+        "name_zh": "景德镇陶溪川凯悦嘉轩酒店",
+        "name_en": "Hyatt Place Jingdezhen Taoxichuan",
+        "scope": "property",
+        "bag": "drawer",
+        "price_list": "drawer"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-place/en-US/jdzzj-hyatt-place-jingdezhen-taoxichuan/faqs",
+          "tier": "S1",
+          "publisher": "Hyatt",
+          "excerpt": "陶溪川嘉轩可洗衣及干洗，客房抽屉有洗衣袋和价目表。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "bag",
+        "price_list"
+      ],
+      "tags": [
+        "景德镇陶溪川凯悦嘉轩酒店",
+        "Hyatt Place Jingdezhen Taoxichuan"
+      ]
+    },
+    {
+      "id": "cdx_h32.living_and_expat_ops.jdz-taoxichuan-hotel-hyatt-taoxi-closet",
+      "domain": "living_and_expat_ops",
+      "subtopic": "taoxi_closet",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "景德镇陶溪川酒店｜衣柜里的洗衣袋",
+      "title_en": "Taoxichuan Hotel, The Unbound Collection by Hyatt — Laundry and collection",
+      "summary_zh": "陶溪川酒店提供洗衣及干洗，洗衣袋和价目表列在客房衣柜。",
+      "summary_en": "Taoxichuan Hotel offers laundry and dry cleaning. The laundry bag and rate list are in the wardrobe.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "景德镇陶溪川酒店（凯悦臻选品牌），以相符房型和订单为限"
+        ],
+        "limitations": [
+          "衣柜用品不能证明可自行洗烘。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出门前核实计费方式。",
+        "先确认收衣及送回钟点。"
+      ],
+      "actionable_steps_en": [
+        "Check charges before leaving.",
+        "Check pickup and return times."
+      ],
+      "pitfalls_or_warnings": [
+        "衣柜用品不能证明可自行洗烘。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_jdz_taoxichuan_hotel_hyatt",
+        "name_zh": "景德镇陶溪川酒店（凯悦臻选品牌）",
+        "name_en": "Taoxichuan Hotel, The Unbound Collection by Hyatt",
+        "scope": "property",
+        "bag": "wardrobe",
+        "price_list": "wardrobe"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/unbound-collection/en-US/jdzub-taoxichuan-hotel/faqs",
+          "tier": "S1",
+          "publisher": "Hyatt",
+          "excerpt": "陶溪川酒店提供洗衣及干洗，洗衣袋和价目表列在客房衣柜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "bag",
+        "price_list"
+      ],
+      "tags": [
+        "景德镇陶溪川酒店（凯悦臻选品牌）",
+        "Taoxichuan Hotel, The Unbound Collection by Hyatt"
+      ]
+    },
+    {
+      "id": "cdx_h32.living_and_expat_ops.cc-hyatt-regency-changchun-switchboard",
+      "domain": "living_and_expat_ops",
+      "subtopic": "changchun_switchboard",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "长春凯悦酒店｜入住后联系总机",
+      "title_en": "Hyatt Regency Changchun — Laundry and collection",
+      "summary_zh": "酒店提供收费洗衣，入住后联系总机。外卖送餐另有机器人协助。",
+      "summary_en": "Paid laundry is arranged through the switchboard after check-in. A robot assists with takeaway deliveries separately.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "长春凯悦酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "送餐机器人不能代替收衣安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入住后联系总机确认收费洗衣安排。",
+        "机器人用于外卖送餐，洗衣取件方式须向总机确认。"
+      ],
+      "actionable_steps_en": [
+        "Contact the switchboard after check-in for paid laundry.",
+        "The robot assists with food delivery. Confirm laundry collection with the switchboard."
+      ],
+      "pitfalls_or_warnings": [
+        "送餐机器人不能代替收衣安排。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cc_hyatt_regency",
+        "name_zh": "长春凯悦酒店",
+        "name_en": "Hyatt Regency Changchun",
+        "scope": "property",
+        "laundry": "paid",
+        "contact": "switchboard after check-in"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/cgqhr-hyatt-regency-changchun/faqs",
+          "tier": "S1",
+          "publisher": "Hyatt",
+          "excerpt": "酒店提供收费洗衣，入住后联系总机。外卖送餐另有机器人协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "laundry",
+        "contact"
+      ],
+      "tags": [
+        "长春凯悦酒店",
+        "Hyatt Regency Changchun"
+      ]
+    },
+    {
+      "id": "cdx_h32.living_and_expat_ops.shiyuan-offsite",
+      "domain": "living_and_expat_ops",
+      "subtopic": "shiyuan_offsite",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京世园凯悦嘉轩酒店｜店内无洗衣，向谁问附近商家",
+      "title_en": "Hyatt Place Beijing Shiyuan — Laundry and collection",
+      "summary_zh": "没有店内洗衣服务，可请酒店推荐附近商家。该店另列前台全天值守。",
+      "summary_en": "There is no on-site laundry. Ask for nearby providers. The hotel separately lists a 24-hour reception.",
+      "applicability": {
+        "who": "需洗衣的住客",
+        "when": "交衣或使用设备前",
+        "conditions": [
+          "北京世园凯悦嘉轩酒店"
+        ],
+        "limitations": [
+          "推荐商家不保证营业或当日交件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "店内无洗衣服务，向前台请其推荐附近商家。",
+        "先向商家核实今晚营业、收费及送回时间。"
+      ],
+      "actionable_steps_en": [
+        "The hotel has no on-site laundry. Ask reception for a nearby provider.",
+        "Check tonight’s hours, price and return time with the provider."
+      ],
+      "pitfalls_or_warnings": [
+        "推荐商家不保证营业或当日交件。"
+      ],
+      "structured_facts": {
+        "name_zh": "北京世园凯悦嘉轩酒店",
+        "name_en": "Hyatt Place Beijing Shiyuan",
+        "scope": "property",
+        "on_site": false,
+        "referrals": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-place/en-US/pekzs-hyatt-place-beijing-shiyuan/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "没有店内洗衣服务，可请酒店推荐附近商家。该店另列前台全天值守。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-place/zh-CN/pekzs-hyatt-place-beijing-shiyuan",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "核对酒店中文名。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "on_site",
+        "referrals"
+      ],
+      "tags": [
+        "北京世园凯悦嘉轩酒店",
+        "Hyatt Place Beijing Shiyuan"
+      ]
+    },
+    {
+      "id": "cdx_h32.living_and_expat_ops.bay-form",
+      "domain": "living_and_expat_ops",
+      "subtopic": "bay_form",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳湾安达仕酒店｜房内填写洗衣单",
+      "title_en": "Andaz Shenzhen Bay — Laundry and collection",
+      "summary_zh": "每日提供洗衣和干洗，住客填写房内洗衣服务单。",
+      "summary_en": "Laundry and dry cleaning are offered daily. Fill out the form in your room.",
+      "applicability": {
+        "who": "需洗衣的住客",
+        "when": "交衣或使用设备前",
+        "conditions": [
+          "深圳湾安达仕酒店"
+        ],
+        "limitations": [
+          "填写服务单不等于已经收件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出门前核实计费方式。",
+        "先确认收衣及送回钟点。"
+      ],
+      "actionable_steps_en": [
+        "Check charges before leaving.",
+        "Check pickup and return times."
+      ],
+      "pitfalls_or_warnings": [
+        "填写服务单不等于已经收件。"
+      ],
+      "structured_facts": {
+        "name_zh": "深圳湾安达仕酒店",
+        "name_en": "Andaz Shenzhen Bay",
+        "scope": "property",
+        "form": "in room",
+        "dry_clean": "daily"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/andaz/en-US/szxaz-andaz-shenzhen-bay/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "每日提供洗衣和干洗，住客填写房内洗衣服务单。"
+        },
+        {
+          "url": "https://www.hyatt.com/andaz/zh-CN/szxaz-andaz-shenzhen-bay",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "核对酒店中文名。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "form",
+        "dry_clean"
+      ],
+      "tags": [
+        "深圳湾安达仕酒店",
+        "Andaz Shenzhen Bay"
+      ]
+    },
+    {
+      "id": "cdx_h32.living_and_expat_ops.wangjing-rate",
+      "domain": "living_and_expat_ops",
+      "subtopic": "wangjing_rate",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京望京凯悦酒店｜客房价目表与宾客服务",
+      "title_en": "Hyatt Regency Beijing Wangjing — Laundry and collection",
+      "summary_zh": "每日洗衣和干洗，客房洗衣菜单列详情和价格，也可问宾客服务。",
+      "summary_en": "Daily laundry and dry cleaning are listed. Consult the in-room laundry menu or Guest Services for prices.",
+      "applicability": {
+        "who": "需洗衣的住客",
+        "when": "交衣或使用设备前",
+        "conditions": [
+          "北京望京凯悦酒店"
+        ],
+        "limitations": [
+          "没列同日返还或固定加急费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出门前核实计费方式。",
+        "先确认收衣及送回钟点。"
+      ],
+      "actionable_steps_en": [
+        "Check charges before leaving.",
+        "Check pickup and return times."
+      ],
+      "pitfalls_or_warnings": [
+        "没列同日返还或固定加急费。"
+      ],
+      "structured_facts": {
+        "name_zh": "北京望京凯悦酒店",
+        "name_en": "Hyatt Regency Beijing Wangjing",
+        "scope": "property",
+        "rates": "in-room menu",
+        "contact": "Guest Services"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/nayrw-hyatt-regency-beijing-wangjing/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "每日洗衣和干洗，客房洗衣菜单列详情和价格，也可问宾客服务。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/zh-CN/nayrw-hyatt-regency-beijing-wangjing",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "核对酒店中文名。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "rates",
+        "contact"
+      ],
+      "tags": [
+        "北京望京凯悦酒店",
+        "Hyatt Regency Beijing Wangjing"
+      ]
+    },
+    {
+      "id": "cdx_h32.living_and_expat_ops.zhongshan-collection",
+      "domain": "living_and_expat_ops",
+      "subtopic": "zhongshan_collection",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海中山公园凯悦尚萃酒店｜取衣和送餐二维码",
+      "title_en": "Hyatt Centric Zhongshan Park Shanghai — Laundry and collection",
+      "summary_zh": "宾客服务可安排收衣并说明当前周转时间。客房送餐另有二维码，不能据此推定洗衣也要扫码。",
+      "summary_en": "Guest Services handles laundry pickup, options and current turnaround. In-room QR ordering is described for dining.",
+      "applicability": {
+        "who": "需洗衣的住客",
+        "when": "交衣或使用设备前",
+        "conditions": [
+          "上海中山公园凯悦尚萃酒店"
+        ],
+        "limitations": [
+          "未明示收衣必须使用本地手机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系宾客服务安排收衣，询问可选服务及当前周转时间。",
+        "二维码说明用于客房送餐，洗衣流程另问。"
+      ],
+      "actionable_steps_en": [
+        "Contact Guest Services to arrange collection and check the available services and current turnaround.",
+        "The in-room QR code is listed for dining. Ask separately about laundry."
+      ],
+      "pitfalls_or_warnings": [
+        "未明示收衣必须使用本地手机。"
+      ],
+      "structured_facts": {
+        "name_zh": "上海中山公园凯悦尚萃酒店",
+        "name_en": "Hyatt Centric Zhongshan Park Shanghai",
+        "scope": "property",
+        "collection": "Guest Services",
+        "turnaround": "ask at time of service"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-centric/en-US/shact-hyatt-centric-zhongshan-park-shanghai/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "宾客服务可安排收衣并说明当前周转时间。客房送餐另有二维码，不能据此推定洗衣也要扫码。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-centric/zh-CN/shact-hyatt-centric-zhongshan-park-shanghai",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "核对酒店中文名。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "collection",
+        "turnaround"
+      ],
+      "tags": [
+        "上海中山公园凯悦尚萃酒店",
+        "Hyatt Centric Zhongshan Park Shanghai"
+      ]
+    },
+    {
+      "id": "cdx_h32.living_and_expat_ops.nanning-card",
+      "domain": "living_and_expat_ops",
+      "subtopic": "nanning_card",
+      "cities": [
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南宁会展中心智选假日酒店｜房卡使用洗烘机",
+      "title_en": "Holiday Inn Express Nanning Convention & Exhibition — Laundry and collection",
+      "summary_zh": "住客凭房卡免费使用七楼全天自助洗衣房，有洗衣机、烘干机、洗衣液、熨斗和熨衣板。",
+      "summary_en": "Guests can use the 24-hour seventh-floor laundry free with a room key. Washers, dryers, detergent and ironing equipment are listed.",
+      "applicability": {
+        "who": "需洗衣的住客",
+        "when": "交衣或使用设备前",
+        "conditions": [
+          "南宁会展中心智选假日酒店"
+        ],
+        "limitations": [
+          "房卡为明示凭据，未保证设备无需其他验证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带房卡去七楼自助洗衣房，住客免费使用。",
+        "现场核实空机和操作提示，洗衣液列为配备。"
+      ],
+      "actionable_steps_en": [
+        "Take your room card to the seventh-floor laundry. It is free for guests.",
+        "Check machine availability and instructions. Detergent is listed."
+      ],
+      "pitfalls_or_warnings": [
+        "房卡为明示凭据，未保证设备无需其他验证。"
+      ],
+      "structured_facts": {
+        "name_zh": "南宁会展中心智选假日酒店",
+        "name_en": "Holiday Inn Express Nanning Convention & Exhibition",
+        "scope": "property",
+        "entry": "room key",
+        "floor": 7,
+        "dryer": true,
+        "detergent": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/holidayinnexpress/hotels/cn/zh/nanning/nngce/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "住客凭房卡免费使用七楼全天自助洗衣房，有洗衣机、烘干机、洗衣液、熨斗和熨衣板。"
+        },
+        {
+          "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/nanning/nngce/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "英文设施页列房卡和洗烘设备。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "entry",
+        "floor",
+        "dryer",
+        "detergent"
+      ],
+      "tags": [
+        "南宁会展中心智选假日酒店",
+        "Holiday Inn Express Nanning Convention & Exhibition"
+      ]
+    },
+    {
+      "id": "cdx_h32.living_and_expat_ops.plaza-cutoff",
+      "domain": "living_and_expat_ops",
+      "subtopic": "plaza_cutoff",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "帝京酒店｜上午十点收衣分界",
+      "title_en": "Royal Plaza Hotel — Laundry and collection",
+      "summary_zh": "酒店提供洗衣、干洗和熨衣。10点前收衣约当晚19点前送回，10点后收衣约次日19点前送回，10点整另核。",
+      "summary_en": "Laundry, dry cleaning and pressing are available. Collection before 10:00 means return around 19:00 that day. Collection after 10:00 means around 19:00 the next day. Ask about exactly 10:00.",
+      "applicability": {
+        "who": "需洗衣的住客",
+        "when": "交衣或使用设备前",
+        "conditions": [
+          "帝京酒店"
+        ],
+        "limitations": [
+          "10点整未单列，约定时刻不保证赶上晚宴。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "上午11点收衣属于次日19点左右送回档，不能按当日晚餐前取衣安排。",
+        "先联系酒店确认实际收衣时间和可选安排。"
+      ],
+      "actionable_steps_en": [
+        "An 11:00 pickup falls in the next-day return window around 19:00. Do not plan on having the shirt for dinner that evening.",
+        "Confirm the pickup time and available options with the hotel."
+      ],
+      "pitfalls_or_warnings": [
+        "10点整未单列，约定时刻不保证赶上晚宴。"
+      ],
+      "structured_facts": {
+        "name_zh": "帝京酒店",
+        "name_en": "Royal Plaza Hotel",
+        "scope": "property",
+        "cutoff": "10:00",
+        "return": "around 19:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.royalplaza.com.hk/zh-hans/frequently-asked-questions/",
+          "publisher": "帝京酒店",
+          "tier": "S1",
+          "excerpt": "洗衣、干洗和熨衣均可问。10点前收衣约当晚19点前送回，10点后收衣约次日19点前送回。"
+        },
+        {
+          "url": "https://www.royalplaza.com.hk/frequently-asked-questions/",
+          "publisher": "Royal Plaza Hotel",
+          "tier": "S1",
+          "excerpt": "英文问答列收衣前后两档。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "cutoff",
+        "return"
+      ],
+      "tags": [
+        "帝京酒店",
+        "Royal Plaza Hotel"
+      ]
+    },
+    {
+      "id": "cdx_h32.living_and_expat_ops.pudong-noon",
+      "domain": "living_and_expat_ops",
+      "subtopic": "pudong_noon",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "上海浦东香格里拉｜中午前收衣与加急费",
+      "title_en": "Pudong Shangri-La Shanghai — Laundry and collection",
+      "summary_zh": "2023年客房指南列中午12点前收衣可当天送回，加急另收费。衣柜有价目表和洗衣袋。向酒店核实当前时限。",
+      "summary_en": "The 2023 guest directory lists same-day return for laundry collected before noon. Express costs extra. The wardrobe holds a price list and laundry bag. Check the current deadline.",
+      "applicability": {
+        "who": "需洗衣的住客",
+        "when": "交衣或使用设备前",
+        "conditions": [
+          "上海浦东香格里拉"
+        ],
+        "limitations": [
+          "指南为2023年版本，先核现行时间，未列当晚具体钟点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出门前核实计费方式。",
+        "先确认收衣及送回钟点。"
+      ],
+      "actionable_steps_en": [
+        "Check charges before leaving.",
+        "Check pickup and return times."
+      ],
+      "pitfalls_or_warnings": [
+        "指南为2023年版本，先核现行时间，未列当晚具体钟点。"
+      ],
+      "structured_facts": {
+        "name_zh": "上海浦东香格里拉",
+        "name_en": "Pudong Shangri-La Shanghai",
+        "scope": "property",
+        "cutoff": "before noon",
+        "express": "extra",
+        "published_on": "2023-06"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/-/media/Shangri-La/shanghai_pudongshangrila/MSR/Service-Directory.pdf#page=11",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "客房指南列中午12点前收衣可当天送回，加急另收费。衣柜有价目表和洗衣袋。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name_zh",
+        "name_en",
+        "scope",
+        "cutoff",
+        "express"
+      ],
+      "tags": [
+        "上海浦东香格里拉",
+        "Pudong Shangri-La Shanghai"
+      ]
+    }
+  ]
+}

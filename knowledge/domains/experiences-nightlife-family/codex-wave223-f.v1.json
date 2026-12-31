@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-wave223-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f223.experiences_nightlife_family.four-park-pass",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "four_park_pass",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "柠檬柑联票",
+        "Ning-Meng-Gan pass"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "柠檬柑联票｜沙坡头游览日期",
+      "title_en": "Ning-Meng-Gan pass · Shapotou visit date",
+      "summary_zh": "2026年7月公布的“柠檬柑”四景区联票含沙坡头基础门票。四份电子凭证分别发放，游览日期可分开选。先核实联票是否仍售及各景区预约要求。",
+      "summary_en": "The Ning–Meng–Gan pass announced in July 2026 included basic admission to Shapotou. The four sites had separate e-vouchers and independently selectable dates. Check current availability and booking requirements at each site.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "柠檬柑联票｜沙坡头游览日期",
+          "四个景区各有独立电子凭证"
+        ],
+        "limitations": [
+          "只限该联票公布内容，购票前查是否仍售、各景区预约及附加项目。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "沙坡头这份电子凭证要单独预约吗？",
+        "只限该联票公布内容，购票前查是否仍售、各景区预约及附加项目。"
+      ],
+      "actionable_steps_en": [
+        "Does this Shapotou voucher require a separate reservation?",
+        "Check whether the pass is still sold, the booking conditions at each site and any extra charges."
+      ],
+      "pitfalls_or_warnings": [
+        "只限该联票公布内容，购票前查是否仍售、各景区预约及附加项目。"
+      ],
+      "structured_facts": {
+        "scope": "柠檬柑联票｜沙坡头游览日期",
+        "details": [
+          "四个景区各有独立电子凭证",
+          "游览日期可分开选"
+        ],
+        "show_staff_zh": "沙坡头这份电子凭证要单独预约吗？",
+        "staff_question_en": "Does this Shapotou voucher require a separate reservation?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2026/07/31/29064.html",
+          "publisher": "丝绸之路国际文化博览会",
+          "excerpt": "票务采用四份独立电子凭证形式发放，各景区游览日期可自主选择，无需统一预约。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f223.experiences_nightlife_family.river-zone",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "river_zone",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "沙坡头",
+        "Shapotou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "沙坡头｜羊皮筏子和沙漠酒店分区",
+      "title_en": "Shapotou · Rafts and desert hotels",
+      "summary_zh": "沙坡头分黄河区和沙漠区。文旅部介绍把羊皮筏子、黄河飞索列在黄河区，沙漠星星酒店列在沙漠区。",
+      "summary_en": "Shapotou has separate Yellow River and Desert zones. Sheepskin rafting and the river zip line are listed in the Yellow River zone. Desert Star Hotel is in the Desert zone.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "沙坡头｜羊皮筏子和沙漠酒店分区",
+          "酒店在沙漠区"
+        ],
+        "limitations": [
+          "仅核体验位置，项目票、内部接驳及天气安排另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去羊皮筏子项目应该从哪个入口进去？",
+        "仅核体验位置，项目票、内部接驳及天气安排另查。"
+      ],
+      "actionable_steps_en": [
+        "Which entrance should I use for the sheepskin rafting activity?",
+        "Show staff in Chinese: \"去羊皮筏子项目应该从哪个入口进去？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅核体验位置，项目票、内部接驳及天气安排另查。"
+      ],
+      "structured_facts": {
+        "scope": "沙坡头｜羊皮筏子和沙漠酒店分区",
+        "details": [
+          "酒店在沙漠区",
+          "羊皮筏子在黄河区"
+        ],
+        "show_staff_zh": "去羊皮筏子项目应该从哪个入口进去？",
+        "staff_question_en": "Which entrance should I use for the sheepskin rafting activity?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35116",
+          "publisher": "文化和旅游部",
+          "excerpt": "包兰铁路从中穿过，将景区分为沙漠区与黄河区。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f223.experiences_nightlife_family.jinshahai-island",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "jinshahai_island",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "腾格里金沙海与金沙岛",
+        "Tengger"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "腾格里金沙海与金沙岛｜沙漠景区名称",
+      "title_en": "Tengger · Jinshahai or Jinsha Island",
+      "summary_zh": "文旅部中卫线路将腾格里金沙海和金沙岛列作不同停靠点。金沙海在迎闫公路以西，金沙岛另列为景区。",
+      "summary_en": "The Zhongwei itinerary lists Tengger Jinshahai and Jinsha Island separately. Jinshahai is west of Yingyan Road. Check the full venue name when reserving.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "腾格里金沙海与金沙岛｜沙漠景区名称",
+          "两处列作不同景区"
+        ],
+        "limitations": [
+          "同名近似不能据此混用门票，实际开放和票务另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "我订的是金沙海，还是金沙岛？",
+        "同名近似不能据此混用门票，实际开放和票务另核。"
+      ],
+      "actionable_steps_en": [
+        "Is my booking for Jinshahai or Jinsha Island?",
+        "Show staff in Chinese: \"我订的是金沙海，还是金沙岛？\""
+      ],
+      "pitfalls_or_warnings": [
+        "同名近似不能据此混用门票，实际开放和票务另核。"
+      ],
+      "structured_facts": {
+        "scope": "腾格里金沙海与金沙岛｜沙漠景区名称",
+        "details": [
+          "两处列作不同景区",
+          "金沙海位于迎闫公路以西"
+        ],
+        "show_staff_zh": "我订的是金沙海，还是金沙岛？",
+        "staff_question_en": "Is my booking for Jinshahai or Jinsha Island?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/rxhmxjgn2022/ningxia/detail/2878.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "腾格里金沙海景区位于沙坡头区迎闫公路以西。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

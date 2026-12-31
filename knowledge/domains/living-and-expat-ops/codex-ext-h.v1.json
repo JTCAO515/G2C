@@ -1536,13 +1536,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广州大学城雅乐轩酒店｜周末赶早班车能否六点吃早餐",
       "title_en": "Aloft Guangzhou University Park — Will Nook open at six on weekends",
-      "summary_zh": "Nook 餐厅早餐收费。周一至周五早市 06:00–10:00，周末 07:00–11:00。",
-      "summary_en": "Nook charges for breakfast. Morning hours are 6–10 am Monday to Friday and 7–11 am at weekends.",
+      "summary_zh": "Nook早餐收费。周一至周六首段营业时间06:30–10:00，周日只列11:30–14:00，早餐须另问。",
+      "summary_en": "Nook charges for breakfast. Its first opening period is 06:30–10:00 Monday through Saturday. Sunday lists only 11:30–14:00. Ask about Sunday breakfast.",
       "applicability": {
         "who": "需早出发的旅客",
         "when": "排出发当天时间时",
@@ -1554,12 +1554,12 @@
         ]
       },
       "actionable_steps_zh": [
-        "按用餐日核对早市时段。",
-        "如周末七点前离店，提前询问是否有打包选择及费用。"
+        "按用餐日核对营业时间。",
+        "六点出发或周日用餐时，提前问酒店是否有打包早餐及费用。"
       ],
       "actionable_steps_en": [
-        "Check the day you will eat.",
-        "If leaving before 7 am on a weekend, ask about takeaway availability and cost."
+        "Check the hours for your date.",
+        "If leaving at 06:00 or dining on Sunday, ask about takeaway breakfast and cost."
       ],
       "pitfalls_or_warnings": [
         "未确认节假日时刻或打包早餐。"
@@ -1569,23 +1569,25 @@
         "name_zh": "广州大学城雅乐轩酒店",
         "name_en": "Aloft Guangzhou University Park",
         "venue": "Nook Restaurant",
-        "weekday_morning": "06:00-10:00",
-        "weekend_morning": "07:00-11:00",
-        "breakfast_for_fee": true
+        "weekday_morning": "06:30-10:00",
+        "weekend_morning": null,
+        "breakfast_for_fee": true,
+        "saturday_morning": "06:30-10:00",
+        "sunday_morning": null
       },
       "sources": [
         {
           "url": "https://www.marriott.com/en-us/hotels/canul-aloft-guangzhou-university-park/dining/",
-          "publisher": "Marriott Bonvoy",
+          "publisher": "万豪广州大学城雅乐轩",
           "tier": "S1",
-          "excerpt": "Nook 早市工作日六至十点，周末七至十一点，常见问题列收费早餐。"
+          "excerpt": "Nook列周一至周六06:30–10:00，周日仅列午市，FAQ列早餐收费。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "weekday_morning",
-        "weekend_morning",
-        "breakfast_for_fee"
+        "sunday_morning",
+        "holiday_hours",
+        "takeaway_breakfast"
       ]
     },
     {

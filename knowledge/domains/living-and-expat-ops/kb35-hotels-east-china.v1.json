@@ -579,8 +579,8 @@
       "update_cadence": "quarterly",
       "title_zh": "苏州W酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "W Suzhou — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "苏州W酒店万豪官网明确标准入住 15:00、退房 12:00、最低入住年龄 18 岁，直连金鸡湖畔苏州中心商场，提供住客免费现场停车（车位有限，配 EV 充电桩；附近苏州中心约 1 公里可泊车），禁止携带宠物（服务类动物除外），并提供无障碍设施。机场/高铁接驳、具体外卡卡种、押金、免费行李寄存、加床、早餐、连通房、无障碍客房数量及行政酒廊状态均未在万豪官网单页明示，须行前致电 +86 512-69887777 确认。",
-      "summary_en": "W Suzhou confirms on Marriott's official overview: 15:00 check-in, 12:00 check-out, minimum check-in age 18, direct indoor connection to Suzhou Center mall near Jinji Lake, complimentary on-site parking for in-house guests (limited, with EV charging; off-site parking at Suzhou Center ~1.0 km), no pets allowed (service animals only), and accessible property features. Airport/HSR shuttles, accepted international card networks, deposit rules, free luggage storage, extra beds, breakfast pricing, dedicated accessible room count, connecting rooms, and executive lounge status are not specified on the official Marriott overview and require confirmation (+86 512-69887777).",
+      "summary_zh": "苏州W酒店万豪官网明确标准入住 15:00、退房 12:00、最低入住年龄 18 岁，直连金鸡湖畔苏州中心商场，提供住客免费现场停车（车位有限；附近苏州中心约 1 公里可泊车），禁止携带宠物，并提供无障碍设施。虹桥和硕放机场均可预约接驳，单程1400元、往返2800元。高铁接驳、服务动物、具体外卡卡种、押金、免费行李寄存、加床、早餐、连通房、无障碍客房数量及行政酒廊状态均未在万豪官网单页明示，须行前致电 +86 512-69887777 确认。分店员工语言栏明确列英语，具体当班情况需核实。",
+      "summary_en": "W Suzhou confirms on Marriott's official overview: 15:00 check-in, 12:00 check-out, minimum check-in age 18, direct indoor connection to Suzhou Center mall near Jinji Lake, complimentary on-site parking for in-house guests (limited; off-site parking at Suzhou Center ~1.0 km), no pets allowed, and accessible property features. Hongqiao and Shuofang airport shuttles require booking at CNY 1,400 one way or 2,800 return. HSR transfers, service animals, accepted international card networks, deposit rules, free luggage storage, extra beds, breakfast pricing, dedicated accessible room count, connecting rooms, and executive lounge status are not specified on the official Marriott overview and require confirmation (+86 512-69887777). English is listed among staff languages. Confirm shift availability.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -593,19 +593,19 @@
       },
       "actionable_steps_zh": [
         "按标准入住时间 15:00、退房 12:00 规划行程，主登记人须年满 18 岁并携带护照原件；酒店直连苏州中心商场，餐饮购物步行即达。",
-        "自驾住客享免费现场停车及 EV 充电桩，但官方提示车位有限，高峰期需备选苏州中心周边停车场。",
-        "到店前致电 +86 512-69887777 确认机场/高铁接驳方案、Visa/Mastercard/Amex 外卡与押金预授权标准、免费行李寄存及早餐含早/单买政策。",
-        "如需无障碍客房、连通房或加床/婴儿床，务必预订时备注并直接向酒店核验房态；宠物不可携入（服务动物除外）。"
+        "自驾住客享免费现场停车，但官方提示车位有限，高峰期需备选苏州中心周边停车场。",
+        "到店前致电 +86 512-69887777 预约机场接驳并核实高铁接驳、Visa/Mastercard/Amex 外卡与押金预授权标准、免费行李寄存及早餐含早/单买政策。",
+        "如需无障碍客房、连通房或加床/婴儿床，务必预订时备注并直接向酒店核验房态；宠物不可携入，服务动物另问。"
       ],
       "actionable_steps_en": [
         "Plan for 15:00 check-in and 12:00 check-out (minimum check-in age 18); the hotel connects directly to Suzhou Center mall by Jinji Lake.",
-        "Note complimentary on-site guest parking with EV chargers is limited; off-site Suzhou Center parking (~1.0 km) serves as backup.",
-        "Contact +86 512-69887777 before arrival to verify airport/HSR transfer options, accepted foreign credit cards, incidental deposit/pre-authorization, complimentary luggage storage, and breakfast pricing.",
-        "Confirm dedicated mobility-accessible room inventory, connecting rooms, and rollaway/crib availability directly; pets are not permitted (service animals only)."
+        "Note complimentary on-site guest parking  is limited; off-site Suzhou Center parking (~1.0 km) serves as backup.",
+        "Contact +86 512-69887777 before arrival to book airport transfers and verify rail transfers, accepted foreign credit cards, incidental deposit/pre-authorization, complimentary luggage storage, and breakfast pricing.",
+        "Confirm dedicated mobility-accessible room inventory, connecting rooms, and rollaway/crib availability directly; pets are not permitted (ask about service animals)."
       ],
       "pitfalls_or_warnings": [
-        "禁止携带宠物入住（仅限服务动物）；场内免费停车位数量有限。",
-        "万豪官方总览页未披露机场/高铁接驳、具体外卡网络、押金、免费行李寄存、早餐、加床、连通房与行政酒廊政策，务必行前直接致电核实。"
+        "禁宠，服务动物另问。免费停车视车位供应。",
+        "两机场须预约，核实报价和车型；其他项目致电确认。"
       ],
       "structured_facts": {
         "main_place_id": "pl_su_w_suzhou",
@@ -620,12 +620,12 @@
         "check_out_time": "12:00",
         "min_check_in_age": 18,
         "airport_hsr_shuttle": {
-          "offered": null,
-          "type": null,
-          "hubs_and_terminals": null,
-          "advance_booking_notice": null,
-          "fee_summary": null,
-          "notes": "Official Marriott overview does not specify airport/HSR shuttle or paid transfer options."
+          "offered": true,
+          "type": "paid_airport_shuttle",
+          "hubs_and_terminals": "Shanghai Hongqiao (SHA) and Sunan Shuofang (WUX)",
+          "advance_booking_notice": "预约电话+86 512-69887777转7621，提前量另核实。",
+          "fee_summary": "单程1400元，往返2800元。",
+          "notes": "高铁站另问。"
         },
         "foreign_cards_accepted": {
           "visa": null,
@@ -640,9 +640,9 @@
         "family_extra_bed_policy": null,
         "breakfast_policy": null,
         "accessible_rooms": {
-          "available": null,
+          "available": true,
           "features": [
-            "Accessible property features listed on Marriott overview; confirm dedicated accessible guest room inventory directly with hotel"
+            "行动无障碍房、无门槛淋浴、扶手及轮椅高度座便器"
           ]
         },
         "connecting_rooms": null,
@@ -651,16 +651,17 @@
           "name": null,
           "access_notes": null
         },
-        "parking_policy": "Complimentary on-site parking for in-house guests (limited spaces) with EV charging stations; off-site parking nearby at Suzhou Center (approx. 1.0 km).",
-        "pet_policy": "Pets are not allowed (service animals only).",
-        "english_service_signal": true
+        "parking_policy": "住客免费现场停车，视供应；另有苏州中心停车场。",
+        "pet_policy": "Pets not allowed. Confirm service animal policy.",
+        "english_service_signal": true,
+        "english_scope": "staff"
       },
       "sources": [
         {
           "url": "https://www.marriott.com/en-us/hotels/szvwh-w-suzhou/overview/",
-          "publisher": "Marriott International",
+          "publisher": "万豪苏州W酒店",
           "tier": "S1",
-          "excerpt": "Address Building 7, Suzhou Center, Suzhou 215021; phone +86 512-69887777; check-in 15:00, check-out 12:00, min age 18; complimentary limited on-site parking with EV charging and off-site Suzhou Center parking; no pets (service animals only); accessible features; directly connected to Suzhou Center mall."
+          "excerpt": "总览列两机场接驳费用、预订电话、员工英语及无障碍客房。"
         }
       ],
       "conflicts": [
@@ -672,10 +673,12 @@
         "family_extra_bed_policy",
         "breakfast_policy",
         "connecting_rooms",
-        "airport_hsr_shuttle",
         "foreign_cards_accepted",
         "accessible_rooms",
-        "executive_lounge"
+        "executive_lounge",
+        "hsr_transfer",
+        "service_animals",
+        "ev_charging"
       ]
     },
     {
@@ -693,8 +696,8 @@
       "update_cadence": "quarterly",
       "title_zh": "厦门安达仕酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Andaz Xiamen — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "厦门安达仕酒店凯悦官网明确标准入住 15:00、退房 12:00，距厦门高崎国际机场约 10 公里（6 英里）；提供现场自助停车（含无障碍厢式车位）、无障碍客房（门宽 ≥ 0.81 米/32 英寸）及视障宾客语音/朗读协助、到店前行李协助与包裹暂存、按需申请加床/婴儿床及客房免费非酒精迷你吧；严禁携宠（依当地政策含服务动物亦不允许），且推行减塑（限量一次性洗漱品、取消一次性塑料瓶装水，改设饮水补给站）。机场接驳、外卡卡种、押金、早餐收费、连通房及行政酒廊状态未在凯悦官网详述，需致电 +86 592 366 1234 核实。",
-      "summary_en": "Andaz Xiamen confirms via official Hyatt pages: 15:00 check-in, 12:00 check-out, ~10 km (6 miles) from Xiamen Gaoqi Airport (XMN), on-site self-parking including van-accessible spaces, mobility-accessible guest rooms (>=32-inch / 0.81 m doorway clearance) plus verbal/reading assistance for blind or low-vision guests, luggage assistance and pre-arrival package holding on request, rollaways/cribs on request, and complimentary non-alcoholic minibar snacks/drinks. Pets (including service animals per local policy) are NOT allowed, and single-use bottled water/disposable amenities are limited under Hyatt sustainability rules. Airport/HSR transfers, accepted card brands, deposit, breakfast rates, connecting rooms, and executive lounge status require direct confirmation (+86 592 366 1234).",
+      "summary_zh": "厦门安达仕酒店凯悦官网明确标准入住 15:00、退房 12:00，距厦门高崎国际机场约 10 公里（6 英里）；提供现场自助停车（含无障碍厢式车位）、无障碍客房（门宽 ≥ 0.81 米/32 英寸）及视障宾客语音/朗读协助、到店前行李协助与包裹暂存、按需申请加床/婴儿床及客房免费非酒精迷你吧；严禁携宠（依当地政策含服务动物亦不允许），且推行减塑（限量一次性洗漱品、取消一次性塑料瓶装水，改设饮水补给站）。FAQ明确有连通房、无行政酒廊或机场班车，多数员工会英语。外卡、押金、早餐收费及具体房态，需致电 +86 592 366 1234 核实。",
+      "summary_en": "Andaz Xiamen confirms via official Hyatt pages: 15:00 check-in, 12:00 check-out, ~10 km (6 miles) from Xiamen Gaoqi Airport (XMN), on-site self-parking including van-accessible spaces, mobility-accessible guest rooms (>=32-inch / 0.81 m doorway clearance) plus verbal/reading assistance for blind or low-vision guests, luggage assistance and pre-arrival package holding on request, rollaways/cribs on request, and complimentary non-alcoholic minibar snacks/drinks. Pets (including service animals per local policy) are NOT allowed, and single-use bottled water/disposable amenities are limited under Hyatt sustainability rules. The FAQ lists connecting rooms, no executive lounge or airport shuttle, and English spoken by most staff. Card brands, deposit, breakfast rates and availability require direct confirmation (+86 592 366 1234).",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -706,13 +709,13 @@
         ]
       },
       "actionable_steps_zh": [
-        "按标准入住 15:00、退房 12:00 安排抵离；酒店距厦门高崎机场约 10 公里，行前可致电 +86 592 366 1234 核实是否提供付费接机或直接打车前往思明区湖滨东路 101 号。",
+        "按标准入住 15:00、退房 12:00 安排抵离；酒店距厦门高崎机场约 10 公里，行前可致电 +86 592 366 1234 核实第三方约车或直接打车前往思明区湖滨东路 101 号。",
         "如需无障碍客房（门宽 ≥ 81 厘米）、视障协助、加床/婴儿床或抵店前包裹/行李暂存，请提前联系酒店礼宾登记。",
         "酒店实行环保政策，减少一次性洗漱用品并取消一次性塑料瓶装水（楼层设饮水补给站），且含服务动物在内一律禁宠，请提前备妥所需个人用品。",
         "到店前向酒店确认外卡支持（Visa/Mastercard/Amex）、前台押金预授权、免费行李寄存时长、早餐收费与连通房房态。"
       ],
       "actionable_steps_en": [
-        "Plan around 15:00 check-in and 12:00 check-out; the hotel is ~10 km from XMN airport—confirm any paid airport/HSR transfer or use taxi/ride-hailing to 101 Hubin East Road.",
+        "Plan around 15:00 check-in and 12:00 check-out; the hotel is ~10 km from XMN airport—ask about partner car bookings or use taxi/ride-hailing to 101 Hubin East Road.",
         "Contact +86 592 366 1234 in advance to request mobility-accessible rooms (32-in clear doorway), blind/low-vision assistance, rollaways/cribs, or pre-arrival package/luggage holding.",
         "Prepare for Hyatt sustainability standards (limited disposable amenities; refillable hydration stations instead of single-use plastic water bottles) and note that pets—including service animals per local policy—are not permitted.",
         "Confirm accepted international credit card networks, incidental deposit policy, complimentary post-checkout luggage storage, breakfast pricing, and connecting room availability directly with the hotel."
@@ -720,9 +723,9 @@
       "pitfalls_or_warnings": [
         "凯悦官方 FAQ 明确不允许携带宠物，且按当地政策服务动物亦不允许入内。",
         "环保减塑措施：酒店限制一次性客房洗漱用品并已停供一次性塑料瓶装水（改设补水站）。",
-        "凯悦官网未公布机场/高铁班车、外卡卡种、押金、早餐价格、连通房与停车收费标准，须行前致电复核。",
-        "重大转场警示：厦门高崎国际机场定于2027年1月21日00:00永久关闭并整体一夜转场至厦门翔安国际机场；2027年1月21日及之后抵离厦门航班切勿沿用高崎机场航站楼位置、距离或车费指引，须按翔安国际机场最新公告核实。",
-        "Critical airport relocation alert: Xiamen Gaoqi International Airport permanently closes at 00:00 on 2027-01-21 with an overnight relocation to Xiamen Xiang’an International Airport; on or after 2027-01-21, do not rely on Gaoqi terminal facilities, distances, or taxi estimates—verify Xiang’an International Airport guidance directly."
+        "凯悦官网未公布外卡卡种、押金、早餐价格、及停车收费标准，须行前致电复核。",
+        "重大转场警示：厦门高崎国际机场计划于2027年1月21日00:00关闭并整体一夜转场至厦门翔安国际机场；2027年1月21日及之后抵离厦门航班切勿沿用高崎机场航站楼位置、距离或车费指引，须按翔安国际机场最新公告核实。",
+        "Critical airport relocation alert: Xiamen Gaoqi International Airport is scheduled to close at 00:00 on 2027-01-21 with an overnight relocation to Xiamen Xiang’an International Airport; on or after 2027-01-21, do not rely on Gaoqi terminal facilities, distances, or taxi estimates—verify Xiang’an International Airport guidance directly."
       ],
       "structured_facts": {
         "main_place_id": "pl_xm_andaz",
@@ -737,12 +740,12 @@
         "check_out_time": "12:00",
         "min_check_in_age": null,
         "airport_hsr_shuttle": {
-          "offered": null,
-          "type": null,
-          "hubs_and_terminals": "Approx. 10 km (6 miles) from Xiamen Gaoqi International Airport (XMN)",
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "高崎机场约9.8公里，转场后核实翔安机场路线",
           "advance_booking_notice": null,
           "fee_summary": null,
-          "notes": "Official Hyatt pages do not specify whether hotel shuttle or paid airport/HSR transfer is offered."
+          "notes": "FAQ明确无班车，可协助通过合作方预约车辆。"
         },
         "foreign_cards_accepted": {
           "visa": null,
@@ -753,7 +756,7 @@
         },
         "deposit_preauth_policy": null,
         "free_luggage_storage": null,
-        "luggage_storage_notes": "Official Hyatt FAQ confirms luggage assistance and package holding/storage prior to arrival upon request (complimentary/post-checkout storage terms not explicitly specified).",
+        "luggage_storage_notes": "FAQ列入住前或退房后行李寄存，收费及期限另核实。",
         "family_extra_bed_policy": "Rollaway beds and cribs are available upon request per official Hyatt rooms page (exact fees and room-type eligibility not published).",
         "breakfast_policy": null,
         "accessible_rooms": {
@@ -765,23 +768,17 @@
             "Staff trained to give verbal directions and read visual/printed material for blind or low-vision guests"
           ]
         },
-        "connecting_rooms": null,
+        "connecting_rooms": true,
         "executive_lounge": {
-          "available": null,
+          "available": false,
           "name": null,
-          "access_notes": "Property features Andaz Lounge (social/dining space) per official Hyatt site; traditional gated executive club lounge is not confirmed."
+          "access_notes": "FAQ明确无行政酒廊，L层欢乐时光另计。"
         },
         "parking_policy": "On-site self-parking available including van-accessible spaces (fee/complimentary validation rules not published on official page).",
         "pet_policy": "Pets are not allowed, including service animals (per official Hyatt FAQ / local policy).",
         "english_service_signal": true
       },
       "sources": [
-        {
-          "url": "https://www.hyatt.com/andaz/en-US/xmnaz-andaz-xiamen",
-          "publisher": "Hyatt Hotels Corporation",
-          "tier": "S1",
-          "excerpt": "On-site self-parking, outdoor pool, fitness center, No. 101 Chinese Restaurant, and Andaz Lounge."
-        },
         {
           "url": "https://www.hyatt.com/andaz/en-US/xmnaz-andaz-xiamen/hotel-info",
           "publisher": "Hyatt Hotels Corporation",
@@ -790,9 +787,9 @@
         },
         {
           "url": "https://www.hyatt.com/andaz/en-US/xmnaz-andaz-xiamen/faqs",
-          "publisher": "Hyatt Hotels Corporation",
+          "publisher": "凯悦厦门安达仕",
           "tier": "S1",
-          "excerpt": "Address 101 Hubin East Road, Siming District, Xiamen 361004; phone +86 592 366 1234; pets not allowed including service animals; luggage assistance & package holding prior to arrival upon request; sustainability policy limiting disposable amenities and eliminating single-use bottled water."
+          "excerpt": "FAQ确认有连通房，未设行政酒廊和班车，多数员工会英语，不允许服务动物。"
         },
         {
           "url": "https://www.hyatt.com/andaz/en-US/xmnaz-andaz-xiamen/rooms",
@@ -801,25 +798,23 @@
           "excerpt": "Standard check-in 3:00 PM (15:00) and check-out 12:00 PM (Noon)."
         },
         {
-          "url": "https://www.hyatt.com/andaz/en-US/xmnaz-andaz-xiamen/rooms/1VWT",
-          "publisher": "Hyatt Hotels Corporation",
+          "url": "https://www.gwytb.gov.cn/m/fyrbt/202612/t20261216_12830298.htm",
+          "publisher": "国务院台办",
           "tier": "S1",
-          "excerpt": "Rollaways and cribs available upon request; complimentary in-room minibar with non-alcoholic drinks and snacks."
+          "excerpt": "2026年12月16日发布会确认翔安机场计划于2027年1月21日零时投入运营，高崎同步关闭。"
         }
       ],
       "conflicts": [
-        "截至2026-12-30酒店官网仍按厦门高崎国际机场（距市区约8–19公里/20分钟）公布车程与打车估价；但高崎机场定于2027年1月21日00:00永久关闭并一夜转场至厦门翔安国际机场（与 transit240h.airport.xmn-relocation-jan2027-and-kmg-changshui 对齐），本卡已将复核到期日提前至2027-01-19，转场后接机距离与车费须重新向酒店礼宾核实。"
+        "酒店FAQ仍以高崎机场为参照。翔安机场计划2027年1月21日零时启用，高崎同步关闭。转场后重新核对机场和接驳。"
       ],
       "needs_recheck_fields": [
         "min_check_in_age",
         "deposit_preauth_policy",
         "free_luggage_storage",
         "breakfast_policy",
-        "connecting_rooms",
-        "airport_hsr_shuttle",
         "foreign_cards_accepted",
-        "executive_lounge",
-        "airport_transfer_after_xmn_xiangan_relocation_20270121"
+        "airport_transfer_after_xmn_xiangan_relocation_20270121",
+        "connecting_room_availability"
       ]
     },
     {
@@ -1253,8 +1248,8 @@
       "update_cadence": "quarterly",
       "title_zh": "青岛海尔洲际酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "InterContinental Qingdao — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "青岛海尔洲际酒店（奥帆中心内）IHG 官网明确入住 14:00、退房 12:00、最低入住年龄 18 岁；不提供青岛胶东国际机场（TAO）班车及本地接驳班车（可向酒店申请安排私人礼车）；明确支持 Visa、MasterCard、American Express 及中国银联；提供免费自助与代客泊车（319 车位、含 5 个无障碍车位与 EV 充电桩、可自由进出）、无障碍客房及 ADA 设施、连通房、洲际行政俱乐部酒廊与 Flavours 餐厅每日自助早餐。押金、免费行李寄存、加床及宠物政策未在 IHG 官网明确，须致电 +86-532-66566666 核实。",
-      "summary_en": "InterContinental Qingdao (Olympic Sailing Center) confirms on official IHG pages: 14:00 check-in, 12:00 check-out, minimum age 18, and NO hotel shuttle for Qingdao Jiaodong International Airport (TAO) or local area (private limousine arrangements can be requested). Accepted cards include Visa, MasterCard, American Express, and China UnionPay. Verified facilities include complimentary daily self- and valet parking with in/out privileges (319 spaces, 5 accessible, EV chargers), wheelchair-accessible rooms & ADA public areas, connecting rooms, Club InterContinental lounge, and daily international/local buffet at Flavours Restaurant. Deposit policy, free luggage storage, extra beds, and pet rules are not confirmed on IHG S1 pages (+86-532-66566666).",
+      "summary_zh": "青岛海尔洲际酒店（奥帆中心内）IHG 官网明确入住 14:00、退房 12:00、最低入住年龄 18 岁；不提供青岛胶东国际机场（TAO）班车及本地接驳班车（可向酒店申请安排私人礼车）；明确支持 Visa、MasterCard、American Express 及中国银联；提供免费自助泊车（319个总位，含充电桩，无障碍车位数有冲突）、1间无障碍客房及 ADA 设施、连通房、洲际行政俱乐部酒廊与 Flavours 餐厅每日自助早餐。押金、免费行李寄存、加床及宠物政策未在 IHG 官网明确，须致电 +86-532-66566666 核实。分店列英语为接待语言，具体岗位及当班情况须另问。",
+      "summary_en": "InterContinental Qingdao (Olympic Sailing Center) confirms on official IHG pages: 14:00 check-in, 12:00 check-out, minimum age 18, and NO hotel shuttle for Qingdao Jiaodong International Airport (TAO) or local area (private limousine arrangements can be requested). Accepted cards include Visa, MasterCard, American Express, and China UnionPay. Verified facilities include complimentary daily self-parking (319 total spaces, conflicting accessible counts, EV chargers), one accessible room & ADA public areas, connecting rooms, Club InterContinental lounge, and daily international/local buffet at Flavours Restaurant. Deposit policy, free luggage storage, extra beds, and pet rules are not confirmed on IHG S1 pages (+86-532-66566666). English is listed as a hotel language. Confirm staff and shift availability.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -1268,18 +1263,18 @@
       "actionable_steps_zh": [
         "青岛胶东国际机场（TAO）距市区较远且酒店明确不提供机场班车与本地班车，建议提前预约出租车/高铁/机场专线或致电 +86-532-66566666 咨询私人礼车安排。",
         "按标准入住 14:00、退房 12:00 办理手续（主登记人须年满 18 岁）；前台支持 Visa、MasterCard、American Express 及中国银联。",
-        "自驾住客享免费自助与代客泊车（支持自由进出，配 EV 充电桩及 5 个无障碍车位）；预订行政房型可享洲际行政俱乐部礼遇，早餐可于 Flavours 餐厅享用。",
+        "自驾住客享免费自助停车，代客收费及无障碍车位数须核实；预订行政房型可享洲际行政俱乐部礼遇，早餐可于 Flavours 餐厅享用。",
         "如需无障碍客房或连通房请提前备注，行前直接确认押金预授权、免费行李寄存、加床收费及宠物政策。"
       ],
       "actionable_steps_en": [
         "Plan independent airport transit from Qingdao Jiaodong International Airport (TAO) via taxi, airport rail/metro, or concierge-arranged private car (+86-532-66566666), as no hotel airport or local shuttle is operated.",
         "Arrive for 14:00 check-in and 12:00 check-out (minimum age 18); Visa, MasterCard, American Express, and China UnionPay are accepted.",
-        "Use complimentary daily self- or valet parking (in/out privileges, EV charging, 5 accessible spaces); Club InterContinental rooms include club lounge access and Flavours Restaurant serves daily buffets.",
+        "Use complimentary self-parking and confirm valet charges and accessible space availability; Club InterContinental rooms include club lounge access and Flavours Restaurant serves daily buffets.",
         "Request accessible or connecting rooms ahead of time, and reconfirm deposit policy, complimentary luggage storage, extra bed fees, and pet rules directly with the hotel."
       ],
       "pitfalls_or_warnings": [
         "不提供青岛胶东国际机场（TAO）班车及本地接驳班车，机场至奥帆中心距离较长请预留充足转场时间。",
-        "主库原链接指向 /rooms 子页，实操核验请以官网主页及 /amenities、/directions 为准。",
+        "无障碍车位两处数字相互冲突，务必提前核实。",
         "IHG 官网未公布押金预授权、免费行李寄存、加床收费及明确宠物条款，需直接致电酒店复核。"
       ],
       "structured_facts": {
@@ -1319,12 +1314,12 @@
         "accessible_rooms": {
           "available": true,
           "features": [
-            "Wheelchair-accessible guest rooms",
+            "1间无障碍客房",
             "ADA-compliant elevators",
             "Accessible public restrooms and stalls",
             "Accessible registration desk and restaurant seating",
             "Ramp access across property facilities",
-            "5 designated accessible parking spaces with flat terrain paths"
+            "无障碍车位数量待核实"
           ]
         },
         "connecting_rooms": true,
@@ -1333,22 +1328,23 @@
           "name": "Club InterContinental Lounge",
           "access_notes": "Accessible with Club InterContinental room/suite bookings per official IHG rooms/amenities pages; confirm exact lounge hours and elite rules directly with hotel."
         },
-        "parking_policy": "Complimentary daily self-parking and valet parking with in/out privileges (319 total spaces incl. 252 underground and 5 accessible); EV charging available (19–39 charging points incl. Lotus chargers).",
+        "parking_policy": "免费每日自助停车，319总位，含地下252位和19个充电点。代客停车费用及无障碍位数量另核实。",
         "pet_policy": null,
-        "english_service_signal": true
+        "english_service_signal": null,
+        "english_scope": "language"
       },
       "sources": [
         {
           "url": "https://www.ihg.com/intercontinental/hotels/us/en/qingdao/daoha/hoteldetail/amenities",
-          "publisher": "IHG Hotels & Resorts",
+          "publisher": "IHG",
           "tier": "S1",
-          "excerpt": "Check-in 14:00, check-out 12:00, min age 18, phone +86-532-66566666, email qingdao@icqingdao.com; cards (Amex, Visa, MasterCard, China UnionPay); complimentary self & valet parking (319 spaces, 5 accessible, EV chargers); wheelchair-accessible rooms & ADA facilities; connecting rooms."
+          "excerpt": "设施页列接待语言、无障碍客房及停车信息。"
         },
         {
           "url": "https://www.ihg.com/intercontinental/hotels/us/en/qingdao/daoha/hoteldetail/directions",
-          "publisher": "IHG Hotels & Resorts",
+          "publisher": "IHG",
           "tier": "S1",
-          "excerpt": "No airport shuttle (TAO) and no local area shuttle; private limousine arrangements can be requested; flat-terrain accessible parking paths."
+          "excerpt": "停车说明列5个无障碍车位，另栏列420，总车位319。"
         },
         {
           "url": "https://www.ihg.com/intercontinental/hotels/us/en/qingdao/daoha/hoteldetail/rooms",
@@ -1364,13 +1360,16 @@
         }
       ],
       "conflicts": [
-        "Main repo official_url points to /rooms subpage (https://www.ihg.com/intercontinental/hotels/us/en/qingdao/daoha/hoteldetail/rooms); canonical root S1 URL is https://www.ihg.com/intercontinental/hotels/us/en/qingdao/daoha/hoteldetail."
+        "停车说明列5个无障碍车位，另栏列420，超过总数319，须向酒店核实。"
       ],
       "needs_recheck_fields": [
         "deposit_preauth_policy",
         "free_luggage_storage",
         "family_extra_bed_policy",
-        "pet_policy"
+        "pet_policy",
+        "accessible_parking_count",
+        "valet_fee",
+        "english_service_signal"
       ]
     },
     {
@@ -3072,8 +3071,8 @@
       "update_cadence": "quarterly",
       "title_zh": "福州威斯汀酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "The Westin Fuzhou Minjiang — Foreign Guest Arrival & Ops Card",
-      "summary_zh": "福州威斯汀酒店（福州天元国际威斯汀酒店）万豪官网明确标准入住 15:00、退房 12:00，禁止携带宠物（服务动物除外）；提供住客免费现场自助停车与免费代客泊车（附近 1 公里另有台江万达广场地下车库）、完善无障碍客房（无门槛/移位淋浴、低位插座、防滑扶手、拨杆门把手、轮椅高度座便器）、威斯汀行政酒廊（Westin Club，万豪旅享家白金/钛金/大使会员及 1 位同行客免费使用）及知味餐厅自助早餐。机场/高铁接驳、最低入住年龄、外卡卡种、押金、免费行李寄存、加床及连通房未在万豪官网明示，须致电 +86 591-88111111 核实。",
-      "summary_en": "The Westin Fuzhou Minjiang confirms via official Marriott pages: 15:00 check-in, 12:00 check-out, no pets allowed (service animals only), complimentary on-site self-parking and complimentary valet parking (plus nearby underground parking at Fuzhou Taijiang Wanda Plaza ~1.0 km), detailed mobility-accessible rooms (roll-in and transfer showers, lowered outlets, non-slip grab rails, lever handles, wheelchair-height toilets), Westin Club executive lounge (complimentary for Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members plus one guest), and Seasonal Tastes buffet breakfast. Airport/HSR transfers, minimum age, accepted card brands, deposit, free luggage storage, extra beds, and connecting rooms require confirmation (+86 591-88111111).",
+      "summary_zh": "福州威斯汀酒店（福州天元国际威斯汀酒店）万豪官网明确标准入住 15:00、退房 12:00，最低入住年龄18岁，长乐机场无酒店班车，禁止携带宠物；提供住客免费现场自助停车与免费代客泊车（附近 1 公里另有台江万达广场地下车库）、完善无障碍客房（无门槛/移位淋浴、低位插座、防滑扶手、拨杆门把手、轮椅高度座便器）、威斯汀行政酒廊（Westin Club，万豪旅享家白金/钛金/大使会员及 1 位同行客免费使用）及知味餐厅自助早餐。高铁接驳、服务动物、外卡卡种、押金、免费行李寄存、加床及连通房未在万豪官网明示，须致电 +86 591-88111111 核实。分店员工语言栏明确列英语，具体当班情况需核实。",
+      "summary_en": "The Westin Fuzhou Minjiang confirms via official Marriott pages: 15:00 check-in, 12:00 check-out, minimum age 18, no airport shuttle and no pets, complimentary on-site self-parking and complimentary valet parking (plus nearby underground parking at Fuzhou Taijiang Wanda Plaza ~1.0 km), detailed mobility-accessible rooms (roll-in and transfer showers, lowered outlets, non-slip grab rails, lever handles, wheelchair-height toilets), Westin Club executive lounge (complimentary for Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members plus one guest), and Seasonal Tastes buffet breakfast. HSR transfers, service animals, accepted card brands, deposit, free luggage storage, extra beds, and connecting rooms require confirmation (+86 591-88111111). English is listed among staff languages. Confirm shift availability.",
       "applicability": {
         "who": "入住该酒店的境外旅客及同行家庭/商务客",
         "when": "预订前核验、抵离衔接与前台办理入住期间",
@@ -3085,20 +3084,20 @@
         ]
       },
       "actionable_steps_zh": [
-        "按 15:00 入住、12:00 退房规划行程；建筑需刷房卡通行，且不允许携带宠物（服务动物除外）。",
+        "按 15:00 入住、12:00 退房规划行程；建筑需刷房卡通行，且不允许携带宠物，服务动物另问。",
         "自驾住客享免费现场自助停车及免费代客泊车；有轮椅无障碍需求请在预订时备注，官网明确配备无门槛/移位淋浴与轮椅高度座便器等无障碍客房。",
         "万豪旅享家白金及以上精英会员（含 1 位同行客）及行政房住客可使用威斯汀行政酒廊（Westin Club）；早餐于知味餐厅（Seasonal Tastes）供应。",
-        "行前致电 +86 591-88111111 确认福州长乐机场/高铁站付费接送方案、接受的境外信用卡卡种、押金预授权、免费行李寄存、加床/婴儿床费用及连通房房态。"
+        "行前致电 +86 591-88111111 核实高铁站接驳及机场其他交通方式、接受的境外信用卡卡种、押金预授权、免费行李寄存、加床/婴儿床费用及连通房房态。"
       ],
       "actionable_steps_en": [
-        "Plan around 15:00 check-in and 12:00 check-out; note key-card building access and the strict no-pets policy (service animals only).",
+        "Plan around 15:00 check-in and 12:00 check-out; note key-card building access and the strict no-pets policy (ask about service animals).",
         "Use complimentary on-site self-parking or valet parking; request mobility-accessible rooms (roll-in/transfer showers, lowered outlets, grab rails) ahead of arrival.",
         "Marriott Bonvoy Platinum/Titanium/Ambassador Elite members (+1 guest) and Club room guests enjoy Westin Club lounge access; buffet breakfast is served at Seasonal Tastes.",
-        "Call +86 591-88111111 before arrival to confirm airport/HSR transfer availability and fees, accepted international credit cards, deposit rules, complimentary luggage storage, rollaway/crib policies, and connecting rooms."
+        "Call +86 591-88111111 before arrival to confirm HSR transfers and alternative airport transport, accepted international credit cards, deposit rules, complimentary luggage storage, rollaway/crib policies, and connecting rooms."
       ],
       "pitfalls_or_warnings": [
-        "禁止携带宠物入住（仅限服务动物）。",
-        "万豪官网未公布机场/高铁接送及车费、外卡卡种、押金标准、免费行李寄存、加床收费及连通房库存，切勿依赖第三方估算，务必行前致电确认。"
+        "禁宠，服务动物须另问。",
+        "长乐机场无酒店班车。高铁站接驳、外卡、押金、寄存、加床及连通房另核实。"
       ],
       "structured_facts": {
         "main_place_id": "pl_fz_westin",
@@ -3111,14 +3110,14 @@
         "phone": "+86 591-88111111",
         "check_in_time": "15:00",
         "check_out_time": "12:00",
-        "min_check_in_age": null,
+        "min_check_in_age": 18,
         "airport_hsr_shuttle": {
-          "offered": null,
-          "type": null,
-          "hubs_and_terminals": null,
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Fuzhou Changle International Airport",
           "advance_booking_notice": null,
           "fee_summary": null,
-          "notes": "Official Marriott overview does not specify airport/HSR shuttle or paid transfer options."
+          "notes": "No airport shuttle. Check HSR arrangements separately."
         },
         "foreign_cards_accepted": {
           "visa": null,
@@ -3149,15 +3148,16 @@
           "access_notes": "Complimentary access for Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members plus one guest (and eligible Club room bookings); offers Wi-Fi, spacious seating, and elevated F&B."
         },
         "parking_policy": "Complimentary on-site self-parking and complimentary valet parking; nearby off-site underground lot at Fuzhou Taijiang Wanda Plaza (approx. 1.0 km).",
-        "pet_policy": "Pets are not allowed (service animals only).",
-        "english_service_signal": true
+        "pet_policy": "Pets not allowed. Ask about service animals.",
+        "english_service_signal": true,
+        "english_scope": "staff"
       },
       "sources": [
         {
           "url": "https://www.marriott.com/en-us/hotels/focfi-the-westin-fuzhou-minjiang/overview/",
-          "publisher": "Marriott International",
+          "publisher": "万豪",
           "tier": "S1",
-          "excerpt": "Check-in 15:00, check-out 12:00; complimentary on-site & valet parking (nearby Wanda Plaza lot 1.0 km); no pets (service animals only); key-card access; mobility-accessible rooms (roll-in/transfer showers, lowered outlets, grab rails, lever handles, wheelchair-height toilets)."
+          "excerpt": "总览列最低年龄18岁、长乐机场无班车、员工语言英语、停车及行政酒廊。"
         },
         {
           "url": "https://www.marriott.com/en-us/hotels/focfi-the-westin-fuzhou-minjiang/rooms/",
@@ -3174,13 +3174,14 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "min_check_in_age",
         "deposit_preauth_policy",
         "free_luggage_storage",
         "family_extra_bed_policy",
         "connecting_rooms",
         "airport_hsr_shuttle",
-        "foreign_cards_accepted"
+        "foreign_cards_accepted",
+        "service_animals",
+        "hsr_transfer"
       ]
     },
     {

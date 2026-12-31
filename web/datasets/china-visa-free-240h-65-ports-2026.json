@@ -7,8 +7,8 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_url": "https://go2china.space/datasets/china-visa-free-240h-65-ports-2026",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
-  "checked_on": "2026-12-29",
+  "corpus_sha256": "907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2",
+  "checked_on": "2026-12-30",
   "evidence_counts": {
     "official_fact": 28,
     "community_experience": 1
@@ -47,9 +47,10 @@
     "https://en.nia.gov.cn/n147413/c160701/content.html",
     "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
     "https://english.www.gov.cn/news/202612/01/content_WS6b0e995bc6d00ca5f9a0eaf2.html",
-    "https://www.news.cn/politics/20261217/f971798cf6ab403e865fdb7f4306535a/c.html",
+    "https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.html",
     "https://www.nia.gov.cn/Enquiry/publish/showQuestion.jsp?MZ=g3di9fF5L6U0duUAzcy7SQ%3D%3D",
     "https://www.nia.gov.cn/n897453/c1662242/content.html",
+    "https://www.news.cn/politics/20261217/f971798cf6ab403e865fdb7f4306535a/c.html",
     "https://www.nia.gov.cn/News/news/content.jsp?id=1646389",
     "https://en.nia.gov.cn/n147413/c166543/content.html",
     "https://www.nia.gov.cn/n794014/n1050176/n1050508/c1747146/content.html",
@@ -1769,94 +1770,52 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "2026外籍旅客来华入境免签决策优先级矩阵（全站决策引擎与Transit Flash标准路径）",
-      "title_en": "2026 China Visa-Free Entry Decision Precedence Matrix (Engine Routing Logic for #B01 Transit Flash)",
-      "summary_zh": "面对双边互免、50国30天单方面免签、海南81国30天免签、57国240小时过境免签、19机场24小时直接过境与区域团签的多层叠加体系，旅客与产品引擎应按“全国全口岸免签 -> 区域独立免签 -> 240h第三国过境 -> 24h纯空侧直转 -> 区域跟团免签 -> 预先办签”的严格优先级顺序判定，避免把本可直接30天免签的旅客误导入苛刻的240h过境规则。",
-      "summary_en": "With overlapping frameworks — bilateral mutual exemption, 50-country 30-day unilateral exemption, Hainan 81-country regional exemption, 57-country 240h TWOV, 19-airport 24h airside transit, and regional tour-group waivers — travelers and decision engines must evaluate eligibility strictly from broadest to narrowest to avoid unnecessarily forcing 30-day visa-free nationals into stricter 240h TWOV rules.",
+      "title_zh": "来华入境、过境与区域免签条件核对",
+      "title_en": "Checking entry, transit and regional visa exemptions for China",
+      "summary_zh": "按护照、国籍、目的、行程、口岸、停留时间和活动范围分别核实免签或签证条件。双边互免、单方面免签、海南免签、过境及团体免签各有适用条件。多项符合时向边检核实实际入境类别。",
+      "summary_en": "Compare entry options by passport, nationality, purpose, itinerary, port, length of stay and permitted area. Bilateral, unilateral, Hainan, transit and group exemptions have separate conditions. Confirm the applicable entry category with border officers.",
       "applicability": {
         "who": "所有规划经中国中转或短期访问的外籍旅客与入境资格校验工具",
         "when": "2026年12月现行政策全量生效口径",
         "conditions": [
-          "按护照国籍、入出境口岸、行程路径（A->中国->C 或 A->中国->A）、出行形式（自由行或跟团）与停留城市5个维度依次判定"
+          "按国籍、证件、出行目的、口岸、行程、停留时间、活动区域和是否随团分别核实。"
         ],
         "limitations": [
           "工作、长期留学、常驻记者等非短期访问事由均须跳过免签矩阵，直接申办对应种类签证",
-          "多重政策叠加时以中国边检现场核准的法定最有利且符合行程事实的入境类别为准"
+          "最终按边检查验结果及获准停留条件执行。"
         ]
       },
       "actionable_steps_zh": [
-        "第1级（最优）：核对国籍是否在“双边普通护照互免”或“50国30天单方面免签（延长至2028-12-31）”名单内；若命中且停留<=30天，可走全国任意开放口岸、支持往返且不限跨省。",
-        "第2级：若目的地仅限海南省且停留<=30天，核对国籍是否在“海南81国专项免签（2026-12-18起）”名单内。",
-        "第3级：若非全国免签国籍（如美国、墨西哥、印尼、越南、乌克兰、塞尔维亚/波黑等非30天单免国按需核对），检查是否满足“57国 + 65口岸 + 24省限区 + A->中国->C联程票 <= 240小时”。",
-        "第4级：若停留<=24小时且纯空侧不取行李，核查是否经19个免边检机场直转（不限国籍）；否则评估邮轮15天/广东144h/西双版纳6天团签或提前申办中国签证。"
+        "按国籍和护照类型核实双边协定或单方面免签名单、目的及期限。",
+        "海南免签按现行81国名单及区域限制核实。经广州白云机场中转的新增安排自2027年2月1日起实施。",
+        "240小时过境须核对57国普通护照、指定口岸、第三国或地区联程客票与活动范围。",
+        "24小时直接过境须核实联程与限定区域。免办边检查验仅限指定机场和符合条件的直接转机。团体免签须另核行程和组织条件。"
       ],
       "actionable_steps_en": [
-        "Tier 1 (Broadest): Check bilateral ordinary-passport mutual exemption or the 50-country 30-day unilateral policy (valid through Dec 31, 2028); if matched and stay <= 30 days, use any open port nationwide including round trips.",
-        "Tier 2: If visiting Hainan Province only for <= 30 days, check Hainan's 81-country dedicated exemption (effective Dec 18, 2026).",
-        "Tier 3: If not nationally visa-free (e.g., US, Mexico, Indonesia, Vietnam, Ukraine), evaluate 57-country 240-hour TWOV (65 ports, 24 provincial stay zones, confirmed A -> China -> C onward ticket).",
-        "Tier 4: For <= 24-hour airside connections with through-checked bags, evaluate 24h direct transit across 19 airports (all nationalities); otherwise evaluate Cruise 15d / Guangdong 144h / Xishuangbanna 6d group waivers or apply for a Chinese visa in advance."
+        "Check the relevant bilateral agreement or unilateral exemption, including passport, purpose and duration.",
+        "Check the 81-country Hainan list and regional limits. The Guangzhou Baiyun connection arrangement takes effect on February 1, 2027.",
+        "For 240-hour transit, check the 57-country list, ordinary passport, designated ports, confirmed onward travel and permitted area.",
+        "For 24-hour transit, verify onward travel and the restricted area. Inspection exemptions apply only at designated airports for eligible direct connections. Check group conditions separately."
       ],
       "pitfalls_or_warnings": [
-        "典型错误：英国、加拿大、澳大利亚、法国、德国、日本、韩国护照旅客在2026年仍以为自己必须凑“第三国联程票”走240h过境免签——实际上这50国已享30天单方面免签，可直接往返且全口岸通用。",
-        "反之，美国护照目前仍不在30天单方面免签名单内，240小时过境免签（含港澳台作为C）仍是美国短期免签旅客的核心主力路径。"
+        "不同免签政策的口岸、活动范围和停留期限不能互相套用。",
+        "没有适用免签安排时应提前办理相应签证。"
       ],
       "structured_facts": {
-        "decision_precedence_order": [
-          {
-            "rank": 1,
-            "policy": "Bilateral Mutual Visa-Free (Ordinary Passports)",
-            "stay": "Typically 30d (max 90d/180d)",
-            "ports": "All open ports",
-            "third_country_required": false
-          },
-          {
-            "rank": 2,
-            "policy": "Unilateral 30-Day Visa-Free (50 countries; 49 valid through 2028-12-31 + Brunei open-ended)",
-            "stay": "30 days",
-            "ports": "All open ports",
-            "third_country_required": false
-          },
-          {
-            "rank": 3,
-            "policy": "Hainan 30-Day Regional Visa-Free (81 countries effective 2026-12-18)",
-            "stay": "30 days (Hainan only)",
-            "ports": "Hainan open ports (plus CAN 24h transfer from 2027-02-01)",
-            "third_country_required": false
-          },
-          {
-            "rank": 4,
-            "policy": "240-Hour Visa-Free Transit (57 countries, 65 ports, 24 provinces)",
-            "stay": "240 hours from 00:00 next day",
-            "ports": "65 designated ports",
-            "third_country_required": true
-          },
-          {
-            "rank": 5,
-            "policy": "24-Hour Airside Direct Transit (all nationalities, 19 no-inspection airports)",
-            "stay": "24 hours airside",
-            "ports": "19 airports (no border inspection)",
-            "third_country_required": true
-          },
-          {
-            "rank": 6,
-            "policy": "Regional Tour Group Waivers (Cruise 15d / Guangdong 144h / Hainan HKM 144h / Xishuangbanna ASEAN 6d)",
-            "stay": "6-15 days (group only)",
-            "ports": "Policy-specific ports",
-            "third_country_required": false
-          },
-          {
-            "rank": 7,
-            "policy": "Pre-arranged Chinese Visa (L/M/F/Q/X/Z etc.)",
-            "stay": "Per visa endorsement",
-            "ports": "All open ports",
-            "third_country_required": false
-          }
-        ],
+        "decision_precedence_order": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "policy_checks": [
+          "Bilateral and unilateral exemptions",
+          "Hainan regional exemption",
+          "240-hour transit",
+          "24-hour transit and designated direct-transfer airports",
+          "Group exemptions",
+          "Visa requirements"
+        ]
       },
       "sources": [
         {
@@ -1872,16 +1831,16 @@
           "excerpt": "57国65口岸240小时过境免签政策核心适用标准。"
         },
         {
-          "url": "https://en.nia.gov.cn/n147413/c188188/content.html",
-          "publisher": "National Immigration Administration (English Portal)",
+          "url": "https://www.nia.gov.cn/n794014/n1050181/n1050489/c1832135/content.html",
+          "publisher": "国家移民管理局",
           "tier": "S1",
-          "excerpt": "24-hour direct transit expansion to 10 more airports effective November 5, 2025."
+          "excerpt": "海南81国名单及广州白云机场中转措施生效日期。"
         },
         {
-          "url": "https://www.news.cn/politics/20261217/f971798cf6ab403e865fdb7f4306535a/c.html",
-          "publisher": "新华网",
-          "tier": "S2",
-          "excerpt": "2026年12月18日起海南30天入境免签扩大至81国，叠加全国免签共108国。"
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "公告第五、六项分别规定24小时直接过境免办查验与240小时过境政策。"
         }
       ]
     },
@@ -2217,8 +2176,8 @@
       "update_cadence": "monthly",
       "title_zh": "中国30天单方面免签政策最新动态：涵盖50国，49国已延长至2028年12月31日",
       "title_en": "China 30-Day Unilateral Visa-Free Policy: 50 Eligible Countries, Extended Through December 31, 2028",
-      "summary_zh": "截至2026年12月，中国30天单方面免签政策已覆盖50个国家（含2025年11月新增瑞典、2026年2月17日新增英国与加拿大、俄罗斯及拉美/海湾多国）。2026年12月1日，外交部与国家移民管理局正式宣布将49国单方面免签延长至2028年12月31日24时（文莱为常态化无期限安排），适用于全国所有对外开放海陆空口岸，无需第三国联程客票。",
-      "summary_en": "As of December 2026, China's 30-day unilateral visa-free policy covers 50 countries (including Sweden added Nov 2025, the UK and Canada effective Feb 17, 2026, Russia, GCC states, and Latin American nations). On December 1, 2026, MFA and NIA officially extended the policy for 49 countries through December 31, 2028 (Brunei remains open-ended), permitting entry via all open ports without a third-country onward ticket requirement.",
+      "summary_zh": "截至2026年12月1日，50国符合条件的普通护照持有人可按单方面免签政策来华经商、旅游、探亲访友、交流访问或过境，停留不超过30个自然日，自入境次日起算。49国政策延至2028年12月31日24时，文莱未设期限。适用对外国人开放的海陆空口岸，法律法规或双边安排另有规定除外。请备好行程或邀请材料，入境以边检查验为准。",
+      "summary_en": "As of December 1, 2026, eligible ordinary passport holders from 50 countries may visit China visa-free for business, tourism, visits to relatives or friends, exchanges or transit for up to 30 calendar days starting the day after entry. The policy runs through December 31, 2028 for 49 countries. Brunei has no stated end date. It covers ports open to foreigners, subject to legal and bilateral exceptions. Carry evidence of your travel purpose. Entry is subject to border checks.",
       "applicability": {
         "who": "持50个单方面免签国家普通护照人员",
         "when": "2026年12月1日公告延长至2028年12月31日24时（文莱无截止期）",
@@ -2320,7 +2279,12 @@
           ]
         },
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "verified_date_window": {
+          "event_from": null,
+          "event_through": "2028-12-31",
+          "status_as_of_2026_12_30": "dated"
+        }
       },
       "sources": [
         {
@@ -2923,19 +2887,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "57 国 240 小时（10 天）过境免签政策核心条件",
       "title_en": "57-Country 240-Hour (10-Day) Visa-Free Transit Policy Core Rules",
-      "summary_zh": "国家移民管理局现对包括美国、加拿大、英国、欧盟多国、俄罗斯、澳大利亚、新西兰、日韩、新加坡、印度尼西亚、吉尔吉斯斯坦、越南等在内的 57 国持有效国际旅行证件人员实施 240 小时（10 天）过境免签。旅客须持 240 小时内已确定日期及行程的前往第三国（地区）的联程客票，从 24 省 65 个开放口岸任一口岸免签入境，在规定允许停留区域内跨省停留活动，停留时间自入境次日零时起算。",
-      "summary_en": "China's National Immigration Administration grants 240-hour (10-day) visa-free transit to citizens of 57 countries (including the US, Canada, UK, most European states, Australia, New Zealand, Japan, South Korea, Singapore, Indonesia, Kyrgyzstan, and Vietnam). Eligible travelers must hold a valid passport and a confirmed onward ticket (date and seat/itinerary fixed) to a third country or region departing within 240 hours, entering through any of 65 open ports in 24 provinces and traveling across permitted areas. The 240-hour clock begins at 00:00 on the day following entry.",
+      "summary_zh": "国家移民管理局现对包括美国、加拿大、英国、欧盟多国、俄罗斯、澳大利亚、新西兰、日韩、新加坡、印度尼西亚、吉尔吉斯斯坦、越南等在内的 57 国持本人有效普通护照人员实施 240 小时（10 天）过境免签。旅客须持 240 小时内已确定日期及行程的前往第三国（地区）的联程客票，从 24 省 65 个开放口岸任一口岸免签入境，在规定允许停留区域内跨省停留活动，停留时间自入境次日零时起算。",
+      "summary_en": "China's National Immigration Administration grants 240-hour (10-day) visa-free transit to citizens of 57 countries (including the US, Canada, UK, most European states, Australia, New Zealand, Japan, South Korea, Singapore, Indonesia, Kyrgyzstan, and Vietnam). Eligible travelers must hold a valid ordinary passport and a confirmed onward ticket (date and seat/itinerary fixed) to a third country or region departing within 240 hours, entering through any of 65 open ports in 24 provinces and traveling across permitted areas. The 240-hour clock begins at 00:00 on the day following entry.",
       "applicability": {
-        "who": "57 个适用过境免签国家的普通护照（有效国际旅行证件）持有人，尤其适用于不在 50 国单方面免签内的旅客（如美国、墨西哥、印尼、捷克、立陶宛等）",
+        "who": "57个适用国家的普通护照持有人，拟从中国过境前往第三国或地区。",
         "when": "长期实施（具体名单与口岸以 NIA 最新公告为准）",
         "conditions": [
-          "本人有效护照须符合最低有效期要求（通常建议不少于 3 个月，并以航司 TIMATIC 核验为准）",
-          "必须持有 240 小时内已确定日期及座位的联程客票（机票、船票或跨境车票）前往第三国或地区",
+          "本人须持有效普通护照，出行前核实剩余有效期要求。",
+          "须持240小时内前往第三国或地区的联程客票，日期、行程和座位已确认。",
           "必须从 24 省 65 个适用口岸入境，并在规定允许区域内活动与离境"
         ],
         "limitations": [
@@ -2976,7 +2940,8 @@
           "work",
           "study",
           "journalism"
-        ]
+        ],
+        "required_document": "Valid ordinary passport"
       },
       "sources": [
         {

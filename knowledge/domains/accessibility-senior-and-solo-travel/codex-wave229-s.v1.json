@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave229-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s229.accessibility_senior_solo.airport-assist",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "dandong_airport_assist",
+      "cities": [
+        "dandong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "丹东机场行动不便旅客向哪里求助",
+      "title_en": "Dandong airport mobility assistance",
+      "summary_zh": "警方复航报道列旅客入口和安检口的公安服务点提示牌，并记载民警协助行动不便旅客搬运行李。",
+      "summary_en": "The airport police report identifies service signs at the entrance and security and describes help with luggage for travellers with limited mobility.",
+      "applicability": {
+        "who": "在丹东旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "丹东机场现场求助"
+        ],
+        "limitations": [
+          "不保证轮椅借用或预订接送"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先找服务点提示牌询问。"
+      ],
+      "actionable_steps_en": [
+        "Look for police service signs first."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证轮椅借用或预订接送"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "丹东机场现场求助",
+        "details": [
+          "入口及安检口有公安服务提示牌",
+          "搬运协助为报道个案"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://dd110.dandong.gov.cn/html/DDGAJ/202604/0177701527225767.html",
+          "publisher": "丹东市公安局",
+          "tier": "S1",
+          "excerpt": "警方复航报道列旅客入口和安检口的公安服务点提示牌，并记载民警协助行动不便旅客搬运行李。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "丹东机场行动不便旅客向哪里求助",
+        "Dandong airport mobility assistance"
+      ]
+    },
+    {
+      "id": "cdx_s229.accessibility_senior_solo.senior-bus",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "dandong_senior_bus",
+      "cities": [
+        "dandong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "丹东老年人公交优惠看什么证件",
+      "title_en": "Senior fare enquiries in Dandong",
+      "summary_zh": "辽宁交通厅说明各市按省级安排实施老年公交优惠，符合条件可办公交老年卡。省级条文列居民身份证等有效证件。",
+      "summary_en": "Liaoning’s transport authority describes senior bus concessions through local senior cards and valid documents such as resident IDs.",
+      "applicability": {
+        "who": "在丹东旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "丹东城市公交"
+        ],
+        "limitations": [
+          "不保证外国护照可办或仅凭年龄免费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向当地公交公司确认可接受证件。"
+      ],
+      "actionable_steps_en": [
+        "Check accepted documents with the bus operator."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证外国护照可办或仅凭年龄免费"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "丹东城市公交",
+        "details": [
+          "省级说明列有效证件和老年卡",
+          "外国护照资格另核"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtt.ln.gov.cn/jtt/zfxxgk/fdzdgknr/jyta/srddbjy/sssjrdschy2025n/2025090916421669501/index.shtml",
+          "publisher": "辽宁省交通运输厅",
+          "tier": "S1",
+          "excerpt": "辽宁交通厅说明各市按省级安排实施老年公交优惠，符合条件可办公交老年卡。省级条文列居民身份证等有效证件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "丹东老年人公交优惠看什么证件",
+        "Senior fare enquiries in Dandong"
+      ]
+    }
+  ]
+}

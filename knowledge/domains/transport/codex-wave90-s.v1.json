@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave90-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s91.transport.weihai-ride",
+      "domain": "transport",
+      "subtopic": "weihai_service",
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "威海站网约车分层候车",
+      "title_en": "Weihai ride-hailing pickup",
+      "summary_zh": "出站右转约80米到一楼网约车候车区。查屏幕车牌及通道后乘扶梯到二楼上车。",
+      "summary_en": "Turn right and walk about 80 metres to the first-floor waiting area. Check the plate and lane before going up to floor two.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "高铁抵达威海站"
+        ],
+        "limitations": [
+          "不能在候车区直接上车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查电子屏",
+        "核车牌"
+      ],
+      "actionable_steps_en": [
+        "Check the screen",
+        "Match the plate"
+      ],
+      "pitfalls_or_warnings": [
+        "不能在候车区直接上车"
+      ],
+      "structured_facts": {
+        "scope": "高铁抵达威海站",
+        "details": [
+          "出站右转约80米到一楼网约车候车区",
+          "查屏幕车牌及通道后乘扶梯到二楼上车"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.weihai.gov.cn/art/2026/5/15/art_131377_6356766.html",
+          "publisher": "威海市人民政府",
+          "tier": "S1",
+          "excerpt": "出站右转约80米到一楼网约车候车区。查屏幕车牌及通道后乘扶梯到二楼上车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "威海站网约车分层候车",
+        "Weihai ride-hailing pickup"
+      ]
+    },
+    {
+      "id": "cdx_s91.transport.weihai-bus",
+      "domain": "transport",
+      "subtopic": "weihai_service",
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "威海站到公交候车厅",
+      "title_en": "Weihai bus waiting hall",
+      "summary_zh": "出站右转约20米到电梯或扶梯口。上二楼换乘厅按指引走约50米到公交候车厅。",
+      "summary_en": "Turn right for about 20 metres to the lift or escalator. On level two follow signs for another 50 metres to the bus hall.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "高铁出站换市内公交"
+        ],
+        "limitations": [
+          "不推断发车时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先找二层",
+        "核公交线路"
+      ],
+      "actionable_steps_en": [
+        "Find level two",
+        "Check the route"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断发车时间"
+      ],
+      "structured_facts": {
+        "scope": "高铁出站换市内公交",
+        "details": [
+          "出站右转约20米到电梯或扶梯口",
+          "上二楼换乘厅按指引走约50米到公交候车厅"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.weihai.gov.cn/art/2026/5/12/art_131277_6347685.html",
+          "publisher": "威海市人民政府",
+          "tier": "S1",
+          "excerpt": "出站右转约20米到电梯或扶梯口。上二楼换乘厅按指引走约50米到公交候车厅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "威海站到公交候车厅",
+        "Weihai bus waiting hall"
+      ]
+    },
+    {
+      "id": "cdx_s91.transport.weihai-taxi",
+      "domain": "transport",
+      "subtopic": "weihai_service",
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "威海站出租车北区",
+      "title_en": "Weihai taxi pickup",
+      "summary_zh": "城际到达在一层。坐扶梯或电梯至北区负一层地下停车场可乘出租车。",
+      "summary_en": "Arrivals are on floor one. Take a lift or escalator to the north basement parking area for taxis.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "城际铁路到达威海站"
+        ],
+        "limitations": [
+          "不要混用网约车楼层"
+        ]
+      },
+      "actionable_steps_zh": [
+        "认北区",
+        "下至负一层"
+      ],
+      "actionable_steps_en": [
+        "Find the north area",
+        "Go to B1"
+      ],
+      "pitfalls_or_warnings": [
+        "不要混用网约车楼层"
+      ],
+      "structured_facts": {
+        "scope": "城际铁路到达威海站",
+        "details": [
+          "城际到达在一层",
+          "坐扶梯或电梯至北区负一层地下停车场可乘出租车"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://qsyxxgk.weihai.gov.cn/art/2026/5/8/art_85547_2871858.html",
+          "publisher": "威海市企事业单位信息公开",
+          "tier": "S1",
+          "excerpt": "城际到达在一层。坐扶梯或电梯至北区负一层地下停车场可乘出租车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "威海站出租车北区",
+        "Weihai taxi pickup"
+      ]
+    },
+    {
+      "id": "cdx_s91.transport.guiyang-change",
+      "domain": "transport",
+      "subtopic": "guiyang_service",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "贵阳地铁三号线转机场线",
+      "title_en": "Guiyang airport metro transfer",
+      "summary_zh": "三号线可在喷水池或延安西路转二号线。二号线直达龙洞堡国际机场站。",
+      "summary_en": "Change from Line 3 to Line 2 at Penshuichi or West Yan’an Road for Longdongbao Airport.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "从三号线去龙洞堡机场"
+        ],
+        "limitations": [
+          "不推断航站楼步行时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查换乘站",
+        "核列车方向"
+      ],
+      "actionable_steps_en": [
+        "Check transfer stations",
+        "Verify direction"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断航站楼步行时间"
+      ],
+      "structured_facts": {
+        "scope": "从三号线去龙洞堡机场",
+        "details": [
+          "三号线可在喷水池或延安西路转二号线",
+          "二号线直达龙洞堡国际机场站"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.guiyang.gov.cn/2026-07/01/c_1056566.htm",
+          "publisher": "贵阳市政府英文网",
+          "tier": "S1",
+          "excerpt": "三号线可在喷水池或延安西路转二号线。二号线直达龙洞堡国际机场站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "贵阳地铁三号线转机场线",
+        "Guiyang airport metro transfer"
+      ]
+    },
+    {
+      "id": "cdx_s91.transport.baiyun-gaozeng",
+      "domain": "transport",
+      "subtopic": "baiyun_service",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "高增站转白云机场T3",
+      "title_en": "Gaozeng shuttle to Baiyun T3",
+      "summary_zh": "在高增站走A出口。经连廊换免费T3接驳线，单程约15分钟。",
+      "summary_en": "Use Exit A at Gaozeng and the covered walkway to the free T3 shuttle. Allow about 15 minutes on board.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "地铁三号线或九号线"
+        ],
+        "limitations": [
+          "不保证班次和车程"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核航站楼",
+        "找A出口"
+      ],
+      "actionable_steps_en": [
+        "Check terminal",
+        "Find Exit A"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证班次和车程"
+      ],
+      "structured_facts": {
+        "scope": "地铁三号线或九号线",
+        "details": [
+          "在高增站走A出口",
+          "经连廊换免费T3接驳线，单程约15分钟"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/mpost_11132091.html",
+          "publisher": "广州市人民政府",
+          "tier": "S1",
+          "excerpt": "在高增站走A出口。经连廊换免费T3接驳线，单程约15分钟。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "高增站转白云机场T3",
+        "Gaozeng shuttle to Baiyun T3"
+      ]
+    },
+    {
+      "id": "cdx_s91.transport.baiyun-arrival",
+      "domain": "transport",
+      "subtopic": "baiyun_service",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "白云T3到城际无障碍电梯",
+      "title_en": "Baiyun T3 intercity lift",
+      "summary_zh": "跟城际列车标识到交通中心一层。扶梯处向前约30米可乘无障碍电梯到负二层，从B入口安检进站。",
+      "summary_en": "Follow intercity signs to level one. Walk about 30 metres beyond the escalator to the accessible lift to B2, then use entrance B.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "T3国内或国际到达"
+        ],
+        "limitations": [
+          "限定T3到达"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找交通中心",
+        "核城际东站标识"
+      ],
+      "actionable_steps_en": [
+        "Find the transport centre",
+        "Check East Station signs"
+      ],
+      "pitfalls_or_warnings": [
+        "限定T3到达"
+      ],
+      "structured_facts": {
+        "scope": "T3国内或国际到达",
+        "details": [
+          "跟城际列车标识到交通中心一层",
+          "扶梯处向前约30米可乘无障碍电梯到负二层，从B入口安检进站"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/mpost_11132091.html",
+          "publisher": "广州市人民政府",
+          "tier": "S1",
+          "excerpt": "跟城际列车标识到交通中心一层。扶梯处向前约30米可乘无障碍电梯到负二层，从B入口安检进站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "白云T3到城际无障碍电梯",
+        "Baiyun T3 intercity lift"
+      ]
+    },
+    {
+      "id": "cdx_s91.transport.baiyun-north",
+      "domain": "transport",
+      "subtopic": "baiyun_service",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "机场北地铁站换T3巴士",
+      "title_en": "Baiyun North to T3 by bus",
+      "summary_zh": "机场北站对应T2。出站后凭机票可搭24小时免费穿梭巴士到T3。",
+      "summary_en": "Airport North serves T2. After exiting, show your ticket for the free 24-hour shuttle to T3.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "地铁三号线机场北站出站"
+        ],
+        "limitations": [
+          "不推断无票可乘"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核机票航站楼",
+        "找穿梭巴士"
+      ],
+      "actionable_steps_en": [
+        "Check terminal",
+        "Find the shuttle"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断无票可乘"
+      ],
+      "structured_facts": {
+        "scope": "地铁三号线机场北站出站",
+        "details": [
+          "机场北站对应T2",
+          "出站后凭机票可搭24小时免费穿梭巴士到T3"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/mpost_11132091.html",
+          "publisher": "广州市人民政府",
+          "tier": "S1",
+          "excerpt": "机场北站对应T2。出站后凭机票可搭24小时免费穿梭巴士到T3。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "机场北地铁站换T3巴士",
+        "Baiyun North to T3 by bus"
+      ]
+    },
+    {
+      "id": "cdx_s91.transport.lanzhou-qin",
+      "domain": "transport",
+      "subtopic": "lanzhou_service",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "兰州机场至秦王川站",
+      "title_en": "Lanzhou airport to Qinwangchuan",
+      "summary_zh": "交通运输部介绍机场至秦王川高铁站免费巴士。另有空铁步行通道，须先核车票站名。",
+      "summary_en": "The ministry lists a free bus to Qinwangchuan railway station. A separate air–rail walking route is also described.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "出发前或换乘时",
+        "conditions": [
+          "中川机场空铁接驳"
+        ],
+        "limitations": [
+          "不把步行时间套到秦王川"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查车票站名",
+        "核巴士班次"
+      ],
+      "actionable_steps_en": [
+        "Check ticket station",
+        "Confirm bus times"
+      ],
+      "pitfalls_or_warnings": [
+        "不把步行时间套到秦王川"
+      ],
+      "structured_facts": {
+        "scope": "中川机场空铁接驳",
+        "details": [
+          "交通运输部介绍机场至秦王川高铁站免费巴士",
+          "另有空铁步行通道，须先核车票站名"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202611/t20261123_4228266.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "交通运输部介绍机场至秦王川高铁站免费巴士。另有空铁步行通道，须先核车票站名。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "兰州机场至秦王川站",
+        "Lanzhou airport to Qinwangchuan"
+      ]
+    }
+  ]
+}

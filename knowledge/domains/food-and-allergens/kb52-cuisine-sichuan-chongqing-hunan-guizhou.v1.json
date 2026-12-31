@@ -1,0 +1,3007 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "kb52-cuisine-sichuan-chongqing-hunan-guizhou",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "food_menu.sichuan.kung-pao-chicken",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "beijing",
+        "shanghai",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "宫保鸡丁：川式糊辣荔枝口代表菜、油炸花生仁与酱醋麦麸隐性致敏解码",
+      "title_en": "Kung Pao Chicken (Gōngbǎo Jīdīng): Sichuan Sweet-Sour-Spicy Profile & Peanut/Gluten Decoding",
+      "summary_zh": "正宗川式宫保鸡丁为去骨鸡腿丁配葱段、干辣椒与汉源花椒急火快炒，呈微酸甜辣的“糊辣荔枝味”，与欧美外卖厚甜酱加西芹胡萝卜版截然不同。显性主配料含大颗油炸花生仁，隐性配料含生抽、老抽、镇江/保宁醋（小麦麸质与大豆）、绍兴料酒（酒精）及腌肉水淀粉（偶加蛋清）；部分餐馆炒菜底油混用花生油。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Authentic Sichuan Kung Pao Chicken features boneless chicken thigh cubes wok-tossed with scallions, dried chilies, and Sichuan peppercorns in a tangy-sweet-spicy 'lychee-flavor' glaze—distinct from Western takeout versions. Beyond visible fried peanuts, hidden allergens include soy sauce and dark grain vinegar (soy + wheat gluten), Shaoxing cooking wine (alcohol), occasional egg white in the marinade, and potential peanut cooking oil. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "花生严重过敏者切勿仅要求“把花生挑出来”，因花生通常与碗汁或热油同锅翻炒，须在下单前确认后厨不使用花生油且能换净锅重炒，否则直接换菜。",
+        "怕麻怕辣的旅客可要求“微辣少花椒”，宫保鸡丁本身酸甜底味充足，减辣后依然适口。",
+        "干辣椒段与整粒花椒用于爆香赋味，夹菜时挑开只吃鸡丁与大葱段即可。"
+      ],
+      "actionable_steps_en": [
+        "Travelers with severe peanut allergies should NOT simply ask to omit peanuts at standard woks—verify no peanut oil is used and a clean wok is available, or skip this dish completely.",
+        "Request 'mild spice, less Sichuan peppercorn' (微辣少花椒) if sensitive to numbing heat; the sweet-tangy glaze remains flavorful.",
+        "Eat around the whole dried chilies and peppercorns, which act as aromatics rather than main bites."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "部分改良餐厅会用腰果（tree_nut）替代或混搭花生仁，坚果过敏者须一并声明“不要花生也不要腰果”。"
+      ],
+      "structured_facts": {
+        "dish_zh": "宫保鸡丁",
+        "pinyin": "Gōngbǎo Jīdīng",
+        "dish_en": "Kung Pao Chicken",
+        "cuisine_family": "Sichuan (Chuan)",
+        "primary_ingredients_en": [
+          "boneless chicken thigh",
+          "fried peanuts",
+          "scallions",
+          "dried red chilies",
+          "Sichuan peppercorns"
+        ],
+        "hidden_allergens": [
+          "peanut",
+          "soy",
+          "wheat_gluten",
+          "alcohol",
+          "egg",
+          "sesame"
+        ],
+        "hidden_allergen_notes_zh": "显性油炸花生仁及潜在花生炒菜油；生抽/老抽/保宁醋含大豆与小麦麸质；腌鸡丁常用料酒（酒精）并偶用蛋清上浆；出锅偶淋香油（芝麻）。",
+        "hidden_allergen_notes_en": "Whole fried peanuts plus possible peanut cooking oil; soy sauce and Sichuan Baoning dark vinegar contain soy and wheat/barley gluten; marinade uses cooking wine (alcohol) and sometimes egg white; occasional sesame oil finish.",
+        "spice_level_0_to_5": 3,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "普通汉餐馆鸡肉非清真屠宰且与猪肉共锅；仅要求“去鸡肉”毫无意义，素食者需前往专门素食馆点杏鲍菇宫保素丁。",
+          "caution_en": "Non-halal chicken cooked in shared pork woks at standard restaurants; cannot be reliably converted to vegetarian at non-veg venues."
+        },
+        "order_customization_zh": "不要放花生（对花生严重过敏），微辣，不要味精，请确认炒菜不用花生油并用干净炒锅。",
+        "order_customization_en": "No peanuts (severe peanut allergy), mild spice, no MSG; please confirm no peanut oil is used and cook in a freshly washed wok.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Boneless tender diced chicken; whole dried chilies and Sichuan peppercorns are aromatics left in the dish and are usually pushed aside rather than eaten.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://thewoksoflife.com/kung-pao-chicken/",
+          "publisher": "The Woks of Life",
+          "tier": "S3",
+          "excerpt": "Authentic Sichuan Kung Pao marinade and sauce combine soy sauce, Chinese black vinegar, Shaoxing wine, and fried peanuts."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.sichuan.mapo-tofu",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "麻婆豆腐：名字只写“豆腐”的经典肉末暗坑、郫县豆瓣麦麸与花椒重麻解码",
+      "title_en": "Mapo Tofu (Mápó Dòufǔ): Hidden Minced Beef/Pork Vegetarian Trap & Fermented Broad Bean Gluten Decoding",
+      "summary_zh": "外国素食旅客在华最高频误点菜品之一：菜单虽叫“麻婆豆腐”，但正宗川菜必用牛肉末或猪肉末（酥肉臊子）爆香打底，并常以肉汤或鸡汤烧制。核心灵魂调料“郫县豆瓣酱”由蚕豆与小麦粉发酵制成，叠加永川豆豉（大豆）、酱油（麦麸+大豆）、料酒及出锅现焙汉源花椒面。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "One of the top accidental pitfalls for vegetarian tourists in China: despite 'tofu' in its name, traditional Mapo Tofu always contains crispy minced beef or pork and often meat/chicken broth. Its signature Pixian doubanjiang (chili bean paste) is fermented with broad beans and wheat flour, combined with fermented black soybeans (douchi), soy sauce, cooking wine, and numbing roasted Sichuan peppercorn powder. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "素食旅客点单时必须同时封堵三处荤源：“不放肉末、不用猪油、不用高汤/鸡精”，切勿只说“不要肉”。",
+        "蚕豆病（G6PD缺乏症）旅客须绝对禁食：郫县豆瓣酱核心原料即为蚕豆（Broad bean / Fava bean）！",
+        "豆腐表面红油保温极强，入口前先吹凉防烫伤口腔；重度花椒麻感属正常风味而非变质。"
+      ],
+      "actionable_steps_en": [
+        "Vegetarians must specify all three exclusions together: no minced meat (不要肉末), no lard (不要猪油), and no meat broth (不要肉汤).",
+        "Travelers with G6PD deficiency (favism) MUST avoid Mapo Tofu because Pixian doubanjiang is made from fermented broad/fava beans (蚕豆).",
+        "Beware of thermal burns: oil-sealed tofu cubes stay scalding hot inside; pair with plain steamed white rice to balance the numbing heat."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "郫县豆瓣酱含大量发酵蚕豆（Fava/Broad Beans），G6PD缺乏症（蚕豆病）人群严禁食用。",
+        "乳糜泻旅客不可点：郫县豆瓣与酱油无法在普通川菜馆中被无麸质替代。"
+      ],
+      "structured_facts": {
+        "dish_zh": "麻婆豆腐",
+        "pinyin": "Mápó Dòufǔ",
+        "dish_en": "Mapo Tofu",
+        "cuisine_family": "Sichuan (Chuan)",
+        "primary_ingredients_en": [
+          "soft tofu",
+          "minced beef or pork",
+          "Pixian doubanjiang",
+          "fermented black soybeans",
+          "Sichuan peppercorn powder",
+          "garlic sprouts"
+        ],
+        "hidden_allergens": [
+          "soy",
+          "wheat_gluten",
+          "pork_lard",
+          "alcohol",
+          "sesame"
+        ],
+        "hidden_allergen_notes_zh": "豆腐与豆豉为大豆制品；郫县豆瓣酱与酱油含发酵小麦麸质；传统默认含猪肉末或牛肉末及荤高汤/猪油；烧制加料酒（酒精），部分门店淋红油含芝麻。",
+        "hidden_allergen_notes_en": "Tofu and fermented black beans (soy); Pixian doubanjiang and soy sauce contain fermented wheat gluten; contains minced pork or beef and often pork lard or meat stock; cooking wine (alcohol) and occasional sesame-infused chili oil.",
+        "spice_level_0_to_5": 4,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": true,
+          "vegan_possible": true,
+          "caution_zh": "不可盲认素食！默认必含牛肉末或猪肉末及荤汤；仅在明确要求“全素、不放肉末、不用猪油和肉汤、改用清水和植物油”且厨师确认未预混臊子时方可改素。普通川菜馆即使做牛肉末版也与猪肉共锅，非清真。",
+          "caution_en": "Never assume vegetarian! Contains minced pork or beef by default. Vegan conversion is ONLY viable if the kitchen explicitly confirms cooking from scratch without meat mince, lard, or meat broth."
+        },
+        "order_customization_zh": "不要放任何肉末（我是素食者），不要用猪油和肉汤，用植物油和清水烧，微辣少麻。",
+        "order_customization_en": "No minced meat at all (I am vegetarian), no pork lard or meat stock—please cook with vegetable oil and water, mild spice and light numbing pepper.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Silky, custard-soft tofu cubes served piping hot (retains intense heat under the red oil layer—let cool slightly before biting) with strong citrusy tongue-numbing (má) sensation.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://thewoksoflife.com/ma-po-tofu-real-deal/",
+          "publisher": "The Woks of Life",
+          "tier": "S3",
+          "excerpt": "Authentic Mapo Tofu relies on Pixian doubanjiang (fermented broad bean paste with wheat), fermented black beans, minced pork or beef, and toasted Sichuan peppercorns."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.sichuan.yuxiang-rousi",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "鱼香肉丝：名字有“鱼”实则无鱼的酸甜微辣猪肉名菜与泡椒酱醋麦麸解码",
+      "title_en": "Yu-Shiang Shredded Pork (Yúxiāng Ròusī): Zero-Fish Pork Stir-Fry & Soy/Wheat/Egg Marinade Decoding",
+      "summary_zh": "“鱼香”是川菜经典复合味型（源自民间烹鱼用的泡红辣椒、葱、姜、蒜、糖、醋、酱油调料组合），菜品本身完全不含鱼或海鲜，主料为猪里脊丝配木耳丝、冬笋丝（或莴笋/胡萝卜丝）。隐性致敏原集中在腌肉蛋清、酱油与保宁醋（大豆与小麦麸质）、郫县豆瓣及料酒。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Despite translating literally as 'fish-fragrant shredded pork,' authentic Yuxiang Rousi contains zero fish or seafood—the name refers to a classic Sichuan seasoning profile of pickled chilies, garlic, ginger, scallions, sugar, dark vinegar, and soy sauce. Main ingredients are pork tenderloin strips, wood-ear mushrooms, and bamboo shoots; hidden allergens include egg white in the pork velvet marinade, wheat gluten, soy, and cooking wine. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "鱼类过敏旅客虽可放心其传统配方无鱼，但仍建议向后厨确认未违规添加蚝油或海鲜味霸。",
+        "鸡蛋过敏者须询问后厨肉丝是否为提前批量用蛋清腌制好的半成品；若是预浆肉丝则无法临时去蛋，需换菜。",
+        "非常下饭，辣度温和偏酸甜，是首次尝试川菜但不耐重麻重辣游客的安全入门菜。"
+      ],
+      "actionable_steps_en": [
+        "Even though traditional Yuxiang sauce contains zero fish, fish/shellfish-allergic travelers should still confirm the chef hasn't added oyster sauce as a modern shortcut.",
+        "Egg-allergic diners must ask whether the pork strips were pre-marinated in bulk with egg white; if pre-velveted, choose another freshly cut dish.",
+        "Great entry-level Sichuan dish for spice-cautious travelers thanks to its balanced sweet-tangy garlic flavor and zero numbing peppercorns."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "餐厅肉丝多为开餐前统一用蛋清淀粉抓浆备料，鸡蛋过敏者现场要求“去蛋”往往无法实现，务必核实。"
+      ],
+      "structured_facts": {
+        "dish_zh": "鱼香肉丝",
+        "pinyin": "Yúxiāng Ròusī",
+        "dish_en": "Yu-Shiang Shredded Pork (Fish-Fragrant Pork)",
+        "cuisine_family": "Sichuan (Chuan)",
+        "primary_ingredients_en": [
+          "pork tenderloin strips",
+          "wood-ear mushrooms",
+          "bamboo shoots",
+          "pickled red chilies",
+          "garlic",
+          "ginger"
+        ],
+        "hidden_allergens": [
+          "soy",
+          "wheat_gluten",
+          "egg",
+          "alcohol",
+          "sesame"
+        ],
+        "hidden_allergen_notes_zh": "完全不含鱼类，但猪肉丝上浆普遍含鸡蛋清；碗汁中的生抽、老抽、陈醋及少量豆瓣酱含大豆与小麦麸质；腌肉含料酒（酒精），偶淋香油（芝麻）。",
+        "hidden_allergen_notes_en": "Contains NO fish, despite the name; pork is typically velveted with egg white and starch; sauce contains soy sauce, dark grain vinegar, and sometimes doubanjiang (soy + wheat gluten), plus Shaoxing wine (alcohol) and occasional sesame oil.",
+        "spice_level_0_to_5": 2,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "主料为猪肉，非清真、非素食；清真餐厅偶有“鱼香鸡丝/牛肉丝”改良版，须在持证清真店单点。",
+          "caution_en": "Pork-based dish (neither halal nor vegetarian); fish-allergic diners can generally eat it after confirming no oyster/fish sauce improvisation."
+        },
+        "order_customization_zh": "微辣，少油少糖，不要放鸡蛋清腌肉（鸡蛋过敏），请确认不加蚝油或鱼露。",
+        "order_customization_en": "Mild spice, less oil and sugar; please do not use egg white in the meat marinade (egg allergy), and confirm no oyster sauce or fish sauce is added.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Boneless, tender julienned pork strips with crunchy bamboo shoots and gelatinous wood-ear mushrooms in a glossy sweet-sour-garlicky sauce; very foreigner-friendly.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.sichuan.yuxiang-eggplant",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "beijing",
+        "shanghai",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "鱼香茄子：素食者极易踩雷的“隐形猪肉末+公用宽油炸锅”川味茄子解码",
+      "title_en": "Yu-Shiang Eggplant (Yúxiāng Qiézi): Hidden Minced Pork & Shared Deep-Fryer Trap for Vegetarians",
+      "summary_zh": "英文菜单常简译为“Braised Eggplant in Garlic Sauce”，令大量素食与穆斯林游客误判为纯蔬菜！实际上中国绝大多数餐馆的鱼香茄子默认加入猪肉末同炒提香，且茄条入锅前需在公用大油锅（常炸过鱼虾猪肉丸）高温过油锁色，酱汁含郫县豆瓣、生抽、老抽与香醋（大豆+小麦麸质）。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Frequently mistranslated on English menus simply as 'Eggplant in Garlic Sauce,' leading vegetarian and Muslim visitors into a hidden meat trap: authentic Chinese restaurants routinely stir-fry minced pork into Yu-Shiang Eggplant. Furthermore, the eggplant batons are almost always flash-fried in a shared commercial deep-fryer oil vat before braising in doubanjiang, soy sauce, and dark vinegar. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "素食或戒猪肉旅客下单前先问一句：“你们家鱼香茄子放肉末吗？”若门店使用预调肉末鱼香酱则直接放弃该菜。",
+        "严重海鲜或花生过敏者须高度警惕茄子过油环节：餐厅大油锅往往刚炸过虾球、带鱼或花生米。",
+        "茄子极吸油，肠胃敏感旅客可要求“少油免过油、干煸做法”。"
+      ],
+      "actionable_steps_en": [
+        "Always ask 'Does your Yu-Shiang eggplant come with minced pork?' before ordering; skip if the sauce is pre-batched with pork.",
+        "Severe seafood or peanut allergy sufferers must beware the flash-frying step—the restaurant's deep-fryer oil is commonly shared with shrimp, fish, and peanuts.",
+        "Eggplant absorbs substantial cooking oil; travelers with sensitive stomachs can ask for 'less oil' (少油)."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "茄子海绵结构极易吸附公用油锅中的花生油及虾鱼致敏蛋白，重度过敏者切勿点过油茄子菜品。"
+      ],
+      "structured_facts": {
+        "dish_zh": "鱼香茄子",
+        "pinyin": "Yúxiāng Qiézi",
+        "dish_en": "Yu-Shiang Braised Eggplant",
+        "cuisine_family": "Sichuan (Chuan)",
+        "primary_ingredients_en": [
+          "Chinese long purple eggplant",
+          "minced pork (default in most kitchens)",
+          "pickled chili paste",
+          "garlic",
+          "ginger",
+          "scallions"
+        ],
+        "hidden_allergens": [
+          "soy",
+          "wheat_gluten",
+          "pork_lard",
+          "alcohol",
+          "sesame"
+        ],
+        "hidden_allergen_notes_zh": "默认常含猪肉末及混用炸油（可能接触猪油/花生油/海鲜炸物）；郫县豆瓣、酱油与陈醋含大豆与小麦麸质；料酒含酒精，偶淋芝麻香油。",
+        "hidden_allergen_notes_en": "Routinely includes minced pork and passes through a shared deep-fryer vat (cross-contact with lard, peanut oil, or seafood); doubanjiang, soy sauce, and dark vinegar contain soy and wheat gluten; cooking wine (alcohol) and occasional sesame oil.",
+        "spice_level_0_to_5": 2,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": true,
+          "vegan_possible": true,
+          "caution_zh": "不可盲认素食！默认含猪肉末且茄子经公用炸锅过油；素食者必须声明“完全不放肉末、不用猪油和肉汤、不要进炸过荤菜的油锅，用干净锅少油干煸”。",
+          "caution_en": "Do NOT assume vegetarian! Default recipes include minced pork and deep-frying in shared meat/seafood oil; vegan customization requires explicitly requesting no meat mince, no meat broth/lard, and pan-searing in a clean wok."
+        },
+        "order_customization_zh": "不要放任何肉末（我是素食者），不要用猪油和荤汤，茄子不要下公用炸锅，请用干净炒锅加植物油制作，微辣。",
+        "order_customization_en": "No minced meat at all (vegetarian), no lard or meat stock, and please pan-cook the eggplant in a clean wok with vegetable oil instead of the shared deep-fryer; mild spice.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Melt-in-the-mouth soft purple eggplant strips that act like sponges absorbing hot savory-sweet-tangy oil—let cool briefly to avoid burning your palate.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://wildchina.com/2025/08/vegetarian-and-vegan-dining-in-china/",
+          "publisher": "WildChina",
+          "tier": "S3",
+          "excerpt": "Classic vegetable-named Chinese dishes such as Yu-Shiang Eggplant routinely contain hidden minced pork and meat stocks unless explicitly customized."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.sichuan.dry-fried-green-beans",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "beijing",
+        "shanghai",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "干煸四季豆：素食者头号伪素菜陷阱（猪肉末+虾米/猪油）与四季豆熟透食安提示",
+      "title_en": "Dry-Fried String Beans (Gānbiān Sìjìdòu): Hidden Minced Pork/Dried Shrimp Trap & Thorough Cooking Rule",
+      "summary_zh": "英文菜单常仅写“Dry-Fried Green Beans”，实则正宗川式干煸四季豆必放炒酥的猪肉末与宜宾碎米芽菜，部分传统酒楼还会加入切碎的海米（干虾仁）提鲜并用猪油或公用大油锅将四季豆炸至起虎皮皱纹！此外，未彻底煸熟的四季豆含皂苷与植物血凝素可引发食物中毒，必须确保熟透无生青味。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Often listed simply as 'Dry-Fried Green Beans' on English menus, authentic Sichuan Ganbian Sijidou almost always includes crispy minced pork, fermented Yibin yacai greens, and occasionally minced dried shrimp (haimi) for umami! Most kitchens flash-fry the beans in a shared oil vat (or stir-fry with pork lard) and season with soy sauce and Shaoxing wine. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "甲壳类海鲜过敏者点此菜必须多问一句“里面放不放海米/虾米”，老派川菜常将海米切碎混入芽菜肉末中肉眼极难分辨。",
+        "素食者务必逐项声明“不要肉末、不要虾米、不要猪油”，并确认四季豆不进炸荤菜的公用油锅。",
+        "食用时若发现四季豆两端发硬、有生豆腥味，请立即退回后厨重新加热熟透，切勿勉强食用以防皂苷中毒。"
+      ],
+      "actionable_steps_en": [
+        "Shellfish-allergic diners must explicitly ask if minced dried shrimp (海米/虾米) is mixed into the savory topping, as traditional Sichuan chefs mince it finely alongside pork and yacai.",
+        "Vegetarians must exclude minced pork, dried shrimp, lard, and shared meat deep-fryers simultaneously.",
+        "Food-safety check: green beans must be blistered and fully cooked through; never eat undercooked, raw-tasting Chinese string beans due to natural saponin/lectin gastrointestinal irritation."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "传统配方常把切碎的干虾米（海米）混在深色碎米芽菜与肉末里，肉眼难以识别，甲壳类过敏者极易漏防。",
+        "四季豆若外焦里生含天然植物血凝素与皂苷，食用有生青味的豆角可致剧烈呕吐腹泻。"
+      ],
+      "structured_facts": {
+        "dish_zh": "干煸四季豆",
+        "pinyin": "Gānbiān Sìjìdòu",
+        "dish_en": "Dry-Fried String Beans with Minced Pork & Yacai",
+        "cuisine_family": "Sichuan (Chuan)",
+        "primary_ingredients_en": [
+          "green string beans",
+          "minced pork",
+          "preserved Yibin mustard greens (yacai)",
+          "dried red chilies",
+          "garlic",
+          "Sichuan peppercorns"
+        ],
+        "hidden_allergens": [
+          "soy",
+          "wheat_gluten",
+          "pork_lard",
+          "shellfish",
+          "alcohol",
+          "sesame"
+        ],
+        "hidden_allergen_notes_zh": "默认含猪肉末及潜在猪油；部分传统川菜馆加碎海米/虾米（甲壳类 shellfish）提鲜；生抽、甜酱油或宜宾芽菜含大豆与小麦麸质；料酒含酒精，出锅偶淋香油。",
+        "hidden_allergen_notes_en": "Contains minced pork by default plus frequent pork lard; traditional recipes sometimes add minced dried shrimp (shellfish); soy sauce and preserved yacai seasonings may contain soy and wheat gluten; Shaoxing cooking wine (alcohol) and occasional sesame oil.",
+        "spice_level_0_to_5": 2,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": true,
+          "vegan_possible": true,
+          "caution_zh": "不可盲认素食！默认含猪肉末且偶含碎虾米及猪油；改纯素须明确要求“不放肉末、不放虾米、不用猪油，用干净锅植物油干煸熟透”。",
+          "caution_en": "Never assume vegetarian! Standard versions contain minced pork and sometimes dried shrimp; vegan customization requires explicitly excluding pork, dried shrimp, and lard in a clean wok."
+        },
+        "order_customization_zh": "不要放猪肉末和虾米（全素做法），不要用猪油，用植物油在干净锅里把四季豆彻底煸熟，微辣。",
+        "order_customization_en": "No minced pork and no dried shrimp (vegan preparation), no pork lard; please dry-fry thoroughly in vegetable oil in a clean wok, mild spice.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Blistered, wrinkly, savory-chewy string beans tossed with savory mince bits and aromatic dried chilies; beans must look wrinkled and tender, never raw or squeaky-green.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://thewoksoflife.com/dry-fried-string-beans-sichuan/",
+          "publisher": "The Woks of Life",
+          "tier": "S3",
+          "excerpt": "Sichuan dry-fried string beans traditionally combine blistered green beans with minced pork, preserved yacai greens, soy sauce, and Shaoxing wine."
+        },
+        {
+          "url": "https://wildchina.com/2025/08/vegetarian-and-vegan-dining-in-china/",
+          "publisher": "WildChina",
+          "tier": "S3",
+          "excerpt": "Dry-fried green beans (ganbian sijidou) is one of China's classic faux-vegetarian menu traps containing minced pork and sometimes dried shrimp."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.sichuan.twice-cooked-pork",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "回锅肉：川菜之首五花猪肉、郫县豆瓣与甜面酱高浓度小麦麸质大豆解码",
+      "title_en": "Twice-Cooked Pork (Huíguōròu): Sichuan's Flagship Pork Dish & Doubanjiang/Sweet Bean Wheat-Soy Decoding",
+      "summary_zh": "被公认为家常川菜头牌：带皮猪二刀肉（后臀五花）先白水加姜葱花椒料酒煮熟切片，再回锅煸出猪油至肉片微卷呈“灯盏窝”，下郫县豆瓣酱、甜面酱、永川豆豉与青蒜苗猛火快炒。富含动物猪油、发酵蚕豆、大豆及甜面酱/豆瓣酱中的高浓度小麦麸质。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Widely considered the #1 benchmark of homestyle Sichuan cooking: skin-on pork belly/butt is first simmered with ginger, Sichuan pepper, and cooking wine, chilled and sliced thin, then returned to the wok to render pork lard before tossing with Pixian doubanjiang, sweet wheat paste (tianmianjiang), fermented black soybeans, and garlic sprouts (leeks). High in wheat gluten, soy, fava beans, and pork fat. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不习惯肥肉口感的外国旅客可在下单时备注“肉片煸干一点”，焦香度更高且不腻口。",
+        "此菜默认不含花生与坚果，坚果/花生过敏旅客仅需向后厨核实炒锅底油非花生油（川渝本地多用菜籽油）即可作为相对可控肉菜候选。",
+        "乳糜泻与小麦过敏者绝对不可点，甜面酱与豆瓣酱均为核心麦麸发酵酱料无法去除。"
+      ],
+      "actionable_steps_en": [
+        "Travelers hesitant about pork belly fat can ask the chef to sear the slices drier ('肉片煸干一点') for crispy bacon-like edges.",
+        "Naturally free of peanuts and tree nuts—nut-allergic diners in Sichuan (where rapeseed oil dominates) only need to verify the kitchen uses rapeseed oil rather than peanut oil and a clean wok.",
+        "Strictly off-limits for gluten/wheat and soy allergies due to integral tianmianjiang and doubanjiang."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "郫县豆瓣含蚕豆成分，G6PD缺乏症（蚕豆病）患者禁食。"
+      ],
+      "structured_facts": {
+        "dish_zh": "回锅肉",
+        "pinyin": "Huíguōròu",
+        "dish_en": "Sichuan Twice-Cooked Pork Belly",
+        "cuisine_family": "Sichuan (Chuan)",
+        "primary_ingredients_en": [
+          "skin-on pork belly",
+          "garlic sprouts (suanmiao) or green peppers",
+          "Pixian doubanjiang",
+          "sweet wheat paste",
+          "fermented black beans"
+        ],
+        "hidden_allergens": [
+          "soy",
+          "wheat_gluten",
+          "pork_lard",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "甜面酱为发酵小麦面粉制品（高浓度麸质），郫县豆瓣含蚕豆与小麦粉，豆豉与酱油含大豆与小麦；烹调全程析出大量熟猪油并加料酒（酒精）。",
+        "hidden_allergen_notes_en": "Sweet bean paste (tianmianjiang) is fermented wheat flour (heavy gluten), Pixian doubanjiang contains fava beans and wheat, and douchi/soy sauce add soy; renders abundant pork lard and uses cooking wine.",
+        "spice_level_0_to_5": 3,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "100%猪肉与猪油主菜，非清真、非素食；蚕豆病（G6PD）与乳糜泻人群严禁食用。",
+          "caution_en": "100% pork belly dish rendered in its own lard (non-halal, non-vegetarian); strictly unsafe for celiac disease and G6PD favism."
+        },
+        "order_customization_zh": "微辣，肉片煸干一点少留底油，不要放味精。",
+        "order_customization_en": "Mild spice, please sear the pork slices crispier to render out excess fat and drain extra oil, no MSG.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Thin slices of pork with chewy skin, translucent crispy-edged fat, and savory lean meat—rich and smoky, best eaten over steamed white rice.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://thewoksoflife.com/twice-cooked-pork/",
+          "publisher": "The Woks of Life",
+          "tier": "S3",
+          "excerpt": "Authentic twice-cooked pork uses Pixian chili bean paste, sweet bean sauce (wheat-based), fermented black beans, Shaoxing wine, and young garlic leeks."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.sichuan.shuizhu-beef",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "水煮牛肉：名叫“水煮”实为滚油泼辣重麻重辣菜、蛋清浆肉与豆瓣麦麸解码",
+      "title_en": "Sichuan 'Water-Boiled' Beef (Shuǐzhǔ Niúròu): Misleading Name Warning (5/5 Sizzling Chili Oil) & Egg/Gluten Decoding",
+      "summary_zh": "外国游客极易被字面翻译“Boiled Beef”误导以为是清淡养生水煮肉！实则川菜“水煮”技法是将牛肉片用蛋清与淀粉上浆，在浓郁郫县豆瓣骨汤中滑熟铺于豆芽青菜上，最后铺满刀口辣椒面、蒜末与花椒面并浇淋200℃滚烫菜籽红油，属最高级别麻辣重油硬菜。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Foreign visitors are routinely shocked when 'Boiled Beef' arrives as a volcanic cauldron of sizzling red chili oil! In Sichuan cuisine, 'shuizhu' means poaching egg-velveted beef slices in a spicy doubanjiang broth over bean sprouts, topping with mounds of crushed chilies and Sichuan peppercorns, and flash-searing with smoking-hot oil. Contains egg white, wheat gluten, soy, alcohol, and often sesame. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "吃法须知：水煮牛肉的红汤是用来烫煮浸味而非当汤喝的！夹起牛肉在米饭上轻蘸沥油后食用，切勿直接喝表层滚油。",
+        "鸡蛋过敏者极大概率无法点此菜，因后厨牛肉片几乎100%提前拌入蛋清冷藏浆制。",
+        "芝麻过敏者须明确叮嘱“出锅淋油前不要撒白芝麻”。"
+      ],
+      "actionable_steps_en": [
+        "Dining etiquette: Do NOT drink the liquid like soup! Use chopsticks to lift beef slices and vegetables out of the chili-oil bath and blot briefly on your rice.",
+        "Egg-allergic travelers should generally skip this dish because beef slices are almost universally pre-marinated in bulk with egg white.",
+        "Sesame-allergic diners must explicitly ask to omit the toasted sesame garnish before the hot oil pour."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "切勿把表层红油当浓汤饮用，否则极易引发急性肠胃不适与咽喉灼痛。"
+      ],
+      "structured_facts": {
+        "dish_zh": "水煮牛肉",
+        "pinyin": "Shuǐzhǔ Niúròu",
+        "dish_en": "Sichuan Poached Beef in Sizzling Chili Oil",
+        "cuisine_family": "Sichuan (Chuan)",
+        "primary_ingredients_en": [
+          "sliced beef tenderloin",
+          "bean sprouts or lettuce",
+          "Pixian doubanjiang",
+          "crushed dried chilies",
+          "Sichuan peppercorns",
+          "garlic"
+        ],
+        "hidden_allergens": [
+          "egg",
+          "wheat_gluten",
+          "soy",
+          "alcohol",
+          "sesame",
+          "pork_lard"
+        ],
+        "hidden_allergen_notes_zh": "牛肉片滑嫩靠鸡蛋清与淀粉抓浆；汤底含郫县豆瓣酱与酱油（小麦麸质+大豆）及料酒（酒精），普通川菜馆汤底常混猪骨鸡汤（pork_lard），表面常撒熟白芝麻。",
+        "hidden_allergen_notes_en": "Beef tenderness relies on egg-white starch velveting; broth uses Pixian doubanjiang and soy sauce (wheat gluten + soy), cooking wine (alcohol), and often pork/chicken bone stock at non-halal restaurants, topped with toasted sesame seeds.",
+        "spice_level_0_to_5": 5,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "虽主料为牛肉，但普通汉餐馆使用非清真牛肉且高汤底常由猪骨/老鸡熬制并与猪肉共锅，穆斯林旅客仅可在持证清真川菜馆点单。",
+          "caution_en": "Despite being a beef dish, standard Sichuan restaurants use non-halal beef, pork-bone broth bases, and shared pork woks; Muslim diners must only order at certified Qingzhen restaurants."
+        },
+        "order_customization_zh": "微辣少麻少油，不要撒白芝麻（芝麻过敏），请确认牛肉有没有用鸡蛋清提前腌过。",
+        "order_customization_en": "Mild spice, light numbing pepper, less oil, no sesame seeds on top; please check whether the beef was pre-marinated with egg white.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Velvety, ultra-tender boneless beef slices floating above crisp vegetables in a fiery red broth; lift meat pieces out of the top oil layer rather than drinking the oil.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.sichuan.shuizhu-fish",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "beijing",
+        "shanghai",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "水煮鱼：淡水活鱼肌间细刺提醒、蛋清浆鱼片与滚油芝麻豆瓣致敏解码",
+      "title_en": "Sichuan Boiled Fish in Chili Oil (Shuǐzhǔ Yú): Freshwater Pin-Bone Warning & Egg/Soy/Wheat/Sesame Decoding",
+      "summary_zh": "川渝人气大盆江湖菜：多选用草鱼、黑鱼（乌鳢）或江团现杀片成薄鱼片，用鸡蛋清、料酒与淀粉上浆后，连同鱼头鱼骨在豆瓣红汤中煮熟，表面铺海量干辣椒节、青红花椒、白芝麻并淋滚油。外籍旅客除需防范蛋清、鱼类、大豆、小麦麸质与芝麻致敏外，更须高度警惕淡水鲤科鱼类的Y字形肌间小刺！ 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "A blockbuster sharing basin across China: freshly filleted freshwater fish (grass carp, snakehead, or catfish) is velveted with egg white, cooking wine, and starch, poached with the fish head/bones in doubanjiang broth over bean sprouts, and doused with smoking oil over chilies, Sichuan peppercorns, and sesame seeds. Watch out for hidden egg white, wheat/soy condiments, sesame, and fine Y-shaped pin bones in grass carp! Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不擅长吐鱼刺的外国游客点单时务必指定“清江鱼/江团（鮰鱼）”或“黑鱼片”，避开肌间细刺极多的草鱼（鲩鱼）。",
+        "如不幸卡鱼刺，严禁吞咽米饭团、馒头或喝醋（会把鱼刺推入食道深处造成穿孔风险），应立即停止进食前往就近医院耳鼻喉科用镊子/喉镜取出。",
+        "鱼类与鸡蛋双重致敏，且大多按2-4人份大盆售卖，单人就餐慎点。"
+      ],
+      "actionable_steps_en": [
+        "Order river catfish (清江鱼 / 江团) or blackfish/snakehead (黑鱼) instead of grass carp (草鱼) to drastically reduce fine pin bones.",
+        "Safety rule: If a fish bone lodges in your throat, NEVER swallow rice balls or drink vinegar—go to a nearby hospital ENT clinic for quick, safe removal.",
+        "Portions are huge (2–4 people sharing basin); lift fillets out of the top chili oil rather than drinking the broth."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "草鱼片含透明分叉肌间细刺，儿童及不习惯吐刺的外籍旅客极易卡刺；卡刺后切忌吞饭喝醋。",
+        "Pescatarian（鱼素者）须核实餐厅是否使用猪骨高汤打底。"
+      ],
+      "structured_facts": {
+        "dish_zh": "水煮鱼",
+        "pinyin": "Shuǐzhǔ Yú",
+        "dish_en": "Sichuan Poached Fish Fillets in Sizzling Chili Oil",
+        "cuisine_family": "Sichuan (Chuan)",
+        "primary_ingredients_en": [
+          "freshwater fish fillets (grass carp, blackfish, or catfish)",
+          "bean sprouts",
+          "dried chilies",
+          "Sichuan peppercorns",
+          "toasted sesame seeds"
+        ],
+        "hidden_allergens": [
+          "fish",
+          "egg",
+          "wheat_gluten",
+          "soy",
+          "sesame",
+          "alcohol",
+          "pork_lard"
+        ],
+        "hidden_allergen_notes_zh": "淡水鱼主料（fish）；鱼片必用鸡蛋清上浆（egg）；豆瓣酱与酱油含小麦麸质与大豆；浇油层普遍撒大量熟白芝麻（sesame）；腌鱼加料酒（alcohol）；底汤常混猪骨鸡架高汤（pork_lard）。",
+        "hidden_allergen_notes_en": "Freshwater fish; egg white is standard for coating fish fillets; Pixian doubanjiang and soy sauce contain wheat gluten and soy; heavy toasted sesame seed topping; cooking wine marinade; broth often includes pork/chicken bone stock.",
+        "spice_level_0_to_5": 4,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "鱼鲜荤菜，但汤底多含猪骨鸡汤且鱼片裹蛋清，非素食、非清真（准素食Pescatarian亦需注意猪骨底汤）。",
+          "caution_en": "Pescatarians take note: although fish is the protein, the simmering broth at most restaurants contains pork-bone or chicken stock!"
+        },
+        "order_customization_zh": "请选刺少的黑鱼或江团（不要草鱼），微辣少油，不要撒白芝麻，不要放味精。",
+        "order_customization_en": "Please use boneless-friendly snakehead/blackfish or catfish (not bony grass carp), mild spice, less oil, no sesame seeds on top, no MSG.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Silky poached fish slices; IMPORTANT: grass carp (草鱼) has tiny Y-shaped intramuscular pin bones—order blackfish (黑鱼) or river catfish (江团/清江鱼) for far fewer small bones!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.sichuan.suancai-fish",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "guangzhou",
+        "shanghai",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "酸菜鱼：奶白浓汤暗藏猪骨猪油与蛋清浆鱼、藤椒芝麻花椒风味解码",
+      "title_en": "Pickled Mustard Green Fish (Suāncài Yú): Hidden Pork-Bone Lard Broth for Pescatarians & Egg/Sesame Decoding",
+      "summary_zh": "全国购物中心最火连锁单品之一（如太二等酸菜鱼专门店）：老坛发酵芥菜（酸菜）配薄切鲈鱼、黑鱼或巴沙鱼片，酸爽微麻开胃。但外籍鱼素者（Pescatarian）与穆斯林极易忽略其奶白色浓汤通常由猪骨、鸡油或熟猪油煎鱼骨混熬，且鱼片普遍经蛋清腌制，表面泼热油常撒白芝麻与干辣椒。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "One of modern China's most ubiquitous mall restaurant hits: fermented mustard greens (suancai) simmered with thin fillets of sea bass, snakehead, or basa in a tangy, mildly numbing golden-white broth. Crucial catch for pescatarians and Muslim travelers: that milky broth is frequently enriched with pork-bone stock, chicken fat, or rendered pork lard, while fish fillets are velveted in egg white and topped with toasted sesame seeds. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "连锁酸菜鱼多使用预制标准化鱼片与浓缩底料包，无法临时“去掉蛋清”或“去掉底料中的猪骨膏/大豆小麦成分”，重度过敏者入座前先请店长出示底料配料表。",
+        "老坛酸菜盐分较高，高血压或控钠旅客宜只吃鱼片与配菜、少喝底汤。",
+        "现代商场连锁店常选用少刺加州鲈鱼，比传统草鱼更适合外国游客。"
+      ],
+      "actionable_steps_en": [
+        "Chain suancai-fish brands pre-marinate fillets (with egg white) and use standardized factory soup pastes (often containing pork bone extract, soy, and wheat)—ask the manager to check the paste ingredient label before seating.",
+        "Fermented mustard greens make the broth quite high in sodium; enjoy the fish and greens with steamed rice rather than finishing all the soup.",
+        "Mall chains typically use sea bass (鲈鱼), which has far fewer tiny bones than traditional carp."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "连锁品牌常标榜“不加减配料”，意味着预腌蛋清与预调汤底无法现场拆解客制化。"
+      ],
+      "structured_facts": {
+        "dish_zh": "酸菜鱼",
+        "pinyin": "Suāncài Yú",
+        "dish_en": "Sichuan Pickled Mustard Green Fish Soup",
+        "cuisine_family": "Sichuan / Chongqing",
+        "primary_ingredients_en": [
+          "fresh fish fillets (sea bass or blackfish)",
+          "fermented mustard greens (suancai)",
+          "pickled chilies",
+          "Sichuan green peppercorns",
+          "garlic"
+        ],
+        "hidden_allergens": [
+          "fish",
+          "egg",
+          "pork_lard",
+          "sesame",
+          "soy",
+          "wheat_gluten",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "主料为鱼（fish），鱼片普遍用鸡蛋清上浆（egg）；奶白高汤常含猪骨浓缩汤膏或熟猪油煎制（pork_lard）；出锅泼油撒熟白芝麻（sesame）；复合汤包常含大豆酱油、小麦麦芽糊精与料酒（alcohol）。",
+        "hidden_allergen_notes_en": "Fish fillets coated in egg white; milky soup base frequently uses pork-bone concentrate or lard to fry the fish bones; finished with toasted sesame seeds, cooking wine, and composite seasoning packs containing soy and wheat derivatives.",
+        "spice_level_0_to_5": 2,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "鱼素者与穆斯林须高度警惕：绝大多数非清真酸菜鱼门店的浓白汤底含猪骨高汤膏或猪油！不吃猪肉者必须逐店核实汤底配料表。",
+          "caution_en": "High-alert trap for pescatarians and halal diners: most commercial suancai fish chains use pork-bone soup paste or lard in the broth base!"
+        },
+        "order_customization_zh": "微辣（或免辣金汤但需核实金汤是否含猪骨汤），不要撒白芝麻和香菜，请选无刺鲈鱼片或巴沙鱼。",
+        "order_customization_en": "Mild spice (or non-spicy broth—verify whether pork-bone paste is in the stock), no sesame seeds or cilantro, and choose boneless-friendly sea bass or basa fillets.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Tender, slippery poached fish slices with crunchy, sour fermented greens; commercial mall chains mostly use deboned sea bass (鲈鱼) or basa, though occasional rib bones remain.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.sichuan.fuqi-feipian",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "夫妻肺片：冷盘牛杂内脏真相（无肺但含牛肚牛舌）与高危花生碎白芝麻红油解码",
+      "title_en": "Fuqi Feipian (Fūqī Fèipiàn): Cold Beef & Offal Reality (Tripe/Tongue, No Lung) + Heavy Peanut/Sesame Warning",
+      "summary_zh": "英文曾有猎奇直译“Husband and Wife Lung Slices”，其实当代配方早已不用牛肺，而是将卤熟的牛肉、牛舌、牛肚（牛百叶/金钱肚）、牛头皮薄切冷拌。此菜是**花生与芝麻过敏者的极高危冷盘**：红油拌汁中必定拌入大量酥脆碎花生仁、熟白芝麻、红油辣椒、花椒面、卤水与酱油（大豆+小麦麸质）及芹菜香菜。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Despite its famous literal translation 'Husband and Wife Lung Slices,' modern Fuqi Feipian contains NO lung—it is a chilled starter of thinly sliced braised beef shank, ox tongue, and beef tripe. CRITICAL ALLERGY ALERT: it is drenched in Sichuan red chili oil loaded with crushed roasted peanuts, toasted sesame seeds, sesame oil, soy sauce (wheat + soy), and spice brine, alongside celery and cilantro. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "花生或芝麻严重过敏者建议直接避开凉菜档的夫妻肺片：凉拌盆、拌勺与红油罐中几乎必定残留花生碎与芝麻粒！",
+        "不习惯吃内脏（牛舌、牛肚）的外国游客，在成都街头熟食窗口可点“只要纯夫妻牛肉片，不要杂”。",
+        "芹菜（Celery，欧盟常见致敏原）在正宗夫妻肺片中作为垫底提香配菜出现，芹菜过敏者须一并排查。"
+      ],
+      "actionable_steps_en": [
+        "Travelers with severe peanut or sesame allergies should skip cold-deli Fuqi Feipian completely: the mixing bowls, ladles, and chili oil tubs are heavily cross-contaminated with crushed nuts and seeds.",
+        "Offal-shy diners can ask deli counters for 'pure sliced beef only, no offal' (只要纯牛肉，不要牛杂).",
+        "Contains raw/blanched Chinese celery stalks—important for European travelers with celery allergy."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "凉菜间的拌菜钢盆全天循环拌制含花生碎与芝麻红油的凉菜，几乎无法彻底杜绝坚果花生芝麻交叉污染。"
+      ],
+      "structured_facts": {
+        "dish_zh": "夫妻肺片",
+        "pinyin": "Fūqī Fèipiàn",
+        "dish_en": "Sliced Beef and Ox Offal in Chili-Peanut Oil (Fuqi Feipian)",
+        "cuisine_family": "Sichuan (Chuan)",
+        "primary_ingredients_en": [
+          "sliced braised beef",
+          "ox tongue",
+          "beef tripe",
+          "crushed roasted peanuts",
+          "toasted sesame seeds",
+          "red chili oil",
+          "Chinese celery",
+          "cilantro"
+        ],
+        "hidden_allergens": [
+          "peanut",
+          "sesame",
+          "soy",
+          "wheat_gluten",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "必放大量油炸花生碎（peanut）与熟白芝麻/香油（sesame）；老卤水与拌料含酱油、豆豉或味极鲜（大豆 soy + 小麦麸质 wheat_gluten）及料酒（alcohol）；配菜含中国香芹（芹菜过敏者留意）。",
+        "hidden_allergen_notes_en": "Generous crushed roasted peanuts and toasted sesame seeds + sesame oil; braising master stock (lushui) and dressing contain soy sauce (soy + wheat gluten) and cooking wine (alcohol); tossed with Chinese celery.",
+        "spice_level_0_to_5": 3,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "虽全为牛制品，但普通川菜馆老卤桶往往卤过猪耳猪蹄或未走清真屠宰认证，穆斯林旅客须在持证清真夫妻肺片门店购买。",
+          "caution_en": "Even though the cuts are all beef/ox offal, non-halal restaurants often share master braising stocks with pork offal; Muslim travelers must verify certified Qingzhen signage."
+        },
+        "order_customization_zh": "不要放花生碎和白芝麻（严重过敏），不要香菜和芹菜，只选纯牛肉和金钱肚（不要牛舌），微辣。",
+        "order_customization_en": "No crushed peanuts and no sesame seeds/oil (severe allergy), no cilantro or celery, beef shank and honeycomb tripe only (no tongue), mild chili oil.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Chilled, savory, springy-chewy thinly sliced beef and honeycomb tripe; if you dislike organ meats, ask for 'pure beef slices only' (纯牛肉不要牛杂) at deli counters.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.sichuan.dandan-noodles",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "担担面：小麦碱面+芝麻酱+花生碎+猪肉臊子四重高危过敏原浓缩碗解码",
+      "title_en": "Sichuan Dandan Noodles (Dàndàn Miàn): Concentrated Wheat + Sesame Paste + Peanut + Minced Pork Allergen Bomb",
+      "summary_zh": "成都最具代表性的小吃面条（传统为小碗干拌面，京沪部分改良版带浓麻酱汤）：一碗之内同时集齐**小麦面粉（偶含鸡蛋碱面）、纯芝麻酱/香油、油酥花生碎、大豆酱油/甜酱油、保宁陈醋、红油花椒与炒酥的猪肉臊子+宜宾芽菜**。对花生、芝麻、麸质过敏者及素食/清真旅客均属多重重叠高风险单品。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Chengdu's iconic street noodle (served in small dry-tossed bowls in Sichuan, or creamier broth versions elsewhere) packs almost every top allergen into one bowl: wheat noodles (sometimes egg-alkaline), sesame paste (tahini) and sesame oil, crushed roasted peanuts, soy sauce and dark wheat vinegar, chili oil, fermented yacai greens, and crispy minced pork. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "食用前务必用筷子把压在碗底的麻酱、红油、酱油与顶层的芽菜肉臊彻底拌匀再吃。",
+        "成都茶馆与小吃店的传统担担面分量很小（三四口一碗），适合尝鲜；但花生与芝麻过敏者切勿冒险，因面档调料勺极易交叉污染。",
+        "素食旅客推荐前往成都文殊院香园等净素餐厅体验无猪油无肉末的纯素担担面。"
+      ],
+      "actionable_steps_en": [
+        "Stir vigorously from the very bottom of the bowl before your first bite—all the sesame paste, soy glaze, and chili oil sit underneath the noodles.",
+        "Authentic Chengdu portions are tiny tasting bowls; avoid completely at busy noodle stalls if you have life-threatening peanut, sesame, or gluten allergies.",
+        "Vegan travelers in Chengdu can try authentic lard-free vegan Dandan noodles at Buddhist temple dining halls like Wenshu Monastery."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "成都小吃面馆碗底极常加一小勺凝固白猪油（化猪油）提香，仅说“不要肉末”仍会吃到猪油！"
+      ],
+      "structured_facts": {
+        "dish_zh": "担担面",
+        "pinyin": "Dàndàn Miàn",
+        "dish_en": "Sichuan Dandan Noodles",
+        "cuisine_family": "Sichuan (Chuan)",
+        "primary_ingredients_en": [
+          "wheat noodles",
+          "minced pork topping",
+          "preserved yacai greens",
+          "sesame paste",
+          "crushed peanuts",
+          "chili oil",
+          "soy sauce"
+        ],
+        "hidden_allergens": [
+          "wheat_gluten",
+          "peanut",
+          "sesame",
+          "soy",
+          "pork_lard",
+          "egg",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "小麦面条（偶含鸡蛋 egg）；碗底调料必含芝麻酱/香油（sesame）、花生碎（peanut）、生抽/复制酱油与醋（soy + wheat_gluten）；猪肉臊子用熟猪油或料酒炒制（pork_lard + alcohol）。",
+        "hidden_allergen_notes_en": "Wheat flour noodles (sometimes containing egg); sauce base combines sesame paste/oil, crushed peanuts, soy sauce, and dark grain vinegar (wheat + soy); topped with pork mince rendered in lard with cooking wine.",
+        "spice_level_0_to_5": 3,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": true,
+          "vegan_possible": true,
+          "caution_zh": "默认含猪肉臊子及常舀一勺化猪油增香，非清真、非素食！改素须同时要求“不要猪肉臊子、不要放猪油、不要肉汤（只用清水煮面）”并确认红油未用牛油/猪油熬制。",
+          "caution_en": "Contains minced pork and often a spoonful of rendered pork lard in the bowl base! Vegan adaptation is only safe if you confirm zero pork topping, zero lard, plain boiling water (not bone broth), and plant-oil chili oil."
+        },
+        "order_customization_zh": "不要放花生碎，不要放芝麻酱和香油（过敏），微辣；素食请备注：不要肉臊子、不要猪油、不要肉汤。",
+        "order_customization_en": "No crushed peanuts, no sesame paste or sesame oil (allergy), mild spice; for vegetarian add: no pork mince, no pork lard, no bone broth.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Authentic Chengdu Dandan noodles come in small 'snack-sized' bowls (2–3 oz) meant to be stirred thoroughly from the bottom up before eating so the sauce coats every strand.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://thewoksoflife.com/dan-dan-noodles/",
+          "publisher": "The Woks of Life",
+          "tier": "S3",
+          "excerpt": "Sichuan Dan Dan Noodles layer sesame paste, soy sauce, Chinese black vinegar, chili oil, minced pork cooked with Shaoxing wine, and roasted peanuts."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.sichuan.mouthwatering-chicken",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "beijing",
+        "shanghai",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "口水鸡：冰镇带碎骨嫩鸡冷盘、红油花生碎芝麻酱及骨髓微红食安释疑",
+      "title_en": "Mouthwatering Chicken (Kǒushuǐ Jī): Chilled Bone-In Poached Chicken, Peanut/Sesame Oil Bath & Pink-Bone Note",
+      "summary_zh": "川味招牌凉菜：整鸡焖浸断生后立即投冰水激脆鸡皮，斩成带骨块浸入集红油辣椒、花椒油、芝麻酱/香油、油酥花生碎、复制甜酱油、黑醋、姜蒜水与白糖于一体的复合味汁中。**两大外国游客高频困惑与雷区**：一是带骨斩块且鸡骨髓呈微粉红色（属低温浸熟正常现象，鸡肉已熟）；二是红油汤底浸泡大量花生碎与白芝麻！ 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "A signature chilled Sichuan appetizer: poached whole chicken is ice-shocked for snappy skin, chopped bone-in, and bathed in a fragrant pool of red chili oil, Sichuan pepper oil, crushed roasted peanuts, toasted sesame seeds/paste, sweetened soy sauce, and black vinegar. Two crucial notes for foreign diners: 1) pieces contain chopped bone fragments (and marrow may look slightly pink even when properly poached), and 2) it is a major peanut + sesame + soy + gluten allergen dish. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入口切忌大口猛嚼：中式斩鸡连骨带肉一起剁块，边缘偶有细小碎鸡骨，需细嚼吐骨。",
+        "花生或芝麻严重过敏者切勿点此菜：部分后厨的复合红油在熬制时已加入花生油、芝麻与香料同炸，单去表面花生碎仍含致敏蛋白！",
+        "冷菜上桌即食，冰凉鲜辣是正宗口感，并非菜放凉了。"
+      ],
+      "actionable_steps_en": [
+        "Chew carefully: Chinese cold chicken is cleaver-chopped through the bone, leaving occasional sharp bone fragments inside bite-sized pieces.",
+        "Do NOT order if you have a severe peanut or sesame allergy—many Sichuan kitchens infuse their batch chili oil directly with toasted sesame seeds and peanut oil.",
+        "Served intentionally chilled; pair with hot rice or stir-fries."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "川式秘制红油在炼制阶段往往已投入大量白芝麻（甚至花生油）同炸，仅不撒表面芝麻无法消除芝麻/花生致敏风险！"
+      ],
+      "structured_facts": {
+        "dish_zh": "口水鸡",
+        "pinyin": "Kǒushuǐ Jī",
+        "dish_en": "Sichuan Mouthwatering Chicken in Chili-Sesame Oil",
+        "cuisine_family": "Sichuan (Chuan)",
+        "primary_ingredients_en": [
+          "bone-in poached chicken",
+          "crushed roasted peanuts",
+          "toasted sesame seeds",
+          "red chili oil",
+          "Sichuan pepper oil",
+          "scallions"
+        ],
+        "hidden_allergens": [
+          "peanut",
+          "sesame",
+          "soy",
+          "wheat_gluten",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "必撒碎花生仁（peanut）与大量熟白芝麻，碗汁常调入芝麻酱与香油（sesame）；复制酱油与香醋含大豆与小麦麸质；煮鸡水加料酒（alcohol）。",
+        "hidden_allergen_notes_en": "Topped generously with crushed peanuts and toasted sesame seeds, while the sauce often incorporates sesame paste and sesame oil; seasoned soy sauce and black vinegar contain soy and wheat gluten; poaching broth uses Shaoxing cooking wine.",
+        "spice_level_0_to_5": 3,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "普通川菜馆鸡肉非清真认证且冷菜砧板刀具与猪肉卤味混用，非清真、非素食。",
+          "caution_en": "Non-halal poultry prepared on shared cold-kitchen cutting boards alongside pork dishes; not halal or vegetarian."
+        },
+        "order_customization_zh": "不要放花生碎和花生酱，不要放芝麻酱和白芝麻（过敏），不要香菜，微辣。",
+        "order_customization_en": "No crushed peanuts or peanut paste, no sesame paste or sesame seeds (allergy), no cilantro, mild chili oil.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Served COLD with gelatinous snappy skin and chopped BONE-IN pieces—bite gently to watch for small sharp chicken bone splinters! Slightly pink bone marrow is normal for Chinese ice-poached chicken.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://thewoksoflife.com/sichuan-chicken-chili-oil-sauce-kou-shui-ji/",
+          "publisher": "The Woks of Life",
+          "tier": "S3",
+          "excerpt": "Sichuan Mouthwatering Chicken (Kou Shui Ji) bathes chilled bone-in poached chicken in sesame-studded chili oil, soy sauce, black vinegar, and crushed peanuts."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.sichuan.zhong-dumplings",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "钟水饺：成都纯猪肉馅无菜红油甜辣水饺、复制红酱油麦麸与芝麻红油解码",
+      "title_en": "Zhong Dumplings (Zhōng Shuǐjiǎo): Chengdu All-Pork Sweet-Chili Dumplings & Spiced Soy/Wheat/Sesame Decoding",
+      "summary_zh": "成都百年非遗名小吃，与北方带菜带汤水饺截然不同：钟水饺为无汤干拌小水饺，内馅为**100%纯猪肉加姜葱水打馅（完全不放蔬菜）**，小麦面皮偏薄滑，浇淋红糖、八角、桂皮慢熬的“复制红酱油”（大豆+小麦麸质）、蒜泥汁与熟红油辣椒（常含白芝麻）。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "A century-old Chengdu snack icon completely different from northern boiled dumplings: Zhong Dumplings are served dry (no broth) with a 100% seasoned pork filling (zero vegetables inside), thin wheat wrappers, mashed raw garlic,熟 chili oil (often infused with sesame), and Sichuan's signature sweet-spiced 'replicated soy sauce' (fuzhi jiangyou—brewed soy sauce simmered with brown sugar and warm spices). Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "钟水饺传统默认不放花生碎（与担担面不同），但在综合小吃城点套餐时仍须叮嘱服务员“不要顺手撒花生和芝麻”。",
+        "蒜味较浓（生蒜泥水提味），商务会面或忌生蒜旅客可要求“不要蒜水”。",
+        "完全不能吃辣的儿童或旅客可点“不放红油（甜酱清汤/白味）”。"
+      ],
+      "actionable_steps_en": [
+        "Unlike Dandan noodles, classic Zhong Dumplings do not include peanuts by default, though at multi-snack food courts you should still remind staff not to garnish with peanuts or sesame.",
+        "Features potent raw garlic water—ask for 'no garlic paste' (不要蒜泥) if sensitive to raw alliums.",
+        "Spice-averse travelers or children can ask to omit the chili oil entirely while keeping the fragrant sweet-soy glaze."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "成都综合小吃店（如龙抄手、钟水饺总店）后厨同时制作含花生麻酱的担担面与凉粉，勺具存在交叉接触风险。"
+      ],
+      "structured_facts": {
+        "dish_zh": "钟水饺",
+        "pinyin": "Zhōng Shuǐjiǎo",
+        "dish_en": "Chengdu Zhong Dumplings in Sweet-Spicy Red Soy Glaze",
+        "cuisine_family": "Sichuan (Chengdu Snack)",
+        "primary_ingredients_en": [
+          "wheat dumpling wrappers",
+          "100% minced pork filling",
+          "sweet spiced soy sauce (fuzhi jiangyou)",
+          "garlic paste",
+          "red chili oil"
+        ],
+        "hidden_allergens": [
+          "wheat_gluten",
+          "soy",
+          "sesame",
+          "pork_lard",
+          "egg",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "小麦饺子皮（部分门店加蛋清增筋 wheat_gluten + egg）；100%猪肉馅含猪肥膘油脂与料酒（pork_lard + alcohol）；复制甜红酱油含大豆与小麦麸质（soy + wheat_gluten）；红油常含熟白芝麻（sesame）。",
+        "hidden_allergen_notes_en": "Wheat flour dumpling skins (occasionally strengthened with egg); 100% pork filling with pork fat and cooking wine; sweet spiced soy glaze contains soy and wheat gluten; chili oil commonly contains sesame.",
+        "spice_level_0_to_5": 2,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "纯猪肉馅且大锅混煮水饺，非清真、非素食；老字号门店虽偶售清汤抄手，但煮锅与猪肉饺完全共用。",
+          "caution_en": "100% pork filling boiled in shared dumpling vats; neither halal nor vegetarian."
+        },
+        "order_customization_zh": "微辣（或免辣红酱油版），不要放蒜泥（如忌生蒜），请确认上面不撒花生碎和芝麻。",
+        "order_customization_en": "Mild chili oil (or non-spicy sweet soy version), no raw garlic paste if preferred; please confirm no crushed peanuts or sesame on top.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Bite-sized, thin-skinned boneless pork dumplings in a rich, sweet-garlicky-mildly-spicy glaze; zero花椒 numbing shock, making it one of Chengdu's easiest snacks for kids and mild-spice travelers.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Chengdu traditional snacks highlight balanced sweet, savory, and chili-oil flavors built around fermented soy condiments and wheat wrappers."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.chongqing.mala-beef-tallow-hotpot",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chongqing",
+        "chengdu",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "重庆九宫格牛油火锅：厚重牛油（偶混猪油/醪糟酒精/豆瓣麦麸）与油碟香油交叉风险解码",
+      "title_en": "Chongqing Nine-Grid Beef Tallow Hotpot: Beef Tallow (Possible Lard/Fermented Rice Wine/Gluten) & Sesame Dipping Oil Decoding",
+      "summary_zh": "山城灵魂美食：以高比例凝固牛油搭配干辣椒、茂汶花椒、郫县豆瓣（蚕豆+小麦）、豆豉、冰糖及**醪糟（发酵糯米酒，含微量酒精）**熬制红汤，架木制或金属九宫格分温涮烫毛肚、鸭肠、黄喉、牛肉。**三大隐性雷区**：一是汉餐火锅牛油底料常混入熟猪油、鸡精或猪骨白汤兑锅（非清真！）；二是重庆标准蘸料“香油蒜泥油碟”为100%纯芝麻香油；三是鸳鸯锅红汤沸腾极易溅入白汤造成交叉污染！ 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Chongqing's culinary icon: a bubbling cauldron of solid beef tallow melted with dried chilies, Sichuan peppercorns, Pixian doubanjiang (fava bean + wheat), fermented soybeans, and fermented glutinous rice wine (laozao—alcohol), divided by a nine-grid frame to cook tripe, duck intestine, and sliced meats at varying temperatures. Three major hidden traps: 1) non-halal hotpot bases often blend pork lard or pork-bone broth into the beef tallow; 2) Chongqing's standard cooling dip is 100% pure sesame oil + raw garlic; 3) boiling red broth easily splashes across split 'Yuanyang' pots! Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "重庆人吃火锅标配罐装“纯芝麻香油+蒜泥”保护胃黏膜并降温解辣——芝麻严重过敏者切勿打开桌上的香油罐！",
+        "点“干油碟/辣椒干碟”前必查配料：川渝干碟几乎默认混有熟花生碎（peanut）、黄豆面（soy）与熟白芝麻（sesame）。",
+        "严重麸质/花生/海鲜过敏者切勿依赖鸳鸯锅中间那道薄铁片，翻滚气泡与同桌公筷必会导致红白汤交叉污染，应选择支持“一人一锅独立清汤”的门店。"
+      ],
+      "actionable_steps_en": [
+        "Locals dip every spicy bite into individual cans of 100% pure sesame oil + minced garlic to cool the heat—sesame-allergic diners must leave those cans sealed!",
+        "Avoid dry chili-powder dipping plates (干碟) if allergic to peanuts, soy, or sesame, as crushed peanuts and roasted soybean flour are standard mix-ins.",
+        "Do NOT trust a split Yuanyang pot divider for severe allergies—bubbling broth splashes across the seam constantly; choose venues offering separate individual pots."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "牛油熔点约40-46℃，吃重庆牛油火锅时切忌同时饮用大量冰镇饮料，以防油脂在肠胃内骤凝引发剧烈腹泻腹痛（尽量配温热唯怡豆奶——注意含大豆/花生蛋白——或温老鹰茶）！"
+      ],
+      "structured_facts": {
+        "dish_zh": "重庆九宫格牛油火锅",
+        "pinyin": "Chóngqìng Jiǔgōnggé Niúyóu Huǒguō",
+        "dish_en": "Chongqing Nine-Grid Spicy Beef Tallow Hotpot",
+        "cuisine_family": "Chongqing",
+        "primary_ingredients_en": [
+          "beef tallow chili broth",
+          "dried chilies",
+          "Sichuan peppercorns",
+          "Pixian doubanjiang",
+          "fermented rice mash (laozao)"
+        ],
+        "hidden_allergens": [
+          "soy",
+          "wheat_gluten",
+          "sesame",
+          "alcohol",
+          "pork_lard",
+          "peanut"
+        ],
+        "hidden_allergen_notes_zh": "底料含郫县豆瓣与豆豉（大豆+小麦麸质）及醪糟米酒（alcohol，煮沸挥发大部分但底料原配含酒），非清真门店常兑猪骨高汤或猪油（pork_lard）；标配油碟为100%芝麻香油（sesame），干碟常含花生粉（peanut）与黄豆粉。",
+        "hidden_allergen_notes_en": "Soup base contains Pixian doubanjiang and douchi (soy + wheat gluten) plus laozao rice wine (alcohol), and non-halal shops frequently add pork-bone broth or pork lard; standard Chongqing oil dip is 100% pure sesame oil, while dry chili dip powders routinely contain crushed peanuts and roasted soy flour.",
+        "spice_level_0_to_5": 5,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "普通重庆牛油火锅绝非清真（牛油未经清真认证且汤底普遍兑猪骨鸡汤、同店涮猪肉猪脑）；穆斯林必须选择明确挂“清真”牌照的清真牛油火锅店！",
+          "caution_en": "Standard Chongqing 'beef tallow' hotpot is NOT halal (pork-bone broth is commonly added to dilute the base, and pork/offal are served on shared slicers); seek certified Qingzhen hotpot restaurants only."
+        },
+        "order_customization_zh": "请点微辣鸳鸯锅（若有严重过敏请改要独立单人清汤小锅），不要香油油碟和花生干碟，请给我纯醋蒜泥葱花碟。",
+        "order_customization_en": "Mild split Yuanyang pot please (for severe allergies, request a separate individual clear-broth mini-pot instead); no sesame oil dip and no peanut dry-spice plate—just vinegar, garlic, and scallions.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Nine-grid compartments segregate cooking speeds: center boiling grid for quick 10–15 second swishes (beef tripe, sliced beef), outer simmering grids for longer-braising meatballs, potatoes, and tofu. Ensure all meats and offal are thoroughly cooked!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Hotpot broths, shared Yuanyang dividers, sesame oil cans, and communal dipping sauce bars pose extreme hidden-allergen and cross-contact risks in China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.chongqing.laziji",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chongqing",
+        "chengdu",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "重庆辣子鸡：辣椒堆里“寻宝”带碎骨炸鸡丁、混炒花生芝麻与腌料酒酱麦麸解码",
+      "title_en": "Chongqing Laziji (Làzǐjī): 'Treasure-Hunt' Bone-In Crispy Chicken in Chili Mountain & Peanut/Sesame Decoding",
+      "summary_zh": "重庆歌乐山招牌江湖菜：三黄鸡连骨剁成指甲盖大小的迷你丁，经料酒、生抽、姜葱腌制后宽油复炸至酥脆，再投入比鸡肉多三倍的剪段干红辣椒与花椒中猛火翻炒。**极高危隐性配料**：众多餐馆在出锅前会抓入大把**油炸花生米（或酒鬼花生）与熟白芝麻**同炒增香，且迷你鸡丁内部均带细小鸡骨头！ 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Originating from Chongqing's Geleshan, Laziji buries tiny crispy deep-fried chicken nuggets inside a mountain of dried red chili segments and Sichuan peppercorns ('finding chicken in chilies'). CRITICAL WARNINGS: 1) tiny chicken pieces are chopped BONE-IN (expect small bone fragments in most bites!), and 2) restaurants routinely toss roasted peanuts, fried dough twists (mahua—wheat!), and generous toasted sesame seeds directly into the chili pile! Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "吃法指南：满盘干辣椒是用来提供焦香辣味的，用筷子在辣椒堆里挑出金黄鸡丁吃即可，不需要吃干辣椒。",
+        "每一颗小鸡丁里几乎都带有一小截骨头或软骨！切忌整勺往嘴里倒着嚼，谨防硌牙。",
+        "花生与麸质过敏者须同时叮嘱“不放花生米、不放小麻花（重庆馆子常放脆麻花凑香脆感）”，并警惕公用炸锅污染。"
+      ],
+      "actionable_steps_en": [
+        "How to eat: Use chopsticks like a treasure hunt to pick out the golden chicken nuggets; leave the mountain of dried chili pods on the plate.",
+        "Protect your teeth: almost every small nugget contains a tiny piece of bone or cartilage—bite gently rather than popping handfuls blindly.",
+        "Peanut- and gluten-allergic travelers must watch out for both roasted peanuts and mini fried wheat dough twists (小麻花) mixed into the chili pile."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "很多川渝馆子会在辣子鸡里混入脆小麻花（100%小麦面粉油炸）和酒鬼花生，颜色与炸鸡丁高度相似极易误食！"
+      ],
+      "structured_facts": {
+        "dish_zh": "歌乐山辣子鸡",
+        "pinyin": "Gēlèshān Làzǐjī",
+        "dish_en": "Chongqing Spicy Deep-Fried Chicken (Laziji)",
+        "cuisine_family": "Chongqing / Sichuan",
+        "primary_ingredients_en": [
+          "tiny bone-in fried chicken pieces",
+          "abundant dried red chilies",
+          "Sichuan peppercorns",
+          "toasted sesame seeds",
+          "fried peanuts (frequent)"
+        ],
+        "hidden_allergens": [
+          "peanut",
+          "sesame",
+          "soy",
+          "wheat_gluten",
+          "alcohol",
+          "egg"
+        ],
+        "hidden_allergen_notes_zh": "极高频混入油炸花生米（peanut）、熟白芝麻（sesame）乃至小麦小麻花（wheat_gluten）同炒；腌鸡用生抽老抽（soy + wheat_gluten）、料酒（alcohol）及偶用蛋清淀粉（egg）；公用炸锅油交叉风险高。",
+        "hidden_allergen_notes_en": "Frequently tossed with roasted peanuts, heavy toasted sesame seeds, and sometimes mini crispy wheat dough twists (mahua); chicken marinade uses soy sauce (soy + wheat), Shaoxing wine (alcohol), and occasional egg/starch; cooked in shared commercial deep-fryers.",
+        "spice_level_0_to_5": 4,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "普通汉餐馆鸡肉非清真且炸油锅与猪肉排骨虾球共用，非清真、非素食。",
+          "caution_en": "Non-halal poultry deep-fried in shared commercial fryers alongside pork and seafood; neither halal nor vegetarian."
+        },
+        "order_customization_zh": "完全不要放花生米和小麻花，不要撒白芝麻（严重过敏），如果可以请用去骨鸡腿肉切丁，微辣。",
+        "order_customization_en": "No peanuts and no crispy dough twists at all, no sesame seeds (severe allergy); if possible please use boneless chicken thigh cubes, mild spice.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Crunchy, dry-fried savory bites hidden inside non-eaten aromatic chili pods—BITE CAREFULLY because traditional Chongqing Laziji chops whole chicken THROUGH THE BONES into tiny fragments!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.chongqing.xiaomian",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chongqing",
+        "chengdu",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "重庆小面：看似“素面”实则碗底必舀熟猪油+猪骨汤！花生芝麻碱面致敏全解码",
+      "title_en": "Chongqing Xiaomian (Xiǎomiàn): The Ultimate 'Plain Noodle' Pork-Lard & Bone-Broth Trap + Peanut/Sesame Decoding",
+      "summary_zh": "外国素食与穆斯林游客在重庆第一大早餐陷阱：菜单上的“重庆小面（素小面）”仅代表“不加牛肉或杂酱浇头”，**绝不代表素食**！正宗重庆小面碗底十几种佐料中**灵魂必放一勺凝固熟猪油（化猪油）**，并冲入猪骨/鸡架高汤，同时包含油酥花生碎、熟白芝麻/芝麻酱、酱油（大豆+麦麸）、油辣子、花椒面与涪陵榨菜丁，面条本身为小麦水面（含食用碱或鸡蛋）。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "The #1 breakfast trap for vegetarian and Muslim travelers in Chongqing: 'Xiaomian' (often translated as 'Plain Spicy Noodles' to contrast with beef-topped bowls) only means 'no meat chunk topping'—it is NOT vegetarian! Authentic Chongqing Xiaomian seasoning bowls ALWAYS include a scoop of rendered white pork lard (猪油) melted with pork/chicken bone stock, alongside crushed peanuts, sesame paste/seeds, soy sauce, Sichuan pepper, chili oil, and pickled mustard tuber over alkaline wheat noodles. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "重庆街头面馆把不加肉臊的基础款直接叫“小面”或“素面”——素食与清真旅客切记在重庆语境下“素面=带猪油骨汤的无浇头面”！",
+        "重庆小面默认辣度极高（本地微辣相当于外地重辣），初次尝试务必说“微微辣”或“免辣”。",
+        "花生与芝麻在打佐料台敞口碗并排摆放，重度坚果/芝麻过敏者切勿在路边小面摊冒险。"
+      ],
+      "actionable_steps_en": [
+        "Crucial Chongqing vocabulary: 'Su Mian' (素面) locally means 'noodles without extra meat topping,' NOT meat-free—it still gets pork lard and bone stock unless you intervene!",
+        "Chongqing spice calibration runs hot: ask for 'tiny bit spicy' (微微辣) if you want moderate heat.",
+        "Open condiment bowls on the noodle counter share spoons constantly; avoid street noodle stalls if you have anaphylactic peanut or sesame allergies."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "重庆本地语境“素小面”100%默认加熟猪油与骨汤，是外国素食者在川渝踩坑率最高的单品没有之一！"
+      ],
+      "structured_facts": {
+        "dish_zh": "重庆小面",
+        "pinyin": "Chóngqìng Xiǎomiàn",
+        "dish_en": "Chongqing Spicy Alkaline Noodles (Xiaomian)",
+        "cuisine_family": "Chongqing",
+        "primary_ingredients_en": [
+          "alkaline wheat noodles",
+          "water spinach or bok choy",
+          "rendered pork lard",
+          "chili oil",
+          "Sichuan pepper",
+          "crushed peanuts",
+          "sesame",
+          "pickled zhacai"
+        ],
+        "hidden_allergens": [
+          "wheat_gluten",
+          "pork_lard",
+          "peanut",
+          "sesame",
+          "soy",
+          "egg"
+        ],
+        "hidden_allergen_notes_zh": "小麦水面（部分加鸡蛋增筋 wheat_gluten + egg）；碗底默认必放化猪油与猪骨高汤（pork_lard）；佐料含花生碎（peanut）、熟芝麻及偶加芝麻酱/香油（sesame）、复制酱油（soy + wheat_gluten）。",
+        "hidden_allergen_notes_en": "Alkaline wheat noodles (often made with egg); bowl base routinely contains rendered pork lard and pork-bone soup stock; seasoned with crushed roasted peanuts, toasted sesame seeds/paste/oil, and soy sauce.",
+        "spice_level_0_to_5": 4,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": true,
+          "vegan_possible": true,
+          "caution_zh": "不可盲认素食！“素小面”默认含化猪油与猪骨高汤！改纯素必须同时说出三个关键口令：“不要放猪油、不要加高汤（直接兑白开水/面汤）、不要肉臊”，且若碱面含鸡蛋则仅为蛋素而非纯素。",
+          "caution_en": "NEVER assume 'plain xiaomian' is vegetarian! It defaults to rendered pork lard and pork-bone broth. Vegan adaptation requires explicitly requesting: no pork lard (不要猪油), no bone broth—use boiling water/noodle water (不要骨汤兑面汤), and verifying egg-free noodles."
+        },
+        "order_customization_zh": "微辣（或免辣清汤），不要放猪油、不要加骨头汤（请兑面汤或开水），不要放花生碎和芝麻酱。",
+        "order_customization_en": "Mild spice (or non-spicy), NO pork lard, NO pork-bone broth (please use plain boiling/noodle water), and no crushed peanuts or sesame paste.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Chewy, springy yellow alkaline wheat noodles ('shuimian') cooked al dente ('干溜' dry-tossed style is thicker and spicier; '宽汤' soup style is slightly milder).",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.chongqing.maoxuewang",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chongqing",
+        "chengdu",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "毛血旺：鸭血毛肚黄喉鳝鱼午餐肉什锦红汤盆、隐性海鲜小麦大豆牛猪油全解码",
+      "title_en": "Maoxuewang (Máoxuěwàng): Duck Blood, Tripe, Eel & Luncheon Meat Spicy Basin — Multi-Allergen Decoding",
+      "summary_zh": "发源于重庆磁器口古镇的麻辣什锦大盆菜：“毛”为重庆方言粗犷豪放之意，“血旺”指鸭血（或猪血）。一盆之内混煮鸭血、牛毛肚（百叶）、猪黄喉（主动脉管）、午餐肉（含猪肉、小麦淀粉、大豆分离蛋白及偶含鸡蛋/乳粉）、泥鳅或黄鳝段（鱼类！）乃至鲜虾鱿鱼（现代改良版高频添加甲壳/软体海鲜！），汤底为牛油/猪油混熬的郫县豆瓣麻辣红汤。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Born in Chongqing's Ciqikou port town, Maoxuewang is a fiery communal stew centered on cubed duck/pork blood curd ('xuewang') and beef tripe, simmered alongside pork aorta ('huanghou'), canned luncheon meat (pork + wheat starch + soy protein), freshwater eel (fish!), bean sprouts, and—in many modern restaurants—shrimp or squid (shellfish!). Simmered in a beef-tallow/lard Pixian doubanjiang chili broth. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "鱼虾过敏者点毛血旺前必须核对菜单明细！“精品毛血旺/海鲜毛血旺”常默认加鲜虾仁、鱿鱼卷与鳝鱼片。",
+        "鸭血块内部极易蓄积滚烫汤汁，夹起后先咬开散气再入口，谨防烫伤舌面。",
+        "不吃动物血或内脏的同行旅伴慎点此菜，可改点回锅肉或宫保鸡丁。"
+      ],
+      "actionable_steps_en": [
+        "Fish- and shellfish-allergic travelers MUST ask for the exact add-in list before ordering: 'Deluxe Maoxuewang' routinely includes eel slices, shrimp, and squid!",
+        "Bite into blood-curd cubes cautiously—they trap scalding broth inside like molten lava.",
+        "Skip if anyone in your group avoids blood curd or offal."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "众多餐厅菜单照片不显眼处藏有鳝鱼段或虾仁，海鲜鱼类过敏者切勿仅凭菜名无“鱼虾”二字就盲点。"
+      ],
+      "structured_facts": {
+        "dish_zh": "毛血旺",
+        "pinyin": "Máoxuěwàng",
+        "dish_en": "Chongqing Spicy Duck Blood, Beef Tripe & Offal Stew (Maoxuewang)",
+        "cuisine_family": "Chongqing",
+        "primary_ingredients_en": [
+          "duck or pig blood curd",
+          "beef honeycomb/leaf tripe",
+          "pork luncheon meat",
+          "pork aorta (huanghou)",
+          "freshwater eel or shrimp (varies)",
+          "bean sprouts"
+        ],
+        "hidden_allergens": [
+          "wheat_gluten",
+          "soy",
+          "fish",
+          "shellfish",
+          "pork_lard",
+          "sesame",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "午餐肉含小麦淀粉与大豆蛋白；正宗版常放黄鳝/泥鳅（fish），现代改良版极常加入鲜虾或发水鱿鱼（shellfish）；汤底含郫县豆瓣酱油（wheat_gluten + soy）、牛油/猪油（pork_lard）、料酒（alcohol），顶层撒白芝麻（sesame）。",
+        "hidden_allergen_notes_en": "Luncheon meat contains wheat starch and soy protein; traditional recipes include freshwater eel (fish) while modern versions routinely add shrimp or squid (shellfish); broth uses doubanjiang/soy sauce (wheat + soy), pork lard/beef tallow, and cooking wine, topped with toasted sesame.",
+        "spice_level_0_to_5": 5,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "混含猪肉（午餐肉/猪血/猪黄喉）、牛杂、鸭血与水产，绝对非清真、非素食。",
+          "caution_en": "Combines pork products, duck/pig blood, beef offal, and often eel or shrimp in one pot; strictly non-halal and non-vegetarian."
+        },
+        "order_customization_zh": "不要放鳝鱼、鲜虾和鱿鱼（海鲜/鱼过敏），不要撒白芝麻，微辣少油。",
+        "order_customization_en": "Please omit eel, shrimp, and squid (fish/shellfish allergy), no sesame seeds on top, mild spice and less oil.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Adventurous texture showcase: silky tofu-like blood cubes, snappy crunchy tripe and aorta, savory Spam-style luncheon meat, and tender sprouts in intense numbing broth.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.chongqing.suanlafen",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chongqing",
+        "chengdu",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "重庆酸辣粉：无麸质红薯粉假象（陈醋酱油麦麸+同锅煮面）与炸花生肉臊猪骨汤解码",
+      "title_en": "Chongqing Hot & Sour Noodles (Suānlàfěn): False Gluten-Free Trap (Wheat Vinegar/Soy/Shared Pot) + Peanut/Pork Decoding",
+      "summary_zh": "全国美食街顶流小吃：粉条本身由红薯淀粉（偶混木薯/豌豆淀粉）制成看似天然无麸质，但**乳糜泻旅客极易踩雷**：一是重度使用的保宁陈醋与生抽老抽含大麦/小麦发酵麸质，二是街头摊档常把红薯粉与小麦小面放在同一口沸水大锅中混煮！此外，标准配料必撒**硬脆油炸花生米（或酥黄豆）、熟芝麻、猪肉杂酱臊子及猪骨高汤/化猪油**。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "A ubiquitous street-food sensation across China: while the chewy translucent noodles are made from sweet potato starch (seemingly gluten-free), celiac travelers face severe hidden traps—heavy Sichuan grain vinegar and soy sauce contain barley/wheat gluten, and street vendors routinely boil sweet potato noodles in the exact same water vat as wheat noodles! Topped by default with fried peanuts (or crispy soybeans), toasted sesame, minced pork sauce, and pork-bone broth. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "防溅衣提醒：红薯粉极滑弹，夹起吸溜时红油酸汤极易弹溅到浅色衣服上，建议低头贴碗慢夹或向店家借围裙。",
+        "乳糜泻旅客切勿因“Sweet Potato Noodles”英文名误以为安全无麸质：同锅面汤与麦曲陈醋生抽双重含麸质！",
+        "花生严重过敏者避开路边酸辣粉档，因油炸花生勺随时散落碎屑入调料台。"
+      ],
+      "actionable_steps_en": [
+        "Wardrobe tip: Sweet potato glass noodles are famously slippery and springy—lean close or ask for a disposable apron so red chili oil doesn't flick onto your shirt!",
+        "Celiac warning: Do NOT assume 'sweet potato starch noodles' means gluten-free in China—both the shared noodle-boiling vat and heavy wheat/barley black vinegar + soy sauce carry gluten.",
+        "Skip street stalls if severely allergic to peanuts."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "英文标“Sweet Potato Glass Noodles”极具无麸质误导性，实则酱油陈醋及混煮面锅均含小麦/大麦麸质！"
+      ],
+      "structured_facts": {
+        "dish_zh": "重庆酸辣粉",
+        "pinyin": "Chóngqìng Suānlàfěn",
+        "dish_en": "Chongqing Hot-and-Sour Sweet Potato Glass Noodles",
+        "cuisine_family": "Chongqing Street Food",
+        "primary_ingredients_en": [
+          "sweet potato starch noodles",
+          "dark grain vinegar",
+          "red chili oil",
+          "fried peanuts",
+          "minced pork sauce",
+          "cilantro",
+          "pickled cowpeas or zhacai"
+        ],
+        "hidden_allergens": [
+          "peanut",
+          "sesame",
+          "soy",
+          "wheat_gluten",
+          "pork_lard"
+        ],
+        "hidden_allergen_notes_zh": "必放油炸花生仁（peanut）或酥黄豆（soy）与熟白芝麻（sesame）；大量保宁醋与酱油含小麦/大麦发酵麸质且常与小麦面同锅混煮（wheat_gluten）；默认浇猪肉杂酱臊子与猪骨汤/猪油（pork_lard）。",
+        "hidden_allergen_notes_en": "Always topped with fried peanuts (or crispy soybeans) and sesame; dark grain vinegar and soy sauce contain wheat/barley gluten, plus frequent shared boiling water with wheat noodles; topped with pork mince sauce and pork-bone broth/lard.",
+        "spice_level_0_to_5": 4,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": true,
+          "vegan_possible": true,
+          "caution_zh": "普通摊点默认加猪肉臊子与猪骨浓汤/猪油，非清真、非素食；仅在清真认证酸辣粉店（改用牛骨汤牛肉臊）可满足清真，素食须确认无猪油且用清开水冲调。",
+          "caution_en": "Default stalls add minced pork sauce and ladle pork-bone broth/lard into every bowl; only certified Qingzhen stalls (beef broth) are halal, and vegans must confirm plain water + zero lard."
+        },
+        "order_customization_zh": "不要放花生米和酥黄豆，不要芝麻，微辣少酸；素食请备注：不要肉臊子、不要猪油、不要骨头汤（请兑开水）。",
+        "order_customization_en": "No fried peanuts or crispy soybeans, no sesame, mild spice and moderate vinegar; for vegetarian: no pork sauce, no lard, no bone broth (use plain hot water).",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Ultra-bouncy, slippery, elastic translucent noodles—grip carefully with chopsticks so they don't splash red chili oil onto white shirts!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.celiactravel.com/stories/getting-gluten-free-food-in-china/",
+          "publisher": "CeliacTravel",
+          "tier": "S3",
+          "excerpt": "Rice or starch noodles in Chinese street stalls are frequently boiled in shared wheat-noodle water and seasoned with wheat-fermented soy sauce and black vinegar."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.chongqing.grilled-fish-wanzhou",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "chongqing",
+        "chengdu",
+        "beijing",
+        "shanghai",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "万州烤鱼：炭烤整鱼浸红油铁盘慢炖、腐竹魔芋豆豉大豆与花生芝麻解码",
+      "title_en": "Wanzhou Grilled Fish (Wànzhōu Kǎoyú): Whole Charcoal-Grilled Fish Simmered in Spicy Tray & Soy/Gluten/Peanut Decoding",
+      "summary_zh": "风靡全国商场与夜宵街的社交大菜（如烤匠、探鱼及重庆街边炭烤店）：整条活鱼对剖炭烤至皮焦肉香，放入长方形带火铁盘，浇上炒香的郫县豆瓣、泡椒、豆豉、红油高汤，连同垫底的豆芽、腐竹/豆皮（大豆）、宽粉、土豆片边煮边吃，出锅常撒油炸花生米、白芝麻与香菜葱花。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "A blockbuster communal dinner and night-market staple across China: a whole split freshwater fish is charcoal-broiled until blistered, laid into a tabletop heated rectangular tray over bean sprouts, tofu skin (yuba), and lotus root, and drenched in bubbling Pixian doubanjiang, fermented black beans, chili oil, and bone broth, often garnished with roasted peanuts, sesame seeds, and cilantro. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选鱼口令：带外籍朋友点烤鱼无脑选“清江鱼（鮰鱼）”或“鲈鱼”，只有一根主刺几乎无细刺；千万避开细刺密布的“草鱼”。",
+        "不能吃辣的旅客在连锁烤鱼店可点“经典蒜香味”或“番茄味”（仍需核对蒜香酱中是否含蚝油、酱油小麦、黄油乳制品及花生芝麻装饰！）。",
+        "铁盘下方持续明火/电热加热，越煮越咸越辣，吃到中段可请服务员加少许开水防焦糊。"
+      ],
+      "actionable_steps_en": [
+        "Fish species hack: Always pick 'Qingjiang Fish' (清江鱼, river catfish) or 'Sea Bass' (鲈鱼)—only major central bones and almost zero small pin bones! Avoid 'Grass Carp' (草鱼).",
+        "Spice-averse diners can choose 'Garlic Flavor' (蒜香味) or 'Tomato Flavor' (番茄味) at mall chains—still verify whether the garlic sauce contains oyster sauce, butter/dairy, soy/wheat, or nut garnishes!",
+        "Because the tray simmers continuously at the table, the sauce concentrates and gets spicier/saltier—ask staff to add hot water halfway through."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "部分连锁烤鱼店的“蒜香味”烤鱼为增加奶香会放黄油（dairy）或炼乳，乳蛋白过敏者点蒜香版前必须核实！"
+      ],
+      "structured_facts": {
+        "dish_zh": "万州烤鱼",
+        "pinyin": "Wànzhōu Kǎoyú",
+        "dish_en": "Chongqing Wanzhou Spicy Charcoal-Grilled Whole Fish",
+        "cuisine_family": "Chongqing",
+        "primary_ingredients_en": [
+          "whole split freshwater fish (qingjiang catfish, sea bass, or grass carp)",
+          "Pixian doubanjiang",
+          "fermented black beans",
+          "tofu skin",
+          "potatoes",
+          "cilantro"
+        ],
+        "hidden_allergens": [
+          "fish",
+          "soy",
+          "wheat_gluten",
+          "peanut",
+          "sesame",
+          "pork_lard",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "整条淡水鱼（fish）；酱料含郫县豆瓣、永川豆豉、生抽蚝油（soy + wheat_gluten）及料酒（alcohol），配菜常默认垫腐竹/千张豆腐（高浓度大豆蛋白 soy）；汤底常含猪骨/鸡油或牛油（pork_lard）；顶层常撒油炸花生（peanut）与白芝麻（sesame）。",
+        "hidden_allergen_notes_en": "Whole freshwater fish; sauce contains Pixian doubanjiang, douchi black beans, and soy sauce (soy + wheat gluten) plus cooking wine, and tray vegetables routinely include tofu skin/curd (soy); broth frequently uses pork-bone stock or lard/beef tallow; commonly topped with fried peanuts and sesame seeds.",
+        "spice_level_0_to_5": 4,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "虽主菜为鱼，但底汤与炒料油普遍混用猪骨高汤、猪油或牛油（非清真、鱼素者亦须警惕荤汤底），且与猪肉配菜（午餐肉）共盘可选。",
+          "caution_en": "Although fish is the centerpiece, simmering sauces and broths at non-halal grilled-fish chains commonly contain pork-bone stock, pork lard, or beef tallow."
+        },
+        "order_customization_zh": "请选刺最少的清江鱼（鮰鱼）或凌波鱼，选蒜香味或微辣酱香味，上面完全不要撒花生米、白芝麻和香菜。",
+        "order_customization_en": "Please use low-bone Qingjiang catfish (or Lingbo fish), choose garlic flavor or mild savory sauce flavor, and do NOT top with peanuts, sesame seeds, or cilantro.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Crispy-skinned charred fish exterior soaking up bubbling sauce while staying flaky inside; ALWAYS order 'Qingjiang fish / Jiangtuan' (清江鱼/江团) or 'Sea Bass' (鲈鱼) to avoid hundreds of tiny grass-carp pin bones!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Sichuan and Chongqing communal fish dishes pair freshwater fish with fermented broad-bean chili paste, black beans, aromatics, and sizzling oil."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.hunan.chopped-chili-fish-head",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "changsha",
+        "zhangjiajie",
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "剁椒鱼头：湘菜头牌胶质大鱼头、传统必抹熟猪油增香与拌汤小麦面隐性解码",
+      "title_en": "Steamed Fish Head with Chopped Chilies (Duòjiāo Yútóu): Hunan Icon, Hidden Pork Lard Glaze & Wheat Noodle Pairing",
+      "summary_zh": "湘菜国宴与馆子必点招牌：硕大的花鲢（胖头鱼/鳙鱼）鱼头对剖铺盘，覆满湖南老坛发酵红剁椒（或红绿双椒），上笼猛火蒸熟后淋热油葱花。**鱼素者（Pescatarian）与穆斯林极易漏防的传统暗坑**：正宗湘菜厨师蒸鱼头前必在鱼肉表面抹一层**熟猪油（或蒸时放几片肥猪肉丁、出锅淋猪油/茶油混合热油）**去腥增润！此外蒸汁含蒸鱼豉油/生抽（大豆+小麦麸质）与料酒，吃完常配一碗清水小麦面拌鱼汤。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Hunan cuisine's undisputed centerpiece: a massive split bighead carp head blanketed in vibrant lacto-fermented chopped red (and sometimes pickled green) chilies, steamed tender and finished with sizzling oil. CRITICAL HIDDEN TRAP for pescatarians and Muslim travelers: authentic Hunan chefs traditionally rub rendered pork lard (or place pork fat slices) onto the fish head before steaming to enrich mouthfeel and mask river-fish earthiness! Also contains steamed-fish soy sauce (soy + wheat gluten), cooking wine, and an optional side of wheat noodles tossed in the spicy broth. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如何向外国朋友介绍口感：鱼头最好吃的是滑嫩的鱼脸颊肉（月牙肉）和富含胶原蛋白的鱼唇鱼皮，且骨头全是大块头骨反而比鱼身更少细刺！",
+        "发酵剁椒本身咸度与鲜辣度极高（并非甜椒），怕辣怕咸可要求“少铺一半剁椒”或点红绿双椒中偏温和的红椒侧。",
+        "麸质过敏者切勿让服务员直接把附赠的“手工清水面”倒进鱼盘里拌汤。"
+      ],
+      "actionable_steps_en": [
+        "How to enjoy: Prize cuts are the tender cheek medallions, collar meat, and gelatinous collagen around the lips—skull bones are large and easy to navigate compared to body pin bones!",
+        "Fermented duojiao chilies are quite salty and fiery (zero numbing Sichuan pepper, pure bright chili heat); ask for half the chili topping if spice-sensitive.",
+        "Keep the complimentary side of wheat noodles out of the platter if anyone at the table avoids gluten."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "湘菜馆“蒸荤素皆落一勺猪油”是行规，忌猪肉者点任何湘式蒸鱼前必须显式排除猪油！"
+      ],
+      "structured_facts": {
+        "dish_zh": "剁椒鱼头",
+        "pinyin": "Duòjiāo Yútóu",
+        "dish_en": "Hunan Steamed Fish Head with Chopped Salted Chilies",
+        "cuisine_family": "Hunan (Xiang)",
+        "primary_ingredients_en": [
+          "bighead carp head",
+          "fermented chopped red chilies (duojiao)",
+          "ginger",
+          "garlic",
+          "scallions",
+          "steamed-fish soy sauce"
+        ],
+        "hidden_allergens": [
+          "fish",
+          "pork_lard",
+          "soy",
+          "wheat_gluten",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "淡水鳙鱼大鱼头（fish）；正宗湘式做法蒸制必加熟猪油去腥增亮（pork_lard！）；蒸鱼豉油与豆豉含大豆与小麦麸质（soy + wheat_gluten）；腌制含料酒（alcohol）；配餐清水面为100%小麦面（wheat_gluten）。",
+        "hidden_allergen_notes_en": "Freshwater bighead carp head; traditional Hunan recipes add rendered pork lard during steaming; seasoned soy sauce (zhengyu chiyou) and fermented black beans contain soy and wheat gluten; cooking wine (alcohol); commonly served with wheat noodles on the side.",
+        "spice_level_0_to_5": 4,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "不吃猪肉的鱼素者（Pescatarian）或犹太/穆斯林旅客切勿盲点：传统湘菜蒸鱼头普遍抹熟猪油！必须下单前明确要求“不要放猪油，改用纯茶油或菜籽油现蒸”。",
+          "caution_en": "Pescatarians and pork-avoiding diners beware: rendered pork lard is standard in traditional Hunan steamed fish head—explicitly request pure camellia/rapeseed oil with zero pork lard before steaming!"
+        },
+        "order_customization_zh": "完全不要放猪油（请只用茶油或植物油现蒸），剁椒少放一点（微辣），不要味精，配面条请单独小碗装。",
+        "order_customization_en": "No pork lard at all (please steam freshly with pure camellia/vegetable oil only), light on the chopped chilies (mild spice), no MSG, and serve any side noodles in a separate bowl.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Foreigners unfamiliar with fish heads are often pleasantly surprised: bighead carp has rich, tender cheek meat, silky gelatinous skin/collagen around the lips and eyes, and LARGE easy-to-spot skull bones rather than tiny pin bones!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://www.celiactravel.com/stories/getting-gluten-free-food-in-china/",
+          "publisher": "CeliacTravel",
+          "tier": "S3",
+          "excerpt": "Traveler reference on hidden wheat and barley gluten in Chinese soy sauces, vinegars, starches, and shared restaurant woks."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.hunan.xiaochao-yellow-beef",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "changsha",
+        "zhangjiajie",
+        "guangzhou",
+        "shenzhen",
+        "shanghai",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "小炒黄牛肉：湘菜馆猛火爆炒招牌、隐性蚝油贝类与酱油麦麸及非清真共锅解码",
+      "title_en": "Hunan Stir-Fried Yellow Beef (Xiǎochǎo Huángniúròu): Fiery Chili Heat, Hidden Oyster Sauce (Shellfish) & Shared-Wok Decoding",
+      "summary_zh": "席卷全国商场（如炊烟、费大厨等湘菜馆）的超人气下饭菜：薄切鲜黄牛肉在300℃猛火下与湖南小米辣、野山椒（泡椒）、大蒜、香菜（中国香菜梗铺底！）短短几十秒爆炒出锅。**两大极易忽略的隐性过敏原**：一是牛肉腌制与炒汁中几乎100%添加**蚝油（牡蛎软体贝类提取物 + 小麦粉 + 大豆）**与生抽老抽；二是部分湘菜馆用牛油或猪油混菜籽油爆香（绝非清真）！ 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "A mega-popular Hunanese stir-fry across China: thin slices of fresh yellow cattle beef flash-seared in a blazing wok for under a minute with fresh bird's-eye chilies, pickled wild peppers, garlic, and abundant cilantro stems. Two hidden traps: 1) the beef marinade and wok glaze almost universally rely on OYSTER SAUCE (mollusk/shellfish risk + wheat + soy) alongside soy sauce, and 2) non-halal Hunan kitchens frequently sear with mixed pork lard/rapeseed oil in shared pork woks! Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "“反香菜联盟”外国游客必看：正宗湘式小炒黄牛肉会放一大把香菜梗当主力配菜同炒！讨厌香菜者必须在下单时重点强调“一根香菜都不要放（可改放芹菜或蒜苗）”。",
+        "软体贝类/海鲜过敏者点中式炒牛肉前务必核实是否提前拌了蚝油腌肉；若是中央厨房预腌牛肉片则无法临时去掉蚝油！",
+        "湖南辣属直球鲜辣（无花椒麻味），小米辣后劲极强，不耐辣者务必选“微辣”并配白米饭。"
+      ],
+      "actionable_steps_en": [
+        "Cilantro haters BEWARE: authentic Hunan Yellow Beef uses large handfuls of fresh cilantro stems as a core stir-fry vegetable, not a garnish—explicitly request 'zero cilantro' (一点香菜都不要)!",
+        "Oyster/shellfish-allergic diners must ask if the beef was pre-marinated in oyster sauce before ordering; if pre-marinated, pick another dish.",
+        "Pure, searing fresh-chili heat (no numbing Sichuan peppercorn); order mild (微辣) with plenty of steamed white rice."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "软体贝类（牡蛎/生蚝）过敏旅客常只防海鲜菜，却忽略中餐爆炒牛肉90%用蚝油抓腌提嫩！"
+      ],
+      "structured_facts": {
+        "dish_zh": "小炒黄牛肉",
+        "pinyin": "Xiǎochǎo Huángniúròu",
+        "dish_en": "Hunan Stir-Fried Yellow Beef with Wild Peppers",
+        "cuisine_family": "Hunan (Xiang)",
+        "primary_ingredients_en": [
+          "thinly sliced yellow beef",
+          "fresh red bird's-eye chilies (xiaomila)",
+          "pickled wild chilies",
+          "cilantro stems",
+          "garlic",
+          "ginger"
+        ],
+        "hidden_allergens": [
+          "shellfish",
+          "soy",
+          "wheat_gluten",
+          "pork_lard",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "腌牛肉与爆炒调味普遍使用蚝油（含牡蛎提取物，软体贝类过敏高危，归入 shellfish 警示）+ 生抽老抽（soy + wheat_gluten）+ 料酒（alcohol）；湘菜馆常混用熟猪油（pork_lard）或牛油提香且与猪肉炒锅完全共用。",
+        "hidden_allergen_notes_en": "Marinade and glaze routinely contain oyster sauce (oyster mollusk extract—flagged under shellfish—plus wheat and soy), light/dark soy sauce, and cooking wine; Hunan woks frequently mix rendered pork lard with vegetable oil.",
+        "spice_level_0_to_5": 4,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "普通湘菜馆的小炒黄牛肉绝非清真（非清真屠宰、常掺猪油爆锅、与辣椒炒猪肉共用同一口铁锅）！穆斯林旅客切勿因菜名是“牛肉”就在汉式湘菜馆点单。",
+          "caution_en": "NOT halal at mainstream Hunan restaurants—uses non-halal beef, frequent pork lard in the wok, and shared woks right after pork stir-fries! Muslim travelers must verify certified Qingzhen signage."
+        },
+        "order_customization_zh": "不要放香菜（如果不吃香菜），微辣（少放小米辣和野山椒），不要放蚝油和猪油（贝类/猪肉禁忌），请用纯植物油现腌现炒。",
+        "order_customization_en": "No cilantro (note: heavy cilantro is standard!), mild spice (reduce bird's-eye and pickled chilies), NO oyster sauce and NO pork lard—please marinate and stir-fry freshly with vegetable oil only.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Tender, juicy thin boneless beef ribbons often served sizzling on a mini tabletop warmer; warning for cilantro-haters—cilantro stems are used as a main vegetable, not just a tiny garnish!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://amr.hunan.gov.cn/amr/ztx/cjxxx/202201/t20220114_22462096.html",
+          "publisher": "湖南省市场监督管理局",
+          "tier": "S1",
+          "excerpt": "湖南省餐饮监管及地方湘菜烹饪原料使用规范提示关注复合调味料与食用油脂配料安全。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.hunan.lajiao-chaorou",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "changsha",
+        "zhangjiajie",
+        "guangzhou",
+        "shenzhen",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "农家辣椒炒肉：国民级湘菜米饭杀手、肥肉煸猪油+浏阳豆豉酱油蚝油致敏解码",
+      "title_en": "Hunan Chili Stir-Fried Pork (Làjiāo Chǎoròu): Pork Belly Lard Base, Fermented Black Soybeans & Wheat/Oyster Sauce Decoding",
+      "summary_zh": "湖南人心中无可替代的家常第一菜（费大厨等连锁招牌）：先将肥肉片下干锅煸出纯正熟猪油（甚至留油渣），再把拍扁的樟树港辣椒或螺丝椒干擂炒出虎皮焦香，最后合入用酱油、蚝油腌制的土猪前腿瘦肉片、大蒜与**浏阳黑豆豉（发酵大豆）**大火合炒，偶加木耳或荷包蛋（一锅香版）。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Hunan's beloved everyday comfort dish: fatty pork slices are rendered first in the dry wok to produce fresh pork lard, green screw peppers are blistered until tiger-skinned, and marinated lean pork shoulder slices are flash-tossed together with garlic and Liuyang fermented black soybeans (douchi), soy sauce, and oyster sauce (with some restaurants adding wood-ear mushrooms or pan-fried eggs). Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "与重庆辣子鸡不同，湖南辣椒炒肉里的青螺丝椒皮薄肉厚、焦香回甘，**是作为主菜蔬菜直接吃掉的**，配米饭极香！",
+        "天然不含花生与坚果（湘菜多用菜籽油/茶油+自煸猪油），花生坚果过敏旅客仅需现场确认未混用调和花生油即可。",
+        "鸡蛋过敏者留意菜单是否为“荷包蛋辣椒炒肉”升级版，点原版纯肉款并确认瘦肉未用蛋清抓浆。"
+      ],
+      "actionable_steps_en": [
+        "Unlike Chongqing Laziji's inedible dried chili pile, the blistered green peppers in Hunan Lajiao Chaorou are tender, smoky, and meant to be eaten right along with the pork!",
+        "Naturally peanut- and tree-nut-free by recipe; nut-allergic diners should simply verify the kitchen uses rapeseed/camellia oil + lard rather than blended peanut oil.",
+        "Egg-allergic diners should double-check they aren't ordering the trendy 'fried-egg' (荷包蛋) variation."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "螺丝椒靠近辣椒蒂与白筋籽部位辣度会突然飙升，怕辣游客夹椒尖部位更温和。"
+      ],
+      "structured_facts": {
+        "dish_zh": "农家辣椒炒肉",
+        "pinyin": "Nóngjiā Làjiāo Chǎoròu",
+        "dish_en": "Hunan Country-Style Pork Stir-Fry with Screw Peppers",
+        "cuisine_family": "Hunan (Xiang)",
+        "primary_ingredients_en": [
+          "pork shoulder & pork belly slices",
+          "green screw chilies (luosijiao)",
+          "Liuyang fermented black soybeans (douchi)",
+          "garlic",
+          "soy sauce"
+        ],
+        "hidden_allergens": [
+          "pork_lard",
+          "soy",
+          "wheat_gluten",
+          "shellfish",
+          "egg",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "全猪油煸炒猪肉（pork_lard）；必放浏阳豆豉及生抽老抽（高浓度大豆 soy + 小麦麸质 wheat_gluten）；现代湘菜馆普遍加蚝油提鲜（牡蛎贝类 shellfish 风险）与料酒（alcohol），部分“荷包蛋辣椒炒肉”含煎鸡蛋（egg）。",
+        "hidden_allergen_notes_en": "Pork fat rendered directly as cooking lard; always seasoned with Liuyang fermented black soybeans and light/dark soy sauce (soy + wheat gluten); oyster sauce (shellfish/mollusk risk) and cooking wine are standard, and popular 'fried-egg' variants add eggs.",
+        "spice_level_0_to_5": 3,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "100%猪肉与猪油主菜，非清真、非素食。",
+          "caution_en": "100% pork and rendered pork lard dish; neither halal nor vegetarian."
+        },
+        "order_customization_zh": "请选不太辣的青椒（微辣），不要放蚝油（海鲜过敏），不要加煎鸡蛋（若鸡蛋过敏），少油少盐。",
+        "order_customization_en": "Please use milder green peppers (mild spice), no oyster sauce (seafood allergy), no added fried egg (if egg-allergic), less oil and less salt.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Tender boneless lean pork slices, savory crispy pork-fat bits, and charred tender-crisp green peppers served over a mini flame burner; green peppers ARE meant to be eaten alongside the pork!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.hunan.maoshi-hongshaorou",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "changsha",
+        "shaoshan",
+        "zhangjiajie",
+        "beijing",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "毛氏红烧肉：传统“不用酱油用糖色”流派差异与现代餐厅酱油麦麸黄酒酒精解码",
+      "title_en": "Chairman Mao's Red-Braised Pork (Máoshì Hóngshāoròu): Caramel vs. Soy Sauce Gluten Reality & Shaoxing Wine Decoding",
+      "summary_zh": "湖南韶山名菜：带皮五花三层猪肉切方块焯水过油，加入冰糖炒糖色、**大量绍兴黄酒/料酒（酒精）**、八角、桂皮与干红辣椒小火慢煨至红亮软糯。**乳糜泻旅客必知现实冲突**：尽管正统毛家菜典故强调“不放一滴酱油、全靠冰糖炒糖色上色”，但当代90%普通湘菜馆为求快捷增色仍会加入老抽、生抽或高汤调味料（含大豆与小麦麸质），绝不可凭典故盲认无麸质！ 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Hunan's iconic Shaoshan braised pork belly: skin-on three-layered pork cubes caramelized in rock-sugar glaze and slow-braised with Shaoxing rice wine, star anise, cinnamon, and dried red chilies until meltingly tender. CRITICAL CELIAC REALITY CHECK: although historical lore famously notes that authentic Mao-style red-braised pork uses caramelized sugar instead of soy sauce, 90% of commercial restaurants today still add dark/light soy sauce or bouillon (soy + wheat gluten) unless verified directly with the head chef! Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "红烧肉需要慢炖1小时以上，所有餐厅均为开餐前成锅预炖好——因此任何“不要料酒、不要酱油”的要求都无法现场临时客制，过敏者只能问清配料决定吃或不吃！",
+        "与上海本帮红烧肉相比，湘式毛氏红烧肉甜度低、带干辣椒微辣香气，更不易腻。",
+        "部分餐厅会在砂锅底垫笋干或腐竹（大豆豆制品），大豆过敏者一并核对垫底配菜。"
+      ],
+      "actionable_steps_en": [
+        "Because red-braised pork takes over an hour to simmer, it is ALWAYS pre-cooked in batches before service—you cannot customize out wine or soy sauce on the spot, only verify ingredients and decide yes/no!",
+        "Less sweet and slightly spicier than Shanghai-style hongshaorou thanks to whole dried chilies.",
+        "Check if the claypot base is lined with dried bamboo shoots or tofu skin/yuba (soy)."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "切勿轻信旅游攻略“毛氏红烧肉绝对不含酱油”的说法——现代商业餐厅普遍放老抽上色，麸质/大豆过敏必须问厨师长！",
+        "预制慢炖菜无法临时去酒去酱油。"
+      ],
+      "structured_facts": {
+        "dish_zh": "毛氏红烧肉",
+        "pinyin": "Máoshì Hóngshāoròu",
+        "dish_en": "Hunan Chairman Mao's Red-Braised Pork Belly",
+        "cuisine_family": "Hunan (Xiang)",
+        "primary_ingredients_en": [
+          "skin-on pork belly cubes",
+          "rock sugar caramel",
+          "Shaoxing rice wine",
+          "dried red chilies",
+          "star anise",
+          "cinnamon"
+        ],
+        "hidden_allergens": [
+          "pork_lard",
+          "alcohol",
+          "soy",
+          "wheat_gluten"
+        ],
+        "hidden_allergen_notes_zh": "100%五花猪肉与析出猪油（pork_lard）；炖煮必加大量绍兴黄酒或料酒（alcohol）；现代商业后厨绝大多数仍添加老抽/生抽或卤汁（soy + wheat_gluten），不可仅信“古法不放酱油”传说。",
+        "hidden_allergen_notes_en": "100% pork belly and rendered lard; generously braised in Shaoxing rice wine (alcohol); despite historical 'no-soy-sauce' tradition, most commercial kitchens add dark/light soy sauce (soy + wheat gluten).",
+        "spice_level_0_to_5": 2,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "纯五花猪肉菜品且含黄酒炖煮，非清真、非素食；通常为预炖保温菜，现场无法临时去掉黄酒或酱油！",
+          "caution_en": "100% pork belly slow-braised ahead of service with Shaoxing wine; neither halal nor vegetarian, and pre-braised batches cannot be modified on demand."
+        },
+        "order_customization_zh": "请确认你们家的毛氏红烧肉炖煮时有没有放酱油、老抽或面粉勾芡（小麦大豆过敏），微辣。",
+        "order_customization_en": "Please verify with the chef whether your braised pork batch was cooked with any soy sauce or wheat thickening (wheat/soy allergy); mild spice.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Rich, gelatinous, melt-in-your-mouth square cubes of skin-on pork belly with sweet-savory spice warmth and gentle chili kick (savory-spicy compared to Shanghai's sweeter version).",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://www.celiactravel.com/stories/getting-gluten-free-food-in-china/",
+          "publisher": "CeliacTravel",
+          "tier": "S3",
+          "excerpt": "Traveler reference on hidden wheat and barley gluten in Chinese soy sauces, vinegars, starches, and shared restaurant woks."
+        }
+      ],
+      "conflicts": [
+        "传统韶山毛氏古法强调仅用冰糖炒糖色、不放酱油，但当代商业湘菜馆普遍混用老抽/生抽上色提鲜。"
+      ],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.hunan.changsha-stinky-tofu",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "changsha",
+        "zhangjiajie",
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "长沙黑臭豆腐：素食者极易忽略的“肉骨/海米灌汤”暗坑与卤水大豆芝麻酱油解码",
+      "title_en": "Changsha Black Stinky Tofu (Chòudòufu): Hidden Pork/Shrimp Soup Injection Trap for Vegans & Soy/Wheat/Sesame Decoding",
+      "summary_zh": "中国夜市曝光度最高的小吃之一（黑色外皮源于冬笋、香菇、浏阳豆豉植物老卤发酵，闻臭吃香外焦里嫩）。**外国素食者（Vegan/Vegetarian）极高频踩坑点**：炸好的黑臭豆腐中间会被戳破一个洞，灌入一勺滚烫鲜汤再铺剁椒蒜蓉香菜——这勺**灌汤高概率是用猪骨汤、鸡汤、肉末汤甚至干虾米/瑶柱熬制的荤汤**！此外调味汁含生抽酱油（小麦麸质+大豆）与芝麻香油。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "China's most famous night-market dare-food: soybean tofu blocks fermented in a dark botanical brine (bamboo shoots, mushrooms, black soybeans—giving its jet-black crust) are deep-fried crisp, poked open in the center, and injected with savory broth plus garlic-chili sauce. MAJOR VEGAN/VEGETARIAN TRAP: while the fermented tofu block itself is plant-based, the savory broth injected into the center at street stalls and chains (e.g.,黑色经典/火宫殿) is very frequently boiled from PORK BONES, CHICKEN, MINCED PORK, or DRIED SHRIMP/SCALLOPS! Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "防烫第一铁律：臭豆腐肚子里灌满了近90℃的滚烫汤汁，千万不要一口塞进嘴里咬爆，先咬开一个小角吹凉吸汁！",
+        "甲壳类海鲜过敏与素食旅客下单前必问：“浇在里面的汤底是用骨头、肉末还是虾皮干贝熬的？”众多网红连锁店用海米猪骨复合汤提鲜！",
+        "优先选择商场持证连锁门店（如火宫殿、黑色经典、文和友正规档口），避开炸油发黑冒浓烟的无证流动摊。"
+      ],
+      "actionable_steps_en": [
+        "Burn-prevention rule #1: Never pop a whole square into your mouth at once! Bite a small corner first to vent steam—the injected broth pocket inside is scalding hot.",
+        "Shellfish-allergic and vegetarian travelers must ask what the injected broth is made from—many famous Changsha chains simmer dried shrimp, scallops, and pork bones in that soup pot!",
+        "Choose licensed storefronts with clean golden frying oil over unpermitted pushcarts."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "网红黑臭豆腐连锁店的“秘制灌汤”极常含猪骨膏与虾米干贝汁，是海鲜过敏者与素食者最隐蔽的街头暗雷！"
+      ],
+      "structured_facts": {
+        "dish_zh": "长沙火宫殿黑臭豆腐",
+        "pinyin": "Chángshā Chòudòufu",
+        "dish_en": "Changsha Crispy Black Stinky Tofu with Broth Injection",
+        "cuisine_family": "Hunan Street Food",
+        "primary_ingredients_en": [
+          "fermented black tofu squares",
+          "injected savory broth (often meat/seafood stock)",
+          "chopped chili garlic sauce",
+          "cilantro",
+          "sesame oil"
+        ],
+        "hidden_allergens": [
+          "soy",
+          "wheat_gluten",
+          "sesame",
+          "pork_lard",
+          "shellfish"
+        ],
+        "hidden_allergen_notes_zh": "主料为发酵大豆豆腐及豆豉卤水（soy）；戳洞灌入的鲜汤极常含猪骨/肉末高汤（pork_lard）或虾米干贝海鲜汤（shellfish）；蒜蓉酱油汁含小麦麸质（wheat_gluten）与芝麻香油（sesame）。",
+        "hidden_allergen_notes_en": "Fermented soybean tofu and black-bean brine (soy); center-injected broth commonly contains pork-bone/minced-pork stock or dried shrimp/scallop stock (shellfish); chili-garlic soy dressing contains wheat gluten and sesame oil.",
+        "spice_level_0_to_5": 3,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": true,
+          "vegan_possible": true,
+          "caution_zh": "不可盲认素食！尽管主料是豆腐，但街头与连锁店戳洞灌入的鲜汤普遍含猪骨/鸡架/肉末或虾米瑶柱！纯素者必须先问清“灌的汤是不是荤汤/骨头汤”，仅要求“不浇汤汁、只撒纯辣椒粉或生抽蒜水”且确认纯植物油独立炸锅方可食用。",
+          "caution_en": "Do NOT assume tofu = vegetarian! The signature broth ladled into the poked hole routinely uses pork-bone, chicken, or dried-shrimp stock. Vegans must ask if the broth is meat-based and request plain dry-fried tofu without the soup injection (verifying dedicated vegetable frying oil)."
+        },
+        "order_customization_zh": "请问浇的汤里有猪骨汤、肉末或虾米吗？我是素食/海鲜过敏，请不要灌荤汤，不要香菜和香油，微辣。",
+        "order_customization_en": "Does the broth topping contain pork bone stock, minced pork, or dried shrimp? I am vegetarian / allergic to shellfish—please do NOT ladle meat/seafood broth inside, no cilantro or sesame oil, mild chili.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Mild funky aroma fades once you bite in: crisp hollow puff exterior with tender custardy tofu inside—WAIT 30 seconds and bite a corner first so the boiling injected broth doesn't scald your mouth!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.hunan.steamed-preserved-meats",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "changsha",
+        "zhangjiajie",
+        "fenghuang"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "湘味腊味合蒸：烟熏腊猪肉+腊鸡+腊鱼同盘混蒸（隐性鱼类致敏与高盐亚硝酸盐提示）",
+      "title_en": "Hunan Steamed Cured Meats (Làwèi Hézhēng): Smoked Pork + Chicken + Cured Fish Mixed Platter Decoding",
+      "summary_zh": "湖南张家界、凤凰古城与长沙传统宴席大菜：将松柏枝/柑橘皮烟熏风干的**湖南腊猪肉、腊鸡肉与腊鱼块**切片同铺一碗，加浏阳豆豉（大豆）、干辣椒面、茶油/猪油、料酒（酒精）与少许高汤上笼蒸透。**鱼类过敏者极易中招**：英文菜单常笼统译为“Steamed Cured Meats”，游客以为只是熏培根香肠，实则正宗“合蒸”必定包含腌熏草鱼/鲤鱼块（鱼类过敏原与硬鱼刺同盘蒸汽互渗）！ 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "A rustic staple across Changsha, Zhangjiajie, and Fenghuang: pine- and citrus-wood-smoked Hunan cured pork belly, cured chicken, and CURED FRESHWATER FISH are layered together in one bowl and steamed with fermented black soybeans (douchi), chili flakes, cooking wine, and lard/camellia oil. CRITICAL FISH ALLERGY TRAP: English menus often translate this generically as 'Steamed Assorted Cured Meats,' hiding the fact that smoked bony carp (fish!) is steamed directly touching the pork and chicken! Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "鱼类过敏者在湘西/张家界旅游点菜时，看到“腊味合蒸”务必避开，改点单品“冬笋炒腊肉”或“烟笋腊牛肉”（仍需核对共锅风险）。",
+        "湘西烟熏腊肉盐分极高且质地紧实耐嚼，配大碗白米饭同吃最地道，不宜空口多食。",
+        "腊鱼块与腊鸡块均带硬骨硬刺，咀嚼时需慢咬防扎嘴。"
+      ],
+      "actionable_steps_en": [
+        "Fish-allergic travelers visiting Zhangjiajie or Changsha must skip 'Lawei Hezheng'—order a single-meat dish like bamboo-shoot stir-fried cured pork instead.",
+        "Expect bold campfire smokiness and firm, salty chewiness designed to season bowls of plain steamed rice.",
+        "Both the cured chicken and cured fish pieces contain firm bones/spines—chew attentively."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "英文译名“Steamed Assorted Cured Meats”几乎从不写出“Fish”，鱼类严重过敏者极易误食同盘混蒸的腊鱼汁！"
+      ],
+      "structured_facts": {
+        "dish_zh": "湘味腊味合蒸",
+        "pinyin": "Xiāngwèi Làwèi Hézhēng",
+        "dish_en": "Hunan Steamed Assorted Smoked Cured Meats",
+        "cuisine_family": "Hunan (Xiang)",
+        "primary_ingredients_en": [
+          "smoked Hunan cured pork",
+          "smoked cured chicken",
+          "smoked cured freshwater fish",
+          "fermented black soybeans",
+          "dried chilies"
+        ],
+        "hidden_allergens": [
+          "fish",
+          "pork_lard",
+          "soy",
+          "wheat_gluten",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "“腊味合蒸”传统三拼必含烟熏腊鱼（fish！）与腊猪肉/猪油（pork_lard）；调味与腊肉腌制含浏阳豆豉、生抽酱油（soy + wheat_gluten）及高度白酒/料酒（alcohol）。",
+        "hidden_allergen_notes_en": "Traditional 'assorted cured meats' includes smoked cured carp (fish!) steamed directly alongside smoked pork belly (pork_lard) and chicken; curing and steaming seasonings include fermented black soybeans, soy sauce (soy + wheat), and baijiu/cooking wine (alcohol).",
+        "spice_level_0_to_5": 3,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "含烟熏腊猪肉与腊鱼混蒸，非清真、非素食；高钠烟熏腌制品，高血压与肾脏控盐旅客慎食。",
+          "caution_en": "Contains smoked pork and cured fish steamed together (non-halal, non-vegetarian); very high sodium cured meats."
+        },
+        "order_customization_zh": "我对鱼严重过敏，请不要点合蒸，改点单独的“蒜苗炒腊肉”（并确认不共用切腊鱼的砧板），微辣。",
+        "order_customization_en": "I have a severe fish allergy—instead of the mixed platter (which contains cured fish), please order pork-only 'Garlic Leek Stir-Fried Cured Pork' and confirm a clean fish-free cutting board; mild spice.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Intensely smoky, firm, chewy, salty-umami cured slices (firmer and smokier than Western bacon); watch for hard rib bones in the cured chicken and cured fish slices!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Western Hunan and Changsha traditions feature heavily wood-smoked cured pork, poultry, and river fish steamed with fermented douchi and chilies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.hunan.hand-torn-cabbage",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "changsha",
+        "zhangjiajie",
+        "guangzhou",
+        "shanghai",
+        "beijing",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "干锅手撕包菜：全国最常见“青菜”背后的五花肥肉片/猪油渣与蒸鱼豉油蚝油暗坑",
+      "title_en": "Wok-Charred Hand-Torn Cabbage (Shǒusī Bāocài): The #1 'Vegetable Side' Trap (Hidden Pork Belly Lard, Crispy Cracklings & Oyster/Fish Soy)",
+      "summary_zh": "几乎所有外国游客点完肉菜后都会顺手点一盘“Hand-Torn Cabbage”当纯素青菜——**这恰恰是中国中餐馆踩雷率最高的蔬菜菜品**！正宗湘式手撕包菜之所以格外焦香油润，是因为厨师必先用**五花猪肉片或脆猪油渣（pork cracklings）与熟猪油**爆香干辣椒蒜片，最后沿锅边烹入蒸鱼豉油/生抽、陈醋（小麦麸质+大豆）与蚝油（牡蛎贝类提取物）！ 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Almost every foreign traveler orders 'Hand-Torn Cabbage' expecting a safe vegetarian side dish—making it arguably the #1 hidden-pork vegetable trap in China! Authentic Hunanese Shousi Baocai owes its irresistible smoky wok-char to rendering SLICED PORK BELLY or CRISPY PORK LARD CRACKLINGS (猪油渣) directly in rendered pork lard with garlic and dried chilies, finished with soy sauce/steamed-fish soy sauce, black vinegar (wheat + soy), and frequently oyster sauce (shellfish/mollusk risk)! Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "素食、清真与犹太洁食旅客必记：盘中那些金黄酥脆像“面包丁/炸豆腐”的小方粒，其实是**猪油渣（Crispy Pork Lard Cracklings）**！",
+        "点任何中餐炒青菜（手撕包菜、清炒时蔬、蒜蓉油麦菜）养成统一口令习惯：“纯植物油清炒，不放猪油、油渣、肉片和蚝油”。",
+        "干锅酒精炉持续加热会使底部包菜变焦吸油，上桌翻拌后可请服务员吹灭底部小火。"
+      ],
+      "actionable_steps_en": [
+        "Visual ID alert for vegetarians and pork-avoiders: those golden-brown crunchy nuggets tossed among the cabbage leaves are fried PORK LARD CRACKLINGS (猪油渣), NOT croutons or fried tofu!",
+        "Use the universal safe-veggie mantra across China: 'Stir-fry in pure vegetable oil in a clean wok—no pork lard, no fat cracklings, no meat slices, no oyster sauce.'",
+        "Ask staff to extinguish the mini dry-pot burner once hot so the bottom leaves don't scorch."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "盘中金黄香脆小颗粒常被外国素食者误认为炸蒜粒或面包丁，实为100%猪板油熬油剩下的猪油渣！"
+      ],
+      "structured_facts": {
+        "dish_zh": "干锅手撕包菜",
+        "pinyin": "Gānguō Shǒusī Bāocài",
+        "dish_en": "Hunan Wok-Charred Hand-Torn Cabbage",
+        "cuisine_family": "Hunan (Xiang)",
+        "primary_ingredients_en": [
+          "hand-torn green cabbage leaves",
+          "pork belly slices or pork lard cracklings (default!)",
+          "dried red chilies",
+          "garlic",
+          "soy sauce",
+          "vinegar"
+        ],
+        "hidden_allergens": [
+          "pork_lard",
+          "soy",
+          "wheat_gluten",
+          "shellfish"
+        ],
+        "hidden_allergen_notes_zh": "传统与连锁湘菜馆95%默认放入五花肥肉片或猪油渣并用熟猪油猛火爆炒（pork_lard！）；锅边淋汁为蒸鱼豉油/生抽+陈醋（soy + wheat_gluten）并高频添加蚝油（shellfish/牡蛎风险）。",
+        "hidden_allergen_notes_en": "95% of Hunan kitchens stir-fry hand-torn cabbage with pork belly slices or crispy pork-fat cracklings in rendered pork lard; glazed with soy sauce, dark grain vinegar (soy + wheat gluten), and frequently oyster sauce (shellfish/mollusk).",
+        "spice_level_0_to_5": 2,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": true,
+          "vegan_possible": true,
+          "caution_zh": "不可盲认素食！名字虽只有“包菜”无“肉”字，实则默认含五花猪肉片、猪油渣、熟猪油及蚝油！改纯素必须逐字交代：“完全不放五花肉和油渣、不用猪油改植物油、不放蚝油和鸡精，用干净锅清炒”。",
+          "caution_en": "NEVER assume vegetarian despite the vegetable-only name! Contains pork belly slices, pork cracklings, rendered lard, and often oyster sauce by default. Vegans/Muslims must specify: no pork slices, no lard cracklings, vegetable oil only in a clean wok, no oyster sauce."
+        },
+        "order_customization_zh": "不要放五花肉片和猪油渣，完全不要用猪油（请用纯植物油在干净锅里炒），不要放蚝油，微辣（或免辣）。",
+        "order_customization_en": "No pork belly slices and no pork lard cracklings, NO pork lard at all (please stir-fry in a clean wok with pure vegetable oil), no oyster sauce, mild spice (or non-spicy).",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Crisp-tender, slightly caramelized cabbage leaves often served over a mini alcohol/candle burner ('dry-pot' style); watch out for brown crunchy cubes—those are fried pork-fat cracklings, not croutons!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://wildchina.com/2025/08/vegetarian-and-vegan-dining-in-china/",
+          "publisher": "WildChina",
+          "tier": "S3",
+          "excerpt": "Seemingly plain Chinese vegetable stir-fries like hand-torn cabbage are routinely cooked with pork lard, pork belly slices, crispy lard渣, and oyster sauce."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.guizhou.kaili-sour-soup-fish",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "guiyang",
+        "kaili",
+        "chengdu",
+        "beijing",
+        "shanghai",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "凯里酸汤鱼：苗家发酵番茄米酸汤+木姜子香气、蘸水折耳根/腐乳/花生碎高危解码",
+      "title_en": "Guizhou Kaili Sour Soup Fish (Suāntāng Yú): Miao Fermented Tomato Broth, Litsea Oil & Dipping-Bowl Peanut/Soy/Houttuynia Decoding",
+      "summary_zh": "贵州国家级非遗头牌大菜：并非用醋兑酸，而是以黔东南野生小番茄（毛辣果）、红辣椒、糯米甜酒酿（微量发酵酒精）坛装自然乳酸发酵成醇厚红酸汤，加入鲜活江团/稻花鲤鱼同煮，滴入自带浓郁柠檬香茅清香的**木姜子油（山苍子油）**。**真正的过敏雷区藏在每人面前的“贵州灵魂蘸水碗”里**：默认混合了**折耳根（鱼腥草）、白腐乳（发酵大豆+米酒）、糊辣椒、油炸花生碎或黄豆、葱花香菜**！ 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Guizhou's intangible-heritage culinary icon: rather than vinegar, its bright red tartness comes from wild cherry tomatoes, red chilies, and glutinous rice mash naturally lacto-fermented in earthenware jars, infused with citrusy litsea cubeba oil (mujiangzi) and simmered with whole freshwater fish. ALLERGY HOTSPOT: while the tomato-chili soup pot itself is relatively clean, the individual 'Guizhou dipping bowls' (蘸水) mixed at the table or sauce bar routinely pack CRUSHED PEANUTS/SOYBEANS, fermented tofu curd (furu—soy + rice wine), charred chilies, and pungent Houttuynia root (zhe'ergen)! Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "外国游客口味预警：贵州人挚爱的“折耳根（鱼腥草 Houttuynia cordata）”自带强烈生鱼腥草本味，90%初次尝试的外国游客极不适应——务必把折耳根分碟单放，不要直接倒进整锅汤或所有人的蘸水碗！",
+        "选鱼优先选“江团（清江鱼）”替代多刺的传统“稻花鲤鱼”，并先盛一碗酸汤泡米饭品尝苗家发酵风味。",
+        "花生与大豆过敏者完全不要碰服务员预调好的混合蘸水碗，自己用原味酸汤加葱蒜小米辣即可。"
+      ],
+      "actionable_steps_en": [
+        "Flavor heads-up: 'Zhe'ergen' (折耳根, Houttuynia cordata / fish-mint root) has a potent fishy-metallic herbal punch that shocks most first-time visitors—ask for it on the side rather than pre-mixed into every dipping bowl!",
+        "Pick 'Jiangtuan' (river catfish) over bony paddy carp for easy eating.",
+        "Peanut- and soy-allergic diners should skip pre-mixed dipping bowls entirely and ladle pure sour broth over fresh garlic and chilies."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "服务员端上桌的预调干湿蘸水碟几乎必藏油炸花生碎或黄豆粒与白腐乳块，花生大豆过敏者动筷前先查蘸碟！"
+      ],
+      "structured_facts": {
+        "dish_zh": "凯里红酸汤鱼",
+        "pinyin": "Kǎilǐ Suāntāng Yú",
+        "dish_en": "Guizhou Kaili Red Sour Soup Fish",
+        "cuisine_family": "Guizhou (Qian / Miao Heritage)",
+        "primary_ingredients_en": [
+          "freshwater catfish or carp",
+          "fermented wild-tomato chili sour broth",
+          "litsea cubeba oil (mujiangzi)",
+          "bean sprouts",
+          "tofu",
+          "Houttuynia (zhe'ergen) dipping bowl"
+        ],
+        "hidden_allergens": [
+          "fish",
+          "alcohol",
+          "soy",
+          "peanut",
+          "sesame",
+          "pork_lard"
+        ],
+        "hidden_allergen_notes_zh": "整条淡水鱼（fish）；红酸汤与白酸汤古法发酵常引糯米甜酒酿（微量发酵 alcohol），部分餐厅兑猪骨高汤或猪油炒底料（pork_lard）；灵魂蘸水碗普遍含腐乳/黄豆酱油（soy）、油炸花生碎（peanut）与芝麻油（sesame）。",
+        "hidden_allergen_notes_en": "Whole freshwater fish; traditional red sour soup fermentation uses glutinous rice wine starter (trace alcohol) and some restaurants enrich the base with pork-bone stock or lard; individual dipping bowls routinely include fermented bean curd/soy sauce (soy), crushed peanuts, and sesame.",
+        "spice_level_0_to_5": 2,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "鱼类火锅主菜；鱼素者（Pescatarian）与戒猪肉者须询问餐厅炒制红酸汤底时是否放了熟猪油或兑了猪筒骨高汤！",
+          "caution_en": "Pescatarians and pork-avoiders must ask whether the kitchen fries the sour-soup base in rendered pork lard or dilutes it with pork-bone broth!"
+        },
+        "order_customization_zh": "请选无小刺的江团鱼（清江鱼），酸汤底不要放猪油，我的蘸水碗里不要放折耳根、花生碎和腐乳。",
+        "order_customization_en": "Please use low-bone Jiangtuan river catfish, no pork lard in the soup base, and in my dipping bowl please omit zhe'ergen (fish-mint root), crushed peanuts, and fermented tofu.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Bright, appetizing tomato-citrus tang with gentle chili warmth (zero numbing Sichuan pepper); wooden-lemony aroma comes from litsea oil. Watch out for 'zhe'ergen' (Houttuynia) in the dip—an intensely fishy-herbal root polarizing to non-locals!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.guizhou.siwawa",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "贵阳丝娃娃：看似“全素春卷沙拉”实藏脆哨（猪油渣！）+小麦薄饼+炸黄豆花生与折耳根解码",
+      "title_en": "Guiyang Siwawa (Sīwáwa): 'Veggie Wrap' Illusion Hiding Crispy Pork-Lard Cracklings (Cuishao), Wheat Wrappers & Peanuts/Soy",
+      "summary_zh": "贵阳街头最有趣的DIY互动名小吃：手掌大小的小麦薄烙面皮，包裹十余碟切成细丝的黄瓜、萝卜、海带、豆芽、蕨菜与折耳根成襁褓状，再舀一勺酸辣酱汁灌入卷中一口吃下。**素食者与过敏人群三大隐蔽陷阱**：1）配料十余个小碟中必有一碟香脆肉丁叫**“脆哨”（100%五花猪肉熬猪油炸成的脆肉油渣！）**；2）配碟必含酥黄豆或碎花生仁；3）灌入的酸汤酱汁含生抽陈醋（小麦麸质+大豆）与麻油（芝麻）！ 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Guiyang's beloved interactive DIY street meal: palm-sized paper-thin wheat crepes wrapped like swaddled babies ('siwawa') around a dozen small plates of julienned vegetables, then spoon-fed a tangy chili-soy-vinegar broth before eating in one bite. THREE HIDDEN TRAPS for vegans and allergy sufferers: 1) one of the 'crunchy topping' dishes on the tray is always 'Cuishao' (脆哨—100% crispy fried pork-belly lard cracklings!); 2) crispy fried soybeans and/or peanuts sit right next to the veggies; 3) the thin wrappers are 100% wheat gluten and the broth contains wheat-brewed soy sauce, vinegar, and sesame oil! Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "识破“脆哨”：贵阳菜单上的“脆哨/软哨”绝不是素脆粒，而是贵州特色酱油甜酒熬炸的五花猪肉油渣！素食与穆斯林旅客务必第一眼认出并撤走。",
+        "包法秘诀：每张小面皮只夹3-4撮菜丝，像包婴儿襁褓一样把底部折起兜住，舀半勺酸汤从顶部淋入后立刻整卷放进嘴里，迟疑两秒面皮就会漏汤！",
+        "折耳根碟气味鲜明，可自行跳过不夹。"
+      ],
+      "actionable_steps_en": [
+        "Vocabulary alert: In Guizhou, 'Cuishao' (脆哨) means crispy fried pork-belly cracklings—have the server take that saucer off your table immediately if vegetarian or avoiding pork!",
+        "Wrapping pro-tip: Pack lightly, fold the bottom flap up like a diaper/swaddle to seal the base, spoon broth into the top opening, and pop the whole bundle into your mouth immediately before it leaks!",
+        "Since every ingredient sits on its own saucer, you can easily skip the zhe'ergen saucer."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "“脆哨”字面看不出“猪/肉”字样，是外国素食者在贵州误食猪肉率排名第一的隐形名词！"
+      ],
+      "structured_facts": {
+        "dish_zh": "贵阳丝娃娃",
+        "pinyin": "Guìyáng Sīwáwa",
+        "dish_en": "Guiyang DIY Vegetable Spring Wraps with Sour Broth (Siwawa)",
+        "cuisine_family": "Guizhou Street & Snack",
+        "primary_ingredients_en": [
+          "thin wheat flour crepes",
+          "10-15 julienned vegetables",
+          "Houttuynia (zhe'ergen)",
+          "crispy pork cracklings (cuishao)",
+          "crispy fried soybeans",
+          "sour-spicy soy-vinegar broth"
+        ],
+        "hidden_allergens": [
+          "wheat_gluten",
+          "soy",
+          "peanut",
+          "sesame",
+          "pork_lard"
+        ],
+        "hidden_allergen_notes_zh": "面皮为100%高筋小麦粉烙制（wheat_gluten）；配菜套碟默认含“脆哨”（五花肉猪油渣 pork_lard！）、炸酥黄豆（soy）与花生碎（peanut）；灌汁含生抽、醋（soy + wheat_gluten）与香油（sesame）。",
+        "hidden_allergen_notes_en": "Paper-thin crepes are 100% wheat flour; platter dishes include 'cuishao' (crispy rendered pork-fat cracklings!), fried crispy soybeans, and often crushed peanuts; pouring broth contains soy sauce, grain vinegar (soy + wheat), and sesame oil.",
+        "spice_level_0_to_5": 2,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": true,
+          "vegan_possible": true,
+          "caution_zh": "不可盲认全素！虽然90%小碟是蔬菜丝，但套餐默认配一碟“脆哨（猪油渣）”且部分老店酸汤兑肉汤！素食者只需让服务员撤走脆哨碟，并确认浇汁为纯素红酸汤或酱醋水即可安全DIY纯素卷。",
+          "caution_en": "Easy to adapt to vegan ONLY if you actively remove the small plate of 'cuishao' (crispy pork cracklings) and verify with staff that the pouring broth is plant-based sour soup/vinegar-soy rather than pork bone stock!"
+        },
+        "order_customization_zh": "请把“脆哨（猪油渣）”那碟直接撤走（我不吃猪肉/素食），也不要花生碎碟，请确认浇汁汤里不含肉汤和猪油，折耳根单放。",
+        "order_customization_en": "Please remove the plate of 'cuishao' pork cracklings completely (no pork / vegetarian) and remove any peanut dish; confirm the pouring broth has no meat stock or lard, and keep zhe'ergen separate.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Fun taco/spring-roll hybrid: soft chewy thin wheat wrapper bursting with crunchy julienned veggies and tangy broth—wrap small amounts and eat over your bowl in one bite before the crepe leaks!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.guizhou.changwang-noodles",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "贵阳肠旺面：全鸭蛋/鸡蛋脆小麦面+猪大肠+猪血旺+脆哨猪油红油多重解码",
+      "title_en": "Guiyang Changwang Noodles (Chángwàng Miàn): Egg-Wheat Crispy Noodles, Pork Intestine, Blood Curd & Lard Chili Oil Decoding",
+      "summary_zh": "贵州最具代表性的王牌早餐面：“肠”指卤制软糯的猪大肠，“旺”指嫩滑猪血旺，另配五花肉熬炸的“脆哨”（猪油渣）与豆腐丁，汤头由猪大骨鸡汤打底并覆盖一层用猪油与菜籽油炼制的艳红辣子油（辣而不呛），面条则是**加了高比例鸡蛋或鸭蛋和面压制油炸/烫煮的“脆鸡蛋面”（高浓度 egg + wheat_gluten）**！ 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Guiyang's legendary breakfast bowl ('Chang' = braised pork chitterlings/intestine; 'Wang' = tender pig blood curd, an auspicious homophone for prosperity): topped additionally with crispy fried pork cracklings ('cuishao') and diced fried tofu (soy) over pork-and-chicken bone broth finished with bright red lard-infused chili oil. Crucially, its signature springy yellow noodles are high-egg alkaline wheat noodles ('cui mian'—heavy egg + wheat gluten)! Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "鸡蛋过敏者特别注意：贵阳肠旺面使用的是高比例鲜蛋液和面的“鸡蛋脆面”，即使换任何浇头，面条本身依然含高浓度蛋蛋白！",
+        "不敢尝试猪大肠或猪血的外国游客，在同一家肠旺面馆可改点“辣鸡面”或“软哨面”。",
+        "贵州红油重香不重麻，表面虽红亮但辣度比重庆小面温和醇厚。"
+      ],
+      "actionable_steps_en": [
+        "Egg-allergy warning: Guiyang's signature yellow noodles are made directly with abundant fresh chicken or duck eggs in the dough—changing toppings does NOT remove egg!",
+        "Offal-hesitant travelers at famous Guiyang noodle shops can order 'Spicy Chicken Noodles' (辣鸡面) on the same menu.",
+        "Despite the vivid red oil cap, Guizhou chili oil emphasizes toasted aroma over intense throat-burning heat."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "面条本身即为高含蛋量的鸡蛋/鸭蛋小麦脆面，鸡蛋过敏者不可仅要求“不加煎蛋/卤蛋”。"
+      ],
+      "structured_facts": {
+        "dish_zh": "贵阳肠旺面",
+        "pinyin": "Guìyáng Chángwàng Miàn",
+        "dish_en": "Guiyang Pork Intestine, Blood Curd & Crispy Crackling Egg Noodles",
+        "cuisine_family": "Guizhou (Qian)",
+        "primary_ingredients_en": [
+          "egg-wheat alkaline noodles",
+          "braised pork large intestine",
+          "pig blood curd",
+          "crispy pork cracklings (cuishao)",
+          "fried tofu cubes",
+          "red chili oil"
+        ],
+        "hidden_allergens": [
+          "wheat_gluten",
+          "egg",
+          "pork_lard",
+          "soy",
+          "alcohol"
+        ],
+        "hidden_allergen_notes_zh": "手工脆面含高比例鸡蛋或鸭蛋及高筋小麦面粉（egg + wheat_gluten）；集齐猪大肠、猪血、脆哨猪油渣与猪油红油（pork_lard）；默认配炸豆腐丁与酱油卤水（soy + wheat_gluten）及料酒（alcohol）。",
+        "hidden_allergen_notes_en": "Signature springy 'crispy noodles' are made with high egg/duck-egg content and wheat flour; loaded with pork intestine, pig blood curd, pork lard cracklings, and lard-rendered chili oil; includes diced tofu and soy-sauce braising liquid.",
+        "spice_level_0_to_5": 3,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "全猪内脏、猪血、猪油与高蛋小麦面组合，绝对非清真、非素食。",
+          "caution_en": "All-pork offal, pig blood, pork lard, and egg-wheat noodles; strictly non-halal and non-vegetarian."
+        },
+        "order_customization_zh": "如果不吃大肠或猪血，可改点“脆哨面”或“辣鸡面”；微辣（少红油），不要葱和香菜。",
+        "order_customization_en": "If you prefer no intestine or blood curd, ask for 'crispy pork-crackling noodles' (脆哨面) or 'spicy chicken noodles' (辣鸡面) instead; mild chili oil, no scallions or cilantro.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Unique bouncy, slightly crisp egg-noodle bite unlike soft northern wheat noodles; well-cleaned braised intestine is tender and savory without strong funk, paired with silky blood curd and crunchy pork bits.",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://www.celiactravel.com/stories/getting-gluten-free-food-in-china/",
+          "publisher": "CeliacTravel",
+          "tier": "S3",
+          "excerpt": "Traveler reference on hidden wheat and barley gluten in Chinese soy sauces, vinegars, starches, and shared restaurant woks."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    },
+    {
+      "id": "food_menu.guizhou.spicy-chicken-ciba-chili",
+      "domain": "food_and_allergens",
+      "subtopic": "cuisine_menu_decoder",
+      "cities": [
+        "guiyang",
+        "kaili",
+        "zunyi"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-28",
+      "update_cadence": "semiannual",
+      "title_zh": "贵州辣子鸡（糍粑辣椒版）：与重庆干炸版完全不同的湿焖红油火锅鸡与猪油花生风险解码",
+      "title_en": "Guizhou Laziji (Guìzhōu Làzǐjī): Wet-Braised Ciba Chili Stew (Not Crispy Fried!) & Lard/Soy/Peanut Dipping Decoding",
+      "summary_zh": "外国游客在贵州点“Laziji”常大吃一惊：与重庆干炸辣椒堆完全不同，**贵州辣子鸡是浓稠湿润的红油焖鸡（常直接作为砂锅/火锅端上桌边煮边涮素菜）**！核心灵魂是“糍粑辣椒”——将泡软的贵州花溪干辣椒与大量生姜、大蒜一同舂捣成湿润绵密的辣椒泥（因其黏糯形似糯米糍粑得名，本身不含糯米），用菜籽油与**熟猪油**厚油慢炒带骨土鸡块，加酱油、料酒与甜酒酿焖透。 无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Travelers expecting Chongqing's dry crispy chicken nuggets are often surprised in Guizhou: Guizhou Laziji is a rich, saucy braised chicken stew (often served as a tabletop claypot hotpot)! Its soul is 'Ciba Chili' (糍粑辣椒)—rehydrated local chilies pounded with fresh ginger and garlic into a sticky paste (named for its mochi-like texture, containing no actual rice cake), slow-fried in rapeseed oil and RENDERED PORK LARD with bone-in chicken chunks, soy sauce, and cooking wine/fermented sweet rice! Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴华点餐外籍旅客、食物过敏人群及清真/素食饮食限制旅客",
+        "when": "全年餐厅堂食、外卖点单及美食街/夜市就餐场景",
+        "conditions": [
+          "不同城市与餐厅后厨配方（基础炒菜油、复合酱料、高汤底）存在门店差异，点单前须逐店核实",
+          "中国堂食菜单普遍无强制致敏原标注（GB 7718-2025 仅规范预包装食品）"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+          "共用炒锅、炸油锅、焯水锅与案板极易产生微量过敏原交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "戒猪肉旅客必查：贵阳许多知名辣子鸡馆（及机场伴手礼罐装辣子鸡）是提前大锅用“菜籽油+猪油”把鸡肉焖熟装盆的，点单前务必问清“是不是纯菜油炒的、有没有加猪油”！",
+        "鸡块为连骨剁块，食用时需吐鸡骨；吃完鸡肉后红油浓汤可加高汤涮魔芋、土豆片与白菜。",
+        "“糍粑辣椒”只是形容捣碎的辣椒泥黏软像糍粑，里面并没有糯米年糕。"
+      ],
+      "actionable_steps_en": [
+        "Pork-avoiders check first: Many famous Guiyang restaurants (and airport souvenir jars of Guizhou Laziji) pre-cook their batches in a 50/50 blend of rapeseed oil and PORK LARD—always verify before ordering!",
+        "Chicken is chopped bone-in; once you eat the chicken, locals add broth to simmer potatoes, konjac, and greens in the thick chili gravy.",
+        "Don't be confused by the name 'Ciba Chili'—'ciba' (sticky rice cake) only describes the sticky pounded texture of the chili-ginger-garlic paste."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "贵州机场/超市热销的袋装或罐装“贵州辣子鸡”伴手礼配料表中极高频含有“食用猪油”，买前必看GB 7718配料表！",
+        "与重庆干炸辣子鸡同名异菜，点单前区分湿焖（贵州）与干炸（川渝）。"
+      ],
+      "structured_facts": {
+        "dish_zh": "贵州糍粑辣椒辣子鸡",
+        "pinyin": "Guìzhōu Làzǐjī",
+        "dish_en": "Guizhou Braised Spicy Chicken in Pounded Ciba Chili Paste",
+        "cuisine_family": "Guizhou (Qian)",
+        "primary_ingredients_en": [
+          "bone-in free-range chicken chunks",
+          "pounded wet chili-garlic-ginger paste (ciba chili)",
+          "rapeseed oil & pork lard",
+          "garlic cloves"
+        ],
+        "hidden_allergens": [
+          "pork_lard",
+          "soy",
+          "wheat_gluten",
+          "alcohol",
+          "peanut",
+          "sesame"
+        ],
+        "hidden_allergen_notes_zh": "炒制糍粑辣椒底油传统常掺一半熟猪油增香（pork_lard！）；焖鸡加生抽老抽（soy + wheat_gluten）、料酒或甜酒酿（alcohol）；若按火锅吃法配贵州干碟/蘸水则常含花生碎（peanut）、腐乳（soy）与芝麻（sesame）。",
+        "hidden_allergen_notes_en": "Traditional Guizhou kitchens frequently blend rendered pork lard with rapeseed oil to fry the ciba chili paste; seasoned with soy sauce (soy + wheat gluten) and cooking wine/fermented rice mash (alcohol); optional tabletop dipping plates often contain crushed peanuts, furu (soy), and sesame.",
+        "spice_level_0_to_5": 4,
+        "dietary_flags": {
+          "halal_typical": false,
+          "vegetarian_possible": false,
+          "vegan_possible": false,
+          "caution_zh": "虽主料是鸡肉，但贵州传统炒制辣子鸡底料普遍混合熟猪油（许多餐馆还把贵州辣子鸡制成真空伴手礼，配料表明确含食用猪油）！穆斯林与戒猪肉旅客切勿盲点。",
+          "caution_en": "Even though chicken is the protein, traditional Guizhou Laziji (including famous vacuum-packed souvenir brands!) routinely fries the chili paste in rendered PORK LARD! Not halal and unsafe for pork-avoiders unless verified pure vegetable oil."
+        },
+        "order_customization_zh": "请问炒辣子鸡底油有没有掺猪油？（如预炒底料含猪油我不吃猪肉请换菜），选微辣，配菜豆腐魔芋请确认。",
+        "order_customization_en": "Was pork lard mixed into the oil used to fry the chili paste? (If pre-braised with pork lard, I avoid pork and will choose another dish); mild spice please.",
+        "cross_contamination_warning": true,
+        "texture_and_bone_note_en": "Succulent, deeply savory BONE-IN stewed chicken chunks coated in a thick, jammy, smoky-garlicky red chili gravy—incredible spooned over steamed white rice, and totally free of Sichuan numbing peppercorns!",
+        "verified_restaurant_allergen_free_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Regional Chinese cuisine overview detailing characteristic cooking techniques, base sauces, and regional ingredients across China’s eight culinary traditions."
+        },
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Traveler food-allergy guide for China covering hidden sauces, shared-wok cross-contact risks, and kitchen communication strategies."
+        }
+      ],
+      "conflicts": [
+        "同名“辣子鸡”在川渝指干辣椒堆里干炸脆鸡丁，在贵州指湿捣糍粑辣椒厚油焖烧带汤红油鸡块。"
+      ],
+      "needs_recheck_fields": [
+        "restaurant_specific_cooking_oil_and_stock_base"
+      ]
+    }
+  ]
+}

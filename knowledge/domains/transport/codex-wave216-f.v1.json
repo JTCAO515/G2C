@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave216-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f216.transport.shenjiwan-putuo",
+      "domain": "transport",
+      "subtopic": "shenjiwan_putuo",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "沈家湾码头",
+        "Shenjiawan Pier"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "沈家湾码头｜能否直达普陀山",
+      "title_en": "Shenjiawan Pier · Getting to Mount Putuo",
+      "summary_zh": "上海交通委2024年5月指引明确沈家湾不能直达普陀山。应先经陆路到舟山，再换当地水运，具体码头及班次另核。",
+      "summary_en": "Shanghai’s May 2024 transport guide says that Shenjiawan has no direct ferry to Mount Putuo. Travel overland to Zhoushan, then take local water transport. Check the departure pier and timetable first.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "沈家湾码头｜能否直达普陀山",
+          "沈家湾指引列嵊泗、岱山、大洋山，不直达普陀山"
+        ],
+        "limitations": [
+          "仅按该公开线路指引，出发前另核现行班次及换船码头。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去普陀山要在哪个码头换船？",
+        "仅按该公开线路指引，出发前另核现行班次及换船码头。"
+      ],
+      "actionable_steps_en": [
+        "Which pier should I use for Mount Putuo?",
+        "Show staff in Chinese: \"去普陀山要在哪个码头换船？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅按该公开线路指引，出发前另核现行班次及换船码头。"
+      ],
+      "structured_facts": {
+        "scope": "沈家湾码头｜能否直达普陀山",
+        "details": [
+          "沈家湾指引列嵊泗、岱山、大洋山，不直达普陀山",
+          "先走陆路到舟山再换当地船，另核码头和班次"
+        ],
+        "show_staff_zh": "去普陀山要在哪个码头换船？",
+        "staff_question_en": "Which pier should I use for Mount Putuo?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/zsk/20240509/6fff8c5198f44ae7bd3336dc4174e642.html",
+          "publisher": "上海市交通委员会",
+          "excerpt": "沈家湾码头只能前往嵊泗、岱山、大洋山，到不了普陀山。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f216.transport.yanwoshan-car",
+      "domain": "transport",
+      "subtopic": "yanwoshan_car",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "燕窝山至沈家湾",
+        "Yanwoshan to Shenjiawan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "燕窝山至沈家湾｜随车旅客船票",
+      "title_en": "Yanwoshan to Shenjiawan · Car ferry tickets",
+      "summary_zh": "舟山2025年4月25日生效的核价批复区分高速客船和客滚船。燕窝山至沈家湾客滚船每辆机动车仅一名司机免票，其余人员各买船票。",
+      "summary_en": "The Zhoushan fare decision effective 25 April 2025 covers fast passenger boats and car ferries separately. On the Yanwoshan–Shenjiawan car ferry, only one driver travels free per vehicle. All other occupants need tickets.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "燕窝山至沈家湾｜随车旅客船票",
+          "客滚船每车只限一名司机免票"
+        ],
+        "limitations": [
+          "只限所列客滚船规则，车型、车辆预约及当日运行另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "这班是客滚船吗？同行人怎么买票？",
+        "只限所列客滚船规则，车型、车辆预约及当日运行另核。"
+      ],
+      "actionable_steps_en": [
+        "Is this a car ferry? How do the other passengers get tickets?",
+        "Show staff in Chinese: \"这班是客滚船吗？同行人怎么买票？\""
+      ],
+      "pitfalls_or_warnings": [
+        "只限所列客滚船规则，车型、车辆预约及当日运行另核。"
+      ],
+      "structured_facts": {
+        "scope": "燕窝山至沈家湾｜随车旅客船票",
+        "details": [
+          "客滚船每车只限一名司机免票",
+          "三人同行即使两人轮流驾驶，其余两人仍须购票"
+        ],
+        "show_staff_zh": "这班是客滚船吗？同行人怎么买票？",
+        "staff_question_en": "Is this a car ferry? How do the other passengers get tickets?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2548/site/attach/0/a3e4b2ae891446c08bcfae9091b7bd08.pdf#page=3",
+          "publisher": "舟山市发展和改革委员会、交通运输局",
+          "excerpt": "每辆机动车只限一名司机免费乘船，其余人员一律购票。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f216.transport.nansha-bus",
+      "domain": "transport",
+      "subtopic": "nansha_bus",
+      "cities": [
+        "zhoushan"
+      ],
+      "tags": [
+        "舟山",
+        "Zhoushan",
+        "朱家尖南沙",
+        "Nansha, Zhujiajian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "朱家尖南沙｜普陀客运中心观光巴士",
+      "title_en": "Nansha, Zhujiajian · Sightseeing bus from Putuo",
+      "summary_zh": "普陀区2025年4月14日核价批复列普陀长途客运中心出发，经普陀图书馆和国际邮轮港西岙码头至朱家尖南沙景区。回程走观音大桥。",
+      "summary_en": "The district fare decision lists a sightseeing bus from Putuo Coach Station via Putuo Library and Xi’ao cruise pier to Nansha. The return route uses Guanyin Bridge.",
+      "applicability": {
+        "who": "在舟山安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "朱家尖南沙｜普陀客运中心观光巴士",
+          "观光巴士自普陀长途客运中心往南沙"
+        ],
+        "limitations": [
+          "批复说明线路及票价，未列每日班次，先核当日运营。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "今天还有到朱家尖南沙的观光巴士吗？",
+        "批复说明线路及票价，未列每日班次，先核当日运营。"
+      ],
+      "actionable_steps_en": [
+        "Is the sightseeing bus to Nansha running today?",
+        "Show staff in Chinese: \"今天还有到朱家尖南沙的观光巴士吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "批复说明线路及票价，未列每日班次，先核当日运营。"
+      ],
+      "structured_facts": {
+        "scope": "朱家尖南沙｜普陀客运中心观光巴士",
+        "details": [
+          "观光巴士自普陀长途客运中心往南沙",
+          "经普陀图书馆及国际邮轮港西岙码头"
+        ],
+        "show_staff_zh": "今天还有到朱家尖南沙的观光巴士吗？",
+        "staff_question_en": "Is the sightseeing bus to Nansha running today?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2762/site/attach/0/054debc9cf774ba0ae552d18d886b8db.pdf#page=1",
+          "publisher": "舟山市普陀区发展和改革局、交通运输局",
+          "excerpt": "普陀长途客运中心-普陀图书馆-国际邮轮港码头（西岙码头）-朱家尖南沙景区。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

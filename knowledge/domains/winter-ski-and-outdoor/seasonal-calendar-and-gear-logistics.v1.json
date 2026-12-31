@@ -24,8 +24,8 @@
       "update_cadence": "seasonal",
       "title_zh": "中国全年冰雪与粉雪季最佳窗口月历（10月中旬可可托海开板至次年5月全区域时序表）",
       "title_en": "China Ski & Powder Season Master Calendar (Mid-Oct Koktokay Opening through May — Regional Windows)",
-      "summary_zh": "中国室外滑雪季跨度超过7个月，自西向东、自北向南呈现清晰梯次：10月中旬新疆可可托海全国最早开板（2025年10月12日），10月下旬崇礼万龙领衔华北开板（2025年10月21日）；11月中旬长白山万达/华美胜地、吉林北大湖/松花湖及阿勒泰将军山/吉克普林全面开滑；12月中旬成都西岭雪山等南方高山雪场开启。12月至次年2月为全雪道与干粉雪巅峰（需避开春节高峰），3月至4月初迎温和春雪，可可托海更可延续至5月。",
-      "summary_en": "China's outdoor ski calendar spans more than seven months in a clear geographic sequence: Koktokay in Xinjiang opens first nationwide in mid-October (Oct 12, 2025), followed by Wanlong in Chongli in late October (Oct 21, 2025); Changbaishan Wanda/Huamei, Jilin Beidahu/Lake Songhua, and Altay Jiangjunshan/Jikepulin open across mid-November; and Southwest alpine resorts like Chengdu's Xiling Snow Mountain launch mid-December. December through February delivers peak snow coverage and dry powder (avoid Spring Festival peak crowds), March–early April brings mild spring skiing, and Koktokay extends into May.",
+      "summary_zh": "各雪场开板日每年不同。可可托海2025年10月12日开板，2026年改为10月20日。崇礼万龙2025年10月21日开板。吉林2026年11月28日举行新雪季开板活动，松花湖、北大湖等参加。出发前请分别核对目标雪场的开放雪道、雪况和预计封板时间。",
+      "summary_en": "Opening dates vary by resort and season. Koktokay opened on October 12, 2025 and October 20, 2026. Wanlong in Chongli opened on October 21, 2025. Jilin held its 2026–27 season launch on November 28, with Songhua Lake and Beidahu among the participating resorts. Check open runs, snow conditions and expected closing dates before travelling.",
       "applicability": {
         "who": "规划跨区域中国冰雪假期、希望按月精准匹配雪质与客流的境内外滑雪旅客",
         "when": "每年10月中旬至次年5月（具体开封板日期视当年气温与造雪条件由各雪场官方公布）",
@@ -67,7 +67,12 @@
           "春节黄金周及寒假周末"
         ],
         "official_only": false,
-        "partner_links": false
+        "partner_links": false,
+        "verified_date_window": {
+          "event_from": "2026-10-20",
+          "event_through": null,
+          "status_as_of_2026_12_30": "dated"
+        }
       },
       "sources": [
         {
@@ -287,13 +292,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "铁路12306「雪具便利行」与中铁快运「雪具快运」（95572）：130cm/200cm红线与最新收费实核",
-      "title_en": "China Railway 12306 'Ski Convenience' & CRE 'Ski Express' (95572) — 130cm/200cm Limits, Fees & Booking Rules",
-      "summary_zh": "按《国铁集团铁路旅客运输规程》，动车组普通随身免费行李外部尺寸长宽高之和上限为130厘米，多数成人雪板包均会超标。2025—2026雪季铁路部门全面拓展两套官方方案：① 12306「雪具便利行」（购票界面带“雪”字标识车次，覆盖京张高铁及哈尔滨、吉林、长白山、通化等东北涉雪线路），支持130—200厘米包装雪具人具同车存放专架（试点按线路收费，如京张线68元/套、东北部分线路98元/套）；② 中铁快运「雪具快运」（12306/95572），承接超200厘米或不随车雪具的站到站/门到门寄递（京张崇礼线官方公示88—168元/套，超20kg按8元/kg加收）。",
-      "summary_en": "Under China Railway passenger rules, standard free HSR carry-on bags cannot exceed 130 cm (L+W+H), excluding most adult ski/snowboard bags. For the 2025–2026 winter season, China Railway operates two official solutions: (1) 12306 'Ski Convenience' (雪具便利行) on trains flagged with '雪' (Beijing–Zhangjiakou HSR plus expanded Northeast routes serving Harbin, Jilin, Changbaishan, and Tonghua), allowing packed ski bags between 130–200 cm onboard in dedicated racks (~68 CNY/set Beijing–Chongli; ~98 CNY/set select Northeast routes); and (2) China Railway Express 'Ski Express' (雪具快运 via 12306 / hotline 95572) for >200 cm or hands-free shipping (Beijing 5th Ring ↔ Chongli official tariff 88–168 CNY/set, plus 8 CNY/kg above 20 kg).",
+      "title_zh": "铁路雪具便利行与雪具快运：随身三边和、同车上限与寄递长度",
+      "title_en": "Rail ski services: carry-on dimensions, onboard limits and shipping length",
+      "summary_zh": "动车组普通随身物品每件三边和不超130厘米，还要符合重量等规定。2026–2027雪季指定车次“雪具便利行”按包装三边和不超200厘米受理，北京北至崇礼每套68元，北京朝阳至密云每套28元。中铁快运北京五环内至崇礼区产品另限长度不超过200厘米，每套超20公斤部分加收8元/公斤。",
+      "summary_en": "Regular HSR baggage must meet weight limits and a combined dimension limit of 130 cm per item. On designated trains in the 2026–27 season, Ski Convenience accepts packed gear with combined dimensions up to 200 cm. Fees are RMB 68 per set from Beijing North to Chongli and RMB 28 from Beijing Chaoyang to Miyun. The separate Ski Express service between Beijing’s Fifth Ring area and Chongli limits length to 200 cm and charges RMB 8/kg above 20 kg per set.",
       "applicability": {
         "who": "自备单板或双板雪具乘坐中国高铁往返崇礼、哈尔滨、吉林、长白山等雪区的境内外雪友",
         "when": "冬季雪季期间（具体开通“雪”字标识车次及各局收费以铁路12306 APP实时查询为准）",
@@ -302,21 +307,21 @@
           "外籍旅客通过12306护照实名购票后，可在订单页同步预约雪具服务；如需线下中铁快运可致电95572或至车站快运营业厅办理"
         ],
         "limitations": [
-          "长宽高之和超过200厘米的超长雪具包无法通过“雪具便利行”带上高铁车厢，必须办理中铁快运托运",
-          "“雪具便利行”须在开车前10分钟完成预约缴费，开车前1小时前可办理退单全额退款；改签/退票至非涉雪车次系统自动退还雪具服务费"
+          "三边和超过200厘米应另核托运条件。中铁快运该产品按长度限200厘米。",
+          "预约、退单和开票时限以当季12306订单为准。"
         ]
       },
       "actionable_steps_zh": [
-        "出发前实测雪具包三边之和：≤130cm（如部分儿童雪具）按普通行李免费携带；130—200cm优先选“雪具便利行”；>200cm选“雪具快运”。",
+        "测量包装三边和及最长边。符合普通行李尺寸及重量规定可按普通行李办理。超130厘米且三边和不超200厘米可查指定车次便利行。",
         "12306线上预约“雪具便利行”：购票时认准带“雪”字标签的车次，出票后立即在12306 APP勾选“雪具便利行”并在线支付；乘车当日提前到站走专用安检与验票通道，上车后配合乘务员放至指定车厢雪具架。",
-        "办理中铁快运“雪具快运”：登录12306雪具快运专区（kyfw.12306.cn/otn/view/snow_postRules.html）或致电 95572，选择站到站（88/108元）、站到门/门到站（98/128元）或门到门（128/168元，分次日达/当日达，以京张崇礼线12306公示价为例）寄往雪场或酒店。",
-        "电子发票留存：使用“雪具便利行”付费后180日内可通过铁路12306客户端申请开具数字化电子发票。"
+        "使用中铁快运前核实地点、长度和报价。京张崇礼产品长度不超过200厘米，超限另询其他托运方式。",
+        "核对当季12306订单开票期限。"
       ],
       "actionable_steps_en": [
-        "Measure your packed ski bag's L+W+H first: ≤130 cm rides free as standard carry-on; 130–200 cm qualifies for 12306 'Ski Convenience'; >200 cm requires checked shipping via China Railway Express.",
+        "Measure overall dimensions and length. Check ordinary baggage rules first. For combined dimensions over 130 cm and up to 200 cm, check designated Ski Convenience services.",
         "For 'Ski Convenience', book a train displaying the '雪' icon on Railway 12306, add and pay for the ski service right after ticketing (deadline: 10 minutes before departure; free cancel ≥1 hour prior), and pass through the station's dedicated ski security lane.",
-        "For >200 cm bags or hands-free door-to-door transit, order 'Ski Express' via 12306 or call 95572 (published Beijing–Chongli tiers range from 88–168 CNY/set for station-to-station through door-to-door, with 8 CNY/kg extra over 20 kg).",
-        "Download digital receipts/e-invoices inside the 12306 app within 180 days of travel if needed."
+        "Confirm length, locations and pricing before ordering Ski Express. The Beijing–Chongli product caps length at 200 cm. Ask about other options for longer gear.",
+        "Check the invoice deadline in your 12306 order."
       ],
       "pitfalls_or_warnings": [
         "严禁在未预约“雪具便利行”的情况下直接背160cm成人雪板闯普通高铁安检口，车站有权依130cm规定拒绝进站，现场临时转寄易导致误车。",
@@ -332,13 +337,15 @@
             "beijing_chongli": 68,
             "select_northeast_corridors": 98
           },
-          "booking_cutoff": "开车前10分钟",
-          "free_cancel_cutoff": "开车前1小时"
+          "booking_cutoff": "2025试点为开车前10分钟，现行以12306为准。",
+          "free_cancel_cutoff": "2025试点为开车前1小时，现行以12306为准。",
+          "current_season_fees_cny": {
+            "beijing_north_chongli": 68,
+            "beijing_chaoyang_miyun": 28
+          }
         },
         "cre_ski_express_beijing_chongli_official_tariff_cny": {
-          "station_to_station": "88（次日达）/ 108（当日达）",
-          "door_to_station_or_station_to_door": "98（次日达）/ 128（当日达）",
-          "door_to_door": "128（次日达）/ 168（当日达）",
+          "published_examples": "站到站88/108、门站互送98/128、门到门128/168。页面另列另一组价格，实际以下单为准。",
           "overweight_rule": "每套超20千克部分按8元/千克另计"
         },
         "official_hotlines": [
@@ -346,7 +353,8 @@
           "95572"
         ],
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "cre_ski_express_length_max_cm": 200
       },
       "sources": [
         {
@@ -371,11 +379,15 @@
           "url": "https://passport.12306.cn/otn/view/snow_checkedBaggage.html",
           "publisher": "中国铁路12306官方网站",
           "tier": "S1",
-          "excerpt": "官方公示门到门（128/168元）、门到站/站到门（98/128元）与站到站（88/108元）雪具快运产品价目。"
+          "excerpt": "快运价目页列两组价格，按当次下单确认。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "cre_ski_express_beijing_chongli_official_tariff_cny",
+        "ski_convenience_service.booking_cutoff",
+        "ski_convenience_service.free_cancel_cutoff"
+      ]
     },
     {
       "id": "logistics.air.chinese-airlines-ski-baggage-rules",
@@ -387,46 +399,46 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国四大航（国航/东航/南航/海航）雪具与体育器材航空托运尺寸、免费额与收费规则实核",
       "title_en": "Major Chinese Airlines (Air China, China Eastern, China Southern, Hainan) — Ski & Sports Baggage Rules",
-      "summary_zh": "乘坐中国国际航空、东方航空、南方航空或海南航空飞往新疆阿勒泰、东北哈尔滨/长春/长白山或川西门户机场时，所有滑雪用具均严禁带入客舱，必须经妥善包装后作为托运行李运输。各航司对三边之和界线（158cm/203cm/260cm）、是否可计入1件免费行李额及超规收费标准存在显著差异——例如南航国内单件最高放宽至260cm与50kg（大兴机场单边≤200cm），海航与东航以203cm/158cm为超规分界，出行前务必按执飞航司官网核对。",
-      "summary_en": "When flying Air China, China Eastern, China Southern, or Hainan Airlines to Altay, Harbin, Changchun, Changbaishan, or Chengdu, ski and snowboard gear is strictly prohibited in cabins and must be packed as checked special baggage. Allowances and oversize thresholds vary markedly by carrier—China Southern permits domestic special baggage up to 260 cm (L+W+H) and 50 kg (single side ≤200 cm at Beijing Daxing), whereas Hainan and China Eastern apply stricter 203 cm / 158 cm oversize fee cutoffs. Always verify the operating carrier's rules prior to check-in.",
+      "summary_zh": "国航滑雪用具须托运。东航计件制最多一件计入免费额，最长边超过203厘米须经同意。南航国内预付特殊行李服务单件不超过50公斤，超70×90×170厘米可能无法承运。海航国内滑雪装备（雪橇除外）包装三边和不超203厘米可计入免费额。按实际承运航司、航段及票价核对费用和可承运尺寸。",
+      "summary_en": "Air China requires ski equipment to be checked. China Eastern allows at most one item within a piece allowance and requires approval for a longest side over 203 cm. China Southern’s domestic prepaid special baggage service caps each item at 50 kg. Items above 70 × 90 × 170 cm may be refused. Hainan domestic ski gear, excluding sleds, may count toward the free allowance when packed dimensions total no more than 203 cm. Confirm costs and limits for your fare and operating carrier.",
       "applicability": {
         "who": "自备雪板、雪鞋或登山器材搭乘中国国内或国际航班的滑雪与户外旅客",
         "when": "全年适用（具体计件/计重免费额及优惠购票舱位行李额以客票条款与航司官网实时公告为准）",
         "conditions": [
-          "滑雪板、雪杖与登山杖/冰爪全部须妥善包装后办理托运，严禁随身携带入客舱",
+          "按执飞航司要求打包并核对托运、尺寸及重量限制。",
           "特价经济舱（无免费托运行李额舱位）购买前须确认是否需单独加购托运额或特殊行李券"
         ],
         "limitations": [
-          "同一行程若涉及代码共享或联程不同执飞航司，托运尺寸与超规收费常按实际承运人或最主要航段规则执行",
-          "超大超长雪板须走机场人工值机与大件行李托运专柜，不可走自助行李托运机"
+          "代码共享及联程须分别核实每段行李规则。",
+          "超大件处理流程按机场和航司指引执行。"
         ]
       },
       "actionable_steps_zh": [
-        "按执飞航司精准核对尺寸与免费额：① 国航：1套含双板/单板+雪杖+雪靴，常规托运三边之和60—203cm，按航线计重/计件免费额及超限标准执行；② 东航：最多1套滑雪用具可计入免费额，部分国际航线最长边超158cm至203cm可能按特殊超大行李收费（如日韩欧澳线约1000元/件），超203cm须事先获准；③ 南航：国内单件≤50kg且三边之和≤260cm（北京大兴始发/中转单边≤200cm），国际一般≤32kg（美线≤45kg）且≤260cm，官网支持提前购买特殊行李服务；④ 海航：国内三边之和≤203cm可计入免费额，超203cm按件另收（如15—23kg约490元、23—32kg约690元）；国际限1件≤23kg且≤203cm计入免费额，超标约1200元/件。",
+        "国航滑雪用具须托运。东航计件制最多一件计入免费额，最长边超过203厘米须经同意。南航国内预付特殊行李服务单件不超过50公斤，超70×90×170厘米可能无法承运。海航国内滑雪装备（雪橇除外）包装三边和不超203厘米可计入免费额。海航国际限一件不超过23公斤且三边和不超203厘米计入免费额。",
         "专业硬壳或缓冲加固打包：使用带轮厚实雪板包或硬壳雪板箱，固定器与板刃用衣物/气泡膜包裹防护；避免在包装简陋情况下被要求签署免责行李条（Limited Release）。",
-        "提前至少30—60分钟抵机场办大件托运：前往人工值机柜台称重贴标后，按工作人员指引送至机场“超规/大件行李交运处”过安检。"
+        "为大件托运预留时间，向值机柜台确认称重、贴标及交运地点。"
       ],
       "actionable_steps_en": [
-        "Check your exact carrier's limits before packing: Air China (standard checked 60–203 cm L+W+H under route weight/piece rules); China Eastern (max 1 ski set in free allowance; longest side 158–203 cm can incur ~1,000 CNY oversize fees on select international routes; >203 cm needs prior approval); China Southern (domestic ≤50 kg & ≤260 cm L+W+H, single side ≤200 cm via Beijing Daxing; international ≤32 kg / 45 kg US & ≤260 cm); Hainan Airlines (domestic ≤203 cm counts in free allowance, >203 cm billed ~490–690 CNY/piece; international 1 set ≤23 kg & ≤203 cm in free allowance, oversize ~1,200 CNY/piece).",
+        "Air China requires ski equipment to be checked. China Eastern allows at most one item within a piece allowance and requires approval for a longest side over 203 cm. China Southern’s domestic prepaid special baggage service caps each item at 50 kg. Items above 70 × 90 × 170 cm may be refused. Hainan domestic ski gear, excluding sleds, may count toward the free allowance when packed dimensions total no more than 203 cm. Hainan international flights allow one item within the allowance if it weighs at most 23 kg and its dimensions total at most 203 cm.",
         "Use a padded wheeled ski bag or hard case with bindings cushioned to avoid being asked to sign a Limited Release liability waiver.",
-        "Arrive 30–60 minutes earlier than usual to check in at a staffed desk and drop the ski bag at the Oversize Baggage counter."
+        "Allow extra time and ask the check-in desk where to hand over oversized items."
       ],
       "pitfalls_or_warnings": [
-        "严禁在雪具托运包内藏匿充电宝、无人机锂电池、雪崩气囊高压气瓶（未经航司专项危险品申报批准者）或野营炉头气罐，安检开包拦截将导致延误或没收。",
+        "电池、气瓶及其他特殊物品另核承运人的危险品规定。",
         "部分国内低成本航司或四大航极低折扣舱位不含免费托运行李额，购票后务必在航司官方APP预购托运行李额，现场机场柜台按公布逾重费率补买价格极高。"
       ],
       "structured_facts": {
-        "cabin_carryon_allowed_for_skis": false,
+        "cabin_carryon_allowed_for_skis": null,
         "carriers_verified": {
-          "air_china": "常规托运三边之和60-203cm；1套含雪板+雪杖+雪靴；按航线普通免费额/超限计费",
-          "china_eastern": "最多1套可计入免费额；部分国际线超158-203cm按特殊超大行李计费（约1000元/件），超203cm须事先同意",
-          "china_southern": "国内单件≤50kg且三边之和≤260cm（大兴机场单边≤200cm）；国际≤32kg（美线≤45kg）且≤260cm",
-          "hainan_airlines": "国内≤203cm计入免费额，超203cm约490-690元/件；国际限1件≤23kg且≤203cm计入免费额，超标约1200元/件"
+          "air_china": "滑雪用具仅限托运。双板、雪杖及雪靴，或单板及雪靴。",
+          "china_eastern": "计件制最多一件计入免费额，最长边超过203厘米须经同意。计重制另按特殊行李费规则核算。",
+          "china_southern": "国内预付特殊行李服务限单件50公斤，超过70×90×170厘米可能无法承运。按机型和现场接收条件确认。",
+          "hainan_airlines": "滑雪装备限托运。国内三边和不超过203厘米可计入免费额，超出按重量分档收费。国际限1件不超23公斤且三边和不超203厘米计入免费额。"
         },
         "verified_spring_airlines_or_lowcost_ski_fees_cny": null,
         "official_only": true,
@@ -443,7 +455,7 @@
           "url": "https://www.ceair.com/global/static/Announcement/BaggageService/checkinluggage02/Specialbaggagechargerules/",
           "publisher": "中国东方航空官方网站",
           "tier": "S1",
-          "excerpt": "东航官方特殊行李收费标准，明确滑雪用具最多1件计入免费额及超长尺寸分段收费规则。"
+          "excerpt": "东航计件制最多1件计入免费额，最长边超过203厘米须经同意，计重制按相应规则计费。"
         },
         {
           "url": "https://www.csair.com/cn/tourguide/booking/orders/product/tsxlys/",
@@ -460,7 +472,9 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "verified_spring_airlines_or_lowcost_ski_fees_cny"
+        "verified_spring_airlines_or_lowcost_ski_fees_cny",
+        "route_specific_fees",
+        "cabin_carryon_allowed_for_skis"
       ]
     },
     {
@@ -751,36 +765,36 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "中国常见高危「野路线/非法穿越」（鳌太线/洛克线/四大无人区/雨崩中虎跳野线）法定禁令与2026年重罚案例",
-      "title_en": "China's Banned 'Wild Routes' & Illegal Traverses (Ao-Tai, Rock Trail, Hoh Xil/Qiangtang/Lop Nur) — 2026 Penalties",
-      "summary_zh": "部分在早期户外圈或海外攻略中名声显赫的“顶级穿越线”目前均属中国法律明令禁止的生态核心保护区或未开放高危禁区，包括：陕西秦岭“鳌太线”（2026年5—6月5人绕卡穿越被依2026年3月15日新修订《自然保护区条例》分别重罚1万至2.5万元）、川滇“洛克线”及稻城亚丁非游览区（违者罚款并终身禁入景区）、青海可可西里/西藏羌塘/新疆罗布泊三大无人区国家级保护区（连同网上发布招募攻略一并严打），以及云南中虎跳下江野路与雨崩冰湖/神湖。",
-      "summary_en": "Several legendary backcountry routes still circulated on legacy blogs are strictly illegal protected-area redlines under Chinese law: the Qinling Ao-Tai Line in Shaanxi (where five hikers who bypassed checkpoints in May–June 2026 were fined 10,000–25,000 CNY each under the revised March 15, 2026 Nature Reserves Regulation), the Rock Trail (洛克线) and non-tourist core zones of Daocheng Yading (fines plus lifetime scenic bans), Hoh Xil / Qiangtang / Lop Nur uninhabited national reserves (where even posting or recruiting traverse itineraries online is prohibited), plus Middle Tiger Leaping Gorge river trails and Yubeng's Binghu/Shenhu.",
+      "title_zh": "自然保护区穿越限制与鳌太线、稻城亚丁执法案例",
+      "title_en": "Nature reserve access restrictions and Ao-Tai and Daocheng Yading cases",
+      "summary_zh": "自然保护区核心保护区原则上禁止人为活动，普通徒步请走开放线路。羌塘保护区穿越须获西藏自治区林草局批准，未经管理中心批准不得进入新疆罗布泊野骆驼保护区。鳌太线与稻城亚丁有违规个案，处罚按实际行为和当地规定判断。",
+      "summary_en": "Use officially open trails. Human activity in nature reserve core protection zones is generally prohibited. Traversing Qiangtang requires regional forestry approval. Entry to the Lop Nur Wild Camel Reserve requires clearance from its management center. Ao-Tai and Daocheng Yading enforcement cases depend on the conduct and local rules.",
       "applicability": {
         "who": "浏览过户外论坛或短视频平台“硬核穿越攻略”、计划赴中国西部深度徒步探险的境内外驴友",
-        "when": "长期全面禁止，2026年《国家公园法》及新修订《自然保护区条例》施行后执法与罚额全面升级",
+        "when": "按保护区通告及当日开放安排核对。",
         "conditions": [
-          "未经省级以上主管部门及保护区管理机构法定科研/专项批复，任何组织与个人绝对禁止擅入上述保护区核心区及未开放野线"
+          "确认路线、开放区域与所需许可。"
         ],
         "limitations": [
-          "禁止范围不仅覆盖上述知名线路，全国所有国家级/省级自然保护区核心保护区、未开发野山及森林防火封山区域均适用同等禁令"
+          "不同保护地和临时封闭区有各自规定。"
         ]
       },
       "actionable_steps_zh": [
         "核查路线合法性底线：规划中国境内任何多日重装徒步前，首先查验线路是否落入自然保护区核心保护区、国家公园核心区或景区明文封控名单；切勿盲从导航App中他人上传的“历史轨迹”。",
-        "选择官方合规替代线路：向往秦岭风光可游览正规开放的太白山国家森林公园景区；向往亚丁与梅里雪山可走稻城亚丁官方开放长短线（非冬闭期）及雨崩官方开放神瀑线；向往高海拔雪山可经四姑娘山户外活动管理中心合法报备并聘请持证向导。",
-        "拒绝参与网络非法拼团与传播野线：切勿报名社交平台私信招募的“避卡绕道穿越团”，保护区通告已明确对网络招募、组织者从重顶格处罚并列入准入黑名单。"
+        "选择当日开放的合规步道。四姑娘山、亚丁、雨崩及中虎跳等地的路线和必要报备分别核实。",
+        "拒绝未经批准的穿越团。羌塘和罗布泊通告对信息发布、招募和兜售线路分别列明限制。"
       ],
       "actionable_steps_en": [
         "Audit route legality before following any crowdsourced GPS track: verify the trail does not cross a National Park or Nature Reserve Core Protection Zone or a closed scenic sector.",
-        "Choose legal managed alternatives: visit official Taibai Mountain National Forest Park instead of Ao-Tai, hike open seasonal trails in Daocheng Yading and Yubeng's Shenpu route instead of the Rock Trail or Binghu/Shenhu, and register with a certified guide at Mount Siguniang.",
-        "Refuse social-media 'checkpoint-bypass' group treks—official reserve notices target both organizers and participants for escalated fines, blacklists, and rescue recovery."
+        "Use designated open routes. Confirm access and registration separately for Mount Siguniang, Yading, Yubeng and Middle Tiger Leaping Gorge.",
+        "Avoid unauthorized group treks. Qiangtang and Lop Nur notices set different restrictions on publishing information, recruitment and selling routes."
       ],
       "pitfalls_or_warnings": [
         "2026年5月30日至6月2日5人非法穿越鳌太线且刻意删除聊天记录与照片躲避追查，最终仍被执法部门查实并分别处以1万至2.5万元重罚（组织者2.5万元），成为2026年新《自然保护区条例》实施后陕西首例万元级典型案例。",
-        "可可西里、羌塘、罗布泊等无人区高海拔缺氧极寒、无通信信号且猛兽/沼泽遍布，擅闯不仅涉嫌违法，一旦失联生存概率极低。"
+        "避开封闭区域，按保护区通告核实限制。遇险及时求助。"
       ],
       "structured_facts": {
         "banned_routes_verified": [
@@ -790,23 +804,17 @@
             "enforcement_2026": "2026年9月太白县对5名违规穿越者依新修订《自然保护区条例》分别罚款1万—2.5万元"
           },
           {
-            "route_zh": "川滇洛克线及稻城亚丁非游览区",
-            "status": "全面严禁擅自穿越",
-            "enforcement_2026": "行政罚款 + 终身禁入稻城亚丁景区黑名单 + 有偿救援"
+            "route_zh": "羌塘国家级自然保护区",
+            "status": "未经西藏自治区林草局批准不得擅入开展穿越。"
           },
           {
-            "route_zh": "可可西里 / 羌塘 / 罗布泊野骆驼国家级自然保护区",
-            "status": "绝对禁入无人区核心保护区",
-            "enforcement_2026": "行政重罚 + 限期生态修复费用 + 信用黑名单 + 严打网上发布/招募攻略 + 严重者追究刑责"
-          },
-          {
-            "route_zh": "中虎跳下江未开发段 / 雨崩冰湖与神湖",
-            "status": "物理封控 / 未开发严禁擅入",
-            "enforcement_2026": "劝离管控 + 违规遇险依《旅游法》第82条全额承担救援费"
+            "route_zh": "新疆罗布泊野骆驼国家级自然保护区",
+            "status": "未经管理中心批准不得擅入。"
           }
         ],
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "yading_case": "2024年报道，非法穿越且破坏设施的8人被终身禁止再进入亚丁保护区和景区。"
       },
       "sources": [
         {
@@ -838,10 +846,18 @@
           "publisher": "四川在线",
           "tier": "S2",
           "excerpt": "披露非法穿越稻城亚丁非游览区（洛克线方向）违规者被处以“终身禁入稻城亚丁景区”惩戒。"
+        },
+        {
+          "url": "https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qlyhcyj/fdzdgknr/lzyj/zcfg/art/2026/art_7707977b71c044eea589d8b2071e5697.html",
+          "publisher": "平川区人民政府",
+          "tier": "S1",
+          "excerpt": "2026年修订自然保护区条例第二十六条列核心保护区活动限制和法定例外。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "local_trail_access"
+      ]
     },
     {
       "id": "logistics.compliance.paid-rescue-tourism-law-art82",
@@ -857,50 +873,45 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "中国景区「有偿救援」制度（《旅游法》第82条）、费用追偿案例与信用黑名单惩戒",
-      "title_en": "China's 'Paid Rescue' System (Tourism Law Art. 82) — Cost Recovery, Precedents & Blacklist Penalties",
-      "summary_zh": "依据《中华人民共和国旅游法》第八十二条第三款（“旅游者接受相关组织或者机构的救助后，应当支付应由个人承担的费用”），黄山、四姑娘山、稻城亚丁、贡嘎山、云南德钦及全国多地已全面建立“先救援后追偿”的有偿救援办法。对无视警示擅自进入未开发未开放区域遇险的违规徒步者，除依法处以行政罚款外，还将追缴向导劳务、马帮交通、后勤物资及社会救援力量出勤等高额费用（如贡嘎山案罚款3000元另追缴27200元社会救援费），并纳入景区禁入或信用黑名单。",
-      "summary_en": "Anchored in Article 82(3) of the Tourism Law of the PRC ('After receiving rescue from relevant organizations or agencies, tourists shall pay expenses that should be borne personally'), major Chinese mountain regions—including Huangshan, Mount Siguniang, Daocheng Yading, Mount Gongga, and Deqin—enforce 'rescue first, recover costs afterward' rules. Unauthorized hikers rescued from closed or undeveloped areas face administrative fines plus full recovery of guide wages, transport, supplies, and civilian search-team expenses (e.g., a Mount Gongga case resulting in a 3,000 CNY fine plus 27,200 CNY in recovered rescue fees), alongside scenic bans and credit blacklisting.",
+      "title_zh": "户外遇险救助与个人费用承担：旅游法第八十二条",
+      "title_en": "Outdoor rescue and personal expenses under Article 82 of the Tourism Law",
+      "summary_zh": "旅游法第八十二条规定，旅游者人身、财产安全遇险时有权请求及时救助，获救后须支付应由个人承担的费用。具体项目及标准按当地规定和事实核实。中新网报道一名擅入贡嘎山未开放区域者被罚3000元，并承担27200元社会救援费用。",
+      "summary_en": "Article 82 of the Tourism Law gives travelers the right to request timely assistance when their safety or property is at risk. After rescue, pay expenses legally assigned to you. Check local rules and the facts of the case. China News reported a Mount Gongga incident involving a RMB 3,000 fine and RMB 27,200 in rescue costs for one unauthorized visitor.",
       "applicability": {
         "who": "在中国境内从事山地徒步、攀登或户外探险的全部中外游客及商业户外领队/组织者",
-        "when": "长期有效（2025—2026年全国多省市进一步细化落实社会救援费用追偿办法）",
+        "when": "遇险及时求助，费用按当地规则核实。",
         "conditions": [
-          "法定及时救助义务与个人费用承担并行：遇险时救援力量仍会第一时间全力搜救，但因个人违规探险产生应由个人承担的救援成本须依法支付"
+          "及时向旅游经营者、当地政府或相关机构请求救助。"
         ],
         "limitations": [
-          "具体救援计费标准因地而异（部分景区按人工、马帮、车辆与物资据实结算，部分高海拔区域设基础起步标准如1.5万—2万元以上）"
+          "不同地区的计费项目和承担条件不同。"
         ]
       },
       "actionable_steps_zh": [
         "恪守合法开放边界：只进入官方正式开放并买票/合规报备的游览区与徒步线，切勿为省门票逃票或猎奇打卡“野景点”，从源头规避巨额违法与救援成本。",
-        "查清保单对违法探险的免责限制：切勿误以为买了高额户外险即可无视禁令，商业保险普遍将擅闯法定禁区列为拒赔免责情形，追偿费用最终仍须个人自掏腰包。",
-        "如在合规游览中遇不可抗力意外，第一时间配合官方救援并留存景区登记、保单与医疗票据以按合同走正规理赔程序。"
+        "核实保险条款所列适用区域、活动和救援费用范围。",
+        "遇险时及时求助并配合救援，获救后留存救援费用明细、医疗票据和保险材料。"
       ],
       "actionable_steps_en": [
         "Stay strictly inside officially open, ticketed, or properly registered trails—never evade gates or enter closed 'wild spots'.",
-        "Do not assume travel insurance will absorb paid-rescue bills from illegal entries: commercial policies routinely void coverage when entering legally prohibited zones.",
-        "If an unavoidable accident occurs on a legal route, cooperate fully with official rescue responders and keep registration records and itemized receipts for insurer reimbursement."
+        "Check insurance terms for covered regions, activities and rescue expenses.",
+        "Request assistance immediately, cooperate with responders and retain itemized rescue and medical records for your insurer."
       ],
       "pitfalls_or_warnings": [
-        "2026年12月中新网报道显示，全国多地已进一步明确并常态化执行违规徒步遇险承担社会救援费用机制，如擅闯四川贡嘎山未开放区出动90余人搜救3天2夜被罚3000元并追缴27200元救援费，擅闯大理苍山核心区被罚2万元。",
-        "拒不履行生效行政处罚决定或恶意逃避应承担救援费用的，将面临依法申请法院强制执行及旅游信用失信联合惩戒。"
+        "贡嘎山案例的罚款与救援费分别计算，不能按个案推定其他地点的金额。",
+        "具体费用、承担依据及争议处理方式向当地主管机构核实。"
       ],
       "structured_facts": {
         "primary_statute": "《中华人民共和国旅游法》第八十二条第三款",
-        "operational_principle": "生命至上、先救援后追偿、谁违规谁买单",
+        "operational_principle": "遇险有权请求及时救助，获救后支付依法应由个人承担的费用。",
         "representative_implementing_destinations": [
-          "安徽黄山风景区",
-          "四川四姑娘山景区",
-          "四川稻城亚丁景区",
-          "四川贡嘎山国家级自然保护区",
-          "云南德钦梅里雪山/雨崩及大理苍山"
+          "黄山、四姑娘山及稻城亚丁有地方规定报道，具体适用条件以当地文件为准。"
         ],
         "verified_public_cases": [
-          "四川贡嘎山未开放区擅闯遇险：行政罚款3000元 + 追缴社会参与救援费用27200元",
-          "云南大理苍山核心保护区擅闯遇险：行政罚款20000元"
+          "四川贡嘎山未开放区擅闯遇险：行政罚款3000元 + 追缴社会参与救援费用27200元"
         ],
         "official_only": true,
         "partner_links": false
@@ -929,10 +940,24 @@
           "publisher": "中国风景名胜区协会官网",
           "tier": "S2",
           "excerpt": "收录风景名胜区山地户外运动突发事件有偿救援管理办法及规范要点。"
+        },
+        {
+          "url": "https://zwfw.mct.gov.cn/flagship/zcfg/zcfgDetail?uuid=1",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "旅游法第八十二条列及时救助请求权及依法应由个人承担的费用。"
+        },
+        {
+          "url": "https://www.jsjc.gov.cn/yaowen/202605/t20260506_1327623.shtml",
+          "publisher": "江苏检察网转载人民日报海外版",
+          "tier": "S1",
+          "excerpt": "各地救援费用项目、计算和责任分担有差异。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "local_rescue_cost_rules"
+      ]
     },
     {
       "id": "logistics.community.ski-shipping-boots-and-holiday-crowds",

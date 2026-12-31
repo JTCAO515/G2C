@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave226-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s226.services_channels.work-permit",
+      "domain": "services_channels",
+      "subtopic": "dongguan_work_permit",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东莞工作许可两个窗口午间时段",
+      "title_en": "Dongguan work permit counters",
+      "summary_zh": "东莞市科技局2024年5月窗口表列市民服务中心二楼综合服务二区工作日13时恢复，东城西路191号原签证中心22、23号窗口14时恢复。同年12月问答将后者列为移民事务服务中心外国人就业一窗办窗口。",
+      "summary_en": "The May 2024 directory lists weekday afternoon service from 13:00 at the Civic Service Centre and from 14:00 at counters 22 and 23 at 191 Dongcheng West Road. The December FAQ names the latter location as the Immigration Service Centre.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "外国人工作许可咨询"
+        ],
+        "limitations": [
+          "两窗口现行名称、时间和受理要求另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问受理窗口及预约要求。"
+      ],
+      "actionable_steps_en": [
+        "Check service hours and appointment requirements."
+      ],
+      "pitfalls_or_warnings": [
+        "两窗口现行名称、时间和受理要求另核。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "外国人工作许可咨询",
+        "details": [
+          "鸿福路199号市民服务中心二楼综合服务二区，旧表列13时恢复",
+          "东城西路191号旧表列14时恢复，后续名称及窗口另核"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://dgstb.dg.gov.cn/gkmlpt/content/4/4209/post_4209226.html",
+          "publisher": "东莞市科学技术局",
+          "tier": "S1",
+          "excerpt": "旧表列工作日13时及14时分别恢复。"
+        },
+        {
+          "url": "https://dgstb.dg.gov.cn/gkmlpt/content/4/4309/post_4309250.html",
+          "publisher": "东莞市科学技术局",
+          "tier": "S1",
+          "excerpt": "2024年12月问答列两处工作许可窗口，东城西路191号为移民事务服务中心外国人就业一窗办窗口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "东莞工作许可两个窗口午间时段",
+        "Dongguan work permit counters"
+      ]
+    },
+    {
+      "id": "cdx_s226.services_channels.immigration-desk",
+      "domain": "services_channels",
+      "subtopic": "dongguan_immigration_desk",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东莞移民事务中心公证咨询值班",
+      "title_en": "Dongguan immigration centre services",
+      "summary_zh": "东莞市移民事务服务中心提供停居留许可等服务。2025年公安介绍列公证人员每周进驻一天，市司法局2025年7月目录列周二值班。",
+      "summary_en": "The Dongguan Immigration Service Centre handles stay and residence permits. In 2025, police reported weekly notary visits and the justice bureau listed Tuesday duty.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "在莞外国人咨询"
+        ],
+        "limitations": [
+          "当周值班和能否办理具体事项另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核当周进驻安排。"
+      ],
+      "actionable_steps_en": [
+        "Ask which day staff are present."
+      ],
+      "pitfalls_or_warnings": [
+        "当周值班和能否办理具体事项另核。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "在莞外国人咨询",
+        "details": [
+          "移民事务服务中心列停居留服务",
+          "2025年目录列公证人员周二值班，当前安排另核"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://ssl.dg.gov.cn/xxgk/zdlyxxgk/gajg/content/post_4470512.html",
+          "publisher": "东莞市公安局",
+          "tier": "S1",
+          "excerpt": "中心提供停居留许可服务，公证人员每周进驻一天。"
+        },
+        {
+          "url": "https://dgsfj.dg.gov.cn/gkmlpt/content/4/4406/post_4406690.html",
+          "publisher": "东莞市司法局",
+          "tier": "S1",
+          "excerpt": "东城西路191号移民事务服务中心公证窗口列每周二值班。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "东莞移民事务中心公证咨询值班",
+        "Dongguan immigration centre services"
+      ]
+    },
+    {
+      "id": "cdx_s226.services_channels.library-address",
+      "domain": "services_channels",
+      "subtopic": "dongguan_library_address",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东莞图书馆与市民服务中心同路如何区分",
+      "title_en": "Dongguan Library address",
+      "summary_zh": "文旅直属单位表列东莞图书馆位于南城区鸿福路市中心广场内。",
+      "summary_en": "The municipal directory places Dongguan Library in the central square on Hongfu Road in Nancheng.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "找市图书馆"
+        ],
+        "limitations": [
+          "不推断办理读者证条件"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按图书馆名称找广场内入口。"
+      ],
+      "actionable_steps_en": [
+        "Look for the library entrance in the square."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断办理读者证条件"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "找市图书馆",
+        "details": [
+          "南城区鸿福路",
+          "市中心广场内图书馆"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wglt.dg.gov.cn/gkmlpt/content/3/3605/post_3605935.html",
+          "publisher": "东莞市文化广电旅游体育局",
+          "tier": "S1",
+          "excerpt": "文旅直属单位表列东莞图书馆位于南城区鸿福路市中心广场内。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "东莞图书馆与市民服务中心同路如何区分",
+        "Dongguan Library address"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // Syncs verified official facts from backend/fact/cj_fact/, knowledge/visitor/,
 // knowledge/places/*.v1.json (all 100 cities / 2,525 official places), and
-// knowledge/domains/*/*.v1.json (all 16 vertical domains / 216 packs / 3,142 entries)
+// knowledge/domains/*/*.v1.json (all 16 vertical domains / 441 packs / 4,676 entries)
 // into web/src/data/facts/*.snapshot.json with strict whitelist sanitization
 // (ADR-0018, ADR-0020, AMap §3.4, zero OSM ODbL contamination, zero unverified_lead,
 // zero search-engine URLs, zero non-HTTPS URLs) so Vercel builds (Root Directory = web/)
@@ -263,6 +263,7 @@ const LEGIT_S123_PROSE_PATTERNS = [
   /市郊铁路\s*S2\s*线/g,
   /Suburban\s+Railway\s+Line\s+S2/gi,
   /地铁\s*S[123]\s*(?:号线|线|\/)/g,
+  /1、3、6、S1和S3号线/g,
   /(?:Metro\s+)?Lines?\s+(?:1\/3\/)?S[123](?:\/S[123])?/gi,
   /1\/3\/S[13](?:\/S3)?(?:\s*号线)?/g,
   /S[123]\s*(?:号线|线|机场线)/g,
@@ -278,7 +279,15 @@ const LEGIT_S123_PROSE_PATTERNS = [
   /Metro\s+1\/3\/S1\/S3/g,
   /Metro\s+S1/g,
   /未列\s*S1/g,
-  /\bS1\s+is\s+not\s+on\s+the\s+extended/gi,
+  /与\s*S1\s*贯通/g,
+  /S1\s*(?:末班|站|方向)/g,
+  /Lines?\s+1,\s*3,\s*6,\s*S1\s+and\s+S3/gi,
+  /Line\s+6\s+and\s+S1/gi,
+  /\bS1\s+and\s+Line\s+6\b/gi,
+  /\bS1\s+last\s+trains\b/gi,
+  /\bS1\s+direction\b/gi,
+  /signs\s+to\s+S1\b/gi,
+  /\bS1\s+is\s+not\s+on\s+the\s+(?:extended|extension)/gi,
   /^\s*S[123]\s*$/g,
   /Z\/Q1\/X1\/S1/g,
   /Z、Q1、X1、S1、J1/g,

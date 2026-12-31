@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave219-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t219.transport.west_station",
+      "domain": "transport",
+      "subtopic": "station_and_road",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "临汾站和临汾西站，接站要看哪几个字",
+      "title_en": "Linfen or Linfen West for pickup",
+      "summary_zh": "山西省尧都高新区交通介绍将临汾站和临汾西站分列。同段还把临汾空港单列为另一处交通节点。",
+      "summary_en": "The Yaodu development zone’s transport overview distinguishes Linfen, Linfen West and the airport as separate locations.",
+      "applicability": {
+        "who": "临汾站旅客",
+        "when": "临汾站和临汾西站，接站要看哪几个字",
+        "conditions": [
+          "山西省尧都高新区交通介绍将临汾站和临汾西站分列"
+        ],
+        "limitations": [
+          "不能根据车站名字推断所有列车的停站或换站耗时"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把车票上的到达站完整中文名发给接站人",
+        "若已到错站，先确认换站所需时间再核对票务"
+      ],
+      "actionable_steps_en": [
+        "Send the full Chinese arrival station name to your driver",
+        "If you are at the wrong station, check transfer time and ticket options"
+      ],
+      "pitfalls_or_warnings": [
+        "不能根据车站名字推断所有列车的停站或换站耗时"
+      ],
+      "structured_facts": {
+        "scope": "山西省尧都高新区交通介绍将临汾站和临汾西站分列",
+        "rule": "同段还把临汾空港单列为另一处交通节点",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://sxszfzgzb.shanxi.gov.cn/zshz/zsxm/202506/P020250617410090410267.pdf#page=2",
+          "publisher": "山西省政府招商资料",
+          "tier": "S1",
+          "excerpt": "山西省尧都高新区交通介绍将临汾站和临汾西站分列。同段还把临汾空港单列为另一处交通节点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "临汾站",
+        "临汾西站",
+        "Linfen West"
+      ]
+    },
+    {
+      "id": "cdx_t219.transport.hongtong_road",
+      "domain": "transport",
+      "subtopic": "station_and_road",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大槐树到广胜寺，别把县城出发距离当景区间距离",
+      "title_en": "Driving from Hongdong Big Locust Tree to Guangsheng Temple",
+      "summary_zh": "文旅部自驾线路列临汾市到洪洞大槐树约28公里。从大槐树到霍太山广胜景区另约14公里，广胜寺位于洪洞县城东北约10公里。",
+      "summary_en": "The tourism ministry’s driving route lists about 28 km from Linfen to Big Locust Tree and a further 14 km to Guangsheng. The temple is about 10 km northeast of Hongdong county town.",
+      "applicability": {
+        "who": "洪洞大槐树旅客",
+        "when": "大槐树到广胜寺，别把县城出发距离当景区间距离",
+        "conditions": [
+          "文旅部自驾线路列临汾市到洪洞大槐树约28公里"
+        ],
+        "limitations": [
+          "自驾里程只作参考，不能推断步行时间、公交班次或节日直通车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别设定大槐树和广胜寺两个目的地",
+        "约车时注明从大槐树出发并确认具体入口"
+      ],
+      "actionable_steps_en": [
+        "Set separate destinations for the two sights",
+        "Tell your driver you are leaving from Big Locust Tree and confirm the entrance"
+      ],
+      "pitfalls_or_warnings": [
+        "自驾里程只作参考，不能推断步行时间、公交班次或节日直通车"
+      ],
+      "structured_facts": {
+        "scope": "文旅部自驾线路列临汾市到洪洞大槐树约28公里",
+        "rule": "从大槐树到霍太山广胜景区另约14公里，广胜寺位于洪洞县城东北约10公里",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/csxz2022/shanxi/detail_g7yU_708/4402.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文旅部自驾线路列临汾市到洪洞大槐树约28公里。从大槐树到霍太山广胜景区另约14公里，广胜寺位于洪洞县城东北约10公里。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "洪洞大槐树",
+        "广胜寺",
+        "Guangsheng Temple"
+      ]
+    },
+    {
+      "id": "cdx_t219.transport.xi_road",
+      "domain": "transport",
+      "subtopic": "station_and_road",
+      "cities": [
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "隰县小西天与蒲县东岳庙，下一段是哪个县",
+      "title_en": "Xiaoxitian to Baishan Dongyue Temple by road",
+      "summary_zh": "文旅部晋南民俗自驾线路列隰县路家峪村到隰县小西天约23公里。小西天到蒲县柏山东岳庙另约61公里，目的地已跨县。",
+      "summary_en": "The ministry’s driving itinerary lists about 23 km from Lujiayu to Xiaoxitian in Xi County, then around 61 km to Baishan Dongyue Temple in Pu County.",
+      "applicability": {
+        "who": "隰县小西天旅客",
+        "when": "隰县小西天与蒲县东岳庙，下一段是哪个县",
+        "conditions": [
+          "文旅部晋南民俗自驾线路列隰县路家峪村到隰县小西天约23公里"
+        ],
+        "limitations": [
+          "景点间自驾里程不代表公共交通或当天通行情况"
+        ]
+      },
+      "actionable_steps_zh": [
+        "给司机出示蒲县柏山东岳庙全名",
+        "按跨县交通另核车程和返程"
+      ],
+      "actionable_steps_en": [
+        "Show your driver the full name 蒲县柏山东岳庙",
+        "Confirm travel time and return transport across the county boundary"
+      ],
+      "pitfalls_or_warnings": [
+        "景点间自驾里程不代表公共交通或当天通行情况"
+      ],
+      "structured_facts": {
+        "scope": "文旅部晋南民俗自驾线路列隰县路家峪村到隰县小西天约23公里",
+        "rule": "小西天到蒲县柏山东岳庙另约61公里，目的地已跨县",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_shjlzzxc/shanxi/detail/6795.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文旅部晋南民俗自驾线路列隰县路家峪村到隰县小西天约23公里。小西天到蒲县柏山东岳庙另约61公里，目的地已跨县。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "隰县小西天",
+        "路家峪村",
+        "蒲县柏山东岳庙"
+      ]
+    }
+  ]
+}

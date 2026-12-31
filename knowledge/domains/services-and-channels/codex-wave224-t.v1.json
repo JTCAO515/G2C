@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave224-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t224.services_channels.east_info",
+      "domain": "services_channels",
+      "subtopic": "visitor_support",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "宜昌东站问三峡旅游票，找哪种服务点",
+      "title_en": "Tour information at Yichang East station",
+      "summary_zh": "湖北省文旅厅2026年介绍列宜昌交运国旅在火车东站宜昌旅游信息咨询中心和三峡游客中心设门市。该旅行社门市提供旅游咨询和旅游票务接待。",
+      "summary_en": "Hubei’s tourism department lists Yichang Jiaoyun travel agency desks at the East station tourism information centre and the Three Gorges Visitor Centre for travel advice and tourist ticket enquiries.",
+      "applicability": {
+        "who": "宜昌东站旅客",
+        "when": "宜昌东站问三峡旅游票，找哪种服务点",
+        "conditions": [
+          "湖北省文旅厅2026年介绍列宜昌交运国旅在火车东站宜昌旅游信息咨询中心和三峡游客中心设门市"
+        ],
+        "limitations": [
+          "旅行社门市不等于铁路售票处，不能保证退改、营业时段或外语服务"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到宜昌东站询问旅游信息咨询中心位置",
+        "携带原订单向售票方确认是否能处理变更"
+      ],
+      "actionable_steps_en": [
+        "Ask where the tourism information centre is at Yichang East",
+        "Check changes with the original ticket seller"
+      ],
+      "pitfalls_or_warnings": [
+        "旅行社门市不等于铁路售票处，不能保证退改、营业时段或外语服务"
+      ],
+      "structured_facts": {
+        "scope": "湖北省文旅厅2026年介绍列宜昌交运国旅在火车东站宜昌旅游信息咨询中心和三峡游客中心设门市",
+        "rule": "该旅行社门市提供旅游咨询和旅游票务接待",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/bmdt/ztzl/wltztwmlv/wltztwmlydt/202606/t20260605_5952751.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "湖北省文旅厅2026年介绍列宜昌交运国旅在火车东站宜昌旅游信息咨询中心和三峡游客中心设门市。该旅行社门市提供旅游咨询和旅游票务接待。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "宜昌东站",
+        "宜昌旅游信息咨询中心",
+        "三峡游客中心"
+      ]
+    },
+    {
+      "id": "cdx_t224.services_channels.complaint",
+      "domain": "services_channels",
+      "subtopic": "visitor_support",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜昌旅游咨询和投诉应找同一渠道吗",
+      "title_en": "Yichang tourism information versus complaints",
+      "summary_zh": "湖北景区分级咨询名单列宜昌市文化和旅游局咨询服务渠道。省文旅厅热线说明列旅游投诉由当地12345统一接听，原12301不再受理转办。",
+      "summary_en": "The provincial directory lists an Yichang tourism information channel. Hubei’s hotline guidance directs complaints to the local 12345 service instead of the former 12301 number.",
+      "applicability": {
+        "who": "宜昌市文化和旅游局旅客",
+        "when": "宜昌旅游咨询和投诉应找同一渠道吗",
+        "conditions": [
+          "湖北景区分级咨询名单列宜昌市文化和旅游局咨询服务渠道"
+        ],
+        "limitations": [
+          "咨询与投诉不同，不能保证处理时限或赔偿"
+        ]
+      },
+      "actionable_steps_zh": [
+        "询问景区服务时查名单中的宜昌市咨询栏",
+        "投诉时向当地政务热线说明地点及经过"
+      ],
+      "actionable_steps_en": [
+        "Use the Yichang information listing for visitor enquiries",
+        "For a complaint, tell the local public service hotline where and what happened"
+      ],
+      "pitfalls_or_warnings": [
+        "咨询与投诉不同，不能保证处理时限或赔偿"
+      ],
+      "structured_facts": {
+        "scope": "湖北景区分级咨询名单列宜昌市文化和旅游局咨询服务渠道",
+        "rule": "省文旅厅热线说明列旅游投诉由当地12345统一接听，原12301不再受理转办",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.suizhou.gov.cn/ggcxfw/whlyl/202503/t20250328_1317028.shtml",
+          "publisher": "随州市人民政府",
+          "tier": "S1",
+          "excerpt": "湖北景区分级咨询名单列宜昌市文化和旅游局咨询服务渠道。"
+        },
+        {
+          "url": "https://wlt.hubei.gov.cn/bmdt/ztzl/zcwdk/ywzsk/wh/202112/t20211224_3931289.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "省文旅厅热线说明列旅游投诉由当地12345统一接听，原12301不再受理转办。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "宜昌市文化和旅游局",
+        "旅游投诉",
+        "12345"
+      ]
+    },
+    {
+      "id": "cdx_t224.services_channels.nineair_ticket",
+      "domain": "services_channels",
+      "subtopic": "visitor_support",
+      "cities": [
+        "yichang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "宜昌三峡机场九元航空值机柜台能补票吗",
+      "title_en": "9 Air check-in and ticket help at Yichang airport",
+      "summary_zh": "九元航空宜昌分站列T2航站楼3、4号值机柜台，未设国内国际票台。国内航班起飞前40分钟停止办理登机牌。",
+      "summary_en": "9 Air lists counters 3 and 4 in T2 for check-in, with no domestic or international ticket desk listed at Yichang. Domestic boarding pass issuance closes 40 minutes before departure.",
+      "applicability": {
+        "who": "九元航空旅客",
+        "when": "宜昌三峡机场九元航空值机柜台能补票吗",
+        "conditions": [
+          "九元航空宜昌分站列T2航站楼3、4号值机柜台，未设国内国际票台"
+        ],
+        "limitations": [
+          "值机柜台不是票台，不保证当场改票或其他航司适用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "需要改票先通过航司官方渠道确认",
+        "按当日航显寻找值机柜台并提前到达"
+      ],
+      "actionable_steps_en": [
+        "Contact the airline about ticket changes first",
+        "Use the departure display and arrive early for check-in"
+      ],
+      "pitfalls_or_warnings": [
+        "值机柜台不是票台，不保证当场改票或其他航司适用"
+      ],
+      "structured_facts": {
+        "scope": "九元航空宜昌分站列T2航站楼3、4号值机柜台，未设国内国际票台",
+        "rule": "国内航班起飞前40分钟停止办理登机牌",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.9air.com/cmsProvider/dblm/khfw/lxwm.htm",
+          "publisher": "九元航空",
+          "tier": "S1",
+          "excerpt": "九元航空宜昌分站列T2航站楼3、4号值机柜台，未设国内国际票台。国内航班起飞前40分钟停止办理登机牌。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "九元航空",
+        "宜昌三峡机场",
+        "T2"
+      ]
+    }
+  ]
+}

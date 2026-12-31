@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave234-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s234.transport.intercity-card",
+      "domain": "transport",
+      "subtopic": "dongguan_intercity_card",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "道滘坐城际可用护照绑定实体票卡吗",
+      "title_en": "Intercity physical card registration",
+      "summary_zh": "东莞2024年通车前指南列莞惠城际车站自助客服中心可凭本人护照实名验证后绑定实体票卡。广州地铁应用另有城际乘车码。",
+      "summary_en": "A May 2024 Dongguan guide lists passport verification at self-service centres on the Guanghui intercity line before linking a physical card. The Guangzhou Metro app offers a separate intercity code.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "莞惠城际公交化支付"
+        ],
+        "limitations": [
+          "不保证设备读取或所有卡兼容"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核自助客服可受理证件及卡种。"
+      ],
+      "actionable_steps_en": [
+        "Check eligible documents and cards at the service center."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证设备读取或所有卡兼容"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "莞惠城际公交化支付",
+        "details": [
+          "莞惠城际车站自助客服中心列本人护照",
+          "实名验证后绑定实体票卡，具体卡种及设备另核"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.dg.gov.cn/daojiao/jjd40/tpxw/content/post_4206078.html",
+          "publisher": "东莞市人民政府",
+          "tier": "S1",
+          "excerpt": "东莞2024年通车前指南列莞惠城际车站自助客服中心可凭本人护照实名验证后绑定实体票卡。广州地铁应用另有城际乘车码。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "道滘坐城际可用护照绑定实体票卡吗",
+        "Intercity physical card registration"
+      ]
+    },
+    {
+      "id": "cdx_s234.transport.xinglong-route",
+      "domain": "transport",
+      "subtopic": "dongguan_xinglong_route",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "厚德站到道滘明瓒艺术馆",
+      "title_en": "Houde station to Mingzan Art Gallery",
+      "summary_zh": "道滘2026年6月介绍从地铁1号线厚德站B口转道滘文旅专线1号线，在兴隆街站下车步行约200米。",
+      "summary_en": "The June 2026 guide suggests taking Daojiao tourist route 1 from exit B of Houde metro station and walking about 200 m from Xinglong Street stop.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "前往明瓒艺术馆"
+        ],
+        "limitations": [
+          "不保证当前班次或首展还在"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前核实专线与展馆开放。"
+      ],
+      "actionable_steps_en": [
+        "Check current bus and gallery hours before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当前班次或首展还在"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "前往明瓒艺术馆",
+        "details": [
+          "厚德站B口接道滘文旅专线1号线",
+          "兴隆街下车步行"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.dg.gov.cn/daojiao/jjd40/czkx/content/post_4555582.html",
+          "publisher": "东莞市人民政府",
+          "tier": "S1",
+          "excerpt": "道滘2026年6月介绍从地铁1号线厚德站B口转道滘文旅专线1号线，在兴隆街站下车步行约200米。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "厚德站到道滘明瓒艺术馆",
+        "Houde station to Mingzan Art Gallery"
+      ]
+    }
+  ]
+}

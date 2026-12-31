@@ -1,0 +1,753 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave30-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r31.services_channels.sg-id",
+      "domain": "services_channels",
+      "subtopic": "身份证遗失",
+      "tags": [
+        "身份证遗失",
+        "新加坡公民",
+        "NRIC"
+      ],
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都丢了新加坡身份证能在领馆补吗",
+      "title_en": "Lost Singapore NRIC in Chengdu",
+      "summary_zh": "在中国遗失新加坡NRIC，先报警，回新加坡后告知ICA。",
+      "summary_en": "Report a lost Singapore NRIC to police in China and inform ICA on return.",
+      "applicability": {
+        "who": "新加坡公民",
+        "when": "成都丢了新加坡身份证能在领馆补吗",
+        "conditions": [
+          "在中国遗失新加坡NRIC，先报警，回新加坡后告知ICA。"
+        ],
+        "limitations": [
+          "仅NRIC，护照流程另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "补卡要本人前往ICA办公室。",
+        "「我丢的是身份证，怎样取得报警记录？」"
+      ],
+      "actionable_steps_en": [
+        "Apply for replacement in person at ICA.",
+        "“How can I obtain a police report for my ID?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅NRIC，护照流程另查。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "在华报警回国告知ICA",
+        "procedure": "本人到ICA补卡"
+      },
+      "sources": [
+        {
+          "url": "https://chengdu.mfa.gov.sg/consular-services/replacement-of-lost-nric/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "报失后回国通知ICA，本人现场申请补卡。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r31.services_channels.sg-witness",
+      "domain": "services_channels",
+      "subtopic": "签字见证",
+      "tags": [
+        "签字见证",
+        "新加坡文件持有人",
+        "公积金"
+      ],
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都领事见证可提前签字吗",
+      "title_en": "Signature witnessing at Singapore's Chengdu office",
+      "summary_zh": "需领事见证的文件至少提前一个工作日预约，成功后工作人员电话通知。",
+      "summary_en": "Book at least one working day ahead and wait for confirmation by phone.",
+      "applicability": {
+        "who": "新加坡文件持有人",
+        "when": "成都领事见证可提前签字吗",
+        "conditions": [
+          "需领事见证的文件至少提前一个工作日预约，成功后工作人员电话通知。"
+        ],
+        "limitations": [
+          "已签文件不能按此方式见证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带护照或身份证原件和完整未签文件，在官员面前签字。",
+        "「这份文件要当面签吗？」"
+      ],
+      "actionable_steps_en": [
+        "Bring original passport or ID and the complete unsigned document. Sign before the officer.",
+        "“Should I sign here?”"
+      ],
+      "pitfalls_or_warnings": [
+        "已签文件不能按此方式见证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "至少提前一工作日预约",
+        "procedure": "原件核验，不能预签"
+      },
+      "sources": [
+        {
+          "url": "https://chengdu.mfa.gov.sg/consular-services/notarial-services/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "至少提前一个工作日预约，原件核身，勿预签。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r31.services_channels.sg-damage",
+      "domain": "services_channels",
+      "subtopic": "损坏护照",
+      "tags": [
+        "损坏护照",
+        "新加坡公民",
+        "ICA"
+      ],
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新加坡护照损毁后成都取件",
+      "title_en": "Collecting a replacement after passport damage in Chengdu",
+      "summary_zh": "向ICA网上报损后该护照不能再用，按需要申请新证或DOI。",
+      "summary_en": "Report damage online to ICA. The passport then becomes unusable. Apply for replacement or DOI as needed.",
+      "applicability": {
+        "who": "新加坡公民",
+        "when": "新加坡护照损毁后成都取件",
+        "conditions": [
+          "向ICA网上报损后该护照不能再用，按需要申请新证或DOI。"
+        ],
+        "limitations": [
+          "不承诺发证或出境。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先联系当地出入境管理部门或最近出境口岸人员评估证件。按需在ICA申请新护照或身份证明文件（DOI）并缴费。",
+        "获批并收到领馆通知后预约，带损坏护照及身份证明本人领取。",
+        "「我收到通知了，请确认预约时间。」"
+      ],
+      "actionable_steps_en": [
+        "First ask local exit-entry officers or the nearest port to assess the passport. Apply and pay online through ICA for a new passport or Document of Identity (DOI) as needed.",
+        "After approval and notice book collection and bring the damaged passport and ID in person.",
+        "“Can you confirm my appointment?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺发证或出境。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "报损后不能使用",
+        "procedure": "获通知预约本人带旧证及身份证明"
+      },
+      "sources": [
+        {
+          "url": "https://chengdu.mfa.gov.sg/consular-services/replacement-of-a-damaged-singapore-passport/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "报损后证件失效，获批通知后预约本人带损坏护照和身份文件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r31.services_channels.sg-lost",
+      "domain": "services_channels",
+      "subtopic": "领证材料",
+      "tags": [
+        "领证材料",
+        "新加坡公民",
+        "DOI"
+      ],
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都新加坡护照报失后的领件材料",
+      "title_en": "Collection papers for a lost Singapore passport",
+      "summary_zh": "新加坡驻成都总领馆指引要求向ICA报失及申请，并向当地公安和出入境部门报失，索取遗失证明。",
+      "summary_en": "Report to ICA and apply. Report to local police and exit-entry authorities and obtain loss confirmation.",
+      "applicability": {
+        "who": "新加坡公民",
+        "when": "成都新加坡护照报失后的领件材料",
+        "conditions": [
+          "新加坡驻成都总领馆指引要求向ICA报失及申请，并向当地公安和出入境部门报失，索取遗失证明。"
+        ],
+        "limitations": [
+          "不将报失等同获批，预约另问。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "获批通知后带双方报告、NRIC本人到馆领证。",
+        "取得护照遗失证明后30日内，持新护照或DOI向出入境管理部门申请出境许可，离境前办妥。",
+        "「请确认我需要带的两份报告。」"
+      ],
+      "actionable_steps_en": [
+        "After notice collect in person with both reports and NRIC.",
+        "Within 30 days of obtaining the loss confirmation, take the replacement passport or DOI to the exit-entry authority and obtain an exit permit before departure.",
+        "“Which reports must I bring?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不将报失等同获批，预约另问。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "公安和出入境报告及NRIC",
+        "procedure": "获通知本人领"
+      },
+      "sources": [
+        {
+          "url": "https://chengdu.mfa.gov.sg/consular-services/replacement-of-a-lost-singapore-passport/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "本地公安及出入境报告、NRIC，本人领证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r31.services_channels.sg-port",
+      "domain": "services_channels",
+      "subtopic": "离境核实",
+      "tags": [
+        "离境核实",
+        "新加坡公民",
+        "出入境"
+      ],
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都换损坏护照后从外地离境问谁",
+      "title_en": "Checking the final port after replacing a damaged passport",
+      "summary_zh": "成都领馆指引要求因损坏换证者向最终出境口岸当地出入境管理机关确认是否需要出境许可。",
+      "summary_en": "After replacing a damaged passport ask exit-entry authorities at the final port whether an exit permit is needed.",
+      "applicability": {
+        "who": "新加坡公民",
+        "when": "成都换损坏护照后从外地离境问谁",
+        "conditions": [
+          "成都领馆指引要求因损坏换证者向最终出境口岸当地出入境管理机关确认是否需要出境许可。"
+        ],
+        "limitations": [
+          "区别遗失，不能断言免办。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如需许可，领馆指引要求在30日内携新护照或DOI向出入境管理部门申请。请核实起算日及住宿登记证明要求。",
+        "「我将从另一座城市离境，还要办许可吗？」"
+      ],
+      "actionable_steps_en": [
+        "If required, bring the replacement passport or DOI to the exit-entry authority within 30 days to apply. Confirm when the period starts and whether accommodation registration evidence is needed.",
+        "“Do I need an exit permit at this port?”"
+      ],
+      "pitfalls_or_warnings": [
+        "区别遗失，不能断言免办。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "最终口岸当地出入境确认",
+        "procedure": "可能需住宿登记证明"
+      },
+      "sources": [
+        {
+          "url": "https://chengdu.mfa.gov.sg/consular-services/replacement-of-a-damaged-singapore-passport/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "损坏补证后向最终出境口岸当地出入境确认是否需许可。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r31.services_channels.sg-hours",
+      "domain": "services_channels",
+      "subtopic": "办公联络",
+      "tags": [
+        "办公联络",
+        "新加坡公民",
+        "领事咨询"
+      ],
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都新加坡领馆午间普通咨询",
+      "title_en": "Routine enquiries at Singapore's Chengdu mission",
+      "summary_zh": "成都馆公布周一至周五8:30–12:00和13:00–17:00，普通咨询可用办公邮箱singcg_cgu@mfa.sg。",
+      "summary_en": "Chengdu lists Monday to Friday 08:30–12:00 and 13:00–17:00. Use singcg_cgu@mfa.sg for routine enquiries.",
+      "applicability": {
+        "who": "新加坡公民",
+        "when": "成都新加坡领馆午间普通咨询",
+        "conditions": [
+          "成都馆公布周一至周五8:30–12:00和13:00–17:00，普通咨询可用办公邮箱singcg_cgu@mfa.sg。"
+        ],
+        "limitations": [
+          "办公时间不保证接待或即时回信。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "午间先发邮件，勿占用应急电话。",
+        "「请确认下次可预约的时间。」"
+      ],
+      "actionable_steps_en": [
+        "Email during lunch rather than using the emergency number.",
+        "“When is your next appointment?”"
+      ],
+      "pitfalls_or_warnings": [
+        "办公时间不保证接待或即时回信。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "午休12至13时",
+        "procedure": "普通咨询可发办公邮箱，非应急电话"
+      },
+      "sources": [
+        {
+          "url": "https://chengdu.mfa.gov.sg/cn/contact-details-of-missions-in-china-cn/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "成都办公时段和邮箱。"
+        },
+        {
+          "url": "https://chengdu.mfa.gov.sg/consular-services/",
+          "publisher": "新加坡驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "紧急电话不答普通问询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r31.services_channels.uk-region",
+      "domain": "services_channels",
+      "subtopic": "领事辖区",
+      "tags": [
+        "领事辖区",
+        "英国公民",
+        "驻重庆总领馆"
+      ],
+      "cities": [
+        "kunming",
+        "guiyang",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "英国旅客在云南应找哪个领事机构",
+      "title_en": "British consular support in Yunnan",
+      "summary_zh": "英国驻重庆总领馆明确，四川、云南、贵州的英国公民领事协助由北京使馆提供。",
+      "summary_en": "The UK directs British nationals in Sichuan, Yunnan and Guizhou to the embassy in Beijing for consular assistance.",
+      "applicability": {
+        "who": "英国公民",
+        "when": "英国旅客在云南应找哪个领事机构",
+        "conditions": [
+          "英国驻重庆总领馆明确，四川、云南、贵州的英国公民领事协助由北京使馆提供。"
+        ],
+        "limitations": [
+          "仅指领事协助，不推断现场受理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从英方驻重庆页面转北京使馆入口联系。",
+        "「我在昆明，需要领事帮助。」"
+      ],
+      "actionable_steps_en": [
+        "Follow the Beijing embassy link from the Chongqing page.",
+        "“I need consular help in Kunming.”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅指领事协助，不推断现场受理。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "云南归北京使馆领事协助",
+        "procedure": "四川贵州同样，按英方入口联系"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/world/organisations/british-consulate-general-chongqing",
+          "publisher": "英国驻重庆总领事馆",
+          "tier": "S1",
+          "excerpt": "四川云南贵州领事协助由北京使馆提供。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r31.services_channels.uk-psb",
+      "domain": "services_channels",
+      "subtopic": "紧急旅行证",
+      "tags": [
+        "紧急旅行证",
+        "英国公民",
+        "ETD"
+      ],
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "重庆公安留存英国护照时能申请ETD吗",
+      "title_en": "UK emergency travel documents during a residence renewal",
+      "summary_zh": "英国驻重庆总领馆不为续中国居留许可签发ETD，也不因护照正在公安办理续期而签发。",
+      "summary_en": "The British consulate excludes residence renewal and cases where police hold the passport for renewal.",
+      "applicability": {
+        "who": "英国公民",
+        "when": "重庆公安留存英国护照时能申请ETD吗",
+        "conditions": [
+          "英国驻重庆总领馆不为续中国居留许可签发ETD，也不因护照正在公安办理续期而签发。"
+        ],
+        "limitations": [
+          "不能将申请回执当旅行证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问受理机关何时可取原护照，再核行程。",
+        "「护照什么时候能取回？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the receiving office about collection before changing travel.",
+        "“When can I collect my passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能将申请回执当旅行证件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "续居留不签ETD",
+        "procedure": "护照在公安续居留也不符合该用途"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/world/organisations/british-consulate-general-chongqing",
+          "publisher": "英国驻重庆总领事馆",
+          "tier": "S1",
+          "excerpt": "护照在公安续居留时不能因此申请ETD。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r31.services_channels.uk-notary",
+      "domain": "services_channels",
+      "subtopic": "公证咨询",
+      "tags": [
+        "公证咨询",
+        "英国公民",
+        "文书服务"
+      ],
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "英国驻重庆领馆能办文件公证吗",
+      "title_en": "UK notarial services outside Chongqing",
+      "summary_zh": "英方列公证和文书服务地点为北京使馆及广州、上海总领馆。",
+      "summary_en": "UK notarial and documentary services are listed in Beijing, Guangzhou and Shanghai.",
+      "applicability": {
+        "who": "英国公民",
+        "when": "英国驻重庆领馆能办文件公证吗",
+        "conditions": [
+          "英方列公证和文书服务地点为北京使馆及广州、上海总领馆。"
+        ],
+        "limitations": [
+          "重庆未列此服务，不保证个案可办。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核具体业务，公众到访须预约。",
+        "「我需要为这份文件预约哪项服务？」"
+      ],
+      "actionable_steps_en": [
+        "Check the specific service and make an appointment before visiting.",
+        "“Which service should I book?”"
+      ],
+      "pitfalls_or_warnings": [
+        "重庆未列此服务，不保证个案可办。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "北京广州上海列文书服务",
+        "procedure": "到访先预约"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/world/organisations/british-consulate-general-chongqing",
+          "publisher": "英国驻重庆总领事馆",
+          "tier": "S1",
+          "excerpt": "公证及文书服务列北京广州上海，访问需预约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r31.services_channels.ca-pass",
+      "domain": "services_channels",
+      "subtopic": "护照申请",
+      "tags": [
+        "护照申请",
+        "加拿大公民",
+        "加拿大驻重庆总领馆"
+      ],
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "加拿大驻重庆总领馆办公时间能交护照申请吗",
+      "title_en": "Canadian passport applications in Chongqing",
+      "summary_zh": "加拿大驻重庆总领馆明确不受理护照申请，须转向驻华大使馆北京渠道。北京使馆列紧急领事协助全天提供。",
+      "summary_en": "The Canadian consulate in Chongqing does not accept passport applications. Consult the embassy in Beijing. The embassy lists emergency consular assistance around the clock.",
+      "applicability": {
+        "who": "加拿大公民",
+        "when": "加拿大驻重庆总领馆办公时间能交护照申请吗",
+        "conditions": [
+          "加拿大护照申请与紧急领事协助分别核实"
+        ],
+        "limitations": [
+          "不保证当天收件或发证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "紧急协助全天，普通申领按北京入口。",
+        "「我需要确认护照申请递交方式。」"
+      ],
+      "actionable_steps_en": [
+        "Emergency assistance is available around the clock. Check the Beijing route for routine applications.",
+        "“How should I submit my application?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当天收件或发证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "重庆不受理护照申请，转北京",
+        "procedure": "北京使馆列全天紧急领事协助"
+      },
+      "sources": [
+        {
+          "url": "https://www.international.gc.ca/country-pays/china-chine/chongqing-info.aspx?lang=eng",
+          "publisher": "加拿大驻重庆总领事馆",
+          "tier": "S1",
+          "excerpt": "重庆不接受护照申请，转北京。"
+        },
+        {
+          "url": "https://www.international.gc.ca/country-pays/china-chine/beijing.aspx?lang=eng",
+          "publisher": "加拿大驻华大使馆",
+          "excerpt": "使馆列全天紧急领事协助。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r31.services_channels.ca-notary",
+      "domain": "services_channels",
+      "subtopic": "文书受理",
+      "tags": [
+        "文书受理",
+        "加拿大公民",
+        "公证",
+        "公民身份"
+      ],
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "加拿大驻重庆公证和公民身份申请转哪里",
+      "title_en": "Canadian notarial and citizenship services in Chongqing",
+      "summary_zh": "加拿大驻重庆总领馆不提供公证，也不收公民身份申请。",
+      "summary_en": "Canada's Chongqing mission offers neither notarial services nor citizenship application intake.",
+      "applicability": {
+        "who": "加拿大公民",
+        "when": "加拿大驻重庆公证和公民身份申请转哪里",
+        "conditions": [
+          "加拿大驻重庆总领馆不提供公证，也不收公民身份申请。"
+        ],
+        "limitations": [
+          "不推定北京可同时办妥。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "两项都先咨询北京使馆，分别核对服务条件。",
+        "「请问这两项需要分别预约吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask Beijing about requirements for each.",
+        "“Do these need separate appointments?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定北京可同时办妥。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "重庆不提供公证也不收公民身份申请",
+        "procedure": "两项均转北京咨询"
+      },
+      "sources": [
+        {
+          "url": "https://www.international.gc.ca/country-pays/china-chine/chongqing-info.aspx?lang=eng",
+          "publisher": "加拿大驻重庆总领事馆",
+          "tier": "S1",
+          "excerpt": "重庆不提供公证且不收公民身份申请，两者指向北京。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r31.services_channels.yn-joint",
+      "domain": "services_channels",
+      "subtopic": "材料联办",
+      "tags": [
+        "材料联办",
+        "云南文书申请人",
+        "外事便民服务中心"
+      ],
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "昆明外事便民中心可否同办涉外公证和认证",
+      "title_en": "Combined document enquiries in Kunming",
+      "summary_zh": "云南外事便民服务中心设涉外公证与领事认证联办，地方外办限本辖区文书。",
+      "summary_en": "The Yunnan centre coordinates foreign-related notarisation and legalization for local documents.",
+      "applicability": {
+        "who": "云南文书申请人",
+        "when": "昆明外事便民中心可否同办涉外公证和认证",
+        "conditions": [
+          "云南外事便民服务中心设涉外公证与领事认证联办，地方外办限本辖区文书。"
+        ],
+        "limitations": [
+          "未确认具体项目、语言、时限或外省文书资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先说明签发地和使用地，问是否需附加证明书。",
+        "「这份云南文书可以联办吗？」"
+      ],
+      "actionable_steps_en": [
+        "Give the issuing location and destination. Ask whether an apostille applies.",
+        "“Can these steps be combined for my document?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认具体项目、语言、时限或外省文书资格。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "中心有公证与认证联办",
+        "procedure": "核实签发地和使用国"
+      },
+      "sources": [
+        {
+          "url": "https://www.dhlc.gov.cn/sfj/Web/_F0_0_6COGYD5O5E733FF07AF34C83B0.htm",
+          "publisher": "陇川县人民政府",
+          "tier": "S1",
+          "excerpt": "中心联办公证和领事认证。"
+        },
+        {
+          "url": "https://cs.mfa.gov.cn/lh/lsrz_149494/zzg/",
+          "publisher": "中国领事服务网",
+          "tier": "S1",
+          "excerpt": "地方外办限本辖区文书，目的地影响手续。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

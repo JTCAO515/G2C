@@ -7,12 +7,52 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/services-and-channels.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
-- **Domain SHA-256**: `0ef5f9429a7439311018e49a860daf0fb02c7e34342ed55a40cf8bc1e902e489`
-- **Entries**: 335 (21 packs · 319 official_fact · 16 community_experience · S1=319, S2=0, S3=16)
+- **Corpus SHA-256**: `907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2`
+- **Domain SHA-256**: `7e90461ce22f21426bc30c6bfce7847df365e04d4d262d9e2192edacabd88c04`
+- **Entries**: 522 (53 packs · 506 official_fact · 16 community_experience · S1=506, S2=0, S3=16)
 - **Latest checked**: 2026-12-30
 
-## Entries (335)
+## Entries (522)
+
+### Shenzhen Airport Zhongshan City Terminal — Advance check-in and through-checked bags (深圳机场中山航空港｜提前值机与行李直挂)
+- **ID**: `cdx_a227.services_channels.expo-check-in` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhongshan
+- **Summary (EN)**: Shenzhen Airport lists check-in and through baggage service at Zhongshan City Terminal. Confirm eligibility for your airline, flight and baggage before leaving. The directory places it in the Zhongshan Expo Center exhibition hall on Bo’ai Sixth Road, with listed service hours of 04:00–21:00.
+- **Summary (ZH)**: 深圳机场介绍中山航空港可办理值机和行李直挂。出门前按实际航司、航班和行李类型核实。核对地点为博爱六路中山博览中心综合展厅，目录列服务时间04:00至21:00。
+- **Actionable steps**:
+  - Shenzhen Airport lists check-in and through baggage service at Zhongshan City Terminal. Confirm eligibility for your airline, flight and baggage before leaving.
+  - The directory places it in the Zhongshan Expo Center exhibition hall on Bo’ai Sixth Road, with listed service hours of 04:00–21:00.
+- **Pitfalls / warnings**:
+  - 服务时段不等于值机截办或班车发车时刻，未证所有航司或行李可用。
+- **Sources**:
+  - [S1] 深圳宝安国际机场: https://www.szairport.com/szairport/kgxw/202508/41df36c4449d48c1a236914e089a03f8.shtml
+  - [S1] 深圳宝安国际机场: https://www.szairport.com/szairport/hjl/202008/50ba26aa33c2451499fc5433d031af88.shtml
+
+### Zhongshan Port City Terminal — Which terminal is listed as suspended? (中山港码头候机楼｜候机楼暂停营业的范围)
+- **ID**: `cdx_a227.services_channels.port-terminal-paused` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhongshan
+- **Summary (EN)**: Shenzhen Airport marks the city terminal in Zhongshan Port’s domestic ferry waiting hall in Torch Development Zone as suspended. Do not rely on the listed hours alone. Check its current status and consider another location such as the Expo Center terminal.
+- **Summary (ZH)**: 深圳机场目录将火炬开发区中港客运码头国内候船大厅的中山港码头候机楼标为暂停营业。不要仅凭一旁列出的服务时间前往。先核当日状态，再查中山博览中心航空港等其他点位。
+- **Actionable steps**:
+  - Shenzhen Airport marks the city terminal in Zhongshan Port’s domestic ferry waiting hall in Torch Development Zone as suspended.
+  - Do not rely on the listed hours alone. Check its current status and consider another location such as the Expo Center terminal.
+- **Pitfalls / warnings**:
+  - 只指该城市候机楼，不能据此判断船班或新客运口岸状态。
+- **Sources**:
+  - [S1] 深圳宝安国际机场: https://www.szairport.com/szairport/hjl/202008/50ba26aa33c2451499fc5433d031af88.shtml
+
+### Zhongshan Shiqi City Terminal — Shiqi or the west district terminal? (中山石岐候机楼｜石岐候机楼和西区候机楼)
+- **ID**: `cdx_a227.services_channels.shiqi-directions` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhongshan
+- **Summary (EN)**: Shiqi City Terminal is on the first floor of Qinglü Building, 3 Qiguan West Road, East District. Listed service hours are 08:00–19:30. The other Zhongshan terminal is at 6 Cuifeng Road in West District, listed as 06:50–15:00. Give the driver the full address.
+- **Summary (ZH)**: 石岐候机楼在东区岐关西路3号青旅大厦一楼，目录服务时段为08:00至19:30。西区翠峰路6号是另一处中山候机楼，表列06:50至15:00。约车时报完整地址。
+- **Actionable steps**:
+  - Shiqi City Terminal is on the first floor of Qinglü Building, 3 Qiguan West Road, East District. Listed service hours are 08:00–19:30.
+  - The other Zhongshan terminal is at 6 Cuifeng Road in West District, listed as 06:50–15:00. Give the driver the full address.
+- **Pitfalls / warnings**:
+  - 两处为深圳机场城市候机楼，时段只指服务时间，未核实具体航司值机权限。
+- **Sources**:
+  - [S1] 深圳宝安国际机场: https://www.szairport.com/szairport/hjl/202008/50ba26aa33c2451499fc5433d031af88.shtml
 
 ### Starbucks Delivers China · Wrong hotel address or contact number (星巴克中国专星送｜专星送酒店地址或联系电话填错了)
 - **ID**: `cdx_f11.services_channels.delivers-hotel-phone` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
@@ -224,6 +264,358 @@
   - 确认酒店规定再写交接点，不随意填写他人号码或公开房号。
 - **Sources**:
   - [S1] 上海市政府英文网站: https://english.shanghai.gov.cn/en-Individuals-MobileandInternet-Popularapps/20260826/bcc05ccb6de7460e89dc3294b5fbb755.html
+
+### Zhoushan seaport · Crew arrival card (舟山海港｜外籍船员入境卡打印)
+- **ID**: `cdx_f224.services_channels.crew-arrival` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhoushan
+- **Summary (EN)**: A report from April 2025 describes foreign crew members submitting arrival details by QR code or mini program and printing the card at the border inspection counter in Zhoushan’s government service centre. Printing the card does not grant entry.
+- **Summary (ZH)**: 舟山海港2025年4月报道介绍外籍船员可先扫码或用小程序填报，在舟山市政务服务中心边检窗口用自助终端打印入境登记卡。打印不代表已获准入境。
+- **Actionable steps**:
+  - Where can foreign crew print the arrival card?
+  - The report concerns foreign crew at the seaport. Ask separately about passenger or airport procedures.
+- **Pitfalls / warnings**:
+  - 2025年4月报道限海港外籍船员，客船游客及机场另核。
+- **Sources**:
+  - [S1] 平安浙江网: https://www.pazjw.gov.cn/gongchuangpingan/202504/t20250403_30917997.shtml
+
+### Zhoushan Integrity Exhibition Hall · Visitor enquiries (舟山市清廉教育馆｜找展馆咨询处)
+- **ID**: `cdx_f224.services_channels.lincheng-hall` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhoushan
+- **Summary (EN)**: The Zhoushan Integrity Exhibition Hall is at 11 Zhongwan Road in Lincheng. The directory lists weekday mornings from 8:30 am to noon, with afternoon reopening at 2 pm in winter and 2:30 pm in summer.
+- **Summary (ZH)**: 舟山市清廉教育馆地址在临城街道中湾路11号。公开名录列周一至周五上午8:30至12时，冬令下午14时、夏令14:30开始。
+- **Actionable steps**:
+  - Do I need to book an individual visit?
+  - Show staff in Chinese: "个人参观需要提前约吗？"
+- **Pitfalls / warnings**:
+  - 所列时段限该馆，接待个人参观和节假日安排另核。
+- **Sources**:
+  - [S1] 浙江省纪委省监委: https://www.zjsjw.gov.cn/ljdt/zsp/202610/t20261027_7785624.shtml
+
+### Donghai Cloud Trail · Rest stops (东海云廊｜沿路找书吧和休息点)
+- **ID**: `cdx_f224.services_channels.yunlang-break` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhoushan
+- **Summary (EN)**: The forestry authority describes tea stops, reading spaces and viewpoints at selected points on Dinghai’s Donghai Cloud Trail.
+- **Summary (ZH)**: 国家林草局2026年5月介绍定海东海云廊，沿线部分节点设茶寮、书吧和观景平台。
+- **Actionable steps**:
+  - Is there a reading space near this section of the trail?
+  - Show staff in Chinese: "这段步道附近有书吧吗？"
+- **Pitfalls / warnings**:
+  - 未列每段服务和营业时段，先按所在步道核实最近休息点。
+- **Sources**:
+  - [S1] 国家林业和草原局: https://www.forestry.gov.cn/c/www/dfdt/671950.jhtml
+
+### Qiandongnan · Online panoramas (黔东南｜先在线看景区全景)
+- **ID**: `cdx_f225.services_channels.qiandongnan-vr` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kaili
+- **Summary (EN)**: Guizhou’s tourism department describes virtual panoramas of Qiandongnan attractions on the Yi Ma You Guizhou platform. Use them to preview sites before visiting.
+- **Summary (ZH)**: 贵州省文旅厅介绍黔东南景区VR全景应用，可在一码游贵州平台查看线上导览。适合出发前辨认景点。
+- **Actionable steps**:
+  - Is there an online panorama of this attraction?
+  - Show staff in Chinese: "这个景点有线上全景介绍吗？"
+- **Pitfalls / warnings**:
+  - 仅为数字导览服务，具体景区覆盖及语言须核实。
+- **Sources**:
+  - [S1] 文化和旅游部: https://www.mct.gov.cn/preview/whzx/qgwhxxlb/gz/202401/t20240125_950990.htm
+
+### Xijiang Miao Village · WeChat map and parking information (西江千户苗寨｜公众号地图与停车信息)
+- **ID**: `cdx_f225.services_channels.xijiang-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kaili
+- **Summary (EN)**: A 2022 report describes the Xijiang Miao Village WeChat map and audio guide. It places availability figures for two car parks on the operations centre’s display. Check whether visitors can see these figures on their phones.
+- **Summary (ZH)**: 2022年报道列西江千户苗寨公众号地图、语音播报及景点介绍。两处停车场余位记录来自景区指挥中心大屏，游客能否手机查看须另核。
+- **Actionable steps**:
+  - Does this map offer English audio?
+  - The report does not confirm public access to parking counts or English audio. Check parking signs on arrival.
+- **Pitfalls / warnings**:
+  - 停车余位只在景区指挥中心大屏得到确认，公众是否可查及外语覆盖另核。
+- **Sources**:
+  - [S1] 铜仁市政府门户网: https://www.tongren.gov.cn/2022/0823/283908.shtml
+
+### Zhaoxing · Visitor centre for drivers (肇兴侗寨｜自驾到游客服务中心)
+- **ID**: `cdx_f225.services_channels.zhaoxing-parking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kaili
+- **Summary (EN)**: The 2024 Dong New Year guide directs drivers to the visitor centre at Zhaoxing Dong Village in Liping County. Park first, then go to the ticket hall. Check current arrangements for the shuttle into the village.
+- **Summary (ZH)**: 2024年侗年攻略建议自驾导航至黎平县肇兴侗寨游客服务中心，先停车再去售票大厅。入寨观光车另核。
+- **Actionable steps**:
+  - Are there spaces at the visitor centre car park?
+  - The directions come from a 2024 festival guide. Check current parking and access arrangements.
+- **Pitfalls / warnings**:
+  - 资料来自2024年活动交通介绍，仅作位置和服务线索，停车规则另核。
+- **Sources**:
+  - [S1] 玉屏县政府门户网: https://www.yp.gov.cn/contents/2024/11/29/receive-d1b8a74a-6c56-4310-950d-6c6eee767f65.html
+
+### Handan tours · Reporting forced purchases (邯郸旅游｜导游强制消费反馈)
+- **ID**: `cdx_f226.services_channels.guide-complaint` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: handan
+- **Summary (EN)**: Hebei’s March 2026 notice on guide misconduct and forced shopping lists a local service phone number for Handan at item 11. Check whether the reporting channel is still active.
+- **Summary (ZH)**: 河北文旅厅2026年3月专项公告列导游违规及强制消费服务电话。邯郸在附件第11项，当前受理时段及范围另核。
+- **Actionable steps**:
+  - Which office handles complaints about forced shopping?
+  - Check whether the special reporting channel is still accepting complaints and when it is staffed.
+- **Pitfalls / warnings**:
+  - 专项公告只作本地渠道线索，当前受理范围与时段另核。
+- **Sources**:
+  - [S1] 河北省文化和旅游厅: https://whly.hebei.gov.cn/c/2026-03-27/584763.html
+
+### Handan visitor guide · Maps and parking (自游邯郸｜查景区导览和车位)
+- **ID**: `cdx_f226.services_channels.handan-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: handan
+- **Summary (EN)**: The provincial tourism guide identifies the 自游邯郸 WeChat mini program for attraction guides, tourism updates and parking information.
+- **Summary (ZH)**: 河北文旅厅介绍自游邯郸微信小程序提供景区导览、文旅资讯及找车位服务，可在抵达前查目的地。
+- **Actionable steps**:
+  - Is there a Chinese map of this attraction?
+  - Show staff in Chinese: "这个景区有中文导览图吗？"
+- **Pitfalls / warnings**:
+  - 平台介绍未核实语言覆盖、每个车位的实时状态或支付方式。
+- **Sources**:
+  - [S1] 河北省文化和旅游厅: https://whly.hebei.gov.cn/c/2025-12-18/583578.html
+
+### Handan motorway services · Charging status (沿着高速看邯郸｜查服务区充电桩)
+- **ID**: `cdx_f226.services_channels.handan-road-help` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: handan
+- **Summary (EN)**: Search WeChat for 沿着高速看邯郸 or use the 畅游邯郸 menu in the Handan Expressway account. The travel services section lists service-area charger status.
+- **Summary (ZH)**: 2026年8月平台上线信息列微信小程序沿着高速看邯郸，亦可从邯郸高速公众号的畅游邯郸进入。出行服务列服务区充电桩状态查询。
+- **Actionable steps**:
+  - Are the chargers at this service area working now?
+  - Show staff in Chinese: "这个服务区的充电桩现在能用吗？"
+- **Pitfalls / warnings**:
+  - 状态供出发前参考，实际空位和兼容性另核。
+- **Sources**:
+  - [S1] 宣城市交通运输局: https://jtj.xuancheng.gov.cn/News/show/1726441.html
+
+### Hetan Village · Exhibits and viewing platform (何滩村｜找展馆与观景台)
+- **ID**: `cdx_f227.services_channels.hetan-view` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2026-12-31
+- **Cities**: zhongwei
+- **Summary (EN)**: The Hetan Village guide lists an exhibition space on old houses, a viewing platform and nature education facilities. Check access before visiting.
+- **Summary (ZH)**: 中卫何滩村乡村游介绍列老房子展馆、观景台及自然教育设施。想看当地农耕展示时可先问展馆当天开放情况。
+- **Actionable steps**:
+  - Is the old-house exhibition open today?
+  - Show staff in Chinese: "老房子展馆今天开放吗？"
+- **Pitfalls / warnings**:
+  - 限何滩村旅游介绍，讲解预约及收费未明确。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/csxz2022/ningxia/detail/1600.html
+
+### Zhongwei ticket promotion · Visitor channel (中卫票根活动｜外地游客兑换入口)
+- **ID**: `cdx_f227.services_channels.ticket-voucher` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2026-12-31
+- **Cities**: zhongwei
+- **Summary (EN)**: The 2026 Zhongwei promotion runs through 31 December 2026. In the WeChat mini program 畅游中卫丨票享全城, visitors can upload a train, flight or attraction ticket for verification. Local residents use a separate invoice option.
+- **Summary (ZH)**: 2026年“畅游中卫丨票享全城”活动公布至12月31日。外地游客在微信小程序的票根兑换专区选游客通道，上传火车票、机票或景区票等核验。居民发票条件不能套用游客。
+- **Actionable steps**:
+  - Can I use my train ticket in the visitor channel?
+  - The published campaign ends on 31 December 2026. Vouchers are personal and subject to verification.
+- **Pitfalls / warnings**:
+  - 活动公告列至2026年12月31日，限本人使用。请核实实际资格、余券和合作商户。
+- **Sources**:
+  - [S1] 商务部线上促消费活动资讯: https://dzswgf.mofcom.gov.cn/news/123/2026/5/1779074063761.html
+
+### Yellow River Lodgings · Rest stops (黄河宿集｜住宿区的休息设施)
+- **ID**: `cdx_f227.services_channels.yellow-river-stops` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2026-12-31
+- **Cities**: zhongwei
+- **Summary (EN)**: The tourism route lists a bookshop, gallery and café within the South Bank lodging area. Ask which facilities welcome non-guests before going.
+- **Summary (ZH)**: 文旅部中卫线路介绍列南岸半岛黄河宿集内有书店、美术馆、咖啡馆等配套。非住客前往前先确认哪些区域接待访客。
+- **Actionable steps**:
+  - Can I visit the café if I’m not staying here?
+  - Show staff in Chinese: "不住店可以去咖啡馆吗？"
+- **Pitfalls / warnings**:
+  - 仅核区域配套，未列非住客入内条件与营业时间。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/csxz2022/ningxia/detail/1600.html
+
+### Daxing McDonald’s · Domestic arrivals (北京大兴机场麦当劳｜国内到达大厅)
+- **ID**: `cdx_f238.services_channels.daxing-mcd` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: beijing
+- **Summary (EN)**: The 20 August 2025 airport dining guide lists a 24-hour McDonald’s on level 2 of domestic arrivals at Beijing Daxing. Check whether it is open when you arrive.
+- **Summary (ZH)**: 北京市重点站区管理委员会2025年8月20日餐饮表列大兴机场麦当劳在二层国内到达大厅，24小时营业。午夜到达时以现场营业情况为准。
+- **Actionable steps**:
+  - Is the McDonald’s in domestic arrivals on level 2 still open?
+  - Show staff in Chinese: "二层国内到达大厅的麦当劳还营业吗？"
+- **Pitfalls / warnings**:
+  - 按2025年8月餐饮表，临时变化和当前供餐另核。
+- **Sources**:
+  - [S1] 北京市重点站区管理委员会: https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcyd/202410/t20241012_3918059.html
+
+### Daxing · Master Kong beef noodles (北京大兴机场｜康师傅私房牛肉面)
+- **ID**: `cdx_f238.services_channels.daxing-noodles` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: beijing
+- **Summary (EN)**: The 20 August 2025 guide lists Master Kong beef noodles in level 1 international arrivals at Daxing, from 06:00 to 22:00. Check current hours at the airport.
+- **Summary (ZH)**: 大兴机场2025年8月20日餐饮表列康师傅私房牛肉面在一层国际到达大厅，营业时间06:00–22:00。到达后核对现场营业情况。
+- **Actionable steps**:
+  - Which way is Master Kong beef noodles on level 1?
+  - Show staff in Chinese: "康师傅私房牛肉面在一层哪个方向？"
+- **Pitfalls / warnings**:
+  - 仅核位置和时段，未核配料或最后点餐时刻。
+- **Sources**:
+  - [S1] 北京市重点站区管理委员会: https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcyd/202410/t20241012_3918059.html
+
+### Daxing Starbucks · Arrivals and check-in (北京大兴机场星巴克｜国际到达与值机分店)
+- **ID**: `cdx_f238.services_channels.daxing-starbucks-arrival` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: beijing
+- **Summary (EN)**: The 20 August 2025 guide lists Starbucks in level 1 international arrivals from 08:30 to 18:00 and in the level 4 check-in hall from 06:00 to 22:00. At 19:00, check the level 4 outlet before going.
+- **Summary (ZH)**: 大兴机场2025年8月20日餐饮表列一层国际到达大厅星巴克08:30–18:00，四层值机大厅星巴克06:00–22:00。19时到达应先核四层店是否仍营业。
+- **Actionable steps**:
+  - Is the Starbucks in the level 4 check-in hall open now?
+  - Show staff in Chinese: "四层值机大厅的星巴克现在营业吗？"
+- **Pitfalls / warnings**:
+  - 仅限大兴机场所列两点，按当日开放和航站楼通行指引选择。
+- **Sources**:
+  - [S1] 北京市重点站区管理委员会: https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcyd/202410/t20241012_3918059.html
+
+### Pudong Blue Frog · T1 and official (浦东机场蓝蛙｜T1与官方分店)
+- **ID**: `cdx_f239.services_channels.pudong-bluefrog` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shanghai
+- **Summary (EN)**: Both Pudong Blue Frog outlets are after security. In T1 international and Hong Kong, Macao and Taiwan departures, look for 1B-4 near gate 21. In official, look for S2B-24-2 near G152 on level 3 in the same departure category.
+- **Summary (ZH)**: 浦东机场两家蓝蛙均在安检后。T1国际及港澳台出发区的Blue Frog在21号口附近1B-4，官方三层蓝蛙在G152附近S2B-24-2。
+- **Actionable steps**:
+  - Which Blue Frog is near my gate?
+  - Show staff in Chinese: "我的登机口附近是哪家蓝蛙？"
+- **Pitfalls / warnings**:
+  - 按实际登机区域找店，不能推定能够跨楼或跨区域往返。
+- **Sources**:
+  - [S1] 上海机场集团: https://www.shairport.com/pudongairport1019/info_itemid_7722.html
+  - [S1] 上海机场集团: https://www.shairport.com/pudong/List/info_itemid_8120.html
+
+### Pudong Shihadian · Meeting before security (浦东机场食好点｜值机前会合)
+- **ID**: `cdx_f239.services_channels.pudong-g-food` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shanghai
+- **Summary (EN)**: Shihadian is listed as a Hong Kong-style restaurant before security in T1 near check-in zone G, unit 1A-22.
+- **Summary (ZH)**: 食好点在浦东T1出发公众区G值机区附近，编号1A-22。机场将其标为安检前的港式餐厅。
+- **Actionable steps**:
+  - Which side of check-in zone G is Shihadian on?
+  - Show staff in Chinese: "食好点在G值机区的哪一边？"
+- **Pitfalls / warnings**:
+  - 仅限该门店，安检后不能直接返回公众区就餐。
+- **Sources**:
+  - [S1] 上海机场集团: https://www.shairport.com/pudongairport1019/info_itemid_7901.html
+
+### Pudong Hepu · T1 domestic departures (浦东机场和普餐厅｜T1国内候机区)
+- **ID**: `cdx_f239.services_channels.pudong-hepu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shanghai
+- **Summary (EN)**: Hepu Restaurant is after security near gate 1 in T1 domestic departures, unit 1C-36. The airport lists coffee and light meals.
+- **Summary (ZH)**: 浦东机场和普餐厅在T1国内出发1号登机口附近1C-36，机场页列安检后，主营咖啡和简餐等。
+- **Actionable steps**:
+  - Is Hepu Restaurant in domestic departures?
+  - Show staff in Chinese: "和普餐厅是在国内出发区吗？"
+- **Pitfalls / warnings**:
+  - 仅限国内出发区，国际出发旅客另找所在区域门店。
+- **Sources**:
+  - [S1] 上海机场集团: https://www.shairport.com/pudongairport1019/info_itemid_4820.html
+
+### HKIA McDonald’s · Gate 11 or aisle F (香港机场麦当劳｜11号闸口与F段取餐)
+- **ID**: `cdx_f248.services_channels.mcd-gate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: HKIA lists mobile pre-ordering via My HKG or a phone browser. The Gate 11 outlet is airside on T1 L6. The outlet near check-in aisle F is landside on L8. Check the branch on your order.
+- **Summary (ZH)**: 机场列麦当劳及麦咖啡支持My HKG或手机浏览器预点餐。T1的11号闸口店在L6限制区，F段值机附近店在L8非限制区。按订单确认分店。
+- **Actionable steps**:
+  - Is this order for the Gate 11 outlet or the one near aisle F?
+  - Show staff in Chinese: "这张订单是11号闸口店还是F段值机店？"
+- **Pitfalls / warnings**:
+  - 营业时间不能替代订单取餐期限，未核实跨店取餐。
+- **Sources**:
+  - [S1] 香港机场管理局: https://www.hongkongairport.com/en/shop-dine/dining/mcdonalds
+
+### HKIA PUTIEN · North food court (香港机场莆田｜离境后北区美食广场)
+- **ID**: `cdx_f248.services_channels.putien-north` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: HKIA lists PUTIEN in the restricted North food court after departures on T1 L7. It shows 24-hour opening and pre-ordering via My HKG or a mobile browser. Check collection time before boarding.
+- **Summary (ZH)**: 香港机场莆田店列于T1离境后北区美食广场L7限制区，店页标24小时营业，列My HKG与手机浏览器预点餐。临近登机先确认订单取餐时间。
+- **Actionable steps**:
+  - Is this PUTIEN order for the north food court? When must I collect it?
+  - Show staff in Chinese: "请问莆田这张订单要去北区取吗？最晚几点取？"
+- **Pitfalls / warnings**:
+  - 未公布具体订单保留时限，不能凭营业时间判断可否迟取。
+- **Sources**:
+  - [S1] 香港机场管理局: https://www.hongkongairport.com/en/shop-dine/dining/putien
+
+### McDonald’s China · Immediate and scheduled orders (麦当劳中国｜实时单与预约单备餐)
+- **ID**: `cdx_f249.services_channels.mcd-prep` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Section 2.3 covers both pickup and McDelivery. For paid immediate orders, preparation starts when the restaurant accepts the order. Scheduled orders are prepared ahead of the selected time.
+- **Summary (ZH)**: 麦当劳中国官方平台条款2.3区分实时和预约。到店取餐和麦乐送实时单支付成功后，餐厅接单即制作。预约单在所选取餐时间前适时制作。
+- **Actionable steps**:
+  - Is this an immediate or scheduled order? Has preparation started?
+  - Show staff in Chinese: "我这单是实时还是预约？已经开始做了吗？"
+- **Pitfalls / warnings**:
+  - 未给统一提前分钟数，接单并开始配餐后不能再改餐厅、修改或取消订单。
+- **Sources**:
+  - [S1] 麦当劳中国: https://www.mcdonalds.com.cn/page/McDonalds-Internet-Site-Terms-and-Conditions/
+
+### McDonald’s China · Item sold out after acceptance (麦当劳中国｜接单后单品售罄)
+- **ID**: `cdx_f249.services_channels.mcd-stock` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Under section 2.6, if a purchased item sells out after acceptance, the restaurant cancels the whole order. Check the status before placing another order.
+- **Summary (ZH)**: 按官方平台条款2.6，门店接单后若所购商品售罄或缺货，餐厅将取消整笔订单。查看订单状态再决定是否重下。
+- **Actionable steps**:
+  - Has the whole order been cancelled? Do I need to order again?
+  - Show staff in Chinese: "这笔订单已经全部取消了吗？我需要重新下单吗？"
+- **Pitfalls / warnings**:
+  - 规则限官方平台订单，未说明具体退款到账时限。
+- **Sources**:
+  - [S1] 麦当劳中国: https://www.mcdonalds.com.cn/page/McDonalds-Internet-Site-Terms-and-Conditions/
+
+### Shenzhen One Avenue · Illustrated menu at 利宝阁 (深圳卓悦中心利宝阁｜图文菜单)
+- **ID**: `cdx_f253.services_channels.lei-garden-menu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenzhen
+- **Summary (EN)**: A June 2024 Futian report describes an illustrated Chinese–English menu at 利宝阁 in One Avenue. If your phone is unavailable, ask to see the illustrated menu.
+- **Summary (ZH)**: 福田区2024年6月走访记录称，卓悦中心利宝阁有中英文菜单和图片。手机无法使用时可先问店员能否出示图文菜单。
+- **Actionable steps**:
+  - May I see the illustrated Chinese–English menu?
+  - Show staff in Chinese: "可以给我看有图片的中英文菜单吗？"
+- **Pitfalls / warnings**:
+  - 报道未说明是否提供纸本、人工下单或英语值班服务。
+- **Sources**:
+  - [S1] 深圳市福田区政府: https://www.szft.gov.cn/ftxx/xwdt/ftdt/content/post_11338155.html
+
+### Shenzhen Link CentralWalk · Ordering at 珍禄·道地时粤 (深圳领展中心城珍禄·道地时粤｜英语点菜)
+- **ID**: `cdx_f253.services_channels.zhenlu-english` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenzhen
+- **Summary (EN)**: A June 2024 Futian report says 珍禄·道地时粤 at Link CentralWalk offered a Chinese–English menu and basic English training for servers. Ask whether someone on duty can help you order.
+- **Summary (ZH)**: 福田区2024年6月走访记录称，领展中心城珍禄·道地时粤提供中英文菜单，并给服务员做过基础英语培训。可先问当班员工能否帮忙点菜。
+- **Actionable steps**:
+  - Is there a server who can help me order in English now?
+  - Show staff in Chinese: "现在有可以用英语帮我点菜的服务员吗？"
+- **Pitfalls / warnings**:
+  - 培训记录不保证每个班次都能以英语沟通复杂饮食要求。
+- **Sources**:
+  - [S1] 深圳市福田区政府: https://www.szft.gov.cn/ftxx/xwdt/ftdt/content/post_11338155.html
+
+### Zibo Ceramics and Glass Museum: audio options without WeChat (淄博陶瓷琉璃博物馆｜没有微信能听讲解吗)
+- **ID**: `cdx_h227.services_channels.ceramics-audio` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zibo
+- **Summary (EN)**: Zibo’s public information page describes several free digital guides at its Ceramics and Glass Museum, including a WeChat mini-program, audio pens and self-service equipment.
+- **Summary (ZH)**: 淄博市公开介绍列该馆多种免费智慧讲解方式，包括微信小程序、智慧讲解笔和自助导览设备。
+- **Actionable steps**:
+  - If you do not use WeChat, ask staff about the audio pens or self-service equipment.
+  - Check languages and how to collect and return the device.
+- **Pitfalls / warnings**:
+  - 未确认当日余量和外语覆盖，免费导览不说明入馆预约或押金条件。
+- **Sources**:
+  - [S1] 淄博市政府公开信息: https://boftec.zibo.gov.cn/cec/news/detail?newsid=1099
+
+### Hezhou: asking for the exit-entry hall (贺州市｜出入境大厅地址怎样问)
+- **ID**: `cdx_h227.services_channels.hezhou-exit-entry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hezhou
+- **Summary (EN)**: The National Immigration Administration’s English directory places the Hezhou Public Security Bureau exit-entry hall at the administrative service centre on Hezhou Avenue in Babu District. The listing includes “No. 18”.
+- **Summary (ZH)**: 国家移民管理局英文办事目录将贺州市公安局出入境接待大厅列在八步区贺州大道的政务服务中心，地址栏写“ No. 18 ”。
+- **Actionable steps**:
+  - Show staff the name 贺州市公安局出入境接待大厅 and ask for the entrance to the administrative service centre.
+  - Confirm the service and appointment requirements first.
+- **Pitfalls / warnings**:
+  - 英文目录未说明18号是否指窗口或楼宇，不能据此指定楼层或保证办理。
+- **Sources**:
+  - [S1] 国家移民管理局: https://en.nia.gov.cn/n167/n262/index.html
+
+### Zibo: the municipal exit-entry hall on Xisi Road (淄博｜西四路的市级出入境接待大厅)
+- **ID**: `cdx_h227.services_channels.zibo-exit-entry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zibo
+- **Summary (EN)**: The National Immigration Administration lists the Zibo Public Security Bureau exit-entry hall at 119 Xisi Road, Zhangdian District.
+- **Summary (ZH)**: 国家移民管理局英文目录列淄博市公安局出入境接待大厅在张店区西四路119号。
+- **Actionable steps**:
+  - Confirm 119 Xisi Road in Zhangdian District, Zibo.
+  - Ask whether the hall handles your specific document issue and requires an appointment.
+- **Pitfalls / warnings**:
+  - 目录只确认市级大厅地址，未列所有业务、外语接待或具体服务窗口。
+- **Sources**:
+  - [S1] 国家移民管理局: https://en.nia.gov.cn/n167/n262/index.html
 
 ### Air China weather diversion and overnight arrangements (国航因天气备降，餐宿该找谁)
 - **ID**: `cdx_r.services_channels.ca-diversion-meals` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-12
@@ -630,11 +1022,11 @@
 ### Report a Citybus loss using the deck and seating area (香港城巴离车后报失，记得座位但没有车牌)
 - **ID**: `cdx_r10.services_channels.citybus-deck-report` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: hongkong
-- **Summary (EN)**: Citybus’s Report Lost form records route, direction, alighting stop, date, 24-hour time and the front, middle or rear of each deck. Enter accurate details and avoid guessing a registration. Submit one report per incident.
-- **Summary (ZH)**: 城巴 Report Lost 表单可描述路线、方向、下车站、日期、24小时制时间和楼层前中后位置。尽量填写准确，车号不确定时不要猜填。同一事件只交一次。
+- **Summary (EN)**: The Citybus Report Lost form asks for the date, 24-hour time, route, direction, stop, fleet or registration number and location. Describe the upper rear deck accurately without guessing a vehicle number. Submit only once per incident.
+- **Summary (ZH)**: 城巴Report Lost表单列日期、24小时制时间、路线、方向、下车站、车号或车牌及遗留位置。准确说明上层后排，车号不确定时不要猜填。同案只提交一次。
 - **Actionable steps**:
-  - Use the official form to select the deck area and item type and enter owner contact details.
-  - “I was at the back upstairs. I know the stop but not the plate. What other trip details can help?”
+  - Check the location options and describe the upper rear deck in the details.
+  - Use accurate contact information and explain if you do not know the vehicle number.
 - **Pitfalls / warnings**:
   - 未确认缺少车号时表单一定受理。信息不完整可能影响跟进。
 - **Sources**:
@@ -1309,6 +1701,98 @@
   - [S1] 国家移民管理局英文网: https://en.nia.gov.cn/n167/n262/index.html
   - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741542/c1598761/content.html
 
+### Frozen balances in Lushan City’s compensation scheme (庐山市畅心游显示金额后能否提现)
+- **ID**: `cdx_r227.services_channels.lushan-balance` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiujiang
+- **Summary (EN)**: An amount in the 畅心游 balance in 一机游庐山 may be provisionally frozen after initial review. You cannot withdraw frozen funds.
+- **Summary (ZH)**: 在“一机游庐山”畅心游的“我的余额”看到金额，可能只是初核后冻结的款项。冻结期间不能提现。
+- **Actionable steps**:
+  - Check your case status and wait for the authority’s findings and confirmed amount before checking whether funds are released.
+  - “My balance is frozen. Where can I see the decision?”
+- **Pitfalls / warnings**:
+  - 仅限庐山市试行机制，初核不保证结论或到账。
+- **Sources**:
+  - [S1] 庐山市人民政府办公室: https://www.lushan.gov.cn/zwgk_194695/zfxxgkzl_194696/fdzdgknr_194705/fgzc/wjk002/lfbf/202606/t20260630_7265697.html
+  - [S1] 庐山市人民政府: https://www.lushan.gov.cn/zwgk_194695/zfxxgkzl_194696/fdzdgknr_194705/fgzc/zcjd_194709/t_7267425.html
+
+### Two ways to submit a Lushan City tourism complaint (庐山市旅游消费纠纷的两种提交方式)
+- **ID**: `cdx_r227.services_channels.lushan-claims` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiujiang
+- **Summary (EN)**: For disputes in Lushan City, file under 畅心游 in the 一机游庐山 mini program or ask the government service hotline to screen the case for advance compensation.
+- **Summary (ZH)**: 庐山市内旅游消费纠纷可在“一机游庐山”小程序的“畅心游”实名提交，或请政务服务便民热线判断是否适用先行赔付。
+- **Actionable steps**:
+  - Keep your order and payment record. After referral with your consent, follow instructions to supply evidence.
+  - “I only have a foreign passport. How can I verify my identity for this complaint?”
+- **Pitfalls / warnings**:
+  - 2026年6月30日公布的试行办法列身份证号，未确认护照替代方式，不能推断转办免实名或必赔。
+- **Sources**:
+  - [S1] 庐山市人民政府办公室: https://www.lushan.gov.cn/zwgk_194695/zfxxgkzl_194696/fdzdgknr_194705/fgzc/wjk002/lfbf/202606/t20260630_7265697.html
+
+### Prior complaints on another platform in Lushan City (庐山市已在第三方平台投诉的先行赔付限制)
+- **ID**: `cdx_r227.services_channels.lushan-exclusion` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiujiang
+- **Summary (EN)**: Lushan City’s trial scheme excludes cases already reported on another third-party platform. Disclose the earlier complaint even if no refund has arrived.
+- **Summary (ZH)**: 庐山市旅游消费纠纷先行赔付试行办法排除已在其他第三方平台投诉的情形。即使尚未收到退款，也要说明已有投诉。
+- **Actionable steps**:
+  - Keep the original case record and ask the handling authority about ordinary complaints or other options.
+  - “I already complained through a third-party platform. What other options are available?”
+- **Pitfalls / warnings**:
+  - 仅限当地先行赔付机制，不否定其他救济渠道，不承诺结果。
+- **Sources**:
+  - [S1] 庐山市人民政府办公室: https://www.lushan.gov.cn/zwgk_194695/zfxxgkzl_194696/fdzdgknr_194705/fgzc/wjk002/lfbf/202606/t20260630_7265697.html
+
+### Finding the XR theatre at Shanhaiguan’s Great Wall museum (秦皇岛山海关中国长城博物馆的XR互动剧场)
+- **ID**: `cdx_r233.services_channels.great-wall-xr` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qinhuangdao
+- **Summary (EN)**: Hebei’s tourism department reported a wearable XR experience at the China Great Wall Museum in Shanhaiguan in December 2026.
+- **Summary (ZH)**: 河北省文旅厅2026年12月的介绍把佩戴设备的XR互动体验定位在山海关中国长城博物馆。
+- **Actionable steps**:
+  - Ask that museum about today’s sessions, charges and separate booking requirements.
+  - “Is the XR theatre running today? Does my regular museum booking cover it?”
+- **Pitfalls / warnings**:
+  - 未公布场次、收费和预约规则，也未说明秦皇岛博物馆有相同体验。
+- **Sources**:
+  - [S1] 河北省文化和旅游厅: https://whly.hebei.gov.cn/c/2026-12-18/587381.html
+
+### Shanhaiguan Old Town fair venues and programme (山海关古城年博会的会场与分阶段活动)
+- **ID**: `cdx_r233.services_channels.old-town-fair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qinhuangdao
+- **Summary (EN)**: The tourism ministry’s route guide lists First Pass Under Heaven Square and Sitiao Street as main venues for the Shanhaiguan Old Town fair. The market, temple fair and lantern festival are separate phases.
+- **Summary (ZH)**: 文旅部线路介绍将山海关古城年博会主会场列为天下第一关景区广场和古城四条大街，年货大集、民俗庙会和元宵灯会分阶段安排。
+- **Actionable steps**:
+  - Check this year’s programme for the venue and event on your date.
+  - “Is today the market or the lantern festival? Which entrance should I use?”
+- **Pitfalls / warnings**:
+  - 历史线路介绍未确认本届日期、每日节目、具体入口或票务。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/xcss2024_nlhwzzxc/hebei/detail/8118.html
+
+### Lockers at Zhanjiang’s China–Australia Friendship Garden (湛江中澳友谊花园临时储物柜)
+- **ID**: `cdx_r234.services_channels.garden-locker` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhanjiang
+- **Summary (EN)**: The Zhanjiang visitor centre inside China–Australia Friendship Garden has electronic lockers.
+- **Summary (ZH)**: 中澳友谊花园里的湛江市游客服务中心配有电子储物柜。
+- **Actionable steps**:
+  - Check compartment size, access and the collection deadline before storing anything.
+  - “Will this backpack fit? When do I need to collect it?”
+- **Pitfalls / warnings**:
+  - 未说明可放大件行李、可过夜、支付方式或身份证要求。
+- **Sources**:
+  - [S1] 湛江市人民政府门户网站: https://www.zhanjiang.gov.cn/bmsd/content/post_2134347.html
+
+### Umbrella rental at Zhanjiang’s visitor centre (湛江中澳友谊花园遇雨在哪里租借雨伞)
+- **ID**: `cdx_r234.services_channels.garden-umbrella` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhanjiang
+- **Summary (EN)**: The visitor centre inside China–Australia Friendship Garden in Zhanjiang has an umbrella rental point.
+- **Summary (ZH)**: 中澳友谊花园内的湛江市游客服务中心设雨伞租借点。
+- **Actionable steps**:
+  - Follow the signs and ask about availability, rental terms and where to return it.
+  - “Can I borrow an umbrella now? Where do I return it?”
+- **Pitfalls / warnings**:
+  - 仅确认租借点，不能承诺免费、免押金或异地归还。
+- **Sources**:
+  - [S1] 湛江市人民政府门户网站: https://www.zhanjiang.gov.cn/bmsd/content/post_2134347.html
+
 ### Finding the Airalo recovery option on the same handset (同一台手机误删Airalo后找不到重装按钮)
 - **ID**: `cdx_r24.services_channels.airalo-reinstall` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: nationwide
@@ -1806,6 +2290,162 @@
 - **Sources**:
   - [S1] 新加坡移民与关卡局: https://www.ica.gov.sg/information-and-e-services/identity-card-and-passport/singapore-passport/loss-damage-of-singapore-passport
 
+### SMS during emergency suspension in Beijing (北京电信紧急停机还能收验证码吗)
+- **ID**: `cdx_r28.services_channels.bj-sms` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Emergency suspension blocks SMS. Plan and some add-on charges continue.
+- **Summary (ZH)**: 北京电信紧急停机期间不能收发短信，套餐及部分增值业务仍收费。
+- **Actionable steps**:
+  - Ask a store about formal suspension or SIM replacement promptly.
+  - “Could you check my line status?”
+- **Pitfalls / warnings**:
+  - 仅指紧急停机，不推定所有保号产品相同。
+- **Sources**:
+  - [S1] 北京电信: https://bj.189.cn/iframe/business/lossReportDetail.action?bussinessName=GSJG&indexPage=INDEX2&internal_search=1
+
+### Reactivating a recovered Beijing Telecom phone (北京电信遗失后找回手机)
+- **ID**: `cdx_r28.services_channels.bj-stop` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Beijing Telecom's 10000 menu can suspend a line. For restoration ask an agent or visit a store with valid ID.
+- **Summary (ZH)**: 北京电信10000自助语音可紧急停机，复话需要人工协助或本人持有效证件到厅。
+- **Actionable steps**:
+  - Check status. The carrier allows up to 24 hours after processing.
+  - “Can you restore my recovered phone?”
+- **Pitfalls / warnings**:
+  - 护照适用网点需先核实。
+- **Sources**:
+  - [S1] 北京电信: https://bj.189.cn/iframe/business/lossReportDetail.action?bussinessName=GSJG&indexPage=INDEX2&internal_search=1
+
+### DOCOMO number retention after loss (DOCOMO换手机能否保留旧号码)
+- **ID**: `cdx_r28.services_channels.docomo-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The same number can resume on a new device. Base and option charges continue during suspension.
+- **Summary (ZH)**: 中断后恢复可保留旧号码，基本费和选项费在中断期间仍计收。
+- **Actionable steps**:
+  - Visit a DOCOMO store with the subscriber’s ID for a replacement UIM. The guide lists a tax-inclusive fee of JPY 4,950 billed the following month. Check separate guidance for ahamo.
+  - “Can I keep the number with a new SIM?”
+- **Pitfalls / warnings**:
+  - 不保证在华补发或远程办妥。
+- **Sources**:
+  - [S1] NTT DOCOMO: https://www.docomo.ne.jp/support/discontinuance/
+
+### Lost DOCOMO device without roaming (日本DOCOMO手机在华不能漫游还要停机吗)
+- **ID**: `cdx_r28.services_channels.docomo-roam` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: DOCOMO advises prompt suspension even if the phone cannot roam. Its UIM may work in another handset.
+- **Summary (ZH)**: 即使旧机在海外不能用，DOCOMO仍要求尽快联系停机，UIM可能被换到其他手机使用。
+- **Actionable steps**:
+  - Choose loss option 1 on the overseas hotline.
+  - “Please suspend my UIM.”
+- **Pitfalls / warnings**:
+  - 海外不支持おまかせロック及该运营商找机服务。
+- **Sources**:
+  - [S1] NTT DOCOMO: https://www.docomo.ne.jp/service/world/roaming/support/os_inquiry/?icid=CRP_SUP_inquiry_lost_to_CRP_SER_world_roaming_support_os_inquiry
+
+### Reporting an EE loss abroad (英国EE境外报失与补卡)
+- **ID**: `cdx_r28.services_channels.ee-loss` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Call EE abroad at +44 7953 966 150 around the clock at international rates.
+- **Summary (ZH)**: 英国EE境外报失全天可拨+44 7953 966 150，按国际通话计费。
+- **Actionable steps**:
+  - Ask about suspension and replacement. Delivery costs extra. In-store collection is free.
+  - “Can you suspend my lost phone?”
+- **Pitfalls / warnings**:
+  - 未证实境外寄件或在华门店补卡。
+- **Sources**:
+  - [S1] EE: https://ee.co.uk/help/mobile/fix-problem/my-device-has-been-lost-or-stolen?gclsrc=aw.ds
+
+### Finding proof of purchase after losing an EE handset (英国EE遗失手机后找购买证明)
+- **ID**: `cdx_r28.services_channels.ee-proof` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For a SIM-free EE handset check orders in the EE app for purchase evidence.
+- **Summary (ZH)**: 英国EE无卡版手机可在EE应用查看订单作为购买证明。
+- **Actionable steps**:
+  - Without EE device cover ask for purchase and barring evidence.
+  - “Can you provide proof of barring for insurance?”
+- **Pitfalls / warnings**:
+  - 未保证保险认可或所有机型均有订单。
+- **Sources**:
+  - [S1] EE: https://ee.co.uk/help/mobile/fix-problem/my-device-has-been-lost-or-stolen?gclsrc=aw.ds
+
+### Reporting a lost Guangdong Telecom line with a passport (广东电信手机丢了只有护照怎么办)
+- **ID**: `cdx_r28.services_channels.gd-report` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou, shenzhen
+- **Summary (EN)**: Guangdong Telecom requires a customer password online. Call 10000 for an agent. The proxy checklist specifies both original ID cards.
+- **Summary (ZH)**: 广东电信网上营业厅挂失需客户密码，10000可选人工。柜台代办列双方身份证原件。
+- **Actionable steps**:
+  - Check passport acceptance with staff.
+  - “How can I verify with a foreign passport?”
+- **Pitfalls / warnings**:
+  - 不保证代办可使用护照或照片。
+- **Sources**:
+  - [S1] 广东电信: https://m.gd.189.cn/item/20100024.html?ssid=gdsb-sydhl-yw-jcfw-sjgs
+
+### Reporting a lost SmarTone phone from mainland China (在内地挂失香港数码通号码)
+- **ID**: `cdx_r28.services_channels.sm-hk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Call +852 2880 2688 abroad. Press 2 for English, enter the number and press 1 to report loss.
+- **Summary (ZH)**: 数码通境外报失电话为+852 2880 2688，按2选英语，输入号码后按1报失。
+- **Actionable steps**:
+  - Use another phone to reach the carrier.
+  - “Please suspend my lost phone's service.”
+- **Pitfalls / warnings**:
+  - 不保证借用线路能拨国际电话。
+- **Sources**:
+  - [S1] SmarTone: https://5g.smartone.com/en/privileges_and_support/support/lost_or_stolen_phone/
+
+### SmarTone reactivation with a passport (数码通复话能带护照去任意门店吗)
+- **ID**: `cdx_r28.services_channels.sm-restore` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: For personal reactivation visit any SmarTone store with HKID or passport. Company lines require business registration and a company chop.
+- **Summary (ZH)**: 个人号码复话可到数码通任一门店出示香港身份证或护照。公司号码须带商业登记及公司印章。
+- **Actionable steps**:
+  - Verify the registered owner.
+  - “What do you need for a company line?”
+- **Pitfalls / warnings**:
+  - 限香港运营商复话，不保证补卡或内地门店通办。
+- **Sources**:
+  - [S1] SmarTone: https://5g.smartone.com/en/privileges_and_support/support/lost_or_stolen_phone/
+
+### Telstra's overseas restoration line (澳洲Telstra在华丢机后专线能办什么)
+- **ID**: `cdx_r28.services_channels.tel-abroad` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Telstra can suspend service or restore an eSIM on a compatible device abroad. Boost is included but JB Hi-Fi Pre-Paid is excluded.
+- **Summary (ZH)**: 澳洲Telstra境外支持可暂停服务或在兼容新机恢复eSIM。列有Boost等产品，排除JB Hi-Fi预付。
+- **Actionable steps**:
+  - Call +61 439 125 109 for restoration. Ask general support about roaming or bills.
+  - “Can I restore service on this spare device?”
+- **Pitfalls / warnings**:
+  - 须核实本人资格和设备，不能保证激活。
+- **Sources**:
+  - [S1] Telstra: https://www.telstra.com.au/support/mobiles-devices/lost-stolen-sim-device
+
+### My Telstra replacement after changing email (改过邮箱后My Telstra不能补卡)
+- **ID**: `cdx_r28.services_channels.tel-my` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: My Telstra replacement is restricted for recent signups, billing or email changes or two or more replacement requests in three months.
+- **Summary (ZH)**: 过去三个月内新入网、改账单地址或邮箱、同号申请补卡至少两次，均影响My Telstra自助补卡资格。
+- **Actionable steps**:
+  - Contact Telstra if any apply.
+  - “I changed email recently. How can I replace the SIM?”
+- **Pitfalls / warnings**:
+  - 不是所有账户都能在线办理。
+- **Sources**:
+  - [S1] Telstra: https://www.telstra.com.au/support/mobiles-devices/replace-sim
+
+### Losing a Telstra phone and smartwatch (澳洲Telstra手机和手表一起丢失)
+- **ID**: `cdx_r28.services_channels.tel-watch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Contact Telstra immediately if both devices disappear. Its block covers the phone and SIM functions on the watch.
+- **Summary (ZH)**: 手机与智能手表同时遗失，Telstra要求立即联系。其封锁涉及手机和手表的SIM相关功能。
+- **Actionable steps**:
+  - Check remaining watch functions separately.
+  - “Which watch functions are suspended?”
+- **Pitfalls / warnings**:
+  - 不推定手表所有功能均关闭。
+- **Sources**:
+  - [S1] Telstra: https://www.telstra.com.au/support/mobiles-devices/lost-stolen-sim-device
+
 ### Android offers a call button for an Airalo line that cannot dial (安卓能选这张 Airalo 卡打电话，为什么还是打不通)
 - **ID**: `cdx_r3.services_channels.airalo-android-call-option` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
 - **Cities**: nationwide
@@ -2058,6 +2698,669 @@
   - [S1] Verizon: https://www.verizon.com/plans/travelpass-countries/
   - [S1] Verizon: https://www.verizon.com/support/travelpass-faqs/
 
+### Canadian notarial and citizenship services in Chongqing (加拿大驻重庆公证和公民身份申请转哪里)
+- **ID**: `cdx_r31.services_channels.ca-notary` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chongqing
+- **Summary (EN)**: Canada's Chongqing mission offers neither notarial services nor citizenship application intake.
+- **Summary (ZH)**: 加拿大驻重庆总领馆不提供公证，也不收公民身份申请。
+- **Actionable steps**:
+  - Ask Beijing about requirements for each.
+  - “Do these need separate appointments?”
+- **Pitfalls / warnings**:
+  - 不推定北京可同时办妥。
+- **Sources**:
+  - [S1] 加拿大驻重庆总领事馆: https://www.international.gc.ca/country-pays/china-chine/chongqing-info.aspx?lang=eng
+
+### Canadian passport applications in Chongqing (加拿大驻重庆总领馆办公时间能交护照申请吗)
+- **ID**: `cdx_r31.services_channels.ca-pass` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chongqing
+- **Summary (EN)**: The Canadian consulate in Chongqing does not accept passport applications. Consult the embassy in Beijing. The embassy lists emergency consular assistance around the clock.
+- **Summary (ZH)**: 加拿大驻重庆总领馆明确不受理护照申请，须转向驻华大使馆北京渠道。北京使馆列紧急领事协助全天提供。
+- **Actionable steps**:
+  - Emergency assistance is available around the clock. Check the Beijing route for routine applications.
+  - “How should I submit my application?”
+- **Pitfalls / warnings**:
+  - 不保证当天收件或发证。
+- **Sources**:
+  - [S1] 加拿大驻重庆总领事馆: https://www.international.gc.ca/country-pays/china-chine/chongqing-info.aspx?lang=eng
+  - [S1] 加拿大驻华大使馆: https://www.international.gc.ca/country-pays/china-chine/beijing.aspx?lang=eng
+
+### Collecting a replacement after passport damage in Chengdu (新加坡护照损毁后成都取件)
+- **ID**: `cdx_r31.services_channels.sg-damage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: Report damage online to ICA. The passport then becomes unusable. Apply for replacement or DOI as needed.
+- **Summary (ZH)**: 向ICA网上报损后该护照不能再用，按需要申请新证或DOI。
+- **Actionable steps**:
+  - First ask local exit-entry officers or the nearest port to assess the passport. Apply and pay online through ICA for a new passport or Document of Identity (DOI) as needed.
+  - After approval and notice book collection and bring the damaged passport and ID in person.
+  - “Can you confirm my appointment?”
+- **Pitfalls / warnings**:
+  - 不承诺发证或出境。
+- **Sources**:
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/consular-services/replacement-of-a-damaged-singapore-passport/
+
+### Routine enquiries at Singapore's Chengdu mission (成都新加坡领馆午间普通咨询)
+- **ID**: `cdx_r31.services_channels.sg-hours` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: Chengdu lists Monday to Friday 08:30–12:00 and 13:00–17:00. Use singcg_cgu@mfa.sg for routine enquiries.
+- **Summary (ZH)**: 成都馆公布周一至周五8:30–12:00和13:00–17:00，普通咨询可用办公邮箱singcg_cgu@mfa.sg。
+- **Actionable steps**:
+  - Email during lunch rather than using the emergency number.
+  - “When is your next appointment?”
+- **Pitfalls / warnings**:
+  - 办公时间不保证接待或即时回信。
+- **Sources**:
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/cn/contact-details-of-missions-in-china-cn/
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/consular-services/
+
+### Lost Singapore NRIC in Chengdu (成都丢了新加坡身份证能在领馆补吗)
+- **ID**: `cdx_r31.services_channels.sg-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: Report a lost Singapore NRIC to police in China and inform ICA on return.
+- **Summary (ZH)**: 在中国遗失新加坡NRIC，先报警，回新加坡后告知ICA。
+- **Actionable steps**:
+  - Apply for replacement in person at ICA.
+  - “How can I obtain a police report for my ID?”
+- **Pitfalls / warnings**:
+  - 仅NRIC，护照流程另查。
+- **Sources**:
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/consular-services/replacement-of-lost-nric/
+
+### Collection papers for a lost Singapore passport (成都新加坡护照报失后的领件材料)
+- **ID**: `cdx_r31.services_channels.sg-lost` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: Report to ICA and apply. Report to local police and exit-entry authorities and obtain loss confirmation.
+- **Summary (ZH)**: 新加坡驻成都总领馆指引要求向ICA报失及申请，并向当地公安和出入境部门报失，索取遗失证明。
+- **Actionable steps**:
+  - After notice collect in person with both reports and NRIC.
+  - Within 30 days of obtaining the loss confirmation, take the replacement passport or DOI to the exit-entry authority and obtain an exit permit before departure.
+  - “Which reports must I bring?”
+- **Pitfalls / warnings**:
+  - 不将报失等同获批，预约另问。
+- **Sources**:
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/consular-services/replacement-of-a-lost-singapore-passport/
+
+### Checking the final port after replacing a damaged passport (成都换损坏护照后从外地离境问谁)
+- **ID**: `cdx_r31.services_channels.sg-port` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: After replacing a damaged passport ask exit-entry authorities at the final port whether an exit permit is needed.
+- **Summary (ZH)**: 成都领馆指引要求因损坏换证者向最终出境口岸当地出入境管理机关确认是否需要出境许可。
+- **Actionable steps**:
+  - If required, bring the replacement passport or DOI to the exit-entry authority within 30 days to apply. Confirm when the period starts and whether accommodation registration evidence is needed.
+  - “Do I need an exit permit at this port?”
+- **Pitfalls / warnings**:
+  - 区别遗失，不能断言免办。
+- **Sources**:
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/consular-services/replacement-of-a-damaged-singapore-passport/
+
+### Signature witnessing at Singapore's Chengdu office (成都领事见证可提前签字吗)
+- **ID**: `cdx_r31.services_channels.sg-witness` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chengdu
+- **Summary (EN)**: Book at least one working day ahead and wait for confirmation by phone.
+- **Summary (ZH)**: 需领事见证的文件至少提前一个工作日预约，成功后工作人员电话通知。
+- **Actionable steps**:
+  - Bring original passport or ID and the complete unsigned document. Sign before the officer.
+  - “Should I sign here?”
+- **Pitfalls / warnings**:
+  - 已签文件不能按此方式见证。
+- **Sources**:
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/consular-services/notarial-services/
+
+### UK notarial services outside Chongqing (英国驻重庆领馆能办文件公证吗)
+- **ID**: `cdx_r31.services_channels.uk-notary` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chongqing
+- **Summary (EN)**: UK notarial and documentary services are listed in Beijing, Guangzhou and Shanghai.
+- **Summary (ZH)**: 英方列公证和文书服务地点为北京使馆及广州、上海总领馆。
+- **Actionable steps**:
+  - Check the specific service and make an appointment before visiting.
+  - “Which service should I book?”
+- **Pitfalls / warnings**:
+  - 重庆未列此服务，不保证个案可办。
+- **Sources**:
+  - [S1] 英国驻重庆总领事馆: https://www.gov.uk/world/organisations/british-consulate-general-chongqing
+
+### UK emergency travel documents during a residence renewal (重庆公安留存英国护照时能申请ETD吗)
+- **ID**: `cdx_r31.services_channels.uk-psb` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chongqing
+- **Summary (EN)**: The British consulate excludes residence renewal and cases where police hold the passport for renewal.
+- **Summary (ZH)**: 英国驻重庆总领馆不为续中国居留许可签发ETD，也不因护照正在公安办理续期而签发。
+- **Actionable steps**:
+  - Ask the receiving office about collection before changing travel.
+  - “When can I collect my passport?”
+- **Pitfalls / warnings**:
+  - 不能将申请回执当旅行证件。
+- **Sources**:
+  - [S1] 英国驻重庆总领事馆: https://www.gov.uk/world/organisations/british-consulate-general-chongqing
+
+### British consular support in Yunnan (英国旅客在云南应找哪个领事机构)
+- **ID**: `cdx_r31.services_channels.uk-region` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kunming, guiyang, chengdu
+- **Summary (EN)**: The UK directs British nationals in Sichuan, Yunnan and Guizhou to the embassy in Beijing for consular assistance.
+- **Summary (ZH)**: 英国驻重庆总领馆明确，四川、云南、贵州的英国公民领事协助由北京使馆提供。
+- **Actionable steps**:
+  - Follow the Beijing embassy link from the Chongqing page.
+  - “I need consular help in Kunming.”
+- **Pitfalls / warnings**:
+  - 仅指领事协助，不推断现场受理。
+- **Sources**:
+  - [S1] 英国驻重庆总领事馆: https://www.gov.uk/world/organisations/british-consulate-general-chongqing
+
+### Combined document enquiries in Kunming (昆明外事便民中心可否同办涉外公证和认证)
+- **ID**: `cdx_r31.services_channels.yn-joint` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kunming
+- **Summary (EN)**: The Yunnan centre coordinates foreign-related notarisation and legalization for local documents.
+- **Summary (ZH)**: 云南外事便民服务中心设涉外公证与领事认证联办，地方外办限本辖区文书。
+- **Actionable steps**:
+  - Give the issuing location and destination. Ask whether an apostille applies.
+  - “Can these steps be combined for my document?”
+- **Pitfalls / warnings**:
+  - 未确认具体项目、语言、时限或外省文书资格。
+- **Sources**:
+  - [S1] 陇川县人民政府: https://www.dhlc.gov.cn/sfj/Web/_F0_0_6COGYD5O5E733FF07AF34C83B0.htm
+  - [S1] 中国领事服务网: https://cs.mfa.gov.cn/lh/lsrz_149494/zzg/
+
+### Chinese transcripts for overseas use (国内高校成绩单可以直接办附加证明书吗)
+- **ID**: `cdx_r35.services_channels.mfa-diploma` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For Chinese transcripts and degree certificates obtain notarisation in China first.
+- **Summary (ZH)**: 中国领事服务网列国内学校学历、学位证明和成绩单，办理认证或附加证明书前先向国内公证机构申办公证。
+- **Actionable steps**:
+  - Use the foreign-related notarial deed for the procedure required at destination.
+  - “What does the receiving institution require?”
+- **Pitfalls / warnings**:
+  - 不推断接收方一定要求认证。
+- **Sources**:
+  - [S1] 中国领事服务网: https://cs.mfa.gov.cn/lh/lsrz_149494/cjwd/
+
+### Arranging postal submission with China's MFA (外交部文书申请如何预约邮递)
+- **ID**: `cdx_r35.services_channels.mfa-post` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: MFA accepts postal applications for legalization or apostilles. Search 领事服务中心 on Alipay.
+- **Summary (ZH)**: 外交部接受邮寄申办领事认证或附加证明书，支付宝搜领事服务中心小程序。
+- **Actionable steps**:
+  - Arrange submission and return mailing before sending.
+  - “What else must I include?”
+- **Pitfalls / warnings**:
+  - 未确认境外地址可用或委托资格。
+- **Sources**:
+  - [S1] 中国领事服务网: https://cs.mfa.gov.cn/lh/lsrz_149494/cjwd/
+
+### Can a scanned notarised document be used? (涉外公证书扫描件能直接申请吗)
+- **ID**: `cdx_r35.services_channels.mfa-scan` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: MFA generally requires paper originals of notarised documents.
+- **Summary (ZH)**: 外交部问答称一般涉外公证书申请认证或附加证明书暂需纸质原件。
+- **Actionable steps**:
+  - Some electronic records such as CCPIT electronic certificates of origin can use electronic apostilles. Check the category.
+  - “Do I need the original?”
+- **Pitfalls / warnings**:
+  - 普通扫描件不能按原生电子证书处理。
+- **Sources**:
+  - [S1] 中国领事服务网: https://cs.mfa.gov.cn/lh/lsrz_149494/cjwd/
+
+### Keeping both MFA claim slip and invoice (外交部取证单和发票分别用来做什么)
+- **ID**: `cdx_r35.services_channels.mfa-slip` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The MFA service centre issues a claim slip and invoice. Use the slip for collection and keep the invoice for fee adjustments.
+- **Summary (ZH)**: 外交部领事服务中心缴费后发取证单和发票。取证单用于领文书，发票是使馆费用退补所需凭据。
+- **Actionable steps**:
+  - For return mail submit an EMS envelope at the counter.
+  - “Who can use this slip?”
+- **Pitfalls / warnings**:
+  - 未确认代领或跨境邮寄。
+- **Sources**:
+  - [S1] 中国领事服务网: https://cs.mfa.gov.cn/lh/lsrz_149494/zzg/
+
+### Old passports for a Shanghai notarisation (上海无犯罪记录公证为何还要旧护照)
+- **ID**: `cdx_r35.services_channels.sh-notarise` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai lists current and earlier passports showing residence and temporary accommodation records.
+- **Summary (ZH)**: 上海司法局列现护照及反映居留时间的旧护照，另备临时住宿登记。
+- **Actionable steps**:
+  - Ask a notary in your place of residence or work about employment or study evidence.
+  - “Do you need my previous passport?”
+- **Pitfalls / warnings**:
+  - 旧证缺失应先问公证处，未确认替代物。
+- **Sources**:
+  - [S1] 上海市司法局: https://sfj.sh.gov.cn/zsk_gzgl/20251011/8c4add8911d94ba891fcc3e10d61c5b0.html
+
+### Police certificate before notarisation in Shanghai (上海先找公证处还是公安取无犯罪记录证明)
+- **ID**: `cdx_r35.services_channels.sh-step` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: For foreigners resident at least 180 days in China the Shanghai guide directs applicants to local county-level or higher exit-entry police.
+- **Summary (ZH)**: 上海司法局指引中在中国居留180天及以上的外国人，向居住地县级以上公安出入境申请证明。
+- **Actionable steps**:
+  - Submit the certificate to the notary.
+  - “Which police office should I approach first?”
+- **Pitfalls / warnings**:
+  - 不推定任何短期游客可办。
+- **Sources**:
+  - [S1] 上海市司法局: https://sfj.sh.gov.cn/zsk_gzgl/20251011/8c4add8911d94ba891fcc3e10d61c5b0.html
+
+### Translation for Shanghai foreign-related notarisation (上海涉外公证自带译文能直接使用吗)
+- **ID**: `cdx_r35.services_channels.sh-trans` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai notarial translations use security paper and providers selected by the notary. Some offices have piloted checking translations from qualified agencies. Fees are market-based and must be displayed.
+- **Summary (ZH)**: 上海司法局说明公证翻译使用专用防伪水印纸，由公证机构选择翻译服务方。部分公证处试过对有资质机构的译文另行校核。费用按市场调节价公示。
+- **Actionable steps**:
+  - Ask about your translation and check posted prices.
+  - “Can you review my translation?”
+- **Pitfalls / warnings**:
+  - 不保证个人译文获接受。
+- **Sources**:
+  - [S1] 上海市司法局: https://sfj.sh.gov.cn/2020jyhtagk_bljgzdgk/20260921/a256df50c869419a9428771f8b3e0148.html
+
+### Shenzhen police certificates for foreign applicants using a representative (深圳外籍申请人委托朋友或亲属申办无犯罪记录证明)
+- **ID**: `cdx_r35.services_channels.sz-agent` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Shenzhen police require a notarised authorisation for foreign applicants using a representative. Check the same requirement for friends and relatives. Overseas documents need additional authentication and translation checks.
+- **Summary (ZH)**: 深圳公安对外国人委托代办要求经公证的委托书。朋友与亲属均应按此核实。境外公证书另核领事认证或附加证明书及翻译要求。
+- **Actionable steps**:
+  - Confirm both parties’ original IDs and supporting documents. For overseas notarisation, check whether an apostille or consular legalisation applies. Prepare a qualified translation company’s translation and a copy of its business licence.
+  - “What authorization does a friend need?”
+- **Pitfalls / warnings**:
+  - 境外文书需按签发地核实附加证明书或认证要求，不能以照片替代原件。
+- **Sources**:
+  - [S1] 深圳市公安局: https://ga.sz.gov.cn/JMHD/YWZSK/CRJGL_ZS/content/post_11707459.html
+  - [S1] 深圳市福田区政府: https://www.szft.gov.cn/ftxx/xwdt/bmgzdt/content/post_12273191.html
+
+### Shenzhen police record enquiries for foreign residents (深圳外籍申请人网上找不到无犯罪记录证明)
+- **ID**: `cdx_r35.services_channels.sz-apply` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: The Shenzhen guide directs foreigners resident in China for at least 180 days to the city exit-entry bureau. Online filing is unavailable in this guide.
+- **Summary (ZH)**: 深圳指南列在中国境内居留180天及以上的外国人向市公安局出入境管理局申请，暂不能网上办理。
+- **Actionable steps**:
+  - Bring your current passport, passport details for the period requested and temporary accommodation registration to the municipal exit-entry service hall. Check with 12367 if using permanent residence ID.
+  - “Does my stay qualify?”
+- **Pitfalls / warnings**:
+  - 不凭累计旅游天数判断资格。
+- **Sources**:
+  - [S1] 深圳市福田区政府: https://www.szft.gov.cn/ftxx/xwdt/bmgzdt/content/post_12273191.html
+  - [S1] 深圳市公安局: https://ga.sz.gov.cn/gkmlpt/content/10/10776/post_10776952.html
+
+### Proxy collection after Shenzhen intake (深圳无犯罪证明已受理后朋友代取)
+- **ID**: `cdx_r35.services_channels.sz-collect` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: A 2018 Shenzhen police Q&A lists the receipt and collector’s ID. Confirm current proxy collection requirements with the issuing desk first.
+- **Summary (ZH)**: 深圳公安2018年问答列代领材料为业务受理回执单及代领人身份证件。先向原出证窗口确认现行代领要求。
+- **Actionable steps**:
+  - Check document format with the issuing desk.
+  - “Can my friend collect with this receipt?”
+- **Pitfalls / warnings**:
+  - 只限已受理取件，不适用代申请。
+- **Sources**:
+  - [S1] 深圳市公安局: https://ga.sz.gov.cn/szsgajgkml/szsgajgkml/zxft/content/post_5460863.html
+
+### Receiving a Shenzhen record certificate remotely (深圳无犯罪记录证明寄到境外吗)
+- **ID**: `cdx_r35.services_channels.sz-delivery` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Shenzhen lists personal email, domestic post and collection in person.
+- **Summary (ZH)**: 深圳公开指南列个人邮箱、邮政速递和现场领取，邮寄范围写全国。
+- **Actionable steps**:
+  - Check email availability and acceptance with the recipient before departure.
+  - “Can I receive the file after departure?”
+- **Pitfalls / warnings**:
+  - 境外邮寄及外籍申请人具体选项未确认。
+- **Sources**:
+  - [S1] 深圳市福田区政府: https://www.szft.gov.cn/ftxx/xwdt/bmgzdt/content/post_12273191.html
+
+### Gaps in Shenzhen accommodation registration (深圳住宿登记缺一段怎样核对证明范围)
+- **ID**: `cdx_r35.services_channels.sz-gap` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: A 2018 Shenzhen police Q&A says only periods with accommodation registration are covered and registration cannot be backdated. Confirm the current scope with exit-entry authorities.
+- **Summary (ZH)**: 深圳公安2018年问答称，住宿登记有空缺时只证明已登记期间，逾期不补登记。当前个案范围先向出入境部门核实。
+- **Actionable steps**:
+  - Check the recorded dates and scope.
+  - “Which dates are registered?”
+- **Pitfalls / warnings**:
+  - 旧问答仅作核实线索，实际以受理机关为准。
+- **Sources**:
+  - [S1] 深圳市公安局: https://ga.sz.gov.cn/szsgajgkml/szsgajgkml/zxft/content/post_5460863.html
+
+### Checking an incomplete Anshun directory address (安顺市出入境英文地址缺街道怎么查)
+- **ID**: `cdx_r36.services_channels.as-lookup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: anshun
+- **Summary (EN)**: The NIA English directory lists Xixiu District but lacks a full street address.
+- **Summary (ZH)**: 移民局英文目录把安顺市公安出入境接待大厅列在西秀区，未给明确街道。
+- **Actionable steps**:
+  - Use the NIA office finder for contact details and location.
+  - “Where is today's intake desk?”
+- **Pitfalls / warnings**:
+  - 不使用网页注释号码或猜测门牌。
+- **Sources**:
+  - [S1] 国家移民管理局: https://en.nia.gov.cn/n167/n262/index.html
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741542/c1598761/content.html
+
+### Reporting a missing sign in Anshun (安顺古城迷路后如何反馈路牌问题)
+- **ID**: `cdx_r36.services_channels.as-scan` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: anshun
+- **Summary (EN)**: Anshun’s local platform accepts feedback from visitors and residents. Xixiu officials describe QR codes at scenic entrances and hotels.
+- **Summary (ZH)**: 安顺市搭建的“管得宽·码上办”供游客和居民提交诉求。西秀区工作人员介绍，景区入口、酒店等处可找二维码。
+- **Actionable steps**:
+  - Specify the street and sign problem.
+  - “How can I report a missing direction sign?”
+- **Pitfalls / warnings**:
+  - 仅作反馈，不保证定位、时限及外语。
+- **Sources**:
+  - [S1] 玉屏县政府转载半月谈: https://www.yp.gov.cn/contents/2026/09/29/receive-97734e99-2c6e-4352-a5e8-80ad046a05c3.html
+
+### Port visa contacts at Youyiguan (凭祥友谊关咨询口岸签证找谁)
+- **ID**: `cdx_r36.services_channels.cz-visa` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chongzuo
+- **Summary (EN)**: NIA lists 0771-8569658 for Youyiguan port visas. The public security exit-entry hall is separately listed on floor 2 of the service centre on Youyiguan Avenue.
+- **Summary (ZH)**: 移民局列凭祥友谊关口岸签证机关电话0771-8569658。公安出入境接待大厅另列在友谊关大道政务中心二楼。
+- **Actionable steps**:
+  - Check requirements before travel.
+  - “What should I submit first?”
+- **Pitfalls / warnings**:
+  - 不推定口岸签发或服务厅通办。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741542/c1633769/content.html
+  - [S1] 国家移民管理局: https://en.nia.gov.cn/n167/n262/index.html
+
+### Asking about mediation in Langzhong (阆中古城纠纷可以向哪里询问调解)
+- **ID**: `cdx_r36.services_channels.lz-legal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: langzhong
+- **Summary (EN)**: A court report describes a dispute between neighbours in the old town. Langzhong’s tourism circuit tribunal invited scenic-area and local officials to take part in mediation.
+- **Summary (ZH)**: 最高人民法院转载报道记载，阆中法院旅游巡回法庭曾调解古城居民相邻权纠纷，邀请景区管理和街道人员参与。
+- **Actionable steps**:
+  - Ask the court which dispute resolution route applies.
+  - “Can mediation be requested?”
+- **Pitfalls / warnings**:
+  - 个案不证明常驻接待或受理承诺。
+- **Sources**:
+  - [S1] 最高人民法院: https://www.court.gov.cn/zixun/xiangqing/386581.html
+
+### Public reading options in Langzhong (阆中古城游客可以使用哪些阅读服务)
+- **ID**: `cdx_r36.services_channels.lz-read` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: langzhong
+- **Summary (EN)**: Langzhong Library describes digital reading at participating courtyards and attractions and shared reading rooms.
+- **Summary (ZH)**: 阆中市图书馆介绍古城部分院落和景点的电子阅览面向游客，另设主客共享书院、书吧。
+- **Actionable steps**:
+  - Ask staff for the local access point.
+  - “Is this a shared reading venue?”
+- **Pitfalls / warnings**:
+  - 未核实各点开放或外籍注册。
+- **Sources**:
+  - [S1] 中国全民阅读网（阆中市图书馆）: https://www.nationalreading.gov.cn/wzzt/2023qmydyxxm/202312/t20231218_822546.html
+
+### Unexpected parking charges near Qufu's Three Sites (曲阜三孔周边有人向免费泊位收费)
+- **ID**: `cdx_r36.services_channels.qf-park` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qufu
+- **Summary (EN)**: A 2021 Qufu response described free parking signs and reporting information at some public spaces near Konglin Gate and Linqian Square.
+- **Summary (ZH)**: 曲阜市委2021年答复称，孔林门及林前广场等部分公共泊位设免费提示和乱收费举报信息。
+- **Actionable steps**:
+  - Check current signs and call 110 for threats.
+  - “Is this a paid space?”
+- **Pitfalls / warnings**:
+  - 旧答复不代表全部车位免费。
+- **Sources**:
+  - [S1] 济宁市人民政府: https://www.jining.gov.cn/jact/front/mailpubdetail.do?sysid=27&transactId=213707
+
+### Ticket checks and service changes in Qufu (曲阜汽车站核验证件和取消班次分开问)
+- **ID**: `cdx_r36.services_channels.qf-station` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qufu
+- **Summary (EN)**: Qufu coach station ticket and passenger checks use 0537-4412554.
+- **Summary (ZH)**: 曲阜汽车站售检票及乘客信息查验问站务科0537-4412554。
+- **Actionable steps**:
+  - For cancellations, resumed services and departure changes call dispatch at 13963765667.
+  - “Has this service resumed?”
+- **Pitfalls / warnings**:
+  - 未核实护照要求或当天班次。
+- **Sources**:
+  - [S1] 曲阜市交通运输局: https://www.jining.gov.cn/art/2026/4/22/art_91438_2930860.html
+
+### Group transport enquiries at Qufu coach station (曲阜汽车站能咨询团队地接吗)
+- **ID**: `cdx_r36.services_channels.qf-tour` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qufu
+- **Summary (EN)**: Qufu coach station tourism staff list group reception and charters on 19862797920.
+- **Summary (ZH)**: 曲阜汽车站旅游部门列旅游咨询、研学地接及包车服务，电话19862797920。
+- **Actionable steps**:
+  - Ask station staff about ordinary tickets.
+  - “Can I enquire about a group charter?”
+- **Pitfalls / warnings**:
+  - 不保证当日车源或外语。
+- **Sources**:
+  - [S1] 曲阜市交通运输局: https://www.jining.gov.cn/art/2026/4/22/art_91438_2930860.html
+
+### Missing checked baggage at Zunyi Xinzhou (遵义新舟机场没有等到托运行李)
+- **ID**: `cdx_r36.services_channels.zy-bag` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zunyi
+- **Summary (EN)**: China Eastern lists baggage belts in arrivals and the baggage enquiry desk at departures information.
+- **Summary (ZH)**: 东航指南列行李提取转盘在到达大厅，行李查询柜台与出发大厅问询合设。
+- **Actionable steps**:
+  - Tell arrivals staff and verify your airline's desk.
+  - “Where do I report a missing checked bag?”
+- **Pitfalls / warnings**:
+  - 旧指南仅供问路，未证实现时布局。
+- **Sources**:
+  - [S1] 中国东方航空: https://global.ceair.com/global/static/Announcement/TravelTips/airportguide/airportinfo/Z_Ariport/
+
+### Audio history resources at Zunyi Library (遵义市图书馆有没有语音历史介绍)
+- **ID**: `cdx_r36.services_channels.zy-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zunyi
+- **Summary (EN)**: Zunyi Library's local history collection offers QR audio guides about the Zunyi Conference and Chishui crossings.
+- **Summary (ZH)**: 遵义市图书馆红色文化书库推出红色故事AI语音导览，游客可扫码了解遵义会议和四渡赤水等。
+- **Actionable steps**:
+  - Ask onsite about the code and languages.
+  - “Is there an English guide?”
+- **Pitfalls / warnings**:
+  - 未确认外语、当前开放和设备。
+- **Sources**:
+  - [S1] 中国全民阅读网: https://www.nationalreading.gov.cn/ydzg/202504/t20250429_893617.html
+
+### Jiuhua Mountain visitor enquiries (池州九华山景区问证件找哪里)
+- **ID**: `cdx_r37.services_channels.cz-jh` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chizhou
+- **Summary (EN)**: A 2020 listing gives 0566-2831288 for Jiuhua Mountain in Qingyang County, Chizhou. Confirm the ticket window and original passport requirements before visiting.
+- **Summary (ZH)**: 生态中国网2020年资料列池州青阳县九华山景区电话0566-2831288。入境游客先问现场窗口及护照原件核验要求。
+- **Actionable steps**:
+  - Ask about the exact gate, date and document.
+  - “How is a foreign passport checked here?”
+- **Pitfalls / warnings**:
+  - 未证实外语或护照办理条件。
+- **Sources**:
+  - [S1] 生态中国网: https://www.eco.gov.cn/news_info/40491.html
+
+### Comparing Hohhot exit-entry halls (呼和浩特新城和回民区出入境窗口怎么分)
+- **ID**: `cdx_r37.services_channels.hh-office` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hohhot
+- **Summary (EN)**: NIA lists Xincheng on floor 2 by the south gate of Zuoyoucheng on Taihe North Street and Huimin at 107 Haixi Road on floor 2.
+- **Summary (ZH)**: 移民局英文目录列新城区政务中心二楼在太和北街左右城南门，回民区政务中心二楼在海西路107号。
+- **Actionable steps**:
+  - Verify your booked branch in the office finder.
+  - “Which hall should I visit?”
+- **Pitfalls / warnings**:
+  - 译写地址须复核，未证实通办。
+- **Sources**:
+  - [S1] 国家移民管理局: https://en.nia.gov.cn/n167/n262/index.html
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741542/c1598761/content.html
+
+### Checking Jiayuguan police enquiry hours (嘉峪关午休还能问出入境联系方式吗)
+- **ID**: `cdx_r37.services_channels.jy-call` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: Both Jiayuguan directory desks list working days 08:30–12:00 and 14:30–18:00.
+- **Summary (ZH)**: 甘肃政务网列嘉峪关出入境及派出所电话查询窗口均为法定工作日8:30–12:00及14:30–18:00。
+- **Actionable steps**:
+  - For the desk call 0937-5906658. The page separately lists 0937-12367 for enquiries.
+  - “When can I visit?”
+- **Pitfalls / warnings**:
+  - 查询时段不能当成办证时间。
+- **Sources**:
+  - [S1] 甘肃政务服务网: https://zwfw.gansu.gov.cn/szgs/bszn/index.do?taskCode=11620200013908237G3622009062000&taskHandleItem=11620200013908237G362200906200001
+  - [S1] 甘肃政务服务网: https://zwfw.gansu.gov.cn/szgs/bszn/index.do?taskCode=11620200013908237G3622009063000&taskHandleItem=11620200013908237G362200906300001
+
+### Checking Jiayuguan evening show status (嘉峪关夜游何时恢复在哪里问)
+- **ID**: `cdx_r37.services_channels.jy-night` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: The evening light show paused on 1 November 2026 pending a reopening notice.
+- **Summary (ZH)**: 2026年11月1日起天下嘉峪关夜游灯光剧暂停，恢复另告。
+- **Actionable steps**:
+  - Check the official attraction channels or call 0937-6396110.
+  - “Is there a show tonight?”
+- **Pitfalls / warnings**:
+  - 白天开放不证明夜场恢复。
+- **Sources**:
+  - [S1] 嘉峪关市文化和旅游局: https://zwfw.gansu.gov.cn/jiayuguan/tsfw/lyzq/lyzx/lyzc/art/2026/art_15da0bdf7ca7419a8ce785ed26539db3.html
+
+### Personal foreign exchange enquiries in Kaifeng (开封个人外汇业务咨询)
+- **ID**: `cdx_r37.services_channels.kf-fx` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kaifeng
+- **Summary (EN)**: SAFE lists 0371-23887285 for personal FX in Kaifeng.
+- **Summary (ZH)**: 外汇局河南省分局公布开封个人外汇咨询电话0371-23887285。
+- **Actionable steps**:
+  - Capital matters use 0371-23887229.
+  - “I need advice on personal foreign exchange.”
+- **Pitfalls / warnings**:
+  - 咨询电话不办理兑换。
+- **Sources**:
+  - [S1] 国家外汇管理局河南省分局: https://www.safe.gov.cn/henan/file/file/20260526/e07ad16adb49491ea42e9f2883c677ca.pdf#page=1
+
+### Checking old tourist contacts in Kaifeng (开封游客旧热线还能用吗)
+- **ID**: `cdx_r37.services_channels.kf-help` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kaifeng
+- **Summary (EN)**: Kaifeng's visitor notice lists 12345 and describes another number as temporary.
+- **Summary (ZH)**: 开封游客公开信列12345，并把另一条热线标为临时增设。
+- **Actionable steps**:
+  - Use 12345 and name the attraction and issue.
+  - “I have a tourism purchase question.”
+- **Pitfalls / warnings**:
+  - 不沿用临时号码或承诺外语。
+- **Sources**:
+  - [S1] 开封市禹王台区政府: https://www.yuwangtai.gov.cn/kfsywtqwz/c00977/pc/content/content_1891392878993784832.html
+
+### Following up on a Mazhan complaint (离开腾冲马站后怎么跟进消费投诉)
+- **ID**: `cdx_r37.services_channels.tc-dispute` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tengchong
+- **Summary (EN)**: Mazhan market officials describe remote WeChat mediation after a visitor left with a 12345 complaint pending.
+- **Summary (ZH)**: 腾冲马站市场监管所披露游客通过12345投诉后离开辖区，工作人员曾用微信线上调解。
+- **Actionable steps**:
+  - Use the original case for follow-up.
+  - “Can we continue remotely?”
+- **Pitfalls / warnings**:
+  - 案例不保证微信接待或调解结果。
+- **Sources**:
+  - [S1] 腾冲市市场监督管理局: https://tengchong.gov.cn/info/1015/5894333.htm
+
+### Tengchong tourism agency enquiries (腾冲旅行社服务问题向哪里询问)
+- **ID**: `cdx_r37.services_channels.tc-office` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tengchong
+- **Summary (EN)**: The Tengchong culture and tourism bureau lists agency oversight. Call 0875-5151919.
+- **Summary (ZH)**: 腾冲文旅局列旅行社等行业监管职责，办公电话0875-5151919。
+- **Actionable steps**:
+  - Office hours are Monday to Friday 08:00–11:30 and 14:30–17:30 except public holidays.
+  - “Could you direct me to agency enquiries?”
+- **Pitfalls / warnings**:
+  - 非全天热线，不承诺受理投诉。
+- **Sources**:
+  - [S1] 腾冲市文化和旅游局: https://tengchong.gov.cn/bmgk/tcswhhlyj/fdzdgknr/jggk.htm
+
+### Checking expedited clearance in Yanji (延吉机场快捷通道该向谁核实)
+- **ID**: `cdx_r37.services_channels.yj-fast` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yanji
+- **Summary (EN)**: Jilin lists a registration point in Yanji. Eligible travellers may use expedited clearance after registration.
+- **Summary (ZH)**: 吉林省发布会列延吉口岸快捷通关人员信息采集备案点，符合条件者完成备案后可选快捷通道。
+- **Actionable steps**:
+  - Ask border inspection about your document and status.
+  - “Do I need to register first?”
+- **Pitfalls / warnings**:
+  - 不按规划推断免备案或通关速度。
+- **Sources**:
+  - [S1] 吉林省人民政府: https://www.jl.gov.cn/szfzt/xwfb/xwfbh/2026/jlsdzyjglbf_201612/index.html
+
+### Korean enquiries for Winter Games visitors in Yanji (延吉大冬会出入境韩语咨询)
+- **ID**: `cdx_r37.services_channels.yj-language` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yanji
+- **Summary (EN)**: Jilin lists round-the-clock Chinese, English, Russian, Japanese, Korean and French on 12367 for Games participants and spectators.
+- **Summary (ZH)**: 吉林省公布大冬会参赛及观赛者可用12367赛事多语专线，中英俄日韩法全天服务。
+- **Actionable steps**:
+  - For Games enquiries, state your role and flight. Other visitors can use regular 12367 and select Korean in the voice menu.
+  - “May I speak Korean about my visit?”
+- **Pitfalls / warnings**:
+  - 仅赛事期间相关诉求，不延伸常规服务。
+- **Sources**:
+  - [S1] 吉林省人民政府: https://jl.gov.cn/yaowen/202612/t20261225_3697697.html
+  - [S1] 国家移民管理局: https://en.nia.gov.cn/n147413/c194788/content.html
+
+### Collecting a Jiangxi residence document after leaving town (江西工作居留领证时已离城怎么办)
+- **ID**: `cdx_r39.services_channels.nc-collect` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanchang, ganzhou
+- **Summary (EN)**: Jiangxi lists pickup with the acceptance receipt or, depending on circumstances, proxy collection or delivery.
+- **Summary (ZH)**: 江西指引列工作居留签发后凭外国人签证证件受理回执现场领取，也可按情况委托代领或邮寄。
+- **Actionable steps**:
+  - Check authority documents first.
+  - “May a friend collect for me?”
+- **Pitfalls / warnings**:
+  - 不保证境外寄件或免本人申请。
+- **Sources**:
+  - [S1] 赣州市赣县区政府: https://www.ganxian.gov.cn/gxqxxgk/c111567/202512/accc0f6950bb42358496fd2bb150b64b.shtml
+
+### An interview request during Jiangxi processing (江西申请工作居留后接到面谈通知)
+- **ID**: `cdx_r39.services_channels.nc-interview` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanchang, ganzhou
+- **Summary (EN)**: Police may check by phone and request an interview with the applicant or organisation.
+- **Summary (ZH)**: 工作类居留申请受理后公安可通过电话等核实，必要时通知本人或相关单位面谈。
+- **Actionable steps**:
+  - Contact the office promptly about any conflict.
+  - “How can I confirm a different time?”
+- **Pitfalls / warnings**:
+  - 无正当理由未按约面谈可不予签发。
+- **Sources**:
+  - [S1] 赣州市赣县区政府: https://www.ganxian.gov.cn/gxqxxgk/c111567/202512/accc0f6950bb42358496fd2bb150b64b.shtml
+
+### Translation requirements for Jiangxi work residence papers (江西工作居留材料只有英文怎么办)
+- **ID**: `cdx_r39.services_channels.nc-trans` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanchang, ganzhou
+- **Summary (EN)**: Jiangxi lists work permit evidence and an employer letter for work residence documents.
+- **Summary (ZH)**: 江西工作类居留证件清单列工作许可证明及在华单位证明函件。
+- **Actionable steps**:
+  - Provide Chinese translations bearing the employer's seal for non-Chinese evidence.
+  - “Could you check the translation and seal?”
+- **Pitfalls / warnings**:
+  - 材料按个案确认。
+- **Sources**:
+  - [S1] 赣州市赣县区政府: https://www.ganxian.gov.cn/gxqxxgk/c111567/202512/accc0f6950bb42358496fd2bb150b64b.shtml
+
+### From work permit to residence in Jiangxi (江西工作许可办完能否线上办居留)
+- **ID**: `cdx_r39.services_channels.nc-work` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanchang, ganzhou
+- **Summary (EN)**: Employers apply online for work permits. Work-related residence applications require personal attendance at the workplace jurisdiction's exit-entry desk.
+- **Summary (ZH)**: 江西工作许可由单位线上申请，工作类居留证件须本人到工作地公安出入境窗口。
+- **Actionable steps**:
+  - Check the city or authorised local office, including Nanchang Economic Development Zone.
+  - “Which desk serves my employer?”
+- **Pitfalls / warnings**:
+  - 未证实任意区可办理。
+- **Sources**:
+  - [S1] 赣州市赣县区政府: https://www.ganxian.gov.cn/gxqxxgk/c111567/202512/accc0f6950bb42358496fd2bb150b64b.shtml
+
+### Writing to Malaysia's consular team in Nanning (马来西亚驻南宁馆领事事项发哪个邮箱)
+- **ID**: `cdx_r39.services_channels.nn-mail` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanning
+- **Summary (EN)**: Malaysia lists nng.consular@kln.gov.my for Nanning consular matters and mwnanning@kln.gov.my separately.
+- **Summary (ZH)**: 马来西亚外交部目录把nng.consular@kln.gov.my标为南宁馆领事邮箱，另列mwnanning@kln.gov.my。
+- **Actionable steps**:
+  - Ask about paperwork and appointments.
+  - “Do I need an appointment?”
+- **Pitfalls / warnings**:
+  - 邮件只作咨询，不承诺远程受理。
+- **Sources**:
+  - [S1] 马来西亚外交部: https://www.kln.gov.my/web/guest/overseas-missions
+  - [S1] 马来西亚驻南宁总领事馆: https://www.kln.gov.my/web/chn_nanning/post/notice-on-the-closure-of-the-consulate-general-of-malaysia-in-nanning
+
+### Emergency and routine numbers for Malaysia in Nanning (马来西亚驻南宁领事紧急联系与一般咨询)
+- **ID**: `cdx_r39.services_channels.nn-my` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nanning
+- **Summary (EN)**: Malaysia lists +86 771 5662562 for general enquiries and +86 159 7778 3818 for emergencies in Nanning.
+- **Summary (ZH)**: 马来西亚外交部列南宁馆一般咨询+86 771 5662562，紧急联系+86 159 7778 3818。
+- **Actionable steps**:
+  - Give location and urgency.
+  - “I need urgent consular assistance in Guangxi.”
+- **Pitfalls / warnings**:
+  - 未核实全天值班或到馆开放。
+- **Sources**:
+  - [S1] 马来西亚外交部: https://www.kln.gov.my/web/guest/overseas-missions
+
 ### Austrian emergency passport services differ in Chengdu and Guangzhou (奥地利旅客急办 Notpass，成都和广州权限不同)
 - **ID**: `cdx_r4.services_channels.at-notpass-office-scope` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: chengdu, chongqing, kunming, guiyang, guangzhou
@@ -2305,6 +3608,400 @@
   - [S1] 瑞典驻上海总领事馆: https://www.swedenabroad.se/sv/utlandsmyndigheter/kina-shanghai/service-till-svenskar-i-shanghai/pass-och-id-kort-shanghai/provisoriskt-pass/
   - [S1] 中国驻美国大使馆: https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm
 
+### ANZ temporary block versus theft reporting (ANZ临时锁卡后确认失窃怎么办)
+- **ID**: `cdx_r40.services_channels.anz-block` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: A temporary ANZ block is reversible for misplaced cards.
+- **Summary (ZH)**: 新西兰ANZ临时锁卡适用于暂时找不到的卡，可在找回后解除。
+- **Actionable steps**:
+  - If stolen or lost, cancel through goMoney or online banking and request replacement.
+  - “Please check the status of my stolen card.”
+- **Pitfalls / warnings**:
+  - 临时锁定不构成报失。
+- **Sources**:
+  - [S1] ANZ New Zealand: https://www.anz.co.nz/banking-with-anz/ways-to-bank/guides/cards/
+
+### Unrecognised ANZ transactions abroad (新西兰ANZ卡出现陌生交易联系谁)
+- **ID**: `cdx_r40.services_channels.anz-fraud` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: ANZ New Zealand lists +64 4 470 3142 around the clock for suspicious payments abroad.
+- **Summary (ZH)**: 新西兰ANZ对陌生交易或疑似被骗付款列境外电话+64 4 470 3142，全天接听。
+- **Actionable steps**:
+  - Contact the bank immediately.
+  - “I don't recognise this transaction.”
+- **Pitfalls / warnings**:
+  - 不承诺退款或索要账号资料。
+- **Sources**:
+  - [S1] ANZ New Zealand: https://www.anz.co.nz/banking-with-anz/banking-safely/reporting-fraud/report-scam-fraud/
+
+### ANZ New Zealand lost card numbers abroad (新西兰ANZ境外挂失按卡种联系)
+- **ID**: `cdx_r40.services_channels.anz-phone` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Cancel and request replacement promptly. Call +64 9 522 3010 for credit or +64 4 470 5019 for Visa Debit or EFTPOS.
+- **Summary (ZH)**: 新西兰ANZ卡遗失或被盗应立即取消并申请补卡。境外信用卡拨+64 9 522 3010，Visa Debit或EFTPOS拨+64 4 470 5019。
+- **Actionable steps**:
+  - Alternatively use goMoney or Internet Banking.
+  - “Is my card cancelled?”
+- **Pitfalls / warnings**:
+  - 仅新西兰ANZ，不保证境外寄卡。
+- **Sources**:
+  - [S1] ANZ New Zealand: https://www.anz.co.nz/banking-with-anz/ways-to-bank/guides/cards/
+
+### A foreign card retained by a Bank of China ATM (境外卡被中国银行ATM吞了)
+- **ID**: `cdx_r40.services_channels.boc-slip` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Keep the slip and ask the responsible branch or 95566 about collection.
+- **Summary (ZH)**: 保留吞卡凭条，先联系机具所属机构或95566确认领取时间和流程。
+- **Actionable steps**:
+  - Then check transactions and loss reporting with your issuer.
+  - “Which branch manages this ATM?”
+- **Pitfalls / warnings**:
+  - 不保证取回或统一领卡期限。
+- **Sources**:
+  - [S1] 中国银行: https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html
+  - [S1] 中国银行: https://www.bankofchina.com/custserv/cs7/cs72/201011/t20101126_1216705.html
+
+### Following up on a Chase credit card replacement (美国Chase信用卡补卡未收到如何跟进)
+- **ID**: `cdx_r40.services_channels.chase-replace` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For a Chase credit card replacement that has not arrived after seven business days, choose Didn’t receive card under Reason in Chase Online.
+- **Summary (ZH)**: 美国Chase信用卡补发超过7个工作日仍未收到，可登录Chase Online，在Reason选Didn’t receive card。
+- **Actionable steps**:
+  - Alternatively use the number on your statement.
+  - “Can you check delivery status?”
+- **Pitfalls / warnings**:
+  - 不推断境外配送时限或保证寄到中国。
+- **Sources**:
+  - [S1] Chase: https://www.chase.com/digital/replace-card
+
+### A non-Hang Seng card retained in Hong Kong (香港恒生ATM吞了别家卡)
+- **ID**: `cdx_r40.services_channels.hk-atm` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Hang Seng mails replacements for its own retained ATM or credit cards to the registered address.
+- **Summary (ZH)**: 恒生ATM吞卡时，恒生ATM卡或信用卡会补发至登记通讯地址。
+- **Actionable steps**:
+  - For other cards call the Hong Kong ATM hotline 2997 2112 and contact the issuer.
+  - “How do I report a card from another bank?”
+- **Pitfalls / warnings**:
+  - 仅香港恒生，不能推断取回原卡。
+- **Sources**:
+  - [S1] 恒生银行: https://www.hangseng.com/personal/banking-services/self-service-banking/self-service-banking-faq/
+
+### Reporting a lost Hang Seng ATM card (香港恒生ATM卡丢失后在哪报告)
+- **ID**: `cdx_r40.services_channels.hk-loss` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Report a lost Hang Seng ATM card immediately on +852 2836 0838 around the clock.
+- **Summary (ZH)**: 香港恒生ATM卡遗失立即报告，全天热线+852 2836 0838。
+- **Actionable steps**:
+  - Alternatively use Report & replace lost card in the app.
+  - “Has my loss report been accepted?”
+- **Pitfalls / warnings**:
+  - 不向聊天提供密码或卡号。
+- **Sources**:
+  - [S1] 恒生银行: https://www.hangseng.com/resources/security/atm-tips/
+
+### HSBC Hong Kong Premier emergency languages (香港汇丰卓越理财境外紧急电话的语言)
+- **ID**: `cdx_r40.services_channels.hk-premier` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: HSBC Hong Kong Premier lists US collect numbers for emergencies. English +1 314 275 6781, Mandarin +1 314 275 6779 and Cantonese +1 314 275 6775.
+- **Summary (ZH)**: 香港汇丰列卓越理财美国对方付费紧急电话，英语+1 314 275 6781，普通话+1 314 275 6779，粤语+1 314 275 6775。
+- **Actionable steps**:
+  - Check collect calling support.
+  - “I need emergency help in English.”
+- **Pitfalls / warnings**:
+  - 仅此客户类型，未确认线路可达。
+- **Sources**:
+  - [S1] 香港汇丰: https://www.hsbc.com.hk/help/contact/phone-numbers/
+
+### Finding the ICBC branch responsible for an ATM (工行吞卡怎样找到所属网点)
+- **ID**: `cdx_r40.services_channels.icbc-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: ICBC's general guide lists 30 calendar days from the next day and personal collection at the responsible branch with valid ID.
+- **Summary (ZH)**: 工行一般指南列吞卡次日起30个自然日内本人持有效身份证件去机具所属网点。
+- **Actionable steps**:
+  - Call 95588 for staff to confirm foreign card rules.
+  - “Can I collect a foreign-issued card?”
+- **Pitfalls / warnings**:
+  - 未证实所有境外卡适用，尽快联系发卡方。
+- **Sources**:
+  - [S1] 中国工商银行: https://wap.icbc.com.cn/icbc/%E7%83%AD%E7%82%B9%E7%AD%94%E7%96%91/%E4%B8%AA%E4%BA%BA%E9%87%91%E8%9E%8D/%E5%A6%82%E4%BD%95%E5%8A%9E%E7%90%86%E8%87%AA%E5%8A%A9%E6%9C%BA%E5%85%B7%E5%90%9E%E5%8D%A1%E4%B8%9A%E5%8A%A1.htm
+
+### Visa emergency cash approval (Visa卡遗失后紧急现金需要谁批准)
+- **ID**: `cdx_r40.services_channels.visa-cash` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Report the loss then request emergency cash through Visa Customer Care.
+- **Summary (ZH)**: Visa指引列先报失，再通过Visa Customer Care申请紧急现金。
+- **Actionable steps**:
+  - Wait for issuer approval and pickup details. Bring ID.
+  - “What ID do I need at pickup?”
+- **Pitfalls / warnings**:
+  - 不保证批准、金额或当地网点。
+- **Sources**:
+  - [S1] Visa: https://www.visa.com/en-us/lost-stolen-card/emergency-cash-disbursement
+
+### Beijing district loss certificates for mainland residents (北京分局报失证明适用哪些证件)
+- **ID**: `cdx_r41.services_channels.bj-local` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Beijing district halls list loss certificates for mainland residents' valid ordinary passports or Hong Kong, Macao or Taiwan permits.
+- **Summary (ZH)**: 北京分局可为内地居民仍有效的普通护照、港澳或台湾通行证遗失开具报失证明。
+- **Actionable steps**:
+  - Use the official WeChat office finder.
+  - “Can this district issue the report?”
+- **Pitfalls / warnings**:
+  - 不套用外籍护照。
+- **Sources**:
+  - [S1] 北京市政府: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202605/t20260521_4660609.html
+
+### Guangzhou weekend hours for permit loss (港澳居民在广州遗失通行证能用周六延时吗)
+- **ID**: `cdx_r41.services_channels.gz-resident` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Guangzhou’s 2025 Games guidance listed weekdays 09:00–12:00 and 13:00–17:00 for residents of Hong Kong, Macao and Taiwan. Saturday extensions were listed for mainland residents. Check current hours before visiting.
+- **Summary (ZH)**: 广州公安2025年全运会指引为港澳台居民列办证大厅工作日9:00–12:00及13:00–17:00。周六延时列在内地居民项，请核当前大厅安排。
+- **Actionable steps**:
+  - Saturday hours appear under mainland residents. Verify first.
+  - “Can I apply on Saturday?”
+- **Pitfalls / warnings**:
+  - 旧指南不保证当前排班。
+- **Sources**:
+  - [S1] 广州市公安局（市政务局转载）: https://zsj.gz.gov.cn/zwfw/zwfwdt/zwfwxx/content/post_10524841.html
+  - [S1] 广州市公安局: https://gaj.gz.gov.cn/zwfw/ywtd/crjimmigration/crjzx/content/post_9339149.html
+
+### Different application receipt validity periods (签证补发和居留申请回执期限一样吗)
+- **ID**: `cdx_r41.services_channels.receipt-date` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: NIA lists up to seven working days for visa or stay document receipts and up to fifteen for residence receipts.
+- **Summary (ZH)**: 移民局列签证及停留证件受理回执自受理起不超过7个工作日，居留证件不超过15个工作日。
+- **Actionable steps**:
+  - Check the date and collection instructions for each.
+  - “When does this receipt expire?”
+- **Pitfalls / warnings**:
+  - 非统一等待时间或离境证明。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356497/content.html
+
+### Evidence for a damaged residence document (损毁的居留证件能作为补发材料吗)
+- **ID**: `cdx_r41.services_channels.res-damage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: NIA lists the damaged document itself or alternatives such as a loss certificate or consular note.
+- **Summary (ZH)**: 居留证件损毁时，移民局补发指南列出示被损毁证件或提交报失证明、使领馆照会等。
+- **Actionable steps**:
+  - Bring a new valid passport or travel document and check with the office.
+  - “Should I bring the damaged document?”
+- **Pitfalls / warnings**:
+  - 不保证直接补发。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356308/content.html
+
+### Collecting a residence document in person (外国人居留证签发后可让朋友去领吗)
+- **ID**: `cdx_r41.services_channels.res-pickup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The national guide requires personal collection with the receipt at exit-entry after approval.
+- **Summary (ZH)**: 国家移民管理局居留证件签发指南要求批准签发后由本人持受理回执到公安出入境现场领取。
+- **Actionable steps**:
+  - Jiangxi’s work-residence guide also lists proxy collection or mailing in some cases. Ask the original office whether a local exception applies and which documents are required.
+  - “What if I cannot attend on time?”
+- **Pitfalls / warnings**:
+  - 代申请资格不自动延及代领。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356308/content.html
+  - [S1] 赣州市赣县区人民政府: https://www.ganxian.gov.cn/gxqxxgk/c111567/202512/accc0f6950bb42358496fd2bb150b64b.shtml
+
+### In-person interview for a Shanghai exit-entry permit (上海无法补发护照时出入境证能全程网办吗)
+- **ID**: `cdx_r41.services_channels.sh-interview` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: If your travel document was lost, damaged or stolen and your mission in China cannot replace it, Shanghai requires an in-person exit-entry permit application and interview.
+- **Summary (ZH)**: 上海英文指南列因遗失、损毁或被盗抢而无有效旅行证件且无法由本国驻华馆补发者，须本人向公安出入境申请出入境证并面谈。
+- **Actionable steps**:
+  - Confirm whether you need a loss report, a consular note, or the damaged or invalid document together with temporary identification. Booking and status checks are online.
+  - “Where is the interview?”
+- **Pitfalls / warnings**:
+  - 线上进度不代表已获证。
+- **Sources**:
+  - [S1] 上海市政府英文网: https://english.shanghai.gov.cn/en-OnlineServices/20231210/07f4db2eabdd4090a5e0afa55cba8f27.html
+
+### Dating a Shanghai passport loss report (上海护照报失后哪个日期算起)
+- **ID**: `cdx_r41.services_channels.sh-report` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai exit-entry usually issues the report within two working days. Take it to your consulate.
+- **Summary (ZH)**: 上海市公安出入境通常两个工作日内出具遗失报告，取得后向本国领馆申请新证。
+- **Actionable steps**:
+  - Update accommodation details with your hotel or local police station using the new passport number. Complete the applicable stay or residence formalities within 30 days of the report’s issue date.
+  - “What is the issue date?”
+- **Pitfalls / warnings**:
+  - 不延长原停留期，须核剩余期限。
+- **Sources**:
+  - [S1] 上海市政府英文网: https://english.shanghai.gov.cn/en-ImmigrationCustoms/20240409/0a88d0dfa144414884f91996f6b23e64.html
+
+### A relative applying for a visa replacement for a senior (年满60岁旅客可让亲属代办签证补发吗)
+- **ID**: `cdx_r41.services_channels.visa-older` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: NIA lists relatives, hosts or authorised specialist services for visa replacement for applicants aged 60 or over.
+- **Summary (ZH)**: 移民局列已满60岁者签证补发可由亲属、邀请方或相关专门服务机构代申请。
+- **Actionable steps**:
+  - Check authorization and interview requirements.
+  - “Must I also attend?”
+- **Pitfalls / warnings**:
+  - 不表示免面谈或可代领。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356497/content.html
+
+### A repeat visitor requesting visa extension by proxy (再次入境的旅客能委托申请签证延期吗)
+- **ID**: `cdx_r41.services_channels.visa-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Repeat visitors with good stay records may use a host, relative or relevant specialist service for a visa extension.
+- **Summary (ZH)**: 签证延期按移民局须知，非首次入境且境内停居留记录良好可由邀请方、亲属或有关专门机构代申请。
+- **Actionable steps**:
+  - Apply seven days before the permitted stay expires. Confirm representative eligibility and paperwork with exit-entry authorities.
+  - “May my host submit the application?”
+- **Pitfalls / warnings**:
+  - 不能直接套用首次居留证件。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356497/content.html
+
+### Damaged visa evidence after water damage (签证被水泡坏还能出示旧本吗)
+- **ID**: `cdx_r41.services_channels.visa-wet` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For damaged visa replacement NIA lists the damaged passport or a consular note, plus a new valid passport or travel document.
+- **Summary (ZH)**: 中国签证损毁申请补发，移民局列损毁护照或所属国驻华使领馆照会，以及新的有效护照或其他国际旅行证件。
+- **Actionable steps**:
+  - Keep the damaged document for review.
+  - “Can this damaged passport serve as evidence?”
+- **Pitfalls / warnings**:
+  - 不凭损毁旧本通行。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356497/content.html
+
+### Original documents at Australia's Beijing embassy (澳大利亚驻北京使馆能凭复印件认证吗)
+- **ID**: `cdx_r43.services_channels.au-bj` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The Australian embassy requires originals and evidence of current name and signature, such as a passport.
+- **Summary (ZH)**: 澳大利亚驻华使馆要求原件和当前姓名及签名证明，例如护照。
+- **Actionable steps**:
+  - The embassy lists Monday to Friday 14:00–15:30. Contact it for an appointment in an emergency or if these times do not work.
+  - Confirm the fee first. Payment is in RMB cash only.
+  - “Do I need the original?”
+- **Pitfalls / warnings**:
+  - 不保证复印件、代办或即时服务。
+- **Sources**:
+  - [S1] 澳大利亚驻华大使馆: https://china.embassy.gov.au/bjng/Consular4_1.html
+
+### Sending Australian property documents after witnessing (广州办理澳洲房产签字后谁负责寄回)
+- **ID**: `cdx_r43.services_channels.au-gz-land` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: For eligible property documents bring written instructions and copy counts from the Australian lawyer, conveyancer or mortgagee.
+- **Summary (ZH)**: 澳大利亚驻广州馆受理部分房产文件见证，须带澳方律师、持牌过户服务方或抵押方书面指示和所需份数。
+- **Actionable steps**:
+  - Do not sign beforehand. Send completed papers to your representative yourself.
+  - “Should I sign here?”
+- **Pitfalls / warnings**:
+  - 须预审具体文件，领馆不代寄。
+- **Sources**:
+  - [S1] 澳大利亚驻广州总领事馆: https://guangzhou.china.embassy.gov.au/gzho/Notarial_Service.html
+
+### Photo endorsement at Australia's Guangzhou consulate (广州澳大利亚领馆能证明照片是本人吗)
+- **ID**: `cdx_r43.services_channels.au-gz-photo` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: The Australian consulate requires photo ID but cannot endorse a photograph as a true likeness.
+- **Summary (ZH)**: 澳大利亚驻广州馆要求到场出示照片身份证件，但领事人员不能在照片上证明它是申请人本人。
+- **Actionable steps**:
+  - Ask the requesting organisation about acceptable witnesses.
+  - “Who can endorse the photograph?”
+- **Pitfalls / warnings**:
+  - 不推断其他机构权限。
+- **Sources**:
+  - [S1] 澳大利亚驻广州总领事馆: https://guangzhou.china.embassy.gov.au/gzho/Notarial_Service.html
+
+### Preparing a Guangzhou Australian notarial appointment (广州澳大利亚总领馆见证签字前先发什么)
+- **ID**: `cdx_r43.services_channels.au-gz-sign` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Email documents to Australia's Guangzhou consulate at least a week before the appointment.
+- **Summary (ZH)**: 澳大利亚驻广州总领馆要求至少提前一周发待办公证文件以确认服务。
+- **Actionable steps**:
+  - Bring photo ID with current name and signature.
+  - “Can you confirm this service?”
+- **Pitfalls / warnings**:
+  - 不保证每种文件都能见证。
+- **Sources**:
+  - [S1] 澳大利亚驻广州总领事馆: https://guangzhou.china.embassy.gov.au/gzho/Notarial_Service.html
+
+### Power of attorney appointment times in Guangzhou (澳大利亚驻广州馆授权书和普通副本同一时段吗)
+- **ID**: `cdx_r43.services_channels.au-gz-time` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Guangzhou lists ordinary certified copies Monday to Friday 14:00–16:00.
+- **Summary (ZH)**: 澳大利亚驻广州馆普通原件核证副本列周一至五14:00–16:00。
+- **Actionable steps**:
+  - Both services require an appointment. Email the documents at least a week ahead. Powers of attorney and oaths are listed Thursday 13:30–16:00.
+  - “Which service should I book?”
+- **Pitfalls / warnings**:
+  - 不保证当周号源。
+- **Sources**:
+  - [S1] 澳大利亚驻广州总领事馆: https://guangzhou.china.embassy.gov.au/gzho/Notarial_Service.html
+
+### Collecting Hong Kong birth records with written consent (香港获授权者领取出生资料需哪些原件)
+- **ID**: `cdx_r43.services_channels.birth-authority` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: A consent-based applicant must bring original written consent and a copy of the relevant party's HKID or valid travel document.
+- **Summary (ZH)**: 按书面同意申请出生记录者，取件时须出示同意书原件及当事人或相关人士香港身份证或有效旅行证件副本。
+- **Actionable steps**:
+  - Bring your own ID and reference.
+  - “Which original do you need?”
+- **Pitfalls / warnings**:
+  - 不保证仅凭照片取件。
+- **Sources**:
+  - [S1] 香港入境事务处: https://www.immd.gov.hk/eng/services/birth-death/Application_for_Search_of_Birth_Records_and_Certified_Copy_of_Birth_Entry.html
+
+### Postal birth record applications from overseas (境外邮寄香港出生记录申请)
+- **ID**: `cdx_r43.services_channels.birth-post` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Postal applications receive the result or certified copy by post.
+- **Summary (ZH)**: 香港出生记录邮寄申请可由部门邮寄结果或核证副本。
+- **Actionable steps**:
+  - For overseas postal applications use a Hong Kong dollar bank draft or wait for the department’s online payment instructions. Do not post cash. Check postage and the return address.
+  - “Can you confirm overseas postage?”
+- **Pitfalls / warnings**:
+  - 仅邮寄途径，不承诺投递时间。
+- **Sources**:
+  - [S1] 香港入境事务处: https://www.immd.gov.hk/eng/services/birth-death/Application_for_Search_of_Birth_Records_and_Certified_Copy_of_Birth_Entry.html
+
+### Collecting a Hong Kong birth entry after online filing (香港出生登记副本网申后怎样取)
+- **ID**: `cdx_r43.services_channels.birth-web` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Online applicants collect in person at the chosen registry.
+- **Summary (ZH)**: 网上申请香港出生登记核证副本须由申请人亲到所选登记处领取。
+- **Actionable steps**:
+  - Save the receipt or reference. Uncollected results are cancelled six months after application.
+  - “Which registry did I select?”
+- **Pitfalls / warnings**:
+  - 不能推断自动邮寄。
+- **Sources**:
+  - [S1] 香港入境事务处: https://www.immd.gov.hk/eng/services/birth-death/Application_for_Search_of_Birth_Records_and_Certified_Copy_of_Birth_Entry.html
+
+### Payment after a Hong Kong postal marriage search (香港婚姻查册邮寄后还要缴费吗)
+- **ID**: `cdx_r43.services_channels.marriage-post` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: When a postal search finds the record the registry requests the certified copy fee and applicable airmail postage.
+- **Summary (ZH)**: 邮递申请香港婚姻查册，找到所需记录后会通知缴付结婚证书核证副本费用及适用航空邮费。
+- **Actionable steps**:
+  - Follow the notice for mailing.
+  - “Is this the search fee or the copy fee?”
+- **Pitfalls / warnings**:
+  - 不保证查到记录。
+- **Sources**:
+  - [S1] 香港入境事务处: https://www.immd.gov.hk/eng/services/marriage/Searching_Marriage_Records_and_Certified_Copy_of_Marriage_Entry.html
+
+### Payment and pickup for online marriage records (香港婚姻记录网申付款与取件)
+- **ID**: `cdx_r43.services_channels.marriage-web` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Pay for the online search online and the copy at the selected registry when collecting.
+- **Summary (ZH)**: 网上申请婚姻纪录查册费线上支付，核证副本费在指定婚姻登记处领取时支付。
+- **Actionable steps**:
+  - Keep the reference and attend personally. Uncollected results or copies are cancelled six months after application.
+  - “Is the copy fee still due?”
+- **Pitfalls / warnings**:
+  - 不将网上付款当作远程送达。
+- **Sources**:
+  - [S1] 香港入境事务处: https://www.immd.gov.hk/eng/services/marriage/Searching_Marriage_Records_and_Certified_Copy_of_Marriage_Entry.html
+
 ### Toy missing between a Chimelong show and the resort hotel (长隆看演出后回酒店，玩具可能落在两个地方)
 - **ID**: `cdx_r6.services_channels.chimelong-hotel-show` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: guangzhou, zhuhai
@@ -2492,6 +4189,430 @@
   - Critical airport relocation alert: Xiamen Gaoqi International Airport permanently closes at 00:00 on 2027-01-21 with an overnight relocation to Xiamen Xiang’an International Airport; on or after 2027-01-21, do not rely on Gaoqi terminal facilities, distances, or taxi estimates—verify Xiang’an International Airport guidance directly.
 - **Sources**:
   - [S1] 厦门高崎国际机场: https://www.xiamenairport.com.cn/lkzn/jcfw.aspx
+
+### Late flight enquiries in Changzhou (常州机场深夜查航班找谁)
+- **ID**: `cdx_r91.services_channels.cz-call` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changzhou
+- **Summary (EN)**: Changzhou lists 0519-83266000 for flight information around the clock. The desk serves operating hours.
+- **Summary (ZH)**: 常州机场客服0519-83266000全天提供航班咨询，问询台按航班运行时段服务。
+- **Actionable steps**:
+  - Check tonight's flight status.
+  - “Could you check my flight?”
+- **Pitfalls / warnings**:
+  - 不保证现场一直开放。
+- **Sources**:
+  - [S1] 常州奔牛国际机场: https://czjc.changzhou.gov.cn/html/czjc/2026/JPICKQHA_1215/45400.html
+
+### Storage options at Changzhou security (常州安检不能带上机的物品可暂存吗)
+- **ID**: `cdx_r91.services_channels.cz-store` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changzhou
+- **Summary (EN)**: Changzhou lists 30-day free storage or courier assistance for restricted carry-on items.
+- **Summary (ZH)**: 常州奔牛机场列限制随身携带物品可免费暂存30天或代办快递。
+- **Actionable steps**:
+  - Ask security about classification and retrieval.
+  - “Can this item be stored?”
+- **Pitfalls / warnings**:
+  - 管控品和危险品除外，特殊时期另核。
+- **Sources**:
+  - [S1] 常州奔牛国际机场: https://czjc.changzhou.gov.cn/html/czjc/2026/JPICKQHA_1215/45400.html
+
+### Checking the Changzhou cutoff for Hong Kong flights (常州出发飞香港按什么时间看截载)
+- **ID**: `cdx_r91.services_channels.cz-time` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changzhou
+- **Summary (EN)**: Changzhou's July 2026 notice lists a cutoff 33 minutes before scheduled departure for international and Hong Kong, Macao and Taiwan flights.
+- **Summary (ZH)**: 常州机场2026年7月介绍国际及港澳台航班截载为计划起飞前33分钟。
+- **Actionable steps**:
+  - Check the specific flight and allow security time.
+  - “Has the cutoff changed?”
+- **Pitfalls / warnings**:
+  - 不作到达机场建议时间。
+- **Sources**:
+  - [S1] 常州奔牛国际机场: https://czjc.changzhou.gov.cn/index.php?a=show&c=phone&catid=13427&id=45294
+
+### Oversize baggage at Hong Kong in-town check-in (香港市区值机大箱子要核哪些尺寸)
+- **ID**: `cdx_r91.services_channels.hk-bag` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: MTR in-town check-in limits baggage to 145 cm long, 100 cm wide, 85 cm high and 32 kg. Only eligible flights operated by listed airlines and passengers with valid electronic travel documents qualify.
+- **Summary (ZH)**: 港铁市区预办登机的行李上限为长145、宽100、高85厘米，重量32公斤。限指定航司实际承运航班及有效电子旅行证件。
+- **Actionable steps**:
+  - Check airline limits separately.
+  - “Can I drop this bag here?”
+- **Pitfalls / warnings**:
+  - 仅适用于市区预办登机，另核航空公司限制。
+- **Sources**:
+  - [S1] 香港铁路有限公司: https://www.mtr.com.hk/en/customer/services/complom_checkin.html
+
+### Using the same payment method after check-in (香港站市区值机后能换卡进站吗)
+- **ID**: `cdx_r91.services_channels.hk-fare` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: The in-town check-in entrance charges the full fare. Use the same Octopus, contactless card or wallet QR code to enter the platform without another charge.
+- **Summary (ZH)**: 市区预办登机入口已扣全程票价，站台须使用同一张八达通、感应银行卡或同一电子钱包二维码，按规定进站不另收费。
+- **Actionable steps**:
+  - Use the same Octopus, contactless card or wallet QR code.
+  - “Was the fare already charged?”
+- **Pitfalls / warnings**:
+  - 换卡后的扣费结果未列明。使用八达通时两次入闸之间交易记录不得超过九条。
+- **Sources**:
+  - [S1] 香港铁路有限公司: https://www.mtr.com.hk/en/customer/services/complom_checkin.html
+
+### China Airlines in-town check-in availability at Kowloon and Hong Kong stations (中华航空在九龙站能预办登机吗)
+- **ID**: `cdx_r91.services_channels.hk-kowloon` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: China Airlines in-town check-in is listed at Hong Kong Station from 09:00 to 18:00, currently unavailable at Kowloon. Eligible flights must be operated by the listed airline and passengers need valid electronic travel documents.
+- **Summary (ZH)**: 港铁列中华航空香港站9:00–18:00，九龙站暂不提供。限指定航司实际承运航班及有效电子旅行证件。
+- **Actionable steps**:
+  - Check operating carrier, electronic travel document and flight hours.
+  - “Is my flight eligible at Hong Kong Station?”
+- **Pitfalls / warnings**:
+  - 其他航司实际承运的共享航班不适用，按本班时段核实。
+- **Sources**:
+  - [S1] 香港铁路有限公司: https://www.mtr.com.hk/en/customer/services/complom_checkin.html
+
+### Bus access to Hong Kong Police Museum (香港警队博物馆下车后还有台阶吗)
+- **ID**: `cdx_r91.services_channels.hk-police` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Take bus 15 towards the Peak from Central Exchange Square and get off at Wan Chai Gap Road.
+- **Summary (ZH)**: 警队博物馆建议中环交易广场往山顶方向15号巴士，湾仔峡道站下车。
+- **Actionable steps**:
+  - The museum notes 55 steps. Ask about access arrangements first.
+  - “Is there another entrance?”
+- **Pitfalls / warnings**:
+  - 未确认无障碍替代线路。
+- **Sources**:
+  - [S1] 香港警务处: https://www.police.gov.hk/museum/sc/faq.html
+
+### Booking the Hong Kong Heritage Museum resource centre (香港文化博物馆怎样预约查资料)
+- **ID**: `cdx_r91.services_channels.hk-resource` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: The fourth-floor resource centre provides books, audiovisual material and collection searches.
+- **Summary (ZH)**: 香港文化博物馆四楼资源中心可阅览历史文化书刊、视听资料及用电脑查馆藏。
+- **Actionable steps**:
+  - Book on local number 2180 8185.
+  - “Can I reserve a visit?”
+- **Pitfalls / warnings**:
+  - 常设展入场不等于资源中心预约。
+- **Sources**:
+  - [S1] 香港文化博物馆: https://www.heritagemuseum.gov.hk/sc/others/faqs.html
+
+### ID checks on a Beihai–Weizhou ferry (北海去涠洲岛先确认船班实名查验)
+- **ID**: `cdx_r92.services_channels.ferry-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beihai
+- **Summary (EN)**: Check the identity rules for your Beihai–Weizhou sailing with the operator. Where the national named-ticket rules apply, enter accurate details online and bring the original ID for collection and boarding checks. A valid passport is listed.
+- **Summary (ZH)**: 北海至涠洲岛购票前先向承运人确认所选船班的实名要求。适用水路实名制规定时，网上购票须填准确证件信息，取票和登船查验须带原件。有效护照在规定列举的证件中。
+- **Actionable steps**:
+  - Check the name and ID number with the seller and bring the original document and ticket.
+  - “Can I use this passport to buy a ticket and board this sailing?”
+- **Pitfalls / warnings**:
+  - 国家规定按航线范围适用，未确认这一航线每班均适用或线上系统支持全部证件。
+- **Sources**:
+  - [S1] 交通运输部: https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633460.html
+  - [S1] 交通运输部: https://www.mot.gov.cn/xinwen/tupianxinwen/202602/t20260210_4200019.html
+
+### Where to report a conservation issue in Heshun (腾冲和顺古镇保护问题找哪个办公室)
+- **ID**: `cdx_r92.services_channels.heshun-protection` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tengchong
+- **Summary (EN)**: The Heshun Ancient Town protection bureau works at the scenic area exit and takes reports within its remit. The office number is 0875-5130836. Listed hours are 08:30–11:30 and 14:30–17:30 on working days.
+- **Summary (ZH)**: 和顺古镇保护管理局在和顺镇景区出口办公，受理职责范围内的违法违规投诉举报。办公室电话0875-5130836，公布时段为工作日8:30至11:30、14:30至17:30。
+- **Actionable steps**:
+  - Describe the location and issue and check jurisdiction first.
+  - “Which team handles reports about conservation in the old town?”
+- **Pitfalls / warnings**:
+  - 机构办公时间不等于景区开放时间，未确认票务或外语受理。
+- **Sources**:
+  - [S1] 腾冲市和顺古镇保护管理局: https://tengchong.gov.cn/bmgk/tcshsgzbhglj/fdzdgknr/jggk.htm
+
+### Check the transfer from Jingde station to Huangshan South Gate (旌德高铁站去黄山南大门先核实换乘)
+- **ID**: `cdx_r92.services_channels.jingde-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: huangshan
+- **Summary (EN)**: Jingde transport officials reported in March 2023 that there was no direct route to Huangshan South Gate then. They suggested the tourist bus to Tanjiaqiao and a connecting scenic-area service.
+- **Summary (ZH)**: 旌德县交通运输局2023年3月答复当时没有到黄山风景区南大门的直达班线，建议乘旅游专班公交到谭家桥站，再换乘景区班线。
+- **Actionable steps**:
+  - Ask at Jingde station whether a direct service now exists and check both legs.
+  - “Do I need to change at Tanjiaqiao for South Gate today?”
+- **Pitfalls / warnings**:
+  - 历史答复仅作问路线索，现行班次和停靠点未核实。
+- **Sources**:
+  - [S1] 旌德县交通运输局: https://www.ahjd.gov.cn/InKnowledgeBase/show/3024.html
+
+### Authorizing a friend to file a Kaifeng tour complaint (离开开封后委托朋友投诉旅行社)
+- **ID**: `cdx_r92.services_channels.kaifeng-agent` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kaifeng
+- **Summary (EN)**: For a Kaifeng tour refund dispute, ask local 12345 about referral. Under the rules effective March 15, 2026, submit written authorization naming your representative and specifying the matter, powers and duration.
+- **Summary (ZH)**: 开封旅行社退费争议可先向当地12345询问转办。按2026年3月15日起施行的办法，委托朋友投诉须向处理机构提交授权委托书，写明代理人姓名、委托事项、权限和期限。
+- **Actionable steps**:
+  - Check the operator’s address, place of signing or dispute location and ask the relevant office how to file.
+  - “I’ve left Kaifeng. Where should my friend submit the authorization?”
+- **Pitfalls / warnings**:
+  - 超过旅游合同履行期限届满之日九十日等情况不予受理。未确认跨境拨号或远程提交方式。
+- **Sources**:
+  - [S1] 开封市顺河回族区政府: https://www.shunhequ.gov.cn/kfsshhzqwz/c00314/pc/content/content_1889222828089610240.html
+  - [S1] 文化和旅游部: https://zwfw.mct.gov.cn/flagship/zcfg/zcfgDetail?uuid=41
+
+### Joint complaints by a tour group in Kaifeng (在开封同团多人能否推选投诉代表)
+- **ID**: `cdx_r92.services_channels.kaifeng-group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kaifeng
+- **Summary (EN)**: Under rules effective March 15, 2026, four or more travelers complaining about the same operator for the same reason may select one to three representatives. Changing or dropping a claim or settling requires everyone’s consent.
+- **Summary (ZH)**: 同团四人以上因同一事由投诉同一经营者，按2026年3月15日起施行的办法属于共同投诉，可选一至三名代表。变更或放弃请求、和解须全体投诉人同意。
+- **Actionable steps**:
+  - Identify the operator and shared claim and ask the competent tourism complaint office how to file.
+  - “How do we submit a joint complaint with one representative?”
+- **Pitfalls / warnings**:
+  - 须有直接利害关系、明确对象与具体请求，代表不能自行决定和解。
+- **Sources**:
+  - [S1] 开封市顺河回族区政府: https://www.shunhequ.gov.cn/kfsshhzqwz/c00314/pc/content/content_1889222828089610240.html
+  - [S1] 文化和旅游部: https://zwfw.mct.gov.cn/flagship/zcfg/zcfgDetail?uuid=41
+
+### Driving to Simola from Airport Road (腾冲司莫拉从机场路走哪条支路)
+- **ID**: `cdx_r92.services_channels.simola-road` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tengchong
+- **Summary (EN)**: In June 2025 Qingshui recommended the new road from the Tea Expo Park entrance on Airport Road to the Simola visitor center. The old route via Sihe Primary School and Xinqiang Hudong village has tight bends and little room to pass.
+- **Summary (ZH)**: 清水镇2025年6月建议旅游车辆从机场路茶博园门口转入新路，直达司莫拉游客服务中心。旧线经四合完小和新墙湖东村寨，弯多、会车难。
+- **Actionable steps**:
+  - Ask the driver to check the turn and current road conditions.
+  - “Can we take the new road by the Tea Expo Park entrance to Simola?”
+- **Pitfalls / warnings**:
+  - 原文是通行建议，未宣布旧路封闭或提供公交班次。
+- **Sources**:
+  - [S1] 腾冲市清水镇人民政府: https://www.tengchong.gov.cn/info/9683/5679173.htm
+
+### Local mediation for visitor disputes on Weizhou Island (涠洲岛景区纠纷能否现场问调解)
+- **ID**: `cdx_r92.services_channels.weizhou-dispute` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beihai
+- **Summary (EN)**: In December 2026 Weizhou police described local handling of simpler visitor disputes and joint mediation involving police posts and the local justice office for complex cases.
+- **Summary (ZH)**: 涠洲派出所2026年12月介绍，简单涉旅纠纷可由当地网格就地协调，复杂纠纷可由景区警务站联合司法所等调解。
+- **Actionable steps**:
+  - Tell the police post where the dispute happened, who is involved and what you seek.
+  - “Could you put us in touch with a mediator for a dispute on the island?”
+- **Pitfalls / warnings**:
+  - 现场调解不保证退款，也不代替正式旅游投诉。
+- **Sources**:
+  - [S1] 中国长安网转载平安广西网: https://www.chinapeace.gov.cn/chinapeace/c100056/2026-12/25/content_12867868.shtml
+
+### Finding police help on Weizhou Island (涠洲岛登岸和景区现场求助)
+- **ID**: `cdx_r92.services_channels.weizhou-help` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beihai
+- **Summary (EN)**: A December 2026 police report describes officers assisting older people and children at Xijiao passenger pier during boarding and disembarkation. It lists police posts at Nanwan Crocodile Hill and Nanwan Marine Sports Park.
+- **Summary (ZH)**: 2026年12月的警务报道介绍，西角客运码头集中上下船时有警员疏导、帮扶老人儿童并答疑。南湾鳄鱼山景区和南湾海洋运动公园设有景区警务站。
+- **Actionable steps**:
+  - Look for officers on duty at the pier or ask park staff for the police post.
+  - “Could you help me find an officer? My elderly relative needs assistance.”
+- **Pitfalls / warnings**:
+  - 未公布固定驻点时段、外语和专门无障碍接送服务。
+- **Sources**:
+  - [S1] 中国长安网转载平安广西网: https://www.chinapeace.gov.cn/chinapeace/c100056/2026-12/25/content_12867868.shtml
+
+### Asking about a delayed connection at Kunming Changshui (昆明长水航班延误后先向哪里问中转)
+- **ID**: `cdx_r93.services_channels.kunming-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kunming
+- **Summary (EN)**: Kunming airport’s summer 2026 report describes an information desk for flights, checked bags, transfer security and delays.
+- **Summary (ZH)**: 昆明机场2026年暑运总结介绍过航班动态便民问询岗，集中解答航班、托运、中转安检和延误问题。
+- **Actionable steps**:
+  - Ask staff if the desk is open, show both flight details and check where to find the airline counter.
+  - “Where can I ask about both transfer security and checked baggage?”
+- **Pitfalls / warnings**:
+  - 暑运报道未列全年排班、位置或改签授权。
+- **Sources**:
+  - [S1] 云南省交通运输厅: https://jtyst.yn.gov.cn/xyxw/202609/t20260904_4144781.html
+
+### Lost phone at Kunming airport’s ride-hailing pickup area (昆明长水停车楼上车前丢手机如何求助)
+- **ID**: `cdx_r93.services_channels.kunming-ride-phone` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kunming
+- **Summary (EN)**: In a 2026 airport report, a traveler who lost a phone at the parking garage pickup area sought police help. Garage staff assisted the police inquiry.
+- **Summary (ZH)**: 昆明机场曾通报停车楼网约车上客点遗失手机的案例，旅客向公安求助后由停车楼人员配合排查。
+- **Actionable steps**:
+  - Give airport staff the pickup location, time and device description and ask for airport police.
+  - “I may have left my phone at the pickup area. Could you help me reach airport police?”
+- **Pitfalls / warnings**:
+  - 个案不能保证找回或让旅客直接查看监控。车内遗失另向承运平台查询。
+- **Sources**:
+  - [S1] 昆明长水国际机场: https://jtyst.yn.gov.cn/xyxw/202608/t20260831_3823354.html
+
+### Where to check local events in Pingyao Ancient City (平遥古城活动短视频从哪里查)
+- **ID**: `cdx_r93.services_channels.pingyao-feed` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: pingyao
+- **Summary (EN)**: The Pingyao Ancient City commercial district center runs the official 平遥古城商圈 account for short videos about local events and updates.
+- **Summary (ZH)**: 平遥古城商圈党建中心开设了“平遥古城商圈”官方账号，以短视频介绍古城动态和活动。
+- **Actionable steps**:
+  - Check the publisher and event date, then confirm with the organizer.
+  - “Is the event in this video still taking place today?”
+- **Pitfalls / warnings**:
+  - 2025年介绍未指定订票平台或活动场次。
+- **Sources**:
+  - [S1] 中共中央社会工作部: https://www.zyshgzb.gov.cn/n1/2025/0717/c460740-40524084.html
+
+### Where to check in person about a Shigatse border permit (日喀则边境通行证旧窗口已调整)
+- **ID**: `cdx_r93.services_channels.shigatse-counter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shigatse
+- **Summary (EN)**: Since January 1, 2026 the city police exit-entry division has taken over issuance from the Shigatse border management detachment. Foreign applicants must apply in person at a designated office.
+- **Summary (ZH)**: 日喀则边境管理支队自2026年1月1日起停止受理该证签发，改由市公安局出入境管理支队负责。外国人申请电子边境通行证须到规定的现场窗口。
+- **Actionable steps**:
+  - Call 0892-8822240 to check the hall at the visitor center at Ruyi Ring Road and Wenhua Road in Sangzhuzi.
+  - “Does this office accept applications from foreign visitors today?”
+- **Pitfalls / warnings**:
+  - 窗口公告未承诺所有护照或路线可办。另核对进藏及涉外区域要求。
+- **Sources**:
+  - [S1] 日喀则边境管理支队: https://rikaze.xzdw.gov.cn/fbt/gsgg_367/202512/t20251230_637524.html
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741445/n741604/n1787214/c1792376/content.html
+
+### Border permit paperwork for a child traveling to Shigatse (日喀则边境行程带未满16岁孩子如何问办证)
+- **ID**: `cdx_r93.services_channels.shigatse-minor` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shigatse
+- **Summary (EN)**: Children under 16 must be included as accompanying travelers in a guardian’s in-person electronic border permit application. Bring the child’s valid ID and proof of guardianship such as a birth certificate.
+- **Summary (ZH)**: 申请电子边境通行证时，未满16岁孩子只能作为偕行人，由监护人现场申请。需带孩子有效身份证件和监护证明，如出生证明。
+- **Actionable steps**:
+  - Ask 12367 what is required for the child’s nationality, route and overseas documents.
+  - “What else do I need with this foreign birth certificate?”
+- **Pitfalls / warnings**:
+  - 仅说明电子边境证申请材料，未确认海外证明形式或路线开放条件。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741445/n741604/n1787214/c1792376/content.html
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741542/c1830815/content.html
+
+### Checking the Shigatse electronic border permit suspension (日喀则电子边境通行证停发公告如何核对)
+- **ID**: `cdx_r93.services_channels.shigatse-resumption` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shigatse
+- **Summary (EN)**: The National Immigration Administration suspended electronic border permit issuance for Shigatse from August 28, 2026 and resumed it at midnight at the start of December 10, 2026.
+- **Summary (ZH)**: 国家移民管理局曾自2026年8月28日零时暂停签发前往日喀则的电子边境管理区通行证，后公告自2026年12月10日零时恢复签发。
+- **Actionable steps**:
+  - Give 12367 your route and dates and ask about current issuance and further requirements.
+  - “What restrictions should I check for this route today?”
+- **Pitfalls / warnings**:
+  - 恢复签发不代表口岸、道路或景区恢复开放，也不代表外籍旅客获准进入。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n897453/c1797217/content.html
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741542/c1830815/content.html
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741445/n741604/n1787214/c1792376/content.html
+
+### Online information and multilingual help in Yantai (烟台外籍人士线上问路与查指南)
+- **ID**: `cdx_r93.services_channels.yantai-online` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yantai
+- **Summary (EN)**: The Yantai Foreign Nationals Service Center’s official WeChat account offers multilingual online inquiries and the 2026 guide. The city government and its foreign affairs office also publish the guide online.
+- **Summary (ZH)**: 烟台市外籍人士服务中心微信公众号提供多语种在线咨询及2026版指南。只需查资料时，也可从烟台市政府或市政府外事办公室官网查电子版。
+- **Actionable steps**:
+  - State your preferred language and ask which office handles your issue.
+  - “Could you tell me in my preferred language which office I should visit?”
+- **Pitfalls / warnings**:
+  - 在线咨询语种、回复时间与直接受理权限未明确。
+- **Sources**:
+  - [S1] 烟台市人民政府外事办公室: https://wb.yantai.gov.cn/col/col1424/art/2026/art_2b1dd4009d1e4fab9121a4334c961b94.html
+
+### Finding Yantai’s foreign resident guide offline (烟台没有网络时哪里问纸质外语指南)
+- **ID**: `cdx_r93.services_channels.yantai-paper` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yantai
+- **Summary (EN)**: Yantai’s 2026 guide for foreign residents covers immigration and customs in Chinese, English, Japanese and Korean. Printed copies are free.
+- **Summary (ZH)**: 烟台2026版外籍人士工作生活指南有中、英、日、韩四种版本，包含出入境管理和通关等内容。纸本免费发放。
+- **Actionable steps**:
+  - Ask at a port of entry, government foreign service desk, hotel rated four stars or higher, or scenic site rated 4A or higher.
+  - “May I have a copy of the guide in English?”
+- **Pitfalls / warnings**:
+  - 具体地点库存、现场语言及办理权限未确认。
+- **Sources**:
+  - [S1] 烟台市人民政府外事办公室: https://wb.yantai.gov.cn/col/col1424/art/2026/art_2b1dd4009d1e4fab9121a4334c961b94.html
+
+### Where to ask about reservations after arriving in Suzhou (苏州站傍晚到达后还能去哪问景点预约)
+- **ID**: `cdx_r94.services_channels.suzhou-late` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Suzhou lists its tourist desk in the railway station’s north square underpass as open 09:00–17:00 and the center at 231 Dongbei Street as open 08:30–20:30. Both offer booking guidance.
+- **Summary (ZH)**: 苏州市文旅局名录列苏州站北广场地下通道的旅游咨询吧台9:00至17:00，东北街231号中心站8:30至20:30。两处都有景点预约引导。
+- **Actionable steps**:
+  - Check whether the Dongbei Street center is still open before going there.
+  - “Can I get advice tonight on booking tomorrow’s visit?”
+- **Pitfalls / warnings**:
+  - 公布时段仅指咨询点，未承诺代约、景点余票或夜间入园。
+- **Sources**:
+  - [S1] 苏州市文化广电和旅游局: https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/list_tt.shtml
+
+### Where to ask about buying Taihu attraction tickets (苏州太湖景区购票找哪个游客中心)
+- **ID**: `cdx_r94.services_channels.suzhou-taihu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Suzhou lists ticket sales for Taihu tourist attractions at the Taihu Visitor Center, 8 Hubin Road, Dongshan, Wuzhong, from 08:00 to 16:30. The Wujiang tourism center lists reservation guidance.
+- **Summary (ZH)**: 苏州文旅局名录明确列出太湖游客中心销售太湖旅游区景区门票，地点为吴中区东山镇湖滨路8号，服务时段8:00至16:30。吴江区全域旅游服务中心列有预约引导。
+- **Actionable steps**:
+  - Check whether the Taihu center sells tickets for your particular attraction today.
+  - “Can I buy a ticket here for the attraction I want to visit?”
+- **Pitfalls / warnings**:
+  - 未列全部可售景点、余票或证件要求，不能据预约引导推定吴江中心售票。
+- **Sources**:
+  - [S1] 苏州市文化广电和旅游局: https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/list_tt.shtml
+
+### Calling a Wuzhen sightseeing shuttle at a stop (乌镇景区车站扫码后怎样等车)
+- **ID**: `cdx_r94.services_channels.wuzhen-shuttle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiaxing
+- **Summary (EN)**: In 2024 Wuzhen described a scan-to-request system at sightseeing shuttle stops. Dispatchers allocate vehicles according to availability and demand.
+- **Summary (ZH)**: 乌镇景区2024年介绍，游客可在车站扫码呼叫游览车，调度人员根据车船余量和呼叫人数安排。
+- **Actionable steps**:
+  - Check the stop sign, follow the local prompts and ask where to wait.
+  - “Which way does the shuttle requested here go?”
+- **Pitfalls / warnings**:
+  - 未确认全部站点、票价、到达时间或末班车，扫码不等于订座。
+- **Sources**:
+  - [S1] 文化和旅游部转载中国旅游报: https://www.mct.gov.cn/whzx/qgwhxxlb/zj/202407/t20240709_953962.htm
+
+### Finding sights inside Wuzhen (乌镇入园后怎样找散落的景点)
+- **ID**: `cdx_r94.services_channels.wuzhen-walk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiaxing
+- **Summary (EN)**: Wuzhen described walking directions, point searches and audio guides in the 乌镇旅游服务 mini program in 2024.
+- **Summary (ZH)**: 乌镇景区在2024年介绍过“乌镇旅游服务”小程序的步行导航、点位检索和语音导游。
+- **Actionable steps**:
+  - Look up your destination after entering and check the signs and entrance.
+  - “What is this attraction called in the mini program?”
+- **Pitfalls / warnings**:
+  - 功能以现场版本为准，未核实外语或离线支持。
+- **Sources**:
+  - [S1] 文化和旅游部转载中国旅游报: https://www.mct.gov.cn/whzx/qgwhxxlb/zj/202407/t20240709_953962.htm
+
+### Which Zhuhai line handles immigration or public services (珠海出入境咨询和涉外政务诉求怎么分)
+- **ID**: `cdx_r94.services_channels.zhuhai-hotlines` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhuhai
+- **Summary (EN)**: Zhuhai police direct immigration questions and feedback to 12367, with voice prompts by service type. The city’s 2026 plan lists a 12345 line for foreign residents and visitors to raise public service issues.
+- **Summary (ZH)**: 珠海公安局指引出入境业务咨询、意见建议拨12367，按语音选择事项。市级2026年方案列有12345涉外专线，供在珠外国人反映政务诉求。
+- **Actionable steps**:
+  - Choose the line by topic and confirm the responsible office.
+  - “Could you connect me to the relevant immigration service?”
+- **Pitfalls / warnings**:
+  - 未确认各语种、在线时段或电话直接办证。
+- **Sources**:
+  - [S1] 珠海市公安局: https://ga.zhuhai.gov.cn/hdjl/rdwt/crj/content/post_3397661.html
+  - [S1] 珠海市商务局及市委外办: https://swj.zhuhai.gov.cn/zwgk/zcfgjjd/content/post_3914472.html
+
+### Asking about language support at Zhuhai service halls (珠海政务大厅可先问多语种协助)
+- **ID**: `cdx_r94.services_channels.zhuhai-language` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhuhai
+- **Summary (EN)**: Zhuhai’s 2026 plan calls for multilingual support at the municipal government service halls. Ask the 12345 foreign service line which hall handles your request and which languages are available that day.
+- **Summary (ZH)**: 珠海2026年行动方案提出在市政务服务中心各服务厅提供多语种服务。到场前可向12345涉外专线询问负责该事项的服务厅及当天语言安排。
+- **Actionable steps**:
+  - State the service and language you need and ask if assistance requires booking.
+  - “Which hall can help me in my preferred language?”
+- **Pitfalls / warnings**:
+  - 方案未列具体语言清单、每个窗口排班或区级大厅同等服务。
+- **Sources**:
+  - [S1] 珠海市商务局及市委外办: https://swj.zhuhai.gov.cn/zwgk/zcfgjjd/content/post_3914472.html
+
+### Wheelchair assistance at the Zunyi Conference Site (遵义会议会址推轮椅到现场找谁)
+- **ID**: `cdx_r94.services_channels.zunyi-access` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zunyi
+- **Summary (EN)**: Officers marked 旅游警察 provide guidance near the Zunyi Conference Site. A 2026 report describes officers helping a wheelchair user enter via a priority route.
+- **Summary (ZH)**: 遵义会议会址周边有佩戴“旅游警察”标识的人员提供引导。2026年报道记录红花岗分局执勤人员曾通过绿色通道帮助轮椅游客入园。
+- **Actionable steps**:
+  - Ask on-duty staff about today’s entrance and reservation checks.
+  - “Where should a wheelchair user enter and have the booking checked?”
+- **Pitfalls / warnings**:
+  - 个案不能保证免预约、免排队或全程无障碍。
+- **Sources**:
+  - [S1] 中国长安网转载人民公安报: https://chinapeace.gov.cn/chinapeace/c100060/2026-10/01/content_12858700.shtml
+
+### Where to look for summer visitor volunteers in Zunyi (遵义暑期自驾途中哪里问志愿者)
+- **ID**: `cdx_r94.services_channels.zunyi-volunteers` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zunyi
+- **Summary (EN)**: A 2025 report describes summer visitor volunteers in Zunyi at expressway service areas, toll exits, attractions and busy visitor streets.
+- **Summary (ZH)**: 2025年报道介绍遵义暑期旅游志愿服务岗曾设在高速公路服务区、收费站出口、景点和游客聚集街区。
+- **Actionable steps**:
+  - After parking at a service area, ask if a visitor volunteer is on duty and give your destination.
+  - “Can a visitor volunteer here help me find the old town?”
+- **Pitfalls / warnings**:
+  - 2025年报道为旺季服务实例，未列固定排班或语言。
+- **Sources**:
+  - [S1] 中共中央社会工作部: https://www.zyshgzb.gov.cn/n1/2025/0117/c459940-40404170.html
 
 ### Packing several fragile gifts for DHL pickup (DHL上门前能把多件易碎礼物封死吗)
 - **ID**: `cdx_s18.services_channels.dhl-inspection` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
@@ -2807,6 +4928,176 @@
 - **Sources**:
   - [S1] Ubigi 中国25GB/30天单次套餐页: https://cellulardata.ubigi.com/rates-and-coverage/china-data-plans/china-25gb-30-days/?wmc-currency=EUR
 
+### Enshi residence enquiries (恩施市民之家外国人居留咨询)
+- **ID**: `cdx_s224.services_channels.citizen-office` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: enshi
+- **Summary (EN)**: A 2022 Hubei police report lists foreign residence permits among the services of the police unit on level 3 of Enshi Citizen Centre.
+- **Summary (ZH)**: 湖北公安2022年介绍恩施市民之家三楼公安窗口，行政审批大队业务列外国人居留许可。
+- **Actionable steps**:
+  - Confirm the current counter with local public security.
+- **Pitfalls / warnings**:
+  - 不保证窗口现址或个案资格
+- **Sources**:
+  - [S1] 湖北省公安厅: https://gat.hubei.gov.cn/bmdt/ztzl/wqzt/shfgfgg/202205/t20220513_4127098.shtml
+
+### Hefeng coach terminal to Pingshan (鹤峰客运站停车换乘屏山专线)
+- **ID**: `cdx_s224.services_channels.hefeng-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: enshi
+- **Summary (EN)**: Hubei’s December 2026 report describes a Pingshan shuttle from Hefeng Central Coach Station. Drivers can park there and transfer.
+- **Summary (ZH)**: 湖北交通部门2026年12月介绍鹤峰县中心客运站旅游集散中心，县城至屏山景区专线已开通，鼓励自驾游客在客运站停车换乘。
+- **Actionable steps**:
+  - Check both departure times at the transport centre.
+- **Pitfalls / warnings**:
+  - 不保证车位及当天班次
+- **Sources**:
+  - [S1] 湖北省道路运输事业发展中心: https://jtt.hubei.gov.cn/ygj/yw/ywkb/202612/t20261215_6147170.shtml
+
+### Enshi railway station parcel lockers (恩施站寄件盒与行李寄存的区别)
+- **ID**: `cdx_s224.services_channels.station-parcels` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: enshi
+- **Summary (EN)**: A May 2025 report published by Hebei’s culture and tourism department lists Enshi station among the locations with self-service parcel drop boxes for QR-based shipping.
+- **Summary (ZH)**: 河北省文化和旅游厅2025年5月转载湖北文旅快递服务报道，列恩施站有自助寄件盒，可扫码寄件。
+- **Actionable steps**:
+  - Check the current drop-off location and accepted items.
+- **Pitfalls / warnings**:
+  - 不保证现场设备、寄存、配送时效
+- **Sources**:
+  - [S1] 河北省文化和旅游厅: https://whly.hebei.gov.cn/c/2025-05-12/580802.html
+
+### Dandong airport police assistance (丹东机场证件遗忘求助位置)
+- **ID**: `cdx_s225.services_channels.airport-police` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dandong
+- **Summary (EN)**: The 2026 reopening report lists signs at the terminal entrance and security, with police assistance for temporary flight ID.
+- **Summary (ZH)**: 丹东警方2026年复航报道列旅客入口及安检口提示牌，警务服务站协助办理临时乘机证明。
+- **Actionable steps**:
+  - Ask the police desk and airline about eligibility.
+- **Pitfalls / warnings**:
+  - 不能推定外籍护照遗失可办
+- **Sources**:
+  - [S1] 丹东市公安局: https://dd110.dandong.gov.cn/html/DDGAJ/202604/0177701527225767.html
+
+### Dandong and Donggang exit-entry offices (丹东市区与东港出入境咨询窗口)
+- **ID**: `cdx_s225.services_channels.exit-offices` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dandong
+- **Summary (EN)**: The 2020 directory lists Dandong at 240 Chunsan Road and Donggang on level 3 at 187 Donggang South Road.
+- **Summary (ZH)**: 辽宁公安2020年目录列丹东市局春三路240号，东港窗口在东港南路187号政务服务中心三楼。
+- **Actionable steps**:
+  - Confirm the address and jurisdiction first.
+- **Pitfalls / warnings**:
+  - 旧名录不保证当前地址
+- **Sources**:
+  - [S1] 辽宁省公安厅: https://gat.ln.gov.cn/gat/jffw_141458/gatjzfz/lngacrjzww/bszn/C96D5AC2A99E45EDA5546BDC6514FE2C/index.shtml
+
+### Dandong library reference services (丹东市图书馆查地方文献找哪个部门)
+- **ID**: `cdx_s225.services_channels.library-reference` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dandong
+- **Summary (EN)**: Dandong Library lists separate reference and lending departments, with books in Chinese and foreign languages and historical works.
+- **Summary (ZH)**: 省政府馆介列丹东市图书馆参考咨询部和图书借阅部，馆藏包括中外文图书及古籍。
+- **Actionable steps**:
+  - Ask reference services how to consult the material.
+- **Pitfalls / warnings**:
+  - 不保证古籍外借或特定语种服务
+- **Sources**:
+  - [S1] 辽宁省人民政府: https://www.ln.gov.cn/web/sqgk/whly/cg/qstsg/2025101315305781876/index.shtml
+
+### Dongguan immigration centre services (东莞移民事务中心公证咨询值班)
+- **ID**: `cdx_s226.services_channels.immigration-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dongguan
+- **Summary (EN)**: The Dongguan Immigration Service Centre handles stay and residence permits. In 2025, police reported weekly notary visits and the justice bureau listed Tuesday duty.
+- **Summary (ZH)**: 东莞市移民事务服务中心提供停居留许可等服务。2025年公安介绍列公证人员每周进驻一天，市司法局2025年7月目录列周二值班。
+- **Actionable steps**:
+  - Ask which day staff are present.
+- **Pitfalls / warnings**:
+  - 当周值班和能否办理具体事项另核。
+- **Sources**:
+  - [S1] 东莞市公安局: https://ssl.dg.gov.cn/xxgk/zdlyxxgk/gajg/content/post_4470512.html
+  - [S1] 东莞市司法局: https://dgsfj.dg.gov.cn/gkmlpt/content/4/4406/post_4406690.html
+
+### Dongguan Library address (东莞图书馆与市民服务中心同路如何区分)
+- **ID**: `cdx_s226.services_channels.library-address` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dongguan
+- **Summary (EN)**: The municipal directory places Dongguan Library in the central square on Hongfu Road in Nancheng.
+- **Summary (ZH)**: 文旅直属单位表列东莞图书馆位于南城区鸿福路市中心广场内。
+- **Actionable steps**:
+  - Look for the library entrance in the square.
+- **Pitfalls / warnings**:
+  - 不推断办理读者证条件
+- **Sources**:
+  - [S1] 东莞市文化广电旅游体育局: https://wglt.dg.gov.cn/gkmlpt/content/3/3605/post_3605935.html
+
+### Dongguan work permit counters (东莞工作许可两个窗口午间时段)
+- **ID**: `cdx_s226.services_channels.work-permit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dongguan
+- **Summary (EN)**: The May 2024 directory lists weekday afternoon service from 13:00 at the Civic Service Centre and from 14:00 at counters 22 and 23 at 191 Dongcheng West Road. The December FAQ names the latter location as the Immigration Service Centre.
+- **Summary (ZH)**: 东莞市科技局2024年5月窗口表列市民服务中心二楼综合服务二区工作日13时恢复，东城西路191号原签证中心22、23号窗口14时恢复。同年12月问答将后者列为移民事务服务中心外国人就业一窗办窗口。
+- **Actionable steps**:
+  - Check service hours and appointment requirements.
+- **Pitfalls / warnings**:
+  - 两窗口现行名称、时间和受理要求另核。
+- **Sources**:
+  - [S1] 东莞市科学技术局: https://dgstb.dg.gov.cn/gkmlpt/content/4/4209/post_4209226.html
+  - [S1] 东莞市科学技术局: https://dgstb.dg.gov.cn/gkmlpt/content/4/4309/post_4309250.html
+
+### Yinjiang Wenchang reading room (印江文昌书苑深夜有馆员吗)
+- **ID**: `cdx_s227.services_channels.night-reading` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tongren
+- **Summary (EN)**: The guide lists Wenchang reading room in Yinjiang’s Wenchang Park as free and unstaffed around the clock, with automated book sales.
+- **Summary (ZH)**: 印江文昌公园内的文昌书苑介绍为全天免费开放、无人值守，另有智能售书系统。
+- **Actionable steps**:
+  - Check the self-service instructions.
+- **Pitfalls / warnings**:
+  - 不保证夜间人工服务
+- **Sources**:
+  - [S1] 铜仁网: https://www.tongren.gov.cn/2025/0219/331661.shtml
+
+### Zhongnanmen library reading areas (中南门古籍阅览与儿童阅读)
+- **ID**: `cdx_s227.services_channels.old-books` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tongren
+- **Summary (EN)**: Zhongnanmen branch in the historic district lists an old books reading room and a children’s area.
+- **Summary (ZH)**: 铜仁市图书馆中南门分馆在中南门历史文化旅游区，设古籍阅览室及儿童阅读区。
+- **Actionable steps**:
+  - Ask about access to old books.
+- **Pitfalls / warnings**:
+  - 不保证外借资格
+- **Sources**:
+  - [S1] 铜仁网: https://www.tongren.gov.cn/2025/0219/331661.shtml
+
+### Yanhe Tujia reading room (沿河土家书房自助入场条件)
+- **ID**: `cdx_s227.services_channels.tujia-entry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tongren
+- **Summary (EN)**: The guide describes 24-hour access after facial verification at Tujia Reading Room, with self-service registration and loans.
+- **Summary (ZH)**: 沿河民族文化广场土家书房介绍列人脸识别认证后可全天阅读，并有自助办证和借还设备。
+- **Actionable steps**:
+  - Check which registration methods you can use.
+- **Pitfalls / warnings**:
+  - 不推断外国证件兼容
+- **Sources**:
+  - [S1] 铜仁网: https://www.tongren.gov.cn/2025/0219/331661.shtml
+
+### Enshi canyon lifts and cable cars (恩施大峡谷平行电梯与缆车)
+- **ID**: `cdx_s228.services_channels.canyon-lift` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: enshi
+- **Summary (EN)**: The July 2026 report describes free parallel lifts in operation and transparent cable cars on trial.
+- **Summary (ZH)**: 湖北省政府2026年7月介绍免费平行电梯已投运，透明缆车为试运行。
+- **Actionable steps**:
+  - Check accessible sections and fares.
+- **Pitfalls / warnings**:
+  - 不推断全程无障碍或缆车免费
+- **Sources**:
+  - [S1] 湖北省人民政府: https://www.hubei.gov.cn/zhuanti/2025/whly/202607/t20260724_5983537.shtml
+
+### Enshi library book delivery (恩施州图书馆预约借书和送书)
+- **ID**: `cdx_s228.services_channels.library-support` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: enshi
+- **Summary (EN)**: A 2013 Hubei library profile lists Enshi Prefecture Library at 71 Wuyang Avenue and describes advance requests, postal loans and home delivery. Confirm the current address and services.
+- **Summary (ZH)**: 湖北省文化厅2013年馆介列恩施州图书馆位于舞阳大道71号，并提供预约借书、邮寄借书及送书上门。当前馆址和服务范围须先确认。
+- **Actionable steps**:
+  - Ask the lending department about eligibility.
+- **Pitfalls / warnings**:
+  - 旧资料仅供查询，另核现址、资格、送达范围和费用。
+- **Sources**:
+  - [S1] 湖北省文化和旅游厅: https://wlt.hubei.gov.cn/bsfw/bmcxfw/tsgxx/201911/t20191121_1359771.shtml
+
 ### Mailing wood or bamboo souvenirs to Australia (木雕改寄澳大利亚还要申报吗)
 - **ID**: `cdx_s27.services_channels.au-bamboo` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: nationwide
@@ -2962,6 +5253,164 @@
   - 不得遮盖当前货件依法所需标识。国际单证另备。
 - **Sources**:
   - [S1] UPS 中国大陆: https://www.ups.com/cn/zh/support/shipping-support/packaging-tips
+
+### Yichang tourism information versus complaints (宜昌旅游咨询和投诉应找同一渠道吗)
+- **ID**: `cdx_t224.services_channels.complaint` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yichang
+- **Summary (EN)**: The provincial directory lists an Yichang tourism information channel. Hubei’s hotline guidance directs complaints to the local 12345 service instead of the former 12301 number.
+- **Summary (ZH)**: 湖北景区分级咨询名单列宜昌市文化和旅游局咨询服务渠道。省文旅厅热线说明列旅游投诉由当地12345统一接听，原12301不再受理转办。
+- **Actionable steps**:
+  - Use the Yichang information listing for visitor enquiries
+  - For a complaint, tell the local public service hotline where and what happened
+- **Pitfalls / warnings**:
+  - 咨询与投诉不同，不能保证处理时限或赔偿
+- **Sources**:
+  - [S1] 随州市人民政府: https://www.suizhou.gov.cn/ggcxfw/whlyl/202503/t20250328_1317028.shtml
+  - [S1] 湖北省文化和旅游厅: https://wlt.hubei.gov.cn/bmdt/ztzl/zcwdk/ywzsk/wh/202112/t20211224_3931289.shtml
+
+### Tour information at Yichang East station (宜昌东站问三峡旅游票，找哪种服务点)
+- **ID**: `cdx_t224.services_channels.east_info` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: yichang
+- **Summary (EN)**: Hubei’s tourism department lists Yichang Jiaoyun travel agency desks at the East station tourism information centre and the Three Gorges Visitor Centre for travel advice and tourist ticket enquiries.
+- **Summary (ZH)**: 湖北省文旅厅2026年介绍列宜昌交运国旅在火车东站宜昌旅游信息咨询中心和三峡游客中心设门市。该旅行社门市提供旅游咨询和旅游票务接待。
+- **Actionable steps**:
+  - Ask where the tourism information centre is at Yichang East
+  - Check changes with the original ticket seller
+- **Pitfalls / warnings**:
+  - 旅行社门市不等于铁路售票处，不能保证退改、营业时段或外语服务
+- **Sources**:
+  - [S1] 湖北省文化和旅游厅: https://wlt.hubei.gov.cn/bmdt/ztzl/wltztwmlv/wltztwmlydt/202606/t20260605_5952751.shtml
+
+### 9 Air check-in and ticket help at Yichang airport (宜昌三峡机场九元航空值机柜台能补票吗)
+- **ID**: `cdx_t224.services_channels.nineair_ticket` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: yichang
+- **Summary (EN)**: 9 Air lists counters 3 and 4 in T2 for check-in, with no domestic or international ticket desk listed at Yichang. Domestic boarding pass issuance closes 40 minutes before departure.
+- **Summary (ZH)**: 九元航空宜昌分站列T2航站楼3、4号值机柜台，未设国内国际票台。国内航班起飞前40分钟停止办理登机牌。
+- **Actionable steps**:
+  - Contact the airline about ticket changes first
+  - Use the departure display and arrive early for check-in
+- **Pitfalls / warnings**:
+  - 值机柜台不是票台，不保证当场改票或其他航司适用
+- **Sources**:
+  - [S1] 九元航空: https://www.9air.com/cmsProvider/dblm/khfw/lxwm.htm
+
+### Mohe travel agency information and complaints (漠河找旅行社与投诉用车问题的渠道)
+- **ID**: `cdx_t225.services_channels.tour_help` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: mohe
+- **Summary (EN)**: Mohe’s visitor page links to travel agency information and advises using legitimate operators and vehicles. It lists 12345 for travel complaints.
+- **Summary (ZH)**: 漠河市政府旅游查询页列旅行社查询入口，并提示选择正规车辆和旅行社。旅游出行权益受损时该页列12345投诉热线。
+- **Actionable steps**:
+  - Check the agency name on the city’s visitor page
+  - Keep booking records and explain what happened if you complain
+- **Pitfalls / warnings**:
+  - 名录不能证明具体车辆资质，也不保证投诉结果
+- **Sources**:
+  - [S1] 漠河市人民政府: https://mohe.gov.cn/mohe/c101203/lyxz.shtml
+
+### Beiji Village after-hours information (北极村夜间咨询，游客中心是否通宵开放)
+- **ID**: `cdx_t225.services_channels.village_hotline` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: mohe
+- **Summary (EN)**: Mohe publishes a 24-hour telephone enquiry service for Beiji Village. It separately documents a visitor service centre at the attraction.
+- **Summary (ZH)**: 漠河市政府2026年6月列北极村24小时咨询电话。市政府另有北极村景区游客服务中心的现场服务记录。
+- **Actionable steps**:
+  - Find the Beiji Village enquiry entry on the municipal website
+  - Ask about visitor centre hours before going there at night
+- **Pitfalls / warnings**:
+  - 热线全天不等于实体窗口全天，不保证外语接听
+- **Sources**:
+  - [S1] 漠河市人民政府: https://www.mohe.gov.cn/mohe/c101205/202606/c13_339381.shtml
+  - [S1] 漠河市人民政府: https://mohe.gov.cn/mohe/c101071/202610/c13_347906.shtml
+
+### Winter arrival services outside Mohe railway station (漠河站冬季到站后能在哪里暖身寄包)
+- **ID**: `cdx_t225.services_channels.warm_rooms` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: mohe
+- **Summary (EN)**: A local notice dated 17 December 2026 describes two heated waiting rooms outside Mohe railway station, free for arriving visitors. Listed amenities include hot water, phone charging, Wi-Fi and luggage storage.
+- **Summary (ZH)**: 2026年12月17日当地报道列漠河火车站站前两处林区工段主题暖棚候车室，面向抵站游客免费开放。室内列热水、手机充电、无线网络和行李寄存。
+- **Actionable steps**:
+  - Ask for the heated waiting rooms outside the station
+  - Check bag size limits and the final collection time
+- **Pitfalls / warnings**:
+  - 冬季设施报道不证明全天开放、过夜寄存或机场也有同样服务
+- **Sources**:
+  - [S1] 大兴安岭地区纪委监委: https://www.dxaljwjw.gov.cn/content/1250.html
+
+### Lost property at Jingmai Mountain (景迈山古茶林遗失物品，向哪里问)
+- **ID**: `cdx_t226.services_channels.jingmai_lost` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: puer
+- **Summary (EN)**: Huimin Police Station has a police post in the core area of Jingmai Mountain. The local report describes visitor advice and police assistance. Ask there how to report a missing camera.
+- **Summary (ZH)**: 惠民派出所在景迈山景区核心区设景迈山警务室。当地报道列旅游咨询和警情处置，遗失相机时可先询问如何登记和查找。
+- **Actionable steps**:
+  - Ask staff where the Jingmai Mountain police post is
+  - Describe when and where you lost the item and what it looks like
+- **Pitfalls / warnings**:
+  - 不能保证寻回或代办补证，未确认开放时间
+- **Sources**:
+  - [S1] 云南长安网: https://www.yncaw.gov.cn/html/2025/jjcz_1015/137566.html
+
+### Tongguan service area access to Haiwei and Xiaozhai (昆磨高速通关服务区，哪个方向有村口通道)
+- **ID**: `cdx_t226.services_channels.tongguan` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: puer
+- **Summary (EN)**: The transport department describes a path behind the Mohan-bound Tongguan service area to Haiwei and Xiaozhai. Access on the Kunming-bound side is unconfirmed.
+- **Summary (ZH)**: 云南省交通运输厅2026年介绍列磨憨方向通关服务区后方有通道。通道连接墨江县通关镇新武社区海尾和小寨，未确认昆明方向对应通道。
+- **Actionable steps**:
+  - Ask staff whether there is a pedestrian route on the Kunming-bound side
+  - Do not cross the expressway to reach the other side
+- **Pitfalls / warnings**:
+  - 不能推定昆明方向也能进入或允许车辆直接驶入村寨
+- **Sources**:
+  - [S1] 云南省交通运输厅: https://jtyst.yn.gov.cn/xyxw/202606/t20260609_3431268.html
+
+### Baggage assistance at Pu’er transport hubs (普洱交通枢纽的行李帮扶能否代存)
+- **ID**: `cdx_t226.services_channels.volunteers` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: puer
+- **Summary (EN)**: Pu’er deployed volunteers at railway stations, coach stations and airports during the 2026 National Day holiday. Services included ticket advice, crowd guidance and baggage assistance.
+- **Summary (ZH)**: 普洱市2026年国庆假期在火车站、客运站、机场等点位安排志愿者。服务包括购票咨询、客流疏导和行李帮扶。
+- **Actionable steps**:
+  - Check for a staffed volunteer point on arrival
+  - Ask the station separately about luggage storage
+- **Pitfalls / warnings**:
+  - 节日帮扶不能当作常设寄存柜台或日常值守承诺
+- **Sources**:
+  - [S1] 中央社会工作部: https://www.zyshgzb.gov.cn/n1/2026/1014/c462734-40814461.html
+
+### Where to take an urgent travel complaint in Linfen (临汾旅游纠纷正在发生，应找合同签订地吗)
+- **ID**: `cdx_t227.services_channels.urgent_report` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: linfen
+- **Summary (EN)**: Article 5 of the rules effective 15 March 2026 lists the operator’s domicile, contract signing location or dispute location for ordinary complaints. Urgent action to stop or correct harmful conduct falls to the authority where the dispute occurs.
+- **Summary (ZH)**: 2026年3月15日起施行的旅游投诉处理办法第五条列经营者住所地、合同签订地或纠纷发生地的县级以上处理机构。若需立即制止或纠正经营者损害行为，由纠纷发生地机构管辖。
+- **Actionable steps**:
+  - Describe the location in Linfen and why immediate action is needed
+  - Ask the local tourism authority which office handles the complaint
+- **Pitfalls / warnings**:
+  - 全国办法仅用于临汾发生的旅游经营纠纷，不代判责任或保证立即处理
+- **Sources**:
+  - [S1] 文化和旅游部: https://zwgk.mct.gov.cn/zfxxgkml/zcfg/bmgz/202602/t20260211_964700.html
+
+### Visitor help at Xi County expressway exits (自驾去隰县小西天，高速口问路点是否常设)
+- **ID**: `cdx_t227.services_channels.xi_help` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: linfen
+- **Summary (EN)**: A 2024 National Day report describes visitor posts at four Xi County expressway access points. Local staff provided traffic guidance and free enquiries during that holiday.
+- **Summary (ZH)**: 山西2024年国庆报道列隰县四个高速口设置便民服务站。当时由交通部门及乡镇人员提供分流引导和免费咨询。
+- **Actionable steps**:
+  - Check whether the posts are staffed on your dates
+  - Confirm reservations and parking with the attraction
+- **Pitfalls / warnings**:
+  - 节日保障不能推为常设窗口或景区售票点
+- **Sources**:
+  - [S1] 平城区人民政府: https://www.pingcheng.gov.cn/pcqrmzfz/sxyw/202410/35f52187f4614e63896dd86b2698ae25.shtml
+
+### Asking for a receipt at Xiaoxitian in Xi County (隰县小西天购票后要开票该先找谁)
+- **ID**: `cdx_t227.services_channels.xiaoxitian_invoice` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: linfen
+- **Summary (EN)**: Xi County’s tax office describes invoice administration by the Xiaoxitian attraction’s finance staff. The tax office advised on invoice capacity and format.
+- **Summary (ZH)**: 隰县税务局介绍列小西天景区服务中心及景区财务人员处理发票业务。税务部门提供的是发票增量和扩版辅导。
+- **Actionable steps**:
+  - Ask your ticket seller about invoicing first
+  - For an on-site purchase, ask the service centre who handles it
+- **Pitfalls / warnings**:
+  - 税务辅导不等于代开发票，未证实补开期限或线上入口
+- **Sources**:
+  - [S1] 山西省税务局: https://shanxi.chinatax.gov.cn/son/detail/lf-11426-3393-1798509
 
 ### Dianping nearby suggestions look wrong (大众点评附近推荐不准)
 - **ID**: `digital-apps-and-miniprograms.food.dianping-location` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
@@ -3799,23 +6248,21 @@
 - **Sources**:
   - [S1] 北京市重点站区管理委员会: https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
 
-### Connecting to Free Airport Wi-Fi in China Without a +86 Number (Passport Kiosks & Online Login) (无 +86 号码连接中国国际机场免费 Wi-Fi（护照自助取号机与在线核验）)
-- **ID**: `services_channels.connectivity.airport-public-wifi-passport-kiosks` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
-- **Cities**: beijing, shanghai, guangzhou
-- **Summary (EN)**: While public Wi-Fi at cafés and train stations often requires a Chinese SMS code, major international airports—including PEK, PKX, PVG, and CAN—offer self-service passport Wi-Fi kiosks that scan your passport and generate a login code. Beijing Daxing (PKX) also supports direct passport-photo login on its Wi-Fi portal.
-- **Summary (ZH)**: 中国多数咖啡馆与车站公共 Wi-Fi 需中国手机号收短信登录，但北京首都（PEK）、北京大兴（PKX）、上海浦东（PVG）及广州白云（CAN）等大型国际机场均配备“Wi-Fi 护照自助取号机（Wi-Fi Kiosk）”，外籍旅客扫描护照即可打印/显示临时登录账号密码；北京大兴机场亦支持在登录页直接拍照上传护照页线上核验上网。
+### Beijing Daxing Airport Wi-Fi Without SMS (北京大兴机场免短信Wi-Fi认证)
+- **ID**: `services_channels.connectivity.airport-public-wifi-passport-kiosks` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
+- **Cities**: beijing
+- **Summary (EN)**: Beijing Daxing offers BDIA-FREE-WIFI with passport data page photography on the login screen as an alternative to SMS. Beijing Capital also provides free Wi-Fi. Check its authentication method on site.
+- **Summary (ZH)**: 北京大兴机场免费Wi-Fi名称为BDIA-FREE-WIFI，可在认证页拍摄护照资料页，无须以短信作为唯一方式。北京首都机场也有免费Wi-Fi，认证方式请现场核实。
 - **Actionable steps**:
-  - Join the official airport SSID: 'AIRPORT-FREE-WIFI-NEW' at PEK, 'BDIA-FREE-WIFI' at PKX, '#AirportPVG-Free-WiFi' at PVG, or 'AIRPORT-FREE-WIFI' at CAN.
-  - If the login portal does not open automatically, launch Safari or Chrome and open a non-cached web address to trigger the captive portal.
-  - Without a +86 phone number, locate a self-service Wi-Fi kiosk near gates, arrivals, or information desks, scan your passport bio-page, and enter the printed login code on the portal.
-  - At Beijing Daxing (PKX), you can alternatively upload a photo of your passport directly on the login page or ask staff at the Beijing Service desk; at PVG, WeChat users can also authenticate via the Shanghai Airports mini-program.
+  - Select BDIA-FREE-WIFI at Daxing.
+  - Follow the login screen to photograph your passport data page.
+  - Check kiosk or WeChat options if needed.
 - **Pitfalls / warnings**:
-  - 市区高铁站、商场、星巴克以外的本地咖啡店公共 Wi-Fi 往往仅支持中国大陆手机号短信登录，不要把市区公共 Wi-Fi 当作稳定联网替代方案。
-  - 机场 Wi-Fi 单次登录通常有定时重连限制，转机期间建议拍照留存取号机打印的小票。
+  - 未确认自助机证件要求及点位。
+  - 避免在不明网络上传证件。
 - **Sources**:
-  - [S1] Beijing Municipal Government Official Portal (english.beijing.gov.cn): https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/getconnected/202408/t20240830_3785643.html
-  - [S1] Beijing Municipal Government Official Portal (english.beijing.gov.cn): https://english.beijing.gov.cn/latest/news/202512/t20251205_4322494.html
-  - [S3] Reddit r/beijing (Community Verification): https://www.reddit.com/r/beijing/comments/18kmzj1/wifi_in_daxing_pkx/
+  - [S1] 北京市政府: https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/getconnected/202408/t20240830_3785643.html
+  - [S1] 北京市政府: https://english.beijing.gov.cn/latest/news/202512/t20251205_4322494.html
 
 ### Official Airport Tourist Physical SIM Card Counters, Locations & Short-Term Plans (PEK, PKX, PVG, CAN, TFU) (中国主要国际机场短期旅游实体 SIM 卡官方办理网点与资费档位)
 - **ID**: `services_channels.connectivity.airport-tourist-sim-counters` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -3870,22 +6317,21 @@
   - [S1] Beijing Municipal Government Official Portal (english.beijing.gov.cn): https://english.beijing.gov.cn/quickguideservices/purchasingsimcards/
   - [S1] International Services Shanghai (english.shanghai.gov.cn): https://english.shanghai.gov.cn/en-ExpatServices-Videos-WhatsNew/20240625/663baa772073458895e5b57eea2009b5.html
 
-### China Mainland iPhone (CH/A) vs. International eSIM Hardware & Activation Rules (Apple Support) (国行 iPhone（CH/A）与海外版 eSIM 硬件及开通限制避坑（Apple 官方口径）)
-- **ID**: `services_channels.connectivity.china-mainland-iphone-cha-esim` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### iPhone models and mainland China carrier eSIM activation (中国大陆iPhone机型与本地运营商eSIM开通条件)
+- **ID**: `services_channels.connectivity.china-mainland-iphone-cha-esim` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: nationwide
-- **Summary (EN)**: Per Apple Support, legacy China mainland iPhone models (ending in CH/A) feature dual physical nano-SIM slots with no eSIM hardware. Only specific newer China-mainland-approved models listed by Apple support local carrier eSIMs (requiring in-store ID activation at China Mobile, China Unicom, or China Telecom), and iPhones purchased outside mainland China cannot install a mainland Chinese carrier eSIM profile.
-- **Summary (ZH)**: 根据 Apple 官方技术文档，中国大陆版（型号尾缀 CH/A）旧款机型（如 iPhone 15/16 等传统双实体卡机型）仅配双实体 nano-SIM 卡槽且完全不具备 eSIM 硬件；仅特定新款国行核准机型（如 Apple 官方清单列明的 iPhone Air / iPhone 17e / iPhone Duo / iPhone 18 Pro 系列对应型号）支持国行运营商到店实名开通 eSIM，且海外购买的 iPhone 无法直接安装中国内地运营商的本地 eSIM。
+- **Summary (EN)**: Apple lists iPhone 18 Pro A3715, 18 Pro Max A3718, Duo A3721, 17e A3635 and Air A3518 for mainland carrier eSIMs. Other models, including iPhones purchased outside mainland China, cannot install local carrier profiles. Visit a carrier store to activate a supported model.
+- **Summary (ZH)**: Apple列明中国大陆支持本地运营商eSIM的机型为iPhone 18 Pro A3715、18 Pro Max A3718、Duo A3721、17e A3635和Air A3518。其他机型包括境外购买的iPhone不能安装内地运营商配置。支持机型在内地开通须到运营商门店。
 - **Actionable steps**:
-  - Before buying any eSIM plan, check Settings > General > About for your Model Number suffix (CH/A indicates mainland China) and check whether an EID number is listed.
-  - If you use a legacy CH/A iPhone with no EID, do not purchase eSIM-only travel plans—use physical nano-SIM cards instead.
-  - If you bring an internationally purchased iPhone to China, do not expect mainland carrier stores to provision a domestic Chinese eSIM onto it; use a physical nano-SIM slot for a local +86 number or use an international roaming eSIM for data.
-  - For specific newer China-mainland eSIM-eligible iPhone models, visit an official mainland carrier store in person with ID for eSIM activation.
+  - Tap the part number in Settings > General > About to reveal the model number and check Apple’s list.
+  - Duo and Air activate only via eSIM. The listed 18 Pro, 18 Pro Max and 17e support eSIM or physical nano-SIM.
+  - For overseas models, ask about roaming or physical SIM options.
+  - Check activation documents with a China Mobile, China Telecom or China Unicom store.
 - **Pitfalls / warnings**:
-  - 常见踩坑：误买 eSIM 后才发现手中的国行 CH/A 旧款 iPhone 没有 EID 无法扫码安装，且多数 eSIM 订单一经出码不予退款。
+  - 购买套餐前核对型号和运营商支持范围。
   - 同样常见踩坑：海外版 iPhone 用户误以为三大运营商已全面对海外版 iPhone 开放本地 eSIM 办理，实则 Apple 官方明确限定仅特定中国大陆核准型号可装内地运营商 eSIM。
 - **Sources**:
-  - [S1] Apple Support (Official Documentation): https://support.apple.com/en-us/123879
-  - [S1] Apple Support (Official Documentation): https://support.apple.com/en-us/108898
+  - [S1] Apple Support: https://support.apple.com/en-us/123879
 
 ### Dual SIM / Dual eSIM Setup to Keep Home 2FA SMS Active Without Roaming Bill Shock (双卡（双实体 SIM / eSIM + 实体 SIM）防天价漫游费配置指南)
 - **ID**: `services_channels.connectivity.dual-sim-configuration-travelers` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -3976,23 +6422,24 @@
   - [S3] Reddit r/chinatravel (Community Discussion): https://www.reddit.com/r/chinatravel/comments/1ye61pb/is_an_sim_mandatory_to_order_in_china/
   - [S3] Reddit r/travelchina (Community Discussion): https://www.reddit.com/r/travelchina/comments/1yae3ma/china_mainland_phone_number/
 
-### Mainland China SIM Real-Name Registration Law, 5-Card Limit & Self-Operated Flagship Halls (中国内地手机卡实名登记法定要求、单人办卡上限与自营营业厅选择)
-- **ID**: `services_channels.connectivity.telecom-real-name-quota-and-halls` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Mainland China SIM registration and identity documents for foreign users (中国内地手机卡实名登记与外籍证件)
+- **ID**: `services_channels.connectivity.telecom-real-name-quota-and-halls` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: nationwide
-- **Summary (EN)**: Under mainland China's mandatory telecom real-name registration rules, every domestic SIM card requires in-person verification using an original passport or Foreign Permanent Resident ID Card (Five-Star Card) plus live photo capture. Individuals are generally capped at 5 numbers per carrier group. In city centers, always visit a major self-operated flagship business hall (自营营业厅), as small franchise shops often cannot process foreign passports.
-- **Summary (ZH)**: 按中国电信实名制规定，所有中国内地手机卡（含短期旅游卡与长期套餐卡）均须本人凭有效护照原件或外国人永久居留身份证（五星卡）现场完成人像比对与实名登记，同一证件在每家基础运营商名下通常最多登记 5 个号码。市区办卡务必前往运营商大型“自营营业厅（Self-operated Business Hall）”，街边小型代理店通常无权录入外国护照。
+- **Summary (EN)**: SIM cards require real-name registration. Foreign customers can ask a carrier service office about using a passport or foreign permanent resident ID. China Mobile’s registration guide describes authorized handling with original IDs and details for both parties. Confirm whether your service permits this, the number limit and branch capabilities.
+- **Summary (ZH)**: 手机卡须实名登记。外籍人士可持护照或外国人永久居留身份证到运营商服务网点咨询办理。中国移动实名指引列委托办理时须查验用户和受托人的有效证件原件及信息。具体业务能否代办、可办号码数量及网点能力先问运营商。
 - **Actionable steps**:
-  - When buying a SIM in the city, search maps for a major self-operated flagship branch (自营营业厅) of China Mobile, China Unicom, or China Telecom rather than small authorized corner dealers.
+  - Ask the carrier which office handles your ID and requested plan.
   - Bring your original physical passport (plus residence permit or accommodation registration if staying long term).
-  - Before signing or completing facial capture, inspect the clerk's printout to confirm your name spelling, spacing (matching your passport MRZ), and passport number are exact.
+  - Check your name and document number on the registration record.
   - Confirm monthly fees, contract lock-in terms (if any), and cancellation procedures before activation.
 - **Pitfalls / warnings**:
-  - 营业厅录错护照姓名空格或颠倒姓/名顺序，将直接导致后续该手机号无法与内地银行卡或 12306 完成三要素核验。
-  - 若以往来华曾办过未注销的旧手机卡，可能会占用同一运营商的 5 张实名配额或遗留欠费黑名单。
+  - 姓名或证件号码有误时请及时向运营商更正。
+  - 已有号码、办卡数量及合约状态向对应运营商核实。
 - **Sources**:
   - [S1] Beijing Municipal Government Official Portal (english.beijing.gov.cn): https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635136.html
   - [S1] International Services Shanghai (english.shanghai.gov.cn): https://english.shanghai.gov.cn/en-ExpatServices-Videos-WhatsNew/20240625/663baa772073458895e5b57eea2009b5.html
   - [S1] International Services Shanghai (english.shanghai.gov.cn): https://english.shanghai.gov.cn/en-LearnChinese/20240130/840c25f3be5d4d50a4d34f49a1873a99.html
+  - [S1] 中国移动: https://www.10086.cn/shimingdengji/
 
 ### US eSIM-Only iPhones (No Physical SIM Tray) & Carrier-Locked Phone Pitfalls in China (美版无卡槽 iPhone（eSIM-Only）与运营商锁网机（Carrier Lock）赴华避坑)
 - **ID**: `services_channels.connectivity.us-esim-only-and-carrier-lock` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -4049,23 +6496,23 @@
   - [S1] National Immigration Administration (NIA): https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html
   - [S2] China Briefing (Dezan Shira & Associates): https://www.china-briefing.com/news/temporary-residence-registration-in-china-a-guide-for-foreign-residents-and-visitors/
 
-### Opening a Personal RMB Bank Account in China: Documents, Visa Eligibility & CRS/TIN Requirements (外籍人士在中国内地银行开户必备材料、签证门槛与 CRS 税号（TIN）申报)
-- **ID**: `services_channels.expat.bank-account-opening-documents-crs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Mainland China bank accounts for foreign applicants: documents and tax residency (外籍人士在中国内地开立人民币借记账户的材料与税收居民声明)
+- **ID**: `services_channels.expat.bank-account-opening-documents-crs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: nationwide
-- **Summary (EN)**: Per Shanghai/Beijing municipal guidelines and major banks (BOC, ICBC, CCB, HSBC China), opening a full-feature personal RMB debit account in person requires: an original valid passport (or Five-Star Permanent Resident Card), a long-term visa or residence permit (Z, X1, Q, R, S—short-term tourist L visas are generally ineligible for standard accounts), a real-name registered +86 mobile number, Temporary Residence Registration, work/student proof, and your home-country Tax Identification Number (TIN) for CRS tax residency declaration.
-- **Summary (ZH)**: 据上海、北京官方指引及主要商业银行（中国银行、工商银行、建设银行、汇丰中国等）开户规范，外籍人士本人亲临支行开立常规功能人民币借记卡账户，通常需备齐：有效护照原件（或外国人永久居留身份证）、长期签证或居留许可（Z/X1/Q/R/S 等，持短期 L 旅游签一般难以开立全功能账户）、本人实名注册的 +86 手机号、《境外人员临时住宿登记表》、工作许可/在学证明，以及符合共同申报准则（CRS）的本国纳税人识别号（TIN）。
+- **Summary (EN)**: Shanghai’s account guide lists a valid passport or foreign permanent resident ID and a mainland mobile number registered in your name. Banks may request employment, address or tax ID evidence. Declare tax residency as required and provide the relevant jurisdiction and TIN information if applicable. Check visa eligibility, account features and limits with the branch.
+- **Summary (ZH)**: 上海开户指南列有效护照或外国人永久居留身份证、内地实名手机号码。银行可按核验需要补充要求工作、住所或税号资料。新开账户按要求声明税收居民身份，非居民按表填写税收居民国或地区及税号等资料。签证、账户功能与限额须向拟开户网点确认。
 - **Actionable steps**:
-  - Follow the optimal dependency order: complete 24-hour police registration first, register a real-name +86 SIM card second, and visit the bank third.
+  - Ask the branch about your entry status, account purpose, mobile number, appointment and supporting documents.
   - Choose a major downtown, university-district, or expat-area branch of Bank of China, ICBC, CCB, CMB, or HSBC China, and call ahead to confirm branch-level document policies.
-  - Bring your physical passport, valid long-term visa/residence permit, work permit/employment letter (or university enrollment letter), Temporary Residence Registration form, active real-name +86 phone, and your home Tax Identification Number (TIN).
+  - Bring a valid passport or foreign permanent resident ID, a mainland mobile number registered in your name and any supporting documents requested. Complete the tax residency declaration.
   - Request mobile banking activation and verify your initial daily online/digital transfer cap so rent payments and Alipay/WeChat Pay work smoothly.
 - **Pitfalls / warnings**:
-  - 切勿拿着无本地 +86 实名手机号的纯数据 eSIM 去银行开户，银行风控短信校验强制要求本人名下中国内地手机号。
-  - 受反电诈管控影响，新开账户初期网银/支付宝单日转账限额可能被设为较低额度（如 ¥5,000–¥10,000），付首笔“押一付三”房租前务必向柜员确认额度或携带劳动合同申请提额。
+  - 上海指南要求内地实名号码用作银行联系信息，纯数据卡未必能满足联系要求。
+  - 转账限额按银行和账户核验结果确定，付款前核实。
 - **Sources**:
-  - [S1] International Services Shanghai (english.shanghai.gov.cn): https://english.shanghai.gov.cn/en-FAQHome/20231211/6f3c01f0ab144fa99b84c7c2da50cc89.html
-  - [S1] International Services Shanghai (english.shanghai.gov.cn): https://english.shanghai.gov.cn/en-BankingServices/20231215/eb8861160880437daba33cc89df8a393.html
-  - [S1] HSBC China (Official Regulatory Service Guide): https://www.hsbc.com.cn/content/dam/hsbc/cn/docs/mandatory-info/instructions-for-services-for-foreigners-entering-china-en.pdf
+  - [S1] 上海市政府国际服务门户: https://english.shanghai.gov.cn/en-FAQHome/20231211/6f3c01f0ab144fa99b84c7c2da50cc89.html
+  - [S1] 上海市政府国际服务门户: https://english.shanghai.gov.cn/en-BankingServices/20231215/eb8861160880437daba33cc89df8a393.html
+  - [S1] 国家税务总局: https://www.chinatax.gov.cn/n810341/n810760/c2620533/content.html
 
 ### Avoiding Bank Account MRZ Passport Name Mismatches (Preventing Alipay, WeChat Pay & IIT Failures) (涉外银行开户 MRZ 护照姓名一致性排雷（防支付宝/微信/12306/个税绑卡失败）)
 - **ID**: `services_channels.expat.bank-mrz-passport-name-mismatch` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
@@ -4120,24 +6567,24 @@
   - [S1] Foreign Affairs Office of Beijing Municipal Government (wb.beijing.gov.cn): https://wb.beijing.gov.cn/en/policy_release/others_1/202404/t20240411_3616216.html
   - [S1] International Services Shanghai (english.shanghai.gov.cn): https://english.shanghai.gov.cn/en-FAQs-TravelinShanghai/20231225/ae178747b46741f8857f6f93ba8c4a6c.html
 
-### Official Online Self-Registration Portals for Foreigner Accommodation (NIA, Shanghai, Beijing, Guangdong) (北上广深及全国外籍住宿登记官方线上自助申报入口汇总)
-- **ID**: `services_channels.expat.online-accommodation-registration-portals` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### Accommodation registration outside hotels in mainland China (外国人在中国内地的非旅馆住宿登记渠道)
+- **ID**: `services_channels.expat.online-accommodation-registration-portals` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: shanghai, beijing, guangzhou, shenzhen
-- **Summary (EN)**: Many major Chinese cities allow foreigners staying in private housing to complete 24-hour residence registration online without visiting a police station: nationwide via the NIA 12367 app/mini-programs, in Shanghai via the Suishenban (随申办) International app/self-help web portal, in Beijing via the Beijing PSB online portal (zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/), and in Guangdong/Shenzhen via provincial digital service mini-programs.
-- **Summary (ZH)**: 无需全部跑腿去派出所排队：国家移民管理局已推出“移民局 12367”App/微信及支付宝小程序（s.nia.gov.cn），上海可通过“随申办”国际版及境外人员住宿登记自助申报系统全流程网办，北京可通过北京市公安局网上住宿登记平台（zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/）或“北京公安出入境”微信端办理，广东/深圳亦有省市级政务小程序支持线上申报并下载电子凭证。
+- **Summary (EN)**: Since September 21, 2026, online registration for foreign nationals staying outside hotels is available nationwide. Within 24 hours of arrival, the guest or host can register through the NIA service website, NIA 12367 app, WeChat or Alipay mini-program, or with local police. Hotels register their guests.
+- **Summary (ZH)**: 自2026年9月21日起，全国推广外国人非旅馆住宿网上登记。入住后24小时内由本人或留宿人办理，可用国家移民管理局政务服务网站、移民局12367应用程序、微信或支付宝小程序，或到居住地公安机关办理。旅馆负责为住客登记。
 - **Actionable steps**:
   - Shanghai: Open the Suishenban (随申办) app in International mode (Other Services > Accommodation Registration) or access the Self-Help Declaration portal via english.shanghai.gov.cn.
   - Beijing: Register via the Beijing Municipal PSB portal (zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/) or the '北京公安出入境' official WeChat account under Online Accommodation Registration.
-  - Nationwide / Guangdong: Check the 'NIA 12367' app/mini-programs (s.nia.gov.cn) or provincial platforms such as Yue Sheng Shi (粤省事) in Guangdong.
-  - Monitor approval status promptly and save the generated electronic Registration Form PDF; if rejected or unsupported for your address, go to the local police station in person before 24 hours expire.
+  - Nationwide, use the NIA service website, NIA 12367 app, WeChat or Alipay mini-program, or register with local police.
+  - Confirm completion and keep any available receipt. Contact local police promptly if registration is incomplete.
 - **Pitfalls / warnings**:
   - 切勿以为“提交完线上表单就万事大吉”：如未等审核通过且被系统因照片模糊或门牌号错误退回，未及时重提仍可能构成逾期未登记。
   - 部分系统上传的租房地址须与房产证标准地址一致，填写前先核对房东房产证上的规范门牌号。
 - **Sources**:
-  - [S1] National Immigration Administration (NIA): https://en.nia.gov.cn/n147413/c196926/content.html
   - [S1] International Services Shanghai (english.shanghai.gov.cn): https://english.shanghai.gov.cn/en-OnlineServices/20231210/6f0c6f35a9fd482cb4dacaa25b28c339.html
   - [S1] Tsinghua University International Students & Scholars Center: https://is.tsinghua.edu.cn/sdfgsadf/VRP/Guide_to_Registering_Accommodation_Online.htm
   - [S1] Shenzhen Pingshan District Government Official Portal: https://www.szpsq.gov.cn/english/Life/Accommodation/content/post_11234794.html
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n897453/c1806111/content.html
 
 ### Post-Renewal & Moving Synchronization Checklist: Police, Banks, Telecom & Mobile Wallets (换新护照、搬家或续签后“公安 + 银行 + 运营商 + 支付”同步更新清单)
 - **ID**: `services_channels.expat.post-renewal-passport-address-updates` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
@@ -4196,21 +6643,22 @@
   - [S2] China Briefing (Dezan Shira & Associates): https://www.china-briefing.com/news/foreigners-work-permit-china-latest-changes/
 
 ### Remitting Taxed Expat Salary Out of China (SAFE Rules & Official Bilingual IIT Tax Records) (外籍合法税后薪酬跨境汇款（SAFE 规则与个人所得税 APP 完税证明开具）)
-- **ID**: `services_channels.expat.salary-remittance-and-iit-tax-records` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `services_channels.expat.salary-remittance-and-iit-tax-records` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: nationwide
-- **Summary (EN)**: Under SAFE rules and official municipal guidance, legally employed expats can convert and wire 100% of their verified net after-tax Chinese salary abroad (separate from standard personal FX quotas). Banks require your original passport, valid work residence permit, employment contract/payslips, and official bilingual Individual Income Tax Payment Records (个人所得税纳税记录) downloaded from the official IIT App or e-Tax portal. Single outbound transfers exceeding USD 50,000 equivalent also require online tax record-filing. (Informational overview only; not formal tax or legal advice.)
-- **Summary (ZH)**: 根据国家外汇管理局（SAFE）及上海/北京税务与政务指引，外籍人士在中国合法工作取得的税后净工资可 100% 合规购汇并跨境电汇回国（不受普通年度个人 5 万美元便利化额度限制）；前往银行办理购汇汇款时须携带护照、有效居留许可、劳动合同/工资单以及通过官方“个人所得税（IIT）”App 或电子税务局下载的双语《个人所得税纳税记录》。单笔对外支付等值超过 5 万美元时还须按规定完成在线税务备案。（本条目为公开流程常识，不构成执业税务或法律建议。）
+- **Summary (EN)**: Foreign individuals may apply to a bank to convert and remit lawful salary earned in China. SAFE Tianjin says banks may verify tax payment evidence. Income legally exempt from tax may be converted without tax documents. Shanghai explains how to obtain income tax records online or in the IIT app. Confirm documents and amounts with the bank.
+- **Summary (ZH)**: 境外个人可就中国境内合法工资收入向银行申请购汇汇出。天津外汇局说明银行可审核相关工资已合法纳税的证明，依法无需纳税的收入购汇可不提供税务凭证。上海指南介绍个人所得税App和税务网站获取纳税记录。具体资料和金额按银行审核确认。
 - **Actionable steps**:
-  - Visit your local tax bureau service hall with your passport to obtain a registration code for the official Individual Income Tax (IIT / 个人所得税) app (or register directly with a Five-Star Card).
-  - In the IIT app (or municipal e-Tax portal), open '纳税记录开具' (Get Tax Payment Records), select the relevant payroll months, and download/print the official bilingual QR-coded PDF.
-  - Bring to your bank branch: original passport, valid work residence permit, employment contract and stamped payslips/income statement, official IIT tax payment record, and full overseas beneficiary SWIFT/BIC + IBAN/account details.
-  - Complete RMB-to-FX conversion and SWIFT wire at the bank counter; if any single transfer exceeds USD 50,000 equivalent, complete the online Service Trade & Other Items Tax Record-Filing Form first.
+  - Ask your bank which income and tax documents it needs.
+  - In Shanghai, select the bilingual income tax record and the relevant period on the tax portal. The IIT app also provides tax records.
+  - Prepare identification, income evidence, applicable tax records and recipient details as requested.
+  - Explain that you are remitting your own salary and confirm the applicable procedure with the bank.
 - **Pitfalls / warnings**:
   - 切勿通过私人地下换汇群或陌生人“对敲”换汇：此类渠道违法且极易导致境内外银行卡因涉案资金被司法冻结。
   - 用“个人所得税”App 下载完税证明时建议连接中国内地常规网络，并提前核对公司 HR 申报个税时的英文姓名拼写是否与银行卡户名完全一致。
 - **Sources**:
   - [S1] International Services Shanghai (english.shanghai.gov.cn): https://english.shanghai.gov.cn/en-TaxRecordsandCertificates/20231212/a699e93bf5a64aef99edcc286b5c299d.html
-  - [S1] State Administration of Foreign Exchange (SAFE): https://www.safe.gov.cn/en/2010/1230/714.html
+  - [S1] 国家外汇管理局天津市分局: https://www.safe.gov.cn/tianjin/2025/0715/2834.html
+  - [S1] 国家外汇管理局天津市分局: https://www.safe.gov.cn/tianjin/2019/1205/1307.html
 
 ### Long-Term SIM Pitfalls for International Students & Foreign Teachers: Contracts, MRZ Name & Passport Renewal (留学生/外教长期手机卡实名避坑：自营大厅、隐形合约期与换护照防停机)
 - **ID**: `services_channels.expat.student-teacher-longterm-sim-pitfalls` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
@@ -4283,56 +6731,54 @@
   - [S1] UPS China Official Support: https://www.ups.com/cn/en/support/shipping-support/shipping-special-care-regulated-items/prohibited-items
 
 ### China Customs Personal Postal Value Limits (Outbound RMB 1,000/800 & Updated Inbound RMB 2,000) (中国海关个人寄递物品限值规则（出境 ¥1,000/¥800 与 2024 进境 ¥2,000 新规）)
-- **ID**: `services_channels.logistics.china-customs-postal-limits-2024` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `services_channels.logistics.china-customs-postal-limits-2024` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: nationwide
-- **Summary (EN)**: Under China Customs rules (including the 2024 GACC Announcement No. 176 update), outbound personal postal parcels sent from mainland China remain capped at RMB 1,000 per shipment (or RMB 800 to Hong Kong, Macao, and Taiwan), while inbound personal parcels from overseas (outside HK/Macao/Taiwan) were raised to RMB 2,000 per shipment (RMB 800 from HK/Macao/Taiwan). Single indivisible items for verified personal use may still clear as personal articles; inbound calculated duty of RMB 50 or less is waived.
-- **Summary (ZH)**: 根据中国海关总署 2024 年第 176 号公告及现行个人邮递物品监管规定：寄往中国内地以外（非港澳台）国家的出境个人邮包每次限值仍为 1,000 元人民币、寄往港澳台每次限值 800 元人民币；而自非港澳台境外寄入中国内地的进境个人邮包限值已上调至 2,000 元人民币（港澳台寄入仍为 800 元）。若包裹内仅有一件不可分割的自用物品，超限值经海关审核确属个人自用仍可按个人物品通关；进境应征税额 ≤ 50 元免征。
+- **Summary (EN)**: Personal items mailed into mainland China, including from Hong Kong, Macao and Taiwan, have a RMB 2,000 limit per shipment. Outbound limits are RMB 800 to those three destinations and RMB 1,000 elsewhere. Customs may clear a single indivisible item above the limit after verifying personal use. Inbound tax due of RMB 50 or less is waived.
+- **Summary (ZH)**: 个人自境外寄入中国内地的物品每次限值为2000元，包括自港澳台寄入。内地寄往港澳台每次限值800元，寄往其他国家和地区1000元。单件不可分割物品超限，经海关审核确属个人自用仍可按个人物品通关。进境个人寄递物品应纳税额不超过50元时免征。
 - **Actionable steps**:
-  - When mailing multi-item personal souvenirs or clothes out of China, keep each parcel's declared value within RMB 1,000 (RMB 800 to HK/Macao/Taiwan) or split into separate parcels.
+  - Check the outbound limit for the destination and declare the actual value. Ask Customs or the carrier about goods clearance for multiple items over the limit.
   - If sending one indivisible item exceeding the cap, pack it alone in the parcel and retain purchase receipts to prove personal use.
-  - When receiving personal parcels from outside HK/Macao/Taiwan into China, stay within the RMB 2,000 per-shipment limit and upload your passport copy via the courier's clearance portal if requested.
+  - For inbound shipments, including from Hong Kong, Macao and Taiwan, check the RMB 2,000 limit. Submit any requested clearance documents through the carrier’s official channel.
   - For commercial business samples, declare formally via B2B commercial invoice channels rather than personal mail limits.
 - **Pitfalls / warnings**:
-  - 常见混淆：2024 年底上调至 2,000 元的是“境外寄入中国内地”的进境个人邮包限值，中国内地寄往海外的出境个人邮包仍执行 1,000 元（非港澳台）/ 800 元（港澳台）限值。
+  - 寄入和寄出限值不同。2000元是进境个人物品价值限值，50元是应纳税额免征门槛。
   - 进境包裹若申报超过 2,000 元且内含多件物品，海关将要求退运或委托报关公司按货物报关，成本高且耗时长。
 - **Sources**:
-  - [S1] International Services Shanghai (english.shanghai.gov.cn): https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20250925/3c88e77555e84dd3b515eaa0c9b02ca9.html
-  - [S1] The State Council of the PRC (english.www.gov.cn): https://english.www.gov.cn/services/visitchina/202008/04/content_WS5f2905dec6d029c1c26372f0.html
-  - [S1] International Services Shanghai (english.shanghai.gov.cn): https://english.shanghai.gov.cn/en-FAQs-LivinginShanghai/20231214/bf71137c7df04bc2b087b1dbaa26436f.html
+  - [S1] 海关总署（济宁市政府转载）: https://www.jining.gov.cn/art/2024/12/4/art_77111_2891119.html
+  - [S1] 财政部关税司: https://gss.mof.gov.cn/gzdt/zhengcejiedu/202411/t20241129_3948545.htm
+  - [S1] 上海市政府国际服务门户: https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20250925/3c88e77555e84dd3b515eaa0c9b02ca9.html
 
 ### China Railway 12306 Official 'Travel Light' (轻装行) Same-City Luggage Delivery Service (铁路 12306 官方“轻装行”同城行李门到站/站到门服务规则)
-- **ID**: `services_channels.logistics.china-railway-qingzhuangxing-luggage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+- **ID**: `services_channels.logistics.china-railway-qingzhuangxing-luggage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
 - **Cities**: beijing, shanghai, guangzhou, shenzhen, chengdu, hangzhou, xian
-- **Summary (EN)**: Operated via China Railway Express and bookable inside the official Railway 12306 app/mini-program, 'Travel Light' (轻装行) provides same-city door-to-station and station-to-door luggage pickup/delivery within roughly 35 km of major participating railway stations. Travelers with valid train tickets can choose locker drop-off or platform handoff—note that it covers local station transfers, not cross-city shipping.
-- **Summary (ZH)**: 中国铁路通过中铁快运推出官方“轻装行”服务，覆盖全国主要高铁枢纽站（服务范围一般为距车站 35 公里内同城区域）：已购票旅客可在铁路 12306 App 或微信小程序预约“出发地门到站”或“到达站到目的地门”的行李接送，支持送到站内寄存柜或直接送至站台交接，但注意该服务为同城接驳而非跨省跨城托运。
+- **Summary (EN)**: Travel Light handles local baggage transfers. The January 2026 trial notice lists door-to-station or station-to-door service within 35 km in the same city. Ticket holders can book via the 12306 app, WeChat mini-program or China Railway Express mini-program.
+- **Summary (ZH)**: 铁路轻装行为同城行李接驳。2026年1月试点说明列距车站35公里内门到站或站到门服务，已购票旅客可通过铁路12306 App、微信小程序或中铁快运微信小程序预约。
 - **Actionable steps**:
-  - After purchasing a ticket in the Railway 12306 app, search for '轻装行' (or open the luggage service option on your ticket order / China Railway Express mini-program).
-  - Select either 'Door-to-Station' (pickup from hotel to station locker or platform handoff) or 'Station-to-Door' (dropoff at station/platform for delivery to your local hotel).
-  - Verify booking cutoff windows and standard railway size/weight rules, and provide accurate Chinese hotel address details.
-  - If you want your bag shipped between two different cities without taking it aboard the train at all, use SF Express instead of '轻装行'.
+  - Check your ticket and coverage through official booking channels.
+  - Choose a service locker or platform handover.
+  - Trial windows were 48 to 4 hours before departure and 24 to 1 hour before arrival respectively. Confirm current fees and times.
 - **Pitfalls / warnings**:
-  - 最大误区：把“轻装行”误当成跨城托运行李，实际到达出发站后行李仍需随你乘车带走（除非你在到达站再订一段站到门）。
-  - 务必留足预约提前量，临近开车前下单可能超出当日同城取件截单时间。
+  - 跨城段需自行携带行李。
+  - 到达后的服务须另约。
 - **Sources**:
-  - [S1] International Services Shanghai (english.shanghai.gov.cn): https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250701/d117d4dd1bef48aabeaa0fce8b51a28f.html
-  - [S3] Reddit r/travelchina (Community Discussion): https://www.reddit.com/r/travelchina/comments/1xbiktd/luggage_forwarding_services/
+  - [S1] 天津市政府: https://www.tj.gov.cn/sy/tjxw/202601/t20260117_7225650.html
 
-### Mandatory Real-Name Verification, Open-Box Inspection & X-Ray Screening for Couriers in China (中国寄递“实名收寄 + 开箱验视 + 过机安检”法定规则（外籍护照适用说明）)
-- **ID**: `services_channels.logistics.courier-real-name-open-box-rule` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
+### China parcel rules: identity checks, contents inspection and security screening (中国邮寄包裹的实名收寄、物品验视和安全检查)
+- **ID**: `services_channels.logistics.courier-real-name-open-box-rule` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: nationwide
-- **Summary (EN)**: Under State Post Bureau and Ministry of Transport regulations, all domestic and international couriers in China (including SF Express and China Post EMS) enforce three mandatory checks: real-name registration (foreign passports are accepted), physical open-box inspection, and X-ray security screening. Do not tape boxes shut or lock suitcases before the courier arrives.
-- **Summary (ZH)**: 依据中国国家邮政局及交通运输部寄递安全法规，所有国内及跨境快递（含顺丰、中国邮政 EMS、京东等）均强制执行“实名收寄、开箱验视、过机安检”三项制度：外籍人士须出示有效护照原件登记，且寄件前不要提前封死箱子或拉链，快递员依法必须当面查看箱内物品后才可封箱收寄。
+- **Summary (EN)**: For ordinary parcels in China, the carrier verifies the sender’s identity, inspects the contents and performs security checks. A foreign passport is accepted. Leave the parcel accessible for inspection and follow the carrier’s screening procedure.
+- **Summary (ZH)**: 在中国交寄普通包裹，寄递企业核验寄件人身份、验视物品并实施安全检查。外国公民护照属于有效证件。请预留可开箱验视的包装，具体安检方式按寄递企业及适用规定执行。
 - **Actionable steps**:
   - Leave cardboard boxes untaped and suitcases unlocked until the courier completes the mandatory open-box visual check.
   - Have your original physical passport ready for courier real-name scanning/entry.
-  - Remove power banks, spare lithium batteries, lighters, aerosols/perfumes, passports, and cash to carry with you personally.
-  - Once inspection and sealing finish, save a screenshot of the 12-digit tracking/waybill number.
+  - Check restrictions on batteries, liquids and aerosols with the carrier and remove prohibited items.
+  - After inspection and packing, retain the waybill number and receipt.
 - **Pitfalls / warnings**:
-  - 不要把快递员要求开箱检查误解为刻意刁难，这是中国法律强制执行的寄递安全合规步骤。
-  - 部分快递员无法自行在小程序端手动录入外籍护照号时，可改为由酒店前台协助下单或前往顺丰/中国邮政实体营业点人工核验。
+  - 物品验视和安全检查是不同环节。包装已封好时按要求打开供验视。
+  - 护照录入遇到问题时联系寄递企业官方网点，代寄也需核对双方证件。
 - **Sources**:
-  - [S1] The State Council of the PRC (english.www.gov.cn): https://english.www.gov.cn/news/202305/15/content_WS6461936ac6d03ffcca6ed081.html
-  - [S1] International Services Shanghai (english.shanghai.gov.cn): https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20250925/3c88e77555e84dd3b515eaa0c9b02ca9.html
+  - [S1] 交通运输部: https://xxgk.mot.gov.cn/2020/gz/202401/t20240111_3981659.html
+  - [S1] 国家邮政局地方机构: https://sc.spb.gov.cn/scsyzglj/c105644/c105649/202309/54ff56e11f4949aca8e3cb232d913b4c.shtml
 
 ### China High-Speed Rail (G/D/C) Carry-On Baggage Weight & 130 cm Size Limits (中国高铁（G/D/C）随身行李重量与 130cm 尺寸上限及大箱应对)
 - **ID**: `services_channels.logistics.hsr-carryon-baggage-size-weight` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -4602,22 +7048,21 @@
   - [S1] The State Council of the PRC (english.www.gov.cn): https://english.www.gov.cn/news/202403/02/content_WS65e26742c6d0868f4e8e4881.html
   - [S2] China Daily / Government Release: https://govt.chinadaily.com.cn/s/202403/15/WS664b42af498ed2d7b7eae10f/pboc-releases-guide-to-payment-services-for-foreigners.html
 
-### International Card Refund Timelines, 3% Service Fee Refund Rules & Chargeback Reality (外卡移动支付退款到账周期、3% 手续费退还与防拒付争议常识)
-- **ID**: `services_channels.payments.refunds-fx-and-chargeback-rules` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### Foreign card refunds, transaction fees and payment disputes (外卡移动支付退款、手续费与交易争议)
+- **ID**: `services_channels.payments.refunds-fx-and-chargeback-rules` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: nationwide
-- **Summary (EN)**: Refunds on foreign cards used via Alipay or WeChat Pay return to the original card, typically posting in 3–10 business days at the refund-date exchange rate. Platform fee handling follows gateway terms (full/partial refunds generally return proportional platform service fees on Alipay, though issuer foreign transaction fees and FX spread differences remain non-recoverable). Filing a bank chargeback over the disclosed 3% fee rarely succeeds.
-- **Summary (ZH)**: 通过外卡版支付宝/微信完成消费后发生商家退款时，本金原路退回原境外银行卡，一般需 3–10 个工作日入账，并按退款当日汇率折算；平台手续费的退还规则依平台协议（全额退款常按比例退回平台服务费，但发卡行外币费与汇率差通常无法弥补）。因已公开披露 3% 手续费条款，直接向发卡行发起 Chargeback 拒付极难成功。
+- **Summary (EN)**: For foreign card payments via Alipay or Weixin Pay, request a refund from the merchant and check the original transaction. Beijing Chaoyang’s guide describes proportional reimbursement of transaction fees, subject to the payment page. Ask the issuer about posting time, exchange rates and issuer fees.
+- **Summary (ZH)**: 使用境外卡通过支付宝或微信支付后，向商家申请退款并在原交易中核实退款记录。北京朝阳区外卡支付指引说明交易手续费按退款金额比例退还，具体以支付页面为准。到账时间、折算汇率及发卡行费用请向发卡行核实。
 - **Actionable steps**:
   - Request an official original-path refund from the merchant through the payment platform and verify the 'Refunded' status inside your transaction record.
   - Save screenshots of the merchant order number, Alipay/WeChat transaction ID, and refund confirmation.
-  - Allow 3–10 business days for the credit to appear on your overseas card statement, expecting minor variance from refund-date exchange rates.
-  - For billing errors or undelivered goods, open a dispute with Alipay/WeChat English customer support first rather than immediately initiating a bank chargeback, which can permanently restrict your wallet account.
+  - Compare the refund receipt with the card statement. Ask the platform and issuer about delays or differences.
+  - For duplicate charges or undelivered goods, preserve evidence and promptly ask the merchant, platform and issuer about dispute procedures and deadlines.
 - **Pitfalls / warnings**:
-  - 因“不知情 3% 国际卡服务费”向发卡行提起拒付（Chargeback）通常会被驳回，且可能引发支付宝/微信账号封停或欠款冻结。
-  - 退款按退款日汇率计算，且发卡行原本收取的外币交易费往往不予退还。
+  - 平台交易手续费与发卡行外币费用分别核对，退款页面是确认平台手续费的依据。
+  - 争议处理结果和提交期限由具体交易及发卡行规则决定。
 - **Sources**:
-  - [S1] Ant International / Alipay+ Official Documentation: https://docs.alipayplus.com/alipayplus/alipayplus/integration_cashier_acq_unified/refund?version=durian
-  - [S1] Beijing Chaoyang District Government Official Portal: https://english.bjchy.gov.cn/overseas-bank-cards-accepted-weixin-pay-and-alipay
+  - [S1] 北京市朝阳区政府: https://english.bjchy.gov.cn/overseas-bank-cards-accepted-weixin-pay-and-alipay
 
 ### Splitting Bills Over RMB 200 to Avoid the 3% Fee: Community Tips & Risk-Control Limits (超 ¥200 账单拆单避 3% 手续费实操与防风控经验)
 - **ID**: `services_channels.payments.split-payment-200-rmb-tips` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27

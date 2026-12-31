@@ -819,18 +819,18 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
-      "title_zh": "中国山地景区与国家公园森林防火封山令、生态轮休及季节性闭园总则",
-      "title_en": "China Mountain Parks & National Parks — Forest Fire Closure Orders, Ecological Rotation & Winter Closures",
-      "summary_zh": "中国绝大多数林区、山地自然保护地与国家公园每年秋末至次年初夏（普遍为10月/11月至次年5月31日）进入森林草原防火期，各地政府与林草/应急部门常态化发布封山令或总林长令。重要界限在于：封山令重点禁止一切外来人员擅入未开发野山与保护区核心区，并严禁携带任何火种入林；正规A级景区则在落实实名预约与火种收缴后有序开放，但部分高海拔/冰冻危险段（如亚丁长线、黄山西海大峡谷与天都峰、四姑娘山冬春户外线）同步实行例行冬季封闭或多年轮休。",
-      "summary_en": "Across most of China's mountain forests, nature reserves, and national parks, the official forest and grassland fire-prevention season runs from late autumn through late spring (commonly Oct/Nov to May 31), governed by local government closure orders. Crucially, fire closures ban all unauthorized entry into undeveloped wilderness and reserve core zones as well as any ignition sources in forests, whereas regulated A-level scenic parks usually remain open under timed entry and lighter confiscation—subject to routine winter ice closures (e.g., Yading Long Route, Huangshan West Sea Canyon/Tiandu Peak, Siguniang backcountry) or multi-year peak rotations.",
+      "title_zh": "山地景区防火期、封山范围与季节关闭安排",
+      "title_en": "Mountain access during fire precautions and seasonal closures",
+      "summary_zh": "防火期和封山范围由属地公告确定。西安2026至2027年度防火期自2026年10月21日至2027年5月31日，高火险区按预警等级封山禁火。广东2026年10月起进入森林特别防护期。四姑娘山按防火和生态修复需要动态划定封闭范围。景区等级不能保证开放。",
+      "summary_en": "Check local notices for fire-season dates and closure boundaries. Xi’an’s 2026–27 fire season runs from October 21, 2026 to May 31, 2027, with access and fire bans in high-risk areas depending on alerts. Guangdong entered a special protection period in October 2026. Mount Siguniang adjusts closures for fire prevention and ecological restoration. Confirm the exact open route.",
       "applicability": {
-        "who": "计划在10月至次年5月（尤其冬春干燥季与节假日）赴中国山区徒步、露营或游览国家森林公园的境内外游客",
-        "when": "每年森林草原防火期（多地为10/11月至次年5月31日）及极端雨雪地质灾害预警期",
+        "who": "计划赴山区徒步、露营或游览森林公园的旅客",
+        "when": "按当年度属地防火公告和景区临时通知核实。",
         "conditions": [
-          "进入任何林区与山地景区入口必须配合防火扫码登记及火种收缴检查",
+          "配合入口安检、登记和火种管理。",
           "出发前须逐一核实目的地当年度地方政府封山通告与景区开放公告"
         ],
         "limitations": [
@@ -840,29 +840,26 @@
       },
       "actionable_steps_zh": [
         "区分“封野山”与“景区冬游”：查阅目的地省级/市级人民政府、林业和草原局及目标景区官网公告，明确常规观光区是否正常开放、以及哪些高海拔徒步线或露营区已冬闭。",
-        "入山彻底清空火源：进山前自觉交出或切勿携带打火机、火柴、炉头气罐、烟花爆竹等任何火源，严禁在林区吸烟、野炊或使用明火炉具。",
-        "建立备选行程：11月下旬至次年4月赴川西、云南、秦岭或皖南山地，提前预留低海拔文化或备用观光方案以应对突发暴雪、高火险或暴雨临时闭园。"
+        "进入防火区前按当地要求处理火种及易燃物。西安防火期内禁止携带火种进山入林、吸烟、野炊和明火照明。",
+        "预留备用行程，以应对临时封山、雨雪或高火险。"
       ],
       "actionable_steps_en": [
         "Check provincial/municipal government, forestry bureau, and scenic park notices before traveling to distinguish wild-mountain bans from open winter sightseeing areas.",
-        "Leave all lighters, matches, camping stoves, and fuel canisters behind before entering mountain forest gates; smoking and open flames are strictly illegal in fire zones.",
-        "Prepare lower-elevation backup itineraries when visiting Sichuan, Yunnan, Shaanxi, or Anhui mountains between late November and April in case of sudden snow, high-fire-danger, or storm closures."
+        "Follow local checks for ignition sources and flammables. Xi’an prohibits taking ignition sources into forests, smoking, open-air cooking and open flames in designated fire areas during the season.",
+        "Prepare another itinerary in case of closures, snow or high fire risk."
       ],
       "pitfalls_or_warnings": [
-        "在防火期野外违规用火（含吸烟、野炊烧水）即使未引发山火，也可依《森林防火条例》及《治安管理处罚法》面临罚款与行政拘留；引发森林火灾将依法追究刑事责任。",
-        "严禁轻信社交媒体上“避开卡口绕行进山”的帖子，防火期山口卡点与无人机/红外巡护严密。"
+        "防火期及禁火范围按属地通告执行，违反规定可能承担法律责任。",
+        "切勿绕过封山卡口进入关闭区域。"
       ],
       "structured_facts": {
-        "typical_fire_prevention_season": "多地为当年10月/11月至次年5月31日（以属地通告为准）",
+        "typical_fire_prevention_season": "按属地年度公告核实。西安2026年10月21日至2027年5月31日。",
         "strictly_prohibited_items_in_forests": [
-          "打火机与火柴",
-          "野外吸烟与明火野炊",
-          "便携气罐与明火露营炉具"
+          "西安当季防火区禁止携带火种、易燃易爆物品进山入林，禁止吸烟、野炊及明火照明。"
         ],
         "typical_winter_closed_scenic_segments": [
-          "稻城亚丁长线（11月下旬—次年4月15日）",
-          "黄山西海大峡谷与天都峰（12月1日—次年春季）",
-          "四姑娘山冬春防火修复期户外线（按年度通告动态执行）"
+          "四姑娘山按年度动态划定活动封闭区间。",
+          "黄山部分景点轮休，按最新公告核实。"
         ],
         "verified_uniform_national_dates": null,
         "official_only": true,
@@ -892,11 +889,24 @@
           "publisher": "新华网",
           "tier": "S2",
           "excerpt": "报道黄山风景区常态化景点封闭轮休与冬季生态修复机制。"
+        },
+        {
+          "url": "https://yjglj.gz.gov.cn/zwgk/xwdt/szdt/content/post_11047072.html",
+          "publisher": "广州市应急管理局转载广州日报",
+          "tier": "S1",
+          "excerpt": "广东2026年10月起进入森林特别防护期。"
+        },
+        {
+          "url": "https://abazhou.gov.cn/abazhou/c101955/202604/a5ea16709bc94f44ac20950848ac3bf8.shtml",
+          "publisher": "阿坝州人民政府",
+          "tier": "S1",
+          "excerpt": "2026年4月10日起四姑娘山海子沟部分户外线路恢复，封闭范围和时段动态调整。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "verified_uniform_national_dates"
+        "verified_uniform_national_dates",
+        "seasonal_trail_closures"
       ]
     },
     {
@@ -909,54 +919,54 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "文旅部及9部门入境游景区便利化新政：外籍护照实名预约、线下人工窗口保障与多元支付",
-      "title_en": "Inbound Scenic Park Access Policy (MCT & 9 Ministries, 2026) — Passport Ticketing, Manual Counters & Payment Rights",
-      "summary_zh": "针对外籍游客赴华游览国家公园与山地景区长期面临的“小程序仅支持中国身份证”痛点，文化和旅游部明确要求常年不超过最大承载量的景区原则上不实行“一刀切”预约，并强制保留线下人工购票与咨询窗口。2026年3月16日，商务部、文化和旅游部、体育总局、国家移民管理局等9部门联合印发《关于促进旅行服务出口 扩大入境消费的政策措施》（商服贸发2026年第39号），持续推动重点景区升级护照与外国人永居证线上线下核验适配、多语种引导及外卡/扫码/现金多元支付。",
-      "summary_en": "Addressing foreign travelers' long-standing difficulty with domestic-ID-only scenic mini-programs, China's Ministry of Culture and Tourism (MCT) instructed parks that rarely hit maximum capacity to abolish blanket reservation barriers and mandated keeping offline manual ticket and service counters open. On March 16, 2026, nine ministries including MOFCOM, MCT, Sports, and NIA jointly issued policy measures (ShangFuMaoFa [2026] No. 39) accelerating online/offline foreign passport and Foreign Permanent Resident ID compatibility, multilingual guidance, and international card/mobile/cash payment acceptance at major scenic areas.",
+      "title_zh": "景区预约与入境游客服务：人工窗口、证件和支付方式",
+      "title_en": "Scenic area access: reservations, staffed counters, ID and payment",
+      "summary_zh": "文旅部要求景区保留人工窗口，承载量允许时保障临时到访者等群体入园，常年预约空余量较大的景区不实行预约。2026年九部门措施提出改善热门景区外籍游客预约购票、多语种标识和支付便利性。各景区的证件、票额和支付渠道需分别核实。",
+      "summary_en": "The Ministry of Culture and Tourism calls for staffed counters and access for walk-in visitors when capacity allows. Sites with substantial unused reservation capacity year-round should not require booking. The 2026 joint measures promote easier booking for foreign visitors, multilingual signs and payment access. Check each site’s accepted documents, availability and payment methods.",
       "applicability": {
         "who": "持外国护照、外国人永久居留身份证或港澳台证件游览中国4A/5A级山地景区与国家公园的入境旅客",
-        "when": "全年适用（高峰节假日热门5A景区仍实行实名分时限流预约）",
+        "when": "按景区及目标日期核实预约安排。",
         "conditions": [
-          "入园购票与实名核验须随身携带有效护照原件或外国人永久居留身份证原件",
-          "热门限流5A级景区（如黄山、华山、张家界、九寨沟、稻城亚丁等）仍须提前规划实名预约"
+          "确认景区认可的证件并带好原件。",
+          "涉及限流的场所提前核对预约时段和余票。"
         ],
         "limitations": [
-          "偏远县级或高海拔中小景区系统改造进度不均，部分微信小程序仍可能对外国护照姓名空格/长度报错，需依赖线下人工窗口或支持护照的授权国际渠道"
+          "人工窗口不保证有当日票或能受理全部证件。"
         ]
       },
       "actionable_steps_zh": [
-        "优先检查线上护照适配：在景区官方渠道或支持外国护照填写的授权平台预订；填写姓名时严格与护照机读区（MRZ）大写字母顺序一致。",
-        "遇系统受阻直奔人工窗口：若官方小程序仅接受18位大陆身份证号或无法刷外卡，切勿放弃行程，直接携带护照原件至景区游客中心“线下人工售票/特殊证件窗口（外宾窗口）”现场办理实名出票与入园核验。",
-        "备妥三重支付保障：提前将国际Visa/Mastercard绑定至支付宝或微信支付，并随身携带适量人民币现金备用（4A级以上重点涉外景区须保障多元化支付与现金受理）。"
+        "先查景区官方预约页面是否接受本人证件，按提示填写姓名等资料。",
+        "网上预约遇阻时先联系景区，确认能否现场办理、当日是否有名额及人工窗口位置。",
+        "询问境外银行卡、移动支付和人民币现金的实际受理方式。"
       ],
       "actionable_steps_en": [
-        "Check passport support on the park's official portal or authorized passport-enabled booking channels, entering your full name exactly as printed on your passport's machine-readable zone (MRZ).",
-        "If a mini-program blocks non-Mainland IDs, proceed directly to the park visitor center's offline manual/foreign-passport window (人工窗口 / 特殊票种窗口) with your original passport—mandatory offline windows remain protected under national policy.",
-        "Link an international Visa/Mastercard to Alipay or WeChat Pay ahead of travel and carry backup RMB cash, as major 4A+ scenic areas are directed to support multi-channel payments."
+        "Check whether your document is accepted and follow the venue’s form instructions.",
+        "If online booking fails, ask about counter service, availability and the counter location before traveling.",
+        "Confirm whether the site accepts international bank cards, mobile payment or cash."
       ],
       "pitfalls_or_warnings": [
-        "取消“一刀切”预约不等于热门5A山岳景区无需预约；黄山、华山、张家界、稻城亚丁及雨崩（2026年12月起）等高承载敏感景区在旺季与节假日仍严格执行提前实名限流。",
+        "热门景区及节假日可能限流，按具体公告预约。",
         "绝不通过景区外围无资质“黄牛”高价代购门票，所有实名入园均须人证一致核验。"
       ],
       "structured_facts": {
         "policy_document_2026": "《关于促进旅行服务出口 扩大入境消费的政策措施》（商服贸发2026年第39号，2026-03-16）",
         "issuing_ministries_count": 9,
         "mandatory_offline_manual_window": true,
-        "accepted_foreign_ids": [
-          "有效外国护照原件",
-          "中华人民共和国外国人永久居留身份证"
-        ],
-        "payment_modes_promoted_4a_plus": [
-          "境外银行卡（外卡）",
-          "移动扫码支付",
-          "人民币现金"
-        ],
         "verified_uniform_english_booking_app": null,
         "official_only": true,
-        "partner_links": false
+        "partner_links": false,
+        "foreign_documents_to_check": [
+          "有效护照",
+          "外国人永久居留身份证"
+        ],
+        "payment_options_to_check": [
+          "境外银行卡",
+          "移动支付",
+          "人民币现金"
+        ]
       },
       "sources": [
         {
@@ -970,11 +980,18 @@
           "publisher": "澎湃新闻（援引文化和旅游部新闻发布会）",
           "tier": "S2",
           "excerpt": "报道文旅部明确常年不超过最高承载量景区不实行预约、保留线下人工购票窗口并推进外国护照/永居证线上线下核验适配。"
+        },
+        {
+          "url": "https://www.hnhx.gov.cn/portal/zmhd/hygq/webinfo/2024/08/phone1725434070009830.htm",
+          "publisher": "滑县人民政府转载文旅部答复",
+          "tier": "S1",
+          "excerpt": "景区保留人工窗口，按承载量保障临时到访者，常年预约空余量较大者不实行预约。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "verified_uniform_english_booking_app"
+        "verified_uniform_english_booking_app",
+        "venue_id_and_payment_options"
       ]
     },
     {

@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave225-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s225.services_channels.airport-police",
+      "domain": "services_channels",
+      "subtopic": "dandong_airport_police",
+      "cities": [
+        "dandong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "丹东机场证件遗忘求助位置",
+      "title_en": "Dandong airport police assistance",
+      "summary_zh": "丹东警方2026年复航报道列旅客入口及安检口提示牌，警务服务站协助办理临时乘机证明。",
+      "summary_en": "The 2026 reopening report lists signs at the terminal entrance and security, with police assistance for temporary flight ID.",
+      "applicability": {
+        "who": "在丹东旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "临时乘机证明咨询"
+        ],
+        "limitations": [
+          "不能推定外籍护照遗失可办"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向警务站和航司核证件资格。"
+      ],
+      "actionable_steps_en": [
+        "Ask the police desk and airline about eligibility."
+      ],
+      "pitfalls_or_warnings": [
+        "不能推定外籍护照遗失可办"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "临时乘机证明咨询",
+        "details": [
+          "入口安检口有提示牌",
+          "警务站协助，外籍资格另核"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://dd110.dandong.gov.cn/html/DDGAJ/202604/0177701527225767.html",
+          "publisher": "丹东市公安局",
+          "tier": "S1",
+          "excerpt": "丹东警方2026年复航报道列旅客入口及安检口提示牌，警务服务站协助办理临时乘机证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "丹东机场证件遗忘求助位置",
+        "Dandong airport police assistance"
+      ]
+    },
+    {
+      "id": "cdx_s225.services_channels.exit-offices",
+      "domain": "services_channels",
+      "subtopic": "dandong_exit_offices",
+      "cities": [
+        "dandong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "丹东市区与东港出入境咨询窗口",
+      "title_en": "Dandong and Donggang exit-entry offices",
+      "summary_zh": "辽宁公安2020年目录列丹东市局春三路240号，东港窗口在东港南路187号政务服务中心三楼。",
+      "summary_en": "The 2020 directory lists Dandong at 240 Chunsan Road and Donggang on level 3 at 187 Donggang South Road.",
+      "applicability": {
+        "who": "在丹东旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "按属地查询出入境窗口"
+        ],
+        "limitations": [
+          "旧名录不保证当前地址"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认受理范围和现址。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the address and jurisdiction first."
+      ],
+      "pitfalls_or_warnings": [
+        "旧名录不保证当前地址"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "按属地查询出入境窗口",
+        "details": [
+          "春三路是丹东市局",
+          "东港南路187号三楼另列东港窗口"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://gat.ln.gov.cn/gat/jffw_141458/gatjzfz/lngacrjzww/bszn/C96D5AC2A99E45EDA5546BDC6514FE2C/index.shtml",
+          "publisher": "辽宁省公安厅",
+          "tier": "S1",
+          "excerpt": "辽宁公安2020年目录列丹东市局春三路240号，东港窗口在东港南路187号政务服务中心三楼。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "丹东市区与东港出入境咨询窗口",
+        "Dandong and Donggang exit-entry offices"
+      ]
+    },
+    {
+      "id": "cdx_s225.services_channels.library-reference",
+      "domain": "services_channels",
+      "subtopic": "dandong_library_reference",
+      "cities": [
+        "dandong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "丹东市图书馆查地方文献找哪个部门",
+      "title_en": "Dandong library reference services",
+      "summary_zh": "省政府馆介列丹东市图书馆参考咨询部和图书借阅部，馆藏包括中外文图书及古籍。",
+      "summary_en": "Dandong Library lists separate reference and lending departments, with books in Chinese and foreign languages and historical works.",
+      "applicability": {
+        "who": "在丹东旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "查询馆藏"
+        ],
+        "limitations": [
+          "不保证古籍外借或特定语种服务"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向参考咨询部问查阅方式。"
+      ],
+      "actionable_steps_en": [
+        "Ask reference services how to consult the material."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证古籍外借或特定语种服务"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "查询馆藏",
+        "details": [
+          "有参考咨询部及借阅部",
+          "馆藏有古籍，查阅条件另问"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ln.gov.cn/web/sqgk/whly/cg/qstsg/2025101315305781876/index.shtml",
+          "publisher": "辽宁省人民政府",
+          "tier": "S1",
+          "excerpt": "省政府馆介列丹东市图书馆参考咨询部和图书借阅部，馆藏包括中外文图书及古籍。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "丹东市图书馆查地方文献找哪个部门",
+        "Dandong library reference services"
+      ]
+    }
+  ]
+}

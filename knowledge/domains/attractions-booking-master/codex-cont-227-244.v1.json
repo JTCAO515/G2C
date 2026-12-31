@@ -1,0 +1,718 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-cont-227-244-attractions-booking-master",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a233.booking_rules.museum-id",
+      "domain": "booking_rules",
+      "subtopic": "museum-id",
+      "cities": [
+        "wudangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武当博物馆｜身份证入馆和外国护照",
+      "title_en": "Wudang Museum — Admission with a passport",
+      "summary_zh": "湖北文旅厅介绍武当博物馆无需提前预约，列明刷身份证入馆。持外国护照请先向馆方询问是否有人工核验及需要什么证件。",
+      "summary_en": "Hubei’s tourism authority describes entry to Wudang Museum without advance booking by scanning a Chinese ID card. If you have a foreign passport, ask about manual checks and required documents before leaving.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "身份证入馆和外国护照",
+        "conditions": [
+          "武当博物馆 身份证入馆和外国护照"
+        ],
+        "limitations": [
+          "此说明仅涉及武当博物馆，不能外推护照可刷或武当山景区免约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "湖北文旅厅介绍武当博物馆无需提前预约，列明刷身份证入馆。",
+        "持外国护照请先向馆方询问是否有人工核验及需要什么证件。"
+      ],
+      "actionable_steps_en": [
+        "Hubei’s tourism authority describes entry to Wudang Museum without advance booking by scanning a Chinese ID card.",
+        "If you have a foreign passport, ask about manual checks and required documents before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "此说明仅涉及武当博物馆，不能外推护照可刷或武当山景区免约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "武当博物馆",
+        "venue_en": "Wudang Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "武当博物馆 身份证入馆和外国护照",
+        "notice_date": "2026-07-08",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-08",
+            "page_date": "2026-07-08"
+          }
+        ],
+        "reported_booking": false,
+        "verified_document": "身份证",
+        "passport": null
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202607/t20260708_5972752.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "无需提前预约，刷身份证即可入馆参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passport"
+      ],
+      "tags": [
+        "武当博物馆",
+        "Wudang Museum"
+      ]
+    },
+    {
+      "id": "cdx_a233.booking_rules.shiyan-museum",
+      "domain": "booking_rules",
+      "subtopic": "shiyan-museum",
+      "cities": [
+        "wudangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "十堰市博物馆｜到十堰东站后临时看展",
+      "title_en": "Shiyan Municipal Museum — A museum stop from Shiyan East",
+      "summary_zh": "十堰市博物馆距十堰东站约10公里车程，湖北文旅介绍列无需预约。如想看东周玉柄铁剑，先查当日展陈及入场时间，预留返站交通。",
+      "summary_en": "Shiyan Municipal Museum is approximately 10 km by road from Shiyan East. The provincial guide lists no advance booking. If you want to see the Eastern Zhou jade-handled iron sword, confirm the display and admission hours and allow for the return trip.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "到十堰东站后临时看展",
+        "conditions": [
+          "十堰市博物馆 到十堰东站后临时看展"
+        ],
+        "limitations": [
+          "仅限十堰市博物馆，不保证展品现时在展或免证件核验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "十堰市博物馆距十堰东站约10公里车程，湖北文旅介绍列无需预约。",
+        "如想看东周玉柄铁剑，先查当日展陈及入场时间，预留返站交通。"
+      ],
+      "actionable_steps_en": [
+        "Shiyan Municipal Museum is approximately 10 km by road from Shiyan East. The provincial guide lists no advance booking.",
+        "If you want to see the Eastern Zhou jade-handled iron sword, confirm the display and admission hours and allow for the return trip."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限十堰市博物馆，不保证展品现时在展或免证件核验。"
+      ],
+      "structured_facts": {
+        "venue_zh": "十堰市博物馆",
+        "venue_en": "Shiyan Municipal Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "十堰市博物馆 到十堰东站后临时看展",
+        "notice_date": "2026-07-08",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-08",
+            "page_date": "2026-07-08"
+          }
+        ],
+        "museum": "十堰市博物馆",
+        "near_station": "十堰东站",
+        "road_km_approx": 10,
+        "reported_reservation": false
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202607/t20260708_5972752.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "场馆距高铁十堰东站约10公里车程，入馆参观无需预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "十堰市博物馆",
+        "Shiyan Municipal Museum"
+      ]
+    },
+    {
+      "id": "cdx_a233.booking_rules.zhenwu-location",
+      "domain": "booking_rules",
+      "subtopic": "zhenwu-location",
+      "cities": [
+        "wudangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武当山五龙宫与武当博物馆｜玉雕真武坐像的原址和馆藏",
+      "title_en": "Wulong Palace and Wudang Museum — Original site or museum collection?",
+      "summary_zh": "湖北文旅厅介绍把玉雕真武坐像列在武当博物馆项下。原址是五龙宫华阳岩，1987年已迁至山下。若只为看这件文物，先向武当博物馆核是否正在展出，再安排当天路线。",
+      "summary_en": "The Hubei guide features the seated jade Zhenwu figure under Wudang Museum. It was moved down the mountain from Huayang Rock at Wulong Palace in 1987. If that object is your main reason for visiting, ask the museum whether it is on display before choosing a route.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "玉雕真武坐像的原址和馆藏",
+        "conditions": [
+          "武当山五龙宫与武当博物馆 玉雕真武坐像的原址和馆藏"
+        ],
+        "limitations": [
+          "只说明所列文物及原址，未核常设展位置及当天借展情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "湖北文旅厅介绍把玉雕真武坐像列在武当博物馆项下。原址是五龙宫华阳岩，1987年已迁至山下。",
+        "若只为看这件文物，先向武当博物馆核是否正在展出，再安排当天路线。"
+      ],
+      "actionable_steps_en": [
+        "The Hubei guide features the seated jade Zhenwu figure under Wudang Museum. It was moved down the mountain from Huayang Rock at Wulong Palace in 1987.",
+        "If that object is your main reason for visiting, ask the museum whether it is on display before choosing a route."
+      ],
+      "pitfalls_or_warnings": [
+        "只说明所列文物及原址，未核常设展位置及当天借展情况。"
+      ],
+      "structured_facts": {
+        "venue_zh": "武当山五龙宫与武当博物馆",
+        "venue_en": "Wulong Palace and Wudang Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "武当山五龙宫与武当博物馆 玉雕真武坐像的原址和馆藏",
+        "notice_date": "2026-07-08",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-08",
+            "page_date": "2026-07-08"
+          }
+        ],
+        "object": "玉雕真武坐像",
+        "former_site": "五龙宫华阳岩",
+        "relocation_year": 1987,
+        "on_display": null
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202607/t20260708_5972752.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "造像原置武当山五龙宫华阳岩，1987年迁至山下"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "on_display"
+      ],
+      "tags": [
+        "武当山五龙宫与武当博物馆",
+        "Wulong Palace and Wudang Museum"
+      ]
+    },
+    {
+      "id": "cdx_a242.booking_rules.bell-minors",
+      "domain": "booking_rules",
+      "subtopic": "bell-minors",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大钟寺古钟博物馆｜免预约不等于未成年人可单独入馆",
+      "title_en": "Dazhong Temple Ancient Bell Museum — Guardian accompaniment for minors",
+      "summary_zh": "大钟寺古钟博物馆参观须知列无需预约，未成年人必须有监护人陪同。未满18岁的中国公民及列明的港澳台居民、获永久居留权外国人凭有效证件核免费资格。",
+      "summary_en": "The Ancient Bell Museum lists visits without booking, but minors must be accompanied by a guardian. The free category covers Chinese citizens under 18 and the listed Hong Kong, Macao and Taiwan residents and foreign permanent residents with valid proof.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "免预约不等于未成年人可单独入馆",
+        "conditions": [
+          "大钟寺古钟博物馆 免预约不等于未成年人可单独入馆"
+        ],
+        "limitations": [
+          "不认定普通外国护照可免票或成人朋友自动满足监护条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "大钟寺古钟博物馆参观须知列无需预约，未成年人必须有监护人陪同。",
+        "未满18岁的中国公民及列明的港澳台居民、获永久居留权外国人凭有效证件核免费资格。"
+      ],
+      "actionable_steps_en": [
+        "The Ancient Bell Museum lists visits without booking, but minors must be accompanied by a guardian.",
+        "The free category covers Chinese citizens under 18 and the listed Hong Kong, Macao and Taiwan residents and foreign permanent residents with valid proof."
+      ],
+      "pitfalls_or_warnings": [
+        "不认定普通外国护照可免票或成人朋友自动满足监护条件。"
+      ],
+      "structured_facts": {
+        "venue_zh": "大钟寺古钟博物馆",
+        "venue_en": "Dazhong Temple Ancient Bell Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "大钟寺古钟博物馆 免预约不等于未成年人可单独入馆",
+        "notice_date": "2025-08-20",
+        "source_dates": [
+          {
+            "notice_date": "2025-08-20",
+            "page_date": "2025-08-20"
+          }
+        ],
+        "guardian_required": true,
+        "minor_free_scope": "未满18周岁中国公民，含港澳台居民及获永久居留权外国人"
+      },
+      "sources": [
+        {
+          "url": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1729028/1729037/1729027/743736573/index.html",
+          "publisher": "北京市文物局",
+          "tier": "S1",
+          "excerpt": "未成年人谢绝在没有监护人的陪同下独自参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "大钟寺古钟博物馆",
+        "Dazhong Temple Ancient Bell Museum"
+      ]
+    },
+    {
+      "id": "cdx_a242.booking_rules.gulangyu-child-ticket",
+      "domain": "booking_rules",
+      "subtopic": "gulangyu-child-ticket",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "鼓浪屿故宫文物馆｜年龄与身高按任一条件核",
+      "title_en": "Gulangyu Gallery of the Palace Museum — Age or height for a free ticket",
+      "summary_zh": "鼓浪屿故宫文物馆列6周岁及以下或身高1.2米及以下儿童免费，两者满足一项即可。请带有效身份证明到售票窗口换免费票。证件能否核验请在出发前询问。",
+      "summary_en": "The Gulangyu gallery lists free tickets for children aged six or younger or measuring 1.2 m or less. Either condition qualifies. Take valid identification to the ticket window to obtain the free ticket. Check document acceptance before going.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "年龄与身高按任一条件核",
+        "conditions": [
+          "鼓浪屿故宫文物馆 年龄与身高按任一条件核"
+        ],
+        "limitations": [
+          "仅限厦门鼓浪屿故宫文物馆，未证免预约或免换票，也不适用北京故宫。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "鼓浪屿故宫文物馆列6周岁及以下或身高1.2米及以下儿童免费，两者满足一项即可。",
+        "请带有效身份证明到售票窗口换免费票。证件能否核验请在出发前询问。"
+      ],
+      "actionable_steps_en": [
+        "The Gulangyu gallery lists free tickets for children aged six or younger or measuring 1.2 m or less. Either condition qualifies.",
+        "Take valid identification to the ticket window to obtain the free ticket. Check document acceptance before going."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限厦门鼓浪屿故宫文物馆，未证免预约或免换票，也不适用北京故宫。"
+      ],
+      "structured_facts": {
+        "venue_zh": "鼓浪屿故宫文物馆",
+        "venue_en": "Gulangyu Gallery of the Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "鼓浪屿故宫文物馆 年龄与身高按任一条件核",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "age_max": 6,
+        "height_max_m": 1.2,
+        "proof": "有效身份证明",
+        "window": "售票窗口"
+      },
+      "sources": [
+        {
+          "url": "https://www.gggly.org.cn/index/visit.html",
+          "publisher": "鼓浪屿故宫文物馆",
+          "tier": "S1",
+          "excerpt": "6周岁（含6周岁）以下或身高1.2米（含1.2米）以下的儿童"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "鼓浪屿故宫文物馆",
+        "Gulangyu Gallery of the Palace Museum"
+      ]
+    },
+    {
+      "id": "cdx_a242.booking_rules.infant-reservation",
+      "domain": "booking_rules",
+      "subtopic": "infant-reservation",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中国儿童中心老牛儿童探索馆｜婴儿免费仍要预约",
+      "title_en": "Lao Niu Children’s Discovery Museum — A free infant ticket still needs a reservation",
+      "summary_zh": "老牛儿童探索馆的购票说明列8个月以下婴儿免费入馆，仍须实名预约。场馆不单售成人或儿童票，现场不售票。通过馆方公众号为同行亲子办理。",
+      "summary_en": "The Lao Niu Children’s Discovery Museum lists free admission for babies under eight months, with a real-name reservation still required. The museum does not sell adult-only or child-only tickets or sell on site. Book the family visit through its official WeChat account.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "婴儿免费仍要预约",
+        "conditions": [
+          "中国儿童中心老牛儿童探索馆 婴儿免费仍要预约"
+        ],
+        "limitations": [
+          "仅限该馆，未确认外籍婴儿具体证件操作或当期余票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "老牛儿童探索馆的购票说明列8个月以下婴儿免费入馆，仍须实名预约。",
+        "场馆不单售成人或儿童票，现场不售票。通过馆方公众号为同行亲子办理。"
+      ],
+      "actionable_steps_en": [
+        "The Lao Niu Children’s Discovery Museum lists free admission for babies under eight months, with a real-name reservation still required.",
+        "The museum does not sell adult-only or child-only tickets or sell on site. Book the family visit through its official WeChat account."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限该馆，未确认外籍婴儿具体证件操作或当期余票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国儿童中心老牛儿童探索馆",
+        "venue_en": "Lao Niu Children’s Discovery Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中国儿童中心老牛儿童探索馆 婴儿免费仍要预约",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "infant_under_months": 8,
+        "reservation": true,
+        "onsite_sales": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ccc.org.cn/col/col64/index.html",
+          "publisher": "中国儿童中心",
+          "tier": "S1",
+          "excerpt": "8个月以下婴儿实名预约购票，免费入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "中国儿童中心老牛儿童探索馆",
+        "Lao Niu Children’s Discovery Museum"
+      ]
+    },
+    {
+      "id": "cdx_a243.booking_rules.beijing-museum-senior",
+      "domain": "booking_rules",
+      "subtopic": "beijing-museum-senior",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京市文物局局属收费博物馆｜外籍永久居留者是否列入",
+      "title_en": "Paid museums under the Beijing Municipal Cultural Heritage Bureau — Senior admission for permanent residents",
+      "summary_zh": "北京市文物局对局属收费馆的通知列60岁及以上老人免费，明确包括取得永久居留权的外国人及港澳台居民。先核所去博物馆是否局属及其实际证件要求，普通外国护照持有人另问。",
+      "summary_en": "The Beijing Municipal Cultural Heritage Bureau includes foreign permanent residents and Hong Kong, Macao and Taiwan residents in free admission from age 60 at its paid museums. Confirm that the museum belongs to the bureau and ask which documents it requires. Ordinary passport holders should check separately.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "外籍永久居留者是否列入",
+        "conditions": [
+          "北京市文物局局属收费博物馆 外籍永久居留者是否列入"
+        ],
+        "limitations": [
+          "限北京市文物局局属收费馆，未证所有北京景点或免预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京市文物局对局属收费馆的通知列60岁及以上老人免费，明确包括取得永久居留权的外国人及港澳台居民。",
+        "先核所去博物馆是否局属及其实际证件要求，普通外国护照持有人另问。"
+      ],
+      "actionable_steps_en": [
+        "The Beijing Municipal Cultural Heritage Bureau includes foreign permanent residents and Hong Kong, Macao and Taiwan residents in free admission from age 60 at its paid museums.",
+        "Confirm that the museum belongs to the bureau and ask which documents it requires. Ordinary passport holders should check separately."
+      ],
+      "pitfalls_or_warnings": [
+        "限北京市文物局局属收费馆，未证所有北京景点或免预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京市文物局局属收费博物馆",
+        "venue_en": "Paid museums under the Beijing Municipal Cultural Heritage Bureau",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京市文物局局属收费博物馆 外籍永久居留者是否列入",
+        "notice_date": "2024-03-21",
+        "source_dates": [
+          {
+            "notice_date": "2024-03-21",
+            "page_date": "2024-03-21"
+          }
+        ],
+        "age_min": 60,
+        "permanent_residents": true,
+        "scope": "北京市文物局局属收费馆"
+      },
+      "sources": [
+        {
+          "url": "https://wwj.beijing.gov.cn/bjww/362690/2024zcwj/436472018/index.html",
+          "publisher": "北京市文物局",
+          "tier": "S1",
+          "excerpt": "对60岁（含60岁）以上老人（含港澳台居民及获得永久居留权的外国人）实行免费参观政策"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京市文物局局属收费博物馆",
+        "Paid museums under the Beijing Municipal Cultural Heritage Bureau"
+      ]
+    },
+    {
+      "id": "cdx_a243.booking_rules.fuzhou-senior-ticket",
+      "domain": "booking_rules",
+      "subtopic": "fuzhou-senior-ticket",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "福州熊猫世界｜优待票还要预约吗",
+      "title_en": "Fuzhou Panda World — Free senior tickets and booking",
+      "summary_zh": "福州熊猫世界开园介绍列65岁及以上优待票为0元，但也要预约。线上购票后使用护照的游客须到窗口换纸票。先核外国护照能否办理该优待票。",
+      "summary_en": "Fuzhou Panda World’s opening guide lists a zero-price ticket for visitors aged 65 or over, but booking is still required. Visitors who book online with a passport are directed to the ticket window for a paper ticket. Check foreign passport eligibility for the senior category before booking.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "优待票还要预约吗",
+        "conditions": [
+          "福州熊猫世界 优待票还要预约吗"
+        ],
+        "limitations": [
+          "2026年1月开园介绍未明确外籍长者优待资格，未确认当期余票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "福州熊猫世界开园介绍列65岁及以上优待票为0元，但也要预约。",
+        "线上购票后使用护照的游客须到窗口换纸票。先核外国护照能否办理该优待票。"
+      ],
+      "actionable_steps_en": [
+        "Fuzhou Panda World’s opening guide lists a zero-price ticket for visitors aged 65 or over, but booking is still required.",
+        "Visitors who book online with a passport are directed to the ticket window for a paper ticket. Check foreign passport eligibility for the senior category before booking."
+      ],
+      "pitfalls_or_warnings": [
+        "2026年1月开园介绍未明确外籍长者优待资格，未确认当期余票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "福州熊猫世界",
+        "venue_en": "Fuzhou Panda World",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "福州熊猫世界 优待票还要预约吗",
+        "notice_date": "2026-01-15",
+        "source_dates": [
+          {
+            "notice_date": "2026-01-15",
+            "page_date": "2026-01-15"
+          }
+        ],
+        "age_min": 65,
+        "reservation": true,
+        "online_passport": "窗口换纸票"
+      },
+      "sources": [
+        {
+          "url": "https://www.fzcangshan.gov.cn/xjwz/xxgk/zcjd/hygq/202601/t20260115_5271399.htm",
+          "publisher": "福州市仓山区人民政府",
+          "tier": "S1",
+          "excerpt": "65周岁（含）及以上老年人，优待票也需预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "福州熊猫世界",
+        "Fuzhou Panda World"
+      ]
+    },
+    {
+      "id": "cdx_a243.booking_rules.guangzhou-priority",
+      "domain": "booking_rules",
+      "subtopic": "guangzhou-priority",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州华侨博物馆｜长者优先通道与陪同要求",
+      "title_en": "Guangzhou Overseas Chinese Museum — Priority entry and accompaniment",
+      "summary_zh": "广州华侨博物馆免费开放，65岁以上老年人凭证件优先入馆。馆方另要求老年人由亲友陪同。持外国护照时请问具体核验方式。",
+      "summary_en": "Guangzhou Overseas Chinese Museum is free to visit. Visitors over 65 may receive priority entry with identification. The museum separately requires older visitors to be accompanied by family or friends. Ask how a foreign passport will be checked.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "长者优先通道与陪同要求",
+        "conditions": [
+          "广州华侨博物馆 长者优先通道与陪同要求"
+        ],
+        "limitations": [
+          "优先入馆不等同免陪同，未明确所有证件可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "广州华侨博物馆免费开放，65岁以上老年人凭证件优先入馆。",
+        "馆方另要求老年人由亲友陪同。持外国护照时请问具体核验方式。"
+      ],
+      "actionable_steps_en": [
+        "Guangzhou Overseas Chinese Museum is free to visit. Visitors over 65 may receive priority entry with identification.",
+        "The museum separately requires older visitors to be accompanied by family or friends. Ask how a foreign passport will be checked."
+      ],
+      "pitfalls_or_warnings": [
+        "优先入馆不等同免陪同，未明确所有证件可用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州华侨博物馆",
+        "venue_en": "Guangzhou Overseas Chinese Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "广州华侨博物馆 长者优先通道与陪同要求",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "priority": "65岁以上凭证件",
+        "escort": "亲友"
+      },
+      "sources": [
+        {
+          "url": "https://www.gzhqbwg.org.cn/list/24.html",
+          "publisher": "广州华侨博物馆",
+          "tier": "S1",
+          "excerpt": "65岁以上老年人、残疾人、现役军人凭证件优先入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "广州华侨博物馆",
+        "Guangzhou Overseas Chinese Museum"
+      ]
+    },
+    {
+      "id": "cdx_a243.booking_rules.shenzhen-senior-scenic",
+      "domain": "booking_rules",
+      "subtopic": "shenzhen-senior-scenic",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳市政府投资景区｜外地长者凭什么证件免票",
+      "title_en": "Municipal attractions in Shenzhen — Senior entry documents",
+      "summary_zh": "深圳市民政局答复列年满60岁长者含港澳台居民，凭本人身份证或港澳台居民居住证免费进入市政府投资景区。只有外国护照时先向景区核实能否优惠。社会投资景区自行制定政策。",
+      "summary_en": "Shenzhen lists free access to municipal government-funded attractions for seniors aged 60 or more, including Hong Kong, Macao and Taiwan residents, with the specified ID or residence permit. If you have only a foreign passport, ask the attraction about eligibility. Privately funded sites set their own policies.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "外地长者凭什么证件免票",
+        "conditions": [
+          "深圳市政府投资景区 外地长者凭什么证件免票"
+        ],
+        "limitations": [
+          "不把外国护照或外地居住史视为所列证件，不适用于公交。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "深圳市民政局答复列年满60岁长者含港澳台居民，凭本人身份证或港澳台居民居住证免费进入市政府投资景区。",
+        "只有外国护照时先向景区核实能否优惠。社会投资景区自行制定政策。"
+      ],
+      "actionable_steps_en": [
+        "Shenzhen lists free access to municipal government-funded attractions for seniors aged 60 or more, including Hong Kong, Macao and Taiwan residents, with the specified ID or residence permit.",
+        "If you have only a foreign passport, ask the attraction about eligibility. Privately funded sites set their own policies."
+      ],
+      "pitfalls_or_warnings": [
+        "不把外国护照或外地居住史视为所列证件，不适用于公交。"
+      ],
+      "structured_facts": {
+        "venue_zh": "深圳市政府投资景区",
+        "venue_en": "Municipal attractions in Shenzhen",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "深圳市政府投资景区 外地长者凭什么证件免票",
+        "notice_date": "2025-12-26",
+        "source_dates": [
+          {
+            "notice_date": "2025-12-26",
+            "page_date": "2025-12-26"
+          }
+        ],
+        "age_min": 60,
+        "documents": [
+          "身份证",
+          "港澳台居民居住证"
+        ],
+        "foreign_passport": null
+      },
+      "sources": [
+        {
+          "url": "https://mzj.sz.gov.cn/gkmlpt/content/12/12573/post_12573057.html?jump=true",
+          "publisher": "深圳市民政局",
+          "tier": "S1",
+          "excerpt": "可凭本人身份证或港澳台居民居住证免费进入深圳市政府投资建设的旅游景区"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "foreign_passport"
+      ],
+      "tags": [
+        "深圳市政府投资景区",
+        "Municipal attractions in Shenzhen"
+      ]
+    }
+  ]
+}

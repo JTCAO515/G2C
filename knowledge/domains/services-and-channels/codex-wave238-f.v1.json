@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave238-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f238.services_channels.daxing-mcd",
+      "domain": "services_channels",
+      "subtopic": "daxing_mcd",
+      "cities": [
+        "beijing"
+      ],
+      "tags": [
+        "北京",
+        "Beijing",
+        "北京大兴机场麦当劳",
+        "Daxing McDonald’s"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京大兴机场麦当劳｜国内到达大厅",
+      "title_en": "Daxing McDonald’s · Domestic arrivals",
+      "summary_zh": "北京市重点站区管理委员会2025年8月20日餐饮表列大兴机场麦当劳在二层国内到达大厅，24小时营业。午夜到达时以现场营业情况为准。",
+      "summary_en": "The 20 August 2025 airport dining guide lists a 24-hour McDonald’s on level 2 of domestic arrivals at Beijing Daxing. Check whether it is open when you arrive.",
+      "applicability": {
+        "who": "在北京安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "北京大兴机场麦当劳｜国内到达大厅",
+          "二层国内到达大厅"
+        ],
+        "limitations": [
+          "按2025年8月餐饮表，临时变化和当前供餐另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "二层国内到达大厅的麦当劳还营业吗？",
+        "按2025年8月餐饮表，临时变化和当前供餐另核。"
+      ],
+      "actionable_steps_en": [
+        "Is the McDonald’s in domestic arrivals on level 2 still open?",
+        "Show staff in Chinese: \"二层国内到达大厅的麦当劳还营业吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "按2025年8月餐饮表，临时变化和当前供餐另核。"
+      ],
+      "structured_facts": {
+        "scope": "北京大兴机场麦当劳｜国内到达大厅",
+        "details": [
+          "二层国内到达大厅",
+          "公示24小时营业"
+        ],
+        "show_staff_zh": "二层国内到达大厅的麦当劳还营业吗？",
+        "staff_question_en": "Is the McDonald’s in domestic arrivals on level 2 still open?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcyd/202410/t20241012_3918059.html",
+          "publisher": "北京市重点站区管理委员会",
+          "excerpt": "麦当劳 二层国内到达大厅 24小时营业",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f238.services_channels.daxing-starbucks-arrival",
+      "domain": "services_channels",
+      "subtopic": "daxing_starbucks_arrival",
+      "cities": [
+        "beijing"
+      ],
+      "tags": [
+        "北京",
+        "Beijing",
+        "北京大兴机场星巴克",
+        "Daxing Starbucks"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京大兴机场星巴克｜国际到达与值机分店",
+      "title_en": "Daxing Starbucks · Arrivals and check-in",
+      "summary_zh": "大兴机场2025年8月20日餐饮表列一层国际到达大厅星巴克08:30–18:00，四层值机大厅星巴克06:00–22:00。19时到达应先核四层店是否仍营业。",
+      "summary_en": "The 20 August 2025 guide lists Starbucks in level 1 international arrivals from 08:30 to 18:00 and in the level 4 check-in hall from 06:00 to 22:00. At 19:00, check the level 4 outlet before going.",
+      "applicability": {
+        "who": "在北京安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "北京大兴机场星巴克｜国际到达与值机分店",
+          "一层国际到达店表列至18时"
+        ],
+        "limitations": [
+          "仅限大兴机场所列两点，按当日开放和航站楼通行指引选择。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "四层值机大厅的星巴克现在营业吗？",
+        "仅限大兴机场所列两点，按当日开放和航站楼通行指引选择。"
+      ],
+      "actionable_steps_en": [
+        "Is the Starbucks in the level 4 check-in hall open now?",
+        "Show staff in Chinese: \"四层值机大厅的星巴克现在营业吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅限大兴机场所列两点，按当日开放和航站楼通行指引选择。"
+      ],
+      "structured_facts": {
+        "scope": "北京大兴机场星巴克｜国际到达与值机分店",
+        "details": [
+          "一层国际到达店表列至18时",
+          "四层值机店表列至22时"
+        ],
+        "show_staff_zh": "四层值机大厅的星巴克现在营业吗？",
+        "staff_question_en": "Is the Starbucks in the level 4 check-in hall open now?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcyd/202410/t20241012_3918059.html",
+          "publisher": "北京市重点站区管理委员会",
+          "excerpt": "星巴克 一层国际到达大厅 08:30至18:00",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f238.services_channels.daxing-noodles",
+      "domain": "services_channels",
+      "subtopic": "daxing_noodles",
+      "cities": [
+        "beijing"
+      ],
+      "tags": [
+        "北京",
+        "Beijing",
+        "北京大兴机场",
+        "Daxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京大兴机场｜康师傅私房牛肉面",
+      "title_en": "Daxing · Master Kong beef noodles",
+      "summary_zh": "大兴机场2025年8月20日餐饮表列康师傅私房牛肉面在一层国际到达大厅，营业时间06:00–22:00。到达后核对现场营业情况。",
+      "summary_en": "The 20 August 2025 guide lists Master Kong beef noodles in level 1 international arrivals at Daxing, from 06:00 to 22:00. Check current hours at the airport.",
+      "applicability": {
+        "who": "在北京安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "北京大兴机场｜康师傅私房牛肉面",
+          "一层国际到达大厅"
+        ],
+        "limitations": [
+          "仅核位置和时段，未核配料或最后点餐时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "康师傅私房牛肉面在一层哪个方向？",
+        "仅核位置和时段，未核配料或最后点餐时刻。"
+      ],
+      "actionable_steps_en": [
+        "Which way is Master Kong beef noodles on level 1?",
+        "Show staff in Chinese: \"康师傅私房牛肉面在一层哪个方向？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅核位置和时段，未核配料或最后点餐时刻。"
+      ],
+      "structured_facts": {
+        "scope": "北京大兴机场｜康师傅私房牛肉面",
+        "details": [
+          "一层国际到达大厅",
+          "表列6至22时"
+        ],
+        "show_staff_zh": "康师傅私房牛肉面在一层哪个方向？",
+        "staff_question_en": "Which way is Master Kong beef noodles on level 1?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcyd/202410/t20241012_3918059.html",
+          "publisher": "北京市重点站区管理委员会",
+          "excerpt": "康师傅私房牛肉面 一层国际到达大厅 06:00至22:00",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

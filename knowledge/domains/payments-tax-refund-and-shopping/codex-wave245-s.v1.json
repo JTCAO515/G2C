@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave245-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s245.payments_tax_shopping.dutyfree-holder",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_dutyfree_holder",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "市内免税店口岸提货凭证",
+      "title_en": "Downtown duty-free pickup documents",
+      "summary_zh": "市内免税商品在口岸提货时核本人出入境有效证件、购物凭证和乘机或乘船凭证，购买与提货须同一人。",
+      "summary_en": "Collect downtown duty-free goods in person with valid travel ID, purchase proof and flight or ferry documentation.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "市内免税店口岸提货"
+        ],
+        "limitations": [
+          "不适用于离岛免税代提"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带齐本人证件及凭证。"
+      ],
+      "actionable_steps_en": [
+        "Bring all three documents."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于离岛免税代提"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "市内免税店口岸提货",
+        "details": [
+          "购买人与提货人须一致",
+          "核三类凭证"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2025/art_a972d3aa800343bc8ff6828faefe4664.html",
+          "publisher": "海关总署",
+          "tier": "S1",
+          "excerpt": "市内免税商品在口岸提货时核本人出入境有效证件、购物凭证和乘机或乘船凭证，购买与提货须同一人。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "市内免税店口岸提货凭证",
+        "Downtown duty-free pickup documents"
+      ]
+    },
+    {
+      "id": "cdx_s245.payments_tax_shopping.dutyfree-delay",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nationwide_dutyfree_delay",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "市内免税品已取后航班延误临时离开",
+      "title_en": "Duty-free pickup during a delay",
+      "summary_zh": "提货后因延误需临时离开出境隔离区的，所购免税品应交提货点代管，再次进入隔离区后提取。",
+      "summary_en": "If a delay requires leaving the departure area after collection, hand goods back to the pickup point for safekeeping and collect them upon re-entry.",
+      "applicability": {
+        "who": "在中国旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "市内免税品已提货且临时离开"
+        ],
+        "limitations": [
+          "不适用于取消出境行程"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离开前找原提货点。"
+      ],
+      "actionable_steps_en": [
+        "Return to the collection point before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于取消出境行程"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "市内免税品已提货且临时离开",
+        "details": [
+          "离开前交提货点保管",
+          "再进入隔离区后领取"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2025/art_a972d3aa800343bc8ff6828faefe4664.html",
+          "publisher": "海关总署",
+          "tier": "S1",
+          "excerpt": "提货后因延误需临时离开出境隔离区的，所购免税品应交提货点代管，再次进入隔离区后提取。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "市内免税品已取后航班延误临时离开",
+        "Duty-free pickup during a delay"
+      ]
+    }
+  ]
+}

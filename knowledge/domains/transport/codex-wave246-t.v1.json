@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave246-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t246.transport.hanoi_paper",
+      "domain": "transport",
+      "subtopic": "international_rail",
+      "cities": [
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南宁至河内国际列车纸票损坏和购票地",
+      "title_en": "Paper tickets for the Nanning–Hanoi international train",
+      "summary_zh": "武汉交通局2025年复运说明列凭护照购买纸质票，污损或破损视为无效且不退乘车费用。退改签须在原购票地办理。广西2026年报道仍列南宁、桂林、崇左与凭祥为购票站点。",
+      "summary_en": "The 2025 resumption notice describes paper tickets purchased using a passport. Soiled or damaged tickets are invalid and non-refundable under that notice. Request changes or refunds at the original place of purchase. The 2026 report lists Nanning, Guilin, Chongzuo and Pingxiang.",
+      "applicability": {
+        "who": "中越国际列车旅客",
+        "when": "南宁至河内国际列车纸票损坏和购票地",
+        "conditions": [
+          "武汉交通局2025年复运说明列凭护照购买纸质票，污损或破损视为无效且不退乘车费用"
+        ],
+        "limitations": [
+          "旧通知仅作参考，不保证照片或邮件可代替纸票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "妥善保管纸票原件",
+        "发现票面损坏立即向原售票点核实处理"
+      ],
+      "actionable_steps_en": [
+        "Keep the original paper ticket safe",
+        "If damaged, contact the original sales point immediately"
+      ],
+      "pitfalls_or_warnings": [
+        "旧通知仅作参考，不保证照片或邮件可代替纸票。"
+      ],
+      "structured_facts": {
+        "scope": "武汉交通局2025年复运说明列凭护照购买纸质票，污损或破损视为无效且不退乘车费用",
+        "rule": "退改签须在原购票地办理。广西2026年报道仍列南宁、桂林、崇左与凭祥为购票站点",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202505/t20250527_2586474.shtml",
+          "publisher": "武汉市交通运输局",
+          "tier": "S1",
+          "excerpt": "复运通知称污损或破损纸票无效且不退费，退改签在原购买地办理。"
+        },
+        {
+          "url": "https://www.gxtyzx.gov.cn/txysy/gz/202605/t20260527_22552.html",
+          "publisher": "广西统一战线",
+          "tier": "S1",
+          "excerpt": "广西2026年一周年报道仍列南宁、桂林、崇左和凭祥为购票地点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "中越国际列车",
+        "南宁站",
+        "河内嘉林"
+      ]
+    },
+    {
+      "id": "cdx_t246.transport.laos_app",
+      "domain": "transport",
+      "subtopic": "international_rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中老铁路老挝境内段，电子购票后怎样进站",
+      "title_en": "Using a ticket on the Lao section of the China–Laos Railway",
+      "summary_zh": "国家发展改革委介绍老挝段手机售票系统支持老挝文、中文和英文，使用有效证件实名购票。乘车时带购票证件并出示系统生成的二维码，也可到售票窗口换纸票。",
+      "summary_en": "The Lao section’s booking app supports Lao, Chinese and English. The official guide describes using the original booking document and the app-generated QR code, or exchanging it for a paper ticket at the station.",
+      "applicability": {
+        "who": "中老铁路旅客",
+        "when": "中老铁路老挝境内段，电子购票后怎样进站",
+        "conditions": [
+          "国家发展改革委介绍老挝段手机售票系统支持老挝文、中文和英文，使用有效证件实名购票"
+        ],
+        "limitations": [
+          "仅指老挝段售票系统，不外推到中国始发跨境列车或口岸验证"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对乘车区段及售票系统",
+        "携带购票证件并确认扫码或换票方式"
+      ],
+      "actionable_steps_en": [
+        "Check the route and booking system",
+        "Carry your booking document and confirm QR entry or paper exchange"
+      ],
+      "pitfalls_or_warnings": [
+        "仅指老挝段售票系统，不外推到中国始发跨境列车或口岸验证"
+      ],
+      "structured_facts": {
+        "scope": "国家发展改革委介绍老挝段手机售票系统支持老挝文、中文和英文，使用有效证件实名购票",
+        "rule": "乘车时带购票证件并出示系统生成的二维码，也可到售票窗口换纸票",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ndrc.gov.cn/xwdt/ztzl/zltl/202303/t20230330_1352744.html",
+          "publisher": "国家发展改革委",
+          "tier": "S1",
+          "excerpt": "国家发展改革委介绍老挝段手机售票系统支持老挝文、中文和英文，使用有效证件实名购票。乘车时带购票证件并出示系统生成的二维码，也可到售票窗口换纸票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "中老铁路",
+        "老挝段",
+        "老挝铁路售票应用"
+      ]
+    }
+  ]
+}

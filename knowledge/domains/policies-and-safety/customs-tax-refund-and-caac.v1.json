@@ -8,7 +8,9 @@
       "id": "policies_safety.customs.departure-tax-refund-rates-and-200rmb-threshold",
       "domain": "policies_safety",
       "subtopic": "customs_tax_refund",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -78,13 +80,16 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "dual_verified": true
     },
     {
       "id": "policies_safety.customs.departure-tax-refund-2026-paperless-and-sampling",
       "domain": "policies_safety",
       "subtopic": "customs_tax_refund",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -150,55 +155,59 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "dual_verified": true
     },
     {
       "id": "policies_safety.customs.departure-tax-refund-instant-28d-preauth",
       "domain": "policies_safety",
       "subtopic": "customs_tax_refund",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "离境退税“即买即退”办理条件、28 天离境红线与信用卡预授权追回机制",
-      "title_en": "Refund-Upon-Purchase (Instant Tax Refund): 28-Day Departure Deadline & Credit Card Pre-Auth Clawback",
-      "summary_zh": "中国已在全国推广离境退税“即买即退”服务：境外旅客在试点商店或市内集中退付点购物后，签订协议书并办理本人信用卡预授权担保，即可当场领取等额人民币预付退税款。但“即买即退”离境期限大幅短于普通退税的 90 天——须在 28 天内按协议约定的日期与口岸离境，并在离境时照常完成海关验核及退税代理机构解除预授权。若逾期、未从约定口岸离境或海关验核不通过，退税代理机构将通过信用卡预授权自动追回已领款项。",
-      "summary_en": "Under China's nationwide 'Refund-Upon-Purchase' (即买即退) scheme, overseas visitors at participating stores or urban refund centers can receive their RMB refund immediately upon signing an agreement and placing a credit card pre-authorization hold. However, the exit deadline is much stricter than standard 90-day refunds: you must depart within 28 days in accordance with the agreed date and port, complete Customs verification at departure, and have the refund agency release the card hold. Failing to depart on time, exiting via a non-agreed port, or failing Customs inspection triggers automatic clawback via the credit card pre-authorization.",
+      "title_zh": "离境退税即买即退的协议期限、口岸与信用卡预授权",
+      "title_en": "Refund upon purchase: agreed deadline, departure port and card authorization",
+      "summary_zh": "即买即退须签署协议并办理信用卡预授权。按协议承诺期限和指定口岸离境，按系统提示完成海关手续及代理机构审核。符合条件后解除预授权。上海税务指引列开单后28天内从上海口岸离境，其他地区按当地方案及协议核实。",
+      "summary_en": "Refund upon purchase requires an agreement and credit card preauthorization. Depart within the agreed period via the designated port, follow Customs prompts and complete agency review. The hold is released if eligible. Shanghai’s guidance specifies departure through a Shanghai port within 28 days of issuance. Check local terms elsewhere.",
       "applicability": {
-        "who": "持有可用国际信用卡并计划在 28 天内离境、在“即买即退”试点商店购物的境外旅客",
+        "who": "在提供即买即退服务的商店购物、持可办理预授权的信用卡并能履行协议离境安排的境外旅客。",
         "when": "2025–2026 年全国推广及 2026 年 7 月配套新规实施期间",
         "conditions": [
           "必须持有本人有效信用卡用于办理等额人民币预授权担保",
-          "必须签订《离境退税“即买即退”服务协议书》，并按协议约定期限（不超过 28 天）和约定离境口岸离境",
-          "离境时仍必须主动到口岸海关验核点及退税代理机构完成核销解冻"
+          "按协议承诺期限及指定口岸离境。",
+          "按系统提示办理海关手续及代理机构审核。"
         ],
         "limitations": [
           "跨省/跨市异地离境核销是否适用，须以签署的协议条款及当地税务部门最新公告为准，切勿想当然认为任意口岸均可核销",
-          "若按期离境但商品已拆封使用导致海关验核不通过，已领款项会被追回且该笔购物不再退税"
+          "若不符合退税政策条件，预付金将被追回，该笔业务不再退税。"
         ]
       },
       "actionable_steps_zh": [
-        "仅当确定 28 天内离境且确定离境口岸符合协议约定时，才选择“即买即退”；若行程超过 28 天或离境城市未定，请选择普通离境退税（90 天有效）。",
+        "先确认协议离境期限、口岸及行程能否匹配，无法匹配时咨询普通退税。",
         "现场保留好协议书、退税申请单及发票，注意记录协议注明的最后离境日与允许离境口岸。",
-        "离境当天务必按普通流程先找海关申报验核，再赴隔离区内退税代理柜台提交核验单解除信用卡预授权。"
+        "按系统提示完成海关手续，在离境地代理机构核实审核和预授权解除状态。"
       ],
       "actionable_steps_en": [
-        "Choose Refund-Upon-Purchase only if you are certain to depart China within 28 days through an agreed port; otherwise use ordinary departure tax refund (valid up to 90 days).",
+        "Compare your itinerary with the agreed deadline and port. Ask about ordinary refunds if the terms do not fit.",
         "Keep the signed agreement, application form, and invoice, and double-check the exact deadline and eligible exit port(s) written on your agreement.",
-        "On departure day, complete Customs verification and present the verified record to the port's refund agency so your credit card pre-authorization is formally released."
+        "Follow Customs instructions and confirm the agency review and release of the card hold."
       ],
       "pitfalls_or_warnings": [
-        "拿到现金≠流程结束！离境时若忘记去海关验核与代理柜台核销，信用卡预授权将在到期后直接扣款追回全部退税款。",
-        "因未从约定口岸或超过 28 天离境被追回款项的，若实际离境仍在 90 天内，可按普通离境退税重新审核；但若系海关验核不通过被追回，则永久丧失该笔退税。"
+        "超过承诺期限或未从指定口岸离境时，代理机构在承诺期限届满之日起3个工作日内追回预付金，实际离境时另按规定审核。",
+        "不符合退税政策条件时，预付金追回且该笔业务不再退税。"
       ],
       "structured_facts": {
-        "instant_refund_max_departure_days": 28,
+        "instant_refund_max_departure_days": null,
         "credit_card_preauth_required": true,
-        "customs_verification_still_mandatory": true,
-        "clawback_on_missed_deadline_or_failed_check": true
+        "customs_verification_still_mandatory": null,
+        "clawback_on_missed_deadline_or_failed_check": true,
+        "shanghai_departure_days_from_issue": 28
       },
       "sources": [
         {
@@ -208,20 +217,29 @@
           "excerpt": "国家税务总局关于推广境外旅客购物离境退税“即买即退”服务措施的公告：信用卡预授权担保、离境核验与追回机制。"
         },
         {
-          "url": "https://www.gov.cn/zhengce/zhengceku/202607/content_7075798.htm",
-          "publisher": "中国政府网（国务院政策文件库）",
-          "tier": "S1",
-          "excerpt": "离境退税“即买即退”28 天离境约定期限及逾期/异地口岸处理规则。"
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/rdwd/202608/t481206.html",
+          "publisher": "上海市税务局",
+          "excerpt": "即买即退问答第2项列上海开单后28天内从上海口岸离境。",
+          "tier": "S1"
+        },
+        {
+          "url": "https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html",
+          "publisher": "国家税务总局",
+          "excerpt": "税总货劳发〔2026〕37号列电子材料及系统提示需验核、免验核的办理方式。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "dual_verified": true
     },
     {
       "id": "policies_safety.customs.red-green-channel-allowances-and-prohibited",
       "domain": "policies_safety",
       "subtopic": "customs_baggage_cash",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -264,7 +282,12 @@
         "cigarettes_allowance_sticks": 400,
         "cigars_allowance_sticks": 100,
         "tobacco_allowance_grams": 500,
-        "quarantine_banned_examples": ["fresh fruits and vegetables", "meat and meat products", "eggs and dairy", "seeds and soil"]
+        "quarantine_banned_examples": [
+          "fresh fruits and vegetables",
+          "meat and meat products",
+          "eggs and dairy",
+          "seeds and soil"
+        ]
       },
       "sources": [
         {
@@ -281,13 +304,17 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["cigars_allowance_sticks"]
+      "needs_recheck_fields": [
+        "cigars_allowance_sticks"
+      ]
     },
     {
       "id": "policies_safety.customs.cash-currency-20000rmb-5000usd-declaration",
       "domain": "policies_safety",
       "subtopic": "customs_baggage_cash",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -351,23 +378,25 @@
       "id": "policies_safety.customs.personal-medication-declaration-compliance",
       "domain": "policies_safety",
       "subtopic": "customs_medication_compliance",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "携带个人自用药品进出境海关合规与管控成分申报须知（非医疗建议）",
+      "title_zh": "入境中国内地携带个人自用药品的海关要求",
       "title_en": "Customs Compliance for Carrying Personal Medication into China (Regulatory Only)",
-      "summary_zh": "旅客进出中国内地携带个人自用药品须遵循“自用、合理数量”原则，并保留原厂药盒、药房标签及英文/国际通用成分名。根据中国《麻醉药品和精神药品管理条例》及相关海关规定，携带有中国管制麻醉药品或第一、二类精神药品成分的个人治疗药物，必须携带正规医疗机构出具的诊断证明书、医生签字处方及本人身份证明，数量严格受单张处方最大用量或合理行程用量限制，并在入境时主动走红色通道向海关申报。本条目仅为海关监管通关合规说明，不提供任何用药或诊疗建议。",
-      "summary_en": "Travelers bringing personal medication into China must carry only reasonable quantities for personal use in original pharmacy-labeled packaging showing the generic active ingredient name. Under China's Regulations on the Administration of Narcotic Drugs and Psychotropic Substances and China Customs rules, personal medications containing controlled narcotic or Category I/II psychotropic substances require an official medical diagnosis certificate, a physician-signed prescription, and your passport, are strictly capped in quantity, and must be proactively declared in the Red Channel. This entry covers Customs regulatory compliance only and provides no medical or clinical advice.",
+      "summary_zh": "个人治疗需要携带麻醉药品或第一类精神药品时，凭医疗机构出具的医疗诊断书和本人身份证明，限单张处方最大用量以内，海关按自用、合理原则验放。第二类精神药品另按规定办理，上海海关建议携带处方、病历或诊断证明等材料并主动申报。仅为通关说明。",
+      "summary_en": "For personal treatment, narcotic drugs and Category I psychotropic medicines require a medical diagnosis certificate and personal identification, within the maximum quantity allowed on one prescription. Customs checks reasonable personal use. For Category II medicines, Shanghai Customs advises carrying supporting prescriptions, medical records or diagnostic certificates and declaring them. This is customs guidance only.",
       "applicability": {
         "who": "因个人健康需要携带日常或长期个人药物入境中国的旅客",
         "when": "出发前筹备及抵华通关申报时",
         "conditions": [
-          "保留原厂包装与清晰药房标签，切勿将药品拆散混装进无标签分药盒",
-          "涉及麻醉或精神类管制活性成分时，必须准备医疗机构诊断书、有效处方并在入境红通道主动申报"
+          "先核实药品类别及所需证件。",
+          "麻醉药品及第一类精神药品按单张处方最大用量、诊断书和身份证明要求办理。"
         ],
         "limitations": [
           "各国常见合法药物的有效成分可能在中国被列入管制麻醉/精神药品目录（如部分强效镇痛类、镇静催眠类或注意力缺陷相关管制成分），出发前务必向原开方医生及中国海关/使领馆核实合法性",
@@ -376,24 +405,29 @@
       },
       "actionable_steps_zh": [
         "出发前向您的主治医生确认所携药物的国际非专利通用化学名（INN），核查是否涉及中国麻醉药品或第一/二类精神药品管制清单。",
-        "请原医疗机构出具包含患者姓名（与护照一致）、诊断说明、通用成分名与行程所需数量的英文证明文件并随身携带。",
-        "所有自用药品保持原包装随身携带（避免托运遗失）；涉及受控成分或不确定是否需申报时，入境主动走红色申报通道交由海关验核。"
+        "按所涉类别备妥医疗诊断书、身份证明或处方等支持材料，并向海关确认具体要求。",
+        "涉及受管制药品时主动向海关申报并配合核验。"
       ],
       "actionable_steps_en": [
         "Before travel, ask your prescribing clinician for the exact international non-proprietary (generic) chemical names of your medications and verify whether any ingredient falls under China's controlled narcotic/psychotropic lists.",
-        "Carry a signed clinic/hospital letter and copy of your prescription matching your passport name, alongside all medications in their original pharmacy packaging.",
-        "Keep essential personal medications in carry-on luggage, and proactively use the Red Channel on arrival whenever carrying controlled substances or when unsure."
+        "Prepare the relevant medical certificate, ID or prescription and check requirements with Customs.",
+        "Declare controlled medication to Customs and follow inspection instructions."
       ],
       "pitfalls_or_warnings": [
-        "严禁携带任何含大麻/THC 成分的制品（含大麻油、软糖、CBD 类含受控成分制品）入境中国，中国对大麻类实行严格零容忍禁毒法律。",
-        "切勿在未准备医生证明与主动申报的情况下携带受控精神/麻醉类成分入境，以免触发海关扣留或法律风险。"
+        "不同类别的材料和数量要求有区别，出发前核实所涉成分和入境规定。",
+        "第二类精神药品的适用数量和材料请向海关核实。"
       ],
       "structured_facts": {
         "principle": "reasonable_quantity_for_personal_use",
-        "original_packaging_required": true,
-        "controlled_substances_require_red_channel": true,
-        "required_documents_for_controlled_meds": ["passport", "medical_diagnosis_certificate", "physician_signed_prescription"],
-        "regulatory_scope_only_no_medical_advice": true
+        "original_packaging_required": null,
+        "controlled_substances_require_red_channel": null,
+        "required_documents_for_controlled_meds": null,
+        "regulatory_scope_only_no_medical_advice": true,
+        "narcotics_and_category_I_documents": [
+          "medical diagnosis certificate",
+          "personal ID"
+        ],
+        "category_II_guidance": "Carry supporting documentation and declare to Customs."
       },
       "sources": [
         {
@@ -407,6 +441,12 @@
           "publisher": "International Services Shanghai",
           "tier": "S1",
           "excerpt": "China Customs prohibitions on addictive narcotics and controlled psychotropic substances without proper medical authorization and declaration."
+        },
+        {
+          "url": "https://ka.sz.gov.cn/gkmlpt/content/8/8390/post_8390632.html?jump=false",
+          "publisher": "深圳市口岸办",
+          "excerpt": "引用条例第四十四条列个人携带麻醉及第一类精神药品要求。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -416,7 +456,10 @@
       "id": "policies_safety.customs.drone-interim-regulation-uom-registration",
       "domain": "policies_safety",
       "subtopic": "customs_drone_uom",
-      "cities": ["national", "beijing"],
+      "cities": [
+        "national",
+        "beijing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -482,7 +525,9 @@
       "id": "policies_safety.aviation.caac-2025-06-28-3c-powerbank-ban",
       "domain": "policies_safety",
       "subtopic": "aviation_caac_3c_powerbank",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -555,7 +600,9 @@
       "id": "policies_safety.aviation.caac-lithium-battery-wh-limits-and-inflight",
       "domain": "policies_safety",
       "subtopic": "aviation_caac_security",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -622,7 +669,9 @@
       "id": "policies_safety.aviation.caac-domestic-liquids-cosmetics-and-lighters",
       "domain": "policies_safety",
       "subtopic": "aviation_caac_security",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -687,7 +736,11 @@
       "id": "policies_safety.customs.community-tax-refund-airport-kiosk-timing",
       "domain": "policies_safety",
       "subtopic": "customs_aviation_community_tips",
-      "cities": ["shanghai", "beijing", "guangzhou"],
+      "cities": [
+        "shanghai",
+        "beijing",
+        "guangzhou"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -747,7 +800,9 @@
       "id": "policies_safety.aviation.community-3c-powerbank-transit-and-rail-difference",
       "domain": "policies_safety",
       "subtopic": "customs_aviation_community_tips",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -811,7 +866,9 @@
       "id": "policies_safety.customs.community-foreigner-drone-uom-sim-hurdles",
       "domain": "policies_safety",
       "subtopic": "customs_aviation_community_tips",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -856,7 +913,9 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["main_foreigner_hurdle"]
+      "needs_recheck_fields": [
+        "main_foreigner_hurdle"
+      ]
     }
   ]
 }

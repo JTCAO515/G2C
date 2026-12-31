@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-wave243-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f243.experiences_nightlife_family.kids-breakfast",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "kids_breakfast",
+      "cities": [
+        "guangzhou"
+      ],
+      "tags": [
+        "广州",
+        "Guangzhou",
+        "广州四季酒店",
+        "Four Seasons Guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州四季酒店｜儿童客房早餐年龄分栏",
+      "title_en": "Four Seasons Guangzhou · Children’s room breakfast",
+      "summary_zh": "广州四季酒店客房餐单的儿童早餐为6:00至11:00。8岁及以下看小份栏，9至12岁看另一栏。",
+      "summary_en": "The children’s in-room breakfast menu runs from 6 am to 11 am. Use the smaller portions section for ages eight and under and the other section for ages nine to twelve.",
+      "applicability": {
+        "who": "在广州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "广州四季酒店｜儿童客房早餐年龄分栏",
+          "8岁属8岁及以下小份栏"
+        ],
+        "limitations": [
+          "按客房菜单选择，餐厅自助收费另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "孩子这个年龄该看哪栏？现在还能点早餐吗？",
+        "按客房菜单选择，餐厅自助收费另核。"
+      ],
+      "actionable_steps_en": [
+        "Which section is for this age? Can we still order breakfast?",
+        "Show staff in Chinese: \"孩子这个年龄该看哪栏？现在还能点早餐吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "按客房菜单选择，餐厅自助收费另核。"
+      ],
+      "structured_facts": {
+        "scope": "广州四季酒店｜儿童客房早餐年龄分栏",
+        "details": [
+          "8岁及以下看小份栏，9至12岁看另一栏",
+          "儿童客房早餐6:00至11:00，9:30在时段内"
+        ],
+        "show_staff_zh": "孩子这个年龄该看哪栏？现在还能点早餐吗？",
+        "staff_question_en": "Which section is for this age? Can we still order breakfast?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/guangzhou/dining/in_room_dining/in_room_dining/in-room-dining-menu/",
+          "publisher": "广州四季酒店",
+          "excerpt": "Smaller Portions (ages 8 and under)",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f243.experiences_nightlife_family.kids-express",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "kids_express",
+      "cities": [
+        "guangzhou"
+      ],
+      "tags": [
+        "广州",
+        "Guangzhou",
+        "广州四季酒店",
+        "Four Seasons Guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州四季酒店｜儿童快送三份订单",
+      "title_en": "Four Seasons Guangzhou · Kids Express for three",
+      "summary_zh": "客房餐单KIDS Express标6:00至23:00，列出15分钟送达目标，三份或以上可能需要更久。赶车前先确认送餐时间。",
+      "summary_en": "Kids Express runs from 6 am to 11 pm. The menu quotes 15 minutes for delivery but orders of three or more may take longer. Check timing before leaving.",
+      "applicability": {
+        "who": "在广州安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "广州四季酒店｜儿童快送三份订单",
+          "快送标6:00至23:00"
+        ],
+        "limitations": [
+          "快送时段不等于每道早餐的供应时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "三份儿童快送餐现在预计多久送到？",
+        "快送时段不等于每道早餐的供应时段。"
+      ],
+      "actionable_steps_en": [
+        "How long will three Kids Express meals take now?",
+        "Show staff in Chinese: \"三份儿童快送餐现在预计多久送到？\""
+      ],
+      "pitfalls_or_warnings": [
+        "快送时段不等于每道早餐的供应时段。"
+      ],
+      "structured_facts": {
+        "scope": "广州四季酒店｜儿童快送三份订单",
+        "details": [
+          "快送标6:00至23:00",
+          "三份及以上可能超过15分钟"
+        ],
+        "show_staff_zh": "三份儿童快送餐现在预计多久送到？",
+        "staff_question_en": "How long will three Kids Express meals take now?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/guangzhou/dining/in_room_dining/in_room_dining/in-room-dining-menu/",
+          "publisher": "广州四季酒店",
+          "excerpt": "Additional time may be required for orders of three or more.",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

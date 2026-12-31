@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave90-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f91.booking_rules.natural-entry",
+      "tags": [
+        "呼伦贝尔自然博物馆",
+        "Hulunbuir Natural History Museum",
+        "停止入馆",
+        "Last admission"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "museum_entry",
+      "cities": [
+        "hulunbuir"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "呼伦贝尔自然博物馆｜停止入馆",
+      "title_en": "Hulunbuir Natural History Museum · Last admission",
+      "summary_zh": "周二至周日9:00至17:00，16:30停止入馆，周一闭馆，法定节假日除外。",
+      "summary_en": "Tuesday to Sunday 09:00–17:00 with last admission at 16:30. Mondays closed except statutory holidays.",
+      "applicability": {
+        "who": "计划参观的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "呼伦贝尔自然博物馆 · 停止入馆",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "按2025年11月公告，节日另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天最晚几点入馆？”",
+        "按2025年11月公告，节日另核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “When is last admission today?”",
+        "Show staff in Chinese: \"今天最晚几点入馆？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "按2025年11月公告，节日另核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "呼伦贝尔自然博物馆",
+        "venue_or_area_en": "Hulunbuir Natural History Museum",
+        "source_scope": "museum_entry",
+        "item_zh": "停止入馆",
+        "item_en": "Last admission",
+        "booking_conditions_zh": [
+          "周二至周日9:00至17:00，16:30停止入馆",
+          "周一闭馆，法定节假日除外"
+        ],
+        "show_staff_zh": "今天最晚几点入馆？",
+        "staff_question_en": "When is last admission today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://wlgj.hlbe.gov.cn/News/show/1390422.html",
+          "tier": "S1",
+          "publisher": "呼伦贝尔市文化旅游广电局",
+          "excerpt": "周二至周日9:00至17:00，16:30停止入馆，周一闭馆，法定节假日除外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f91.booking_rules.oroqen-hours",
+      "tags": [
+        "鄂伦春民族博物馆",
+        "Oroqen Museum",
+        "午间闭馆",
+        "Midday closure"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "museum_entry",
+      "cities": [
+        "hulunbuir"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "鄂伦春民族博物馆｜午间闭馆",
+      "title_en": "Oroqen Museum · Midday closure",
+      "summary_zh": "上午9:00至12:00，11:30停止入馆，下午14:00至17:00，16:30停止入馆。",
+      "summary_en": "Morning admission ends 11:30, closing at noon. Afternoon hours are 14:00–17:00 with last entry at 16:30.",
+      "applicability": {
+        "who": "计划参观的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "鄂伦春民族博物馆 · 午间闭馆",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "普通周一闭馆，假日除外。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“下午几点重新开馆？”",
+        "普通周一闭馆，假日除外。"
+      ],
+      "actionable_steps_en": [
+        "Ask “When does the museum reopen this afternoon?”",
+        "Show staff in Chinese: \"下午几点重新开馆？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "普通周一闭馆，假日除外。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "鄂伦春民族博物馆",
+        "venue_or_area_en": "Oroqen Museum",
+        "source_scope": "museum_entry",
+        "item_zh": "午间闭馆",
+        "item_en": "Midday closure",
+        "booking_conditions_zh": [
+          "上午9:00至12:00，11:30停止入馆",
+          "下午14:00至17:00，16:30停止入馆"
+        ],
+        "show_staff_zh": "下午几点重新开馆？",
+        "staff_question_en": "When does the museum reopen this afternoon?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.elc.gov.cn/OpennessContent/show/486326.html",
+          "tier": "S1",
+          "publisher": "鄂伦春自治旗政府",
+          "excerpt": "上午9:00至12:00，11:30停止入馆，下午14:00至17:00，16:30停止入馆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f91.booking_rules.winter-rate",
+      "tags": [
+        "敦煌冬春游",
+        "Dunhuang winter visits",
+        "冬春票价",
+        "Seasonal admission"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "seasonal_tickets",
+      "cities": [
+        "dunhuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "敦煌冬春游｜冬春票价",
+      "title_en": "Dunhuang winter visits · Seasonal admission",
+      "summary_zh": "2026年12月1日至2027年3月31日执行冬春优惠，莫高窟执行淡季票价，鸣沙山月牙泉半价。",
+      "summary_en": "From 1 December 2026 to 31 March 2027 Mogao uses off-season prices and Mingsha Mountain is half price.",
+      "applicability": {
+        "who": "计划参观的旅客",
+        "when": "2026年12月1日至2027年3月31日",
+        "conditions": [
+          "敦煌冬春游 · 冬春票价",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "限该冬春优惠期，具体产品适用条件另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这张票是淡季价还是半价？”",
+        "具体票种另核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this an off-season or half-price ticket?”",
+        "Show staff in Chinese: \"这张票是淡季价还是半价？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "具体票种另核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "敦煌冬春游",
+        "venue_or_area_en": "Dunhuang winter visits",
+        "source_scope": "seasonal_tickets",
+        "item_zh": "冬春票价",
+        "item_en": "Seasonal admission",
+        "booking_conditions_zh": [
+          "2026年12月1日至2027年3月31日执行冬春优惠",
+          "莫高窟执行淡季票价，鸣沙山月牙泉半价"
+        ],
+        "show_staff_zh": "这张票是淡季价还是半价？",
+        "staff_question_en": "Is this an off-season or half-price ticket?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "2026年12月1日至2027年3月31日",
+        "valid_until": "2027-03-31"
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2026/12/02/30452.html",
+          "tier": "S1",
+          "publisher": "甘肃文旅",
+          "excerpt": "2026年12月1日至2027年3月31日执行冬春优惠，莫高窟执行淡季票价，鸣沙山月牙泉半价。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f91.booking_rules.dune-bundle",
+      "tags": [
+        "敦煌冬春游",
+        "Dunhuang winter visits",
+        "鸣沙山套票",
+        "Dune package"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "seasonal_tickets",
+      "cities": [
+        "dunhuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "敦煌冬春游｜鸣沙山套票",
+      "title_en": "Dunhuang winter visits · Dune package",
+      "summary_zh": "2026年12月1日至2027年3月31日，冬春套票含门票和观光车，另含骆驼骑行与防沙鞋套。",
+      "summary_en": "From 1 December 2026 to 31 March 2027, the seasonal package includes admission, sightseeing transport, camel riding and sand shoe covers.",
+      "applicability": {
+        "who": "计划参观的旅客",
+        "when": "2026年12月1日至2027年3月31日",
+        "conditions": [
+          "敦煌冬春游 · 鸣沙山套票",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "限该冬春优惠期，具体产品适用条件另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“套票的观光车和骑骆驼能分开使用吗？”",
+        "限2026年12月至2027年3月冬春优惠。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can the shuttle and camel ride be used separately?”",
+        "Show staff in Chinese: \"套票的观光车和骑骆驼能分开使用吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "限2026年12月至2027年3月冬春优惠。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "敦煌冬春游",
+        "venue_or_area_en": "Dunhuang winter visits",
+        "source_scope": "seasonal_tickets",
+        "item_zh": "鸣沙山套票",
+        "item_en": "Dune package",
+        "booking_conditions_zh": [
+          "冬春套票含门票和观光车",
+          "另含骆驼骑行与防沙鞋套"
+        ],
+        "show_staff_zh": "套票的观光车和骑骆驼能分开使用吗？",
+        "staff_question_en": "Can the shuttle and camel ride be used separately?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "2026年12月1日至2027年3月31日",
+        "valid_until": "2027-03-31"
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2026/12/02/30452.html",
+          "tier": "S1",
+          "publisher": "甘肃文旅",
+          "excerpt": "冬春套票含门票和观光车，另含骆驼骑行与防沙鞋套。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f91.booking_rules.bundle-redemption",
+      "tags": [
+        "敦煌冬春游",
+        "Dunhuang winter visits",
+        "阳关玉门关套票",
+        "Yangguan and Yumen passes"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "seasonal_tickets",
+      "cities": [
+        "dunhuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "敦煌冬春游｜阳关玉门关套票",
+      "title_en": "Dunhuang winter visits · Yangguan and Yumen passes",
+      "summary_zh": "2026年12月1日至2027年3月31日，阳关、玉门关分设不同产品，景区窗口、线上及合作旅行社发售，对应景区一次性核销。",
+      "summary_en": "From 1 December 2026 to 31 March 2027, the two sites offer separate products through ticket windows, online channels and partner agencies. Redeem once at the corresponding site.",
+      "applicability": {
+        "who": "计划参观的旅客",
+        "when": "2026年12月1日至2027年3月31日",
+        "conditions": [
+          "敦煌冬春游 · 阳关玉门关套票",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "限该冬春优惠期，具体产品适用条件另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这张套票在哪个景区核销？”",
+        "限2026年12月1日至2027年3月31日。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which site redeems this pass?”",
+        "Show staff in Chinese: \"这张套票在哪个景区核销？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "限2026年12月1日至2027年3月31日。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "敦煌冬春游",
+        "venue_or_area_en": "Dunhuang winter visits",
+        "source_scope": "seasonal_tickets",
+        "item_zh": "阳关玉门关套票",
+        "item_en": "Yangguan and Yumen passes",
+        "booking_conditions_zh": [
+          "阳关、玉门关分设不同产品",
+          "景区窗口、线上及合作旅行社发售，对应景区一次性核销"
+        ],
+        "show_staff_zh": "这张套票在哪个景区核销？",
+        "staff_question_en": "Which site redeems this pass?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "2026年12月1日至2027年3月31日",
+        "valid_until": "2027-03-31"
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2026/12/02/30452.html",
+          "tier": "S1",
+          "publisher": "甘肃文旅",
+          "excerpt": "阳关、玉门关分设不同产品，景区窗口、线上及合作旅行社发售，对应景区一次性核销。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f91.booking_rules.single-offer",
+      "tags": [
+        "敦煌冬春游",
+        "Dunhuang winter visits",
+        "冬春单人畅游套餐",
+        "Individual winter package"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "seasonal_tickets",
+      "cities": [
+        "dunhuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "敦煌冬春游｜冬春单人畅游套餐",
+      "title_en": "Dunhuang winter visits · Individual winter package",
+      "summary_zh": "2026年12月1日至2027年3月31日，188元单人畅游套餐列鸣沙山月牙泉、雅丹地质公园、阳关玉门关旅游区及悬泉置等。",
+      "summary_en": "From 1 December 2026 to 31 March 2027, the CNY 188 individual package lists Mingsha Mountain and Crescent Spring, Yadan Geopark, Yangguan–Yumenguan Tourist Area and Xuanquanzhi.",
+      "applicability": {
+        "who": "计划参观的旅客",
+        "when": "2026年12月1日至2027年3月31日",
+        "conditions": [
+          "敦煌冬春游 · 冬春单人畅游套餐",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "限该冬春优惠期，具体产品适用条件另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“188元套餐具体能进哪些景区？”",
+        "限2026年12月至2027年3月，逐票核范围。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which sites are covered by this package?”",
+        "Show staff in Chinese: \"188元套餐具体能进哪些景区？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "限2026年12月至2027年3月，逐票核范围。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "敦煌冬春游",
+        "venue_or_area_en": "Dunhuang winter visits",
+        "source_scope": "seasonal_tickets",
+        "item_zh": "冬春单人畅游套餐",
+        "item_en": "Individual winter package",
+        "booking_conditions_zh": [
+          "冬春优惠季列188元单人畅游套餐",
+          "参与景区列鸣沙山月牙泉、雅丹地质公园、阳关玉门关旅游区及悬泉置等"
+        ],
+        "show_staff_zh": "188元套餐具体能进哪些景区？",
+        "staff_question_en": "Which sites are covered by this package?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "2026年12月1日至2027年3月31日",
+        "valid_until": "2027-03-31"
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2026/12/03/30473.html",
+          "tier": "S1",
+          "publisher": "甘肃文旅",
+          "excerpt": "冬春优惠季列188元单人畅游套餐，参与景区列鸣沙山月牙泉、雅丹、阳关玉门关及悬泉置等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f91.booking_rules.study",
+      "tags": [
+        "敦煌冬春游",
+        "Dunhuang winter visits",
+        "研学讲解",
+        "Study group tours"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "seasonal_tickets",
+      "cities": [
+        "dunhuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "敦煌冬春游｜研学讲解",
+      "title_en": "Dunhuang winter visits · Study group tours",
+      "summary_zh": "2026年12月1日至2027年3月31日，冬春政策列重点景区向研学团队免费提供讲解及定制科普课程，市文旅局颁发研学证书。",
+      "summary_en": "From 1 December 2026 to 31 March 2027, key attractions offer study groups free guided visits and tailored science courses. The municipal culture and tourism bureau issues certificates.",
+      "applicability": {
+        "who": "计划参观的旅客",
+        "when": "2026年12月1日至2027年3月31日",
+        "conditions": [
+          "敦煌冬春游 · 研学讲解",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "限该冬春优惠期，具体产品适用条件另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我们是家庭游客，能参加这个项目吗？”",
+        "限当季研学团队。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can a family join this programme?”",
+        "Show staff in Chinese: \"我们是家庭游客，能参加这个项目吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "限当季研学团队。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "敦煌冬春游",
+        "venue_or_area_en": "Dunhuang winter visits",
+        "source_scope": "seasonal_tickets",
+        "item_zh": "研学讲解",
+        "item_en": "Study group tours",
+        "booking_conditions_zh": [
+          "冬春政策列重点景区向研学团队免费提供讲解及定制科普课程",
+          "市文旅局颁发研学证书"
+        ],
+        "show_staff_zh": "我们是家庭游客，能参加这个项目吗？",
+        "staff_question_en": "Can a family join this programme?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "2026年12月1日至2027年3月31日",
+        "valid_until": "2027-03-31"
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2026/12/02/30452.html",
+          "tier": "S1",
+          "publisher": "甘肃文旅",
+          "excerpt": "冬春政策列重点景区向研学团队免费提供讲解及定制科普课程，市文旅局颁发研学证书。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f91.booking_rules.elephant-hill",
+      "tags": [
+        "桂林象鼻山",
+        "Elephant Trunk Hill",
+        "象鼻山门票",
+        "Elephant Trunk Hill admission"
+      ],
+      "domain": "booking_rules",
+      "subtopic": "admission",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "桂林象鼻山｜象鼻山门票",
+      "title_en": "Elephant Trunk Hill · Elephant Trunk Hill admission",
+      "summary_zh": "桂林辟谣平台指分时段收费消息不实，景区自2022年1月31日起全面免费开放。",
+      "summary_en": "The Guilin clarification rejects time-based entry fees and dates free admission to 31 January 2022.",
+      "applicability": {
+        "who": "计划参观的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "桂林象鼻山 · 象鼻山门票",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "2025年辟谣说明，预约另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天免费入园还要预约吗？”",
+        "2025年辟谣说明，预约另核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does free entry require a booking today?”",
+        "Show staff in Chinese: \"今天免费入园还要预约吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "2025年辟谣说明，预约另核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "桂林象鼻山",
+        "venue_or_area_en": "Elephant Trunk Hill",
+        "source_scope": "admission",
+        "item_zh": "象鼻山门票",
+        "item_en": "Elephant Trunk Hill admission",
+        "booking_conditions_zh": [
+          "桂林辟谣平台指分时段收费消息不实",
+          "景区自2022年1月31日起全面免费开放"
+        ],
+        "show_staff_zh": "今天免费入园还要预约吗？",
+        "staff_question_en": "Does free entry require a booking today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://wxb.xzdw.gov.cn/wlzl/202505/t20250505_567470.html",
+          "tier": "S1",
+          "publisher": "西藏自治区网信办转桂林辟谣平台",
+          "excerpt": "桂林辟谣平台指分时段收费消息不实，景区自2022年1月31日起全面免费开放。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

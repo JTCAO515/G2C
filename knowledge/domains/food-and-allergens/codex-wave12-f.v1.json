@@ -1341,8 +1341,8 @@
       "update_cadence": "monthly",
       "title_zh": "长春香格里拉香宫（西安大路569号）｜白灼时令蔬菜的英文多写了什么？",
       "title_en": "Shang Palace, Shangri-La Changchun · Sauce on poached seasonal greens",
-      "summary_zh": "长春香宫的手工点心菜单把白灼时令蔬菜配文写为自制豉油。白灼描述烹调方式，没有交代最后的调味。英文没有列酱料内的全部成分。",
-      "summary_en": "The Changchun dim sum menu pairs poached seasonal vegetables with homemade soy sauce. Poaching describes the cooking method. Ask about the finish and check any base sauce labels for wheat.",
+      "summary_zh": "长春香宫手工点心单列11:00至14:00供应。白灼时令蔬菜英文行列自制豉油，白灼只描述烹调方式。须向餐厅查酱料标签及是否含小麦。",
+      "summary_en": "The Changchun Shang Palace dim sum menu lists service from 11:00 to 14:00. It describes the poached seasonal vegetables with homemade soy sauce. Check the sauce label for wheat and ask whether it can be served separately.",
       "applicability": {
         "who": "需要避开大豆或核对小麦的客人",
         "when": "点餐前",
@@ -1389,7 +1389,8 @@
           "能看调汁用的酱油原包装吗"
         ],
         "pdf_page": 2,
-        "related_place_id": "pl_cdx_changchun_w11f_shang_palace"
+        "related_place_id": "pl_cdx_changchun_w11f_shang_palace",
+        "when_zh": "手工点心菜单列11:00至14:00，下单前核对"
       },
       "sources": [
         {

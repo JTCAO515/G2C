@@ -355,19 +355,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "西南自然与美食大环线「成都—九寨沟—重庆—张家界」12–16 天高铁走廊",
-      "title_en": "Southwest Nature & Culinary Loop: Chengdu – Jiuzhaigou – Chongqing – Zhangjiajie (12–16 Days)",
-      "summary_zh": "依托2024年通车的川青铁路黄龙九寨站（成都东约1.5-2.5小时）与2025年贯通的渝厦高铁渝黔段（重庆至张家界最快约2小时），昔日需要长途大巴的西南双世界自然遗产已实现全高铁高效串联。",
-      "summary_en": "Enabled by the Huanglongjiuzhai railway station (opened Aug 2024, ~1.5-2.5h from Chengdu) and direct Chongqing-Zhangjiajie HSR (~2h fastest since mid-2025), this loop links giant pandas, Jiuzhaigou alpine lakes, Chongqing's skyline, and Zhangjiajie's karst pillars entirely by rail.",
+      "title_zh": "成都—九寨沟—重庆—张家界12至16天铁路与接驳行程建议",
+      "title_en": "Suggested 12–16 day Chengdu–Jiuzhaigou–Chongqing–Zhangjiajie itinerary with rail and transfers",
+      "summary_zh": "成都至黄龙九寨站可乘川青铁路，车站在松潘县川主寺镇，赴九寨沟景区还需地面接驳。重庆至张家界有高铁，开通报道列最快2小时2分。按出行日查询车次、接驳和景区预约。",
+      "summary_en": "Take the Sichuan–Qinghai railway from Chengdu to Huanglongjiuzhai in Chuanzhusi, Songpan. Jiuzhaigou requires onward road transport. High-speed rail connects Chongqing with Zhangjiajie. The inaugural report listed a fastest journey of 2 hours 2 minutes. Check trains, transfers and park reservations for the travel date.",
       "applicability": {
         "who": "喜爱自然奇观、大熊猫与川渝美食的12-16天中长线旅客",
         "when": "最佳为4-5月、9月下旬-11月上旬（九寨彩林黄金期）；避开7-8月重庆酷暑与国庆极度拥堵",
         "conditions": [
-          "九寨沟须提前在官方平台实名预约门票+观光车票，现场已取消窗口售票",
-          "黄龙九寨站海拔约2977米，出站后仍需换乘景区直通车约1.5-2小时抵九寨沟口"
+          "九寨沟所有游客须实名预约并带有效证件原件，优惠及免票者另带资格凭证。",
+          "黄龙九寨站到景区需地面接驳。"
         ],
         "limitations": [
           "九寨沟海拔2000-3100米，高反敏感者须控制步速并预留适应时间",
@@ -376,20 +376,20 @@
       },
       "actionable_steps_zh": [
         "Day 1-3（成都）：大熊猫繁育研究基地（务必开园即入看清晨进食）、宽窄巷子/人民公园茶馆与川菜；可选三星堆（official_only提前预约）或都江堰。",
-        "Day 4-6（成都⇄九寨沟）：成都东站乘川青铁路动车约1.5-2.5小时至黄龙九寨站，换乘官方接驳大巴赴九寨沟；游玩九寨沟1整天（官方实名提前至多14天预约），次日可选黄龙景区或返回成都。",
+        "第4至6天可由成都东乘动车至黄龙九寨站，核对接驳巴士至九寨沟景区。先预约景区门票并核对观光车安排，次日可选黄龙或返成都。",
         "Day 7-9（成都→重庆）：成渝高铁约1-1.5小时抵重庆，安排解放碑/洪崖洞夜景、李子坝轻轨、磁器口或武隆喀斯特一日游。",
-        "Day 10-14（重庆→张家界）：重庆东站乘直达高铁（最快约2小时-2小时10分）至张家界西站；用4日有效实名套票分2-3天游览武陵源国家森林公园（袁家界/天子山/金鞭溪），另加1天游天门山。"
+        "第10至14天可从重庆乘高铁前往张家界，核对当日车站和时刻。武陵源、天门山分开核对预约、票种及有效期。"
       ],
       "actionable_steps_en": [
         "Days 1-3 (Chengdu): Visit Chengdu Panda Base right at opening for active morning feeding, plus People's Park teahouses and Sichuan cuisine; optional Dujiangyan or Sanxingdui.",
-        "Days 4-6 (Chengdu <-> Jiuzhaigou): Ride Sichuan-Qinghai HSR from Chengdu East to Huanglongjiuzhai Station (~1.5-2.5h, elevation ~2,977m), then transfer by scenic shuttle (~1.5-2h) to Jiuzhaigou; pre-book passport-linked entry + eco-bus online up to 14 days ahead.",
+        "Days 4–6: Take a train from Chengdu East to Huanglongjiuzhai and check the bus connection to Jiuzhaigou. Reserve park admission and check sightseeing bus arrangements. Consider Huanglong or return to Chengdu.",
         "Days 7-9 (Chengdu -> Chongqing): Take intercity HSR (~1-1.5h) to Chongqing for Hongyadong skyline, Liziba monorail, spicy hotpot, and optional Wulong Karst day trip.",
-        "Days 10-14 (Chongqing -> Zhangjiajie): Board direct HSR from Chongqing East to Zhangjiajie West (~2h-2h10m fastest); spend 2-3 days inside Wulingyuan using the standard 4-day passport-linked park pass plus 1 day at Tianmen Mountain."
+        "Days 10–14: Check the train and stations for Chongqing to Zhangjiajie. Verify tickets, validity and booking for Wulingyuan and Tianmen Mountain separately."
       ],
       "pitfalls_or_warnings": [
-        "九寨沟旺季与红叶季每日限流，未在官方平台（jiuzhai.com / 九寨沟旅游官方平台 / 阿坝旅游网）预约成功切勿盲目乘车前往。",
-        "黄龙九寨站地处高原（约2977米），冬季可能降雪降温，动车出站接驳车票宜与铁路车次同步预订。",
-        "张家界武陵源4日票需按预约时段从指定大门入园，景区内百龙天梯与索道常需另购且旺季排队久。"
+        "九寨沟先按官方微信公众号预约，核对票种和证件。",
+        "黄龙九寨站地处高原，冬季留意天气和接驳班次。",
+        "张家界景区门票、索道及电梯收费按所选产品核实。"
       ],
       "structured_facts": {
         "recommended_days": {
@@ -401,12 +401,7 @@
           {
             "from": "Chengdu East",
             "to": "Huanglongjiuzhai",
-            "fastest_minutes": 93,
-            "typical_hours_range": [
-              1.5,
-              2.5
-            ],
-            "station_elevation_m": 2977
+            "onward_transfer": "Road connection needed to Jiuzhaigou."
           },
           {
             "from": "Chengdu",
@@ -417,23 +412,17 @@
             ]
           },
           {
-            "from": "Chongqing East",
-            "to": "Zhangjiajie West",
-            "fastest_hours_range": [
-              2.0,
-              2.2
-            ],
-            "standard_hours_range": [
-              2.0,
-              4.0
-            ]
+            "from": "Chongqing",
+            "to": "Zhangjiajie",
+            "opening_report_fastest_minutes": 122
           }
         ],
         "scenic_booking_rules": {
-          "jiuzhaigou_advance_days": 14,
-          "jiuzhaigou_onsite_window_sales": false,
-          "zhangjiajie_nfp_validity_days": 4,
-          "passport_required": true
+          "jiuzhaigou_reservation_required": true,
+          "jiuzhaigou_advance_days": null,
+          "jiuzhaigou_onsite_window_sales": null,
+          "zhangjiajie_nfp_validity_days": null,
+          "passport_required": null
         },
         "ticket_prices_cny": null
       },
@@ -461,11 +450,31 @@
           "publisher": "China Daily",
           "tier": "S2",
           "excerpt": "Daily visitor caps apply at Jiuzhaigou during summer and autumn peak seasons."
+        },
+        {
+          "url": "https://www.songpan.gov.cn/spxrmzf/zzfxx/202608/61f879f6a24746718025c78e2c42777e.shtml",
+          "publisher": "松潘县人民政府",
+          "tier": "S1",
+          "excerpt": "黄龙九寨站位于川主寺镇，铁路部门与地方交通部门安排景区接驳巴士。"
+        },
+        {
+          "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202506/t20250627_349122.shtml",
+          "publisher": "国家铁路局转载人民网",
+          "tier": "S1",
+          "excerpt": "渝厦高铁重庆东至黔江段开通后重庆至张家界最快2小时2分。"
+        },
+        {
+          "url": "https://www.jiuzhai.com/intelligent-service/tickets",
+          "tier": "S1",
+          "publisher": "九寨沟景区",
+          "excerpt": "景区票务页列实名预约、原件核验、优惠证件和观光车票。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "ticket_prices_cny"
+        "ticket_prices_cny",
+        "scenic_booking_rules",
+        "current_train_and_bus_times"
       ]
     },
     {
@@ -562,19 +571,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "云南「风花雪月」全高铁阶梯适应走廊（昆明—大理—丽江—香格里拉 10–14 天）",
-      "title_en": "Yunnan Gradual-Ascent HSR Corridor: Kunming – Dali – Lijiang – Shangri-La (10–14 Days)",
-      "summary_zh": "丽香铁路通车后，从昆明（约1900m）→大理（约2000m，高铁2-2.5h）→丽江（约2400m，铁路1.5-2h）→香格里拉（约3280m，动车1h12m-1h50m）可全程乘列车阶梯抬升海拔，大幅降低直飞高原引发高反的风险。",
-      "summary_en": "With the Lijiang-Shangri-La railway operational, travelers can climb gradually by rail from Kunming (~1,900m) -> Dali (~2,000m, 2-2.5h) -> Lijiang (~2,400m, 1.5-2h) -> Shangri-La (~3,280m, 1h12m-1h50m), supporting safer acclimatization than flying straight to high altitude.",
+      "title_zh": "云南昆明—大理—丽江—香格里拉10至14天铁路行程建议",
+      "title_en": "Suggested 10–14 day Yunnan rail itinerary: Kunming, Dali, Lijiang and Shangri-La",
+      "summary_zh": "昆明经大理、丽江可乘列车到香格里拉。丽香铁路开通时公布最快1小时18分，按当日车次查询。规划时关注实际过夜海拔、上升速度及个人适应情况，给高海拔行程留出适应时间。",
+      "summary_en": "Travel by train from Kunming via Dali and Lijiang to Shangri-La. The opening announcement listed a fastest Lijiang–Shangri-La journey of 1 hour 18 minutes. Check current schedules. Consider overnight elevation, rate of ascent and individual response, and allow time for acclimatization.",
       "applicability": {
         "who": "喜爱多元民族文化、雪山峡谷与高原湖泊的10-14天旅客（亦适合夏季避暑与冬季暖阳）",
         "when": "全年可游；3-5月与9-11月天朗气清最佳；6-8月为雨季但气温凉爽宜避暑",
         "conditions": [
-          "务必按「低→高」顺序（昆→大→丽→香）阶梯推进，每个海拔台阶至少住2晚",
-          "香格里拉（约3280米）及玉龙雪山冰川公园索道顶站属于高海拔区，须遵循循序渐进原则"
+          "可按昆明、大理、丽江、香格里拉顺序规划，住宿天数按实际行程决定。",
+          "高海拔活动前核实过夜地点和景点海拔，预留适应时间。"
         ],
         "limitations": [
           "丽江玉龙雪山大索道票实行实名限流预约且易受大风停运影响，须提前抢票并留天气弹性",
@@ -582,19 +591,19 @@
         ]
       },
       "actionable_steps_zh": [
-        "Day 1-2（昆明，约1900m）：落地缓和时差与初步适应高原，游翠湖、斗南花市或石林。",
-        "Day 3-5（昆明→大理，约2000m）：乘高铁约2-2.5小时抵大理；骑行/环游洱海、喜洲古镇、崇圣寺三塔与沙溪古镇（可选1晚）。",
-        "Day 6-8（大理→丽江，约2400m）：乘列车约1.5-2小时至丽江；游束河/白沙古镇避开大研核心商业喧嚣，择晴天游玉龙雪山+蓝月谷，或在丽江—香格里拉中途停靠虎跳峡徒步。",
-        "Day 9-12（丽江→香格里拉，约3280m）：乘丽香铁路复兴号动车约1小时12分-1小时50分抵香格里拉；首日放慢节奏不剧烈奔跑、不饮酒，游独克宗古城、松赞林寺与普达措国家公园；末日乘直达动车返昆明（约4h45m-5h+）或香格里拉/丽江飞离。"
+        "第1至2天在昆明休息，可安排翠湖、斗南花市或石林。",
+        "第3至5天可乘火车从昆明到大理，游洱海、喜洲古镇、崇圣寺三塔或沙溪。",
+        "第6至8天从大理乘车至丽江，游束河或白沙。玉龙雪山和虎跳峡分别核对天气、路线和接驳。",
+        "第9至12天可乘丽香铁路至香格里拉。按体力安排独克宗、松赞林寺或普达措，返昆明另查列车。"
       ],
       "actionable_steps_en": [
-        "Days 1-2 (Kunming, ~1,900m): Recover from jet lag and start gentle elevation acclimatization around Green Lake or Stone Forest.",
-        "Days 3-5 (Kunming -> Dali, ~2,000m): Take HSR (~2-2.5h) to Dali; cycle Erhai Lake, explore Xizhou ancient town, Three Pagodas, and optionally Shaxi.",
-        "Days 6-8 (Dali -> Lijiang, ~2,400m): Rail (~1.5-2h) to Lijiang; base near quieter Baisha/Shuhe old towns, visit Jade Dragon Snow Mountain & Blue Moon Valley on a clear morning, or pause at Tiger Leaping Gorge en route north.",
-        "Days 9-12 (Lijiang -> Shangri-La, ~3,280m): Board the Lijiang-Shangri-La Fuxing train (~1h12m-1h50m); keep first 48h low-exertion and alcohol-free while seeing Dukezong Old Town, Songzanlin Monastery, and Pudacuo; return to Kunming (~4h45m-5h+ rail) or fly out."
+        "Days 1–2: Start in Kunming and allow time to rest. Consider Green Lake, Dounan Flower Market or the Stone Forest.",
+        "Days 3–5: Take the train to Dali for Erhai Lake, Xizhou, the Three Pagodas or Shaxi.",
+        "Days 6–8: Take a train to Lijiang. Visit Shuhe or Baisha. Check weather, access and transfers separately for Jade Dragon Snow Mountain and Tiger Leaping Gorge.",
+        "Days 9–12: Take the Lijiang–Shangri-La train. Choose Dukezong, Songzanlin or Pudacuo according to how you feel. Check return trains to Kunming."
       ],
       "pitfalls_or_warnings": [
-        "切忌落地中国直接飞抵香格里拉（约3280米）或抵丽江当天冲刺玉龙雪山4500米+冰川索道，极易诱发急性高原反应。",
+        "过夜海拔和个人适应情况影响风险，乘车不能保证避免高原反应。医疗问题咨询专业医生。",
         "云南高原紫外线强、昼夜温差极大（夏季清晨与晚间也需防风抓绒/薄羽绒），须按洋葱分层穿衣。"
       ],
       "structured_facts": {
@@ -607,48 +616,37 @@
           {
             "city": "kunming",
             "elevation_m": 1900,
-            "min_nights": 1
+            "suggested_nights": 2
           },
           {
             "city": "dali",
             "elevation_m": 2000,
-            "min_nights": 2
+            "suggested_nights": 2
           },
           {
             "city": "lijiang",
             "elevation_m": 2400,
-            "min_nights": 2
+            "suggested_nights": 2
           },
           {
             "city": "shangrila",
             "elevation_m": 3280,
-            "min_nights": 2
+            "suggested_nights": 2
           }
         ],
         "rail_segments": [
           {
             "from": "Kunming",
-            "to": "Dali",
-            "hours_range": [
-              2.0,
-              2.5
-            ]
+            "to": "Dali"
           },
           {
             "from": "Dali",
-            "to": "Lijiang",
-            "hours_range": [
-              1.5,
-              2.0
-            ]
+            "to": "Lijiang"
           },
           {
             "from": "Lijiang",
             "to": "Shangri-La",
-            "hours_range": [
-              1.2,
-              1.85
-            ],
+            "opening_report_fastest_minutes": 78,
             "max_line_elevation_m": 3328
           }
         ],
@@ -659,18 +657,26 @@
           "url": "https://www.globaltimes.cn/page/202311/1302700.shtml",
           "publisher": "Global Times",
           "tier": "S2",
-          "excerpt": "Lijiang-Shangri-La railway reaches ~3,280m at Shangri-La station (max line elevation 3,328m), linking Lijiang and Shangri-La by Fuxing rail."
+          "excerpt": "丽香铁路报道列线路最高海拔3328米，非个人过夜海拔。"
         },
         {
           "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
           "publisher": "U.S. CDC Yellow Book",
           "tier": "S1",
           "excerpt": "Gradual ascent above 2,500m, limiting sleeping elevation gain above 3,000m, and light exertion during the first 48 hours reduce altitude illness risk."
+        },
+        {
+          "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202311/t20231127_343786.shtml",
+          "publisher": "国家铁路局转载新华社",
+          "tier": "S1",
+          "excerpt": "丽香铁路开通报道列最快1小时18分，设计时速140公里，昆明经大理、丽江可直达。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "ticket_prices_cny"
+        "ticket_prices_cny",
+        "current_rail_times",
+        "overnight_elevation"
       ]
     },
     {
@@ -928,42 +934,39 @@
         "shenyang"
       ],
       "evidence_type": "official_fact",
-      "source_tier": "S2",
+      "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "seasonal",
       "title_zh": "冰雪北国冬季走廊「北京—天津—哈尔滨（+亚布力/雪乡可选）」8–12 天",
       "title_en": "Winter Ice & Snow Corridor: Beijing – Tianjin – Harbin (+Optional Yabuli/Snow Town) 8–12 Days",
-      "summary_zh": "依托京哈高铁（北京朝阳至哈尔滨西最快约4小时35分，常规4.5-6.5小时），将冬季淡季错峰的北京皇城、天津欧式街区与12月中下旬至次年2月底开放的世界最大冰雪主题园「哈尔滨冰雪大世界」连成一线。",
-      "summary_en": "Built on the 350 km/h Beijing-Harbin HSR (~4h35m fastest, 4.5-6.5h typical), pairing uncrowded winter Beijing and Tianjin with Harbin Ice and Snow World (outdoor season mid-Dec to late Feb).",
+      "summary_zh": "冬季可规划北京、天津及哈尔滨8至12天行程。京哈高铁车次和用时以当日列车为准。第二十八届哈尔滨冰雪大世界公告开园时间为2026年12月16日10时。",
+      "summary_en": "Consider an eight- to twelve-day winter trip to Beijing, Tianjin and Harbin. Check current Beijing–Harbin trains. The announced opening of the 28th Harbin Ice and Snow World was December 16, 2026 at 10:00.",
       "applicability": {
-        "who": "专程体验冰雪节、滑雪与东北民俗的冬季入境旅客（尤其适合东南亚/港澳/澳新暖带旅客）",
-        "when": "室外冰雪大世界黄金窗口为12月下旬至次年2月中旬（具体开闭园视气温与官方公告）；避开春节初二至初六超高溢价期",
+        "who": "计划冬季游览北京、天津和哈尔滨的旅客。",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "须配备耐-20°C至-30°C严寒三层穿衣与防滑保暖雪地靴（亦可抵京/哈后现场购置）",
-          "提前准备手机保温与防冷凝措施，避免在室外瞬间断电导致无法出示付款码或门票码"
+          "按实际天气和活动安排准备保暖防滑用品。"
         ],
         "limitations": [
-          "12月初室外大冰雕尚未完工、2月下旬升温后可能提前闭园，非此时段仅能参观室内冰雪馆",
-          "前往亚布力滑雪场或雪乡遇暴雪天气可能临时封闭高速，建议优先选用铁路至亚布力西站"
+          "冰雪景点开放期按当届公告核对。"
         ]
       },
       "actionable_steps_zh": [
-        "Day 1-4（北京+可选天津）：享受冬季北京故宫/颐和园淡季少人红利与什刹海冰场；可选北京南站30分钟京津城际一日游天津五大道与意式风情区。",
-        "Day 5（京哈高铁北上）：从北京朝阳站乘京哈高铁（最快约4小时35分）抵哈尔滨西站（注意：北京朝阳站地铁接驳与进站时间需提前核实并预留缓冲）。",
-        "Day 6-8（哈尔滨核心）：圣索菲亚教堂、中央大街、松花江冰面、太阳岛雪博会；冰雪大世界建议14:30-15:00入园兼看白昼冰雕与16:00后亮灯夜景，热门超级冰滑梯与摩天轮须按园区实名规则早预约。",
-        "Day 9-11（可选延伸）：动车赴亚布力滑雪或延展沈阳故宫/长白山天池（冬季天池是否开放视山顶风雪当日决定），最后由哈尔滨太平机场或返京离境。"
+        "北京游览后可选天津一日游。",
+        "查北京朝阳往哈尔滨方向各车次的到达站和用时。",
+        "哈尔滨可选中央大街、冰雪大世界，先核实当日开放和预约。",
+        "若加亚布力或雪乡，先确认天气和交通。"
       ],
       "actionable_steps_en": [
-        "Days 1-4 (Beijing + Optional Tianjin): Enjoy lower winter crowds at Beijing's imperial palaces and Shichahai ice rink; optionally take a 30-min intercity train to Tianjin's Five Great Avenues.",
-        "Day 5 (Beijing -> Harbin HSR): Depart Beijing Chaoyang Station on the Beijing-Harbin HSR (~4h35m fastest to Harbin West; check transit time to Chaoyang Station in advance).",
-        "Days 6-8 (Harbin): Visit St. Sophia Cathedral, Central Street, frozen Songhua River, and Sun Island Snow Expo; enter Harbin Ice and Snow World around 14:30-15:00 to catch daylight and dusk illumination.",
-        "Days 9-11 (Optional Extensions): Ride rail to Yabuli ski resort or add Shenyang/Changbai Mountain (weather-dependent), then fly out via Harbin or return to Beijing."
+        "Consider a Tianjin day trip from Beijing.",
+        "Check the destination station and travel time of trains from Beijing Chaoyang to Harbin.",
+        "Consider Central Street and Ice and Snow World. Check entry times and reservations.",
+        "Check weather and transport before adding Yabuli or Snow Town."
       ],
       "pitfalls_or_warnings": [
-        "哈尔滨严寒夜间常跌至-20°C至-30°C，站立排队观冰雕比滑雪更易失温，务必杜绝贴身纯棉内衣并穿大半码至一码的保暖靴配美利奴羊毛袜。",
-        "锂电池低温掉电极快，须将手机与充电宝放贴身内袋、可贴暖宝宝于手机壳外侧，进温暖室内前装入密封袋防镜头和主板结露。"
+        "切勿以旧时刻安排换乘或以固定日期推定闭园时间。"
       ],
       "structured_facts": {
         "recommended_days": {
@@ -973,43 +976,32 @@
         },
         "beijing_harbin_hsr": {
           "departure_hub": "Beijing Chaoyang",
-          "arrival_hub": "Harbin West",
-          "fastest_hours": 4.58,
-          "typical_hours_range": [
-            4.5,
-            6.5
-          ],
-          "max_design_speed_kmh": 350
+          "arrival_hub": null,
+          "fastest_hours": null,
+          "typical_hours_range": null,
+          "max_design_speed_kmh": null
         },
         "ice_and_snow_world_window": {
-          "typical_outdoor_open": "Mid-to-late December",
-          "typical_outdoor_close": "Late February (temperature-dependent)",
-          "indoor_pavilion_all_year": true,
-          "winter_night_temp_c_range": [
-            -30,
-            -20
-          ],
-          "ticket_price_cny": null
+          "typical_outdoor_open": null,
+          "typical_outdoor_close": null,
+          "indoor_pavilion_all_year": null,
+          "winter_night_temp_c_range": null,
+          "ticket_price_cny": null,
+          "announced_28th_opening": "2026-12-16 10:00"
         }
       },
       "sources": [
         {
-          "url": "https://www.chinadaily.com.cn/a/202101/23/WS600b66c9a31024ad0baa48c8.html",
-          "publisher": "China Daily",
-          "tier": "S2",
-          "excerpt": "Beijing-Harbin high-speed railway links Beijing Chaoyang and Harbin in under 5 hours at speeds up to 350 km/h."
+          "url": "https://www.hlj.gov.cn/hlj/c107856/202612/c00_32004580.shtml",
+          "publisher": "黑龙江省政府",
+          "excerpt": "第二十八届冰雪大世界公告开园时间。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.chinadaily.com.cn/a/202610/13/WS6acd984de4b06d4aa05627c4.html",
-          "publisher": "China Daily",
-          "tier": "S2",
-          "excerpt": "Harbin Ice and Snow World covers over 1 million sq meters with super ice slides, Ferris wheel, and seasonal winter operations."
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1y1qkf4/going_to_harbin_or_the_northeast_this_winter_from/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "Travelers report -20°C to -30°C standing cold at Ice and Snow World, rapid phone drain, and ziplock anti-condensation tactics."
+          "url": "https://www.hlj.gov.cn/hlj/c107856/202601/c00_31907106.shtml",
+          "publisher": "黑龙江省政府",
+          "excerpt": "2026年调图涉及北京朝阳至哈尔滨方向车次。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
@@ -1028,42 +1020,39 @@
         "huangshan"
       ],
       "evidence_type": "official_fact",
-      "source_tier": "S2",
+      "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "华东江南水乡与徽派山水「上海—苏州—杭州—黄山/宏村」8–10 天走廊",
       "title_en": "Jiangnan Water Towns & Yellow Mountain Loop: Shanghai – Suzhou – Hangzhou – Huangshan (8–10 Days)",
-      "summary_zh": "依托密集的长三角高铁网与杭黄高铁（杭州至黄山北最快约1小时13分-1小时30分），将上海摩登都会、苏州古典园林、杭州西湖茶山与世界双遗产黄山/徽州宏村无缝连线，单程仅由浦东/虹桥进出即可成环。",
-      "summary_en": "Uses dense Yangtze Delta rail and the scenic Hangzhou-Huangshan HSR (~1h13m-1h30m fastest) to pair Shanghai, Suzhou gardens, Hangzhou West Lake, and Mt. Huangshan / Hongcun in a single-gateway 8-10 day loop.",
+      "summary_zh": "上海、苏州、杭州和黄山可分段规划8至10天行程。杭黄铁路开通时的最快运行时间仅作历史参考，各段按当日列车及接驳核实。",
+      "summary_en": "Consider an eight- to ten-day itinerary through Shanghai, Suzhou, Hangzhou and Huangshan. Historical travel times are not current schedules. Check trains and onward transport for each leg.",
       "applicability": {
-        "who": "经上海PVG进出、希望一次集齐都市+园林+茶山+名山的8-10天旅客或240小时过境免签客",
-        "when": "最佳为3-5月（避五一）与10月中旬-11月下旬（赏秋）；6月中-7月中避开梅雨、7-9月留意华东台风",
+        "who": "计划分段游览上海、苏州、杭州和黄山的旅客。",
+        "when": "按当日时刻、开放安排和个人入境资格核实。",
         "conditions": [
-          "江南水乡古镇（乌镇/西塘/周庄/朱家角）风格高度同质，全程精选1个即可，避免审美疲劳",
-          "黄山山顶看日出云海须提前锁定山上有限酒店床位，大件行李寄存山下汤口镇酒店"
+          "按各段列车和景点时间安排。"
         ],
         "limitations": [
-          "黄山登山台阶强度大且高海拔索道遇雷暴/大风可能临时停运",
-          "西湖与苏州热门园林（如拙政园、苏州博物馆）周末及节假日须提前实名预约"
+          "过境免签须另核入境口岸、获准范围及离境时限。"
         ]
       },
       "actionable_steps_zh": [
-        "Day 1-3（上海）：外滩、陆家嘴、豫园、前法租界步游（可选朱家角半日水乡或留给乌镇/西塘二选一）。",
-        "Day 4（苏州）：上海虹桥高铁约30分钟赴苏州，游拙政园/留园、苏州博物馆（提前预约，周一闭馆）与平江路。",
-        "Day 5-6（杭州）：高铁约1.5小时抵杭州，乘游船或电瓶车漫游西湖、灵隐寺与龙井茶园。",
-        "Day 7-9（杭州→黄山/宏村→返沪）：乘杭黄高铁约1.5小时抵黄山北站，乘景区班车赴汤口镇寄存大件行李；上黄山住1晚看日落日出，下山后游徽派古村宏村/西递，最后由黄山北站乘直达高铁（约2.5-3h）返上海虹桥。"
+        "上海可选外滩或豫园。",
+        "苏州可选园林或博物馆，先核实预约。",
+        "杭州可选西湖或茶园。",
+        "从杭州赴黄山北后核实进山或前往宏村的交通，按返程票安排返回上海。"
       ],
       "actionable_steps_en": [
-        "Days 1-3 (Shanghai): The Bund, Lujiazui, Yuyuan Garden, and former French Concession.",
-        "Day 4 (Suzhou): 30-min HSR from Shanghai Hongqiao for Humble Administrator's Garden, Suzhou Museum (book ahead, closed Mondays), and Pingjiang Road.",
-        "Days 5-6 (Hangzhou): ~1.5h HSR to Hangzhou for West Lake boat cruise, Lingyin Temple, and Longjing tea terraces.",
-        "Days 7-9 (Huangshan & Hongcun -> Shanghai): Ride Hangzhou-Huangshan HSR (~1.5h) to Huangshan North; store large suitcases in Tangkou before ascending Mt. Huangshan for 1 summit night; visit Hongcun/Xidi villages then return directly to Shanghai Hongqiao by HSR."
+        "Choose the Bund or Yuyuan Garden in Shanghai.",
+        "Check reservations for Suzhou gardens or museums.",
+        "Consider West Lake or tea gardens in Hangzhou.",
+        "Check onward transport from Huangshan North to the mountain or Hongcun and confirm your return ticket."
       ],
       "pitfalls_or_warnings": [
-        "切勿把大号行李箱扛上黄山缆车与山顶台阶，务必仅背1-2天轻装双肩包上山。",
-        "苏州博物馆为免费实名高热度场馆，须提前官方渠道预约并避开周一闭馆。"
+        "核实具体车站和景区接驳，进山前查询天气和开放状态。"
       ],
       "structured_facts": {
         "recommended_days": {
@@ -1072,14 +1061,8 @@
           "max": 10
         },
         "hangzhou_huangshan_hsr": {
-          "fastest_minutes_range": [
-            73,
-            90
-          ],
-          "typical_hours_range": [
-            1.5,
-            2.5
-          ],
+          "fastest_minutes_range": null,
+          "typical_hours_range": null,
           "arrival_station": "Huangshan North"
         },
         "water_town_dedup_rule": "Pick at most 1 water town (e.g., Zhujiajiao, Wuzhen, or Xitang) to avoid repetition",
@@ -1087,22 +1070,22 @@
       },
       "sources": [
         {
-          "url": "https://regional.chinadaily.com.cn/en/2024-12/23/c_1058115.htm",
-          "publisher": "China Daily",
-          "tier": "S2",
-          "excerpt": "Hangzhou-Huangshan high-speed railway connects Hangzhou with Huangshan North across Qiandao Lake scenic belt in ~1.5 hours."
+          "url": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201901/t20190130_1148057.html",
+          "publisher": "国家发展改革委",
+          "excerpt": "杭黄铁路通车及黄山北站连接情况。",
+          "tier": "S1"
         },
         {
-          "url": "https://english.shanghai.gov.cn/en-CIIE2025Service-Transport/20251017/c6c5ca124ee74e92a37244280c0983b9.html",
-          "publisher": "Shanghai Municipal Government",
-          "tier": "S1",
-          "excerpt": "Shanghai public transport contactless card and QR readiness for inbound travelers."
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-01/03/content_8835855.htm",
+          "publisher": "杭州政协网",
+          "excerpt": "长三角环线开行时途经杭州西、黄山北、苏州等站。",
+          "tier": "S1"
         },
         {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1vosu8j/trip_report_from_an_american_traveling_with/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "West Lake seated boat/electric shuttle options and pacing guidance for Jiangnan sightseeing."
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "excerpt": "240小时过境免签适用口岸及活动范围。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],

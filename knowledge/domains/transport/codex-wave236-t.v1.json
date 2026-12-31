@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave236-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t236.transport.sjw_document",
+      "domain": "transport",
+      "subtopic": "airport_checkin",
+      "cities": [
+        "shijiazhuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "石家庄正定机场国内航班，护照能代替登机牌吗",
+      "title_en": "Shijiazhuang domestic departures with a passport",
+      "summary_zh": "石家庄机场2026年2月公布的国内航班一证通行适用有效二代身份证。持护照的旅客仍须按原流程办理纸质或电子登机牌。",
+      "summary_en": "Shijiazhuang’s domestic ID-only process applies to valid second-generation Chinese ID cards. Passport holders still need a printed or electronic boarding pass.",
+      "applicability": {
+        "who": "石家庄正定机场旅客",
+        "when": "石家庄正定机场国内航班，护照能代替登机牌吗",
+        "conditions": [
+          "石家庄机场2026年2月公布的国内航班一证通行适用有效二代身份证"
+        ],
+        "limitations": [
+          "不能把二代身份证流程外推到护照或国际航班"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在航司渠道办值机",
+        "无法取得电子登机牌时就去人工柜台"
+      ],
+      "actionable_steps_en": [
+        "Check in through your airline",
+        "Use a staffed counter if you cannot obtain a mobile boarding pass"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把二代身份证流程外推到护照或国际航班"
+      ],
+      "structured_facts": {
+        "scope": "石家庄机场2026年2月公布的国内航班一证通行适用有效二代身份证",
+        "rule": "持护照的旅客仍须按原流程办理纸质或电子登机牌",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.sjz.gov.cn/columns/b69e27e8-4d0f-4b31-a67c-06481996d304/202602/12/f673dd98-7305-4469-90ef-14a86378efa6.html",
+          "publisher": "石家庄市人民政府",
+          "tier": "S1",
+          "excerpt": "石家庄机场2026年2月公布的国内航班一证通行适用有效二代身份证。持护照的旅客仍须按原流程办理纸质或电子登机牌。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "石家庄正定机场",
+        "一证通行",
+        "Shijiazhuang"
+      ]
+    },
+    {
+      "id": "cdx_t236.transport.cz_kiosk",
+      "domain": "transport",
+      "subtopic": "airport_checkin",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南航机场自助值机，国际航班与姓名不符怎么办",
+      "title_en": "China Southern kiosk limits and name discrepancies",
+      "summary_zh": "南航自助乘机问答列有效国内电子客票，广州和深圳设备仅支持部分国际航线。证件姓名和客票姓名不符时须找人工协助。自助办理截止因机场不同，南航举例为起飞前30或45分钟。",
+      "summary_en": "China Southern lists domestic e-tickets and selected international routes at Guangzhou and Shenzhen. If the ticket name differs from the document, seek staff assistance. Kiosk cutoffs vary by airport, with 30 and 45 minutes cited as examples.",
+      "applicability": {
+        "who": "南航旅客",
+        "when": "南航机场自助值机，国际航班与姓名不符怎么办",
+        "conditions": [
+          "南航自助乘机问答列有效国内电子客票，广州和深圳设备仅支持部分国际航线"
+        ],
+        "limitations": [
+          "不能保证自助改名、所有航线适用或统一截载时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "有姓名差异时先到人工柜台",
+        "核对该机场与航班截载时间"
+      ],
+      "actionable_steps_en": [
+        "Go to a staffed counter for a name discrepancy",
+        "Check the actual airport and flight cutoff"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证自助改名、所有航线适用或统一截载时间"
+      ],
+      "structured_facts": {
+        "scope": "南航自助乘机问答列有效国内电子客票，广州和深圳设备仅支持部分国际航线",
+        "rule": "证件姓名和客票姓名不符时须找人工协助",
+        "exception": "自助办理截止因机场不同，南航举例为起飞前30或45分钟",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/check-in/kiosk.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "南航自助乘机问答列有效国内电子客票，广州和深圳设备仅支持部分国际航线。证件姓名和客票姓名不符时须找人工协助。自助办理截止因机场不同，南航举例为起飞前30或45分钟。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule",
+        "exception"
+      ],
+      "tags": [
+        "南航",
+        "自助乘机",
+        "China Southern"
+      ]
+    },
+    {
+      "id": "cdx_t236.transport.urumqi_two",
+      "domain": "transport",
+      "subtopic": "airport_checkin",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "乌鲁木齐天山机场两站式值机，行李条打印后怎么办",
+      "title_en": "Two-stage check-in at Urumqi Tianshan Airport",
+      "summary_zh": "乌鲁木齐市2025年试运行说明列国内旅客在K、H、G岛第一站可凭护照等有效证件核验并打印登机牌和行李条。第二站需将行李条贴好，读证件或登机牌并放入箱子，完成后取得托运凭证。",
+      "summary_en": "The 2025 domestic trial at islands K, H and G describes passport verification and printing a boarding pass and bag tag at the first station. At the second, scan ID or the boarding pass, deposit the tagged bag and collect the receipt.",
+      "applicability": {
+        "who": "乌鲁木齐天山机场旅客",
+        "when": "乌鲁木齐天山机场两站式值机，行李条打印后怎么办",
+        "conditions": [
+          "乌鲁木齐市2025年试运行说明列国内旅客在K、H、G岛第一站可凭护照等有效证件核验并打印登机牌和行李条"
+        ],
+        "limitations": [
+          "试运行不证明当前全航司或国际航班适用，打印行李条不代表完成托运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问航班是否支持两站式办理",
+        "设备报错时请工作人员协助"
+      ],
+      "actionable_steps_en": [
+        "Check whether your flight uses the two-stage process",
+        "Ask staff for help if the machine flags an error"
+      ],
+      "pitfalls_or_warnings": [
+        "试运行不证明当前全航司或国际航班适用，打印行李条不代表完成托运"
+      ],
+      "structured_facts": {
+        "scope": "乌鲁木齐市2025年试运行说明列国内旅客在K、H、G岛第一站可凭护照等有效证件核验并打印登机牌和行李条",
+        "rule": "第二站需将行李条贴好，读证件或登机牌并放入箱子，完成后取得托运凭证",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119052/202509/68a7c591e3ae4a9e9c5c980e1b48a0fd.shtml",
+          "publisher": "乌鲁木齐市人民政府",
+          "tier": "S1",
+          "excerpt": "乌鲁木齐市2025年试运行说明列国内旅客在K、H、G岛第一站可凭护照等有效证件核验并打印登机牌和行李条。第二站需将行李条贴好，读证件或登机牌并放入箱子，完成后取得托运凭证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "乌鲁木齐天山机场",
+        "两站式",
+        "自助托运"
+      ]
+    }
+  ]
+}

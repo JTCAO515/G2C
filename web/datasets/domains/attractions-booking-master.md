@@ -7,12 +7,12 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/attractions-booking-master.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
-- **Domain SHA-256**: `4a7259933a59002c0e3b33bb29996ee64e7ceef7f9063478973fba9ddffcebac`
-- **Entries**: 277 (16 packs · 277 official_fact · 0 community_experience · S1=250, S2=27, S3=0)
+- **Corpus SHA-256**: `907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2`
+- **Domain SHA-256**: `91241c149b2a763998632ec1e25a8bed1437ebb7c1f37b13a6cd61872ff0bd9e`
+- **Entries**: 463 (44 packs · 463 official_fact · 0 community_experience · S1=436, S2=27, S3=0)
 - **Latest checked**: 2026-12-30
 
-## Entries (277)
+## Entries (463)
 
 ### Chengde Mountain Resort & Outlying Temples Real-Name Booking & Foreign Passport Lizheng Gate Rules (承德避暑山庄及周围寺庙实名分时预约与外籍护照丽正门窗口办理规则)
 - **ID**: `booking_rules.heritage.chengde-mountain-resort` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -92,20 +92,21 @@
 - **Sources**:
   - [S1] 黄山旅游官方平台（官网）: https://www.huangshan.com.cn/
 
-### Jingdezhen Imperial Kiln Museum (Inside Taoyangli) Official Free Booking, 22:00 Night Hours & Passport Rules (景德镇御窑博物馆（陶阳里内）官方免费预约、22:00夜游闭馆与外籍护照规则)
-- **ID**: `booking_rules.heritage.jingdezhen-imperial-kiln-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### Jingdezhen Imperial Kiln Museum: reservations, evening hours and Taoyangli access (景德镇御窑博物馆预约、夜间开放与陶阳里参观安排)
+- **ID**: `booking_rules.heritage.jingdezhen-imperial-kiln-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: jingdezhen
-- **Summary (EN)**: The acclaimed Jingdezhen Imperial Kiln Museum sits inside the Taoyangli Historic Cultural Area: museum admission itself is FREE but requires official-only real-name booking via the '畅游景德镇' WeChat mini-program (opens 3 days ahead including today, typically at 00:00 CST; zero authorized third-party agents), whereas daytime entry to surrounding Taoyangli requires a separate scenic-area ticket (~50-53 CNY). Exceptionally long hours: Tue-Sun 09:00-22:00 (last entry 21:30), closed Mondays except public holidays. Foreign visitors select 'Passport' in the mini-program and bring original passports.
-- **Summary (ZH)**: 网红地标景德镇御窑博物馆坐落于「陶阳里历史文化旅游区」内：博物馆本身免费参观但须通过唯一官方渠道微信小程序「畅游景德镇」实名预约（提前3天含当天，常见每日00:00释放新名额；未授权任何第三方收费代约），而日间进入外围陶阳里景区须另购陶阳里大门票（参考约50-53元）。全馆超长开放至夜间：周二至周日09:00-22:00（21:30停止入场），每周一闭馆（法定节假日除外）。外籍游客在「畅游景德镇」选护照填报并携护照原件核验入馆。
+- **Summary (EN)**: The Jingdezhen Imperial Kiln Museum is in Taoyangli. The 2025 ceramics fair notice described real-name reservations opening three days ahead including the visit day, with on-site QR registration. A 2026 city report mentions summer hours until 22:00. Check current hours, passport booking and Taoyangli admission separately.
+- **Summary (ZH)**: 景德镇御窑博物馆位于陶阳里。2025年瓷博会公告列实名预约、提前三天含当天开放、可现场扫码登记。2026年市政府报告提及暑假延时至22时。平日闭馆时间、护照预约及外围景区票价请另核。
 - **Actionable steps**:
-  - Up to 3 days ahead (inclusive, around 00:00 CST), open the official '畅游景德镇' WeChat mini-program and book a free '景德镇御窑博物馆' slot using Passport ID (sunset/evening 17:30-21:00 offers dramatic illuminated brick-vault architecture).
-  - For daytime entry, purchase the surrounding Taoyangli Historic Area ticket (~50-53 CNY) as well.
-  - Avoid Mondays (closed except holidays) and bring your original passport for verification (on-site QR walk-in quota may exist on slow days but is never guaranteed on peaks).
+  - Check dates on the 畅游景德镇 mini-program or museum WeChat account.
+  - Confirm daytime access and fees with Taoyangli separately.
+  - Bring valid ID and the reservation code. Ask whether the on-site registration option from the 2025 fair remains available.
 - **Pitfalls / warnings**:
-  - 博物院严正声明未授权任何第三方代预约，切勿花钱购买「御窑博物馆收费代约」。
-  - 别把「御窑博物馆（在陶阳里，夜游开到22:00）」与「景德镇中国陶瓷博物馆（另址，17:00闭馆）」混为一谈。
+  - 通过馆方渠道预约，不轻信收费代约。
+  - 2025年10月18至22日瓷博会期间9:00–22:00、21:30止入，周一开放，仅适用于当次活动。
 - **Sources**:
-  - [S1] 景德镇市人民政府官网: https://www.jdz.gov.cn/zwzx/jrcd/t1051135.shtml
+  - [S1] 景德镇市人民政府: https://www.jdz.gov.cn/zwzx/jrcd/t1051135.shtml
+  - [S1] 景德镇市人民政府: https://www.jdz.gov.cn/zwgk/fdzdgknr/xzglyfw/xzzf/t1104510.shtml
 
 ### Leshan Giant Buddha Dual Ticket System (Mountain Climb vs. River Cruise) & Foreign Service Desk Rules (乐山大佛景区登山游山票与游江观佛船票双体系预约及外宾国际窗口规则)
 - **ID**: `booking_rules.heritage.leshan-giant-buddha` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -307,22 +308,24 @@
 - **Sources**:
   - [S1] 广州市人民政府门户网站: https://www.gz.gov.cn/zwgk/zdly/shgysyjs/ggwhty/ggwh/content/post_9864493.html
 
-### Henan Museum Official Free Real-Name Booking, 17:00/14:00 Drops & Passport Manual Lane Rules (河南博物院官方免费实名预约、17:00/14:00分批放票与护照人工通道规则)
-- **ID**: `booking_rules.museum.henan-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### Henan Museum: daytime booking, extended slots and staffed passport verification (河南博物院日场提前5天17:00放票、延时场待核与护照人工通道)
+- **ID**: `booking_rules.museum.henan-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: zhengzhou
-- **Summary (EN)**: Henan Museum offers free permanent galleries with mandatory official-only real-name booking via its WeChat account or chnmus.net. Regular slots open 3-5 days ahead at 17:00 CST daily; during trial extended evening hours (until 20:30, last entry 19:30), 17:00-20:30 evening slots open 2 days ahead at 14:00 CST. Closed Mondays (except public holidays). Foreign visitors book with passport details and enter via the manual verification lane with original passports.
-- **Summary (ZH)**: 河南博物院常设展免费但须提前通过官方微信公众号或 chnmus.net 实名预约，禁止第三方代约。常规日间票提前3-5天于每日17:00放票；试行延时开放期间（周二至周日延至20:30，19:30停止入馆），17:00-20:30延时票提前2天于每日14:00单独放票。每周一闭馆（法定节假日除外）。外籍旅客凭护照线上预约后须携原件走人工通道核验入馆。
+- **Summary (EN)**: Henan Museum permanent galleries are free. Regular daytime slots open five days ahead at 17:00. Eligible groups can enter without booking with original documents. Passport holders with reservations use the staffed lane with the original passport. The service page lists extended entry from 16:00 to 19:30, closing at 20:30. It calls for same-day booking but mentions both 14:00 and 16:00. The earlier trial notice listed 14:00 two days ahead. Check the official booking page for the date concerned.
+- **Summary (ZH)**: 河南博物院基本陈列免费。常规日场提前5天每日17:00放票，部分优待群体可持证件原件免预约。护照预约者须持原件走人工通道。服务页列16:00–19:30延时段，19:30停检，20:30闭馆。服务页写当天预约，但同时列14:00和16:00，旧试行公告则写提前两天14:00。实际以当日官方预约页为准。
 - **Actionable steps**:
-  - 3-5 days ahead at 17:00 CST, book free admission on the official '河南博物院' WeChat account using 'Passport' as ID type.
-  - If daytime slots sell out during extended-hours operations, try the 17:00-20:30 evening release at 14:00 CST two days ahead.
+  - [Regular Daytime Slots] Book 5 days ahead at 17:00 CST via the official '河南博物院' WeChat account/mini-program, selecting Passport as ID type for the 09:00–12:00 or 12:00–16:00 slots.
+  - Check the official booking page for same-day extended slots. The service page mentions 14:00 and 16:00. The earlier trial notice listed 14:00 two days ahead.
   - Bring your original passport on the day and use the manual verification lane during your reserved time slot.
 - **Pitfalls / warnings**:
   - 切勿轻信黄牛或第三方平台高价打包票；基础展馆门票严格免费且仅官方发放。
   - 周一闭馆（法定节假日除外），郑州行程切勿把河南博物院排在周一。
+  - 延时段以当日预约页面为准。服务页写当天预约，提及14:00及16:00，旧试行公告为提前两天14:00。
 - **Sources**:
   - [S1] 河南博物院官网: https://www.chnmus.net/ch/service/index.html
   - [S1] 河南博物院官网: https://www.chnmus.net/ch/information/notice/details.html?id=7400058784204197888
   - [S1] 河南博物院官网: https://www.chnmus.net/ch/institution/index.html
+  - [S1] 河南博物院官网: https://www.chnmus.net/ch/information/notice/details.html?id=7200693188112158720
 
 ### Hubei Provincial Museum 5-Day 17:18 Drop & Foreign Passport Official Booking Rules (湖北省博物馆提前5天17:18放票与外籍护照官方免费预约规则)
 - **ID**: `booking_rules.museum.hubei-provincial-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -403,20 +406,22 @@
   - [S2] 新华报业网（江苏省官方权威媒体）: https://www.xhby.net/content/s669868a9e4b03f2293aa7e38.html
   - [S2] 光明网: https://m.gmw.cn/2023-09/30/content_1303528970.htm
 
-### Potala Palace Official Booking, 7-Day Frequency Cap & Mandatory Foreign Tibet Travel Permit Rule (布达拉宫官方预约、7天限约一次与外籍护照「入藏函」强制前置规则)
-- **ID**: `booking_rules.museum.potala-palace` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+### Potala Palace timed reservations and Tibet entry arrangements (布达拉宫分时预约与外籍游客、台湾居民入藏手续)
+- **ID**: `booking_rules.museum.potala-palace` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-28
 - **Cities**: lhasa
-- **Summary (EN)**: Potala Palace mandates official-only real-name timed booking via the '布达拉宫票务预订系统' WeChat mini-program (no same-day walk-up sales; 3-10 days advance window; max 1 booking per ID every 7 days). ABSOLUTE FOREIGNER RULE: Foreign passport holders cannot travel independently in Tibet—you MUST arrange a licensed Tibetan travel agency at least 20-30 days ahead to obtain a paper Tibet Travel Permit (TTP) and organized tour, with the agency coordinating your Potala Palace reservation. Carry your original passport for timed entry.
-- **Summary (ZH)**: 布达拉宫实行全网官方实名制分时预约（现场不售当日票），官方渠道为微信小程序「布达拉宫票务预订系统」与微信公众号「布达拉宫官方平台」（同一证件7天内限约1次，预售期通常提前3-10天，旺季5-10月极抢手）。对外籍旅客的绝对红线：外籍护照持有者及台湾居民不得在西藏自由行，必须提前至少20-30天通过具涉外资质的西藏旅行社申办纸质《入藏函》（Tibet Travel Permit）并跟团接待，由旅行社协同办理布达拉宫预约；入宫须携护照原件严格按时段安检。
+- **Summary (EN)**: Book a timed visit via the official Potala Palace WeChat channel. The 2025 guide lists a ten-day booking window and a seven-day rebooking restriction starting on the visit date. The 2026 winter guide recommends booking ten days ahead. Foreign and Taiwan visitors need an organized trip and a Tibet entry permit arranged through a qualified travel agency.
+- **Summary (ZH)**: 通过布达拉宫官方微信入口实名分时预约。2025年攻略列提前十天内可订，参观日起七天内不可再订。2026年冬季答疑建议提前十天。外籍及台湾游客须由有资质旅行社组团办理入藏函，进藏前核对证件及预约安排。
 - **Actionable steps**:
-  - At least 20-30 days before travel, engage a licensed Tibet travel agency to process your paper Tibet Travel Permit (TTP) using your passport and Chinese visa/entry documents.
-  - Once your TTP and itinerary are set, have the agency coordinate your official Potala Palace timed slot (verifying exact passport name/number match).
-  - Bring your original passport on visit day, arrive ahead of your strict entry slot, and note that interior photography, hats, liquids, and lighters are prohibited.
+  - Contact a qualified travel agency early. Shannan’s tourism authority recommends that foreign visitors submit documents at least 15 days ahead. Check visa or visa-free documentation, permit format and travel arrangements.
+  - Confirm your tour and book through the official WeChat channel. Verify the name and identity document number.
+  - Bring your original ID and booking QR code. The 2025 guide advises arriving at the main security checkpoint one hour early.
 - **Pitfalls / warnings**:
-  - 没有纸质《入藏函》原件，外籍旅客在内地机场值机飞拉萨或进藏火车站检票时将被直接拒绝登机/乘车。
-  - 布达拉宫严禁黄牛高价倒票，官方对同一证件实行7天内限约1次强限制。
+  - 出发前请旅行社确认入藏函及进藏交通所需的文件形式。
+  - 仅使用官方渠道，参观日起七天内不能再次订票。冬季答疑另列退票及爽约限制。
 - **Sources**:
-  - [S1] 西藏自治区文化和旅游厅官网: https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250727_492008.html
+  - [S1] 西藏自治区文化和旅游厅: https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250727_492008.html
+  - [S1] 西藏自治区文化和旅游厅: https://wlt.xizang.gov.cn/xccx/lytg/202612/t20261211_572983.html
+  - [S1] 山南市文化和旅游局: https://www.shannan.gov.cn/zjsn/snly/jzcs/202609/t20260918_176895.html
 
 ### Sanxingdui Museum 5-Day 20:00 Drop, Open Mondays & Official Inbound Passport Channel Rules (三星堆博物馆提前5天20:00放票、全年除除夕外无周一闭馆与入境护照专道规则)
 - **ID**: `booking_rules.museum.sanxingdui-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -451,20 +456,22 @@
   - [S2] 新华网: https://www.news.cn/20250330/c6f23d780f8b4001b5524e815fc1f346/c.html
 
 ### Shanghai Museum Dual-Campus Rules (East Wing Walk-In/Closed Tue vs. People's Square Special Exhibitions/Closed Mon) (上海博物馆（东馆免预约/周二闭馆 & 人民广场馆特展购票/周一闭馆）外籍护照双馆规则)
-- **ID**: `booking_rules.museum.shanghai-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `booking_rules.museum.shanghai-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
 - **Cities**: shanghai
-- **Summary (EN)**: Shanghai Museum operates two distinct campuses with DIFFERENT closed days and rules. East Wing (1952 Century Ave, Pudong; 10:00-18:00, closed TUESDAYS except holidays) offers walk-in free permanent gallery admission—foreign visitors enter via B1 East Gate with original passports (only the Ancient Civilization Exploration Palace & Digital Gallery need special reservations). People's Square Building (201 Renmin Ave; 09:00-17:00, closed MONDAYS) requires paid tickets during blockbuster special exhibitions (e.g., 2026-07-09 to 2027-11-14 Ancient Americas exhibition).
-- **Summary (ZH)**: 上海博物馆分设「东馆」（浦东世纪大道1952号）与「人民广场馆」（黄浦人民大道201号），两馆闭馆日与入馆规则截然不同！东馆（10:00-18:00，17:00停入，每周二闭馆）对散客常设展实行免预约，外籍散客直接携带护照原件从B1层东门刷证安检入馆（仅「古代文明探索宫」与「数字馆」需专项预约）；人民广场馆（09:00-17:00，16:00停入，每周一闭馆）在重大特展档期（如2026-07-09至2027-11-14「世界树之巅：美洲古代文明大展」）实行全馆购票参观，须通过官方小程序/官网购票。
+- **Summary (EN)**: East Wing (1952 Century Avenue) offers walk-in permanent galleries for individuals with original ID at B1 East Gate. Book the Ancient Civilization Exploration Palace and Digital Gallery separately. Regular hours are 10:00–18:00 with last entry at 17:00. From December 23, 2026 to January 3, 2027, closing is 21:00 and last entry 20:00. Check open galleries. Closed Tuesdays except public holidays. People’s Square (201 Renmin Avenue) closes on Mondays except public holidays. Day sessions run 09:00–17:00, last entry 15:00. The World Tree exhibition runs exclusively from July 9, 2026 to November 14, 2027. Tickets are required unless exempt. Exempt visitors present original ID on site.
+- **Summary (ZH)**: 东馆（浦东世纪大道1952号）散客基本陈列免预约，持有效证件原件从B1层东门安检刷证。古代文明探索宫、数字馆另需预约。常规10:00–18:00，17:00止入。2026年12月23日至2027年1月3日延时至21:00，20:00止入，开放区域另查。周二闭馆，国定节假日除外。人民广场馆（人民大道201号）周一闭馆，国定节假日除外。日场9:00–17:00，15:00止入。2026年7月9日至2027年11月14日仅展“世界树之巅”，须购票，符合免票条件者现场凭证件原件核验。
 - **Actionable steps**:
-  - For China's flagship ancient bronze/ceramics/calligraphy collections, head to Shanghai Museum East Wing (open Mondays, closed Tuesdays): walk in directly at B1 East Gate with your original passport.
-  - For East Wing's interactive/digital galleries or People's Square special exhibitions (closed Mondays), book via the official '上海博物馆参观预约' mini-program or reservation.shanghaimuseum.net.
+  - For East Wing permanent galleries, individuals can enter at B1 East Gate with original ID and no reservation.
+  - Use the official mini-program for East Wing activities. For the People’s Square exhibition, use the museum mini-program, Ctrip app or Trip.com for overseas visitors. An on-site ticket office is available.
   - Confirm current special exhibition hours or evening sessions at shanghaimuseum.net or +86-21-60226699.
 - **Pitfalls / warnings**:
-  - 不要在周二去东馆，也不要在周一去人民广场馆——两馆闭馆日相反！
+  - 常规周二东馆闭馆、周一人民广场馆闭馆，国定节假日除外。
   - 东馆常设展免预约且免费，切勿在非官方平台花钱买所谓「东馆入馆代约票」。
 - **Sources**:
   - [S1] 上海博物馆官方预约与票务系统: https://reservation.shanghaimuseum.net/
   - [S1] 上海博物馆官网: https://www.shanghaimuseum.net/
+  - [S1] 上海博物馆: https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00005037
+  - [S1] 上海博物馆: https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west
 
 ### Shanxi Museum Official Free Booking, Anti-Scalper Physical-ID Rule & Foreign Passport Entry (山西博物院官方免费预约、取消二维码防黄牛与外籍护照南门核验规则)
 - **ID**: `booking_rules.museum.shanxi-museum` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -546,22 +553,23 @@
   - [S2] 四川在线（四川官方新闻门户）: https://sichuan.scol.com.cn/ggxw/202607/83285946.html
   - [S2] 华龙网（重庆官方新闻门户）: https://www.cqnews.net/web/content_1574331173844901888.html
 
-### Huangguoshu Waterfall 15-Day Booking, Separate Water-Curtain Cave Slot & Passport Rules (贵州黄果树瀑布提前15天预约、水帘洞「安旅通」独立免费预约与护照入园规则)
-- **ID**: `booking_rules.nature.huangguoshu-waterfall` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### Huangguoshu advance reservations and Water-Curtain Cave timed slots (黄果树景区提前预约与水帘洞分时名额)
+- **ID**: `booking_rules.nature.huangguoshu-waterfall` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: anshun
-- **Summary (EN)**: Huangguoshu Waterfall enforces strict advance real-name booking (1-15 days ahead; no walk-up same-day tickets) via the official '安旅通' or '一码游贵州' WeChat/Alipay mini-programs, bundling mandatory 50 CNY sightseeing buses. CRITICAL RULE: Entering Water-Curtain Cave requires a SEPARATE free timed reservation on '安旅通' (capped at ~6,000/day and valid only on the booked date)—even if your base ticket came from an OTA. Foreign passport holders enter via manual inspection lanes with original passports.
-- **Summary (ZH)**: 黄果树风景区实行「无预约、不旅游」，现场不售当日票，可提前1-15天通过「安旅通」或「一码游贵州」微信/支付宝小程序预约大门票+必选50元观光车。核心红线：大瀑布内的「水帘洞」因通道狭窄实行免费但独立的每日限流分时预约（约6000人/日），即便通过第三方买了大门票，仍必须登录「安旅通」单独补约水帘洞时段且仅当日有效。外籍旅客选护照下单并携原件经人工通道核验入园。
+- **Summary (EN)**: Reserve Huangguoshu admission and a separate Water-Curtain Cave slot 1–15 days ahead through 安旅通 on WeChat or Alipay. The cave is limited to 6,000 visitors daily and its reservation is valid only on the booked date. The operator lists ticket counter hours. Check walk-up availability and passport procedures separately.
+- **Summary (ZH)**: 黄果树景区实行分时预约，建议提前1至15天在微信或支付宝“安旅通”预约门票及水帘洞时段。水帘洞每日限6000人，预约仅当日有效。景区公告列线下窗口售票时间，现场可售范围及护照核验需另问。
 - **Actionable steps**:
-  - 5-15 days ahead, open the official '安旅通' or '一码游贵州' WeChat/Alipay mini-program and book Huangguoshu admission + mandatory 50 CNY sightseeing bus with Passport ID.
-  - Immediately add a free timed slot for Water-Curtain Cave inside '安旅通' (required even if you bought admission via an OTA).
-  - Bring your original passport to the manual gate lane on visit day and pack a poncho and non-slip shoes for the wet cave walkway.
+  - Reserve admission 1–15 days ahead via 安旅通 on WeChat or Alipay. Check shuttle fares and requirements.
+  - Select a Water-Curtain Cave slot on 安旅通 even when admission was booked elsewhere.
+  - Confirm document checks with the scenic area. Bring original ID, rain protection and non-slip shoes.
 - **Pitfalls / warnings**:
-  - 黄果树三大片区（大瀑布、天星桥、陡坡塘）分散在不同山谷，必须乘观光车往返，不可纯步行。
+  - 三大片区距离较远，先核实观光车安排。
   - 水帘洞未在「安旅通」单独约到时仍可游览大瀑布全景及另两大片区，切勿轻信黄牛收费代约水帘洞。
 - **Sources**:
   - [S2] 澎湃新闻（转引安顺黄果树景区官方公告）: https://www.thepaper.cn/newsDetail_forward_32638681
   - [S2] 澎湃新闻: https://www.thepaper.cn/newsDetail_forward_33345329
   - [S2] 中国日报网: https://cn.chinadaily.com.cn/a/201908/01/WS5d42c46ca31099ab995d6c1b.html
+  - [S2] 黄果树发布（安顺旅游集团公告）: https://m.thepaper.cn/newsDetail_forward_33431546
 
 ### Huanglong Scenic Area 14-Day Aba Tourism Real-Name Booking, Cableway & Passport Rules (黄龙国家级风景名胜区「阿坝旅游网」14天实名预约、索道与护照入园规则)
 - **ID**: `booking_rules.nature.huanglong-scenic-area` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -644,39 +652,44 @@
   - [S2] 新疆旅游官方资讯平台（转引喀纳斯景区及原行网公告）: https://www.cnxjly.com/131940.html
 
 ### Guilin Li River Star-Rated Cruise (3-Star/4-Star) Official Booking, Pier Split & Passport Rules (桂林漓江星级游船（三星/四星）官方实名购票、码头区分与护照登船规则)
-- **ID**: `booking_rules.nature.li-river-star-cruise` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `booking_rules.nature.li-river-star-cruise` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: guilin, yangshuo
-- **Summary (EN)**: Official Guilin-to-Yangshuo Li River star-rated cruises enforce strict real-name boarding via the official '漓江售票处' WeChat service account, releasing tickets ~5 days ahead (typically updated at 11:00 CST) with virtually no walk-up pier tickets. 3-star boats (~215 CNY) depart Mopanshan Pier; 4-star boats (~360 CNY, usually with buffet lunch) depart Zhujiang Pier. Foreign travelers must bring original passports matching their booking.
-- **Summary (ZH)**: 桂林至阳朔漓江星级游船实行一人一证严格实名制，官方唯一微信服务号为「漓江售票处」，常规提前5天滚动放票（常见每日11:00更新余票），码头现场基本不售当日散客票。三星游船（参考215元，餐费自理）从磨盘山客运港发船，四星游船（参考360元，一般含自助午餐）从竹江码头发船，外籍旅客须填准确护照号并携原件人证票一致核验登船。
+- **Summary (EN)**: Book Guilin–Yangshuo Li River cruises under your real name via the 漓江售票处 WeChat service account. Official notices list availability updates at 11:00 and 16:00. Only a few returned tickets may be available at the pier. Three-star cruises depart Mopanshan and four-star cruises depart Zhujiang. Foreign visitors can call 19167711091 to confirm booking and ID requirements.
+- **Summary (ZH)**: 桂林至阳朔漓江星级游船通过“漓江售票处”微信服务号实名预约，官方公告列每日11:00和16:00更新余票。现场仅有少量退票候补。三星船从磨盘山码头出发，四星船从竹江码头出发。外籍游客可拨19167711091核实购票和登船证件。
 - **Actionable steps**:
-  - Check the official '漓江售票处' WeChat service account 5 days ahead (around 11:00 CST) to book a 3-star or 4-star cruise.
-  - Enter your exact passport number and English name; double-check your departure pier (Mopanshan for 3-star, Zhujiang for 4-star) and boarding time.
-  - Leave central Guilin at least 60+ minutes before departure (40-50 min drive) and present your original passport at pier security for ID-ticket matching.
+  - Check the booking window for your date. The 2025 Dragon Boat Festival opened seven days ahead and the 2026 Spring Festival opened twenty days ahead.
+  - Check the pier: Mopanshan for three-star and Zhujiang for four-star. Foreign-ticket enquiries: 19167711091.
+  - Reach the correct pier before the booked departure with valid ID. Late passengers cannot board.
 - **Pitfalls / warnings**:
   - 切勿轻信码头拉客黄牛或模糊标注「漓江游船」的短途竹筏/市内两江四湖替代船，务必核对为桂林至阳朔官方星级游船。
   - 三星船与四星船出发码头不同，打车前务必向司机确认码头全称。
 - **Sources**:
   - [S1] 桂林漓江景区官网: https://www.liriver.com.cn/mobile/article/zxlj.tzgg/269
   - [S1] 桂林漓江景区官网: https://www.liriver.com.cn/mobile/article/zxlj.tzgg/170
+  - [S1] 桂林漓江景区: https://www.liriver.com.cn/mobile/article/lyfw.zxrx
+  - [S1] 桂林漓江景区: https://www.liriver.com.cn/page/article/zxlj.jqdt/128
+  - [S1] 桂林漓江景区: https://www.liriver.com.cn/mobile/article/zxlj.tzgg/163
+  - [S1] 桂林漓江景区: https://www.liriver.com.cn/page/article/zxlj.tzgg/173
 
-### Mogao Caves (Dunhuang) Type A/B/Emergency Official Foreign Passport Booking Rules (莫高窟 A类/B类（应急）/C类门票外籍护照官方实名预约规则)
-- **ID**: `booking_rules.nature.mogao-caves-tickets-abc` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+### Mogao Caves regular, emergency and special cave visits with a foreign passport (莫高窟常规、应急和特窟参观及外籍护照预约)
+- **ID**: `booking_rules.nature.mogao-caves-tickets-abc` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-28
 - **Cities**: dunhuang
-- **Summary (EN)**: Mogao Caves uses mandatory official-only real-name timed booking (no authorized third-party agents). Type A regular tickets (238 CNY peak: 2 digital films + 8 caves) open up to 30 days ahead; Type B emergency tickets (100 CNY: 4 caves, no films) release when Type A sells out. Foreign passport holders book via the official '莫高窟参观预约网' Ticket Booking portal and must arrive at the Digital Exhibition Center (not the cave cliff) 30 minutes early with original passports.
-- **Summary (ZH)**: 莫高窟实行全网官方实名分时预约，未授权任何第三方代理。A类常规票（旺季238元，含两部数字电影+8个实体窟）可提前30天预约；B类应急票（100元，4个实体窟、不含数字电影）在A类票售罄后视客流启动。外籍护照须通过「莫高窟参观预约网」英文Ticket Booking专区预约，当日提前30分钟携护照原件先赴数字展示中心核验换单，切勿直奔崖壁窟区。
+- **Summary (EN)**: Book a timed visit under your real name. The 2026 notice lists a digital film in Exhibition Hall 1 and eight caves for regular visits. Emergency visits cover four caves and operate only as needed in peak season. Foreign passport holders and eligible Hong Kong, Macao or Taiwan permit holders use Ticket Booking in the official 莫高窟参观预约网 WeChat service account. Arrive at the Digital Exhibition Center 30 minutes early.
+- **Summary (ZH)**: 莫高窟实行实名分时预约。2026年公告列常规参观含展1馆数字电影和8个实体窟，应急参观含4窟，旺季按需启动。外籍护照及港澳台通行证游客通过“莫高窟参观预约网”微信服务号的“预约购票”菜单选择Ticket Booking。提前30分钟到数字展示中心。
 - **Actionable steps**:
-  - For peak season (especially Jul-Oct), book Type A regular tickets 30 days ahead via the official '莫高窟参观预约网' WeChat service account or mgk.org.cn.
+  - Check the current advance booking window and price via official WeChat channels.
   - Foreign passport holders should select 'Ticket Booking' under the official WeChat menu to register and pay with passport details.
-  - If Type A is sold out, watch for official Type B emergency tickets (4 caves + shuttle bus, no digital films).
-  - Arrive at the Mogao Caves Digital Exhibition Center at least 30 minutes before your slot with your original passport for check-in, films, and shuttle transfer.
+  - Confirm eligible IDs if emergency visits are activated. Apply for special caves after completing your regular or emergency visit that day.
+  - Arrive at the Digital Exhibition Center 30 minutes early with original ID. Regular and concession visitors must collect and keep the paper ticket information slip.
 - **Pitfalls / warnings**:
   - 敦煌研究院严正声明未授权任何第三方机构或个人代理门票，严禁购买黄牛或高价代抢票。
-  - 千万不要直接打车前往悬崖石窟区，必须先到市区方向的莫高窟数字展示中心换单检票。
+  - 先到数字展示中心办理手续。窟区无售票处和游客停车场。
   - 窟内严禁拍照摄像及携带大件行李，须按现场安检要求寄存。
 - **Sources**:
-  - [S1] 敦煌研究院官网: https://www.dha.ac.cn/info/1020/7498.htm
-  - [S1] 敦煌研究院官网: https://www.dha.ac.cn/skxl/mgk.htm
+  - [S1] 敦煌研究院: https://www.dha.ac.cn/info/1020/7498.htm
+  - [S1] 敦煌研究院: https://www.dha.ac.cn/skxl/mgk.htm
   - [S1] 莫高窟参观预约网（官方）: https://www.mgk.org.cn/
+  - [S1] 敦煌研究院: https://www.dha.ac.cn/info/1018/7786.htm
 
 ### Mount Emei 15-Day Real-Name Booking & Separate Golden Summit Bus Time-Slot Rules (峨眉山景区提前15天实名预约与金顶/高山区观光车独立分时预约规则)
 - **ID**: `booking_rules.nature.mount-emei` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -954,21 +967,22 @@
   - [S1] 上海迪士尼度假区官网: https://www.shanghaidisneyresort.com/gonglve/post/practical/ticket/
   - [S1] 上海迪士尼度假区官网: https://www.shanghaidisneyresort.com/zh-cn/experience/tour/early-access
 
-### Xi'an Huaqing Palace 'Song of Everlasting Sorrow' 10-Day 09:30 Drop & Foreign Passport East Gate Pickup Rules (西安华清宫《长恨歌》提前10天09:30放票与外籍护照15:00后东门津阳门换票规则)
-- **ID**: `booking_rules.park_show.song-of-everlasting-sorrow-xian` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### Huaqing Palace Song of Everlasting Sorrow: booking and seat credentials at the East Gate (华清宫《长恨歌》实名购票与护照观众东门领取座位凭证)
+- **ID**: `booking_rules.park_show.song-of-everlasting-sorrow-xian` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: xian
-- **Summary (EN)**: Xi'an's iconic 'Song of Everlasting Sorrow' ('长恨歌') at Huaqing Palace releases tickets 10 days ahead (inclusive) at exactly 09:30 CST daily via official WeChat, hqpalaceglobal.com, and authorized platforms—center-section seats frequently sell out within minutes in peak seasons. CRITICAL FOREIGNER RULE: Unlike Mainland ID holders, foreign passport holders MUST collect physical seat tickets after 15:00 on show day at the East Gate (Jinyang Gate) Ticketing Center using their original passport. Show tickets do NOT cover daytime Huaqing Palace admission.
-- **Summary (ZH)**: 西安华清宫大型实景历史舞剧《长恨歌》是全国抢票难度最高的旅游演艺之一，官方实行提前10天（含当天）于每日 09:30 准点上架新一天演出票，旺季中区与黄金场次常于数分钟内售罄。官方渠道为「华清宫景区」微信微商城、官方全球站 hqpalaceglobal.com 及官方旗舰店/授权OTA。关键外籍红线：持外籍护照与港澳台证件观众无法像内地二代身份证一样直刷闸机，必须于演出当日 15:00 后携带护照原件前往华清宫东门（津阳门）票务中心指定窗口换取纸质座位票入场！演出票不含白天华清宫景区游览门票。
+- **Summary (EN)**: Book the show under your real name. Daytime admission is separate. On show day after 15:00, bring the original passport to the designated East Gate (Jinyang Gate) ticket window for seat credentials. The ticket page lists paper or electronic credentials. Confirm the format for passports at the counter. Security queues start an hour before the show. Use the West Gate for the first performance and the East Gate for later ones.
+- **Summary (ZH)**: 《长恨歌》实名购票，演出票与白天景区门票分开。持护照等证件的观众在演出当日15:00后携原件到东门津阳门售票处指定窗口领取座位凭证。票务页列纸质或扫码电子凭证，护照观众先向窗口确认形式。开演前1小时排队安检，首场西门入园，第二至第四场东门入园。
 - **Actionable steps**:
-  - 10 days ahead (inclusive), pre-fill passport info before 09:25 CST on official Huaqing Palace WeChat, hqpalaceglobal.com, or passport-supporting authorized platforms.
-  - Book promptly at 09:30 CST (prefer Show 1 or Show 2 to comfortably catch Xi'an Metro Line 9 back downtown).
-  - After 15:00 on show day, present your original passport at Huaqing Palace East Gate (Jinyang Gate) Ticketing Center to collect physical seat tickets, verify your assigned entry gate (West vs. East Gate by show number), and queue ~1 hour early.
+  - Check the official booking calendar. The FAQ recommends booking at least ten days ahead.
+  - Confirm the show time, seating and return transport.
+  - Bring your original passport to the East Gate window after 15:00 on show day. Confirm how to receive your seat credential and use the assigned entrance.
 - **Pitfalls / warnings**:
-  - 切勿把《长恨歌》开演时间卡得太紧直冲西门检票口——外籍护照必须先在15:00后到东门（津阳门）换纸质票！
+  - 护照观众先在东门领取座位凭证。票务页列电子选项，常见问答列纸质票，按窗口指引办理。
   - 临潼距西安市区较远，观看第三/四场散场时地铁9号线常已停运，须提前订好返程交通。
 - **Sources**:
-  - [S1] 华清宫景区官方国际票务平台: https://www.hqpalaceglobal.com/zh-CN/tickets
-  - [S1] 《长恨歌》官方演艺网: https://www.changhenge.com.cn/ask/
+  - [S1] 华清宫: https://www.hqpalaceglobal.com/zh-CN/tickets
+  - [S1] 长恨歌常见问题: https://www.changhenge.com.cn/ask/
+  - [S1] 华清宫: https://www.hqpalaceglobal.com/zh-CN/guide
 
 ### Universal Beijing Resort Foreign Passport Binding, Facial Recognition & Hotel Early Park Admission Rules (北京环球度假区（北京环球影城）外籍护照实名绑定、人像录入与官方酒店提前入园礼遇规则)
 - **ID**: `booking_rules.park_show.universal-beijing-resort` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -1004,23 +1018,25 @@
   - [S1] 长隆旅游度假区官网: https://www.chimelong.com/question/
   - [S1] 长隆旅游度假区官网: https://www.chimelong.com/zh/zh-park-science/news/3257.html
 
-### Huanglong Scenic Area 14-Day 'Abatour' Official Booking, Winter 13k Cap & Seasonal Cableway Rules (黄龙国家级风景名胜区「阿坝旅游网」提前14天实名预约、冬季日限1.3万与索道年检规则)
+### Huanglong Scenic Area booking, seasonal prices and winter cableway arrangements (黄龙主景区实名预约、淡旺季票价与冬季索道安排)
 - **ID**: `booking_s1.aba.huanglong-scenic-area` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: aba, songpan
-- **Summary (EN)**: Huanglong National Park enforces online real-name timed booking through the official Aba Prefecture portal 'Abatour' (abatour.com / '阿坝旅游' WeChat & Alipay mini-programs), opening up to 14 days in advance. Admission is 170 CNY peak (Jun 1–Dec 15) and 60 CNY off-peak (Dec 16–May 31); cableway is 80 CNY up / 40 CNY down. During winter (Dec 16–Mar 31), the main park daily cap is 13,000 visitors with free same-day re-entry registration at the walking entrance. Annual cableway and shuttle maintenance typically occurs in December—always confirm live cableway operation and seasonal hours before departure.
-- **Summary (ZH)**: 四川黄龙国家级风景名胜区实行「实名、预约、限量、错峰」全网实名制购验票，官方统一预约平台为阿坝州国资委与文旅局推出的「阿坝旅游网」（abatour.com / 微信支付宝小程序「阿坝旅游」），最早可提前14天订票（官方独家引导）。门票分旺季（6/1-12/15）170元、淡季（12/16-次年5/31）60元；索道上行80元、下行40元。冬季旅游期间（12/16-次年3/31）黄龙主景区日承载量13,000人次并实行当日二次入园免费政策（步行入口处办理）；每年12月常安排索道与观光车年度检修维护，出行前务必核实当季索道运行通告与开闭园时刻。
+- **Summary (EN)**: Reserve Huanglong under your real name. Songpan County lists Abatour, the 美丽阿坝 app and the scenic area’s WeChat account. Full admission is RMB 170 from June 1 to December 15 and RMB 60 from December 16 to May 31. Check cableway and shuttle arrangements separately. Earlier winter notices listed a 13,000 daily cap and free same-day re-entry. Verify the current season.
+- **Summary (ZH)**: 黄龙主景区实名预约。松潘县政府列阿坝旅游网、美丽阿坝App和景区公众号等渠道。旺季6月1日至12月15日全价170元，淡季12月16日至次年5月31日全价60元。索道及观光车另核。往年冬季通告曾列每日1.3万人和当日免费二次入园，请核实本季安排。
 - **Actionable steps**:
-  - Book Huanglong admission and cableway tickets up to 14 days ahead on the official '阿坝旅游' WeChat/Alipay mini-program or abatour.com.
-  - Before any winter visit (Dec–Mar), check live cableway and shuttle bus operating status (park ticketing hotline +86-837-7249188; Abatour +86-400-088-6969) to avoid maintenance or snow closures.
-  - Foreign passport holders should bring original passports and use the Visitor Center manual window / manual entry lane if self-service gates do not scan passports.
-  - In winter (Dec 16–Mar 31), take advantage of the official free same-day re-entry policy (register with valid ID at the walking entrance). Pace yourself at >3,500m elevation and verify current cableway cutoff hours via Abatour.
+  - Check the booking calendar via Abatour, the Huanglong WeChat account or the 美丽阿坝 app. Arrange cableway and shuttle tickets separately.
+  - Check winter operations. Ticket enquiries: +86-837-7249188. Cableway: +86-837-7249666.
+  - Confirm passport booking and verification with the scenic area and bring the original document.
+  - Ask whether the previous winter policy of free same-day re-entry is available this season.
 - **Pitfalls / warnings**:
-  - 冬季（尤其12月）黄龙索道及观光车常安排例行年度停运检修或因冰雪临时停运；停运期间须全程徒步高海拔登山，出发前务必先致电索道咨询（0837-7249666）或查阿坝旅游网公告。
+  - 遇检修或冰雪停运先确认开放范围和返程方式，不要擅走封闭路线。
   - 黄龙与九寨沟共用「阿坝旅游网」票务体系，川青铁路「黄龙九寨站」通车后周末及节假日运力与门票抢手，务必提前锁票。
-  - 索道及观光车不随大门票享受老年/学生等免票政策，须单独购票。
+  - 门票优惠通常不涵盖索道及观光车，专项活动以当期规则为准。
 - **Sources**:
   - [S1] 阿坝旅游网（四川省阿坝州国资委、州文旅局官方智慧旅游平台）: https://www.abatour.com/
   - [S1] 黄龙国家级风景名胜区管理局官网: https://www.huanglong.com/cn/ylfw/lyxz
+  - [S1] 松潘县人民政府: https://www.songpan.gov.cn/spxrmzf/c100134/202409/61ca141c067e4d67b419ea8def5b73e9.shtml
+  - [S1] 松潘县人民政府: https://www.songpan.gov.cn/spxrmzf/c100050/202606/3df8c02579764fbfa23a41d6d29a4fb0.shtml
   - [S2] 黄龙国家级风景名胜区管理局官方政务号（澎湃政务《黄龙景区关于冬季旅游接待的通告》）: https://www.thepaper.cn/newsDetail_forward_29702145
   - [S2] 四川在线（转成都发布 2025-12-04 四川冬季景区政策汇总）: https://sichuan.scol.com.cn/ggxw/202512/83167427.html
   - [S2] 四川在线（转引黄龙国家级风景名胜区管理局公告）: https://sichuan.scol.com.cn/ggxw/202104/58131681.html
@@ -1207,8 +1223,8 @@
 ### Hunan Museum 2026 Official 5-Day (Excluding Today) 20:00 Drop, Holiday Postponement & Foreign Passport Rules (湖南博物院（湖南省博物馆）2026年末官方提前5天（不含当天）20:00放票、周一闭馆顺延与外籍护照直约核验规则)
 - **ID**: `booking_s1.changsha.hunan-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
 - **Cities**: changsha
-- **Summary (EN)**: Hunan Museum offers free admission to permanent exhibitions with mandatory real-name timed-entry booking. Per its official homepage and December 27, 2026 New Year's Day notice, individual visitors now book 5 days in advance (excluding the booking day), with new daily quotas initially released at 20:00 CST (superseding the 7-day window cited in April 2026 and the 2023 randomized 19:00–22:00 drops; travel agency groups may book up to 7 days ahead). Closed Mondays, remaining open on statutory holidays with the weekly closure postponed afterward. Foreign visitors may book online using passports or Foreign Permanent Resident ID Cards via official channels and must bring the original booking ID for entry.
-- **Summary (ZH)**: 湖南博物院（湖南省博物馆）基本陈列免费开放并实行全员实名分时预约。依据官网首页及2026年12月27日元旦延长开放通告，现行个人预约窗口已为提前5天（不含当天），最新一日门票初始放票时间为每天20:00（较2026年4月五一通告中的提前7天及2023年8月19-22时随机分批放票旧规均有调整；旅行社团队最多提前7天）。每周一闭馆，法定节假日正常开放并顺延至节后闭馆。外籍及港澳台观众可使用护照、外国人永久居留身份证或港澳台证件在官方渠道实名预约，参观当日携预约所用有效证件原件检票入馆。
+- **Summary (EN)**: Hunan Museum opens individual bookings five days ahead, excluding today. The newest date first opens at 20:00. Visitors from outside mainland China can use an eligible document such as a valid passport and must bring the original used for booking. The holiday notice requires everyone to book for January 1–3, 2027, despite usual exemptions for certain visitors to the permanent displays. Only the main site on January 1 stays open until 20:00, with last entry at 19:00 and added individual slots from 17:00 to 19:00.
+- **Summary (ZH)**: 湖南省博物馆个人预约可提前5天（不含当天），每日20:00首次放出最新一天的名额。非内地观众可选适用证件，如有效护照，入馆带预约所用证件原件。常规基本陈列有特定人群免约通道，但2027年1月1日至3日通告要求所有观众实名预约。仅1月1日本馆延至20:00，19:00停入，17:00–19:00新增散客时段。
 - **Actionable steps**:
   - Five days before your visit (excluding the booking day), log into the official '湖南省博物馆' WeChat service account, Alipay mini-program, or pcticket.hnmuseum.com before 19:55 CST and pre-fill your passport or PR card details.
   - Book your timed slot for the free permanent exhibitions promptly at the 20:00 CST initial drop (or purchase a paid special exhibition ticket if needed).
@@ -1302,16 +1318,16 @@
 ### Yungang Grottoes 15-Day (Excl. Today) Online-Only Real-Name Booking, No Same-Day Tickets & Seasonal Pricing (大同云冈石窟提前15日（不含当日）全线上实名预约、不售当日票与淡旺季票价规则)
 - **ID**: `booking_s1.datong.yungang-grottoes` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: datong
-- **Summary (EN)**: Yungang Grottoes eliminated on-site ticket windows (Jan 1, 2025) and ended same-day ticket booking (Mar 15, 2025). Effective Apr 15, 2026, the advance booking window expanded from 7 days to 15 days ahead (excluding today). All visitors—including policy-exempt groups (except children <=6 years or <=1.2m)—must pre-book timed online slots via official '云冈研究院' / '云冈文旅' WeChat mini-programs or authorized platforms (Ctrip, Meituan, Tongcheng). Admission is 120 CNY peak / 100 CNY off-peak (Nov 1–Mar 31; off-peak hours 08:30–16:30). Two consecutive no-shows in a calendar month trigger a 30-day ban.
-- **Summary (ZH)**: 云冈石窟已全面取消现场人工窗口购票（2025年1月1日起）并取消当日门票预约（2025年3月15日起），且自2026年4月15日起将预约周期由提前7日正式调整为「提前15日（不含当日）」，所有含政策性免票群体（6周岁含以下或1.2m以下儿童除外）均须提前线上分时实名预约。官方明文支持「云冈研究院」「云冈文旅」微信小程序及携程、美团、同程等正规第三方平台（partner_links=true）。票价分旺季120元、淡季（11/1-次年3/31）100元（淡季开放08:30-16:30）；一个自然月内连续爽约2次以上将停约30日。
+- **Summary (EN)**: Yungang Grottoes eliminated on-site ticket windows (Jan 1, 2025) and ended same-day ticket booking (Mar 15, 2025). Effective Apr 15, 2026, the advance booking window expanded from 7 days to 15 days ahead (excluding today). All visitors—including policy-exempt groups—must pre-book timed online slots via official '云冈研究院' / '云冈文旅' WeChat mini-programs or authorized platforms (Ctrip, Meituan, Tongcheng). Admission is 120 CNY peak / 100 CNY off-peak (Nov 1–Mar 31; off-peak hours 08:30–16:30). Two consecutive no-shows in a calendar month trigger a 30-day ban. The April 2026 notice requires advance reservations for all visitors, including free admission groups. Earlier district guidance and the 2026 summer guide list an exception for children aged 6 or younger or under 1.2 m. Confirm this exception before travel.
+- **Summary (ZH)**: 云冈石窟已全面取消现场人工窗口购票（2025年1月1日起）并取消当日门票预约（2025年3月15日起），且自2026年4月15日起将预约周期由提前7日正式调整为「提前15日（不含当日）」，所有含政策性免票群体均须提前线上分时实名预约。官方明文支持「云冈研究院」「云冈文旅」微信小程序及携程、美团、同程等正规第三方平台（partner_links=true）。票价分旺季120元、淡季（11/1-次年3/31）100元（淡季开放08:30-16:30）；一个自然月内连续爽约2次以上将停约30日。2026年4月公告要求所有游客含政策免票者提前实名预约。2025年文旅局答复和2026年暑期攻略另列6周岁及以下或身高1.2米以下儿童免预约，出行前须向景区确认儿童例外。
 - **Actionable steps**:
-  - Book timed tickets at least 1 day ahead (up to 15 days ahead, excluding today) via the '云冈研究院' / '云冈文旅' WeChat mini-programs or authorized platforms (Ctrip, Meituan, Tongcheng).
+  - Book timed tickets at least 1 day ahead (up to 15 days ahead, excluding today) via the '云冈研究院' / '云冈文旅' WeChat mini-programs or authorized platforms (Ctrip, Meituan, Tongcheng). The April 2026 notice requires advance reservations for all visitors, including free admission groups. Earlier district guidance and the 2026 summer guide list an exception for children aged 6 or younger or under 1.2 m. Confirm this exception before travel.
   - Foreign passport holders should book via official mini-programs or passport-friendly authorized platforms (e.g., Ctrip/Trip.com), and can also use the multilingual self-service kiosks on 2F of the Visitor Service Center; always bring your original passport for entry verification.
   - Avoid 2 consecutive no-shows within a calendar month to prevent a 30-day booking lockout.
   - During off-peak season (Nov 1–Mar 31), full admission is 100 CNY with 08:30–16:30 opening hours—arrive well before last entry.
 - **Pitfalls / warnings**:
   - 绝对红线：云冈石窟已全面取消现场售票窗口且不售当日票！当天临时起意前往基本无法入园。
-  - 符合60岁以上老人等免票群体（除6岁含以下/1.2m以下儿童外）同样必须提前线上预约0元票，不可无约直接到场。
+  - 2026年4月公告要求所有游客含政策免票者提前实名预约。2025年文旅局答复和2026年暑期攻略另列6周岁及以下或身高1.2米以下儿童免预约，出行前须向景区确认儿童例外。
   - 连续2次爽约触发30日封禁，切勿盲目多日占位后退票。
 - **Sources**:
   - [S2] 新华网客户端（大同市新闻中心，2025-02-17）: https://app.xinhuanet.com/news/article.html?articleId=554aff2ad27f5390f74b21b58d6ca7e8
@@ -1319,6 +1335,8 @@
   - [S2] 环球网（转中国新闻网2024-12-20）: https://hqtime.huanqiu.com/article/4KjW9QkDYkT
   - [S2] 新华网（转央视新闻2025-12-04）: https://www.news.cn/20251204/a1a2e56c62c744c0a190c32da8b965fe/c.html
   - [S2] 山西晚报（2026-07-27《2026云冈石窟景区暑期全攻略》）: https://www.sxwbs.com/detail/022f67a0c1964afa9d989d020d9d42cf?t=MjAyNi0wNy0yNw==&contentType=1
+  - [S1] 大同市人民政府转云冈研究院: https://www.dt.gov.cn/dt12345/rxdt1/202604/29b73c0aa08148e3baca536eb7166bb9.shtml
+  - [S1] 云冈区文化和旅游局: https://dt.gov.cn/dtszf/zstpwhhdhd/202512/a253744527454c3fa5251853732e5d3d.shtml
 
 ### Sanxingdui Museum 20:00 Release (5 Days Ahead), Open Mondays & Inbound Passport Rules (三星堆博物馆提前5天20:00放票、周一照常开放（仅除夕闭馆）与入境护照通道规则)
 - **ID**: `booking_s1.deyang.sanxingdui-museum` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
@@ -1378,18 +1396,18 @@
   - [S1] 稻城亚丁景区官方网站: https://www.yadingtour.com/
   - [S2] 甘孜州传媒中心（全文刊发稻城亚丁景区管理局2026年11月20日公告）: https://www.ganzitv.com/cms/a/185360212/content
 
-### Guangzhou Chimelong Resort 2027-01-04 Strict Real-Name, Passport & Age-Only Child Ticket Rules (广州长隆旅游度假区（野生动物世界/大马戏等）2027年1月4日起全新实名制与纯年龄核验规则)
+### Guangzhou Chimelong Resort Purchases from 2027-01-04: Strict Real-Name, Passport & Age-Only Child Ticket Rules (广州长隆旅游度假区（野生动物世界/大马戏等）2027年1月4日起新购票适用实名制与纯年龄核验规则)
 - **ID**: `booking_s1.guangzhou.chimelong-resort` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: guangzhou
-- **Summary (EN)**: Per Chimelong Group's Nov 26, 2026 official announcement, major new ticketing rules take effect January 4, 2027 across Guangzhou Chimelong (Safari Park, Paradise, Water Park, Birds Park, and International Circus): (1) Strict 1-ID-1-ticket real-name policy—ID info cannot be edited after submission, capped at 1 ticket per ID per park/theater per day, with foreign visitors using original valid passports or Foreign Permanent Resident IDs; (2) Child/youth eligibility shifts from 'height or age' to AGE ONLY (height no longer applies): parks admit children under 3 free (original child ID required), ages 3–11 child ticket, 12–17 youth ticket; (3) Chimelong International Circus offers NO free infant/child entry—all children under 12 require a child ticket.
-- **Summary (ZH)**: 长隆集团于2026年11月26日发布重大票务公告，自2027年1月4日零时起在广州长隆各主题公园（野生动物世界、欢乐世界、水上乐园、飞鸟乐园）及国际大马戏全面实行全新实名制与纯年龄核验：①一人一票一证，证件提交后不可更改，同日同园/剧院每证限购1张，外籍游客须用有效护照或外国人永久居留身份证购票并携原件核验入园；②儿童/青少年票由「身高或年龄」改为仅核验年龄（不再看身高）：乐园未满3周岁免票（须携儿童本人有效证件原件）、3-11岁儿童票、12-17岁青少年票；③广州长隆国际大马戏剧院不设免票，未满12岁均须购儿童票（官网须知平日参考350元/特定日450元）。
+- **Summary (EN)**: Per Chimelong Group's Nov 26, 2026 official announcement, major new ticketing rules apply to purchases from January 4, 2027 across Guangzhou Chimelong (Safari Park, Paradise, Water Park, Birds Park, and International Circus): (1) Strict 1-ID-1-ticket real-name policy—ID info cannot be edited after submission, capped at 1 ticket per ID per park/theater per day, with foreign visitors using original valid passports or Foreign Permanent Resident IDs; (2) Child/youth eligibility shifts from 'height or age' to AGE ONLY (height no longer applies): parks admit children under 3 free (original child ID required), ages 3–11 child ticket, 12–17 youth ticket; (3) Chimelong International Circus offers NO free infant/child entry—all children under 12 require a child ticket. Tickets, packages and annual passes purchased before January 4, 2027 retain the original age or height criteria. Only purchases from that date use age alone on the day of entry, show or use.
+- **Summary (ZH)**: 长隆集团于2026年11月26日发布重大票务公告，2027年1月4日起购买的广州长隆各主题公园（野生动物世界、欢乐世界、水上乐园、飞鸟乐园）及国际大马戏门票实行全新实名制与纯年龄核验：①一人一票一证，证件提交后不可更改，同日同园/剧院每证限购1张，外籍游客须用有效护照或外国人永久居留身份证购票并携原件核验入园；②儿童/青少年票由「身高或年龄」改为仅核验年龄（不再看身高）：乐园未满3周岁免票（须携儿童本人有效证件原件）、3-11岁儿童票、12-17岁青少年票；③广州长隆国际大马戏剧院不设免票，未满12岁均须购儿童票（票价按场次核实）。2027年1月4日前购买的门票、套票和年卡沿用购买时公布的年龄或身高标准。自该日起购买才仅按入园、观演或使用当日年龄核验。
 - **Actionable steps**:
   - Check live ticket prices, park hours, and circus showtimes on chimelong.com, the '长隆旅游' App/WeChat Mini-Program, or an authorized OTA.
-  - For tickets bought on or after Jan 4, 2027, enter each traveler's exact ID (passport or Foreign Permanent Resident ID for foreign guests) and select child/youth tickets strictly by age on visit day (no height rule); remember the International Circus has no free infant tickets.
+  - For tickets bought on or after Jan 4, 2027, enter each traveler's exact ID (passport or Foreign Permanent Resident ID for foreign guests) and select child/youth tickets strictly by age on visit day (no height rule); remember the International Circus has no free infant tickets. Earlier orders retain the original criteria.
   - Double-check all passport numbers and names before paying, as ID details cannot be modified after submission.
   - Carry original ID documents for every guest—including free children under 3—for verification at the park or theater gates.
 - **Pitfalls / warnings**:
-  - 重大新政红线：2027年1月4日起购买的长隆门票彻底取消身高标准，仅按年龄核验，且免票儿童（3岁以下）亦须出示本人证件原件！
+  - 重大新政红线：2027年1月4日起购买的长隆门票彻底取消身高标准，仅按年龄核验，且免票儿童（3岁以下）亦须出示本人证件原件！ 旧票按原标准核验。
   - 广州长隆国际大马戏剧院不设儿童免票（哪怕怀抱婴儿也须购票），且普通座先到先得不对号、现场音效灯光强烈，带婴幼儿务必谨慎评估。
   - 证件信息提交后不可更改！填错护照号将无法入园，只能依退改政策退单重购。
 - **Sources**:
@@ -1533,8 +1551,8 @@
 ### 28th Harbin Ice & Snow World (2026–2027): CNY 328 Pricing, Batch Pre-Sale, 10:00–22:00 Hours & Foreign Ticketing (哈尔滨冰雪大世界第二十八届（2026-2027冬季）328元票价、分批预售窗口、10:00-22:00营业与外籍购票规则)
 - **ID**: `booking_s1.harbin.ice-and-snow-world` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: harbin
-- **Summary (EN)**: Per December 7 and December 21, 2026 official notices from Heilongjiang Dept. of Culture & Tourism for the 28th Harbin Ice & Snow World: standard adult admission remains CNY 328. Pre-sales opened on Dec 6, 2026 at 09:00 for dated tickets from Dec 24 onward—disproving legacy claims of a fixed 3-day booking window. Daily hours are 10:00–22:00 with last entry at 21:30; lighting times adjust dynamically with sunset (correcting hardcoded '16:00 lights' and unverified '21:00 ticket cutoff'). Authorized channels include official WeChat/Alipay mini-programs plus Ctrip/Trip.com, Meituan, Douyin, Tongcheng, Damai, and Maoyan; foreign visitors can also buy via foreign-currency kiosks on-site with passports.
-- **Summary (ZH)**: 依据黑龙江省文化和旅游厅2026年12月7日及12月21日转发的第二十八届哈尔滨冰雪大世界官方官宣与高频答疑：本届标准成人票维持328元/张，2026年12月6日09:00即已开启12月24日及以后指定日门票预售（彻底推翻旧库“固定提前3天”的错误！）。每日营业时间为 10:00-22:00，21:30停止入园；亮灯时间随日落动态调整（推翻旧库写死“约16:00亮灯”与未证实的“21:00停售”）。官方明确授权微信/支付宝官方商城及携程/Trip、美团、抖音、同程、大麦、猫眼售票；外籍游客凭护照或永居证可通过Trip App（海外）、携程、官方微信号或现场支持外卡/外汇的自助售票机购票。
+- **Summary (EN)**: The 28th Harbin Ice and Snow World opened on December 16, 2026. Standard adult admission costs CNY 328. The presale at 09:00 on December 6 covered visits from December 24 onward. Normal hours are 10:00–22:00, with last entry at 21:30. The New Year’s Eve show runs until 00:40 on January 1, 2027. Check that evening’s admission cutoff separately. International visitors can book abroad via Trip.com or its app, or use valid ID in China through the official mini program, ticket window or kiosk.
+- **Summary (ZH)**: 第28届哈尔滨冰雪大世界于2026年12月16日开园，标准成人票328元。12月6日09:00开启的预售只售12月24日及以后指定日票。通常10:00–22:00开放，21:30停入。跨年演出列至2027年1月1日00:40，晚到请另核当晚入园截止时间。外籍游客可在海外用Trip.com网站或App购票，在中国可凭有效证件使用官方小程序、售票窗口或自助机。
 - **Actionable steps**:
   - Purchase dated tickets (CNY 328 standard adult) via the official '哈尔滨冰雪大世界' WeChat/Alipay mini-programs or authorized platforms (Trip.com is easiest for international travelers overseas; Ctrip, Meituan, Douyin, Tongcheng, Damai, and Maoyan are also authorized).
   - Visitors eligible for free admission must still pre-register under the '购票通道' menu of the '哈尔滨冰雪大世界' official WeChat account and bring supporting original IDs.
@@ -1592,8 +1610,8 @@
 ### Mount Huangshan 2026 Pricing, 3-Day Multi-Entry Rules & Directional Booking (Unverified Drop Time) (黄山风景区2026票价与三日多次入园规则、分方向预约及待核实放票窗口/开放时间)
 - **ID**: `booking_s1.huangshan.scenic-area` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: huangshan
-- **Summary (EN)**: Mount Huangshan requires real-name timed booking by entry gate (South, North, or West Gate) via the official '黄山旅游官方平台' mini-program. Under Huangshan Municipal Government's 2026 pricing policy, peak/regular admission (Jan 21–Dec 19) is CNY 190 (half CNY 95) and winter season (Dec 20–Jan 20) is CNY 150 (half CNY 75); once checked in on Day 1, the ticket permits free re-entry within 3 consecutive days by booking a 'Multi-Entry Ticket' in the mini-program. Claims of a fixed 7-day window and 09:00 daily release lack 2025–2026 official verification (old 2021 Q&A referenced COVID rules), so advance windows, release hours, and current seasonal hours should be confirmed live in the official mini-program.
-- **Summary (ZH)**: 黄山风景区实行实名分时分方向（南大门/北大门/西大门）线上预约，官方主渠道为「黄山旅游官方平台」微信/支付宝小程序。据黄山市人民政府发布的《2025年12月20日至31日及2026年度黄山景区门票、索道票价格政策》，平旺季（1/21-12/19）全票190元/半票95元，冬游期（12/20-次年1/20）全票150元/半票75元；首次预约并检票入园当天起连续3天（含首日）内可于小程序办理「多次进山门票」免费再次入园。针对旧库中「提前1-7天」「每日09:00放票」等说法，因2021年旧问答含防疫语境且未获2025-2026 官方证实，提前天数、放票时刻与当季开闭园时间，请以官方最新公告为准。
+- **Summary (EN)**: The previous Huangshan winter fares covered December 20, 2025 to January 20, 2026 only. Check the official Huangshan tourism platform for prices, release times and hours from December 20, 2026 onward. The earlier guide counted three consecutive days from the first booked and validated entry, including that day. For re-entry, select the gate and book a multiple-entry ticket in the mini program. Confirm that your ticket still qualifies.
+- **Summary (ZH)**: 黄山上一期冬游票价只适用于2025年12月20日至2026年1月20日。2026年12月20日后的价格、放票钟点和开放时间请另查黄山旅游官方平台。上一期指南要求首日预约并成功检票，含首日在内连续三天内再入园时，须在小程序选择进山方向并办理多次进山门票。请核对本次票种是否仍适用。
 - **Actionable steps**:
   - Open the '黄山旅游官方平台' WeChat/Alipay mini-program to check live bookable dates, select your exact entry gate (South/North/West) matching your transfer bus, and book admission plus cableway/shuttle tickets.
   - To use the 3-day multi-entry policy, you MUST scan in on Day 1 to activate it, then reserve '多次进山门票' (Multi-Entry Ticket) in the mini-program for subsequent entries.
@@ -1823,8 +1841,8 @@
 ### Mount Wuyi Free Main Park Admission Real-Name Booking & Independent Jiuqu Stream Bamboo Raft Rules (2027 Renewal Confirm) (武夷山主景区免大门票政策实名预约与九曲溪竹筏独立抢票规则)
 - **ID**: `booking_s1.nanping.mount-wuyi` · **Evidence**: `official_fact` (`S2`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: nanping, wuyishan
-- **Summary (EN)**: Mount Wuyi Scenic Area has offered free main-park admission to domestic and international visitors (confirmed through Dec 31, 2025 by Fujian Release via FJSEN; 2027 continuation requires live verification in the official mini-program). Free entry excludes mandatory sightseeing buses and Jiuqu Stream bamboo rafting, and still requires advance real-name booking via the '中国武夷山' WeChat mini-program. Because neither primary nor secondary official notices confirm a single fixed daily release time or advance window for bamboo raft tickets, those details should be confirmed live on the official channel.
-- **Summary (ZH)**: 武夷山主景区近年持续面向海内外游客实行免首道大门票优惠政策（东南网转福建发布2025-07-03官方通告证实2025全年免大门票，不含观光车与九曲溪竹筏；2026年末及2027年免票政策延续细则须以官方小程序最新公告为准）。免票不等于免预约，游客须提前通过微信小程序「中国武夷山」实名预约0元门票，并单独购买园内观光车及名额极紧俏的九曲溪竹筏漂流票。因官方原文未固定竹筏每日放票时刻与提前天数，请以官方渠道实时核实。
+- **Summary (EN)**: Wuyishan’s main scenic area waived admission during the October 2026 National Day holiday. Check the current scenic area notice for the January 2027 holiday and booking requirements. Earlier waivers excluded the shuttle and Jiuqu Stream bamboo rafting. Check their fares, availability and rafting times separately.
+- **Summary (ZH)**: 武夷山主景区2026年国庆仍实行免首道门票。2027年元旦是否继续、怎样预约，请先看景区当期公告。过去的免票政策不含观光车和九曲溪竹筏，需分别核实当日票价、名额和竹筏场次。
 - **Actionable steps**:
   - Before traveling, open the official '中国武夷山' WeChat mini-program or '武夷山旅游' WeChat account to confirm whether the 0-CNY main park admission policy continues into 2027 and check live opening hours.
   - Always secure your Jiuqu Stream bamboo raft slot first, then book matching main-park admission and sightseeing bus passes.
@@ -1920,22 +1938,24 @@
 ### Shanghai Museum People's Square Branch Full-Venue Paid Exhibition (2026-07-09 to 2027-11-14) Ticketing Rules (上海博物馆人民广场馆 2026-07-09 至 2027-11-14「世界树之巅」全馆收费特展购票规则)
 - **ID**: `booking_s1.shanghai.museum-peoples-square` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: shanghai
-- **Summary (EN)**: Critical Special-Exhibition Rule: From July 9, 2026 to November 14, 2027, Shanghai Museum People's Square Branch hosts ONLY the paid mega-exhibition 'On Top of the World Tree: Ancient Civilizations of the Americas' across floors 1–3, with NO other permanent or free exhibitions on view. ALL visitors must purchase a ticket; the Sept 2025 free walk-in trial does NOT apply during this period. Regular hours are 09:00–17:00 (last entry 16:00), closed Mondays except public holidays (do not confuse with Shanghai Museum East Wing, which is free walk-in and closes Tuesdays). Official ticketing channels listed on reservation.shanghaimuseum.net are the '上海博物馆参观预约' WeChat mini-program and Trip.com.
-- **Summary (ZH)**: 重大档期规则：自2026年7月9日至2027年11月14日，上海博物馆人民广场馆（黄浦区人民大道201号）一至三楼全馆举办「世界树之巅：美洲古代文明大展」，期间不再展出其他常设或临时展览，所有观众均须购票参观，旧版2025年9月起试行的「散客免费免预约入馆」政策在此档期内完全不适用。常规开放时间为09:00-17:00（16:00停止入场），每周一闭馆（国定节假日除外，注意上博东馆为周二闭馆且东馆常设展免预约）。上博官方预约系统首页明确列明线上购票渠道为「上海博物馆参观预约」微信小程序及 Trip.com（携程国际版）。
+- **Summary (EN)**: The People’s Square branch hosts only the World Tree exhibition from July 9, 2026 to November 14, 2027. Buy a ticket unless exempt. Exempt visitors present original ID on site. Day sessions run 09:00–17:00, last entry 15:00. On combined day and evening dates the museum closes at 21:00, last entry 19:00. Closed Mondays except public holidays. Regular tickets for the next calendar month open at noon on the first of each month, subject to capacity. Use the museum WeChat mini-program, Ctrip app or Trip.com for overseas visitors. The venue also has an on-site ticket office.
+- **Summary (ZH)**: 人民广场馆2026年7月9日至2027年11月14日仅展“世界树之巅”。普通观众须购票，符合免票条件者持本人有效证件原件现场核验。日场9:00–17:00，15:00止入。日场连夜场开放至21:00，19:00止入，具体日期看馆方公告。周一闭馆，国定假日除外。正价票每月1日12:00开放下个月场次，售完为止。可用官方微信小程序、携程旅行App，境外观众可用Trip.com。馆方设现场售票处。
 - **Actionable steps**:
   - Confirm which branch you need: Shanghai Museum East Wing (Pudong, closed Tuesdays) hosts the free permanent Chinese art galleries with walk-in passport entry; People's Square Branch (closed Mondays) exclusively hosts the paid Americas mega-exhibition from Jul 9, 2026 to Nov 14, 2027.
-  - Purchase paid exhibition tickets via the official WeChat mini-program '上海博物馆参观预约' or the museum's officially listed international partner Trip.com (both explicitly shown on https://reservation.shanghaimuseum.net/).
-  - Enter exact passport details matching your physical document, and bring your original passport to the South Gate before last entry (16:00).
+  - Regular tickets for the next calendar month open at noon on the first of each month, subject to capacity. Use the museum WeChat mini-program, Ctrip app or Trip.com for overseas visitors. The venue also has an on-site ticket office.
+  - Bring your original ID to the South Gate on Wusheng Road. Last entry is 15:00 for day sessions and 19:00 for combined day and evening sessions.
   - Check Shanghai Museum's official channels or call +86-21-60226699 (09:00–17:00) for current ticket tiers, available dates, and any evening extensions.
 - **Pitfalls / warnings**:
-  - 严禁套用2025年9月「人民广场馆散客免费免预约」旧规则：2026-07-09至2027-11-14全馆仅展收费美洲大展，不买票无法入馆！
+  - 特展期间须购票，免票观众持证件原件核验。每名成人可带两名6周岁及以下免票儿童，残障人士持有效证件可免票。
   - 勿混淆双馆闭馆日：人民广场馆「周一闭馆」，上博东馆「周二闭馆」（国定节假日均除外）。
-  - 官方 预约页明确仅列「上海博物馆参观预约」小程序与 Trip.com（携程国际版），仍须警惕非官方高价黄牛票。
+  - 正价票每月1日12:00开放下个月场次，售完为止。可用官方微信小程序、携程旅行App，境外观众可用Trip.com。馆方设现场售票处。
 - **Sources**:
   - [S1] 上海博物馆官方参观公告与预约页: https://reservation.shanghaimuseum.net/
   - [S1] 上海博物馆官网: https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00004796
   - [S1] 上海市人民政府门户网站（转解放日报）: https://www.shanghai.gov.cn/nw4411/20260129/8c9b423434354a9b8de07fa3a23b9f54.html
   - [S2] 新华网: https://www.news.cn/shuhua/20260709/ff8f56c2cfb0403bb6a51a8afeae8e14/c.html
+  - [S1] 上海博物馆: https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00005037
+  - [S1] 上海博物馆: https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west
 
 ### Suzhou Museum Main Branch Free 7-Day (Incl. Today) Booking, Unverified Drop Time & 90-Day No-Show Ban (苏州博物馆本馆提前7天（含当日）免费实名预约、系统服务时间≠放票时刻与爽约90天限制规则)
 - **ID**: `booking_s1.suzhou.suzhou-museum-main` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
@@ -2112,8 +2132,8 @@
 ### Shaanxi History Museum (Qin-Han Branch) Tuesday Closure, Current Walk-In Free Entry (Incl. 2027 New Year), Passport On-Site Verification & Peak 5-Day 17:30 Rule (陕西历史博物馆秦汉馆周二闭馆、当前常设展免预约（含2027元旦）、外籍护照现场核验与高峰预约切换规则)
 - **ID**: `booking_s1.xian.shaanxi-history-museum-qinhan` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: xian, xianyang
-- **Summary (EN)**: Shaanxi History Museum's Qin-Han Branch (Xixian New Area, near Metro Line 14 Qingong Station) closes on Tuesdays (excluding public holidays), staggered from the Xiaozhai Main Branch's Monday closure. Live Dec 2026 official guides and the Dec 23, 2026 New Year 2027 Holiday Notice confirm permanent exhibitions currently offer FREE walk-in entry with original ID—even during the Jan 1–3, 2027 New Year holiday. Foreign visitors present original passports on-site for staff verification. Winter hours (Nov 15, 2026–Mar 14, 2027) are 09:00–17:30 (last entry 16:30). If mega-peak holidays re-enable timed booking, the official system releases tickets 5 days ahead (excl. today) at 17:30 daily (vs. 17:00 for Main Branch) exclusively via the '陕西历史博物馆' WeChat account—no third-party agents are authorized.
-- **Summary (ZH)**: 陕西历史博物馆秦汉馆（西咸新区秦汉新城兰池三路东段，近地铁14号线秦宫站）与小寨本馆实行错峰闭馆：秦汉馆常规「每周二闭馆」（国家法定节假日除外），而本馆为每周一闭馆。据2026年12月官网导览及2026-12-23《2027年元旦假期开放公告》实时证实：秦汉馆常设展当前实行「凭本人有效证件原件免预约免费入馆」（连2027年1月1日-3日元旦假期亦免预约），外籍旅客持护照原件到场由工作人员现场核实办理入馆；2026-11-15至2027-03-14冬季开放09:00-17:30（16:30停检）。若遇暑期/黄金周等超大客流阶段馆方重新启动线上实名预约，则按官方新系统规则提前5天（不含当日，如10月1日放10月6日）每日17:30在「陕西历史博物馆」官微放票（本馆为17:00），官方严禁第三方代约。
+- **Summary (EN)**: The Qinhan branch of Shaanxi History Museum operates from 09:00 to 17:30 with last entry at 16:30 from November 15, 2026 to March 14, 2027. It closes on Tuesdays, subject to holiday notices. The same hours apply January 1–3, 2027. No reservation is required for the permanent exhibition. Bring original valid ID. Visitors from outside mainland China can present a passport or another accepted document for verification. The VR exhibition costs extra. Check for a new notice if reservations resume.
+- **Summary (ZH)**: 陕西历史博物馆秦汉馆2026年11月15日至2027年3月14日冬季开放时间为09:00–17:30，16:30停检，周二闭馆，节假日看公告。2027年1月1日至3日仍按上述时段开放，常设展凭有效证件原件免预约，非内地观众可持护照等适用证件现场核验。收费VR展另计。若恢复预约，请核对新公告。
 - **Actionable steps**:
   - Plan around staggered closures: visit Qin-Han Branch on Mondays (when Main Branch is closed) and Main Branch on Tuesdays (when Qin-Han is closed). Take Metro Line 14 to Qingong Station (~666m walk).
   - Check sxhm.com/info/announcement.html or the '陕西历史博物馆' WeChat account the day before to confirm walk-in entry remains active (confirmed through the Jan 1–3, 2027 holiday).
@@ -2190,18 +2210,18 @@
   - [S2] 湖南日报·新湖南客户端: https://m.voc.com.cn/xhn/news/202511/30841914.html
   - [S2] 红网湖南频道（转引「文旅湖南」及张家界天门山景区2026年10月通告）: https://hn.rednet.cn/content/646054/56/16359400.html
 
-### Henan Museum Regular 5-Day 17:00 Drop, Extended Evening Rule Discrepancy & Passport Manual-Lane Rules (河南博物院常规日场提前5日17:00放票、延时夜场官方自相冲突披露与外籍护照人工通道规则)
+### Henan Museum: daytime booking, extended slots and staffed passport verification (河南博物院日场提前5天17:00放票、延时场待核与护照人工通道)
 - **ID**: `booking_s1.zhengzhou.henan-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: zhengzhou
-- **Summary (EN)**: Henan Museum provides free permanent galleries with mandatory official-only real-name booking (no authorized third-party agents). Official pages and its May 2024 notice confirm regular daytime tickets open 5 days in advance at 17:00 CST daily, closed Mondays except statutory holidays; foreign passports and PR cards are explicitly supported online, with original passports verified via the manual lane. Resolving the extended evening conflict: while the November 2025 trial notice cited 2 days ahead at 14:00 for 17:00–20:30 evening slots, the current live service page requires SAME-DAY booking and internally cites both 14:00 and 16:00 on the same page. Fixed '2-day evening advance' claims are removed; check official WeChat live before visiting.
-- **Summary (ZH)**: 河南博物院基本陈列免费开放，实行全员官方实名预约（未授权任何第三方平台）。官网服务页及2024年5月公告均100%证实：常规日间门票提前5日于每日17:00放票，每周一闭馆（法定节假日除外）；明确接受护照、外国人永久居留身份证、港澳台通行证与二代身份证五类证件预约，外籍护照观众凭证件原件走人工通道核验入馆。重点裁决延时夜场冲突：2025年11月试行公告写延时时段（17:00-20:30）提前2天每日14:00放票，而现行官网服务页改写为「观众需当天预约」，且同页先后分别出现「每日14时」与「当日下午16:00」两个放票时刻——已撤下“固定夜场提前2天”说法，夜场须以目标日官微实时公告为准。
+- **Summary (EN)**: Henan Museum permanent galleries are free. Regular daytime slots open five days ahead at 17:00. Eligible groups can enter without booking with original documents. Passport holders with reservations use the staffed lane with the original passport. The service page lists extended entry from 16:00 to 19:30, closing at 20:30. It calls for same-day booking but mentions both 14:00 and 16:00. The earlier trial notice listed 14:00 two days ahead. Check the official booking page for the date concerned.
+- **Summary (ZH)**: 河南博物院基本陈列免费。常规日场提前5天每日17:00放票，部分优待群体可持证件原件免预约。护照预约者须持原件走人工通道。服务页列16:00–19:30延时段，19:30停检，20:30闭馆。服务页写当天预约，但同时列14:00和16:00，旧试行公告则写提前两天14:00。实际以当日官方预约页为准。
 - **Actionable steps**:
   - [Regular Daytime Slots] Book 5 days ahead at 17:00 CST via the official '河南博物院' WeChat account/mini-program, selecting Passport as ID type for the 09:00–12:00 or 12:00–16:00 slots.
-  - [Extended Evening Slots] Do not rely on outdated '2 days ahead at 14:00' advice—check the official '河南博物院' WeChat live to verify whether trial evening hours are still active and whether same-day evening tickets drop at 14:00 or 16:00.
+  - Check the official booking page for same-day extended slots. The service page mentions 14:00 and 16:00. The earlier trial notice listed 14:00 two days ahead.
   - Avoid repeated cancellations: 3 cancellations within 7 consecutive days trigger a 60-day booking ban.
   - On your visit day, bring your original passport to 8 Nongye Rd, Zhengzhou, and enter via the manual verification lane during your reserved slot (hotline: 0371-65393166 / 65393188, Tue–Sun 09:00–17:00).
 - **Pitfalls / warnings**:
-  - 【官网内部冲突警示】河南博物院官网现行服务页写延长时段“需当天预约”，且前段写14:00放票、后段写等待预约当日16:00延时门票，而2025-11-28试行公告又写“提前2天14:00”；切勿将固定夜场提前2天当作保证。
+  - 延时段以当日预约页面为准。服务页写当天预约，提及14:00及16:00，旧试行公告为提前两天14:00。
   - 取消限制极严：连续7天内累计取消预约3次将导致60天内无法预约门票。
   - 官方严正声明未授权任何第三方平台、旅行社或个人代售门票及捆绑收费项目。
 - **Sources**:
@@ -2226,18 +2246,18 @@
 - **Sources**:
   - [S2] 浙江在线·嵊泗新闻网（全文转引普陀山管委会公告）: https://ssnews.zjol.com.cn/ssnews/system/2023/03/27/034123460.shtml
 
-### Zhuhai Chimelong International Ocean Resort (Ocean Kingdom & Spaceship) 2027-01-04 Ticketing Rules (珠海横琴长隆国际海洋度假区（海洋王国/飞船乐园）2027年1月4日起新实名制与纯年龄核验规则)
+### Zhuhai Chimelong International Ocean Resort (Ocean Kingdom & Spaceship) Purchases from 2027-01-04: Ticketing Rules (珠海横琴长隆国际海洋度假区（海洋王国/飞船乐园）2027年1月4日起新购票适用实名制与纯年龄核验规则)
 - **ID**: `booking_s1.zhuhai.chimelong-ocean-kingdom` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: zhuhai
-- **Summary (EN)**: Zhuhai Hengqin Chimelong International Ocean Resort comprises Chimelong Ocean Kingdom, Chimelong Spaceship (separately ticketed or via multi-park/hotel packages), Chimelong Show, and Kaka Theater. Under the Nov 26, 2026 official announcement effective January 4, 2027, strict 1-ID-1-ticket real-name verification applies (non-editable after submission; max 1 ticket per ID per park/theater per day; foreign guests must book and enter with original valid passports or Foreign Permanent Resident IDs). Child/youth eligibility shifts to AGE ONLY (no height rule): parks admit under-3s free with original ID, 3–11 child ticket, 12–17 youth ticket; theaters (Chimelong Show / Kaka Theater) have NO free child tickets.
-- **Summary (ZH)**: 横琴长隆国际海洋度假区由长隆海洋王国、长隆飞船乐园（独立分园售票或购双园/酒店套票）及长隆秀、长隆卡卡剧场组成，毗邻澳门横琴口岸。依据官网2026年11月26日公告，自2027年1月4日零时起全面实施全新实名制与纯年龄核验：一人一票一证，证件提交后不可更改，同日同园/剧院每证限购1张，外籍旅客须以有效护照或外国人永久居留身份证购票并携原件核验入园；儿童免票（乐园未满3周岁，须携证件原件）、儿童票（3-11岁）及青少年票（12-17岁）全面取消身高标准，仅按游园当日年龄核验；长隆秀与卡卡剧场不设免票。
+- **Summary (EN)**: Zhuhai Hengqin Chimelong International Ocean Resort comprises Chimelong Ocean Kingdom, Chimelong Spaceship (separately ticketed or via multi-park/hotel packages), Chimelong Show, and Kaka Theater. Under the Nov 26, 2026 official announcement for purchases from January 4, 2027, strict 1-ID-1-ticket real-name verification applies (non-editable after submission; max 1 ticket per ID per park/theater per day; foreign guests must book and enter with original valid passports or Foreign Permanent Resident IDs). Child/youth eligibility shifts to AGE ONLY (no height rule): parks admit under-3s free with original ID, 3–11 child ticket, 12–17 youth ticket; theaters (Chimelong Show / Kaka Theater) have NO free child tickets. Tickets, packages and annual passes purchased before January 4, 2027 retain the original age or height criteria. Only purchases from that date use age alone on the day of entry, show or use.
+- **Summary (ZH)**: 横琴长隆国际海洋度假区由长隆海洋王国、长隆飞船乐园（独立分园售票或购双园/酒店套票）及长隆秀、长隆卡卡剧场组成，毗邻澳门横琴口岸。依据官网2026年11月26日公告，2027年1月4日起购买的产品执行新实名制与纯年龄核验：一人一票一证，证件提交后不可更改，同日同园/剧院每证限购1张，外籍旅客须以有效护照或外国人永久居留身份证购票并携原件核验入园；儿童免票（乐园未满3周岁，须携证件原件）、儿童票（3-11岁）及青少年票（12-17岁）全面取消身高标准，仅按游园当日年龄核验；长隆秀与卡卡剧场不设免票。2027年1月4日前购买的门票、套票和年卡沿用购买时公布的年龄或身高标准。自该日起购买才仅按入园、观演或使用当日年龄核验。
 - **Actionable steps**:
   - Distinguish between Chimelong Ocean Kingdom and Chimelong Spaceship (two separate parks) and select single-park, multi-day, or official hotel packages via chimelong.com, '长隆旅游' App/Mini-Program, or authorized OTAs.
-  - For purchases on or after Jan 4, 2027, enter each guest's exact passport/ID details (non-editable) and select child/youth tickets strictly by age on visit day.
+  - For purchases on or after Jan 4, 2027, enter each guest's exact passport/ID details (non-editable) and select child/youth tickets strictly by age on visit day. Earlier orders retain the original criteria.
   - If staying at official resort hotels (Penguin, Spaceship, Hengqin Bay, or Circus Hotel), confirm current early-entry access minutes and dedicated lanes at check-in.
   - Carry original ID documents for every visitor—including free children under 3—at park and theater entrances.
 - **Pitfalls / warnings**:
-  - 2027年1月4日起购买的横琴长隆门票全面取消身高核验、仅认年龄，且3岁以下免票儿童入园须出示儿童本人有效证件原件！
+  - 2027年1月4日起购买的横琴长隆门票全面取消身高核验、仅认年龄，且3岁以下免票儿童入园须出示儿童本人有效证件原件！ 旧票按原标准核验。
   - 海洋王国与飞船乐园门票不通用，长隆秀与卡卡剧场亦须单独购票且剧院不设儿童免票。
   - 实名证件提交后不可修改，跨境从港澳经横琴口岸入境的旅客务必确保下单证件与随身携带的原件完全一致。
 - **Sources**:
@@ -2366,19 +2386,20 @@
   - [S1] 中国国家博物馆: https://www.chnmuseum.cn/cg/
   - [S1] 中国国家博物馆: https://en.chnmuseum.cn/visit_692/admission_695/202508/t20250807_272333.html
 
-### Where to collect a bag checked at the Forbidden City (故宫带箱到午门，离开时到哪儿取？)
-- **ID**: `cdx_a.booking_rules.palace-bag-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
+### Where to leave and collect a suitcase at the Palace Museum (故宫行李箱在哪里寄存和领取？)
+- **ID**: `cdx_a.booking_rules.palace-bag-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-28
 - **Cities**: beijing
-- **Summary (EN)**: Suitcases cannot go inside. For bags accepted after screening for gate-to-gate transfer, drop off at Wumen and collect at Shenwumen on the north side.
-- **Summary (ZH)**: 行李箱不能带进故宫。符合寄存条件、经安检收存并办理转运的行李，在午门交存，到北面的神武门领取。
+- **Summary (EN)**: Suitcases cannot enter the Palace Museum. Leave eligible baggage free of charge at the Visitor Service Center on the west side of Duanmen Square. Confirm the pickup point and claim slip at drop-off. Collection points are east of the square outside Shenwumen and north of the square outside Donghuamen.
+- **Summary (ZH)**: 行李箱不能带进故宫。符合标准的行李在端门广场西侧观众服务中心免费寄存。取件点在神武门外广场东侧或东华门外广场北侧，交存时请核对取件凭证和领取点。
 - **Actionable steps**:
-  - Ask at Wumen if staff can accept your case. Keep valuables with you and confirm the collection gate.
-  - For a transferred bag head to Shenwumen. If at Donghuamen, ask staff before leaving.
+  - Check your bag at the Visitor Service Center west of Duanmen Square. Keep the claim slip.
+  - Confirm the pickup point and collect before closing that day. Collection hours are 09:30–17:10 in April–October and 09:30–16:40 in November–March.
 - **Pitfalls / warnings**:
-  - 东华门可还语音导览器，不能据此认定能取转运行李。
+  - 青少页列午门至神武门，通用参观须知另列端门及两个领取点，办理时核对凭证。
 - **Sources**:
   - [S1] 故宫博物院: https://www.dpm.org.cn/singles_detail/259832.html
   - [S1] 故宫博物院青少网站: https://young.dpm.org.cn/node/123
+  - [S1] 故宫博物院: https://www.dpm.org.cn/singles_detail/259831.html
 
 ### At Donghuamen or Xihuamen? Walk to the Meridian Gate (故宫走到东华门或西华门，怎么去午门？)
 - **ID**: `cdx_a.booking_rules.palace-moat-route` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
@@ -2637,8 +2658,8 @@
 ### Can the China Great Wall Museum fill up without reservations? (中国长城博物馆免预约，到了会不会满？)
 - **ID**: `cdx_a10.booking_rules.great-wall-trial` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: beijing
-- **Summary (EN)**: Under trial arrangements from 24 October 2026, free walk-in admission ends at 4,000 visitors per day. Visitors with valid documents other than a mainland resident ID must register their identity.
-- **Summary (ZH)**: 2026年10月24日起的试运行安排为免费免预约，每日4000人，满额即止。持居民身份证以外的有效证件者须登记身份信息。
+- **Summary (EN)**: The China Great Wall Museum’s trial arrangements from 24 October 2026 provide free admission without booking, capped at 4,000 per day. Visitors aged 14 or under must be accompanied by an adult. Those with valid ID other than a mainland resident ID must register their details.
+- **Summary (ZH)**: 中国长城博物馆2026年10月24日起试运行安排为免费免预约，每日限4000人，满额即止。14岁及以下须成年人陪同。持居民身份证以外的有效证件须登记身份信息。
 - **Actionable steps**:
   - Verify the trial is still in effect. Regular Tuesdays are closed except statutory holidays.
   - Carry valid ID. Visitors aged 14 or younger need an adult. Choose another day if full.
@@ -2702,8 +2723,8 @@
 ### Does free public guiding at Hong Kong Museum of Art guarantee a place? (香港艺术馆免费公众导赏，到了就能参加吗？)
 - **ID**: `cdx_a10.booking_rules.hk-art-tour` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: hongkong
-- **Summary (EN)**: Free tours usually take walk-ins in arrival order, normally up to 30. Register outside the gallery 30 minutes before the tour and collect the device 10 minutes before.
-- **Summary (ZH)**: 个人公众导赏通常免预约、先到先得，常规名额30。展厅外集合点提前30分钟领筹，提前10分钟领设备。
+- **Summary (EN)**: Free public tours at Hong Kong Museum of Art normally have 30 places on a first-come basis. Collect a token outside the gallery 30 minutes before the tour and the device 10 minutes before. The Conversing Colours exhibition lists 20 places. Arriving 10 minutes early does not reserve a place.
+- **Summary (ZH)**: 香港艺术馆免费公众导赏通常30人，先到先得。提前30分钟在展厅外领筹，提前10分钟领设备。个别特展只列20名，提前10分钟到场不保证有位。
 - **Actionable steps**:
   - Check gallery admission, language and the day’s schedule.
   - Collect a token and device outside the gallery. Check exceptions for special exhibitions.
@@ -3435,18 +3456,59 @@
 - **Sources**:
   - [S1] 武夷山国家公园管理局: https://wysgjgy.fj.gov.cn/aqxz/ykaq/
 
+### Wudang Museum — Admission with a passport (武当博物馆｜身份证入馆和外国护照)
+- **ID**: `cdx_a233.booking_rules.museum-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wudangshan
+- **Summary (EN)**: Hubei’s tourism authority describes entry to Wudang Museum without advance booking by scanning a Chinese ID card. If you have a foreign passport, ask about manual checks and required documents before leaving.
+- **Summary (ZH)**: 湖北文旅厅介绍武当博物馆无需提前预约，列明刷身份证入馆。持外国护照请先向馆方询问是否有人工核验及需要什么证件。
+- **Actionable steps**:
+  - Hubei’s tourism authority describes entry to Wudang Museum without advance booking by scanning a Chinese ID card.
+  - If you have a foreign passport, ask about manual checks and required documents before leaving.
+- **Pitfalls / warnings**:
+  - 此说明仅涉及武当博物馆，不能外推护照可刷或武当山景区免约。
+- **Sources**:
+  - [S1] 湖北省文化和旅游厅: https://wlt.hubei.gov.cn/bmdt/mtjj/202607/t20260708_5972752.shtml
+
+### Shiyan Municipal Museum — A museum stop from Shiyan East (十堰市博物馆｜到十堰东站后临时看展)
+- **ID**: `cdx_a233.booking_rules.shiyan-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wudangshan
+- **Summary (EN)**: Shiyan Municipal Museum is approximately 10 km by road from Shiyan East. The provincial guide lists no advance booking. If you want to see the Eastern Zhou jade-handled iron sword, confirm the display and admission hours and allow for the return trip.
+- **Summary (ZH)**: 十堰市博物馆距十堰东站约10公里车程，湖北文旅介绍列无需预约。如想看东周玉柄铁剑，先查当日展陈及入场时间，预留返站交通。
+- **Actionable steps**:
+  - Shiyan Municipal Museum is approximately 10 km by road from Shiyan East. The provincial guide lists no advance booking.
+  - If you want to see the Eastern Zhou jade-handled iron sword, confirm the display and admission hours and allow for the return trip.
+- **Pitfalls / warnings**:
+  - 仅限十堰市博物馆，不保证展品现时在展或免证件核验。
+- **Sources**:
+  - [S1] 湖北省文化和旅游厅: https://wlt.hubei.gov.cn/bmdt/mtjj/202607/t20260708_5972752.shtml
+
+### Wulong Palace and Wudang Museum — Original site or museum collection? (武当山五龙宫与武当博物馆｜玉雕真武坐像的原址和馆藏)
+- **ID**: `cdx_a233.booking_rules.zhenwu-location` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: wudangshan
+- **Summary (EN)**: The Hubei guide features the seated jade Zhenwu figure under Wudang Museum. It was moved down the mountain from Huayang Rock at Wulong Palace in 1987. If that object is your main reason for visiting, ask the museum whether it is on display before choosing a route.
+- **Summary (ZH)**: 湖北文旅厅介绍把玉雕真武坐像列在武当博物馆项下。原址是五龙宫华阳岩，1987年已迁至山下。若只为看这件文物，先向武当博物馆核是否正在展出，再安排当天路线。
+- **Actionable steps**:
+  - The Hubei guide features the seated jade Zhenwu figure under Wudang Museum. It was moved down the mountain from Huayang Rock at Wulong Palace in 1987.
+  - If that object is your main reason for visiting, ask the museum whether it is on display before choosing a route.
+- **Pitfalls / warnings**:
+  - 只说明所列文物及原址，未核常设展位置及当天借展情况。
+- **Sources**:
+  - [S1] 湖北省文化和旅游厅: https://wlt.hubei.gov.cn/bmdt/mtjj/202607/t20260708_5972752.shtml
+
 ### Separate Bell and Drum Tower tickets in Beijing (北京钟楼和鼓楼有单楼票吗？)
 - **ID**: `cdx_a24.booking_rules.bell-combo` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: beijing
-- **Summary (EN)**: Beijing lists CNY 10 for the Bell Tower, 20 for the Drum Tower and 30 for both. Check the selected towers on the 北京钟鼓楼 WeChat account.
-- **Summary (ZH)**: 北京市英文网列钟楼单票10元、鼓楼单票20元，两楼联票30元。用北京钟鼓楼公众号核对要登的楼和票种。
+- **Summary (EN)**: The city’s November 2026 guide lists CNY 15 for the Bell Tower, CNY 20 for the Drum Tower and CNY 30 for a combined full-price ticket. Pick the Bell Tower ticket for that tower alone or the combined ticket for both. Confirm the price for your date on the 北京钟鼓楼 WeChat account.
+- **Summary (ZH)**: 北京市政府2026年11月的中轴线游览资料列钟楼全价单票15元、鼓楼20元、两楼联票30元。只登钟楼选钟楼单票，两楼都登可选联票。出行前在“北京钟鼓楼”公众号核对当天票种和价格。
 - **Actionable steps**:
-  - Beijing lists CNY 10 for the Bell Tower, 20 for the Drum Tower and 30 for both.
-  - Check the selected towers on the 北京钟鼓楼 WeChat account.
+  - Choose the tower or towers for each traveler.
+  - Confirm the ticket type, price and entry time for your date on the 北京钟鼓楼 WeChat account.
 - **Pitfalls / warnings**:
-  - 单楼票不可推断覆盖另一楼。
+  - 一张单楼票不能推断可以登另一座楼。
+  - 票价以当期官方售票页为准。
 - **Sources**:
-  - [S1] 北京市人民政府英文网: https://english.beijing.gov.cn/travellinginbeijing/events/202607/t20260728_4794062.html
+  - [S1] 北京市人民政府英文网: https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938357.html
+  - [S1] 北京市人民政府韩文网: https://korean.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261116_4947965.html
 
 ### Tsingtao Beer Museum renovation and street shops (青岛啤酒博物馆冬季改造与馆外店铺)
 - **ID**: `cdx_a24.booking_rules.brewery-works` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
@@ -3590,6 +3652,241 @@
   - 自动退票时间不等于到账时间。
 - **Sources**:
   - [S1] 北京市政府（北京发布）: https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html
+
+### Dazhong Temple Ancient Bell Museum — Guardian accompaniment for minors (大钟寺古钟博物馆｜免预约不等于未成年人可单独入馆)
+- **ID**: `cdx_a242.booking_rules.bell-minors` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The Ancient Bell Museum lists visits without booking, but minors must be accompanied by a guardian. The free category covers Chinese citizens under 18 and the listed Hong Kong, Macao and Taiwan residents and foreign permanent residents with valid proof.
+- **Summary (ZH)**: 大钟寺古钟博物馆参观须知列无需预约，未成年人必须有监护人陪同。未满18岁的中国公民及列明的港澳台居民、获永久居留权外国人凭有效证件核免费资格。
+- **Actionable steps**:
+  - The Ancient Bell Museum lists visits without booking, but minors must be accompanied by a guardian.
+  - The free category covers Chinese citizens under 18 and the listed Hong Kong, Macao and Taiwan residents and foreign permanent residents with valid proof.
+- **Pitfalls / warnings**:
+  - 不认定普通外国护照可免票或成人朋友自动满足监护条件。
+- **Sources**:
+  - [S1] 北京市文物局: https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1729028/1729037/1729027/743736573/index.html
+
+### Gulangyu Gallery of the Palace Museum — Age or height for a free ticket (鼓浪屿故宫文物馆｜年龄与身高按任一条件核)
+- **ID**: `cdx_a242.booking_rules.gulangyu-child-ticket` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xiamen
+- **Summary (EN)**: The Gulangyu gallery lists free tickets for children aged six or younger or measuring 1.2 m or less. Either condition qualifies. Take valid identification to the ticket window to obtain the free ticket. Check document acceptance before going.
+- **Summary (ZH)**: 鼓浪屿故宫文物馆列6周岁及以下或身高1.2米及以下儿童免费，两者满足一项即可。请带有效身份证明到售票窗口换免费票。证件能否核验请在出发前询问。
+- **Actionable steps**:
+  - The Gulangyu gallery lists free tickets for children aged six or younger or measuring 1.2 m or less. Either condition qualifies.
+  - Take valid identification to the ticket window to obtain the free ticket. Check document acceptance before going.
+- **Pitfalls / warnings**:
+  - 仅限厦门鼓浪屿故宫文物馆，未证免预约或免换票，也不适用北京故宫。
+- **Sources**:
+  - [S1] 鼓浪屿故宫文物馆: https://www.gggly.org.cn/index/visit.html
+
+### Lao Niu Children’s Discovery Museum — A free infant ticket still needs a reservation (中国儿童中心老牛儿童探索馆｜婴儿免费仍要预约)
+- **ID**: `cdx_a242.booking_rules.infant-reservation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The Lao Niu Children’s Discovery Museum lists free admission for babies under eight months, with a real-name reservation still required. The museum does not sell adult-only or child-only tickets or sell on site. Book the family visit through its official WeChat account.
+- **Summary (ZH)**: 老牛儿童探索馆的购票说明列8个月以下婴儿免费入馆，仍须实名预约。场馆不单售成人或儿童票，现场不售票。通过馆方公众号为同行亲子办理。
+- **Actionable steps**:
+  - The Lao Niu Children’s Discovery Museum lists free admission for babies under eight months, with a real-name reservation still required.
+  - The museum does not sell adult-only or child-only tickets or sell on site. Book the family visit through its official WeChat account.
+- **Pitfalls / warnings**:
+  - 仅限该馆，未确认外籍婴儿具体证件操作或当期余票。
+- **Sources**:
+  - [S1] 中国儿童中心: https://www.ccc.org.cn/col/col64/index.html
+
+### Paid museums under the Beijing Municipal Cultural Heritage Bureau — Senior admission for permanent residents (北京市文物局局属收费博物馆｜外籍永久居留者是否列入)
+- **ID**: `cdx_a243.booking_rules.beijing-museum-senior` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The Beijing Municipal Cultural Heritage Bureau includes foreign permanent residents and Hong Kong, Macao and Taiwan residents in free admission from age 60 at its paid museums. Confirm that the museum belongs to the bureau and ask which documents it requires. Ordinary passport holders should check separately.
+- **Summary (ZH)**: 北京市文物局对局属收费馆的通知列60岁及以上老人免费，明确包括取得永久居留权的外国人及港澳台居民。先核所去博物馆是否局属及其实际证件要求，普通外国护照持有人另问。
+- **Actionable steps**:
+  - The Beijing Municipal Cultural Heritage Bureau includes foreign permanent residents and Hong Kong, Macao and Taiwan residents in free admission from age 60 at its paid museums.
+  - Confirm that the museum belongs to the bureau and ask which documents it requires. Ordinary passport holders should check separately.
+- **Pitfalls / warnings**:
+  - 限北京市文物局局属收费馆，未证所有北京景点或免预约。
+- **Sources**:
+  - [S1] 北京市文物局: https://wwj.beijing.gov.cn/bjww/362690/2024zcwj/436472018/index.html
+
+### Fuzhou Panda World — Free senior tickets and booking (福州熊猫世界｜优待票还要预约吗)
+- **ID**: `cdx_a243.booking_rules.fuzhou-senior-ticket` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: fuzhou
+- **Summary (EN)**: Fuzhou Panda World’s opening guide lists a zero-price ticket for visitors aged 65 or over, but booking is still required. Visitors who book online with a passport are directed to the ticket window for a paper ticket. Check foreign passport eligibility for the senior category before booking.
+- **Summary (ZH)**: 福州熊猫世界开园介绍列65岁及以上优待票为0元，但也要预约。线上购票后使用护照的游客须到窗口换纸票。先核外国护照能否办理该优待票。
+- **Actionable steps**:
+  - Fuzhou Panda World’s opening guide lists a zero-price ticket for visitors aged 65 or over, but booking is still required.
+  - Visitors who book online with a passport are directed to the ticket window for a paper ticket. Check foreign passport eligibility for the senior category before booking.
+- **Pitfalls / warnings**:
+  - 2026年1月开园介绍未明确外籍长者优待资格，未确认当期余票。
+- **Sources**:
+  - [S1] 福州市仓山区人民政府: https://www.fzcangshan.gov.cn/xjwz/xxgk/zcjd/hygq/202601/t20260115_5271399.htm
+
+### Guangzhou Overseas Chinese Museum — Priority entry and accompaniment (广州华侨博物馆｜长者优先通道与陪同要求)
+- **ID**: `cdx_a243.booking_rules.guangzhou-priority` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Guangzhou Overseas Chinese Museum is free to visit. Visitors over 65 may receive priority entry with identification. The museum separately requires older visitors to be accompanied by family or friends. Ask how a foreign passport will be checked.
+- **Summary (ZH)**: 广州华侨博物馆免费开放，65岁以上老年人凭证件优先入馆。馆方另要求老年人由亲友陪同。持外国护照时请问具体核验方式。
+- **Actionable steps**:
+  - Guangzhou Overseas Chinese Museum is free to visit. Visitors over 65 may receive priority entry with identification.
+  - The museum separately requires older visitors to be accompanied by family or friends. Ask how a foreign passport will be checked.
+- **Pitfalls / warnings**:
+  - 优先入馆不等同免陪同，未明确所有证件可用。
+- **Sources**:
+  - [S1] 广州华侨博物馆: https://www.gzhqbwg.org.cn/list/24.html
+
+### Municipal attractions in Shenzhen — Senior entry documents (深圳市政府投资景区｜外地长者凭什么证件免票)
+- **ID**: `cdx_a243.booking_rules.shenzhen-senior-scenic` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Shenzhen lists free access to municipal government-funded attractions for seniors aged 60 or more, including Hong Kong, Macao and Taiwan residents, with the specified ID or residence permit. If you have only a foreign passport, ask the attraction about eligibility. Privately funded sites set their own policies.
+- **Summary (ZH)**: 深圳市民政局答复列年满60岁长者含港澳台居民，凭本人身份证或港澳台居民居住证免费进入市政府投资景区。只有外国护照时先向景区核实能否优惠。社会投资景区自行制定政策。
+- **Actionable steps**:
+  - Shenzhen lists free access to municipal government-funded attractions for seniors aged 60 or more, including Hong Kong, Macao and Taiwan residents, with the specified ID or residence permit.
+  - If you have only a foreign passport, ask the attraction about eligibility. Privately funded sites set their own policies.
+- **Pitfalls / warnings**:
+  - 不把外国护照或外地居住史视为所列证件，不适用于公交。
+- **Sources**:
+  - [S1] 深圳市民政局: https://mzj.sz.gov.cn/gkmlpt/content/12/12573/post_12573057.html?jump=true
+
+### Capacity and talks at Bachu Museum (巴楚博物馆免费入场与讲解排队)
+- **ID**: `cdx_a28.booking_rules.bachu-slot` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kashgar
+- **Summary (EN)**: Admission is free with a limit of 300 visitors per hour. Groups of 20 or more should book at least two days ahead. Weekday talks are listed for noon and 17:00 subject to group schedules.
+- **Summary (ZH)**: 免费参观但每小时最多接待300人，二十人起的团体至少提前两天预约。工作日统一讲解列12时和17时，需避开团队接待冲突。
+- **Actionable steps**:
+  - Admission is free with a limit of 300 visitors per hour. Groups of 20 or more should book at least two days ahead.
+  - Weekday talks are listed for noon and 17:00 subject to group schedules.
+- **Pitfalls / warnings**:
+  - 不保证当日讲解或免排队。
+- **Sources**:
+  - [S1] 巴楚县文化体育广播电视和旅游局: https://www.bachu.gov.cn/bcx/c115740/202505/27a9f37ae8f94c4a90f09228c9c87ddd.shtml
+
+### Ten visitors at Bortala Museum (博州博物馆十人团队入馆)
+- **ID**: `cdx_a28.booking_rules.bortala-group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: bozhou
+- **Summary (EN)**: Groups of ten or more can visit without booking if they do not need a guide. For a tour call at least a day ahead with the group name, size, date, time and contact name and number. Bookings are unavailable on Mondays.
+- **Summary (ZH)**: 十人及以上团队不需讲解时可直接参观。需讲解至少提前一天电话预约，报团体名称、人数、日期、具体时间和联系人姓名及电话。周一不受理预约。
+- **Actionable steps**:
+  - Visit directly during opening hours if no guide is needed.
+  - For a tour call during opening hours Tuesday to Sunday at least a day early with group and contact details.
+- **Pitfalls / warnings**:
+  - 每日讲解名额有限。
+- **Sources**:
+  - [S1] 博尔塔拉蒙古自治州人民政府: https://www.xjboz.gov.cn/xjboz/c125981/202508/07cac52c69f44d318882200f8da5cbd9.shtml
+
+### Passport entry at Bortala Museum (博州博物馆护照散客)
+- **ID**: `cdx_a28.booking_rules.bortala-pass` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: bozhou
+- **Summary (EN)**: Individuals and parties under ten can present valid passports at security without a phone booking. Admission and booking are free. Children under 14 need an adult.
+- **Summary (ZH)**: 个人及不足十人的同行小组免电话预约，凭有效护照安检入馆。入馆及预约均免费，未满14岁须成人陪同。
+- **Actionable steps**:
+  - Individuals and parties under ten can present valid passports at security without a phone booking.
+  - Admission and booking are free. Children under 14 need an adult.
+- **Pitfalls / warnings**:
+  - 不保证外语讲解。
+- **Sources**:
+  - [S1] 博尔塔拉蒙古自治州人民政府: https://www.xjboz.gov.cn/xjboz/c125981/202508/07cac52c69f44d318882200f8da5cbd9.shtml
+
+### Group tours at Shanghai Civil Affairs Museum (上海民政博物馆团体讲解)
+- **ID**: `cdx_a28.booking_rules.civil-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Groups of ten or more should call three days ahead for a dedicated tour. Free public talks start at 10:00 and 14:00.
+- **Summary (ZH)**: 十人起需要专门讲解须提前三天电话预约。定时公益讲解列10时和14时，可免费跟听。
+- **Actionable steps**:
+  - Groups of ten or more should call three days ahead for a dedicated tour.
+  - Free public talks start at 10:00 and 14:00.
+- **Pitfalls / warnings**:
+  - 不保证临时组团有专人接待。
+- **Sources**:
+  - [S1] 上海市民政局: https://mzj.sh.gov.cn/MZ_zhuzhan23_0-2-8/20260909/b8fffa939c9f46feac170f070671d293.html
+
+### A walk-in visit to Shanghai Civil Affairs Museum (上海民政博物馆临时到访)
+- **ID**: `cdx_a28.booking_rules.civil-walk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Walk in without booking Tuesday to Sunday before the 15:30 entry cutoff. Wait for staff instructions if the museum reaches capacity.
+- **Summary (ZH)**: 散客免预约，周二至周日15:30停止入馆。遇瞬时峰值需等现场分流。
+- **Actionable steps**:
+  - Walk in without booking Tuesday to Sunday before the 15:30 entry cutoff.
+  - Wait for staff instructions if the museum reaches capacity.
+- **Pitfalls / warnings**:
+  - 国定节假日另核，护照核验方式未知。
+- **Sources**:
+  - [S1] 上海市民政局: https://mzj.sh.gov.cn/MZ_zhuzhan23_0-2-8/20260909/b8fffa939c9f46feac170f070671d293.html
+
+### Passport questions for the jewellery exhibition at Shanghai Museum East (上博东馆环宇璀璨展持护照怎么确认？)
+- **ID**: `cdx_a28.booking_rules.jewels-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The city lists free entry without booking with a Chinese ID through 5 May 2027. With a passport alone, ask the East venue to confirm the entry procedure.
+- **Summary (ZH)**: 文旅局列环宇璀璨展免费，凭身份证免预约，展期至2027年5月5日。只有护照时先向东馆核实证件和核验入口。
+- **Actionable steps**:
+  - The city lists free entry without booking with a Chinese ID through 5 May 2027.
+  - With a passport alone, ask the East venue to confirm the entry procedure.
+- **Pitfalls / warnings**:
+  - 本公告未确认护照等同身份证。
+- **Sources**:
+  - [S1] 上海市文化和旅游局: https://whlyj.sh.gov.cn/wbzx/20261124/d15429cdb77449bf838b475de4e84061.html
+
+### Visiting the Xishuangbanna Ethnic Museum (西双版纳州民族博物馆个人与团体)
+- **ID**: `cdx_a28.booking_rules.jinghong-walk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xishuangbanna
+- **Summary (EN)**: Entry is free. Individuals can walk in and groups should call ahead. On regular opening days last entry is 16:30 and closing is 17:00.
+- **Summary (ZH)**: 免费开放，个人免预约，团队提前电话预约。普通开放日16:30停止入馆，17:00闭馆。
+- **Actionable steps**:
+  - Entry is free. Individuals can walk in and groups should call ahead.
+  - On regular opening days last entry is 16:30 and closing is 17:00.
+- **Pitfalls / warnings**:
+  - 团队人数门槛未列。
+- **Sources**:
+  - [S1] 西双版纳州文化和旅游局: https://www.xsbn.gov.cn/lfw/fdzdgknr/ggwhfw/ggwhfwjg/520002397.html
+
+### Saturday evening at Nanshan Museum (深圳南山博物馆周六晚到)
+- **ID**: `cdx_a28.booking_rules.nanshan-night` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: The main museum on Nanshan Avenue lists walk-in Saturday hours from 18:00 to 21:00 with last entry at 20:30. Follow crowd controls when galleries fill up.
+- **Summary (ZH)**: 南山大道主馆个人免预约，周六夜间18至21时开放，20:30停止入场。展厅拥挤时按现场限流安排等候。
+- **Actionable steps**:
+  - The main museum on Nanshan Avenue lists walk-in Saturday hours from 18:00 to 21:00 with last entry at 20:30.
+  - Follow crowd controls when galleries fill up.
+- **Pitfalls / warnings**:
+  - 不适用于天后博物馆或特殊闭馆。
+- **Sources**:
+  - [S1] 深圳市南山区人民政府: https://www.szns.gov.cn/mlns/whns/whcg/content/post_12588499.html
+
+### Holiday exceptions at Yinqueshan (银雀山汉墓竹简博物馆假期预约例外)
+- **ID**: `cdx_a28.booking_rules.slips-holiday` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: linyi
+- **Summary (EN)**: Linyi’s 2026 National Day notice lists the Yinqueshan Han Tomb Bamboo Slips Museum as open from 09:00 to 17:00, with last admission at 16:00. The 2021 trial notice listed free entry. Check the current holiday admission and booking rules before visiting.
+- **Summary (ZH)**: 临沂市文旅局2026年国庆安排列银雀山汉墓竹简博物馆9:00至17:00，16:00止入。2021年试运行公告列免费参观，不能据此判断现在是否须预约。请在出发前核实当年假期收费及入馆手续。
+- **Actionable steps**:
+  - Check the museum’s current National Day hours and whether booking is required.
+  - Prepare the documents confirmed by the museum.
+- **Pitfalls / warnings**:
+  - 旧试运行公告不证明当前预约及收费规则。
+- **Sources**:
+  - [S1] 临沂市文化和旅游局: https://wgxj.linyi.gov.cn/info/1322/75047.htm
+  - [S1] 临沂市文化和旅游局: https://wgxj.linyi.gov.cn/info/1005/45341.htm
+
+### Walk-in groups at Suzhou Bay Museum (苏州湾博物馆团队临时参观)
+- **ID**: `cdx_a28.booking_rules.suzhou-bay` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Named advance booking ended on 31 May 2024. Individuals and groups can proceed to gate security.
+- **Summary (ZH)**: 自2024年5月31日起取消实名制预约。个人和团队均可直接过闸机安检。
+- **Actionable steps**:
+  - Named advance booking ended on 31 May 2024.
+  - Individuals and groups can proceed to gate security.
+- **Pitfalls / warnings**:
+  - 特展与护照核验未说明。
+- **Sources**:
+  - [S1] 吴江区文体广电和旅游局: https://www.wujiang.gov.cn/zgwj/rdwdwhjy/202410/41adbf887f0341dbb2c647ddcee95f85.shtml
+
+### On-site registration in Tianhe (广州天河区博物馆现场登记)
+- **ID**: `cdx_a28.booking_rules.tianhe-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Admission is free without advance booking or a ticket. Register your details on site. Go to the temporary gallery on floor three at 8 Huicai North Road.
+- **Summary (ZH)**: 天河区博物馆免费，免提前预约及购票，现场登记个人信息。前往汇彩北路8号文化艺术中心三楼临展厅。
+- **Actionable steps**:
+  - Admission is free without advance booking or a ticket. Register your details on site.
+  - Go to the temporary gallery on floor three at 8 Huicai North Road.
+- **Pitfalls / warnings**:
+  - 未列护照登记或手机号要求。
+- **Sources**:
+  - [S1] 广州市天河区文化广电旅游体育局: https://www.thnet.gov.cn/thqzdlyxxgkzl/wh/bwggwgk/gwgk/content/post_9715692.html
 
 ### Passport ticketing for Baodingshan starts at Dazu Visitor Center (大足宝顶山用护照买票，先去游客中心)
 - **ID**: `cdx_a3.booking_rules.dazu-baodingshan-passport` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
@@ -3827,6 +4124,891 @@
   - [S1] 厦门轮渡有限公司: https://xmferry.com/xwzx/zxgg/32338.htm
   - [S1] 厦门轮渡有限公司: https://xmferry.com/wybm/wshlk/wlgpp/index.htm
 
+### Midday break at Zhengzhou Bojin Calligraphy and Painting Museum (郑州博金书画艺术博物馆 午间到馆)
+- **ID**: `cdx_a31.booking_rules.bojin-break` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: Tuesday to Sunday hours are 09:00–12:00 and 14:00–17:30. Wait for afternoon opening if arriving over lunch.
+- **Summary (ZH)**: 周二至周日上午9至12时、下午14至17:30开放。午间抵达请等下午开馆，另查当日通知。
+- **Actionable steps**:
+  - Tuesday to Sunday hours are 09:00–12:00 and 14:00–17:30.
+  - Wait for afternoon opening if arriving over lunch.
+- **Pitfalls / warnings**:
+  - 未公布末场或再入条件。
+- **Sources**:
+  - [S1] 郑州市文物局: https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml
+
+### Last admission at Suzhou Science Museum (苏州科技馆 下午最后入馆时间)
+- **ID**: `cdx_a31.booking_rules.cutoff` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: From July 2026 regular Wednesday to Sunday hours are 09:00–17:00 with last entry at 16:00. Monday and Tuesday are closed. Check holiday notices.
+- **Summary (ZH)**: 2026年7月起普通周三至周日9至17时开放，16时停止入馆。周一周二闭馆，法定假期查特别通知。
+- **Actionable steps**:
+  - From July 2026 regular Wednesday to Sunday hours are 09:00–17:00 with last entry at 16:00.
+  - Monday and Tuesday are closed. Check holiday notices.
+- **Pitfalls / warnings**:
+  - 不推断末场电影时间。
+- **Sources**:
+  - [S1] 苏州市人民政府: https://www.suzhou.gov.cn/szsrmzf/mszx/202603/1a1b15bad3b5442f91eb21ea5e0fbc49.shtml
+
+### Buying without a local mobile at Suzhou Science Museum (苏州科技馆 没本地手机号如何购票)
+- **ID**: `cdx_a31.booking_rules.desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: For offline purchases bring valid ID to the ticket window. Only a small allocation is reserved for walk-ups.
+- **Summary (ZH)**: 不熟悉线上预约可持有效证件到线下售票窗口。窗口仅预留少量票，售完即止。
+- **Actionable steps**:
+  - For offline purchases bring valid ID to the ticket window.
+  - Only a small allocation is reserved for walk-ups.
+- **Pitfalls / warnings**:
+  - 未明确护照或境外号码兼容。
+- **Sources**:
+  - [S1] 苏州市人民政府: https://www.suzhou.gov.cn/szsrmzf/mszx/202603/1a1b15bad3b5442f91eb21ea5e0fbc49.shtml
+
+### Overseas group access at Zhengzhou Museum (郑州博物馆 海外团队通道)
+- **ID**: `cdx_a31.booking_rules.foreign-group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: The city’s 2024 response lists Zhengzhou Museum as accepting overseas group reservations. It lists a dedicated group lane. Confirm the meeting point for your day.
+- **Summary (ZH)**: 2024年郑州文物局答复郑州博物馆为开放海外团队预约的场馆之一。该答复列有团队专属通道，出发前请馆方确认当天集合点。
+- **Actionable steps**:
+  - The city lists Zhengzhou Museum as accepting overseas group reservations.
+  - It lists a dedicated group lane. Confirm the meeting point for your day.
+- **Pitfalls / warnings**:
+  - 2024年答复未列具体门号或外语讲解。
+- **Sources**:
+  - [S1] 郑州市文物局: https://public.zhengzhou.gov.cn/D1102X/8806959.jhtml
+
+### Reading room registration at Jilin Gazetteer Library (吉林省方志馆 查阅登记)
+- **ID**: `cdx_a31.booking_rules.gazetteer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changchun
+- **Summary (EN)**: Reading is free with on-site registration using valid ID. Last entry on working days is 15:30. Weekends and public holidays are closed.
+- **Summary (ZH)**: 免费查阅，携有效身份证件现场登记。工作日15:30停止入馆，周末及法定节假日闭馆。
+- **Actionable steps**:
+  - Reading is free with on-site registration using valid ID.
+  - Last entry on working days is 15:30. Weekends and public holidays are closed.
+- **Pitfalls / warnings**:
+  - 护照及本地号码要求未列。
+- **Sources**:
+  - [S1] 吉林省地方志编纂委员会: https://dfz.jl.gov.cn/fzg/202508/t20250829_9312951.html
+
+### Walk-in admission at Zhengzhou Zhanshi Hakka Culture Museum (郑州瞻世客家文化博物馆 现场散客参观)
+- **ID**: `cdx_a31.booking_rules.hakka-free` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: The city lists free walk-in admission north of Fuhua’s west entrance. Ordinary Mondays are closed. Check public holidays separately.
+- **Summary (ZH)**: 市文物局列免费免预约，按福华大厦西门北侧找馆。普通周一闭馆，法定节假日另核。
+- **Actionable steps**:
+  - The city lists free walk-in admission north of Fuhua’s west entrance.
+  - Ordinary Mondays are closed. Check public holidays separately.
+- **Pitfalls / warnings**:
+  - 未明确护照登记与团队规则。
+- **Sources**:
+  - [S1] 郑州市文物局: https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml
+
+### Booked without physical ID at Suzhou Science Museum (苏州科技馆 已约但没带实体证件)
+- **ID**: `cdx_a31.booking_rules.manual` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Booked visitors normally use their registered ID. Without the physical document take the booking details to the staffed lane.
+- **Summary (ZH)**: 已预约者通常持实名有效证件入馆。未带实体证件可凭预约信息走人工通道。
+- **Actionable steps**:
+  - Booked visitors normally use their registered ID.
+  - Without the physical document take the booking details to the staffed lane.
+- **Pitfalls / warnings**:
+  - 不能替代预约或证明截图获准。
+- **Sources**:
+  - [S1] 苏州市人民政府: https://www.suzhou.gov.cn/szsrmzf/mszx/202603/1a1b15bad3b5442f91eb21ea5e0fbc49.shtml
+
+### Group and individual entrances at Zhengzhou Shang Dynasty Capital Site Museum (郑州商代都城遗址博物院 海外团队与散客入口)
+- **ID**: `cdx_a31.booking_rules.shang-group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: The city’s 2024 response lists this museum for overseas group reservations. The group used the regular visitor lane under this guidance. Check your confirmation.
+- **Summary (ZH)**: 2024年郑州文物局答复该馆可接受海外游客团队预约。当时与散客共用通道，按预约确认核实现场入口。
+- **Actionable steps**:
+  - The city lists this museum for overseas group reservations.
+  - The group used the regular visitor lane under this guidance. Check your confirmation.
+- **Pitfalls / warnings**:
+  - 不能套用郑州博物馆专门通道。
+- **Sources**:
+  - [S1] 郑州市文物局: https://public.zhengzhou.gov.cn/D1102X/8806959.jhtml
+
+### Last entry and walking time at Zhengzhou Silk Road Culture Museum (郑州市丝路文化博物馆 最后入场与步行时间)
+- **ID**: `cdx_a31.booking_rules.silk-last` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: Tuesday to Sunday last entry is 16:00 and closing is 16:30. Allow about 15 minutes for the 900 m walk from Yaozhuang exit B.
+- **Summary (ZH)**: 普通周二至周日16时停止入馆，16:30闭馆。姚庄站B口步行约900米，预留约15分钟。
+- **Actionable steps**:
+  - Tuesday to Sunday last entry is 16:00 and closing is 16:30.
+  - Allow about 15 minutes for the 900 m walk from Yaozhuang exit B.
+- **Pitfalls / warnings**:
+  - 步行时间为参考。
+- **Sources**:
+  - [S1] 郑州市文物局: https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml
+
+### Metro access to entrance three at Suzhou Science Museum (苏州科技馆 从地铁到三号口)
+- **ID**: `cdx_a31.booking_rules.station` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Walk from Shizishan Station exit 8 to museum entrance 3. Use exit 7 for a meeting at entrance 1.
+- **Summary (ZH)**: 从狮子山站8号口步行前往科技馆3号口。若约在1号口则从7号口出站。
+- **Actionable steps**:
+  - Walk from Shizishan Station exit 8 to museum entrance 3.
+  - Use exit 7 for a meeting at entrance 1.
+- **Pitfalls / warnings**:
+  - 不保证指定门当日开放。
+- **Sources**:
+  - [S1] 苏州市人民政府: https://www.suzhou.gov.cn/szsrmzf/mszx/202603/1a1b15bad3b5442f91eb21ea5e0fbc49.shtml
+
+### Last entry for woodworking displays at Zhengzhou Hardwood Culture Museum (郑州红木文化博物馆 木作展最后入场)
+- **ID**: `cdx_a31.booking_rules.wood-last` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: Tuesday to Sunday last entry is 17:00 and closing is 17:30. At Bolan Zhongxin use exit G for line 3 or F for line 6.
+- **Summary (ZH)**: 普通周二至周日17时停止入馆，17:30闭馆。博览中心站3号线走G口，6号线走F口。
+- **Actionable steps**:
+  - Tuesday to Sunday last entry is 17:00 and closing is 17:30.
+  - At Bolan Zhongxin use exit G for line 3 or F for line 6.
+- **Pitfalls / warnings**:
+  - 不保证体验项目同一截止时间。
+- **Sources**:
+  - [S1] 郑州市文物局: https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml
+
+### Booking near closing at Zhengzhou Museum (郑州博物馆 临近闭馆还能预约吗)
+- **ID**: `cdx_a31.booking_rules.zhengzhou-cutoff` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: At 9 Wenhan Street bookings stop at 15:50 and entry at 16:00. Closing is 17:00. Ordinary Tuesdays are closed.
+- **Summary (ZH)**: 文翰街9号馆15:50停止预约，16时停止入馆。17时闭馆，普通周二闭馆。
+- **Actionable steps**:
+  - At 9 Wenhan Street bookings stop at 15:50 and entry at 16:00.
+  - Closing is 17:00. Ordinary Tuesdays are closed.
+- **Pitfalls / warnings**:
+  - 不保证当日有余票。
+- **Sources**:
+  - [S1] 郑州市文物局: https://wwj.zhengzhou.gov.cn/mtgz/10028139.jhtml
+
+### New Year closures and talks at Beijing Public Transport Museum (北京公交馆 元旦闭馆及讲解)
+- **ID**: `cdx_a32.booking_rules.bus-days` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
+- **Cities**: beijing
+- **Summary (EN)**: Beijing Public Transport Museum closes on 1 and 2 January 2027. On 3 January it opens 09:00–11:30 and 13:00–16:00, with last admission at 11:00 and 15:30. Public tours start at 09:30 and 13:30.
+- **Summary (ZH)**: 北京公交馆2027年1月1日、2日闭馆。1月3日9:00至11:30、13:00至16:00开放，11:00和15:30停止入馆；公众讲解9:30和13:30。
+- **Actionable steps**:
+  - Closed on 1 and 2 January 2027, open on 3 January.
+  - Public tours are listed for 09:30 and 13:30 on the open day.
+- **Pitfalls / warnings**:
+  - 不保证外语服务。
+- **Sources**:
+  - [S1] 北京公交集团: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261225_5016670.html
+
+### Last day of the exhibition at Suzhou Creek Industrial Heritage Gallery (苏州河工业文明展示馆 何以中国展末日)
+- **ID**: `cdx_a32.booking_rules.creek-final` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
+- **Cities**: shanghai
+- **Summary (EN)**: The exhibition ends on 3 January 2027 with last entry at 16:00. Closed Mondays. Visit 2690 Guangfu West Road.
+- **Summary (ZH)**: 何以中国展期至2027年1月3日，16时停止入场。周一闭馆，前往光复西路2690号。
+- **Actionable steps**:
+  - The exhibition ends on 3 January 2027 with last entry at 16:00.
+  - Closed Mondays. Visit 2690 Guangfu West Road.
+- **Pitfalls / warnings**:
+  - 不推断特展延长。
+- **Sources**:
+  - [S1] 上海市普陀区人民政府: https://www.shpt.gov.cn/bm-ms/20261210/975087.html
+
+### Branch capacity notices at Datong Museum (大同市博物馆分馆临时限流)
+- **ID**: `cdx_a32.booking_rules.datong-branch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: datong
+- **Summary (EN)**: Listed branches including Liang Sicheng Memorial and Northern Dynasties Museum check ID without advance booking. Notices appear at 70% of daily capacity, with restrictions as needed.
+- **Summary (ZH)**: 梁思成纪念馆和北朝博物馆等列明的分馆免预约，现场核有效证件。达当日最大承载量七成时发提示，必要时限流。
+- **Actionable steps**:
+  - Listed branches including Liang Sicheng Memorial and Northern Dynasties Museum check ID without advance booking.
+  - Notices appear at 70% of daily capacity, with restrictions as needed.
+- **Pitfalls / warnings**:
+  - 总馆仍须预约。
+- **Sources**:
+  - [S1] 大同市博物馆: https://www.pingcheng.gov.cn/pcqrmzfz/zfrxzcwj/202408/3b1efe27fc824d9990110e56d995da05.shtml
+
+### Missed reservations at Datong Museum (大同市博物馆总馆 失约累计规则)
+- **ID**: `cdx_a32.booking_rules.datong-no-show` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: datong
+- **Summary (EN)**: Eight missed bookings without timely cancellation in 30 days trigger a restriction on that account. The booking block lasts 180 days. Cancel promptly if unable to attend.
+- **Summary (ZH)**: 同账号30天内八次预约未到且未按时退票，触发限制。系统限制预约180天，不能前往时及时退票。
+- **Actionable steps**:
+  - Eight missed bookings without timely cancellation in 30 days trigger a restriction on that account.
+  - The booking block lasts 180 days. Cancel promptly if unable to attend.
+- **Pitfalls / warnings**:
+  - 不推断具体退票截止时间。
+- **Sources**:
+  - [S1] 大同市博物馆: https://www.pingcheng.gov.cn/pcqrmzfz/zfrxzcwj/202408/3b1efe27fc824d9990110e56d995da05.shtml
+
+### Lunar New Year visits at Fireboat Alexander Grantham Exhibition Gallery (葛量洪号灭火轮展览馆 春节前后开放)
+- **ID**: `cdx_a32.booking_rules.fireboat-holiday` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: Lunar New Year’s Eve hours are 10:00–17:00. Days one and two are closed. Ordinary Tuesdays are closed except public holidays.
+- **Summary (ZH)**: 农历除夕10时至17时开放，初一初二闭馆。普通周二休馆，公众假期除外。
+- **Actionable steps**:
+  - Lunar New Year’s Eve hours are 10:00–17:00. Days one and two are closed.
+  - Ordinary Tuesdays are closed except public holidays.
+- **Pitfalls / warnings**:
+  - 另查当日临时公告。
+- **Sources**:
+  - [S1] 香港历史博物馆: https://hk.history.museum/en/web/mh/about-us/fireboat-alexander-grantham-exhibition-gallery.html
+
+### Group cancellations at Beijing Planetarium (北京天文馆 团队取消预约)
+- **ID**: `cdx_a32.booking_rules.group-no-show` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Cancel group visits by phone at least one day in advance. Three missed bookings lead to a 90-day block.
+- **Summary (ZH)**: 团体取消须至少提前一天电话告知。累计爽约三次，90天内无法预约。
+- **Actionable steps**:
+  - Cancel group visits by phone at least one day in advance.
+  - Three missed bookings lead to a 90-day block.
+- **Pitfalls / warnings**:
+  - 不套用个人剧场退票。
+- **Sources**:
+  - [S1] 北京天文馆: https://www.bjp.org.cn/xwzx/gndt/4028c1369dd5b6c5019dd807c1260019.shtml
+
+### Cancelling group tours at Bortala Museum (博州博物馆 讲解取消与人数变化)
+- **ID**: `cdx_a32.booking_rules.guide-cancel` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: bozhou
+- **Summary (EN)**: Call ahead to cancel a guided visit. Report changes greater than 10% ahead to avoid access problems.
+- **Summary (ZH)**: 取消讲解请提前电话告知。人数增减超过10%也应提前说明，以免影响入馆。
+- **Actionable steps**:
+  - Call ahead to cancel a guided visit.
+  - Report changes greater than 10% ahead to avoid access problems.
+- **Pitfalls / warnings**:
+  - 未列罚期或具体时限。
+- **Sources**:
+  - [S1] 博尔塔拉蒙古自治州人民政府: https://www.xjboz.gov.cn/xjboz/c125981/202508/07cac52c69f44d318882200f8da5cbd9.shtml
+
+### Monday exceptions and booking at Han Meilin Art Museum (北京韩美林艺术馆 周一例外及免费预约)
+- **ID**: `cdx_a32.booking_rules.han-week` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Ordinary Mondays are closed except statutory holidays. Last entry is 16:30. Reserve a free visit in the museum’s WeChat mini app.
+- **Summary (ZH)**: 平时周一闭馆，法定节假日除外，16:30停止入馆。免费参观需在北京韩美林艺术馆小程序个人预约。
+- **Actionable steps**:
+  - Ordinary Mondays are closed except statutory holidays. Last entry is 16:30.
+  - Reserve a free visit in the museum’s WeChat mini app.
+- **Pitfalls / warnings**:
+  - 以特殊公告为准。
+- **Sources**:
+  - [S1] 文旅北京: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261225_5017696.html
+
+### Tuesday holiday exception at Beijing Ancient Observatory (古观象台 周二与节日例外)
+- **ID**: `cdx_a32.booking_rules.observatory-week` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The observatory closes on ordinary Tuesdays except statutory holidays. Regular hours are 09:00–16:30 with last entry at 16:00.
+- **Summary (ZH)**: 古观象台普通周二闭馆，国家法定节假日除外。通常9时至16:30开放，16时停止入馆。
+- **Actionable steps**:
+  - The observatory closes on ordinary Tuesdays except statutory holidays.
+  - Regular hours are 09:00–16:30 with last entry at 16:00.
+- **Pitfalls / warnings**:
+  - 节日另核时段。
+- **Sources**:
+  - [S1] 北京天文馆: https://www.bjp.org.cn/xwzx/gndt/4028c1369dd5b6c5019dd807c1260019.shtml
+
+### New Year opening days at Beijing Planning Exhibition Hall (北京市规划展览馆 元旦开放日)
+- **ID**: `cdx_a32.booking_rules.plan-days` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
+- **Cities**: beijing
+- **Summary (EN)**: The hall opens normally from 1 to 3 January 2027. All three days from Friday to Sunday are included. Confirm hours separately.
+- **Summary (ZH)**: 2027年1月1日至3日正常开放。周五至周日均在公告内，具体时段另查。
+- **Actionable steps**:
+  - The hall opens normally from 1 to 3 January 2027.
+  - All three days from Friday to Sunday are included. Confirm hours separately.
+- **Pitfalls / warnings**:
+  - 公告未列预约或夜场。
+- **Sources**:
+  - [S1] 北京市规划展览馆: https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202612/t20261228_5023479.html
+
+### Monday festival exceptions at Tianhou Museum (天后博物馆 周一民俗例外)
+- **ID**: `cdx_a32.booking_rules.tianhou-week` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Monday closures exclude major statutory holidays, folk festivals and lunar days one, fifteen and sixteen. Days one and fifteen list 08:00–16:00. Check special notices.
+- **Summary (ZH)**: 赤湾天后博物馆周一闭馆，重大法定节假日、传统民俗节庆及初一、十五、十六除外。初一及十五列8时至16时，特殊情况另查。
+- **Actionable steps**:
+  - Monday closures exclude major statutory holidays, folk festivals and lunar days one, fifteen and sixteen.
+  - Days one and fifteen list 08:00–16:00. Check special notices.
+- **Pitfalls / warnings**:
+  - 不套用南山主馆夜间时段。
+- **Sources**:
+  - [S1] 深圳市南山区人民政府: https://www.szns.gov.cn/mlns/whns/whcg/content/post_12588499.html
+
+### Weekend and holiday closures at Zhenghong Museum (正弘博物馆 周末与节假日)
+- **ID**: `cdx_a32.booking_rules.zhenghong-week` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: zhengzhou
+- **Summary (EN)**: Ordinary Tuesday through Saturday hours are 09:00–16:00. Public holidays are closed and Sundays fall outside the schedule.
+- **Summary (ZH)**: 普通周二至周六9至16时开放。节假日闭馆，周日也不在开放日内。
+- **Actionable steps**:
+  - Ordinary Tuesday through Saturday hours are 09:00–16:00.
+  - Public holidays are closed and Sundays fall outside the schedule.
+- **Pitfalls / warnings**:
+  - 不推断节假日补开。
+- **Sources**:
+  - [S1] 郑州市文物局: https://wwj.zhengzhou.gov.cn/mtgz/10028160.jhtml
+
+### First Monday maintenance at Suzhou Eye (苏州之眼 首个周一检修)
+- **ID**: `cdx_a33.booking_rules.eye-check` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Ordinary Mondays start at 13:00. First Monday maintenance delays opening to 16:00. Last checks are at 21:30. Holidays shift the schedule to a working day. Check weather.
+- **Summary (ZH)**: 普通周一13时开，首个周一月检改为16时开。21:30停止检票，法定假期顺延至工作日，天气另核。
+- **Actionable steps**:
+  - Ordinary Mondays start at 13:00. First Monday maintenance delays opening to 16:00.
+  - Last checks are at 21:30. Holidays shift the schedule to a working day. Check weather.
+- **Pitfalls / warnings**:
+  - 不保证实际运行。
+- **Sources**:
+  - [S1] 苏州市旅游咨询中心: https://wglj.suzhou.gov.cn/szwhgdhlyj/yexi/202609/851d044558eb438d8b3ab48c86259c55.shtml
+
+### Child fares on the Ferris wheel at Suzhou Eye (苏州之眼 摩天轮儿童票)
+- **ID**: `cdx_a33.booking_rules.eye-child` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: suzhou
+- **Summary (EN)**: Under 1.1 m is free. The concession covers 1.1 through 1.4 m inclusive. A paying adult with full legal capacity must accompany a child on a concession ticket.
+- **Summary (ZH)**: 不足1.1米儿童免票，1.1至1.4米含两端适用优待票。优待儿童须由具完全民事行为能力的成人购票陪同。
+- **Actionable steps**:
+  - Under 1.1 m is free. The concession covers 1.1 through 1.4 m inclusive.
+  - A paying adult with full legal capacity must accompany a child on a concession ticket.
+- **Pitfalls / warnings**:
+  - 未列按年龄替代身高。
+- **Sources**:
+  - [S1] 苏州市旅游咨询中心: https://wglj.suzhou.gov.cn/szwhgdhlyj/yexi/202609/851d044558eb438d8b3ab48c86259c55.shtml
+
+### Age and height for children at Fairy Lake Botanical Garden (仙湖植物园 儿童年龄与身高)
+- **ID**: `cdx_a33.booking_rules.fairy-child` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Children aged six or under or up to 1.2 m tall enter free. If both limits are exceeded, check half-price admission for ages over six through 18.
+- **Summary (ZH)**: 六周岁及以下或身高1.2米及以下儿童免门票。两项都超出时，超过六至十八岁含上限可查半票。
+- **Actionable steps**:
+  - Children aged six or under or up to 1.2 m tall enter free.
+  - If both limits are exceeded, check half-price admission for ages over six through 18.
+- **Pitfalls / warnings**:
+  - 不推断免接驳车费。
+- **Sources**:
+  - [S1] 深圳市城市管理和综合执法局: https://cgj.sz.gov.cn/xsmh/xhzwy/index.html
+
+### Evening access and shuttle at Fairy Lake Botanical Garden (仙湖植物园 晚间入园与接驳)
+- **ID**: `cdx_a33.booking_rules.fairy-night` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: The garden is free from 18:00 to 21:30. The Hongfa Temple shuttle runs only from 07:00 to 18:00. Check walking routes and destination hours if arriving later.
+- **Summary (ZH)**: 园区18时至21:30免费开放，弘法寺穿梭巴士服务时段仅7至18时。晚到先查可步行路线及目的地开放状态。
+- **Actionable steps**:
+  - The garden is free from 18:00 to 21:30. The Hongfa Temple shuttle runs only from 07:00 to 18:00.
+  - Check walking routes and destination hours if arriving later.
+- **Pitfalls / warnings**:
+  - 不承诺寺院开放。
+- **Sources**:
+  - [S1] 深圳市城市管理和综合执法局: https://cgj.sz.gov.cn/xsmh/xhzwy/index.html
+
+### Weekend parking at Fairy Lake Botanical Garden (仙湖植物园 周末停车预约)
+- **ID**: `cdx_a33.booking_rules.fairy-parking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Parking outside the main gate requires booking on weekends and holidays, unlike ordinary weekdays. Check the garden or Beautiful Shenzhen WeChat account. Private vehicles cannot enter the park.
+- **Summary (ZH)**: 正门外簕杜鹃停车场普通工作日无需预约，周末和法定节假日须预约成功。通过仙湖植物园或美丽深圳公众号核对，园区禁止社会车辆入内。
+- **Actionable steps**:
+  - Parking outside the main gate requires booking on weekends and holidays, unlike ordinary weekdays.
+  - Check the garden or Beautiful Shenzhen WeChat account. Private vehicles cannot enter the park.
+- **Pitfalls / warnings**:
+  - 门票不代替车位预约。
+- **Sources**:
+  - [S1] 深圳市城市管理和综合执法局: https://cgj.sz.gov.cn/xsmh/xhzwy/index.html
+
+### Daytime child admission at Baotu Spring (趵突泉园区 白天儿童免票)
+- **ID**: `cdx_a33.booking_rules.spring-height` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: From 07:00 to 18:00 children aged six or under or up to 1.4 m tall enter free. Either criterion qualifies. Check accepted documents for age verification.
+- **Summary (ZH)**: 日间7至18时，六周岁及以下或身高1.4米及以下儿童免票。有一项达标即可，凭年龄时先确认可用证件。
+- **Actionable steps**:
+  - From 07:00 to 18:00 children aged six or under or up to 1.4 m tall enter free.
+  - Either criterion qualifies. Check accepted documents for age verification.
+- **Pitfalls / warnings**:
+  - 夜间优惠和护照核验未确认。
+- **Sources**:
+  - [S1] 济南文旅发展集团: https://www.jinan.gov.cn/col/col118356/art/2026/art_bc70d88c2d7146ad96ce26ac1ddc52de.html
+
+### Student ticket evidence at Baotu Spring (趵突泉园区 未成年人学生票证件)
+- **ID**: `cdx_a33.booking_rules.spring-student` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: Minors over six through age 18 may buy student tickets during the day. Listed documents include mainland ID, relevant travel permits or student ID. Ask about passport-only use.
+- **Summary (ZH)**: 日间超过六岁至十八岁含上限的未成年人可买学生票。列居民身份证、港澳或台湾通行证或学生证，护照单独使用需先核实。
+- **Actionable steps**:
+  - Minors over six through age 18 may buy student tickets during the day.
+  - Listed documents include mainland ID, relevant travel permits or student ID. Ask about passport-only use.
+- **Pitfalls / warnings**:
+  - 身高免票另核。
+- **Sources**:
+  - [S1] 济南文旅发展集团: https://www.jinan.gov.cn/col/col118356/art/2026/art_bc70d88c2d7146ad96ce26ac1ddc52de.html
+
+### Circus in the walking zone at Jinan Wildlife World (济南野生动物世界 步行区马戏表演)
+- **ID**: `cdx_a33.booking_rules.zoo-circus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: The walking zone’s ecological theatre hosts a 35-minute show included with admission. Weekend times are 11:00, 13:30 and 15:00. Check major holidays on site.
+- **Summary (ZH)**: 生态表演场在步行区，持门票可免费观赏，约35分钟。周末列11时、13:30及15时，重大节假日现场确认。
+- **Actionable steps**:
+  - The walking zone’s ecological theatre hosts a 35-minute show included with admission.
+  - Weekend times are 11:00, 13:30 and 15:00. Check major holidays on site.
+- **Pitfalls / warnings**:
+  - 不保证座位。
+- **Sources**:
+  - [S1] 济南文旅发展集团: https://www.jinan.gov.cn/col/col118356/art/2026/art_65358279ab1b4a4b92b29ee7d0e4c117.html
+
+### Driving through the safari at Jinan Wildlife World (济南野生动物世界 自驾与乘车区)
+- **ID**: `cdx_a33.booking_rules.zoo-drive` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: The self-drive entrance is 500 m south of the east gate. Buy vehicle and visitor tickets. The safari zone requires a vehicle. Follow local stopping instructions.
+- **Summary (ZH)**: 自驾入口在东门往南500米，须另购自驾车票及游客门票。乘车区限乘车游览，按现场指引停靠。
+- **Actionable steps**:
+  - The self-drive entrance is 500 m south of the east gate. Buy vehicle and visitor tickets.
+  - The safari zone requires a vehicle. Follow local stopping instructions.
+- **Pitfalls / warnings**:
+  - 不允许自行下车。
+- **Sources**:
+  - [S1] 济南文旅发展集团: https://www.jinan.gov.cn/col/col118356/art/2026/art_65358279ab1b4a4b92b29ee7d0e4c117.html
+
+### Off-season arrival at Jinan Wildlife World (济南野生动物世界 淡季晚到)
+- **ID**: `cdx_a33.booking_rules.zoo-time` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: On off-season weekdays ticketing and entry stop at 15:30 and the train stops at 16:15. Weekends have 16:00 and 16:45 cutoffs. Confirm the season locally.
+- **Summary (ZH)**: 淡季工作日15:30停止售检票，16:15小火车停运。周末两项分别为16时和16:45，现场确认季别。
+- **Actionable steps**:
+  - On off-season weekdays ticketing and entry stop at 15:30 and the train stops at 16:15.
+  - Weekends have 16:00 and 16:45 cutoffs. Confirm the season locally.
+- **Pitfalls / warnings**:
+  - 不推算末班发车时间。
+- **Sources**:
+  - [S1] 济南文旅发展集团: https://www.jinan.gov.cn/col/col118356/art/2026/art_65358279ab1b4a4b92b29ee7d0e4c117.html
+
+### Children on the safari train at Jinan Wildlife World (济南野生动物世界 小火车儿童人数与身高边界)
+- **ID**: `cdx_a33.booking_rules.zoo-train` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: One eligible child may ride with each ticket buyer. Pay for additional children. The page gives both exclusive and inclusive limits at 1.4 m. Check at the gate.
+- **Summary (ZH)**: 购票者可随票带一名符合身高条件的儿童，超出人数另购票。同页同时写1.4米以下和含1.4米，正好1.4米请现场核实。
+- **Actionable steps**:
+  - One eligible child may ride with each ticket buyer. Pay for additional children.
+  - The page gives both exclusive and inclusive limits at 1.4 m. Check at the gate.
+- **Pitfalls / warnings**:
+  - 免票成人另购车票。
+- **Sources**:
+  - [S1] 济南文旅发展集团: https://www.jinan.gov.cn/col/col118356/art/2026/art_65358279ab1b4a4b92b29ee7d0e4c117.html
+
+### Walking-zone shuttle at Jinan Wildlife World (济南野生动物世界 步行区观光车)
+- **ID**: `cdx_a33.booking_rules.zoo-walk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: Walk or buy a separate shuttle ticket in the walking zone. Children up to 1.2 m ride free. Above 1.2 through 1.4 m costs CNY 20.
+- **Summary (ZH)**: 步行区可步行或另买观光车票。1.2米及以下儿童免费，超过1.2至1.4米含上限为20元。
+- **Actionable steps**:
+  - Walk or buy a separate shuttle ticket in the walking zone.
+  - Children up to 1.2 m ride free. Above 1.2 through 1.4 m costs CNY 20.
+- **Pitfalls / warnings**:
+  - 仅步行区观光车。
+- **Sources**:
+  - [S1] 济南文旅发展集团: https://www.jinan.gov.cn/col/col118356/art/2026/art_65358279ab1b4a4b92b29ee7d0e4c117.html
+
+### Two boat sections at Dragon Palace (龙宫风景名胜区 两段船票)
+- **ID**: `cdx_a36.booking_rules.dragon-boat` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: anshun
+- **Summary (EN)**: The provincial schedule lists CNY 35 for the first section, 25 for the second and 10 for Xuantang per person per trip. Check which sections run and whether they connect before buying.
+- **Summary (ZH)**: 省定价表列一进龙宫35元、二进龙宫25元，漩塘10元，均按人次。购票前确认能否连乘及当天开放的段落。
+- **Actionable steps**:
+  - The provincial schedule lists CNY 35 for the first section, 25 for the second and 10 for Xuantang per person per trip.
+  - Check which sections run and whether they connect before buying.
+- **Pitfalls / warnings**:
+  - 截至2025年12月底，另核最新价格。
+- **Sources**:
+  - [S1] 贵州省发展和改革委员会: https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=2
+
+### Bus access from the west terminal at Heshun Old Town (和顺古镇 西部客运站出发)
+- **ID**: `cdx_a36.booking_rules.heshun-stops` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tengchong
+- **Summary (EN)**: Route 6 from the west terminal toward the vocational campus lists Heshun East Foothill and Heshun Old Town. Ask for Heshun Old Town. Dazhuang follows it.
+- **Summary (ZH)**: 西部客运站往职教园区的6路列和顺东山脚、和顺古镇两站。去古镇先核对和顺古镇站，之后是大庄。
+- **Actionable steps**:
+  - Route 6 from the west terminal toward the vocational campus lists Heshun East Foothill and Heshun Old Town.
+  - Ask for Heshun Old Town. Dazhuang follows it.
+- **Pitfalls / warnings**:
+  - 站点不等于售票口。
+- **Sources**:
+  - [S1] 保山市人民政府: https://baoshan.gov.cn/info/7833/10124784.htm
+
+### Return coach from Qingming Riverside Park at Zhengzhou–Kaifeng Tourist K Line (郑开旅游K线 清明上河园返程)
+- **ID**: `cdx_a36.booking_rules.kline-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: kaifeng
+- **Summary (EN)**: The launch schedule lists a 17:00 return from Qingming Riverside Park and outbound travel from Zhengzhou Station West Square. The return skips the Youth Palace and Bishagang West Gate. Call 96606 to confirm.
+- **Summary (ZH)**: 开通时刻表列清明上河园17时返程，去程从郑州火车站西广场出发。返程取消绿城广场青少年宫和碧沙岗西门两站，出发前向96606核实。
+- **Actionable steps**:
+  - The launch schedule lists a 17:00 return from Qingming Riverside Park and outbound travel from Zhengzhou Station West Square.
+  - The return skips the Youth Palace and Bishagang West Gate. Call 96606 to confirm.
+- **Pitfalls / warnings**:
+  - 开通公告不保证今日运行。
+- **Sources**:
+  - [S1] 郑州市人民政府: https://www.zhengzhou.gov.cn/news1/9244041.jhtml
+
+### Booking a museum guide at Tengchong Museum (腾冲博物馆 讲解预约电话)
+- **ID**: `cdx_a36.booking_rules.museum-call` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tengchong
+- **Summary (EN)**: The 2022 Yunnan register lists 0875-5135009 for enquiries and tour bookings, with enquiry hours from 08:30 to 17:30. Verify the current number and opening hours.
+- **Summary (ZH)**: 云南2022年度备案表列腾冲博物馆咨询和讲解预约同号0875-5135009，咨询时间8:30至17:30。另核现行电话及开馆时间。
+- **Actionable steps**:
+  - The 2022 Yunnan register lists 0875-5135009 for enquiries and tours.
+  - Enquiry hours were 08:30 to 17:30. Confirm current arrangements.
+- **Pitfalls / warnings**:
+  - 不保证外语讲解。
+- **Sources**:
+  - [S1] 云南省文化和旅游厅: https://dct.yn.gov.cn/zfxxgk/fdzdgknr/ggwhfw/202307/P020251102459392069157.pdf#page=11
+
+### Free admission checks at Jiayuguan Pass (嘉峪关关城景区 免票证件核验)
+- **ID**: `cdx_a36.booking_rules.pass-check` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: Bring valid eligibility documents to the checkpoint for free admission. Incomplete or expired documents are not accepted.
+- **Summary (ZH)**: 符合免票条件先备齐相关有效证明，在检票口查验。证件信息不全或过期不予办理。
+- **Actionable steps**:
+  - Bring valid eligibility documents to the checkpoint for free admission.
+  - Incomplete or expired documents are not accepted.
+- **Pitfalls / warnings**:
+  - 不推断境外证明适用。
+- **Sources**:
+  - [S1] 嘉峪关市文化和旅游局: https://www.jyg.gov.cn/wlj/xwdt/tzgg/art/2025/art_9ef6a22298a946268de62164b71dfe19.html
+
+### Guide fees at Jiayuguan Pass (嘉峪关关城景区 团体讲解计费)
+- **ID**: `cdx_a36.booking_rules.pass-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: The pass guide desk charges CNY 100 for up to ten people. Larger parties pay CNY 10 per person. Ask about language availability.
+- **Summary (ZH)**: 关城讲解接待部十人以内含十人收100元。超过十人按每人10元，另核讲解语言。
+- **Actionable steps**:
+  - The pass guide desk charges CNY 100 for up to ten people.
+  - Larger parties pay CNY 10 per person. Ask about language availability.
+- **Pitfalls / warnings**:
+  - 仅讲解费。
+- **Sources**:
+  - [S1] 嘉峪关市文化和旅游局: https://www.jyg.gov.cn/wlj/xwdt/tzgg/art/2025/art_9ef6a22298a946268de62164b71dfe19.html
+
+### Late winter arrival at Jiayuguan Pass (嘉峪关关城景区 淡季晚到)
+- **ID**: `cdx_a36.booking_rules.pass-start` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: From November to April the gate opens at 09:00, sales stop at 17:30 and entry stops at 18:00. Check the entry cutoff if already ticketed and the sales cutoff if buying on site.
+- **Summary (ZH)**: 11月1日至次年4月30日9时开，17:30停售，18时停入。已购票先核入园截止，现场购票看售票截止。
+- **Actionable steps**:
+  - From November to April the gate opens at 09:00, sales stop at 17:30 and entry stops at 18:00.
+  - Check the entry cutoff if already ticketed and the sales cutoff if buying on site.
+- **Pitfalls / warnings**:
+  - 仅日场。
+- **Sources**:
+  - [S1] 嘉峪关市文化和旅游局: https://www.jyg.gov.cn/wlj/xwdt/tzgg/art/2025/art_9ef6a22298a946268de62164b71dfe19.html
+
+### Rehai last departure at Tengchong Rehai (腾冲热海 热海专线末班和收车)
+- **ID**: `cdx_a36.booking_rules.rehai-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tengchong
+- **Summary (EN)**: The Rehai line lists 18:30 outbound and 18:50 back to the tourist station. 19:10 marks the end of service. Confirm the day’s schedule.
+- **Summary (ZH)**: 热海专线表列旅游客运站去程末班18:30，热海回程18:50。19:10是收车时刻，按当日公告核实。
+- **Actionable steps**:
+  - The Rehai line lists 18:30 outbound and 18:50 back to the tourist station.
+  - 19:10 marks the end of service. Confirm the day’s schedule.
+- **Pitfalls / warnings**:
+  - 2024指南不保证当日运行。
+- **Sources**:
+  - [S1] 保山市人民政府: https://baoshan.gov.cn/info/7833/10124784.htm
+
+### Tiantai Mountain and the old town at Tianlong Tunpu (天龙屯堡景区 天台山与古镇)
+- **ID**: `cdx_a36.booking_rules.tianlong` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: anshun
+- **Summary (EN)**: The provincial list gives CNY 35 for the old town with Dixi opera and tea. Tiantai Mountain is listed separately at CNY 25. The full shuttle fare is CNY 19, split into 10 and 9 for the respective sections.
+- **Summary (ZH)**: 省表列古镇35元含地戏表演、茶饮，天台山另列25元。观光车全程19元，分古镇10元及天台山9元。
+- **Actionable steps**:
+  - The provincial list gives CNY 35 for the old town with Dixi opera and tea. Tiantai Mountain is listed separately at CNY 25.
+  - The full shuttle fare is CNY 19, split into 10 and 9 for the respective sections.
+- **Pitfalls / warnings**:
+  - 截至2025年12月底，场次、票价另核。
+- **Sources**:
+  - [S1] 贵州省发展和改革委员会: https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=2
+
+### Volcano Park return bus at Tengchong Volcano Park (腾冲火山公园 专线返城)
+- **ID**: `cdx_a36.booking_rules.volcano-last` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tengchong
+- **Summary (EN)**: The operator’s guide lists 18:30 from the tourist terminal and 19:10 from Volcano Park. Check current departures and park access before leaving.
+- **Summary (ZH)**: 腾冲通达指南列旅游客运站发火山公园末班18:30，公园返城区19:10。出发前核实当日班次及园区开放。
+- **Actionable steps**:
+  - The operator’s guide lists 18:30 from the tourist terminal and 19:10 from Volcano Park.
+  - Check current departures and park access before leaving.
+- **Pitfalls / warnings**:
+  - 2024指南未核实时班次。
+- **Sources**:
+  - [S1] 保山市人民政府: https://baoshan.gov.cn/info/7833/10124784.htm
+
+### Wetland and Heiyu River stops at Beihai Wetland (北海湿地 湿地与黑鱼河方向)
+- **ID**: `cdx_a36.booking_rules.wetland-road` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tengchong
+- **Summary (EN)**: Route 13 toward Longkou lists Beihai Wetland. Heiyu River has a stop only on the return trip. Confirm direction and return service before boarding.
+- **Summary (ZH)**: 13路往龙口列北海湿地景区，黑鱼河仅返程有站台。上车前问清方向和返程班次。
+- **Actionable steps**:
+  - Route 13 toward Longkou lists Beihai Wetland. Heiyu River has a stop only on the return trip.
+  - Confirm direction and return service before boarding.
+- **Pitfalls / warnings**:
+  - 不保证中途自由下车。
+- **Sources**:
+  - [S1] 保山市人民政府: https://baoshan.gov.cn/info/7833/10124784.htm
+
+### Free sites and Yunshan at Yunfeng (云峰景区 免费三处与云山)
+- **ID**: `cdx_a36.booking_rules.yunfeng` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: anshun
+- **Summary (EN)**: The provincial list gives free entry to the Tunpu museum, Benzhai and Jiuxi. Yunshan is listed at CNY 20. Shuttles are listed separately at CNY 10 for a partial trip or 25 for the full trip.
+- **Summary (ZH)**: 省表列屯堡文化博物馆、本寨和九溪免费，云山另列20元门票。观光车另列半程10元、全程25元，查最新服务。
+- **Actionable steps**:
+  - The provincial list gives free entry to the Tunpu museum, Benzhai and Jiuxi. Yunshan is listed at CNY 20.
+  - Shuttles are listed separately at CNY 10 for a partial trip or 25 for the full trip.
+- **Pitfalls / warnings**:
+  - 截至2025年12月底，不推断免预约。
+- **Sources**:
+  - [S1] 贵州省发展和改革委员会: https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=2
+
+### Transferring to Mingshi at Detian Waterfall (德天跨国瀑布 明仕田园转场)
+- **ID**: `cdx_a37.booking_rules.detian-drive` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chongzuo
+- **Summary (EN)**: The ministry lists Detian and Mingshi as separate stops about 60 km apart by road. Allow about an hour to drive and check each booking and return separately.
+- **Summary (ZH)**: 文旅部线路把德天瀑布与明仕田园列为不同景区，车程约60公里。自驾参考约一小时，分别核实预约与回程。
+- **Actionable steps**:
+  - The ministry lists Detian and Mingshi as separate stops about 60 km apart by road.
+  - Allow about an hour to drive and check each booking and return separately.
+- **Pitfalls / warnings**:
+  - 2022线路参考，未核联票。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/csxz2022/guangxi/detail/1523.html
+
+### Vehicle service charges at Xinjiang scenic drives (新疆景区自驾 自驾服务费按车辆核算)
+- **ID**: `cdx_a37.booking_rules.driving` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: urumqi, kashgar, turpan, altay, yining
+- **Summary (EN)**: Participating 4A and higher sites charge by the vehicle’s registered capacity. Caps are CNY 120 for up to five seats and 180 for six or seven. Check access separately.
+- **Summary (ZH)**: 新疆收自驾服务费的4A级及以上景区按车辆核定座位计费。五座及以下上限120元每车，六至七座180元每车，另核准入。
+- **Actionable steps**:
+  - Participating 4A and higher sites charge by the vehicle’s registered capacity.
+  - Caps are CNY 120 for up to five seats and 180 for six or seven. Check access separately.
+- **Pitfalls / warnings**:
+  - 仅自驾服务费，不含门票。
+- **Sources**:
+  - [S1] 新疆维吾尔自治区文化和旅游厅: https://wlt.xinjiang.gov.cn/wlt/tzgg/202608/f771af03c6804b4693ba6bb35e57153a.shtml
+
+### Lunar New Year advance sale at Fantawild Silk Road (方特丝路神画 春节预售期)
+- **ID**: `cdx_a37.booking_rules.fantawild` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: The advance sale runs 9 January to 5 February 2027 for lunar days one through sixteen. Official channels advertise 15% off. Confirm the selected date.
+- **Summary (ZH)**: 方特丝路神画2027年1月9日至2月5日预售正月初一至十六门票。官方平台列提前购票8.5折，核对场次和日期。
+- **Actionable steps**:
+  - The advance sale runs 9 January to 5 February 2027 for lunar days one through sixteen.
+  - Official channels advertise 15% off. Confirm the selected date.
+- **Pitfalls / warnings**:
+  - 不推断关城票适用。
+- **Sources**:
+  - [S1] 嘉峪关市文化和旅游局: https://www.jyg.gov.cn/wlj/xwdt/bmdt/tpxw/art/2026/art_a24399f2873f42de987368719ecadf3b.html
+
+### Admission and boat fares at Getu River (紫云格凸河风景区 门票交通与游船)
+- **ID**: `cdx_a37.booking_rules.getu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: anshun
+- **Summary (EN)**: The provincial list shows CNY 50 for admission, 10 for the full shuttle and 45 for the boat. Check your chosen route and boat departures first.
+- **Summary (ZH)**: 省表列门票50元，观光车全程10元，游船45元。先查所选线路及当天船班。
+- **Actionable steps**:
+  - The provincial list shows CNY 50 for admission, 10 for the full shuttle and 45 for the boat.
+  - Check your chosen route and boat departures first.
+- **Pitfalls / warnings**:
+  - 仅按省级价格清单核对分项，现价另核。
+- **Sources**:
+  - [S1] 贵州省发展和改革委员会: https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=2
+
+### Two destinations from Pingxiang at Ningming Huashan (宁明花山景区 凭祥出发区分关楼和岩画)
+- **ID**: `cdx_a37.booking_rules.huashan-site` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: chongzuo
+- **Summary (EN)**: Friendship Pass is about 15 km from Pingxiang. Ningming Huashan is about 50 km away. Check transport and bookings for Ningming Huashan specifically.
+- **Summary (ZH)**: 友谊关距凭祥市区约15公里，宁明花山约50公里。去岩画景区按宁明花山查车与游览预约。
+- **Actionable steps**:
+  - Friendship Pass is about 15 km from Pingxiang. Ningming Huashan is about 50 km away.
+  - Check transport and bookings for Ningming Huashan specifically.
+- **Pitfalls / warnings**:
+  - 不保证游船或联票。
+- **Sources**:
+  - [S1] 文化和旅游部: https://zhuanti.mct.gov.cn/csxz2022/guangxi/detail/1523.html
+
+### Two Confucius temples at Nishan Confucius Temple (尼山孔庙 孔庙与尼山孔庙)
+- **ID**: `cdx_a37.booking_rules.nishan` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qufu
+- **Summary (EN)**: Nishan Confucius Temple is about 28 km southeast of Qufu. It has its own listing outside the seven sites named in the Three Sites pass.
+- **Summary (ZH)**: 尼山孔庙在曲阜东南约28公里的尼山东麓。济宁公示表另列该景点，三孔联票所列七处未含尼山孔庙。
+- **Actionable steps**:
+  - Nishan Confucius Temple is about 28 km southeast of Qufu.
+  - It has its own listing outside the seven sites named in the Three Sites pass.
+- **Pitfalls / warnings**:
+  - 表未注明最新票价，另核预约。
+- **Sources**:
+  - [S1] 济宁市人民政府: https://www.jining.gov.cn/attach/0/afb4079803214f1aa30547b7ce4d0d53.pdf#page=2
+
+### Visiting Mencius’s mother’s burial site at Qufu Three Confucian Sites (曲阜三孔 只去孟母林)
+- **ID**: `cdx_a37.booking_rules.qufu-lin` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qufu
+- **Summary (EN)**: The published list marks Mengmulin, Shaohao Tomb, Yan Temple and Duke of Zhou Temple as free. Check registration separately. The Three Sites also have single tickets.
+- **Summary (ZH)**: 公示表列孟母林、少昊陵、颜庙和周公庙免费开放。只去这些点先核各自登记方式，三孔另有单票。
+- **Actionable steps**:
+  - The published list marks Mengmulin, Shaohao Tomb, Yan Temple and Duke of Zhou Temple as free.
+  - Check registration separately. The Three Sites also have single tickets.
+- **Pitfalls / warnings**:
+  - 未证明免费景区免预约。
+- **Sources**:
+  - [S1] 济宁市人民政府: https://www.jining.gov.cn/attach/0/afb4079803214f1aa30547b7ce4d0d53.pdf#page=2
+
+### Limited winter offer at Jiayuguan Pass (嘉峪关关城景区 逢六限量票)
+- **ID**: `cdx_a37.booking_rules.six-days` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: The pass offers limited online tickets on the 6th, 16th and 26th through 31 March 2027. Only 66 tickets per offer day. Verify sale and visit dates.
+- **Summary (ZH)**: 至2027年3月31日，每月6日、16日、26日线上限时发关城门票。每日限66张，查官方活动时间和适用日。
+- **Actionable steps**:
+  - The pass offers limited online tickets on the 6th, 16th and 26th through 31 March 2027.
+  - Only 66 tickets per offer day. Verify sale and visit dates.
+- **Pitfalls / warnings**:
+  - 未列具体开售时刻或观光车。
+- **Sources**:
+  - [S1] 嘉峪关市文化和旅游局: https://www.jyg.gov.cn/wlj/xwdt/bmdt/tpxw/art/2026/art_a24399f2873f42de987368719ecadf3b.html
+
+### Arriving by air at Zixuan Winery (紫轩葡萄酒庄园 航空到访凭证)
+- **ID**: `cdx_a37.booking_rules.wine-air` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: Jiayuguan’s winter and spring promotion offers free winery visits to air arrivals with their own flight proof. It does not confirm tastings. Check dates and booking arrangements.
+- **Summary (ZH)**: 嘉峪关冬春惠民公告列航空来嘉游客凭本人乘机凭证免费游览紫轩葡萄酒庄园。公告未明确包含品酒，另核参观日期及预约流程。
+- **Actionable steps**:
+  - The winter aviation notice offers free winery visits to air arrivals with their own flight proof.
+  - Check the visit date and booking procedure separately.
+- **Pitfalls / warnings**:
+  - 不推断火车票、关城门票或品酒适用。
+- **Sources**:
+  - [S1] 嘉峪关市文化和旅游局: https://www.jyg.gov.cn/wlj/xwdt/bmdt/tpxw/art/2026/art_a24399f2873f42de987368719ecadf3b.html
+
+### Admission and tourist transport at Winter travel in Tibet (冬游西藏 免票与旅游车)
+- **ID**: `cdx_a37.booking_rules.winter-transport` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: lhasa
+- **Summary (EN)**: From 15 October 2026 to 15 March 2027 non-temple A-rated sites waive admission. Check opening and reservations separately. Qualified tourism operators charge at most half the high-season rate.
+- **Summary (ZH)**: 2026年10月15日至2027年3月15日，寺庙以外A级景区免门票，开放和预约查各馆公告。有资质旅游运输企业客运费按不高于旺季五成执行。
+- **Actionable steps**:
+  - From 15 October 2026 to 15 March 2027 non-temple A-rated sites waive admission. Check opening and reservations separately.
+  - Qualified tourism operators charge at most half the high-season rate.
+- **Pitfalls / warnings**:
+  - 不套用至全部交通工具。
+- **Sources**:
+  - [S1] 西藏自治区人民政府: https://www.xizang.gov.cn/xwzx_406/bmkx/202609/t20260927_560708.html
+
+### Expert tours at Jiayuguan City Museum (嘉峪关城市博物馆 专家专场与日常讲解)
+- **ID**: `cdx_a39.booking_rules.city-expert` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: The 2025 museum report lists daily free tours and in-depth expert sessions on Fridays. Confirm the current schedule and language before visiting.
+- **Summary (ZH)**: 2025年馆方报告列每日义务讲解和每周五专家深度讲解。出发前核对实际时段和语言。
+- **Actionable steps**:
+  - The museum’s 2025 report lists regular volunteer talks and Friday expert sessions.
+  - Verify the current schedule and language before visiting.
+- **Pitfalls / warnings**:
+  - 不保证当期场次或英文服务。
+- **Sources**:
+  - [S1] 嘉峪关市文化和旅游局: https://www.jyg.gov.cn/wlj/xwdt/bmdt/gzdt/art/2025/art_80ec3975032c4c5ebdb00d2acfbf3986.html
+
+### Children and drinks at Jiayuguan City Museum (嘉峪关城市博物馆 儿童陪同和饮料)
+- **ID**: `cdx_a39.booking_rules.city-family` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: Preschool and primary school children must visit with a guardian. Leave liquid drinks outside exhibition rooms.
+- **Summary (ZH)**: 学龄前儿童与小学生须监护人陪同参观。入展厅前请收好液体饮料，展厅禁止携带。
+- **Actionable steps**:
+  - Preschool and primary school children must visit with a guardian.
+  - Leave liquid drinks outside exhibition rooms.
+- **Pitfalls / warnings**:
+  - 仅城市博物馆展厅。
+- **Sources**:
+  - [S1] 甘肃文旅: https://www.gswbj.gov.cn/a/2024/03/04/19832.html
+
+### On-site admission at Jiayuguan City Museum (嘉峪关城市博物馆 入口现场领取参观券)
+- **ID**: `cdx_a39.booking_rules.city-offline` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: The 2024 guide lists booking at the entrance and free tickets with valid ID for visitors unable to use a smartphone. The summer 2026 notice waived individual bookings. Confirm current arrangements and passport acceptance at the entrance.
+- **Summary (ZH)**: 嘉峪关城市博物馆2024年指南列个人可在入口现场预约后核验。不会操作智能手机者凭身份证等有效证件领免费参观券。2026年暑期公告另列个人免预约，非暑期先核现场安排及护照受理。
+- **Actionable steps**:
+  - Ask staff at the City Museum entrance about current arrangements.
+  - The 2024 guide lists free tickets with valid ID for visitors unable to use a smartphone. Confirm passport acceptance.
+- **Pitfalls / warnings**:
+  - 2026年暑期公告仅限7月28日至8月31日，非暑期另核。未明确护照可现场领券。
+- **Sources**:
+  - [S1] 甘肃文旅: https://www.gswbj.gov.cn/a/2024/03/04/19832.html
+  - [S1] 甘肃政务服务网: https://zwfw.gansu.gov.cn/jiayuguan/tsfw/lyzq/lyzx/lyzc/art/2026/art_2b52949710f74798b4e68195ce30e32d.html
+
+### Interactive questions at Confucius Museum (孔子博物馆 互动问答)
+- **ID**: `cdx_a39.booking_rules.confucius-ask` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qufu
+- **Summary (EN)**: Use the Fuzi Q&A screen to ask the on-screen Confucius questions. Responses pair Analects passages with plain explanations. Ask staff for the screen location.
+- **Summary (ZH)**: 馆内夫子问答互动屏可向屏幕上的孔子提问。回答结合论语原文和通俗解读，向服务台确认设备位置。
+- **Actionable steps**:
+  - Use the Fuzi Q&A screen to ask the on-screen Confucius questions.
+  - Responses pair Analects passages with plain explanations. Ask staff for the screen location.
+- **Pitfalls / warnings**:
+  - 不保证外语或现场设备运行。
+- **Sources**:
+  - [S1] 山东宣传网: https://www.sdxc.gov.cn/sy/tp/202607/t20260714_17928564.htm
+
+### Craft activities at Confucius Museum (孔子博物馆 非遗课程空间)
+- **ID**: `cdx_a39.booking_rules.confucius-crafts` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qufu
+- **Summary (EN)**: Look for Kongbo Weaving, Kongbo Bookshop and Kongfu Pastries. The museum has offered weaving, woodblock printing and pastry courses. Check enrolment first.
+- **Summary (ZH)**: 馆内列孔博织造、孔博书局和孔府点心体验空间。曾推出纺织、雕版印刷和点心制作课程，先向馆方核实当期报名。
+- **Actionable steps**:
+  - Look for Kongbo Weaving, Kongbo Bookshop and Kongfu Pastries.
+  - The museum has offered weaving, woodblock printing and pastry courses. Check enrolment first.
+- **Pitfalls / warnings**:
+  - 不保证课程包含在门票内。
+- **Sources**:
+  - [S1] 山东宣传网: https://www.sdxc.gov.cn/sy/tp/202607/t20260714_17928564.htm
+
+### Hands-on tilting vessel at Confucius Museum (孔子博物馆 欹器动手体验)
+- **ID**: `cdx_a39.booking_rules.confucius-water` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qufu
+- **Summary (EN)**: Visitors can pour water into the replica in the tilting vessel display. The vessel stands upright half-full and tips when full. Follow instructions.
+- **Summary (ZH)**: 在孔子观欹器复原区可向复原模型注水。半满时器皿端正，满时倾覆，按提示操作。
+- **Actionable steps**:
+  - Visitors can pour water into the replica in the tilting vessel display.
+  - The vessel stands upright half-full and tips when full. Follow instructions.
+- **Pitfalls / warnings**:
+  - 仅限复原模型。
+- **Sources**:
+  - [S1] 山东宣传网: https://www.sdxc.gov.cn/sy/tp/202607/t20260714_17928564.htm
+
+### Evening opening at Xishuangbanna Cultural Centre (西双版纳州文化馆 晚间开放时段)
+- **ID**: `cdx_a39.booking_rules.jinghong-evening` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xishuangbanna
+- **Summary (EN)**: The centre lists daily hours of 08:00–12:00, 14:30–18:00 and 19:00–21:00. Confirm evening exhibitions on 0691-2122141.
+- **Summary (ZH)**: 州文化馆每日列8至12时、14:30至18时和19至21时。晚间展览另向馆方0691-2122141确认。
+- **Actionable steps**:
+  - The centre lists daily hours of 08:00–12:00, 14:30–18:00 and 19:00–21:00.
+  - Confirm evening exhibitions on 0691-2122141.
+- **Pitfalls / warnings**:
+  - 不外推至州民族博物馆。
+- **Sources**:
+  - [S1] 西双版纳州文化和旅游局: https://www.xsbn.gov.cn/lfw/fdzdgknr/ggwhfw/ggwhfwjg/520002398.html
+
+### Two historic sites at Lanzhou Office Memorial (八路军兰州办事处纪念馆 旧址展厅分工)
+- **ID**: `cdx_a39.booking_rules.lanzhou-rooms` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: lanzhou
+- **Summary (EN)**: Both sites are listed as free. Jiuquan Road 314 has the original office display. Gannan Road 700 covers the West Route Army and rescue operations. Check opening hours.
+- **Summary (ZH)**: 两处旧址均列免费，酒泉路314号有驻甘办事处原状陈列。甘南路700号为西路军事迹与营救原状展，另核开放时段。
+- **Actionable steps**:
+  - Both sites are listed as free. Jiuquan Road 314 has the original office display.
+  - Gannan Road 700 covers the West Route Army and rescue operations. Check opening hours.
+- **Pitfalls / warnings**:
+  - 免费不代表免预约。
+- **Sources**:
+  - [S1] 甘肃文旅: https://www.gswbj.gov.cn/a/2026/08/20/29263.html
+
+### Free evening events at Anshun Old Town (安顺古城 夜间活动免预约范围)
+- **ID**: `cdx_a39.booking_rules.old-night` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: anshun
+- **Summary (EN)**: The old town lists free, walk-in evening events including boat parades, concerts and outdoor films. Check the programme by Guancheng River and watch the parade from shore.
+- **Summary (ZH)**: 古城常态夜间活动列免费免预约，包括花船巡游、音乐会及露天电影。沿贯城河查当天安排，花船巡游以岸上观赏为准。
+- **Actionable steps**:
+  - The old town lists free, walk-in evening events including boat parades, concerts and outdoor films.
+  - Check the programme by Guancheng River and watch the parade from shore.
+- **Pitfalls / warnings**:
+  - 不含登船或独立剧场门票。
+- **Sources**:
+  - [S1] 玉屏县政府: https://yp.gov.cn/contents/2026/09/22/receive-ea4fbe7f-5177-4240-91fa-1582604b3115.html
+
+### Booking a free visit at Jiayuguan Great Wall Museum (嘉峪关长城博物馆 免费馆预约入口)
+- **ID**: `cdx_a39.booking_rules.wall-booking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiayuguan
+- **Summary (EN)**: The Great Wall Museum is free. Use the museum’s WeChat account and its visit booking menu. Alternatively search for the museum in the Wenlü Lüma mini app and select Book Now.
+- **Summary (ZH)**: 长城博物馆免费开放，公众号按馆内资讯、预约参观入口办理。另可在文旅绿码搜索馆名并选马上预约。
+- **Actionable steps**:
+  - The Great Wall Museum is free. Use the museum’s WeChat account and its visit booking menu.
+  - Alternatively search for the museum in the Wenlü Lüma mini app and select Book Now.
+- **Pitfalls / warnings**:
+  - 不沿用城市博物馆现场领券规则。
+- **Sources**:
+  - [S1] 甘肃文旅: https://www.gswbj.gov.cn/a/2024/03/04/19832.html
+
 ### How do I book Chengdu Museum by email and get in with a passport? (成都博物馆没有大陆手机号，邮件预约后怎么进馆？)
 - **ID**: `cdx_a4.booking_rules.chengdu-email-counter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: chengdu
@@ -4040,6 +5222,137 @@
   - [S1] 香港水务署水知园: https://www.h2opecentre.gov.hk/filemanager/common/Terms-and-Conditions-for-H2OPE-CENTRE.pdf?d=1694411733
   - [S1] 香港水务署水知园: https://www.h2opecentre.gov.hk/tc/book-your-visit/index.html
 
+### Prohibited items and refunds at Palace Museum (故宫博物院 安检禁带物品与退票)
+- **ID**: `cdx_a40.booking_rules.ban-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Follow security instructions for prohibited items other than controlled goods. Storage is available for eligible items. If you cannot make suitable arrangements, the museum assists with a refund without a no-show.
+- **Summary (ZH)**: 非管制类禁带物品先听从安检指引，符合标准的可寄存。无法自行妥善处置时馆方协助退票，且不计爽约。
+- **Actionable steps**:
+  - Follow security instructions for prohibited items other than controlled goods. Storage is available for eligible items.
+  - If you cannot make suitable arrangements, the museum assists with a refund without a no-show.
+- **Pitfalls / warnings**:
+  - 管制物品按公安处理。
+- **Sources**:
+  - [S1] 故宫博物院: https://www.dpm.org.cn/singles_detail/259831.html
+
+### Verification at Meridian Gate at Palace Museum (故宫博物院 午门核验疑问)
+- **ID**: `cdx_a40.booking_rules.check-failure` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The Palace Museum’s gates can match faces. At Meridian Gate bring the original ID used for the booking. Ask on-site staff how to proceed if verification fails.
+- **Summary (ZH)**: 故宫智能闸机具备人脸比对功能，午门进馆须携预约使用的有效证件原件。核验失败时向现场工作人员询问处理方式。
+- **Actionable steps**:
+  - Face matching assists identity checks. Keep the original booking document ready.
+  - Ask staff on site for help if the check fails.
+- **Pitfalls / warnings**:
+  - 无保证通过或改证承诺。
+- **Sources**:
+  - [S1] 北京市人民政府: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202407/t20240712_3743856.html
+  - [S1] 北京市人民政府: https://english.beijing.gov.cn/latest/news/202306/t20230629_3150036.html
+
+### Incorrect saved contacts at National Museum of China (中国国家博物馆 常用联系人填错)
+- **ID**: `cdx_a40.booking_rules.contact-limit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: A booking account can save up to ten contacts. Changes are blocked for 30 days. Ask the museum about errors before travelling. Mismatched ID prevents entry.
+- **Summary (ZH)**: 国博预约账号至多添加10位常用联系人。添加后30天内不可变更，填错先向馆方确认，核验信息不符无法入馆。
+- **Actionable steps**:
+  - A booking account can save up to ten contacts.
+  - Changes are blocked for 30 days. Ask the museum about errors before travelling. Mismatched ID prevents entry.
+- **Pitfalls / warnings**:
+  - 不推断订单可改名。
+- **Sources**:
+  - [S1] 中国国家博物馆: https://pcticket.chnmuseum.cn/
+
+### Lost baggage receipt at Palace Museum (故宫博物院 寄存凭证丢失)
+- **ID**: `cdx_a40.booking_rules.lost-claim` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Show a valid claim receipt. Tell baggage staff if it is missing. Staff may verify identity and storage records. Release depends on successful verification.
+- **Summary (ZH)**: 取件须出示有效凭证，遗失后向寄存工作人员说明。馆方可要求核实身份证件和寄存登记，无法核实可能无法交付。
+- **Actionable steps**:
+  - Show a valid claim receipt. Tell baggage staff if it is missing.
+  - Staff may verify identity and storage records. Release depends on successful verification.
+- **Pitfalls / warnings**:
+  - 不保证代领。
+- **Sources**:
+  - [S1] 故宫博物院: https://www.dpm.org.cn/singles_detail/259831.html
+
+### Replacement passport after booking at Palace Museum (故宫博物院 临时护照与原订票证件)
+- **ID**: `cdx_a40.booking_rules.passport-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Bring the original ID used to book to Meridian Gate. Tickets are personal. If you have only a temporary passport, ask the museum’s ticket service how to proceed before visiting.
+- **Summary (ZH)**: 午门入院须带预约所用有效证件原件，门票对应本人。只有临时护照时，先向故宫官方票务服务核实证件变更后的处理方式。
+- **Actionable steps**:
+  - Compare the booking document with the one you now have.
+  - Contact the museum’s ticket service before visiting and explain that you only have a temporary passport.
+- **Pitfalls / warnings**:
+  - 未列临时护照替代或改号流程。
+- **Sources**:
+  - [S1] 北京市人民政府: https://english.beijing.gov.cn/latest/news/202306/t20230629_3150036.html
+
+### Power bank labels at National Museum of China (中国国家博物馆 充电宝标识)
+- **ID**: `cdx_a40.booking_rules.powerbank` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Each power bank is limited to 20,000 mAh. Unclear or missing labels bar entry. Leave damaged, wrapped or non-compliant units outside.
+- **Summary (ZH)**: 单个充电宝容量上限20000毫安时，标识模糊或容量未标明不得带入。破损、缠裹或不符标准认证也须提前处理。
+- **Actionable steps**:
+  - Each power bank is limited to 20,000 mAh. Unclear or missing labels bar entry.
+  - Leave damaged, wrapped or non-compliant units outside.
+- **Pitfalls / warnings**:
+  - 不推断提供寄存。
+- **Sources**:
+  - [S1] 中国国家博物馆: https://www.chnmuseum.cn//cg/cgxz/qwxdwpqd/
+
+### Cancellation and monthly limits at National Museum of China (中国国家博物馆 退票与月度额度)
+- **ID**: `cdx_a40.booking_rules.quota` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Each ID allows four bookings per month and one per day. Refunds still count. After four bookings, you cannot book again that month with the same ID.
+- **Summary (ZH)**: 国博同一证件每月最多约四次，每天仅一次。退票仍计入次数，已满四次当月不能再约。
+- **Actionable steps**:
+  - Check this month’s bookings for the same ID.
+  - After four bookings, even refunded ones, wait until the next month.
+- **Pitfalls / warnings**:
+  - 与未履约次数分别计算。
+- **Sources**:
+  - [S1] 中国国家博物馆: https://pcticket.chnmuseum.cn/
+
+### Spray and drinks at Shaanxi History Museum (陕西历史博物馆 随身喷雾与饮料)
+- **ID**: `cdx_a40.booking_rules.sprays` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian
+- **Summary (EN)**: The museum lists sunscreen spray and floral water as prohibited. Packaged drinks can enter the grounds after a tasting check.
+- **Summary (ZH)**: 清单列防晒喷雾和花露水为禁带物品。软硬包装饮料经本人试喝检验后可带入馆区。
+- **Actionable steps**:
+  - The museum lists sunscreen spray and floral water as prohibited.
+  - Packaged drinks can enter the grounds after a tasting check.
+- **Pitfalls / warnings**:
+  - 展厅内禁止饮食。
+- **Sources**:
+  - [S1] 陕西历史博物馆: https://www.sxhm.com/guide/visit/detail/16043.html
+
+### Updated visitor enquiry number at Tiananmen Area (天安门地区 预约咨询电话变更)
+- **ID**: `cdx_a40.booking_rules.square-contact` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: The authority’s number is 010-65016000 from 30 December 2025, staffed from 08:00 to 17:00. The previous square booking number was retired. Call for verification questions.
+- **Summary (ZH)**: 自2025年12月30日8时起管委会启用010-65016000，工作时间8至17时。原广场预约服务电话已停用，核验问题可致电咨询。
+- **Actionable steps**:
+  - The authority’s number is 010-65016000 from 30 December 2025, staffed from 08:00 to 17:00.
+  - The previous square booking number was retired. Call for verification questions.
+- **Pitfalls / warnings**:
+  - 咨询不代替预约。
+- **Sources**:
+  - [S1] 北京市人民政府天安门地区管理委员会: https://tamgw.beijing.gov.cn/zhengwugongkai/tzgg/202512/t20251222_4357046.html
+
+### Strollers and ride-on luggage at Shaanxi History Museum (陕西历史博物馆 童车与带座行李箱)
+- **ID**: `cdx_a40.booking_rules.wheels` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian
+- **Summary (EN)**: Necessary strollers are exempt from the mobility equipment restriction. Ride-on suitcases and camping wagons are prohibited wheeled carriers.
+- **Summary (ZH)**: 本人必要使用的婴儿车属代步工具例外。带座行李箱和营地车属带轮装载工具，均列禁带。
+- **Actionable steps**:
+  - Necessary strollers are exempt from the mobility equipment restriction.
+  - Ride-on suitcases and camping wagons are prohibited wheeled carriers.
+- **Pitfalls / warnings**:
+  - 不承诺寄存。
+- **Sources**:
+  - [S1] 陕西历史博物馆: https://www.sxhm.com/guide/visit/detail/16043.html
+
 ### Which Chongqing Sports Museum instructions apply after the trial period? (重庆体育博物馆旧攻略要求预约，护照散客该看哪段？)
 - **ID**: `cdx_a6.booking_rules.chongqing-sports` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
 - **Cities**: chongqing
@@ -4213,6 +5526,1161 @@
 - **Sources**:
   - [S1] 珠海博物馆: https://mobile.zhmuseum.org.cn/zhuhaiyeyue/xuan_timeNew.html?Guan_id=6
   - [S1] 珠海博物馆: https://www.zhmuseum.org.cn/home/xinxixinwenInfo?id=626
+
+### Children and photography at Han Princess Memorial Hall in Yining (伊宁市汉家公主纪念馆 儿童同行和拍照)
+- **ID**: `cdx_a91.booking_rules.han_princess_family` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yining
+- **Summary (EN)**: Preschool and primary school children must visit with an adult. Do not photograph or film artefacts or touch exhibits.
+- **Summary (ZH)**: 学龄前儿童、小学生须由成年人陪同入馆。参观文物时请勿拍照、录像或触摸展品。
+- **Actionable steps**:
+  - Preschool and primary school children must visit with an adult.
+  - Do not photograph or film artefacts or touch exhibits.
+- **Pitfalls / warnings**:
+  - 只针对公示所列人群及文物展品。
+- **Sources**:
+  - [S1] 伊宁市文化体育广播电视和旅游局: https://www.yining.gov.cn/yining/wtlyj/202606/8d79af1263f7470fa3582a0be7f6d247.shtml
+
+### School group registration at Han Princess Memorial Hall in Yining (伊宁市汉家公主纪念馆 学校参观和个人登记)
+- **ID**: `cdx_a91.booking_rules.han_princess_group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yining
+- **Summary (EN)**: Schools and other organised groups should book two days ahead and follow the museum’s group arrangements. Register before entering at 25 Jiangsu Road.
+- **Summary (ZH)**: 学校等社会团体提前两天预约，按馆方安排分批参观。普通入馆也要先登记，地址为江苏路25号。
+- **Actionable steps**:
+  - Schools and other organised groups should book two days ahead and follow the museum’s group arrangements.
+  - Register before entering at 25 Jiangsu Road.
+- **Pitfalls / warnings**:
+  - 公示未写个人预约渠道或护照登记细节。
+- **Sources**:
+  - [S1] 伊宁市文化体育广播电视和旅游局: https://www.yining.gov.cn/yining/wtlyj/202606/8d79af1263f7470fa3582a0be7f6d247.shtml
+
+### Guided group visits at Ili Prefecture Museum (伊犁州博物馆 团队要讲解怎样安排)
+- **ID**: `cdx_a91.booking_rules.ili_group_tour` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yining
+- **Summary (EN)**: For a guided group visit, call three days ahead to arrange a tour. Winter hours are Tuesday to Sunday, 10:30 am to 5:30 pm, with no lunch closure.
+- **Summary (ZH)**: 团队需要讲解时，请提前三天电话预约咨询。冬季周二至周日10时30分至17时30分开放，中午不闭馆。
+- **Actionable steps**:
+  - For a guided group visit, call three days ahead to arrange a tour.
+  - Winter hours are Tuesday to Sunday, 10:30 am to 5:30 pm, with no lunch closure.
+- **Pitfalls / warnings**:
+  - 免预约入馆不代表导览已安排，语言及费用另问。
+- **Sources**:
+  - [S1] 伊犁州人民政府: https://www.xjyl.gov.cn/xjylz/c116238/202508/da95febdd6134975b5e65e482ad555e7.shtml
+
+### Walk-in registration at Ili Prefecture Museum (伊犁州博物馆 散客到馆还要登记吗)
+- **ID**: `cdx_a91.booking_rules.ili_walkin` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yining
+- **Summary (EN)**: No advance booking is required. Bring valid ID for registration and security screening. Follow crowd-control instructions if the museum reaches capacity.
+- **Summary (ZH)**: 入馆免预约，仍需带有效证件登记并通过安检。在馆人数超过承载量时，听从现场分流安排。
+- **Actionable steps**:
+  - No advance booking is required. Bring valid ID for registration and security screening.
+  - Follow crowd-control instructions if the museum reaches capacity.
+- **Pitfalls / warnings**:
+  - 公告没有逐一列出外籍证件，免预约不保证即时进馆。
+- **Sources**:
+  - [S1] 伊犁州人民政府: https://www.xjyl.gov.cn/xjylz/c116238/202508/da95febdd6134975b5e65e482ad555e7.shtml
+
+### Evening opening days at Ningbo Museum (宁波博物馆 延时开放日如何判断)
+- **ID**: `cdx_a91.booking_rules.nbm_late_visit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: ningbo
+- **Summary (EN)**: Evening hours apply on weekends and public holidays. The summer extension excludes Mondays and Fridays. Last entry is at 8 pm on extended days and 4 pm on ordinary weekdays from Tuesday to Friday.
+- **Summary (ZH)**: 周末和法定节假日有延时开放，暑假延时安排排除周一和周五。延时日20时停入，普通周二至周五16时停入。
+- **Actionable steps**:
+  - Evening hours apply on weekends and public holidays. The summer extension excludes Mondays and Fridays.
+  - Last entry is at 8 pm on extended days and 4 pm on ordinary weekdays from Tuesday to Friday.
+- **Pitfalls / warnings**:
+  - 仅宁波博物馆，节日临时安排另查。
+- **Sources**:
+  - [S1] 宁波博物院: https://www.nbmuseum.cn/index.html
+  - [S1] 宁波博物院: https://www.nbmuseum.cn/art/2010/3/22/art_20526_947.html
+
+### Admission and optional services at Ningbo Museum (宁波博物馆 基本陈列和付费项目)
+- **ID**: `cdx_a91.booking_rules.nbm_visit_cost` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: ningbo
+- **Summary (EN)**: Basic displays are free. Commercial special exhibitions require separate tickets. The museum lists audio guide rentals and guided explanations as paid services.
+- **Summary (ZH)**: 基本陈列免费，市场化运营的特展须另购票。馆方参观须知列语音导览租用及陈列讲解为收费服务。
+- **Actionable steps**:
+  - Check whether the exhibition requires a separate ticket.
+  - Ask about fees before renting an audio guide or booking a guided tour.
+- **Pitfalls / warnings**:
+  - 馆方参观须知发布日期较早，购票前核当期展览和服务。
+- **Sources**:
+  - [S1] 宁波博物院: https://www.nbmuseum.cn/art/2010/3/22/art_20526_947.html
+
+### East entrance and Monday visits at Ningbo Bang Museum (宁波帮博物馆 东门和周一例外)
+- **ID**: `cdx_a91.booking_rules.ningbo_bang_entry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: ningbo
+- **Summary (EN)**: Use Gate 1, the east entrance, at 255 Siyuan Road. The museum ordinarily closes on Mondays except public holidays. Last entry is at 4 pm.
+- **Summary (ZH)**: 公众从思源路255号的1号门进出，位置在东侧。通常周一闭馆，法定节假日正常开放，16时停止入馆。
+- **Actionable steps**:
+  - Use Gate 1, the east entrance, at 255 Siyuan Road.
+  - The museum ordinarily closes on Mondays except public holidays. Last entry is at 4 pm.
+- **Pitfalls / warnings**:
+  - 台风或重大活动时查看临时通知。
+- **Sources**:
+  - [S1] 宁波博物院: https://www.nbmuseum.cn/art/2022/6/9/art_20526_5860.html
+
+### Volunteer and mobile tours at Ningbo Bang Museum (宁波帮博物馆 志愿讲解和手机语音)
+- **ID**: `cdx_a91.booking_rules.ningbo_bang_guides` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: ningbo
+- **Summary (EN)**: Book ahead for both paid group tours and volunteer tours. For a self-guided visit, the mini program offers Chinese audio.
+- **Summary (ZH)**: 团队收费讲解和志愿者公益讲解都要提前预约。未约讲解时可查看智慧导览小程序，馆方说明有中文语音。
+- **Actionable steps**:
+  - Book ahead for both paid group tours and volunteer tours.
+  - For a self-guided visit, the mini program offers Chinese audio.
+- **Pitfalls / warnings**:
+  - 未确认外语讲解、预约提前量和现场设备。
+- **Sources**:
+  - [S1] 宁波博物院: https://www.nbmuseum.cn/art/2022/6/9/art_20526_5860.html
+
+### Activity registration at Qingdao Municipal Museum (青岛市博物馆 馆内活动报名)
+- **ID**: `cdx_a92.booking_rules.qd_activity` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qingdao
+- **Summary (EN)**: Look for registration on the museum’s official WeChat account or website. You can also call the museum about registration. Check the event notice for dates and capacity.
+- **Summary (ZH)**: 参加馆方组织的活动时，先在官方微信或官网查报名入口。也可致电馆方咨询报名，按活动通知核对名额和日期。
+- **Actionable steps**:
+  - Look for registration on the museum’s official WeChat account or website.
+  - You can also call the museum about registration. Check the event notice for dates and capacity.
+- **Pitfalls / warnings**:
+  - 活动报名不代表取得其他展览的参观资格。
+- **Sources**:
+  - [S1] 青岛市博物馆: https://qingdaomuseum.cn/question
+
+### Self-guided audio options at Qingdao Municipal Museum (青岛市博物馆 自助导览和付费设备)
+- **ID**: `cdx_a92.booking_rules.qd_audio` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qingdao
+- **Summary (EN)**: Rent an audio guide for RMB 20 with a RMB 100 deposit. Scan the museum’s official WeChat account on site for free audio on selected permanent collection highlights.
+- **Summary (ZH)**: 可租语音导览器，每台租金20元、押金100元。到馆扫码关注官方微信公众号，可免费收听常设展览重点文物讲解。
+- **Actionable steps**:
+  - Scan the official WeChat account for free audio on selected permanent exhibits.
+  - Check the RMB 20 rental fee and RMB 100 deposit for a device.
+- **Pitfalls / warnings**:
+  - 微信免费范围限常设展览重点文物讲解，语言选项另核。
+- **Sources**:
+  - [S1] 青岛市博物馆: https://qingdaomuseum.cn/service/free
+  - [S1] 青岛市博物馆: https://qingdaomuseum.cn/visit
+
+### Family accompaniment at Qingdao Municipal Museum (青岛市博物馆 低龄儿童和行动不便长者同行)
+- **ID**: `cdx_a92.booking_rules.qd_child` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qingdao
+- **Summary (EN)**: The 115 cm child in this case must visit with a parent or guardian. Older visitors with limited mobility also need a relative or friend to accompany them.
+- **Summary (ZH)**: 馆方要求身高1.2米以下儿童由家长带领参观，行动不便长者须有亲友陪同。
+- **Actionable steps**:
+  - A child measuring 115 cm must visit with a parent or guardian.
+  - Older visitors with limited mobility need a relative or friend to accompany them.
+- **Pitfalls / warnings**:
+  - 馆方原文为身高1.2米以下，恰好1.2米请向馆方核实。
+- **Sources**:
+  - [S1] 青岛市博物馆: https://qingdaomuseum.cn/service/free
+
+### Organised group entry at Qingdao Municipal Museum (青岛市博物馆 团体参观要带介绍信吗)
+- **ID**: `cdx_a92.booking_rules.qd_group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qingdao
+- **Summary (EN)**: Groups should book by phone at least three days ahead, subject to capacity. Bring an introduction letter from the organisation for staff to verify before priority entry.
+- **Summary (ZH)**: 团体至少提前三天电话预约，名额有限。当天携单位介绍信，经工作人员确认后可优先入馆。
+- **Actionable steps**:
+  - Groups should book by phone at least three days ahead, subject to capacity.
+  - Bring an introduction letter from the organisation for staff to verify before priority entry.
+- **Pitfalls / warnings**:
+  - 参观预约和讲解安排分别确认。
+- **Sources**:
+  - [S1] 青岛市博物馆: https://qingdaomuseum.cn/service/free
+
+### Seasonal last entry at Qingdao Municipal Museum (青岛市博物馆 冬季下午四点后还能进馆吗)
+- **ID**: `cdx_a92.booking_rules.qd_late` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qingdao
+- **Summary (EN)**: From November through April, last entry is at 4 pm and the museum closes at 4:30 pm. From May through October, last entry is at 4:30 pm. Mondays are closed except public holidays.
+- **Summary (ZH)**: 11月至次年4月16时停止入场，16时30分闭馆。5月至10月16时30分停入。常规周一闭馆，法定节假日除外。
+- **Actionable steps**:
+  - From November through April, last entry is at 4 pm and the museum closes at 4:30 pm.
+  - From May through October, last entry is at 4:30 pm. Mondays are closed except public holidays.
+- **Pitfalls / warnings**:
+  - 重大活动和维修可能临时闭馆。
+- **Sources**:
+  - [S1] 青岛市博物馆: https://qingdaomuseum.cn/question
+
+### Free admission and special exhibitions at Qingdao Municipal Museum (青岛市博物馆 免费开放与特别展览)
+- **ID**: `cdx_a92.booking_rules.qd_limits` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qingdao
+- **Summary (EN)**: General admission is free, with a daily limit of 3,000 visits. Special exhibitions may require tickets. Visit during opening hours. Mondays are closed except public holidays.
+- **Summary (ZH)**: 普通入馆免费，每日限3000人次。特别展览可能另售票。请在开放时段内到馆，周一闭馆，法定节假日除外。
+- **Actionable steps**:
+  - Check the exhibition notice and daily hours.
+  - Mondays are closed except public holidays.
+- **Pitfalls / warnings**:
+  - 限量不代表到场有余位，临时公告优先。
+- **Sources**:
+  - [S1] 青岛市博物馆: https://qingdaomuseum.cn/service/free
+
+### Large bags and storage at Qingdao Municipal Museum (青岛市博物馆 大件包与寄存)
+- **ID**: `cdx_a92.booking_rules.qd_luggage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qingdao
+- **Summary (EN)**: Leave large bags at the ticket collection point for free storage. Keep valuables with you and go through security screening.
+- **Summary (ZH)**: 大件包袋不能带进馆内，可在领票处免费寄存。自行保管贵重物品，入馆时还须安检。
+- **Actionable steps**:
+  - Leave large bags at the ticket collection point for free storage.
+  - Keep valuables with you and go through security screening.
+- **Pitfalls / warnings**:
+  - 馆方未列大件判定尺寸和寄存容量。
+- **Sources**:
+  - [S1] 青岛市博物馆: https://qingdaomuseum.cn/service/free
+
+### Qingdao history tour meeting point at Qingdao Municipal Museum (青岛市博物馆 青岛史话讲解集合点)
+- **ID**: `cdx_a92.booking_rules.qd_tour` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: qingdao
+- **Summary (EN)**: Meet at the entrance to Qingdao History I on the first floor of the west wing for the free Chinese tour. Regular tours start at 9:30 am or 2:30 pm Tuesday to Sunday and last about an hour.
+- **Summary (ZH)**: 免费定点中文讲解在西区一楼《青岛史话（一）》展厅门口集合。常规周二至周日9时30分或14时30分开始，约一小时。
+- **Actionable steps**:
+  - Meet at the entrance to Qingdao History I on the first floor of the west wing for the free Chinese tour.
+  - Regular tours start at 9:30 am or 2:30 pm Tuesday to Sunday and last about an hour.
+- **Pitfalls / warnings**:
+  - 节假日另行安排，未确认外语导览。
+- **Sources**:
+  - [S1] 青岛市博物馆: https://qingdaomuseum.cn/visit
+
+### Exhibitions in Songtao Tower at Gushan Scenic Area (鼓山旅游景区 松涛楼里哪个展馆要预约)
+- **ID**: `cdx_a93.booking_rules.gushan_exhibition` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: fuzhou
+- **Summary (EN)**: Songtao Tower houses both the cliff inscription exhibition and the Party alliance activity hall. The scenic area specifies a booking for the latter. Check same-day conditions for the inscription exhibition separately.
+- **Summary (ZH)**: 鼓山摩崖石刻展示馆和新时代党建联盟生活馆同在松涛楼。景区答复明确后者需要预约，前者请另查当日参观条件。
+- **Actionable steps**:
+  - Songtao Tower houses both the cliff inscription exhibition and the Party alliance activity hall.
+  - The scenic area specifies a booking for the latter. Check same-day conditions for the inscription exhibition separately.
+- **Pitfalls / warnings**:
+  - 只确认两馆位置和明确列出的预约要求。
+- **Sources**:
+  - [S1] 福州市鼓岭旅游度假区管理委员会: https://www.fuzhou.gov.cn/zgfzhd/znhd/fzsgllydjqglwyh/rwls/202602/t20260209_5283382.htm
+
+### Overnight stays during winter at Jiuzhaigou Valley (九寨沟景区 淡季连游两日住哪里)
+- **ID**: `cdx_a93.booking_rules.jzg_no_stay` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiuzhaigou
+- **Summary (EN)**: Overnight stays inside the scenic area are prohibited. Book accommodation outside the valley. The park closes at 6 pm. Allow time to leave before closing.
+- **Summary (ZH)**: 淡季游览时不能在景区内过夜，住宿请选沟外。闭园时间为18时，请预留出园时间。
+- **Actionable steps**:
+  - Overnight stays inside the scenic area are prohibited. Book accommodation outside the valley.
+  - The park closes at 6 pm. Allow time to leave before closing.
+- **Pitfalls / warnings**:
+  - 限2026年11月16日至2027年3月31日公告，次日入园资格及票务另查。
+- **Sources**:
+  - [S1] 九寨沟风景名胜区管理局: https://www.jiuzhai.com/intelligent-service/test/11504-2026-11-05-09-00-20
+
+### Winter admission, bus and insurance at Jiuzhaigou Valley (九寨沟景区 淡季门票与观光车和保险)
+- **ID**: `cdx_a93.booking_rules.jzg_winter_fare` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jiuzhaigou
+- **Summary (EN)**: Winter admission and the sightseeing bus are each 80 yuan per person. The separate 10-yuan insurance charge is optional.
+- **Summary (ZH)**: 淡季景区门票和观光车票分别为每人80元。另列每人10元保险费，按个人意愿选择。
+- **Actionable steps**:
+  - Winter admission and the sightseeing bus are each 80 yuan per person.
+  - The separate 10-yuan insurance charge is optional.
+- **Pitfalls / warnings**:
+  - 限2026年11月16日至2027年3月31日公告所列普通票价，优惠另核。
+- **Sources**:
+  - [S1] 九寨沟风景名胜区管理局: https://www.jiuzhai.com/intelligent-service/test/11504-2026-11-05-09-00-20
+
+### Booking a guided visit at Three Lanes and Seven Alleys (三坊七巷 讲解预约入口)
+- **ID**: `cdx_a93.booking_rules.lanes_guide_booking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: fuzhou
+- **Summary (EN)**: Use the Three Lanes and Seven Alleys official mini program for ticketing and guide reservations. Check ticket types and times for each residence or site you plan to visit.
+- **Summary (ZH)**: 通过“三坊七巷官方旅游平台”小程序查自助购票和讲解预约。按想去的故居或景点确认各自票种和时间。
+- **Actionable steps**:
+  - Use the Three Lanes and Seven Alleys official mini program for ticketing and guide reservations.
+  - Check ticket types and times for each residence or site you plan to visit.
+- **Pitfalls / warnings**:
+  - 平台提供预约入口，具体开放日期及外语讲解以当期页面为准。
+- **Sources**:
+  - [S1] 福州市国资委: https://gzw.fuzhou.gov.cn/zwgk/gqfc/202605/t20260513_5321458.htm
+
+### Submarine visit instructions at Mawei Shipbuilding Culture Scenic Area (马尾中国船政文化景区 退役潜艇登艇指南)
+- **ID**: `cdx_a93.booking_rules.mawei_submarine` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: fuzhou
+- **Summary (EN)**: Book submarine admission in advance through the 船政文化 mini-program. The October 2026 trial notice also directs visitors to send 潜艇参观 to Fuzhou Daily’s WeChat account for instructions.
+- **Summary (ZH)**: 马尾中国船政文化景区潜艇登艇需提前在“船政文化”小程序预约购票。2026年10月试运营消息另列福州日报微信公众号回复“潜艇参观”可查购票方式和参观指南。
+- **Actionable steps**:
+  - Book the submarine visit via 船政文化.
+  - For instructions, the trial notice lists 潜艇参观 as the keyword for Fuzhou Daily’s WeChat account.
+- **Pitfalls / warnings**:
+  - 按所选日期核对预约及登艇条件。
+- **Sources**:
+  - [S1] 福州市人民政府: https://www.fuzhou.gov.cn/zwgk/gzdt/rcyw/202610/t20261020_5383679.htm
+  - [S1] 福州市马尾区人民政府: https://www.mawei.gov.cn/xjwz/zwgk/zfxxgkzdgz/ggtywh/gyxwhfwhdjtyss/202612/t20261201_5398495.htm
+
+### Same-day free tickets at China Shipbuilding Culture Museum (中国船政文化博物馆 免费票可留到次日吗)
+- **ID**: `cdx_a93.booking_rules.shipbuilding_day_ticket` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: fuzhou
+- **Summary (EN)**: Admission is free and the museum recommends advance booking. The 2024 city guide lists same-day tickets collected with valid ID. Check whether the current procedure still requires collection.
+- **Summary (ZH)**: 中国船政文化博物馆免费参观，馆方建议提前预约。2024年福州市外事办附录列免费参观券凭有效证件领取，仅当日有效。请向馆方确认现行领票流程。
+- **Actionable steps**:
+  - Check current booking and entry instructions.
+  - The earlier guide says tickets are valid only on the day of issue. Do not assume they carry over.
+- **Pitfalls / warnings**:
+  - 现行领票和具体证件要求向馆方核实。
+- **Sources**:
+  - [S1] 中国船政文化景区: https://www.fjczwh.com/Home/Visit?id=museum
+  - [S1] 福州市人民政府外事办公室: https://fzwb.fuzhou.gov.cn/zwgk/zcwj/202407/P020250106539938522698.pdf#page=183
+
+### Midday and holiday visits at China Shipbuilding Culture Museum (中国船政文化博物馆 午间入馆和节假日开放)
+- **ID**: `cdx_a93.booking_rules.shipbuilding_midday` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: fuzhou
+- **Summary (EN)**: The current museum guide lists 09:00–17:00, with last entry at 16:30. An older guide gives different midday hours. Confirm noon access and public holiday arrangements before visiting.
+- **Summary (ZH)**: 中国船政文化博物馆现行导览列9:00至17:00开放，16:30停止入馆。旧附录列不同的午间安排。中午能否入馆及节假日安排请先向馆方确认。
+- **Actionable steps**:
+  - Check current opening dates and last entry.
+  - Confirm midday, holiday and Lunar New Year’s Eve arrangements.
+- **Pitfalls / warnings**:
+  - 不能保证中午一定开放或沿用旧版除夕安排。
+- **Sources**:
+  - [S1] 中国船政文化景区: https://www.fjczwh.com/Home/Visit?id=museum
+  - [S1] 福州市人民政府外事办公室: https://fzwb.fuzhou.gov.cn/zwgk/zcwj/202407/P020250106539938522698.pdf#page=183
+  - [S1] 中国船政文化景区: https://www.fjczwh.com/Home/News
+
+### School group bookings at China Shipbuilding Culture Museum (中国船政文化博物馆 学生团预约和讲解)
+- **ID**: `cdx_a93.booking_rules.shipbuilding_school_group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: fuzhou
+- **Summary (EN)**: The museum recommends advance booking and lists guided tours at RMB 200 per session. A 2024 guide listed free tours for school and minor groups booked three days ahead. Confirm whether that exception still applies.
+- **Summary (ZH)**: 馆方建议提前预约，现行导览列讲解服务每场200元。2024年附录曾列中小学生和未成年人团队提前三天预约并提供免费讲解。学生团是否仍享该政策，须向馆方确认。
+- **Actionable steps**:
+  - Confirm how far ahead a school group must book.
+  - Ask about the fee and any current school-group exemption.
+- **Pitfalls / warnings**:
+  - 不保证前一天预约成功或学生团免费。
+- **Sources**:
+  - [S1] 中国船政文化景区: https://www.fjczwh.com/Home/Visit?id=museum
+  - [S1] 福州市人民政府外事办公室: https://fzwb.fuzhou.gov.cn/zwgk/zcwj/202407/P020250106539938522698.pdf#page=183
+
+### On-site registration and weekend closures at Jilin Provincial Local Chronicles Library (吉林省方志馆 现场查阅与周末闭馆)
+- **ID**: `cdx_a94.booking_rules.changchun_gazetteer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changchun
+- **Summary (EN)**: Bring valid ID to register on site for free access. Open weekdays from 9 am to 4 pm, last entry at 3:30 pm. Closed weekends and public holidays.
+- **Summary (ZH)**: 免费查阅须持有效身份证件现场登记。工作日9至16时开放，15时30分停入，周末及法定节假日闭馆。
+- **Actionable steps**:
+  - Bring valid ID to register on site for free access.
+  - Open weekdays from 9 am to 4 pm, last entry at 3:30 pm. Closed weekends and public holidays.
+- **Pitfalls / warnings**:
+  - 仅长春市南关区锦湖大路7799号馆址，外籍证件种类未列。
+- **Sources**:
+  - [S1] 吉林省地方志编纂委员会: https://dfz.jl.gov.cn/fzg/202508/t20250829_9312951.html
+
+### English audio guide without a Chinese ID card at China Grand Canal Museum in Yangzhou (扬州中国大运河博物馆 没有身份证如何借英语导览)
+- **ID**: `cdx_a94.booking_rules.yz_canals_audio` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yangzhou
+- **Summary (EN)**: Guides come in English, Chinese, children’s and sign-language versions. Ask for the one you need. If you lack a Chinese ID card, go to the staffed audio guide desk.
+- **Summary (ZH)**: 导览器有英文、中文、少儿和手语版本，租借前确认所需版本。未带身份证时去人工服务台办理租借。
+- **Actionable steps**:
+  - Guides come in English, Chinese, children’s and sign-language versions. Ask for the one you need.
+  - If you lack a Chinese ID card, go to the staffed audio guide desk.
+- **Pitfalls / warnings**:
+  - 未列护照替代流程、收费和库存。
+- **Sources**:
+  - [S1] 扬州中国大运河博物馆: https://www.grandcanalmuseum.cn/yunboxinwen/852.html
+
+### Photography equipment at China Grand Canal Museum in Yangzhou (扬州中国大运河博物馆 拍摄设备和自拍杆)
+- **ID**: `cdx_a94.booking_rules.yz_canals_camera` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yangzhou
+- **Summary (EN)**: Leave selfie sticks outside the venue. Do not use flash or tripods in the galleries.
+- **Summary (ZH)**: 入馆前请收好自拍杆并留在场馆外。展馆拍照不能用闪光灯、三脚架等专业器材。
+- **Actionable steps**:
+  - Leave selfie sticks outside the venue.
+  - Do not use flash or tripods in the galleries.
+- **Pitfalls / warnings**:
+  - 具体展厅拍摄限制以现场提示为准，未确认个别设备寄存。
+- **Sources**:
+  - [S1] 扬州中国大运河博物馆: https://www.grandcanalmuseum.cn/canguan.html
+
+### Monday and holiday visits at China Grand Canal Museum in Yangzhou (扬州中国大运河博物馆 周一和节假日参观)
+- **ID**: `cdx_a94.booking_rules.yz_canals_monday` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yangzhou
+- **Summary (EN)**: The museum ordinarily closes on Mondays but opens on statutory holidays. Regular Tuesday-to-Sunday opening is 9 am to 5 pm, with last entry at 4 pm.
+- **Summary (ZH)**: 通常周一闭馆，遇国家法定节假日全天开放。周二至周日9至17时开放，16时停止入场。
+- **Actionable steps**:
+  - The museum ordinarily closes on Mondays but opens on statutory holidays.
+  - Regular Tuesday-to-Sunday opening is 9 am to 5 pm, with last entry at 4 pm.
+- **Pitfalls / warnings**:
+  - 假期临时开放安排另查。
+- **Sources**:
+  - [S1] 扬州中国大运河博物馆: https://www.grandcanalmuseum.cn/canguan.html
+
+### Permanent galleries and theatre at China Grand Canal Museum in Yangzhou (扬州中国大运河博物馆 常设展与水韵剧场)
+- **ID**: `cdx_a94.booking_rules.yz_canals_show` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yangzhou
+- **Summary (EN)**: Permanent displays and collection-based exhibitions are free. Check separate terms for commercial exhibitions and shows. Check the museum’s WeChat account for Shuiyun Theatre and other performances.
+- **Summary (ZH)**: 基本陈列及以馆藏为主的专题展览免费，市场化临展与展演另核。水韵剧场等展演请查博物馆官方微信公众号。
+- **Actionable steps**:
+  - Permanent displays and collection-based exhibitions are free. Check separate terms for commercial exhibitions and shows.
+  - Check the museum’s WeChat account for Shuiyun Theatre and other performances.
+- **Pitfalls / warnings**:
+  - 未列具体演出当期票价或场次。
+- **Sources**:
+  - [S1] 扬州中国大运河博物馆: https://www.grandcanalmuseum.cn/canguan.html
+
+### Sign-language guide kiosk at China Grand Canal Museum in Yangzhou (扬州中国大运河博物馆 手语导览自助机)
+- **ID**: `cdx_a94.booking_rules.yz_canals_sign` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yangzhou
+- **Summary (EN)**: At the kiosk, scan and retrieve your Chinese ID card, then select the sign-language version. Choose the quantity, enter a phone number, scan to pay and collect the device and nearby headphones.
+- **Summary (ZH)**: 带身份证可用自助柜，读证后取回证件并选择手语版。选数量、填写手机号并扫码支付，取机后在旁边领取耳机。
+- **Actionable steps**:
+  - At the kiosk, scan and retrieve your Chinese ID card, then select the sign-language version.
+  - Choose the quantity, enter a phone number, scan to pay and collect the device and nearby headphones.
+- **Pitfalls / warnings**:
+  - 只适用于自助柜。未证境外手机号及支付方式。
+- **Sources**:
+  - [S1] 扬州中国大运河博物馆: https://www.grandcanalmuseum.cn/yunboxinwen/852.html
+
+### Institution registration and booking at China Grand Canal Museum in Yangzhou (扬州中国大运河博物馆 机构注册与正式预约)
+- **ID**: `cdx_a94.booking_rules.yz_canals_team` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yangzhou
+- **Summary (EN)**: Submit organisation details on the official site first. The guide allows seven to ten working days for review. After approval, enter visitor details and select a slot. Groups are limited to 50.
+- **Summary (ZH)**: 团队先从馆方网站提交单位资料，指南列审核期7至10个工作日。通过审核后再录入观众信息、选时段预约，单团最多50人。
+- **Actionable steps**:
+  - Submit organisation details on the official site first. The guide allows seven to ten working days for review.
+  - After approval, enter visitor details and select a slot. Groups are limited to 50.
+- **Pitfalls / warnings**:
+  - 仅机构团队，实际窗口按当前预约平台。
+- **Sources**:
+  - [S1] 扬州中国大运河博物馆: https://www.grandcanalmuseum.cn/yunboxinwen/344.html
+
+### Group QR code and late arrivals at China Grand Canal Museum in Yangzhou (扬州中国大运河博物馆 团队二维码和晚到成员)
+- **ID**: `cdx_a94.booking_rules.yz_canals_turnstile` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yangzhou
+- **Summary (EN)**: Use the group QR code once and pass through in order within the booked group size. Members entering separately should use their own Chinese ID or social security card.
+- **Summary (ZH)**: 团队二维码只可用一次，刷码后按照预约人数依次过闸。未随团同时进馆的成员按指南刷本人身份证或社保卡。
+- **Actionable steps**:
+  - Use the group QR code once and pass through in order within the booked group size.
+  - Members entering separately should use their own Chinese ID or social security card.
+- **Pitfalls / warnings**:
+  - 仅已预约团队，护照补验及超时处理须向馆方确认。
+- **Sources**:
+  - [S1] 扬州中国大运河博物馆: https://www.grandcanalmuseum.cn/yunboxinwen/344.html
+
+### Jin Weiying Exhibition · Midday opening (金维映史迹陈列室｜东沙古镇午间参观)
+- **ID**: `cdx_f220.booking_rules.jin-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhoushan
+- **Summary (EN)**: The Jin Weiying exhibition in Dongsha is free year-round. On ordinary weekdays the morning session ends at noon. It reopens at 14:00 in winter and 14:30 in summer. The directory lists all-day opening on holidays.
+- **Summary (ZH)**: 岱山东沙古镇金维映史迹陈列室全年免费。非节假日工作日上午至12时，冬令14时、夏令14:30恢复开放。名录另列节假日全天开放。
+- **Actionable steps**:
+  - What time does the exhibition reopen this afternoon?
+  - The directory lists all-day opening on holidays. Confirm the schedule for your date.
+- **Pitfalls / warnings**:
+  - 节假日另列全天开放，具体日期及当日时段先核实。
+- **Sources**:
+  - [S1] 浙江省纪委省监委: https://www.zjsjw.gov.cn/ljdt/zsp/202610/t20261027_7785627.shtml
+
+### Mayi Island · Weekend visits (蚂蚁岛｜廉洁文化教育基地周末预约)
+- **ID**: `cdx_f220.booking_rules.mayi-visit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhoushan
+- **Summary (EN)**: The Mayi Island education base lists weekday hours of 08:30–16:00 and requires advance booking. Weekend visits depend on reservations. Ask whether the teaching sites accept individual visitors.
+- **Summary (ZH)**: 蚂蚁岛廉洁文化教育基地工作日8:30–16:00，须提前预约，周末按预约情况安排。基地设多处现场教学点，个人参观先确认是否接待。
+- **Actionable steps**:
+  - Does the education base accept individual visitors this Saturday?
+  - Show staff in Chinese: "这周六教育基地接待个人游客吗？"
+- **Pitfalls / warnings**:
+  - 只限教育基地，不推及岛上其他地点或船班。
+- **Sources**:
+  - [S1] 浙江省纪委省监委: https://www.zjsjw.gov.cn/ljdt/zsp/202610/t20261027_7785626.shtml
+
+### Wugongzhi Pier · Digital Chinese ID and foreign passports (蜈蚣峙码头｜身份证电子证照与外国护照)
+- **ID**: `cdx_f220.booking_rules.wugong-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhoushan
+- **Summary (EN)**: The report on Wugongzhi Pier describes QR verification of a digital Chinese ID. Ask the ferry operator how to present a foreign passport. The report does not establish that a photo is accepted.
+- **Summary (ZH)**: 朱家尖蜈蚣峙码头报道介绍身份证电子证照亮码核验。持外国护照的旅客先问船方如何核验原件，不能凭该报道认定照片可用。
+- **Actionable steps**:
+  - Which counter checks foreign passports?
+  - A passport photo is not the digital ID described here. Ask the ferry operator how to present your original passport.
+- **Pitfalls / warnings**:
+  - 仅限身份证电子证照流程，不能推定护照照片可使用。
+- **Sources**:
+  - [S1] 平安浙江网: https://www.pazjw.gov.cn/duiwujianshe/duiwudongtai/202610/t20261010_31958336.shtml
+
+### Lower Wuyang River · Boat and admission (下舞阳河｜游船与景区票)
+- **ID**: `cdx_f221.booking_rules.wuyang-cruise` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kaili
+- **Summary (EN)**: The Guizhou price list as of December 2025 lists CNY 40 for Lower Wuyang River admission and a separate CNY 100 full boat trip. Check the package before paying.
+- **Summary (ZH)**: 贵州省发改委截至2025年12月底的价格目录列镇远下舞阳河景区门票40元，游船全程100元另列。购票前核对实际组合。
+- **Actionable steps**:
+  - Does this ticket include the full Lower Wuyang River cruise?
+  - Show staff in Chinese: "这张票包含下舞阳河全程游船吗？"
+- **Pitfalls / warnings**:
+  - 仅限下舞阳河，按目录参考，现行价格与航班以现场告示为准。
+- **Sources**:
+  - [S1] 贵州省发展和改革委员会: https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=5
+
+### Xijiang Miao Village · ID after booking (西江千户苗寨｜公众号预约后的证件核验)
+- **ID**: `cdx_f221.booking_rules.xijiang-ticket` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kaili
+- **Summary (EN)**: A 2022 report describes real-name booking via Xijiang’s WeChat account and admission with a Chinese ID. Passport holders should check booking and identity verification before paying.
+- **Summary (ZH)**: 铜仁网2022年介绍西江千户苗寨公众号实名预约和身份证核验。持外国护照应在付款前确认可用的预约方式及入园核验渠道。
+- **Actionable steps**:
+  - Can I book with a foreign passport through the WeChat account?
+  - The 2022 report only describes Chinese ID checks. Ask about passport verification before buying a ticket.
+- **Pitfalls / warnings**:
+  - 2022年报道仅说明身份证路径，未列外国护照自助核验条件。
+- **Sources**:
+  - [S1] 铜仁市政府门户网: https://www.tongren.gov.cn/2022/0823/283908.shtml
+
+### Zhaoxing Dong Village · One-way shuttle (肇兴侗寨｜观光车单程与往返)
+- **ID**: `cdx_f221.booking_rules.zhaoxing-shuttle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kaili
+- **Summary (EN)**: Guizhou’s December 2025 list gives CNY 80 for admission to Zhaoxing Dong Village in Liping County and CNY 10 for a one-way ride inside the scenic area. This fare does not cover the railway coach from Congjiang.
+- **Summary (ZH)**: 贵州截至2025年12月底的定价目录列黎平县肇兴侗寨门票80元、景区观光车单程10元。不能用这项票价判断从江高铁站接驳费。
+- **Actionable steps**:
+  - Is this ticket one-way or return?
+  - The price list is current to December 2025. Check the actual fare and any return ticket before boarding.
+- **Pitfalls / warnings**:
+  - 价格目录截至2025年12月底，往返票种和当天价格另核。
+- **Sources**:
+  - [S1] 贵州省发展和改革委员会: https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=5
+
+### Jiabang Rice Terraces · Full-route shuttle (加榜梯田｜全程车费另列)
+- **ID**: `cdx_f233.booking_rules.jiabang-shuttle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kaili
+- **Summary (EN)**: Guizhou’s December 2025 list gives CNY 80 for admission to Jiabang Rice Terraces in Congjiang County and CNY 40 for the full shuttle route. Check the current fare and whether your ticket includes transport.
+- **Summary (ZH)**: 贵州截至2025年12月底目录列从江县加榜梯田景区门票80元、全程观光车40元。核实所购票种是否含车及现行价格。
+- **Actionable steps**:
+  - Does my ticket include the full shuttle route?
+  - The December 2025 list does not establish that the shuttle is compulsory. Check the current ticket terms.
+- **Pitfalls / warnings**:
+  - 仅按截至2025年12月底目录，不推定车票必买或单程价格。
+- **Sources**:
+  - [S1] 贵州省发展改革委: https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=5
+
+### Xijiang Miao Village · Shuttle fare types (西江千户苗寨｜观光车单程和全程)
+- **ID**: `cdx_f233.booking_rules.xijiang-shuttle-price` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kaili
+- **Summary (EN)**: Guizhou’s December 2025 list for Xijiang Miao Village in Leishan County gives CNY 90 for admission, CNY 5 for one shuttle trip and CNY 20 for the full route. The transport fares are listed separately from admission.
+- **Summary (ZH)**: 贵州截至2025年12月底的定价目录列雷山县西江千户苗寨门票90元，观光车单程5元、全程20元。两种车票均不能当作景区门票。
+- **Actionable steps**:
+  - Which sections are included in the full-route ticket?
+  - The list is current to December 2025. Confirm which sections and rides are included and the current fare.
+- **Pitfalls / warnings**:
+  - 目录截至2025年12月底，具体乘车次数和现价须核实。
+- **Sources**:
+  - [S1] 贵州省发展改革委: https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=5
+
+### Shibing Yuntai Mountain · Seasonal admission (施秉云台山｜分季门票)
+- **ID**: `cdx_f233.booking_rules.yuntaishan-season` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kaili
+- **Summary (EN)**: Guizhou’s December 2025 list gives CNY 80 in peak season and CNY 60 in low season for Yuntai Mountain in Shibing County. It does not define the seasonal dates. Check the fare for your visit.
+- **Summary (ZH)**: 贵州截至2025年12月底的目录列施秉县云台山门票旺季80元、淡季60元，未列分季日期。请按实际到访日确认。
+- **Actionable steps**:
+  - Is today's ticket charged at the peak or low-season rate?
+  - The December 2025 list does not specify the seasonal dates. Check the rate for your visit to Shibing.
+- **Pitfalls / warnings**:
+  - 截至2025年12月底目录未列分季起止，不适用于其他省同名景区。
+- **Sources**:
+  - [S1] 贵州省发展改革委: https://fgw.guizhou.gov.cn/zwgk/zdlyxx/jffw/jyfwxsfml/202601/P020260205668047355774.pdf#page=5
+
+### Dunhuang winter visits · Yangguan and Yumen passes (敦煌冬春游｜阳关玉门关套票)
+- **ID**: `cdx_f91.booking_rules.bundle-redemption` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: dunhuang
+- **Summary (EN)**: From 1 December 2026 to 31 March 2027, the two sites offer separate products through ticket windows, online channels and partner agencies. Redeem once at the corresponding site.
+- **Summary (ZH)**: 2026年12月1日至2027年3月31日，阳关、玉门关分设不同产品，景区窗口、线上及合作旅行社发售，对应景区一次性核销。
+- **Actionable steps**:
+  - Ask “Which site redeems this pass?”
+  - Show staff in Chinese: "这张套票在哪个景区核销？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 限2026年12月1日至2027年3月31日。
+- **Sources**:
+  - [S1] 甘肃文旅: https://www.gswbj.gov.cn/a/2026/12/02/30452.html
+
+### Dunhuang winter visits · Dune package (敦煌冬春游｜鸣沙山套票)
+- **ID**: `cdx_f91.booking_rules.dune-bundle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: dunhuang
+- **Summary (EN)**: From 1 December 2026 to 31 March 2027, the seasonal package includes admission, sightseeing transport, camel riding and sand shoe covers.
+- **Summary (ZH)**: 2026年12月1日至2027年3月31日，冬春套票含门票和观光车，另含骆驼骑行与防沙鞋套。
+- **Actionable steps**:
+  - Ask “Can the shuttle and camel ride be used separately?”
+  - Show staff in Chinese: "套票的观光车和骑骆驼能分开使用吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 限2026年12月至2027年3月冬春优惠。
+- **Sources**:
+  - [S1] 甘肃文旅: https://www.gswbj.gov.cn/a/2026/12/02/30452.html
+
+### Elephant Trunk Hill · Elephant Trunk Hill admission (桂林象鼻山｜象鼻山门票)
+- **ID**: `cdx_f91.booking_rules.elephant-hill` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: guilin
+- **Summary (EN)**: The Guilin clarification rejects time-based entry fees and dates free admission to 31 January 2022.
+- **Summary (ZH)**: 桂林辟谣平台指分时段收费消息不实，景区自2022年1月31日起全面免费开放。
+- **Actionable steps**:
+  - Ask “Does free entry require a booking today?”
+  - Show staff in Chinese: "今天免费入园还要预约吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 2025年辟谣说明，预约另核。
+- **Sources**:
+  - [S1] 西藏自治区网信办转桂林辟谣平台: https://wxb.xzdw.gov.cn/wlzl/202505/t20250505_567470.html
+
+### Hulunbuir Natural History Museum · Last admission (呼伦贝尔自然博物馆｜停止入馆)
+- **ID**: `cdx_f91.booking_rules.natural-entry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hulunbuir
+- **Summary (EN)**: Tuesday to Sunday 09:00–17:00 with last admission at 16:30. Mondays closed except statutory holidays.
+- **Summary (ZH)**: 周二至周日9:00至17:00，16:30停止入馆，周一闭馆，法定节假日除外。
+- **Actionable steps**:
+  - Ask “When is last admission today?”
+  - Show staff in Chinese: "今天最晚几点入馆？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 按2025年11月公告，节日另核。
+- **Sources**:
+  - [S1] 呼伦贝尔市文化旅游广电局: https://wlgj.hlbe.gov.cn/News/show/1390422.html
+
+### Oroqen Museum · Midday closure (鄂伦春民族博物馆｜午间闭馆)
+- **ID**: `cdx_f91.booking_rules.oroqen-hours` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hulunbuir
+- **Summary (EN)**: Morning admission ends 11:30, closing at noon. Afternoon hours are 14:00–17:00 with last entry at 16:30.
+- **Summary (ZH)**: 上午9:00至12:00，11:30停止入馆，下午14:00至17:00，16:30停止入馆。
+- **Actionable steps**:
+  - Ask “When does the museum reopen this afternoon?”
+  - Show staff in Chinese: "下午几点重新开馆？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 普通周一闭馆，假日除外。
+- **Sources**:
+  - [S1] 鄂伦春自治旗政府: https://www.elc.gov.cn/OpennessContent/show/486326.html
+
+### Dunhuang winter visits · Individual winter package (敦煌冬春游｜冬春单人畅游套餐)
+- **ID**: `cdx_f91.booking_rules.single-offer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: dunhuang
+- **Summary (EN)**: From 1 December 2026 to 31 March 2027, the CNY 188 individual package lists Mingsha Mountain and Crescent Spring, Yadan Geopark, Yangguan–Yumenguan Tourist Area and Xuanquanzhi.
+- **Summary (ZH)**: 2026年12月1日至2027年3月31日，188元单人畅游套餐列鸣沙山月牙泉、雅丹地质公园、阳关玉门关旅游区及悬泉置等。
+- **Actionable steps**:
+  - Ask “Which sites are covered by this package?”
+  - Show staff in Chinese: "188元套餐具体能进哪些景区？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 限2026年12月至2027年3月，逐票核范围。
+- **Sources**:
+  - [S1] 甘肃文旅: https://www.gswbj.gov.cn/a/2026/12/03/30473.html
+
+### Dunhuang winter visits · Study group tours (敦煌冬春游｜研学讲解)
+- **ID**: `cdx_f91.booking_rules.study` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: dunhuang
+- **Summary (EN)**: From 1 December 2026 to 31 March 2027, key attractions offer study groups free guided visits and tailored science courses. The municipal culture and tourism bureau issues certificates.
+- **Summary (ZH)**: 2026年12月1日至2027年3月31日，冬春政策列重点景区向研学团队免费提供讲解及定制科普课程，市文旅局颁发研学证书。
+- **Actionable steps**:
+  - Ask “Can a family join this programme?”
+  - Show staff in Chinese: "我们是家庭游客，能参加这个项目吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 限当季研学团队。
+- **Sources**:
+  - [S1] 甘肃文旅: https://www.gswbj.gov.cn/a/2026/12/02/30452.html
+
+### Dunhuang winter visits · Seasonal admission (敦煌冬春游｜冬春票价)
+- **ID**: `cdx_f91.booking_rules.winter-rate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: dunhuang
+- **Summary (EN)**: From 1 December 2026 to 31 March 2027 Mogao uses off-season prices and Mingsha Mountain is half price.
+- **Summary (ZH)**: 2026年12月1日至2027年3月31日执行冬春优惠，莫高窟执行淡季票价，鸣沙山月牙泉半价。
+- **Actionable steps**:
+  - Ask “Is this an off-season or half-price ticket?”
+  - Show staff in Chinese: "这张票是淡季价还是半价？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 具体票种另核。
+- **Sources**:
+  - [S1] 甘肃文旅: https://www.gswbj.gov.cn/a/2026/12/02/30452.html
+
+### Lijiang Old Town · Hengyugong residential museum (丽江古城｜恒裕公民居博物馆)
+- **ID**: `cdx_f92.booking_rules.hengyu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: The Hengyugong house on Wuyi Street dates from 1875 and opened as a free private residential museum in 2010.
+- **Summary (ZH)**: 丽江古城五一街恒裕公老宅建于1875年，2010年作为私立民居博物馆免费开放。
+- **Actionable steps**:
+  - Ask “Can we visit the courtyard today?”
+  - Show staff in Chinese: "现在可以进院参观吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 当日入场及活动另核。
+- **Sources**:
+  - [S1] 云南省委宣传部: https://www.ynxc.gov.cn/html/2026/ztxc_0319/3032912.html
+
+### Zhanggong · Loutiling meeting site (赣州章贡｜楼梯岭会议旧址)
+- **ID**: `cdx_f92.booking_rules.loutil` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: ganzhou
+- **Summary (EN)**: The 2023 Zhanggong teaching itinerary lists advance booking at Loutiling, 09:00–12:00 and 15:00–17:00, with capacity for 10–40 visitors.
+- **Summary (ZH)**: 2023年章贡教学线路列楼梯岭会议旧址须提前预约，9:00–12:00及15:00–17:00，容量10–40人。
+- **Actionable steps**:
+  - Ask “Can two people book a visit?”
+  - Show staff in Chinese: "两个人能预约参观吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 人数为容量说明。
+- **Sources**:
+  - [S1] 章贡区政府: https://www.zgq.gov.cn/zgqzf/c115282/202310/e7f03ed84d2740938125359c1c0040e7.shtml
+
+### Lijiang Old Town · Naxi cultural exhibits (丽江古城｜纳西文化传习)
+- **ID**: `cdx_f92.booking_rules.naxi-exhibits` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: A 2024 report describes free Rural Naxi Memory and Tea Horse Memory exhibitions at Tiandiyuan in Lijiang Old Town, plus traditional performances and workshops.
+- **Summary (ZH)**: 2024年报道介绍丽江大研古城天地院的纳西乡村记忆及茶马记忆展厅免费开放，另有传统歌舞及传习培训。
+- **Actionable steps**:
+  - Ask “Are both exhibits open today?”
+  - Show staff in Chinese: "今天两个展厅都开放吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 活动排期未知。
+- **Sources**:
+  - [S1] 云南省委宣传部: https://www.ynxc.gov.cn/html/2024/wenmingshijian_0221/10102.html
+
+### Ganzhou Cultural Centre · Evening hours (赣州市文化馆｜夜间开放)
+- **ID**: `cdx_f92.booking_rules.night` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: ganzhou
+- **Summary (EN)**: Evening hours are 18:00–21:00 April to October and 18:00–20:00 November to March, mainly for exhibitions and rehearsal spaces.
+- **Summary (ZH)**: 4至10月夜间18:00至21:00，11月至次年3月18:00至20:00，夜间以展厅和排练场地为主。
+- **Actionable steps**:
+  - Ask “When does the gallery close tonight?”
+  - Show staff in Chinese: "今晚展厅几点关闭？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 临时通知另核。
+- **Sources**:
+  - [S1] 赣州市政府: https://www.ganzhou.gov.cn/zfxxgk/c144210/202612/e103d73009a84ce08ca407f5077c547c.shtml
+
+### Zhanggong · Ganzhou Park monument (赣州章贡｜赣州公园纪念碑)
+- **ID**: `cdx_f92.booking_rules.park-memorial` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: ganzhou
+- **Summary (EN)**: The 2023 Zhanggong teaching itinerary lists the Liberation Anniversary Monument inside Ganzhou Park at 64 Wenqing Road, with hours of 07:00–23:30 for the monument entry.
+- **Summary (ZH)**: 2023年章贡教学线路列文清路64号赣州公园内的解放十周年纪念碑条目列7:00–23:30。
+- **Actionable steps**:
+  - Ask “When does the monument area close tonight?”
+  - Show staff in Chinese: "今晚纪念碑区域开放到几点？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 纪念碑条目时段不能推断整个公园开放时间。
+- **Sources**:
+  - [S1] 章贡区政府: https://www.zgq.gov.cn/zgqzf/c115282/202310/e7f03ed84d2740938125359c1c0040e7.shtml
+
+### Zhanggong · Meeting site at 63 Hongqi Avenue (赣州章贡｜红旗大道63号会议旧址)
+- **ID**: `cdx_f92.booking_rules.redflag` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: ganzhou
+- **Summary (EN)**: The 2023 Zhanggong teaching itinerary lists Wednesday to Sunday 08:30–17:30 at the meeting site in Ganfang compound, 63 Hongqi Avenue.
+- **Summary (ZH)**: 2023年章贡教学线路列红旗大道63号赣纺小区内旧址周三至周日8:30–17:30。
+- **Actionable steps**:
+  - Ask “Can visitors enter the compound today?”
+  - Show staff in Chinese: "今天能进赣纺小区参观吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 按公开线路复核。
+- **Sources**:
+  - [S1] 章贡区政府: https://www.zgq.gov.cn/zgqzf/c115282/202310/e7f03ed84d2740938125359c1c0040e7.shtml
+
+### Yanbian Museum · Guided visit enquiry (延边州博物馆｜讲解预约)
+- **ID**: `cdx_f92.booking_rules.yanbian-guide` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: yanji
+- **Summary (EN)**: The older guide lists two tour enquiry numbers, 0433-4311033 and 4311028, separately from the office number 0433-4311007.
+- **Summary (ZH)**: 吉林文旅旧指南列讲解预约咨询0433-4311033和4311028，办公室电话另列0433-4311007。
+- **Actionable steps**:
+  - Ask “Is this still the guided-tour number?”
+  - Show staff in Chinese: "现在讲解预约电话还是这个吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 2017年指南，现行电话须核。
+- **Sources**:
+  - [S1] 吉林省文化和旅游厅: https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201705/t20170512_3117725.html
+
+### Yanji Museum · Yanji City Museum visit (延吉市博物馆｜延吉市博物馆参观)
+- **ID**: `cdx_f92.booking_rules.yanji-museum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: yanji
+- **Summary (EN)**: The 2017 guide lists 2800 Tianchi Road, free admission and hours of 08:30–16:00 in both seasons.
+- **Summary (ZH)**: 2017年指南列天池路2800号，冬夏均列8:30至16:00及免费。
+- **Actionable steps**:
+  - Ask “Is admission still free?”
+  - Show staff in Chinese: "现在还是免费参观吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 历史信息，临行须确认。
+- **Sources**:
+  - [S1] 吉林省文化和旅游厅: https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201705/t20170512_3114532.html
+
+### Shenyang winter museums · War crimes tribunal restoration (沈阳冬季文博｜战犯法庭旧址修缮)
+- **ID**: `cdx_f94.booking_rules.court` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenyang
+- **Summary (EN)**: The October 2026 notice says the tribunal exhibition is closed for restoration. Reopening will be announced separately.
+- **Summary (ZH)**: 2026年10月公告列沈阳审判日本战犯法庭旧址陈列馆因文物本体修缮暂停开放，恢复时间另行通知。
+- **Actionable steps**:
+  - Ask “Has the exhibition reopened?”
+  - Show staff in Chinese: "旧址陈列馆恢复开放了吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 出发前核对复开通知。
+- **Sources**:
+  - [S1] 沈阳市政府: https://www.shenyang.gov.cn/zwgk/zwdt/bxgz/202610/t20261014_5102851.html
+
+### Liaoning Provincial Museum · Liaoning Museum activities (辽宁省博物馆｜辽博活动预约)
+- **ID**: `cdx_f94.booking_rules.events` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenyang
+- **Summary (EN)**: The July 2024 notice requires separate registration or booking for talks and the Children’s Experience Hall, without a second museum entry booking.
+- **Summary (ZH)**: 2024年7月公告列辽博讲堂及儿童体验馆等活动另需报名或预约，无须同时预订博物馆入馆码。
+- **Actionable steps**:
+  - Ask “Can we register for the children’s area today?”
+  - Show staff in Chinese: "儿童体验馆今天还能报名吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 项目以当前场次为准。
+- **Sources**:
+  - [S1] 沈阳市文旅局: https://wlgd.shenyang.gov.cn/xxfb/ywbb/202407/t20240723_4705387.html
+
+### Chengde Mountain Resort · Mountain Resort exit gates (承德避暑山庄｜避暑山庄出园通道)
+- **ID**: `cdx_f94.booking_rules.gate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chengde
+- **Summary (EN)**: The October 2024 notice lists Lizheng Gate for tourists and Dehui or Wanshuyuan for residents. Both may exit via Chengguan or Wanshuyuan. Confirm current access.
+- **Summary (ZH)**: 承德2024年10月游览须知列游客从丽正门入园，市民从德汇门或万树园门入园，两者均可走城关门或万树园门出园。当前通道另核。
+- **Actionable steps**:
+  - Ask “Can I still exit through Chengguan Gate?”
+  - Show staff in Chinese: "现在还能从城关门出去吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 按2024年游览须知，临时出入口另核。
+- **Sources**:
+  - [S1] 承德市政府: https://www.chengde.gov.cn/art/2024/10/8/art_362_1024578.html
+
+### Mao Yisheng Memorial · Mao Yisheng Memorial booking (镇江茅以升纪念馆｜茅以升纪念馆预约)
+- **ID**: `cdx_f94.booking_rules.mao` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: zhenjiang
+- **Summary (EN)**: The memorial in Runyang Bridge Park, Dantu District, requires bookings for weekends and groups. Monday to Friday hours are 08:00–11:00 and 12:00–15:30. Free admission is stated for society members.
+- **Summary (ZH)**: 九三学社介绍列镇江丹徒区润扬大桥公园内茅以升纪念馆，双休日及团队参观需预约，周一至周五8:00–11:00及12:00–15:30。社员免费，其他票价另问。
+- **Actionable steps**:
+  - Ask “How do I book a Saturday visit?”
+  - Show staff in Chinese: "周六怎样预约参观？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 2023年场馆资料，现行安排另核。
+- **Sources**:
+  - [S1] 九三学社中央: https://www.93.gov.cn/lshm-jyjj/776936.html
+
+### Shenyang winter museums · Palace winter ticket sales (沈阳冬季文博｜沈阳故宫冬季售票)
+- **ID**: `cdx_f94.booking_rules.palace-winter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenyang
+- **Summary (EN)**: Both palace museums list 09:00 opening, 15:45 ticket cutoff and 16:30 closing through 9 April 2027.
+- **Summary (ZH)**: 故宫博物院与故宫文化博物馆冬季安排至2027年4月9日，9:00开馆，15:45停售，16:30闭馆。
+- **Actionable steps**:
+  - Ask “Can I still buy a ticket today?”
+  - Show staff in Chinese: "今天还能现场买票吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 周一闭馆，法定节假日除外。
+- **Sources**:
+  - [S1] 沈阳市政府: https://www.shenyang.gov.cn/zwgk/zwdt/bxgz/202610/t20261014_5102851.html
+
+### Liaoning Provincial Museum · Passport entry (辽宁省博物馆｜辽宁省博物馆护照入馆)
+- **ID**: `cdx_f94.booking_rules.passport` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenyang
+- **Summary (EN)**: The July 2024 notice removed general bookings. Overseas visitors with passports may use a dedicated lane. Entry can pause at capacity. Check current rules.
+- **Summary (ZH)**: 2024年7月公告列辽宁省博物馆取消普通入馆预约，安检后入馆。持护照的境外游客走专门通道，客流达到峰值暂缓放行。
+- **Actionable steps**:
+  - Ask “Which entrance is for passport holders?”
+  - Show staff in Chinese: "持护照去哪个入口？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 按2024年公告，活动另核。
+- **Sources**:
+  - [S1] 沈阳市文旅局: https://wlgd.shenyang.gov.cn/xxfb/ywbb/202407/t20240723_4705387.html
+
+### Shenyang winter museums · Shenyang Museum winter entry (沈阳冬季文博｜沈阳博物馆冬季入馆)
+- **ID**: `cdx_f94.booking_rules.sy-winter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenyang
+- **Summary (EN)**: Winter hours are 09:00–16:30 from 11 October 2026 to 30 April 2027. Last entry is 16:00. Mondays closed except statutory holidays.
+- **Summary (ZH)**: 2026年10月11日至2027年4月30日9:00开馆、16:30闭馆，16:00停止入馆，周一闭馆但法定节假日除外。
+- **Actionable steps**:
+  - Ask “Can I still enter today?”
+  - Show staff in Chinese: "今天还能入馆吗？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 限冬季公告。
+- **Sources**:
+  - [S1] 沈阳市政府: https://www.shenyang.gov.cn/zwgk/zwdt/bxgz/202610/t20261014_5102851.html
+
+### Shenyang winter museums · History museums winter hours (沈阳冬季文博｜九一八与战俘营冬季安排)
+- **ID**: `cdx_f94.booking_rules.war-winter` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenyang
+- **Summary (EN)**: The September 18 Museum, Allied POW camp exhibition and Beidaying barracks list winter hours through 30 April 2027, last entry 16:00 and closing 16:30.
+- **Summary (ZH)**: 九一八历史博物馆、二战盟军战俘营旧址陈列馆及北大营营房旧址冬季至2027年4月30日，16:00停止入馆，16:30闭馆。
+- **Actionable steps**:
+  - Ask “When is the last entry today?”
+  - Show staff in Chinese: "今天最后入馆是几点？"
+  - Check the venue and date before you travel.
+- **Pitfalls / warnings**:
+  - 普通周一闭馆。
+- **Sources**:
+  - [S1] 沈阳市政府: https://www.shenyang.gov.cn/zwgk/zwdt/bxgz/202610/t20261014_5102851.html
+
+### Enshi heritage exhibition booking (恩施州非遗馆免费开放与预约码)
+- **ID**: `cdx_s220.booking_rules.heritage-visit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: enshi
+- **Summary (EN)**: The 2025 opening guide lists free entry on the ground floor of the cultural center’s south building. Online visitors select 参观预约 in the exhibition mini program to get a QR code.
+- **Summary (ZH)**: 湖北文旅2025年开馆介绍列州文化中心南楼一楼免费开放。线上预约者在恩施州非物质文化遗产展示馆小程序选参观预约，生成二维码。
+- **Actionable steps**:
+  - Ask the venue if you cannot complete registration.
+- **Pitfalls / warnings**:
+  - 不推断护照注册支持或当日名额
+- **Sources**:
+  - [S1] 湖北省文化和旅游厅: https://wlt.hubei.gov.cn/hbsfwzwhycw/mtgz/xwdt/202507/t20250710_5718292.shtml
+
+### Dandong booking and listings (一码游丹东能否直接预约榜单场馆)
+- **ID**: `cdx_s221.booking_rules.city-tickets` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dandong
+- **Summary (EN)**: The app supports attraction ticket sales and lists the memorial museum and Phoenix Mountain in its recommendations. A listing does not establish booking availability.
+- **Summary (ZH)**: 一码游丹东应用支持景区购票，抗美援朝纪念馆和凤凰山亦列在推荐榜单。榜单收录不等于该馆可在平台预约。
+- **Actionable steps**:
+  - Check the venue’s booking and document requirements.
+- **Pitfalls / warnings**:
+  - 不保证场馆可订或护照适用
+- **Sources**:
+  - [S1] 辽宁省文化和旅游厅: https://whly.ln.gov.cn/whly/gsxw/2025042915510142127/index.shtml
+
+### Dandong street gallery and studios (丹东群众艺术馆街边展廊与馆内工作室)
+- **ID**: `cdx_s221.booking_rules.gallery-street` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dandong
+- **Summary (EN)**: The street-facing gallery at 12-1 Qiwei Road displays photography, calligraphy and art. The free indoor studios are separate facilities.
+- **Summary (ZH)**: 丹东市群众艺术馆七纬路12-1号，临街展示长廊常年展出摄影、书法和美术作品。馆内工作室属于另设免费开放场地。
+- **Actionable steps**:
+  - Look for the street gallery and ask separately about classes.
+- **Pitfalls / warnings**:
+  - 不保证室内随时开放
+- **Sources**:
+  - [S1] 辽宁省文化和旅游厅: https://whly.ln.gov.cn/whly/ggfw/whhm/qswhg/6CFDB328C6464B16996259F1FFA4B35D/index.shtml
+
+### Dongguan environmental education group visit (东莞环境教育基地团体预约)
+- **ID**: `cdx_s222.booking_rules.environment-visit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dongguan
+- **Summary (EN)**: Groups download and complete the form, send it to the listed email address and await a response and visit arrangements.
+- **Summary (ZH)**: 团队预约页列下载并填写申请表、发送指定邮箱、等待反馈及安排参观。
+- **Actionable steps**:
+  - Check the current group form and wait for a reply.
+- **Pitfalls / warnings**:
+  - 不承诺发送即获准或个人可用
+- **Sources**:
+  - [S1] 东莞市生态环境局: https://dgepb.dg.gov.cn/ztlm/hjjyjdzt/
+
+### Haogang museum admission and tours (蚝岗遗址博物馆散客与免费讲解)
+- **ID**: `cdx_s222.booking_rules.haogang-tour` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dongguan
+- **Summary (EN)**: Admission to Haogang Museum is free. It closes on Mondays except statutory holidays. Free guided talks are offered to schools and some community groups.
+- **Summary (ZH)**: 蚝岗遗址博物馆免费开放，普通周一闭馆，法定节假日除外。免费讲解面向学校和部分社会团体。
+- **Actionable steps**:
+  - Check opening and tour eligibility with the museum.
+- **Pitfalls / warnings**:
+  - 不保证个人讲解、开放日或外语
+- **Sources**:
+  - [S1] 东莞市南城街道: https://www.dg.gov.cn/nancheng/ztlm/dzzgyzbwg/index.html
+
+### Songmushan Reservoir access (松木山水库环湖碧道夜间时段)
+- **ID**: `cdx_s222.booking_rules.songmu-path` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dongguan
+- **Summary (EN)**: The Dongguan water authority lists all-day access for Songmushan Reservoir and a 39 km trail around the water.
+- **Summary (ZH)**: 东莞水务局亲水地图列松木山水库全天开放，环库碧道39公里。
+- **Actionable steps**:
+  - Check notices for the trail on your date.
+- **Pitfalls / warnings**:
+  - 不保证夜间项目开放或全线无管控
+- **Sources**:
+  - [S1] 东莞市水务局: https://dgwater.dg.gov.cn/qsdt/content/post_4472509.html
+
+### Fanjing gate-specific tickets (梵净山改换山门要核票种)
+- **ID**: `cdx_s223.booking_rules.gate-ticket` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tongren
+- **Summary (EN)**: The 2025 guide distinguishes tickets for each gate. Buy for the entrance you plan to use.
+- **Summary (ZH)**: 景区2025年指南列东西门门票不通用，从哪个门进山就买该门票。
+- **Actionable steps**:
+  - Check your gate and change options first.
+- **Pitfalls / warnings**:
+  - 不保证原票可改或当日有余票
+- **Sources**:
+  - [S1] 梵净山景区: https://www.tongren.gov.cn/2025/0929/339830.shtml
+
+### Wanshan mining museum group visits (万山汞矿馆恢复开放后的团体预约)
+- **ID**: `cdx_s223.booking_rules.museum-reopen` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tongren
+- **Summary (EN)**: The museum reopened on 27 October 2026. Tuesday to Sunday hours are 09:00–17:00, last entry 16:30. Groups and study visits need advance bookings.
+- **Summary (ZH)**: 2026年10月27日起恢复开放，周二至周日9至17时，16:30停止入馆。团体参观和研学提前预约。
+- **Actionable steps**:
+  - Confirm the group slot with the museum.
+- **Pitfalls / warnings**:
+  - 周一闭馆，法定节假日另核
+- **Sources**:
+  - [S1] 万山汞矿工业遗产博物馆: https://www.tongren.gov.cn/2026/1026/355346.shtml
+
+### Fanjing winter cableway repeat rides (梵净山东线冬季往返索道复乘)
+- **ID**: `cdx_s223.booking_rules.winter-return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tongren
+- **Summary (EN)**: From 25 December 2026 to 28 February 2027, excluding statutory Spring Festival holidays, the original buyer may reuse a round-trip ticket for the Jiangkou east cableway without a ride limit. Show the purchase record and valid ID at the lower ticket office to register and arrange the transfer.
+- **Summary (ZH)**: 2026年12月25日至2027年2月28日，春节法定假日除外，实名江口东线往返索道票仅限本人不限次乘坐。复访凭原购票记录和本人有效证件到东线索道下站售票窗口登记、办理换乘手续。
+- **Actionable steps**:
+  - Check the day’s operating notice.
+- **Pitfalls / warnings**:
+  - 限东线索道，单程票不适用，不含景区门票、西线徒步和观光车。
+- **Sources**:
+  - [S1] 铜仁网: https://www.tongren.gov.cn/2026/1226/357815.shtml
+
+### Tianqiaogou family snow activities (丹东天桥沟雪场亲子嬉雪与套餐)
+- **ID**: `cdx_s233.booking_rules.tianqiaogou-family` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: dandong
+- **Summary (EN)**: The November 2026 preview lists a family snow area and lodging plus skiing packages at Tianqiaogou. Check which activities are open.
+- **Summary (ZH)**: 辽宁2026年11月雪季介绍天桥沟滑雪场有亲子嬉雪专区和住宿加滑雪套餐。具体开放项目另查。
+- **Actionable steps**:
+  - Check current access and package inclusions.
+- **Pitfalls / warnings**:
+  - 不保证当日雪道开放或套餐包含嬉雪
+- **Sources**:
+  - [S1] 辽宁省人民政府: https://www.ln.gov.cn/web/ywdt/jrln/tpxw/2026112608555579855/index.shtml
+
+### Three Gorges Dam admission and passport booking (三峡大坝免费门票与外国护照预约)
+- **ID**: `cdx_t220.booking_rules.dam_free` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yichang
+- **Summary (EN)**: The Three Gorges Corporation’s free admission notice covers Chinese visitors, including Hong Kong, Macao and Taiwan residents and overseas Chinese. The 2025 holiday guide describes advance registration and ID card entry.
+- **Summary (ZH)**: 三峡集团免费开放公告明确列中国游客及港澳台同胞、海外侨胞。湖北公安2025年国庆出行提示列提前实名预约和身份证入园。
+- **Actionable steps**:
+  - Ask the official visitor service how to book with your document
+  - Check admission eligibility and transport charges separately
+- **Pitfalls / warnings**:
+  - 中国身份证说明不能证明外国护照通道，也不能断言外国游客一律免费或收费
+- **Sources**:
+  - [S1] 中国三峡集团: https://media.ctg.com.cn/sxjt/xwzx55/jtyw44/2024081105201131814/index.html
+  - [S1] 湖北省公安厅: https://gat.hubei.gov.cn/bmdt/gayw/202509/t20250929_5782731.shtml
+
+### Yichang museum and planning exhibition hall card entry (宜昌两馆能否沿用同一电子社保卡入馆流程)
+- **ID**: `cdx_t220.booking_rules.museum_cards` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yichang
+- **Summary (EN)**: For local users of the electronic social security card, the 2024 guide describes booking via 宜码通城 before scanning at the planning exhibition hall. Yichang Museum allowed direct scanning without a reservation in that channel.
+- **Summary (ZH)**: 湖北人社部门2024年介绍的市民电子社保卡渠道中，宜昌市规划展览馆先通过宜码通城预约再扫码入馆。宜昌博物馆在该渠道可直接扫码，无需预约。
+- **Actionable steps**:
+  - Check the venue name and accepted documents
+  - With a passport only, ask each venue about its visitor procedure
+- **Pitfalls / warnings**:
+  - 市民渠道不代表外国护照可扫码或所有访客免预约
+- **Sources**:
+  - [S1] 湖北省人力资源和社会保障厅: https://rst.hubei.gov.cn/bmdt/dtyw/mtjj/202406/t20240611_5233853.shtml
+
+### Yichang Museum closing time and last entry (宜昌博物馆闭馆时间和最后入场)
+- **ID**: `cdx_t220.booking_rules.museum_last` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yichang
+- **Summary (EN)**: The Hubei visitor guide lists free general admission from 09:00 to 17:00, with entry until 16:00. Mondays are normally closed except on national holidays.
+- **Summary (ZH)**: 湖北省政府英文馆介列宜昌博物馆普通参观免费，开放时段为9时至17时，入场截至16时。一般周一闭馆，国家法定节假日例外。
+- **Actionable steps**:
+  - Check the museum notice for your date
+  - Arrive before the last admission time
+- **Pitfalls / warnings**:
+  - 早期馆介不保证当日安排或特别展览免票，需复核最新公告
+- **Sources**:
+  - [S1] 湖北省人民政府: https://en.hubei.gov.cn/culture/facilities/202110/t20211019_3815315.shtml
+
+### Beiji Village senior admission at ages 64 and 65 (漠河北极村门票，64岁和65岁如何区分)
+- **ID**: `cdx_t221.booking_rules.beiji_seniors` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: mohe
+- **Summary (EN)**: The 2026 notice replaces the old price order with the 2025 ruling. It lists RMB 88 per visit, half price for ages 60 to under 65 and free admission from age 65 with valid documents.
+- **Summary (ZH)**: 大兴安岭行署2026年通知废止北极村2023年票价文件，改按2025年54号批复执行。该批复列普通门票每人次88元，凭有效证件60周岁至未满65周岁半价，65周岁及以上免门票。
+- **Actionable steps**:
+  - Check age and document requirements at the ticket office
+  - Ask whether a foreign passport is accepted for the discount
+- **Pitfalls / warnings**:
+  - 批复未明确外国护照适用性，不能保证优惠或其他收费项目也减免
+- **Sources**:
+  - [S1] 大兴安岭地区行政公署: https://www.dxal.gov.cn/dxal/c100053/202605/c13_335614.shtml
+  - [S1] 大兴安岭地区行政公署: https://dxal.gov.cn/dxal/c100053/202507/c13_315213.shtml
+
+### Can I buy First Bend admission without the sightseeing bus? (龙江第一湾观光车是否必须跟门票一起买)
+- **ID**: `cdx_t221.booking_rules.bend_bus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: mohe
+- **Summary (EN)**: The December 2025 ruling sets the sightseeing bus fare at RMB 60 per person per trip. It is optional and must not be bundled with admission, tours or insurance.
+- **Summary (ZH)**: 大兴安岭行署2025年12月批复列龙江第一湾观光车每人次60元，属于自选项目。批复禁止将观光车与门票、游览服务或保险捆绑销售。
+- **Actionable steps**:
+  - Ask the ticket office for separate charges
+  - If skipping the bus, check which routes are open that day
+- **Pitfalls / warnings**:
+  - 自选不代表任何道路可步行，也不能把景区门票优惠视为车票优惠
+- **Sources**:
+  - [S1] 大兴安岭地区行政公署: https://www.dxal.gov.cn/dxal/c100053/202512/c13_325399.shtml
+
+### Longjiang First Bend child admission by height or age (龙江第一湾儿童门票，身高与年龄要同时符合吗)
+- **ID**: `cdx_t221.booking_rules.bend_child` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: mohe
+- **Summary (EN)**: The First Bend ruling lists admission at RMB 50 per visit. Children up to 1.2 m tall qualify for free entry. A separate age route covers children up to six with valid proof, with half price above six through age 18.
+- **Summary (ZH)**: 龙江第一湾门票批复列普通门票每人次50元，身高不超过1.2米的儿童可免门票。另列凭有效证件6周岁及以下儿童免门票，超过6周岁至18周岁凭证半价。
+- **Actionable steps**:
+  - Give the child’s age and height at the ticket window
+  - Check accepted proof if relying on age
+- **Pitfalls / warnings**:
+  - 年龄与身高为不同条件，不能保证外国证件或将门票规则推给其他项目
+- **Sources**:
+  - [S1] 大兴安岭地区行政公署: https://dxal.gov.cn/dxal/c100053/202508/c13_317377.shtml
+
+### Lancang museum group visits at midday (澜沧县博物馆，团队午间去要看哪天)
+- **ID**: `cdx_t222.booking_rules.lancang_group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: puer
+- **Summary (EN)**: Yunnan’s directory lists phone reservations for groups at Lancang Lahu Autonomous County Museum. Weekday hours are split at lunchtime, while weekends and holidays are listed as 09:00 to 17:00.
+- **Summary (ZH)**: 云南省文旅厅名录第71项列澜沧拉祜族自治县博物馆团队电话预约。工作日所列时段为8:00至11:30和14:30至17:30，周末及节假日为9:00至17:00。
+- **Actionable steps**:
+  - Confirm group booking and midday opening for your date
+  - Avoid the weekday lunch break
+- **Pitfalls / warnings**:
+  - 馆表只列团队预约渠道，不能推定散客须预约或当日开放无变动
+- **Sources**:
+  - [S1] 云南省文化和旅游厅: https://dct.yn.gov.cn/zfxxgk/fdzdgknr/ggwhfw/202307/P020251102459392069157.pdf#page=8
+
+### Menglian Ethnic History Museum booking ID (孟连县民族历史博物馆，预约证件要带原件吗)
+- **ID**: `cdx_t222.booking_rules.menglian_id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: puer
+- **Summary (EN)**: The provincial directory lists telephone booking with the visitor’s name, contact details and second-generation Chinese ID number. It asks visitors to show the original ID used to book at the main gate.
+- **Summary (ZH)**: 云南省文旅厅名录第72项列孟连县民族历史博物馆电话预约，登记本人姓名、联系方式及二代身份证号码。参观当日从大门入馆，出示预约所用本人二代身份证原件。
+- **Actionable steps**:
+  - If you only have a passport, ask the museum about alternative booking
+  - Confirm which original document to bring
+- **Pitfalls / warnings**:
+  - 身份证说明不能证明护照或证件照片可以入馆
+- **Sources**:
+  - [S1] 云南省文化和旅游厅: https://dct.yn.gov.cn/zfxxgk/fdzdgknr/ggwhfw/202307/P020251102459392069157.pdf#page=8
+
+### Ning’er Ethnic Museum booking without the app (宁洱县民族博物馆，手机预约不了去哪里问)
+- **ID**: `cdx_t222.booking_rules.ninger_booking` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: puer
+- **Summary (EN)**: Yunnan’s museum directory lists the Ning’er Ethnic Museum at 12 Fenghuang Road in the Unity Park. Besides the 游云南 app, it lists the education office for in-person booking and a telephone option.
+- **Summary (ZH)**: 云南省文旅厅名录第73项把宁洱县民族博物馆列在凤凰路12号普洱民族团结园。除游云南应用外，名录还列馆内宣教部办公室现场预约和电话预约。
+- **Actionable steps**:
+  - Ask the education office whether in-person booking is still offered
+  - Check accepted identification and dates
+- **Pitfalls / warnings**:
+  - 现场预约不代表立即入场，未确认外国护照和当天名额
+- **Sources**:
+  - [S1] 云南省文化和旅游厅: https://dct.yn.gov.cn/zfxxgk/fdzdgknr/ggwhfw/202307/P020251102459392069157.pdf#page=8
+
+### Concert ticket offers at Yunqiu Mountain and Hongdong (山西演唱会票根，临汾两处景区优惠相同吗)
+- **ID**: `cdx_t223.booking_rules.concert_lf` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: linfen
+- **Summary (EN)**: The 2026 Shanxi concert promotion requires valid proof of attendance. It lists free first admission at Yunqiu Mountain and a half-price offer at Hongdong Big Locust Tree.
+- **Summary (ZH)**: 山西2026年大型演唱会联动活动介绍要求有效观演凭证。临汾云丘山列免首道门票，洪洞大槐树列五折。
+- **Actionable steps**:
+  - Ask each site whether your concert and visit dates still qualify
+  - Check accepted proof and the booking channel
+- **Pitfalls / warnings**:
+  - 专项活动不代表全年有效，不能把太原场次的时限套到临汾或免除交通费
+- **Sources**:
+  - [S1] 云州区人民政府: https://www.yunzhou.gov.cn/yzqrmzfz/sxyw/202604/28ede5c2f32b4469aa838f1a9c20ea71.shtml
+
+### Taosi Museum group booking after the trial period (陶寺遗址博物馆，团体能沿用试运营免票吗)
+- **ID**: `cdx_t223.booking_rules.taosi_group` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: linfen
+- **Summary (EN)**: The opening notice describes separate individual and group bookings, both under real names. The free-entry notice for 14–30 November 2024 was limited to trial operations.
+- **Summary (ZH)**: 陶寺遗址博物馆开馆说明列个人预约和团体预约，两种均实名。2024年11月14日至30日免票通知只针对当时试运营。
+- **Actionable steps**:
+  - Confirm group size and accepted documents with the museum
+  - Check current ticket and reservation arrangements
+- **Pitfalls / warnings**:
+  - 试运营公告不证明现时免费或外国护照可直接预约
+- **Sources**:
+  - [S1] 晋城市人民政府: https://www.jcgov.gov.cn/dtxx/sxyw/202411/t20241107_2058506.shtml
+  - [S1] 晋城市人民政府: https://jcgov.gov.cn/dtxx/zxts/202411/t20241115_2062361.shtml
+
+### Taosi archaeological park and its two museums (陶寺遗址公园两座馆能用同一预约吗)
+- **ID**: `cdx_t223.booking_rules.taosi_park` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: linfen
+- **Summary (EN)**: The opening announcement lists Taosi Site Museum and the astronomical archaeology museum separately. Other display areas include the palace wall, palace area and excavation site.
+- **Summary (ZH)**: 陶寺国家考古遗址公园揭牌公告分别列陶寺遗址博物馆与陶寺天文考古馆。公园展示区域另有宫城墙、宫殿区及考古发掘现场。
+- **Actionable steps**:
+  - Compare your booking with the areas you want to visit
+  - Ask the park about separate reservations and areas open that day
+- **Pitfalls / warnings**:
+  - 开放清单不等于联票或通用预约，不能推定发掘区实时开放
+- **Sources**:
+  - [S1] 晋城市人民政府: https://jcgov.gov.cn/dtxx/sxyw/202507/t20250702_2162336.shtml
 
 ### Is arrival after 4 pm safe at the Three Gorges Museum main building? (重庆中国三峡博物馆主馆16时后还能进吗？)
 - **ID**: `cdx_x4.booking_rules.three-gorges-last-admission` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-15

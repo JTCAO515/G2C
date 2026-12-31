@@ -1,0 +1,769 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave34-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s35.payments_tax_shopping.apple-card",
+      "domain": "payments_tax_shopping",
+      "subtopic": "apple_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大陆 Apple 网店信用卡范围",
+      "title_en": "Apple mainland online card eligibility",
+      "summary_zh": "信用卡列表列 Visa 和 Mastercard。条件是境内发行且允许境内使用。",
+      "summary_en": "The listed Visa and Mastercard credit cards must be issued and authorised for use in mainland China.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "中国大陆 Apple Store 在线商店信用卡直付"
+        ],
+        "limitations": [
+          "未证实境外卡直付或实体店规则"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查发卡地区",
+        "核结算页选项"
+      ],
+      "actionable_steps_en": [
+        "Check issuing region",
+        "Review checkout"
+      ],
+      "pitfalls_or_warnings": [
+        "未证实境外卡直付或实体店规则"
+      ],
+      "structured_facts": {
+        "scope": "中国大陆 Apple Store 在线商店信用卡直付",
+        "details": [
+          "信用卡列表列 Visa 和 Mastercard",
+          "条件是境内发行且允许境内使用"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/shop/help/payments",
+          "publisher": "Apple 中国大陆",
+          "tier": "S1",
+          "excerpt": "信用卡列表列 Visa 和 Mastercard。条件是境内发行且允许境内使用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "大陆 Apple 网店信用卡范围",
+        "Apple mainland online card eligibility"
+      ]
+    },
+    {
+      "id": "cdx_s35.payments_tax_shopping.apple-alipay",
+      "domain": "payments_tax_shopping",
+      "subtopic": "apple_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Apple 支付宝补付",
+      "title_en": "Apple Alipay payment retry",
+      "summary_zh": "访客可在订单状态用订单号及邮箱或收货邮编查找。选择立即付款，订单状态最晚可能一小时才显示完成。",
+      "summary_en": "Guests can find the order with its number plus email or delivery postcode. Select Pay Now. Status may take an hour to update.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "大陆 Apple 在线商店支付宝结账未完成"
+        ],
+        "limitations": [
+          "不保证实时显示"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核付款状态",
+        "仅对未付款订单补付"
+      ],
+      "actionable_steps_en": [
+        "Check status first",
+        "Retry only unpaid orders"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证实时显示"
+      ],
+      "structured_facts": {
+        "scope": "大陆 Apple 在线商店支付宝结账未完成",
+        "details": [
+          "访客可在订单状态用订单号及邮箱或收货邮编查找",
+          "选择立即付款，订单状态最晚可能一小时才显示完成"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/shop/help/payments",
+          "publisher": "Apple 中国大陆",
+          "tier": "S1",
+          "excerpt": "访客可在订单状态用订单号及邮箱或收货邮编查找。选择立即付款，订单状态最晚可能一小时才显示完成。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "Apple 支付宝补付",
+        "Apple Alipay payment retry"
+      ]
+    },
+    {
+      "id": "cdx_s35.payments_tax_shopping.apple-wechat",
+      "domain": "payments_tax_shopping",
+      "subtopic": "apple_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Apple 微信支付失败",
+      "title_en": "Apple WeChat checkout failure",
+      "summary_zh": "电脑下单用微信扫屏幕二维码，手机下单跳转微信。无法完成可回订单状态换其他方式。",
+      "summary_en": "Scan the desktop code in WeChat or follow the mobile redirect. If payment fails, return to order status for another method.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "大陆在线商店微信支付"
+        ],
+        "limitations": [
+          "不保证任何外卡绑定成功"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认未付款，再查订单状态可用方式。",
+        "如未提供改付选项，先问Apple客服，避免重复付款。"
+      ],
+      "actionable_steps_en": [
+        "Check that the order is unpaid and review available options in Order Status.",
+        "If there is no alternative, contact Apple before paying again."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证任何外卡绑定成功",
+        "同页通用规则限制已提交订单修改付款方式，按未支付订单的实际选项处理。"
+      ],
+      "structured_facts": {
+        "scope": "大陆在线商店微信支付",
+        "details": [
+          "电脑下单用微信扫屏幕二维码，手机下单跳转微信",
+          "无法完成可回订单状态换其他方式"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/shop/help/payments",
+          "publisher": "Apple 中国大陆",
+          "tier": "S1",
+          "excerpt": "电脑下单用微信扫屏幕二维码，手机下单跳转微信。无法完成可回订单状态换其他方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "Apple 微信支付失败",
+        "Apple WeChat checkout failure"
+      ]
+    },
+    {
+      "id": "cdx_s35.payments_tax_shopping.apple-wire",
+      "domain": "payments_tax_shopping",
+      "subtopic": "apple_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Apple 个人转账限制",
+      "title_en": "Apple personal transfer restrictions",
+      "summary_zh": "仅接受来自大陆的公司银行转账，账户名须与注册公司一致。个人账户汇款会导致订单取消。",
+      "summary_en": "Only mainland company transfers with matching registered names are accepted. Personal transfers lead to cancellation.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "大陆在线商店电汇"
+        ],
+        "limitations": [
+          "不预测退款时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核账户类型",
+        "查看结账支持方式"
+      ],
+      "actionable_steps_en": [
+        "Check account type",
+        "Review payment options"
+      ],
+      "pitfalls_or_warnings": [
+        "不预测退款时间"
+      ],
+      "structured_facts": {
+        "scope": "大陆在线商店电汇",
+        "details": [
+          "仅接受来自大陆的公司银行转账，账户名须与注册公司一致",
+          "个人账户汇款会导致订单取消"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/shop/help/payments",
+          "publisher": "Apple 中国大陆",
+          "tier": "S1",
+          "excerpt": "仅接受来自大陆的公司银行转账，账户名须与注册公司一致。个人账户汇款会导致订单取消。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "Apple 个人转账限制",
+        "Apple personal transfer restrictions"
+      ]
+    },
+    {
+      "id": "cdx_s35.payments_tax_shopping.apple-check",
+      "domain": "payments_tax_shopping",
+      "subtopic": "apple_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Apple 付款电话核实",
+      "title_en": "Verifying an Apple payment call",
+      "summary_zh": "记录来电者姓名和号码。可拨Apple官方热线400-666-8800核实身份，勿交验证码。",
+      "summary_en": "Note the caller’s name and number. Verify via Apple at 400-666-8800 and keep verification codes private.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "大陆网店订单可疑来电"
+        ],
+        "limitations": [
+          "不认定来电者身份"
+        ]
+      },
+      "actionable_steps_zh": [
+        "结束可疑来电",
+        "从官网核热线"
+      ],
+      "actionable_steps_en": [
+        "End the suspicious call",
+        "Verify the number on Apple’s site"
+      ],
+      "pitfalls_or_warnings": [
+        "不认定来电者身份"
+      ],
+      "structured_facts": {
+        "scope": "大陆网店订单可疑来电",
+        "details": [
+          "记录来电者姓名和号码",
+          "可拨Apple官方热线400-666-8800核实身份，勿交验证码"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/shop/help/payments",
+          "publisher": "Apple 中国大陆",
+          "tier": "S1",
+          "excerpt": "记录来电者姓名和号码。可拨Apple官方热线400-666-8800核实身份，勿交验证码。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "Apple 付款电话核实",
+        "Verifying an Apple payment call"
+      ]
+    },
+    {
+      "id": "cdx_s35.payments_tax_shopping.sony-register",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sony_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "索尼中国影像产品延保",
+      "title_en": "Sony China imaging warranty extension",
+      "summary_zh": "在索尼中国官网注册符合条件的型号可享一年延保。按发票购机日期顺延相应保修服务。",
+      "summary_en": "Eligible mainland-distributed imaging products receive a one-year extension after registration on Sony China’s site. Check the invoice date.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "索尼中国大陆总经销指定数码影像产品"
+        ],
+        "limitations": [
+          "不保证海外维修"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查型号名单",
+        "核注册状态"
+      ],
+      "actionable_steps_en": [
+        "Check listed models",
+        "Verify registration"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证海外维修"
+      ],
+      "structured_facts": {
+        "scope": "索尼中国大陆总经销指定数码影像产品",
+        "details": [
+          "在索尼中国官网注册符合条件的型号可享一年延保",
+          "按发票购机日期顺延相应保修服务"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://service.sony.com.cn/content/casch/serviceinfo/servicepolicy.html",
+          "publisher": "索尼中国",
+          "tier": "S1",
+          "excerpt": "在索尼中国官网注册符合条件的型号可享一年延保。按发票购机日期顺延相应保修服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "索尼中国影像产品延保",
+        "Sony China imaging warranty extension"
+      ]
+    },
+    {
+      "id": "cdx_s35.payments_tax_shopping.sony-region",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sony_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "索尼中国三包地区",
+      "title_en": "Sony China service territory",
+      "summary_zh": "三包服务仅在大陆有效，排除港澳台。保修期一般自销售发票开具日计算，按三包或保修卡核实。",
+      "summary_en": "Mainland three-guarantee service excludes Hong Kong, Macau and Taiwan. Check the sales invoice issue date and warranty card.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "索尼中国三包"
+        ],
+        "limitations": [
+          "不推断其他国际服务"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核凭证",
+        "向目的地确认服务"
+      ],
+      "actionable_steps_en": [
+        "Check proofs",
+        "Ask the destination service centre"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断其他国际服务"
+      ],
+      "structured_facts": {
+        "scope": "索尼中国三包",
+        "details": [
+          "三包服务仅在大陆有效，排除港澳台",
+          "保修期一般自销售发票开具日计算，按三包或保修卡核实"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://service.sony.com.cn/content/casch/serviceinfo/servicepolicy.html",
+          "publisher": "索尼中国",
+          "tier": "S1",
+          "excerpt": "三包服务仅在大陆有效，排除港澳台。保修期一般自销售发票开具日计算，按三包或保修卡核实。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "索尼中国三包地区",
+        "Sony China service territory"
+      ]
+    },
+    {
+      "id": "cdx_s35.payments_tax_shopping.xiaomi-model",
+      "domain": "payments_tax_shopping",
+      "subtopic": "xiaomi_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "小米15 Ultra跨区服务",
+      "title_en": "Xiaomi 15 Ultra cross-market service",
+      "summary_zh": "表列市场须经官方授权渠道购机并在当地激活或满足另列条件。该表列日本和台湾，未列中国大陆。",
+      "summary_en": "The Taiwan policy requires authorised purchase and local activation or other published conditions. Japan and Taiwan are listed, mainland China is absent.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "小米台湾公布的国际联保"
+        ],
+        "limitations": [
+          "不能据台湾页面保证大陆购机有联保"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核购机地",
+        "查询对应市场政策"
+      ],
+      "actionable_steps_en": [
+        "Verify purchase region",
+        "Check the relevant terms"
+      ],
+      "pitfalls_or_warnings": [
+        "不能据台湾页面保证大陆购机有联保"
+      ],
+      "structured_facts": {
+        "scope": "小米台湾公布的国际联保",
+        "details": [
+          "表列市场须经官方授权渠道购机并在当地激活或满足另列条件",
+          "该表列日本和台湾，未列中国大陆"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mi.com/tw/support/policy/xiaomi15ultra-iws/",
+          "publisher": "小米台湾",
+          "tier": "S1",
+          "excerpt": "表列市场须经官方授权渠道购机并在当地激活或满足另列条件。该表列日本和台湾，未列中国大陆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "小米15 Ultra跨区服务",
+        "Xiaomi 15 Ultra cross-market service"
+      ]
+    },
+    {
+      "id": "cdx_s35.payments_tax_shopping.ups-phone",
+      "domain": "payments_tax_shopping",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "UPS 二手手机电池条件",
+      "title_en": "UPS used phone battery rules",
+      "summary_zh": "设备须关机，电池须原装且未经翻新。损坏、有缺陷、召回或寿命终止的电池不符合条件。",
+      "summary_en": "Switch the device off. The battery must be original and not refurbished, damaged, defective, recalled or at end of life.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "UPS中国大陆二手手机指引"
+        ],
+        "limitations": [
+          "不保证国际路线承运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核电池状态",
+        "向UPS确认路线",
+        "向UPS确认适用路线的电量、包装和标签要求。"
+      ],
+      "actionable_steps_en": [
+        "Check the battery",
+        "Confirm routing with UPS",
+        "Confirm battery charge, packaging and labelling requirements for this route with UPS."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证国际路线承运"
+      ],
+      "structured_facts": {
+        "scope": "UPS中国大陆二手手机指引",
+        "details": [
+          "设备须关机，电池须原装且未经翻新",
+          "损坏、有缺陷、召回或寿命终止的电池不符合条件"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/cn/zh/support/shipping-support/shipping-special-care-regulated-items/hazardous-materials-guide/how-to-ship-batteries",
+          "publisher": "UPS 中国大陆",
+          "tier": "S1",
+          "excerpt": "设备须关机，电池须原装且未经翻新。损坏、有缺陷、召回或寿命终止的电池不符合条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "UPS 二手手机电池条件",
+        "UPS used phone battery rules"
+      ]
+    },
+    {
+      "id": "cdx_s35.payments_tax_shopping.ups-wh",
+      "domain": "payments_tax_shopping",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "UPS 电子设备运输核验",
+      "title_en": "UPS device shipping checks",
+      "summary_zh": "寄前核电池瓦时额定值及运输方式对应要求。包装须防移动、相互接触和意外开机。",
+      "summary_en": "Check watt-hours and the applicable transport rules. Prevent movement, contact with other devices and accidental activation.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "UPS中国大陆二手手机寄件"
+        ],
+        "limitations": [
+          "不猜具体电量阈值"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核型号和能量",
+        "确认承运要求",
+        "向UPS确认适用路线的电量、包装和标签要求。"
+      ],
+      "actionable_steps_en": [
+        "Check model and energy rating",
+        "Verify carrier requirements",
+        "Confirm battery charge, packaging and labelling requirements for this route with UPS."
+      ],
+      "pitfalls_or_warnings": [
+        "不猜具体电量阈值"
+      ],
+      "structured_facts": {
+        "scope": "UPS中国大陆二手手机寄件",
+        "details": [
+          "寄前核电池瓦时额定值及运输方式对应要求",
+          "包装须防移动、相互接触和意外开机"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/cn/zh/support/shipping-support/shipping-special-care-regulated-items/hazardous-materials-guide/how-to-ship-batteries",
+          "publisher": "UPS 中国大陆",
+          "tier": "S1",
+          "excerpt": "寄前核电池瓦时额定值及运输方式对应要求。包装须防移动、相互接触和意外开机。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "UPS 电子设备运输核验",
+        "UPS device shipping checks"
+      ]
+    },
+    {
+      "id": "cdx_s35.payments_tax_shopping.sf-device",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sf_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "顺丰国际电子产品收寄查询",
+      "title_en": "SF International electronics acceptance",
+      "summary_zh": "查收寄标准时输入流向、双方个人或公司类型及物品名称。带电物品另核托寄条件。",
+      "summary_en": "Enter the route, sender and receiver types and item name under acceptance standards. Check battery conditions separately.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "中国大陆顺丰国际个人寄件"
+        ],
+        "limitations": [
+          "不能据通用页面保证收件"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核目的地",
+        "按实物查询"
+      ],
+      "actionable_steps_en": [
+        "Check destination",
+        "Search by item"
+      ],
+      "pitfalls_or_warnings": [
+        "不能据通用页面保证收件"
+      ],
+      "structured_facts": {
+        "scope": "中国大陆顺丰国际个人寄件",
+        "details": [
+          "查收寄标准时输入流向、双方个人或公司类型及物品名称",
+          "带电物品另核托寄条件"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.sf-international.com/cn/sc/consign",
+          "publisher": "顺丰国际中国大陆",
+          "tier": "S1",
+          "excerpt": "查收寄标准时输入流向、双方个人或公司类型及物品名称。带电物品另核托寄条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "顺丰国际电子产品收寄查询",
+        "SF International electronics acceptance"
+      ]
+    },
+    {
+      "id": "cdx_s35.payments_tax_shopping.sf-declare",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sf_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "顺丰国际电子商品申报资料",
+      "title_en": "SF International product details",
+      "summary_zh": "下单列品名、数量、单价、原产地和品牌。寄前如实填写材质和价值等信息。",
+      "summary_en": "Provide item name, quantity, unit price, origin and brand. Declare materials and value accurately before dispatch.",
+      "applicability": {
+        "who": "在华旅行的个人消费者",
+        "when": "购物或办理售后时",
+        "conditions": [
+          "中国大陆顺丰国际下单及清关配合"
+        ],
+        "limitations": [
+          "不推算关税或放行结果"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核发票和型号",
+        "按实际货物填报"
+      ],
+      "actionable_steps_en": [
+        "Check invoice and model",
+        "Declare actual contents"
+      ],
+      "pitfalls_or_warnings": [
+        "不推算关税或放行结果"
+      ],
+      "structured_facts": {
+        "scope": "中国大陆顺丰国际下单及清关配合",
+        "details": [
+          "下单列品名、数量、单价、原产地和品牌",
+          "寄前如实填写材质和价值等信息"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.sf-international.com/cn/sc/consign",
+          "publisher": "顺丰国际中国大陆",
+          "tier": "S1",
+          "excerpt": "下单列品名、数量、单价、原产地和品牌。寄前如实填写材质和价值等信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "顺丰国际电子商品申报资料",
+        "SF International product details"
+      ]
+    }
+  ]
+}

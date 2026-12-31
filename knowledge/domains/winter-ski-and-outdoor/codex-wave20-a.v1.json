@@ -265,13 +265,8 @@
         "official_only": true,
         "partner_links": false,
         "product_zh": "塔门工作日错过马料水方向后的另一条船",
-        "notice_date": " 黃石碼頭開出 上午8 時30 分",
-        "source_dates": [
-          {
-            "notice_date": " 黃石碼頭開出 上午8 時30 分",
-            "page_date": " 黃石碼頭開出 上午8 時30 分"
-          }
-        ],
+        "notice_date": null,
+        "source_dates": [],
         "ma_liu_shui": "17:30",
         "wong_shek": "18:00"
       },
@@ -664,57 +659,65 @@
       "checked_on": "2026-12-30",
       "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "熊猫基地来不及乘车的退费截止",
-      "title_en": "Unused Chengdu panda shuttle tickets near closing",
-      "summary_zh": "观光车票未使用须在参观当天17:30前向原渠道申请退款。已乘用不退，14天后自动核销。",
-      "summary_en": "Apply through the original channel before 17:30 on the visit day for unused shuttle tickets. Used tickets cannot be refunded. Automatic redemption occurs after 14 days.",
+      "title_zh": "成都熊猫基地两人一张已乘、一张未乘，能一起退观光车票吗？",
+      "title_en": "Chengdu Panda Base: refunding unused and partly used sightseeing bus tickets",
+      "summary_zh": "成都大熊猫繁育研究基地自2026年8月27日起施行的观光车退票规则不追溯旧票。完全未用的车票，可自参观日17:00起30天内通过原订票渠道申请退款。乘过一段也属于已经使用，不能退。",
+      "summary_en": "For visits covered by the rule effective 27 August 2026, a completely unused sightseeing bus ticket can be submitted for a refund through the original booking channel within 30 days starting at 17:00 on the visit date. A ticket used for even one stop is not refundable. The change is not retroactive.",
       "applicability": {
-        "who": "车票持有人",
-        "when": "赶不上观光车时",
+        "who": "成都基地园内观光车票持有人",
+        "when": "2026年8月27日起施行的规则所覆盖的车票",
         "conditions": [
-          "熊猫基地来不及乘车的退费截止"
+          "按每张票的实际使用状态分别判断。",
+          "未用票申请期从参观日当地17:00起算30天。"
         ],
         "limitations": [
-          "自动核销不代表有14天退票期。"
+          "新规则不溯及既往。",
+          "适用园内观光车，不是基地大门票或市内直通车。"
         ]
       },
       "actionable_steps_zh": [
-        "先确认是否乘过一段。",
-        "未使用立即在原订单申请。"
+        "在原订单核对参观日和每张票的核销状态。",
+        "只对完全未用且符合期限的车票在原订票渠道申请。显示不一致时留好订单记录并咨询基地。"
       ],
       "actionable_steps_en": [
-        "Check whether you used any leg.",
-        "Request a refund on the unused order promptly."
+        "Check the visit date and usage record for each ticket.",
+        "Request a refund through the original channel only for eligible unused tickets. Keep the order details if the status looks wrong."
       ],
       "pitfalls_or_warnings": [
-        "自动核销不代表有14天退票期。"
+        "等待退款与已经退款不同，不承诺到账。",
+        "移动端旧页的当日截止和自动核销说明与注明生效日的新版规则不同。"
       ],
       "structured_facts": {
         "venue_zh": "成都大熊猫繁育研究基地",
         "venue_en": "Chengdu Research Base of Giant Panda Breeding",
         "official_only": true,
         "partner_links": false,
-        "product_zh": "熊猫基地来不及乘车的退费截止",
-        "notice_date": null,
-        "source_dates": [
-          {
-            "notice_date": null,
-            "page_date": null
-          }
-        ],
-        "deadline": "17:30",
-        "used_refundable": false
+        "product_zh": "成都基地园内观光车票",
+        "effective_from": "2026-08-27",
+        "retroactive": false,
+        "refund_window_days": 30,
+        "starts_local": "17:00",
+        "timezone": "Asia/Shanghai",
+        "used_refundable": false,
+        "refund_channel": "original_booking_channel"
       },
       "sources": [
         {
-          "url": "https://m.panda.org.cn/yd/service/sightseeingbus/",
+          "url": "https://www.panda.org.cn/cn/service/sightseeingbus/",
           "publisher": "成都大熊猫繁育研究基地",
           "tier": "S1",
-          "excerpt": "未使用的车票，需在参观日期当天17:30前在原购票渠道申请退款"
+          "excerpt": "观光车服务退票规则第4项。明确新规生效日、未用票申请窗口、已用不退及不溯及既往。"
         }
       ],
-      "conflicts": [],
-      "needs_recheck_fields": [],
+      "conflicts": [
+        "移动版旧页仍有另一套时限，主站注明生效日及不溯及既往。早期车票按原订单适用规则核实。"
+      ],
+      "needs_recheck_fields": [
+        "effective_from",
+        "refund_window_days",
+        "starts_local",
+        "used_refundable"
+      ],
       "tags": [
         "成都大熊猫繁育研究基地",
         "Chengdu Research Base of Giant Panda Breeding"

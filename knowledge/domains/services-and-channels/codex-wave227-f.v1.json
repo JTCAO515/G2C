@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave227-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f227.services_channels.ticket-voucher",
+      "domain": "services_channels",
+      "subtopic": "ticket_voucher",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "中卫票根活动",
+        "Zhongwei ticket promotion"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2026-12-31",
+      "update_cadence": "monthly",
+      "title_zh": "中卫票根活动｜外地游客兑换入口",
+      "title_en": "Zhongwei ticket promotion · Visitor channel",
+      "summary_zh": "2026年“畅游中卫丨票享全城”活动公布至12月31日。外地游客在微信小程序的票根兑换专区选游客通道，上传火车票、机票或景区票等核验。居民发票条件不能套用游客。",
+      "summary_en": "The 2026 Zhongwei promotion runs through 31 December 2026. In the WeChat mini program 畅游中卫丨票享全城, visitors can upload a train, flight or attraction ticket for verification. Local residents use a separate invoice option.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "中卫票根活动｜外地游客兑换入口",
+          "活动公布至2026年12月31日，游客通道可上传火车票等票证"
+        ],
+        "limitations": [
+          "活动公告列至2026年12月31日，限本人使用。请核实实际资格、余券和合作商户。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "我的火车票能在游客通道使用吗？",
+        "活动公告列至2026年12月31日，限本人使用。请核实实际资格、余券和合作商户。"
+      ],
+      "actionable_steps_en": [
+        "Can I use my train ticket in the visitor channel?",
+        "The published campaign ends on 31 December 2026. Vouchers are personal and subject to verification."
+      ],
+      "pitfalls_or_warnings": [
+        "活动公告列至2026年12月31日，限本人使用。请核实实际资格、余券和合作商户。"
+      ],
+      "structured_facts": {
+        "scope": "中卫票根活动｜外地游客兑换入口",
+        "details": [
+          "活动公布至2026年12月31日，游客通道可上传火车票等票证",
+          "当地居民发票条件不适用于游客通道，核验后方可领券"
+        ],
+        "show_staff_zh": "我的火车票能在游客通道使用吗？",
+        "staff_question_en": "Can I use my train ticket in the visitor channel?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://dzswgf.mofcom.gov.cn/news/123/2026/5/1779074063761.html",
+          "publisher": "商务部线上促消费活动资讯",
+          "excerpt": "进入票根兑换专区，选择游客通道上传票证照片或截图，系统核验通过即可领取消费券。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f227.services_channels.yellow-river-stops",
+      "domain": "services_channels",
+      "subtopic": "yellow_river_stops",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "黄河宿集",
+        "Yellow River Lodgings"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2026-12-31",
+      "update_cadence": "monthly",
+      "title_zh": "黄河宿集｜住宿区的休息设施",
+      "title_en": "Yellow River Lodgings · Rest stops",
+      "summary_zh": "文旅部中卫线路介绍列南岸半岛黄河宿集内有书店、美术馆、咖啡馆等配套。非住客前往前先确认哪些区域接待访客。",
+      "summary_en": "The tourism route lists a bookshop, gallery and café within the South Bank lodging area. Ask which facilities welcome non-guests before going.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "黄河宿集｜住宿区的休息设施",
+          "民宿区列书店和咖啡馆"
+        ],
+        "limitations": [
+          "仅核区域配套，未列非住客入内条件与营业时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不住店可以去咖啡馆吗？",
+        "仅核区域配套，未列非住客入内条件与营业时间。"
+      ],
+      "actionable_steps_en": [
+        "Can I visit the café if I’m not staying here?",
+        "Show staff in Chinese: \"不住店可以去咖啡馆吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅核区域配套，未列非住客入内条件与营业时间。"
+      ],
+      "structured_facts": {
+        "scope": "黄河宿集｜住宿区的休息设施",
+        "details": [
+          "民宿区列书店和咖啡馆",
+          "非住客访问条件另核"
+        ],
+        "show_staff_zh": "不住店可以去咖啡馆吗？",
+        "staff_question_en": "Can I visit the café if I’m not staying here?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/csxz2022/ningxia/detail/1600.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "民宿区内建设了书店、美术馆、咖啡馆、主题餐厅、骆驼巷子集市等商业配套。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f227.services_channels.hetan-view",
+      "domain": "services_channels",
+      "subtopic": "hetan_view",
+      "cities": [
+        "zhongwei"
+      ],
+      "tags": [
+        "中卫",
+        "Zhongwei",
+        "何滩村",
+        "Hetan Village"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2026-12-31",
+      "update_cadence": "monthly",
+      "title_zh": "何滩村｜找展馆与观景台",
+      "title_en": "Hetan Village · Exhibits and viewing platform",
+      "summary_zh": "中卫何滩村乡村游介绍列老房子展馆、观景台及自然教育设施。想看当地农耕展示时可先问展馆当天开放情况。",
+      "summary_en": "The Hetan Village guide lists an exhibition space on old houses, a viewing platform and nature education facilities. Check access before visiting.",
+      "applicability": {
+        "who": "在中卫安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "何滩村｜找展馆与观景台",
+          "何滩村介绍列老房子展馆"
+        ],
+        "limitations": [
+          "限何滩村旅游介绍，讲解预约及收费未明确。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "老房子展馆今天开放吗？",
+        "限何滩村旅游介绍，讲解预约及收费未明确。"
+      ],
+      "actionable_steps_en": [
+        "Is the old-house exhibition open today?",
+        "Show staff in Chinese: \"老房子展馆今天开放吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "限何滩村旅游介绍，讲解预约及收费未明确。"
+      ],
+      "structured_facts": {
+        "scope": "何滩村｜找展馆与观景台",
+        "details": [
+          "何滩村介绍列老房子展馆",
+          "另列观景台及自然教育设施"
+        ],
+        "show_staff_zh": "老房子展馆今天开放吗？",
+        "staff_question_en": "Is the old-house exhibition open today?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/csxz2022/ningxia/detail/1600.html",
+          "publisher": "文化和旅游部",
+          "excerpt": "建设老房子展馆、田园民居、观景台和自然教育基地。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

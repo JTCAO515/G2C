@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave92-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f93.transport.t3-sichuan",
+      "tags": [
+        "重庆江北机场",
+        "Chongqing Jiangbei Airport",
+        "四川航空值机",
+        "Sichuan Airlines check-in"
+      ],
+      "domain": "transport",
+      "subtopic": "airport_checkin",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "重庆江北机场｜四川航空值机",
+      "title_en": "Chongqing Jiangbei Airport · Sichuan Airlines check-in",
+      "summary_zh": "2025年12月23日起的分布说明列2025年12月23日川航由T2转T3，3D岛一侧。当日以航班屏为准。",
+      "summary_en": "The December 2025 notice lists Sichuan Airlines at the side of island 3D in T3 after a move from T2. Check the current flight display.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "重庆江北机场 · 四川航空值机",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "按2025年12月调整公告，当前航班以现场显示为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天川航在哪个柜台办理？”",
+        "按当日航班屏复核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which counter handles Sichuan Airlines today?”",
+        "Show staff in Chinese: \"今天川航在哪个柜台办理？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "按当日航班屏复核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "重庆江北机场",
+        "venue_or_area_en": "Chongqing Jiangbei Airport",
+        "source_scope": "airport_checkin",
+        "item_zh": "四川航空值机",
+        "item_en": "Sichuan Airlines check-in",
+        "booking_conditions_zh": [
+          "2025年12月23日调整公告列四川航空从T2转至T3",
+          "值机位置为3D岛一侧"
+        ],
+        "show_staff_zh": "今天川航在哪个柜台办理？",
+        "staff_question_en": "Which counter handles Sichuan Airlines today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/ywdt/bmts/202512/t20251222_15262188.html",
+          "tier": "S1",
+          "publisher": "重庆市政府",
+          "excerpt": "2025年12月23日调整公告列四川航空从T2转至T3，值机位置为3D岛一侧。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f93.transport.t3-j",
+      "tags": [
+        "重庆江北机场",
+        "Chongqing Jiangbei Airport",
+        "华夏航空与东海航空值机",
+        "China Express and Donghai check-in"
+      ],
+      "domain": "transport",
+      "subtopic": "airport_checkin",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "重庆江北机场｜华夏航空与东海航空值机",
+      "title_en": "Chongqing Jiangbei Airport · China Express and Donghai check-in",
+      "summary_zh": "2025年12月23日起的分布说明列华夏、东海、湖南航空由T2至T3，均列3J。当日以航班屏为准。",
+      "summary_en": "The December 2025 notice lists China Express, Donghai and Hunan Airlines at T3 island 3J. Check the current flight display.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "重庆江北机场 · 华夏航空与东海航空值机",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "按2025年12月调整公告，当前航班以现场显示为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“东海航空今天在3J吗？”",
+        "按2025年调整公告。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is Donghai at 3J today?”",
+        "Show staff in Chinese: \"东海航空今天在3J吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "按2025年调整公告。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "重庆江北机场",
+        "venue_or_area_en": "Chongqing Jiangbei Airport",
+        "source_scope": "airport_checkin",
+        "item_zh": "华夏航空与东海航空值机",
+        "item_en": "China Express and Donghai check-in",
+        "booking_conditions_zh": [
+          "公告列华夏、东海及湖南航空改至T3",
+          "三家均列3J值机岛"
+        ],
+        "show_staff_zh": "东海航空今天在3J吗？",
+        "staff_question_en": "Is Donghai at 3J today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/ywdt/bmts/202512/t20251222_15262188.html",
+          "tier": "S1",
+          "publisher": "重庆市政府",
+          "excerpt": "公告列华夏、东海及湖南航空改至T3，三家均列3J值机岛。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f93.transport.t3-basement",
+      "tags": [
+        "重庆江北机场",
+        "Chongqing Jiangbei Airport",
+        "负一层通办限制",
+        "B1 check-in limits"
+      ],
+      "domain": "transport",
+      "subtopic": "airport_checkin",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "重庆江北机场｜负一层通办限制",
+      "title_en": "Chongqing Jiangbei Airport · B1 check-in limits",
+      "summary_zh": "2025年12月23日起的分布说明列T3负一层与四层可办理乘机手续，负一层国内通办排除春秋和九元。当日以航班屏为准。",
+      "summary_en": "The December 2025 notice lists check-in at T3 B1 and Level 4. Combined domestic check-in and security on B1 excludes Spring Airlines and 9 Air. Check the current flight display.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "重庆江北机场 · 负一层通办限制",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "按2025年12月调整公告，当前航班以现场显示为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“春秋航空去四楼哪个柜台？”",
+        "限公告所载国内航班。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which floor 4 counter handles Spring Airlines?”",
+        "Show staff in Chinese: \"春秋航空去四楼哪个柜台？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "限公告所载国内航班。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "重庆江北机场",
+        "venue_or_area_en": "Chongqing Jiangbei Airport",
+        "source_scope": "airport_checkin",
+        "item_zh": "负一层通办限制",
+        "item_en": "B1 check-in limits",
+        "booking_conditions_zh": [
+          "T3负一层和四层可办理乘机手续",
+          "负一层国内值机安检通办排除春秋及九元航空"
+        ],
+        "show_staff_zh": "春秋航空去四楼哪个柜台？",
+        "staff_question_en": "Which floor 4 counter handles Spring Airlines?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/ywdt/bmts/202512/t20251222_15262188.html",
+          "tier": "S1",
+          "publisher": "重庆市政府",
+          "excerpt": "T3负一层和四层可办理乘机手续，负一层国内值机安检通办排除春秋及九元航空。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f93.transport.t3-h",
+      "tags": [
+        "重庆江北机场",
+        "Chongqing Jiangbei Airport",
+        "国航与深圳航空",
+        "Air China and Shenzhen Airlines"
+      ],
+      "domain": "transport",
+      "subtopic": "airport_checkin",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "重庆江北机场｜国航与深圳航空",
+      "title_en": "Chongqing Jiangbei Airport · Air China and Shenzhen Airlines",
+      "summary_zh": "2025年12月23日起的分布说明列3H含中国国际航空、山东航空、深圳航空及西藏航空。当日以航班屏为准。",
+      "summary_en": "The December 2025 notice lists Air China, Shenzhen Airlines, Shandong Airlines and Tibet Airlines at T3 island 3H. Check the current flight display.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "重庆江北机场 · 国航与深圳航空",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "按2025年12月调整公告，当前航班以现场显示为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“深圳航空今天在3H吗？”",
+        "按航班屏另核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is Shenzhen Airlines at 3H today?”",
+        "Show staff in Chinese: \"深圳航空今天在3H吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "按航班屏另核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "重庆江北机场",
+        "venue_or_area_en": "Chongqing Jiangbei Airport",
+        "source_scope": "airport_checkin",
+        "item_zh": "国航与深圳航空",
+        "item_en": "Air China and Shenzhen Airlines",
+        "booking_conditions_zh": [
+          "公告列国航与深圳航空在T3的3H岛",
+          "山东航空和西藏航空同列该岛"
+        ],
+        "show_staff_zh": "深圳航空今天在3H吗？",
+        "staff_question_en": "Is Shenzhen Airlines at 3H today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/ywdt/bmts/202512/t20251222_15262188.html",
+          "tier": "S1",
+          "publisher": "重庆市政府",
+          "excerpt": "公告列国航与深圳航空在T3的3H岛，山东航空和西藏航空同列该岛。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f93.transport.t3-g",
+      "tags": [
+        "重庆江北机场",
+        "Chongqing Jiangbei Airport",
+        "东航与上海航空",
+        "China Eastern and Shanghai Airlines"
+      ],
+      "domain": "transport",
+      "subtopic": "airport_checkin",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "重庆江北机场｜东航与上海航空",
+      "title_en": "Chongqing Jiangbei Airport · China Eastern and Shanghai Airlines",
+      "summary_zh": "2025年12月23日起的分布说明列3G列东方、上海、海南及西部航空。当日以航班屏为准。",
+      "summary_en": "The December 2025 notice lists China Eastern, Shanghai Airlines, Hainan Airlines and West Air at T3 island 3G. Check the current flight display.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "重庆江北机场 · 东航与上海航空",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "按2025年12月调整公告，当前航班以现场显示为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“东航托运行李去哪一排？”",
+        "限该次分布说明。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which row handles China Eastern bags?”",
+        "Show staff in Chinese: \"东航托运行李去哪一排？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "限该次分布说明。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "重庆江北机场",
+        "venue_or_area_en": "Chongqing Jiangbei Airport",
+        "source_scope": "airport_checkin",
+        "item_zh": "东航与上海航空",
+        "item_en": "China Eastern and Shanghai Airlines",
+        "booking_conditions_zh": [
+          "T3的3G岛列东方航空和上海航空",
+          "另列海南航空与西部航空等"
+        ],
+        "show_staff_zh": "东航托运行李去哪一排？",
+        "staff_question_en": "Which row handles China Eastern bags?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/ywdt/bmts/202512/t20251222_15262188.html",
+          "tier": "S1",
+          "publisher": "重庆市政府",
+          "excerpt": "T3的3G岛列东方航空和上海航空，另列海南航空与西部航空等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f93.transport.circle",
+      "tags": [
+        "重庆轨道交通",
+        "Chongqing Rail Transit",
+        "环线方向",
+        "Loop Line direction"
+      ],
+      "domain": "transport",
+      "subtopic": "metro_navigation",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "重庆轨道交通｜环线方向",
+      "title_en": "Chongqing Rail Transit · Loop Line direction",
+      "summary_zh": "环线进站广播不设传统终点方向提示，站台屏可查行驶方向及到站时间，屏蔽门上方亦有标识。",
+      "summary_en": "Loop Line arrival announcements omit a conventional terminus. Check platform screens for direction and arrival time, and signs above platform doors for direction.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "重庆轨道交通 · 环线方向",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "以现场标识为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这边是去我要去的站的方向吗？”",
+        "以现场标识为准。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this the direction for my stop?”",
+        "Show staff in Chinese: \"这边是去我要去的站的方向吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "以现场标识为准。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "重庆轨道交通",
+        "venue_or_area_en": "Chongqing Rail Transit",
+        "source_scope": "metro_navigation",
+        "item_zh": "环线方向",
+        "item_en": "Loop Line direction",
+        "booking_conditions_zh": [
+          "环线进站广播不设传统终点方向提示",
+          "站台屏可查行驶方向及到站时间，屏蔽门上方亦有标识"
+        ],
+        "show_staff_zh": "这边是去我要去的站的方向吗？",
+        "staff_question_en": "Is this the direction for my stop?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/zwgk/zfxxgkml/hygq/202605/t20260526_15705491.html",
+          "tier": "S1",
+          "publisher": "重庆市政府",
+          "excerpt": "环线进站广播不设传统终点方向提示，站台屏可查行驶方向及到站时间，屏蔽门上方亦有标识。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f93.transport.jiangtiao",
+      "tags": [
+        "重庆轨道交通",
+        "Chongqing Rail Transit",
+        "江跳线贯通车",
+        "Jiangtiao through trains"
+      ],
+      "domain": "transport",
+      "subtopic": "metro_navigation",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "重庆轨道交通｜江跳线贯通车",
+      "title_en": "Chongqing Rail Transit · Jiangtiao through trains",
+      "summary_zh": "贯通列车及沿线站内信息屏标终点石桥铺，广播优化属于后续研判事项。",
+      "summary_en": "Through-train and station displays indicate Shiqiaopu as the terminus. Announcement improvements were under review.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "重庆轨道交通 · 江跳线贯通车",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "限贯通列车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这班车到石桥铺就终到吗？”",
+        "限贯通列车。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this train terminate at Shiqiaopu?”",
+        "Show staff in Chinese: \"这班车到石桥铺就终到吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "限贯通列车。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "重庆轨道交通",
+        "venue_or_area_en": "Chongqing Rail Transit",
+        "source_scope": "metro_navigation",
+        "item_zh": "江跳线贯通车",
+        "item_en": "Jiangtiao through trains",
+        "booking_conditions_zh": [
+          "贯通列车及沿线站内信息屏标终点石桥铺",
+          "广播优化属于后续研判事项"
+        ],
+        "show_staff_zh": "这班车到石桥铺就终到吗？",
+        "staff_question_en": "Does this train terminate at Shiqiaopu?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/zwgk/zfxxgkml/hygq/202605/t20260526_15705491.html",
+          "tier": "S1",
+          "publisher": "重庆市政府",
+          "excerpt": "贯通列车及沿线站内信息屏标终点石桥铺，广播优化属于后续研判事项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f93.transport.timetable",
+      "tags": [
+        "重庆轨道交通",
+        "Chongqing Rail Transit",
+        "首末班时刻",
+        "First and last trains"
+      ],
+      "domain": "transport",
+      "subtopic": "metro_navigation",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "重庆轨道交通｜首末班时刻",
+      "title_en": "Chongqing Rail Transit · First and last trains",
+      "summary_zh": "出入口及换乘通道口列本站首末班表，官方微信公众号、渝畅行应用及官网发布线路和快车时刻。",
+      "summary_en": "Station entrances and transfer corridors display first and last trains. Official channels and the Yuchangxing app list line and express schedules.",
+      "applicability": {
+        "who": "核对出行安排的旅客",
+        "when": "出发或购票前",
+        "conditions": [
+          "重庆轨道交通 · 首末班时刻",
+          "仅限所引场所或线路，日期、临时安排与办理条件另核"
+        ],
+        "limitations": [
+          "节假日及临时调整另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天本站末班还有吗？”",
+        "节假日及临时调整另核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the last train still available here?”",
+        "Show staff in Chinese: \"今天本站末班还有吗？\"",
+        "Check the venue and date before you travel."
+      ],
+      "pitfalls_or_warnings": [
+        "节假日及临时调整另核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "重庆轨道交通",
+        "venue_or_area_en": "Chongqing Rail Transit",
+        "source_scope": "metro_navigation",
+        "item_zh": "首末班时刻",
+        "item_en": "First and last trains",
+        "booking_conditions_zh": [
+          "出入口及换乘通道口列本站首末班表",
+          "官方微信公众号、渝畅行应用及官网发布线路和快车时刻"
+        ],
+        "show_staff_zh": "今天本站末班还有吗？",
+        "staff_question_en": "Is the last train still available here?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "出发或购票前"
+      },
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/zwgk/zfxxgkml/hygq/202605/t20260526_15705491.html",
+          "tier": "S1",
+          "publisher": "重庆市政府",
+          "excerpt": "出入口及换乘通道口列本站首末班表，官方微信公众号、渝畅行应用及官网发布线路和快车时刻。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

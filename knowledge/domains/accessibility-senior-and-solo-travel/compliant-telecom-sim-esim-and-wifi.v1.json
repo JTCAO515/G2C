@@ -120,55 +120,56 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-06-29",
       "update_cadence": "semiannual",
       "title_zh": "外籍护照办理境内电话卡的法定实名登记（工信部 25 号令）与离境前合规销户规则",
       "title_en": "Mandatory Passport Real-Name Registration (MIIT Order No. 25) & Proper SIM Cancellation Before Leaving China",
-      "summary_zh": "依据工信部《电话用户真实身份信息登记规定》（工信部令第 25 号）第 7 条，外国公民护照属于法定入网有效证件，所有在华办理的境内电话卡（无论短期游客卡或长期套餐）均须凭本人有效护照原件完成现场实名扫描与活体人脸核验，严禁代办或匿名开卡。若办理的是非自动注销类普通月租套餐，离境前务必前往运营商自有营业厅或官方指定渠道正式销户，防止持续扣费欠费或号码闲置引发安全隐患。",
-      "summary_en": "Under Article 7 of MIIT's Provisions on Registration of True Identity Information of Telephone Users (Order No. 25), a valid foreign passport is a statutory ID for telecom signup, and every mainland SIM card requires in-person passport scanning and biometric verification—no anonymous or proxy activations are allowed. While dedicated short-term visitor SIMs often auto-expire, standard monthly plans must be formally closed at an official carrier hall or designated channel before leaving China to avoid ongoing charges or idle-number liabilities.",
+      "summary_zh": "工信部第25号令要求实名登记，外国公民护照属于有效证件。第六条规定委托办理时受托人应出示双方有效证件并提供双方真实身份信息。具体套餐和代办方式向运营商核实，离境前查清续费和销户规则。",
+      "summary_en": "MIIT Order 25 requires real-name registration and accepts foreign passports. Article 6 covers authorized representatives, who must show valid IDs and provide identity details for both parties. Verify product and proxy procedures with the carrier and check renewal and cancellation terms before departure.",
       "applicability": {
         "who": "在中国境内持外国护照开办本地移动电话卡的外籍访客与常住人士",
         "when": "全年全境适用（工信部法定持续性监管要求）",
         "conditions": [
-          "本人必须携有效护照原件（含清晰有效签证或免签入境记录页）到场办理，不可仅凭护照照片或由他人代办",
+          "本人办理须出示有效证件，委托办理须提供双方证件及身份信息。",
           "离境不再使用的标准月租卡须按所属运营商规则办理正式拆机销户"
         ],
         "limitations": [
           "部分地方运营商普通月租套餐可能存在合约期或最低消费约定，短期游客误办月租卡可能导致离境前无法即时线上销户",
-          "名下同一运营商实名登记号码数量存在国家反诈上限规定"
+          "确认具体运营商的核验方式与代办条件。"
         ]
       },
       "actionable_steps_zh": [
         "开卡时向柜台人员明确说明自己为“短期访华旅游”，优先选择标明“短期预付费、到期自动失效/自动销户”的专属游客卡，仔细阅读协议确认无自动续费月租。",
-        "配合营业厅完成护照信息扫描、现场人像比对与电子入网协议签署，并确认协议上登记的护照号与英文姓名准确无误。",
+        "询问运营商所需核验步骤，核对登记信息。",
         "切勿将本人护照名下实名办理的电话卡转借、出售或赠予陌生人使用（依法实名持卡人须对号码合规使用负责）。",
-        "如果办理的是常规长期套餐，离境前至少提前 1–2 天携护照原件前往该运营商大型自有营业厅结清余额并索取正式销户凭单。"
+        "提前确认销户渠道、办理时间和余额处理，留存凭据。"
       ],
       "actionable_steps_en": [
         "Clearly state at the counter that you are a short-term visitor and specifically request a prepaid visitor SIM that auto-expires without recurring monthly billing.",
-        "Complete in-person passport scanning, facial verification, and contract signature, checking that your passport number and spelling are entered accurately.",
+        "Ask which checks apply and verify your registered details.",
         "Never lend, sell, or give away a SIM card registered under your passport—the registered holder bears legal responsibility for the line.",
-        "If you signed up for a standard monthly plan, visit an official self-operated carrier service hall 1–2 days before departing China with your passport to settle the balance and obtain a formal cancellation receipt."
+        "Confirm the cancellation channel, processing time and balance settlement. Keep the receipt."
       ],
       "pitfalls_or_warnings": [
-        "部分短期游客在市区营业厅未沟通清楚，误办了带 12 个月合约期的普通套餐，离境后持续产生月租欠费并影响日后再次赴华同运营商开户。",
+        "核实合约期限、续费和到期处理。",
         "严禁在网上购买声称“免实名认证”的非正规二手黑卡，该类卡片随时会被停机且涉嫌违法。"
       ],
       "structured_facts": {
-        "legal_basis": "工业和信息化部《电话用户真实身份信息登记规定》（工信部令第25号）第7条",
+        "legal_basis": "工信部第25号令第6、7条",
         "foreign_passport_statutory_valid_id": true,
-        "in_person_biometric_verification_required": true,
-        "proxy_activation_allowed": false,
+        "in_person_biometric_verification_required": null,
+        "proxy_activation_allowed": true,
         "short_term_visitor_sim_auto_expiry_universal": null,
-        "max_sims_per_passport_per_carrier": null
+        "max_sims_per_passport_per_carrier": null,
+        "proxy_conditions": "受托人出示双方有效证件并提供双方真实身份信息，按运营商办理要求核实"
       },
       "sources": [
         {
-          "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/201311/t20131119_145359.html",
-          "publisher": "中华人民共和国司法部官网",
+          "url": "https://www.miit.gov.cn/zcfg/xxtxl/art/2013/art_bb45cac6192b4d00980734c39154f91d.html",
+          "publisher": "工业和信息化部",
           "tier": "S1",
-          "excerpt": "公布工信部令第 25 号《电话用户真实身份信息登记规定》全文，第 7 条明确外国公民护照为法定电话入网实名有效身份证件。"
+          "excerpt": "第六条规定委托办理所需证件及信息，第七条列外国公民护照。"
         },
         {
           "url": "https://www.szft.gov.cn/bmxx/qfzhggj/gzdt/content/post_10934388.html",
@@ -180,7 +181,9 @@
       "conflicts": [],
       "needs_recheck_fields": [
         "short_term_visitor_sim_auto_expiry_universal",
-        "max_sims_per_passport_per_carrier"
+        "max_sims_per_passport_per_carrier",
+        "in_person_biometric_verification_required",
+        "carrier_proxy_procedure"
       ]
     },
     {
@@ -684,66 +687,59 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "+86 手机号 vs 境外手机号在滴滴出行（DiDi）注册、司机联络与机场接驾中的真实差异",
-      "title_en": "+86 vs. Foreign Phone Number on DiDi — Signup, Driver Messaging & Airport Pickups",
-      "summary_zh": "滴滴出行（DiDi）是对境外手机号兼容性最高的中国日常应用之一：无论是独立英文版 DiDi App 还是支付宝/微信内嵌英文滴滴小程序，均全面支持使用境外母国手机号注册，且内置中英文文字消息自动翻译，司机可直接通过应用内聊天确认位置，无需通话即可顺畅上车。唯一轻微差异出现在部分大型机场/高铁站拥挤上客区：习惯电话确认车门号的国内司机拨打境外号可能因国际通话受限无法直拨，此时主动在 App 聊天窗发送具体立柱编号或使用虚拟号语音最为有效。",
-      "summary_en": "DiDi is one of the most foreign-number-friendly daily apps in China: both the standalone English DiDi app and the English DiDi mini-programs inside Alipay and WeChat fully support overseas mobile numbers, foreign-card payments, and real-time auto-translated in-app driver chat. The only practical friction arises at chaotic airport or rail pickup bays where drivers habituated to calling passengers cannot dial overseas numbers—in those moments, sending your exact pillar/bay number via the auto-translated in-app chat resolves pickup smoothly.",
+      "title_zh": "滴滴独立App境外手机号注册与上车点核实",
+      "title_en": "DiDi App Registration with an Overseas Phone Number",
+      "summary_zh": "湖南政府英文指南介绍DiDi Travel App支持境外手机号和银行卡注册。微信和支付宝另有叫车入口。各入口的账号注册及联系司机方式请按界面核实。",
+      "summary_en": "Hunan’s English guide says the DiDi Travel app supports registration with an overseas phone number and bank card. WeChat and Alipay also offer ride booking. Check account and driver contact options in each interface.",
       "applicability": {
         "who": "在中国城市使用滴滴打车（含机场/高铁站接驾）的短期外籍旅客",
         "when": "全年 24 小时适用",
         "conditions": [
-          "优先通过支付宝或微信内嵌的英文滴滴小程序下单，可直接无缝调用已绑定的境外 Visa/Mastercard 自动扣款",
-          "呼叫网约车时请精准拖拽上车蓝点至清晰地标或机场停车楼指定柱号"
+          "使用独立App或另查其他入口要求。"
         ],
         "limitations": [
-          "如果滴滴司机尝试拨打您的境外手机号核实尾号或位置，普通国内司机套餐可能无法拨通国际号码或产生高额国际长途费用",
-          "部分小城市三方聚合打车平台（如高德打车接入的地方小车队）对境外号和英文翻译支持远不如滴滴官方入口，建议优先直用滴滴"
+          "具体条件及临时调整请向服务方核实。"
         ]
       },
       "actionable_steps_zh": [
-        "使用境外手机号直接在支付宝或微信首页打开英文“DiDi Travel”小程序（或独立 DiDi App），提前完成登录与外卡扣款授权测试。",
-        "在机场、高铁站或繁华商圈下单后，不等司机打电话，立即打开订单内的“Message / 聊天”窗口发送英文短句（系统自动译成中文发给司机），例如：“I am standing at Pillar B12 wearing a red jacket. Please message here instead of calling.”",
-        "如果界面弹出“输入手机号后四位核验（Last 4 digits）”提示，向司机展示或告知您【注册滴滴账号时填写的境外手机号后 4 位数字】即可解锁开始行程。",
-        "若同时办有本地 +86 短期电话卡，将其用于滴滴可让司机在复杂路况下通过平台隐私虚拟号直接语音联系，但对英语旅客而言应用内文字翻译往往比中文电话更清晰不易听错。"
+        "使用境外号码注册独立App。",
+        "核实上车点、目的地和车型。",
+        "按订单提示与司机确认上车点。"
       ],
       "actionable_steps_en": [
-        "Use the English DiDi mini-program inside Alipay or WeChat (or the standalone international DiDi app) with your home phone number and linked foreign card.",
-        "Immediately after a driver accepts your ride at an airport, train station, or busy street, send an in-app chat message (automatically translated into Chinese), e.g., 'I am at Pillar B12 wearing a red jacket. Please message here rather than calling.'",
-        "When the driver asks for the 4-digit boarding confirmation code, state or show the last 4 digits of the phone number registered on your DiDi/Alipay account.",
-        "Even if you hold a local +86 SIM, in-app translated text chat is often clearer than rapid Chinese voice calls for non-Chinese speakers."
+        "Register in the standalone app with an overseas phone number.",
+        "Confirm pickup, destination and vehicle type.",
+        "Follow the booking prompts to confirm the pickup point with the driver."
       ],
       "pitfalls_or_warnings": [
-        "切勿因司机来电未接通就原地久等不发消息，超时司机可能判定乘客爽约取消订单并产生取消费。",
-        "核对最后 4 位手机号验证码时，若你用境外号注册支付宝内滴滴，千万不要错报酒店前台电话或临时买的新 +86 号码后四位。"
+        "不预设自动翻译、来电或尾号验证。"
       ],
       "structured_facts": {
-        "plus86_mandatory_for_didi": false,
-        "foreign_number_supported_in_mini_program": true,
-        "in_app_auto_translation_chat_available": true,
-        "boarding_code_is_registered_phone_last_4_digits": true,
-        "driver_direct_voice_call_to_overseas_number_reliable": false,
-        "gaode_third_party_aggregators_foreign_number_parity": null
+        "plus86_mandatory_for_didi": null,
+        "foreign_number_supported_in_mini_program": null,
+        "in_app_auto_translation_chat_available": null,
+        "boarding_code_is_registered_phone_last_4_digits": null,
+        "driver_direct_voice_call_to_overseas_number_reliable": null,
+        "gaode_third_party_aggregators_foreign_number_parity": null,
+        "foreign_number_supported_in_standalone_app": true
       },
       "sources": [
         {
-          "url": "https://english.beijing.gov.cn/livinginbeijing/transportation/202005/t20200513_1895911.html",
-          "publisher": "北京市人民政府官方英文网（english.beijing.gov.cn）",
+          "url": "https://enghunan.gov.cn/hneng/Services/Live/Transportation/UrbanTransport/202606/t20260608_33692321.html",
+          "publisher": "湖南省政府",
           "tier": "S1",
-          "excerpt": "官方指南确认外籍旅客可使用境外手机号注册滴滴英文版并绑定支付宝/微信/国际卡支付。"
-        },
-        {
-          "url": "https://www.reddit.com/r/chinatravel/comments/1wzmnvj/do_tourists_need_a_local_number_for_their_trip_to/",
-          "publisher": "Reddit r/chinatravel",
-          "tier": "S3",
-          "excerpt": "实测确认滴滴对境外手机号极度友好，通过应用内自动翻译聊天即可无障碍与司机对接上车点。"
+          "excerpt": "英文叫车指南列独立App的境外号码注册方式。"
         }
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "gaode_third_party_aggregators_foreign_number_parity"
+        "foreign_number_supported_in_mini_program",
+        "in_app_auto_translation_chat_available",
+        "boarding_code_is_registered_phone_last_4_digits",
+        "driver_direct_voice_call_to_overseas_number_reliable"
       ]
     },
     {
@@ -984,18 +980,18 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
-      "title_zh": "外籍旅客赴华登机前 72 小时合法通信与基础应用核查总清单",
-      "title_en": "72-Hour Pre-Departure Compliant Telecom & Essential App Readiness Checklist for China",
-      "summary_zh": "结合北京与上海两市政府官方英文入境门户指引，外籍旅客在起飞前 72 小时完成六项基础数字与合规通信准备，可消除 90% 以上落地首日通信障碍：① 确认手机无运营商网络锁并核对 eSIM/物理卡槽型号；② 确定合法通信路线（母国漫游包、境外持牌漫游 eSIM 预装，或准备落地机场柜台办 +86 实体卡）；③ 用母国手机号提前注册实名支付宝与微信支付并双绑外卡；④ 在 12306 英文版完成邮箱注册与护照在线核验；⑤ 下载离线中英翻译包与城市英文地图；⑥ 保存机场免费 Wi-Fi 名称及 12367/110/120 紧急号码。",
-      "summary_en": "Synthesizing official Beijing and Shanghai municipal arrival portals, completing six compliant digital checks 72 hours before departure eliminates most first-day friction in China: (1) verify carrier-unlocked status and SIM/eSIM hardware type; (2) finalize your compliant connectivity path (home roaming pass, pre-installed licensed roaming eSIM, or passport-ready airport +86 SIM); (3) register, passport-verify, and link foreign cards to both Alipay and WeChat Pay; (4) complete 12306 email signup and passport verification; (5) download offline Chinese-English translation packs; and (6) save airport Wi-Fi SSIDs plus 12367/110/120 offline.",
+      "title_zh": "外籍旅客赴华行前通信与基础应用核查清单",
+      "title_en": "Pre-travel Connectivity and App Checklist for China",
+      "summary_zh": "出发前核查手机型号、运营商锁、漫游或SIM方案、支付和铁路账户、离线翻译及联络资料。Apple说明中国内地运营商eSIM须使用支持的机型并到运营商门店验证身份。提前72小时是准备建议，实际开通时间因服务而异。",
+      "summary_en": "Before departure check device model, carrier lock, roaming or SIM options, payment and rail accounts, offline translation and contacts. Apple requires a supported iPhone and carrier store identity checks for mainland carrier eSIMs. Allowing 72 hours is a planning suggestion.",
       "applicability": {
         "who": "所有即将出发前往中国大陆的首次及复游外籍旅客",
         "when": "国际航班起飞前 72 小时至 1 周",
         "conditions": [
-          "所有银行卡 3D-Secure 短信验证、应用商店下载与境外漫游 eSIM 安装均应在尚未离境时的本国网络环境下完成",
+          "按运营商和应用要求核实账号及设备。",
           "同时携带至少 1 份纸质酒店中文地址与紧急联络表以防手机意外亏电"
         ],
         "limitations": [
@@ -1003,50 +999,38 @@
         ]
       },
       "actionable_steps_zh": [
-        "起飞前 7 天：向母国信用卡发卡行报备中国行程（Travel Notice），确认手机已解锁并决定合规通信方案（如用境外持牌漫游 eSIM，起飞前 24–48 小时在境外 Wi-Fi 下安装并完成必要实名）。",
-        "起飞前 3 天：在支付宝与微信内用母国号完成护照人脸实名、各自绑定外卡并确认滴滴小程序可正常打开；在 Railway 12306 英文 App 完成邮箱验证与护照核验。",
-        "起飞前 24 小时：下载离线简体中文翻译包、保存首站机场免费 Wi-Fi 连接指引与酒店中文全称/地址截图，并查验随身充电宝清晰印有合规 3C 标识及额定能量符合航空安检标准。",
-        "航班降落后：按既定方案立即开启合规漫游数据、或先连机场免费 Wi-Fi（护照拍照/取号机认证）填报线上入境卡，出海关后如需 +86 号码再前往到达厅三大运营商柜台凭护照办理短期实体卡。"
+        "询问发卡行及运营商的出行要求，核对具体设备是否支持所选通信方案。",
+        "核实支付工具及12306账户状态和本次所需验证方式。",
+        "保存离线翻译、住宿地址和联系方式，核实机场网络及航空安检要求。",
+        "按已确认的方案连接，核实本地运营商服务点和入网要求。"
       ],
       "actionable_steps_en": [
-        "7 days out: set a China travel notice with your card issuers, verify your phone is unlocked, and finalize your compliant connectivity plan (pre-install and register any licensed overseas roaming eSIM 24–48 hours before flying).",
-        "3 days out: complete passport verification and foreign-card linking in both Alipay and WeChat Pay, confirm the DiDi mini-program loads, and finish 12306 email signup and passport verification.",
-        "24 hours out: download offline Chinese-English translation packs, save screenshots of your hotel's Chinese name/address and airport Wi-Fi instructions, and confirm your power bank meets airline lithium-battery marking rules.",
-        "Upon landing: activate your pre-configured roaming plan—or connect to free airport Wi-Fi via passport login to submit your digital arrival card—then visit an official carrier counter in arrivals if you also want a +86 visitor SIM."
+        "Ask your bank and carrier about travel requirements and check device compatibility.",
+        "Verify payment and 12306 accounts and any required authentication.",
+        "Save offline translation, lodging address and contacts. Check airport Wi-Fi and airline rules.",
+        "Connect using your confirmed plan. Check local carrier locations and signup requirements."
       ],
       "pitfalls_or_warnings": [
-        "切勿把支付宝绑卡、12306 护照核验或境外漫游 eSIM 下载留到落地中国机场候机厅再仓促操作。",
-        "本指南全程仅提供完全合法合规的基础电信与公共 Wi-Fi 配置方案，不涉及任何非合规网络连接工具。"
+        "中国内地运营商eSIM与境外漫游服务分别确认。",
+        "部分境外购入的iPhone无法安装中国内地运营商eSIM。"
       ],
       "structured_facts": {
         "recommended_prep_lead_time_hours": 72,
         "core_apps_to_verify_before_flight": [
-          "Alipay（绑定外卡 + 护照实名）",
-          "WeChat（绑定外卡 + 护照实名）",
-          "Railway 12306（英文版邮箱 + 护照核验）",
-          "离线翻译软件（含中文离线包）"
+          "Alipay",
+          "WeChat",
+          "Railway 12306",
+          "离线翻译软件"
         ],
-        "bank_travel_notice_recommended": true,
+        "bank_travel_notice_recommended": null,
         "airline_3c_power_bank_domestic_enforcement_exact_wh_limit": null
       },
       "sources": [
         {
-          "url": "https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/getconnected/202408/t20240830_3785643.html",
-          "publisher": "北京市人民政府官方英文网（english.beijing.gov.cn）",
-          "tier": "S1",
-          "excerpt": "北京市官方入境互联指引，涵盖机场免费 Wi-Fi、SIM 卡办理与落地通信接入流程。"
-        },
-        {
-          "url": "https://english.shanghai.gov.cn/en-EasyShanghai/index.html",
-          "publisher": "上海市人民政府官方英文网（Easy Shanghai）",
-          "tier": "S1",
-          "excerpt": "上海市一站式外籍入境指南门户，汇总通信办卡、移动支付、轨道交通与机场服务核心准备。"
-        },
-        {
           "url": "https://support.apple.com/en-us/123879",
-          "publisher": "Apple 官方技术支持文档（support.apple.com）",
+          "publisher": "Apple",
           "tier": "S1",
-          "excerpt": "确认非中国大陆运营商 eSIM 须在进入中国大陆前完成安装配置。"
+          "excerpt": "列中国内地运营商eSIM适用机型和线下身份核验要求。"
         }
       ],
       "conflicts": [],

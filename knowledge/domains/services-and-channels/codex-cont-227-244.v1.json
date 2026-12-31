@@ -1,0 +1,859 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-cont-227-244-services-and-channels",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a227.services_channels.expo-check-in",
+      "domain": "services_channels",
+      "subtopic": "expo-check-in",
+      "cities": [
+        "zhongshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳机场中山航空港｜提前值机与行李直挂",
+      "title_en": "Shenzhen Airport Zhongshan City Terminal — Advance check-in and through-checked bags",
+      "summary_zh": "深圳机场介绍中山航空港可办理值机和行李直挂。出门前按实际航司、航班和行李类型核实。核对地点为博爱六路中山博览中心综合展厅，目录列服务时间04:00至21:00。",
+      "summary_en": "Shenzhen Airport lists check-in and through baggage service at Zhongshan City Terminal. Confirm eligibility for your airline, flight and baggage before leaving. The directory places it in the Zhongshan Expo Center exhibition hall on Bo’ai Sixth Road, with listed service hours of 04:00–21:00.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "提前值机与行李直挂",
+        "conditions": [
+          "深圳机场中山航空港 提前值机与行李直挂"
+        ],
+        "limitations": [
+          "服务时段不等于值机截办或班车发车时刻，未证所有航司或行李可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "深圳机场介绍中山航空港可办理值机和行李直挂。出门前按实际航司、航班和行李类型核实。",
+        "核对地点为博爱六路中山博览中心综合展厅，目录列服务时间04:00至21:00。"
+      ],
+      "actionable_steps_en": [
+        "Shenzhen Airport lists check-in and through baggage service at Zhongshan City Terminal. Confirm eligibility for your airline, flight and baggage before leaving.",
+        "The directory places it in the Zhongshan Expo Center exhibition hall on Bo’ai Sixth Road, with listed service hours of 04:00–21:00."
+      ],
+      "pitfalls_or_warnings": [
+        "服务时段不等于值机截办或班车发车时刻，未证所有航司或行李可用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "深圳机场中山航空港",
+        "venue_en": "Shenzhen Airport Zhongshan City Terminal",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "深圳机场中山航空港 提前值机与行李直挂",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "location": "中山博览中心综合展厅",
+        "services": [
+          "值机",
+          "行李直挂"
+        ],
+        "service_hours": "04:00–21:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairport/kgxw/202508/41df36c4449d48c1a236914e089a03f8.shtml",
+          "publisher": "深圳宝安国际机场",
+          "tier": "S1",
+          "excerpt": "在深圳机场中山航空港、江门航空港及部分异地城市候机楼，均可办理值机并实现行李直挂"
+        },
+        {
+          "url": "https://www.szairport.com/szairport/hjl/202008/50ba26aa33c2451499fc5433d031af88.shtml",
+          "publisher": "深圳宝安国际机场",
+          "tier": "S1",
+          "excerpt": "中山市博爱六路中山博览中心综合展厅"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "深圳机场中山航空港",
+        "Shenzhen Airport Zhongshan City Terminal"
+      ]
+    },
+    {
+      "id": "cdx_a227.services_channels.port-terminal-paused",
+      "domain": "services_channels",
+      "subtopic": "port-terminal-paused",
+      "cities": [
+        "zhongshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中山港码头候机楼｜候机楼暂停营业的范围",
+      "title_en": "Zhongshan Port City Terminal — Which terminal is listed as suspended?",
+      "summary_zh": "深圳机场目录将火炬开发区中港客运码头国内候船大厅的中山港码头候机楼标为暂停营业。不要仅凭一旁列出的服务时间前往。先核当日状态，再查中山博览中心航空港等其他点位。",
+      "summary_en": "Shenzhen Airport marks the city terminal in Zhongshan Port’s domestic ferry waiting hall in Torch Development Zone as suspended. Do not rely on the listed hours alone. Check its current status and consider another location such as the Expo Center terminal.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "候机楼暂停营业的范围",
+        "conditions": [
+          "中山港码头候机楼 候机楼暂停营业的范围"
+        ],
+        "limitations": [
+          "只指该城市候机楼，不能据此判断船班或新客运口岸状态。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "深圳机场目录将火炬开发区中港客运码头国内候船大厅的中山港码头候机楼标为暂停营业。",
+        "不要仅凭一旁列出的服务时间前往。先核当日状态，再查中山博览中心航空港等其他点位。"
+      ],
+      "actionable_steps_en": [
+        "Shenzhen Airport marks the city terminal in Zhongshan Port’s domestic ferry waiting hall in Torch Development Zone as suspended.",
+        "Do not rely on the listed hours alone. Check its current status and consider another location such as the Expo Center terminal."
+      ],
+      "pitfalls_or_warnings": [
+        "只指该城市候机楼，不能据此判断船班或新客运口岸状态。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中山港码头候机楼",
+        "venue_en": "Zhongshan Port City Terminal",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中山港码头候机楼 候机楼暂停营业的范围",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "site": "中港客运码头国内候船大厅",
+        "status": "目录标注暂停营业"
+      },
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairport/hjl/202008/50ba26aa33c2451499fc5433d031af88.shtml",
+          "publisher": "深圳宝安国际机场",
+          "tier": "S1",
+          "excerpt": "中山市火炬开发区中港客运码头国内候船大厅"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "中山港码头候机楼",
+        "Zhongshan Port City Terminal"
+      ]
+    },
+    {
+      "id": "cdx_a227.services_channels.shiqi-directions",
+      "domain": "services_channels",
+      "subtopic": "shiqi-directions",
+      "cities": [
+        "zhongshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中山石岐候机楼｜石岐候机楼和西区候机楼",
+      "title_en": "Zhongshan Shiqi City Terminal — Shiqi or the west district terminal?",
+      "summary_zh": "石岐候机楼在东区岐关西路3号青旅大厦一楼，目录服务时段为08:00至19:30。西区翠峰路6号是另一处中山候机楼，表列06:50至15:00。约车时报完整地址。",
+      "summary_en": "Shiqi City Terminal is on the first floor of Qinglü Building, 3 Qiguan West Road, East District. Listed service hours are 08:00–19:30. The other Zhongshan terminal is at 6 Cuifeng Road in West District, listed as 06:50–15:00. Give the driver the full address.",
+      "applicability": {
+        "who": "到访旅客",
+        "when": "石岐候机楼和西区候机楼",
+        "conditions": [
+          "中山石岐候机楼 石岐候机楼和西区候机楼"
+        ],
+        "limitations": [
+          "两处为深圳机场城市候机楼，时段只指服务时间，未核实具体航司值机权限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "石岐候机楼在东区岐关西路3号青旅大厦一楼，目录服务时段为08:00至19:30。",
+        "西区翠峰路6号是另一处中山候机楼，表列06:50至15:00。约车时报完整地址。"
+      ],
+      "actionable_steps_en": [
+        "Shiqi City Terminal is on the first floor of Qinglü Building, 3 Qiguan West Road, East District. Listed service hours are 08:00–19:30.",
+        "The other Zhongshan terminal is at 6 Cuifeng Road in West District, listed as 06:50–15:00. Give the driver the full address."
+      ],
+      "pitfalls_or_warnings": [
+        "两处为深圳机场城市候机楼，时段只指服务时间，未核实具体航司值机权限。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中山石岐候机楼",
+        "venue_en": "Zhongshan Shiqi City Terminal",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "中山石岐候机楼 石岐候机楼和西区候机楼",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "shiqi": "东区岐关西路3号青旅大厦一楼",
+        "west": "西区翠峰路6号"
+      },
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairport/hjl/202008/50ba26aa33c2451499fc5433d031af88.shtml",
+          "publisher": "深圳宝安国际机场",
+          "tier": "S1",
+          "excerpt": "中山市东区岐关西路3号青旅大厦一楼"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "中山石岐候机楼",
+        "Zhongshan Shiqi City Terminal"
+      ]
+    },
+    {
+      "id": "cdx_h227.services_channels.ceramics-audio",
+      "domain": "services_channels",
+      "subtopic": "ceramics_audio",
+      "cities": [
+        "zibo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "淄博陶瓷琉璃博物馆｜没有微信能听讲解吗",
+      "title_en": "Zibo Ceramics and Glass Museum: audio options without WeChat",
+      "summary_zh": "淄博市公开介绍列该馆多种免费智慧讲解方式，包括微信小程序、智慧讲解笔和自助导览设备。",
+      "summary_en": "Zibo’s public information page describes several free digital guides at its Ceramics and Glass Museum, including a WeChat mini-program, audio pens and self-service equipment.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "淄博陶瓷琉璃博物馆"
+        ],
+        "limitations": [
+          "未确认当日余量和外语覆盖，免费导览不说明入馆预约或押金条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "没有微信时向馆员询问讲解笔或自助设备。",
+        "确认当日语种、领取及归还方法。"
+      ],
+      "actionable_steps_en": [
+        "If you do not use WeChat, ask staff about the audio pens or self-service equipment.",
+        "Check languages and how to collect and return the device."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认当日余量和外语覆盖，免费导览不说明入馆预约或押金条件。"
+      ],
+      "structured_facts": {
+        "guides": [
+          "微信小程序",
+          "智慧讲解笔",
+          "自助讲解导览设备"
+        ],
+        "languages": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://boftec.zibo.gov.cn/cec/news/detail?newsid=1099",
+          "publisher": "淄博市政府公开信息",
+          "tier": "S1",
+          "excerpt": "陶瓷琉璃博物馆介绍列免费智慧讲解三种形式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "guides",
+        "languages"
+      ],
+      "tags": [
+        "淄博陶瓷琉璃博物馆",
+        "智慧讲解笔",
+        "Zibo Ceramics and Glass Museum",
+        "audio guide"
+      ]
+    },
+    {
+      "id": "cdx_h227.services_channels.hezhou-exit-entry",
+      "domain": "services_channels",
+      "subtopic": "hezhou_exit_entry",
+      "cities": [
+        "hezhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "贺州市｜出入境大厅地址怎样问",
+      "title_en": "Hezhou: asking for the exit-entry hall",
+      "summary_zh": "国家移民管理局英文办事目录将贺州市公安局出入境接待大厅列在八步区贺州大道的政务服务中心，地址栏写“ No. 18 ”。",
+      "summary_en": "The National Immigration Administration’s English directory places the Hezhou Public Security Bureau exit-entry hall at the administrative service centre on Hezhou Avenue in Babu District. The listing includes “No. 18”.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "贺州市"
+        ],
+        "limitations": [
+          "英文目录未说明18号是否指窗口或楼宇，不能据此指定楼层或保证办理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员出示“贺州市公安局出入境接待大厅”，确认政务服务中心的具体入口。",
+        "先问是否能办理所需业务，是否预约。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the name 贺州市公安局出入境接待大厅 and ask for the entrance to the administrative service centre.",
+        "Confirm the service and appointment requirements first."
+      ],
+      "pitfalls_or_warnings": [
+        "英文目录未说明18号是否指窗口或楼宇，不能据此指定楼层或保证办理。"
+      ],
+      "structured_facts": {
+        "district": "八步区",
+        "road": "贺州大道",
+        "facility": "贺州市公安局出入境接待大厅",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n167/n262/index.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "英文目录广西贺州条目列政务服务中心及贺州大道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "district",
+        "road",
+        "facility"
+      ],
+      "tags": [
+        "贺州出入境",
+        "八步区",
+        "Hezhou Avenue",
+        "Babu District"
+      ]
+    },
+    {
+      "id": "cdx_h227.services_channels.zibo-exit-entry",
+      "domain": "services_channels",
+      "subtopic": "zibo_exit_entry",
+      "cities": [
+        "zibo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "淄博｜西四路的市级出入境接待大厅",
+      "title_en": "Zibo: the municipal exit-entry hall on Xisi Road",
+      "summary_zh": "国家移民管理局英文目录列淄博市公安局出入境接待大厅在张店区西四路119号。",
+      "summary_en": "The National Immigration Administration lists the Zibo Public Security Bureau exit-entry hall at 119 Xisi Road, Zhangdian District.",
+      "applicability": {
+        "who": "计划到访的旅客",
+        "when": "订票前或到场核对时",
+        "conditions": [
+          "淄博"
+        ],
+        "limitations": [
+          "目录只确认市级大厅地址，未列所有业务、外语接待或具体服务窗口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对城市和张店区西四路119号。",
+        "到场前询问该大厅是否受理所需证件事项、是否需要预约。"
+      ],
+      "actionable_steps_en": [
+        "Confirm 119 Xisi Road in Zhangdian District, Zibo.",
+        "Ask whether the hall handles your specific document issue and requires an appointment."
+      ],
+      "pitfalls_or_warnings": [
+        "目录只确认市级大厅地址，未列所有业务、外语接待或具体服务窗口。"
+      ],
+      "structured_facts": {
+        "district": "张店区",
+        "address": "西四路119号",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n167/n262/index.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "山东淄博条目列市公安局出入境接待大厅地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "district",
+        "address"
+      ],
+      "tags": [
+        "淄博出入境",
+        "西四路",
+        "Zibo exit-entry hall",
+        "Zhangdian"
+      ]
+    },
+    {
+      "id": "cdx_r227.services_channels.lushan-balance",
+      "domain": "services_channels",
+      "subtopic": "冻结余额",
+      "tags": [
+        "冻结余额",
+        "庐山市先行赔付申请人",
+        "畅心游"
+      ],
+      "cities": [
+        "jiujiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "庐山市畅心游显示金额后能否提现",
+      "title_en": "Frozen balances in Lushan City’s compensation scheme",
+      "summary_zh": "在“一机游庐山”畅心游的“我的余额”看到金额，可能只是初核后冻结的款项。冻结期间不能提现。",
+      "summary_en": "An amount in the 畅心游 balance in 一机游庐山 may be provisionally frozen after initial review. You cannot withdraw frozen funds.",
+      "applicability": {
+        "who": "庐山市先行赔付申请人",
+        "when": "庐山市畅心游显示金额后能否提现",
+        "conditions": [
+          "在“一机游庐山”畅心游的“我的余额”看到金额，可能只是初核后冻结的款项。冻结期间不能提现。"
+        ],
+        "limitations": [
+          "仅限庐山市试行机制，初核不保证结论或到账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看工单进度，待承办单位核实责任并确认金额，再核对解冻状态。",
+        "「我的余额显示冻结，在哪里查处理结果？」"
+      ],
+      "actionable_steps_en": [
+        "Check your case status and wait for the authority’s findings and confirmed amount before checking whether funds are released.",
+        "“My balance is frozen. Where can I see the decision?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限庐山市试行机制，初核不保证结论或到账。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "初核冻结金额不可提现",
+        "procedure": "须待责任核实和最终金额确认，查看办理结果和解冻状态"
+      },
+      "sources": [
+        {
+          "url": "https://www.lushan.gov.cn/zwgk_194695/zfxxgkzl_194696/fdzdgknr_194705/fgzc/wjk002/lfbf/202606/t20260630_7265697.html",
+          "publisher": "庐山市人民政府办公室",
+          "tier": "S1",
+          "excerpt": "平台初核后款项暂时冻结，承办单位核实责任后确定处理。"
+        },
+        {
+          "url": "https://www.lushan.gov.cn/zwgk_194695/zfxxgkzl_194696/fdzdgknr_194705/fgzc/zcjd_194709/t_7267425.html",
+          "publisher": "庐山市人民政府",
+          "tier": "S1",
+          "excerpt": "解读指引在我的余额中查看，认定经营者责任后才可解冻。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r227.services_channels.lushan-claims",
+      "domain": "services_channels",
+      "subtopic": "旅游投诉",
+      "tags": [
+        "旅游投诉",
+        "庐山市旅游消费者",
+        "畅心游"
+      ],
+      "cities": [
+        "jiujiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "庐山市旅游消费纠纷的两种提交方式",
+      "title_en": "Two ways to submit a Lushan City tourism complaint",
+      "summary_zh": "庐山市内旅游消费纠纷可在“一机游庐山”小程序的“畅心游”实名提交，或请政务服务便民热线判断是否适用先行赔付。",
+      "summary_en": "For disputes in Lushan City, file under 畅心游 in the 一机游庐山 mini program or ask the government service hotline to screen the case for advance compensation.",
+      "applicability": {
+        "who": "庐山市旅游消费者",
+        "when": "庐山市旅游消费纠纷的两种提交方式",
+        "conditions": [
+          "庐山市内旅游消费纠纷可在“一机游庐山”小程序的“畅心游”实名提交，或请政务服务便民热线判断是否适用先行赔付。"
+        ],
+        "limitations": [
+          "2026年6月30日公布的试行办法列身份证号，未确认护照替代方式，不能推断转办免实名或必赔。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "留好订单和付款记录。热线确认范围并征得同意后转办，仍要按提示补材料。",
+        "「我只有外国护照，如何实名提交这笔消费纠纷？」"
+      ],
+      "actionable_steps_en": [
+        "Keep your order and payment record. After referral with your consent, follow instructions to supply evidence.",
+        "“I only have a foreign passport. How can I verify my identity for this complaint?”"
+      ],
+      "pitfalls_or_warnings": [
+        "2026年6月30日公布的试行办法列身份证号，未确认护照替代方式，不能推断转办免实名或必赔。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "说明畅心游实名提交与政务热线判断范围后经同意转办",
+        "procedure": "保留订单和付款资料，护照替代未明确，转办仍须补材料"
+      },
+      "sources": [
+        {
+          "url": "https://www.lushan.gov.cn/zwgk_194695/zfxxgkzl_194696/fdzdgknr_194705/fgzc/wjk002/lfbf/202606/t20260630_7265697.html",
+          "publisher": "庐山市人民政府办公室",
+          "tier": "S1",
+          "excerpt": "试行办法列小程序实名申报和政务热线转办两种途径，转办需符合范围并征得游客同意。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r227.services_channels.lushan-exclusion",
+      "domain": "services_channels",
+      "subtopic": "先行赔付范围",
+      "tags": [
+        "先行赔付范围",
+        "庐山市旅游消费者",
+        "第三方平台"
+      ],
+      "cities": [
+        "jiujiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "庐山市已在第三方平台投诉的先行赔付限制",
+      "title_en": "Prior complaints on another platform in Lushan City",
+      "summary_zh": "庐山市旅游消费纠纷先行赔付试行办法排除已在其他第三方平台投诉的情形。即使尚未收到退款，也要说明已有投诉。",
+      "summary_en": "Lushan City’s trial scheme excludes cases already reported on another third-party platform. Disclose the earlier complaint even if no refund has arrived.",
+      "applicability": {
+        "who": "庐山市旅游消费者",
+        "when": "庐山市已在第三方平台投诉的先行赔付限制",
+        "conditions": [
+          "庐山市旅游消费纠纷先行赔付试行办法排除已在其他第三方平台投诉的情形。即使尚未收到退款，也要说明已有投诉。"
+        ],
+        "limitations": [
+          "仅限当地先行赔付机制，不否定其他救济渠道，不承诺结果。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留原平台工单，向承办部门核对普通投诉或其他处理途径。",
+        "「这笔订单已在第三方平台投诉，我还能走哪种处理途径？」"
+      ],
+      "actionable_steps_en": [
+        "Keep the original case record and ask the handling authority about ordinary complaints or other options.",
+        "“I already complained through a third-party platform. What other options are available?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限当地先行赔付机制，不否定其他救济渠道，不承诺结果。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "其他第三方平台已投诉属试行办法排除情形",
+        "procedure": "未获退款不消除该限制，可另询普通投诉处理渠道"
+      },
+      "sources": [
+        {
+          "url": "https://www.lushan.gov.cn/zwgk_194695/zfxxgkzl_194696/fdzdgknr_194705/fgzc/wjk002/lfbf/202606/t20260630_7265697.html",
+          "publisher": "庐山市人民政府办公室",
+          "tier": "S1",
+          "excerpt": "试行办法排除已在其他第三方平台投诉或对服务内容进行退款、索赔的情形。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r233.services_channels.great-wall-xr",
+      "domain": "services_channels",
+      "subtopic": "沉浸体验",
+      "tags": [
+        "沉浸体验",
+        "山海关中国长城博物馆访客",
+        "XR剧场"
+      ],
+      "cities": [
+        "qinhuangdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "秦皇岛山海关中国长城博物馆的XR互动剧场",
+      "title_en": "Finding the XR theatre at Shanhaiguan’s Great Wall museum",
+      "summary_zh": "河北省文旅厅2026年12月的介绍把佩戴设备的XR互动体验定位在山海关中国长城博物馆。",
+      "summary_en": "Hebei’s tourism department reported a wearable XR experience at the China Great Wall Museum in Shanhaiguan in December 2026.",
+      "applicability": {
+        "who": "山海关中国长城博物馆访客",
+        "when": "秦皇岛山海关中国长城博物馆的XR互动剧场",
+        "conditions": [
+          "河北省文旅厅2026年12月的介绍把佩戴设备的XR互动体验定位在山海关中国长城博物馆。"
+        ],
+        "limitations": [
+          "未公布场次、收费和预约规则，也未说明秦皇岛博物馆有相同体验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向该馆问当天是否有场次、体验费用以及是否需单独预约。",
+        "「今天有XR互动剧场场次吗？能用普通参观预约入场吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask that museum about today’s sessions, charges and separate booking requirements.",
+        "“Is the XR theatre running today? Does my regular museum booking cover it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未公布场次、收费和预约规则，也未说明秦皇岛博物馆有相同体验。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "XR互动剧场在山海关中国长城博物馆",
+        "procedure": "普通预约是否涵盖体验和当日场次须另核实"
+      },
+      "sources": [
+        {
+          "url": "https://whly.hebei.gov.cn/c/2026-12-18/587381.html",
+          "publisher": "河北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "2026年12月介绍位于山海关中国长城博物馆的XR全感沉浸式互动剧场及佩戴设备体验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r233.services_channels.old-town-fair",
+      "domain": "services_channels",
+      "subtopic": "节庆活动",
+      "tags": [
+        "节庆活动",
+        "山海关古城年博会游客",
+        "天下第一关"
+      ],
+      "cities": [
+        "qinhuangdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "山海关古城年博会的会场与分阶段活动",
+      "title_en": "Shanhaiguan Old Town fair venues and programme",
+      "summary_zh": "文旅部线路介绍将山海关古城年博会主会场列为天下第一关景区广场和古城四条大街，年货大集、民俗庙会和元宵灯会分阶段安排。",
+      "summary_en": "The tourism ministry’s route guide lists First Pass Under Heaven Square and Sitiao Street as main venues for the Shanhaiguan Old Town fair. The market, temple fair and lantern festival are separate phases.",
+      "applicability": {
+        "who": "山海关古城年博会游客",
+        "when": "山海关古城年博会的会场与分阶段活动",
+        "conditions": [
+          "文旅部线路介绍将山海关古城年博会主会场列为天下第一关景区广场和古城四条大街，年货大集、民俗庙会和元宵灯会分阶段安排。"
+        ],
+        "limitations": [
+          "历史线路介绍未确认本届日期、每日节目、具体入口或票务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查本届公告，按日期核对会场和想看的活动。",
+        "「今天是年货大集还是灯会？从哪个入口进？」"
+      ],
+      "actionable_steps_en": [
+        "Check this year’s programme for the venue and event on your date.",
+        "“Is today the market or the lantern festival? Which entrance should I use?”"
+      ],
+      "pitfalls_or_warnings": [
+        "历史线路介绍未确认本届日期、每日节目、具体入口或票务。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "主会场为天下第一关景区广场和古城四条大街",
+        "procedure": "市场和元宵灯会分阶段，须查本届具体日程"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_nlhwzzxc/hebei/detail/8118.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文旅部线路介绍年博会主会场为天下第一关景区广场和古城四条大街，活动分三个阶段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r234.services_channels.garden-locker",
+      "domain": "services_channels",
+      "subtopic": "电子储物柜",
+      "tags": [
+        "电子储物柜",
+        "中澳友谊花园游客",
+        "湛江市游客服务中心"
+      ],
+      "cities": [
+        "zhanjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "湛江中澳友谊花园临时储物柜",
+      "title_en": "Lockers at Zhanjiang’s China–Australia Friendship Garden",
+      "summary_zh": "中澳友谊花园里的湛江市游客服务中心配有电子储物柜。",
+      "summary_en": "The Zhanjiang visitor centre inside China–Australia Friendship Garden has electronic lockers.",
+      "applicability": {
+        "who": "中澳友谊花园游客",
+        "when": "湛江中澳友谊花园临时储物柜",
+        "conditions": [
+          "中澳友谊花园里的湛江市游客服务中心配有电子储物柜。"
+        ],
+        "limitations": [
+          "未说明可放大件行李、可过夜、支付方式或身份证要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到中心确认柜格尺寸、使用方式和最迟取物时间，再决定是否存放。",
+        "「这个背包能放进去吗？最晚几点要取走？」"
+      ],
+      "actionable_steps_en": [
+        "Check compartment size, access and the collection deadline before storing anything.",
+        "“Will this backpack fit? When do I need to collect it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未说明可放大件行李、可过夜、支付方式或身份证要求。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "园内湛江市游客服务中心配有电子储物柜",
+        "procedure": "尺寸、取件和使用方式需现场确认"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhanjiang.gov.cn/bmsd/content/post_2134347.html",
+          "publisher": "湛江市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "游客服务中心升级设施包括电子储物柜和多接口手机充电站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r234.services_channels.garden-umbrella",
+      "domain": "services_channels",
+      "subtopic": "雨伞租借",
+      "tags": [
+        "雨伞租借",
+        "湛江市游客服务中心访客",
+        "中澳友谊花园"
+      ],
+      "cities": [
+        "zhanjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "湛江中澳友谊花园遇雨在哪里租借雨伞",
+      "title_en": "Umbrella rental at Zhanjiang’s visitor centre",
+      "summary_zh": "中澳友谊花园内的湛江市游客服务中心设雨伞租借点。",
+      "summary_en": "The visitor centre inside China–Australia Friendship Garden in Zhanjiang has an umbrella rental point.",
+      "applicability": {
+        "who": "湛江市游客服务中心访客",
+        "when": "湛江中澳友谊花园遇雨在哪里租借雨伞",
+        "conditions": [
+          "中澳友谊花园内的湛江市游客服务中心设雨伞租借点。"
+        ],
+        "limitations": [
+          "仅确认租借点，不能承诺免费、免押金或异地归还。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "沿园内指示牌去中心，问清有没有伞、需要哪些手续及归还地点。",
+        "「现在还有伞可以租借吗？离园前要在哪里还？」"
+      ],
+      "actionable_steps_en": [
+        "Follow the signs and ask about availability, rental terms and where to return it.",
+        "“Can I borrow an umbrella now? Where do I return it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅确认租借点，不能承诺免费、免押金或异地归还。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "园内游客服务中心有雨伞租借点",
+        "procedure": "押金、库存和归还要求需另问"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhanjiang.gov.cn/bmsd/content/post_2134347.html",
+          "publisher": "湛江市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "2025年12月服务中心报道列雨伞租借点，园内增加导引指示牌。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

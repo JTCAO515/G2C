@@ -1,0 +1,585 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave90-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a91.booking_rules.ili_walkin",
+      "domain": "booking_rules",
+      "subtopic": "ili_walkin",
+      "cities": [
+        "yining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "伊犁州博物馆 散客到馆还要登记吗",
+      "title_en": "Walk-in registration at Ili Prefecture Museum",
+      "summary_zh": "入馆免预约，仍需带有效证件登记并通过安检。在馆人数超过承载量时，听从现场分流安排。",
+      "summary_en": "No advance booking is required. Bring valid ID for registration and security screening. Follow crowd-control instructions if the museum reaches capacity.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "散客到馆还要登记吗",
+        "conditions": [
+          "伊犁州博物馆 散客到馆还要登记吗"
+        ],
+        "limitations": [
+          "公告没有逐一列出外籍证件，免预约不保证即时进馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入馆免预约，仍需带有效证件登记并通过安检。",
+        "在馆人数超过承载量时，听从现场分流安排。"
+      ],
+      "actionable_steps_en": [
+        "No advance booking is required. Bring valid ID for registration and security screening.",
+        "Follow crowd-control instructions if the museum reaches capacity."
+      ],
+      "pitfalls_or_warnings": [
+        "公告没有逐一列出外籍证件，免预约不保证即时进馆。"
+      ],
+      "structured_facts": {
+        "venue_zh": "伊犁州博物馆",
+        "venue_en": "Ili Prefecture Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "伊犁州博物馆 散客到馆还要登记吗",
+        "notice_date": "2025-05-28",
+        "source_dates": [
+          {
+            "notice_date": "2025-05-28",
+            "page_date": "2025-05-28"
+          }
+        ],
+        "advance_booking": false,
+        "registration": true,
+        "security_check": true
+      },
+      "sources": [
+        {
+          "url": "https://www.xjyl.gov.cn/xjylz/c116238/202508/da95febdd6134975b5e65e482ad555e7.shtml",
+          "publisher": "伊犁州人民政府",
+          "tier": "S1",
+          "excerpt": "自2025年5月30日起实行免预约入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "伊犁州博物馆",
+        "Ili Prefecture Museum"
+      ]
+    },
+    {
+      "id": "cdx_a91.booking_rules.ili_group_tour",
+      "domain": "booking_rules",
+      "subtopic": "ili_group_tour",
+      "cities": [
+        "yining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "伊犁州博物馆 团队要讲解怎样安排",
+      "title_en": "Guided group visits at Ili Prefecture Museum",
+      "summary_zh": "团队需要讲解时，请提前三天电话预约咨询。冬季周二至周日10时30分至17时30分开放，中午不闭馆。",
+      "summary_en": "For a guided group visit, call three days ahead to arrange a tour. Winter hours are Tuesday to Sunday, 10:30 am to 5:30 pm, with no lunch closure.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "团队要讲解怎样安排",
+        "conditions": [
+          "伊犁州博物馆 团队要讲解怎样安排"
+        ],
+        "limitations": [
+          "免预约入馆不代表导览已安排，语言及费用另问。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "团队需要讲解时，请提前三天电话预约咨询。",
+        "冬季周二至周日10时30分至17时30分开放，中午不闭馆。"
+      ],
+      "actionable_steps_en": [
+        "For a guided group visit, call three days ahead to arrange a tour.",
+        "Winter hours are Tuesday to Sunday, 10:30 am to 5:30 pm, with no lunch closure."
+      ],
+      "pitfalls_or_warnings": [
+        "免预约入馆不代表导览已安排，语言及费用另问。"
+      ],
+      "structured_facts": {
+        "venue_zh": "伊犁州博物馆",
+        "venue_en": "Ili Prefecture Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "伊犁州博物馆 团队要讲解怎样安排",
+        "notice_date": "2025-05-28",
+        "source_dates": [
+          {
+            "notice_date": "2025-05-28",
+            "page_date": "2025-05-28"
+          }
+        ],
+        "group_guide_advance_days": 3,
+        "winter_hours": "10:30-17:30",
+        "guide_language": null
+      },
+      "sources": [
+        {
+          "url": "https://www.xjyl.gov.cn/xjylz/c116238/202508/da95febdd6134975b5e65e482ad555e7.shtml",
+          "publisher": "伊犁州人民政府",
+          "tier": "S1",
+          "excerpt": "团队参观如需讲解请提前三天拨打电话"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "guide_language"
+      ],
+      "tags": [
+        "伊犁州博物馆",
+        "Ili Prefecture Museum"
+      ]
+    },
+    {
+      "id": "cdx_a91.booking_rules.han_princess_group",
+      "domain": "booking_rules",
+      "subtopic": "han_princess_group",
+      "cities": [
+        "yining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "伊宁市汉家公主纪念馆 学校参观和个人登记",
+      "title_en": "School group registration at Han Princess Memorial Hall in Yining",
+      "summary_zh": "学校等社会团体提前两天预约，按馆方安排分批参观。普通入馆也要先登记，地址为江苏路25号。",
+      "summary_en": "Schools and other organised groups should book two days ahead and follow the museum’s group arrangements. Register before entering at 25 Jiangsu Road.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "学校参观和个人登记",
+        "conditions": [
+          "伊宁市汉家公主纪念馆 学校参观和个人登记"
+        ],
+        "limitations": [
+          "公示未写个人预约渠道或护照登记细节。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "学校等社会团体提前两天预约，按馆方安排分批参观。",
+        "普通入馆也要先登记，地址为江苏路25号。"
+      ],
+      "actionable_steps_en": [
+        "Schools and other organised groups should book two days ahead and follow the museum’s group arrangements.",
+        "Register before entering at 25 Jiangsu Road."
+      ],
+      "pitfalls_or_warnings": [
+        "公示未写个人预约渠道或护照登记细节。"
+      ],
+      "structured_facts": {
+        "venue_zh": "伊宁市汉家公主纪念馆",
+        "venue_en": "Han Princess Memorial Hall in Yining",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "伊宁市汉家公主纪念馆 学校参观和个人登记",
+        "notice_date": "2026-06-23",
+        "source_dates": [
+          {
+            "notice_date": "2026-06-23",
+            "page_date": "2026-06-23"
+          }
+        ],
+        "group_lead_days": 2,
+        "registration": true,
+        "address_zh": "江苏路25号"
+      },
+      "sources": [
+        {
+          "url": "https://www.yining.gov.cn/yining/wtlyj/202606/8d79af1263f7470fa3582a0be7f6d247.shtml",
+          "publisher": "伊宁市文化体育广播电视和旅游局",
+          "tier": "S1",
+          "excerpt": "社会团体参观应提前2天预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "伊宁市汉家公主纪念馆",
+        "Han Princess Memorial Hall in Yining"
+      ]
+    },
+    {
+      "id": "cdx_a91.booking_rules.han_princess_family",
+      "domain": "booking_rules",
+      "subtopic": "han_princess_family",
+      "cities": [
+        "yining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "伊宁市汉家公主纪念馆 儿童同行和拍照",
+      "title_en": "Children and photography at Han Princess Memorial Hall in Yining",
+      "summary_zh": "学龄前儿童、小学生须由成年人陪同入馆。参观文物时请勿拍照、录像或触摸展品。",
+      "summary_en": "Preschool and primary school children must visit with an adult. Do not photograph or film artefacts or touch exhibits.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "儿童同行和拍照",
+        "conditions": [
+          "伊宁市汉家公主纪念馆 儿童同行和拍照"
+        ],
+        "limitations": [
+          "只针对公示所列人群及文物展品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "学龄前儿童、小学生须由成年人陪同入馆。",
+        "参观文物时请勿拍照、录像或触摸展品。"
+      ],
+      "actionable_steps_en": [
+        "Preschool and primary school children must visit with an adult.",
+        "Do not photograph or film artefacts or touch exhibits."
+      ],
+      "pitfalls_or_warnings": [
+        "只针对公示所列人群及文物展品。"
+      ],
+      "structured_facts": {
+        "venue_zh": "伊宁市汉家公主纪念馆",
+        "venue_en": "Han Princess Memorial Hall in Yining",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "伊宁市汉家公主纪念馆 儿童同行和拍照",
+        "notice_date": "2026-06-23",
+        "source_dates": [
+          {
+            "notice_date": "2026-06-23",
+            "page_date": "2026-06-23"
+          }
+        ],
+        "adult_required": [
+          "学龄前儿童",
+          "小学生"
+        ],
+        "artefact_photography": false
+      },
+      "sources": [
+        {
+          "url": "https://www.yining.gov.cn/yining/wtlyj/202606/8d79af1263f7470fa3582a0be7f6d247.shtml",
+          "publisher": "伊宁市文化体育广播电视和旅游局",
+          "tier": "S1",
+          "excerpt": "学龄前儿童、小学生须有成年人陪同"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "伊宁市汉家公主纪念馆",
+        "Han Princess Memorial Hall in Yining"
+      ]
+    },
+    {
+      "id": "cdx_a91.booking_rules.ningbo_bang_entry",
+      "domain": "booking_rules",
+      "subtopic": "ningbo_bang_entry",
+      "cities": [
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宁波帮博物馆 东门和周一例外",
+      "title_en": "East entrance and Monday visits at Ningbo Bang Museum",
+      "summary_zh": "公众从思源路255号的1号门进出，位置在东侧。通常周一闭馆，法定节假日正常开放，16时停止入馆。",
+      "summary_en": "Use Gate 1, the east entrance, at 255 Siyuan Road. The museum ordinarily closes on Mondays except public holidays. Last entry is at 4 pm.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "东门和周一例外",
+        "conditions": [
+          "宁波帮博物馆 东门和周一例外"
+        ],
+        "limitations": [
+          "台风或重大活动时查看临时通知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "公众从思源路255号的1号门进出，位置在东侧。",
+        "通常周一闭馆，法定节假日正常开放，16时停止入馆。"
+      ],
+      "actionable_steps_en": [
+        "Use Gate 1, the east entrance, at 255 Siyuan Road.",
+        "The museum ordinarily closes on Mondays except public holidays. Last entry is at 4 pm."
+      ],
+      "pitfalls_or_warnings": [
+        "台风或重大活动时查看临时通知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "宁波帮博物馆",
+        "venue_en": "Ningbo Bang Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "宁波帮博物馆 东门和周一例外",
+        "notice_date": "2022-06-09",
+        "source_dates": [
+          {
+            "notice_date": "2022-06-09",
+            "page_date": "2022-06-09"
+          }
+        ],
+        "public_gate": "1号门（东门）",
+        "last_entry": "16:00",
+        "monday_holiday_exception": true
+      },
+      "sources": [
+        {
+          "url": "https://www.nbmuseum.cn/art/2022/6/9/art_20526_5860.html",
+          "publisher": "宁波博物院",
+          "tier": "S1",
+          "excerpt": "博物馆1号门（东门）对公众开放进出"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "宁波帮博物馆",
+        "Ningbo Bang Museum"
+      ]
+    },
+    {
+      "id": "cdx_a91.booking_rules.ningbo_bang_guides",
+      "domain": "booking_rules",
+      "subtopic": "ningbo_bang_guides",
+      "cities": [
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宁波帮博物馆 志愿讲解和手机语音",
+      "title_en": "Volunteer and mobile tours at Ningbo Bang Museum",
+      "summary_zh": "团队收费讲解和志愿者公益讲解都要提前预约。未约讲解时可查看智慧导览小程序，馆方说明有中文语音。",
+      "summary_en": "Book ahead for both paid group tours and volunteer tours. For a self-guided visit, the mini program offers Chinese audio.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "志愿讲解和手机语音",
+        "conditions": [
+          "宁波帮博物馆 志愿讲解和手机语音"
+        ],
+        "limitations": [
+          "未确认外语讲解、预约提前量和现场设备。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "团队收费讲解和志愿者公益讲解都要提前预约。",
+        "未约讲解时可查看智慧导览小程序，馆方说明有中文语音。"
+      ],
+      "actionable_steps_en": [
+        "Book ahead for both paid group tours and volunteer tours.",
+        "For a self-guided visit, the mini program offers Chinese audio."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认外语讲解、预约提前量和现场设备。"
+      ],
+      "structured_facts": {
+        "venue_zh": "宁波帮博物馆",
+        "venue_en": "Ningbo Bang Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "宁波帮博物馆 志愿讲解和手机语音",
+        "notice_date": "2022-06-09",
+        "source_dates": [
+          {
+            "notice_date": "2022-06-09",
+            "page_date": "2022-06-09"
+          }
+        ],
+        "volunteer_booking": true,
+        "group_guide_paid": true,
+        "audio_language": "zh"
+      },
+      "sources": [
+        {
+          "url": "https://www.nbmuseum.cn/art/2022/6/9/art_20526_5860.html",
+          "publisher": "宁波博物院",
+          "tier": "S1",
+          "excerpt": "提供志愿者公益讲解、导览服务，需提前预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "宁波帮博物馆",
+        "Ningbo Bang Museum"
+      ]
+    },
+    {
+      "id": "cdx_a91.booking_rules.nbm_late_visit",
+      "domain": "booking_rules",
+      "subtopic": "nbm_late_visit",
+      "cities": [
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宁波博物馆 延时开放日如何判断",
+      "title_en": "Evening opening days at Ningbo Museum",
+      "summary_zh": "周末和法定节假日有延时开放，暑假延时安排排除周一和周五。延时日20时停入，普通周二至周五16时停入。",
+      "summary_en": "Evening hours apply on weekends and public holidays. The summer extension excludes Mondays and Fridays. Last entry is at 8 pm on extended days and 4 pm on ordinary weekdays from Tuesday to Friday.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "延时开放日如何判断",
+        "conditions": [
+          "宁波博物馆 延时开放日如何判断"
+        ],
+        "limitations": [
+          "仅宁波博物馆，节日临时安排另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "周末和法定节假日有延时开放，暑假延时安排排除周一和周五。",
+        "延时日20时停入，普通周二至周五16时停入。"
+      ],
+      "actionable_steps_en": [
+        "Evening hours apply on weekends and public holidays. The summer extension excludes Mondays and Fridays.",
+        "Last entry is at 8 pm on extended days and 4 pm on ordinary weekdays from Tuesday to Friday."
+      ],
+      "pitfalls_or_warnings": [
+        "仅宁波博物馆，节日临时安排另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "宁波博物馆",
+        "venue_en": "Ningbo Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "宁波博物馆 延时开放日如何判断",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": "2010-03-22",
+            "page_date": "2010-03-22"
+          }
+        ],
+        "last_entry_regular": "16:00",
+        "last_entry_extended": "20:00",
+        "summer_extension_exclusions": [
+          "周一",
+          "周五"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nbmuseum.cn/index.html",
+          "publisher": "宁波博物院",
+          "tier": "S1",
+          "excerpt": "20：00停止入馆，21：00闭馆"
+        },
+        {
+          "url": "https://www.nbmuseum.cn/art/2010/3/22/art_20526_947.html",
+          "publisher": "宁波博物院",
+          "tier": "S1",
+          "excerpt": "宁波博物馆普通周二至周五16时停入，周末、法定节假日及暑假除周一周五延时，20时停入。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "宁波博物馆",
+        "Ningbo Museum"
+      ]
+    },
+    {
+      "id": "cdx_a91.booking_rules.nbm_visit_cost",
+      "domain": "booking_rules",
+      "subtopic": "nbm_visit_cost",
+      "cities": [
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宁波博物馆 基本陈列和付费项目",
+      "title_en": "Admission and optional services at Ningbo Museum",
+      "summary_zh": "基本陈列免费，市场化运营的特展须另购票。馆方参观须知列语音导览租用及陈列讲解为收费服务。",
+      "summary_en": "Basic displays are free. Commercial special exhibitions require separate tickets. The museum lists audio guide rentals and guided explanations as paid services.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "基本陈列和付费项目",
+        "conditions": [
+          "宁波博物馆 基本陈列和付费项目"
+        ],
+        "limitations": [
+          "馆方参观须知发布日期较早，购票前核当期展览和服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对当期特展是否另售票。",
+        "租用语音设备或请讲解员前询问价格。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the exhibition requires a separate ticket.",
+        "Ask about fees before renting an audio guide or booking a guided tour."
+      ],
+      "pitfalls_or_warnings": [
+        "馆方参观须知发布日期较早，购票前核当期展览和服务。"
+      ],
+      "structured_facts": {
+        "venue_zh": "宁波博物馆",
+        "venue_en": "Ningbo Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "宁波博物馆 基本陈列和付费项目",
+        "notice_date": "2010-03-22",
+        "source_dates": [
+          {
+            "notice_date": "2010-03-22",
+            "page_date": "2010-03-22"
+          }
+        ],
+        "basic_display_free": true,
+        "commercial_exhibition_ticket": true,
+        "audio_rental_paid": true
+      },
+      "sources": [
+        {
+          "url": "https://www.nbmuseum.cn/art/2010/3/22/art_20526_947.html",
+          "publisher": "宁波博物院",
+          "tier": "S1",
+          "excerpt": "基本陈列展览免费向公众开放"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "宁波博物馆",
+        "Ningbo Museum"
+      ]
+    }
+  ]
+}

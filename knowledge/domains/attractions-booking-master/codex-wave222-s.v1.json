@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave222-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s222.booking_rules.environment-visit",
+      "domain": "booking_rules",
+      "subtopic": "dongguan_environment_visit",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东莞环境教育基地团体预约",
+      "title_en": "Dongguan environmental education group visit",
+      "summary_zh": "团队预约页列下载并填写申请表、发送指定邮箱、等待反馈及安排参观。",
+      "summary_en": "Groups download and complete the form, send it to the listed email address and await a response and visit arrangements.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "团队预约环境教育基地"
+        ],
+        "limitations": [
+          "不承诺发送即获准或个人可用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在预约页查当前申请表及反馈。"
+      ],
+      "actionable_steps_en": [
+        "Check the current group form and wait for a reply."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺发送即获准或个人可用"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "团队预约环境教育基地",
+        "details": [
+          "下载团队表填写后发指定邮箱",
+          "等反馈再安排参观"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://dgepb.dg.gov.cn/ztlm/hjjyjdzt/",
+          "publisher": "东莞市生态环境局",
+          "tier": "S1",
+          "excerpt": "团队预约页列下载并填写申请表、发送指定邮箱、等待反馈及安排参观。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "东莞环境教育基地团体预约",
+        "Dongguan environmental education group visit"
+      ]
+    },
+    {
+      "id": "cdx_s222.booking_rules.haogang-tour",
+      "domain": "booking_rules",
+      "subtopic": "dongguan_haogang_tour",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "蚝岗遗址博物馆散客与免费讲解",
+      "title_en": "Haogang museum admission and tours",
+      "summary_zh": "蚝岗遗址博物馆免费开放，普通周一闭馆，法定节假日除外。免费讲解面向学校和部分社会团体。",
+      "summary_en": "Admission to Haogang Museum is free. It closes on Mondays except statutory holidays. Free guided talks are offered to schools and some community groups.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "普通参观"
+        ],
+        "limitations": [
+          "不保证个人讲解、开放日或外语"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向馆方确认当天安排及讲解资格。"
+      ],
+      "actionable_steps_en": [
+        "Check opening and tour eligibility with the museum."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证个人讲解、开放日或外语"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "普通参观",
+        "details": [
+          "免费入馆，普通周一闭馆",
+          "免费讲解面向学校及部分团体"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.dg.gov.cn/nancheng/ztlm/dzzgyzbwg/index.html",
+          "publisher": "东莞市南城街道",
+          "tier": "S1",
+          "excerpt": "蚝岗遗址博物馆免费开放，普通周一闭馆，法定节假日除外。免费讲解面向学校和部分社会团体。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "蚝岗遗址博物馆散客与免费讲解",
+        "Haogang museum admission and tours"
+      ]
+    },
+    {
+      "id": "cdx_s222.booking_rules.songmu-path",
+      "domain": "booking_rules",
+      "subtopic": "dongguan_songmu_path",
+      "cities": [
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "松木山水库环湖碧道夜间时段",
+      "title_en": "Songmushan Reservoir access",
+      "summary_zh": "东莞水务局亲水地图列松木山水库全天开放，环库碧道39公里。",
+      "summary_en": "The Dongguan water authority lists all-day access for Songmushan Reservoir and a 39 km trail around the water.",
+      "applicability": {
+        "who": "在东莞旅行的访客",
+        "when": "规划行程或现场办理前",
+        "conditions": [
+          "松山湖中心区域水库"
+        ],
+        "limitations": [
+          "不保证夜间项目开放或全线无管控"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对当日步道告示。"
+      ],
+      "actionable_steps_en": [
+        "Check notices for the trail on your date."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证夜间项目开放或全线无管控"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "松山湖中心区域水库",
+        "details": [
+          "水库标为全天开放",
+          "项目时段另核"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://dgwater.dg.gov.cn/qsdt/content/post_4472509.html",
+          "publisher": "东莞市水务局",
+          "tier": "S1",
+          "excerpt": "东莞水务局亲水地图列松木山水库全天开放，环库碧道39公里。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "details"
+      ],
+      "tags": [
+        "松木山水库环湖碧道夜间时段",
+        "Songmushan Reservoir access"
+      ]
+    }
+  ]
+}

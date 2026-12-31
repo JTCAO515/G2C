@@ -1,0 +1,687 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave28-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t29.transport.dl_coach",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大连北换长途车去哪层",
+      "title_en": "Dalian North coach level",
+      "summary_zh": "大连北综合枢纽在高铁站北侧，与地铁及高铁相通。长途客运站在地下一层，地下二层是停车场。",
+      "summary_en": "The hub north of Dalian North connects to rail and metro. Coaches use B1. B2 is parking.",
+      "applicability": {
+        "who": "大连北站旅客",
+        "when": "大连北换长途车去哪层",
+        "conditions": [
+          "大连北综合枢纽在高铁站北侧，与地铁及高铁相通"
+        ],
+        "limitations": [
+          "核实际站口"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找综合枢纽",
+        "下到B1"
+      ],
+      "actionable_steps_en": [
+        "Find the hub",
+        "Go to B1"
+      ],
+      "pitfalls_or_warnings": [
+        "核实际站口"
+      ],
+      "structured_facts": {
+        "scope": "大连北综合枢纽在高铁站北侧，与地铁及高铁相通",
+        "rule": "长途客运站在地下一层，地下二层是停车场"
+      },
+      "sources": [
+        {
+          "url": "https://www.ln.gov.cn/web/ywdt/zymtkln/2023042409222513638/index.shtml",
+          "publisher": "辽宁省政府",
+          "tier": "S1",
+          "excerpt": "大连北综合枢纽在高铁站北侧，与地铁及高铁相通。长途客运站在地下一层，地下二层是停车场。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "大连北站",
+        "长途客运站"
+      ]
+    },
+    {
+      "id": "cdx_t29.transport.dl_taxi",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大连北接站车和公交去哪里",
+      "title_en": "Dalian North surface connections",
+      "summary_zh": "大连北综合枢纽地面一层设出租车乘降和公交客运。地下二层为P+R停车场，按交通方式分流。",
+      "summary_en": "Taxis and buses use ground level at the hub. Park and ride is on B2.",
+      "applicability": {
+        "who": "大连北站旅客",
+        "when": "大连北接站车和公交去哪里",
+        "conditions": [
+          "大连北综合枢纽地面一层设出租车乘降和公交客运"
+        ],
+        "limitations": [
+          "不保证有车位"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看地面交通标识",
+        "约定车辆类型"
+      ],
+      "actionable_steps_en": [
+        "Follow surface transport signs",
+        "Confirm vehicle type"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证有车位"
+      ],
+      "structured_facts": {
+        "scope": "大连北综合枢纽地面一层设出租车乘降和公交客运",
+        "rule": "地下二层为P+R停车场，按交通方式分流"
+      },
+      "sources": [
+        {
+          "url": "https://www.ln.gov.cn/web/ywdt/zymtkln/2023042409222513638/index.shtml",
+          "publisher": "辽宁省政府",
+          "tier": "S1",
+          "excerpt": "大连北综合枢纽地面一层设出租车乘降和公交客运。地下二层为P+R停车场，按交通方式分流。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "大连北站",
+        "出租车"
+      ]
+    },
+    {
+      "id": "cdx_t29.transport.dl_bus",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大连往新生路与新生桥如何辨认",
+      "title_en": "Xinsheng Road versus Xinsheng Bridge",
+      "summary_zh": "阜新市公布的西北路211号交通示例列大连站31路到新生路。大连北站则列地铁1号线春柳转707到新生桥。",
+      "summary_en": "The government route example to 211 Xibei Road lists bus 31 from Dalian Station to Xinsheng Road. From North it lists metro 1 to Chunliu then 707 to Xinsheng Bridge.",
+      "applicability": {
+        "who": "大连站旅客",
+        "when": "大连往新生路与新生桥如何辨认",
+        "conditions": [
+          "阜新市公布的西北路211号交通示例列大连站31路到新生路"
+        ],
+        "limitations": [
+          "旧路线先核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核当前线路",
+        "按出发站查下车点"
+      ],
+      "actionable_steps_en": [
+        "Verify current routes",
+        "Match stop to origin"
+      ],
+      "pitfalls_or_warnings": [
+        "旧路线先核实"
+      ],
+      "structured_facts": {
+        "scope": "阜新市公布的西北路211号交通示例列大连站31路到新生路",
+        "rule": "大连北站则列地铁1号线春柳转707到新生桥"
+      },
+      "sources": [
+        {
+          "url": "https://www.fuxin.gov.cn/content/2024/915226.html",
+          "publisher": "阜新市政府",
+          "tier": "S1",
+          "excerpt": "阜新市公布的西北路211号交通示例列大连站31路到新生路。大连北站则列地铁1号线春柳转707到新生桥。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "大连站",
+        "大连北站",
+        "新生路"
+      ]
+    },
+    {
+      "id": "cdx_t29.transport.hrb_west",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨西站去中央大街换哪条线",
+      "title_en": "Harbin West to Central Street",
+      "summary_zh": "哈尔滨西站坐地铁3号线在珠江路换2号线。2号线串联中央大街和哈尔滨火车站。",
+      "summary_en": "Take line 3 from Harbin West to Zhujiang Road and change to line 2 for Central Street or Harbin Railway Station.",
+      "applicability": {
+        "who": "哈尔滨西站旅客",
+        "when": "哈尔滨西站去中央大街换哪条线",
+        "conditions": [
+          "哈尔滨西站坐地铁3号线在珠江路换2号线"
+        ],
+        "limitations": [
+          "不沿用节庆加班"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核珠江路方向",
+        "换乘后看站名"
+      ],
+      "actionable_steps_en": [
+        "Check direction",
+        "Follow line 2"
+      ],
+      "pitfalls_or_warnings": [
+        "不沿用节庆加班"
+      ],
+      "structured_facts": {
+        "scope": "哈尔滨西站坐地铁3号线在珠江路换2号线",
+        "rule": "2号线串联中央大街和哈尔滨火车站"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202608/c00_31968594.shtml",
+          "publisher": "黑龙江省文旅厅",
+          "tier": "S1",
+          "excerpt": "哈尔滨西站坐地铁3号线在珠江路换2号线。2号线串联中央大街和哈尔滨火车站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "哈尔滨西站",
+        "珠江路"
+      ]
+    },
+    {
+      "id": "cdx_t29.transport.hrb_east",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨东站去哈尔滨北站",
+      "title_en": "Harbin East to North",
+      "summary_zh": "哈尔滨东站地铁1号线在博物馆转2号线。2号线经过哈尔滨火车站和哈尔滨北站，分清下车站。",
+      "summary_en": "From Harbin East take line 1 to Museum and switch to line 2. Harbin Railway Station and Harbin North are distinct stops.",
+      "applicability": {
+        "who": "哈尔滨东站旅客",
+        "when": "哈尔滨东站去哈尔滨北站",
+        "conditions": [
+          "哈尔滨东站地铁1号线在博物馆转2号线"
+        ],
+        "limitations": [
+          "不保证赶车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核北站车票",
+        "查往北站方向"
+      ],
+      "actionable_steps_en": [
+        "Read destination",
+        "Check northbound signs"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证赶车"
+      ],
+      "structured_facts": {
+        "scope": "哈尔滨东站地铁1号线在博物馆转2号线",
+        "rule": "2号线经过哈尔滨火车站和哈尔滨北站，分清下车站"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202608/c00_31968594.shtml",
+          "publisher": "黑龙江省文旅厅",
+          "tier": "S1",
+          "excerpt": "哈尔滨东站地铁1号线在博物馆转2号线。2号线经过哈尔滨火车站和哈尔滨北站，分清下车站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "哈尔滨东站",
+        "博物馆站"
+      ]
+    },
+    {
+      "id": "cdx_t29.transport.sy_north",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "沈阳北站两条地铁哪条去机场",
+      "title_en": "Shenyang North to Taoxian",
+      "summary_zh": "沈阳北站地铁2号线有桃仙机场方向。4号线标创新路或正新路，机场方向看2号线。",
+      "summary_en": "At Shenyang North choose line 2 toward Taoxian Airport. Line 4 signs show Chuangxin Road or Zhengxin Road.",
+      "applicability": {
+        "who": "沈阳北站旅客",
+        "when": "沈阳北站两条地铁哪条去机场",
+        "conditions": [
+          "沈阳北站地铁2号线有桃仙机场方向"
+        ],
+        "limitations": [
+          "不引用假日时刻"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核站名北字",
+        "看站台终点"
+      ],
+      "actionable_steps_en": [
+        "Check North on ticket",
+        "Read platform destination"
+      ],
+      "pitfalls_or_warnings": [
+        "不引用假日时刻"
+      ],
+      "structured_facts": {
+        "scope": "沈阳北站地铁2号线有桃仙机场方向",
+        "rule": "4号线标创新路或正新路，机场方向看2号线"
+      },
+      "sources": [
+        {
+          "url": "https://wb.shenyang.gov.cn/hdft/202505/t20250507_4846911.html",
+          "publisher": "沈阳市外事办",
+          "tier": "S1",
+          "excerpt": "沈阳北站地铁2号线有桃仙机场方向。4号线标创新路或正新路，机场方向看2号线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "沈阳北站",
+        "桃仙机场"
+      ]
+    },
+    {
+      "id": "cdx_t29.transport.sy_swap",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "沈阳站误到能否在候车室问改签",
+      "title_en": "Rebooking at Shenyang Station",
+      "summary_zh": "沈阳站和沈阳北站有不同地铁站名。沈阳站曾在候车室服务台设应急改签窗口，另可查12306App。",
+      "summary_en": "Shenyang and Shenyang North have distinct metro stops. Shenyang Station has reported an urgent change desk in the waiting hall. Check 12306 too.",
+      "applicability": {
+        "who": "沈阳站旅客",
+        "when": "沈阳站误到能否在候车室问改签",
+        "conditions": [
+          "沈阳站和沈阳北站有不同地铁站名"
+        ],
+        "limitations": [
+          "不保证能改发站"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核票上发站",
+        "问站务当前窗口"
+      ],
+      "actionable_steps_en": [
+        "Verify departure station",
+        "Ask for the current desk"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证能改发站"
+      ],
+      "structured_facts": {
+        "scope": "沈阳站和沈阳北站有不同地铁站名",
+        "rule": "沈阳站曾在候车室服务台设应急改签窗口，另可查12306App"
+      },
+      "sources": [
+        {
+          "url": "https://wb.shenyang.gov.cn/hdft/202505/t20250507_4846911.html",
+          "publisher": "沈阳市外事办",
+          "tier": "S1",
+          "excerpt": "沈阳站和沈阳北站有不同地铁站名。"
+        },
+        {
+          "url": "https://www.shenyang.gov.cn/zwgk/zwdt/bxgz/202507/t20250711_4875589.html",
+          "publisher": "沈阳市政府",
+          "tier": "S1",
+          "excerpt": "沈阳站曾在候车室服务台设应急改签窗口，另可查12306App。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "沈阳站",
+        "12306服务台"
+      ]
+    },
+    {
+      "id": "cdx_t29.transport.lanzhou_east",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中川机场东站对应哪座机场楼",
+      "title_en": "Lanzhou airport east rail stop",
+      "summary_zh": "中川机场东站设在T3地下南侧，建设资料另列中川机场站。环线铁路已与T3物理连通。",
+      "summary_en": "Zhongchuan Airport East is under the south side of T3. The plans also name Zhongchuan Airport separately. The loop connects directly to T3.",
+      "applicability": {
+        "who": "中川机场东站旅客",
+        "when": "中川机场东站对应哪座机场楼",
+        "conditions": [
+          "中川机场东站设在T3地下南侧，建设资料另列中川机场站"
+        ],
+        "limitations": [
+          "不推旧站当前营业"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查票面东字",
+        "按T3铁路指引走"
+      ],
+      "actionable_steps_en": [
+        "Check East on ticket",
+        "Follow T3 rail signs"
+      ],
+      "pitfalls_or_warnings": [
+        "不推旧站当前营业"
+      ],
+      "structured_facts": {
+        "scope": "中川机场东站设在T3地下南侧，建设资料另列中川机场站",
+        "rule": "环线铁路已与T3物理连通"
+      },
+      "sources": [
+        {
+          "url": "https://www.lzxq.gov.cn/system/2024/06/29/031024340.shtml",
+          "publisher": "兰州新区政府",
+          "tier": "S1",
+          "excerpt": "中川机场东站设在T3地下南侧，建设资料另列中川机场站。"
+        },
+        {
+          "url": "https://www.lzxq.gov.cn/system/2026/03/23/031341573.shtml",
+          "publisher": "兰州新区政府",
+          "tier": "S1",
+          "excerpt": "环线铁路已与T3物理连通。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "中川机场东站",
+        "T3"
+      ]
+    },
+    {
+      "id": "cdx_t29.transport.lanzhou_city",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中川进城两站的公交标识",
+      "title_en": "Lanzhou city station labels",
+      "summary_zh": "中川机场东出发可查兰州站或兰州西站。公交指引中兰州车站与兰州西站北广场分别对应两个站点。",
+      "summary_en": "Search from Zhongchuan Airport East to Lanzhou or Lanzhou West. Local directions distinguish Lanzhou Station from Lanzhou West North Square.",
+      "applicability": {
+        "who": "兰州站旅客",
+        "when": "中川进城两站的公交标识",
+        "conditions": [
+          "中川机场东出发可查兰州站或兰州西站"
+        ],
+        "limitations": [
+          "不保证直达班次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核接续票",
+        "对照出站广场"
+      ],
+      "actionable_steps_en": [
+        "Check onward ticket",
+        "Match the plaza"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证直达班次"
+      ],
+      "structured_facts": {
+        "scope": "中川机场东出发可查兰州站或兰州西站",
+        "rule": "公交指引中兰州车站与兰州西站北广场分别对应两个站点"
+      },
+      "sources": [
+        {
+          "url": "https://www.csrc.gov.cn/gansu/c104571/c7619374/content.shtml",
+          "publisher": "甘肃证监局",
+          "tier": "S1",
+          "excerpt": "中川机场东出发可查兰州站或兰州西站。公交指引中兰州车站与兰州西站北广场分别对应两个站点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "兰州站",
+        "兰州西站"
+      ]
+    },
+    {
+      "id": "cdx_t29.transport.lanzhou_help",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "中川机场东站带重箱找谁",
+      "title_en": "Luggage help at Zhongchuan Airport East",
+      "summary_zh": "中川机场东站飞天馨路团队为重点旅客提供一对一帮扶。可问进站护送、搬运行李和对接接站。",
+      "summary_en": "The Feitian Xinlu team offers eligible passengers individual assistance with station entry, luggage and meeting a pickup.",
+      "applicability": {
+        "who": "飞天馨路旅客",
+        "when": "中川机场东站带重箱找谁",
+        "conditions": [
+          "中川机场东站飞天馨路团队为重点旅客提供一对一帮扶"
+        ],
+        "limitations": [
+          "不保证预约成功"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系站务",
+        "说明接站需求"
+      ],
+      "actionable_steps_en": [
+        "Ask station staff",
+        "Explain pickup needs"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证预约成功"
+      ],
+      "structured_facts": {
+        "scope": "中川机场东站飞天馨路团队为重点旅客提供一对一帮扶",
+        "rule": "可问进站护送、搬运行李和对接接站"
+      },
+      "sources": [
+        {
+          "url": "https://www.lzxq.gov.cn/system/2026/03/23/031341573.shtml",
+          "publisher": "兰州新区政府",
+          "tier": "S1",
+          "excerpt": "中川机场东站飞天馨路团队为重点旅客提供一对一帮扶。可问进站护送、搬运行李和对接接站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "飞天馨路",
+        "中川机场东站"
+      ]
+    },
+    {
+      "id": "cdx_t29.transport.qingdao_air",
+      "domain": "transport",
+      "subtopic": "station_transfer",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "流亭旧导航与青岛机场站",
+      "title_en": "Old Liuting directions and Qingdao Airport Station",
+      "summary_zh": "青岛胶东机场转场时流亭机场同步关闭。济青高铁青岛机场站位于胶东机场地下，地铁也下穿航站楼。",
+      "summary_en": "Liuting closed when Jiaodong opened. Qingdao Airport railway station is beneath Jiaodong. Metro also runs below the terminal.",
+      "applicability": {
+        "who": "青岛胶东国际机场旅客",
+        "when": "流亭旧导航与青岛机场站",
+        "conditions": [
+          "青岛胶东机场转场时流亭机场同步关闭"
+        ],
+        "limitations": [
+          "不猜列车停站"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核机场全名",
+        "区分高铁与地铁入口"
+      ],
+      "actionable_steps_en": [
+        "Confirm airport name",
+        "Choose rail or metro"
+      ],
+      "pitfalls_or_warnings": [
+        "不猜列车停站"
+      ],
+      "structured_facts": {
+        "scope": "青岛胶东机场转场时流亭机场同步关闭",
+        "rule": "济青高铁青岛机场站位于胶东机场地下，地铁也下穿航站楼"
+      },
+      "sources": [
+        {
+          "url": "https://www.sdxc.gov.cn/jryw/snzdxw/202108/t20210812_8922638.htm",
+          "publisher": "山东宣传网",
+          "tier": "S1",
+          "excerpt": "青岛胶东机场转场时流亭机场同步关闭。"
+        },
+        {
+          "url": "https://jtt.shandong.gov.cn/art/2021/7/27/art_12459_10292244.html",
+          "publisher": "山东省交通运输厅",
+          "tier": "S1",
+          "excerpt": "济青高铁青岛机场站位于胶东机场地下，地铁也下穿航站楼。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "青岛胶东国际机场",
+        "青岛机场站"
+      ]
+    }
+  ]
+}

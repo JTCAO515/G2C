@@ -1,0 +1,582 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave91-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a92.booking_rules.qd_group",
+      "domain": "booking_rules",
+      "subtopic": "qd_group",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛市博物馆 团体参观要带介绍信吗",
+      "title_en": "Organised group entry at Qingdao Municipal Museum",
+      "summary_zh": "团体至少提前三天电话预约，名额有限。当天携单位介绍信，经工作人员确认后可优先入馆。",
+      "summary_en": "Groups should book by phone at least three days ahead, subject to capacity. Bring an introduction letter from the organisation for staff to verify before priority entry.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "团体参观要带介绍信吗",
+        "conditions": [
+          "青岛市博物馆 团体参观要带介绍信吗"
+        ],
+        "limitations": [
+          "参观预约和讲解安排分别确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "团体至少提前三天电话预约，名额有限。",
+        "当天携单位介绍信，经工作人员确认后可优先入馆。"
+      ],
+      "actionable_steps_en": [
+        "Groups should book by phone at least three days ahead, subject to capacity.",
+        "Bring an introduction letter from the organisation for staff to verify before priority entry."
+      ],
+      "pitfalls_or_warnings": [
+        "参观预约和讲解安排分别确认。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛市博物馆",
+        "venue_en": "Qingdao Municipal Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青岛市博物馆 团体参观要带介绍信吗",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "group_lead_days": 3,
+        "organisation_letter": true
+      },
+      "sources": [
+        {
+          "url": "https://qingdaomuseum.cn/service/free",
+          "publisher": "青岛市博物馆",
+          "tier": "S1",
+          "excerpt": "团体参观须提前三天预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "青岛市博物馆",
+        "Qingdao Municipal Museum"
+      ]
+    },
+    {
+      "id": "cdx_a92.booking_rules.qd_limits",
+      "domain": "booking_rules",
+      "subtopic": "qd_limits",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛市博物馆 免费开放与特别展览",
+      "title_en": "Free admission and special exhibitions at Qingdao Municipal Museum",
+      "summary_zh": "普通入馆免费，每日限3000人次。特别展览可能另售票。请在开放时段内到馆，周一闭馆，法定节假日除外。",
+      "summary_en": "General admission is free, with a daily limit of 3,000 visits. Special exhibitions may require tickets. Visit during opening hours. Mondays are closed except public holidays.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "免费开放与特别展览",
+        "conditions": [
+          "青岛市博物馆 免费开放与特别展览"
+        ],
+        "limitations": [
+          "限量不代表到场有余位，临时公告优先。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看特展公告及当日开放时间。",
+        "周一闭馆，法定节假日除外。"
+      ],
+      "actionable_steps_en": [
+        "Check the exhibition notice and daily hours.",
+        "Mondays are closed except public holidays."
+      ],
+      "pitfalls_or_warnings": [
+        "限量不代表到场有余位，临时公告优先。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛市博物馆",
+        "venue_en": "Qingdao Municipal Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青岛市博物馆 免费开放与特别展览",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "daily_limit": 3000,
+        "special_exhibition_may_charge": true
+      },
+      "sources": [
+        {
+          "url": "https://qingdaomuseum.cn/service/free",
+          "publisher": "青岛市博物馆",
+          "tier": "S1",
+          "excerpt": "每天的参观人数控制在3000人次以内"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "青岛市博物馆",
+        "Qingdao Municipal Museum"
+      ]
+    },
+    {
+      "id": "cdx_a92.booking_rules.qd_child",
+      "domain": "booking_rules",
+      "subtopic": "qd_child",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛市博物馆 低龄儿童和行动不便长者同行",
+      "title_en": "Family accompaniment at Qingdao Municipal Museum",
+      "summary_zh": "馆方要求身高1.2米以下儿童由家长带领参观，行动不便长者须有亲友陪同。",
+      "summary_en": "The 115 cm child in this case must visit with a parent or guardian. Older visitors with limited mobility also need a relative or friend to accompany them.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "低龄儿童和行动不便长者同行",
+        "conditions": [
+          "青岛市博物馆 低龄儿童和行动不便长者同行"
+        ],
+        "limitations": [
+          "恰好1.2米请向馆方核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "115厘米的孩子须由家长带领。",
+        "行动不便长者须由亲友陪同。"
+      ],
+      "actionable_steps_en": [
+        "A child measuring 115 cm must visit with a parent or guardian.",
+        "Older visitors with limited mobility need a relative or friend to accompany them."
+      ],
+      "pitfalls_or_warnings": [
+        "馆方原文为身高1.2米以下，恰好1.2米请向馆方核实。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛市博物馆",
+        "venue_en": "Qingdao Municipal Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青岛市博物馆 低龄儿童和行动不便长者同行",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "child_height_below_m": null,
+        "mobility_companion": true,
+        "child_height_wording_zh": "身高1.2米以下"
+      },
+      "sources": [
+        {
+          "url": "https://qingdaomuseum.cn/service/free",
+          "publisher": "青岛市博物馆",
+          "tier": "S1",
+          "excerpt": "身高1.2米以下的儿童须由家长带领参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "青岛市博物馆",
+        "Qingdao Municipal Museum"
+      ]
+    },
+    {
+      "id": "cdx_a92.booking_rules.qd_luggage",
+      "domain": "booking_rules",
+      "subtopic": "qd_luggage",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛市博物馆 大件包与寄存",
+      "title_en": "Large bags and storage at Qingdao Municipal Museum",
+      "summary_zh": "大件包袋不能带进馆内，可在领票处免费寄存。自行保管贵重物品，入馆时还须安检。",
+      "summary_en": "Leave large bags at the ticket collection point for free storage. Keep valuables with you and go through security screening.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "大件包与寄存",
+        "conditions": [
+          "青岛市博物馆 大件包与寄存"
+        ],
+        "limitations": [
+          "馆方未列大件判定尺寸和寄存容量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "大件包袋不能带进馆内，可在领票处免费寄存。",
+        "自行保管贵重物品，入馆时还须安检。"
+      ],
+      "actionable_steps_en": [
+        "Leave large bags at the ticket collection point for free storage.",
+        "Keep valuables with you and go through security screening."
+      ],
+      "pitfalls_or_warnings": [
+        "馆方未列大件判定尺寸和寄存容量。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛市博物馆",
+        "venue_en": "Qingdao Municipal Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青岛市博物馆 大件包与寄存",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "large_bags_allowed": false,
+        "storage_location": "领票处",
+        "storage_free": true
+      },
+      "sources": [
+        {
+          "url": "https://qingdaomuseum.cn/service/free",
+          "publisher": "青岛市博物馆",
+          "tier": "S1",
+          "excerpt": "观众携带的大件包、袋不得带进馆内"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "青岛市博物馆",
+        "Qingdao Municipal Museum"
+      ]
+    },
+    {
+      "id": "cdx_a92.booking_rules.qd_tour",
+      "domain": "booking_rules",
+      "subtopic": "qd_tour",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛市博物馆 青岛史话讲解集合点",
+      "title_en": "Qingdao history tour meeting point at Qingdao Municipal Museum",
+      "summary_zh": "免费定点中文讲解在西区一楼《青岛史话（一）》展厅门口集合。常规周二至周日9时30分或14时30分开始，约一小时。",
+      "summary_en": "Meet at the entrance to Qingdao History I on the first floor of the west wing for the free Chinese tour. Regular tours start at 9:30 am or 2:30 pm Tuesday to Sunday and last about an hour.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "青岛史话讲解集合点",
+        "conditions": [
+          "青岛市博物馆 青岛史话讲解集合点"
+        ],
+        "limitations": [
+          "节假日另行安排，未确认外语导览。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "免费定点中文讲解在西区一楼《青岛史话（一）》展厅门口集合。",
+        "常规周二至周日9时30分或14时30分开始，约一小时。"
+      ],
+      "actionable_steps_en": [
+        "Meet at the entrance to Qingdao History I on the first floor of the west wing for the free Chinese tour.",
+        "Regular tours start at 9:30 am or 2:30 pm Tuesday to Sunday and last about an hour."
+      ],
+      "pitfalls_or_warnings": [
+        "节假日另行安排，未确认外语导览。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛市博物馆",
+        "venue_en": "Qingdao Municipal Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青岛市博物馆 青岛史话讲解集合点",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "language": "zh",
+        "meeting_point": "西区一楼《青岛史话（一）》展厅门口",
+        "duration_minutes": 60
+      },
+      "sources": [
+        {
+          "url": "https://qingdaomuseum.cn/visit",
+          "publisher": "青岛市博物馆",
+          "tier": "S1",
+          "excerpt": "讲解集合点：西区一楼《青岛史话（一）》展厅门口"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "青岛市博物馆",
+        "Qingdao Municipal Museum"
+      ]
+    },
+    {
+      "id": "cdx_a92.booking_rules.qd_late",
+      "domain": "booking_rules",
+      "subtopic": "qd_late",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛市博物馆 冬季下午四点后还能进馆吗",
+      "title_en": "Seasonal last entry at Qingdao Municipal Museum",
+      "summary_zh": "11月至次年4月16时停止入场，16时30分闭馆。5月至10月16时30分停入。常规周一闭馆，法定节假日除外。",
+      "summary_en": "From November through April, last entry is at 4 pm and the museum closes at 4:30 pm. From May through October, last entry is at 4:30 pm. Mondays are closed except public holidays.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "冬季下午四点后还能进馆吗",
+        "conditions": [
+          "青岛市博物馆 冬季下午四点后还能进馆吗"
+        ],
+        "limitations": [
+          "重大活动和维修可能临时闭馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "11月至次年4月16时停止入场，16时30分闭馆。",
+        "5月至10月16时30分停入。常规周一闭馆，法定节假日除外。"
+      ],
+      "actionable_steps_en": [
+        "From November through April, last entry is at 4 pm and the museum closes at 4:30 pm.",
+        "From May through October, last entry is at 4:30 pm. Mondays are closed except public holidays."
+      ],
+      "pitfalls_or_warnings": [
+        "重大活动和维修可能临时闭馆。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛市博物馆",
+        "venue_en": "Qingdao Municipal Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青岛市博物馆 冬季下午四点后还能进馆吗",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "winter_last_entry": "16:00",
+        "summer_last_entry": "16:30"
+      },
+      "sources": [
+        {
+          "url": "https://qingdaomuseum.cn/question",
+          "publisher": "青岛市博物馆",
+          "tier": "S1",
+          "excerpt": "11月至次年4月9:00-16:30（16:00停止入场）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "青岛市博物馆",
+        "Qingdao Municipal Museum"
+      ]
+    },
+    {
+      "id": "cdx_a92.booking_rules.qd_activity",
+      "domain": "booking_rules",
+      "subtopic": "qd_activity",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛市博物馆 馆内活动报名",
+      "title_en": "Activity registration at Qingdao Municipal Museum",
+      "summary_zh": "参加馆方组织的活动时，先在官方微信或官网查报名入口。也可致电馆方咨询报名，按活动通知核对名额和日期。",
+      "summary_en": "Look for registration on the museum’s official WeChat account or website. You can also call the museum about registration. Check the event notice for dates and capacity.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "馆内活动报名",
+        "conditions": [
+          "青岛市博物馆 馆内活动报名"
+        ],
+        "limitations": [
+          "活动报名不代表取得其他展览的参观资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "参加馆方组织的活动时，先在官方微信或官网查报名入口。",
+        "也可致电馆方咨询报名，按活动通知核对名额和日期。"
+      ],
+      "actionable_steps_en": [
+        "Look for registration on the museum’s official WeChat account or website.",
+        "You can also call the museum about registration. Check the event notice for dates and capacity."
+      ],
+      "pitfalls_or_warnings": [
+        "活动报名不代表取得其他展览的参观资格。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛市博物馆",
+        "venue_en": "Qingdao Municipal Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青岛市博物馆 馆内活动报名",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "activity_channels": [
+          "官方微信",
+          "官网",
+          "电话咨询"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://qingdaomuseum.cn/question",
+          "publisher": "青岛市博物馆",
+          "tier": "S1",
+          "excerpt": "可以到我馆微信公众号和官网报名"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "青岛市博物馆",
+        "Qingdao Municipal Museum"
+      ]
+    },
+    {
+      "id": "cdx_a92.booking_rules.qd_audio",
+      "domain": "booking_rules",
+      "subtopic": "qd_audio",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛市博物馆 自助导览和付费设备",
+      "title_en": "Self-guided audio options at Qingdao Municipal Museum",
+      "summary_zh": "可租语音导览器，每台租金20元、押金100元。到馆扫码关注官方微信公众号，可免费收听常设展览重点文物讲解。",
+      "summary_en": "Rent an audio guide for RMB 20 with a RMB 100 deposit. Scan the museum’s official WeChat account on site for free audio on selected permanent collection highlights.",
+      "applicability": {
+        "who": "参观游客",
+        "when": "自助导览和付费设备",
+        "conditions": [
+          "青岛市博物馆 自助导览和付费设备"
+        ],
+        "limitations": [
+          "免费范围仅限馆方列明的常设展览重点文物讲解。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到馆扫码关注青岛市博物馆官方微信公众号，免费收听常设展重点文物讲解。",
+        "租语音设备先确认租金20元及押金100元。"
+      ],
+      "actionable_steps_en": [
+        "Scan the official WeChat account for free audio on selected permanent exhibits.",
+        "Check the RMB 20 rental fee and RMB 100 deposit for a device."
+      ],
+      "pitfalls_or_warnings": [
+        "微信免费范围限常设展览重点文物讲解，语言选项另核。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛市博物馆",
+        "venue_en": "Qingdao Municipal Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青岛市博物馆 自助导览和付费设备",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "device_fee": true,
+        "wechat_audio": true,
+        "wechat_fee": 0,
+        "wechat_scope": "常设展览重点文物讲解",
+        "device_rent_cny": 20,
+        "device_deposit_cny": 100
+      },
+      "sources": [
+        {
+          "url": "https://qingdaomuseum.cn/service/free",
+          "publisher": "青岛市博物馆",
+          "tier": "S1",
+          "excerpt": "语音导览设备、讲解实行收费服务办法"
+        },
+        {
+          "url": "https://qingdaomuseum.cn/visit",
+          "publisher": "青岛市博物馆",
+          "tier": "S1",
+          "excerpt": "语音设备租金20元、押金100元，微信可免费收听常设展重点文物讲解。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "audio_language_options"
+      ],
+      "tags": [
+        "青岛市博物馆",
+        "Qingdao Municipal Museum"
+      ]
+    }
+  ]
+}

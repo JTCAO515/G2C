@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-wave222-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f222.experiences_nightlife_family.guangfu-night",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "guangfu_night",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "广府古城",
+        "Guangfu Ancient Town"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广府古城｜护城河夜游和街区参观",
+      "title_en": "Guangfu Ancient Town · Night boat or street visit",
+      "summary_zh": "河北文旅厅介绍的护城河夜游是乘船体验，涉及邯郸千年等主题场景。只安排步行游览时，另问船票和登船安排。",
+      "summary_en": "Hebei’s tourism department describes a themed night cruise on the moat. If you plan to walk, check cruise tickets and boarding separately.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "广府古城｜护城河夜游和街区参观",
+          "护城河夜游介绍为乘船体验"
+        ],
+        "limitations": [
+          "仅核项目形式，未核当天演出、票价及街区门票是否包含游船。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "护城河夜游要另约船吗？",
+        "仅核项目形式，未核当天演出、票价及街区门票是否包含游船。"
+      ],
+      "actionable_steps_en": [
+        "Do I need to book the night cruise separately?",
+        "Show staff in Chinese: \"护城河夜游要另约船吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅核项目形式，未核当天演出、票价及街区门票是否包含游船。"
+      ],
+      "structured_facts": {
+        "scope": "广府古城｜护城河夜游和街区参观",
+        "details": [
+          "护城河夜游介绍为乘船体验",
+          "船票和登船安排须另核"
+        ],
+        "show_staff_zh": "护城河夜游要另约船吗？",
+        "staff_question_en": "Do I need to book the night cruise separately?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://whly.hebei.gov.cn/c/2025-06-24/581337.html",
+          "publisher": "河北省文化和旅游厅",
+          "excerpt": "将护城河夜游升级为沉浸式文化剧场，游客泛舟河上。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f222.experiences_nightlife_family.red-hall",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "red_hall",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "邯郸道",
+        "Handan Street"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "邯郸道｜红色风华馆参观对象",
+      "title_en": "Handandao historic district · Red History Gallery",
+      "summary_zh": "邯郸党史网2025年12月介绍红色风华馆面向公众开放，位于邯郸道历史文化街区，曾接待学习观摩团队。",
+      "summary_en": "The local history office describes the Red History Gallery in the Handandao historic district as open to the public. Check whether individual visitors need a reservation.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "邯郸道｜红色风华馆参观对象",
+          "红色风华馆位于邯郸道街区"
+        ],
+        "limitations": [
+          "公开参观不代表无需预约，散客时段和团队申请须分别确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "个人今天能进红色风华馆吗？",
+        "公开参观不代表无需预约，散客时段和团队申请须分别确认。"
+      ],
+      "actionable_steps_en": [
+        "Can individual visitors enter the gallery today?",
+        "Show staff in Chinese: \"个人今天能进红色风华馆吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "公开参观不代表无需预约，散客时段和团队申请须分别确认。"
+      ],
+      "structured_facts": {
+        "scope": "邯郸道｜红色风华馆参观对象",
+        "details": [
+          "红色风华馆位于邯郸道街区",
+          "介绍列面向公众开放，散客预约另核"
+        ],
+        "show_staff_zh": "个人今天能进红色风华馆吗？",
+        "staff_question_en": "Can individual visitors enter the gallery today?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://handandangshi.gov.cn/tuijian/2580.html",
+          "publisher": "邯郸市委党史研究室",
+          "excerpt": "红色风华馆，正式面向公众开放。作为邯郸道历史文化街区十大文化场馆之一。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    },
+    {
+      "id": "cdx_f222.experiences_nightlife_family.xiangtag-cave",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "xiangtag_cave",
+      "cities": [
+        "handan"
+      ],
+      "tags": [
+        "邯郸",
+        "Handan",
+        "响堂山石窟",
+        "Xiangtangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "响堂山石窟｜大佛洞应选哪一侧",
+      "title_en": "Xiangtangshan · Which cave area to visit",
+      "summary_zh": "上海市民政局2026年旅游介绍区分南北响堂，所述大佛洞位于北响堂石窟。选择参观区时要核对北区及具体洞窟开放。",
+      "summary_en": "A 2026 travel account distinguishes northern and southern Xiangtangshan. It places the Great Buddha Cave in the northern group. Check which caves are open before choosing your entrance.",
+      "applicability": {
+        "who": "在邯郸安排行程的旅客",
+        "when": "出发或预订前",
+        "conditions": [
+          "响堂山石窟｜大佛洞应选哪一侧",
+          "响堂山石窟分南北"
+        ],
+        "limitations": [
+          "仅作参观区辨认，未核两区联票及具体洞窟开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北响堂大佛洞今天对外开放吗？",
+        "仅作参观区辨认，未核两区联票及具体洞窟开放。"
+      ],
+      "actionable_steps_en": [
+        "Is the Great Buddha Cave at North Xiangtangshan open today?",
+        "Show staff in Chinese: \"北响堂大佛洞今天对外开放吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅作参观区辨认，未核两区联票及具体洞窟开放。"
+      ],
+      "structured_facts": {
+        "scope": "响堂山石窟｜大佛洞应选哪一侧",
+        "details": [
+          "响堂山石窟分南北",
+          "大佛洞在线路介绍中属北响堂"
+        ],
+        "show_staff_zh": "北响堂大佛洞今天对外开放吗？",
+        "staff_question_en": "Is the Great Buddha Cave at North Xiangtangshan open today?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://mzj.sh.gov.cn/lnb-lyxx/20260714/aaee96bc8d384260b6df457be6e920a5.html",
+          "publisher": "上海市民政局",
+          "excerpt": "石窟分南北两处。北响堂石窟现存八九个洞窟，其中大佛洞开凿时间之早。",
+          "tier": "S1"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sources",
+        "applicability.conditions",
+        "structured_facts.details"
+      ]
+    }
+  ]
+}

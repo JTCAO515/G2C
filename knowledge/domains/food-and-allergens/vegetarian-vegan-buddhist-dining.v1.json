@@ -886,18 +886,18 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
+      "checked_on": "2026-12-30",
       "expires_on": "2027-02-27",
       "update_cadence": "quarterly",
       "title_zh": "中式烘焙点心、月饼与高铁零食素食排雷（GB 7718 配料表核对猪油、乳粉、蛋液、明胶与肉松）",
       "title_en": "Vegan/Vegetarian Label Checks for Chinese Pastries, Mooncakes & Train Snacks (GB 7718)",
-      "summary_zh": "依托中国国家标准 GB 7718 强制完整标示“配料表”制度，素食旅客在商超与烘焙店采购旅途干粮时须逐字排查五大隐形非素成分：传统中式酥点/鲜花饼/月饼高频使用**猪油/猪脂**；多数面包吐司与饼干含**全脂乳粉/稀奶油/黄油/鸡蛋**；软糖果冻含动物**明胶**；海苔卷/青团/面包常藏**肉松/咸蛋黄**；部分麻辣素零食（辣条/魔芋爽）需核实调味油与香辛料是否为纯植物来源及致敏物质提示。",
-      "summary_en": "Using China's mandatory GB 7718 ingredient list ('配料表'), vegan and vegetarian travelers buying bakery goods or train snacks should scan for five common hidden animal ingredients: pork lard (猪油) in flaky pastries and mooncakes; milk powder, butter, cream, and eggs (乳粉/黄油/奶油/鸡蛋) in breads and biscuits; animal gelatin (明胶) in jellies and gummies; pork floss and salted egg yolk (肉松/咸蛋黄) in buns and rice cakes; plus mandatory eight-allergen disclosures under GB 7718-2025.",
+      "summary_zh": "购买预包装食品时查看配料表，散装现制食品另向商家询问。GB 7718-2025于2027年3月16日实施，投料不超过2%的配料可不按递减排列，完全挥发或去除的原料可以不列。核实猪油、蛋奶、明胶、肉松及调味品来源。",
+      "summary_en": "Check the ingredient list on packaged food and ask about unpackaged items. GB 7718-2025 takes effect on 16 March 2027. Ingredients added at 2% or less need not follow descending order, and fully removed or evaporated ingredients may be omitted. Check lard, eggs, dairy, gelatin, meat floss and seasonings.",
       "applicability": {
         "who": "在便利店、超市、中式糕点铺采购自备干粮的纯素、蛋奶素及过敏旅客",
         "when": "全年全国商超、高铁站与景区便利店采购",
         "conditions": [
-          "预包装食品受 GB 7718 强制配料表规范；烘焙店现烤散装点心未必贴有完整配料标签，须当面询问店员"
+          "按实际包装核对，现制散装点心另向店员询问。"
         ],
         "limitations": [
           "无法保证散装烘焙坊无蛋奶、坚果或猪油交叉接触，严重过敏须现场核对配料并出示中文过敏卡"
@@ -914,13 +914,13 @@
         "Build a reliable train/hiking snack stash from whole fruits, plain roasted nuts (if not nut-allergic), dried dates/raisins, verified plant-based biscuits, and pure soy milk."
       ],
       "pitfalls_or_warnings": [
-        "现烤鲜花饼、老婆饼、酥皮绿豆糕、苏式月饼极常采用猪油起酥且刷蛋液，外观酷似纯素甜点，切勿未核对配料直接购买。",
+        "现烤酥点请核查是否使用猪油或刷蛋液。",
         "部分网红“素毛肚/魔芋爽”或风味薯片调味粉可能含牛肉香精、乳清粉、虾味粉或大豆/小麦/花生致敏物质，务必读配料表。",
-        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "新版强制致敏提示尚未生效，未见提示不能排除过敏原。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
         "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
-        "standard_code": "GB 7718-2025（2027-03-16 正式实施）",
+        "standard_code": "GB 7718-2025（2027-03-16实施）",
         "non_vegan_label_terms_zh": [
           "猪油 / 猪脂",
           "黄油 / 奶油 / 乳粉 / 乳清粉 / 酪蛋白酸钠",
@@ -932,20 +932,16 @@
       },
       "sources": [
         {
-          "url": "https://www.nhc.gov.cn/sps/c100087/202509/bc824a504ec34c27883da73f14c20d44.shtml",
-          "publisher": "中华人民共和国国家卫生健康委员会",
+          "url": "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202610/t20261024_4917258.html",
+          "publisher": "北京市市场监督管理局",
           "tier": "S1",
-          "excerpt": "GB 7718-2025 规定预包装食品完整标示配料表及八大类致敏物质强制提示。"
-        },
-        {
-          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
-          "publisher": "新华社",
-          "tier": "S2",
-          "excerpt": "报道新版预包装食品标签通则强制标示含乳、蛋、花生、坚果、大豆、麸质、鱼类、甲壳类等致敏物质。"
+          "excerpt": "GB 7718-2025于2027年3月16日实施，投料不超过2%的配料可不按递减顺序排列，完全挥发或去除的原料可不列。"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [
+        "label_standard_effective_date"
+      ]
     }
   ]
 }

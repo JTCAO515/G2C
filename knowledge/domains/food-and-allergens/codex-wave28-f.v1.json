@@ -1,0 +1,1019 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave28-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f29.food_and_allergens.saffron-arrivals",
+      "tags": [
+        "香港机场 Saffron",
+        "Saffron HKIA",
+        "Saffron 波斯烤肉",
+        "Persian kebabs"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场 Saffron｜Saffron 波斯烤肉",
+      "title_en": "Saffron HKIA · Persian kebabs",
+      "summary_zh": "香港机场称Saffron获清真认证，列羊肉及鸡肉Koobideh。细项写T1 L5抵港大堂非禁区，但楼层标题写离港。接机时请先问机场人员确认路线。",
+      "summary_en": "HKIA lists Saffron as halal-certified and serves lamb and chicken koobideh. The location detail says T1 L5 arrivals hall, non-restricted area, but the heading says departures. Check the route with airport staff.",
+      "applicability": {
+        "who": "有宗教或素食饮食限制的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港机场 Saffron · Saffron 波斯烤肉",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "页面楼层标题写离港，位置细项写抵港，按现场指示复核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这份是羊肉还是鸡肉？可以看当前认证吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is it lamb or chicken? May I see the current certificate?”",
+        "Show staff in Chinese: \"这份是羊肉还是鸡肉？可以看当前认证吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "页面楼层标题写离港，位置细项写抵港，按现场指示复核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港机场 Saffron",
+        "venue_or_area_en": "Saffron HKIA",
+        "source_scope": "chain_menu",
+        "item_zh": "Saffron 波斯烤肉",
+        "item_en": "Persian kebabs",
+        "documented_components_zh": [
+          "机场称获清真认证，列羊肉与鸡肉烤串",
+          "具体位置为T1 L5抵港大堂非禁区"
+        ],
+        "show_staff_zh": "这份是羊肉还是鸡肉？可以看当前认证吗？",
+        "staff_question_en": "Is it lamb or chicken? May I see the current certificate?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这份是羊肉还是鸡肉",
+          "可以看当前认证吗"
+        ],
+        "when_zh": "下单前",
+        "document_discrepancy": "页面楼层标题写离港，位置细项写抵港，按现场指示复核。"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/shop-dine/dining/saffron",
+          "tier": "S1",
+          "publisher": "香港国际机场",
+          "excerpt": "机场称获清真认证，列羊肉与鸡肉烤串，具体位置为T1 L5抵港大堂非禁区。"
+        }
+      ],
+      "conflicts": [
+        "页面楼层标题写离港，位置细项写抵港，按现场指示复核。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f29.food_and_allergens.oldtown-gates",
+      "tags": [
+        "香港机场 OldTown White Coffee",
+        "OldTown HKIA",
+        "OldTown 白咖啡与椰浆饭",
+        "OldTown White Coffee"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场 OldTown White Coffee｜OldTown 白咖啡与椰浆饭",
+      "title_en": "OldTown HKIA · OldTown White Coffee",
+      "summary_zh": "香港机场称店铺获清真认证，列咖喱鸡椰浆饭和鲜虾米粉面。店在T1 L6离港禁区，近40至80号登机口的美食广场。普通接机者不能直接进入。",
+      "summary_en": "The airport lists this halal-certified outlet in the restricted departure food court near gates 40–80 on T1 L6. It mentions chicken curry nasi lemak and prawn noodles. It is outside the public arrivals area.",
+      "applicability": {
+        "who": "有宗教或素食饮食限制的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港机场 OldTown White Coffee · OldTown 白咖啡与椰浆饭",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "仅限机场该门店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“椰浆饭配的是咖喱鸡吗？可以看店内认证吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the nasi lemak served with chicken curry? May I see the certificate?”",
+        "Show staff in Chinese: \"椰浆饭配的是咖喱鸡吗？可以看店内认证吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限机场该门店。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港机场 OldTown White Coffee",
+        "venue_or_area_en": "OldTown HKIA",
+        "source_scope": "chain_menu",
+        "item_zh": "OldTown 白咖啡与椰浆饭",
+        "item_en": "OldTown White Coffee",
+        "documented_components_zh": [
+          "机场称该店获清真认证",
+          "T1 L6离港禁区近40至80号登机口"
+        ],
+        "show_staff_zh": "椰浆饭配的是咖喱鸡吗？可以看店内认证吗？",
+        "staff_question_en": "Is the nasi lemak served with chicken curry? May I see the certificate?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "椰浆饭配的是咖喱鸡吗",
+          "可以看店内认证吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/shop-dine/dining/oldtown-white-coffee",
+          "tier": "S1",
+          "publisher": "香港国际机场",
+          "excerpt": "机场称该店获清真认证，T1 L6离港禁区近40至80号登机口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f29.food_and_allergens.emmer-tag",
+      "tags": [
+        "香港机场 Emmer",
+        "Emmer HKIA",
+        "Emmer 披萨",
+        "Emmer pizza"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场 Emmer｜Emmer 披萨",
+      "title_en": "Emmer HKIA · Emmer pizza",
+      "summary_zh": "机场页面同时标清真和素食选项，介绍披萨、糕点和鸡尾酒。标签未逐款对应，也没有说明全店认证范围。",
+      "summary_en": "The airport lists halal and vegetarian options alongside pizza, pastries and cocktails. It gives no item-by-item certification scope.",
+      "applicability": {
+        "who": "有宗教或素食饮食限制的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港机场 Emmer · Emmer 披萨",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "须核对具体品项及器具。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“哪些披萨有清真说明？酱料或面团用酒吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which pizzas have halal documentation? Is alcohol used in the sauce or dough?”",
+        "Show staff in Chinese: \"哪些披萨有清真说明？酱料或面团用酒吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "须核对具体品项及器具。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港机场 Emmer",
+        "venue_or_area_en": "Emmer HKIA",
+        "source_scope": "chain_menu",
+        "item_zh": "Emmer 披萨",
+        "item_en": "Emmer pizza",
+        "documented_components_zh": [
+          "机场列清真和素食选项",
+          "另有鸡尾酒，未列逐款认证"
+        ],
+        "show_staff_zh": "哪些披萨有清真说明？酱料或面团用酒吗？",
+        "staff_question_en": "Which pizzas have halal documentation? Is alcohol used in the sauce or dough?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "哪些披萨有清真说明",
+          "酱料或面团用酒吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/shop-dine/dining/emmer-pizza-bar-cafe",
+          "tier": "S1",
+          "publisher": "香港国际机场",
+          "excerpt": "机场列清真和素食选项，另有鸡尾酒，未列逐款认证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f29.food_and_allergens.park-certification",
+      "tags": [
+        "香港迪士尼",
+        "Hong Kong Disneyland",
+        "园区肉类与小食车",
+        "Park meats and snack cart"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼｜园区肉类与小食车",
+      "title_en": "Hong Kong Disneyland · Park meats and snack cart",
+      "summary_zh": "园方说明Wayfinders’ Table和Karibuni Grill供应的肉类均获香港回教信托基金总会认证。美国小镇大街爆米花及冰棒车只列部分食品。",
+      "summary_en": "The park names the Incorporated Trustees of the Islamic Community Fund of Hong Kong as certifier for meat at Wayfinders’ Table and Karibuni Grill. Only selected cart items are covered.",
+      "applicability": {
+        "who": "有宗教或素食饮食限制的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港迪士尼 · 园区肉类与小食车",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "没有逐款小食名单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款冰棒在认证名单内吗？可以看包装吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this ice pop among the certified items? May I see the wrapper?”",
+        "Show staff in Chinese: \"这款冰棒在认证名单内吗？可以看包装吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "没有逐款小食名单。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼",
+        "venue_or_area_en": "Hong Kong Disneyland",
+        "source_scope": "chain_menu",
+        "item_zh": "园区肉类与小食车",
+        "item_en": "Park meats and snack cart",
+        "documented_components_zh": [
+          "两家餐厅供应的肉类列为获认证",
+          "小食车只限指定食品"
+        ],
+        "show_staff_zh": "这款冰棒在认证名单内吗？可以看包装吗？",
+        "staff_question_en": "Is this ice pop among the certified items? May I see the wrapper?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款冰棒在认证名单内吗",
+          "可以看包装吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/en/muslim-friendly/",
+          "tier": "S1",
+          "publisher": "香港迪士尼乐园度假区",
+          "excerpt": "两家餐厅供应的肉类列为获认证，小食车只限指定食品。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f29.food_and_allergens.hotel-request",
+      "tags": [
+        "香港迪士尼",
+        "Hong Kong Disneyland",
+        "酒店清真菜单",
+        "Hotel halal menu"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼｜酒店清真菜单",
+      "title_en": "Hong Kong Disneyland · Hotel halal menu",
+      "summary_zh": "园方列探索家度假酒店World of Color和好莱坞酒店Ink & Plate，可按要求提供清真菜单。认证说明针对该菜单的肉类。",
+      "summary_en": "World of Color and Ink & Plate offer a halal menu on request. The certification statement covers meats on that menu.",
+      "applicability": {
+        "who": "有宗教或素食饮食限制的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港迪士尼 · 酒店清真菜单",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "其他菜单及整间酒店另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问可以给我清真菜单吗？这份肉类在认证范围内吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “May I see the halal menu? Is this meat covered by the certification?”",
+        "Show staff in Chinese: \"请问可以给我清真菜单吗？这份肉类在认证范围内吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "其他菜单及整间酒店另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼",
+        "venue_or_area_en": "Hong Kong Disneyland",
+        "source_scope": "chain_menu",
+        "item_zh": "酒店清真菜单",
+        "item_en": "Hotel halal menu",
+        "documented_components_zh": [
+          "两店须提出清真菜单要求",
+          "认证说明限该菜单肉类"
+        ],
+        "show_staff_zh": "请问可以给我清真菜单吗？这份肉类在认证范围内吗？",
+        "staff_question_en": "May I see the halal menu? Is this meat covered by the certification?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请问可以给我清真菜单吗",
+          "这份肉类在认证范围内吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/en/muslim-friendly/",
+          "tier": "S1",
+          "publisher": "香港迪士尼乐园度假区",
+          "excerpt": "两店须提出清真菜单要求，认证说明限该菜单肉类。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f29.food_and_allergens.in-room-request",
+      "tags": [
+        "香港迪士尼",
+        "Hong Kong Disneyland",
+        "探索家度假酒店客房餐",
+        "Explorers Lodge room dining"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼｜探索家度假酒店客房餐",
+      "title_en": "Hong Kong Disneyland · Explorers Lodge room dining",
+      "summary_zh": "园方列探索家度假酒店客房送餐可按要求提供清真菜单。特殊饮食建议提前24小时联系餐厅经理及副厨，严重过敏时建议48小时。",
+      "summary_en": "Explorers Lodge lists a halal room-service menu on request. For dietary requests the resort suggests contacting the manager and sous-chef 24 hours ahead, or 48 for severe allergies.",
+      "applicability": {
+        "who": "有宗教或素食饮食限制的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港迪士尼 · 探索家度假酒店客房餐",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "建议时间不构成硬性截止或履约保证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“可以预先申请客房清真餐吗？可以联系餐厅经理确认吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I request halal room dining in advance? Could you put me in touch with the restaurant manager?”",
+        "Show staff in Chinese: \"可以预先申请客房清真餐吗？可以联系餐厅经理确认吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "建议时间不构成硬性截止或履约保证。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼",
+        "venue_or_area_en": "Hong Kong Disneyland",
+        "source_scope": "chain_menu",
+        "item_zh": "探索家度假酒店客房餐",
+        "item_en": "Explorers Lodge room dining",
+        "documented_components_zh": [
+          "探索家度假酒店客房餐可按要求申请",
+          "一般建议提前24小时联系经理及副厨，严重过敏48小时"
+        ],
+        "show_staff_zh": "可以预先申请客房清真餐吗？可以联系餐厅经理确认吗？",
+        "staff_question_en": "Can I request halal room dining in advance? Could you put me in touch with the restaurant manager?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "可以预先申请客房清真餐吗",
+          "可以联系餐厅经理确认吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/en/muslim-friendly/",
+          "tier": "S1",
+          "publisher": "香港迪士尼乐园度假区",
+          "excerpt": "探索家度假酒店客房餐可按要求申请，一般建议提前24小时联系经理及副厨，严重过敏48小时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f29.food_and_allergens.wayfinders-options",
+      "tags": [
+        "香港迪士尼 Wayfinders’ Table",
+        "Wayfinders’ Table",
+        "Wayfinders’ Table 菜品",
+        "Wayfinders’ Table dishes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_chain_menu",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼 Wayfinders’ Table｜Wayfinders’ Table 菜品",
+      "title_en": "Wayfinders’ Table · Wayfinders’ Table dishes",
+      "summary_zh": "园方列素食和清真选项，也介绍海鲜叻沙与虾咖喱。肉类认证不能回答汤底及素食工序。",
+      "summary_en": "The venue lists vegetarian and halal options as well as seafood laksa and prawn curry. Meat certification does not establish the stock or vegetarian preparation.",
+      "applicability": {
+        "who": "有宗教或素食饮食限制的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港迪士尼 Wayfinders’ Table · Wayfinders’ Table 菜品",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "未列独立厨房或菜品逐项配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“素食款的汤底有鱼虾吗？锅具和海鲜共用吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is there fish or shrimp in the vegetarian stock? Is cookware shared with seafood?”",
+        "Show staff in Chinese: \"素食款的汤底有鱼虾吗？锅具和海鲜共用吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未列独立厨房或菜品逐项配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼 Wayfinders’ Table",
+        "venue_or_area_en": "Wayfinders’ Table",
+        "source_scope": "chain_menu",
+        "item_zh": "Wayfinders’ Table 菜品",
+        "item_en": "Wayfinders’ Table dishes",
+        "documented_components_zh": [
+          "餐厅列素食和清真选项",
+          "另列海鲜叻沙与虾咖喱"
+        ],
+        "show_staff_zh": "素食款的汤底有鱼虾吗？锅具和海鲜共用吗？",
+        "staff_question_en": "Is there fish or shrimp in the vegetarian stock? Is cookware shared with seafood?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "素食款的汤底有鱼虾吗",
+          "锅具和海鲜共用吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/dining/hong-kong-disneyland-park/wayfinders-table/",
+          "tier": "S1",
+          "publisher": "香港迪士尼乐园度假区",
+          "excerpt": "餐厅列素食和清真选项，另列海鲜叻沙与虾咖喱。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f29.food_and_allergens.longhua-jingsu",
+      "tags": [
+        "上海龙华禅食",
+        "Longhua vegetarian food",
+        "龙华净素",
+        "Longhua jing su"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海龙华禅食｜龙华净素",
+      "title_en": "Longhua vegetarian food · Longhua jing su",
+      "summary_zh": "上海市民宗局介绍龙华经营的净素产品排除肉蛋等动物制品和葱蒜等五辛，列素面、即食豆制品、糕点和佛茶。",
+      "summary_en": "Shanghai describes Longhua’s jing su range as excluding animal products such as meat and eggs and pungent plants such as onion and garlic. It lists noodles, ready-to-eat tofu products, pastries and tea.",
+      "applicability": {
+        "who": "有宗教或素食饮食限制的顾客",
+        "when": "下单前",
+        "conditions": [
+          "上海龙华禅食 · 龙华净素",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "限龙华所述产品，包装另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款是龙华净素系列吗？能核对葱蒜和蛋奶吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this from the Longhua jing su range? Can I check for onion, garlic, eggs and dairy?”",
+        "Show staff in Chinese: \"这款是龙华净素系列吗？能核对葱蒜和蛋奶吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "限龙华所述产品，包装另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海龙华禅食",
+        "venue_or_area_en": "Longhua vegetarian food",
+        "source_scope": "published_dish",
+        "item_zh": "龙华净素",
+        "item_en": "Longhua jing su",
+        "documented_components_zh": [
+          "净素介绍排除肉蛋和葱蒜等五辛",
+          "经营范围含素面及即食豆制品等"
+        ],
+        "show_staff_zh": "这款是龙华净素系列吗？能核对葱蒜和蛋奶吗？",
+        "staff_question_en": "Is this from the Longhua jing su range? Can I check for onion, garlic, eggs and dairy?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款是龙华净素系列吗",
+          "能核对葱蒜和蛋奶吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://mzzj.sh.gov.cn/2021xwzx_zxdt/20241226/77b84a8468914982b575af29809ab2de.html",
+          "tier": "S1",
+          "publisher": "上海市民族和宗教事务局",
+          "excerpt": "净素介绍排除肉蛋和葱蒜等五辛，经营范围含素面及即食豆制品等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f29.food_and_allergens.songyue-names",
+      "tags": [
+        "上海春风松月楼",
+        "Chunfeng Songyuelou",
+        "口福全鸡与黄油蟹粉",
+        "Mock chicken and crab dishes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海春风松月楼｜口福全鸡与黄油蟹粉",
+      "title_en": "Chunfeng Songyuelou · Mock chicken and crab dishes",
+      "summary_zh": "上海文史资料将松月楼的口福全鸡和黄油蟹粉列为仿荤素菜，常用原料包括面筋、腐竹等。",
+      "summary_en": "The historical profile lists both chicken and crab names as vegetarian imitations. Common ingredients include wheat gluten and bean curd sheets.",
+      "applicability": {
+        "who": "有宗教或素食饮食限制的顾客",
+        "when": "下单前",
+        "conditions": [
+          "上海春风松月楼 · 口福全鸡与黄油蟹粉",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "文史记录不能证明当天配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是仿荤素菜吗？具体用面筋还是豆制品？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this a vegetarian imitation? Does it use wheat gluten or soy products?”",
+        "Show staff in Chinese: \"这是仿荤素菜吗？具体用面筋还是豆制品？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "文史记录不能证明当天配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海春风松月楼",
+        "venue_or_area_en": "Chunfeng Songyuelou",
+        "source_scope": "published_dish",
+        "item_zh": "口福全鸡与黄油蟹粉",
+        "item_en": "Mock chicken and crab dishes",
+        "documented_components_zh": [
+          "两道菜名属仿荤素菜",
+          "常用原料有面筋及腐竹，逐菜配方未列"
+        ],
+        "show_staff_zh": "这是仿荤素菜吗？具体用面筋还是豆制品？",
+        "staff_question_en": "Is this a vegetarian imitation? Does it use wheat gluten or soy products?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这是仿荤素菜吗",
+          "具体用面筋还是豆制品"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://mzj.sh.gov.cn/lnb-wsws/20230209/42b185feb3fb4b0083b7e2b0eb31ed03.html",
+          "tier": "S1",
+          "publisher": "上海市民政局",
+          "excerpt": "两道菜名属仿荤素菜，常用原料有面筋及腐竹，逐菜配方未列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f29.food_and_allergens.songyue-gluten",
+      "tags": [
+        "上海春风松月楼",
+        "Chunfeng Songyuelou",
+        "糖醋面筋",
+        "Sweet and sour wheat gluten"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海春风松月楼｜糖醋面筋",
+      "title_en": "Chunfeng Songyuelou · Sweet and sour wheat gluten",
+      "summary_zh": "文史介绍松月楼自制水面筋先入油锅，冷却后再入素油锅重炒，最后勾芡。",
+      "summary_en": "The account describes house-made wheat gluten cooked in oil, cooled and fried again in vegetable oil before thickening.",
+      "applicability": {
+        "who": "有宗教或素食饮食限制的顾客",
+        "when": "下单前",
+        "conditions": [
+          "上海春风松月楼 · 糖醋面筋",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "资料未说明两次油锅是否共用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“第一次入锅也用植物油吗？两次都用独立锅具吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the first oil vegetable oil too? Are separate pans used at both stages?”",
+        "Show staff in Chinese: \"第一次入锅也用植物油吗？两次都用独立锅具吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "资料未说明两次油锅是否共用。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海春风松月楼",
+        "venue_or_area_en": "Chunfeng Songyuelou",
+        "source_scope": "published_dish",
+        "item_zh": "糖醋面筋",
+        "item_en": "Sweet and sour wheat gluten",
+        "documented_components_zh": [
+          "水面筋先入油锅再冷却",
+          "随后素油重炒，首锅油种待核"
+        ],
+        "show_staff_zh": "第一次入锅也用植物油吗？两次都用独立锅具吗？",
+        "staff_question_en": "Is the first oil vegetable oil too? Are separate pans used at both stages?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "第一次入锅也用植物油吗",
+          "两次都用独立锅具吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://mzj.sh.gov.cn/lnb-wsws/20230209/42b185feb3fb4b0083b7e2b0eb31ed03.html",
+          "tier": "S1",
+          "publisher": "上海市民政局",
+          "excerpt": "水面筋先入油锅再冷却，随后素油重炒，首锅油种待核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f29.food_and_allergens.quansu-rolls",
+      "tags": [
+        "北京全素斋",
+        "Quansuzhai",
+        "素火腿与素辣肠",
+        "Vegetarian ham and sausage"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京全素斋｜素火腿与素辣肠",
+      "title_en": "Quansuzhai · Vegetarian ham and sausage",
+      "summary_zh": "北京全素斋档案把素火腿、素辣肠和素鸡归为卷货，把素炸虾归为炸货。",
+      "summary_en": "The Beijing archive groups mock ham, spicy sausage and chicken as rolls, and mock fried shrimp as a fried item.",
+      "applicability": {
+        "who": "有宗教或素食饮食限制的顾客",
+        "when": "下单前",
+        "conditions": [
+          "北京全素斋 · 素火腿与素辣肠",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "仅为品牌工艺分类，配料看实物。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款素辣肠用什么卷的？有没有蛋奶或酒？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What is the vegetarian sausage wrapped in? Does it contain eggs, dairy or alcohol?”",
+        "Show staff in Chinese: \"这款素辣肠用什么卷的？有没有蛋奶或酒？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅为品牌工艺分类，配料看实物。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京全素斋",
+        "venue_or_area_en": "Quansuzhai",
+        "source_scope": "heritage",
+        "item_zh": "素火腿与素辣肠",
+        "item_en": "Vegetarian ham and sausage",
+        "documented_components_zh": [
+          "素火腿和素辣肠属于卷货",
+          "素炸虾列作炸货"
+        ],
+        "show_staff_zh": "这款素辣肠用什么卷的？有没有蛋奶或酒？",
+        "staff_question_en": "What is the vegetarian sausage wrapped in? Does it contain eggs, dairy or alcohol?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款素辣肠用什么卷的",
+          "有没有蛋奶或酒"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/848bb27947784df7a87be7674e319487",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "素火腿和素辣肠属于卷货，素炸虾列作炸货。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f29.food_and_allergens.quansu-honey",
+      "tags": [
+        "北京全素斋",
+        "Quansuzhai",
+        "卷果",
+        "Sweet fruit rolls"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "北京全素斋｜卷果",
+      "title_en": "Quansuzhai · Sweet fruit rolls",
+      "summary_zh": "全素斋档案叙述的旧式卷果用果肉、枣泥、山药和蜂蜜等，以油皮卷好蒸炸后蜜渍。",
+      "summary_en": "The historical fruit roll uses fruit, date paste, yam and honey. The wrapped rolls are steamed, fried and soaked in syrup.",
+      "applicability": {
+        "who": "有宗教或素食饮食限制的顾客",
+        "when": "下单前",
+        "conditions": [
+          "北京全素斋 · 卷果",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "旧例不能证明门店现售。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“卷果里面或外面有蜂蜜吗？油皮用什么做的？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is honey used inside or outside? What is the wrapper made of?”",
+        "Show staff in Chinese: \"卷果里面或外面有蜂蜜吗？油皮用什么做的？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "旧例不能证明门店现售。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京全素斋",
+        "venue_or_area_en": "Quansuzhai",
+        "source_scope": "heritage",
+        "item_zh": "卷果",
+        "item_en": "Sweet fruit rolls",
+        "documented_components_zh": [
+          "旧例列枣泥山药和蜂蜜",
+          "油皮卷好蒸炸后蜜渍"
+        ],
+        "show_staff_zh": "卷果里面或外面有蜂蜜吗？油皮用什么做的？",
+        "staff_question_en": "Is honey used inside or outside? What is the wrapper made of?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "卷果里面或外面有蜂蜜吗",
+          "油皮用什么做的"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/848bb27947784df7a87be7674e319487",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "旧例列枣泥山药和蜂蜜，油皮卷好蒸炸后蜜渍。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

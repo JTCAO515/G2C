@@ -7,10 +7,10 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/community-and-pitfalls.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
-- **Domain SHA-256**: `ffe69cbba814781943e86858f23db5f9a1373b6fbf7b2ebad6b4cd61f4564b3c`
+- **Corpus SHA-256**: `907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2`
+- **Domain SHA-256**: `44cac6e526a9d6bf6b845a1edd510dbcde376a78e8e707ecb6368508c7e45210`
 - **Entries**: 81 (5 packs · 35 official_fact · 46 community_experience · S1=34, S2=1, S3=46)
-- **Latest checked**: 2026-12-29
+- **Latest checked**: 2026-12-30
 
 ## Entries (81)
 
@@ -104,23 +104,21 @@
   - [S3] Reddit r/chinalife: https://www.reddit.com/r/chinalife/comments/1g2po5h/anyone_know_how_long_it_takes_to_get_your_deposit/
   - [S3] Reddit r/China: https://www.reddit.com/r/China/comments/1fstfva/china_power_bank_rentals/
 
-### Airport Wi-Fi SMS Captive-Portal Deadlock & Passport Verification Solutions (机场公共 Wi-Fi 验证码"假联网死锁"与护照拍照/自助取号机解法)
-- **ID**: `community_pitfalls.connectivity.airport-wifi-sms-deadlock-and-kiosk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
-- **Cities**: beijing, shanghai, guangzhou, chengdu
-- **Summary (EN)**: Public Wi-Fi in mainland China requires real-name authentication, leaving newly landed travelers stuck on a captive portal when foreign SIMs fail to receive SMS verification codes. Major hubs (PKX, PEK, PVG, SHA) offer passport-photo portal authentication or physical passport-scanning Wi-Fi credential kiosks as SMS-free alternatives.
-- **Summary (ZH)**: 中国内地公共 Wi-Fi 实行实名认证，海外游客连上机场 Wi-Fi 后常停留在认证页（看似满格信号实则断网），且海外手机号经常收不到认证短信。北京大兴（PKX）、北京首都（PEK）、上海浦东/虹桥等国际枢纽均提供护照在线拍照认证或实体护照自助 Wi-Fi 取号机作为免短信替代方案。
+### Passport Authentication for Beijing Daxing Airport Wi-Fi (北京大兴机场免费Wi-Fi护照认证)
+- **ID**: `community_pitfalls.connectivity.airport-wifi-sms-deadlock-and-kiosk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-29
+- **Cities**: beijing
+- **Summary (EN)**: At Beijing Daxing connect to BDIA-FREE-WIFI and photograph the passport data page on the login screen. Kiosk, WeChat and mobile number options are also listed. Beijing Capital offers free Wi-Fi. Confirm its login options on site.
+- **Summary (ZH)**: 北京大兴机场旅客可连接BDIA-FREE-WIFI，在认证页拍摄护照资料页验证。另有自助机、微信快捷登录或手机号认证。北京首都机场也有免费Wi-Fi，具体认证方式现场确认。
 - **Actionable steps**:
-  - Best practice: activate an international roaming pass or travel eSIM before flying so you have immediate cellular data upon landing.
-  - At hubs like Beijing Daxing (BDIA-FREE-WIFI) or Shanghai Pudong/Hongqiao, switch the captive portal to English and choose Passport-photo authentication instead of SMS.
-  - At airports with credential dispensers (such as Beijing Capital's AIRPORT-FREE-WIFI-NEW kiosks), scan your physical passport to print a temporary username and password slip.
-  - Never rely on airport Wi-Fi to perform initial Alipay, WeChat, or map app setup—complete all app installations and identity checks before departure.
+  - Verify the airport and network name.
+  - Follow the Daxing login screen to photograph the passport data page.
+  - Ask the information desk about alternatives if login fails.
 - **Pitfalls / warnings**:
-  - 部分手机浏览器不会自动弹出认证门户（Captive Portal），可手动访问非加密测试页或打开浏览器重新触发登录页。
-  - 自助 Wi-Fi 取号机分布在到达通廊与行李厅局部位置，落地疲惫时较难寻找，可直接向问询台（Information Desk）求助。
+  - 连接网络后仍须完成认证。
+  - 勿把大兴的方式套用于其他机场。
 - **Sources**:
-  - [S1] Beijing Municipal Government: https://english.beijing.gov.cn/latest/news/202512/t20251205_4322494.html
-  - [S1] Beijing Municipal Government: https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/getconnected/202408/t20240830_3785643.html
-  - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1rw85eu/the_whole_gettingonlineinchina_thing_is_still_way/
+  - [S1] 北京市政府: https://english.beijing.gov.cn/latest/news/202512/t20251205_4322494.html
+  - [S1] 北京市政府: https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/getconnected/202408/t20240830_3785643.html
 
 ### Buying a Travel eSIM on a Carrier-Locked Phone That Cannot Activate It (运营商锁网机（Carrier-Locked）错买旅游 eSIM 无法激活陷阱)
 - **ID**: `community_pitfalls.connectivity.carrier-locked-phone-esim-failure` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -320,42 +318,37 @@
   - [S3] Reddit community thread: https://www.reddit.com/r/Damnthatsinteresting/comments/1nyh1e0/avoid_traveling_to_china_during_national_day/
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1lq0fcl/forbidden_city_tickets_for_foreigner/
 
-### Nationwide Monday Museum Closures & Exact 5–7 Day Advance Release Windows (UTC+8) (全国主要博物馆周一闭馆通则及核心独家场馆 5–7 天放票时间表)
-- **ID**: `community_pitfalls.holidays.monday-museum-closures-and-release-windows` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
-- **Cities**: beijing, xian, chengdu, suzhou, nanjing
-- **Summary (EN)**: Most major state museums across China—including the Forbidden City, National Museum of China, and Shaanxi History Museum main hall—are closed every Monday (except statutory public holidays; note Shaanxi History's Qin-Han branch typically closes Tuesdays). Walk-up tickets are virtually nonexistent; timed real-name bookings release strictly 5–7 days ahead on Beijing Time (UTC+8), and Tiananmen Square requires its own separate reservation.
-- **Summary (ZH)**: 中国绝大多数国家级及省级重点博物馆实行**周一例行闭馆**（逢法定节假日除外，如故宫博物院、中国国家博物馆、陕西历史博物馆本馆；注：陕历博秦汉馆常为周二闭馆）。几乎所有顶流文物场馆均已取消现场散客买票，严格执行按北京时间（UTC+8）提前 5–7 天精准放票的官方实名制预约，且天安门广场须独立预约。
+### National Museum and Suzhou Museum Closures and Ticket Booking (国博、苏博闭馆日及国博与兵马俑预约)
+- **ID**: `community_pitfalls.holidays.monday-museum-closures-and-release-windows` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
+- **Cities**: beijing, suzhou, xian
+- **Summary (EN)**: The National Museum of China and Suzhou Museum list Monday closures except national holidays. The National Museum accepts free real-name reservations up to seven days ahead, releasing slots daily at 17:00. The Terracotta Warriors museum requires advance booking through official channels. Check other venues separately.
+- **Summary (ZH)**: 中国国家博物馆和苏州博物馆均列周一闭馆，法定节假日除外。国博免费实名预约，最多提前7天，每日17:00放票。秦始皇帝陵博物院须提前官方预约，其他场馆分别核实。
 - **Actionable steps**:
-  - Schedule Mondays for outdoor sights (Great Wall, parks, temples, markets) or intercity rail—avoid scheduling major state museums on non-holiday Mondays.
-  - Pre-register passport profiles and set UTC+8 (Beijing Time) alarms for official release windows: Forbidden City (7 days ahead, 20:00), National Museum of China (7 days ahead, 17:00, free), Shaanxi History Museum main hall (5 days ahead, 17:00, free), Sanxingdui Museum (5 days ahead, 20:00), Terracotta Army (7 days ahead via bmy.com.cn).
-  - Book Tiananmen Square separately via official reservation channels—a Forbidden City or National Museum ticket alone does not grant unrestricted square access.
-  - Bring your original physical passport to every turnstile and note strict last-entry cutoffs well before closing time.
+  - At the National Museum bring the original booking ID and confirmation to the North Gate in your slot.
+  - Check opening and last admission times for Suzhou Museum.
+  - Reserve through the Terracotta Warriors museum website or official WeChat accounts.
 - **Pitfalls / warnings**:
-  - 看到兵马俑或故宫下个月显示"不可订"时别慌——很多场馆只开放未来 5–7 天库存，并非提前一个月卖光。
-  - 故宫等顶级场馆偶有现场外籍护照人工服务窗处理特殊困难，但名额极有限且节假日毫无保障，绝不可当成保底策略。
+  - 节假日及临时安排以各馆公告为准。
+  - 不可订不等于售罄。
 - **Sources**:
-  - [S1] National Museum of China (Official): https://en.chnmuseum.cn/visit_692/
-  - [S1] National Museum of China (Official English Ticketing): https://pcticket.chnmuseum.cn/museum-en/
-  - [S1] Emperor Qinshihuang's Mausoleum Site Museum (Official): https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html
-  - [S1] Suzhou Museum (Official): https://www.szmuseum.com/En/News/Index/EnOpenGuide
-  - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1wz5fx7/terracotta_army_tickets_for_oct_1823_sold_out_or/
+  - [S1] 中国国家博物馆: https://en.chnmuseum.cn/visit_692/
+  - [S1] 秦始皇帝陵博物院: https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html
+  - [S1] 苏州博物馆: https://www.szmuseum.com/En/News/Index/EnOpenGuide
 
-### China's National Policy Prohibiting Hotel Foreigner Refusals vs. Small-City Front-Desk Friction (酒店"不接待外宾"国家新政禁令与小城/低价旅馆实操拒客避坑)
-- **ID**: `community_pitfalls.hotels.foreign-guest-policy-vs-front-desk-refusal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### Accommodation and Registration for Overseas Guests (境外人员住宿接待与登记核实)
+- **ID**: `community_pitfalls.hotels.foreign-guest-policy-vs-front-desk-refusal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: nationwide
-- **Summary (EN)**: In 2024, China's Ministry of Public Security, Ministry of Commerce, and NIA jointly abolished 'foreign-related qualification' barriers and barred hotels and booking platforms from refusing foreign guests. In practice, however, front-desk clerks at small-town budget inns or rural guesthouses still occasionally turn away passport holders due to unfamiliarity with mandatory 24-hour police registration terminals and fear of fines.
-- **Summary (ZH)**: 2024 年中国公安部、商务部与国家移民管理局等部门联合明确：各地及在线平台不得以缺乏所谓"涉外资质"为由限制住宿业接待境外人员，亦严禁标注"不接待外宾"。但在三四线小城、农村民宿或独立廉价旅馆，部分前台因不熟悉《出境入境管理法》第 39 条要求的护照公安联网登记操作、担心填错受罚，实操中仍偶发临时拒客。
+- **Summary (EN)**: A 2024 notice from seven departments calls on local authorities and platforms not to use qualification barriers to restrict accommodation for overseas guests. Platforms and operators should not unlawfully advertise refusal of such guests. Hotels handle registration and reporting.
+- **Summary (ZH)**: 商务部等七部门2024年通知要求地方部门、平台不以资质要求等门槛限制境外人员住宿，平台及住宿经营者不得违规发布不接待境外人员的消息。旅馆负责住宿登记和报送。
 - **Actionable steps**:
-  - In smaller cities or counties, prioritize international brands or major Chinese mid-range chains (Atour, JI Hotel, Hanting) whose staff process foreign passports daily.
-  - Before paying for independent boutique inns or rural guesthouses, check reviews from recent foreign guests and message the property in writing to confirm foreign passport police registration.
-  - If refused at check-in, call Trip.com (or your booking platform's bilingual support) immediately so agents can speak to the hotel in Chinese or relocate you.
-  - You can ask staff to call the local police station for system help or escalate via NIA's 24/7 multilingual hotline (12367) or 12345; late at night, securing a full refund and switching to a nearby chain often saves hours of stress.
+  - Confirm passport registration requirements with the hotel in writing.
+  - If refused, save the booking and messages and ask the platform for help.
+  - Ask the hotel to check registration with local police.
 - **Pitfalls / warnings**:
-  - 切勿在没有外宾好评记录的偏远小县城盲订不可退改（Non-refundable）的廉价无名旅馆。
+  - 退款、改订及语言支持以订单和服务方条款为准。
 - **Sources**:
-  - [S1] State Council of the People's Republic of China (Gov.cn): https://english.www.gov.cn/news/202407/26/content_WS66a2d827c6d0868f4e8e975c.html
-  - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1y1xvcp/local_here_why_some_chinese_hotels_still_turn/
-  - [S3] Reddit r/China: https://www.reddit.com/r/China/comments/1u8wjkc/refused_a_hotel_because_im_foreign/
+  - [S1] 商务部: https://www.mofcom.gov.cn/zcfb/zc/art/2024/art_2389dfd945704c8f8247149f918bcaef.html
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n897453/c1806111/content.html
 
 ### Homestay & Private Apartment Hosts Skipping Mandatory 24-Hour Police Registration (入住民宿/私人短租房东声称"不用登记"潜藏的 24 小时公安报备罚款风险)
 - **ID**: `community_pitfalls.hotels.homestay-missing-police-registration-risk` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -409,22 +402,19 @@
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1pzlbg7/which_map_app_to_use_in_china/
 
 ### Alipay & WeChat Pay 200 RMB Fee Waiver Threshold (3% Full-Amount Fee Above) & $5,000 Limit (支付宝/微信绑外卡单笔超 200 元全额收 3% 手续费及 5,000 美元限额规则)
-- **ID**: `community_pitfalls.payment.200-rmb-threshold-and-3-percent-fee` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+- **ID**: `community_pitfalls.payment.200-rmb-threshold-and-3-percent-fee` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-01
 - **Cities**: nationwide
-- **Summary (EN)**: Under People's Bank of China-guided policies, passport-verified international users on Alipay and WeChat Pay have raised limits of $5,000 per transaction and $50,000 annually. Single purchases at or below 200 RMB incur 0% platform fee, whereas any single payment exceeding 200 RMB triggers a 3% international card fee on the ENTIRE transaction amount.
-- **Summary (ZH)**: 根据中国人民银行指导及官方公布的便利外籍来华人员支付政策，外籍实名用户绑定国际卡后，单笔交易限额已提升至 5,000 美元、年累计 50,000 美元；单笔 200 元人民币及以下免收平台 3% 国际卡手续费，但单笔超过 200 元（如 201 元）将对整笔金额（而非超出部分）收取 3% 手续费。
+- **Summary (EN)**: The 2024 commerce ministry guide lists no extra service fee on Alipay or WeChat QR payments with linked international cards up to CNY 200. Above that, the fee is 3% of the transaction amount. It lists USD 5,000 per transaction and USD 50,000 annually. Check current offers and the payment screen.
+- **Summary (ZH)**: 商务部2024年指引列支付宝、微信绑定国际银行卡扫码支付，单笔不超过200元免额外手续费，超过时按交易金额3%收取。单笔及年度限额为5000和50000美元。另有优惠时以实际支付页为准。
 - **Actionable steps**:
-  - Use Alipay/WeChat freely for everyday purchases ≤ 200 RMB (metro, snacks, casual meals, short Didi rides) with 0% wallet fee.
-  - For restaurant or shop bills slightly above 200 RMB (e.g., 220–380 RMB), politely ask the cashier to split into two separate scans of ≤ 200 RMB—most local cashiers are accustomed to this.
-  - For major expenses (hotels, direct 12306 rail bookings, upscale retail), pay directly with your physical Visa/Mastercard where accepted to bypass the wallet's 3% fee.
-  - Link a zero-foreign-transaction-fee card so you don't stack bank FX fees on top of the 3% wallet surcharge.
+  - Check payment method and account limits.
+  - Review platform fees, offers and issuer charges before paying.
 - **Pitfalls / warnings**:
-  - 最常见误解是以为只对超出 200 元的差额收 3%——实际只要达到 200.01 元即按全额收取 3%。
-  - 支付确认弹窗会清晰列明本次手续费金额，点击输入密码前请瞄一眼核实。
+  - 勿将扫码规则用于所有渠道。
+  - 优惠活动可能有期限及资格限制。
 - **Sources**:
-  - [S1] State Council of the People's Republic of China (Gov.cn): https://english.www.gov.cn/news/202403/01/content_WS65e1dacdc6d0868f4e8e487b.html
-  - [S1] Beijing Municipal Government: https://english.beijing.gov.cn/specials/paymentservices/news/202505/t20250528_4100629.html
-  - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1wxb6wk/12306_over_rmb_200_is_3_applicable_when_purchase/
+  - [S1] 商务部: https://nsd.mofcom.gov.cn/tzyts/art/2024/art_a08888d0b9da42f083b00223edaf1de7.html
+  - [S1] 深圳市口岸办: https://ka.sz.gov.cn/gkmlpt/content/12/12912/post_12912370.html
 
 ### ATM & POS Dynamic Currency Conversion (DCC) Markup Trap & Foreign-Card ATM Selection (ATM 取现与刷卡"动态货币转换（DCC）"高汇损陷阱及取现银行选择)
 - **ID**: `community_pitfalls.payment.atm-dcc-conversion-and-card-network` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
@@ -490,61 +480,58 @@
   - [S3] Reddit r/traveltochinamainland: https://www.reddit.com/r/traveltochinamainland/comments/1ul2lwp/how_early_should_i_set_up_alipay_and_wechat/
   - [S3] Reddit r/chinaexplorer: https://www.reddit.com/r/chinaexplorer/comments/1w0kl07/how_to_set_up_alipay_before_your_china_trip_a/
 
-### Fake Paid China Online Arrival Card Phishing Websites Warning (假冒收费中国入境卡（NIA Arrival Card）钓鱼网站防骗通告)
-- **ID**: `community_pitfalls.phishing.fake-paid-nia-arrival-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### Fraudulent Fee Requests for China’s Arrival Card (外国人入境卡仿冒收费网站警示)
+- **ID**: `community_pitfalls.phishing.fake-paid-nia-arrival-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: nationwide
-- **Summary (EN)**: China's National Immigration Administration (NIA) online Arrival Card service is 100% FREE. Fraudulent third-party look-alike websites appearing in paid search ads charge $30–$80+ processing fees, harvest passport and card data, and issue invalid QR codes rejected by Chinese border control.
-- **Summary (ZH)**: 国家移民管理局（NIA）提供的外国人线上入境卡填报服务完全免费。搜索引擎广告位存在大量仿冒网站，以"入境卡代填/加急处理费"名义收取 30–80 美元以上费用并盗取护照与信用卡信息，且其生成的二维码不被中国边检认可。
+- **Summary (EN)**: The National Immigration Administration says online arrival card filing is free and warns of counterfeit websites charging travelers. Stop if asked for a filing fee and verify the official channel.
+- **Summary (ZH)**: 国家移民管理局提示，外国人入境卡线上填报免费，已有仿冒网站骗取费用。若网站索要填报费用，停止操作并通过官方渠道核实。
 - **Actionable steps**:
-  - Remember: China's official Arrival Card is 100% FREE. Close any site that asks for payment or a 'processing fee.'
+  - Remember: China's official online Arrival Card filing is 100% FREE. Close any site that asks for payment or a 'processing fee.'
   - Use only official NIA channels: https://s.nia.gov.cn/ArrivalCardFillingPC/, the official 'NIA 12367' app, or the official NIA WeChat/Alipay mini-programs.
-  - Skip sponsored search engine ads and verify the exact `.gov.cn` domain before entering passport information.
+  - Skip sponsored search engine ads and verify the official `nia.gov.cn` address before entering passport information.
   - Online pre-filing is optional: if unsure, simply use official kiosks or fill out a free paper arrival card upon landing at the port of entry.
   - If you already submitted card details on a phishing site, contact your bank immediately to freeze/replace the card.
 - **Pitfalls / warnings**:
-  - 钓鱼站常模仿政府蓝白配色与国徽/边检字样，且用"Mandatory Paid Digital Arrival Card"等误导性文案制造紧迫感。
-  - 虚假网站不仅骗取费用，还会造成护照号与行程隐私泄露。
+  - 网页外观不能证明其为官方渠道。
+  - 避免向不明网站提交证件或支付信息。
 - **Sources**:
-  - [S1] National Immigration Administration (NIA): https://en.nia.gov.cn/n147418/n147463/c191530/content.html
-  - [S1] Chinese Visa Application Service Center: https://www.visaforchina.cn/GOT4_EN/qianzhengyewu/jichuzhishi/changjianwenti/552367505428058164.html
-  - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1nn2ohc/china_digital_arrival_card_is_a_scam/
+  - [S1] 国家移民管理局: https://en.nia.gov.cn/n147418/n147463/c191530/content.html
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741577/c1755806/content.html
 
-### Official-Only Real-Name Venue Scalpers & Fake Paid Bookings for Free Museums (官方独家实名场馆高价黄牛票与"免费馆收费代约"骗局)
-- **ID**: `community_pitfalls.phishing.official-only-venue-scalpers` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### Venue Reservations and Paid Booking Risks (场馆实名预约与收费代订风险)
+- **ID**: `community_pitfalls.phishing.official-only-venue-scalpers` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: beijing, xian, chengdu, suzhou, nanjing, lhasa
-- **Summary (EN)**: Top Chinese cultural sites—including the Palace Museum (Forbidden City), National Museum of China, Tiananmen Square, Shaanxi History Museum, Terracotta Army, Sanxingdui Museum, Suzhou Museum, Nanjing Museum, and Potala Palace—enforce strict official real-name passport reservations (with general entry free at several). Unofficial scalpers or third-party resellers charge steep markups and risk outright entry denial when passport details fail gate verification.
-- **Summary (ZH)**: 故宫博物院、中国国家博物馆、天安门广场、陕西历史博物馆、秦始皇帝陵博物院（兵马俑）、三星堆博物馆、苏州博物馆、南京博物院、布达拉宫等顶级场馆均严格实行官方独家实名预约（且多座国家一级博物馆基础门票免费）。未经授权的黄牛、社交群代抢或高价转售链接不仅加价数百美元，更常因护照信息不匹配导致闸机核验失败、当场被拒入园且无处退款。
+- **Summary (EN)**: Authorities have reported action against resale of museum slots. The Terracotta Warriors museum lists its website and two official WeChat accounts. Suzhou Museum lists free admission and separately priced tours. Verify booking methods and fees for each venue.
+- **Summary (ZH)**: 政府网曾通报打击博物馆等预约名额倒卖。秦始皇帝陵博物院列官方网站和两个官方公众号，苏州博物馆说明免费开放和另收费讲解。按各馆公告核实预约方式及费用。
 - **Actionable steps**:
   - Book strictly through each venue's official reservation channel—never buy marked-up tickets from street touts or unauthorized social-media brokers.
-  - Verify whether base admission is free: general entry to the National Museum of China, Suzhou Museum, Nanjing Museum, and Shaanxi History Museum main halls is free with reservation; treat high fees for 'free tickets' as a red flag.
-  - Pre-register your official account and passport details matching your passport data page character-for-character before the exact UTC+8 ticket release time.
-  - Always carry your original physical passport to the turnstiles; mismatched names or third-party QR screenshots result in entry denial.
+  - Distinguish admission from tours and special exhibitions.
+  - Check reservation times and ID requirements with the venue.
+  - Bring the required ID and verify the name and number on the booking.
 - **Pitfalls / warnings**:
   - 中国公安与文旅部门持续严打抢票外挂与黄牛倒票，涉黄牛订单存在被系统拦截作废风险。
   - 切勿为了省事把护照高清照片发给来路不明的社交私信代抢黄牛，以防个人身份信息遭滥用。
 - **Sources**:
-  - [S1] State Council of the People's Republic of China (Gov.cn): https://english.www.gov.cn/news/202410/03/content_WS66fe902ec6d0868f4e8eb80e.html
-  - [S2] Xinhua News Agency: https://english.news.cn/20240824/01eb8e7b9f8f4296a613a3b5a5a0c0f1/c.html
-  - [S2] China Daily: https://www.chinadaily.com.cn/a/202408/23/WS66c7ea07a31060630b924918.html
-  - [S2] Sixth Tone: https://www.sixthtone.com/news/1013464
+  - [S1] 中国政府网: https://english.www.gov.cn/news/202410/03/content_WS66fe902ec6d0868f4e8eb80e.html
+  - [S1] 苏州博物馆: https://www.szmuseum.com/En/News/Index/EnOpenGuide
+  - [S1] 秦始皇帝陵博物院: https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html
 
-### 12306 15-Day Staggered Release, Official Waitlist (Houbu) Rules vs. Third-Party Pre-Booking (12306 提前 15 天分站开售、官方候补（Houbu）规则与第三方候补差异)
-- **ID**: `community_pitfalls.rail.12306-15-day-window-and-houbu-waitlist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
+### 12306 Advance Sales and Official Waitlisting (铁路12306预售与官方候补订单)
+- **ID**: `community_pitfalls.rail.12306-15-day-window-and-houbu-waitlist` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-27
 - **Cities**: nationwide
-- **Summary (EN)**: Official China Railway 12306 tickets go on sale exactly 15 days ahead (including travel day) at staggered station release hours (08:00–18:00 Beijing Time). When sold out, official 12306 Waitlist (Houbu, 候补) lets verified accounts hold up to 6 active waitlist orders (each combining up to 3 dates and 60 train-seat combos), fulfilled 24/7 in chronological order with 100% fee-free auto-refunds if unfulfilled—separate from Trip.com's paid pre-booking monitors.
-- **Summary (ZH)**: 中国铁路官方 12306 统一仅提前 **15 天（含乘车当日）**按发车站分时段（08:00–18:00）开售，且每日 05:00 至次日 01:00 运营售票。售罄后应优先使用 12306 官方**候补购票（Houbu）**：每账户可同时提交最多 6 个候补订单、单笔最多组合 3 个日期与 60 个"车次+席别"组合，24 小时按时间顺序自动兑现，未兑现全额免手续费自动原路退款；第三方平台（如 Trip.com）的"候补/预约抢票"与官方 12306 候补队列独立且收服务费。
+- **Summary (EN)**: MTR says 12306 normally sells tickets 15 days ahead. The official waitlist has no extra service charge. Each buyer can request six orders, each with up to 19 passengers, three dates and 60 train/date combinations. Matching follows the effective order sequence. The latest cutoff is 20 minutes before departure.
+- **Summary (ZH)**: 港铁说明12306通常提前15天售票。售罄后官方候补不另收手续费，每人可申请6单，每单最多19人、3个日期及60个车次与日期组合。按订单生效顺序匹配，最晚截止开车前20分钟。
 - **Actionable steps**:
-  - Understand that bookings placed more than 15 days out on third-party apps are pre-orders, not issued tickets—check the exact station release hour 15 days before travel.
-  - If sold out, submit an official 12306 Houbu waitlist immediately, bundling multiple acceptable train numbers and both 2nd/1st class seats (up to 60 combinations) to maximize clearing odds.
-  - Set your waitlist cutoff carefully (up to 20 minutes before departure) and avoid holding conflicting paid tickets for the same passenger/time window.
-  - If using Trip.com for ease of foreign-card checkout, confirm your booking status changes from 'Waitlisted/Pre-booked' to officially 'Ticketed.'
+  - Check release times and passenger identity.
+  - If sold out, submit acceptable train and date combinations.
+  - Allow time for boarding, set a cutoff and check fulfillment.
 - **Pitfalls / warnings**:
-  - 节假日热门干线（京沪、京西、川渝、广深港等）常在放票几分钟内秒空，务必提前完成 12306 实名认证与乘客信息预填。
-  - 切勿轻信任何第三方声称花高价买"加速包"即可插队 12306 官方候补的营销宣传。
+  - 候补不保证出票。
+  - 服务免费不等于免票款，退款和预付按订单核实。
 - **Sources**:
-  - [S1] China Railway 12306 (Official): https://mobile.12306.cn/otsmobile/h5/otsbussiness/houbuRules/houbuRules.html
-  - [S1] MTR High Speed Rail (Official): https://www.highspeed.mtr.com.hk/en/latest-news/ticketing-via-12306-purchase-ticket.html
-  - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1xbgxa4/i_am_on_waiting_list_for_train_ticket_from_xian/
+  - [S1] 北京市房山区政府: https://www.bjfsh.gov.cn/zsk/bmwd/202605/t20260506_40113786.shtml
+  - [S1] 北京市房山区政府: https://www.bjfsh.gov.cn/zsk/zcwd/202605/t20260506_40113788.shtml
+  - [S1] 港铁高铁: https://www.highspeed.mtr.com.hk/en/latest-news/ticketing-via-12306-purchase-ticket.html
 
 ### 12306 Passport Verification Stuck ('Pending'/Locked) & Using Manual Station Gates (12306 护照线上核验卡死（灰显/Pending）与高铁刷护照走人工通道实操)
 - **ID**: `community_pitfalls.rail.12306-passport-verification-and-manual-gate` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -800,22 +787,20 @@
 - **Sources**:
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1ux08sq/airline_changed_my_connecting_flight_to_a/
 
-### Same-City Multi-Station Mix-Ups (Beijing/Shanghai/Xi'an/Hangzhou/Chongqing) & Recovery (同城多高铁站走错站高发名单及上海市政官方跑错站补救流程)
-- **ID**: `community_pitfalls.transport.multi-station-same-city-mixup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27
+### What to Do at the Wrong Railway Station Before Boarding (出发前走错火车站的处理办法)
+- **ID**: `community_pitfalls.transport.multi-station-same-city-mixup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-06-27
 - **Cities**: beijing, shanghai, xian, hangzhou, chongqing
-- **Summary (EN)**: Major Chinese cities have multiple massive, non-interchangeable railway stations across opposite districts (e.g., Beijing/South/West/North/Chaoyang; Shanghai/Hongqiao/South; Xi'an/Xi'an North; Hangzhou/East/West; Chongqing North/West/Shapingba), often 45–90 minutes apart. Per official Shanghai municipal transit guidance, if you arrive at the wrong station before departure, check immediately whether your train stops there or request a ticket change at a manned window.
-- **Summary (ZH)**: 中国特大城市普遍拥有 3–6 座互不相通的大型火车站（如北京/北京南/北京西/北京北/北京朝阳/北京丰台；上海/上海虹桥/上海南/上海松江；西安/西安北；杭州/杭州东/杭州西；重庆北/重庆西/沙坪坝），跨站交通动辄 45–90 分钟。若不慎走错车站，上海市政官方指引提示：开车前先查该车次是否也经停当前车站，若不经停须立即改签或火速转场。
+- **Summary (EN)**: If you arrive at the wrong station before boarding, check for trains from there to your ticketed destination. If available, request a refund or change under ticket rules and wait there. Otherwise allow for the transfer to your original departure station.
+- **Summary (ZH)**: 上车前发现走错站时，先查当前站有无前往原票目的地的列车。有车时按票务规则退改并在当前站候车。无车时核实同城换站时间，前往原票出发站。
 - **Actionable steps**:
-  - Never blindly accept 'City (Any)' when booking rail tickets—lock in the exact station name and check its metro connectivity.
-  - Confirm the exact Chinese station characters including directional suffixes (东 East, 南 South, 西 West, 北 North) 24 hours before departure.
-  - Paste the full Chinese station name into Didi/Amap (e.g., 上海虹桥站 vs 上海站; 西安北站 vs 西安站; 杭州东站 vs 杭州站).
-  - If you arrive at the wrong station before departure, check 12306/Trip.com to see if the train calls there; if not and transit time is too tight, immediately ask a manned ticket window to rebook you onto a later same-day departure from your current city.
+  - Check the full station name and destination.
+  - If a train is available, check changes or refunds on 12306, at a counter or at a ticket machine.
+  - If unavailable, assess transfer time and ask staff for help.
 - **Pitfalls / warnings**:
-  - 上海站（市区老站）与上海虹桥站（西郊高铁枢纽，与 SHA 机场相连）是最易混淆的组合之一，绝大多数京沪、沪杭、沪宁热门高铁发自上海虹桥站。
-  - 西安高铁绝大多数停靠北郊**西安北站**，而市中心城墙旁的**西安站**主要停靠普速及部分动车。
+  - 有车不代表原票能直接使用。
+  - 误乘或错下站另找列车或车站工作人员。
 - **Sources**:
-  - [S1] Shanghai Municipal Government: https://english.shanghai.gov.cn/en-Transportation/20250126/72f8a53afc05418d8478633ede94260f.html
-  - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1nc61ib/need_help_booking_the_correct_trainshanghai_to/
+  - [S1] 上海市政府: https://english.shanghai.gov.cn/en-Transportation/20250126/72f8a53afc05418d8478633ede94260f.html
 
 ### Shanghai Pudong (PVG) vs. Hongqiao (SHA) Airport Mix-Up & 40-Minute Airport Link Recovery (上海浦东（PVG）与虹桥（SHA）双机场走错及市域机场线 40 分钟直达补救)
 - **ID**: `community_pitfalls.transport.shanghai-pvg-vs-sha-airport-mixup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29

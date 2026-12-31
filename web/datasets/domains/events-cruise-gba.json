@@ -8,17 +8,17 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
-  "domain_sha256": "0672d3154e8414a7a7801c755f5898bd229ca8423ab261ccc75c1d84a794d20b",
-  "pack_count": 8,
-  "entry_count": 106,
+  "corpus_sha256": "907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2",
+  "domain_sha256": "6c47b68b2b84483647358ae7c066ded34cebfe182d1a616664037dbea583ffba",
+  "pack_count": 9,
+  "entry_count": 108,
   "latest_checked_on": "2026-12-30",
   "evidence_counts": {
-    "official_fact": 96,
+    "official_fact": 98,
     "community_experience": 10
   },
   "source_tier_counts": {
-    "S1": 93,
+    "S1": 95,
     "S2": 3,
     "S3": 10
   },
@@ -1000,8 +1000,8 @@
       "update_cadence": "monthly",
       "title_zh": "MSC分时登船和游艇会截止有何不同",
       "title_en": "MSC check-in slots and Yacht Club limits",
-      "summary_zh": "MSC普通旅客按船票分配时段到达，网上值船可视余位另选，太早可能在外等候。值船和登船在计划开航前2小时结束，游艇会可在运营时间内灵活到场也须遵守此限。",
-      "summary_en": "Use the assigned MSC slot or choose an available alternative online. Early arrivals may wait outside. Check-in and boarding close two hours before scheduled sailing, including the Yacht Club deadline despite flexible arrival.",
+      "summary_zh": "MSC普通旅客按船票时段值船，网上值船可视余位改选，提前到场可能要在外等候。游艇会客人可在船方运营时段内灵活到场，但不得晚于开航前2小时。",
+      "summary_en": "MSC assigns check-in slots to regular guests. An alternative may be available online and early arrivals may have to wait outside. Yacht Club guests may arrive flexibly within operating hours, but no later than two hours before departure.",
       "applicability": {
         "who": "适用MSC国际指南旅客",
         "when": "安排抵港时",
@@ -1025,7 +1025,7 @@
       ],
       "structured_facts": {
         "scope": "MSC普通旅客按船票分配时段到达，网上值船可视余位另选，太早可能在外等候",
-        "rule": "值船和登船在计划开航前2小时结束，游艇会可在运营时间内灵活到场也须遵守此限"
+        "rule": "游艇会可在运营时间内灵活到场，最晚开航前2小时"
       },
       "sources": [
         {
@@ -1632,8 +1632,8 @@
       "update_cadence": "monthly",
       "title_zh": "MSC多人同舱超件能现场加钱吗",
       "title_en": "MSC total luggage in a shared cabin",
-      "summary_zh": "MSC国际指南每人最多两只托运箱和两件手提，手提每件不超56×45×25厘米且不超23公斤。同舱全员合计上限8件及100公斤，超额值船不收，订票时向船方或代理询另付费货运。",
-      "summary_en": "MSC lists two suitcases and two hand bags per person, each hand bag up to 56 × 45 × 25 cm and 23 kg. The shared cabin cap is eight items and 100 kg. Ask about separate paid freight at booking. Excess is refused at check-in.",
+      "summary_zh": "MSC国际指南列每人最多两只托运箱和两件手提，手提每件不超56×45×25厘米及23公斤。全舱合计不超8件及100公斤。三人各三件共9件，虽仅85公斤仍超件数，值船不接收超额行李。",
+      "summary_en": "MSC’s international guide allows two checked cases and two carry-on items per person. Each carry-on must fit within 56 × 45 × 25 cm and weigh no more than 23 kg. The cabin limit is eight pieces and 100 kg in total. Nine pieces exceed the limit even at 85 kg. Excess bags are not accepted at check-in.",
       "applicability": {
         "who": "同舱多人",
         "when": "订舱时",
@@ -1897,13 +1897,13 @@
       "update_cadence": "monthly",
       "title_zh": "邮轮箱子合规也要再算跨境高铁尺寸",
       "title_en": "An MSC suitcase on the Hong Kong high-speed train",
-      "summary_zh": "MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票。港铁跨境高铁成人普通行李合计20公斤，每件三边和不超130厘米，无托运。",
-      "summary_en": "MSC lists 90 × 75 × 43 cm and 23 kg per checked case, subject to ticket. Hong Kong high-speed rail allows an ordinary adult 20 kg total, 130 cm combined per item and no check-in.",
+      "summary_zh": "港铁跨境高铁成人普通行李合计不超过20公斤，每件三边和不超过130厘米，列车不提供托运。邮轮收过的箱子仍须按高铁规则重新核对。",
+      "summary_en": "Hong Kong high-speed rail allows an adult 20 kg of ordinary luggage in total, with a 130 cm combined dimension limit per item and no checked baggage. Confirm a case accepted by a cruise line against the train rules.",
       "applicability": {
         "who": "邮轮转港铁高铁成人旅客",
         "when": "订火车前",
         "conditions": [
-          "MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票"
+          "只核港铁成人普通行李规则，邮轮已收取行李不代表高铁可携带"
         ],
         "limitations": [
           "仅比较普通箱，不含辅助用具"
@@ -1921,16 +1921,10 @@
         "仅比较普通箱，不含辅助用具"
       ],
       "structured_facts": {
-        "scope": "MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票",
-        "rule": "港铁跨境高铁成人普通行李合计20公斤，每件三边和不超130厘米，无托运"
+        "scope": "香港西九龙跨境高铁成人普通行李",
+        "rule": "合计20公斤，每件三边和不超过130厘米，无托运"
       },
       "sources": [
-        {
-          "url": "https://www.msccruises.com/int/manage-booking/before-you-go/luggage",
-          "publisher": "MSC Cruises",
-          "tier": "S1",
-          "excerpt": "MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票。"
-        },
         {
           "url": "https://www.highspeed.mtr.com.hk/sc/guide/carriage-of-luggage.html",
           "publisher": "港铁高速铁路",
@@ -2274,8 +2268,8 @@
       "update_cadence": "monthly",
       "title_zh": "MSC带上船的无人机能否在港口试飞",
       "title_en": "Carrying a drone versus flying it on MSC",
-      "summary_zh": "MSC允许携带无人机但要求妥存舱房，严禁船上使用。船外也须在港区以外且当地允许并具备所需许可方可考虑使用。",
-      "summary_en": "MSC permits carriage with safe cabin storage but prohibits onboard use. Off the ship, consider use only outside port areas where lawful and with all required permissions.",
+      "summary_zh": "MSC允许携带无人机但须妥存舱房，严禁船上使用。船外也须在港区以外，遵守当地规则及许可。海洋礁自然保护区明确禁用。",
+      "summary_en": "MSC allows drones in cabins for safe storage but prohibits onboard use. Off the ship, operation is subject to local permission and must be outside port areas. Use at Ocean Cay Marine Reserve is prohibited.",
       "applicability": {
         "who": "MSC携机旅客",
         "when": "船上及靠港时",
@@ -2299,7 +2293,7 @@
       ],
       "structured_facts": {
         "scope": "MSC允许携带无人机但要求妥存舱房，严禁船上使用",
-        "rule": "船外也须在港区以外且当地允许并具备所需许可方可考虑使用"
+        "rule": "船外且港区以外，须遵守当地许可；Ocean Cay Marine Reserve 禁用"
       },
       "sources": [
         {
@@ -2632,6 +2626,114 @@
           "publisher": "上海市政府",
           "tier": "S1",
           "excerpt": "回程港内免费离港接驳列海上世界及地铁3号线宝杨路站两处下客。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t250.events_cruise_gba.coach_sky",
+      "domain": "events_cruise_gba",
+      "subtopic": "air_sea",
+      "cities": [
+        "hongkong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "海天中转客车能从香港市区去澳门吗",
+      "title_en": "SkyPier coach service versus a city trip",
+      "summary_zh": "香港运输署列海天中转大楼客车往返香港机场与港珠澳大桥澳门、珠海口岸。该车服务航班转乘旅客，香港市区出发且不转机应另查公众跨境车船。",
+      "summary_en": "Hong Kong’s Transport Department lists SkyPier Terminal coaches between the airport and the Macao and Zhuhai bridge ports for air connections. For a city journey without a flight, use a public cross-border service.",
+      "applicability": {
+        "who": "海天中转大楼客车旅客",
+        "when": "海天中转客车能从香港市区去澳门吗",
+        "conditions": [
+          "香港运输署列海天中转大楼客车往返香港机场与港珠澳大桥澳门、珠海口岸"
+        ],
+        "limitations": [
+          "不能把桥上普通穿梭巴士和禁区客车视为同一服务"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认是否为航空中转",
+        "市区出发另查公众跨境车船"
+      ],
+      "actionable_steps_en": [
+        "Confirm whether you have an air connection",
+        "For a city departure, check public cross-border buses or ferries"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把桥上普通穿梭巴士和禁区客车视为同一服务"
+      ],
+      "structured_facts": {
+        "scope": "香港运输署列海天中转大楼客车往返香港机场与港珠澳大桥澳门、珠海口岸",
+        "rule": "该车服务航班转乘旅客，香港市区出发且不转机应另查公众跨境车船",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/sc/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hzmb_hong_kong_port/index.html",
+          "publisher": "香港运输署",
+          "tier": "S1",
+          "excerpt": "海天中转大楼客车服务航班转乘旅客，另列公众穿梭巴士。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_t250.events_cruise_gba.turbo_child",
+      "domain": "events_cruise_gba",
+      "subtopic": "air_sea",
+      "cities": [
+        "hongkong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "香港上环到澳门外港，满一岁要买船票吗",
+      "title_en": "TurboJET age threshold on the Hong Kong–Macao service",
+      "summary_zh": "喷射飞航香港澳门线票价备注列儿童满一岁必须购票。未满12岁每程可享折扣，但至尊贵宾厢及尊豪位除外。",
+      "summary_en": "TurboJET requires a ticket from age one on its Hong Kong–Macao service. The under-12 discount excludes the listed premium cabins and seats.",
+      "applicability": {
+        "who": "喷射飞航旅客",
+        "when": "香港上环到澳门外港，满一岁要买船票吗",
+        "conditions": [
+          "喷射飞航香港澳门线票价备注列儿童满一岁必须购票"
+        ],
+        "limitations": [
+          "不推定一岁以下免登记或适用机场联运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按乘船日年龄向售票方核对票种",
+        "确认舱位及婴儿登船手续"
+      ],
+      "actionable_steps_en": [
+        "Check age on the sailing date with the seller",
+        "Confirm the cabin and infant boarding procedure"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定一岁以下免登记或适用机场联运"
+      ],
+      "structured_facts": {
+        "scope": "喷射飞航香港澳门线票价备注列儿童满一岁必须购票",
+        "rule": "未满12岁每程可享折扣，但至尊贵宾厢及尊豪位除外",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www2.turbojet.com.hk/zh-cn/%E6%B5%B7-%E8%88%B9-cn/",
+          "publisher": "喷射飞航",
+          "tier": "S1",
+          "excerpt": "喷射飞航香港澳门线票价备注列儿童满一岁必须购票。未满12岁每程可享折扣，但至尊贵宾厢及尊豪位除外。"
         }
       ]
     },
@@ -3762,19 +3864,20 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "邮轮散客独立下船合规路径：单方面30天免签 vs 240小时过境免签 vs 15天邮轮团签",
       "title_en": "Independent Shore Access Decision Matrix: 30-Day Unilateral Visa-Free vs. 240-Hour Visa-Free Transit vs. 15-Day Cruise Group Exemption",
-      "summary_zh": "外籍邮轮旅客若希望不跟团独立下船游览或离船中转，须依据国籍与航线选择正确通道：（1）属于中国单方面30天免签或互免签证国家持普通护照者，可自由独立下船并在全国合规通行；（2）符合过境免签国籍且航线满足“A国/地区→中国适用口岸→第三国/地区（含港澳）”联程条件者，可申请2024年12月17日起升级的240小时（10天）过境免签并允许跨24省区市活动；（3）不满足前两项者，须提前办妥中国旅游签证（L签）或加入境内旅行社组织接待的15天邮轮免签旅游团。",
-      "summary_en": "Foreign cruise passengers wishing to disembark independently without a Chinese-agency tour group must qualify under a separate legal pathway: (1) nationals eligible for China's 30-day unilateral or mutual visa-free entry may explore independently; (2) eligible nationals on an A-to-China-to-C itinerary (Hong Kong and Macao qualify as distinct regions) with confirmed onward tickets may use the 240-hour (10-day) visa-free transit policy launched December 17, 2024 across designated ports and 24 provincial regions; (3) all others must hold a pre-arranged Chinese visa or join a registered 15-day cruise tour group.",
+      "summary_zh": "邮轮散客须按护照、航线、停留及口岸核实适用的免签或签证条件，按边检及船方安排下船。240小时过境须符合国籍、普通护照、指定口岸和前往第三国或地区的确定联程要求。邮轮团体免签限至少两人、境内旅行社组织接待、整团入境并随原船离境，最长15天。",
+      "summary_en": "Cruise passengers must check entry eligibility and follow border and ship procedures before going ashore. The 240-hour policy requires eligible nationality, an ordinary passport, a designated port and confirmed onward travel to a third country or region. The separate 15-day cruise group waiver requires at least two people, a mainland travel agency, group entry and departure aboard the same ship.",
       "applicability": {
         "who": "计划在中国邮轮靠泊港自主岸上游或下船转机/换乘的外籍旅客",
         "when": "2024年12月17日240小时过境免签施行及2025年11月5日扩至65口岸后适用",
         "conditions": [
-          "240小时过境免签必须持有效国际旅行证件及已确定日期、座位的240小时内前往第三国（地区）联程客票（含船票/机票/车票）",
-          "2024年5月15日起已将大连、连云港、温州、舟山、广州、深圳、北海7个邮轮口岸纳入过境免签适用范围"
+          "240小时过境须持本人普通护照及确定日期和行程的联程客票前往第三国或地区。",
+          "2024年5月15日起已将大连、连云港、温州、舟山、广州、深圳、北海7个邮轮口岸纳入过境免签适用范围",
+          "邮轮团体免签按指定口岸、团体行程和原船离境条件办理。"
         ],
         "limitations": [
           "往返同一海外母港且不经停第三国/地区（例如日本→上海→日本）的闭环邮轮不符合240小时过境免签的“前往第三国（地区）”要件",
@@ -3784,12 +3887,12 @@
       "actionable_steps_zh": [
         "登船前先确认自己护照是否属于中国最新单方面30天免签或互免签证国家。",
         "若拟用240小时过境免签，核查邮轮前一港与下一离境港是否分属两个不同国家或地区（港澳台可作为第三地区），并准备纸质联程行程单或船票确认件。",
-        "若走闭环往返同一国航线且无单方面免签资格，必须提前在出发地申请中国签证或预订含15天邮轮团签资质的岸上游团队。"
+        "闭环航线先核实独立入境资格，若无适用免签资格应提前办妥签证。拟参加邮轮免签团时确认整团入境及随原船离境安排。"
       ],
       "actionable_steps_en": [
         "Verify whether your ordinary passport qualifies for China's current 30-day unilateral or mutual visa-free lists before sailing.",
         "For 240-hour visa-free transit, confirm that the port before China and the destination after China are two different countries or regions (Hong Kong, Macao, and Taiwan count as distinct regions) and carry printed confirmed onward tickets.",
-        "If sailing a round-trip closed-loop voyage returning directly to the same country without unilateral visa-free eligibility, obtain a Chinese visa in advance or book a qualified 15-day cruise group excursion."
+        "For a round trip, check independent entry eligibility or obtain the appropriate visa in advance. For a cruise group waiver, verify group entry and departure on the same ship."
       ],
       "pitfalls_or_warnings": [
         "切勿在闭环航线（如东京→上海→冲绳）下误以为可以走240小时过境免签独立下船，边检会因前后均为同一国家而拒绝过境免签入境。",
@@ -3810,26 +3913,23 @@
           "Beihai"
         ],
         "closed_loop_same_country_eligible_for_transit": false,
-        "current_eligible_nationalities_list": null
+        "current_eligible_nationalities_list": null,
+        "cruise_group_minimum_people": 2,
+        "cruise_group_max_stay_days": 15,
+        "cruise_group_same_ship_departure": true
       },
       "sources": [
-        {
-          "url": "https://en.nia.gov.cn/n147413/c183100/content.html",
-          "publisher": "National Immigration Administration (NIA)",
-          "tier": "S1",
-          "excerpt": "NIA expanded and optimized the visa-free transit policy to 240 hours (10 days) with cross-provincial travel permitted across 24 provincial-level regions."
-        },
-        {
-          "url": "https://www.nia.gov.cn/n897453/c1751138/content.html",
-          "publisher": "国家移民管理局",
-          "tier": "S1",
-          "excerpt": "自2025年11月5日起新增5个广东省毗邻港澳口岸为240小时过境免签入境口岸，全国适用口岸总数增至65个。"
-        },
         {
           "url": "https://us.china-embassy.gov.cn/eng/lsfw/zj/qz2021/202405/t20240515_11305184.htm",
           "publisher": "Embassy of the PRC in the United States",
           "tier": "S1",
           "excerpt": "Seven cruise ports—Dalian, Lianyungang, Wenzhou, Zhoushan, Guangzhou, Shenzhen, and Beihai—were newly added to China's visa-free transit port list alongside the 15-day cruise tour group policy."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "过境免签政策列57国普通护照、确定日期及行程的联程客票和指定入境口岸。"
         }
       ]
     },
@@ -4377,34 +4477,34 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "深圳蛇口邮轮母港（太子湾）地铁12号线直达与香港机场海天码头联运实操",
       "title_en": "Shenzhen Shekou Cruise Home Port (Prince Bay): Metro Line 12 Access & HKIA SkyPier Sea-Air Transfer",
-      "summary_zh": "深圳蛇口邮轮母港位于南山区太子湾，深圳地铁12号线“太子湾站”（A口步行约370米）直达航站楼，附近亦衔接地铁2/8号线蛇口港站。除邮轮靠泊与1日游直通南山/福田外，蛇口母港同时运营高频跨境高速客轮直达香港国际机场海天客运码头（SkyPier，航程约40分钟）及香港上环/澳门外港与氹仔码头；使用海天码头空海联运时，抵港航班旅客严禁办理香港入境手续，且须预留至少60分钟办理值船或行李直挂。",
-      "summary_en": "Located in Nanshan District's Prince Bay, Shenzhen Shekou Cruise Home Port is directly served by Shenzhen Metro Line 12 (Taiziwan Station, Exit A ~370 m walk) with nearby Line 2/8 access at Shekou Port Station. Beyond seamless subway access into Shenzhen, the terminal operates high-speed ferries (~40 min) directly to Hong Kong International Airport (HKIA) SkyPier as well as Hong Kong Sheung Wan and Macao. Passengers using HKIA SkyPier sea-air transfer must never pass through Hong Kong immigration and must observe 60-minute check-in/baggage deadlines.",
+      "summary_zh": "蛇口邮轮母港距地铁12号线太子湾站A口约370米。飞抵香港机场转蛇口快船时勿过香港入境或提取行李，前往E2办理。距开船至少60分钟到柜台，无托运行李至少30分钟。反向由蛇口赴香港机场应另核船班及航空公司条件。",
+      "summary_en": "Shekou Cruise Home Port is about 370 m from Exit A of Taiziwan Station on Line 12. Flying into HKIA for the ferry to Shekou, stay airside and go to E2 without collecting luggage. Arrive at least 60 minutes before sailing with checked luggage or 30 minutes without it. Check separate conditions for the reverse journey.",
       "applicability": {
         "who": "在深圳蛇口邮轮母港登离船的邮轮旅客，及经香港机场海天码头直转蛇口/经蛇口直飞香港机场的跨境旅客",
-        "when": "全年适用（日常船班大致分布在08:15–21:30，以当日船期为准）",
+        "when": "按实际航班及船班确认",
         "conditions": [
-          "经蛇口赴香港机场海天码头须搭乘参与海天海空联运的航空公司航班，且一般需在开船前至少60分钟到母港2楼值机柜台办理",
+          "蛇口赴香港机场的行李直挂限参与航空公司的直飞航班，先核实资格和办理时间。",
           "经香港机场抵港转蛇口客轮须为同日抵港且不得过香港入境关口，须在E2转机区提前60分钟（有托运行李）或30分钟（无托运行李）购票换登船证"
         ],
         "limitations": [
-          "一旦在香港机场误过香港入境边检并提取行李，将永久失去进入海天码头乘船的资格，只能改走陆路口岸",
-          "非参与海天联运航司的旅客无法在蛇口母港直接办理登机牌与行李直挂"
+          "抵港转船旅客通过香港入境后无法返回该转船区，须另查交通方案。",
+          "非参与航司及中转航程不适用母港该项直挂服务。"
         ]
       },
       "actionable_steps_zh": [
-        "靠港进深圳1日游：出航站楼步行约370米至地铁12号线太子湾站（支持外卡非接拍卡或乘车码），快速直达海上世界、后海、南山科技园或换乘赴福田CBD。",
-        "邮轮终到后直飞离境（蛇口→香港机场）：提前在招商蛇口邮轮母港官方渠道核查航班所属航司是否支持海天码头联运，至少提前60–90分钟至母港2楼值机柜台办托运与登船证。",
-        "飞抵香港机场后直奔蛇口登邮轮（香港机场→蛇口）：下机后按“往内地/澳门快船”指示直奔E2转机柜台，出示护照、联程行李牌与船票，切勿走向香港入境大厅。"
+        "按港口标识步行约370米往太子湾站A口乘地铁12号线。",
+        "蛇口赴香港机场时，符合条件的直飞旅客可在母港二楼办理值船及直挂，抵机场海天中转大楼后到航司柜台办理值机和领取登机牌。",
+        "飞抵香港机场转蛇口船时直接前往E2，有托运行李提前至少60分钟并出示行李牌，无托运提前至少30分钟。"
       ],
       "actionable_steps_en": [
-        "For Shenzhen city shore excursions, walk ~370 m to Taiziwan Station (Metro Line 12, accepting contactless foreign cards and transit QR codes) to reach Sea World, Houhai, or Futian.",
-        "For post-cruise flights via HKIA SkyPier (Shekou -> HKG), confirm your airline participates in SkyPier Sea-Air service on cmskchp.com and arrive at Shekou Level 2 check-in at least 60–90 minutes before ferry departure.",
-        "Arriving at HKIA to join a cruise at Shekou (HKG -> Shekou), follow 'Mainland/Macao Ferries' signs directly to Transfer Desk E2 with your baggage claim tags—never clear Hong Kong immigration."
+        "Walk about 370 m to Taiziwan Station Exit A for Line 12.",
+        "For eligible direct flights, arrange baggage transfer at Shekou Level 2. Complete airline check-in and collect the boarding pass at SkyPier.",
+        "For HKIA to Shekou, go to E2 at least 60 minutes before departure with checked bags and tags, or 30 minutes without checked bags."
       ],
       "pitfalls_or_warnings": [
         "海天码头（SkyPier）与香港上环港澳码头是两条完全不同的航线：去搭飞机买“香港国际机场（海天码头）”，去香港市区游玩买“香港上环（港澳码头）”，严禁买错。",
@@ -4413,11 +4513,12 @@
       "structured_facts": {
         "nearest_metro_station": "Taiziwan Station (Line 12, Exit A ~370m / 太子湾站)",
         "secondary_metro_station": "Shekou Port Station (Line 2/8 / 蛇口港站)",
-        "ferry_to_hkia_skypier_min": 40,
+        "ferry_to_hkia_skypier_min": null,
         "skypier_checkin_cutoff_with_baggage_min": 60,
         "skypier_checkin_cutoff_carryon_only_min": 30,
         "hkia_transfer_desk": "Transfer Area E2 (airside, before HK immigration)",
-        "current_ferry_fare_cny": null
+        "current_ferry_fare_cny": null,
+        "transfer_cutoff_scope": "HKIA airport arrival to ferry only"
       },
       "sources": [
         {
@@ -4433,10 +4534,10 @@
           "excerpt": "Official Level 2 sea-air check-in and through-baggage procedures for participating airlines departing Shekou to HKIA SkyPier."
         },
         {
-          "url": "https://www.sz.gov.cn/en_szgov/life/transport/shekou/",
-          "publisher": "Shenzhen Municipal People's Government (sz.gov.cn)",
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_12633224.html",
+          "publisher": "深圳市政府",
           "tier": "S1",
-          "excerpt": "Official transport overview for Shekou Port and Shekou Cruise Home Port connectivity."
+          "excerpt": "太子湾站A出口步行370米至港口。"
         }
       ]
     },
@@ -4647,35 +4748,35 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "厦门国际邮轮中心（东渡）下船接驳与鼓浪屿轮渡实名购票实操",
       "title_en": "Xiamen International Cruise Center (Dongdu): Metro Line 2 Access & Gulangyu Ferry Real-Name Booking",
-      "summary_zh": "厦门国际邮轮中心（东渡码头）位于厦门岛内西侧，已建成启用新航站楼并由厦门地铁2号线“邮轮中心站”直达。该枢纽同时承担国际邮轮母港与游客日间前往鼓浪屿（三丘田码头/内厝澳码头）的核心过渡功能，邮轮旅客下船即可零跨城接驳鼓浪屿；但外籍旅客乘厦鼓轮渡须提前凭实体护照在线实名购票，且日间游客航线一般运营至傍晚约17:30，夜间游客航线切换至老城区轮渡码头2号厅发船。",
-      "summary_en": "Located on the western side of Xiamen Island and served directly by Xiamen Metro Line 2 (Cruise Center Station), the Xiamen International Cruise Center (Dongdu) operates both international cruise berths and the primary daytime tourist ferries to Gulangyu Island (Sanqiutian and Neicuo'ao wharves). Cruise visitors can transition directly to Gulangyu without crossing the city, but foreign passengers must pre-book real-name ferry tickets with their physical passport and note that daytime Dongdu departures end around 17:30 before shifting to downtown Lundu Wharf Hall 2 in the evening.",
+      "summary_zh": "东渡客运码头日间游客船前往鼓浪屿三丘田或内厝澳。旅客凭护照等有效证件实名购票，验票时票证人一致。轮渡公司列线上、窗口和自助机购票渠道，护照适用渠道先问现场。自2026年11月16日起东渡首末班7:30和17:30，厦门轮渡码头2号厅夜航17:50首班，按售票系统和现场公告核实。",
+      "summary_en": "Daytime ferries from Dongdu serve Sanqiutian and Neicuo’ao. Buy a real-name ticket with valid ID such as a passport and present matching ID at boarding. The operator lists online sales, windows and machines. Confirm passport support. Since November 16, 2026, Dongdu departures run from 07:30 to 17:30, with night departures from Lundu Hall 2 starting at 17:50. Check live schedules.",
       "applicability": {
         "who": "挂靠或始发于厦门国际邮轮中心并计划赴鼓浪屿或厦门市区1日游的旅客",
         "when": "全年适用（节假日及周末鼓浪屿船票常提前售罄）",
         "conditions": [
-          "赴鼓浪屿须提前通过官方渠道（如厦门轮渡有限公司官网或官方小程序“屿见厦门”）凭护照实名购票",
+          "凭有效证件实名购票，现场验票时票证人一致。",
           "独立离港游览须具备有效签证、单方面免签或合规过境免签资格"
         ],
         "limitations": [
-          "鼓浪屿船票按精确开航班次检票，过点作废，且旺季现场买不到当日即时票",
-          "17:30后（具体随冬/夏季时刻微调）东渡邮轮中心停止游客赴鼓浪屿发船，须改赴轮渡码头2号厅"
+          "按船票班次和现场安排乘船，旺季提前查余票。",
+          "夜间游客航线由厦门轮渡码头2号厅发船。"
         ]
       },
       "actionable_steps_zh": [
-        "靠港前数日即通过“屿见厦门”微信小程序/支付宝小程序或厦门轮渡官网，使用实体护照信息提前锁定去程班次（推荐三丘田码头，距主要景点近）。",
-        "下船过关后按标识步行至相邻的厦鼓游客候船大厅，持实体护照原件走人工核验通道检票登船。",
-        "鼓浪屿全岛禁行机动车且坡道多，返程船票20天内可灵活乘三丘田返程船，但务必至少在邮轮 All-Aboard 前90–120分钟自三丘田码头排队乘船返回东渡，避开下午15:30–17:00离岛排队长龙。",
+        "查询厦门轮渡官方售票渠道和余票，确认护照可用渠道。",
+        "入境后按标识前往游客候船厅，持购票证件检票。",
+        "核对返程票有效期及到达码头，按邮轮要求提前返船。",
         "若不去鼓浪屿，直接从地铁2号线邮轮中心站进城前往中山路、南普陀寺或沙坡尾。"
       ],
       "actionable_steps_en": [
-        "Book your Gulangyu tourist ferry days in advance via the official Xiamen Ferry portal or 'Yujian Xiamen' mini-program using your exact passport details (Sanqiutian Wharf is closest to core sights).",
-        "After clearing cruise immigration, walk to the adjacent daytime ferry hall and use your physical passport at the manual verification lane to board.",
-        "Gulangyu is car-free and hilly; queue for your return ferry from Sanqiutian back to Dongdu at least 90–120 minutes before cruise all-aboard to beat afternoon departure queues.",
+        "Check official ticket availability and confirm which sales channel accepts your passport.",
+        "After entry clearance, follow signs to the ferry hall and present the document used for booking.",
+        "Check return ticket validity and terminal. Allow enough time for cruise boarding.",
         "For mainland Xiamen sights (Zhongshan Road, Nanputuo Temple, Shapowei), board Metro Line 2 directly at Cruise Center Station."
       ],
       "pitfalls_or_warnings": [
@@ -4690,9 +4791,10 @@
           "Neicuo'ao Wharf (内厝澳码头)"
         ],
         "standard_roundtrip_ferry_fare_cny_from": 35,
-        "daytime_cutoff_approx": "17:30 (seasonal adjustment applies)",
+        "daytime_cutoff_approx": "17:30 from November 16, 2026, subject to live notices",
         "evening_departure_terminal": "Lundu Ferry Terminal Hall 2 (轮渡码头2号厅)",
-        "passport_required_for_ferry": true
+        "passport_required_for_ferry": null,
+        "night_first_departure_local": "17:50"
       },
       "sources": [
         {
@@ -4706,6 +4808,30 @@
           "publisher": "厦门轮渡有限公司官网",
           "tier": "S1",
           "excerpt": "Official ferry booking notices, Dongdu Cruise Center daytime terminal rules, and seasonal schedule updates."
+        },
+        {
+          "url": "https://xmferry.com/xwzx/zxgg/32752.htm",
+          "publisher": "厦门轮渡有限公司",
+          "tier": "S1",
+          "excerpt": "2026年11月16日起统一东渡首末班及轮渡码头夜航首班时间。"
+        },
+        {
+          "url": "https://www.xmferry.com/mtjjt/ylzhxmt/hxjpj/25335.htm",
+          "publisher": "厦门轮渡有限公司",
+          "tier": "S1",
+          "excerpt": "东渡票价公示牌列证件、实名验票与线上线下渠道。"
+        },
+        {
+          "url": "https://www.xmferry.com/mtjjt/shmldmt/mtjj/index.htm",
+          "publisher": "厦门轮渡有限公司",
+          "tier": "S1",
+          "excerpt": "厦门轮渡码头2号厅夜间游客通道。"
+        },
+        {
+          "url": "https://m.xmferry.com/hxjpj/yk/index.htm",
+          "publisher": "厦门轮渡有限公司",
+          "tier": "S1",
+          "excerpt": "游客航线列表列东渡往返三丘田和内厝澳票价35元起。"
         }
       ]
     },
@@ -5891,19 +6017,19 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "港珠澳大桥24小时通关与“金巴”穿梭巴士票价班次实操",
       "title_en": "Hong Kong–Zhuhai–Macao Bridge (HZMB): 24-Hour Clearance & 'Golden Bus' Shuttle Operations",
-      "summary_zh": "港珠澳大桥香港口岸与珠海公路口岸/澳门口岸之间开行24小时全天候穿梭巴士（俗称“金巴”），是往返香港（尤其香港国际机场、东涌、大屿山）与珠海、澳门及粤西（中山/江门/佛山）的最高频全天候通道。日间（06:00–23:59）约每5–10分钟一班，成人票价HK$65；夜间（00:00–05:59）约每15–30分钟一班，票价HK$70。港珠澳大桥珠海公路口岸亦自2025年11月5日起纳入240小时过境免签适用口岸。",
-      "summary_en": "Operating 24/7 across the Hong Kong–Zhuhai–Macao Bridge, the 'Golden Bus' shuttle links the HZMB Hong Kong Port (adjacent to HKIA and Tung Chung) with both Zhuhai Port and Macao Port around the clock. Buses depart every 5–10 minutes during daytime (06:00–23:59, HK$65 adult) and every 15–30 minutes overnight (00:00–05:59, HK$70 adult). Since November 5, 2025, the HZMB Zhuhai Port is also an official entry port for China's 240-hour visa-free transit scheme.",
+      "summary_zh": "港珠澳大桥穿梭巴士连接香港口岸与珠海、澳门口岸，24小时运营。成人票日间06:00至23:59为65港元，夜间00:00至05:59为70港元。班距按方向和时段查询。珠海往香港08:00至21:59约15至20分钟一班，香港往珠海08:00至23:59约5至10分钟一班。珠海公路口岸自2025年11月5日起纳入240小时过境免签适用口岸。",
+      "summary_en": "HZMB shuttles run around the clock between Hong Kong and Zhuhai or Macao. Adult fares are HKD 65 from 06:00 to 23:59 and HKD 70 from 00:00 to 05:59. From Zhuhai to Hong Kong, buses run every 15–20 minutes from 08:00 to 21:59. From Hong Kong to Zhuhai, they run every 5–10 minutes from 08:00 to 23:59. Zhuhai Port joined the 240-hour transit scheme on November 5, 2025.",
       "applicability": {
         "who": "往返香港（含香港机场落地直奔珠海/澳门）与珠海、澳门的各类旅客",
-        "when": "全年24小时运行（强台风8号或以上风球期间可能临时停运）",
+        "when": "通常24小时运行，遇恶劣天气查运营方公告。",
         "conditions": [
           "香港口岸与珠海/澳门口岸分别独立购票及排队，务必认清“往珠海（Zhuhai）”与“往澳门（Macao）”两条不同登车线",
-          "支持八达通、支付宝/微信、信用卡及现金在口岸售票机/柜台或官方公众号购票"
+          "按购票渠道确认支付方式及发车时间。"
         ],
         "limitations": [
           "珠海公路口岸位于人工岛，无直达地铁；出关后需搭珠海口岸专线巴士、出租车或网约车约15–25分钟赴珠海市区/拱北珠海站",
@@ -5928,31 +6054,37 @@
       ],
       "structured_facts": {
         "operating_hours": "24 hours daily",
-        "daytime_frequency_min": "5-10",
-        "nighttime_frequency_min": "15-30",
+        "daytime_frequency_min": null,
+        "nighttime_frequency_min": null,
         "daytime_adult_fare_hkd": 65,
         "nighttime_adult_fare_hkd": 70,
         "nighttime_window": "00:00-05:59",
-        "eligible_for_240h_transit_zhuhai_port": true
+        "eligible_for_240h_transit_zhuhai_port": true,
+        "headways_by_direction": {
+          "Zhuhai to Hong Kong 08:00–21:59": "15–20 min",
+          "Hong Kong to Zhuhai 08:00–23:59": "5–10 min",
+          "Hong Kong to Macao 09:00–23:59": "5–10 min",
+          "Macao to Hong Kong 08:00–23:59": "5–10 min"
+        }
       },
       "sources": [
         {
           "url": "https://www.hzmb.gov.hk/en/cross-boundary.html",
-          "publisher": "Hong Kong Transport Department — HZMB Official Site",
+          "publisher": "港珠澳大桥香港口岸",
           "tier": "S1",
-          "excerpt": "Official HZMB shuttle bus details: 24-hour operations, HK$65 daytime / HK$70 overnight fares, and daytime 5–10 min / overnight 15–30 min headways."
+          "excerpt": "列穿梭巴士服务与日夜票价时段。"
         },
         {
           "url": "https://www.hzmbus.com/en",
-          "publisher": "HZMB Shuttle Bus Official Operator (hzmbus.com)",
+          "publisher": "港珠澳大桥穿梭巴士",
           "tier": "S1",
-          "excerpt": "Official Golden Bus booking and 24/7 Hong Kong <-> Zhuhai / Macao service portal."
+          "excerpt": "列香港、珠海、澳门各方向时段及班距。"
         },
         {
-          "url": "https://www.immd.gov.hk/publications/a_report_2023/en/chapter3.html",
-          "publisher": "Hong Kong Immigration Department",
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
+          "publisher": "国家移民管理局",
           "tier": "S1",
-          "excerpt": "Official confirmation of 24-hour clearance at the HZMB Hong Kong Control Point."
+          "excerpt": "2025年11月5日起港珠澳大桥口岸列入240小时过境免签入境口岸。"
         }
       ]
     },

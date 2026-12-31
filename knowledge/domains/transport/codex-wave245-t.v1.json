@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave245-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t245.transport.id_temp",
+      "domain": "transport",
+      "subtopic": "rail_identification",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "铁路电子临时乘车证明能按护照申请吗",
+      "title_en": "Railway temporary ID for a missing travel document",
+      "summary_zh": "铁路12306说明购票后乘车前不能出示有效证件时可向车站铁路公安制证口求助。APP电子临时乘车身份证明限中国居民身份证类型，外国护照虽为实名制有效证件但不在该申请范围。",
+      "summary_en": "China Railway directs passengers unable to present their ID before travel to the station railway police document desk. The app’s temporary ID option is for Chinese resident ID holders. Foreign passports are valid ticketing documents but do not qualify for that option.",
+      "applicability": {
+        "who": "12306旅客",
+        "when": "铁路电子临时乘车证明能按护照申请吗",
+        "conditions": [
+          "铁路12306说明购票后乘车前不能出示有效证件时可向车站铁路公安制证口求助"
+        ],
+        "limitations": [
+          "不能保证铁路公安替外国护照持有人签发证明或准许乘车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按购票证件类型选择办理途径",
+        "持外国护照购票者向车站核实可接受的替代证明"
+      ],
+      "actionable_steps_en": [
+        "Check which document was used to book",
+        "Passport users should ask station staff about acceptable alternatives"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证铁路公安替外国护照持有人签发证明或准许乘车"
+      ],
+      "structured_facts": {
+        "scope": "铁路12306说明购票后乘车前不能出示有效证件时可向车站铁路公安制证口求助",
+        "rule": "APP电子临时乘车身份证明限中国居民身份证类型，外国护照虽为实名制有效证件但不在该申请范围",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://help.12306.cn/cms/answer/h5/001531826593227825053440b580b2e0",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "铁路12306说明购票后乘车前不能出示有效证件时可向车站铁路公安制证口求助。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "APP电子临时乘车身份证明限中国居民身份证类型，外国护照虽为实名制有效证件但不在该申请范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "12306",
+        "临时乘车身份证明",
+        "护照"
+      ]
+    },
+    {
+      "id": "cdx_t245.transport.id_expire",
+      "domain": "transport",
+      "subtopic": "rail_identification",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "铁路临时证在旅途中失效，如何出站",
+      "title_en": "Temporary railway ID expiring during travel",
+      "summary_zh": "吴川市政府转载铁路问答列电子临时乘车身份证明自申请成功起24小时有效。途中失效可重新提交申请或通过人工通道出站。",
+      "summary_en": "The railway FAQ published by Wuchuan gives the electronic temporary travel ID a 24-hour validity from approval. If it expires en route, reapply or use a staffed exit lane.",
+      "applicability": {
+        "who": "电子临时乘车身份证明旅客",
+        "when": "铁路临时证在旅途中失效，如何出站",
+        "conditions": [
+          "吴川市政府转载铁路问答列电子临时乘车身份证明自申请成功起24小时有效"
+        ],
+        "limitations": [
+          "有效期不是二维码刷新周期，不能把出站办法当作新车次的进站许可"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对申请成功时间",
+        "出站时向工作人员说明已过期"
+      ],
+      "actionable_steps_en": [
+        "Check when the application succeeded",
+        "Tell staff at the exit that the proof has expired"
+      ],
+      "pitfalls_or_warnings": [
+        "有效期不是二维码刷新周期，不能把出站办法当作新车次的进站许可"
+      ],
+      "structured_facts": {
+        "scope": "吴川市政府转载铁路问答列电子临时乘车身份证明自申请成功起24小时有效",
+        "rule": "途中失效可重新提交申请或通过人工通道出站",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.gdwc.gov.cn/zfxxgk/zjswcsjtysj/content/mpost_1563525.html",
+          "publisher": "吴川市人民政府",
+          "tier": "S1",
+          "excerpt": "有效期24小时，途中失效可重新申请或走人工通道出站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "电子临时乘车身份证明",
+        "有效期",
+        "人工通道"
+      ]
+    },
+    {
+      "id": "cdx_t245.transport.passport_loss",
+      "domain": "transport",
+      "subtopic": "rail_identification",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "外国护照报失证明与使领馆临时旅行证件有何区别",
+      "title_en": "Railway ID after loss of a foreign passport",
+      "summary_zh": "铁路12306实名制清单列公安机关出具的护照报失证明及外国人签证证件受理回执。各国驻华使领馆签发的临时性国际旅行证件须附公安机关签发的有效签证或停留证件。",
+      "summary_en": "China Railway lists police-issued passport loss certificates and receipts for foreign visa or document applications. A temporary international travel document from a consulate must be accompanied by a valid visa or stay document issued by public security.",
+      "applicability": {
+        "who": "外国人旅客",
+        "when": "外国护照报失证明与使领馆临时旅行证件有何区别",
+        "conditions": [
+          "铁路12306实名制清单列公安机关出具的护照报失证明及外国人签证证件受理回执"
+        ],
+        "limitations": [
+          "不能保证原票自动匹配或将铁路证明视为入境证件"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向车站说明原购票证件与现有证明的差异",
+        "到人工通道核实本人车票的验票办法"
+      ],
+      "actionable_steps_en": [
+        "Explain how the current document differs from the booking ID",
+        "Ask a staffed lane how to verify your ticket"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证原票自动匹配或将铁路证明视为入境证件"
+      ],
+      "structured_facts": {
+        "scope": "铁路12306实名制清单列公安机关出具的护照报失证明及外国人签证证件受理回执",
+        "rule": "各国驻华使领馆签发的临时性国际旅行证件须附公安机关签发的有效签证或停留证件",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "铁路12306实名制清单列公安机关出具的护照报失证明及外国人签证证件受理回执。各国驻华使领馆签发的临时性国际旅行证件须附公安机关签发的有效签证或停留证件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "外国人",
+        "护照报失证明",
+        "铁路实名制"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave36-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h37.accessibility_senior_solo.senior-bus",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "senior_bus",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "泰山｜长者免门票后还要买车票吗",
+      "title_en": "Senior entry and bus fares at Mount Tai",
+      "summary_zh": "60周岁及以上列免景区门票。天外村至中天门及桃花峪至桃花源两条专线车为半价，上下山分列。",
+      "summary_en": "The park lists free admission from age 60. The Tianwai Village–Zhongtianmen and Taohuayu–Taohuayuan buses are half price, with separate uphill and downhill tickets.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "泰山"
+        ],
+        "limitations": [
+          "不将专线优惠延伸至索道和其他车线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对年龄凭证。",
+        "按实际乘车方向查票。"
+      ],
+      "actionable_steps_en": [
+        "Verify proof of age.",
+        "Check the ticket for each direction."
+      ],
+      "pitfalls_or_warnings": [
+        "不将专线优惠延伸至索道和其他车线。"
+      ],
+      "structured_facts": {
+        "age": 60,
+        "entry": "free",
+        "bus": "half",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://tsgw.taian.gov.cn/art/2025/4/7/art_363478_10320177.html",
+          "publisher": "泰山风景名胜区管理委员会",
+          "tier": "S1",
+          "excerpt": "60周岁及以上列免景区门票。天外村至中天门及桃花峪至桃花源两条专线车为半价，上下山分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "age",
+        "entry",
+        "bus"
+      ]
+    },
+    {
+      "id": "cdx_h37.accessibility_senior_solo.child-seat",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "child_seat",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "泰山｜幼儿免票还要看是否占座",
+      "title_en": "Child admission and seat rules at Mount Tai",
+      "summary_zh": "门票列6周岁以下或身高1.4米以下儿童免票。天外村至中天门、桃花峪至桃花源旅游车要求身高低于1.4米且不占座才免车票。",
+      "summary_en": "Admission is waived for children under six or below 1.4 m. Free travel on the two named sightseeing buses requires height under 1.4 m and no seat.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "泰山"
+        ],
+        "limitations": [
+          "门票年龄条件不能代替车票条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按身高与座位需求核票。",
+        "需要座位时问车票安排。"
+      ],
+      "actionable_steps_en": [
+        "Check height and seating needs.",
+        "Ask about a ticket for a separate seat."
+      ],
+      "pitfalls_or_warnings": [
+        "门票年龄条件不能代替车票条件。"
+      ],
+      "structured_facts": {
+        "entry": "under 6 or under 1.4m",
+        "bus": "under 1.4m and no seat",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://tsgw.taian.gov.cn/art/2025/4/7/art_363478_10320177.html",
+          "publisher": "泰山风景名胜区管理委员会",
+          "tier": "S1",
+          "excerpt": "门票列6周岁以下或身高1.4米以下儿童免票。天外村至中天门、桃花峪至桃花源旅游车要求身高低于1.4米且不占座才免车票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "entry",
+        "bus"
+      ]
+    },
+    {
+      "id": "cdx_h37.accessibility_senior_solo.tianwai-transfer",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "tianwai_transfer",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "天外村｜少爬台阶从哪里换乘",
+      "title_en": "Changing to the cableway at Tianwai Village",
+      "summary_zh": "景区游览线从天外村广场乘车至中天门，再换索道往岱顶。前段公路约14.35公里，后段索道约2078米。",
+      "summary_en": "Take the road shuttle from Tianwai Village Square to Zhongtianmen, then the cableway toward the summit area. The road section is about 14.35 km and the cableway 2,078 m.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "天外村"
+        ],
+        "limitations": [
+          "路线说明未承诺无台阶到玉皇顶。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核索道是否运行。",
+        "再确认换乘及山顶步行距离。"
+      ],
+      "actionable_steps_en": [
+        "Check cableway operations.",
+        "Ask about transfers and the final walk."
+      ],
+      "pitfalls_or_warnings": [
+        "路线说明未承诺无台阶到玉皇顶。"
+      ],
+      "structured_facts": {
+        "transfer": "中天门",
+        "road_km": 14.35,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://tsgw.taian.gov.cn/art/2026/1/21/art_363479_10320191.html",
+          "publisher": "泰山风景名胜区管理委员会",
+          "tier": "S1",
+          "excerpt": "景区游览线从天外村广场乘车至中天门，再换索道往岱顶。前段公路约14.35公里，后段索道约2078米。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "transfer",
+        "road_km"
+      ]
+    },
+    {
+      "id": "cdx_h37.accessibility_senior_solo.taohuayu-stops",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "taohuayu_stops",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "桃花峪｜入口和索道站相隔多远",
+      "title_en": "Taohuayu entrance versus cableway station",
+      "summary_zh": "桃花峪入口距桃花源约13公里。线路依次经过钓鱼台、碧峰寺、彩石溪、赤鳞溪、红雨川，终点桃花源设索道。",
+      "summary_en": "The entrance is about 13 km from Taohuayuan. The route passes Diaoyutai, Bifeng Temple, Caishixi, Chilinxi and Hongyuchuan before the cableway terminus.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "桃花峪"
+        ],
+        "limitations": [
+          "景区线路图不等于当日班车停站表。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在入口问车是否停靠目标站。",
+        "到终点再核索道。"
+      ],
+      "actionable_steps_en": [
+        "Check intermediate stops before boarding.",
+        "Verify cableway service at the terminus."
+      ],
+      "pitfalls_or_warnings": [
+        "景区线路图不等于当日班车停站表。"
+      ],
+      "structured_facts": {
+        "distance_km": 13,
+        "terminus": "桃花源",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://tsgw.taian.gov.cn/art/2021/5/26/art_363479_10320186.html",
+          "publisher": "泰山风景名胜区管理委员会",
+          "tier": "S1",
+          "excerpt": "桃花峪入口距桃花源约13公里。线路依次经过钓鱼台、碧峰寺、彩石溪、赤鳞溪、红雨川，终点桃花源设索道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "distance_km",
+        "terminus"
+      ]
+    },
+    {
+      "id": "cdx_h37.accessibility_senior_solo.tianping-choice",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "tianping_choice",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "天平湖｜同行人去不同索道如何分车",
+      "title_en": "Choosing a Tianping Lake shuttle",
+      "summary_zh": "天平湖游客中心的敢当号分中天门、桃花源两路，均有返回中心方向。高铁泰安站可换旅游公交前往中心。",
+      "summary_en": "Gandang shuttles from Tianping Lake Visitor Centre serve Zhongtianmen and Taohuayuan separately, with return routes. The guide describes a tourist bus connection from Tai’an high-speed station.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "天平湖"
+        ],
+        "limitations": [
+          "2024年开通说明仅用于路线，班次及价格另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对所选山腰站名。",
+        "回程前查当日发车安排。"
+      ],
+      "actionable_steps_en": [
+        "Check the mountain stop.",
+        "Verify return departures on the day."
+      ],
+      "pitfalls_or_warnings": [
+        "2024年开通说明仅用于路线，班次及价格另核。"
+      ],
+      "structured_facts": {
+        "published_on": "2024-07-03",
+        "destinations": [
+          "中天门",
+          "桃花源"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://tsgw.taian.gov.cn/art/2024/7/3/art_48270_10312934.html",
+          "publisher": "泰山风景名胜区管理委员会",
+          "tier": "S1",
+          "excerpt": "天平湖游客中心的敢当号分中天门、桃花源两路，均有返回中心方向。高铁泰安站可换旅游公交前往中心。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "destinations"
+      ]
+    },
+    {
+      "id": "cdx_h37.accessibility_senior_solo.rental-return",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "rental_return",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "泰山｜登山杖租借后想换出口",
+      "title_en": "Returning rented walking poles at another exit",
+      "summary_zh": "景区平台介绍通过鲁通码关联登山杖及御寒服等租售店铺，支持参与商户间通租通还。平台另提供旅游咨询与求助。",
+      "summary_en": "The park describes rentals of poles and warm clothing linked to the Lutong code, with returns across participating shops. The platform also offers visitor enquiries and help.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "泰山"
+        ],
+        "limitations": [
+          "未列全部商户和外籍证件适用性。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "付款前确认回程店铺。",
+        "保留租借凭据并核对归还时间。"
+      ],
+      "actionable_steps_en": [
+        "Check the return shop before paying.",
+        "Keep the rental record and confirm the deadline."
+      ],
+      "pitfalls_or_warnings": [
+        "未列全部商户和外籍证件适用性。"
+      ],
+      "structured_facts": {
+        "published_on": "2024-09-20",
+        "return": "participating shops",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://tsgw.taian.gov.cn/art/2024/9/20/art_363469_10322356.html",
+          "publisher": "泰山风景名胜区管理委员会",
+          "tier": "S1",
+          "excerpt": "景区平台介绍通过鲁通码关联登山杖及御寒服等租售店铺，支持参与商户间通租通还。平台另提供旅游咨询与求助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "return"
+      ]
+    },
+    {
+      "id": "cdx_h37.accessibility_senior_solo.huatai-transfer",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "huatai_transfer",
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "九华山花台｜从池州站需要换几次",
+      "title_en": "Reaching Huatai from Chizhou station",
+      "summary_zh": "文旅部路线列池州站到九华山游客服务中心约35公里，先乘公共交通到中心，再换景区交通车到花台索道站，最后乘索道。",
+      "summary_en": "The tourism route places the visitor centre about 35 km from Chizhou station. Take public transport there, change to a scenic shuttle for Huatai cableway station and then board the cableway.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "九华山花台"
+        ],
+        "limitations": [
+          "无当期班次及轮椅上车承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问清两次换乘的步行范围。",
+        "核对回程接驳和轮椅条件。"
+      ],
+      "actionable_steps_en": [
+        "Check walking distances at both transfers.",
+        "Verify return service and wheelchair access."
+      ],
+      "pitfalls_or_warnings": [
+        "无当期班次及轮椅上车承诺。"
+      ],
+      "structured_facts": {
+        "station": "池州站",
+        "distance_km": 35,
+        "transfer": "游客服务中心",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/mmyghcyt2023/hjgn/detail/4988.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文旅部路线列池州站到九华山游客服务中心约35公里，先乘公共交通到中心，再换景区交通车到花台索道站，最后乘索道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "station",
+        "distance_km",
+        "transfer"
+      ]
+    },
+    {
+      "id": "cdx_h37.accessibility_senior_solo.jiuhua-drive",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "jiuhua_drive",
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "九华山｜自驾会合点选游客服务中心",
+      "title_en": "Meeting at Jiuhua Mountain Visitor Centre",
+      "summary_zh": "文旅部线路列G50九华山出口到游客服务中心约25公里，G3青阳出口约22公里。花台索道站还需从中心换景区交通。",
+      "summary_en": "The guide puts the visitor centre about 25 km from G50 Jiuhuashan exit and 22 km from G3 Qingyang exit. Continue by scenic transport to the Huatai cableway.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "九华山"
+        ],
+        "limitations": [
+          "不默认私家车可直达索道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向司机说清高速出口和集合点。",
+        "核实停车及接驳。"
+      ],
+      "actionable_steps_en": [
+        "Name the exit and meeting point.",
+        "Verify parking and transfers."
+      ],
+      "pitfalls_or_warnings": [
+        "不默认私家车可直达索道。"
+      ],
+      "structured_facts": {
+        "G50_km": 25,
+        "G3_km": 22,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_shjlzzxc/anhui/detail/6818.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文旅部线路列G50九华山出口到游客服务中心约25公里，G3青阳出口约22公里。花台索道站还需从中心换景区交通。"
+        },
+        {
+          "url": "https://zhuanti.mct.gov.cn/mmyghcyt2023/hjgn/detail/4988.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "花台转乘景区交通车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "G50_km",
+        "G3_km"
+      ]
+    },
+    {
+      "id": "cdx_h37.accessibility_senior_solo.mobile-ramp",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "mobile_ramp",
+      "cities": [
+        "chengde"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "承德避暑山庄｜古建台阶可否用活动坡道",
+      "title_en": "Mobile ramps at Chengde historic sites",
+      "summary_zh": "承德市政府答复记录避暑山庄及周围寺庙设有可移动台阶坡道，但无障碍设施未全覆盖。山庄游客中心另列轮椅、拐杖和休息座椅。请按所去入口核实调配。",
+      "summary_en": "Chengde describes movable ramps for steps at the Mountain Resort and surrounding temples. Accessible facilities do not cover all routes. The visitor centre also lists wheelchairs, walking aids and seating. Ask about the specific entrance.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "承德避暑山庄"
+        ],
+        "limitations": [
+          "2020至2021年设施资料未明确各门配置和实时服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先报所去寺庙和入口。",
+        "询问坡道是否可调配及借还要求。"
+      ],
+      "actionable_steps_en": [
+        "Name the temple and entrance.",
+        "Ask about ramp deployment and loan arrangements."
+      ],
+      "pitfalls_or_warnings": [
+        "2020至2021年设施资料未明确各门配置和实时服务。"
+      ],
+      "structured_facts": {
+        "published_on": "2021-11-24",
+        "ramp": "movable",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chengde.gov.cn/art/2021/11/24/art_9949_836761.html",
+          "publisher": "承德市政府",
+          "tier": "S1",
+          "excerpt": "承德市政府答复记录避暑山庄及周围寺庙设置可移动台阶坡道。山庄游客中心设施介绍另列轮椅、拐杖和休息座椅。"
+        },
+        {
+          "url": "https://www.chengde.gov.cn/art/2020/9/29/art_362_648364.html",
+          "publisher": "承德市政府",
+          "tier": "S1",
+          "excerpt": "山庄游客中心列辅助用品。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ramp"
+      ]
+    },
+    {
+      "id": "cdx_h37.accessibility_senior_solo.huashan-peaks",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "huashan_peaks",
+      "cities": [
+        "weinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "华山｜分开游览前先认清峰名",
+      "title_en": "Planning a split visit to Mount Hua",
+      "summary_zh": "文旅部列东峰为观日点，南峰为最高峰，西峰与沉香传说相关。五峰地势陡峭，山上另有长空栈道等险段。",
+      "summary_en": "The tourism ministry identifies East Peak for sunrise, South Peak as the highest, and West Peak with the Chenxiang legend. The five peaks are steep and include challenging sections such as the Plank Walk.",
+      "applicability": {
+        "who": "携长者或行动不便者的同行旅客",
+        "when": "出行前及到场时",
+        "conditions": [
+          "华山"
+        ],
+        "limitations": [
+          "不据景点介绍判断开放、索道或无障碍通行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "同行人先核对具体峰名。",
+        "向现场人员核实不走险段的折返路线。"
+      ],
+      "actionable_steps_en": [
+        "Agree on the specific peak.",
+        "Ask staff for a return route avoiding exposed sections."
+      ],
+      "pitfalls_or_warnings": [
+        "不据景点介绍判断开放、索道或无障碍通行。"
+      ],
+      "structured_facts": {
+        "peaks": [
+          "东峰",
+          "南峰",
+          "西峰"
+        ],
+        "terrain": "steep",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35093",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "文旅部列东峰为观日点，南峰为最高峰，西峰与沉香传说相关。五峰地势陡峭，山上另有长空栈道等险段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "peaks",
+        "terrain"
+      ]
+    }
+  ]
+}

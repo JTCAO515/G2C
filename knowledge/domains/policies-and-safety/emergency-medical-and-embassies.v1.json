@@ -8,7 +8,9 @@
       "id": "policies_safety.emergency.china-emergency-hotlines-110-120-119-122-12367",
       "domain": "policies_safety",
       "subtopic": "emergency_hotlines",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -75,7 +77,9 @@
       "id": "policies_safety.emergency.police-report-receipt-and-language-escalation",
       "domain": "policies_safety",
       "subtopic": "emergency_police_report",
-      "cities": ["national"],
+      "cities": [
+        "national"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -139,7 +143,15 @@
       "id": "policies_safety.medical.public-hospital-imc-access-and-billing-guide",
       "domain": "policies_safety",
       "subtopic": "medical_hospital_imc_general",
-      "cities": ["national", "beijing", "shanghai", "guangzhou", "shenzhen", "chengdu", "hangzhou"],
+      "cities": [
+        "national",
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "hangzhou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -180,7 +192,11 @@
         "emergency_ambulance_number": "120",
         "passport_required_for_registration": true,
         "upfront_payment_standard_without_direct_billing": true,
-        "insurance_claim_documents": ["official stamped hospital invoice (fapiao)", "itemized billing statement", "medical summary"],
+        "insurance_claim_documents": [
+          "official stamped hospital invoice (fapiao)",
+          "itemized billing statement",
+          "medical summary"
+        ],
         "logistics_only_no_clinical_advice": true
       },
       "sources": [
@@ -204,7 +220,9 @@
       "id": "policies_safety.medical.beijing-tier3-hospital-imc-pumch-and-cjfh",
       "domain": "policies_safety",
       "subtopic": "medical_hospital_imc_city",
-      "cities": ["beijing"],
+      "cities": [
+        "beijing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -289,13 +307,18 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["hospitals.phone", "hospitals.hours"]
+      "needs_recheck_fields": [
+        "hospitals.phone",
+        "hospitals.hours"
+      ]
     },
     {
       "id": "policies_safety.medical.shanghai-tier3-hospital-imc-huashan-and-ruijin",
       "domain": "policies_safety",
       "subtopic": "medical_hospital_imc_city",
-      "cities": ["shanghai"],
+      "cities": [
+        "shanghai"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -374,13 +397,18 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["hospitals.phone", "hospitals.hours"]
+      "needs_recheck_fields": [
+        "hospitals.phone",
+        "hospitals.hours"
+      ]
     },
     {
       "id": "policies_safety.medical.guangzhou-tier3-hospital-imc-fahsysu",
       "domain": "policies_safety",
       "subtopic": "medical_hospital_imc_city",
-      "cities": ["guangzhou"],
+      "cities": [
+        "guangzhou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -437,13 +465,17 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["hospitals.hours"]
+      "needs_recheck_fields": [
+        "hospitals.hours"
+      ]
     },
     {
       "id": "policies_safety.medical.shenzhen-tier3-hospital-imc-hku-szh",
       "domain": "policies_safety",
       "subtopic": "medical_hospital_imc_city",
-      "cities": ["shenzhen"],
+      "cities": [
+        "shenzhen"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -507,13 +539,18 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["hospitals.phone_imc_direct", "hospitals.hours"]
+      "needs_recheck_fields": [
+        "hospitals.phone_imc_direct",
+        "hospitals.hours"
+      ]
     },
     {
       "id": "policies_safety.medical.chengdu-tier3-hospital-imc-west-china",
       "domain": "policies_safety",
       "subtopic": "medical_hospital_imc_city",
-      "cities": ["chengdu"],
+      "cities": [
+        "chengdu"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -578,13 +615,18 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["hospitals.phone_imc_booking", "hospitals.hours"]
+      "needs_recheck_fields": [
+        "hospitals.phone_imc_booking",
+        "hospitals.hours"
+      ]
     },
     {
       "id": "policies_safety.medical.hangzhou-tier3-hospital-imc-srrsh-and-zju1",
       "domain": "policies_safety",
       "subtopic": "medical_hospital_imc_city",
-      "cities": ["hangzhou"],
+      "cities": [
+        "hangzhou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -656,65 +698,67 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["hospitals.phone", "hospitals.hours", "hospitals[1].address_zh"]
+      "needs_recheck_fields": [
+        "hospitals.phone",
+        "hospitals.hours",
+        "hospitals[1].address_zh"
+      ]
     },
     {
       "id": "policies_safety.emergency.lost-passport-3-step-replacement-and-exit-visa",
       "domain": "policies_safety",
       "subtopic": "emergency_lost_passport",
-      "cities": ["national", "beijing", "shanghai"],
+      "cities": [
+        "national",
+        "beijing",
+        "shanghai"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "外籍旅客在华护照遗失/被盗全流程应急处置（报案→补证→补办停留签证方能离境）",
-      "title_en": "Lost or Stolen Foreign Passport in China: Mandatory 3-Step Police, Embassy & Exit-Entry Procedure",
-      "summary_zh": "外籍旅客在中国内地遗失或被盗护照后，绝不能仅凭使领馆新发的应急旅行证件直接去机场离境——必须依次完成三道法定程序：1）立即向遗失地公安派出所报案取得《报警回执》，并前往当地市级公安机关出入境管理部门开具官方《护照报失证明》（同时确认有效住宿登记）；2）携《护照报失证明》、身份备份材料与证件照联系本国驻华使领馆申请补发新护照或紧急旅行证件（ETD/归国渡航书）；3）拿到新证件后，必须回到中国公安出入境管理部门（PSB Exit-Entry Administration）为新证件补办中国停留签证/出境签证（通常须在报失证明注明的 30 日有效期内完成），贴签后方可合法出境。",
-      "summary_en": "If your foreign passport is lost or stolen in mainland China, you CANNOT fly out with only an embassy-issued emergency travel document—you must complete a mandatory three-step legal sequence: (1) report the loss immediately at the local police station for a stamped Police Receipt, then obtain an official 'Confirmation of Reporting the Loss of Passport' (护照报失证明) from the municipal Public Security Bureau (PSB) Exit-Entry Administration (with valid accommodation registration); (2) apply at your country's embassy or consulate in China for a replacement passport or Emergency Travel Document (ETD); (3) return to the Chinese PSB Exit-Entry Administration with your new document to transfer/issue a Chinese stay/exit visa (generally within the 30-day validity window of the loss confirmation) before airport departure.",
+      "title_zh": "在中国内地遗失护照后的报失、补证与出境手续",
+      "title_en": "Reporting a lost passport, obtaining a replacement and leaving mainland China",
+      "summary_zh": "护照遗失或被盗，及时报案并联系本国驻华使领馆补证，向当地公安出入境部门核实后续手续。单方面免签入境者换持护照、紧急护照或旅行证出境时，边检依法核实身份、入境记录或报失证明及使领馆材料。材料无误且没有逾期停留等违法行为时，可依法办理出境。持签证或居留证件入境者应核实补办手续。",
+      "summary_en": "Report a lost or stolen passport, seek a replacement from your embassy or consulate and check the next steps with local exit-entry authorities. For unilateral visa-free entrants using a replacement passport, emergency passport or travel document, border officers verify identity, entry records or the loss report and consular evidence. Exit may be permitted if the evidence is valid and there is no overstay or other violation. Visa and residence permit holders should confirm reissuance requirements.",
       "applicability": {
         "who": "在中国内地遗失、损毁或被盗抢护照的所有外籍旅客",
-        "when": "发现护照丢失后立即启动（整个三步流程通常需数个工作日，务必及时改签国际航班）",
+        "when": "发现遗失、被盗或损毁后尽快处理。",
         "conditions": [
-          "步骤二（使领馆补证）与步骤三（中国公安出入境补办签证/停留证件）缺一不可",
-          "须确保最近一晚酒店/住所的 24 小时住宿登记凭证在手（补办报失证明与停留签证时必查）"
+          "先核实原入境身份、允许停留期限和所需材料。",
+          "按所在地要求准备报失证明、身份与住宿登记等材料。"
         ],
         "limitations": [
-          "没有中国出入境管理部门在新证件上补发的有效停留/出境签证（即使原本是免签入境），机场边检将无法放行离境",
-          "各地出入境办证受理时长（一般约 5–7 个工作日，紧急情况可说明申请加急由官方裁定）以当地公安出入境部门现场答复为准"
+          "单方面免签问答适用于相应免签入境者，其他入境方式另核。",
+          "补证及签证办理时间向受理机关确认。"
         ]
       },
       "actionable_steps_zh": [
-        "第 1 步（公安报案与报失证明）：立即到遗失地派出所拿《报警回执》，并向入住酒店打印住宿登记单，随后携带回执、住宿登记与护照首页复印件/照片到当地公安局出入境管理大厅开具《护照报失证明》（同时可拨 `12367` 确认地址）。",
+        "及时到遗失地派出所报案，向当地公安出入境部门确认报失证明及材料要求，可拨12367咨询。",
         "第 2 步（使领馆补证）：联系本国驻华大使馆或最近领区总领馆预约加急办理新护照或紧急旅行证件（ETD）。",
-        "第 3 步（出入境补办停留/离境签证）：拿到使领馆新证件后立刻赴当地公安出入境管理大厅，提交新证件与《护照报失证明》申请补发停留签证/出境许可；取回贴签新证件后再前往机场离境。"
+        "补证后按原入境身份核实手续。单方面免签入境者带新证件及使领馆材料，备好入境记录或报失证明，接受边检查验。持签证者向出入境部门申请相应补办手续。"
       ],
       "actionable_steps_en": [
-        "Step 1 (Police & Loss Confirmation): Get a stamped Police Report Receipt at the local police station, request your hotel's accommodation registration slip, and visit the municipal PSB Exit-Entry office for a 'Confirmation of Reporting the Loss of Passport' (call 12367 for bilingual directions).",
+        "Report the loss to local police and ask the exit-entry office which documents are needed for loss confirmation. Call 12367 for guidance.",
         "Step 2 (Embassy/Consulate): Contact your country's embassy or nearest consulate in China to obtain a replacement passport or Emergency Travel Document (ETD).",
-        "Step 3 (Chinese Exit/Stay Visa): Take your new travel document and loss confirmation back to Chinese PSB Exit-Entry Administration to obtain a stay/exit visa before attempting to board your departure flight."
+        "Check procedures for your original entry status. Unilateral visa-free entrants should bring the new document, consular evidence and entry record or loss report for border inspection. Visa holders should ask the exit-entry office about reissuance."
       ],
       "pitfalls_or_warnings": [
-        "最大误区：拿到大使馆紧急旅行证件（ETD）后直接打车去机场试图离境——因为新证件上没有入境章与中国停留许可，边检会当场拦下导致直接误机！",
-        "护照报失证明通常注明 30 日有效窗口，逾期未办妥新证件及停留手续可能触发非法居留处罚。"
+        "换证不会自动延长原获准停留期限。及时向公安出入境部门核实期限。",
+        "单方面免签出境须接受边检查验，具体结果由边检依法决定。"
       ],
       "structured_facts": {
-        "mandatory_steps_count": 3,
+        "mandatory_steps_count": null,
         "step_1": "Local Police Receipt + Municipal PSB Exit-Entry Passport Loss Confirmation (护照报失证明)",
         "step_2": "Home Embassy/Consulate Replacement Passport or Emergency Travel Document (ETD)",
-        "step_3": "Chinese PSB Exit-Entry Stay/Exit Visa Issuance on New Document",
-        "loss_confirmation_typical_window_days": 30,
-        "can_exit_china_with_embassy_etd_alone": false,
+        "step_3": "Check reissuance requirements by original entry status. Unilateral visa-free entrants may exit after border verification.",
+        "loss_confirmation_typical_window_days": null,
+        "can_exit_china_with_embassy_etd_alone": null,
         "bilingual_guidance_hotline": "12367"
       },
       "sources": [
-        {
-          "url": "https://en.nia.gov.cn/n147428/n147498/n147780/n147970/c159250/content.html",
-          "publisher": "National Immigration Administration (NIA English)",
-          "tier": "S1",
-          "excerpt": "Official NIA procedure for foreigners who lose their passports in China, requiring local PSB Exit-Entry reporting, embassy reissuance, and stay/exit visa re-application."
-        },
         {
           "url": "https://english.beijing.gov.cn/quickguideservices/foreignerswholostpassportinbeijing/index.html",
           "publisher": "Beijing Municipal Government English Portal",
@@ -722,20 +766,27 @@
           "excerpt": "Step-by-step official guide on Police report, Passport Loss Confirmation, Embassy replacement, and PSB visa reissuance."
         },
         {
-          "url": "https://english.shanghai.gov.cn/en-VisaApplication/20240614/c021075430d44ecab87e871289c99c82.html",
-          "publisher": "International Services Shanghai",
-          "tier": "S1",
-          "excerpt": "Official Shanghai Exit-Entry guide noting the 30-day window and mandatory stay-permit transfer onto replacement travel documents."
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+          "publisher": "国家移民管理局",
+          "excerpt": "单方面免签问答末项列补换证后的出境核验条件。",
+          "tier": "S1"
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": []
+      "needs_recheck_fields": [],
+      "dual_verified": true
     },
     {
       "id": "policies_safety.emergency.embassy-us-china-consular-assistance",
       "domain": "policies_safety",
       "subtopic": "emergency_embassy_consular",
-      "cities": ["beijing", "shanghai", "guangzhou", "shenyang", "wuhan"],
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenyang",
+        "wuhan"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -775,7 +826,12 @@
         "beijing_emergency_phone": "+86-10-8531-4000",
         "beijing_acs_email": "BeijingACS@state.gov",
         "global_24_7_state_dept_phone": "+1-202-501-4444",
-        "consulates_general_mainland": ["Shanghai", "Guangzhou", "Shenyang", "Wuhan"],
+        "consulates_general_mainland": [
+          "Shanghai",
+          "Guangzhou",
+          "Shenyang",
+          "Wuhan"
+        ],
         "official_emergency_url": "https://china.usembassy-china.org.cn/services/emergency-contact/"
       },
       "sources": [
@@ -793,13 +849,21 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["beijing_emergency_phone"]
+      "needs_recheck_fields": [
+        "beijing_emergency_phone"
+      ]
     },
     {
       "id": "policies_safety.emergency.embassy-uk-china-consular-and-etd",
       "domain": "policies_safety",
       "subtopic": "emergency_embassy_consular",
-      "cities": ["beijing", "shanghai", "guangzhou", "chongqing", "wuhan"],
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chongqing",
+        "wuhan"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -863,13 +927,21 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["etd_fee_gbp"]
+      "needs_recheck_fields": [
+        "etd_fee_gbp"
+      ]
     },
     {
       "id": "policies_safety.emergency.embassy-canada-and-australia-china-consular",
       "domain": "policies_safety",
       "subtopic": "emergency_embassy_consular",
-      "cities": ["beijing", "shanghai", "guangzhou", "chongqing", "chengdu"],
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chongqing",
+        "chengdu"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -943,7 +1015,14 @@
       "id": "policies_safety.emergency.embassy-eu-france-germany-spain-italy-consular",
       "domain": "policies_safety",
       "subtopic": "emergency_embassy_consular",
-      "cities": ["beijing", "shanghai", "guangzhou", "chengdu", "shenyang", "wuhan"],
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chengdu",
+        "shenyang",
+        "wuhan"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -1020,13 +1099,23 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["spain_beijing_emergency_phone", "italy_beijing_emergency_phone"]
+      "needs_recheck_fields": [
+        "spain_beijing_emergency_phone",
+        "italy_beijing_emergency_phone"
+      ]
     },
     {
       "id": "policies_safety.emergency.embassy-apac-japan-korea-singapore-nz-consular",
       "domain": "policies_safety",
       "subtopic": "emergency_embassy_consular",
-      "cities": ["beijing", "shanghai", "guangzhou", "chengdu", "qingdao", "shenyang"],
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chengdu",
+        "qingdao",
+        "shenyang"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -1103,13 +1192,19 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["singapore_beijing_emergency_phone"]
+      "needs_recheck_fields": [
+        "singapore_beijing_emergency_phone"
+      ]
     },
     {
       "id": "policies_safety.medical.community-hospital-visit-and-insurance-fapiao-tips",
       "domain": "policies_safety",
       "subtopic": "emergency_medical_community_tips",
-      "cities": ["national", "beijing", "shanghai"],
+      "cities": [
+        "national",
+        "beijing",
+        "shanghai"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -1145,7 +1240,12 @@
       ],
       "structured_facts": {
         "alipay_wechat_screenshot_usually_sufficient_for_insurance": false,
-        "essential_claim_packet": ["official stamped hospital fapiao", "itemized billing statement", "diagnostic/lab reports", "stamped visit summary"],
+        "essential_claim_packet": [
+          "official stamped hospital fapiao",
+          "itemized billing statement",
+          "diagnostic/lab reports",
+          "stamped visit summary"
+        ],
         "logistics_only_no_clinical_advice": true
       },
       "sources": [
@@ -1163,7 +1263,11 @@
       "id": "policies_safety.emergency.community-lost-phone-and-passport-cashless-backup",
       "domain": "policies_safety",
       "subtopic": "emergency_medical_community_tips",
-      "cities": ["national", "shanghai", "beijing"],
+      "cities": [
+        "national",
+        "shanghai",
+        "beijing"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -1200,7 +1304,11 @@
       ],
       "structured_facts": {
         "recommended_backup_cash_cny": "500-1000",
-        "separate_storage_items": ["spare physical card", "paper passport copy & emergency contact sheet", "backup RMB cash"],
+        "separate_storage_items": [
+          "spare physical card",
+          "paper passport copy & emergency contact sheet",
+          "backup RMB cash"
+        ],
         "lost_in_didi_first_action": "Contact Didi support immediately via hotel staff or web login with ride time/route"
       },
       "sources": [

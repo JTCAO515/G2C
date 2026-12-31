@@ -7,8 +7,8 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_url": "https://go2china.space/datasets/china-foreign-card-payment-tax-refund-2026",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
-  "checked_on": "2026-12-29",
+  "corpus_sha256": "907a3615dd400266bb2d884e065146b3e9208a3942ae0b1ac298c39036e1d4e2",
+  "checked_on": "2026-12-30",
   "evidence_counts": {
     "official_fact": 26,
     "community_experience": 2
@@ -37,9 +37,10 @@
     "https://english.www.gov.cn/news/202403/02/content_WS65e26742c6d0868f4e8e4881.html",
     "https://www.alipayplus.com/pay-in-the-chinese-mainland",
     "https://www.alipayplus.com/consumer",
-    "https://us.china-embassy.gov.cn/eng/zytz/202607/P020260702100674512445.pdf",
+    "https://app.www.gov.cn/govdata/gov/202403/02/512516/article.html",
     "https://english.beijing.gov.cn/specials/paymentservices/news/202505/t20250528_4100629.html",
     "https://www.mee.gov.cn/zcwj/gwywj/202403/t20240311_1068136.shtml",
+    "https://us.china-embassy.gov.cn/eng/zytz/202607/P020260702100674512445.pdf",
     "https://wb.beijing.gov.cn/en/express/202508/t20250828_4186027.html",
     "https://eng.yidaiyilu.gov.cn/p/0Q46DE42.html",
     "https://info.newsgd.com/node_73b7112307/57e7d5affe.shtml",
@@ -48,7 +49,7 @@
     "https://english.shanghai.gov.cn/en-CIIE2025Service-Transport/20251017/c6c5ca124ee74e92a37244280c0983b9.html",
     "https://english.www.gov.cn/news/202409/18/content_WS66ea148fc6d0868f4e8eb0ae.html",
     "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20240313/55aec996b80949bc818fb4486ea2f50f.html",
-    "https://english.beijing.gov.cn/latest/news/202504/t20250429_4077347.html",
+    "https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html",
     "https://www.reddit.com/r/chinatravelpal/comments/1us9ou8/ultimate_guide_to_chinas_tourist_tax_refund/",
     "https://www.reddit.com/r/travelchina/comments/1xj83l0/tax_refund_in_china/",
     "https://www.reddit.com/r/travelchina/comments/1x8vkfp/how_to_get_tax_refund_with_a_transfer_flight/",
@@ -62,6 +63,7 @@
     "https://szfb.sz.gov.cn/gkmlpt/content/12/12461/post_12461314.html",
     "https://www.boc.cn/aboutboc/bi1/201507/t20150702_5238930.html",
     "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zcgll/ljts/zchb/201911/t449153.html",
+    "https://english.beijing.gov.cn/latest/news/202504/t20250429_4077347.html",
     "https://www.chengdu.gov.cn/cdsrmzf/c169603/2026-07/02/content_1c26e4f638ab46c480c093b215bd3329.shtml",
     "https://www.hzairport.com/mobile/shopping/index/poscate/service.html",
     "https://www.gz.gov.cn/guangzhouinternational/visitors/travellinginGZ/content/post_10943047.html",
@@ -70,10 +72,10 @@
     "https://en.by.gov.cn/2025-10/16/c_1132750.htm",
     "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20240926/c63374ea0ec74e6992012115038db097.html",
     "https://szfb.sz.gov.cn/xwzx/tzgg/content/post_12377188.html",
-    "https://www.shanghai.gov.cn/nw31406/20250515/d4cf113af9a9451ca8ce674aea497a51.html",
-    "https://jiangsu.chinatax.gov.cn/art/2026/8/21/art_22643_1775582.html",
+    "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2026/art_c588cb1b63c34184849ebf6a79027cf4.html",
     "https://english.shanghai.gov.cn/en-CustomsRegulations/20231212/9a3c7f512d464e0798be3fc76c8dd6f2.html",
     "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20240516/632357dc3fbe483c923a5c296795b618.html",
+    "https://shanghai.chinatax.gov.cn/zcfw/rdwd/202608/t481206.html",
     "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20250813/0d748ad7eec4436bba3ad195f60588bc.html"
   ],
   "verified_visitor_rules": [
@@ -650,60 +652,52 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "支付宝/微信支付护照实名认证（KYC）要求与账户安全风控解封流程",
-      "title_en": "Alipay & WeChat Pay Passport Real-Name Verification (KYC) & Risk-Control Appeal Process",
-      "summary_zh": "根据央行支付便利化规定，外籍来华旅客在支付宝与微信支付上进行小额简易消费可免填身份信息，但达到一定金额或使用乘车码、小程序购票及高额消费（最高单笔5,000美元、年累计50,000美元）时必须完成有效护照实名认证（上传护照信息页及人脸活体核验）。当境外新账号出现异常设备切换、发卡行拒付或大额突发消费时，平台反洗钱与反欺诈风控可能临时限制支付，须通过App内自助申诉或官方英文客服人工核验解封。",
-      "summary_en": "Under PBOC simplified payment guidelines, minor everyday transactions may work under basic tiers, but unlocking higher limits (up to US$5,000 per transaction / US$50,000 annually), transit QR codes, and full Mini Program checkout requires real-name verification using a valid passport photo page and facial scan. Automated anti-fraud controls may temporarily restrict newly registered overseas accounts upon sudden high-value charges, repeated bank declines, or unusual device changes; users must unlock via in-app verification appeals or official English customer support.",
+      "title_zh": "支付宝与微信支付的身份核验和交易异常处理",
+      "title_en": "Identity checks and payment issues in Alipay and Weixin Pay",
+      "summary_zh": "人民银行介绍的外籍来华移动支付限额为单笔5000美元、年累计5万美元。实际可用额度和身份核验步骤按平台、账户和发卡行提示确认。遇到限制时通过官方应用或发卡行核实。",
+      "summary_en": "The PBOC described mobile payment limits for foreign visitors of USD 5,000 per transaction and USD 50,000 annually. Confirm actual limits and verification steps with the platform and card issuer. Use official support channels for restrictions.",
       "applicability": {
         "who": "准备或正在使用支付宝、微信支付的外籍旅客",
-        "when": "建议出发前至少提前7–14天在母国完成实名认证，抵达前即确认账号正常",
+        "when": "绑定银行卡、支付或遇到交易限制时",
         "conditions": [
-          "实名信息须使用仍在有效期内的本人护照原件拍摄（切勿翻拍屏幕或使用模糊复印件）",
-          "持卡人姓名建议与护照实名拼音一致，以大幅降低支付通道风控拦截概率"
+          "按平台提示使用本人有效证件和银行卡。"
         ],
         "limitations": [
-          "不同支付平台及发卡行的实时风控模型为动态黑盒机制，无法保证100%不触发安全复核",
-          "官方英文人工客服响应时间在节假日高峰期可能延长"
+          "实际核验方式、支付限额和处理时间以平台及发卡行要求为准。"
         ]
       },
       "actionable_steps_zh": [
-        "出发前在光线充足处使用手机拍摄护照信息页完成Alipay/WeChat实名认证，确保护照号、姓名拼写与到期日自动识别准确无误。",
-        "绑定本人名下境外银行卡，并提前在发卡行App中开启境外消费与3D Secure（短信/App推送验证），确保漫游状态下能接收发卡行验证短信或App弹窗。",
-        "若支付界面弹出账户限制或交易风控拦截，切勿在短时间内连续反复重试扣款；按App内“自助解除限制（Lift restriction）”提示补传护照及银行卡照片核验。",
-        "如自助申诉未通过，通过Alipay App内英文在线客服（Help Center / Customer Service）或WeChat内置英文客服提交工单，准备护照号、绑定手机号及失败交易截图以便人工处理。"
+        "在官方应用中按要求核验身份，核对证件信息。",
+        "确认银行卡支付权限和发卡行验证方式。",
+        "交易失败时先核实订单状态，按官方应用提示处理。",
+        "有疑问时通过官方客服或发卡行核实，留存交易编号。"
       ],
       "actionable_steps_en": [
-        "Complete passport KYC well before departure in bright lighting, verifying that OCR accurately captures your passport number, full name spelling, and expiration date.",
-        "Link cards in your own name matching your passport and ensure 3D Secure verification (via bank app push notification or roaming SMS) works while abroad.",
-        "If a payment fails or an account restriction pops up, stop repeated retry attempts immediately and follow the in-app self-service appeal workflow to upload clear passport/card verification photos.",
-        "If automated appeal fails, escalate through the official in-app English customer support center in Alipay or WeChat with your passport number, registered mobile number, and screenshots of the error message."
+        "Follow the official app’s identity checks.",
+        "Confirm card permissions and issuer verification requirements.",
+        "Check the order status before retrying and follow official prompts.",
+        "Keep the transaction ID and contact official support or the issuer."
       ],
       "pitfalls_or_warnings": [
         "切勿轻信社交平台上任何收费“代解封微信/支付宝”的第三方中介，提供护照或验证码存在严重盗刷与身份泄密风险。",
-        "短期内在同一商户反复尝试失败扣款，极易同时触发支付平台风控与境外发卡行锁卡。"
+        "遇到交易失败先查订单及扣款状态，避免重复付款。"
       ],
       "structured_facts": {
-        "passport_original_photo_required": true,
-        "facial_verification_typically_required": true,
+        "passport_original_photo_required": null,
+        "facial_verification_typically_required": null,
         "cardholder_name_match_recommended": true,
         "verified_official_english_hotline_numbers": null,
-        "simplified_no_id_tier_available": true
+        "simplified_no_id_tier_available": null
       },
       "sources": [
         {
-          "url": "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
-          "publisher": "中国政府网英文版（PBOC官方支付指南）",
+          "url": "https://app.www.gov.cn/govdata/gov/202403/02/512516/article.html",
+          "publisher": "国务院客户端",
           "tier": "S1",
-          "excerpt": "官方指南明确小额免验身份简易额度以及通过护照完成实名核验解锁更高支付限额的流程。"
-        },
-        {
-          "url": "https://us.china-embassy.gov.cn/eng/zytz/202607/P020260702100674512445.pdf",
-          "publisher": "中国驻美国大使馆官网（2026年7月官方支付指南）",
-          "tier": "S1",
-          "excerpt": "列明外籍旅客开通移动支付实名认证要求、发卡行校验提示与异常情况求助渠道。"
+          "excerpt": "人民银行介绍简化核验及外籍来华人员移动支付单笔、年累计交易限额。"
         }
       ]
     },
@@ -1099,45 +1093,45 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-03-29",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
-      "title_zh": "离境机场通关核心先后顺序：托运行李先验海关再值机、手提物品安检后领款",
-      "title_en": "Mandatory Airport Sequence: Customs Inspection Before Bag Drop for Checked Goods, Airside Payout After Security",
-      "summary_zh": "在中国国际机场办理离境退税分为严格不可颠倒的两大环节：（1）海关验核环节：凡放入托运行李中的退税物品（特别是超100毫升液体化妆品、酒类、大件箱包等），必须在办理航司行李托运前先携带实物、护照及单据前往陆侧（安检前）海关离境退税申报/验核台或自助抽检终端完成验核；仅有纯手提登机退税物品的旅客则可按机场指引在陆侧或安检/边检后海关窗口核验。（2）退税领款/核销环节：通过安检与边防检查进入国际出发隔离区（空侧）后，前往指定退税代理机构柜台领取现金/办理转账或解除“即买即退”信用卡预授权。",
-      "summary_en": "Airport departure tax refunds follow a strict two-stage sequence that cannot be reversed: (1) Customs Verification—if any tax-refundable goods (especially liquids over 100 ml, spirits, or bulky items) are going into checked luggage, you MUST present the physical sealed goods, passport, and forms at the landside (pre-security) Customs verification desk or kiosk BEFORE dropping your bags at check-in; (2) Refund Payout / Pre-Auth Release—after clearing security and immigration into the international airside lounge, visit the designated Tax Refund Agency counter to receive cash/transfer or release your instant-refund credit card hold.",
+      "title_zh": "机场离境退税与托运行李的办理顺序",
+      "title_en": "Airport departure refunds and checked baggage procedures",
+      "summary_zh": "机场离境退税先核对口岸办理点及系统提示。需验核时，凭有效身份证件、退税物品和电子资料配合海关；提示免验核时海关无需验核。托运行李中的商品在交运行李前确认手续。按口岸指引到代理机构办理退税或即买即退核销。",
+      "summary_en": "Check airport locations and Customs instructions. If verification is required, present valid ID, goods and electronic records. If the system grants an exemption, Customs verification is unnecessary. Check procedures before handing over checked bags. Follow local instructions for agency review or advance refund settlement.",
       "applicability": {
         "who": "经中国大陆国际机场离境并办理离境退税或“即买即退”核销的境外旅客",
-        "when": "航班起飞前（官方建议较常规国际航班多预留30–60分钟）",
+        "when": "离境前预留办理时间",
         "conditions": [
-          "液体类退税商品（如超100ml护肤品、香水、酒水）按民航安检规定必须托运，因此必须在陆侧值机托运前完成海关验核",
-          "部分机场（如大兴机场PKX）在海关验核区旁设有集成行李托运转盘，可验完即刻托运"
+          "交运行李前核实退税手续和商品能否出示。",
+          "按系统提示和口岸安排办理。"
         ],
         "limitations": [
           "若在境内中转联程航班离境（例如成都飞上海转国际航班离境），离境退税海关验核与领款通常须在实际办理出境边检的最终离境口岸办理，国内段前务必确认行李是否直挂以免无法向海关出示实物"
         ]
       },
       "actionable_steps_zh": [
-        "打包行李时将所有退税密封商品单独放在行李箱最上层或独立手提袋中，方便在机场快速取出配合海关查验。",
-        "到达机场出发大厅后，先不要直接去值机柜台托运行李！先找到陆侧“海关离境退税申报/验核处（Customs Tax Refund Verification）”（部分航司需先打印登机牌但暂不托运行李箱，向值机员说明“Tax Refund”即可领回箱子先去海关）。",
-        "海关扫码或人工核验放行（电子放行或纸质盖章）后，再将大件及液体商品办理行李托运，随后正常过安检与边检。",
-        "进入国际候机隔离区（空侧）后，前往银行/退税代理机构柜台出示护照及验核记录，选择领现、银行卡/支付宝收款或办理“即买即退”预授权解除。"
+        "将退税物品放在方便取出的位置。",
+        "到机场后先核实海关手续和托运安排，按系统提示配合验核。",
+        "确认无需再出示托运物品后再交运行李，按机场要求过安检与边检。",
+        "按口岸指引向退税代理机构出示身份证件和退税资料，核实退付或核销状态。"
       ],
       "actionable_steps_en": [
-        "Pack all sealed tax-refund items near the top of your suitcase or in a separate bag so you can present them quickly if inspected.",
-        "Do NOT surrender checked bags containing tax-refund items before Customs verification! Locate the landside Customs Tax Refund desk/kiosk first (if an airline requires a boarding pass first, tell the check-in agent 'Tax Refund' so they tag and hand back your suitcase for Customs inspection).",
-        "Once Customs clears your claim digitally or stamps your form, drop your checked luggage, then proceed through security and immigration.",
-        "Inside the airside international departure area, visit the Tax Refund Agency counter with your passport and verification record to collect cash/card/Alipay payout or release your instant-refund hold."
+        "Keep goods accessible for possible inspection.",
+        "Check Customs instructions and baggage procedures before bag drop.",
+        "Once goods are no longer needed for inspection, check the bag and proceed through security and border checks.",
+        "Follow local directions to the refund agency and confirm payment or settlement."
       ],
       "pitfalls_or_warnings": [
-        "绝对禁忌：先把装有退税商品的行李托运进航司传送带再去海关——一旦被要求实物查验而无法出示商品，海关将直接拒批退税！",
+        "如系统要求验核，提前交运行李可能导致无法出示实物。",
         "搭乘中国境内转机出境的联程航班时，务必将退税商品尽量随身携带或向航司确认能否在最终离境口岸海关查验，否则行李直挂导致无法出示实物将影响退税。"
       ],
       "structured_facts": {
-        "checked_goods_customs_location": "陆侧（值机行李托运及安检之前）海关退税验核台/自助终端",
-        "refund_agency_payout_location": "空侧（通过边检与安检后的国际出发隔离区内）",
-        "recommended_extra_buffer_minutes": "30-60",
-        "liquids_over_100ml_must_be_checked_after_customs": true,
+        "checked_goods_customs_location": "Confirm airport-specific location before bag drop",
+        "refund_agency_payout_location": "Follow departure port instructions",
+        "recommended_extra_buffer_minutes": null,
+        "liquids_over_100ml_must_be_checked_after_customs": null,
         "domestic_to_international_transfer_direct_bag_exception": null
       },
       "sources": [
@@ -1148,10 +1142,10 @@
           "excerpt": "官方明确退税物品海关验核与安检后隔离区领款的两阶段先后流程及柜台位置。"
         },
         {
-          "url": "https://english.beijing.gov.cn/latest/news/202504/t20250429_4077347.html",
-          "publisher": "北京市人民政府英文官网（2025年4月29日）",
+          "url": "https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html",
+          "publisher": "国家税务总局",
           "tier": "S1",
-          "excerpt": "报道北京大兴机场将海关退税验核与行李托运衔接优化，便利托运行李旅客先验核后托运。"
+          "excerpt": "税总货劳发〔2026〕37号列电子材料及系统提示需验核、免验核的办理方式。"
         }
       ]
     },
@@ -1906,40 +1900,40 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "海关核验“未启用未消费”封袋硬规定、“一单一包”打码与2026年7月1万元以下小额抽检",
-      "title_en": "Mandatory Unopened/Sealed-Bag Customs Rule, 'One Receipt One Bag' & July 2026 Under-CNY 10,000 Spot Checks",
-      "summary_zh": "离境退税物品在通过口岸海关验核前，必须保持“尚未启用或未消费”状态；在推行“封装打码（一单一包）”的退税商店，店员会使用防拆封标准密封袋将退税商品与申请单二维码封装绑定，旅客出境前严禁自行拆封。自2026年7月1日起，中国离境退税迈入全面无纸化与分级查验时代：单笔申报金额在10,000元人民币以下的小额退税实行海关随机抽检（未中签者免人工开箱验核，直接放行），10,000元及以上仍须逐件实物验核；且依托数电发票系统数据互通，海关与代理机构在线调取电子单据，不再强制要求提交纸质申请单与纸质发票。",
-      "summary_en": "Tax-refund merchandise must remain strictly unused and unconsumed until clearing departure customs. At stores implementing China's 'One Receipt, One Sealed Bag' (封装打码 / 一单一包) protocol, items are sealed in tamper-evident QR-coded bags that must NEVER be opened before customs clearance. Starting July 1, 2026, China adopted paperless verification via digital VAT invoices (数电发票) and risk-based random spot checks for claims under CNY 10,000—meaning non-selected claims skip manual bag opening, while claims of CNY 10,000 or more still undergo full physical inspection.",
+      "title_zh": "离境退税小额抽检、无纸化及深圳封装验核",
+      "title_en": "Departure tax refund spot checks, electronic records and optional sealing in Shenzhen",
+      "summary_zh": "退税物品须尚未启用或消费。自2026年7月1日起，退税销售额低于1万元的申请单随机抽取进行实物验核，1万元及以上逐单实物验核。支持无纸化办理。深圳一单一包一码由旅客自愿选择，海关检查封装并读取申请单条形码，破损或有疑问时可开拆核实。",
+      "summary_en": "Goods must remain unused and unconsumed. Since July 1, 2026, applications with eligible sales below RMB 10,000 are randomly selected for physical verification. Each application at or above RMB 10,000 is physically checked. Electronic processing is supported. Shenzhen offers voluntary sealing with barcode verification. Customs may open damaged or questionable packages.",
       "applicability": {
         "who": "所有申请离境退税（含常规与即买即退）的境外旅客",
-        "when": "2025年深圳/上海/北京等推行“封装打码”，2026年7月1日起全国推行1万元以下随机抽检与无纸化",
+        "when": "2026年7月1日起实施小额抽检及无纸化办理，深圳封装措施另按当地公告。",
         "conditions": [
-          "即使单笔不足1万元可能免抽检，商品依然必须处于未拆封、未启用、未消费状态并随身/随行携带至口岸，以防被系统随机抽中开箱查验"
+          "保持物品未启用、未消费，随身携带或随行托运，配合海关验核。"
         ],
         "limitations": [
-          "禁止/限制出境物品（如象牙、未经许可文物）、增值税免税商品、在境内已拆封穿戴/食用/激活使用的物品一律不得享受离境退税"
+          "禁限出境物品、享受增值税免税政策的物品及已启用或消费的商品不适用。"
         ]
       },
       "actionable_steps_zh": [
-        "在退税商店结账封装后，绝对不要拆开透明密封袋、撕毁封口条或剪掉服装吊牌；电子产品与化妆品保持原厂塑封未拆封、未激活。",
-        "即使2026年7月起推行数电发票无纸化核验，仍建议将商家发送的电子发票PDF及申请单二维码截图保存在手机离线相册中以备查核。",
-        "单笔≤10,000元人民币的商品抵达支持自助终端的机场（如浦东T2 F岛）先扫码查询是否被随机抽中；若中签或单笔≥10,000元，完整出示密封袋交海关扫码或实物查验。"
+        "选择深圳封装服务时保持包装完整。",
+        "保留电子退税申请单和发票，需纸质材料可向退税商店提出。",
+        "按申请单退税销售额及系统提示办理。低于1万元可能抽中，达到1万元逐单实物验核。"
       ],
       "actionable_steps_en": [
-        "Keep every tamper-evident tax-refund bag sealed, all retail price tags attached, and cosmetics/electronics factory-sealed and unactivated until you clear departure customs.",
-        "Although paperless lookup took effect on July 1, 2026, save offline screenshots of your digital VAT invoice (数电发票) and tax refund QR code on your phone as backup.",
-        "For claims under CNY 10,000 at airports equipped with self-service kiosks (such as PVG T2 Island F), scan your passport/QR code first to check if selected for inspection; for selected claims or claims of CNY 10,000+, present the sealed goods for physical customs verification."
+        "Keep the optional Shenzhen packaging intact.",
+        "Keep the electronic application and invoice. Request paper documents from the store if needed.",
+        "Follow system prompts. Applications below RMB 10,000 in eligible sales may be selected. At or above that amount, each application is physically checked."
       ],
       "pitfalls_or_warnings": [
-        "切勿因“1万元以下实行随机抽检”就提前把新买的衣服穿在身上或拆开化妆品试用——一旦被系统随机抽中实物查验发现已拆封或已启用，海关将直接拒签退税单（即买即退还将被倒扣信用卡预授权）。",
-        "拆毁“封装打码”防拆袋封口条即丧失“免拆封秒级扫码验核”资格，甚至可能被认定为已启用。"
+        "免验核仍需符合未启用、未消费等条件。",
+        "深圳封装破损时海关可开拆核实，按现场指引处理。"
       ],
       "structured_facts": {
         "unused_unconsumed_mandatory": true,
-        "sealed_bag_protocol_zh": "封装打码（一单一包一码）",
+        "sealed_bag_protocol_zh": "深圳自愿选择一单一包一码，按申请单条形码验核",
         "random_spot_check_threshold_cny": 10000,
         "random_spot_check_effective_date": "2026-07-01",
         "paperless_e_fapiao_verification_effective_date": "2026-07-01",
@@ -1948,16 +1942,11 @@
           "禁止/限制出境物品",
           "享受增值税免税政策的物品",
           "餐饮住宿交通等服务项目",
-          "已拆封启用或消费的商品"
-        ]
+          "已启用或消费的商品"
+        ],
+        "threshold_basis": "Eligible sales per refund application. Random checks below RMB 10,000, each application checked at or above RMB 10,000."
       },
       "sources": [
-        {
-          "url": "https://fgk.chinatax.gov.cn/eng/c101269/c5250095/content.html",
-          "publisher": "国家税务总局官网英文版（2026年5月22日）",
-          "tier": "S1",
-          "excerpt": "官方明确自2026年7月1日起对1万元以下小额退税实行随机抽检，并实现电子退税申请单与发票在线无纸化验核。"
-        },
         {
           "url": "https://szfb.sz.gov.cn/xwzx/tzgg/content/post_12377188.html",
           "publisher": "深圳市财政局官网（封装打码通告）",
@@ -1965,16 +1954,16 @@
           "excerpt": "明确“一单一包”防拆封密封袋与二维码绑定机制，实现海关核验提速。"
         },
         {
-          "url": "https://www.shanghai.gov.cn/nw31406/20250515/d4cf113af9a9451ca8ce674aea497a51.html",
-          "publisher": "上海市人民政府官网（2025年5月15日）",
+          "url": "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2026/art_c588cb1b63c34184849ebf6a79027cf4.html",
+          "publisher": "商务部等六部门",
           "tier": "S1",
-          "excerpt": "阐述数电发票在线调取接入离境退税管理系统与“封装打码”便利化核验。"
+          "excerpt": "自2026年7月1日起，按退税申请单销售额分档实物验核，支持无纸化办理。"
         },
         {
-          "url": "https://jiangsu.chinatax.gov.cn/art/2026/8/21/art_22643_1775582.html",
-          "publisher": "国家税务总局江苏省税务局官网（2026年8月21日）",
+          "url": "https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html",
+          "publisher": "国家税务总局",
           "tier": "S1",
-          "excerpt": "重申退税物品须保持未启用未消费状态及封装打码规范。"
+          "excerpt": "税总货劳发〔2026〕37号列电子材料及系统提示需验核、免验核的办理方式。"
         }
       ]
     },
@@ -2126,45 +2115,46 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "离境退税“即买即退”办理条件、28 天离境红线与信用卡预授权追回机制",
-      "title_en": "Refund-Upon-Purchase (Instant Tax Refund): 28-Day Departure Deadline & Credit Card Pre-Auth Clawback",
-      "summary_zh": "中国已在全国推广离境退税“即买即退”服务：境外旅客在试点商店或市内集中退付点购物后，签订协议书并办理本人信用卡预授权担保，即可当场领取等额人民币预付退税款。但“即买即退”离境期限大幅短于普通退税的 90 天——须在 28 天内按协议约定的日期与口岸离境，并在离境时照常完成海关验核及退税代理机构解除预授权。若逾期、未从约定口岸离境或海关验核不通过，退税代理机构将通过信用卡预授权自动追回已领款项。",
-      "summary_en": "Under China's nationwide 'Refund-Upon-Purchase' (即买即退) scheme, overseas visitors at participating stores or urban refund centers can receive their RMB refund immediately upon signing an agreement and placing a credit card pre-authorization hold. However, the exit deadline is much stricter than standard 90-day refunds: you must depart within 28 days in accordance with the agreed date and port, complete Customs verification at departure, and have the refund agency release the card hold. Failing to depart on time, exiting via a non-agreed port, or failing Customs inspection triggers automatic clawback via the credit card pre-authorization.",
+      "title_zh": "离境退税即买即退的协议期限、口岸与信用卡预授权",
+      "title_en": "Refund upon purchase: agreed deadline, departure port and card authorization",
+      "summary_zh": "即买即退须签署协议并办理信用卡预授权。按协议承诺期限和指定口岸离境，按系统提示完成海关手续及代理机构审核。符合条件后解除预授权。上海税务指引列开单后28天内从上海口岸离境，其他地区按当地方案及协议核实。",
+      "summary_en": "Refund upon purchase requires an agreement and credit card preauthorization. Depart within the agreed period via the designated port, follow Customs prompts and complete agency review. The hold is released if eligible. Shanghai’s guidance specifies departure through a Shanghai port within 28 days of issuance. Check local terms elsewhere.",
       "applicability": {
-        "who": "持有可用国际信用卡并计划在 28 天内离境、在“即买即退”试点商店购物的境外旅客",
+        "who": "在提供即买即退服务的商店购物、持可办理预授权的信用卡并能履行协议离境安排的境外旅客。",
         "when": "2025–2026 年全国推广及 2026 年 7 月配套新规实施期间",
         "conditions": [
           "必须持有本人有效信用卡用于办理等额人民币预授权担保",
-          "必须签订《离境退税“即买即退”服务协议书》，并按协议约定期限（不超过 28 天）和约定离境口岸离境",
-          "离境时仍必须主动到口岸海关验核点及退税代理机构完成核销解冻"
+          "按协议承诺期限及指定口岸离境。",
+          "按系统提示办理海关手续及代理机构审核。"
         ],
         "limitations": [
           "跨省/跨市异地离境核销是否适用，须以签署的协议条款及当地税务部门最新公告为准，切勿想当然认为任意口岸均可核销",
-          "若按期离境但商品已拆封使用导致海关验核不通过，已领款项会被追回且该笔购物不再退税"
+          "若不符合退税政策条件，预付金将被追回，该笔业务不再退税。"
         ]
       },
       "actionable_steps_zh": [
-        "仅当确定 28 天内离境且确定离境口岸符合协议约定时，才选择“即买即退”；若行程超过 28 天或离境城市未定，请选择普通离境退税（90 天有效）。",
+        "先确认协议离境期限、口岸及行程能否匹配，无法匹配时咨询普通退税。",
         "现场保留好协议书、退税申请单及发票，注意记录协议注明的最后离境日与允许离境口岸。",
-        "离境当天务必按普通流程先找海关申报验核，再赴隔离区内退税代理柜台提交核验单解除信用卡预授权。"
+        "按系统提示完成海关手续，在离境地代理机构核实审核和预授权解除状态。"
       ],
       "actionable_steps_en": [
-        "Choose Refund-Upon-Purchase only if you are certain to depart China within 28 days through an agreed port; otherwise use ordinary departure tax refund (valid up to 90 days).",
+        "Compare your itinerary with the agreed deadline and port. Ask about ordinary refunds if the terms do not fit.",
         "Keep the signed agreement, application form, and invoice, and double-check the exact deadline and eligible exit port(s) written on your agreement.",
-        "On departure day, complete Customs verification and present the verified record to the port's refund agency so your credit card pre-authorization is formally released."
+        "Follow Customs instructions and confirm the agency review and release of the card hold."
       ],
       "pitfalls_or_warnings": [
-        "拿到现金≠流程结束！离境时若忘记去海关验核与代理柜台核销，信用卡预授权将在到期后直接扣款追回全部退税款。",
-        "因未从约定口岸或超过 28 天离境被追回款项的，若实际离境仍在 90 天内，可按普通离境退税重新审核；但若系海关验核不通过被追回，则永久丧失该笔退税。"
+        "超过承诺期限或未从指定口岸离境时，代理机构在承诺期限届满之日起3个工作日内追回预付金，实际离境时另按规定审核。",
+        "不符合退税政策条件时，预付金追回且该笔业务不再退税。"
       ],
       "structured_facts": {
-        "instant_refund_max_departure_days": 28,
+        "instant_refund_max_departure_days": null,
         "credit_card_preauth_required": true,
-        "customs_verification_still_mandatory": true,
-        "clawback_on_missed_deadline_or_failed_check": true
+        "customs_verification_still_mandatory": null,
+        "clawback_on_missed_deadline_or_failed_check": true,
+        "shanghai_departure_days_from_issue": 28
       },
       "sources": [
         {
@@ -2174,10 +2164,16 @@
           "excerpt": "国家税务总局关于推广境外旅客购物离境退税“即买即退”服务措施的公告：信用卡预授权担保、离境核验与追回机制。"
         },
         {
-          "url": "https://www.gov.cn/zhengce/zhengceku/202607/content_7075798.htm",
-          "publisher": "中国政府网（国务院政策文件库）",
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/rdwd/202608/t481206.html",
+          "publisher": "上海市税务局",
           "tier": "S1",
-          "excerpt": "离境退税“即买即退”28 天离境约定期限及逾期/异地口岸处理规则。"
+          "excerpt": "即买即退问答第2项列上海开单后28天内从上海口岸离境。"
+        },
+        {
+          "url": "https://taxfree.mofcom.gov.cn/taxfreeCnPc/zcwj/2026/7/32b7212d2c074e96ae6ab29aec00dc1b934.html",
+          "publisher": "国家税务总局",
+          "tier": "S1",
+          "excerpt": "税总货劳发〔2026〕37号列电子材料及系统提示需验核、免验核的办理方式。"
         }
       ],
       "scope_notice": "Informational reference compiled from official notices — not formal legal or medical advice. Border admission is always at the discretion of immigration officers; emergencies: 110/120/119/12367."

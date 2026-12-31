@@ -1,0 +1,1553 @@
+{
+  "version": 1,
+  "domain": "policies_safety",
+  "pack_id": "codex-cont-227-244-policies-and-safety",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r232.policies_safety.ice-warning",
+      "domain": "policies_safety",
+      "subtopic": "冰雪出行",
+      "tags": [
+        "冰雪出行",
+        "神农架冬季自驾游客",
+        "茨芥坪"
+      ],
+      "cities": [
+        "shennongjia"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "神农架道路除冰后仍要核对预警",
+      "title_en": "Checking road warnings after de-icing in Shennongjia",
+      "summary_zh": "神农架茨芥坪曾在除冰后仍发现暗冰。湖北省文旅厅建议遇暴雪或道路结冰预警时取消或推迟山区行程。",
+      "summary_en": "Hidden ice was found after de-icing at Cijieping in Shennongjia. Hubei’s tourism department advises cancelling or postponing mountain trips during blizzard or road icing warnings.",
+      "applicability": {
+        "who": "神农架冬季自驾游客",
+        "when": "神农架道路除冰后仍要核对预警",
+        "conditions": [
+          "神农架茨芥坪曾在除冰后仍发现暗冰。湖北省文旅厅建议遇暴雪或道路结冰预警时取消或推迟山区行程。"
+        ],
+        "limitations": [
+          "2026年12月现场记录不代表当天路况或道路开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前核对官方气象预警和景区公告，有预警时推迟行程。",
+        "「这段山路现在有结冰预警或交通管制吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check official weather warnings and attraction notices before leaving. Postpone the trip if a warning applies.",
+        "“Are there any ice warnings or restrictions on this road now?”"
+      ],
+      "pitfalls_or_warnings": [
+        "2026年12月现场记录不代表当天路况或道路开放。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "除冰后仍可能有暗冰",
+        "procedure": "冰冻预警时取消或推迟行程，核对官方公告"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/hdjl/lxgs/202612/t20261214_6146191.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "省文旅厅回复建议暴雪、道路结冰预警时取消或推迟山区行程。"
+        },
+        {
+          "url": "https://yjt.hubei.gov.cn/fbjd/dtyw/mtbd/sjmt/202612/t20261221_6150694.shtml",
+          "publisher": "湖北省应急管理厅",
+          "tier": "S1",
+          "excerpt": "2026年12月茨芥坪现场巡查显示除冰作业后仍有暗冰。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r232.policies_safety.snow-tour",
+      "domain": "policies_safety",
+      "subtopic": "跟团改期",
+      "tags": [
+        "跟团改期",
+        "神农架冬季团队游客",
+        "景区临时关闭"
+      ],
+      "cities": [
+        "shennongjia"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "神农架冬季跟团遇闭园如何协商改期",
+      "title_en": "Changing a Shennongjia group tour after a snow closure",
+      "summary_zh": "湖北省文旅厅对神农架冬季出行的答复建议，先核实景区官方开放公告。已报名参团可与旅行社协商调整行程和费用。",
+      "summary_en": "Hubei’s tourism department advises checking official opening notices for winter visits to Shennongjia. Group travellers can discuss changes and costs with their agency.",
+      "applicability": {
+        "who": "神农架冬季团队游客",
+        "when": "神农架冬季跟团遇闭园如何协商改期",
+        "conditions": [
+          "湖北省文旅厅对神农架冬季出行的答复建议，先核实景区官方开放公告。已报名参团可与旅行社协商调整行程和费用。"
+        ],
+        "limitations": [
+          "仅限参团协调，费用按适用条款处理，不能保证全额退款或替代景点开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存闭园公告，请旅行社书面说明替代路线、日期和费用处理方案。",
+        "「景区因雪临时关闭，能否改期？费用怎么处理？」"
+      ],
+      "actionable_steps_en": [
+        "Save the closure notice and ask the agency for proposed dates, alternatives and costs in writing.",
+        "“Can we reschedule after the snow closure? How will the costs be handled?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限参团协调，费用按适用条款处理，不能保证全额退款或替代景点开放。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "查景区官方公告确认开放情况",
+        "procedure": "联系旅行社协商行程和费用，不能保证退款"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/hdjl/lxgs/202612/t20261214_6146191.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "省文旅厅就神农架看雪答复，已参团可与旅行社协商调整行程，依法依规处理费用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r236.policies_safety.canada-temporary",
+      "domain": "policies_safety",
+      "subtopic": "临时护照",
+      "tags": [
+        "临时护照",
+        "北京加拿大护照申请人",
+        "附加服务"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "加拿大驻北京使馆临时护照费用何时支付",
+      "title_en": "When to pay for a Canadian temporary passport in Beijing",
+      "summary_zh": "加拿大驻华大使馆北京服务页提示，临时护照属于附加服务，等护照官明确通知后再付款。",
+      "summary_en": "The Canadian embassy’s Beijing service page says to wait for instructions from a passport officer before paying for additional services such as a temporary passport.",
+      "applicability": {
+        "who": "北京加拿大护照申请人",
+        "when": "加拿大驻北京使馆临时护照费用何时支付",
+        "conditions": [
+          "加拿大驻华大使馆北京服务页提示，临时护照属于附加服务，等护照官明确通知后再付款。"
+        ],
+        "limitations": [
+          "付款说明不等于获发资格或办结时限，不能据此保证离境。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先说明行程和遗失情况，确认需要哪种服务及付款步骤。",
+        "「我需要尽快返程，是否要等护照官通知再付临时护照费用？」"
+      ],
+      "actionable_steps_en": [
+        "Explain your circumstances and itinerary first, then confirm the service and payment steps.",
+        "“I need to return soon. Should I wait for instructions before paying for a temporary passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "付款说明不等于获发资格或办结时限，不能据此保证离境。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "临时护照为附加服务，须等护照官通知再付款",
+        "procedure": "说明行程并核实实际需要，不承诺签发"
+      },
+      "sources": [
+        {
+          "url": "https://www.international.gc.ca/country-pays/china-chine/beijing-info.aspx?lang=eng",
+          "publisher": "加拿大驻华大使馆",
+          "tier": "S1",
+          "excerpt": "北京领事服务付款说明要求等护照官通知后再支付临时护照等附加服务费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r236.policies_safety.canada-visa-check",
+      "domain": "policies_safety",
+      "subtopic": "在华报失",
+      "tags": [
+        "在华报失",
+        "在中国内地的加拿大护照持有人",
+        "签证补办"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "加拿大护照在中国遗失后还要核实签证手续",
+      "title_en": "Checking visa replacement after losing a Canadian passport in China",
+      "summary_zh": "加拿大官方对华旅行建议提醒，护照遗失或失窃后向就近警察局或公安机关报失，并询问签证补办流程。",
+      "summary_en": "Canada’s China travel advice says to report a lost or stolen passport to the nearest police station or Public Security Bureau and ask about visa replacement.",
+      "applicability": {
+        "who": "在中国内地的加拿大护照持有人",
+        "when": "加拿大护照在中国遗失后还要核实签证手续",
+        "conditions": [
+          "加拿大官方对华旅行建议提醒，护照遗失或失窃后向就近警察局或公安机关报失，并询问签证补办流程。"
+        ],
+        "limitations": [
+          "不能推断任何个案需补何种证件，也不保证承运或出境。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "补发旅行证件后向当地公安出入境管理部门确认实际离境手续，使用临时证件时另核目的地要求。",
+        "「我拿到新护照后，离境前还需办什么手续？」"
+      ],
+      "actionable_steps_en": [
+        "Check departure formalities with local exit-entry authorities after replacement. Verify destination requirements separately for a temporary document.",
+        "“What else must I do before departure with my replacement passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能推断任何个案需补何种证件，也不保证承运或出境。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "到就近警察局或公安机关报告遗失并询问签证补办",
+        "procedure": "另向当地公安出入境管理部门核实实际离境要求"
+      },
+      "sources": [
+        {
+          "url": "https://travel.gc.ca/destinations/china",
+          "publisher": "加拿大环球事务部",
+          "tier": "S1",
+          "excerpt": "加拿大中国旅行建议要求遗失或失窃后向附近警察局或公安机关报告并了解补签证流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r236.policies_safety.ottawa-beijing",
+      "domain": "policies_safety",
+      "subtopic": "遗失补办",
+      "tags": [
+        "遗失补办",
+        "在北京补办护照的加拿大成年人",
+        "加拿大驻华大使馆"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "加拿大成人护照遗失后北京现场递件",
+      "title_en": "In-person replacement of a Canadian adult passport in Beijing",
+      "summary_zh": "加拿大驻华大使馆北京服务页将成人护照遗失或被盗补办列为可现场递交的专门服务。现场递交须预约，并提前在线付款，带付款收据。",
+      "summary_en": "The Canadian embassy in Beijing lists lost or stolen adult passports as a specialized service available in person. Book an appointment, pay online beforehand and bring the receipt.",
+      "applicability": {
+        "who": "在北京补办护照的加拿大成年人",
+        "when": "加拿大成人护照遗失后北京现场递件",
+        "conditions": [
+          "加拿大驻华大使馆北京服务页将成人护照遗失或被盗补办列为可现场递交的专门服务。现场递交须预约，并提前在线付款，带付款收据。"
+        ],
+        "limitations": [
+          "限北京使馆成人现场申请，不能保证当天获发或临时证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "准备英文或法文材料，其他语种文件附正式译文。先向使馆确认预约和补发材料。",
+        "「我丢了加拿大护照，如何预约现场递交补办材料？」"
+      ],
+      "actionable_steps_en": [
+        "Use English or French documents or provide an official translation. Confirm the appointment and replacement documents with the embassy.",
+        "“How do I book an appointment to replace my lost Canadian passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "限北京使馆成人现场申请，不能保证当天获发或临时证件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "成人遗失补办可预约现场递交，提前网上付款并带收据",
+        "procedure": "非英语或法语材料须附正式译文"
+      },
+      "sources": [
+        {
+          "url": "https://www.international.gc.ca/country-pays/china-chine/beijing-info.aspx?lang=eng",
+          "publisher": "加拿大驻华大使馆",
+          "tier": "S1",
+          "excerpt": "北京服务页将成人遗失或失窃补办列入专门现场服务，要求预约、网上预付和收据。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r237.policies_safety.de-child-form",
+      "domain": "policies_safety",
+      "subtopic": "未成年申请",
+      "tags": [
+        "未成年申请",
+        "在华德国未成年人监护人",
+        "护照申请表"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "德国驻华未成年人证件申请表的监护人栏",
+      "title_en": "Guardian details on the German minor’s travel document form",
+      "summary_zh": "德国驻华使领馆未成年人申请表将替代护照的旅行证与临时护照分列。第12项和末页分别设监护人信息和签字栏。",
+      "summary_en": "The German missions’ form for minors lists a substitute travel document separately from a provisional passport. Item 12 and the final page contain guardian details and signature fields.",
+      "applicability": {
+        "who": "在华德国未成年人监护人",
+        "when": "德国驻华未成年人证件申请表的监护人栏",
+        "conditions": [
+          "德国驻华使领馆未成年人申请表将替代护照的旅行证与临时护照分列。第12项和末页分别设监护人信息和签字栏。"
+        ],
+        "limitations": [
+          "表格本身未说明单独监护或另一方不在场的替代手续，不保证受理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请向受理处确认要申请的证件和监护证明，只有一人同行时先核实所需同意材料。",
+        "「只有一位监护人同行，表格和同意文件要怎么准备？」"
+      ],
+      "actionable_steps_en": [
+        "Confirm the document type and evidence of guardianship. Ask about consent documents if only one guardian is travelling.",
+        "“Only one guardian is travelling. What consent documents are needed?”"
+      ],
+      "pitfalls_or_warnings": [
+        "表格本身未说明单独监护或另一方不在场的替代手续，不保证受理。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "第12项有监护人信息栏且末页有签字栏",
+        "procedure": "旅行证与临时护照分列，缺席监护人材料另核"
+      },
+      "sources": [
+        {
+          "url": "https://china.diplo.de/resource/blob/1334332/8add3d56cd36063f2862f8768a3bd3b4/pdf-antrag-pass-minderjaehrige-data.pdf#page=1",
+          "publisher": "德国驻华使领馆",
+          "tier": "S1",
+          "excerpt": "未成年人申请表首页区分返德旅行证与临时护照，第12项及末页列监护人信息和签名。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r237.policies_safety.de-shanghai-return",
+      "domain": "policies_safety",
+      "subtopic": "返德证件",
+      "tags": [
+        "返德证件",
+        "德国公民在上海领区遗失护照",
+        "德国驻上海总领事馆"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "德国驻上海总领馆返德旅行证与临时护照",
+      "title_en": "German return document versus provisional passport in Shanghai",
+      "summary_zh": "德国驻上海总领馆的说明涉及上海、安徽、江苏和浙江。返德旅行证申请需报失或报盗记录、两张证件照及可证明身份和国籍的材料。临时护照需按新护照清单准备。",
+      "summary_en": "Germany’s Shanghai consulate covers Shanghai, Anhui, Jiangsu and Zhejiang. A return document requires a loss or theft report, two passport photos and evidence of identity and nationality. A provisional passport requires the full new passport checklist.",
+      "applicability": {
+        "who": "德国公民在上海领区遗失护照",
+        "when": "德国驻上海总领馆返德旅行证与临时护照",
+        "conditions": [
+          "德国驻上海总领馆的说明涉及上海、安徽、江苏和浙江。返德旅行证申请需报失或报盗记录、两张证件照及可证明身份和国籍的材料。临时护照需按新护照清单准备。"
+        ],
+        "limitations": [
+          "按上海领馆一般应急说明，儿童另核监护要求，不能保证经停地认可或出境。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向领馆说明返程和经停地，确认适用证件。领到新证件后带报失原件向当地公安确认离境手续。",
+        "「我和孩子需要返回德国，哪种证件合适？还要哪些监护材料？」"
+      ],
+      "actionable_steps_en": [
+        "Confirm the route and document with the consulate. Take the new document and original report to local police to check departure formalities.",
+        "“Which document should we request for our return to Germany? What guardianship evidence is needed?”"
+      ],
+      "pitfalls_or_warnings": [
+        "按上海领馆一般应急说明，儿童另核监护要求，不能保证经停地认可或出境。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "返德旅行证需报失证明、两张证件照及身份国籍依据",
+        "procedure": "临时护照需完整新护照材料，儿童另核监护文件"
+      },
+      "sources": [
+        {
+          "url": "https://china.diplo.de/resource/blob/2732636/523113e336a72431e21a2535c012b4d6/gk-shan-notfallmerkblatt-data.pdf#page=3",
+          "publisher": "德国驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "2025年8月应急说明列上海、安徽、江苏、浙江领区，返德旅行证要求报失记录、两张照片和身份国籍依据。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r237.policies_safety.fr-minor-collection",
+      "domain": "policies_safety",
+      "subtopic": "未成年领证",
+      "tags": [
+        "未成年领证",
+        "在华法国未成年护照持有人",
+        "失窃补发"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "法国未成年人在华护照被盗后现场领证的年龄界线",
+      "title_en": "Collecting a French child’s replacement passport abroad",
+      "summary_zh": "法国未成年人护照在境外被盗后，递交补发申请时孩子和法定代理人要一起到场。现场领证时，未满12岁由代理人领取，满12岁要带孩子一起去。",
+      "summary_en": "For a French child’s stolen passport abroad, the child and legal representative must attend the application together. For collection in person, the representative can collect alone before age 12. From age 12 the child must come too.",
+      "applicability": {
+        "who": "在华法国未成年护照持有人",
+        "when": "法国未成年人在华护照被盗后现场领证的年龄界线",
+        "conditions": [
+          "法国未成年人护照在境外被盗后，递交补发申请时孩子和法定代理人要一起到场。现场领证时，未满12岁由代理人领取，满12岁要带孩子一起去。"
+        ],
+        "limitations": [
+          "仅指境外被盗后补办普通护照的现场领取，不推断在华邮寄或紧急证件安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认指定领证点及可领取日期，按通知在可领取后三个月内办理。",
+        "「孩子领证时需要和我一起到场吗？」"
+      ],
+      "actionable_steps_en": [
+        "Confirm the designated pickup location and collect within three months of availability.",
+        "“Does my child need to come with me for collection?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅指境外被盗后补办普通护照的现场领取，不推断在华邮寄或紧急证件安排。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "提交申请时未成年人和法定代理人须共同到场",
+        "procedure": "未满12岁现场领取可由代理人单独到场"
+      },
+      "sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21245",
+          "publisher": "法国公共服务网",
+          "tier": "S1",
+          "excerpt": "境外未成年人被盗护照补办页分别列递交与现场领取时的年龄和陪同要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r238.policies_safety.irish-return",
+      "domain": "policies_safety",
+      "subtopic": "返国证件",
+      "tags": [
+        "返国证件",
+        "在华遗失护照的爱尔兰公民",
+        "爱尔兰大使馆"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "爱尔兰护照在华遗失后返国与继续旅游",
+      "title_en": "Returning home after losing an Irish passport in China",
+      "summary_zh": "爱尔兰外交部的中国旅行建议要求护照遗失后先取得警方报告，再向爱尔兰大使馆办理紧急旅行证件。该证件用于返家。",
+      "summary_en": "Ireland’s China advice says to obtain a police report after losing a passport and then seek an emergency travel document from the embassy. The document is intended to get you home.",
+      "applicability": {
+        "who": "在华遗失护照的爱尔兰公民",
+        "when": "爱尔兰护照在华遗失后返国与继续旅游",
+        "conditions": [
+          "爱尔兰外交部的中国旅行建议要求护照遗失后先取得警方报告，再向爱尔兰大使馆办理紧急旅行证件。该证件用于返家。"
+        ],
+        "limitations": [
+          "不可推断第三国旅游获准或承诺签发及登机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "继续第三国旅游前向使馆询问是否要申请新护照，另核离境、过境和目的地要求。",
+        "「我原计划还要去另一个国家旅游，是否需要另办护照？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the embassy about a new passport if you want to continue sightseeing abroad. Check departure, transit and destination requirements separately.",
+        "“Do I need a new passport for onward tourism in another country?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不可推断第三国旅游获准或承诺签发及登机。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "先取警方报告再联系爱尔兰大使馆",
+        "procedure": "紧急证件用于返家，继续旅游应问新护照及实际出入境要求"
+      },
+      "sources": [
+        {
+          "url": "https://api.ireland.ie/en/dfa/overseas-travel/advice/china/",
+          "publisher": "爱尔兰外交部",
+          "tier": "S1",
+          "excerpt": "爱尔兰对华旅行建议要求先取得警方报告，再向大使馆办理紧急旅行证件。"
+        },
+        {
+          "url": "https://api.ireland.ie/en/dfa/overseas-travel/assistance-abroad/lost-stolen-passport/",
+          "publisher": "爱尔兰外交部",
+          "tier": "S1",
+          "excerpt": "爱尔兰遗失护照指南将紧急旅行证件用途描述为返家，另有新护照申请协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r238.policies_safety.uk-itinerary",
+      "domain": "policies_safety",
+      "subtopic": "改签核实",
+      "tags": [
+        "改签核实",
+        "在华英国紧急旅行证持有人",
+        "行程变更"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "英国紧急旅行证改签后先核国家和日期",
+      "title_en": "Changing a journey on a UK emergency travel document",
+      "summary_zh": "英国紧急旅行证通常限一次单程或往返，最多经五个国家。国家和日期可能印在证件上，改签后可能要重新申请和缴费。",
+      "summary_en": "A UK emergency travel document normally covers one single or return journey through up to five countries. Countries and dates may be printed on it. Changing plans may mean applying and paying again.",
+      "applicability": {
+        "who": "在华英国紧急旅行证持有人",
+        "when": "英国紧急旅行证改签后先核国家和日期",
+        "conditions": [
+          "英国紧急旅行证通常限一次单程或往返，最多经五个国家。国家和日期可能印在证件上，改签后可能要重新申请和缴费。"
+        ],
+        "limitations": [
+          "不能仅按国家数决定可用性，不能承诺承运、过境或重新签发。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "改签前向英国签发部门核实变更，并确认出发、过境和目的地是否接受该证件及有无签证要求。",
+        "「我改了经停国家，这张紧急旅行证仍能使用吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check changes with the UK issuing authority and verify document acceptance and visa rules for departure, transit and arrival.",
+        "“I changed my transit country. Can I use this document?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能仅按国家数决定可用性，不能承诺承运、过境或重新签发。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "国家和日期可能印在证上，变更后可能要重新申请及付费",
+        "procedure": "核实出发、经停及目的地接受条件和签证要求"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/travel-urgently-from-abroad-without-uk-passport",
+          "publisher": "英国政府",
+          "tier": "S1",
+          "excerpt": "英国紧急旅行证通常限单程或一次往返，最多经五个国家。"
+        },
+        {
+          "url": "https://www.gov.uk/travel-urgently-from-abroad-without-uk-passport/how-to-apply",
+          "publisher": "英国政府",
+          "tier": "S1",
+          "excerpt": "申请说明列明国家和日期可能印在证上，变更行程可能须重新申请并再次缴费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r239.policies_safety.jp-return-stop",
+      "domain": "policies_safety",
+      "subtopic": "返国渡航书",
+      "tags": [
+        "返国渡航书",
+        "在华遗失护照的日本公民",
+        "帰国のための渡航書"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "日本返国渡航书可经停但不能在中途入境",
+      "title_en": "Transit limits on Japan’s return travel document",
+      "summary_zh": "日本外务省说明，在国外遗失护照可向日本使领馆申请返国渡航书。它只用于返回日本，可经转机地，但不能在转机国办理出入境。",
+      "summary_en": "Japan’s foreign ministry says a citizen who loses a passport abroad can apply for a return travel document at a Japanese mission. It allows transit on the way to Japan but does not allow entry to or exit from the transit country.",
+      "applicability": {
+        "who": "在华遗失护照的日本公民",
+        "when": "日本返国渡航书可经停但不能在中途入境",
+        "conditions": [
+          "日本外务省说明，在国外遗失护照可向日本使领馆申请返国渡航书。它只用于返回日本，可经转机地，但不能在转机国办理出入境。"
+        ],
+        "limitations": [
+          "仅限日本返国渡航书用途，仍须确认在华离境与经停条件，不承诺登机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向使领馆和航司核实是否需要入境、重新托运行李或更换机场。",
+        "「这个转机方案需要在中途办理入境吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the mission and airline whether your connection requires immigration, baggage recheck or an airport change.",
+        "“Does this connection require clearing immigration?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限日本返国渡航书用途，仍须确认在华离境与经停条件，不承诺登机。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "返国渡航书仅供返回日本，可经转机地",
+        "procedure": "不能在中途国家出入境，须核具体过境条件"
+      },
+      "sources": [
+        {
+          "url": "https://www.anzen.mofa.go.jp/anzen_info/pdf/public_002.html",
+          "publisher": "日本外务省海外安全信息",
+          "tier": "S1",
+          "excerpt": "日本外务省海外安全说明区分经转机地回国和进入转机地国家，返国渡航书只供返回日本。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r239.policies_safety.kr-photo",
+      "domain": "policies_safety",
+      "subtopic": "护照申请",
+      "tags": [
+        "护照申请",
+        "韩国驻华大使馆护照申请人",
+        "证件照片"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "韩国驻华大使馆申领护照要自备照片",
+      "title_en": "Photo requirements at the Korean embassy in Beijing",
+      "summary_zh": "韩国驻华大使馆护照材料清单说明，申请表可在馆内领取，但领事办事厅不能拍护照照片。一般申请须本人到场。",
+      "summary_en": "The Korean embassy in Beijing provides application forms but cannot take passport photos in the consular office. Applicants generally attend in person.",
+      "applicability": {
+        "who": "韩国驻华大使馆护照申请人",
+        "when": "韩国驻华大使馆申领护照要自备照片",
+        "conditions": [
+          "韩国驻华大使馆护照材料清单说明，申请表可在馆内领取，但领事办事厅不能拍护照照片。一般申请须本人到场。"
+        ],
+        "limitations": [
+          "限北京使馆一般清单，未成年人和紧急证件另核，不能据此承诺当日办结。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前准备一张合规护照照，遇遗失或紧急情况另向馆方核实材料。",
+        "「我丢了护照，除照片外还要带什么？」"
+      ],
+      "actionable_steps_en": [
+        "Bring one compliant passport photo and confirm additional requirements for a loss or emergency.",
+        "“I lost my passport. What else should I bring besides the photo?”"
+      ],
+      "pitfalls_or_warnings": [
+        "限北京使馆一般清单，未成年人和紧急证件另核，不能据此承诺当日办结。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "馆内可取申请表",
+        "procedure": "办事厅不能拍护照照片，应预备一张"
+      },
+      "sources": [
+        {
+          "url": "https://overseas.mofa.go.kr/cn-ko/brd/m_1254/view.do?seq=1061739",
+          "publisher": "韩国驻华大使馆",
+          "tier": "S1",
+          "excerpt": "2026年6月29日更新的护照材料清单要求本人到场，表格现场有备，领事部办事厅不能拍护照照片。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r239.policies_safety.kr-recognition",
+      "domain": "policies_safety",
+      "subtopic": "证件认可",
+      "tags": [
+        "证件认可",
+        "韩国非电子证件持有人",
+        "旅行证明书"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "韩国紧急护照与旅行证明书的各国认可查询",
+      "title_en": "Checking recognition of Korean emergency documents",
+      "summary_zh": "韩国驻上海总领事馆建议先查目的地对非电子紧急护照和旅行证明书的认可及入境限制。",
+      "summary_en": "The Korean consulate in Shanghai advises checking recognition and entry restrictions for non-electronic emergency passports and travel certificates.",
+      "applicability": {
+        "who": "韩国非电子证件持有人",
+        "when": "韩国紧急护照与旅行证明书的各国认可查询",
+        "conditions": [
+          "韩国驻上海总领事馆建议先查目的地对非电子紧急护照和旅行证明书的认可及入境限制。"
+        ],
+        "limitations": [
+          "国别信息会更新，不能凭一种证件的认可推断另一种或保证承运。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在韩国外交部护照指南的“紧急护照／旅行证明书”栏目查各国认可情况，再向相关机构确认实际路线。",
+        "「我持韩国旅行证明书，这个目的地接受吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the country list under emergency passports and travel certificates in Korea’s passport guide, then confirm your route with the relevant authorities.",
+        "“Does this destination accept a Korean travel certificate?”"
+      ],
+      "pitfalls_or_warnings": [
+        "国别信息会更新，不能凭一种证件的认可推断另一种或保证承运。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "区分紧急护照和旅行证明书",
+        "procedure": "查韩国外交部护照指南的各国认可与入境限制并另核现实路线"
+      },
+      "sources": [
+        {
+          "url": "https://overseas.mofa.go.kr/cn-shanghai-ko/brd/m_516/view.do?page=1&seq=1341889",
+          "publisher": "韩国驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "韩国驻上海总领事馆提醒在外交部护照指南查非电子紧急护照与旅行证明书的各国认可和限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r240.policies_safety.au-chengdu-night",
+      "domain": "policies_safety",
+      "subtopic": "领事值班",
+      "tags": [
+        "领事值班",
+        "澳大利亚公民在成都领区",
+        "堪培拉应急中心"
+      ],
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "kunming",
+        "guiyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳大利亚驻成都总领事馆夜间紧急转接",
+      "title_en": "After-hours emergency support in Australia’s Chengdu consular district",
+      "summary_zh": "澳大利亚驻成都总领事馆覆盖四川、云南、贵州和重庆。非办公时间遇紧急情况，可拨该馆总机按提示转至堪培拉全天领事应急中心。",
+      "summary_en": "Australia’s Chengdu consular district covers Sichuan, Yunnan, Guizhou and Chongqing. In an emergency outside office hours, call the consulate switchboard and follow the prompts to the 24-hour Consular Emergency Centre in Canberra.",
+      "applicability": {
+        "who": "澳大利亚公民在成都领区",
+        "when": "澳大利亚驻成都总领事馆夜间紧急转接",
+        "conditions": [
+          "澳大利亚驻成都总领事馆覆盖四川、云南、贵州和重庆。非办公时间遇紧急情况，可拨该馆总机按提示转至堪培拉全天领事应急中心。"
+        ],
+        "limitations": [
+          "电话转接不代表领馆窗口夜间开放或可立即签发证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "有即时危险先求助当地紧急服务，再说明事发地点和所需援助。",
+        "「我在云南遇到紧急情况，请帮我联系领事应急中心。」"
+      ],
+      "actionable_steps_en": [
+        "For immediate danger, contact local emergency services first. Explain your location and what help you need.",
+        "“I’m in Yunnan and need urgent consular help. Can you connect me to the emergency centre?”"
+      ],
+      "pitfalls_or_warnings": [
+        "电话转接不代表领馆窗口夜间开放或可立即签发证件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "云南属成都总领馆领区",
+        "procedure": "夜间紧急情况拨总机按提示转堪培拉全天应急中心，不等于窗口营业"
+      },
+      "sources": [
+        {
+          "url": "https://chengdu.china.embassy.gov.au/cxdu/consularassistance.html",
+          "publisher": "澳大利亚驻成都总领事馆",
+          "tier": "S1",
+          "excerpt": "成都总领馆领区涵盖四川、云南、贵州和重庆，非办公时间紧急电话转至堪培拉全天领事应急中心。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r240.policies_safety.nz-money",
+      "domain": "policies_safety",
+      "subtopic": "旅费困难",
+      "tags": [
+        "旅费困难",
+        "在华新西兰公民",
+        "非紧急咨询"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新西兰旅客夜间缺旅费能向领馆求助什么",
+      "title_en": "New Zealand consular help when travel funds run out",
+      "summary_zh": "新西兰 SafeTravel 指引说明，领事人员可协助联系亲友求助，不能直接支付酒店或交通费用。非紧急问题按新西兰办公时间致电，或联系当地使馆。",
+      "summary_en": "New Zealand’s SafeTravel guidance says consular staff can help you contact family or friends but cannot pay your hotel or transport bills. For routine requests, call during New Zealand business hours or contact the local embassy.",
+      "applicability": {
+        "who": "在华新西兰公民",
+        "when": "新西兰旅客夜间缺旅费能向领馆求助什么",
+        "conditions": [
+          "新西兰 SafeTravel 指引说明，领事人员可协助联系亲友求助，不能直接支付酒店或交通费用。非紧急问题按新西兰办公时间致电，或联系当地使馆。"
+        ],
+        "limitations": [
+          "特殊情形贷款另有严格条件，普通旅费不足不应假定能取得贷款或夜间付款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先联系亲友，联系不上时说明遇到的困难，询问领事人员可提供的协助。",
+        "「我的旅费不够，能帮我联系家人吗？」"
+      ],
+      "actionable_steps_en": [
+        "Try your contacts first. If you cannot reach them, ask what help the consular team can offer.",
+        "“I’m short of money. Could you help me contact my family?”"
+      ],
+      "pitfalls_or_warnings": [
+        "特殊情形贷款另有严格条件，普通旅费不足不应假定能取得贷款或夜间付款。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "可协助联系亲友但不能直接付酒店费用",
+        "procedure": "普通咨询按办公时段或联系当地使馆，不承诺贷款"
+      },
+      "sources": [
+        {
+          "url": "https://www.safetravel.govt.nz/contact-us",
+          "publisher": "新西兰外交贸易部 SafeTravel",
+          "tier": "S1",
+          "excerpt": "非紧急来电建议在新西兰办公时间拨打或联系当地使馆，非紧急问题可发邮件。"
+        },
+        {
+          "url": "https://www.safetravel.govt.nz/while-you-re-away/when-things-go-wrong/you-have-run-out-of-money",
+          "publisher": "新西兰外交贸易部 SafeTravel",
+          "tier": "S1",
+          "excerpt": "领事人员可帮助联系亲友，但不能直接支付住宿、交通等费用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r241.policies_safety.my-gz-direct",
+      "domain": "policies_safety",
+      "subtopic": "返程限制",
+      "tags": [
+        "返程限制",
+        "马来西亚紧急证明书持有人",
+        "单程返国"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "马来西亚广州紧急证明书不能经第三国转机",
+      "title_en": "No third-country transit on Malaysia’s Guangzhou emergency certificate",
+      "summary_zh": "马来西亚驻广州总领馆说明，紧急证明书只用于中国内地至马来西亚单程，不能在其他国家转机。",
+      "summary_en": "Malaysia’s Guangzhou consulate limits its emergency certificate to a single trip from mainland China to Malaysia. Transit in another country is not allowed.",
+      "applicability": {
+        "who": "马来西亚紧急证明书持有人",
+        "when": "马来西亚广州紧急证明书不能经第三国转机",
+        "conditions": [
+          "马来西亚驻广州总领馆说明，紧急证明书只用于中国内地至马来西亚单程，不能在其他国家转机。"
+        ],
+        "limitations": [
+          "仅限该馆紧急证明书，不能推断其他证件、港澳中转或承运。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实不经第三国的路线，并向中国出入境管理部门办理出境许可。",
+        "「这条航线要在第三国转机，能否改成直达马来西亚？」"
+      ],
+      "actionable_steps_en": [
+        "Check a route without third-country transit and obtain the Chinese exit permit before departure.",
+        "“This route includes a third country. Can I change to a direct flight to Malaysia?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限该馆紧急证明书，不能推断其他证件、港澳中转或承运。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "紧急证明书仅供内地至马来西亚单程，不能经第三国转机",
+        "procedure": "改核不经第三国的路线并在出发前取得出境许可"
+      },
+      "sources": [
+        {
+          "url": "https://www.kln.gov.my/web/chn_guangzhou/post/application-for-emergency-certificate",
+          "publisher": "马来西亚驻广州总领事馆",
+          "tier": "S1",
+          "excerpt": "马来西亚驻广州总领馆载明紧急证明书仅限内地至马来西亚单程，不得经其他国家转机，出发前须取得出境许可。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r241.policies_safety.my-gz-report",
+      "domain": "policies_safety",
+      "subtopic": "报失材料",
+      "tags": [
+        "报失材料",
+        "马来西亚公民在广州补证",
+        "紧急证明书"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "马来西亚驻广州总领馆遗失护照的英译及面谈",
+      "title_en": "Report translation and interview for a Malaysian emergency certificate",
+      "summary_zh": "马来西亚驻广州总领馆要求在内地遗失护照的旅客就近报案，请当地机关或公证人把警方报告译成英文。",
+      "summary_en": "Malaysia’s Guangzhou consulate asks travellers who lost a passport in mainland China to report it locally and obtain an English translation from a local authority or notary.",
+      "applicability": {
+        "who": "马来西亚公民在广州补证",
+        "when": "马来西亚驻广州总领馆遗失护照的英译及面谈",
+        "conditions": [
+          "马来西亚驻广州总领馆要求在内地遗失护照的旅客就近报案，请当地机关或公证人把警方报告译成英文。"
+        ],
+        "limitations": [
+          "限该馆遗失护照情形，不能以自译替代，也不保证办结时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本人到馆填写遗失问卷并接受领事面谈，按要求复印领事部门提供的文件，再向签证部门提交原件和复印件。",
+        "「我有中文报案材料，英译和面谈要如何办理？」"
+      ],
+      "actionable_steps_en": [
+        "Attend in person, complete the loss questionnaire and meet consular staff. Copy their documents before submitting originals and copies to the visa section.",
+        "“How do I arrange the translation and interview for my Chinese police report?”"
+      ],
+      "pitfalls_or_warnings": [
+        "限该馆遗失护照情形，不能以自译替代，也不保证办结时间。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "需当地机关或公证人英文翻译警方报告",
+        "procedure": "填写遗失问卷并先接受领事面谈，再向签证部门交原件和复印件"
+      },
+      "sources": [
+        {
+          "url": "https://www.kln.gov.my/web/chn_guangzhou/post/application-for-emergency-certificate",
+          "publisher": "马来西亚驻广州总领事馆",
+          "tier": "S1",
+          "excerpt": "广州总领馆遗失护照指引要求警方报告英译、问卷、领事面谈及提交原件复印件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r241.policies_safety.sg-doi-route",
+      "domain": "policies_safety",
+      "subtopic": "紧急返程",
+      "tags": [
+        "紧急返程",
+        "新加坡公民在华遗失护照",
+        "身份文件 DOI"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新加坡驻广州总领馆紧急返新身份文件的用途",
+      "title_en": "Singapore’s Document of Identity for urgent return from China",
+      "summary_zh": "新加坡驻广州总领馆说明，紧急返新的身份文件可用 Singpass 在线申请，现场申请需报失证明和两张护照照片。该文件仅用于返回新加坡，抵达后交回。",
+      "summary_en": "Singapore’s Guangzhou consulate lists online application via Singpass or in-person filing with a loss report and two passport photos. The Document of Identity is for returning to Singapore and must be surrendered on arrival.",
+      "applicability": {
+        "who": "新加坡公民在华遗失护照",
+        "when": "新加坡驻广州总领馆紧急返新身份文件的用途",
+        "conditions": [
+          "新加坡驻广州总领馆说明，紧急返新的身份文件可用 Singpass 在线申请，现场申请需报失证明和两张护照照片。该文件仅用于返回新加坡，抵达后交回。"
+        ],
+        "limitations": [
+          "不能用作第三国旅行证件，不能承诺出境或中转认可。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "领到文件后按领馆指引向当地出入境管理部门更新证件信息并申请出境许可。",
+        "「我需要紧急返新，现场申请要带哪些材料？」"
+      ],
+      "actionable_steps_en": [
+        "After collection, update your document details with local exit-entry authorities and apply for an exit permit.",
+        "“What do I need for an in-person application to return to Singapore?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能用作第三国旅行证件，不能承诺出境或中转认可。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "可申请身份文件用于返新并在抵达后交回",
+        "procedure": "领证后向当地出入境管理部门更新信息并申请出境许可"
+      },
+      "sources": [
+        {
+          "url": "https://guangzhou.mfa.gov.sg/consular-services/replacement-of-a-lost-singapore-passport/",
+          "publisher": "新加坡驻广州总领事馆",
+          "tier": "S1",
+          "excerpt": "广州总领馆列紧急返新身份文件在线或现场申请方法及返新交回要求，不得用作第三国旅行证件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r242.policies_safety.es-booking",
+      "domain": "policies_safety",
+      "subtopic": "预约方式",
+      "tags": [
+        "预约方式",
+        "西班牙驻北京总领事馆访客",
+        "预约邮件"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西班牙驻北京总领馆普通预约邮件写什么",
+      "title_en": "Booking a routine appointment with Spain’s Beijing consulate",
+      "summary_zh": "西班牙驻北京总领事馆要求公众服务提前预约。通过馆方公布的邮箱提出请求，写明要办的业务、全名以及希望的日期和时间。",
+      "summary_en": "Spain’s consulate in Beijing requires appointments for public services. Email the address on its contact page with the service requested, full name and preferred dates and times.",
+      "applicability": {
+        "who": "西班牙驻北京总领事馆访客",
+        "when": "西班牙驻北京总领馆普通预约邮件写什么",
+        "conditions": [
+          "西班牙驻北京总领事馆要求公众服务提前预约。通过馆方公布的邮箱提出请求，写明要办的业务、全名以及希望的日期和时间。"
+        ],
+        "limitations": [
+          "仅限普通预约，邮件发出不等于预约成功或紧急受理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看馆方休息日并等待预约确认。",
+        "「请问我的预约是否已确认？需要带哪些材料？」"
+      ],
+      "actionable_steps_en": [
+        "Check closures and wait for the appointment confirmation.",
+        "“Has my appointment been confirmed? What should I bring?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限普通预约，邮件发出不等于预约成功或紧急受理。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "通过总领馆公布的邮箱预约",
+        "procedure": "写明事项、全名、期望日期和时间，等待确认"
+      },
+      "sources": [
+        {
+          "url": "https://exteriores.gob.es/Consulados/pekin/es/Consulado/Paginas/Horario%2C-Localizacion-y-Contacto.aspx",
+          "publisher": "西班牙驻北京总领事馆",
+          "tier": "S1",
+          "excerpt": "总领馆办公和联系页要求提前通过邮件预约，写明事项、全名、希望的日期及时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r242.policies_safety.es-duplicate",
+      "domain": "policies_safety",
+      "subtopic": "护照补发",
+      "tags": [
+        "护照补发",
+        "在北京遗失护照的西班牙公民",
+        "补发有效期"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西班牙北京补发护照的有效期与申报",
+      "title_en": "Validity of a replacement Spanish passport in Beijing",
+      "summary_zh": "西班牙驻北京总领馆说明，遗失或被盗后补发的护照通常沿用原到期日，原证剩余不足12个月时有例外。",
+      "summary_en": "Spain’s Beijing consulate says a replacement normally keeps the original expiry date, with an exception if less than 12 months remained.",
+      "applicability": {
+        "who": "在北京遗失护照的西班牙公民",
+        "when": "西班牙北京补发护照的有效期与申报",
+        "conditions": [
+          "西班牙驻北京总领馆说明，遗失或被盗后补发的护照通常沿用原到期日，原证剩余不足12个月时有例外。"
+        ],
+        "limitations": [
+          "不足12个月的例外不代表必获特定年限，未成年人另核材料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在领馆完成遗失或被盗申报，备好两张近期白底照片和现金费用，核实补发的有效期。",
+        "「原护照快到期了，补发本的有效期如何确定？」"
+      ],
+      "actionable_steps_en": [
+        "Make the loss or theft declaration at the consulate. Prepare two recent white-background photos and cash for the fee, and check the new expiry date.",
+        "“My old passport was about to expire. How long will the replacement be valid?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不足12个月的例外不代表必获特定年限，未成年人另核材料。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "补发通常沿用原到期日，剩余不足12个月有例外",
+        "procedure": "须在领馆申报遗失，实际有效期由领馆确认"
+      },
+      "sources": [
+        {
+          "url": "https://www.exteriores.gob.es/Consulados/pekin/es/ServiciosConsulares/Paginas/index.aspx?scca=Pasaportes+y+otros+documentos&scco=China&scd=225&scs=Pasaportes+-+Sustracci%C3%B3n+o+p%C3%A9rdida",
+          "publisher": "西班牙驻北京总领事馆",
+          "tier": "S1",
+          "excerpt": "遗失或被盗页面说明补发本有效期通常受原证限制，原证剩余不足12个月为例外，另列领馆申报及现金缴费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r243.policies_safety.it-return-doc",
+      "domain": "policies_safety",
+      "subtopic": "证件交回",
+      "tags": [
+        "证件交回",
+        "在北京获发欧盟紧急旅行证件的意大利公民",
+        "EU ETD"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "意大利北京签发的欧盟紧急旅行证件到达后交给谁",
+      "title_en": "Returning an EU emergency travel document issued in Beijing",
+      "summary_zh": "意大利驻北京使馆说明，欧盟紧急旅行证件抵达目的地后须交回，即使仍在有效期内。到意大利时交边境警察或其他警察机构。",
+      "summary_en": "Italy’s Beijing embassy says to surrender an EU emergency travel document on arrival even if it remains valid. In Italy, hand it to border police or another police office.",
+      "applicability": {
+        "who": "在北京获发欧盟紧急旅行证件的意大利公民",
+        "when": "意大利北京签发的欧盟紧急旅行证件到达后交给谁",
+        "conditions": [
+          "意大利驻北京使馆说明，欧盟紧急旅行证件抵达目的地后须交回，即使仍在有效期内。到意大利时交边境警察或其他警察机构。"
+        ],
+        "limitations": [
+          "仅指意大利领事机构签发的新版欧盟紧急旅行证件，不能推断其他目的地资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如获准前往意大利以外的目的地，向目的地有管辖权的意大利领事机构交回。",
+        "「我已经到达目的地，应该向哪里交回这份证件？」"
+      ],
+      "actionable_steps_en": [
+        "For an authorised destination outside Italy, return it to the Italian consular office responsible for that area.",
+        "“Where should I surrender this document now that I have arrived?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅指意大利领事机构签发的新版欧盟紧急旅行证件，不能推断其他目的地资格。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "到达后即使有效期未满也要交回",
+        "procedure": "到意大利交边境警察或其他警察机构"
+      },
+      "sources": [
+        {
+          "url": "https://ambpechino.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-italiano/emergency-travel-documents-etd/",
+          "publisher": "意大利驻华大使馆",
+          "tier": "S1",
+          "excerpt": "北京使馆说明新版欧盟紧急旅行证件到达目的地后须交回，非意大利目的地交当地主管领事机构。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r243.policies_safety.nl-minor-consent",
+      "domain": "policies_safety",
+      "subtopic": "未成年申请",
+      "tags": [
+        "未成年申请",
+        "在华荷兰未成年旅客",
+        "监护同意"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荷兰未成年旅客在中国申请紧急证件的监护同意",
+      "title_en": "Dutch emergency documents for minors travelling in China",
+      "summary_zh": "未满18岁的荷兰旅客在中国申请紧急旅行证件，需父母或监护人同意和各自的护照或身份证复印件。父母或监护人在荷兰时，同意书扫描件即可，监护人不必到场。",
+      "summary_en": "Dutch applicants under 18 in China need parental or guardian consent and copies of each parent’s or guardian’s passport or ID card. If the adults are in the Netherlands, a scan of the consent form suffices and they need not attend.",
+      "applicability": {
+        "who": "在华荷兰未成年旅客",
+        "when": "荷兰未成年旅客在中国申请紧急证件的监护同意",
+        "conditions": [
+          "未满18岁的荷兰旅客在中国申请紧急旅行证件，需父母或监护人同意和各自的护照或身份证复印件。父母或监护人在荷兰时，同意书扫描件即可，监护人不必到场。"
+        ],
+        "limitations": [
+          "扫描件例外仅限父母或监护人在荷兰，不能代替申请人本人到场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按荷兰驻华使领馆要求提交材料，申请人本人按通知到场。",
+        "「父母都在荷兰，我可以带扫描的同意书独自递交吗？」"
+      ],
+      "actionable_steps_en": [
+        "Follow the Dutch mission’s instructions and attend the appointment in person.",
+        "“My parents are in the Netherlands. Can I attend alone with a scan of their consent form?”"
+      ],
+      "pitfalls_or_warnings": [
+        "扫描件例外仅限父母或监护人在荷兰，不能代替申请人本人到场。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "需要父母或监护人同意及各自身份证件复印件",
+        "procedure": "人在荷兰可用扫描同意书且无需到场，申请人须亲自递交"
+      },
+      "sources": [
+        {
+          "url": "https://www.netherlandsworldwide.nl/passport-id-card/emergency-document/apply-china",
+          "publisher": "荷兰外交部 NetherlandsWorldwide",
+          "tier": "S1",
+          "excerpt": "在华紧急文件指引要求未满18岁有父母或监护人同意及各自证件复印件，监护人在荷兰时可用扫描同意书。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r243.policies_safety.nl-type",
+      "domain": "policies_safety",
+      "subtopic": "证件类型",
+      "tags": [
+        "证件类型",
+        "荷兰在华紧急证件申请人",
+        "临时旅行证"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荷兰在华紧急旅行证件由谁决定类型",
+      "title_en": "Who chooses the Dutch emergency travel document in China?",
+      "summary_zh": "荷兰驻华使领馆按实际行程和出行时间决定签发临时旅行证或护照，申请人不能自行指定。",
+      "summary_en": "Dutch missions in China decide between a laissez-passer and a passport based on your itinerary and travel date. Applicants cannot choose the document themselves.",
+      "applicability": {
+        "who": "荷兰在华紧急证件申请人",
+        "when": "荷兰在华紧急旅行证件由谁决定类型",
+        "conditions": [
+          "荷兰驻华使领馆按实际行程和出行时间决定签发临时旅行证或护照，申请人不能自行指定。"
+        ],
+        "limitations": [
+          "不承诺签发、出境签证办理时长或经停国认可。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提交准确行程，按馆方通知本人到场。领到紧急证件后再向中国主管机关申请出境签证。",
+        "「我的行程有转机，需要哪种紧急证件？」"
+      ],
+      "actionable_steps_en": [
+        "Provide your exact itinerary and attend in person. Apply to the Chinese authorities for an exit visa after receiving the document.",
+        "“My journey includes a connection. Which emergency document do I need?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺签发、出境签证办理时长或经停国认可。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "由使领馆按行程和出行时间决定证件类型",
+        "procedure": "本人递交，拿到证件后才申请出境签证"
+      },
+      "sources": [
+        {
+          "url": "https://www.netherlandsworldwide.nl/passport-id-card/emergency-document/apply-china",
+          "publisher": "荷兰外交部 NetherlandsWorldwide",
+          "tier": "S1",
+          "excerpt": "荷兰对华紧急证件页写明使领馆按行程和出行时间决定证件类型，需本人递交。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r244.policies_safety.arg-shanghai-guard",
+      "domain": "policies_safety",
+      "subtopic": "领区求助",
+      "tags": [
+        "领区求助",
+        "阿根廷公民在沪苏浙皖",
+        "值班手机"
+      ],
+      "cities": [
+        "shanghai",
+        "hangzhou",
+        "nanjing",
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阿根廷公民在浙江或安徽如何找领事值班",
+      "title_en": "Argentine consular duty contact in eastern China",
+      "summary_zh": "阿根廷驻上海总领事馆领区包括上海、江苏、浙江和安徽。该馆联系页单列值班手机，一般领事咨询另有西班牙语和普通话渠道。",
+      "summary_en": "Argentina’s Shanghai consulate covers Shanghai, Jiangsu, Zhejiang and Anhui. Its contact page lists a duty mobile separately from routine Spanish and Mandarin enquiry channels.",
+      "applicability": {
+        "who": "阿根廷公民在沪苏浙皖",
+        "when": "阿根廷公民在浙江或安徽如何找领事值班",
+        "conditions": [
+          "阿根廷驻上海总领事馆领区包括上海、江苏、浙江和安徽。该馆联系页单列值班手机，一般领事咨询另有西班牙语和普通话渠道。"
+        ],
+        "limitations": [
+          "未公布值班手机的具体时段或受理所有业务的承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "遇紧急情况先联系当地紧急服务，再按官网值班栏求助并说明所在城市。",
+        "「我在浙江遇到紧急情况，请帮我联系阿根廷领事值班人员。」"
+      ],
+      "actionable_steps_en": [
+        "For an emergency, contact local emergency services first. Then use the listed duty contact and give your city.",
+        "“I’m in Zhejiang and need urgent assistance from the Argentine duty officer. Can you help me contact them?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未公布值班手机的具体时段或受理所有业务的承诺。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "浙江属于阿根廷驻上海总领馆领区",
+        "procedure": "联系页有值班手机，与普通咨询渠道分列"
+      },
+      "sources": [
+        {
+          "url": "https://cshan.cancilleria.gob.ar/es/contacto-sede",
+          "publisher": "阿根廷驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "驻上海馆列值班手机与沪苏浙皖领区。"
+        },
+        {
+          "url": "https://cshan.cancilleria.gob.ar/en/contact-details-and-consular-jurisdiction",
+          "publisher": "阿根廷驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "2026年10月联系方式页分列西语、普通话咨询渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r244.policies_safety.chile-east",
+      "domain": "policies_safety",
+      "subtopic": "领区选择",
+      "tags": [
+        "领区选择",
+        "智利公民在华旅行",
+        "智利驻上海总领馆"
+      ],
+      "cities": [
+        "shanghai",
+        "hangzhou",
+        "nanjing",
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "智利旅客赴安徽或江苏如何核对领区",
+      "title_en": "Checking Chilean consular jurisdiction in Anhui or Jiangsu",
+      "summary_zh": "智利驻上海总领馆的领区包括上海、江苏、浙江和安徽。智利在华使馆另列广州、香港和成都等总领馆。",
+      "summary_en": "Chile’s Shanghai consulate covers Shanghai, Jiangsu, Zhejiang and Anhui. The embassy’s directory separately lists Guangzhou, Hong Kong and Chengdu.",
+      "applicability": {
+        "who": "智利公民在华旅行",
+        "when": "智利旅客赴安徽或江苏如何核对领区",
+        "conditions": [
+          "智利驻上海总领馆的领区包括上海、江苏、浙江和安徽。智利在华使馆另列广州、香港和成都等总领馆。"
+        ],
+        "limitations": [
+          "领区名录未说明紧急值班时间或具体办证权限，不能外推至其他省份。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "以遇事所在地核对领区，跨省后先向相应领馆核实联系渠道。",
+        "「我目前在安徽，应该向智利驻上海总领馆咨询吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the district for your current location and confirm the right contact after crossing provincial boundaries.",
+        "“I’m in Anhui. Is Chile’s Shanghai consulate the right office?”"
+      ],
+      "pitfalls_or_warnings": [
+        "领区名录未说明紧急值班时间或具体办证权限，不能外推至其他省份。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "江苏和安徽均属智利驻上海总领馆",
+        "procedure": "按所在地核领区，另核具体服务联系方式"
+      },
+      "sources": [
+        {
+          "url": "https://www.chile.gob.cl/shanghai/sobre-el-consulado/donde-estamos/circunscripcion/circunscripcion",
+          "publisher": "智利驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "智利驻上海馆领区列上海、江苏、浙江和安徽。"
+        },
+        {
+          "url": "https://www.chile.gob.cl/en/china/sobre-la-embajada/consulados-de-chile-en-china/consulados-de-chile-en-china",
+          "publisher": "智利驻华大使馆",
+          "tier": "S1",
+          "excerpt": "智利在华领事机构清单分列上海、广州、香港和成都。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

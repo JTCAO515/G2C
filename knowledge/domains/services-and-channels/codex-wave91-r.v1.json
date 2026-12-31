@@ -1,0 +1,520 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave91-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r92.services_channels.simola-road",
+      "domain": "services_channels",
+      "subtopic": "自驾问路",
+      "tags": [
+        "自驾问路",
+        "前往司莫拉的游客",
+        "司莫拉游客集散中心",
+        "茶博园"
+      ],
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲司莫拉从机场路走哪条支路",
+      "title_en": "Driving to Simola from Airport Road",
+      "summary_zh": "清水镇2025年6月建议旅游车辆从机场路茶博园门口转入新路，直达司莫拉游客服务中心。旧线经四合完小和新墙湖东村寨，弯多、会车难。",
+      "summary_en": "In June 2025 Qingshui recommended the new road from the Tea Expo Park entrance on Airport Road to the Simola visitor center. The old route via Sihe Primary School and Xinqiang Hudong village has tight bends and little room to pass.",
+      "applicability": {
+        "who": "前往司莫拉的游客",
+        "when": "腾冲司莫拉从机场路走哪条支路",
+        "conditions": [
+          "清水镇2025年6月建议旅游车辆从机场路茶博园门口转入新路，直达司莫拉游客服务中心。旧线经四合完小和新墙湖东村寨，弯多、会车难。"
+        ],
+        "limitations": [
+          "原文是通行建议，未宣布旧路封闭或提供公交班次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "让司机核对茶博园入口和当天路况。",
+        "「师傅，去司莫拉能走茶博园门口那条新路吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the driver to check the turn and current road conditions.",
+        "“Can we take the new road by the Tea Expo Park entrance to Simola?”"
+      ],
+      "pitfalls_or_warnings": [
+        "原文是通行建议，未宣布旧路封闭或提供公交班次。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "从机场路茶博园门口走新路",
+        "procedure": "旧路经四合完小和新墙湖东村寨，弯多难会车"
+      },
+      "sources": [
+        {
+          "url": "https://www.tengchong.gov.cn/info/9683/5679173.htm",
+          "publisher": "腾冲市清水镇人民政府",
+          "tier": "S1",
+          "excerpt": "清水镇建议从机场路茶博园门口走新路，旧线绕四合完小和新墙湖东村寨。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r92.services_channels.heshun-protection",
+      "domain": "services_channels",
+      "subtopic": "古镇保护投诉",
+      "tags": [
+        "古镇保护投诉",
+        "和顺古镇游客",
+        "和顺古镇保护管理局",
+        "景区出口"
+      ],
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "腾冲和顺古镇保护问题找哪个办公室",
+      "title_en": "Where to report a conservation issue in Heshun",
+      "summary_zh": "和顺古镇保护管理局在和顺镇景区出口办公，受理职责范围内的违法违规投诉举报。办公室电话0875-5130836，公布时段为工作日8:30至11:30、14:30至17:30。",
+      "summary_en": "The Heshun Ancient Town protection bureau works at the scenic area exit and takes reports within its remit. The office number is 0875-5130836. Listed hours are 08:30–11:30 and 14:30–17:30 on working days.",
+      "applicability": {
+        "who": "和顺古镇游客",
+        "when": "腾冲和顺古镇保护问题找哪个办公室",
+        "conditions": [
+          "和顺古镇保护管理局在和顺镇景区出口办公，受理职责范围内的违法违规投诉举报。办公室电话0875-5130836，公布时段为工作日8:30至11:30、14:30至17:30。"
+        ],
+        "limitations": [
+          "机构办公时间不等于景区开放时间，未确认票务或外语受理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先描述问题地点和经过，问是否属该局管辖。",
+        "「我想反映古镇保护问题，应该找哪个股室？」"
+      ],
+      "actionable_steps_en": [
+        "Describe the location and issue and check jurisdiction first.",
+        "“Which team handles reports about conservation in the old town?”"
+      ],
+      "pitfalls_or_warnings": [
+        "机构办公时间不等于景区开放时间，未确认票务或外语受理。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "办公地点在和顺镇景区出口",
+        "procedure": "工作日14:30起办公，职责范围内可受理举报"
+      },
+      "sources": [
+        {
+          "url": "https://tengchong.gov.cn/bmgk/tcshsgzbhglj/fdzdgknr/jggk.htm",
+          "publisher": "腾冲市和顺古镇保护管理局",
+          "tier": "S1",
+          "excerpt": "机构概况列明办公地点、工作日时段和权限内投诉举报职责。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r92.services_channels.weizhou-help",
+      "domain": "services_channels",
+      "subtopic": "岛上警务求助",
+      "tags": [
+        "岛上警务求助",
+        "涠洲岛游客",
+        "西角客运码头",
+        "南湾鳄鱼山"
+      ],
+      "cities": [
+        "beihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "涠洲岛登岸和景区现场求助",
+      "title_en": "Finding police help on Weizhou Island",
+      "summary_zh": "2026年12月的警务报道介绍，西角客运码头集中上下船时有警员疏导、帮扶老人儿童并答疑。南湾鳄鱼山景区和南湾海洋运动公园设有景区警务站。",
+      "summary_en": "A December 2026 police report describes officers assisting older people and children at Xijiao passenger pier during boarding and disembarkation. It lists police posts at Nanwan Crocodile Hill and Nanwan Marine Sports Park.",
+      "applicability": {
+        "who": "涠洲岛游客",
+        "when": "涠洲岛登岸和景区现场求助",
+        "conditions": [
+          "2026年12月的警务报道介绍，西角客运码头集中上下船时有警员疏导、帮扶老人儿童并答疑。南湾鳄鱼山景区和南湾海洋运动公园设有景区警务站。"
+        ],
+        "limitations": [
+          "未公布固定驻点时段、外语和专门无障碍接送服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在码头找值勤人员，进景区后可向工作人员问警务站位置。",
+        "「老人需要帮忙，能带我找一下值勤民警吗？」"
+      ],
+      "actionable_steps_en": [
+        "Look for officers on duty at the pier or ask park staff for the police post.",
+        "“Could you help me find an officer? My elderly relative needs assistance.”"
+      ],
+      "pitfalls_or_warnings": [
+        "未公布固定驻点时段、外语和专门无障碍接送服务。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "西角码头集中上下船时可向在岗警员求助",
+        "procedure": "南湾鳄鱼山景区设有警务站"
+      },
+      "sources": [
+        {
+          "url": "https://www.chinapeace.gov.cn/chinapeace/c100056/2026-12/25/content_12867868.shtml",
+          "publisher": "中国长安网转载平安广西网",
+          "tier": "S1",
+          "excerpt": "2026年12月报道列出西角客运码头上下船时的协助和两处景区警务站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r92.services_channels.weizhou-dispute",
+      "domain": "services_channels",
+      "subtopic": "涉旅纠纷",
+      "tags": [
+        "涉旅纠纷",
+        "涠洲岛游客",
+        "涠洲派出所",
+        "景区警务站"
+      ],
+      "cities": [
+        "beihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "涠洲岛景区纠纷能否现场问调解",
+      "title_en": "Local mediation for visitor disputes on Weizhou Island",
+      "summary_zh": "涠洲派出所2026年12月介绍，简单涉旅纠纷可由当地网格就地协调，复杂纠纷可由景区警务站联合司法所等调解。",
+      "summary_en": "In December 2026 Weizhou police described local handling of simpler visitor disputes and joint mediation involving police posts and the local justice office for complex cases.",
+      "applicability": {
+        "who": "涠洲岛游客",
+        "when": "涠洲岛景区纠纷能否现场问调解",
+        "conditions": [
+          "涠洲派出所2026年12月介绍，简单涉旅纠纷可由当地网格就地协调，复杂纠纷可由景区警务站联合司法所等调解。"
+        ],
+        "limitations": [
+          "现场调解不保证退款，也不代替正式旅游投诉。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向景区警务站说明地点、争议对象和诉求，询问可否安排调解。",
+        "「我们在岛上发生了消费纠纷，能否帮忙联系调解人员？」"
+      ],
+      "actionable_steps_en": [
+        "Tell the police post where the dispute happened, who is involved and what you seek.",
+        "“Could you put us in touch with a mediator for a dispute on the island?”"
+      ],
+      "pitfalls_or_warnings": [
+        "现场调解不保证退款，也不代替正式旅游投诉。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "简单纠纷可在当地协调",
+        "procedure": "复杂纠纷可由景区警务站联合司法所等调解"
+      },
+      "sources": [
+        {
+          "url": "https://www.chinapeace.gov.cn/chinapeace/c100056/2026-12/25/content_12867868.shtml",
+          "publisher": "中国长安网转载平安广西网",
+          "tier": "S1",
+          "excerpt": "涠洲派出所介绍现场调解与复杂纠纷的联合调解机制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r92.services_channels.jingde-transfer",
+      "domain": "services_channels",
+      "subtopic": "铁路换乘",
+      "tags": [
+        "铁路换乘",
+        "从旌德站出发的旅客",
+        "谭家桥站",
+        "黄山南大门"
+      ],
+      "cities": [
+        "huangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "旌德高铁站去黄山南大门先核实换乘",
+      "title_en": "Check the transfer from Jingde station to Huangshan South Gate",
+      "summary_zh": "旌德县交通运输局2023年3月答复当时没有到黄山风景区南大门的直达班线，建议乘旅游专班公交到谭家桥站，再换乘景区班线。",
+      "summary_en": "Jingde transport officials reported in March 2023 that there was no direct route to Huangshan South Gate then. They suggested the tourist bus to Tanjiaqiao and a connecting scenic-area service.",
+      "applicability": {
+        "who": "从旌德站出发的旅客",
+        "when": "旌德高铁站去黄山南大门先核实换乘",
+        "conditions": [
+          "旌德县交通运输局2023年3月答复当时没有到黄山风景区南大门的直达班线，建议乘旅游专班公交到谭家桥站，再换乘景区班线。"
+        ],
+        "limitations": [
+          "历史答复仅作问路线索，现行班次和停靠点未核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在旌德站先核对今天有无直达车，再问两程能否衔接。",
+        "「今天到南大门要在谭家桥换车吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask at Jingde station whether a direct service now exists and check both legs.",
+        "“Do I need to change at Tanjiaqiao for South Gate today?”"
+      ],
+      "pitfalls_or_warnings": [
+        "历史答复仅作问路线索，现行班次和停靠点未核实。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "2023年答复当时无直达南门班线",
+        "procedure": "询问旅游专班公交至谭家桥站转乘景区班线"
+      },
+      "sources": [
+        {
+          "url": "https://www.ahjd.gov.cn/InKnowledgeBase/show/3024.html",
+          "publisher": "旌德县交通运输局",
+          "tier": "S1",
+          "excerpt": "旌德交通运输局2023年答复未开通南大门直达线，建议在谭家桥转乘。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r92.services_channels.ferry-id",
+      "domain": "services_channels",
+      "subtopic": "客船证件",
+      "tags": [
+        "客船证件",
+        "选乘实名制船班的旅客",
+        "北海涠洲岛",
+        "实名船票"
+      ],
+      "cities": [
+        "beihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北海去涠洲岛先确认船班实名查验",
+      "title_en": "ID checks on a Beihai–Weizhou ferry",
+      "summary_zh": "北海至涠洲岛购票前先向承运人确认所选船班的实名要求。适用水路实名制规定时，网上购票须填准确证件信息，取票和登船查验须带原件。有效护照在规定列举的证件中。",
+      "summary_en": "Check the identity rules for your Beihai–Weizhou sailing with the operator. Where the national named-ticket rules apply, enter accurate details online and bring the original ID for collection and boarding checks. A valid passport is listed.",
+      "applicability": {
+        "who": "选乘实名制船班的旅客",
+        "when": "北海去涠洲岛先确认船班实名查验",
+        "conditions": [
+          "北海至涠洲岛购票前先向承运人确认所选船班的实名要求。适用水路实名制规定时，网上购票须填准确证件信息，取票和登船查验须带原件。有效护照在规定列举的证件中。"
+        ],
+        "limitations": [
+          "国家规定按航线范围适用，未确认这一航线每班均适用或线上系统支持全部证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "让售票方核对姓名和证件号，携带购票所用原件及船票。",
+        "「这班船可以用护照购票和登船吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the name and ID number with the seller and bring the original document and ticket.",
+        "“Can I use this passport to buy a ticket and board this sailing?”"
+      ],
+      "pitfalls_or_warnings": [
+        "国家规定按航线范围适用，未确认这一航线每班均适用或线上系统支持全部证件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "实名查验时须出示船票和有效证件原件",
+        "procedure": "护照在列，订票信息须相符"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633460.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "第三、五、六和十七条限定实名制范围及证件原件要求。"
+        },
+        {
+          "url": "https://www.mot.gov.cn/xinwen/tupianxinwen/202602/t20260210_4200019.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "交通运输部报道北海至涠洲岛航线有客轮运营。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r92.services_channels.kaifeng-agent",
+      "domain": "services_channels",
+      "subtopic": "旅行社退费争议",
+      "tags": [
+        "旅行社退费争议",
+        "委托他人投诉的游客",
+        "开封旅行社",
+        "授权委托书"
+      ],
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "离开开封后委托朋友投诉旅行社",
+      "title_en": "Authorizing a friend to file a Kaifeng tour complaint",
+      "summary_zh": "开封旅行社退费争议可先向当地12345询问转办。按2026年3月15日起施行的办法，委托朋友投诉须向处理机构提交授权委托书，写明代理人姓名、委托事项、权限和期限。",
+      "summary_en": "For a Kaifeng tour refund dispute, ask local 12345 about referral. Under the rules effective March 15, 2026, submit written authorization naming your representative and specifying the matter, powers and duration.",
+      "applicability": {
+        "who": "委托他人投诉的游客",
+        "when": "离开开封后委托朋友投诉旅行社",
+        "conditions": [
+          "开封旅行社退费争议可先向当地12345询问转办。按2026年3月15日起施行的办法，委托朋友投诉须向处理机构提交授权委托书，写明代理人姓名、委托事项、权限和期限。"
+        ],
+        "limitations": [
+          "超过旅游合同履行期限届满之日九十日等情况不予受理。未确认跨境拨号或远程提交方式。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对旅行社住所、签约地或纠纷发生地，问相应机构如何提交授权书。",
+        "「我已经离开开封，委托书交给哪个部门？」"
+      ],
+      "actionable_steps_en": [
+        "Check the operator’s address, place of signing or dispute location and ask the relevant office how to file.",
+        "“I’ve left Kaifeng. Where should my friend submit the authorization?”"
+      ],
+      "pitfalls_or_warnings": [
+        "超过旅游合同履行期限届满之日九十日等情况不予受理。未确认跨境拨号或远程提交方式。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "向旅游投诉处理机构提交授权委托书",
+        "procedure": "写明代理人姓名、事项、权限和期限"
+      },
+      "sources": [
+        {
+          "url": "https://www.shunhequ.gov.cn/kfsshhzqwz/c00314/pc/content/content_1889222828089610240.html",
+          "publisher": "开封市顺河回族区政府",
+          "tier": "S1",
+          "excerpt": "开封文旅部门通报曾有旅行社取消合同退费纠纷及市12345转办投诉。"
+        },
+        {
+          "url": "https://zwfw.mct.gov.cn/flagship/zcfg/zcfgDetail?uuid=41",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "旅游投诉处理办法第五、十一、十二条规定管辖、受理排除和代理授权。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r92.services_channels.kaifeng-group",
+      "domain": "services_channels",
+      "subtopic": "共同投诉",
+      "tags": [
+        "共同投诉",
+        "同团游客",
+        "开封旅游投诉",
+        "代表人"
+      ],
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "在开封同团多人能否推选投诉代表",
+      "title_en": "Joint complaints by a tour group in Kaifeng",
+      "summary_zh": "同团四人以上因同一事由投诉同一经营者，按2026年3月15日起施行的办法属于共同投诉，可选一至三名代表。变更或放弃请求、和解须全体投诉人同意。",
+      "summary_en": "Under rules effective March 15, 2026, four or more travelers complaining about the same operator for the same reason may select one to three representatives. Changing or dropping a claim or settling requires everyone’s consent.",
+      "applicability": {
+        "who": "同团游客",
+        "when": "在开封同团多人能否推选投诉代表",
+        "conditions": [
+          "同团四人以上因同一事由投诉同一经营者，按2026年3月15日起施行的办法属于共同投诉，可选一至三名代表。变更或放弃请求、和解须全体投诉人同意。"
+        ],
+        "limitations": [
+          "须有直接利害关系、明确对象与具体请求，代表不能自行决定和解。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把经营者、共同争议和请求写清，向有管辖权的旅游投诉机构确认办理方式。",
+        "「我们想推选一名代表，如何提交共同投诉？」"
+      ],
+      "actionable_steps_en": [
+        "Identify the operator and shared claim and ask the competent tourism complaint office how to file.",
+        "“How do we submit a joint complaint with one representative?”"
+      ],
+      "pitfalls_or_warnings": [
+        "须有直接利害关系、明确对象与具体请求，代表不能自行决定和解。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "同一事由同一被投诉人四人以上可推选一至三人",
+        "procedure": "和解须全体投诉人同意"
+      },
+      "sources": [
+        {
+          "url": "https://www.shunhequ.gov.cn/kfsshhzqwz/c00314/pc/content/content_1889222828089610240.html",
+          "publisher": "开封市顺河回族区政府",
+          "tier": "S1",
+          "excerpt": "当地曾受理景区和旅行社投诉。"
+        },
+        {
+          "url": "https://zwfw.mct.gov.cn/flagship/zcfg/zcfgDetail?uuid=41",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "第九、十三条规定共同投诉与代表人权限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}
