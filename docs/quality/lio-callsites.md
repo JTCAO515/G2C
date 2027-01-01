@@ -100,6 +100,7 @@
 | 21 | 调用点对比运行器（直连，评测） | — `eval/callsites/core.py` | 记忆单条消息或新链路首请求，见 4.3 | 记忆 JSON 或文本，工具轮正文或原生调用 | 千问关，DeepSeek off/low/high/max | 只在显式 `--real --max-cost-cny` 时发出 | 评测用（本票） |
 | 22 | 提醒文字（A-7 第二步，#2851） | `lio.reminder_text.1`（已接线，开关 `CJ_LIO_TRIP_REMINDER_MODEL` 默认关：worker 预生成，`cj_api.lio_reminder_text`；api 只读缓存） | 系统：`cj_feasibility.reminder_text_writer.SYSTEM`。用户侧：一条 JSON，含提醒类别、事实、来源标题、允许的按钮和语言。`item_name` 固定为 `null`，不带行程项名、聊天历史、记忆、网址 | JSON `{"advice"}`（只写收尾建议，标题和事实句子是模板的），经 `reminder_text_writer.parse`、无数字检查与 `reminder_text.check`，不过则用固定模板 | 未选；评测适配器 `eval/callsites/reminder_text.py`（40 题，不发请求除非 `--real`） | **已接线、未开**：香港两个进程都没写开关。JT 2026-12-15 已批准把白名单字段发 DeepSeek，实际发送范围见 `docs/privacy/outbound-dataflow.md` 第 1f 行。天气标题、事件名称或发布方含链接时不入队，沿用模板。打开前另报预算量采用率 |
 | 23 | KB Gold 440 知识库问答评测器（直连，评测，#2740） | — `eval/kb_gold_440/evaluator.py` | 440 道合成多轮金标题历史与当前问句，加 `domain_knowledge.py` 本地检索片段 | 自由文本（默认 `--dry-run` 纯本地零成本离线回归，不发任何外部请求） | 仅显式 `--mode online` 时开放活跃 5-provider 白名单（deepseek/dashscope/openai/google/hunyuan），强制 HTTPS + 官方 Host 白名单 + 禁重定向 | 默认 `--dry-run` 零成本离线；线上受 DashScope 每日 ¥30 硬上限（`eval/dashscope_budget.py`）、`--max-online-calls`（默认 20）及 401/402/403/连续 429 熔断保护 | 评测用（LioLab 2.0） |
+| 24 | RT-30 Qwen4 32 题 × 8 语北京真模型对照套件（直连，评测，#3652） | — `eval/qwen4_live_benchmark.py` | 32 道 8 语（`en/zh/ja/ko/fr/es/ru/de` 各 4 题）旅游安全/预约/春节/多城规划基准题 + 稳定系统提示词 + Lio 工具表（Turn 1 若仅发 `tool_calls` 则离线回填观测并走 Turn 2） | 自由文本与原生工具调用，流式统计 TTFT / 延迟 / `cached_tokens` | Arm A `qwen4-35b-a3b`（关思考）、Arm B `qwen3.8-flash`（关思考）、Arm C `qwen4-35b-a3b`（轻思考，仅 6 题多城规划） | 默认 `--dry-run` 零成本离线；仅显式 `--live --confirm-budget` 双锁才调用北京百炼（`cn-beijing`，可参数化 `--region`），硬预算熔断 `< ¥20`（`--max-cny 20.0`）且限 `--max-calls 142` | 评测用（Plan C WP-08b / RT-30） |
 
 另外几种情况：
 - 同一草案配置的离线评测例子：[PlanFixture](../../eval/optimization/lio_probe.py) 在演示规划分支接收首版规划提示和来源消息，返回 `TRIP-lio-first-plan.1` JSON。[本地对照](../../eval/lio_simulated_user/local_controls.py) 即使用 RealTools，也通过 MockTransport 返回合成响应。两者都不能作为真实模型证据。
@@ -266,4 +267,5 @@ direct eval/lio_entry_judge.py
 direct eval/multiturn/judge.py
 direct eval/callsites/core.py
 direct eval/kb_gold_440/evaluator.py
+direct eval/qwen4_live_benchmark.py
 ```
