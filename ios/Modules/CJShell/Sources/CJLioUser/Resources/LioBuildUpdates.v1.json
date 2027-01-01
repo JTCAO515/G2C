@@ -16,13 +16,13 @@
             "zh": [
               "111（内部测试组）黄金 20 城真 8 语离线 GPS 语音导览全量上线：Tools 工具箱新增直达入口，支持锁屏与灵动岛播放控制。",
               "合规与 8 语升级：新增 8 语北京百炼（Alibaba Cloud DashScope）透明显式 Opt-In 同意页（无旧第三方 AI 供应商字样），补齐完整 8 语线协议（含德语 de）。",
-              "核心体验修复：AnswerBlock v2 精确投递 42 家官方独家景点卡片、精确来源解链、无图地点准确导航，并支持安全提示与司机卡同屏共存。",
+              "核心体验修复：问答卡片精确匹配 42 家官方独家景点卡片、精确来源解链、无图地点准确导航，并支持安全提示与司机卡同屏共存。",
               "Call Lio 升级真双向 AEC 音轨与 5 类视觉卡（待香港实时语音联调签收后开放实测），语音时长钱包同步永不过期文案；TestFlight 保持 90/91 客户端开关全开，仅支持 iPhone（TARGETED_DEVICE_FAMILY = 1）。"
             ],
             "en": [
               "111 (internal testing group) ships Golden 20-city true 8-lang offline GPS Audio Guides with a direct Tools entry and Lock Screen playback controls.",
               "Adds an 8-lang transparent explicit Opt-In consent sheet for Alibaba Cloud DashScope (Beijing, no legacy third-party AI vendor copy) and completes full 8-lang wire parity including German (de).",
-              "Fixes AnswerBlock v2 precision delivery for all 42 official-exclusive venues, exact source deep links, imageless place navigation, and side-by-side safety + driver cards.",
+              "Fixes answer cards precision matching for all 42 official-exclusive venues, exact source deep links, imageless place navigation, and side-by-side safety + driver cards.",
               "Upgrades Call Lio to full-duplex AEC audio with 5 visual card types (pending HK live-voice sign-off before live testing) and aligns never-expiring voice wallet copy; keeps 90/91 TestFlight flags on; iPhone-only (TARGETED_DEVICE_FAMILY = 1)."
             ]
           }
@@ -35,11 +35,11 @@
           },
           "items": {
             "zh": [
-              "较 110 离线 GPS 语音导览由 15 城扩至黄金 20 城并在 Tools 页显式露出，补齐 8 语北京百炼 Opt-In 同意页、AnswerBlock v2 精确投卡与来源解链、以及 Call Lio 真双向 AEC 音轨与 5 类视觉卡。",
+              "较 110 离线 GPS 语音导览由 15 城扩至黄金 20 城并在 Tools 页显式露出，补齐 8 语北京百炼 Opt-In 同意页、问答卡片精确投卡与来源解链、以及 Call Lio 真双向 AEC 音轨与 5 类视觉卡。",
               "TestFlight 保持 90/91 客户端开关、商业化预览与 Trip Pass 全开，App Store v1.0 独立配置零改动；服务端真实扣款（CJ_COMMERCE_*）保持关闭。"
             ],
             "en": [
-              "Expands offline GPS Audio Guides from 15 to Golden 20 cities with a Tools entry, adds the 8-lang DashScope Beijing Opt-In consent sheet, fixes AnswerBlock v2 42-venue cards & source links, and upgrades Call Lio to full-duplex AEC + 5 card types.",
+              "Expands offline GPS Audio Guides from 15 to Golden 20 cities with a Tools entry, adds the 8-lang DashScope Beijing Opt-In consent sheet, fixes 42-venue answer cards & source links, and upgrades Call Lio to full-duplex AEC + 5 card types.",
               "TestFlight keeps 90/91 flags, commerce previews & Trip Pass on with App Store v1.0 untouched; CJ_COMMERCE_* stays off."
             ]
           }
@@ -54,13 +54,13 @@
             "zh": [
               "在 Tools 工具箱进入黄金 20 城离线 GPS 语音导览，测试多语播放、锁屏控制与断网离线续播。",
               "首次提问或切 8 语（含德语 de）核验北京百炼透明显式 Opt-In 同意页，确认拒绝可撤回、同意后正常作答且全程无旧第三方 AI 供应商字样。",
-              "检索故宫/九寨沟等官方独家景点及无图地点，验证 AnswerBlock v2 精确投卡、来源链接跳转、导航与安全/司机卡共存。",
+              "检索故宫/九寨沟等官方独家景点及无图地点，验证问答卡片精确投卡、来源链接跳转、导航与安全/司机卡共存。",
               "在「我的 → Trip Pass」核对语音时长包永不过期文案与商业化预览无真实扣款（Call Lio 云端实时通话待香港联调签收后开放实测）。"
             ],
             "en": [
               "Open Golden 20-city offline GPS Audio Guides from Tools and verify multilingual playback, Lock Screen controls, and offline resume.",
               "Switch across all 8 languages (including German de) to verify the transparent DashScope Beijing Opt-In consent sheet (decline/accept flows, no legacy third-party AI vendor copy).",
-              "Query official-exclusive venues and imageless places to verify AnswerBlock v2 precision cards, exact source links, navigation, and safety + driver card coexistence.",
+              "Ask about official-exclusive venues and imageless places to verify structured answer cards, exact source links, navigation, and safety + driver card coexistence.",
               "Check never-expiring voice pack copy and zero-charge commerce previews in Me → Trip Pass (Call Lio cloud live voice opens after HK live-voice sign-off)."
             ]
           }
@@ -78,7 +78,7 @@
             ],
             "en": [
               "Internal group only, not to external testers. Use test details and never enter real IDs, card numbers, or home addresses.",
-              "Call Lio cloud live-voice leg opens for live testing after HK live-voice sign-off (falls back on-device until enabled); commerce previews and voice packs run in sandbox with zero real charges."
+              "Call Lio cloud live-voice leg opens for live testing after HK live-voice sign-off (falls back on-device until enabled); commerce previews and voice packs operate in TestFlight test mode with zero real charges."
             ]
           }
         },
