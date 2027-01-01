@@ -227,7 +227,7 @@ struct LioToolsView: View {
                     } else {
                         grid(cards, grouped: false)
                     }
-                    travelEssentialsSection
+                    travelEssentialsSection(activeCity: activeCity)
                     previewServicesSection
                 }
                 .padding(.horizontal, LioTheme.Spacing.md)
@@ -576,7 +576,7 @@ struct LioToolsView: View {
         }
     }
 
-    private var travelEssentialsSection: some View {
+    private func travelEssentialsSection(activeCity: String?) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             heading(language.pick(
                 en: "Travel essentials",
@@ -590,6 +590,19 @@ struct LioToolsView: View {
             ))
                 .accessibilityIdentifier("lio.tools.essentials.title")
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: LioTheme.Spacing.xs), count: columnCount), spacing: LioTheme.Spacing.xs) {
+                if LioAudioGuideData.isToolsEntryVisible() {
+                    essentialLink(
+                        title: LioTool.audioGuide.name(language),
+                        subtitle: LioTool.audioGuide.summary(language),
+                        symbol: LioTool.audioGuide.symbol,
+                        id: LioTool.audioGuide.identifier
+                    ) {
+                        LioAudioGuideView(
+                            language: language,
+                            initialCity: LioAudioGuideCity.resolve(cityID: activeCity)
+                        )
+                    }
+                }
                 essentialLink(
                     title: LioTool.chinaSim.name(language),
                     subtitle: LioTool.chinaSim.summary(language),

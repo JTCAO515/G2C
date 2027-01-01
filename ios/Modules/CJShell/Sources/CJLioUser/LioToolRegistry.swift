@@ -43,9 +43,12 @@ struct LioTool: Hashable, Sendable, RawRepresentable, CaseIterable {
     static let picks = LioTool("picks")
     // Build 111-A (#B05 China Sim): free offline 5-minute China survival sandbox mounted in Travel Essentials.
     static let chinaSim = LioTool("china-sim")
+    // WP-09 (EX-01 / RT-24): 20-city offline GPS City Audio Guide mounted in Travel Essentials (always visible).
+    static let audioGuide = LioTool("audio-guide")
 
     private var entry: LioToolEntry? {
         if self == .chinaSim { return LioToolRegistry.chinaSimEntry }
+        if self == .audioGuide { return LioToolRegistry.audioGuideEntry }
         return LioToolRegistry.entry(for: self)
     }
 
@@ -305,6 +308,44 @@ enum LioToolRegistry {
     ) { context, _ in
         #if os(iOS)
         LioChinaSimView(language: context.language)
+        #endif
+    }
+
+    /// WP-09 (EX-01 / RT-24): dedicated registry entry for the 20-city offline GPS City Audio Guide,
+    /// mounted unconditionally in Travel Essentials (including App Store Release) to legally support
+    /// `UIBackgroundModes: audio` under Apple Guideline 2.5.4 while preserving the 22-tool grid contract.
+    static let audioGuideEntry = LioToolEntry(
+        .audioGuide,
+        symbol: "headphones",
+        name: .init(
+            en: "Audio Guides",
+            zh: "城市语音导览",
+            fr: "Audioguides",
+            ja: "音声ガイド",
+            ru: "Аудиогиды",
+            es: "Audioguías",
+            ko: "음성 가이드",
+            de: "Audioguides"
+        ),
+        summary: .init(
+            en: "20 cities · Offline GPS voice",
+            zh: "20城离线GPS景点讲解",
+            fr: "20 villes · GPS vocal hors ligne",
+            ja: "20都市・オフラインGPS解説",
+            ru: "20 городов · Офлайн GPS-гид",
+            es: "20 ciudades · GPS de voz offline",
+            ko: "20개 도시 · 오프라인 GPS 해설",
+            de: "20 Städte · Offline-GPS-Audio"
+        ),
+        gate: .always,
+        placement: .routeOnly,
+        parameters: ["city"]
+    ) { context, route in
+        #if os(iOS)
+        LioAudioGuideView(
+            language: context.language,
+            initialCity: LioAudioGuideCity.resolve(cityID: route["city"] ?? context.defaultCity)
+        )
         #endif
     }
 

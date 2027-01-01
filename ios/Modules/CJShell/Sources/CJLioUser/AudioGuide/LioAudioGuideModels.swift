@@ -40,7 +40,7 @@ public struct LioAudioGuideCopy: Equatable, Hashable, Sendable {
     }
 }
 
-/// Fifteen heritage & destination cities in the GPS City Audio Guide corpus.
+/// Twenty heritage & destination cities in the GPS City Audio Guide corpus.
 public enum LioAudioGuideCity: String, CaseIterable, Codable, Identifiable, Hashable, Sendable {
     case beijing
     case shanghai
@@ -57,8 +57,37 @@ public enum LioAudioGuideCity: String, CaseIterable, Codable, Identifiable, Hash
     case zhangjiajie
     case lijiang
     case harbin
+    case shenzhen
+    case xiamen
+    case wuhan
+    case qingdao
+    case sanya
 
     public var id: String { rawValue }
+
+    /// Resolves a normalized city slug or display alias (e.g. `"hong_kong"`, `"xi'an"`, `"shenzhen"`) to a guide city.
+    public static func resolve(cityID: String?) -> LioAudioGuideCity? {
+        guard let raw = cityID?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+              !raw.isEmpty else {
+            return nil
+        }
+        let compact = raw
+            .replacingOccurrences(of: "_", with: "")
+            .replacingOccurrences(of: "-", with: "")
+            .replacingOccurrences(of: " ", with: "")
+            .replacingOccurrences(of: "'", with: "")
+            .replacingOccurrences(of: "’", with: "")
+        if let direct = LioAudioGuideCity(rawValue: compact) {
+            return direct
+        }
+        switch compact {
+        case "hk", "hongkongsar": return .hongkong
+        case "mo", "macao", "macausar": return .macau
+        case "peking": return .beijing
+        case "canton": return .guangzhou
+        default: return nil
+        }
+    }
 
     /// Authoritative 6-digit PRC GB/T 2260 administrative division code.
     public var adcode: String {
@@ -78,6 +107,11 @@ public enum LioAudioGuideCity: String, CaseIterable, Codable, Identifiable, Hash
         case .zhangjiajie: "430800"
         case .lijiang: "530700"
         case .harbin: "230100"
+        case .shenzhen: "440300"
+        case .xiamen: "350200"
+        case .wuhan: "420100"
+        case .qingdao: "370200"
+        case .sanya: "460200"
         }
     }
 
@@ -113,6 +147,16 @@ public enum LioAudioGuideCity: String, CaseIterable, Codable, Identifiable, Hash
             language.pick(en: "Lijiang", zh: "丽江", fr: "Lijiang", ja: "麗江", ru: "Лицзян", es: "Lijiang", ko: "리장", de: "Lijiang")
         case .harbin:
             language.pick(en: "Harbin", zh: "哈尔滨", fr: "Harbin", ja: "ハルビン", ru: "Харбин", es: "Harbin", ko: "하얼빈", de: "Harbin")
+        case .shenzhen:
+            language.pick(en: "Shenzhen", zh: "深圳", fr: "Shenzhen", ja: "深圳", ru: "Шэньчжэнь", es: "Shenzhen", ko: "선전", de: "Shenzhen")
+        case .xiamen:
+            language.pick(en: "Xiamen", zh: "厦门", fr: "Xiamen", ja: "厦門", ru: "Сямэнь", es: "Xiamen", ko: "샤먼", de: "Xiamen")
+        case .wuhan:
+            language.pick(en: "Wuhan", zh: "武汉", fr: "Wuhan", ja: "武漢", ru: "Ухань", es: "Wuhan", ko: "우한", de: "Wuhan")
+        case .qingdao:
+            language.pick(en: "Qingdao", zh: "青岛", fr: "Qingdao", ja: "青島", ru: "Циндао", es: "Qingdao", ko: "칭다오", de: "Qingdao")
+        case .sanya:
+            language.pick(en: "Sanya", zh: "三亚", fr: "Sanya", ja: "三亜", ru: "Санья", es: "Sanya", ko: "싼야", de: "Sanya")
         }
     }
 }
@@ -202,7 +246,7 @@ public enum LioAudioGuidePackKind: String, Codable, Hashable, Sendable {
     case deepTour
 }
 
-/// Mobility mode metadata for curated deep city routes across all 15 cities.
+/// Mobility mode metadata for curated deep city routes across all 20 cities.
 public enum LioAudioGuideTourMobilityMode: String, Codable, CaseIterable, Hashable, Sendable {
     case walking
     case cycling
@@ -705,6 +749,12 @@ public enum LioAudioGuideCompliance {
         "www.lijiang.gov.cn",
         "wlt.hlj.gov.cn",
         "www.hrbicesnow.com",
+        // Wave D-1 & D-2 (Shenzhen, Xiamen, Wuhan, Qingdao, Sanya)
+        "www.sz.gov.cn",
+        "whc.unesco.org",
+        "www.hubei.gov.cn",
+        "www.qingdao.gov.cn",
+        "www.visitsanya.com",
     ]
 
     public static let verifiedOfficialSourceHosts: Set<String> = verifiedOfficialHosts.union([
@@ -786,6 +836,15 @@ public enum LioAudioGuideCompliance {
         "www.harbin.gov.cn",
         "www.hlj.gov.cn",
         "www.news.cn",
+        // Wave D-1 & D-2 additional S1/S2 official hosts
+        "www.shenzhenmuseum.com",
+        "www.xm.gov.cn",
+        "www.hbww.org.cn",
+        "www.tsingtaomuseum.com",
+        "www.syluhuitou.com",
+        "park.ylwpark.com",
+        "www.wuzhizhou.com",
+        "www.nanshan.com",
     ])
 
     public static let mandatoryOfficialOnlyTourIDs: Set<String> = [

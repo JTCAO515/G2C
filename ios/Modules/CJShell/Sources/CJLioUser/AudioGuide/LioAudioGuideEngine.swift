@@ -3,6 +3,7 @@ import Foundation
 import Observation
 #if os(iOS)
 import CoreLocation
+import MediaPlayer
 #endif
 
 /// Pure deterministic Haversine + entry/exit hysteresis + cooldown geofence evaluator.
@@ -261,7 +262,7 @@ public protocol LioAudioGuideLocationControlling: AnyObject {
 private enum LioAudioGuideSessionHelper {
     static func activateSpokenAudio() {
         let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        try? session.setCategory(.playback, mode: .spokenAudio, options: [])
         try? session.setActive(true)
     }
 
@@ -707,6 +708,10 @@ public final class LioAudioGuideEngine {
     private var activeLanguage: LioLanguage = .english
     private var activeDriverMode: ActiveDriverMode = .none
     private var shouldHydrateBundledDeepTours: Bool
+    private let preferredInitialCity: LioAudioGuideCity?
+    #if os(iOS)
+    private nonisolated(unsafe) var remoteCommandTokens: [(command: MPRemoteCommand, token: Any)] = []
+    #endif
 
     /// Optional pre-authorization / consent gate invoked before arming live GPS geofencing.
     public var onBeforeRequestLocationPermission: (@MainActor () -> Bool)?
@@ -728,6 +733,7 @@ public final class LioAudioGuideEngine {
     public init(
         packs: [LioAudioGuidePack]? = nil,
         deepTourPacks: [LioAudioGuidePack]? = nil,
+        initialCity: LioAudioGuideCity? = nil,
         loadDeepToursSynchronously: Bool = true,
         entitlement: any LioAudioGuideEntitlementProviding = LioAudioGuideEntitlementGate(isAudioGuideUnlocked: false),
         cache: any LioAudioGuideCacheProtocol = LioAudioGuideLocalCache(directoryURL: LioAudioGuideLocalCache.defaultDirectoryURL()),
@@ -736,6 +742,7 @@ public final class LioAudioGuideEngine {
         locationController: (any LioAudioGuideLocationControlling)? = nil,
         cooldownSeconds: Double = LioAudioGuideGeofenceEvaluator.defaultCooldownSeconds
     ) {
+        self.preferredInitialCity = initialCity
         // Built-in static packs are pre-verified once per process; caller-injected arrays are strictly filtered fail-closed.
         let resolvedPacks: [LioAudioGuidePack]
         if let injectedPacks = packs {
@@ -746,16 +753,18 @@ public final class LioAudioGuideEngine {
         }
         self.packs = resolvedPacks
 
+        let resolvedDeepTours: [LioAudioGuidePack]
         if let injectedDeepTours = deepTourPacks {
-            self.deepTourPacks = injectedDeepTours.filter(LioAudioGuideCompliance.isPackCompliant)
+            resolvedDeepTours = injectedDeepTours.filter(LioAudioGuideCompliance.isPackCompliant)
             self.shouldHydrateBundledDeepTours = false
         } else if loadDeepToursSynchronously {
-            self.deepTourPacks = LioAudioGuideData.deepTourPacks
+            resolvedDeepTours = LioAudioGuideData.deepTourPacks
             self.shouldHydrateBundledDeepTours = false
         } else {
-            self.deepTourPacks = []
+            resolvedDeepTours = []
             self.shouldHydrateBundledDeepTours = true
         }
+        self.deepTourPacks = resolvedDeepTours
         self.cache = cache
         self.isAudioGuideUnlocked = entitlement.isAudioGuideUnlocked
         let sDriver = speechDriver ?? LioAVSpeechAudioGuideDriver()
@@ -765,10 +774,27 @@ public final class LioAudioGuideEngine {
         self.locationController = locationController
         self.geofenceEvaluator = LioAudioGuideGeofenceEvaluator(cooldownSeconds: cooldownSeconds)
 
-        let firstPack = resolvedPacks[0]
-        self.selectedCity = firstPack.city
-        self.activePackID = firstPack.id
-        self.activeStopID = firstPack.stops[0].id
+        let initialPack: LioAudioGuidePack
+        let initialMode: CatalogMode
+        if let targetCity = initialCity {
+            if let flagshipMatch = resolvedPacks.first(where: { $0.city == targetCity }) {
+                initialPack = flagshipMatch
+                initialMode = .flagship
+            } else if let deepMatch = resolvedDeepTours.first(where: { $0.city == targetCity }) {
+                initialPack = deepMatch
+                initialMode = .deepTours
+            } else {
+                initialPack = resolvedPacks[0]
+                initialMode = .flagship
+            }
+        } else {
+            initialPack = resolvedPacks[0]
+            initialMode = .flagship
+        }
+        self.catalogMode = initialMode
+        self.selectedCity = initialPack.city
+        self.activePackID = initialPack.id
+        self.activeStopID = initialPack.stops[0].id
 
         sDriver.onDidFinishSpeaking = { [weak self] in
             self?.handlePlaybackFinished(from: .speech)
@@ -794,6 +820,27 @@ public final class LioAudioGuideEngine {
         if let locationController {
             wireLocationController(locationController)
         }
+    }
+
+    deinit {
+        #if os(iOS)
+        let pendingTokens = remoteCommandTokens
+        remoteCommandTokens.removeAll()
+        if !pendingTokens.isEmpty {
+            nonisolated(unsafe) let cleanupTokens = pendingTokens
+            let cleanup = {
+                for item in cleanupTokens {
+                    item.command.removeTarget(item.token)
+                }
+                MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+            }
+            if Thread.isMainThread {
+                cleanup()
+            } else {
+                DispatchQueue.main.async(execute: cleanup)
+            }
+        }
+        #endif
     }
 
     /// Maps every supported Go2China `LioLanguage` to an explicit BCP-47 `AVSpeechSynthesisVoice` tag.
@@ -899,14 +946,22 @@ public final class LioAudioGuideEngine {
         }
     }
 
-    /// Asynchronously hydrates bundled 15-city deep tours off the main thread when initialized deferred.
+    /// Asynchronously hydrates bundled 20-city deep tours off the main thread when initialized deferred.
     public func loadBundledDeepToursIfNeeded() async {
         guard shouldHydrateBundledDeepTours else { return }
         shouldHydrateBundledDeepTours = false
         let loaded = await LioAudioGuideData.loadBundledDeepTourPacksAsync()
         if deepTourPacks.isEmpty {
             deepTourPacks = loaded
-            if cityPacks.isEmpty, let first = loaded.first(where: { $0.city == selectedCity }) {
+            if let targetCity = preferredInitialCity,
+               activePack.city != targetCity,
+               let firstPreferred = loaded.first(where: { $0.city == targetCity }) {
+                catalogMode = .deepTours
+                selectedCity = targetCity
+                activePackID = firstPreferred.id
+                activeStopID = firstPreferred.stops[0].id
+                noticeCopy = nil
+            } else if cityPacks.isEmpty, let first = loaded.first(where: { $0.city == selectedCity }) {
                 catalogMode = .deepTours
                 activePackID = first.id
                 activeStopID = first.stops[0].id
@@ -1026,6 +1081,8 @@ public final class LioAudioGuideEngine {
                     activeDriverMode = .audioFile
                     lastPlaybackSourceWasCachedFile = true
                     playbackState = .playing
+                    configureRemoteCommandsIfNeeded()
+                    updateNowPlayingInfo(isPlaying: true)
                     return true
                 }
                 // Cached audio decode/play failed: try fallback language or fall back gracefully to offline voice synthesis.
@@ -1040,6 +1097,8 @@ public final class LioAudioGuideEngine {
         activeDriverMode = .speech
         speechDriver.speak(text: narrationText, voiceIdentifier: voiceID, rate: playbackRate)
         playbackState = .playing
+        configureRemoteCommandsIfNeeded()
+        updateNowPlayingInfo(isPlaying: true)
         return true
     }
 
@@ -1066,6 +1125,7 @@ public final class LioAudioGuideEngine {
             break
         }
         playbackState = .paused
+        updateNowPlayingInfo(isPlaying: false)
     }
 
     public func resume() {
@@ -1079,6 +1139,7 @@ public final class LioAudioGuideEngine {
             break
         }
         playbackState = .playing
+        updateNowPlayingInfo(isPlaying: true)
     }
 
     public func stop() {
@@ -1087,6 +1148,7 @@ public final class LioAudioGuideEngine {
         audioFileDriver.stop()
         speechDriver.stop()
         playbackState = .idle
+        clearNowPlayingInfo()
     }
 
     /// Pauses active pre-recorded narration and captures the exact `tour_id`, `waypoint_id`, and `place_id`
@@ -1156,6 +1218,7 @@ public final class LioAudioGuideEngine {
         switch activeDriverMode {
         case .audioFile:
             audioFileDriver.setRate(nextRate)
+            updateNowPlayingInfo(isPlaying: true)
         case .speech:
             _ = playCurrent(language: language)
         case .none:
@@ -1249,8 +1312,105 @@ public final class LioAudioGuideEngine {
 
     public func tearDownLiveResources() {
         stop()
+        tearDownRemoteCommands()
         isGeofenceArmed = false
         locationController?.stop()
+    }
+
+    // MARK: - Lock Screen & Control Center Background Audio Controls (Apple 2.5.4)
+
+    private func configureRemoteCommandsIfNeeded() {
+        #if os(iOS)
+        guard remoteCommandTokens.isEmpty else { return }
+        let center = MPRemoteCommandCenter.shared()
+
+        center.playCommand.isEnabled = true
+        let playToken = center.playCommand.addTarget { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                if self.playbackState == .paused {
+                    self.resume()
+                } else if self.playbackState != .playing {
+                    _ = self.playCurrent(language: self.activeLanguage)
+                }
+            }
+            return .success
+        }
+
+        center.pauseCommand.isEnabled = true
+        let pauseToken = center.pauseCommand.addTarget { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.pause()
+            }
+            return .success
+        }
+
+        center.togglePlayPauseCommand.isEnabled = true
+        let toggleToken = center.togglePlayPauseCommand.addTarget { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                self.togglePlayPause(language: self.activeLanguage)
+            }
+            return .success
+        }
+
+        center.nextTrackCommand.isEnabled = true
+        let nextToken = center.nextTrackCommand.addTarget { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                _ = self.nextStop(language: self.activeLanguage)
+            }
+            return .success
+        }
+
+        center.previousTrackCommand.isEnabled = true
+        let prevToken = center.previousTrackCommand.addTarget { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                _ = self.previousStop(language: self.activeLanguage)
+            }
+            return .success
+        }
+
+        remoteCommandTokens = [
+            (center.playCommand, playToken),
+            (center.pauseCommand, pauseToken),
+            (center.togglePlayPauseCommand, toggleToken),
+            (center.nextTrackCommand, nextToken),
+            (center.previousTrackCommand, prevToken),
+        ]
+        #endif
+    }
+
+    private func tearDownRemoteCommands() {
+        #if os(iOS)
+        for item in remoteCommandTokens {
+            item.command.removeTarget(item.token)
+        }
+        remoteCommandTokens.removeAll()
+        #endif
+    }
+
+    private func updateNowPlayingInfo(isPlaying: Bool) {
+        #if os(iOS)
+        let stop = activeStop
+        let pack = activePack
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = [
+            MPMediaItemPropertyTitle: stop.title.text(activeLanguage),
+            MPMediaItemPropertyAlbumTitle: pack.venueName.text(activeLanguage),
+            MPMediaItemPropertyArtist: LioAudioGuideData.screenTitle.text(activeLanguage),
+            MPMediaItemPropertyPlaybackDuration: TimeInterval(stop.durationSeconds),
+            MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? playbackRate.rawValue : 0.0,
+        ]
+        #else
+        _ = isPlaying
+        #endif
+    }
+
+    private func clearNowPlayingInfo() {
+        #if os(iOS)
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+        #endif
     }
 
     private func wireLocationController(_ controller: any LioAudioGuideLocationControlling) {
@@ -1274,22 +1434,26 @@ public final class LioAudioGuideEngine {
         guard activeDriverMode == mode, playbackState == .playing else { return }
         activeDriverMode = .none
         playbackState = .finished
+        clearNowPlayingInfo()
     }
 
     private func handlePlaybackCancelled(from mode: ActiveDriverMode) {
         guard activeDriverMode == mode else { return }
         activeDriverMode = .none
         playbackState = .idle
+        clearNowPlayingInfo()
     }
 
     private func handlePlaybackPaused(from mode: ActiveDriverMode) {
         guard activeDriverMode == mode, playbackState == .playing else { return }
         playbackState = .paused
+        updateNowPlayingInfo(isPlaying: false)
     }
 
     private func handlePlaybackResumed(from mode: ActiveDriverMode) {
         guard activeDriverMode == mode, playbackState == .paused else { return }
         playbackState = .playing
+        updateNowPlayingInfo(isPlaying: true)
     }
 
     private func findStop(id: String) -> (pack: LioAudioGuidePack, stop: LioAudioGuideStop)? {
