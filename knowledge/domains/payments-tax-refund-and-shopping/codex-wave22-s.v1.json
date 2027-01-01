@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "同款小袋装一盒只写总净含量怎么办",
       "title_en": "One total weight for a multipack",
@@ -67,14 +67,7 @@
         "礼盒",
         "net quantity"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s23.payments_tax_shopping.pack-assorted",
@@ -87,7 +80,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "混装礼盒怎么比各品种的份量",
       "title_en": "Compare quantities inside an assorted gift box",
@@ -138,14 +131,7 @@
         "混装礼盒",
         "assorted gift box"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s23.payments_tax_shopping.pack-count",
@@ -158,7 +144,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "纸品只标多少张，少了净含量三个字吗",
       "title_en": "When a pack of paper is sold by sheet count",
@@ -211,14 +197,7 @@
         "净含量",
         "piece count"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s23.payments_tax_shopping.down-weight",
@@ -231,7 +210,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "羽绒服的百分数和克数各指什么",
       "title_en": "Down percentages versus grams",
@@ -282,14 +261,7 @@
         "充绒量",
         "fill power"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s23.payments_tax_shopping.quilt-filling",
@@ -302,7 +274,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "蚕丝被标几斤要问清算不算被面",
       "title_en": "Check what a silk quilt’s weight includes",
@@ -362,14 +334,7 @@
         "柞蚕丝",
         "silk quilt"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s23.payments_tax_shopping.glasses-label",
@@ -382,7 +347,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "太阳镜送人，发票上还要留什么",
       "title_en": "Receipt details for sunglasses",
@@ -439,14 +404,7 @@
         "遮阳镜",
         "sunglasses"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s23.payments_tax_shopping.flask-test",
@@ -459,7 +417,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "保温杯只写保温几小时怎样比较",
       "title_en": "Comparing hours on a vacuum flask",
@@ -514,14 +472,7 @@
         "保温效能",
         "vacuum flask"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s23.payments_tax_shopping.ceramic-display",
@@ -534,7 +485,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "装饰瓷盘能拿来分餐吗",
       "title_en": "Can a decorative plate serve food?",
@@ -587,14 +538,7 @@
         "decorative plate",
         "洗碗机适用"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s23.payments_tax_shopping.ceramic-glaze",
@@ -607,7 +551,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "日用彩瓷碗看花纹还要看哪里",
       "title_en": "Checking a painted bowl for daily meals",
@@ -660,14 +604,7 @@
         "瓷碗",
         "underglaze"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s23.payments_tax_shopping.chopsticks-finish",
@@ -680,7 +617,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "竹木礼筷开盒检查什么",
       "title_en": "Inspecting bamboo and wood gift chopsticks",
@@ -734,14 +671,7 @@
         "竹筷",
         "chopsticks"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s23.payments_tax_shopping.toy-mark",
@@ -754,7 +684,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "电玩具送人，认证和年龄提示分开看",
       "title_en": "Check the certification and age label on an electric toy",
@@ -810,14 +740,7 @@
         "3C认证",
         "CCC"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s23.payments_tax_shopping.case-hardware",
@@ -830,7 +753,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "同尺寸箱子交付前试哪些部件",
       "title_en": "Test a suitcase before leaving the shop",
@@ -887,14 +810,7 @@
         "拉杆",
         "suitcase"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

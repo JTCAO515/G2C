@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "国泰团体轮椅服务提前多久联系",
       "title_en": "Cathay wheelchair assistance for groups",
@@ -66,14 +66,7 @@
         "轮椅协助",
         "登机闸口"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t243.accessibility_senior_solo.cz_stroller",
@@ -86,7 +79,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "南航婴儿推车折好就能随身登机吗",
       "title_en": "China Southern stroller cabin limits",
@@ -137,14 +130,7 @@
         "婴儿推车",
         "折叠车"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

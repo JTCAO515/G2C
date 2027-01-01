@@ -20,7 +20,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "神农架道路除冰后仍要核对预警",
       "title_en": "Checking road warnings after de-icing in Shennongjia",
@@ -69,14 +69,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r232.policies_safety.snow-tour",
@@ -94,7 +87,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "神农架冬季跟团遇闭园如何协商改期",
       "title_en": "Changing a Shennongjia group tour after a snow closure",
@@ -137,14 +130,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r236.policies_safety.canada-temporary",
@@ -162,7 +148,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "加拿大驻北京使馆临时护照费用何时支付",
       "title_en": "When to pay for a Canadian temporary passport in Beijing",
@@ -205,14 +191,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r236.policies_safety.canada-visa-check",
@@ -291,7 +270,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "加拿大成人护照遗失后北京现场递件",
       "title_en": "In-person replacement of a Canadian adult passport in Beijing",
@@ -334,14 +313,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r237.policies_safety.de-child-form",
@@ -359,7 +331,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "德国驻华未成年人证件申请表的监护人栏",
       "title_en": "Guardian details on the German minor’s travel document form",
@@ -402,14 +374,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r237.policies_safety.de-shanghai-return",
@@ -427,7 +392,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "德国驻上海总领馆返德旅行证与临时护照",
       "title_en": "German return document versus provisional passport in Shanghai",
@@ -470,14 +435,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r237.policies_safety.fr-minor-collection",
@@ -495,7 +453,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "法国未成年人在华护照被盗后现场领证的年龄界线",
       "title_en": "Collecting a French child’s replacement passport abroad",
@@ -538,14 +496,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r238.policies_safety.irish-return",
@@ -563,7 +514,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "爱尔兰护照在华遗失后返国与继续旅游",
       "title_en": "Returning home after losing an Irish passport in China",
@@ -612,14 +563,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r238.policies_safety.uk-itinerary",
@@ -637,7 +581,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "英国紧急旅行证改签后先核国家和日期",
       "title_en": "Changing a journey on a UK emergency travel document",
@@ -686,14 +630,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r239.policies_safety.jp-return-stop",
@@ -711,7 +648,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "日本返国渡航书可经停但不能在中途入境",
       "title_en": "Transit limits on Japan’s return travel document",
@@ -754,14 +691,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r239.policies_safety.kr-photo",
@@ -779,7 +709,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "韩国驻华大使馆申领护照要自备照片",
       "title_en": "Photo requirements at the Korean embassy in Beijing",
@@ -822,14 +752,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r239.policies_safety.kr-recognition",
@@ -847,7 +770,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "韩国紧急护照与旅行证明书的各国认可查询",
       "title_en": "Checking recognition of Korean emergency documents",
@@ -890,14 +813,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r240.policies_safety.au-chengdu-night",
@@ -918,7 +834,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "澳大利亚驻成都总领事馆夜间紧急转接",
       "title_en": "After-hours emergency support in Australia’s Chengdu consular district",
@@ -961,14 +877,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r240.policies_safety.nz-money",
@@ -986,7 +895,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "新西兰旅客夜间缺旅费能向领馆求助什么",
       "title_en": "New Zealand consular help when travel funds run out",
@@ -1035,14 +944,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r241.policies_safety.my-gz-direct",
@@ -1060,7 +962,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "马来西亚广州紧急证明书不能经第三国转机",
       "title_en": "No third-country transit on Malaysia’s Guangzhou emergency certificate",
@@ -1103,14 +1005,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r241.policies_safety.my-gz-report",
@@ -1128,7 +1023,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "马来西亚驻广州总领馆遗失护照的英译及面谈",
       "title_en": "Report translation and interview for a Malaysian emergency certificate",
@@ -1171,14 +1066,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r241.policies_safety.sg-doi-route",
@@ -1196,7 +1084,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "新加坡驻广州总领馆紧急返新身份文件的用途",
       "title_en": "Singapore’s Document of Identity for urgent return from China",
@@ -1239,14 +1127,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r242.policies_safety.es-booking",
@@ -1264,7 +1145,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "西班牙驻北京总领馆普通预约邮件写什么",
       "title_en": "Booking a routine appointment with Spain’s Beijing consulate",
@@ -1307,14 +1188,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r242.policies_safety.es-duplicate",
@@ -1332,7 +1206,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "西班牙北京补发护照的有效期与申报",
       "title_en": "Validity of a replacement Spanish passport in Beijing",
@@ -1375,14 +1249,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r243.policies_safety.it-return-doc",
@@ -1400,7 +1267,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "意大利北京签发的欧盟紧急旅行证件到达后交给谁",
       "title_en": "Returning an EU emergency travel document issued in Beijing",
@@ -1443,14 +1310,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r243.policies_safety.nl-minor-consent",
@@ -1468,7 +1328,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "荷兰未成年旅客在中国申请紧急证件的监护同意",
       "title_en": "Dutch emergency documents for minors travelling in China",
@@ -1511,14 +1371,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r243.policies_safety.nl-type",
@@ -1536,7 +1389,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "荷兰在华紧急旅行证件由谁决定类型",
       "title_en": "Who chooses the Dutch emergency travel document in China?",
@@ -1579,14 +1432,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r244.policies_safety.arg-shanghai-guard",
@@ -1607,7 +1453,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "阿根廷公民在浙江或安徽如何找领事值班",
       "title_en": "Argentine consular duty contact in eastern China",
@@ -1656,14 +1502,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r244.policies_safety.chile-east",
@@ -1684,7 +1523,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "智利旅客赴安徽或江苏如何核对领区",
       "title_en": "Checking Chilean consular jurisdiction in Anhui or Jiangsu",
@@ -1733,14 +1572,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

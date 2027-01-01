@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "开封白记荟萃斋品牌核对",
       "title_en": "Kaifeng Baiji brand record",
@@ -66,14 +66,7 @@
         "开封白记荟萃斋品牌核对",
         "Kaifeng Baiji brand record"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s36.payments_tax_shopping.kaifeng-stitch",
@@ -86,7 +79,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "汴绣书签工艺询问",
       "title_en": "Kaifeng embroidery bookmarks",
@@ -137,14 +130,7 @@
         "汴绣书签工艺询问",
         "Kaifeng embroidery bookmarks"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s36.payments_tax_shopping.tengchong-channel",
@@ -157,7 +143,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "腾冲玉石退换线上渠道",
       "title_en": "Tengchong jade returns",
@@ -208,14 +194,7 @@
         "腾冲玉石退换线上渠道",
         "Tengchong jade returns"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s36.payments_tax_shopping.tengchong-seller",
@@ -228,7 +207,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "腾冲无理由退换商户条件",
       "title_en": "Tengchong seller requirements",
@@ -279,14 +258,7 @@
         "腾冲无理由退换商户条件",
         "Tengchong seller requirements"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s36.payments_tax_shopping.anshun-batik",
@@ -299,7 +271,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "安顺蜡染工艺对照",
       "title_en": "Anshun batik techniques",
@@ -350,14 +322,7 @@
         "安顺蜡染工艺对照",
         "Anshun batik techniques"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s36.payments_tax_shopping.anshun-pattern",
@@ -370,7 +335,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "安顺苗族蜡染纹样",
       "title_en": "Anshun Miao batik motifs",
@@ -421,14 +386,7 @@
         "安顺苗族蜡染纹样",
         "Anshun Miao batik motifs"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s36.payments_tax_shopping.anshun-candy",
@@ -441,7 +399,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "镇宁波波糖口味与包装",
       "title_en": "Zhenning Bobo candy varieties",
@@ -492,14 +450,7 @@
         "镇宁波波糖口味与包装",
         "Zhenning Bobo candy varieties"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s36.payments_tax_shopping.langzhong-wine",
@@ -512,7 +463,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "阆中保宁压酒与醋",
       "title_en": "Baoning pressed wine in Langzhong",
@@ -563,14 +514,7 @@
         "阆中保宁压酒与醋",
         "Baoning pressed wine in Langzhong"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s36.payments_tax_shopping.langzhong-brand",
@@ -583,7 +527,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "保宁醋老字号主体",
       "title_en": "Baoning vinegar brand record",
@@ -634,14 +578,7 @@
         "保宁醋老字号主体",
         "Baoning vinegar brand record"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s36.payments_tax_shopping.zunyi-check",
@@ -654,7 +591,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "茅台酒便民鉴定预约",
       "title_en": "Moutai appraisal appointments",
@@ -705,14 +642,7 @@
         "茅台酒便民鉴定预约",
         "Moutai appraisal appointments"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s36.payments_tax_shopping.zunyi-cap",
@@ -725,7 +655,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "茅台胶帽版本差异",
       "title_en": "Moutai seal generations",
@@ -776,14 +706,7 @@
         "茅台胶帽版本差异",
         "Moutai seal generations"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s36.payments_tax_shopping.vinegar-unit",
@@ -796,7 +719,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "食醋总酸单位",
       "title_en": "Vinegar acidity units",
@@ -847,14 +770,7 @@
         "食醋总酸单位",
         "Vinegar acidity units"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

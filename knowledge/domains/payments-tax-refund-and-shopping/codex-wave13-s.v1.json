@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "线上预约、到店付不成，能改付人民币现金吗",
       "title_en": "Cash after a failed online reservation payment",
@@ -68,14 +68,7 @@
         "RMB cash",
         "线上预约线下履约"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s14.payments_tax_shopping.unattended-machine",
@@ -88,7 +81,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "只有二维码的无人售货机断网，怎么用现金",
       "title_en": "A QR-only vending machine is offline",
@@ -145,14 +138,7 @@
         "RMB cash",
         "无人值守设备"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s14.payments_tax_shopping.closed-loop-park",
@@ -165,7 +151,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "景区只用园区卡，手机失效可以在哪里充值",
       "title_en": "Cash access inside a stored-value attraction",
@@ -219,14 +205,7 @@
         "RMB cash",
         "景区一卡通"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s14.payments_tax_shopping.cash-small-change",
@@ -239,7 +218,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "商店说零钱太多不收，和纸币破损有什么不同",
       "title_en": "Too many coins versus a damaged banknote",
@@ -292,14 +271,7 @@
         "RMB cash",
         "大量零钱"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s14.payments_tax_shopping.gcash-alipay-partner",
@@ -394,7 +366,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "GCash 重复扣款，为什么有时要分别提两张工单",
       "title_en": "One or two GCash support tickets for a duplicate QR charge?",
@@ -456,14 +428,7 @@
         "Scan QR",
         "Reference ID"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s14.payments_tax_shopping.wise-expired-refund",
@@ -476,7 +441,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "Wise 卡到期或重发，原卡部分退款去哪",
       "title_en": "Where does a partial refund go after a Wise card expires?",
@@ -532,14 +497,7 @@
         "expired card",
         "partial refund"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s14.payments_tax_shopping.wise-deposit-reversal",
@@ -552,7 +510,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "Wise 租车保证金没退，需撤销还是另发退款",
       "title_en": "Wise rental deposit still pending after return",
@@ -603,14 +561,7 @@
         "rental deposit",
         "reversal"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s14.payments_tax_shopping.wise-atm-no-cash",
@@ -623,7 +574,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "Wise 卡取现未吐钞，离开机器前记录什么",
       "title_en": "Wise ATM debit with no cash: what to record",
@@ -680,14 +631,7 @@
         "ATM",
         "cash not dispensed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s14.payments_tax_shopping.revolut-sg-verification",
@@ -700,7 +644,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "新加坡 Revolut 卡验证和租车预授权怎么区分",
       "title_en": "Card Verification versus a rental hold on Revolut Singapore",
@@ -753,14 +697,7 @@
         "Card Verification",
         "pre-authorisation"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s14.payments_tax_shopping.revolut-uk-offline",
@@ -773,7 +710,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "英国 Revolut 同店隔天又扣，是重复付款吗",
       "title_en": "Reverted and successful Revolut entries a day apart",
@@ -827,14 +764,7 @@
         "offline payment",
         "reverted"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s14.payments_tax_shopping.revolut-uk-cash",
@@ -847,7 +777,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "Revolut 英国账户取现待处理，哪天能查到冲回",
       "title_en": "Where to find the pending ATM reversal date in Revolut UK",
@@ -898,14 +828,7 @@
         "ATM",
         "withdrawal status"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

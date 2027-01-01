@@ -67,7 +67,13 @@ def test_volatile_s1_live_refresh_active_across_cny_launch_and_adr0018_intact():
         doc = json.loads(path.read_text(encoding='utf-8'))
         for entry in doc['entries']:
             if entry['evidence_type'] == 'official_fact':
-                assert entry['expires_on'] >= '2027-03-15', f'{entry["id"]} expires too early: {entry["expires_on"]}'
+                # RT-25: monthly S1 entries must never be auto-extended past their authentic review date;
+                # Wave B refreshed monthly payment entries remain active across the entire 2027 CNY Golden Week
+                # (2027-02-05..2027-02-12) and honestly expire for monthly recheck on 2027-02-27.
+                min_exp = '2027-02-27' if (
+                    path.name == 'payments-alipay-wechat-cards.v1.json' and entry.get('update_cadence') == 'monthly'
+                ) else '2027-03-15'
+                assert entry['expires_on'] >= min_exp, f'{entry["id"]} expires too early: {entry["expires_on"]}'
                 if entry['checked_on'] == '2027-01-01':
                     refreshed += 1
     assert refreshed == 103

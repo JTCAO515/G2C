@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国铁路 12306「特殊重点旅客预约」官方免费轮椅与进出站绿色通道",
       "title_en": "China Railway 12306 Priority Passenger Service — Free Station Wheelchair & Escort Channel",
@@ -88,14 +88,7 @@
       "needs_recheck_fields": [
         "english_app_online_priority_form_parity"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "access.rail.accessible-carriages-and-boarding",
@@ -108,7 +101,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国高铁无障碍车厢配置、自带折叠轮椅免费携带规定与站台登车实操",
       "title_en": "China High-Speed Rail Accessible Carriages, Free Folding Wheelchair Allowance & Boarding Rules",
@@ -179,14 +172,7 @@
       "needs_recheck_fields": [
         "electric_wheelchair_battery_wh_limit"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "access.aviation.pek-pkx-prm-wheelchair",
@@ -199,7 +185,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京首都（PEK）与大兴（PKX）国际机场 PRM 特殊旅客轮椅协助预约",
       "title_en": "Beijing Capital (PEK) & Daxing (PKX) International Airports — PRM Wheelchair Assistance Guide",
@@ -274,14 +260,7 @@
       "needs_recheck_fields": [
         "pek_terminal_electric_cart_exact_fee_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "access.aviation.pvg-sha-can-tfu-prm-wheelchair",
@@ -296,7 +275,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海浦东/虹桥（PVG/SHA）、广州白云（CAN）、成都天府（TFU）机场 PRM 轮椅预约与联动",
       "title_en": "Shanghai (PVG/SHA), Guangzhou (CAN) & Chengdu Tianfu (TFU) — PRM Wheelchair Assistance & Transit Handoffs",
@@ -387,14 +366,7 @@
       "needs_recheck_fields": [
         "english_hotline_24h_coverage_verified"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "access.landmark.forbidden-city-accessibility",
@@ -822,7 +794,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京地铁与上海地铁无障碍直梯、「爱心预约」接力与站台轮椅渡板实操",
       "title_en": "Beijing & Shanghai Metro — Accessible Elevators, Advance 'Love Reservation' Escorts & Platform Boarding Ramps",
@@ -902,14 +874,7 @@
       "needs_recheck_fields": [
         "english_operator_availability_metro_hotlines"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "access.metro.guangzhou-shenzhen-chengdu-accessible-transit",
@@ -924,7 +889,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广州、深圳、成都地铁无障碍「爱心预约」接力与宽通道闸机实操",
       "title_en": "Guangzhou, Shenzhen & Chengdu Metro — Accessible 'Love Reservation' Relay & Wide-Gate Transit Guide",
@@ -999,14 +964,7 @@
       "needs_recheck_fields": [
         "guangzhou_metro_direct_hotline_verified"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "access.community.wheelchair-travel-street-barriers-and-taxis",
@@ -1196,7 +1154,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "外籍行动不便旅客铁路人工通道与重点服务预约",
       "title_en": "Railway Manual Checks and Assistance for Foreign Travelers",
@@ -1266,10 +1224,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -1284,7 +1242,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京与上海地铁无障碍出行的外卡拍卡（Tap-to-Ride）与一卡通低摩擦过闸指南",
       "title_en": "Beijing & Shanghai Metro — Contactless Foreign Card Tap-to-Ride & Low-Friction Accessible Fare Payment",
@@ -1344,14 +1302,7 @@
       "needs_recheck_fields": [
         "wide_gate_contactless_coverage_100pct_verified"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "清真餐饮标识与当地管理要求核实",
       "title_en": "Qingzhen Dining Signs and Local Requirements",
@@ -73,10 +73,10 @@
       "ttl_tier": "evergreen",
       "ttl_governance": {
         "tier": "evergreen",
-        "policy_days": 365,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (90d cadence-bounded TTL)"
       }
     },
     {
@@ -90,7 +90,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "汉餐馆共锅与隐形猪油风险：为何在普通中餐馆说“不要猪肉”并不等于清真",
       "title_en": "Shared Woks & Hidden Lard in Han Restaurants: Why Saying 'No Pork' Is Not Halal",
@@ -148,14 +148,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.halal.lanzhou-ecosystem",
@@ -168,7 +161,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "兰州清真餐饮生态：牛肉面“早午市”作息规律、手抓羊肉与正宁路夜市混合摊位避坑",
       "title_en": "Lanzhou Halal Dining Ecosystem: Morning-Peak Beef Noodles, Hand-Grabbed Lamb & Zhengning Road Mixed-Stall Caveat",
@@ -238,14 +231,7 @@
       "needs_recheck_fields": [
         "zhengning_road_seasonal_operating_hours"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.halal.xian-muslim-quarter",
@@ -258,7 +244,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "西安回民街清真生态：北院门主街游客区 vs 大皮院/西羊市/洒金桥本地正宗回坊",
       "title_en": "Xi'an Muslim Quarter Halal Guide: Beiyuanmen Tourist Strip vs. Authentic Dapiyuan, Xiyangshi & Sajinqiao Alleys",
@@ -333,14 +319,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.halal.beijing-niujie-and-peking-duck",
@@ -353,7 +332,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "北京牛街清真美食生态与合规清真北京烤鸭实操指南",
       "title_en": "Beijing Niujie Muslim Quarter Ecosystem & Where to Find Authentic Halal Peking Duck",
@@ -423,14 +402,7 @@
       "needs_recheck_fields": [
         "niujie_mosque_renovation_visitor_access"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.halal.xinjiang-urumqi-and-kashgar",
@@ -444,7 +416,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "新疆清真餐饮生态（乌鲁木齐与喀什）：维吾尔/回/哈萨克清真主场、大巴扎与古城礼仪",
       "title_en": "Xinjiang Halal Ecosystem (Urumqi & Kashgar): Uyghur/Hui/Kazakh Halal Dominance, Grand Bazaar & Old City Etiquette",
@@ -525,14 +497,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.halal.guangzhou-xiaobei-and-huaisheng",
@@ -545,7 +510,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "广州清真餐饮生态：小北宝汉直街国际穆斯林商圈与怀圣寺光塔路千年清真街区",
       "title_en": "Guangzhou Halal Dining Ecosystem: Xiaobei International Muslim Hub & Historic Huaisheng Mosque / Guangta Road",
@@ -608,14 +573,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.halal.shanghai-mosques-and-chains",
@@ -628,7 +586,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "上海清真餐饮生态：小桃园与沪西清真寺周五集市、连锁新疆/西北清真品牌与分散选点法",
       "title_en": "Shanghai Halal Dining Ecosystem: Xiaotaoyuan & Huxi Mosque Friday Market, Xinjiang Chains & Dispersed City Navigation",
@@ -687,14 +645,7 @@
       "needs_recheck_fields": [
         "huxi_mosque_friday_market_current_municipal_rules"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.halal.yiwu-middle-eastern-hub",
@@ -707,7 +658,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "义乌国际清真餐饮生态：稠州北路中东/阿拉伯/土耳其美食集群与福田市场周边实操",
       "title_en": "Yiwu International Halal Dining Hub: Chouzhou North Road Middle Eastern/Turkish Cluster Near Futian Market",
@@ -767,14 +718,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.halal.chain-traps-xibei-and-lanzhou-franchises",
@@ -787,7 +731,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "清真连锁品牌常见误判避坑：西贝莜面村并非清真餐厅，现代商业化拉面连锁亦须逐店核验",
       "title_en": "Halal Chain Pitfalls: Xibei Oat Noodle Village Is NOT Halal, and Modernized Noodle Franchises Require Verification",
@@ -838,14 +782,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.halal.high-speed-rail-and-aviation-moml",
@@ -858,7 +795,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "动车组清真餐与国航、南航MOML预订",
       "title_en": "Halal Train Meals and MOML Requests on Air China and China Southern",
@@ -936,10 +873,10 @@
       "ttl_tier": "evergreen",
       "ttl_governance": {
         "tier": "evergreen",
-        "policy_days": 365,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (90d cadence-bounded TTL)"
       }
     },
     {
@@ -953,7 +890,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "中国便利店与超市预包装食品清真识标指南（GB 7718 配料表排查猪油、明胶与酒精）",
       "title_en": "Decoding Chinese Convenience Store Labels for Halal Compliance (GB 7718: Lard, Gelatin & Alcohol)",
@@ -1020,10 +957,10 @@
       "ttl_tier": "evergreen",
       "ttl_governance": {
         "tier": "evergreen",
-        "policy_days": 365,
+        "policy_days": 90,
         "original_expires_on": "2027-02-27",
         "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (90d cadence-bounded TTL)"
       }
     },
     {
@@ -1037,7 +974,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "清真点餐高频实用中文短语、地图找店关键词与“清真+过敏”叠加避坑提示",
       "title_en": "Essential Qingzhen Ordering Phrases, Map Search Keywords & Halal + Food Allergy Overlap Warnings",
@@ -1101,14 +1038,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "中国邮寄包裹的实名收寄、物品验视和安全检查",
       "title_en": "China parcel rules: identity checks, contents inspection and security screening",
@@ -74,14 +74,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.logistics.sf-express-hotel-to-hotel-luggage",
@@ -169,7 +162,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京首都/大兴与上海浦东机场官方行李寄存柜台、智能柜与中转免费政策",
       "title_en": "Official Airport Luggage Storage Counters & Smart Lockers at PEK, PKX & PVG",
@@ -228,14 +221,7 @@
       "needs_recheck_fields": [
         "pek_exact_current_daily_rate_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.logistics.china-railway-qingzhuangxing-luggage",
@@ -254,7 +240,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "铁路 12306 官方“轻装行”同城行李门到站/站到门服务规则",
       "title_en": "China Railway 12306 Official 'Travel Light' (轻装行) Same-City Luggage Delivery Service",
@@ -308,10 +294,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
+        "reason": "Operational baseline in services_channels (90d cadence-bounded TTL)"
       }
     },
     {
@@ -328,7 +314,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海/深圳等城市地铁站及商圈景点行李寄存柜（丰巢/小铁）使用指南",
       "title_en": "Using Self-Service Luggage Lockers (Hive Box / XiaoIron) at Metro Stations & Shopping Hubs",
@@ -396,14 +382,7 @@
       "needs_recheck_fields": [
         "hourly_rate_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.logistics.sf-international-samples-customs-invoice",
@@ -416,7 +395,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "顺丰国际（SF International）寄商务样品/包裹回国的报关单证与申报规范",
       "title_en": "Shipping Business Samples & Parcels Abroad via SF International: Commercial Invoice & Customs Declaration",
@@ -485,14 +464,7 @@
       "needs_recheck_fields": [
         "international_shipping_rates_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.logistics.sf-international-prohibited-items",
@@ -505,7 +477,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "国际航空快件（顺丰国际/UPS/EMS）严禁寄递与高危退运物品清单",
       "title_en": "Prohibited & Restricted Items for Outbound International Air Couriers from China",
@@ -571,14 +543,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.logistics.china-customs-postal-limits-2024",
@@ -591,7 +556,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "中国海关个人寄递物品限值规则（出境 ¥1,000/¥800 与 2024 进境 ¥2,000 新规）",
       "title_en": "China Customs Personal Postal Value Limits (Outbound RMB 1,000/800 & Updated Inbound RMB 2,000)",
@@ -656,14 +621,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "services_channels.logistics.china-customs-outbound-prohibited-goods",
@@ -676,7 +634,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国海关出境行李与邮包严禁携带/邮寄物品（文物古董、濒危物种、知识产权红线）",
       "title_en": "China Customs Outbound Prohibitions: Cultural Relics, Endangered Species & Counterfeit Goods",
@@ -735,14 +693,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "services_channels.logistics.hsr-carryon-baggage-size-weight",
@@ -755,7 +706,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国高铁（G/D/C）随身行李重量与 130cm 尺寸上限及大箱应对",
       "title_en": "China High-Speed Rail (G/D/C) Carry-On Baggage Weight & 130 cm Size Limits",
@@ -812,14 +763,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.logistics.caac-powerbank-3c-and-100wh-rules",
@@ -832,7 +776,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "中国民航（CAAC）国内航班充电宝强制 3C 认证标识与 100Wh 随身携带红线",
       "title_en": "CAAC Strict Domestic Flight Rules: Mandatory 3C Mark & 100 Wh Carry-On Limits for Power Banks",
@@ -891,14 +835,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "services_channels.logistics.receiving-taobao-parcels-at-hotels",

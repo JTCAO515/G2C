@@ -230,7 +230,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海吴淞口国际邮轮港下船进城交通与地铁3号线接驳实操",
       "title_en": "Shanghai Wusongkou International Cruise Terminal: Disembarkation Transit & Metro Line 3 Connection",
@@ -297,14 +297,7 @@
       "needs_recheck_fields": [
         "shuttle_timetable_live"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cruise.port.tianjin-dongjiang-beijing-transfer",
@@ -318,7 +311,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "天津国际邮轮母港（东疆）进京与天津市区高铁/包车交通边界",
       "title_en": "Tianjin International Cruise Home Port (Dongjiang): Distance & High-Speed Rail Transfer Limits to Tianjin and Beijing",
@@ -378,14 +371,7 @@
       "needs_recheck_fields": [
         "current_shuttle_bus_schedule"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cruise.port.qingdao-home-port-transfer",
@@ -398,7 +384,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "青岛国际邮轮母港下船直抵老城区与地铁2号线接驳实操",
       "title_en": "Qingdao Cruise Home Port: Close-In Old Town Access & Metro Line 2 Transfer",
@@ -456,14 +442,7 @@
       "needs_recheck_fields": [
         "cruise_day_free_shuttle_confirmed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cruise.port.xiamen-dongdu-gulangyu-transfer",
@@ -476,7 +455,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "厦门国际邮轮中心（东渡）下船接驳与鼓浪屿轮渡实名购票实操",
       "title_en": "Xiamen International Cruise Center (Dongdu): Metro Line 2 Access & Gulangyu Ferry Real-Name Booking",
@@ -565,14 +544,7 @@
       "needs_recheck_fields": [
         "daytime_cutoff_approx"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cruise.port.shenzhen-shekou-metro-ferry",
@@ -587,7 +559,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "深圳蛇口邮轮母港（太子湾）地铁12号线直达与香港机场海天码头联运实操",
       "title_en": "Shenzhen Shekou Cruise Home Port (Prince Bay): Metro Line 12 Access & HKIA SkyPier Sea-Air Transfer",
@@ -653,14 +625,7 @@
       "needs_recheck_fields": [
         "current_ferry_fare_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cruise.port.sanya-phoenix-island-hainan-free",
@@ -775,7 +740,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-04-28",
       "update_cadence": "quarterly",
       "title_zh": "邮轮靠港1日游 All-Aboard 返船死线与边检二次排队缓冲法则",
       "title_en": "China Cruise Port All-Aboard Deadlines: Realistic Traffic & Exit-Immigration Buffers",
@@ -831,14 +796,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-04-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cruise.port.passport-custody-disembarkation",
@@ -856,7 +814,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-04-28",
       "update_cadence": "quarterly",
       "title_zh": "东亚邮轮靠泊中国港口期间护照原件托管与岸上核验实操",
       "title_en": "Cruise Ship Passport Custody & Ashore Document Rules at Chinese Ports",
@@ -912,14 +870,7 @@
       "needs_recheck_fields": [
         "line_specific_custody_policy"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-04-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cruise.port.independent-vs-ship-excursion",
@@ -937,7 +888,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-04-28",
       "update_cadence": "quarterly",
       "title_zh": "靠港1日游决策：邮轮官方岸上游 vs 持牌地接团 vs 散客自由行",
       "title_en": "China Shore Excursion Decision Guide: Ship Excursion vs. Licensed Private Tour vs. DIY",
@@ -997,14 +948,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-04-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in corridors_decisions (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cruise.port.shore-payment-hailing-prep",
@@ -1022,7 +966,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-04-28",
       "update_cadence": "quarterly",
       "title_zh": "靠港1日游登船前必做准备：支付绑卡、滴滴叫车与中英文码头地址卡",
       "title_en": "Pre-Embarkation Digital Prep for China Cruise Port Days: Payments, Ride-Hailing & Bilingual Address Cards",
@@ -1079,14 +1023,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-04-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cruise.port.other-coastal-ports-overview",
@@ -1190,7 +1127,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-04-28",
       "update_cadence": "quarterly",
       "title_zh": "上海吴淞口母港大船齐靠日下船排队长龙与大件行李避堵实操",
       "title_en": "Shanghai Wusongkou Multi-Ship Disembarkation Crowds & Heavy Luggage Pitfalls",
@@ -1238,14 +1175,7 @@
       "needs_recheck_fields": [
         "recommended_earliest_pvg_flight_after_disembark"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-04-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

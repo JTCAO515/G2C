@@ -598,7 +598,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "seasonal",
       "title_zh": "中国义乌国际小商品博览会（义博会）展期、境外采购商免费预注册与商贸城联动攻略",
       "title_en": "China Yiwu International Commodities Fair (Yiwu Fair): Dates, Free Overseas Buyer Registration & Market Linkage",
@@ -672,10 +672,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+        "reason": "Operational baseline in sourcing_and_trade_fairs (90d cadence-bounded TTL)"
       }
     },
     {
@@ -689,7 +689,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "seasonal",
       "title_zh": "中国国际高新技术成果交易会（高交会 / CHTF）深圳宝安新馆迁址纠偏与境外买家入场实操",
       "title_en": "China Hi-Tech Fair (CHTF, Shenzhen): Venue Shift to Shenzhen World (Bao'an) & Overseas Buyer Entry Rules",
@@ -760,10 +760,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+        "reason": "Operational baseline in sourcing_and_trade_fairs (90d cadence-bounded TTL)"
       }
     },
     {
@@ -779,7 +779,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "中国华东进出口商品交易会（华交会 / ECF）3月开年采购档期与长三角/珠三角垂直展会协同",
       "title_en": "East China Fair (ECF, Shanghai SNIEC) March Sourcing Window & Specialized Sector Fair Calendar Synergy",
@@ -848,14 +848,7 @@
       "needs_recheck_fields": [
         "2027_35th_ecf_registration_open_date"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.canton_fair.hotel-surge-and-crowd-logistics-playbook",

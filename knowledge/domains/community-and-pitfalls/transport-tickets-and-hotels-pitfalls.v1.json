@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "境外人员住宿接待与登记核实",
       "title_en": "Accommodation and Registration for Overseas Guests",
@@ -69,14 +69,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "community_pitfalls.hotels.homestay-missing-police-registration-risk",
@@ -89,7 +82,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "入住民宿/私人短租房东声称\"不用登记\"潜藏的 24 小时公安报备罚款风险",
       "title_en": "Homestay & Private Apartment Hosts Skipping Mandatory 24-Hour Police Registration",
@@ -141,14 +134,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.transport.shanghai-pvg-vs-sha-airport-mixup",
@@ -161,7 +147,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海浦东（PVG）与虹桥（SHA）双机场走错及市域机场线 40 分钟直达补救",
       "title_en": "Shanghai Pudong (PVG) vs. Hongqiao (SHA) Airport Mix-Up & 40-Minute Airport Link Recovery",
@@ -221,14 +207,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.transport.chengdu-tfu-vs-ctu-airport-mixup",
@@ -241,7 +220,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "成都天府（TFU）与双流（CTU）双机场跨场转机与航司临时换场预警",
       "title_en": "Chengdu Tianfu (TFU) vs. Shuangliu (CTU) Dual-Airport Distance & Last-Minute Swap Trap",
@@ -290,14 +269,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.transport.beijing-pek-vs-pkx-airport-mixup",
@@ -310,7 +282,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "北京首都（PEK）与大兴（PKX）南北双机场走错及环路堵车误机陷阱",
       "title_en": "Beijing Capital (PEK) vs. Daxing (PKX) Opposite-End Airport Mix-Up",
@@ -367,14 +339,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.transport.multi-station-same-city-mixup",
@@ -391,7 +356,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-06-28",
       "update_cadence": "semiannual",
       "title_zh": "出发前走错火车站的处理办法",
       "title_en": "What to Do at the Wrong Railway Station Before Boarding",
@@ -437,10 +402,10 @@
       "ttl_tier": "evergreen",
       "ttl_governance": {
         "tier": "evergreen",
-        "policy_days": 365,
+        "policy_days": 180,
         "original_expires_on": "2027-06-27",
         "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
+        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (180d cadence-bounded TTL)"
       }
     },
     {
@@ -454,7 +419,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "铁路12306预售与官方候补订单",
       "title_en": "12306 Advance Sales and Official Waitlisting",
@@ -522,14 +487,7 @@
         "station_release_hours",
         "waitlist_refund_terms"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "community_pitfalls.rail.12306-passport-verification-and-manual-gate",
@@ -542,7 +500,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "12306 护照线上核验卡死（灰显/Pending）与高铁刷护照走人工通道实操",
       "title_en": "12306 Passport Verification Stuck ('Pending'/Locked) & Using Manual Station Gates",
@@ -600,14 +558,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.rail.strict-gate-closure-and-same-day-rebooking",
@@ -620,7 +571,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "高铁开车前 3–5 分钟硬停检误车与当日免费\"改签\"补救指南",
       "title_en": "Strict 3–5 Minute HSR Boarding Gate Cutoffs & Same-Day Ticket Change (Gaiqian) Recovery",
@@ -674,14 +625,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.transport.caac-3c-powerbank-confiscation-vs-rail",
@@ -694,7 +638,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "国内航班充电宝强制 3C（CCC）认证没收新规 vs 高铁 100Wh 及违禁品差异",
       "title_en": "Domestic Flight Mandatory 3C (CCC) Power Bank Confiscation Rule vs. Railway 100Wh & Security Rules",
@@ -777,14 +721,7 @@
       "needs_recheck_fields": [
         "caac_gb_47372_2026_transition_enforcement_after_2027_04"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "community_pitfalls.holidays.golden-week-and-statutory-holiday-sellout",

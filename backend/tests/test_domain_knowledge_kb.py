@@ -791,12 +791,14 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
     with pytest.raises(dk.DomainKnowledgeError, match='timezone_aware_datetime_required'):
         dk.get_entry_by_id('care.hospital.beijing-pumch-ims', as_of=datetime(2027, 1, 28, 12, 0))
 
-    # Just before Shanghai midnight (2026-12-31 15:59Z == 2026-12-31 23:59+08:00): zero entries expired yet.
+    # Just before Shanghai midnight (2026-12-31 15:59Z == 2026-12-31 23:59+08:00):
+    # RT-25 hard-deadline enforcement clamps `cdx_h233.transport.hangde-trial-pass` (`trial_through=2026-12-28`)
+    # to `expires_on=2026-12-31` so this already-ended trial is honestly marked expired on 2026-12-31.
     before_jan1_utc = datetime(2026, 12, 31, 15, 59, tzinfo=timezone.utc)
     active_before_jan1 = dk.search_domain_entries(include_expired=False, as_of=before_jan1_utc, limit=dk.MAX_LIMIT)
-    assert len(active_before_jan1) == EXPECTED_TOTAL_ENTRIES
+    assert len(active_before_jan1) == EXPECTED_TOTAL_ENTRIES - 1
 
-    # Across Shanghai midnight to 2027-01-01: 5 entries expire (incl. Zhongwei Dec-31 voucher promo).
+    # Across Shanghai midnight to 2027-01-01: 6 entries expired (hangde-trial-pass + 5 Jan-1 entries).
     jan1_utc = datetime(2026, 12, 31, 16, 30, tzinfo=timezone.utc)
     jan1_sh = datetime(2027, 1, 1, 0, 30, tzinfo=ZoneInfo('Asia/Shanghai'))
     res_jan1_utc = dk.search_domain_entries(include_expired=True, as_of=jan1_utc, limit=dk.MAX_LIMIT)
@@ -808,6 +810,7 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
         'cdx_a3.booking_rules.laoshan-zone-quota',
         'cdx_a7.corridors_decisions.jinshan-shuttle',
         'cdx_f227.services_channels.ticket-voucher',
+        'cdx_h233.transport.hangde-trial-pass',
         'cdx_t9.transport.hgh-yiwu-december',
         'community_pitfalls.payment.200-rmb-threshold-and-3-percent-fee',
     ]
@@ -836,8 +839,9 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
         (e['id'], e['is_expired'], e['as_of']) for e in mid_sh
     ]
     expired_on_jan28 = [e for e in mid_utc if e['is_expired']]
-    # Wave A [KB-Hygiene-P0] + Wave B [KB-CNY2027-S1]: 3-tier TTL governance + live S1 refresh (338 -> 175 -> 166).
-    assert len(expired_on_jan28) == 166
+    # RT-25 [WP-07a]: after restoring mis-extended monthly/seasonal S1 entries & clamping structured hard deadlines,
+    # 329 entries honestly expire on or before 2027-01-28 (previously 166 when monthly S1 entries were stretched to May).
+    assert len(expired_on_jan28) == 329
     assert all(e['as_of'] == '2027-01-28' and e['expires_on'] <= '2027-01-28' for e in expired_on_jan28)
 
     # Far future: all entries expired; include_expired=False returns empty.

@@ -642,7 +642,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广州白云机场（CAN）扫码快验与深圳宝安机场（SZX，24小时服务）及深圳六大退税口岸",
       "title_en": "Guangzhou Baiyun (CAN) QR Verification & Shenzhen's 24-Hour SZX Airport Plus 6 Tax-Refund Ports",
@@ -719,14 +719,7 @@
         "west_kowloon_hsr_port_tax_refund_status",
         "can_t1_t2_exact_gate_numbers_2026"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "taxrefund.ports.chengdu-tfu-and-hangzhou-hgh-hubs",

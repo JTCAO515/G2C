@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "三亚太阳湾柏悦酒店｜加急收衣后多久送回",
       "title_en": "Park Hyatt Sanya Sunny Bay Resort — Laundry and collection",
@@ -69,14 +69,7 @@
         "三亚太阳湾柏悦酒店",
         "Park Hyatt Sanya Sunny Bay Resort"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h32.living_and_expat_ops.lz-hyatt-regency-lanzhou-six",
@@ -89,7 +82,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "兰州凯悦酒店｜六楼自助洗衣能否免费使用",
       "title_en": "Hyatt Regency Lanzhou — Laundry and collection",
@@ -141,14 +134,7 @@
         "兰州凯悦酒店",
         "Hyatt Regency Lanzhou"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h32.living_and_expat_ops.jdz-hyatt-place-taoxichuan-taoxi-drawer",
@@ -161,7 +147,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "景德镇陶溪川凯悦嘉轩酒店｜找抽屉里的价目表",
       "title_en": "Hyatt Place Jingdezhen Taoxichuan — Laundry and collection",
@@ -213,14 +199,7 @@
         "景德镇陶溪川凯悦嘉轩酒店",
         "Hyatt Place Jingdezhen Taoxichuan"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h32.living_and_expat_ops.jdz-taoxichuan-hotel-hyatt-taoxi-closet",
@@ -233,7 +212,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "景德镇陶溪川酒店｜衣柜里的洗衣袋",
       "title_en": "Taoxichuan Hotel, The Unbound Collection by Hyatt — Laundry and collection",
@@ -285,14 +264,7 @@
         "景德镇陶溪川酒店（凯悦臻选品牌）",
         "Taoxichuan Hotel, The Unbound Collection by Hyatt"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h32.living_and_expat_ops.cc-hyatt-regency-changchun-switchboard",
@@ -305,7 +277,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "长春凯悦酒店｜入住后联系总机",
       "title_en": "Hyatt Regency Changchun — Laundry and collection",
@@ -357,14 +329,7 @@
         "长春凯悦酒店",
         "Hyatt Regency Changchun"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h32.living_and_expat_ops.shiyuan-offsite",
@@ -377,7 +342,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "北京世园凯悦嘉轩酒店｜店内无洗衣，向谁问附近商家",
       "title_en": "Hyatt Place Beijing Shiyuan — Laundry and collection",
@@ -437,14 +402,7 @@
         "北京世园凯悦嘉轩酒店",
         "Hyatt Place Beijing Shiyuan"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h32.living_and_expat_ops.bay-form",
@@ -457,7 +415,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "深圳湾安达仕酒店｜房内填写洗衣单",
       "title_en": "Andaz Shenzhen Bay — Laundry and collection",
@@ -517,14 +475,7 @@
         "深圳湾安达仕酒店",
         "Andaz Shenzhen Bay"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h32.living_and_expat_ops.wangjing-rate",
@@ -537,7 +488,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "北京望京凯悦酒店｜客房价目表与宾客服务",
       "title_en": "Hyatt Regency Beijing Wangjing — Laundry and collection",
@@ -597,14 +548,7 @@
         "北京望京凯悦酒店",
         "Hyatt Regency Beijing Wangjing"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h32.living_and_expat_ops.zhongshan-collection",
@@ -617,7 +561,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "上海中山公园凯悦尚萃酒店｜取衣和送餐二维码",
       "title_en": "Hyatt Centric Zhongshan Park Shanghai — Laundry and collection",
@@ -677,14 +621,7 @@
         "上海中山公园凯悦尚萃酒店",
         "Hyatt Centric Zhongshan Park Shanghai"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h32.living_and_expat_ops.nanning-card",
@@ -697,7 +634,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "南宁会展中心智选假日酒店｜房卡使用洗烘机",
       "title_en": "Holiday Inn Express Nanning Convention & Exhibition — Laundry and collection",
@@ -761,14 +698,7 @@
         "南宁会展中心智选假日酒店",
         "Holiday Inn Express Nanning Convention & Exhibition"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h32.living_and_expat_ops.plaza-cutoff",
@@ -781,7 +711,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "帝京酒店｜上午十点收衣分界",
       "title_en": "Royal Plaza Hotel — Laundry and collection",
@@ -841,14 +771,7 @@
         "帝京酒店",
         "Royal Plaza Hotel"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h32.living_and_expat_ops.pudong-noon",
@@ -861,7 +784,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "上海浦东香格里拉｜中午前收衣与加急费",
       "title_en": "Pudong Shangri-La Shanghai — Laundry and collection",
@@ -916,14 +839,7 @@
         "上海浦东香格里拉",
         "Pudong Shangri-La Shanghai"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

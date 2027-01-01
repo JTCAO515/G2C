@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "东涌至昂坪缆车停运后的巴士选择",
       "title_en": "Getting to Ngong Ping during a cable car suspension",
@@ -82,14 +82,7 @@
         "大屿山",
         "Lantau Island"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a21.winter_ski_and_outdoor.mui-wo",
@@ -102,7 +95,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "梅窝渡轮暂停后的陆路起点",
       "title_en": "An overland option for Mui Wo",
@@ -159,14 +152,7 @@
         "大屿山",
         "Lantau Island"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a21.winter_ski_and_outdoor.tai-o",
@@ -179,7 +165,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "大澳渡轮受阻后别混淆两处巴士站",
       "title_en": "Two different bus origins for Tai O",
@@ -236,14 +222,7 @@
         "大屿山",
         "Lantau Island"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a21.winter_ski_and_outdoor.tap-mun",
@@ -256,7 +235,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "塔门工作日错过马料水方向后的另一条船",
       "title_en": "A different landing after the weekday Tap Mun sailing",
@@ -308,14 +287,7 @@
         "塔门街渡",
         "Tap Mun kaito"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a21.winter_ski_and_outdoor.dukling-route",
@@ -328,7 +300,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "鸭灵号恶劣天气下的靠岸点变化",
       "title_en": "Dukling route and landing changes",
@@ -387,14 +359,7 @@
         "鸭灵号",
         "Dukling"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a21.winter_ski_and_outdoor.po-pin-three",
@@ -407,7 +372,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "破边洲三号风球解除后的进段条件",
       "title_en": "Po Pin Chau after signal No. 3",
@@ -464,14 +429,7 @@
         "破边洲段",
         "Po Pin Chau Section"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a21.winter_ski_and_outdoor.po-pin-lightning",
@@ -484,7 +442,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "破边洲雷暴要看哪个区域？",
       "title_en": "Which lightning reports affect Po Pin Chau?",
@@ -541,14 +499,7 @@
         "破边洲段",
         "Po Pin Chau Section"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a21.winter_ski_and_outdoor.jiuzhai-shuttle",
@@ -633,7 +584,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "则查洼沟赶车时能在季节海换车吗？",
       "title_en": "Can I catch another shuttle at Jiuzhaigou’s Seasonal Lakes?",
@@ -702,14 +653,7 @@
         "九寨沟",
         "Jiuzhaigou Valley"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a21.winter_ski_and_outdoor.panda-unused",
@@ -722,7 +666,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "成都熊猫基地两人一张已乘、一张未乘，能一起退观光车票吗？",
       "title_en": "Chengdu Panda Base: refunding unused and partly used sightseeing bus tickets",
@@ -787,14 +731,7 @@
         "成都大熊猫繁育研究基地",
         "Chengdu Research Base of Giant Panda Breeding"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a21.winter_ski_and_outdoor.luquan-loops",
@@ -807,7 +744,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "嗨游鹿泉临近末班时怎样比较两线？",
       "title_en": "Choosing a Luquan loop with limited time",
@@ -871,14 +808,7 @@
         "嗨游鹿泉",
         "Luquan sightseeing buses"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

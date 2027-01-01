@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "北京站的北侧入口和北京北站是一回事吗",
       "title_en": "Beijing Railway Station’s north entrance or Beijing North?",
@@ -68,14 +68,7 @@
         "entry_side",
         "passport_if_unreadable"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.chaoyang-two-passport-checks",
@@ -88,7 +81,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "北京朝阳站进了候车厅，为什么还要出示护照",
       "title_en": "Beijing Chaoyang, keep your passport handy after entering",
@@ -137,14 +130,7 @@
         "sequence",
         "gate_assignment"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.beijingbei-or-qinghe",
@@ -157,7 +143,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "京张高铁票写 Beijingbei 还是 Qinghe，在哪下地铁",
       "title_en": "Beijingbei or Qinghe, where should I leave the subway?",
@@ -230,14 +216,7 @@
         "stations",
         "shared_metro_line"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.fengtai-conventional-only",
@@ -250,7 +229,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "北京丰台站赶高铁，可以走地下快速进站厅吗",
       "title_en": "Beijing Fengtai, can I use the underground express hall for high-speed rail?",
@@ -301,14 +280,7 @@
         "eligible_trains",
         "window_minutes_before_departure"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.beijingnan-gate-24b",
@@ -321,7 +293,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "北京南站显示 24B，行李多还要上二楼吗",
       "title_en": "Beijing South, finding gate 24B with heavy bags",
@@ -368,14 +340,7 @@
         "gate_24_level",
         "gate_24B"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.baiyun-guangqing-hall",
@@ -388,7 +353,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "广州白云站接广清城际，为什么高铁候车厅找不到车次",
       "title_en": "Guangzhou Baiyun, where to board the Guangqing Intercity",
@@ -446,14 +411,7 @@
         "entry",
         "nearby_exits"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.huadu-guangzhoubei",
@@ -466,7 +424,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "城际花都站接国铁广州北站，先找换乘通道",
       "title_en": "Huadu to Guangzhou North, find the intercity transfer passage",
@@ -525,14 +483,7 @@
         "passage_landmark",
         "levels"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.fuzhounan-platform-split",
@@ -545,7 +496,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "福州南站换下一趟高铁，3、4、5、8 号口怎么选",
       "title_en": "Fuzhou South, which exit numbers lead to the train transfer passage?",
@@ -615,14 +566,7 @@
       "needs_recheck_fields": [
         "by_arrival_platform"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.jinanxi-lift-id",
@@ -635,7 +579,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "济南西站拖箱换车，哪部直梯能回候车厅",
       "title_en": "Jinan West, choose the transfer lift and verify your passport",
@@ -684,14 +628,7 @@
         "sign",
         "unreadable_document"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.suzhou-rail-name-pairs",
@@ -704,7 +641,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "苏州园区、苏州新区怎么读英文，换站看哪条地铁",
       "title_en": "Suzhou, Suzhou North, Yuanqu or Xinqu, match the station before changing trains",
@@ -768,14 +705,7 @@
       "needs_recheck_fields": [
         "metro_pairs"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.shanghai-songjiang-old-names",
@@ -788,7 +718,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "旧攻略说松江南站，车票写上海松江，去哪里",
       "title_en": "An old guide says Songjiang South, your ticket says Shanghai Songjiang",
@@ -848,14 +778,7 @@
         "current",
         "other_station"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.songjiang-gate-bridge",
@@ -868,7 +791,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "上海松江站走错南北区，带大箱子怎么过去",
       "title_en": "Shanghai Songjiang, changing buildings with a suitcase",
@@ -933,14 +856,7 @@
         "connector",
         "facilities"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.wuhan-hankou-missing-leg",
@@ -953,7 +869,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "到武汉站，下一段却从汉口开，中间这段怎么查",
       "title_en": "Arriving at Wuhan but leaving from Hankou, check the missing leg",
@@ -1009,14 +925,7 @@
         "rail_query",
         "same_station_filter"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.wuhan-security-dispatch",
@@ -1029,7 +938,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "武汉三站安检后想寄走物品，去哪里问",
       "title_en": "Sending items home at Wuhan, Hankou or Wuchang station",
@@ -1082,14 +991,7 @@
         "at_security",
         "after_security"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.nanjingnan-cancelled-first-leg",
@@ -1104,7 +1006,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海到南京南停运，去合肥南的第二张票要一起处理吗",
       "title_en": "First train to Nanjing South cancelled, what about the Hefei South ticket?",
@@ -1166,14 +1068,7 @@
         "joint_request",
         "rule"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t4.transport.west-kowloon-passport-vs-qr",
@@ -1186,7 +1081,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "西九龙的乘车码截图刷不出，能改用购票护照吗",
       "title_en": "Can I use my passport if my QR screenshot fails at West Kowloon?",
@@ -1253,14 +1148,7 @@
         "qr",
         "app_path"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

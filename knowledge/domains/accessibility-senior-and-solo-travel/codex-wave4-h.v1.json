@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "杭州萧山机场独行长者如何预约航站楼帮扶",
       "title_en": "Booking terminal assistance for an older traveller at Hangzhou Airport",
@@ -72,14 +72,7 @@
         "unaccompanied_children",
         "departure_arrival_lead_hours"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.xmn-accessible-restroom",
@@ -162,7 +155,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "南京大行宫、汉中门和云锦路站找不到直梯怎么办",
       "title_en": "Wheelchair platforms at Daxinggong, Hanzhongmen and Yunjinlu",
@@ -214,14 +207,7 @@
         "entrance_aid",
         "train_gap_aid"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.yuhuatai-loans",
@@ -234,7 +220,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "南京雨花台借轮椅和寄小件是否都免费",
       "title_en": "Mobility loans and small-item storage at Yuhuatai",
@@ -294,14 +280,7 @@
         "free_storage_sites",
         "gate_phones"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.shaanxi-museum-route",
@@ -314,7 +293,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "陕西历史博物馆小寨馆怎样走无障碍出入口",
       "title_en": "Accessible entrance and exit at Shaanxi History Museum in Xiaozhai",
@@ -375,14 +354,7 @@
         "official_only",
         "partner_links"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.jiuzhai-stroller-gate",
@@ -395,7 +367,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "推婴儿车到九寨沟，入口有哪些便利",
       "title_en": "Stroller access at the Jiuzhaigou entrance",
@@ -452,14 +424,7 @@
         "official_only",
         "partner_links"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.zhuhai-powered-chair",
@@ -472,7 +437,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "珠海长隆海洋王国电动轮椅和手推车入园有何区别",
       "title_en": "Powered chairs versus pushchairs at Chimelong Ocean Kingdom",
@@ -536,14 +501,7 @@
         "official_only",
         "partner_links"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.wuhan-mobility-assistance",
@@ -556,7 +514,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "武汉地铁接力帮扶和公交翻板怎样区分",
       "title_en": "Metro assistance and bus boarding ramps in Wuhan",
@@ -609,14 +567,7 @@
         "reported_bus_routes",
         "ramp_location"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.tst-lifts",
@@ -629,7 +580,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "港铁尖沙咀站闸外电梯和无障碍洗手间在哪里",
       "title_en": "Outside-gate lifts and accessible toilets at Tsim Sha Tsui",
@@ -682,14 +633,7 @@
         "paid_area_lift",
         "accessible_toilet"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.austin-ramp",
@@ -702,7 +646,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "柯士甸站坡道和直梯分别在哪些出口",
       "title_en": "Ramp and lift exits at Austin Station",
@@ -756,14 +700,7 @@
         "paid_area_lift",
         "accessible_toilet"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.mplus-loans",
@@ -776,7 +713,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港 M+ 手动轮椅和自带婴儿车各有什么限制",
       "title_en": "Borrowed wheelchairs and personal strollers at M+",
@@ -832,14 +769,7 @@
         "official_only",
         "partner_links"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.hkpm-cx1",
@@ -852,7 +782,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "从西九龙高铁站去香港故宫怎样约轮椅位",
       "title_en": "Reserving a wheelchair space to Hong Kong Palace Museum",
@@ -913,14 +843,7 @@
         "mtr_transfer_exit",
         "borrowed_stroller_museum_only"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.west-kowloon-assistance",
@@ -933,7 +856,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港西九龙站借轮椅、协助上车和车内轮椅位怎样分开办",
       "title_en": "Hong Kong West Kowloon boarding help versus wheelchair spaces",
@@ -991,14 +914,7 @@
         "reservation_desk",
         "excluded"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.turbojet-chair-transfer",
@@ -1012,7 +928,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "喷射飞航电动轮椅登船和码头租车怎样区分",
       "title_en": "TurboJET boarding chairs versus terminal rentals",
@@ -1077,14 +993,7 @@
         "currencies",
         "departure_contacts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.star-ferry-lower-deck",
@@ -1097,7 +1006,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "中环往尖沙咀的天星小轮能同时上五名轮椅乘客吗",
       "title_en": "Can five wheelchair users board one Central–Tsim Sha Tsui ferry",
@@ -1145,14 +1054,7 @@
         "wheelchair_user_limit",
         "concession_document"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h5.accessibility_senior_solo.macao-lrt-space",
@@ -1165,7 +1067,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "澳门轻轨车厢里的轮椅位置在哪里",
       "title_en": "Finding wheelchair space inside Macao LRT trains",
@@ -1217,14 +1119,7 @@
         "anchor_points",
         "station_features"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

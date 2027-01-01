@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "曲阜香格里拉｜11岁孩子加床和自助餐分别怎么算",
       "title_en": "Shangri-La Qufu — An eleven-year-old’s bed and buffet",
@@ -69,14 +69,7 @@
         "曲阜香格里拉",
         "Shangri-La Qufu"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h24.living_and_expat_ops.yw-shangri-la-club-buffet-scope",
@@ -89,7 +82,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "义乌香格里拉大酒店｜酒廊含早，孩子跟去怎么算",
       "title_en": "Shangri-La Yiwu — Club breakfast and the children’s buffet plan",
@@ -143,14 +136,7 @@
         "义乌香格里拉大酒店",
         "Shangri-La Yiwu"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h24.living_and_expat_ops.wz-shangrila-sixth-birthday",
@@ -163,7 +149,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "温州香格里拉大酒店｜刚满六岁，先确认自助早餐档位",
       "title_en": "Shangri-La Wenzhou — Confirm the price for a child who just turned six",
@@ -223,14 +209,7 @@
         "温州香格里拉大酒店",
         "Shangri-La Wenzhou"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h24.living_and_expat_ops.gl-shangri-la-gl-family-composition",
@@ -243,7 +222,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "桂林香格里拉｜家庭房可否三大一小",
       "title_en": "Shangri-La Guilin — Can three adults share the Family Room with a child?",
@@ -297,14 +276,7 @@
         "桂林香格里拉",
         "Shangri-La Guilin"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h24.living_and_expat_ops.hs-banyan-tree-bed-and-extension",
@@ -317,7 +289,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "黄山悦榕庄｜下午退房和加床分开计费",
       "title_en": "Banyan Tree Huangshan — Extra bed and afternoon departure are separate charges",
@@ -373,14 +345,7 @@
         "黄山悦榕庄",
         "Banyan Tree Huangshan"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h24.living_and_expat_ops.zunyi-hilton-garden-inn-maotai-connecting-no-crib",
@@ -393,7 +358,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "贵州茅台镇联裕希尔顿花园酒店｜连通房不能解决婴儿床问题",
       "title_en": "Hilton Garden Inn Guizhou Maotai Town — Connecting rooms without a crib",
@@ -449,14 +414,7 @@
         "贵州茅台镇联裕希尔顿花园酒店",
         "Hilton Garden Inn Guizhou Maotai Town"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h24.living_and_expat_ops.xz-hyatt-regency-parcel-concierge",
@@ -469,7 +427,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "徐州苏宁凯悦酒店｜夜里想寄走物品，先找谁",
       "title_en": "Hyatt Regency Xuzhou — Who can help with a parcel late at night?",
@@ -521,14 +479,7 @@
         "徐州苏宁凯悦酒店",
         "Hyatt Regency Xuzhou"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h24.living_and_expat_ops.fs-cordis-lingnan-tiandi-market-per-adult",
@@ -541,7 +492,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "佛山岭南天地康得思酒店｜儿童早餐名额按什么算",
       "title_en": "Cordis, Foshan, Lingnan Tiandi — Child breakfast allowances per paying adult",
@@ -595,14 +546,7 @@
         "佛山岭南天地康得思酒店",
         "Cordis, Foshan, Lingnan Tiandi"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h24.living_and_expat_ops.ganzhou-hampton-by-hilton-zhangjiang-crib-hot-buffet",
@@ -615,7 +559,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "赣州章江新区希尔顿欢朋酒店｜婴儿床、热早和儿童菜单分开看",
       "title_en": "Hampton by Hilton Ganzhou Zhangjiang New Area — Crib, hot breakfast and kids’ menu",
@@ -671,14 +615,7 @@
         "赣州章江新区希尔顿欢朋酒店",
         "Hampton by Hilton Ganzhou Zhangjiang New Area"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h24.living_and_expat_ops.lz-crowne-plaza-wash-before-packing",
@@ -691,7 +628,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "兰州皇冠假日酒店｜离开前自洗衣物再寄送",
       "title_en": "Crowne Plaza Lanzhou — Laundry and shipping before packing up",
@@ -745,14 +682,7 @@
         "兰州皇冠假日酒店",
         "Crowne Plaza Lanzhou"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h24.living_and_expat_ops.qz-intercontinental-parcel-and-childcare",
@@ -765,7 +695,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "泉州泰禾洲际酒店｜家长办大件寄送时有哪些可问的服务",
       "title_en": "InterContinental Quanzhou — Arranging a shipment while travelling with children",
@@ -819,14 +749,7 @@
         "泉州泰禾洲际酒店",
         "InterContinental Quanzhou"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h24.living_and_expat_ops.nantong-intercontinental-messenger-limit",
@@ -839,7 +762,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "南通滨江洲际酒店｜能否派人把行李送去下一站",
       "title_en": "InterContinental Nantong — Can a messenger take bags to the next stop?",
@@ -893,14 +816,7 @@
         "南通滨江洲际酒店",
         "InterContinental Nantong"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

@@ -633,7 +633,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "展会拿到商业货样，自己带出境走哪个通道",
       "title_en": "Taking trade samples out of China in your luggage",
@@ -683,14 +683,7 @@
         "channel",
         "forms"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.sample-express-exclusions",
@@ -703,7 +696,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "样品报价很低就能用 C 类快件寄出吗",
       "title_en": "Does a low sample value guarantee Category C courier clearance?",
@@ -766,14 +759,7 @@
         "max_goods_value_cny",
         "export_exclusions"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.sample-express-file",
@@ -786,7 +772,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "已确认用 C 类快件寄样，只有发票够吗",
       "title_en": "Is an invoice enough for an approved Category C sample shipment?",
@@ -844,14 +830,7 @@
         "filer",
         "documents"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

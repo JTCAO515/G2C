@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "大连一方城堡豪华精选酒店｜商务中心路线与洗浴",
       "title_en": "The Castle Hotel, a Luxury Collection Hotel, Dalian — Business centre access and showers",
@@ -68,14 +68,7 @@
         "route",
         "shower"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h29.accessibility_senior_solo.fz-westin-valet-vehicle",
@@ -88,7 +81,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "福州威斯汀酒店｜轮椅驾驶者到店停车",
       "title_en": "The Westin Fuzhou Minjiang — Valet service for an adapted vehicle",
@@ -140,14 +133,7 @@
         "van",
         "pool"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h29.accessibility_senior_solo.hrb-ritz-carlton-door-and-bath",
@@ -160,7 +146,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "哈尔滨富力丽思卡尔顿酒店｜低位门扣与浴缸扶手",
       "title_en": "The Ritz-Carlton, Harbin — Lower door fittings and bath rails",
@@ -214,14 +200,7 @@
         "door",
         "bath"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h29.accessibility_senior_solo.st-shantou-marriott-night-lock",
@@ -234,7 +213,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "汕头国厦万豪酒店｜坐姿能否够到安全扣",
       "title_en": "Shantou Marriott Hotel — Reaching the night guard",
@@ -287,14 +266,7 @@
         "door",
         "shower"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h29.accessibility_senior_solo.st-sheraton-shantou-fitness-vanity",
@@ -307,7 +279,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "汕头龙光喜来登酒店｜健身房入口与客房洗脸台",
       "title_en": "Sheraton Shantou Hotel — Gym entry and the guest vanity",
@@ -359,14 +331,7 @@
         "vanity",
         "adjustable_shower"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h29.accessibility_senior_solo.tyn-jw-marriott-taiyuan-pool-to-room",
@@ -379,7 +344,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "太原JW万豪酒店｜从泳池回房洗浴",
       "title_en": "JW Marriott Hotel Taiyuan — Bathroom access after swimming",
@@ -431,14 +396,7 @@
         "hand_shower",
         "toilet"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h29.accessibility_senior_solo.wx-marriott-lihu-van-hearing",
@@ -451,7 +409,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "无锡鲁能万豪酒店｜厢式车与听障设备",
       "title_en": "Wuxi Marriott Hotel Lihu Lake — Van parking and hearing support",
@@ -503,14 +461,7 @@
         "hearing",
         "viewer"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h29.accessibility_senior_solo.zz-jw-marriott-reach-shower",
@@ -523,7 +474,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "郑州绿地JW万豪酒店｜门镜、插座和淋浴如何一起核实",
       "title_en": "JW Marriott Hotel Zhengzhou — Checking reach and shower access",
@@ -580,14 +531,7 @@
         "reach",
         "shower"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h29.accessibility_senior_solo.zuh-st-regis-zhuhai-spa-shower",
@@ -600,7 +544,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "珠海瑞吉酒店｜水疗入口和房间门槛",
       "title_en": "The St. Regis Zhuhai — Spa entrance and bathroom thresholds",
@@ -655,14 +599,7 @@
         "van",
         "shower"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h29.accessibility_senior_solo.disney-bench",
@@ -675,7 +612,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港迪士尼度假区酒店｜怎样指定淋浴座椅",
       "title_en": "Booking an accessible Disney resort room",
@@ -727,14 +664,7 @@
         "optional",
         "minor_call"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

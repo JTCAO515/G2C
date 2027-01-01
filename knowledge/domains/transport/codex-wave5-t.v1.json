@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "济南机场晚到，21 点后的班车去西站吗",
       "title_en": "Late at Jinan Airport, does the night coach serve Jinan West?",
@@ -64,14 +64,7 @@
         "window_2",
         "after_2100"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t6.transport.jinan-airport-bound",
@@ -84,7 +77,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "济南西站换飞机，机场班车最晚几点从西站开",
       "title_en": "Last airport coach from Jinan West after a train",
@@ -145,14 +138,7 @@
         "interval_minutes",
         "other_window"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t6.transport.tsn-drop-only",
@@ -165,7 +151,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "天津机场定制巴士，天津站后广场能反向上车吗",
       "title_en": "Tianjin airport coach, can I board at the rear square?",
@@ -216,14 +202,7 @@
         "T2_boarding",
         "board_at_dropoff"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t6.transport.tianjinxi-daxing-desk",
@@ -237,7 +216,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "天津西站的城市航站楼能托运去哪个机场",
       "title_en": "Which airport does the city terminal at Tianjin West serve?",
@@ -290,14 +269,7 @@
         "desk",
         "eligible"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t6.transport.wuh-t2-rail",
@@ -310,7 +282,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "武汉天河 T2 到达，接天河机场站的火车",
       "title_en": "Wuhan T2 arrivals to Tianhe Airport railway station",
@@ -362,14 +334,7 @@
         "shuttle",
         "transfer"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t6.transport.wuh-two-tianhe-names",
@@ -382,7 +347,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "汉口去天河机场，订票搜天河机场站还是武汉天河站",
       "title_en": "Hankou to the airport, Tianhe Airport or Wuhan Tianhe?",
@@ -434,14 +399,7 @@
         "operating_station",
         "other_project"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t6.transport.hankou-midnight-direction",
@@ -523,7 +481,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "福州站去长乐机场，旧表的 06:15 直达快车还算数吗",
       "title_en": "Fuzhou Railway Station to Changle Airport, check the revised first express",
@@ -578,14 +536,7 @@
         "withdrawn_express",
         "exit"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t6.transport.foc-rail-f-exit",
@@ -598,7 +549,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "福州机场来车，出 F 口怎样进国铁福州站",
       "title_en": "From the Binhai Express to Fuzhou Railway Station via exit F",
@@ -645,14 +596,7 @@
         "exit",
         "rail_entrance"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t6.transport.urc-station-south-square",
@@ -665,7 +609,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "乌鲁木齐机场大巴，南站与南广场如何区分",
       "title_en": "Urumqi airport coach, South Station or South Square?",
@@ -721,14 +665,7 @@
         "destinations",
         "entry_level"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t6.transport.kwe-bei-or-east",
@@ -741,7 +678,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "贵阳机场的 Guiyangbei 巴士能接贵阳东的高铁吗",
       "title_en": "At Guiyang Airport, does Guiyangbei mean Guiyang East?",
@@ -792,14 +729,7 @@
       "needs_recheck_fields": [
         "shuttle_label"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t6.transport.csx-maglev-xiaoxiang",
@@ -812,7 +742,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "长沙机场磁浮接哪座火车站，外国人能用潇湘卡吗",
       "title_en": "Changsha airport maglev, rail terminus and Xiaoxiang Card",
@@ -866,14 +796,7 @@
         "foreigner_option",
         "rail_station"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t6.transport.hak-meilan-checked-bags",
@@ -886,7 +809,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "美兰站换飞机，机器打完登机牌后箱子交哪里",
       "title_en": "Meilan Station to a flight, what to do with checked bags",
@@ -931,14 +854,7 @@
         "self_check_in",
         "bag_inquiry"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

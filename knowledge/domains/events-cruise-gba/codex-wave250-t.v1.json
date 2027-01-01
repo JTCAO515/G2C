@@ -16,7 +16,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "香港上环到澳门外港，满一岁要买船票吗",
       "title_en": "TurboJET age threshold on the Hong Kong–Macao service",
@@ -67,14 +67,7 @@
         "上环",
         "外港"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t250.events_cruise_gba.coach_sky",
@@ -88,7 +81,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "海天中转客车能从香港市区去澳门吗",
       "title_en": "SkyPier coach service versus a city trip",
@@ -139,14 +132,7 @@
         "港珠澳大桥澳门口岸",
         "珠海口岸"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

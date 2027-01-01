@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "《长恨歌》电子座位凭证能直接过闸吗？",
       "title_en": "Is a seat slip enough at Huaqing Palace?",
@@ -72,14 +72,7 @@
       "needs_recheck_fields": [
         "current_exchange_process"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a5.experiences_nightlife_family.xian-debao-gate",
@@ -92,7 +85,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "西安千古情会合写得宝门，别只写“长安门”",
       "title_en": "Meet at Debao Gate for Xi’an Romance Park",
@@ -149,14 +142,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a5.experiences_nightlife_family.yangshuo-secondary-show",
@@ -169,7 +155,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "看《桂林千古情》，《大地震》也保证有座吗？",
       "title_en": "Does a Guilin Romance booking guarantee a seat at the earthquake show?",
@@ -225,14 +211,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a5.experiences_nightlife_family.nets-garden-last-entry",
@@ -245,7 +224,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "苏州网师夜花园周日和周五最晚入园时间相同吗？",
       "title_en": "Sunday versus Friday last entry at the Master of the Nets Garden",
@@ -303,14 +282,7 @@
       "needs_recheck_fields": [
         "annual_calendar"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a5.experiences_nightlife_family.humble-garden-night-pass",
@@ -323,7 +295,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "拙政问雅能用园林年卡吗？几点停检？",
       "title_en": "Does a garden annual pass cover the Humble Administrator’s Garden night visit?",
@@ -389,14 +361,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a5.experiences_nightlife_family.silk-road-two-schedules",
@@ -409,7 +374,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "青岛《丝路千古情》和《电音派对》看哪张节目单？",
       "title_en": "Which Qingdao schedule covers the Silk Road show and the electronic music party?",
@@ -470,14 +435,7 @@
       "needs_recheck_fields": [
         "daily_programme"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a5.experiences_nightlife_family.chongqing-drone-jan-2027",
@@ -572,7 +530,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "长沙后湖·戏码头的方言字幕是英文吗？",
       "title_en": "Does the Houhu immersive play have English captions?",
@@ -631,14 +589,7 @@
         "english_surtitles",
         "current_schedule"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a5.experiences_nightlife_family.changsha-january-venues",
@@ -733,7 +684,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "香港艺术节《赵氏孤儿》听不懂粤语怎么选座？",
       "title_en": "Can I follow The Orphan of Zhao without Cantonese?",
@@ -812,14 +763,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a5.experiences_nightlife_family.hkaf-family-suitability",
@@ -832,7 +776,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "香港艺术节木偶戏与《长夜漫漫路迢迢》适合多大孩子？",
       "title_en": "How do the festival’s puppet shows compare with Long Day’s Journey into Night for a teenager?",
@@ -931,14 +875,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a5.experiences_nightlife_family.hkaf-late-reentry",
@@ -951,7 +888,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "香港艺术节中场出去后迟回，还能入座吗？",
       "title_en": "What if I return late after the Hong Kong Arts Festival interval?",
@@ -1007,14 +944,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a5.experiences_nightlife_family.hkaf-urbtix-pickup",
@@ -1027,7 +957,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "香港艺术节临近开演才买票，能等邮寄吗？",
       "title_en": "Can I wait for Hong Kong Arts Festival tickets by post in the final week?",
@@ -1088,14 +1018,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

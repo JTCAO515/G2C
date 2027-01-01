@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "港九小轮长条箱怎样判断免费",
       "title_en": "Testing a long case on HKKF",
@@ -63,14 +63,7 @@
         "HKKF",
         "港九小轮"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t23.events_cruise_gba.hkkf_cargo",
@@ -83,7 +76,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "港九小轮载货班次两个南丫岛码头不同",
       "title_en": "HKKF freight schedules for Lamma piers",
@@ -133,14 +126,7 @@
         "索罟湾",
         "坪洲"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t23.events_cruise_gba.central_goods",
@@ -153,7 +139,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "中环去长洲带设备箱在哪办货票",
       "title_en": "Equipment from Central to Cheung Chau",
@@ -202,14 +188,7 @@
         "中环五码头",
         "长洲"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t23.events_cruise_gba.central_wait",
@@ -222,7 +201,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "长洲接铁路别只按高速船航时选车",
       "title_en": "Planning a train after the Cheung Chau ferry",
@@ -271,14 +250,7 @@
         "中环五号码头",
         "高速船"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t23.events_cruise_gba.hka_size",
@@ -292,7 +264,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "蛇口到香港机场随身箱按谁的尺寸",
       "title_en": "Cabin case on the ferry to HKIA",
@@ -340,14 +312,7 @@
         "SkyPier",
         "香港机场海天中转大楼"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t23.events_cruise_gba.wk_priority",
@@ -360,7 +325,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "轮渡转西九龙二等座带娃可用哪个优先通道",
       "title_en": "Family lane at West Kowloon after the ferry",
@@ -414,14 +379,7 @@
         "西九龙站",
         "Priority Lane"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t23.events_cruise_gba.ship_rail_size",
@@ -434,7 +392,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "邮轮箱子合规也要再算跨境高铁尺寸",
       "title_en": "An MSC suitcase on the Hong Kong high-speed train",
@@ -483,14 +441,7 @@
         "香港西九龙",
         "高铁行李"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t23.events_cruise_gba.msc_cabin",
@@ -504,7 +455,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "MSC多人同舱超件能现场加钱吗",
       "title_en": "MSC total luggage in a shared cabin",
@@ -552,14 +503,7 @@
         "MSC Cruises",
         "舱房行李"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t23.events_cruise_gba.msc_fragile",
@@ -573,7 +517,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "MSC托运前把哪些东西和箱子分开",
       "title_en": "Fragile goods and MSC bag labels",
@@ -627,14 +571,7 @@
         "MSC Cruises",
         "行李标签"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t23.events_cruise_gba.msc_leave",
@@ -648,7 +585,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "MSC停稳后能马上自行拖箱赶车吗",
       "title_en": "MSC self-assist before a train",
@@ -696,14 +633,7 @@
         "MSC Cruises",
         "Self-Assist"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t23.events_cruise_gba.rci_access",
@@ -717,7 +647,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "皇家加勒比离船要轮椅协助能否选自提早走",
       "title_en": "Wheelchair help and Royal Caribbean early departure",
@@ -765,14 +695,7 @@
         "Royal Caribbean",
         "Self-Assist Early Departure"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t23.events_cruise_gba.rci_collect",
@@ -786,7 +709,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "皇家加勒比常规离船按什么号码找箱子",
       "title_en": "Finding Royal Caribbean bags after regular departure",
@@ -835,14 +758,7 @@
         "SeaPass",
         "行李领取区"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

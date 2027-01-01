@@ -15,7 +15,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "义乌国际商贸城1–5区与2025年新开业全球数贸中心（第六代市场）官方分区品类与营业时间",
       "title_en": "Yiwu International Trade City Districts 1–5 & Global Digital Trade Center (Opened Oct 2025): Categories & Hours",
@@ -93,14 +93,7 @@
       "needs_recheck_fields": [
         "next_spring_festival_exact_reopen_date"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.yiwu.moq-stock-vs-custom-and-pricing-rules",
@@ -183,7 +176,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "quarterly",
       "title_zh": "市场采购贸易方式（海关监管代码1039）官方政策：单票15万美元限额、免征不退与合规收结汇",
       "title_en": "China Market Procurement Trade Mode (Customs Code 1039): USD 150k Cap, VAT Exemption & Compliant FX Settlement",
@@ -249,14 +242,7 @@
       "needs_recheck_fields": [
         "current_year_negative_list_full_hs_codes"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "sourcing.yiwu.foreign-trade-agents-and-consolidation-logistics",
@@ -270,7 +256,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "义乌合规外贸代理资质核验与“宁波舟山港海铁联运（第六港区）+义新欧中欧班列”出海双通道",
       "title_en": "Vetting Legitimate Yiwu Export Agents & Dual Export Corridors: Ningbo-Zhoushan Sea-Rail & Yixinou Rail Express",
@@ -339,14 +325,7 @@
         "standard_agency_commission_rate_pct",
         "current_yixinou_transit_days_to_europe"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.guangzhou.zhongda-textile-and-accessories-hub",
@@ -890,7 +869,7 @@
       "needs_recheck_fields": [
         "current_customs_ipr_filing_processing_days"
       ],
-      "ttl_tier": "semi_stable"
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "sourcing.hubs.wholesale-market-floor-negotiation-and-pitfalls",

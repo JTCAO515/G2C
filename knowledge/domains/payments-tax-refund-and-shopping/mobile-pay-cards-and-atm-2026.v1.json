@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "国务院与中国人民银行外籍来华支付便利化顶层框架（国办发〔2024〕10号及2026最新指南）",
       "title_en": "State Council & PBOC Inbound Visitor Payment Framework (Document No. 10 & 2026 Official Guide)",
@@ -82,14 +82,7 @@
         "nationwide_small_merchant_pos_coverage_pct"
       ],
       "dual_verified": true,
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "payments.mobile.alipay-foreign-card-fees-and-limits",
@@ -512,7 +505,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京地铁全路网（含首都/大兴机场线）五大卡组织外卡直接拍卡过闸",
       "title_en": "Beijing Subway Full-Network Contactless Tap-to-Ride Across All 5 Major Card Networks",
@@ -570,14 +563,7 @@
       "needs_recheck_fields": [
         "mobile_wallet_token_guaranteed_all_issuers"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "payments.transit.shanghai-metro-foreign-card-tap-and-pass",
@@ -678,7 +664,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "成都地铁（2025年7月起）与广州地铁（2025年10月起）全网外卡拍卡过闸实操",
       "title_en": "Chengdu Metro (July 2025) & Guangzhou Metro (October 2025) Contactless Foreign Card Tap-to-Ride",
@@ -752,14 +738,7 @@
       "needs_recheck_fields": [
         "chengdu_jcb_supported"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "payments.cash.atm-foreign-card-withdrawal-and-no-refusal",
@@ -944,7 +923,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "海外旅客社区实操经验：防风控锁号、发卡行报备与双App双卡互备策略",
       "title_en": "Traveler Community Tips: Preventing App Blocks, Bank Travel Notices & Dual-App/Dual-Card Backups",
@@ -1008,14 +987,7 @@
       "needs_recheck_fields": [
         "individual_bank_approval_rates"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }
