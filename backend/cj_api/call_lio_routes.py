@@ -576,7 +576,8 @@ def register_call_lio_routes(
                         elif ev_type == 'image.append':
                             img_b64 = msg.get('image_b64')
                             mime = str(msg.get('mime_type') or 'image/jpeg')
-                            if isinstance(img_b64, str) and img_b64 and len(img_b64) <= 1_400_000:
+                            # DashScope Qwen-Omni-Realtime hard ceiling: 256 KiB Base64 per frame
+                            if isinstance(img_b64, str) and img_b64 and len(img_b64) <= 262_144:
                                 await adapter.send_camera_frame(img_b64, mime_type=mime)
 
                 except WebSocketDisconnect:
@@ -713,8 +714,10 @@ def register_call_lio_routes(
                     idle_for = now_mono - client_last_activity[0]
                     if idle_for >= runtime.gateway._zombie_timeout_seconds:
                         end_reason = 'zombie_heartbeat_timeout'
-                        await adapter.close('zombie_heartbeat_timeout')
+                        # Deliver structured session.error BEFORE closing upstream so _upstream_to_client
+                        # EOF cannot race ahead and drop the client error notification.
                         await _safe_send({'type': 'session.error', 'code': 'heartbeat_timeout'})
+                        await adapter.close('zombie_heartbeat_timeout')
                         stop_event.set()
                         return
                     # P1-1: Never overwrite upstream-acked STANDBY_HALF_PRICE with speech_active!
@@ -739,13 +742,13 @@ def register_call_lio_routes(
                     await _safe_send({'type': 'wallet.balance', 'remaining_seconds': rem})
                     if hb.get('auto_hangup'):
                         end_reason = str(hb.get('end_reason') or 'wallet_exhausted')
-                        await adapter.close(end_reason)
                         err_code = (
                             'balance_exhausted'
                             if 'wallet' in end_reason or 'limit' in end_reason or 'cap' in end_reason
                             else end_reason
                         )
                         await _safe_send({'type': 'session.error', 'code': err_code})
+                        await adapter.close(end_reason)
                         stop_event.set()
                         return
 
