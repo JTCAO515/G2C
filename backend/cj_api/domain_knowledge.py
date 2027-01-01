@@ -24,7 +24,7 @@ Key guarantees:
 from __future__ import annotations
 
 import array
-from collections import Counter
+from collections import Counter, OrderedDict
 from dataclasses import dataclass
 from datetime import date, datetime
 from functools import lru_cache
@@ -35,6 +35,7 @@ from pathlib import Path
 import re
 import sys
 import threading
+import time
 from types import MappingProxyType
 from typing import Any, Callable, Iterable, Mapping
 import unicodedata
@@ -576,8 +577,25 @@ def _parse_as_of(as_of: date | datetime | str | None) -> date:
     raise DomainKnowledgeError(f'invalid_as_of_type:{type(as_of).__name__}')
 
 
-@lru_cache(maxsize=8)
-def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnowledgeBase:
+_DOMAIN_KB_CACHE_MAX = 8
+_DOMAIN_KB_CACHE_LOCK = threading.Lock()
+_DOMAIN_KB_CACHE: OrderedDict[tuple[str, bool], DomainKnowledgeBase] = OrderedDict()
+_DOMAIN_KB_INFLIGHT: dict[tuple[str, bool], '_InflightDomainKB'] = {}
+_DOMAIN_KB_CACHE_GEN = 0
+
+
+class _InflightDomainKB:
+    """Single-flight coordination state for concurrent cold-start domain KB loads (RT-27)."""
+
+    __slots__ = ('event', 'value', 'error')
+
+    def __init__(self) -> None:
+        self.event = threading.Event()
+        self.value: DomainKnowledgeBase | None = None
+        self.error: BaseException | None = None
+
+
+def _build_domain_kb(resolved_root: str, verify_index: bool) -> DomainKnowledgeBase:
     root_path = Path(resolved_root)
     if not root_path.is_dir():
         raise DomainKnowledgeError(f'domains_root_unavailable:{root_path}')
@@ -694,6 +712,59 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
         entries=tuple(indexed_entries),
         entries_by_id=MappingProxyType(entries_by_id),
     )
+
+
+def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnowledgeBase:
+    """Process-level single-flight cached loader (RT-27).
+
+    Unlike functools.lru_cache (which releases its lock during body execution and lets N
+    concurrent worker threads build N duplicate copies of the 4,698-entry corpus), this uses
+    double-checked locking + per-key single-flight coordination so the corpus is built exactly
+    once across concurrent cold-start threads. Exceptions wake all waiters and are never cached.
+    """
+    cache_key = (resolved_root, verify_index)
+    with _DOMAIN_KB_CACHE_LOCK:
+        cached = _DOMAIN_KB_CACHE.get(cache_key)
+        if cached is not None:
+            _DOMAIN_KB_CACHE.move_to_end(cache_key)
+            return cached
+        flight = _DOMAIN_KB_INFLIGHT.get(cache_key)
+        if flight is None:
+            flight = _InflightDomainKB()
+            _DOMAIN_KB_INFLIGHT[cache_key] = flight
+            gen = _DOMAIN_KB_CACHE_GEN
+            leader = True
+        else:
+            leader = False
+
+    if not leader:
+        flight.event.wait()
+        if flight.error is not None:
+            raise flight.error
+        assert flight.value is not None
+        return flight.value
+
+    try:
+        built = _build_domain_kb(resolved_root, verify_index)
+    except BaseException as exc:
+        with _DOMAIN_KB_CACHE_LOCK:
+            flight.error = exc
+            if _DOMAIN_KB_INFLIGHT.get(cache_key) is flight:
+                _DOMAIN_KB_INFLIGHT.pop(cache_key, None)
+            flight.event.set()
+        raise
+
+    with _DOMAIN_KB_CACHE_LOCK:
+        flight.value = built
+        if _DOMAIN_KB_CACHE_GEN == gen:
+            _DOMAIN_KB_CACHE[cache_key] = built
+            _DOMAIN_KB_CACHE.move_to_end(cache_key)
+            while len(_DOMAIN_KB_CACHE) > _DOMAIN_KB_CACHE_MAX:
+                _DOMAIN_KB_CACHE.popitem(last=False)
+        if _DOMAIN_KB_INFLIGHT.get(cache_key) is flight:
+            _DOMAIN_KB_INFLIGHT.pop(cache_key, None)
+        flight.event.set()
+    return built
 
 
 @dataclass(frozen=True)
@@ -990,7 +1061,10 @@ def _get_search_index(kb: DomainKnowledgeBase) -> _CompactSearchIndex:
 
 def clear_domain_kb_cache() -> None:
     """Clear the read-only domain KB, search index, and registered downstream caches."""
-    _load_domain_kb_cached.cache_clear()
+    global _DOMAIN_KB_CACHE_GEN
+    with _DOMAIN_KB_CACHE_LOCK:
+        _DOMAIN_KB_CACHE_GEN += 1
+        _DOMAIN_KB_CACHE.clear()
     with _SEARCH_INDEX_LOCK:
         _SEARCH_INDEX_CACHE.clear()
         hooks = tuple(_CACHE_CLEAR_HOOKS)
@@ -1004,6 +1078,30 @@ def load_domain_kb(root: str | Path | None = None, *, verify_index: bool = True)
         raise DomainKnowledgeError('invalid_verify_index:bool_required')
     resolved = _resolve_root(root)
     return _load_domain_kb_cached(str(resolved), verify_index)
+
+
+def warmup_domain_kb(
+    root: str | Path | None = None,
+    *,
+    verify_index: bool = True,
+    build_search_index: bool = True,
+) -> dict[str, Any]:
+    """Pre-warm the single-flight domain KB and compact search index before worker traffic arrives (RT-27).
+
+    Returns lightweight non-PII observability metrics (entry count, domain count, corpus digest prefix,
+    and elapsed milliseconds).
+    """
+    started = time.monotonic()
+    kb = load_domain_kb(root=root, verify_index=verify_index)
+    if build_search_index:
+        _get_search_index(kb)
+    elapsed_ms = int((time.monotonic() - started) * 1000)
+    return {
+        'entries': len(kb.entries),
+        'domains': len(kb.domains),
+        'corpus_sha16': kb.corpus_sha256[:16],
+        'elapsed_ms': elapsed_ms,
+    }
 
 
 def list_domains(*, root: str | Path | None = None) -> list[dict[str, Any]]:

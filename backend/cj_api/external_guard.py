@@ -357,29 +357,86 @@ def _message_groups(seq):
     return groups
 
 
-def trim_messages_utf8(messages, *, max_bytes=28672):
-    """Trim oldest non-protected history turns to fit a fallback provider's UTF-8 byte cap (e.g. DashScope 32KB).
+def _turn_groups(seq, protected_indices):
+    """Group historical conversational turns atomically (`[user, assistant/tool-blocks...]`) so trimming
+    drops whole oldest turns cleanly without leaving orphaned assistant replies or split tool_call/tool pairs.
+
+    A protected `user` message (e.g. `[Traveler file — ...]`, allergy/safety turn, or active turn) is never
+    merged with following assistant replies here so Phase 2 can still trim huge unprotected assistant blocks
+    if required without ever touching protected indices.
+    """
+    atomic = _message_groups(seq)
+    turns = []
+    i = 0
+    total = len(atomic)
+    while i < total:
+        block = atomic[i]
+        first = seq[block[0]]
+        if (len(block) == 1
+                and block[0] not in protected_indices
+                and isinstance(first, dict)
+                and first.get('role') == 'user'):
+            group = list(block)
+            j = i + 1
+            while j < total:
+                next_block = atomic[j]
+                if any(idx in protected_indices for idx in next_block):
+                    break
+                next_first = seq[next_block[0]]
+                if isinstance(next_first, dict) and next_first.get('role') in ('assistant', 'tool'):
+                    group.extend(next_block)
+                    j += 1
+                else:
+                    break
+            turns.append(group)
+            i = j
+        else:
+            turns.append(list(block))
+            i += 1
+    return turns
+
+
+def trim_messages_utf8(messages, *, max_bytes=28672, measure_bytes=None):
+    """Trim oldest non-protected history turns to fit a provider's UTF-8 wire-body byte cap (e.g. DashScope 32KB).
+
+    When ``measure_bytes`` is supplied (RT-31: same-source ``canonical(body)`` byte counter from
+    ``cj_agent.provider.canonical_m4_body_bytes``), ``max_bytes`` is enforced directly against the complete
+    wire payload (system prompt + all tool definitions + fixed JSON shell + messages).
 
     NEVER drops system instructions, safety/allergy/fence constraints, [Traveler file], Stored memory data,
-    or the active user turn (including in multi-step tool loops). Drops assistant(tool_calls)+tool groups atomically.
-    Raises ValueError (fail-closed) if even protected messages exceed ``max_bytes`` (Opus F2 / GPT §3.8).
+    or the active user turn (including in multi-step tool loops). Drops whole conversational turns and
+    assistant(tool_calls)+tool groups atomically. Raises ValueError (fail-closed) if even protected messages
+    exceed ``max_bytes`` (Opus F2 / GPT §3.8 / RT-31).
     """
     if max_bytes <= 0:
         raise ValueError('max_bytes must be positive')
     seq = list(messages)
-    total_bytes = lambda items: sum(_message_utf8_bytes(m) for m in items) + max(0, len(items) - 1) + 2
+    total_bytes = (measure_bytes if measure_bytes is not None
+                   else (lambda items: sum(_message_utf8_bytes(m) for m in items) + max(0, len(items) - 1) + 2))
     if total_bytes(seq) <= max_bytes:
         return tuple(seq)
     protected_indices = _protected_indices(seq)
     dropped = set()
-    for group in _message_groups(seq):
+    # Phase 1: drop oldest complete unprotected conversational turns atomically.
+    for group in _turn_groups(seq, protected_indices):
         remaining = [m for idx, m in enumerate(seq) if idx not in dropped]
         if total_bytes(remaining) <= max_bytes:
             break
         if any(idx in protected_indices for idx in group):
             continue
         dropped.update(group)
+    # Phase 2: if still over budget (e.g. an unprotected assistant reply following a protected safety user turn),
+    # fall back to dropping remaining unprotected atomic blocks while preserving tool_call/tool_result pairs.
     kept = [m for idx, m in enumerate(seq) if idx not in dropped]
+    if total_bytes(kept) > max_bytes:
+        for group in _message_groups(seq):
+            remaining = [m for idx, m in enumerate(seq) if idx not in dropped]
+            if total_bytes(remaining) <= max_bytes:
+                break
+            if any(idx in protected_indices or idx in dropped for idx in group):
+                continue
+            dropped.update(group)
+        kept = [m for idx, m in enumerate(seq) if idx not in dropped]
     if total_bytes(kept) > max_bytes:
         raise ValueError(f'protected safety/prompt context ({total_bytes(kept)} B) exceeds fallback budget ({max_bytes} B)')
     return tuple(kept)

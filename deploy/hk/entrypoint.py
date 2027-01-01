@@ -260,6 +260,8 @@ def api(runtime,*,app_smoke_api_manifest=None,sock=None):
 # run_once also reports progress after each completed scope.
 WORKER_PULSE_MAX_STALE_SECONDS=720.0
 WORKER_PULSE_INTERVAL_SECONDS=3.0
+# RT-27: bounded worker KB pre-warmup timeout (stays well inside worker_pulse keepalive).
+WORKER_KB_WARMUP_TIMEOUT_SECONDS=12.0
 _WORKER_PROGRESS_LOCK=threading.Lock()
 _WORKER_PROGRESS_AT=0.0
 
@@ -455,11 +457,68 @@ def install_lio_trace(database,runtime,*,roster_subjects=None):
     sink.start()
 
 
+def _worker_kb_warmup_needed(environ=None):
+    """True when any worker KB switch is active so cold-start pre-warming prevents multi-thread RSS spikes (RT-27)."""
+    env=os.environ if environ is None else environ
+    return (
+        env.get('CJ_LIO_DOMAIN_KB_ENABLED')=='on'
+        or env.get('CJ_LIO_HARNESS_KB_TOOLS')=='1'
+        or env.get('CJ_LIO_HARNESS_KB_VERIFY')=='1'
+    )
+
+
+def _warmup_worker_domain_kb(*,timeout_seconds=WORKER_KB_WARMUP_TIMEOUT_SECONDS,warmup_fn=None):
+    """Pre-warm the single-flight domain KB before run_once accepts traffic, with a safety timeout (RT-27).
+
+    Runs inside `worker_pulse()` so the worker heartbeat stays fresh (< 15s API gate) during cold disk I/O.
+    If the bounded wait expires, the single-flight daemon thread keeps running so arriving worker threads
+    join that single in-flight build instead of triggering duplicate corpus loads. Never crashes the worker.
+    """
+    if not _worker_kb_warmup_needed():
+        return 'skipped'
+    if warmup_fn is None:
+        from cj_api.domain_knowledge import warmup_domain_kb
+        warmup_fn=warmup_domain_kb
+    done=threading.Event()
+    outcome={'info':None,'error':None}
+
+    def _run_warmup():
+        try:
+            outcome['info']=warmup_fn()
+        except Exception as exc:
+            outcome['error']=exc
+        finally:
+            done.set()
+
+    _mark_worker_progress()
+    thread=threading.Thread(target=_run_warmup,name='g2c-worker-kb-warmup',daemon=True)
+    thread.start()
+    finished=done.wait(timeout=max(0.0,float(timeout_seconds)))
+    _mark_worker_progress()
+    if not finished:
+        print(f'ALERT worker_kb_warmup_timeout timeout_s={float(timeout_seconds):.1f}',file=sys.stderr,flush=True)
+        return 'timeout'
+    if outcome['error'] is not None:
+        print(f'ALERT worker_kb_warmup_failed error_type={type(outcome["error"]).__name__}',file=sys.stderr,flush=True)
+        return 'failed'
+    info=outcome['info'] or {}
+    print(
+        'WORKER_KB_WARMUP status=ok'
+        f' entries={info.get("entries",0)}'
+        f' domains={info.get("domains",0)}'
+        f' corpus_sha16={info.get("corpus_sha16","-")}'
+        f' elapsed_ms={info.get("elapsed_ms",0)}',
+        file=sys.stderr,flush=True,
+    )
+    return 'ok'
+
+
 def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,*,smoke_capture=None,simulator=None,account_roster=False,roster_subjects=None,roster_active=None):
     from cj_api.rejected_intake_capture import RejectedIntakeSink,use_rejected_intake_sink
     rejected=RejectedIntakeSink('/rejected-intakes')
     rejected.prune()
     idle_cap=idle_backoff_cap();pause=1
+    kb_warmed=False
     # #2239 CJ_WORKER_DELIVERY_NOTIFY=1: a quiet, healthy pass waits for a delivery notification (or the
     # 30 s fallback scan) on its own LISTEN connection instead of the paced sleep; absent or 0 keeps the paced
     # sleep exactly as before.
@@ -491,6 +550,9 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
             _mark_worker_progress()
             with use_rejected_intake_sink(rejected),worker_pulse(), \
                     (nullcontext() if simulator is None else simulator.execution_lock):
+                if not kb_warmed:
+                    _warmup_worker_domain_kb()
+                    kb_warmed=True
                 outcomes=_run_once_isolating(run_worker.run_once,database,services.model,runtime.auth,tools_configuration=tools,real_services=services,account_admission=True,
                     hk_beta_b_run_credential=True,
                     hk_assembly_scopes=frozenset(scope_for(ISSUER,subject) for subject in runtime.assembly_subjects),
