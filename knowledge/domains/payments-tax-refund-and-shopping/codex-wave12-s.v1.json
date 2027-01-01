@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京东安市场的退税机扫哪个码，英文界面怎么办",
       "title_en": "Which code does the Dong’an Market refund kiosk scan?",
@@ -83,14 +83,7 @@
         "invoice QR",
         "退税开单机"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s13.payments_tax_shopping.wangfujing-roles",
@@ -103,7 +96,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "王府井有不同店的退税单，百货大楼和王府中环怎么选",
       "title_en": "Beijing Department Store or WF CENTRAL for forms from several shops?",
@@ -171,14 +164,7 @@
         "Beijing Department Store",
         "会员中心"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s13.payments_tax_shopping.beijing-smart-versus-form",
@@ -280,7 +266,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "天津新燕莎预领后飞滨海出境，手机码能替代哪些材料",
       "title_en": "From New Yansha Town to departure at Tianjin Binhai",
@@ -366,14 +352,7 @@
         "Tianjin Binhai",
         "New Yansha Town"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s13.payments_tax_shopping.dream-multi",
@@ -386,7 +365,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "武汉几家店分开购物，能一起拿到武商梦时代办理吗",
       "title_en": "Taking several Wuhan forms to Dream Plaza",
@@ -473,14 +452,7 @@
         "跨店退税",
         "Wuluo Road"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s13.payments_tax_shopping.skp-floor",
@@ -493,7 +465,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "武汉 SKP 的 GF 是地下一层吗，找不到柜台问谁",
       "title_en": "Finding Wuhan SKP’s GF counter when the floor labels differ",
@@ -564,14 +536,7 @@
         "武汉恒隆广场",
         "Heartland 66"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s13.payments_tax_shopping.wushang-branches",
@@ -584,7 +549,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "武汉退付点写 C 座一楼，究竟是哪家武商",
       "title_en": "Two Wuhan refund counters say Building C, level 1. Which one?",
@@ -655,14 +620,7 @@
         "解放大道",
         "和平大道"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s13.payments_tax_shopping.wuhan-old-guide",
@@ -676,7 +634,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "武汉旧指南写17天且须天河离境，改到北京怎么核实",
       "title_en": "Checking an old Wuhan departure restriction after a change to Beijing",
@@ -753,14 +711,7 @@
         "预授权",
         "跨口岸互认"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s13.payments_tax_shopping.jinan-directory",
@@ -773,7 +724,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "济南银座的旧名单和门店说法不一致，去哪查",
       "title_en": "When an old Jinan Inzone listing disagrees with the shop",
@@ -844,14 +795,7 @@
         "银座商城",
         "Jinan tax refund stores"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s13.payments_tax_shopping.jinan-invoice-route",
@@ -864,7 +808,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "济南买手机只有发票，最近的同品牌店能代开退税单吗",
       "title_en": "Only an invoice in Jinan: can the nearest branch issue the form?",
@@ -931,14 +875,7 @@
         "济南恒隆广场",
         "Xiaomi Home"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s13.payments_tax_shopping.hongqiao-a05-hours",
@@ -951,7 +888,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "虹桥绿谷 A05 午间能办吗，带哪些原物和票据",
       "title_en": "Does Hongqiao Green Valley A05 accept lunchtime visits?",
@@ -1029,14 +966,7 @@
         "A05",
         "Yonghong Road"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s13.payments_tax_shopping.grand-hotel-cross-shop",
@@ -1049,7 +979,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "住在别处，能带浦东门店的单到九江路酒店办退税吗",
       "title_en": "Checking a Pudong purchase at the Jiujiang Road hotel counter",
@@ -1118,14 +1048,7 @@
         "商务中心",
         "citywide refund"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s13.payments_tax_shopping.necc-temporary-counter",
@@ -1227,7 +1150,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海退税窗口没办成，不会中文能找谁问政策",
       "title_en": "Multilingual help with a failed Shanghai refund application",
@@ -1299,14 +1222,7 @@
         "Shanghai tax hotline",
         "虹桥A05"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

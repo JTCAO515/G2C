@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "开封鼓楼｜四味菜",
       "title_en": "Gulou, Kaifeng · Four-flavour stew",
@@ -87,14 +87,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f36.food_and_allergens.carp-noodles",
@@ -113,7 +106,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "开封鼓楼｜鲤鱼焙面",
       "title_en": "Gulou, Kaifeng · Carp with fine noodles",
@@ -179,14 +172,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f36.food_and_allergens.almond-drink",
@@ -205,7 +191,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "开封鼓楼｜宫廷杏仁茶",
       "title_en": "Gulou, Kaifeng · Almond drink",
@@ -271,14 +257,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f36.food_and_allergens.fried-jelly",
@@ -297,7 +276,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "开封鼓楼｜炒凉粉",
       "title_en": "Gulou, Kaifeng · Fried starch jelly",
@@ -363,14 +342,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f36.food_and_allergens.kangmo",
@@ -389,7 +361,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "开封鼓楼｜羊肉炕馍",
       "title_en": "Gulou, Kaifeng · Lamb flatbread",
@@ -454,14 +426,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f36.food_and_allergens.fusui-basket",
@@ -480,7 +445,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "崇左扶绥｜扶绥簸箕宴",
       "title_en": "Fusui, Chongzuo · Fusui basket feast",
@@ -546,14 +511,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f36.food_and_allergens.fusui-roast",
@@ -572,7 +530,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "崇左扶绥｜扶绥烤猪",
       "title_en": "Fusui, Chongzuo · Fusui roast pork",
@@ -637,14 +595,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f36.food_and_allergens.ersi-base",
@@ -663,7 +614,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "腾冲｜饵丝",
       "title_en": "Tengchong · Tengchong ersi",
@@ -729,14 +680,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f36.food_and_allergens.dagongjia",
@@ -755,7 +699,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "腾冲｜大加工",
       "title_en": "Tengchong · Historical dagongjia",
@@ -820,14 +764,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f36.food_and_allergens.bobo",
@@ -846,7 +783,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "安顺镇宁｜镇宁波波糖",
       "title_en": "Zhenning, Anshun · Zhenning bobo candy",
@@ -912,14 +849,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f36.food_and_allergens.laosuiyuan",
@@ -938,7 +868,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "呼和浩特老绥元｜老绥元烧麦",
       "title_en": "Laosuiyuan, Hohhot · Laosuiyuan shaomai",
@@ -1004,14 +934,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f36.food_and_allergens.shaomai-supply",
@@ -1030,7 +953,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "呼和浩特烧麦供货｜烧麦馅与皮",
       "title_en": "Hohhot shaomai supply · Shaomai supply",
@@ -1095,14 +1018,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

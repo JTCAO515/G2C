@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港机场 Saffron｜Saffron 波斯烤肉",
       "title_en": "Saffron HKIA · Persian kebabs",
@@ -90,14 +90,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f29.food_and_allergens.oldtown-gates",
@@ -116,7 +109,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港机场 OldTown White Coffee｜OldTown 白咖啡与椰浆饭",
       "title_en": "OldTown HKIA · OldTown White Coffee",
@@ -182,14 +175,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f29.food_and_allergens.emmer-tag",
@@ -208,7 +194,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港机场 Emmer｜Emmer 披萨",
       "title_en": "Emmer HKIA · Emmer pizza",
@@ -274,14 +260,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f29.food_and_allergens.park-certification",
@@ -300,7 +279,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼｜园区肉类与小食车",
       "title_en": "Hong Kong Disneyland · Park meats and snack cart",
@@ -366,14 +345,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f29.food_and_allergens.hotel-request",
@@ -392,7 +364,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼｜酒店清真菜单",
       "title_en": "Hong Kong Disneyland · Hotel halal menu",
@@ -458,14 +430,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f29.food_and_allergens.in-room-request",
@@ -484,7 +449,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼｜探索家度假酒店客房餐",
       "title_en": "Hong Kong Disneyland · Explorers Lodge room dining",
@@ -550,14 +515,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f29.food_and_allergens.wayfinders-options",
@@ -576,7 +534,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼 Wayfinders’ Table｜Wayfinders’ Table 菜品",
       "title_en": "Wayfinders’ Table · Wayfinders’ Table dishes",
@@ -642,14 +600,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f29.food_and_allergens.longhua-jingsu",
@@ -668,7 +619,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "上海龙华禅食｜龙华净素",
       "title_en": "Longhua vegetarian food · Longhua jing su",
@@ -734,14 +685,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f29.food_and_allergens.songyue-names",
@@ -760,7 +704,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "上海春风松月楼｜口福全鸡与黄油蟹粉",
       "title_en": "Chunfeng Songyuelou · Mock chicken and crab dishes",
@@ -826,14 +770,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f29.food_and_allergens.songyue-gluten",
@@ -852,7 +789,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "上海春风松月楼｜糖醋面筋",
       "title_en": "Chunfeng Songyuelou · Sweet and sour wheat gluten",
@@ -918,14 +855,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f29.food_and_allergens.quansu-rolls",
@@ -944,7 +874,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "北京全素斋｜素火腿与素辣肠",
       "title_en": "Quansuzhai · Vegetarian ham and sausage",
@@ -1010,14 +940,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "cdx_f29.food_and_allergens.quansu-honey",
@@ -1036,7 +959,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "北京全素斋｜卷果",
       "title_en": "Quansuzhai · Sweet fruit rolls",
@@ -1102,14 +1025,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     }
   ]
 }

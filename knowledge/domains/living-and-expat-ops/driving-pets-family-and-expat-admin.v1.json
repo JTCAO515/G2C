@@ -105,7 +105,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "机场与车管所免试申领《临时机动车驾驶许可》：有效期（3个月/1年）、机场窗口与租车边界",
       "title_en": "Temporary Motor Vehicle Driving Permit at Airports & DMVs: Validity (3 Mo / 1 Yr), Locations & Rental-Car Limits",
@@ -178,14 +178,7 @@
       "needs_recheck_fields": [
         "airport_counter_daily_hours"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.driving.community-car-rental-and-license-tradeoffs",
@@ -260,7 +253,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "携带宠物猫/犬入境中国海关总署（GACC）最新现行要求：指定国家 vs 非指定国家免隔离条件",
       "title_en": "Importing Pet Dogs & Cats to China (GACC Announcement 2019 No. 5): Designated vs. Non-Designated Countries",
@@ -346,14 +339,7 @@
       "needs_recheck_fields": [
         "latest_accredited_lab_list_dynamic"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "living.pets.gacc-quarantine-ports-and-banned-breeds",
@@ -451,7 +437,7 @@
       "needs_recheck_fields": [
         "local_annual_dog_license_fee_cny"
       ],
-      "ttl_tier": "semi_stable"
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "living.social-insurance.mandatory-expat-participation-rules",
@@ -536,7 +522,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "双边社会保障协定签署与免缴资格核实",
       "title_en": "Bilateral Social Security Agreements and Exemption Eligibility",
@@ -619,10 +605,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+        "reason": "Operational baseline in living_and_expat_ops (90d cadence-bounded TTL)"
       }
     },
     {
@@ -849,7 +835,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable"
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "living.hotlines.12366-tax-and-12345-municipal-hotlines",

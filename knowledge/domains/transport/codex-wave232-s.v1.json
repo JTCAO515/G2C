@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "咸丰门票互惠看居住地",
       "title_en": "Xianfeng admission reciprocity",
@@ -66,14 +66,7 @@
         "咸丰门票互惠看居住地",
         "Xianfeng admission reciprocity"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s232.transport.winter-roads",
@@ -86,7 +79,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "恩施市冬季公路出行查哪些路段",
       "title_en": "Enshi winter road checks",
@@ -137,14 +130,7 @@
         "恩施市冬季公路出行查哪些路段",
         "Enshi winter road checks"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

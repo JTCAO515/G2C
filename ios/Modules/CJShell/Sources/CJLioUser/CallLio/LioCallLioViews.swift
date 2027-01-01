@@ -320,21 +320,31 @@ public struct LioCallLioStageView: View {
 
     private var microStatusIndicator: some View {
         HStack(spacing: LioTheme.Spacing.xxs) {
-            Text(verbatim: engine.track.label(language))
-                .font(.caption2.weight(.medium))
-                .foregroundStyle(LioTheme.inkSecondary)
-            if engine.isBillingPausedForToolOrReconnect {
-                Text(verbatim: "· \(LioCallLioCopy.billingPausedIndicator.text(language))")
+            if engine.connectionState.isConnecting {
+                Text(verbatim: LioCallLioMediaCopy.connectingMediaStatus.text(language))
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(LioTheme.porcelain)
-            } else if engine.billingState == .halfRateStandby {
-                Text(verbatim: "· \(LioCallLioCopy.halfRateStandbyIndicator.text(language))")
+            } else if engine.connectionState.failureReason != nil {
+                Text(verbatim: LioCallLioMediaCopy.retryConnectionButton.text(language))
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(LioTheme.gold)
-            } else if engine.isWeakNetwork {
-                Text(verbatim: "· \(LioCallLioCopy.weakNetworkIndicator.text(language))")
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(LioTheme.gold)
+                    .foregroundStyle(LioTheme.vermilion)
+            } else {
+                Text(verbatim: engine.track.label(language))
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(LioTheme.inkSecondary)
+                if engine.isBillingPausedForToolOrReconnect {
+                    Text(verbatim: "· \(LioCallLioCopy.billingPausedIndicator.text(language))")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(LioTheme.porcelain)
+                } else if engine.billingState == .halfRateStandby {
+                    Text(verbatim: "· \(LioCallLioCopy.halfRateStandbyIndicator.text(language))")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(LioTheme.gold)
+                } else if engine.isWeakNetwork {
+                    Text(verbatim: "· \(LioCallLioCopy.weakNetworkIndicator.text(language))")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(LioTheme.gold)
+                }
             }
         }
         .lineLimit(1)
@@ -472,15 +482,50 @@ public struct LioCallLioStageView: View {
             if let statusMessage = engine.statusBannerMessage,
                !statusMessage.isEmpty,
                engine.billingState != .exhausted {
-                Text(verbatim: statusMessage)
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(LioTheme.ink)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, LioTheme.Spacing.sm)
-                    .padding(.vertical, LioTheme.Spacing.xs)
-                    .background(LioTheme.surface.opacity(0.94), in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
-                    .accessibilityIdentifier("lio.calllio.status.banner")
+                VStack(spacing: LioTheme.Spacing.xs) {
+                    Text(verbatim: statusMessage)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(LioTheme.ink)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let failure = engine.connectionState.failureReason, failure != .insufficientBalance {
+                        Button {
+                            Task { await engine.retryConnection() }
+                        } label: {
+                            Text(verbatim: LioCallLioMediaCopy.retryConnectionButton.text(language))
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(LioTheme.onVermilion)
+                                .padding(.horizontal, LioTheme.Spacing.md)
+                                .frame(minHeight: 36)
+                                .background(LioTheme.porcelain, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("lio.calllio.retry")
+                    }
+                }
+                .padding(.horizontal, LioTheme.Spacing.sm)
+                .padding(.vertical, LioTheme.Spacing.xs)
+                .background(LioTheme.surface.opacity(0.94), in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+                .accessibilityIdentifier("lio.calllio.status.banner")
+            }
+
+            if !engine.activeSafetyNotices.isEmpty {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                    Text(verbatim: LioCallLioMediaCopy.cardSafetyNoticeTag.text(language))
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(LioTheme.vermilion)
+                    ForEach(engine.activeSafetyNotices, id: \.self) { notice in
+                        Text(verbatim: notice)
+                            .font(.caption)
+                            .foregroundStyle(LioTheme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, LioTheme.Spacing.sm)
+                .padding(.vertical, LioTheme.Spacing.xs)
+                .background(LioTheme.surface.opacity(0.96), in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+                .accessibilityIdentifier("lio.calllio.safety.banner")
             }
 
             if engine.billingState == .exhausted {
@@ -723,7 +768,33 @@ public struct LioCallLioStageView: View {
             .accessibilityIdentifier("lio.calllio.drawer.handle")
 
             ScrollView {
+                let embeddedSafetyLines: Set<String> = Set(
+                    engine.activeCards.flatMap { card -> [String] in
+                        if case .safetyNotice(_, _, let notices) = card {
+                            return notices
+                        }
+                        return []
+                    }
+                )
+                let unrenderedDrawerSafetyNotices = engine.activeSafetyNotices.filter { !embeddedSafetyLines.contains($0) }
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                    if !unrenderedDrawerSafetyNotices.isEmpty {
+                        VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                            Label(LioCallLioMediaCopy.cardSafetyNoticeTag.text(language), systemImage: "exclamationmark.shield.fill")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(LioTheme.vermilion)
+                            ForEach(unrenderedDrawerSafetyNotices, id: \.self) { notice in
+                                Text(verbatim: notice)
+                                    .font(.footnote)
+                                    .foregroundStyle(LioTheme.ink)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .padding(LioTheme.Spacing.sm)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                        .accessibilityIdentifier("lio.calllio.drawer.safety-notices")
+                    }
                     ForEach(engine.activeCards) { card in
                         syncedCardView(card)
                     }
@@ -803,9 +874,127 @@ public struct LioCallLioStageView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
 
-        case .showCard(_, _, let chineseMain, let detail, let meaning, let caution):
+        case .placeInfo(
+            _,
+            _,
+            let title,
+            let nameZH,
+            let city,
+            let addressZH,
+            let addressEN,
+            let nearestMetro,
+            let hoursZH,
+            let intro,
+            let officialURL,
+            let officialOnly
+        ):
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    Text(verbatim: LioCallLioMediaCopy.cardPlaceInfoTag.text(language))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(LioTheme.jade)
+                    if !city.isEmpty {
+                        Text(verbatim: "· \(city.capitalized)")
+                            .font(.caption)
+                            .foregroundStyle(LioTheme.inkSecondary)
+                    }
+                }
+                Text(verbatim: title)
+                    .font(.headline)
+                    .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                if !nameZH.isEmpty && nameZH != title {
+                    Text(verbatim: nameZH)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if !intro.isEmpty {
+                    Text(verbatim: intro)
+                        .font(.subheadline)
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if !addressZH.isEmpty {
+                    Text(verbatim: addressZH)
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if !addressEN.isEmpty && addressEN != addressZH {
+                    Text(verbatim: addressEN)
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let nearestMetro, !nearestMetro.isEmpty {
+                    Text(verbatim: "\(LioCallLioMediaCopy.nearestMetroPrefix.text(language)): \(nearestMetro)")
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let hoursZH, !hoursZH.isEmpty {
+                    Text(verbatim: "\(LioCallLioMediaCopy.openingHoursPrefix.text(language)): \(hoursZH)")
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if !addressZH.isEmpty || !nameZH.isEmpty {
+                    let taxiMain = nameZH.isEmpty ? addressZH : nameZH
+                    HStack(spacing: LioTheme.Spacing.xs) {
+                        Button {
+                            engine.speakShowCardMandarin(addressZH.isEmpty ? taxiMain : "\(taxiMain)，\(addressZH)")
+                        } label: {
+                            Label(LioCallLioCopy.speakMandarinButton.text(language), systemImage: "speaker.wave.2.fill")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(LioTheme.ink)
+                                .padding(.horizontal, LioTheme.Spacing.sm)
+                                .frame(minHeight: 44)
+                                .background(LioTheme.surfaceSunken, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            fullscreenShowCard = FullscreenShowCardItem(
+                                content: LioShowCardContent(
+                                    leadZH: nil,
+                                    mainZH: taxiMain,
+                                    detailsZH: addressZH.isEmpty ? [] : [addressZH],
+                                    english: [title, addressEN].filter { !$0.isEmpty },
+                                    noteZH: nil,
+                                    noteEN: nil,
+                                    presentation: .general
+                                )
+                            )
+                        } label: {
+                            Label(LioCallLioCopy.showLargeFullscreenButton.text(language), systemImage: "arrow.up.left.and.arrow.down.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(LioTheme.onVermilion)
+                                .padding(.horizontal, LioTheme.Spacing.sm)
+                                .frame(minHeight: 44)
+                                .background(LioTheme.vermilion, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                if let url = officialURL,
+                   officialOnly ? LioCallLioCompliance.isOfficialTicketURL(url) : LioCallLioCompliance.isSafeOfficialURL(url) {
+                    Link(destination: url) {
+                        Label(LioCallLioCopy.openOfficialLinkButton.text(language), systemImage: "arrow.up.right.square")
+                            .font(.footnote.weight(.semibold))
+                            .frame(minHeight: 44, alignment: .leading)
+                    }
+                    .lioExternalLink()
+                }
+            }
+            .padding(LioTheme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            .accessibilityIdentifier("lio.calllio.card.place-info")
+
+        case .showCard(_, let category, let chineseMain, let detail, let meaning, let caution):
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                Text(verbatim: LioCallLioCopy.cardShowCardTag.text(language))
+                Text(verbatim: (category == .allergy ? LioCallLioMediaCopy.cardAllergySafetyTag : LioCallLioCopy.cardShowCardTag).text(language))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(LioTheme.vermilion)
                 Text(verbatim: chineseMain)
@@ -818,14 +1007,16 @@ public struct LioCallLioStageView: View {
                         .foregroundStyle(LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Text(verbatim: meaning)
-                    .font(.subheadline)
-                    .foregroundStyle(LioTheme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
+                if !meaning.isEmpty {
+                    Text(verbatim: meaning)
+                        .font(.subheadline)
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 if let caution, !caution.isEmpty {
                     Text(verbatim: caution)
-                        .font(.caption)
-                        .foregroundStyle(LioTheme.gold)
+                        .font(.caption.weight(category == .allergy ? .semibold : .regular))
+                        .foregroundStyle(category == .allergy ? LioTheme.vermilion : LioTheme.gold)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 HStack(spacing: LioTheme.Spacing.xs) {
@@ -867,6 +1058,29 @@ public struct LioCallLioStageView: View {
             .padding(LioTheme.Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+
+        case .safetyNotice(_, let title, let notices):
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                Label(LioCallLioMediaCopy.cardSafetyNoticeTag.text(language), systemImage: "exclamationmark.shield.fill")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(LioTheme.vermilion)
+                if !title.isEmpty && !LioCallLioMediaCopy.cardSafetyNoticeTag.allValues.contains(title) {
+                    Text(verbatim: title)
+                        .font(.headline)
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                ForEach(notices, id: \.self) { line in
+                    Text(verbatim: line)
+                        .font(.subheadline)
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(LioTheme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+            .accessibilityIdentifier("lio.calllio.card.safety-notice")
 
         case .tripDraft(let cardID, _, let summary, let changes, let status):
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "荔波小七孔古桥｜只看古桥先核短路线",
       "title_en": "Xiaoqikong Bridge in Libo — Planning a short visit to the bridge",
@@ -75,14 +75,7 @@
         "荔波小七孔古桥",
         "Xiaoqikong Bridge in Libo"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a228.accessibility_senior_solo.rail-assistance",
@@ -95,7 +88,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "荔波站重点旅客｜独自乘高铁先问预约协助",
       "title_en": "Assisted travel at Libo Station — Assistance for a solo rail trip",
@@ -165,14 +158,7 @@
         "荔波站重点旅客",
         "Assisted travel at Libo Station"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a229.accessibility_senior_solo.child-counter",
@@ -185,7 +171,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "十堰武当山机场东航｜儿童单独出行找哪里问",
       "title_en": "China Eastern at Shiyan Wudangshan Airport — Asking about unaccompanied children",
@@ -245,14 +231,7 @@
         "十堰武当山机场东航",
         "China Eastern at Shiyan Wudangshan Airport"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a229.accessibility_senior_solo.step-assistance",
@@ -265,7 +244,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "十堰武当山机场东航｜能走短路但不能上登机梯",
       "title_en": "China Eastern at Shiyan Wudangshan Airport — Help with aircraft stairs",
@@ -333,14 +312,7 @@
         "十堰武当山机场东航",
         "China Eastern at Shiyan Wudangshan Airport"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a229.accessibility_senior_solo.stroller-check",
@@ -353,7 +325,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "十堰武当山机场东航｜婴儿车登机口交运与带入客舱",
       "title_en": "China Eastern at Shiyan Wudangshan Airport — Checking a stroller at the gate",
@@ -427,14 +399,7 @@
         "十堰武当山机场东航",
         "China Eastern at Shiyan Wudangshan Airport"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a230.accessibility_senior_solo.bassinet-request",
@@ -447,7 +412,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "德宏芒市机场东航｜机上摇篮按尺寸和航班核对",
       "title_en": "China Eastern at Dehong Mangshi Airport — Infant bassinet limits",
@@ -515,14 +480,7 @@
         "德宏芒市机场东航",
         "China Eastern at Dehong Mangshi Airport"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a230.accessibility_senior_solo.child-handover",
@@ -535,7 +493,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "德宏芒市机场东航｜孩子独自乘机送机人何时离开",
       "title_en": "China Eastern at Dehong Mangshi Airport — When the accompanying adult can leave",
@@ -603,14 +561,7 @@
         "德宏芒市机场东航",
         "China Eastern at Dehong Mangshi Airport"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a230.accessibility_senior_solo.stroller-arrival",
@@ -623,7 +574,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "德宏芒市机场东航｜抵达时在哪里接回推车",
       "title_en": "China Eastern at Dehong Mangshi Airport — Collecting a stroller on arrival",
@@ -682,14 +633,7 @@
         "德宏芒市机场东航",
         "China Eastern at Dehong Mangshi Airport"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a231.accessibility_senior_solo.brt-platform",
@@ -702,7 +646,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "中山快速公交｜推车换乘先核站台",
       "title_en": "Zhongshan BRT — Changing buses with a stroller",
@@ -762,14 +706,7 @@
         "中山快速公交",
         "Zhongshan BRT"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a231.accessibility_senior_solo.family-stamp-route",
@@ -782,7 +719,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "孙中山故居纪念馆｜带孩子找展点印章",
       "title_en": "Museum of Dr. Sun Yat-sen — A stamp trail for young visitors",
@@ -842,14 +779,7 @@
         "孙中山故居纪念馆",
         "Museum of Dr. Sun Yat-sen"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a231.accessibility_senior_solo.mobility-aids",
@@ -862,7 +792,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "孙中山故居纪念馆｜长者借用辅助设备和押金",
       "title_en": "Museum of Dr. Sun Yat-sen — Mobility aids and deposits for older visitors",
@@ -923,14 +853,7 @@
         "孙中山故居纪念馆",
         "Museum of Dr. Sun Yat-sen"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a236.accessibility_senior_solo.planetarium-b-desk",
@@ -943,7 +866,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京天文馆｜免费租借与押金",
       "title_en": "Beijing Planetarium — Free loan and refundable deposit",
@@ -1001,14 +924,7 @@
         "北京天文馆",
         "Beijing Planetarium"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a236.accessibility_senior_solo.wheelchair-return-window",
@@ -1021,7 +937,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "金鸡湖景区｜轮椅跨日归还与押金",
       "title_en": "Jinji Lake — Returning a wheelchair the next day",
@@ -1110,14 +1026,7 @@
         "金鸡湖景区",
         "Jinji Lake"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a236.accessibility_senior_solo.wuhan-wheelchair",
@@ -1130,7 +1039,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "武汉博物馆｜借轮椅和寄包分别问",
       "title_en": "Wuhan Museum — Wheelchair loans and bag storage",
@@ -1193,14 +1102,7 @@
         "武汉博物馆",
         "Wuhan Museum"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a237.accessibility_senior_solo.child-ride-parking",
@@ -1213,7 +1115,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "中国儿童中心老牛儿童探索馆｜推车与个人物品分别放在哪里",
       "title_en": "Lao Niu Children’s Discovery Museum — Stroller parking and lockers",
@@ -1274,14 +1176,7 @@
         "中国儿童中心老牛儿童探索馆",
         "Lao Niu Children’s Discovery Museum"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a237.accessibility_senior_solo.stroller-deposit",
@@ -1294,7 +1189,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "青海省科学技术馆｜进馆时婴儿车寄存在哪里",
       "title_en": "Qinghai Science and Technology Museum — Stroller storage on arrival",
@@ -1352,14 +1247,7 @@
         "青海省科学技术馆",
         "Qinghai Science and Technology Museum"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a237.accessibility_senior_solo.zoo-rental",
@@ -1372,7 +1260,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "成都动物园｜从北门借车后去哪里还",
       "title_en": "Chengdu Zoo — Where to return a borrowed stroller",
@@ -1432,14 +1320,7 @@
         "成都动物园",
         "Chengdu Zoo"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a238.accessibility_senior_solo.ping-shan-stair-lift",
@@ -1452,7 +1333,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "屏山邓族文物馆暨文物径访客中心｜到展览馆时找哪种升降设备",
       "title_en": "Ping Shan Tang Clan Gallery and Heritage Trail Visitors Centre — Access from reception to the exhibition",
@@ -1509,14 +1390,7 @@
         "屏山邓族文物馆暨文物径访客中心",
         "Ping Shan Tang Clan Gallery and Heritage Trail Visitors Centre"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a238.accessibility_senior_solo.tactile-route",
@@ -1529,7 +1403,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "香港文化博物馆｜视障旅客上楼后怎样辨认位置",
       "title_en": "Hong Kong Heritage Museum — Tactile guidance on different floors",
@@ -1593,14 +1467,7 @@
         "香港文化博物馆",
         "Hong Kong Heritage Museum"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a238.accessibility_senior_solo.tsuen-wan-access",
@@ -1613,7 +1480,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "荃湾大会堂｜大堂和一楼展览馆",
       "title_en": "Tsuen Wan Town Hall — Lobby or first-floor gallery",
@@ -1670,14 +1537,7 @@
         "荃湾大会堂",
         "Tsuen Wan Town Hall"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a239.accessibility_senior_solo.dawanglu-project",
@@ -1690,7 +1550,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京地铁大望路站｜加装电梯期间如何求助",
       "title_en": "Dawanglu on Beijing Metro — Asking for help during lift works",
@@ -1759,14 +1619,7 @@
         "北京地铁大望路站",
         "Dawanglu on Beijing Metro"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a239.accessibility_senior_solo.huangcun-lifts",
@@ -1779,7 +1632,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "广州地铁21号线黄村站｜地面到站厅看D和H口",
       "title_en": "Huangcun on Guangzhou Metro Line 21 — Lifts at entrances D and H",
@@ -1849,14 +1702,7 @@
         "广州地铁21号线黄村站",
         "Huangcun on Guangzhou Metro Line 21"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a239.accessibility_senior_solo.tangdong-concourse",
@@ -1869,7 +1715,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "广州地铁21号线棠东站｜地面至站厅的空白栏",
       "title_en": "Tangdong on Guangzhou Metro Line 21 — What a blank street-access entry means",
@@ -1932,14 +1778,7 @@
         "广州地铁21号线棠东站",
         "Tangdong on Guangzhou Metro Line 21"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a240.accessibility_senior_solo.beijing-ski-lift",
@@ -1952,7 +1791,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京滑雪场客运索道｜监护人须一路随行",
       "title_en": "Beijing ski lifts — Supervision on ski lifts",
@@ -2009,14 +1848,7 @@
         "北京滑雪场客运索道",
         "Beijing ski lifts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a240.accessibility_senior_solo.guling-child",
@@ -2029,7 +1861,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "福州鼓岭度假区缆车｜儿童免票能否单独乘坐",
       "title_en": "Guling cable car in Fuzhou — Free child fares and adult accompaniment",
@@ -2087,14 +1919,7 @@
         "福州鼓岭度假区缆车",
         "Guling cable car in Fuzhou"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a240.accessibility_senior_solo.sightseeing-seat",
@@ -2107,7 +1932,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "泉州景区观光车｜儿童同行与座位限制",
       "title_en": "Sightseeing vehicles in Quanzhou — Seating on sightseeing vehicles",
@@ -2164,14 +1989,7 @@
         "泉州景区观光车",
         "Sightseeing vehicles in Quanzhou"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a244.accessibility_senior_solo.museum-guide-dog",
@@ -2184,7 +2002,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "苏州革命博物馆｜入馆例外及参观截止",
       "title_en": "Suzhou Revolution Museum — Guide dog exception and last entry",
@@ -2241,14 +2059,7 @@
         "苏州革命博物馆",
         "Suzhou Revolution Museum"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a244.accessibility_senior_solo.restaurant-food-rooms",
@@ -2261,7 +2072,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "香港食肆｜餐厅用餐区和食物室",
       "title_en": "Hong Kong restaurants — Dining areas and food preparation rooms",
@@ -2318,14 +2129,7 @@
         "香港食肆",
         "Hong Kong restaurants"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a244.accessibility_senior_solo.shanghai-service-dogs",
@@ -2413,7 +2217,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "伊利沙伯体育馆｜观众入座协助",
       "title_en": "Queen Elizabeth Stadium — Help finding a seat",
@@ -2470,14 +2274,7 @@
         "伊利沙伯体育馆",
         "Queen Elizabeth Stadium"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h228.accessibility_senior_solo.canyon-companion",
@@ -2490,7 +2287,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "雅鲁藏布大峡谷｜陪护人员能否享受门票减免",
       "title_en": "Yarlung Tsangpo Grand Canyon: admission for companions",
@@ -2551,14 +2348,7 @@
         "Yarlung Tsangpo Grand Canyon",
         "companion admission"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h228.accessibility_senior_solo.platform-two-lift",
@@ -2571,7 +2361,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "林芝火车站｜二站台乘降电梯怎样核实",
       "title_en": "Nyingchi station: checking the lift for platform 2",
@@ -2624,14 +2414,7 @@
         "乘降电梯",
         "Nyingchi platform 2"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h228.accessibility_senior_solo.rail-visual-help",
@@ -2644,7 +2427,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "林芝站｜视障旅客怎样询问进出站接送",
       "title_en": "Nyingchi station: assistance for travellers with visual impairments",
@@ -2702,14 +2485,7 @@
         "Nyingchi station",
         "visual impairment"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h229.accessibility_senior_solo.deqing-basketball-access",
@@ -2722,7 +2498,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "德清三人制篮球场馆｜轮椅观众走哪条路线",
       "title_en": "Deqing 3x3 basketball venue: wheelchair access to seating",
@@ -2779,14 +2555,7 @@
         "Deqing 3x3 basketball",
         "accessible seating"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h229.accessibility_senior_solo.deqing-basketball-rest",
@@ -2799,7 +2568,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "德清三人制篮球场馆｜中场休息及无障碍厕所",
       "title_en": "Deqing 3x3 venue: rest areas and accessible toilet",
@@ -2853,14 +2622,7 @@
         "Deqing basketball venue",
         "accessible toilet"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h229.accessibility_senior_solo.deqing-bus-ramp",
@@ -2873,7 +2635,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "德清公交｜有无障碍车也要核站台",
       "title_en": "Deqing buses: checking the stops as well as the vehicle",
@@ -2929,14 +2691,7 @@
         "Deqing bus",
         "wheelchair boarding"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h230.accessibility_senior_solo.xushui-access",
@@ -2949,7 +2704,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "徐水服务区｜临时轮椅要在哪里问",
       "title_en": "Xushui service area: asking about a wheelchair during a road trip",
@@ -3008,14 +2763,7 @@
         "Xushui service area",
         "wheelchair"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h230.accessibility_senior_solo.xushui-rest-stop",
@@ -3028,7 +2776,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "京港澳高速徐水服务区｜热水与手机充电",
       "title_en": "Xushui service area: hot water and phone charging",
@@ -3084,14 +2832,7 @@
         "Xushui rest stop",
         "charging sockets"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h231.accessibility_senior_solo.botanical-west-gate",
@@ -3104,7 +2845,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "淄博市植物园｜轮椅打气找西门",
       "title_en": "Zibo Botanical Garden: wheelchair help at the west gate",
@@ -3162,14 +2903,7 @@
         "Zibo Botanical Garden",
         "wheelchair pump"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h231.accessibility_senior_solo.senior-outpatient-desk",
@@ -3182,7 +2916,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "淄博市中心医院｜长者到门诊先问哪个服务点",
       "title_en": "Zibo Central Hospital: where older visitors can ask for help",
@@ -3235,14 +2969,7 @@
         "Zibo Central Hospital",
         "wheelchair"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r228.accessibility_senior_solo.tiansheng-family",
@@ -3260,7 +2987,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "神农架天生桥入口附近的婴儿护理台",
       "title_en": "Baby changing facilities at Tianshengqiao in Shennongjia",
@@ -3306,14 +3033,7 @@
         "applicability.conditions",
         "structured_facts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r229.accessibility_senior_solo.laolongtou-wheelchair",
@@ -3331,7 +3051,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "秦皇岛老龙头轮椅登顶活动与日常通道",
       "title_en": "Wheelchair access at Laolongtou outside organized events",
@@ -3377,14 +3097,7 @@
         "applicability.conditions",
         "structured_facts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r230.accessibility_senior_solo.garden-chair",
@@ -3402,7 +3115,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "湛江中澳友谊花园游客服务中心的轮椅",
       "title_en": "Wheelchairs at Zhanjiang’s China–Australia Friendship Garden",
@@ -3445,14 +3158,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r230.accessibility_senior_solo.garden-nursery",
@@ -3470,7 +3176,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "湛江市游客服务中心的母婴室在哪里",
       "title_en": "Baby care at Zhanjiang’s visitor centre",
@@ -3513,14 +3219,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r230.accessibility_senior_solo.wuchuan-belt",
@@ -3538,7 +3237,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "湛江吴川机场到达后提取行李的协助",
       "title_en": "Baggage collection assistance at Zhanjiang Wuchuan Airport",
@@ -3584,14 +3283,7 @@
         "applicability.conditions",
         "structured_facts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r231.accessibility_senior_solo.guanyin-senior",
@@ -3609,7 +3301,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "庐山观音桥的老年免票年龄界线",
       "title_en": "Senior admission at Lushan’s Guanyin Bridge",
@@ -3655,14 +3347,7 @@
         "applicability.conditions",
         "structured_facts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r231.accessibility_senior_solo.lushan-slope",
@@ -3681,7 +3366,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "庐山仙人洞到花径的轮椅上坡与临时协助",
       "title_en": "Wheelchair assistance between Xianrendong and Huajing on Lushan",
@@ -3727,14 +3412,7 @@
         "applicability.conditions",
         "structured_facts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t228.accessibility_senior_solo.tanziling_chair",
@@ -3747,7 +3425,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "三峡大坝坛子岭，急用轮椅能否当常规租借",
       "title_en": "Wheelchair assistance at Tanziling",
@@ -3798,14 +3476,7 @@
         "三峡大坝",
         "Tanziling"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t243.accessibility_senior_solo.hkg_stroller",
@@ -3818,7 +3489,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "香港机场禁区免费推车和付费租车怎么区分",
       "title_en": "Hong Kong airport stroller options",
@@ -3869,14 +3540,7 @@
         "婴儿车",
         "HKIA"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

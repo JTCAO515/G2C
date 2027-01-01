@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "星巴克中国｜摩卡可可碎片去奶油",
       "title_en": "Starbucks China · Mocha Java Chip Frappuccino",
@@ -86,14 +86,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f14.food_and_allergens.espresso-drizzle",
@@ -112,7 +105,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "星巴克中国｜焦糖浓缩咖啡星冰乐去淋酱",
       "title_en": "Starbucks China · Caramel Espresso Frappuccino",
@@ -177,14 +170,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f14.food_and_allergens.ciabatta-egg",
@@ -203,7 +189,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "星巴克中国｜火腿芝士恰巴特去芝士",
       "title_en": "Starbucks China · Ham and cheese ciabatta",
@@ -269,14 +255,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f14.food_and_allergens.mcspicy-nutrients",
@@ -295,7 +274,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "麦当劳中国｜麦辣鸡腿堡去酱后的营养值",
       "title_en": "McDonald’s China · Spicy chicken burger without sauce",
@@ -361,14 +340,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f14.food_and_allergens.korvmoj",
@@ -387,7 +359,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "宜家中国｜素热狗的面包与酱",
       "title_en": "IKEA China · KORVMOJ veggie hot dog",
@@ -453,14 +425,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f14.food_and_allergens.jd-options",
@@ -479,7 +444,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "星巴克中国｜京东外卖改奶与糖浆",
       "title_en": "Starbucks China · JD delivery customization",
@@ -544,14 +509,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f14.food_and_allergens.soba-vs-dijon-p8",
@@ -570,7 +528,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港 Pret 官方指南｜冷面汁和第戎酱",
       "title_en": "Pret Hong Kong · Soba sauce versus Dijon",
@@ -647,14 +605,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f14.food_and_allergens.salad-plate-p8",
@@ -675,7 +626,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港 Pret 官方指南｜两款蛋白餐盒的坚果栏",
       "title_en": "Pret Hong Kong · Salmon and chicken protein plates",
@@ -751,14 +702,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f14.food_and_allergens.protein-pot-p8",
@@ -777,7 +721,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港 Pret 官方指南｜蛋菠菜杯与鸡肉毛豆杯",
       "title_en": "Pret Hong Kong · Protein pots and egg",
@@ -853,14 +797,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f14.food_and_allergens.syrup-nut-p16",
@@ -879,7 +816,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港 Pret 官方指南｜榛子糖浆另查木本坚果",
       "title_en": "Pret Hong Kong · Hazelnut shot and plant milk",
@@ -956,14 +893,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f14.food_and_allergens.matcha-bases-p15",
@@ -982,7 +912,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港 Pret 官方指南｜抹茶饮品换奶怎样读表",
       "title_en": "Pret Hong Kong · Matcha latte bases",
@@ -1059,14 +989,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f14.food_and_allergens.airport-pastry-p18",
@@ -1085,7 +1008,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港 Pret 官方指南｜机场专页两款点心",
       "title_en": "Pret Hong Kong · Airport cookie and pastry selections",
@@ -1161,14 +1084,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

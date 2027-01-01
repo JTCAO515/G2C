@@ -780,7 +780,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "seasonal",
       "title_zh": "华东梅雨季（6–7 月）与东南沿海台风季（7–9 月）预警分级与穿衣应急决策树",
       "title_en": "Yangtze Meiyu Rainy Season (Jun–Jul) & Coastal Typhoon (Jul–Sep) Warning Tiers & Gear Decision Tree",
@@ -856,10 +856,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+        "reason": "Operational baseline in corridors_decisions (90d cadence-bounded TTL)"
       }
     },
     {
@@ -877,7 +877,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "seasonal",
       "title_zh": "华北与西北春季沙尘（3–5 月）预警应对与防护装备指南",
       "title_en": "North & Northwest China Spring Sandstorms (Mar–May): Official Warnings & Protective Gear Guide",
@@ -946,10 +946,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+        "reason": "Operational baseline in corridors_decisions (90d cadence-bounded TTL)"
       }
     },
     {
@@ -1041,7 +1041,7 @@
         "policy_days": 150,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in corridors_decisions (150d TTL)"
+        "reason": "Operational baseline in corridors_decisions (150d cadence-bounded TTL)"
       }
     },
     {

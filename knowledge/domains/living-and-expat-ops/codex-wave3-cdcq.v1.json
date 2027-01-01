@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "成都安仁福朋喜来登酒店｜双流机场有没有酒店班车",
       "title_en": "Four Points by Sheraton Chengdu, Anren — Getting to Anren from Shuangliu Airport",
@@ -69,14 +69,7 @@
         "private_airport_pickup_confirmed",
         "tianfu_shuttle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_cdcq4.living_and_expat_ops.cq-north-station-minan",
@@ -89,7 +82,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "重庆北站福朋喜来登酒店｜北站下车后还要坐地铁吗",
       "title_en": "Four Points by Sheraton Chongqing North Railway Station — Finding the hotel after arriving by rail",
@@ -149,14 +142,7 @@
         "metro_exit",
         "standard_check_in"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_cdcq4.living_and_expat_ops.cq-fairfield-sky-lobby",
@@ -169,7 +155,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "重庆南岸万豪万枫酒店｜到江南大道后在哪层找大堂",
       "title_en": "Fairfield by Marriott Chongqing Nan’an District — Finding the sky lobby on Jiangnan Avenue",
@@ -226,14 +212,7 @@
         "airport",
         "hotel_shuttle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_cdcq4.living_and_expat_ops.cq-marriott-ckg-reserve",
@@ -246,7 +225,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "重庆万豪酒店｜江北机场接驳要先预约吗",
       "title_en": "Chongqing Marriott Hotel — Reserving the Jiangbei Airport shuttle",
@@ -302,14 +281,7 @@
         "round_trip_cny",
         "pricing_unit"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_cdcq4.living_and_expat_ops.cq-sheraton-car-on-request",
@@ -322,7 +294,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "重庆喜来登大酒店｜免费用车标注等于有班车吗",
       "title_en": "Sheraton Chongqing Hotel — What the private car listing means at Jiangbei Airport",
@@ -378,14 +350,7 @@
         "private_car_eligibility",
         "return_included"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

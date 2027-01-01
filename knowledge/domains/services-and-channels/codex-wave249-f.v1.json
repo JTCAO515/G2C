@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "麦当劳中国｜实时单与预约单备餐",
       "title_en": "McDonald’s China · Immediate and scheduled orders",
@@ -74,14 +74,7 @@
         "applicability.conditions",
         "structured_facts.details"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f249.services_channels.mcd-stock",
@@ -100,7 +93,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "麦当劳中国｜接单后单品售罄",
       "title_en": "McDonald’s China · Item sold out after acceptance",
@@ -153,14 +146,7 @@
         "applicability.conditions",
         "structured_facts.details"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

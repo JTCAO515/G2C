@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "省际班车网上购票后原件何时用",
       "title_en": "Original ID after online coach purchase",
@@ -63,14 +63,7 @@
         "道路客运",
         "实名取票"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t40.transport.road_cargo",
@@ -83,7 +76,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "班车行李舱能否单寄物品",
       "title_en": "Unaccompanied coach cargo",
@@ -131,14 +124,7 @@
         "班车",
         "行李舱"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t40.transport.road_seat",
@@ -151,7 +137,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "客车无下置行李舱怎么办",
       "title_en": "Coach without a lower hold",
@@ -199,14 +185,7 @@
         "客运班车",
         "行李堆放区"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t40.transport.bj_auth",
@@ -219,7 +198,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "北京代购长途票与乘车证件",
       "title_en": "Buying a Beijing coach ticket for someone else",
@@ -273,14 +252,7 @@
         "北京省际客运",
         "代购"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t40.transport.bj_ref",
@@ -293,7 +265,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "北京网上买的客车票已取票",
       "title_en": "Beijing coach refund after collection",
@@ -341,14 +313,7 @@
         "北京省际客运",
         "退票"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t40.transport.sz_id",
@@ -361,7 +326,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "深圳班车护照线上与人工购票",
       "title_en": "Passport sales channels in Shenzhen",
@@ -409,14 +374,7 @@
         "深圳长途客运",
         "护照"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t40.transport.sz_lost",
@@ -429,7 +387,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "深圳长途票遗失去哪个窗口",
       "title_en": "Lost Shenzhen coach ticket",
@@ -477,14 +435,7 @@
         "深圳长途客运",
         "补票"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t40.transport.sz_child",
@@ -497,7 +448,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "深圳小客车儿童优待例外",
       "title_en": "Shenzhen child fares on small coaches",
@@ -545,14 +496,7 @@
         "深圳长途班车",
         "儿童票"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t40.transport.jn_fee",
@@ -565,7 +509,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "济南汽车西站退票两小时线",
       "title_en": "Jinan West coach refund timing",
@@ -619,14 +563,7 @@
         "济南长途汽车西站",
         "退改签"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t40.transport.jn_bag",
@@ -639,7 +576,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "济南汽车西站儿童行李额度",
       "title_en": "Jinan West coach cabin bags",
@@ -687,14 +624,7 @@
         "济南长途汽车西站",
         "随身物品"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

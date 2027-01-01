@@ -22,7 +22,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "7/14/30 天入境中国跨城节奏与免签窗口总决策树",
       "title_en": "Master Decision Tree for 7-, 14-, and 30-Day China Cross-City Itineraries & Visa-Free Windows",
@@ -125,14 +125,7 @@
         "visa_free_windows.twov_240h_eligible_countries_count",
         "visa_free_windows.unilateral_visa_free_days"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in corridors_decisions (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "corridors.classic.beijing-xian-shanghai-10-14d",
@@ -256,7 +249,7 @@
       "needs_recheck_fields": [
         "ticket_prices_cny"
       ],
-      "ttl_tier": "semi_stable"
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "corridors.classic.beijing-shanghai-express-7d",
@@ -350,7 +343,7 @@
       "needs_recheck_fields": [
         "rail_fare_cny"
       ],
-      "ttl_tier": "semi_stable"
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "corridors.classic.southwest-chengdu-chongqing-jiuzhaigou-zjj-12-16d",
@@ -366,7 +359,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "成都—九寨沟—重庆—张家界12至16天铁路与接驳行程建议",
       "title_en": "Suggested 12–16 day Chengdu–Jiuzhaigou–Chongqing–Zhangjiajie itinerary with rail and transfers",
@@ -486,14 +479,7 @@
         "scenic_booking_rules",
         "current_train_and_bus_times"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in corridors_decisions (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "corridors.classic.chengdu-chongqing-twin-city-7-9d",
@@ -575,7 +561,7 @@
       "needs_recheck_fields": [
         "ticket_prices_cny"
       ],
-      "ttl_tier": "semi_stable"
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "corridors.classic.yunnan-kunming-dali-lijiang-shangrila-10-14d",
@@ -591,7 +577,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "云南昆明—大理—丽江—香格里拉10至14天铁路行程建议",
       "title_en": "Suggested 10–14 day Yunnan rail itinerary: Kunming, Dali, Lijiang and Shangri-La",
@@ -697,14 +683,7 @@
         "current_rail_times",
         "overnight_elevation"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in corridors_decisions (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "corridors.classic.greater-bay-area-hk-sz-gz-fs-7-10d",
@@ -721,7 +700,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "粤港澳大湾区「香港—深圳—广州—佛山（+澳门）」7–10 天都市美食走廊",
       "title_en": "Greater Bay Area Urban & Cantonese Culinary Corridor: HK – Shenzhen – Guangzhou – Foshan (7–10 Days)",
@@ -817,14 +796,7 @@
       "needs_recheck_fields": [
         "rail_fares_hkd_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in corridors_decisions (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "corridors.classic.silk-road-xian-lanzhou-zhangye-dunhuang-10-14d",
@@ -841,7 +813,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "丝绸之路河西走廊「西安—兰州—张掖—嘉峪关—敦煌」10–14 天高铁走廊",
       "title_en": "Silk Road Hexi Corridor by HSR: Xi'an – Lanzhou – Zhangye – Jiayuguan – Dunhuang (10–14 Days)",
@@ -957,14 +929,7 @@
       "needs_recheck_fields": [
         "mogao_caves_official_policy.current_ticket_prices_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in corridors_decisions (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "corridors.classic.northeast-winter-beijing-tianjin-harbin-8-12d",
@@ -980,7 +945,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "seasonal",
       "title_zh": "冰雪北国冬季走廊「北京—天津—哈尔滨（+亚布力/雪乡可选）」8–12 天",
       "title_en": "Winter Ice & Snow Corridor: Beijing – Tianjin – Harbin (+Optional Yabuli/Snow Town) 8–12 Days",
@@ -1051,14 +1016,7 @@
       "needs_recheck_fields": [
         "ice_and_snow_world_window.ticket_price_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in corridors_decisions (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "corridors.classic.jiangnan-shanghai-suzhou-hangzhou-huangshan-8-10d",
@@ -1074,7 +1032,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "华东江南水乡与徽派山水「上海—苏州—杭州—黄山/宏村」8–10 天走廊",
       "title_en": "Jiangnan Water Towns & Yellow Mountain Loop: Shanghai – Suzhou – Hangzhou – Huangshan (8–10 Days)",
@@ -1143,14 +1101,7 @@
       "needs_recheck_fields": [
         "ticket_prices_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in corridors_decisions (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "corridors.classic.guilin-yangshuo-guizhou-10-14d",
@@ -1228,7 +1179,7 @@
       "needs_recheck_fields": [
         "ticket_prices_cny"
       ],
-      "ttl_tier": "semi_stable"
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "corridors.classic.grand-china-30d-loop",
@@ -1339,7 +1290,7 @@
       "needs_recheck_fields": [
         "budget_estimate_cny"
       ],
-      "ttl_tier": "semi_stable"
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

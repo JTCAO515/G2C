@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "重庆江北机场｜四川航空值机",
       "title_en": "Chongqing Jiangbei Airport · Sichuan Airlines check-in",
@@ -80,14 +80,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f93.transport.t3-j",
@@ -106,7 +99,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "重庆江北机场｜华夏航空与东海航空值机",
       "title_en": "Chongqing Jiangbei Airport · China Express and Donghai check-in",
@@ -165,14 +158,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f93.transport.t3-basement",
@@ -191,7 +177,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "重庆江北机场｜负一层通办限制",
       "title_en": "Chongqing Jiangbei Airport · B1 check-in limits",
@@ -250,14 +236,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f93.transport.t3-h",
@@ -276,7 +255,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "重庆江北机场｜国航与深圳航空",
       "title_en": "Chongqing Jiangbei Airport · Air China and Shenzhen Airlines",
@@ -335,14 +314,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f93.transport.t3-g",
@@ -361,7 +333,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "重庆江北机场｜东航与上海航空",
       "title_en": "Chongqing Jiangbei Airport · China Eastern and Shanghai Airlines",
@@ -420,14 +392,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f93.transport.circle",
@@ -446,7 +411,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "重庆轨道交通｜环线方向",
       "title_en": "Chongqing Rail Transit · Loop Line direction",
@@ -505,14 +470,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f93.transport.jiangtiao",
@@ -531,7 +489,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "重庆轨道交通｜江跳线贯通车",
       "title_en": "Chongqing Rail Transit · Jiangtiao through trains",
@@ -590,14 +548,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f93.transport.timetable",
@@ -616,7 +567,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "重庆轨道交通｜首末班时刻",
       "title_en": "Chongqing Rail Transit · First and last trains",
@@ -675,14 +626,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

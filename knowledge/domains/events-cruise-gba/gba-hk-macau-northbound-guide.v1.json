@@ -196,7 +196,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "深港主要陆路口岸通关开放时间与两地地铁接驳总表",
       "title_en": "Hong Kong–Shenzhen Land Border Control Points: Official Operating Hours & Metro Connections",
@@ -277,14 +277,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "gba.border.west-kowloon-hsr-colocation",
@@ -299,7 +292,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广深港高铁香港西九龙站“一地两检”通关与“灵活行”同日免费改签实操",
       "title_en": "Hong Kong West Kowloon High-Speed Rail: Co-Location Clearance & Same-Day 'Flexi-Trip' Changes",
@@ -371,14 +364,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "gba.border.shenzhen-bay-line13-transfer",
@@ -392,7 +378,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳湾口岸“一地两检”与深圳地铁13号线直达南山实操",
       "title_en": "Shenzhen Bay Port Co-Location & Direct Shenzhen Metro Line 13 Access into Nanshan",
@@ -459,14 +445,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "gba.border.hzmb-golden-bus-24h",
@@ -481,7 +460,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "港珠澳大桥24小时通关与“金巴”穿梭巴士票价班次实操",
       "title_en": "Hong Kong–Zhuhai–Macao Bridge (HZMB): 24-Hour Clearance & 'Golden Bus' Shuttle Operations",
@@ -552,14 +531,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "gba.border.macau-zhuhai-ports-eligibility",
@@ -758,7 +730,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "深港及珠澳深夜24小时兜底通关路线（错过福田/罗湖/拱北闭关后实操）",
       "title_en": "24-Hour Overnight Border Fallback Routes When Futian, Lo Wu, Shenzhen Bay, or Gongbei Close",
@@ -819,14 +791,7 @@
       "needs_recheck_fields": [
         "overnight_coach_fare_hkd"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "gba.transport.gz-zhuhai-foshan-intercity",
@@ -842,7 +807,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广珠城际铁路与广佛地铁衔接：珠海/深圳高频北上广州、佛山、顺德实操",
       "title_en": "GBA Intercity Rail & Guangfo Metro: Connecting Zhuhai & Shenzhen to Guangzhou, Foshan & Shunde",
@@ -909,14 +874,7 @@
       "needs_recheck_fields": [
         "current_intercity_fare_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "gba.payment.alipayhk-wechatpayhk-octopus-tunion",
@@ -934,7 +892,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "港澳高频北上三大工具官方分工：AlipayHK、WeChat Pay HK 与八达通-全国通卡",
       "title_en": "HK/GBA Frequent Northbound Payment Stack: AlipayHK, WeChat Pay HK & Octopus–China T-Union Card",
@@ -998,14 +956,7 @@
       "needs_recheck_fields": [
         "current_hk_wallet_annual_limit_hkd"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "gba.payment.gba-metro-contactless-foreign-cards",
@@ -1020,7 +971,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "深圳/广州/佛山地铁外卡“拍卡直过（Tap-to-Ride）”与乘车码实操",
       "title_en": "Shenzhen, Guangzhou & Foshan Metro: Contactless Foreign Bank Card Tap-to-Ride & Transit QR Guide",
@@ -1090,14 +1041,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "gba.policy.hk-macau-northbound-vehicles-and-customs",
@@ -1199,7 +1143,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-04-28",
       "update_cadence": "quarterly",
       "title_zh": "周末与香港公众假期北上深圳避峰策略、商超物流与餐饮远程取号实操",
       "title_en": "Weekend & HK Public Holiday Northbound Survival: Beating Border Queues, Bulk Shopping & Restaurant Apps",
@@ -1267,14 +1211,7 @@
       "needs_recheck_fields": [
         "sams_club_membership_current_cny"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-04-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     }
   ]
 }

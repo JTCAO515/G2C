@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "家人能替独自坐火车的长者申请引导吗",
       "title_en": "Requesting rail guidance for an older relative travelling alone",
@@ -76,10 +76,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -93,7 +93,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "12306 视听障碍申请要核对哪些材料",
       "title_en": "Documents for railway vision or hearing assistance",
@@ -150,10 +150,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -167,7 +167,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "跨境高铁同时带折叠轮椅和婴儿车怎么算",
       "title_en": "Taking a folding wheelchair and stroller on cross-boundary high-speed rail",
@@ -219,10 +219,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -236,7 +236,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "北京南站还没进候车厅，在哪里找接站协助",
       "title_en": "Finding assistance before reaching Beijing South’s waiting hall",
@@ -292,10 +292,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -309,7 +309,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "北京站和北京西站的轮椅预约电话能混用吗",
       "title_en": "Beijing Railway Station versus Beijing West assistance contacts",
@@ -368,10 +368,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -385,7 +385,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "澳门机场落地后借轮椅，能用到登机口吗",
       "title_en": "Public-area wheelchairs at Macau International Airport",
@@ -439,10 +439,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -456,7 +456,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "虹桥 T1 入境后能把轮椅租到市区吗",
       "title_en": "Taking a rental chair outside Hongqiao T1",
@@ -519,10 +519,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -536,7 +536,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "虹桥机场自带轮椅要在哪里换成机场轮椅",
       "title_en": "When to switch from your own wheelchair at Hongqiao",
@@ -586,10 +586,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -603,7 +603,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "虹桥机场视障旅客怎样申请一对一引导",
       "title_en": "Requesting one-to-one visual assistance at Hongqiao",
@@ -659,10 +659,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -676,7 +676,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港机场快线下车能否有人推轮椅接应",
       "title_en": "Meeting wheelchair assistance at the Hong Kong Airport Express platform",
@@ -742,10 +742,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -759,7 +759,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港机场从快线到登机口怎样找触觉和助听设施",
       "title_en": "Tactile guidance and hearing loops from the train to the gate at HKIA",
@@ -821,10 +821,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -838,7 +838,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港机场需要安静空间，必须先领向日葵挂绳吗",
       "title_en": "Is a Sunflower lanyard required for the HKIA Sensory Corner",
@@ -893,10 +893,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -910,7 +910,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "东航或上航视听协助，提交申请后还要确认什么",
       "title_en": "Checking a China Eastern or Shanghai Airlines sensory assistance request",
@@ -980,10 +980,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -997,7 +997,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "东航赴美航班能在客舱放两台折叠轮椅吗",
       "title_en": "Onboard storage for folding wheelchairs on China Eastern US flights",
@@ -1058,10 +1058,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -1075,7 +1075,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "南航携带助听设备与导听犬的通知要求一样吗",
       "title_en": "China Southern hearing devices versus a hearing assistance dog",
@@ -1132,10 +1132,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-15",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     }
   ]

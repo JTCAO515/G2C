@@ -15,7 +15,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "纯素（Vegan）、蛋奶素（Lacto-Ovo）与中国寺庙斋菜/净素（Jingsu）核心差异图谱",
       "title_en": "Vegan vs. Lacto-Ovo Vegetarian vs. Chinese Buddhist Temple Cuisine (Jingsu / 净素)",
@@ -71,14 +71,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.veg.hidden-chicken-bouillon-and-bone-stocks",
@@ -91,7 +84,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "普通中餐馆素食第一大暗坑：鸡精/鸡粉与猪骨/老鸡高汤（上汤/面汤）",
       "title_en": "Hidden Non-Veg Trap #1: Chicken Bouillon Powder (鸡精) & Pork/Chicken Bone Stocks in 'Vegetable' Dishes",
@@ -149,14 +142,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.veg.hidden-lard-oyster-sauce-and-dried-shrimp",
@@ -169,7 +155,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "普通餐馆素食第二大暗坑：熟猪油炒青菜、蚝油淋菜、虾皮/海米冬瓜汤与酥皮点心猪油",
       "title_en": "Hidden Non-Veg Trap #2: Pork Lard in Stir-Fried Greens, Oyster Sauce, Dried Shrimp in Soups & Pastry Lard",
@@ -227,14 +213,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.veg.hidden-minced-pork-classic-traps",
@@ -247,7 +226,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "外观极像素菜却默认含肉末/肉丁的经典中餐菜品清单（麻婆豆腐、干煸四季豆、鱼香茄子等）",
       "title_en": "Classic Chinese Dishes That Look Vegetarian But Normally Contain Minced Pork",
@@ -305,14 +284,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.veg.mock-meat-soy-gluten-nut-allergens",
@@ -325,7 +297,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "中式仿荤素食与寺庙斋菜的高危过敏原叠加：大豆蛋白、小麦面筋（烤麸）、花生油与芝麻酱",
       "title_en": "Critical Allergen Overlap in Chinese Buddhist & Mock-Meat Restaurants: Soy, Wheat Gluten (Seitan), Peanut Oil & Sesame",
@@ -388,14 +360,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.veg.beijing-ecosystem",
@@ -408,7 +373,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "北京老牌与高端素食生态：京兆尹（米其林禅意蔬食）、北京功德林与雍和宫周边素食",
       "title_en": "Beijing Vegetarian Ecosystem: King's Joy (Michelin Fine Dining), Beijing Gongdelin & Yonghegong Area",
@@ -468,14 +433,7 @@
         "kings_joy_michelin_star_annual_update",
         "venue_operating_hours"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.veg.shanghai-ecosystem",
@@ -488,7 +446,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "上海老牌素食生态：1922 年非遗功德林、玉佛寺素斋双菇面与福和慧米其林蔬食",
       "title_en": "Shanghai Vegetarian Ecosystem: 1922 ICH Heritage Gongdelin, Jade Buddha Temple Noodles & Michelin Fu He Hui",
@@ -562,14 +520,7 @@
         "yufo_temple_admission_policy",
         "venue_operating_hours"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.veg.chengdu-wenshu-ecosystem",
@@ -582,7 +533,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "成都素食避风港：文殊院香园素斋、禅茶文化与川味餐馆隐形荤油规避",
       "title_en": "Chengdu Vegetarian Haven: Wenshu Monastery Xiangyuan Dining vs. Sichuan Restaurant Hidden Animal Fats",
@@ -637,14 +588,7 @@
       "needs_recheck_fields": [
         "xiangyuan_current_buffet_hours_and_price"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.veg.hangzhou-temple-noodles",
@@ -657,7 +601,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "杭州寺庙素面生态：灵隐寺十方苑、法喜寺斋饭与西湖素烧鹅实操礼仪",
       "title_en": "Hangzhou Buddhist Temple Dining: Lingyin Temple Shifang Yuan Noodles, Faxi Temple & Vegetarian Roast Goose",
@@ -719,14 +663,7 @@
       "needs_recheck_fields": [
         "lingyin_feilaifeng_ticket_and_shifangyuan_hours"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.veg.guangzhou-dafosi-and-cantonese-pitfalls",
@@ -739,7 +676,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "广州大佛寺素食阁与广式早茶素食避坑指南",
       "title_en": "Guangzhou Dafo Temple Vegetarian Pavilion & Avoiding Cantonese Dim Sum Non-Veg Traps",
@@ -795,14 +732,7 @@
       "needs_recheck_fields": [
         "dafosi_buffet_hours_and_price"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.veg.nanjing-jiming-and-suzhou-xiyuan",
@@ -816,7 +746,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "江南两大经典寺庙素斋地标：南京鸡鸣寺百味斋与苏州西园寺观音面/素包",
       "title_en": "Classic Jiangnan Temple Vegetarian Landmarks: Nanjing Jiming Temple Baiweizhai & Suzhou Xiyuan Temple Noodles",
@@ -884,14 +814,7 @@
       "needs_recheck_fields": [
         "temple_ticket_and_noodle_prices"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.veg.ordering-phrases-and-discovery-apps",
@@ -904,7 +827,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "在华素食点餐生存中文卡（纯素/净素/蛋奶素分型）与找店工具（HappyCow、素食雷达、大众点评）",
       "title_en": "China Vegan/Vegetarian Survival Ordering Cards & Discovery Tools (HappyCow, Shushi Leida, Dianping)",
@@ -963,14 +886,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.veg.bakery-mooncakes-and-travel-snacks",
@@ -983,7 +899,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "中式烘焙点心、月饼与高铁零食素食排雷（GB 7718 配料表核对猪油、乳粉、蛋液、明胶与肉松）",
       "title_en": "Vegan/Vegetarian Label Checks for Chinese Pastries, Mooncakes & Train Snacks (GB 7718)",
@@ -1041,10 +957,10 @@
       "ttl_tier": "evergreen",
       "ttl_governance": {
         "tier": "evergreen",
-        "policy_days": 365,
+        "policy_days": 90,
         "original_expires_on": "2027-02-27",
         "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (90d cadence-bounded TTL)"
       }
     }
   ]

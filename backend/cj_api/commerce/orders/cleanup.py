@@ -85,6 +85,16 @@ LINKED_VOICE_SESSIONS_SQL = 'SELECT 1 FROM public.cj_voice_sessions WHERE accoun
 DELETE_VOICE_WALLETS_SQL = 'DELETE FROM public.cj_voice_wallets WHERE account_id = %s'
 LINKED_VOICE_WALLETS_SQL = 'SELECT 1 FROM public.cj_voice_wallets WHERE account_id = %s LIMIT 1'
 
+DELETE_VOICE_DAILY_USAGE_SQL = 'DELETE FROM public.cj_voice_daily_usage WHERE account_id = %s'
+LINKED_VOICE_DAILY_USAGE_SQL = 'SELECT 1 FROM public.cj_voice_daily_usage WHERE account_id = %s LIMIT 1'
+
+DELINK_APPLE_TX_STATES_SQL = (
+    "UPDATE public.cj_apple_transaction_states "
+    "SET account_id = NULL, erased_at = clock_timestamp(), updated_at = clock_timestamp() "
+    "WHERE account_id = %s"
+)
+LINKED_APPLE_TX_STATES_SQL = 'SELECT 1 FROM public.cj_apple_transaction_states WHERE account_id = %s LIMIT 1'
+
 # Backward-compatible aliases for callers importing module-level SQL constants.
 DELINK_SQL = DELINK_ORDERS_SQL
 LINKED_SQL = LINKED_ORDERS_SQL
@@ -150,9 +160,12 @@ class CommerceOrdersHook:
             has_voice_lots = _table_exists(cur, 'public.cj_voice_lots')
             has_voice_sessions = _table_exists(cur, 'public.cj_voice_sessions')
             has_voice_wallets = _table_exists(cur, 'public.cj_voice_wallets')
+            has_voice_daily_usage = _table_exists(cur, 'public.cj_voice_daily_usage')
+            has_apple_tx_states = _table_exists(cur, 'public.cj_apple_transaction_states')
 
             # Fixed lock order: orders -> deposits -> receipts -> web_checkouts -> coupons ->
-            # entitlements -> voice_lots -> voice_ledger -> voice_sessions -> voice_wallets.
+            # entitlements -> voice_lots -> voice_ledger -> voice_sessions -> voice_wallets ->
+            # voice_daily_usage -> apple_transaction_states.
             cur.execute(DELINK_ORDERS_SQL, (self.scope,))
             if has_deposits:
                 cur.execute(DELINK_DEPOSITS_SQL, (self.scope,))
@@ -173,6 +186,10 @@ class CommerceOrdersHook:
                 cur.execute(DELETE_VOICE_SESSIONS_SQL, (self.scope,))
             if has_voice_wallets:
                 cur.execute(DELETE_VOICE_WALLETS_SQL, (self.scope,))
+            if has_voice_daily_usage:
+                cur.execute(DELETE_VOICE_DAILY_USAGE_SQL, (self.scope,))
+            if has_apple_tx_states:
+                cur.execute(DELINK_APPLE_TX_STATES_SQL, (self.scope,))
 
             if cur.execute(LINKED_ORDERS_SQL, (self.scope,)).fetchone() is not None:
                 raise Denied('commerce orders cleanup unconfirmed')
@@ -194,6 +211,10 @@ class CommerceOrdersHook:
                 raise Denied('voice sessions cleanup unconfirmed')
             if has_voice_wallets and cur.execute(LINKED_VOICE_WALLETS_SQL, (self.scope,)).fetchone() is not None:
                 raise Denied('voice wallets cleanup unconfirmed')
+            if has_voice_daily_usage and cur.execute(LINKED_VOICE_DAILY_USAGE_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('voice daily usage cleanup unconfirmed')
+            if has_apple_tx_states and cur.execute(LINKED_APPLE_TX_STATES_SQL, (self.scope,)).fetchone() is not None:
+                raise Denied('apple transaction states cleanup unconfirmed')
             return record_result(cur, request, 'confirmed')
 
     def reconcile(self, request):

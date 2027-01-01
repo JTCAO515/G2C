@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "萧山机场用护照买汽车票，先找人工柜台",
       "title_en": "Buying a coach ticket with a passport at Hangzhou Airport",
@@ -66,14 +66,7 @@
         "passport_channel",
         "other_counter_cases"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.hgh-east-jiubao-exception",
@@ -86,7 +79,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "杭州机场夜班车去东站，哪一班不到九堡",
       "title_en": "Which late bus from Hangzhou Airport stops short of Jiubao?",
@@ -145,14 +138,7 @@
         "via",
         "return_service"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.hgh-wulinmen-after-0130",
@@ -165,7 +151,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "凌晨一点半后到杭州，武林门班车还发吗",
       "title_en": "Hangzhou arrivals after 01:30, ask about the Wulinmen coach",
@@ -220,14 +206,7 @@
         "following_morning",
         "later_departure_rule"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.kmg-b1-cab-or-bus",
@@ -240,7 +219,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "长水机场 B1 的 3 号门，排出租车还是坐市区大巴",
       "title_en": "Kunming Airport B1 door 3, taxi queue or city coach?",
@@ -295,14 +274,7 @@
         "meter_scope",
         "empty_return_fee_applies"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.kmg-ride-h-zone",
@@ -315,7 +287,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "昆明落地叫了网约车，车接单后为何不在到达层",
       "title_en": "Where to meet a booked car at Kunming Airport",
@@ -369,14 +341,7 @@
         "zone",
         "lane"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.kmg-rail-to-terminal",
@@ -389,7 +354,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "从昆明站坐接驳大巴，为什么停在机场 B2",
       "title_en": "Why the coach from Kunming Railway Station arrives on B2",
@@ -444,14 +409,7 @@
         "security_option",
         "city_bound_pickup"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.syx-t3-rail-shuttle",
@@ -464,7 +422,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "三亚 T3 到凤凰机场站，先认准楼间摆渡 1 号线",
       "title_en": "Sanya T3 to Fenghuang Airport railway station by terminal shuttle",
@@ -525,14 +483,7 @@
         "transfer",
         "rail_entrance"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.syx-t3-booked-car",
@@ -611,7 +562,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "三亚晚到，亚龙湾的夜车能去海棠湾吗",
       "title_en": "Late in Sanya, does the Yalong Bay bus serve Haitang Bay?",
@@ -666,14 +617,7 @@
         "route_1",
         "route_2"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.nkg-line-six-through",
@@ -686,7 +630,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "禄口机场进城，经过南京南站要不要下车",
       "title_en": "From Lukou Airport, do I need to change at Nanjing South?",
@@ -736,14 +680,7 @@
         "through_lines",
         "toward"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.nkg-lishui-s7",
@@ -756,7 +693,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "溧水乘 S7 去禄口，在哪判断是否换车",
       "title_en": "Lishui to Lukou Airport on S7, where to check for a transfer",
@@ -810,14 +747,7 @@
         "change",
         "through_service"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.tao-night-express-skips",
@@ -830,7 +760,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "胶东机场晚班快车，去澳柯玛桥能上哪几班",
       "title_en": "Which late Qingdao Airport express trains stop at Aokema Bridge?",
@@ -887,14 +817,7 @@
         "listed_serving",
         "listed_skipping"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.tao-north-vs-jiaozhou",
@@ -907,7 +830,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "从胶东机场赶青岛北站，别跟着“胶州北站”上车",
       "title_en": "From Jiaodong Airport to Qingdao North, avoid the Jiaozhou North direction",
@@ -959,14 +882,7 @@
         "toward",
         "transfer_to_rail"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.hrb-rail-west-vs-central",
@@ -979,7 +895,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "太平机场去哈站或哈西客站，核对哪一条巴士",
       "title_en": "Harbin airport buses, Harbin Station or Harbin West?",
@@ -1032,14 +948,7 @@
         "guide_bus_1",
         "guide_bus_2"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t3.transport.xmn-gaoqi-counter-taxi",

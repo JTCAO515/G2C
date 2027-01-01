@@ -100,7 +100,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "北京核心景区（故宫、颐和园、天坛、八达岭、慕田峪、国博）外籍 60+/65+ 长者门票实核",
       "title_en": "Beijing Flagship Attractions (Forbidden City, Summer Palace, Temple of Heaven, Great Wall, NMC) — Foreign Senior Ticket Verification",
@@ -185,14 +185,7 @@
       "needs_recheck_fields": [
         "mutianyu_60plus_foreign_exact_tier"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "senior.tickets.shanghai-hangzhou-suzhou-foreign-seniors",
@@ -207,7 +200,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "上海、杭州、苏州核心公立景区（豫园、上海博物馆、灵隐飞来峰、拙政园）外籍长者票务实核",
       "title_en": "Shanghai, Hangzhou & Suzhou Attractions (Yu Garden, Shanghai Museum, Lingyin Feilaifeng, Humble Administrator's Garden) — Foreign Senior Rules",
@@ -287,14 +280,7 @@
       "needs_recheck_fields": [
         "humble_administrators_garden_online_passport_free_slot_supported"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "senior.tickets.xian-chengdu-huangshan-zhangjiajie-foreign-seniors",
@@ -310,7 +296,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "西安兵马俑、成都大熊猫基地、黄山与张家界外籍 60+/65+ 长者门票政策核实",
       "title_en": "Terracotta Warriors, Chengdu Panda Base, Huangshan & Zhangjiajie — Foreign Senior Ticket Verification",
@@ -379,14 +365,7 @@
         "zhangjiajie_foreign_senior_terms",
         "zhangjiajie_65plus_shuttle_discount_foreign_verified"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "senior.tickets.public-transit-senior-cards-limits",
@@ -483,7 +462,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "12306 针对 60 岁及以上长者的「自动优先配售下铺」与高铁靠过道选座实操",
       "title_en": "China Railway 12306 — Automatic Lower-Berth Priority for Seniors 60+ & Aisle Seating Strategy",
@@ -552,14 +531,7 @@
       "needs_recheck_fields": [
         "foreign_passport_online_berth_selection_ui_parity"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "senior.rail.12306-senior-points-and-booking-support",
@@ -572,7 +544,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "12306「铁路畅行」60 岁以上老年常旅客 15 倍积分政策与外籍护照适用边界实核",
       "title_en": "12306 Senior Frequent Traveler 15x Points Policy — Crucial ID Distinction (Permanent Residence vs. Tourist Passport)",
@@ -632,14 +604,7 @@
       "needs_recheck_fields": [
         "future_expansion_to_ordinary_foreign_passport"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "senior.pacing.multi-city-low-fatigue-itinerary",
@@ -834,7 +799,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "银发旅客在华 120 急救与公立三甲国际医疗部行政紧急联络卡（严格非临床）",
       "title_en": "Senior Travelers in China — 120 Emergency & Public Tertiary International Medical Dept Administrative Contact Card (Strictly Non-Clinical)",
@@ -919,14 +884,7 @@
         "verified_consultation_fee_cny",
         "direct_billing_insurer_live_roster"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "senior.community.pacing-stairs-and-packing-tips",
@@ -1016,7 +974,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "外籍长者持外国护照在热门景区与博物馆的人工核验、爱心通道与实名一致规范",
       "title_en": "Foreign Seniors Entering Major Attractions — Passport Name Matching, Manual Lanes & Care Channels",
@@ -1089,14 +1047,7 @@
       "needs_recheck_fields": [
         "passport_egate_read_support_nationwide_pct"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "senior.hospitality.hotel-accessibility-and-senior-room-requests",

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京首都机场万枫酒店｜首都机场接机在哪一层等",
       "title_en": "Fairfield by Marriott Beijing Capital Airport — Where to meet the PEK shuttle",
@@ -72,14 +72,7 @@
         "reservation_lead_hours",
         "hotel_departure"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.bj-haidianyalexuan-late-arrival-food",
@@ -92,7 +85,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京海淀雅乐轩酒店｜错过晚餐后哪里能买点吃的",
       "title_en": "Aloft Beijing, Haidian — Snacks after dinner hours",
@@ -140,14 +133,7 @@
         "pantry_hours",
         "on_site_laundry"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.sh-putuomoxy-luggage-storage",
@@ -160,7 +146,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海普陀Moxy酒店｜到店先寄箱，机场另安排交通",
       "title_en": "Moxy Shanghai Putuo — Bag drop and airport transport",
@@ -213,14 +199,7 @@
         "airport_shuttle",
         "security_monitored_storage"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.sh-fairmont-peace-hotel-club-arrival",
@@ -233,7 +212,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海和平饭店｜订哪类房能用专属入住和早餐",
       "title_en": "Fairmont Peace Hotel — Which bookings include private check-in and breakfast",
@@ -282,14 +261,7 @@
         "benefit_tier",
         "breakfast_type"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.gz-shangrila-guangzhou-childcare",
@@ -302,7 +274,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广州香格里拉｜参展期间能否安排儿童看护",
       "title_en": "Shangri-La Guangzhou — Arranging childcare during an event",
@@ -349,14 +321,7 @@
         "babysitting_or_childcare",
         "airport_transfer_listed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.gz-tianhewanhao-dry-cleaning",
@@ -369,7 +334,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广州正佳广场万豪酒店｜当天要穿的正装能否送干洗",
       "title_en": "Guangzhou Marriott Hotel Tianhe — Same-day dry cleaning for formalwear",
@@ -416,14 +381,7 @@
       "needs_recheck_fields": [
         "same_day_dry_cleaning"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.sz-hilton-shekou-nanhai-crib",
@@ -436,7 +394,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳蛇口希尔顿南海酒店｜婴儿床、连通房和儿童看护如何分别确认",
       "title_en": "Hilton Shenzhen Shekou Nanhai — Requesting cribs, connecting rooms and childcare",
@@ -486,14 +444,7 @@
         "connecting_rooms_listed",
         "childcare_listed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.sz-qianhaiwanfeng-hearing-access",
@@ -506,7 +457,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳前海万枫酒店｜听障辅助是设备包还是专用客房",
       "title_en": "Fairfield by Marriott Shenzhen Qianhai — Hearing access in the room or via a kit",
@@ -557,14 +508,7 @@
         "hearing_access",
         "bath_features_listed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.cd-shangrila-chengdu-late-arrival-dining",
@@ -577,7 +521,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "成都香格里拉｜晚到后能否在房内点餐",
       "title_en": "Shangri-La Chengdu — Dining in the room after a late arrival",
@@ -625,14 +569,7 @@
         "in_room_dining_hours",
         "express_check_in_out"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.cd-tianfuguangchangwanfeng-accessible-shower",
@@ -645,7 +582,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "成都天府广场万豪万枫酒店｜轮椅进淋浴间还是转移到座位",
       "title_en": "Fairfield by Marriott Chengdu Tianfu Square — Choosing between roll-in and transfer showers",
@@ -696,14 +633,7 @@
         "shower_types_listed",
         "bathroom_grab_rails"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.cq-intercontinental-raffles-wheelchair-arrival",
@@ -716,7 +646,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "重庆来福士洲际酒店｜轮椅到店如何选下客点和房间",
       "title_en": "InterContinental Chongqing Raffles City — Wheelchair drop-off and accessible room requests",
@@ -768,14 +698,7 @@
         "airport_shuttle_CKG",
         "local_shuttle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.cq-moxyjiudian-front-desk",
@@ -788,7 +711,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "重庆Moxy酒店｜到店找不到传统前台去哪领房卡",
       "title_en": "Moxy Chongqing — Where to collect your key",
@@ -840,14 +763,7 @@
         "reception_location",
         "mobile_features_listed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.bj-intercontinental-sanlitun-language-support",
@@ -860,7 +776,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京三里屯通盈中心洲际酒店｜怎样预约翻译协助",
       "title_en": "InterContinental Beijing Sanlitun — Arranging interpretation",
@@ -910,14 +826,7 @@
         "staff_languages",
         "interpretation_translation_listed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.bj-mandarin-oriental-wfj-connecting-rooms",
@@ -930,7 +839,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京王府井文华东方酒店｜四人怎样订到内部相通的两间房",
       "title_en": "Mandarin Oriental Wangfujing, Beijing — Booking connecting rooms for four",
@@ -979,14 +888,7 @@
         "room_type",
         "max_guests"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.bj-peninsula-beijing-chauffeured-transfer",
@@ -999,7 +901,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "王府半岛酒店｜首都和大兴机场专车如何计价",
       "title_en": "The Peninsula Beijing — Chauffeured rates for Beijing’s two airports",
@@ -1051,14 +953,7 @@
         "one_way_base_cny",
         "surcharge_percent"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.sh-hilton-hongqiao-airport-airport-shuttle",
@@ -1071,7 +966,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海虹桥国际机场希尔顿酒店｜哪个机场有免费班车",
       "title_en": "Hilton Shanghai Hongqiao International Airport — Which airport has a free shuttle",
@@ -1120,14 +1015,7 @@
       "needs_recheck_fields": [
         "airport_shuttle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.sh-ritz-carlton-pudong-airport-car",
@@ -1140,7 +1028,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海浦东丽思卡尔顿酒店｜两座机场的礼宾车都要预约吗",
       "title_en": "The Ritz-Carlton Shanghai, Pudong — Reserving a limousine from PVG or SHA",
@@ -1202,14 +1090,7 @@
         "one_way_cny",
         "staff_languages"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.sh-the-shanghai-edition-airport-sedan",
@@ -1222,7 +1103,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海艾迪逊酒店｜接机能否指定车型",
       "title_en": "The Shanghai EDITION — Can you choose your airport sedan",
@@ -1278,14 +1159,7 @@
         "one_way_cny",
         "airport_shuttle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.sh-waldorf-astoria-bund-club-arrival",
@@ -1298,7 +1172,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海外滩华尔道夫酒店｜三楼酒廊的专属入住覆盖几人",
       "title_en": "Waldorf Astoria Shanghai on the Bund — Who gets personalised check-in at the Library Lounge",
@@ -1353,14 +1227,7 @@
         "eligible_groups",
         "complimentary_guests_per_room_max"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.gz-white-swan-hotel-taxi-card",
@@ -1373,7 +1240,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广州白天鹅宾馆｜怎样向司机说明沙面下车地址",
       "title_en": "White Swan Hotel Guangzhou — Showing the Shamian destination to a taxi driver",
@@ -1420,14 +1287,7 @@
         "taxi_card",
         "driver_text_zh"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.sz-four-seasons-shenzhen-family-arrival",
@@ -1440,7 +1300,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳四季酒店｜孩子免费同住是否也含餐和看护",
       "title_en": "Four Seasons Hotel Shenzhen — What the under-18 stay benefit covers",
@@ -1491,14 +1351,7 @@
         "child_dining_and_lounge_discounts",
         "childcare_listed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.cd-upper-house-chengdu-in-room-laundry",
@@ -1511,7 +1364,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "成都居舍（旧称博舍）｜哪种双卧公寓可以在房内洗烘衣服",
       "title_en": "Upper House Chengdu (formerly The Temple House) — A two-bedroom apartment with a washer-dryer",
@@ -1567,14 +1420,7 @@
         "in_unit_washer_dryer",
         "kitchen_equipment"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.cd-dongzhanfupeng-luggage-storage",
@@ -1587,7 +1433,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "成都东站福朋喜来登酒店｜到成都东站后能否先寄箱再进房",
       "title_en": "Four Points by Sheraton Chengdu East Station — Planning bag drop around an early train",
@@ -1637,14 +1483,7 @@
         "check_out_local",
         "luggage_storage"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.cq-regent-chongqing-airport-transfer",
@@ -1657,7 +1496,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "重庆丽晶酒店｜江北机场接送怎样提出请求",
       "title_en": "Regent Chongqing — Requesting a transfer to or from Jiangbei Airport",
@@ -1709,14 +1548,7 @@
         "arrangement",
         "hotel_enquiries"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.gz-daxuechengyuelexuan-breakfast",
@@ -1729,7 +1561,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "广州大学城雅乐轩酒店｜周末赶早班车能否六点吃早餐",
       "title_en": "Aloft Guangzhou University Park — Will Nook open at six on weekends",
@@ -1784,10 +1616,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
+        "reason": "Operational baseline in living_and_expat_ops (90d cadence-bounded TTL)"
       }
     },
     {
@@ -1801,7 +1633,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广州天河公园万枫酒店｜房价到底包不包早餐",
       "title_en": "Fairfield by Marriott Guangzhou Tianhe Park — Checking whether your rate covers breakfast",
@@ -1858,14 +1690,7 @@
         "breakfast_local",
         "rate_inclusion"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.sz-baoanruiji-airport-shuttle",
@@ -1878,7 +1703,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳前海华侨城瑞吉酒店｜从深圳、广州或香港落地有没有酒店班车",
       "title_en": "The St. Regis Shenzhen Bao'an — Shuttle coverage from Shenzhen, Guangzhou and Hong Kong",
@@ -1927,14 +1752,7 @@
       "needs_recheck_fields": [
         "airport_shuttle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.sz-shenzhenwanwanyi-breakfast",
@@ -1947,7 +1765,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳湾万怡酒店｜四楼早餐周末几点结束",
       "title_en": "Courtyard by Marriott Shenzhen Bay — Weekend breakfast on the fourth floor",
@@ -1998,14 +1816,7 @@
         "weekend_morning",
         "breakfast_for_fee"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.cd-gaoxinwanfeng-breakfast",
@@ -2018,7 +1829,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "成都高新万豪万枫酒店｜早餐是在大堂还是楼上",
       "title_en": "Fairfield by Marriott Chengdu Hi-Tech Zone — Where to find the breakfast lounge",
@@ -2066,14 +1877,7 @@
         "floor",
         "breakfast_for_fee"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h.hotels-homestays-and-checkin.cq-jiefangbeiweisiting-airport-car",
@@ -2086,7 +1890,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "重庆解放碑威斯汀酒店｜江北机场班车和专车有何区别",
       "title_en": "The Westin Chongqing Liberation Square — Private car pricing from Jiangbei Airport",
@@ -2137,14 +1941,7 @@
         "one_way_cny",
         "round_trip_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

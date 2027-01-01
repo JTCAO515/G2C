@@ -19,7 +19,7 @@ Invariants:
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from functools import lru_cache
 import json
@@ -999,6 +999,199 @@ def match_booking_rule(
     return matched_rule, official_match
 
 
+BOOKING_RECHECK_NOTICE_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '预约放票时间、开放日与限流规则可能已调整，出发前请以官方最新公告为准。',
+    'en': 'Ticket release times, opening days, and quotas may have changed; please verify the latest official announcement before departure.',
+    'fr': 'Les horaires de mise en vente, jours d’ouverture et quotas peuvent avoir changé ; veuillez vérifier la dernière annonce officielle avant le départ.',
+    'de': 'Buchungszeiten, Öffnungstage und Kontingente können sich geändert haben; bitte prüfen Sie vor Abreise die neueste offizielle Mitteilung.',
+    'ja': '予約開始時刻・開館日・入場制限は変更されている可能性があります。出発前に必ず最新の公式発表をご確認ください。',
+    'ko': '예약 오픈 시각, 휴관일 및 인원 제한이 변경되었을 수 있으니 출발 전 반드시 최신 공식 공지를 확인해 주세요.',
+    'ru': 'Время открытия бронирования, расписание и квоты могли измениться; перед поездкой обязательно проверьте актуальное официальное объявление.',
+    'es': 'Los horarios de apertura de reservas, días de cierre y cupos pueden haber cambiado; verifica el anuncio oficial más reciente antes de viajar.',
+})
+
+CNY_RECHECK_GUIDANCE_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '2027 年春节期间的具体放票时刻、开放时段与限流安排尚未完成最终官方核实，暂不播报历史时刻或限流数字；出发前请务必通过下方官方渠道核对最新公告。',
+    'en': 'Exact 2027 Spring Festival ticket release times, holiday opening hours, and crowd caps are pending final official confirmation and are intentionally withheld; verify live via the official channel before departure.',
+    'fr': 'Les horaires précis de mise en vente, d’ouverture et les quotas du Nouvel An chinois 2027 attendent une confirmation officielle finale et ne sont pas diffusés ; vérifiez sur le canal officiel avant le départ.',
+    'de': 'Genaue Freigabezeiten, Öffnungszeiten und Besucherkontingente zum Frühlingsfest 2027 stehen noch unter offizieller Prüfung und werden nicht ausgegeben; bitte vor Abreise offiziell prüfen.',
+    'ja': '2027年春節の具体的な発売時刻・開館時間・入場制限は公式最終確認前のため表示していません。出発前に必ず公式チャネルで最新発表をご確認ください。',
+    'ko': '2027년 춘절 기간의 구체적인 티켓 오픈 시각, 운영 시간 및 인원 제한은 공식 최종 확인 전이므로 안내하지 않습니다. 출발 전 반드시 공식 채널에서 최신 공지를 확인해 주세요.',
+    'ru': 'Точное время открытия бронирования, часы работы и лимиты на Китайский Новый год 2027 ожидают официального подтверждения и не публикуются; перед поездкой проверьте официальный источник.',
+    'es': 'Los horarios exactos de venta, apertura y aforos del Año Nuevo Chino 2027 están pendientes de confirmación oficial y se omiten por seguridad; verifica el canal oficial antes de viajar.',
+})
+
+_CNY_UNVERIFIED_TITLE_STRIP_RE = re.compile(
+    r'(?:'
+    r'\b\d{1,2}:\d{2}\b'
+    r'|\b\d{1,3}[- ]?(?:days?|d)\s*(?:pre-?sale|booking|ahead|advance)\b'
+    r'|(?:提前\s*)?\d{1,3}\s*(?:天|日)\s*(?:预售|抢票|预约|放票|开票)?'
+    r'|（\s*(?:1/15[–-]2/21[^）]*|¥\d+[^）]*|除夕\s*2\s*月[^）]*)\s*）'
+    r'|\(\s*(?:Jan\s+\d+[^)]*|Feb\s+\d+[^)]*|CNY\s*\d+[^)]*)\s*\)'
+    r')',
+    re.IGNORECASE,
+)
+
+
+def _parse_optional_date(raw: Any) -> date | None:
+    if isinstance(raw, datetime):
+        return raw.date()
+    if isinstance(raw, date):
+        return raw
+    if isinstance(raw, str) and raw.strip():
+        try:
+            return dk._parse_as_of(raw.strip())
+        except Exception:
+            return None
+    return None
+
+
+def _booking_rule_is_stale(rule: Mapping[str, Any], doc: Mapping[str, Any], today: date) -> bool:
+    """Return True if a booking rule is past its review/valid_until/stale_after date or flagged for recheck (RT-04)."""
+    if bool(rule.get('recheck_required')) or bool(rule.get('is_expired')):
+        return True
+    try:
+        if today >= cj_attraction.review_due(doc, rule):
+            return True
+    except Exception:
+        return True
+    valid_until = _parse_optional_date(rule.get('valid_until'))
+    if valid_until is not None and today > valid_until:
+        return True
+    expires_on = _parse_optional_date(rule.get('expires_on'))
+    if expires_on is not None and today > expires_on:
+        return True
+    stale_after = _parse_optional_date(rule.get('stale_after'))
+    if stale_after is not None and today >= stale_after:
+        return True
+    return False
+
+
+def _is_unverified_cny_recheck_entry(
+    entry_id: str,
+    needs_recheck_fields: Sequence[Any] | None,
+    *,
+    subtopic: str = '',
+    tags: Sequence[Any] = (),
+) -> bool:
+    """Return True for 2027 CNY entries carrying non-empty `needs_recheck_fields` (RT-04)."""
+    has_recheck = bool(needs_recheck_fields and any(str(f).strip() for f in needs_recheck_fields))
+    if not has_recheck:
+        return False
+    eid_low = (entry_id or '').strip().casefold()
+    sub_low = (subtopic or '').strip().casefold()
+    tag_set = {str(t).strip().casefold() for t in (tags or ()) if t}
+    return eid_low.startswith('cny2027.') or sub_low.startswith('cny_2027') or 'cny2027' in tag_set
+
+
+def _sanitize_cny_recheck_title(raw_title: str, locale: str) -> str:
+    cleaned = _CNY_UNVERIFIED_TITLE_STRIP_RE.sub('', str(raw_title or ''))
+    cleaned = re.sub(r'\s{2,}', ' ', cleaned).strip(' ,，、:：-–—')
+    loc = normalize_voice_lens_locale(locale)
+    suffix = '（待官方最新公告核实）' if loc == 'zh' else ' (Official Recheck Required)'
+    if not cleaned:
+        return '2027 春节官方核实指引' if loc == 'zh' else '2027 CNY Official Verification Notice'
+    if suffix.strip() not in cleaned:
+        cleaned = f'{cleaned}{suffix}'
+    return cleaned
+
+
+_RELEASE_WINDOW_RECHECK_TOKENS: tuple[str, ...] = (
+    'release_time',
+    'release_window',
+    'booking_window',
+    'window_days',
+    'advance_days',
+    'ticket_release',
+    'presale',
+)
+_UNVERIFIED_RELEASE_TIME_STRIP_RE = re.compile(
+    r'(?:'
+    r'\b\d{1,2}:\d{2}\b'
+    r'|\b\d{1,3}[- ]?(?:days?|d)\s*(?:pre-?sale|booking|ahead(?:\s+of\s+time)?|in\s+advance|advance)\b'
+    r'|(?:提前\s*)?\d{1,3}\s*(?:天|日)\s*(?:前|预售|抢票|预约|放票|开票|开售)?'
+    r')',
+    re.IGNORECASE,
+)
+
+
+def _has_release_window_recheck_fields(needs_recheck_fields: Sequence[Any] | None) -> bool:
+    """Return True when `needs_recheck_fields` flags unverified release times or advance booking windows (P2-2)."""
+    if not needs_recheck_fields:
+        return False
+    for raw in needs_recheck_fields:
+        low = str(raw or '').strip().casefold()
+        if low and any(tok in low for tok in _RELEASE_WINDOW_RECHECK_TOKENS):
+            return True
+    return False
+
+
+def _strip_unverified_release_times_text(text: str, locale: str) -> str:
+    cleaned = _UNVERIFIED_RELEASE_TIME_STRIP_RE.sub(
+        '（以官方公告为准）' if locale == 'zh' else '(check official notice)',
+        str(text or ''),
+    )
+    cleaned = re.sub(r'(?:（以官方公告为准）\s*){2,}', '（以官方公告为准）', cleaned)
+    cleaned = re.sub(r'(?:\(check official notice\)\s*){2,}', '(check official notice) ', cleaned)
+    return re.sub(r'\s{2,}', ' ', cleaned).strip()
+
+
+def _apply_cny_recheck_suppression_to_block(
+    blk: dk_grounding.DomainGroundingBlock,
+    locale: str,
+) -> dk_grounding.DomainGroundingBlock:
+    """Strip unverified release times/crowd caps from 2027 CNY & release-time-recheck blocks (RT-04 / P2-2)."""
+    loc = normalize_voice_lens_locale(locale)
+    is_zh = loc == 'zh'
+    if _is_unverified_cny_recheck_entry(blk.entry_id, blk.needs_recheck_fields, subtopic=blk.subtopic):
+        safe_title = _sanitize_cny_recheck_title(blk.title, loc)
+        safe_guidance = CNY_RECHECK_GUIDANCE_I18N.get(loc, CNY_RECHECK_GUIDANCE_I18N['en'])
+        date_part = (
+            f'核对:{blk.checked_on} 待官宣核实' if is_zh
+            else f'checked:{blk.checked_on} RECHECK_REQUIRED'
+        )
+        tags = [blk.evidence_badge]
+        if blk.is_expired:
+            tags.append(dk_grounding.EXPIRED_BADGE)
+        if blk.official_only:
+            tags.append(dk_grounding.OFFICIAL_ONLY_BADGE)
+        parts = [
+            f"- {' '.join(tags)} {safe_title} ({date_part})",
+            f'  {safe_guidance}',
+        ]
+        if blk.is_official and blk.source_urls:
+            src_label = '来源' if is_zh else 'Sources'
+            parts.append(f"  {src_label}: {' ; '.join(blk.source_urls[:2])}")
+        return replace(
+            blk,
+            title=safe_title,
+            summary=safe_guidance,
+            actionable_steps=(safe_guidance,),
+            warnings=(),
+            rendered_text='\n'.join(parts),
+        )
+    if _has_release_window_recheck_fields(blk.needs_recheck_fields):
+        safe_title = _sanitize_cny_recheck_title(blk.title, loc)
+        safe_summary = _strip_unverified_release_times_text(blk.summary, loc)
+        notice = BOOKING_RECHECK_NOTICE_I18N.get(loc, BOOKING_RECHECK_NOTICE_I18N['en'])
+        if notice not in safe_summary:
+            safe_summary = f'{safe_summary} {notice}'.strip()
+        safe_steps = tuple(_strip_unverified_release_times_text(s, loc) for s in blk.actionable_steps)
+        safe_warnings = tuple(_strip_unverified_release_times_text(w, loc) for w in blk.warnings)
+        safe_rendered = _strip_unverified_release_times_text(blk.rendered_text, loc)
+        if len(safe_rendered) > max(len(blk.rendered_text), 360):
+            safe_rendered = safe_rendered[:max(len(blk.rendered_text), 360)].rstrip()
+        return replace(
+            blk,
+            title=safe_title,
+            summary=safe_summary,
+            actionable_steps=safe_steps,
+            warnings=safe_warnings,
+            rendered_text=safe_rendered,
+        )
+    return blk
+
+
 def _format_booking_rule_record(
     rule: Mapping[str, Any],
     *,
@@ -1009,12 +1202,16 @@ def _format_booking_rule_record(
 ) -> dict[str, Any]:
     official_only = bool(rule['official_only']) or (official_match is not None)
     partner_links = False if official_only else bool(rule['partner_links'])
-    is_stale = today >= cj_attraction.review_due(doc, rule)
-    is_zh = locale == 'zh'
+    is_stale = _booking_rule_is_stale(rule, doc, today)
+    loc = normalize_voice_lens_locale(locale)
+    is_zh = loc == 'zh'
     channel_url = str(rule['official_channel']['url'])
     if not channel_url.startswith('https://'):
         raise ValueError('booking_rule_official_url_must_be_https')
 
+    # RT-04: When a booking rule is stale/expired relative to `today`, strictly strip volatile
+    # schedule/window/quota fields (`window_days`, `release_time`, `closed_weekdays`,
+    # `open_on_public_holidays`, `limits`, `notes`) so zero stale release times leak.
     return {
         'rule_id': str(rule['id']),
         'venue_name': str(rule['name']['zh' if is_zh else 'en']),
@@ -1025,10 +1222,10 @@ def _format_booking_rule_record(
         'window_days': None if is_stale else rule.get('window_days'),
         'release_time': None if is_stale else rule.get('release_time'),
         'passport': str(rule.get('passport') or ''),
-        'closed_weekdays': list(rule.get('closed_weekdays') or ()),
-        'open_on_public_holidays': rule.get('open_on_public_holidays'),
-        'limits': list(rule['limits']['zh' if is_zh else 'en']),
-        'notes': list(rule['notes']['zh' if is_zh else 'en']),
+        'closed_weekdays': [] if is_stale else list(rule.get('closed_weekdays') or ()),
+        'open_on_public_holidays': None if is_stale else rule.get('open_on_public_holidays'),
+        'limits': [] if is_stale else list(rule['limits']['zh' if is_zh else 'en']),
+        'notes': [] if is_stale else list(rule['notes']['zh' if is_zh else 'en']),
         'official_channel_name': str(rule['official_channel']['name']['zh' if is_zh else 'en']),
         'official_url': channel_url,
         'official_only': official_only,
@@ -1037,6 +1234,7 @@ def _format_booking_rule_record(
         'commission_links': [],
         'dual_verified': bool(rule.get('dual_verified', False)),
         'recheck_required': is_stale,
+        'recheck_notice': BOOKING_RECHECK_NOTICE_I18N.get(loc, BOOKING_RECHECK_NOTICE_I18N['en']) if is_stale else None,
         'checked_on': str(rule['checked_on']),
     }
 
@@ -1133,19 +1331,50 @@ def search_domain_kb(
         eid = str(entry.get('id') or '')
         rec = kb.entries_by_id.get(eid)
         dual_verified = bool(rec.raw_entry.get('dual_verified', False)) if rec is not None else False
+        raw_recheck_fields = list(
+            entry.get('needs_recheck_fields')
+            or (rec.raw_entry.get('needs_recheck_fields') if rec is not None else ())
+            or ()
+        )
+        raw_tags = entry.get('tags') or (rec.raw_entry.get('tags') if rec is not None else ()) or ()
+        raw_subtopic = str(entry.get('subtopic') or (rec.raw_entry.get('subtopic') if rec is not None else '') or '')
         # P2-1: sanitize rendered fields against Markdown exfiltration & 8-lang prompt injection payloads
         title = dk_grounding._sanitize_rendered_text(
             entry.get('title_zh' if is_zh else 'title_en') or entry.get('title_en') or ''
         )
-        summary = dk_grounding._sanitize_rendered_text(
-            entry.get('summary_zh' if is_zh else 'summary_en') or entry.get('summary_en') or ''
+        cny_recheck = _is_unverified_cny_recheck_entry(
+            eid, raw_recheck_fields, subtopic=raw_subtopic, tags=raw_tags,
         )
-        steps_raw = entry.get('actionable_steps_zh' if is_zh else 'actionable_steps_en') or entry.get('actionable_steps_en') or ()
-        steps = [
-            cleaned_step
-            for s in steps_raw
-            if isinstance(s, str) and (cleaned_step := dk_grounding._sanitize_rendered_text(s))
-        ][:4]
+        release_recheck = (not cny_recheck) and _has_release_window_recheck_fields(raw_recheck_fields)
+        if cny_recheck:
+            # RT-04: Suppress unverified 2027 CNY release times, advance windows, and crowd caps.
+            title = _sanitize_cny_recheck_title(title, loc)
+            summary = CNY_RECHECK_GUIDANCE_I18N.get(loc, CNY_RECHECK_GUIDANCE_I18N['en'])
+            steps = [summary]
+        elif release_recheck:
+            # P2-2: Suppress unverified release times / advance-day windows on non-CNY entries flagging them.
+            title = _sanitize_cny_recheck_title(title, loc)
+            raw_summary = dk_grounding._sanitize_rendered_text(
+                entry.get('summary_zh' if is_zh else 'summary_en') or entry.get('summary_en') or ''
+            )
+            notice = BOOKING_RECHECK_NOTICE_I18N.get(loc, BOOKING_RECHECK_NOTICE_I18N['en'])
+            summary = f'{_strip_unverified_release_times_text(raw_summary, loc)} {notice}'.strip()
+            steps_raw = entry.get('actionable_steps_zh' if is_zh else 'actionable_steps_en') or entry.get('actionable_steps_en') or ()
+            steps = [
+                _strip_unverified_release_times_text(cleaned_step, loc)
+                for s in steps_raw
+                if isinstance(s, str) and (cleaned_step := dk_grounding._sanitize_rendered_text(s))
+            ][:4]
+        else:
+            summary = dk_grounding._sanitize_rendered_text(
+                entry.get('summary_zh' if is_zh else 'summary_en') or entry.get('summary_en') or ''
+            )
+            steps_raw = entry.get('actionable_steps_zh' if is_zh else 'actionable_steps_en') or entry.get('actionable_steps_en') or ()
+            steps = [
+                cleaned_step
+                for s in steps_raw
+                if isinstance(s, str) and (cleaned_step := dk_grounding._sanitize_rendered_text(s))
+            ][:4]
         is_official = bool(entry.get('is_official'))
         official_urls = extract_official_urls(entry.get('sources') or ()) if is_official else []
         projected.append({
@@ -1159,6 +1388,8 @@ def search_domain_kb(
             'source_tier': str(entry.get('source_tier') or 'S3'),
             'dual_verified': dual_verified,
             'is_expired': bool(entry.get('is_expired')),
+            'recheck_required': bool(entry.get('is_expired')) or cny_recheck or release_recheck,
+            'needs_recheck_fields': raw_recheck_fields,
             'checked_on': str(entry.get('checked_on') or ''),
             'expires_on': str(entry.get('expires_on') or ''),
             'official_urls': official_urls,
@@ -1820,6 +2051,7 @@ def build_kb_evidence_records(
     official_sources: list[tuple[str, str, str]] = []
     seen_urls: set[str] = set()
     for blk in grounding.blocks:
+        blk = _apply_cny_recheck_suppression_to_block(blk, loc)
         is_s1_s2 = bool(
             blk.is_official
             and blk.source_tier in ('S1', 'S2')
@@ -2548,12 +2780,14 @@ def build_turn_grounding(
                     continue
                 pending_supersede.setdefault(f1_key, blk.entry_id)
 
-        kept_blocks.append(blk)
+        sanitized_blk = _apply_cny_recheck_suppression_to_block(blk, norm_loc)
+        kept_blocks.append(sanitized_blk)
         if len(kept_blocks) >= max_entries:
             break
 
-    # Fast path: reuse raw_bundle directly without re-assembly when every block survived and budget already holds.
-    if len(kept_blocks) == len(raw_bundle.blocks) and raw_bundle.char_count <= effective_max_chars:
+    # Fast path: reuse raw_bundle directly ONLY when every block survived unmodified and budget already holds.
+    any_modified = any(a is not b for a, b in zip(kept_blocks, raw_bundle.blocks)) if len(kept_blocks) == len(raw_bundle.blocks) else True
+    if not any_modified and raw_bundle.char_count <= effective_max_chars:
         final_bundle = raw_bundle
     else:
         final_bundle = _rebuild_filtered_bundle(raw_bundle, kept_blocks, max_chars=effective_max_chars)

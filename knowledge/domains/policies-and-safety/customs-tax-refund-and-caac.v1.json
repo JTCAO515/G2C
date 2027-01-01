@@ -323,7 +323,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "进出境现金申报红线：人民币 ¥20,000 限额与外币折合 US$5,000 申报",
       "title_en": "China Customs Cash Limits: RMB 20,000 Cap & US$5,000 Foreign Currency Declaration",
@@ -377,14 +377,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.customs.personal-medication-declaration-compliance",
@@ -477,7 +470,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2027-01-01",
-      "expires_on": "2027-05-31",
+      "expires_on": "2027-04-01",
       "update_cadence": "quarterly",
       "title_zh": "外籍旅客携带无人机入境中国法规、民航局 UOM 实名登记与禁飞区红线",
       "title_en": "China Drone Regulations: CAAC UOM Real-Name Registration & Controlled Airspace Rules",
@@ -536,10 +529,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-02-27",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
+        "reason": "Operational baseline in policies_safety (90d cadence-bounded TTL)"
       }
     },
     {
@@ -629,7 +622,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2027-01-01",
-      "expires_on": "2027-05-31",
+      "expires_on": "2027-04-01",
       "update_cadence": "quarterly",
       "title_zh": "中国民航（CAAC）锂电池与充电宝额定能量（Wh）限制、严禁托运及机上禁用规则",
       "title_en": "CAAC Power Bank & Lithium Battery Watt-Hour (Wh) Limits, Carry-On Rule & In-Flight Ban",
@@ -689,10 +682,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-02-27",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
+        "reason": "Operational baseline in policies_safety (90d cadence-bounded TTL)"
       }
     },
     {
@@ -706,7 +699,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国民航国内航班火种（打火机/火柴）全面禁令与随身液态物品/化妆品限制",
       "title_en": "CAAC Domestic Flight Total Ban on Lighters/Matches & Strict Carry-On Liquid/Cosmetic Limits",
@@ -761,14 +754,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.customs.community-tax-refund-airport-kiosk-timing",
@@ -846,7 +832,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "【社区经验】无 3C 海外充电宝飞国内段被没收实录与高铁安检实测差异",
       "title_en": "[Community Experience] Non-3C Foreign Power Banks Confiscated on Domestic Flights vs. High-Speed Rail",
@@ -900,14 +886,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.customs.community-foreigner-drone-uom-sim-hurdles",
@@ -920,7 +899,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "【社区经验】外籍游客实名登记 CAAC UOM 无人机的 +86 手机号门槛与常见避坑",
       "title_en": "[Community Experience] Foreigners' Practical Hurdles Registering Drones on CAAC UOM (+86 SIM Requirement)",
@@ -963,14 +942,7 @@
       "needs_recheck_fields": [
         "main_foreigner_hurdle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

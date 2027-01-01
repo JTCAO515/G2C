@@ -620,14 +620,17 @@ class Step6KBVerifiersAndSwitchTests(unittest.TestCase):
             self.assertEqual(len(wired_off.model.requests), 1)
             self.assertEqual(res_off.reply.text, bad_draft)
 
-        # 2. With CJ_LIO_HARNESS_KB_VERIFY=1: attempt 0 is rejected by kb_official_booking_adr0018,
-        #    attempt 1 succeeds with zero extra paid calls beyond Step 6 retry!
+        # 2. With CJ_LIO_HARNESS_KB_VERIFY=1 (RT-18): deterministic KB conflicts on attempt 0 are repaired
+        #    locally with structured 8-language safety templates (0 extra LLM retries, 0 qwen4-max escalations!).
         with mock.patch.dict(os.environ, {'CJ_LIO_DOMAIN_KB_ENABLED': 'on', 'CJ_LIO_HARNESS_KB_VERIFY': '1'}, clear=False):
             wired_on = ports([bad_draft, good_draft])
             res_on = handle_turn(_req('故宫怎么预约？周一开吗？'), wired_on)
-            self.assertEqual(res_on.trace['outcome'], 'answered_after_retry')
-            self.assertEqual(len(wired_on.model.requests), 2)
-            self.assertIn('官方小程序', res_on.reply.text)
+            self.assertEqual(res_on.trace['outcome'], 'answered')
+            self.assertEqual(len(wired_on.model.requests), 1)
+            self.assertIn('官方', res_on.reply.text)
+            self.assertNotIn('携程', res_on.reply.text)
+            self.assertIn('kb_adr0018_third_party_channel', res_on.trace.get('kb_deterministic_repair', ()))
+            self.assertIn('kb_booking_closed_day_conflict', res_on.trace.get('kb_deterministic_repair', ()))
             attempt0_checks = {c['key']: c for c in res_on.trace['attempts'][0]['checks']}
             self.assertFalse(attempt0_checks['kb_official_booking_adr0018']['passed'])
             self.assertIn('kb_adr0018_third_party_channel', attempt0_checks['kb_official_booking_adr0018']['codes'])
@@ -659,7 +662,11 @@ class Step6KBVerifiersAndSwitchTests(unittest.TestCase):
         )
         for loc in ('zh', 'en', 'fr', 'de', 'ja', 'ko', 'ru', 'es'):
             out, supps = kb_verify.apply_kb_safety_supplements('Short answer.', grounding=synth_grounding, locale=loc)
-            self.assertEqual(supps, ('kb_expiry_recheck', 'kb_allergen_disclaimer', 'kb_nonclinical_disclaimer'), loc)
+            self.assertEqual(
+                supps,
+                ('kb_expiry_recheck', 'kb_allergen_disclaimer', 'kb_nonclinical_disclaimer', 'kb_nonclinical_emergency_number'),
+                loc,
+            )
             self.assertIn('120', out)
 
 

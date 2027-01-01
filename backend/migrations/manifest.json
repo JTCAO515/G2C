@@ -706,6 +706,14 @@
       "sha256": "2f80080cb4dba967dc3c5934755122f7b4e389f27e02f6ce16d8f63fad00c6ed",
       "down": "backend/migrations/down/0088_commerce_and_voice_ledger.down.sql",
       "down_sha256": "10d89dff54dfa4177d39fe4a0e47462b555c009a5a235b1c0f5e225124861f11"
+    },
+    {
+      "version": 89,
+      "name": "wallet_storekit_pg17_hardening",
+      "file": "backend/migrations/0089_wallet_storekit_pg17_hardening.sql",
+      "sha256": "2386f273a615ec09c9d929f4ad0c2a3d013772c33d8d735178c981f2ba0e3db7",
+      "down": "backend/migrations/down/0089_wallet_storekit_pg17_hardening.down.sql",
+      "down_sha256": "2ed79861ad79558d914e94f810471aaca0d6150462ceb0deb9deb5ac06ca72fb"
     }
   ]
 }

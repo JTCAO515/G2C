@@ -27,6 +27,12 @@ from cryptography.hazmat.primitives.asymmetric import ec, utils as asym_utils
 
 from .orders.pii_guard import assert_no_sensitive_data, generate_safe_opaque_id
 from .registry import LegalEntity
+from .sku_catalog import (
+    DEFAULT_PRODUCT_CATALOG,
+    DEFAULT_TRIP_PASS_SPECS,
+    ProductCatalogRegistry,
+    TripPassSpec,
+)
 
 PassBillingKind = Literal['non_renewing', 'auto_renewable_yearly']
 PassSourceChannel = Literal['apple_iap', 'web_checkout']
@@ -140,6 +146,7 @@ class X5cAppleStoreKitJwsVerifier:
         env: Mapping[str, str] | None = None,
         *,
         allowed_product_ids: Sequence[str] | frozenset[str] | None = None,
+        catalog: ProductCatalogRegistry | None = None,
     ) -> 'X5cAppleStoreKitJwsVerifier | None':
         source = os.environ if env is None else env
         raw_pem = (source.get(ENV_APPLE_IAP_ROOT_CERT_PEM) or '').strip()
@@ -147,12 +154,23 @@ class X5cAppleStoreKitJwsVerifier:
             return None
         bundle_id = (source.get(ENV_APPLE_IAP_BUNDLE_ID) or DEFAULT_APPLE_BUNDLE_ID).strip()
         raw_envs = (source.get(ENV_APPLE_IAP_ALLOWED_ENVS) or 'Production').split(',')
+        resolved_allowed = allowed_product_ids
+        if resolved_allowed is None:
+            active_catalog = catalog if catalog is not None else ProductCatalogRegistry.from_env(source)
+            resolved_allowed = active_catalog.trip_pass_product_ids
+        normalized_pem = raw_pem.replace('\\n', '\n')
+        pem_blocks = re.findall(
+            r'-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----',
+            normalized_pem,
+            flags=re.DOTALL,
+        )
+        trusted_pems = pem_blocks if pem_blocks else [normalized_pem]
         return cls(
-            trusted_root_certs_pem=[raw_pem.replace('\\n', '\n')],
+            trusted_root_certs_pem=trusted_pems,
             expected_bundle_id=bundle_id,
             allowed_environments=[e.strip() for e in raw_envs if e.strip()],
             required_leaf_oid=APPLE_STOREKIT_LEAF_OID,
-            allowed_product_ids=allowed_product_ids,
+            allowed_product_ids=resolved_allowed,
         )
 
     @staticmethod
@@ -519,8 +537,37 @@ _SAFE_TX_REF_RE = re.compile(r'^[A-Za-z0-9_.:-]{4,128}$')
 _APPLE_NUMERIC_TX_RE = re.compile(r'^[0-9]{1,20}$', re.ASCII)
 
 
-def lookup_trip_pass(identifier: str) -> TripPassSku | None:
+def lookup_trip_pass(
+    identifier: str,
+    *,
+    catalog: ProductCatalogRegistry | None = None,
+    env: Mapping[str, str] | None = None,
+) -> TripPassSku | None:
     clean = (identifier or '').strip()
+    active_catalog = catalog if catalog is not None else (
+        ProductCatalogRegistry.from_env(env) if env is not None else DEFAULT_PRODUCT_CATALOG
+    )
+    spec = active_catalog.lookup_trip_pass(clean)
+    if spec is not None:
+        return TripPassSku(
+            sku_id=spec.sku_id,
+            apple_product_id=spec.apple_product_id,
+            name_en=spec.name_en,
+            name_zh=spec.name_zh,
+            price_usd_minor=spec.price_usd_minor,
+            duration_days=spec.duration_days,
+            billing_kind=spec.billing_kind,
+            seat_count=spec.seat_count,
+            tier_rank=spec.tier_rank,
+            highlighted=spec.highlighted,
+            esim_coupon_minor=spec.esim_coupon_minor,
+            transfer_coupon_minor=spec.transfer_coupon_minor,
+            esim_coupon_count=spec.esim_coupon_count,
+            concierge_credits=spec.concierge_credits,
+            includes_24_7_human=spec.includes_24_7_human,
+            includes_expense_export=spec.includes_expense_export,
+            voice_minutes_included=spec.voice_minutes_included,
+        )
     return TRIP_PASS_BY_SKU_ID.get(clean) or TRIP_PASS_BY_APPLE_PRODUCT_ID.get(clean)
 
 
@@ -575,16 +622,21 @@ class TripPassEntitlement:
     def is_active(self, now: datetime | None = None) -> bool:
         return self.effective_status(now) == 'active'
 
-    def to_public_dict(self, *, now: datetime | None = None) -> dict[str, Any]:
-        sku = TRIP_PASS_BY_SKU_ID[self.sku_id]
+    def to_public_dict(
+        self,
+        *,
+        now: datetime | None = None,
+        catalog: ProductCatalogRegistry | None = None,
+    ) -> dict[str, Any]:
+        sku = lookup_trip_pass(self.sku_id, catalog=catalog)
         status = self.effective_status(now)
         return {
             'entitlement_id': self.entitlement_id,
             'sku_id': self.sku_id,
             'apple_product_id': self.apple_product_id,
-            'name_en': sku.name_en,
-            'name_zh': sku.name_zh,
-            'billing_kind': sku.billing_kind,
+            'name_en': sku.name_en if sku is not None else self.sku_id,
+            'name_zh': sku.name_zh if sku is not None else self.sku_id,
+            'billing_kind': sku.billing_kind if sku is not None else 'non_renewing',
             'source_channel': self.source_channel,
             'ledger_domain': self.ledger_domain,
             'legal_entity': self.legal_entity,
@@ -592,7 +644,7 @@ class TripPassEntitlement:
             'activated_at': self.activated_at.isoformat(),
             'expires_at': self.expires_at.isoformat(),
             'revoked_at': self.revoked_at.isoformat() if self.revoked_at else None,
-            'seat_count': sku.seat_count,
+            'seat_count': sku.seat_count if sku is not None else 1,
             'companion_bound': self.companion_user_id is not None,
             'memory_preserved': True,
             'p0_emergency_free': True,
@@ -605,30 +657,96 @@ class InMemoryTripPassStore:
 
     is_persistent: bool = False
 
-    def __init__(self) -> None:
+    def __init__(self, *, catalog: ProductCatalogRegistry | None = None) -> None:
         self._lock = threading.RLock()
+        self._catalog = catalog if catalog is not None else DEFAULT_PRODUCT_CATALOG
         self._by_id: dict[str, TripPassEntitlement] = {}
         self._by_tx_key: dict[tuple[PassSourceChannel, str], str] = {}
+        # RT-35: authoritative (environment, bundle_id, apple_transaction_id) -> revoked_at tombstone map
+        self._apple_revocation_tombstones: dict[tuple[str, str, str], datetime] = {}
+        self._apple_tx_owners: dict[tuple[str, str, str], str] = {}
+
+    def record_apple_revocation_tombstone(
+        self,
+        *,
+        apple_transaction_id: str,
+        environment: str = 'Production',
+        bundle_id: str = DEFAULT_APPLE_BUNDLE_ID,
+        revoked_at: datetime | None = None,
+        reason: str = 'apple_revocation',
+    ) -> datetime:
+        """Persist an irreversible RT-35 revocation tombstone (even before any purchase arrives)."""
+        clean_tx = (apple_transaction_id or '').strip()
+        if not clean_tx:
+            raise ValueError('apple_transaction_id is required')
+        stamp = _utc_now() if revoked_at is None else _require_aware_utc(revoked_at, 'revoked_at')
+        tomb_key = (environment.strip() or 'Production', bundle_id.strip() or DEFAULT_APPLE_BUNDLE_ID, clean_tx)
+        with self._lock:
+            existing_stamp = self._apple_revocation_tombstones.get(tomb_key)
+            if existing_stamp is None:
+                self._apple_revocation_tombstones[tomb_key] = stamp
+                existing_stamp = stamp
+            existing_id = self._by_tx_key.get(('apple_iap', clean_tx))
+            if existing_id is not None:
+                existing = self._by_id[existing_id]
+                if existing.revoked_at is None:
+                    self._by_id[existing_id] = replace(
+                        existing,
+                        revoked_at=existing_stamp,
+                        revocation_reason=(reason or 'apple_revocation')[:64],
+                    )
+            return existing_stamp
+
+    def is_apple_transaction_revoked(
+        self,
+        *,
+        apple_transaction_id: str,
+        environment: str = 'Production',
+        bundle_id: str = DEFAULT_APPLE_BUNDLE_ID,
+    ) -> datetime | None:
+        tomb_key = (environment.strip() or 'Production', bundle_id.strip() or DEFAULT_APPLE_BUNDLE_ID, apple_transaction_id.strip())
+        with self._lock:
+            return self._apple_revocation_tombstones.get(tomb_key)
 
     def activate_from_verified_apple_jws(
         self,
         *,
         user_id: str,
         verified_tx: VerifiedAppleTransaction,
+        catalog: ProductCatalogRegistry | None = None,
     ) -> tuple[TripPassEntitlement, bool]:
         """Activate or update an Apple IAP Trip Pass exclusively from a server-verified StoreKit 2 JWS.
 
         Never accepts client-supplied expiry dates: non-renewing Passes always compute expires_at
         server-side from `purchase_date + sku.duration_days`; yearly subscriptions use verified
         JWS `expiresDate` bounded to [purchase_date + 1d, purchase_date + 370d].
+        RT-35: If a prior revocation tombstone exists for (environment, bundle_id, transaction_id),
+        the entitlement is strictly forced to revoked and NEVER activated!
         """
-        sku = lookup_trip_pass(verified_tx.product_id)
+        active_catalog = catalog if catalog is not None else self._catalog
+        sku = lookup_trip_pass(verified_tx.product_id, catalog=active_catalog)
         if sku is None:
             raise ValueError(f'unknown Trip Pass product: {verified_tx.product_id!r}')
         computed_expiry = verified_tx.purchase_date + timedelta(days=sku.duration_days)
         if sku.billing_kind == 'auto_renewable_yearly' and verified_tx.expires_date is not None:
             max_exp = verified_tx.purchase_date + timedelta(days=370)
             computed_expiry = min(max(verified_tx.expires_date, verified_tx.purchase_date + timedelta(days=1)), max_exp)
+        effective_revoked_at = verified_tx.revocation_date
+        tomb_key = (verified_tx.environment, verified_tx.bundle_id, verified_tx.transaction_id)
+        with self._lock:
+            existing_owner = self._apple_tx_owners.get(tomb_key)
+            if existing_owner is not None and existing_owner != user_id:
+                raise TripPassComplianceError('apple_transaction_id already claimed or revoked by another account')
+            prior_tomb = self._apple_revocation_tombstones.get(tomb_key)
+            if effective_revoked_at is not None:
+                if prior_tomb is None:
+                    self._apple_revocation_tombstones[tomb_key] = _require_aware_utc(effective_revoked_at, 'revocation_date')
+                else:
+                    effective_revoked_at = prior_tomb
+            elif prior_tomb is not None:
+                # RT-35: Prior refund tombstone arrived before stale purchase JWS -> stay revoked!
+                effective_revoked_at = prior_tomb
+            self._apple_tx_owners.setdefault(tomb_key, user_id)
         return self._activate(
             user_id=user_id,
             sku=sku,
@@ -640,7 +758,7 @@ class InMemoryTripPassStore:
             currency='USD',
             activated_at=verified_tx.purchase_date,
             expires_at=computed_expiry,
-            revoked_at=verified_tx.revocation_date,
+            revoked_at=effective_revoked_at,
         )
 
     def bind_companion(
@@ -666,8 +784,8 @@ class InMemoryTripPassStore:
                 raise LookupError('Trip Pass entitlement not found for owner')
             if not existing.is_active(current):
                 raise TripPassComplianceError('cannot bind companion to inactive or revoked Trip Pass')
-            sku = TRIP_PASS_BY_SKU_ID[existing.sku_id]
-            if sku.seat_count < 2:
+            sku = self._catalog.lookup_trip_pass(existing.sku_id) or TRIP_PASS_BY_SKU_ID.get(existing.sku_id)
+            if sku is None or sku.seat_count < 2:
                 raise TripPassComplianceError(f'SKU {existing.sku_id} supports only 1 seat')
             if existing.companion_user_id is not None:
                 if existing.companion_user_id == clean_companion:
@@ -868,7 +986,7 @@ class InMemoryTripPassStore:
             return None
         active.sort(
             key=lambda e: (
-                TRIP_PASS_BY_SKU_ID[e.sku_id].tier_rank,
+                (lookup_trip_pass(e.sku_id, catalog=self._catalog).tier_rank if lookup_trip_pass(e.sku_id, catalog=self._catalog) else 0),
                 e.expires_at,
                 e.entitlement_id,
             ),
@@ -894,6 +1012,7 @@ class TripPassStore(Protocol):
         *,
         user_id: str,
         verified_tx: VerifiedAppleTransaction,
+        catalog: ProductCatalogRegistry | None = None,
     ) -> tuple[TripPassEntitlement, bool]: ...
     def activate_from_apple_iap(
         self,
@@ -992,12 +1111,14 @@ class PostgresTripPassStore:
         *,
         connect_scoped: Callable[[str], Any] | None = None,
         connect_owner: Callable[[], Any] | None = None,
+        catalog: ProductCatalogRegistry | None = None,
     ) -> None:
         if conn is None and connect_scoped is None:
             raise ValueError('PostgresTripPassStore requires either conn or connect_scoped')
         self._conn = conn
         self._connect_scoped = connect_scoped
         self._connect_owner = connect_owner
+        self._catalog = catalog if catalog is not None else DEFAULT_PRODUCT_CATALOG
 
     @contextmanager
     def _connection(self, scope: str | None) -> Iterator[Any]:
@@ -1015,32 +1136,204 @@ class PostgresTripPassStore:
             return
         raise ValueError('scope is required for connect_scoped PostgresTripPassStore operation')
 
+    def record_apple_revocation_tombstone(
+        self,
+        *,
+        user_id: str | None = None,
+        apple_transaction_id: str,
+        environment: str = 'Production',
+        bundle_id: str = DEFAULT_APPLE_BUNDLE_ID,
+        product_id: str | None = None,
+        revoked_at: datetime | None = None,
+        reason: str = 'apple_revocation',
+    ) -> datetime:
+        """Persist an irreversible RT-35 revocation tombstone in PG17 `cj_apple_transaction_states`."""
+        clean_tx = (apple_transaction_id or '').strip()
+        if not clean_tx:
+            raise ValueError('apple_transaction_id is required')
+        stamp = _utc_now() if revoked_at is None else _require_aware_utc(revoked_at, 'revoked_at')
+        clean_env = environment.strip() or 'Production'
+        clean_bundle = bundle_id.strip() or DEFAULT_APPLE_BUNDLE_ID
+        clean_reason = (reason or 'apple_revocation').strip()[:64]
+        with self._connection(user_id) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    'INSERT INTO public.cj_apple_transaction_states ('
+                    'environment, bundle_id, apple_transaction_id, account_id, product_id, '
+                    "entitlement_kind, state, revoked_at, revocation_reason, created_at, updated_at"
+                    ") VALUES (%s, %s, %s, %s, %s, 'trip_pass', 'revoked', %s, %s, %s, %s) "
+                    'ON CONFLICT (environment, bundle_id, apple_transaction_id) DO NOTHING '
+                    'RETURNING revoked_at',
+                    (clean_env, clean_bundle, clean_tx, user_id, product_id, stamp, clean_reason, stamp, stamp),
+                )
+                row = cur.fetchone()
+                if row is not None:
+                    effective_rev = row[0]
+                else:
+                    cur.execute(
+                        'SELECT state, account_id, revoked_at FROM public.cj_apple_transaction_states '
+                        'WHERE environment = %s AND bundle_id = %s AND apple_transaction_id = %s FOR UPDATE',
+                        (clean_env, clean_bundle, clean_tx),
+                    )
+                    existing = cur.fetchone()
+                    if existing is None:
+                        raise TripPassComplianceError(
+                            'apple_transaction_id already claimed or revoked by another account'
+                        )
+                    if user_id is not None and existing[1] is not None and existing[1] != user_id:
+                        raise TripPassComplianceError('apple_transaction_id belongs to another account')
+                    if existing[0] == 'revoked':
+                        effective_rev = existing[2] or stamp
+                    else:
+                        cur.execute(
+                            'UPDATE public.cj_apple_transaction_states '
+                            "SET state = 'revoked', "
+                            'revoked_at = COALESCE(revoked_at, %s), '
+                            'revocation_reason = COALESCE(revocation_reason, %s), '
+                            'updated_at = %s '
+                            'WHERE environment = %s AND bundle_id = %s AND apple_transaction_id = %s '
+                            'RETURNING revoked_at',
+                            (stamp, clean_reason, stamp, clean_env, clean_bundle, clean_tx),
+                        )
+                        upd = cur.fetchone()
+                        effective_rev = upd[0] if upd is not None else stamp
+                if user_id is not None:
+                    cur.execute(
+                        'UPDATE public.cj_commerce_entitlements '
+                        'SET revoked_at = COALESCE(revoked_at, %s), '
+                        'revocation_reason = COALESCE(revocation_reason, %s), updated_at = %s '
+                        "WHERE source_channel = 'apple_iap' AND external_transaction_ref = %s AND revoked_at IS NULL",
+                        (effective_rev, clean_reason, stamp, clean_tx),
+                    )
+                return effective_rev
+
     def activate_from_verified_apple_jws(
         self,
         *,
         user_id: str,
         verified_tx: VerifiedAppleTransaction,
+        catalog: ProductCatalogRegistry | None = None,
     ) -> tuple[TripPassEntitlement, bool]:
-        sku = lookup_trip_pass(verified_tx.product_id)
+        """P0-2 + RT-35: Atomically claim/check cj_apple_transaction_states and upsert cj_commerce_entitlements
+        within ONE single PostgreSQL transaction (eliminating cross-account RLS bypass & cross-tx TOCTOU!)."""
+        clean_user = (user_id or '').strip()
+        if not clean_user or len(clean_user) > 256:
+            raise ValueError('invalid user_id')
+        active_catalog = catalog if catalog is not None else self._catalog
+        sku = lookup_trip_pass(verified_tx.product_id, catalog=active_catalog)
         if sku is None:
             raise ValueError(f'unknown Trip Pass product: {verified_tx.product_id!r}')
         computed_expiry = verified_tx.purchase_date + timedelta(days=sku.duration_days)
         if sku.billing_kind == 'auto_renewable_yearly' and verified_tx.expires_date is not None:
             max_exp = verified_tx.purchase_date + timedelta(days=370)
             computed_expiry = min(max(verified_tx.expires_date, verified_tx.purchase_date + timedelta(days=1)), max_exp)
-        return self._activate(
-            user_id=user_id,
-            sku=sku,
-            source_channel='apple_iap',
-            ledger_domain='apple_iap_digital',
-            legal_entity='CN_GZ',
-            external_transaction_ref=verified_tx.transaction_id,
-            gross_amount_minor=sku.price_usd_minor,
-            currency='USD',
-            activated_at=verified_tx.purchase_date,
-            expires_at=computed_expiry,
-            revoked_at=verified_tx.revocation_date,
-        )
+
+        effective_revoked_at = verified_tx.revocation_date
+        now_stamp = _utc_now()
+        with self._connection(clean_user) as conn:
+            with conn.cursor() as cur:
+                if effective_revoked_at is not None:
+                    cur.execute(
+                        'INSERT INTO public.cj_apple_transaction_states ('
+                        'environment, bundle_id, apple_transaction_id, account_id, product_id, '
+                        "entitlement_kind, state, revoked_at, revocation_reason, created_at, updated_at"
+                        ") VALUES (%s, %s, %s, %s, %s, 'trip_pass', 'revoked', %s, 'apple_revocation', %s, %s) "
+                        'ON CONFLICT (environment, bundle_id, apple_transaction_id) DO NOTHING '
+                        'RETURNING state, account_id, revoked_at',
+                        (
+                            verified_tx.environment,
+                            verified_tx.bundle_id,
+                            verified_tx.transaction_id,
+                            clean_user,
+                            verified_tx.product_id,
+                            effective_revoked_at,
+                            now_stamp,
+                            now_stamp,
+                        ),
+                    )
+                    inserted_rev = cur.fetchone()
+                    if inserted_rev is None:
+                        cur.execute(
+                            'SELECT state, account_id, revoked_at FROM public.cj_apple_transaction_states '
+                            'WHERE environment = %s AND bundle_id = %s AND apple_transaction_id = %s FOR UPDATE',
+                            (verified_tx.environment, verified_tx.bundle_id, verified_tx.transaction_id),
+                        )
+                        visible_rev = cur.fetchone()
+                        if visible_rev is None:
+                            raise TripPassComplianceError(
+                                'apple_transaction_id already claimed or revoked by another account'
+                            )
+                        if visible_rev[1] is not None and visible_rev[1] != clean_user:
+                            raise TripPassComplianceError('apple_transaction_id belongs to another account')
+                        if visible_rev[0] == 'revoked':
+                            effective_revoked_at = visible_rev[2] or effective_revoked_at
+                        else:
+                            cur.execute(
+                                'UPDATE public.cj_apple_transaction_states '
+                                "SET state = 'revoked', "
+                                'revoked_at = COALESCE(revoked_at, %s), '
+                                "revocation_reason = COALESCE(revocation_reason, 'apple_revocation'), "
+                                'updated_at = %s '
+                                'WHERE environment = %s AND bundle_id = %s AND apple_transaction_id = %s',
+                                (
+                                    effective_revoked_at,
+                                    now_stamp,
+                                    verified_tx.environment,
+                                    verified_tx.bundle_id,
+                                    verified_tx.transaction_id,
+                                ),
+                            )
+                else:
+                    # Non-revoked purchase JWS: atomically claim PK FIRST inside the SAME transaction!
+                    cur.execute(
+                        'INSERT INTO public.cj_apple_transaction_states ('
+                        'environment, bundle_id, apple_transaction_id, account_id, product_id, '
+                        "entitlement_kind, state, revoked_at, revocation_reason, created_at, updated_at"
+                        ") VALUES (%s, %s, %s, %s, %s, 'trip_pass', 'granted', NULL, NULL, %s, %s) "
+                        'ON CONFLICT (environment, bundle_id, apple_transaction_id) DO NOTHING '
+                        'RETURNING state, account_id',
+                        (
+                            verified_tx.environment,
+                            verified_tx.bundle_id,
+                            verified_tx.transaction_id,
+                            clean_user,
+                            verified_tx.product_id,
+                            now_stamp,
+                            now_stamp,
+                        ),
+                    )
+                    claimed = cur.fetchone()
+                    if claimed is None:
+                        cur.execute(
+                            'SELECT state, account_id, revoked_at FROM public.cj_apple_transaction_states '
+                            'WHERE environment = %s AND bundle_id = %s AND apple_transaction_id = %s FOR UPDATE',
+                            (verified_tx.environment, verified_tx.bundle_id, verified_tx.transaction_id),
+                        )
+                        visible = cur.fetchone()
+                        if visible is None:
+                            # RLS-hidden cross-account row or erased tombstone -> fail-closed rollback!
+                            raise TripPassComplianceError(
+                                'apple_transaction_id already claimed or revoked by another account'
+                            )
+                        if visible[1] is not None and visible[1] != clean_user:
+                            raise TripPassComplianceError('apple_transaction_id belongs to another account')
+                        if visible[0] == 'revoked':
+                            effective_revoked_at = visible[2] or now_stamp
+
+                return self._activate_with_cursor(
+                    cur,
+                    user_id=clean_user,
+                    sku=sku,
+                    source_channel='apple_iap',
+                    ledger_domain='apple_iap_digital',
+                    legal_entity='CN_GZ',
+                    external_transaction_ref=verified_tx.transaction_id,
+                    gross_amount_minor=sku.price_usd_minor,
+                    currency='USD',
+                    activated_at=verified_tx.purchase_date,
+                    expires_at=computed_expiry,
+                    revoked_at=effective_revoked_at,
+                )
 
     def activate_from_apple_iap(
         self,
@@ -1143,55 +1436,107 @@ class PostgresTripPassStore:
 
         with self._connection(clean_user) as conn:
             with conn.cursor() as cur:
-                cur.execute(
-                    f'INSERT INTO public.cj_commerce_entitlements ({_ENTITLEMENT_INSERT_COLS}) VALUES ('
-                    '%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NULL, %s, %s'
-                    ') ON CONFLICT (source_channel, external_transaction_ref) DO NOTHING '
-                    f'RETURNING {_ENTITLEMENT_SELECT_COLS}',
-                    (
-                        entitlement_id,
-                        clean_user,
-                        sku.sku_id,
-                        sku.apple_product_id,
-                        source_channel,
-                        ledger_domain,
-                        legal_entity,
-                        clean_tx,
-                        gross_amount_minor,
-                        currency,
-                        act_utc,
-                        exp_utc,
-                        rev_utc,
-                        rev_reason,
-                        stamp,
-                        stamp,
-                    ),
+                return self._activate_with_cursor(
+                    cur,
+                    user_id=clean_user,
+                    sku=sku,
+                    source_channel=source_channel,
+                    ledger_domain=ledger_domain,
+                    legal_entity=legal_entity,
+                    external_transaction_ref=clean_tx,
+                    gross_amount_minor=gross_amount_minor,
+                    currency=currency,
+                    activated_at=act_utc,
+                    expires_at=exp_utc,
+                    revoked_at=rev_utc,
                 )
-                inserted = cur.fetchone()
-                if inserted is not None:
-                    return _row_to_entitlement(inserted), True
 
-                cur.execute(
-                    f'SELECT {_ENTITLEMENT_SELECT_COLS} FROM public.cj_commerce_entitlements '
-                    'WHERE source_channel = %s AND external_transaction_ref = %s FOR UPDATE',
-                    (source_channel, clean_tx),
-                )
-                existing_row = cur.fetchone()
-                if existing_row is None:
-                    raise TripPassComplianceError('transaction_ref already bound to another user or sku')
-                existing = _row_to_entitlement(existing_row)
-                if existing.user_id != clean_user or existing.sku_id != sku.sku_id:
-                    raise TripPassComplianceError('transaction_ref already bound to another user or sku')
-                if rev_utc is not None and existing.revoked_at is None:
-                    cur.execute(
-                        'UPDATE public.cj_commerce_entitlements '
-                        'SET revoked_at = %s, revocation_reason = %s, updated_at = %s '
-                        f'WHERE entitlement_id = %s RETURNING {_ENTITLEMENT_SELECT_COLS}',
-                        (rev_utc, 'apple_revocation', stamp, existing.entitlement_id),
-                    )
-                    updated_row = cur.fetchone()
-                    return _row_to_entitlement(updated_row), False
-                return existing, False
+    def _activate_with_cursor(
+        self,
+        cur: Any,
+        *,
+        user_id: str,
+        sku: TripPassSku,
+        source_channel: PassSourceChannel,
+        ledger_domain: PassLedgerDomain,
+        legal_entity: LegalEntity,
+        external_transaction_ref: str,
+        gross_amount_minor: int,
+        currency: str,
+        activated_at: datetime,
+        expires_at: datetime | None,
+        revoked_at: datetime | None,
+    ) -> tuple[TripPassEntitlement, bool]:
+        clean_user = (user_id or '').strip()
+        clean_tx = (external_transaction_ref or '').strip()
+        if not clean_user or len(clean_user) > 256:
+            raise ValueError('invalid user_id')
+        if not _SAFE_TX_REF_RE.fullmatch(clean_tx):
+            raise ValueError('invalid external_transaction_ref')
+        if not (source_channel == 'apple_iap' and _APPLE_NUMERIC_TX_RE.fullmatch(clean_tx)):
+            assert_no_sensitive_data(clean_tx, context='trip_pass.external_transaction_ref')
+        act_utc = _require_aware_utc(activated_at, 'activated_at')
+        exp_utc = (
+            act_utc + timedelta(days=sku.duration_days)
+            if expires_at is None
+            else _require_aware_utc(expires_at, 'expires_at')
+        )
+        if exp_utc <= act_utc:
+            raise ValueError('expires_at must be strictly after activated_at')
+        rev_utc = _require_aware_utc(revoked_at, 'revoked_at') if revoked_at is not None else None
+        rev_reason = 'apple_revocation' if rev_utc is not None else None
+        entitlement_id = generate_safe_opaque_id('tp', 16)
+        stamp = _utc_now()
+
+        cur.execute(
+            f'INSERT INTO public.cj_commerce_entitlements ({_ENTITLEMENT_INSERT_COLS}) VALUES ('
+            '%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NULL, %s, %s'
+            ') ON CONFLICT (source_channel, external_transaction_ref) DO NOTHING '
+            f'RETURNING {_ENTITLEMENT_SELECT_COLS}',
+            (
+                entitlement_id,
+                clean_user,
+                sku.sku_id,
+                sku.apple_product_id,
+                source_channel,
+                ledger_domain,
+                legal_entity,
+                clean_tx,
+                gross_amount_minor,
+                currency,
+                act_utc,
+                exp_utc,
+                rev_utc,
+                rev_reason,
+                stamp,
+                stamp,
+            ),
+        )
+        inserted = cur.fetchone()
+        if inserted is not None:
+            return _row_to_entitlement(inserted), True
+
+        cur.execute(
+            f'SELECT {_ENTITLEMENT_SELECT_COLS} FROM public.cj_commerce_entitlements '
+            'WHERE source_channel = %s AND external_transaction_ref = %s FOR UPDATE',
+            (source_channel, clean_tx),
+        )
+        existing_row = cur.fetchone()
+        if existing_row is None:
+            raise TripPassComplianceError('transaction_ref already bound to another user or sku')
+        existing = _row_to_entitlement(existing_row)
+        if existing.user_id != clean_user or existing.sku_id != sku.sku_id:
+            raise TripPassComplianceError('transaction_ref already bound to another user or sku')
+        if rev_utc is not None and existing.revoked_at is None:
+            cur.execute(
+                'UPDATE public.cj_commerce_entitlements '
+                'SET revoked_at = %s, revocation_reason = %s, updated_at = %s '
+                f'WHERE entitlement_id = %s RETURNING {_ENTITLEMENT_SELECT_COLS}',
+                (rev_utc, 'apple_revocation', stamp, existing.entitlement_id),
+            )
+            updated_row = cur.fetchone()
+            return _row_to_entitlement(updated_row), False
+        return existing, False
 
     def bind_companion(
         self,
@@ -1225,8 +1570,8 @@ class PostgresTripPassStore:
                     raise LookupError('Trip Pass entitlement not found for owner')
                 if not existing.is_active(current):
                     raise TripPassComplianceError('cannot bind companion to inactive or revoked Trip Pass')
-                sku = TRIP_PASS_BY_SKU_ID[existing.sku_id]
-                if sku.seat_count < 2:
+                sku = self._catalog.lookup_trip_pass(existing.sku_id) or TRIP_PASS_BY_SKU_ID.get(existing.sku_id)
+                if sku is None or sku.seat_count < 2:
                     raise TripPassComplianceError(f'SKU {existing.sku_id} supports only 1 seat')
                 if existing.companion_user_id is not None:
                     if existing.companion_user_id == clean_companion:
@@ -1316,7 +1661,7 @@ class PostgresTripPassStore:
             return None
         active.sort(
             key=lambda e: (
-                TRIP_PASS_BY_SKU_ID[e.sku_id].tier_rank,
+                (lookup_trip_pass(e.sku_id, catalog=self._catalog).tier_rank if lookup_trip_pass(e.sku_id, catalog=self._catalog) else 0),
                 e.expires_at,
                 e.entitlement_id,
             ),

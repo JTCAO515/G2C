@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "伊宁万豪万枫酒店｜08:00前离店，早餐和寄件怎样安排",
       "title_en": "Fairfield by Marriott Yining — Leaving before breakfast and sending parcels",
@@ -71,14 +71,7 @@
         "monitored_storage",
         "outgoing"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h19.living_and_expat_ops.xm-andaz-early-bag-drop",
@@ -91,7 +84,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "厦门安达仕酒店｜凌晨抵达能否先寄箱",
       "title_en": "Andaz Xiamen — Bag drop outside standard room hours",
@@ -143,14 +136,7 @@
         "check_in",
         "check_out"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h19.living_and_expat_ops.yz-courtyard-late-breakfast",
@@ -163,7 +149,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "扬州万怡酒店｜十点过后哪处还列有早市",
       "title_en": "Courtyard by Marriott Yangzhou — Which breakfast venue lists hours past ten",
@@ -214,14 +200,7 @@
         "morning",
         "paid_listed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h19.living_and_expat_ops.zhenjiang-sheraton-hotel-early-feast",
@@ -234,7 +213,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "镇江康华汇利喜来登酒店｜早班车之前能多早进餐厅",
       "title_en": "Sheraton Zhenjiang Hotel — First morning service before an early train",
@@ -286,14 +265,7 @@
         "weekend",
         "listed_fee"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h19.living_and_expat_ops.yw-marriott-lounge-window",
@@ -306,7 +278,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "义乌万豪酒店｜早车前能否只靠行政酒廊",
       "title_en": "Yiwu Marriott Hotel — Relying on the lounge before an early train",
@@ -356,14 +328,7 @@
         "lounge_opens",
         "verify_venue"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h19.living_and_expat_ops.ly-courtyard-luoyang-two-openings",
@@ -376,7 +341,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "洛阳万怡酒店｜早上八点到店去哪问早餐",
       "title_en": "Courtyard by Marriott Luoyang — Breakfast choices at 8 am",
@@ -428,14 +393,7 @@
         "lounge_opens",
         "breakfast_listed_fee"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h19.living_and_expat_ops.jdz-fairfield-marriott-breakfast-scope",
@@ -448,7 +406,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "景德镇万枫酒店｜免费自助和收费早餐如何区分",
       "title_en": "Fairfield by Marriott Jingdezhen — Free buffet versus a charged breakfast listing",
@@ -498,14 +456,7 @@
         "free_guest_buffet_listed",
         "charged_option_listed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h19.living_and_expat_ops.lsh-le-meridien-emei-weekend-buffet",
@@ -518,7 +469,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "峨眉山恒邦艾美度假酒店｜周日10:45还有自助早餐吗",
       "title_en": "Le Méridien Emei Mountain Resort — Sunday buffet at 10:45",
@@ -568,14 +519,7 @@
         "buffet_weekends",
         "breakfast_venue_listed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h19.living_and_expat_ops.tyn-pullman-taiyuan-executive-twin",
@@ -588,7 +532,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "太原富力铂尔曼大酒店｜高层行政双床能再住两个孩子吗",
       "title_en": "Pullman Taiyuan — High-floor executive twin occupancy",
@@ -642,14 +586,7 @@
         "lounge_access",
         "child_beds"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h19.living_and_expat_ops.xn-sofitel-adult-extra",
@@ -662,7 +599,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "西宁新华联雅高索菲特大酒店｜第三位成人需要加床选哪种大床房",
       "title_en": "Sofitel Xining — An extra bed for a third adult",
@@ -714,14 +651,7 @@
         "adult_extra_on_request",
         "superior_extra_listing"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h19.living_and_expat_ops.zjj-pullman-wulingyuan-twin-limit",
@@ -734,7 +664,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "张家界京武铂尔曼酒店｜双床房加婴儿床还可再加成人床吗",
       "title_en": "Pullman Zhangjiajie — Bedding requests versus the twin room limit",
@@ -788,14 +718,7 @@
         "max_guests",
         "requestable"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h19.living_and_expat_ops.yt-hilton-yantai-family-no-sitter",
@@ -808,7 +731,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "烟台世茂希尔顿酒店｜有儿童菜单就能安排看护吗",
       "title_en": "Hilton Yantai — Children’s menu versus babysitting",
@@ -862,14 +785,7 @@
         "childcare",
         "buffet_for_fee"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

@@ -269,42 +269,42 @@
       "internalID" : "G2CVP30",
       "localizations" : [
         {
-          "description" : "One-time consumable top-up adding 30 minutes of Call Lio real-time voice guidance. Valid for 1 year; used after included pass minutes. No auto-renewal.",
+          "description" : "One-time consumable top-up adding 30 minutes of Call Lio real-time voice guidance. Never expires; used after included pass minutes. No auto-renewal.",
           "displayName" : "Voice Pack 30 (+30 min)",
           "locale" : "en_US"
         },
         {
-          "description" : "一次性消耗型语音时长加购包，增加 30 分钟 Call Lio 实时语音对话时长。有效期 1 年，在免费与通行证赠送时长之后消耗，到期不自动续费。",
+          "description" : "一次性消耗型语音时长加购包，增加 30 分钟 Call Lio 实时语音对话时长。永不过期，在免费与通行证赠送时长之后消耗，不自动续费。",
           "displayName" : "语音时长加购包 30 分钟",
           "locale" : "zh_CN"
         },
         {
-          "description" : "Recharge consommable unique ajoutant 30 minutes d’assistance vocale en direct Call Lio. Valable 1 an, utilisée après les minutes incluses. Sans renouvellement automatique.",
+          "description" : "Recharge consommable unique ajoutant 30 minutes d’assistance vocale en direct Call Lio. Sans expiration, utilisée après les minutes incluses. Sans renouvellement automatique.",
           "displayName" : "Pack vocal 30 (+30 min)",
           "locale" : "fr_FR"
         },
         {
-          "description" : "Call Lio のリアルタイム音声ガイドを30分追加する買い切り消費型パック。有効期限1年、付属分の後に消費。自動更新なし。",
+          "description" : "Call Lio のリアルタイム音声ガイドを30分追加する買い切り消費型パック。有効期限なし、付属分の後に消費。自動更新なし。",
           "displayName" : "音声パック 30（+30分）",
           "locale" : "ja"
         },
         {
-          "description" : "Разовый расходуемый пакет, добавляющий 30 минут голосового общения Call Lio. Действует 1 год, расходуется после бонусных минут пропуска. Без автопродления.",
+          "description" : "Разовый расходуемый пакет, добавляющий 30 минут голосового общения Call Lio. Без срока действия, расходуется после бонусных минут пропуска. Без автопродления.",
           "displayName" : "Пакет минут 30 (+30 мин)",
           "locale" : "ru"
         },
         {
-          "description" : "Recarga consumible única que añade 30 minutos de guía de voz en vivo con Call Lio. Válida 1 año, se usa tras los minutos incluidos. Sin renovación automática.",
+          "description" : "Recarga consumible única que añade 30 minutos de guía de voz en vivo con Call Lio. Sin caducidad, se usa tras los minutos incluidos. Sin renovación automática.",
           "displayName" : "Paquete de voz 30 (+30 min)",
           "locale" : "es_ES"
         },
         {
-          "description" : "Call Lio 실시간 음성 안내 30분을 추가하는 일회성 소모성 팩입니다. 1년간 유효하며 기본 제공 시간 이후 차감됩니다. 자동 갱신 없음.",
+          "description" : "Call Lio 실시간 음성 안내 30분을 추가하는 일회성 소모성 팩입니다. 유효기간이 없으며 기본 제공 시간 이후 차감됩니다. 자동 갱신 없음.",
           "displayName" : "음성 팩 30 (+30분)",
           "locale" : "ko"
         },
         {
-          "description" : "Einmaliges Verbrauchspaket mit 30 zusätzlichen Minuten für Call Lio Echtzeit-Sprachhilfe. 1 Jahr gültig, wird nach enthaltenen Minuten verbraucht. Keine Verlängerung.",
+          "description" : "Einmaliges Verbrauchspaket mit 30 zusätzlichen Minuten für Call Lio Echtzeit-Sprachhilfe. Kein Ablaufdatum, wird nach enthaltenen Minuten verbraucht. Keine Verlängerung.",
           "displayName" : "Sprachpaket 30 (+30 Min.)",
           "locale" : "de_DE"
         }
@@ -319,42 +319,42 @@
       "internalID" : "G2CVP120",
       "localizations" : [
         {
-          "description" : "One-time consumable top-up adding 120 minutes of Call Lio real-time voice guidance for multi-city China travel. Valid for 1 year; used after included pass minutes. No auto-renewal.",
+          "description" : "One-time consumable top-up adding 120 minutes of Call Lio real-time voice guidance for multi-city China travel. Never expires; used after included pass minutes. No auto-renewal.",
           "displayName" : "Voice Pack 120 (+120 min)",
           "locale" : "en_US"
         },
         {
-          "description" : "一次性消耗型高性价比语音加购包，增加 120 分钟 Call Lio 实时语音对话时长，适合多城深度出行。有效期 1 年，在赠送时长之后消耗，到期不自动续费。",
+          "description" : "一次性消耗型高性价比语音加购包，增加 120 分钟 Call Lio 实时语音对话时长，适合多城深度出行。永不过期，在赠送时长之后消耗，不自动续费。",
           "displayName" : "语音时长加购包 120 分钟",
           "locale" : "zh_CN"
         },
         {
-          "description" : "Recharge consommable unique ajoutant 120 minutes d’assistance vocale en direct Call Lio pour les séjours multi-villes. Valable 1 an, sans renouvellement automatique.",
+          "description" : "Recharge consommable unique ajoutant 120 minutes d’assistance vocale en direct Call Lio pour les séjours multi-villes. Sans expiration, sans renouvellement automatique.",
           "displayName" : "Pack vocal 120 (+120 min)",
           "locale" : "fr_FR"
         },
         {
-          "description" : "多都市の中国旅行に最適な、Call Lio リアルタイム音声ガイド120分追加の買い切り消費型パック。有効期限1年、自動更新なし。",
+          "description" : "多都市の中国旅行に最適な、Call Lio リアルタイム音声ガイド120分追加の買い切り消費型パック。有効期限なし、自動更新なし。",
           "displayName" : "音声パック 120（+120分）",
           "locale" : "ja"
         },
         {
-          "description" : "Выгодный разовый расходуемый пакет на 120 минут голосового общения Call Lio для поездок по городам Китая. Действует 1 год, без автопродления.",
+          "description" : "Выгодный разовый расходуемый пакет на 120 минут голосового общения Call Lio для поездок по городам Китая. Без срока действия, без автопродления.",
           "displayName" : "Пакет минут 120 (+120 мин)",
           "locale" : "ru"
         },
         {
-          "description" : "Recarga consumible única de gran valor que añade 120 minutos de guía de voz en vivo con Call Lio para viajes por varias ciudades. Válida 1 año, sin renovación automática.",
+          "description" : "Recarga consumible única de gran valor que añade 120 minutos de guía de voz en vivo con Call Lio para viajes por varias ciudades. Sin caducidad, sin renovación automática.",
           "displayName" : "Paquete de voz 120 (+120 min)",
           "locale" : "es_ES"
         },
         {
-          "description" : "다도시 중국 여행에 알맞은 Call Lio 실시간 음성 안내 120분 추가 일회성 소모성 팩입니다. 1년간 유효하며 자동 갱신되지 않습니다.",
+          "description" : "다도시 중국 여행에 알맞은 Call Lio 실시간 음성 안내 120분 추가 일회성 소모성 팩입니다. 유효기간이 없으며 자동 갱신되지 않습니다.",
           "displayName" : "음성 팩 120 (+120분)",
           "locale" : "ko"
         },
         {
-          "description" : "Einmaliges Verbrauchspaket mit 120 zusätzlichen Minuten für Call Lio Echtzeit-Sprachhilfe auf Reisen durch mehrere Städte. 1 Jahr gültig, keine automatische Verlängerung.",
+          "description" : "Einmaliges Verbrauchspaket mit 120 zusätzlichen Minuten für Call Lio Echtzeit-Sprachhilfe auf Reisen durch mehrere Städte. Kein Ablaufdatum, keine automatische Verlängerung.",
           "displayName" : "Sprachpaket 120 (+120 Min.)",
           "locale" : "de_DE"
         }

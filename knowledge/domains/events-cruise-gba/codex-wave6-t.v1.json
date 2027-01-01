@@ -81,7 +81,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "皇岗过关后夜里去沙田，NB73 两头几点首发",
       "title_en": "Huanggang to Sha Tin after dark, two start times for NB73",
@@ -139,14 +139,7 @@
         "sha_tin_to_port",
         "via"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.huanggang-kai-tak-b14",
@@ -160,7 +153,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "从启德回皇岗，B14 的 23 点末班是哪边开",
       "title_en": "Kai Tak to Huanggang, which end has the 23:00 B14?",
@@ -212,14 +205,7 @@
         "port_start",
         "kai_tak_start"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.heung-yuen-wai-b7-b8",
@@ -233,7 +219,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "香园围 22:20 的 B7、B8 能用来赶过关吗",
       "title_en": "Can I take a 22:20 bus to cross at Heung Yuen Wai?",
@@ -285,14 +271,7 @@
         "B8_from_tai_wai_last",
         "B7_B8_from_port_last"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.heung-yuen-wai-b9a",
@@ -306,7 +285,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "元朗西去香园围，B9A 是每天双向全天车吗",
       "title_en": "Yuen Long West to Heung Yuen Wai, B9A has limited days and directions",
@@ -365,14 +344,7 @@
         "from_port",
         "regular_B9"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.hk-smart-departure-child",
@@ -385,7 +357,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "带孩子从香港陆路离境，电子护照就能走自助吗",
       "title_en": "Leaving Hong Kong by land, can a child use Smart Departure?",
@@ -433,14 +405,7 @@
         "minimum_height_m",
         "document"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.hk-australian-enrolment",
@@ -453,7 +418,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "澳洲护照从陆路访港，首次登记 e-Channel 去哪里",
       "title_en": "Australian passport holders, where to enrol for Hong Kong visitor e-Channel",
@@ -506,14 +471,7 @@
         "offices",
         "record"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.macau-validity-anchor",
@@ -526,7 +484,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "坐跨境巴士到澳门，护照剩余有效期从哪天算",
       "title_en": "By coach to Macao, which date anchors passport validity?",
@@ -580,14 +538,7 @@
         "days_after_stay",
         "at_exact_threshold"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.hengqin-lrt-side",
@@ -601,7 +552,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "轻轨到横琴站，已经办完澳门离境了吗",
       "title_en": "Does reaching Hengqin by Macao LRT complete border clearance?",
@@ -661,14 +612,7 @@
         "interchange",
         "connection"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.hengqin-night-transfer",
@@ -682,7 +626,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "澳门夜巴 N3 能直接送到横琴旅检楼吗",
       "title_en": "Does Macao night bus N3 go directly to the Hengqin checkpoint?",
@@ -736,14 +680,7 @@
         "change",
         "direct_examples"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.hzmb-counter-zones",
@@ -829,7 +766,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "金巴带婴儿车，折好后就算免费行李吗",
       "title_en": "Bridge shuttle with a stroller, does folding guarantee carriage?",
@@ -883,14 +820,7 @@
         "max_kg",
         "stroller"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.onebus-jordan-voucher",
@@ -904,7 +834,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "港澳一号佐敦取票和上车，广东道两个地址怎么用",
       "title_en": "One Bus in Jordan, where to redeem the voucher and board",
@@ -959,14 +889,7 @@
         "paper_required",
         "online_sales_cutoff_minutes"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.hkmo-onebus-bag-split",
@@ -980,7 +903,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "同一只箱子，港澳快线和港澳一号的限额一样吗",
       "title_en": "Comparing HKMO Express and One Bus with the same suitcase",
@@ -1048,14 +971,7 @@
         "onebus_cm",
         "onebus_pieces"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.onebus-weather-vs-change",
@@ -1069,7 +985,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "港澳一号临时赶不上和官方天气取消，能改的方向相同吗",
       "title_en": "One Bus, personal delays versus an official weather cancellation",
@@ -1128,14 +1044,7 @@
         "online_weather_channel",
         "store_weather_channel"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t7.events_cruise_gba.bridge-shuttle-issued-refund",
@@ -1150,7 +1059,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "金巴网购票已扫码出票，能在公众号直接退吗",
       "title_en": "Bridge shuttle, refund after collecting a printed ticket",
@@ -1205,14 +1114,7 @@
         "offline",
         "fee_pct"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "西宁高铁站智选假日酒店｜本地车能去机场吗",
       "title_en": "Holiday Inn Express Xining Railway Station — Local shuttle limits",
@@ -69,14 +69,7 @@
         "airport_shuttle_XNN",
         "self_laundry"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h14.living_and_expat_ops.hhht-hie-east-station-accessible-laundry",
@@ -89,7 +82,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "呼和浩特东站智选假日酒店｜轮椅住客能否预留洗衣设施附近的房间",
       "title_en": "Holiday Inn Express Hohhot East Station — Accessible rooms and self-service laundry",
@@ -144,14 +137,7 @@
         "self_laundry",
         "housekeeping"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h14.living_and_expat_ops.urc-hie-urumqi-station-dry-or-self",
@@ -164,7 +150,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "乌鲁木齐高铁站智选假日酒店｜自洗和当日干洗能否分开安排",
       "title_en": "Holiday Inn Express Urumqi Station — Self-service versus same-day dry cleaning",
@@ -214,14 +200,7 @@
         "same_day_dry_cleaning",
         "housekeeping"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h14.living_and_expat_ops.ly-hix-city-center-train-laundry",
@@ -234,7 +213,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "洛阳中心智选假日酒店｜有自洗和充电，机场有班车吗",
       "title_en": "Holiday Inn Express Luoyang City Center — Laundry, charging and airport access",
@@ -286,14 +265,7 @@
         "ev_charging",
         "airport_shuttle_LYA"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h14.living_and_expat_ops.khg-voco-kashgar-service-animals",
@@ -306,7 +278,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "喀什古城voco酒店｜宠物押金栏能证明可带普通宠物吗",
       "title_en": "voco Kashgar Ancient Town — Reading the pet deposit field",
@@ -358,14 +330,7 @@
         "listed_damage_deposit_cny",
         "accessible_rooms"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h14.living_and_expat_ops.cz-crowne-plaza-riverside-single-room",
@@ -378,7 +343,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "潮州腾瑞皇冠假日酒店｜两位同行者都需要独立无障碍房怎么办",
       "title_en": "Crowne Plaza Chaozhou Riverside — When two accessible rooms are needed",
@@ -432,14 +397,7 @@
         "wheelchair",
         "airport_shuttle_SWA"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h14.living_and_expat_ops.xg-hotel-indigo-arrival-bay",
@@ -452,7 +410,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "迪庆月光城英迪格酒店｜自驾需要同时确认哪两项余量",
       "title_en": "Hotel Indigo Diqing Moonlight City — Booking an accessible room and parking bay",
@@ -506,14 +464,7 @@
         "dropoff",
         "same_day_dry_cleaning"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h14.living_and_expat_ops.nantong-holiday-inn-oasis-coach-ramp",
@@ -526,7 +477,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "南通绿洲国际假日酒店｜团队大巴下客后到餐厅怎样衔接",
       "title_en": "Holiday Inn Nantong Oasis International — From coach drop-off to the restaurant",
@@ -583,14 +534,7 @@
         "ramps",
         "dropoff"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h14.living_and_expat_ops.qz-crowne-plaza-riverview-parking-voucher",
@@ -603,7 +547,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "泉州滨江皇冠假日酒店｜住客免费停车离场前要拿什么",
       "title_en": "Crowne Plaza Quanzhou Riverview — Collecting a parking ticket before leaving",
@@ -657,14 +601,7 @@
         "entrance_dropoff",
         "airport_shuttle_JJN"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h14.living_and_expat_ops.wx-intercontinental-guest-parking",
@@ -677,7 +614,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "无锡君来洲际酒店｜来接住客的朋友能否同享免费停车",
       "title_en": "InterContinental Wuxi — Parking for a visiting driver",
@@ -732,14 +669,7 @@
         "accessible_bays",
         "accessible_rooms"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h14.living_and_expat_ops.wz-marriott-transfer-operator",
@@ -752,7 +682,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "温州万豪酒店｜龙湾机场两档接送价是同一种车吗",
       "title_en": "Wenzhou Marriott Hotel — Two Longwan Airport transfer listings",
@@ -810,14 +740,7 @@
         "airport_group_cny",
         "both_reservation_required"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h14.living_and_expat_ops.yc-jw-marriott-airport-alternative",
@@ -895,7 +818,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "镇江苏宁万豪酒店｜需要听障提醒和洗浴扶手时怎样选房",
       "title_en": "Zhenjiang Marriott Hotel — Hearing alerts and bathroom supports",
@@ -950,14 +873,7 @@
         "tub_rails",
         "shower_types"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

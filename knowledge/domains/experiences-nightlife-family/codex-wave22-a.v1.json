@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "河南省科技馆象湖科学讲坛和参观预约",
       "title_en": "Museum entry after a Xianghu lecture",
@@ -71,14 +71,7 @@
         "河南省科技馆新馆",
         "Henan Science and Technology Museum"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a23.experiences_nightlife_family.group-check",
@@ -91,7 +84,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "河南省科技馆团队如何通过入口？",
       "title_en": "How do Henan museum groups check in?",
@@ -150,14 +143,7 @@
         "河南省科技馆新馆",
         "Henan Science and Technology Museum"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a23.experiences_nightlife_family.hall-return",
@@ -170,7 +156,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "河南省科技馆童梦乐园没赶上如何取消？",
       "title_en": "Missed a Tongmeng play session in Henan?",
@@ -228,14 +214,7 @@
         "河南省科技馆新馆",
         "Henan Science and Technology Museum"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a23.experiences_nightlife_family.group-account",
@@ -248,7 +227,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "河南省科技馆首次团体预约要留几步？",
       "title_en": "First-time organisational bookings in Henan",
@@ -305,14 +284,7 @@
         "河南省科技馆新馆",
         "Henan Science and Technology Museum"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a23.experiences_nightlife_family.planet-group",
@@ -325,7 +297,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京天文馆团体门槛及登记",
       "title_en": "Beijing Planetarium group registration",
@@ -382,14 +354,7 @@
         "北京天文馆",
         "Beijing Planetarium"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a23.experiences_nightlife_family.planet-talk",
@@ -402,7 +367,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京天文馆公益讲座怎样报名？",
       "title_en": "Booking a Beijing Planetarium public lecture",
@@ -459,14 +424,7 @@
         "北京天文馆",
         "Beijing Planetarium"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a23.experiences_nightlife_family.volunteer",
@@ -479,7 +437,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "苏博本馆志愿讲解领设备能代排吗？",
       "title_en": "Can one person queue for Suzhou Museum volunteer receivers?",
@@ -536,14 +494,7 @@
         "苏州博物馆本馆",
         "Suzhou Museum main site"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a23.experiences_nightlife_family.team-device",
@@ -556,7 +507,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "苏博本馆团队助手接收器如何归还？",
       "title_en": "Suzhou Museum group receiver deposits",
@@ -615,14 +566,7 @@
         "苏州博物馆本馆",
         "Suzhou Museum main site"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a23.experiences_nightlife_family.east-audio",
@@ -635,7 +579,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上博东馆英文智能语音机含特展吗？",
       "title_en": "English audio equipment at Shanghai Museum East",
@@ -693,14 +637,7 @@
         "上海博物馆东馆",
         "Shanghai Museum East"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a23.experiences_nightlife_family.east-smart",
@@ -713,7 +650,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上博东馆智慧导览柜只带护照怎么办？",
       "title_en": "Passport only at a Shanghai Museum East smart guide locker",
@@ -772,14 +709,7 @@
         "上海博物馆东馆",
         "Shanghai Museum East"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a23.experiences_nightlife_family.wet-confirm",
@@ -792,7 +722,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "香港湿地探索确认书能当门票吗？",
       "title_en": "Collecting tickets for a confirmed Wetland Adventure group",
@@ -849,14 +779,7 @@
         "香港湿地公园",
         "Hong Kong Wetland Park"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a23.experiences_nightlife_family.wet-size",
@@ -869,7 +792,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "香港湿地探索临时减员后还能成团吗？",
       "title_en": "Wetland Adventure after a group shrinks",
@@ -927,14 +850,7 @@
         "香港湿地公园",
         "Hong Kong Wetland Park"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

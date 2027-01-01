@@ -18,7 +18,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国主要国际机场短期旅游实体 SIM 卡官方办理网点与资费档位",
       "title_en": "Official Airport Tourist Physical SIM Card Counters, Locations & Short-Term Plans (PEK, PKX, PVG, CAN, TFU)",
@@ -99,14 +99,7 @@
         "typical_price_range_cny",
         "exact_counter_hours"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.connectivity.china-mainland-iphone-cha-esim",
@@ -119,7 +112,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "中国大陆iPhone机型与本地运营商eSIM开通条件",
       "title_en": "iPhone models and mainland China carrier eSIM activation",
@@ -177,14 +170,7 @@
       "needs_recheck_fields": [
         "cha_approved_esim_models_apple_doc"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.connectivity.us-esim-only-and-carrier-lock",
@@ -197,7 +183,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "美版无卡槽 iPhone（eSIM-Only）与运营商锁网机（Carrier Lock）赴华避坑",
       "title_en": "US eSIM-Only iPhones (No Physical SIM Tray) & Carrier-Locked Phone Pitfalls in China",
@@ -259,14 +245,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.connectivity.roaming-esim-vs-local-sim-tradeoffs",
@@ -349,7 +328,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "双卡（双实体 SIM / eSIM + 实体 SIM）防天价漫游费配置指南",
       "title_en": "Dual SIM / Dual eSIM Setup to Keep Home 2FA SMS Active Without Roaming Bill Shock",
@@ -406,14 +385,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.connectivity.apps-working-without-plus86",
@@ -577,7 +549,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "合规境外副号与“一卡双号”方案（CMHK/CMLink、中国联通香港 CUniq 实名规则）",
       "title_en": "Lawful Cross-Border +86 Number Options: CMHK/CMLink & China Unicom HK CUniq (1-Card-2-Number)",
@@ -657,14 +629,7 @@
       "needs_recheck_fields": [
         "foreign_passport_acceptance_varies_by_product"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.connectivity.airport-public-wifi-passport-kiosks",
@@ -677,7 +642,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "北京大兴机场免短信Wi-Fi认证",
       "title_en": "Beijing Daxing Airport Wi-Fi Without SMS",
@@ -737,10 +702,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
+        "reason": "Operational baseline in services_channels (90d cadence-bounded TTL)"
       }
     },
     {
@@ -754,7 +719,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "中国内地手机卡实名登记与外籍证件",
       "title_en": "Mainland China SIM registration and identity documents for foreign users",
@@ -824,14 +789,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.connectivity.carrier-english-hotlines-and-cancellation",
@@ -844,7 +802,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "三大运营商英文客服热线（10086/10010/10000）与离境销户指引",
       "title_en": "Official English Carrier Hotlines (10086 / 10010 / 10000) & Pre-Departure SIM Cancellation",
@@ -899,14 +857,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "services_channels.connectivity.keeping-plus86-number-abroad",

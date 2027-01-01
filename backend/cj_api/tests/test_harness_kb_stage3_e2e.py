@@ -208,6 +208,7 @@ class TieredQwenRouterLogicTests(unittest.TestCase):
         self.assertEqual((d_s3.model_id, d_s3.tier, d_s3.reason), ('qwen4-35b-a3b', 'standard', 'low_confidence_kb_retrieval'))
 
     def test_step6_retry_and_high_risk_escalate_to_qwen4_max(self) -> None:
+        # RT-18: Step 6 retries (`attempt >= 1`) are permanently forbidden from escalating to qwen4-max.
         d_retry = kb_model_router.select_tiered_qwen_model(
             _req('How to book Forbidden City?', locale='en'),
             TurnState(city=BEIJING),
@@ -216,7 +217,7 @@ class TieredQwenRouterLogicTests(unittest.TestCase):
             attempt=1,
             risk_level='low',
         )
-        self.assertEqual((d_retry.model_id, d_retry.tier, d_retry.reason), ('qwen4-max', 'max', 'step6_retry_escalation'))
+        self.assertEqual((d_retry.model_id, d_retry.tier, d_retry.reason), ('qwen4-35b-a3b', 'standard', 'step6_retry_no_max_escalation'))
 
         d_risk = kb_model_router.select_tiered_qwen_model(
             _req('Severe peanut allergy in Beijing', locale='en'),
@@ -363,12 +364,12 @@ class Stage3E2E200GateTests(unittest.TestCase):
         self.assertEqual(full['answer_block_v2_schema_pass'], EXPECTED_E2E_COUNT)
         self.assertEqual(full['prefix_key_invariance_pass'], full['prefix_key_invariance_total'])
 
-        # Tiered Qwen distribution covers all 3 tiers strictly within DashScope allowlist.
+        # Tiered Qwen distribution stays strictly within DashScope allowlist with 0 retry escalations to qwen4-max (RT-18).
         self.assertEqual(full['disallowed_models'], [])
         self.assertGreater(full['tiered_qwen_model_counts'].get('qwen3.8-flash', 0), 0)
         self.assertGreater(full['tiered_qwen_model_counts'].get('qwen4-35b-a3b', 0), 0)
-        self.assertGreater(full['tiered_qwen_model_counts'].get('qwen4-max', 0), 0)
-        self.assertGreaterEqual(full['tiered_qwen_retry_escalations_to_max'], 7)
+        self.assertEqual(full['tiered_qwen_model_counts'].get('qwen4-max', 0), 0)
+        self.assertEqual(full['tiered_qwen_retry_escalations_to_max'], 0)
 
         # CI-jitter-tolerant latency guard (p95 well under 1s offline; typically ~35ms).
         self.assertLess(full['latency_ms']['p95'], 1000.0)

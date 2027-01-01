@@ -18,7 +18,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "茶托 / \"传统茶艺体验\"高价账单骗局",
       "title_en": "Tea House / 'Traditional Tea Ceremony' Inflated Bill Scam",
@@ -89,14 +89,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.scams.art-student-gallery-trap",
@@ -110,7 +103,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "\"美院学生 / 艺术老师画展\"高价字画强卖骗局",
       "title_en": "'Art Student / Art Teacher Exhibition' High-Pressure Gallery Scam",
@@ -179,14 +172,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.scams.dating-app-bar-shill-trap",
@@ -200,7 +186,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "交友软件（Tinder / Bumble / 探探）酒托与茶托定点宰客",
       "title_en": "Dating App (Tinder/Bumble/Tantan) Bar & Teahouse Shill Trap",
@@ -273,14 +259,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.scams.airport-station-black-taxi-touts",
@@ -297,7 +276,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "机场与高铁站到达厅\"黑车\"拉客及假冒工作人员引导陷阱",
       "title_en": "Airport & Railway Station Arrival-Hall Unlicensed Taxi Touts",
@@ -364,14 +343,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.scams.taxi-meter-rigging-and-detours",
@@ -384,7 +356,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "出租车拒打表、异常跳表（跑表器）与虚报高速过路费",
       "title_en": "Taxi Meter Refusal, Rigged Meters & Inflated Toll Claims",
@@ -444,14 +416,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.scams.taxi-cash-counterfeit-bill-switch",
@@ -464,7 +429,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "现金付车费 100 元纸币\"假币调包\"手法",
       "title_en": "Cash Taxi 100 RMB Counterfeit Bill-Switching Trick",
@@ -514,14 +479,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.phishing.fake-paid-nia-arrival-card",
@@ -534,7 +492,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "外国人入境卡仿冒收费网站警示",
       "title_en": "Fraudulent Fee Requests for China’s Arrival Card",
@@ -596,14 +554,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "community_pitfalls.phishing.official-only-venue-scalpers",
@@ -621,7 +572,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "场馆实名预约与收费代订风险",
       "title_en": "Venue Reservations and Paid Booking Risks",
@@ -688,14 +639,7 @@
       "needs_recheck_fields": [
         "venue_specific_channels_and_fees"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "community_pitfalls.scams.street-fake-qr-sticker-quishing",
@@ -708,7 +652,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "共享单车、路边缴费牌与桌贴\"覆盖假二维码\"钓鱼（Quishing）",
       "title_en": "Pasted-Over Fake QR Code Stickers on Shared Bikes & Street Signs ('Quishing')",
@@ -768,14 +712,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.scams.great-wall-low-cost-shopping-tours",
@@ -788,7 +725,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "低价长城一日游强制进玉石/茶叶/丝绸购物店陷阱",
       "title_en": "Ultra-Cheap Great Wall Day Tours With Forced Jade/Tea/Silk Shopping Stops",
@@ -855,14 +792,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.scams.closed-gate-fake-guide-and-monk-blessings",
@@ -877,7 +807,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "景区停车场\"主门关闭\"假引导与寺庙周边\"假僧人强索功德钱\"",
       "title_en": "'Main Gate Closed' Parking-Lot Touts & Fake Monk Blessing Scams",
@@ -932,14 +862,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "community_pitfalls.scams.seafood-market-short-weight-and-swap",
@@ -955,7 +878,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "滨海旅游海鲜市场\"鬼秤缺斤少两\"、厚塑料袋兜水与调包避坑",
       "title_en": "Coastal Seafood Market Short-Weighting, Water-Filled Bags & Substitution Traps",
@@ -1009,14 +932,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "腾冲玛御谷悦椿酒店与温泉村｜晚班到店要先订车",
       "title_en": "Angsana Tengchong Hot Spring Village — Arranging a car for a late arrival",
@@ -65,14 +65,7 @@
         "check_in",
         "check_out"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h20.living_and_expat_ops.tc-lost-stone-hyatt-courtyard-layout",
@@ -85,7 +78,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "腾冲石头纪温泉度假酒店｜夜间照护先核实庭院分隔",
       "title_en": "The Lost Stone Villas & Spa Tengchong (Unbound Collection by Hyatt) — A courtyard between the bedroom and living room",
@@ -141,14 +134,7 @@
         "toilet_rooms",
         "shower_rooms"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h20.living_and_expat_ops.rkz-hilton-hotel-peace-airport",
@@ -161,7 +147,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "日喀则希尔顿酒店｜和平机场落地后需另找车",
       "title_en": "Hilton Shigatse — Getting from Peace Airport with bulky equipment",
@@ -213,14 +199,7 @@
         "valet",
         "self_parking"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h20.living_and_expat_ops.yn-fairfield-yining-shower-transfer",
@@ -233,7 +212,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "伊宁万豪万枫酒店｜轮椅洗浴要选具体淋浴配置",
       "title_en": "Fairfield by Marriott Yining — Requesting the right shower setup",
@@ -286,14 +265,7 @@
         "bathroom_grab_rails",
         "accessible_route"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h20.living_and_expat_ops.yn-intercontinental-yining-desk-access",
@@ -306,7 +278,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "伊宁绿发洲际酒店｜先锁定两间无障碍房中的具体房型",
       "title_en": "InterContinental Yining — Checking availability before a group arrives",
@@ -361,14 +333,7 @@
         "min_check_in_age",
         "accessible_public"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h20.living_and_expat_ops.ls-st-regis-van-space",
@@ -381,7 +346,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "拉萨瑞吉度假酒店｜升降车停车与进房洗浴",
       "title_en": "The St. Regis Lhasa Resort — Van parking and bathroom access",
@@ -431,14 +396,7 @@
         "roll_in_shower",
         "bathtub_grab_rails"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h20.living_and_expat_ops.gy-sheraton-guiyang-self-closing",
@@ -451,7 +409,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "贵阳喜来登贵航酒店｜手部用力不便时先问房门",
       "title_en": "Sheraton Guiyang Hotel — Opening the room door with limited grip",
@@ -501,14 +459,7 @@
         "door",
         "deadbolt"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h20.living_and_expat_ops.yc-sheraton-pool-entry",
@@ -521,7 +472,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "银川喜来登酒店｜到泳池边与下水分开确认",
       "title_en": "Sheraton Yinchuan — Pool access and getting into the water",
@@ -569,14 +520,7 @@
         "pool_entrance",
         "water_entry"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h20.living_and_expat_ops.ly-marriott-luoyang-transfer-chair",
@@ -589,7 +533,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "洛阳万豪酒店｜淋浴移位前核实椅位",
       "title_en": "Luoyang Marriott Hotel — Checking the shower transfer setup",
@@ -639,14 +583,7 @@
         "adjustable_hand_shower",
         "accessible_parking"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h20.living_and_expat_ops.nn-marriott-door-signal",
@@ -659,7 +596,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "南宁鑫伟万豪酒店｜听不见敲门时的可视提示",
       "title_en": "Nanning Marriott Hotel — Visual cues for visitors at the door",
@@ -710,14 +647,7 @@
         "knock",
         "lowered"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h20.living_and_expat_ops.nn-na-lotus-spa-path",
@@ -730,7 +660,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "南宁龙光那莲豪华精选酒店｜从正门到水疗入口的可达范围",
       "title_en": "Na Lotus Hotel, a Luxury Collection Hotel, Nanning — From the public entrance to the spa",
@@ -782,14 +712,7 @@
         "parking_access",
         "routes_from_public_entrance"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

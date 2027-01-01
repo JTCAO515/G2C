@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京协和国际医疗部商保取号后还要报到吗？",
       "title_en": "Beijing PUMCH · Insurance counter and outpatient check-in",
@@ -74,14 +74,7 @@
         "structured_facts.documents",
         "structured_facts.sequence"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in care_and_wellness (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f2.care_and_wellness.pumch-change-registration",
@@ -94,7 +87,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京协和从国际医疗部转挂普通门诊，为什么提示变更身份？",
       "title_en": "Beijing PUMCH · Switching from international to general outpatient booking",
@@ -149,14 +142,7 @@
         "structured_facts.change_channels",
         "structured_facts.return_desk"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in care_and_wellness (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f2.care_and_wellness.pumch-dongdan-gop",
@@ -169,7 +155,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京协和东单国际医疗部住院担保函由谁申请？",
       "title_en": "Beijing PUMCH Dongdan · Who requests the inpatient payment guarantee?",
@@ -240,14 +226,7 @@
         "structured_facts.paperwork",
         "structured_facts.admissions_desks"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in care_and_wellness (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f2.care_and_wellness.zhongshan-booking-confirmation",
@@ -260,7 +239,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海中山医院国际医疗部如何确认预约和改期？",
       "title_en": "Shanghai Zhongshan IMC · Confirming or changing an appointment",
@@ -316,14 +295,7 @@
         "structured_facts.confirmation",
         "structured_facts.change_notice_min_working_days"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in care_and_wellness (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f2.care_and_wellness.zhongshan-imc-payment",
@@ -336,7 +308,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海中山医院国际医疗部可以用外币信用卡付款吗？",
       "title_en": "Shanghai Zhongshan IMC · Paying with a foreign-currency credit card",
@@ -391,14 +363,7 @@
       "needs_recheck_fields": [
         "structured_facts.listed_payment_examples"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in care_and_wellness (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f2.care_and_wellness.zhongshan-discharge-documents",
@@ -411,7 +376,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海中山医院国际医疗部出院时领发票还是签结算单？",
       "title_en": "Shanghai Zhongshan IMC · Discharge documents by billing type",
@@ -469,14 +434,7 @@
         "structured_facts.self_pay_or_claim_later",
         "structured_facts.direct_billing"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in care_and_wellness (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f2.care_and_wellness.nansha-passport-verification",
@@ -489,7 +447,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "广州中山一院南沙院区用外国护照去哪里实名？",
       "title_en": "Guangzhou · Passport verification at FAH-SYSU Nansha",
@@ -543,14 +501,7 @@
         "structured_facts.counter",
         "structured_facts.prerequisite"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in care_and_wellness (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f2.care_and_wellness.nansha-cancel-booking",
@@ -563,7 +514,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "广州中山一院南沙院区预约号和当日号怎么退？",
       "title_en": "Guangzhou · Canceling advance and same-day registrations at Nansha",
@@ -622,14 +573,7 @@
         "structured_facts.same_day",
         "structured_facts.cashier_windows"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in care_and_wellness (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f2.care_and_wellness.nansha-invoice-print",
@@ -642,7 +586,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "广州中山一院南沙院区在哪里打印门诊清单和电子票据？",
       "title_en": "Guangzhou · Printing outpatient receipts at Nansha",
@@ -697,14 +641,7 @@
         "structured_facts.print_location",
         "structured_facts.documents"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in care_and_wellness (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f2.care_and_wellness.hkuszh-english-phone",
@@ -717,7 +654,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "港大深圳医院普通门诊和国际医疗中心的英文预约电话一样吗？",
       "title_en": "Shenzhen HKU-SZH · Which number should a passport holder call?",
@@ -783,14 +720,7 @@
         "structured_facts.imc_shenzhen",
         "structured_facts.phone_booking_fields"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in care_and_wellness (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f2.care_and_wellness.hkuszh-insurance-voucher",
@@ -803,7 +733,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "港大深圳医院国际医疗中心直付表里的 OP、IP 和 GOP 怎么读？",
       "title_en": "Shenzhen HKU-SZH · Reading OP, IP and GOP on the IMC billing list",
@@ -866,14 +796,7 @@
         "structured_facts.voucher_terms",
         "structured_facts.check_with"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in care_and_wellness (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f2.care_and_wellness.hkuszh-foreign-record-copy",
@@ -886,7 +809,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "港大深圳医院外籍患者出院后能用微信申请病历复印吗？",
       "title_en": "Shenzhen HKU-SZH · Getting inpatient records with foreign ID",
@@ -942,14 +865,7 @@
         "structured_facts.desk",
         "structured_facts.notice_date"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in care_and_wellness (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

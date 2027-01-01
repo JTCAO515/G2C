@@ -96,7 +96,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "外国人工作许可证与社会保障卡“证卡融合”新规（2024年12月1日起全国实施）",
       "title_en": "Integration of Foreigner's Work Permit & Social Security Card (Effective Dec 1, 2024)",
@@ -160,14 +160,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.permits.z-visa-to-residence-permit-30day-window",
@@ -180,7 +173,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "签注明需办居留证件者入境后30日申请",
       "title_en": "30-Day Residence Permit Application for Visas Requiring One",
@@ -239,14 +232,7 @@
       "needs_recheck_fields": [
         "official_processing_fee_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "living.permits.residence-permit-renewal-30day-rule",
@@ -259,7 +245,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "工作/团聚/学习类居留许可提前 30 日续签规则（《出境入境管理法》第32条）",
       "title_en": "30-Day Advance Renewal Rule for Work, Family & Study Residence Permits (Article 32)",
@@ -330,14 +316,7 @@
       "needs_recheck_fields": [
         "receipt_validity_and_decision_deadline"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "living.permits.accommodation-registration-24h-law",
@@ -427,7 +406,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京与上海外国人 24 小时临时住宿登记官方线上申报入口",
       "title_en": "Official Online 24-Hour Accommodation Registration Portals: Beijing & Shanghai",
@@ -500,14 +479,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.permits.online-registration-guangzhou-shenzhen-hangzhou-chengdu",
@@ -523,7 +495,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广州、深圳、杭州、成都外国人 24 小时住宿登记全国统一与本地线上入口",
       "title_en": "Official Online 24-Hour Accommodation Registration: Guangzhou, Shenzhen, Hangzhou & Chengdu",
@@ -608,14 +580,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.permits.five-star-card-overview-and-scenarios",
@@ -787,7 +752,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "在华换发新护照或护照遗失后 10 日内办理居留证件登记事项变更（第33条）",
       "title_en": "Mandatory 10-Day Residence Permit Update After Renewing or Replacing a Passport in China (Article 33)",
@@ -852,14 +817,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "living.permits.employer-transfer-and-stay-visa-buffer",
@@ -872,7 +830,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "在华转聘与居留事由终止后的人道停留申请",
       "title_en": "Changing Employers and Humanitarian Stay Applications in China",
@@ -937,14 +895,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "living.permits.expat-practical-timeline-and-pitfalls",

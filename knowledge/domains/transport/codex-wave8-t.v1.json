@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "温州机场过了 00:30，汽车南站方向还发车吗",
       "title_en": "Wenzhou Airport after 00:30, is there another coach to the south bus station?",
@@ -71,14 +71,7 @@
         "later",
         "alternative"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.ngb-last-metro",
@@ -91,7 +84,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "宁波栎社地铁收班，从地下去哪里问车",
       "title_en": "Ningbo Lishe after line 2 closes, where to go from B1",
@@ -137,14 +130,7 @@
         "coach_desk",
         "taxi"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.wux-after-line3",
@@ -157,7 +143,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "硕放机场错过 3 号线，大巴去无锡东能当无锡站用吗",
       "title_en": "Shuofang after line 3, does a Wuxi East shuttle serve Wuxi Station?",
@@ -204,14 +190,7 @@
         "taxi",
         "ride_pickup_floor"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.foc-closed-loop-walk",
@@ -224,7 +203,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "福州机场两楼摆渡收班，怎么从 T2 走到 T1",
       "title_en": "Fuzhou after the terminal shuttle ends, walk from T2 to T1",
@@ -283,14 +262,7 @@
         "T2_shuttle",
         "walk"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.foc-night-ride-or-coach",
@@ -303,7 +275,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "福州机场地铁停后，T2 的 29 和 30 号门分别找什么",
       "title_en": "Fuzhou T2 after rail closes, doors 29 and 30",
@@ -358,14 +330,7 @@
         "ride_hailing",
         "private_car"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.nanjing-y8-interstation",
@@ -378,7 +343,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "南京两座火车站之间，凌晨 Y8 还能往哪边走",
       "title_en": "Nanjing station change overnight, which way is Y8 still running?",
@@ -438,14 +403,7 @@
         "from_nanjing_south_square_east",
         "south_zone"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.nkg-west-line-cutoff",
@@ -458,7 +416,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "禄口机场 23 点后去南京南站，城东线能代替城西线吗",
       "title_en": "Nanjing Lukou after 23:00, can the east coach replace the west coach?",
@@ -514,14 +472,7 @@
         "T2_east",
         "taxi"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.nanjing-fuzimiao-y1",
@@ -534,7 +485,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "夫子庙夜里回城，旧 Y2 站牌还能用吗",
       "title_en": "After the metro at Confucius Temple, check Y1 instead of the old Y2 stop",
@@ -594,14 +545,7 @@
         "from_nanbao",
         "former_Y2"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.nanjing-hanzhong-y24",
@@ -614,7 +558,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "从新街口西去汉中门，晚上找 Y5 还是 Y24",
       "title_en": "Xinjiekou West to Hanzhongmen at night, Y5 or Y24?",
@@ -675,14 +619,7 @@
         "pair",
         "origin_window"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.nanjing-nye-diversion",
@@ -774,7 +711,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "凌晨从小行小区坐 Y22，05:30 是哪头的时间",
       "title_en": "Y22 before dawn, which end runs to 05:30?",
@@ -827,14 +764,7 @@
         "from_xiaoxing",
         "from_shengjian"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.suzhou-night2-retired",
@@ -847,7 +777,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "苏州站晚到去平江路，夜 2 路已经停运",
       "title_en": "Late at Suzhou Station for Pingjiang Road, Night 2 has been withdrawn",
@@ -905,14 +835,7 @@
         "taxi",
         "pickup"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.suzhoubei-night4-p4",
@@ -925,7 +848,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "苏州北站深夜换站，夜 4 路和 P4 都容易找错",
       "title_en": "Suzhou North after Night 4, why P4 is not your pickup bay",
@@ -985,14 +908,7 @@
         "pickup",
         "private"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.quanzhou-xiaobai-cutoff",
@@ -1005,7 +921,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "泉州古城小白收车后，23:40 还能在哪等",
       "title_en": "Quanzhou Old Town, is 23:40 a Xiaobai departure?",
@@ -1059,14 +975,7 @@
         "major_holiday_example",
         "controlled_area_pickup"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t9.transport.hgh-yiwu-december",

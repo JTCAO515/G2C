@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国紧急求助与官方服务电话全景（110 / 120 / 119 / 122 / 12367 / 12345）",
       "title_en": "China Emergency & Public Service Hotlines (110, 120, 119, 122, 12367, 12345)",
@@ -72,14 +72,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.emergency.police-report-receipt-and-language-escalation",
@@ -92,7 +85,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "外籍旅客遭遇失窃、纠纷或事故时 110 报案与索取《报警回执》实操指引",
       "title_en": "Filing a 110 Police Report in China & Obtaining a Police Receipt for Insurance or Passport Claims",
@@ -146,14 +139,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.medical.public-hospital-imc-access-and-billing-guide",
@@ -172,7 +158,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国三甲医院国际医疗部（IMC）就诊挂号、急诊分流与费用结算须知（非诊疗建议）",
       "title_en": "Accessing Public Tier-3 Hospital International Medical Departments (IMC) & Emergency Rooms (Logistics Only)",
@@ -231,14 +217,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.medical.beijing-tier3-hospital-imc-pumch-and-cjfh",
@@ -251,7 +230,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京三甲医院国际医疗部公开入口：北京协和医院与中日友好医院",
       "title_en": "Beijing Tier-3 Hospital International Medical Departments: PUMCH & China-Japan Friendship Hospital",
@@ -335,14 +314,7 @@
         "hospitals.phone",
         "hospitals.hours"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.medical.shanghai-tier3-hospital-imc-huashan-and-ruijin",
@@ -355,7 +327,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海三甲医院国际医疗部公开入口：华山医院国际医疗中心与瑞金医院国际医疗部",
       "title_en": "Shanghai Tier-3 Hospital International Medical Departments: Huashan & Ruijin Hospitals",
@@ -433,14 +405,7 @@
         "hospitals.phone",
         "hospitals.hours"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.medical.guangzhou-tier3-hospital-imc-fahsysu",
@@ -453,7 +418,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广州三甲医院国际医疗部公开入口：中山大学附属第一医院国际医疗中心",
       "title_en": "Guangzhou Tier-3 Hospital International Medical Center: First Affiliated Hospital of Sun Yat-sen University",
@@ -508,14 +473,7 @@
       "needs_recheck_fields": [
         "hospitals.hours"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.medical.shenzhen-tier3-hospital-imc-hku-szh",
@@ -528,7 +486,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳三甲医院国际医疗中心公开入口：香港大学深圳医院国际医疗中心（IMC）",
       "title_en": "Shenzhen Tier-3 Hospital International Medical Center: HKU-Shenzhen Hospital (HKU-SZH IMC)",
@@ -591,14 +549,7 @@
         "hospitals.phone_imc_direct",
         "hospitals.hours"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.medical.chengdu-tier3-hospital-imc-west-china",
@@ -611,7 +562,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "成都三甲医院国际医疗中心公开入口：四川大学华西医院",
       "title_en": "Chengdu Tier-3 Hospital International Medical Center: West China Hospital, Sichuan University",
@@ -675,14 +626,7 @@
         "hospitals.phone_imc_booking",
         "hospitals.hours"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.medical.hangzhou-tier3-hospital-imc-srrsh-and-zju1",
@@ -695,7 +639,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "杭州三甲医院国际医疗部公开入口：浙大邵逸夫医院与浙大一院",
       "title_en": "Hangzhou Tier-3 Hospital International Medical Centers: Sir Run Run Shaw Hospital & ZJU First Hospital",
@@ -767,14 +711,7 @@
         "hospitals.hours",
         "hospitals[1].address_zh"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.emergency.lost-passport-3-step-replacement-and-exit-visa",
@@ -864,7 +801,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "美国驻华使领馆领事保护与美国公民紧急求助官方入口",
       "title_en": "U.S. Embassy & Consulates in China: Official Emergency Consular Assistance",
@@ -925,14 +862,7 @@
       "needs_recheck_fields": [
         "beijing_emergency_phone"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.emergency.embassy-uk-china-consular-and-etd",
@@ -949,7 +879,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "英国驻华使领馆领事保护与紧急旅行证件（ETD）官方办理指引",
       "title_en": "British Embassy & Consulates in China: Consular Support & Emergency Travel Document (ETD)",
@@ -1011,14 +941,7 @@
       "needs_recheck_fields": [
         "etd_fee_gbp"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.emergency.embassy-canada-and-australia-china-consular",
@@ -1035,7 +958,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "加拿大与澳大利亚驻华使领馆 24 小时领事保护官方入口",
       "title_en": "Embassy of Canada & Australian Embassy in China: 24/7 Official Consular Contacts",
@@ -1099,14 +1022,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.emergency.embassy-eu-france-germany-spain-italy-consular",
@@ -1124,7 +1040,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "欧盟主要国家（法、德、西、意）驻华使领馆紧急入口与欧盟公民无设馆领保互助原则",
       "title_en": "Major EU Embassies in China (France, Germany, Spain, Italy) & EU Unrepresented-Citizen Consular Protection",
@@ -1200,14 +1116,7 @@
         "spain_beijing_emergency_phone",
         "italy_beijing_emergency_phone"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.emergency.embassy-apac-japan-korea-singapore-nz-consular",
@@ -1225,7 +1134,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "亚太主要国家（日本、韩国、新加坡、新西兰）驻华使领馆领保与紧急补证官方入口",
       "title_en": "Major Asia-Pacific Embassies in China (Japan, South Korea, Singapore, New Zealand) Consular Portals",
@@ -1300,14 +1209,7 @@
       "needs_recheck_fields": [
         "singapore_beijing_emergency_phone"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.medical.community-hospital-visit-and-insurance-fapiao-tips",
@@ -1322,7 +1224,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "【社区经验】外籍旅客在华医院就诊单据收集与海外旅行险理赔避坑（非诊疗建议）",
       "title_en": "[Community Experience] Hospital Billing, Official Fapiao Receipts & Travel Insurance Claims in China (Logistics Only)",
@@ -1371,14 +1273,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.emergency.community-lost-phone-and-passport-cashless-backup",
@@ -1393,7 +1288,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "【社区经验】无现金环境下手机/护照丢失应急自救与离线冗余备份清单",
       "title_en": "[Community Experience] Surviving a Lost Phone or Passport in Cashless China: Offline Backup Checklist",
@@ -1454,14 +1349,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

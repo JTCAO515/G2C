@@ -257,9 +257,18 @@ import Testing
 
     private actor FakeSyncHTTPTransport: LioTripPassEntitlementSyncTransport {
         var statusCode: Int = 200
+        var customResponseData: Data?
         var lastRequest: URLRequest?
 
-        func setStatusCode(_ code: Int) { statusCode = code }
+        func setStatusCode(_ code: Int) {
+            statusCode = code
+            customResponseData = nil
+        }
+
+        func setResponse(statusCode code: Int, data: Data) {
+            statusCode = code
+            customResponseData = data
+        }
 
         func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
             lastRequest = request
@@ -269,6 +278,37 @@ import Testing
                 httpVersion: "HTTP/1.1",
                 headerFields: nil
             )!
+            if let customResponseData {
+                return (customResponseData, response)
+            }
+            if (200...299).contains(statusCode) {
+                let path = request.url?.path ?? ""
+                if path.contains("/v1/voice/wallet/apple-iap/sync") {
+                    let payload: [String: Any] = [
+                        "acknowledged": true,
+                        "delivered": true,
+                        "status": "credited",
+                        "created": true,
+                        "revoked": false,
+                        "tombstoned": false,
+                        "wallet": ["total_seconds_remaining": 1800],
+                    ]
+                    let body = try JSONSerialization.data(withJSONObject: payload)
+                    return (body, response)
+                }
+                if path.contains("/v1/commerce/trip-pass/apple-iap/sync") {
+                    let payload: [String: Any] = [
+                        "acknowledged": true,
+                        "delivered": true,
+                        "status": "activated",
+                        "created": true,
+                        "revoked": false,
+                        "entitlement": ["sku_id": "explorer_14d", "status": "active"],
+                    ]
+                    let body = try JSONSerialization.data(withJSONObject: payload)
+                    return (body, response)
+                }
+            }
             return (Data("{}".utf8), response)
         }
 
@@ -703,19 +743,39 @@ import Testing
                 #expect(!desc.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 #expect(!LioCallLioCompliance.containsForbiddenCopy(name))
                 #expect(!LioCallLioCompliance.containsForbiddenCopy(desc))
+                // RT-11 (Apple 3.1.1): Consumable voice packs must NEVER claim 1-year / 365-day expiration!
+                for forbiddenExpiry in ["Valid for 1 year", "有效期 1 年", "Valable 1 an", "有効期限1年", "Действует 1 год", "Válida 1 año", "1년간 유효", "1 Jahr gültig", "365"] {
+                    #expect(!desc.contains(forbiddenExpiry), "Found legacy expiry claim '\(forbiddenExpiry)' in \(pid) \(loc)")
+                }
             }
         }
 
         #expect(pricesByID["g2c.voice.pack.30m"] == "4.99")
         #expect(pricesByID["g2c.voice.pack.120m"] == "14.99")
 
-        // Verify 8-language Swift catalog helpers for both voice packs.
+        // Verify 8-language Swift catalog helpers for both voice packs (RT-11: never expires).
         #expect(LioSubscriptionPlans.voicePacks.count == 2)
         for pack in LioSubscriptionPlans.voicePacks {
+            #expect(pack.validityDays == nil)
+            #expect(pack.neverExpires)
             for lang in LioLanguage.allCases {
+                let subtitle = pack.localizedSubtitle(lang)
+                let label = pack.validityLabel(lang)
                 #expect(!pack.localizedName(lang).isEmpty)
-                #expect(!pack.localizedSubtitle(lang).isEmpty)
-                #expect(!pack.validityLabel(lang).isEmpty)
+                #expect(!subtitle.isEmpty)
+                #expect(!label.isEmpty)
+                #expect(!LioCallLioCompliance.containsForbiddenCopy(subtitle))
+                #expect(!LioCallLioCompliance.containsForbiddenCopy(label))
+                for forbiddenExpiry in ["Valid 1 year", "有效期 1 年", "Valable 1 an", "有効期限1年", "Действует 1 год", "Válida 1 año", "Válido 1 año", "1년 유효", "1 Jahr gültig", "365"] {
+                    #expect(!subtitle.contains(forbiddenExpiry), "Legacy expiry in subtitle (\(lang.wireCode)): \(subtitle)")
+                    #expect(!label.contains(forbiddenExpiry), "Legacy expiry in validityLabel (\(lang.wireCode)): \(label)")
+                }
+            }
+        }
+        for lang in LioLanguage.allCases {
+            let sectionSub = LioCallLioCopy.voicePackSectionSubtitle.text(lang)
+            for forbiddenExpiry in ["valid for 1 year", "有效期 1 年", "valables 1 an", "有効期限1年", "на 1 год", "por 1 año", "1년 유효", "1 Jahr gültig", "365"] {
+                #expect(!sectionSub.contains(forbiddenExpiry), "Legacy expiry in sectionSubtitle (\(lang.wireCode)): \(sectionSub)")
             }
         }
     }
@@ -773,16 +833,21 @@ import Testing
         #expect(store.displayPrice(for: pack30) == "$4.99")
         #expect(store.displayPrice(for: pack120) == "$14.99")
 
-        // 1. Purchase 30m pack -> posts JWS to `/v1/commerce/voice-wallet/apple-iap/sync`, credits +1800s, finishes tx.
+        // 1. RT-10: Purchase 30m pack -> posts single-contract `{"signed_transaction_info": jws}` to
+        //    `/v1/voice/wallet/apple-iap/sync`, decodes explicit delivery confirmation, credits +1800s, finishes tx.
         await store.purchaseVoicePack(pack30)
         #expect(store.creditedVoiceSecondsFromPacks == 1800)
         #expect(store.notice == .voicePackCredited(packID: pack30.id, minutes: 30, synced: true))
         #expect(await client.recordedFinished() == ["3000000111"])
 
         let req30 = try #require(await httpTransport.recordedRequest())
-        #expect(req30.url?.path == "/v1/commerce/voice-wallet/apple-iap/sync")
+        #expect(req30.url?.path == "/v1/voice/wallet/apple-iap/sync")
         #expect(req30.value(forHTTPHeaderField: "Authorization") == "Bearer signed-bearer-token")
         #expect(req30.value(forHTTPHeaderField: "Cache-Control") == "no-store")
+        let body30Data = try #require(req30.httpBody)
+        let body30JSON = try #require(try JSONSerialization.jsonObject(with: body30Data) as? [String: Any])
+        #expect(Set(body30JSON.keys) == ["signed_transaction_info"])
+        #expect(body30JSON["signed_transaction_info"] as? String == "eyJhbGciOiJFUzI1NiJ9.payload30.sig")
         for lang in LioLanguage.allCases {
             #expect(store.noticeMessage(lang) != nil)
         }
@@ -794,7 +859,27 @@ import Testing
         #expect(store.notice == .voicePackSyncPending(packID: pack120.id, minutes: 120))
         #expect(await client.recordedFinished() == ["3000000111"])
 
-        // 3. Recovery via Transaction.updates once backend returns 200 -> credits +7200s & finishes tx120!
+        // 2b. RT-10 adversarial: HTTP 200 with empty body or `delivered: false` / `tombstoned: true` MUST NOT finish tx!
+        await httpTransport.setResponse(statusCode: 200, data: Data("{}".utf8))
+        await client.emitUpdate(tx120)
+        try await Task.sleep(for: .milliseconds(30))
+        #expect(store.creditedVoiceSecondsFromPacks == 1800)
+        #expect(await client.recordedFinished() == ["3000000111"])
+
+        let tombstonedBody = try JSONSerialization.data(withJSONObject: [
+            "acknowledged": true,
+            "delivered": false,
+            "revoked": true,
+            "tombstoned": true,
+            "wallet": ["total_seconds_remaining": 0],
+        ] as [String: Any])
+        await httpTransport.setResponse(statusCode: 200, data: tombstonedBody)
+        await client.emitUpdate(tx120)
+        try await Task.sleep(for: .milliseconds(30))
+        #expect(store.creditedVoiceSecondsFromPacks == 1800)
+        #expect(await client.recordedFinished() == ["3000000111"])
+
+        // 3. Recovery via Transaction.updates once backend returns explicit 200 confirmation -> credits +7200s & finishes tx120!
         await httpTransport.setStatusCode(200)
         await client.emitUpdate(tx120)
         try await Task.sleep(for: .milliseconds(40))
@@ -806,7 +891,7 @@ import Testing
         try await Task.sleep(for: .milliseconds(40))
         #expect(store.creditedVoiceSecondsFromPacks == 9000)
 
-        // 5. Trip Pass sync routes to `/v1/commerce/trip-pass/apple-iap/sync`, and missing JWS fails closed!
+        // 5. Trip Pass sync routes to `/v1/commerce/trip-pass/apple-iap/sync` with single-key contract, and missing JWS fails closed!
         let tripPassTx = LioStoreKitTransactionRecord(
             transactionID: "4000000111",
             productID: "space.go2china.app.pass.explorer14d",
@@ -817,6 +902,9 @@ import Testing
         #expect(await syncHandler(tripPassTx) == true)
         let tripReq = try #require(await httpTransport.recordedRequest())
         #expect(tripReq.url?.path == "/v1/commerce/trip-pass/apple-iap/sync")
+        let tripBodyData = try #require(tripReq.httpBody)
+        let tripBodyJSON = try #require(try JSONSerialization.jsonObject(with: tripBodyData) as? [String: Any])
+        #expect(Set(tripBodyJSON.keys) == ["signed_transaction_info"])
 
         let noJwsTx = LioStoreKitTransactionRecord(
             transactionID: "4000000222",

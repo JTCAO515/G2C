@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "济南香格里拉大酒店｜酒店门口的机场车能否反向接机",
       "title_en": "Shangri-La Jinan — Can the airport bus at the hotel pick me up",
@@ -71,14 +71,7 @@
         "walk_direction",
         "limousine_notice_days_min"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.jn-sheraton-requested-car",
@@ -91,7 +84,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "济南喜来登酒店｜免费接机字样是否等于落地就有班车",
       "title_en": "Sheraton Jinan Hotel — Does a free transfer listing mean a shuttle will be waiting",
@@ -143,14 +136,7 @@
         "private_car",
         "listed_as_complimentary"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.fs-shunde-marriott-airport-express",
@@ -163,7 +149,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "佛山顺德美的万豪酒店｜白云机场的两档接送价格分别指什么",
       "title_en": "Shunde Marriott Hotel — Understanding two prices for Baiyun Airport",
@@ -220,14 +206,7 @@
         "scheduled_express_one_way_cny",
         "no_shuttle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.czh-changzhou-marriott-benniu-car",
@@ -240,7 +219,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "常州万豪酒店｜改降硕放还能用奔牛接机报价吗",
       "title_en": "Changzhou Marriott Hotel — Does the Benniu quote apply to Shuofang",
@@ -295,14 +274,7 @@
         "benniu_one_way_cny",
         "benniu_return_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.yz-shangri-la-airport-choice",
@@ -315,7 +287,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "扬州香格里拉｜两座机场到店的出租车预算差多少",
       "title_en": "Shangri-La Yangzhou — Comparing taxi estimates from two airports",
@@ -372,14 +344,7 @@
         "taxi_estimates_cny",
         "limousine_min_days"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.hhht-sheraton-bags-and-cleaning",
@@ -392,7 +357,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "呼和浩特喜来登酒店｜行李要寄存，正装当天能否送洗",
       "title_en": "Sheraton Hohhot Hotel — Storing bags and arranging same-day dry cleaning",
@@ -446,14 +411,7 @@
         "standard_check_in",
         "minimum_check_in_age"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.jx-marriott-early-drive",
@@ -466,7 +424,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "嘉兴万豪酒店｜自驾早到能否先停好车再存包",
       "title_en": "Jiaxing Marriott Hotel — Parking and bag drop before the room is ready",
@@ -520,14 +478,7 @@
         "check_in",
         "check_out"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.zz-le-meridien-second-car",
@@ -540,7 +491,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "郑州建业艾美酒店｜同住一间房的两辆车都免停车费吗",
       "title_en": "Le Méridien Zhengzhou — Parking two cars on one room booking",
@@ -594,14 +545,7 @@
         "monitored_storage",
         "room_service_hours"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.anshun-doubletree-hilton-infant-limit",
@@ -614,7 +558,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "安顺百灵希尔顿逸林酒店｜有儿童菜单是否也能借婴儿床",
       "title_en": "DoubleTree by Hilton Anshun — Does a children’s menu mean cribs are available",
@@ -671,14 +615,7 @@
         "confirmed_connecting_rooms",
         "no_shuttle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.cde-hilton-garden-inn-resort-connected-family",
@@ -691,7 +628,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "承德避暑山庄希尔顿花园酒店｜连通房、婴儿床和看护能否一起订",
       "title_en": "Hilton Garden Inn Chengde Mountain Resort — Which family facilities can be arranged together",
@@ -750,14 +687,7 @@
         "buffet_for_fee",
         "no_shuttle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.dt-holiday-inn-datong-charging-spaces",
@@ -770,7 +700,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "大同假日酒店｜住客免费停车是否包括充电",
       "title_en": "Holiday Inn Datong — Does free parking include EV charging",
@@ -824,14 +754,7 @@
         "accessible_spaces",
         "drop_off"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.tp-hie-turpan-parking-registration",
@@ -844,7 +767,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "吐鲁番智选假日酒店｜连住两天怎样登记车辆和找充电桩",
       "title_en": "Holiday Inn Express Turpan — Registering a car for a multi-night stay",
@@ -901,14 +824,7 @@
         "charging_count",
         "charging_lot"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.qf-jw-marriott-qufu-family-stop",
@@ -921,7 +837,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "曲阜绿发JW万豪酒店｜开房车带孩子到店，停车与儿童活动有什么限制",
       "title_en": "JW Marriott Hotel Qufu — RV parking and the kids’ club",
@@ -980,14 +896,7 @@
         "rv_parking",
         "valet"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.rkz-hilton-hotel-smoking-charge",
@@ -1000,7 +909,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "日喀则希尔顿酒店｜带孩子要连通禁烟房，哪些要求需确认",
       "title_en": "Hilton Shigatse — Requesting connecting non-smoking rooms with children",
@@ -1056,14 +965,7 @@
         "kids_menu",
         "confirmed_connecting_option"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.khg-hie-downtown-self-laundry",
@@ -1076,7 +978,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "喀什市中心智选假日酒店｜落地后想自助洗衣，是否能等酒店班车",
       "title_en": "Holiday Inn Express Kashgar Downtown — Getting to the hotel and using self-service laundry",
@@ -1132,14 +1034,7 @@
         "guest_self_parking_free",
         "parking_total"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h10.living_and_expat_ops.yn-intercontinental-yining-outdoor-children",
@@ -1152,7 +1047,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "伊宁绿发洲际酒店｜室外儿童区能否直接免费玩",
       "title_en": "InterContinental Yining — Is the outdoor children’s area free",
@@ -1206,14 +1101,7 @@
         "wheelchair_listed",
         "accessible_parking_count"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

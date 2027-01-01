@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "12306 外籍护照账号注册、英文版切换与线上/线下身份核验流程",
       "title_en": "Railway 12306 Foreign Passport Registration, English UI & Online/Station Identity Verification",
@@ -79,10 +79,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-02-27",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
+        "reason": "Operational baseline in policies_safety (90d cadence-bounded TTL)"
       }
     },
     {
@@ -96,7 +96,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "12306 15 天预售期、国际卡/移动支付方式与官方候补购票规则",
       "title_en": "12306 15-Day Booking Window, International Payment Options & Official Waitlist",
@@ -159,10 +159,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-02-27",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
+        "reason": "Operational baseline in policies_safety (90d cadence-bounded TTL)"
       }
     },
     {
@@ -176,7 +176,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "外籍护照无纸化电子客票、护照识别自助闸机与人工验票通道乘车规则",
       "title_en": "Paperless E-Tickets for Foreign Passports: Passport-Reader E-Gates vs. Staffed Manual Lanes",
@@ -233,10 +233,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-02-27",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
+        "reason": "Operational baseline in policies_safety (90d cadence-bounded TTL)"
       }
     },
     {
@@ -250,7 +250,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "高铁进站安检和车站检票截止时间",
       "title_en": "High-speed rail security checks and station boarding cutoffs",
@@ -301,14 +301,7 @@
       "needs_recheck_fields": [
         "typical_gate_close_minutes_before_departure"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.rail.12306-refund-fee-tiers",
@@ -321,7 +314,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "12306 铁路退票阶梯费率规则（8 天免费 / 5% / 10% / 20% 与开车后限制）",
       "title_en": "12306 Train Ticket Refund Fee Tiers (Free >=8 Days / 5% / 10% / 20% & Post-Departure Rule)",
@@ -383,14 +376,7 @@
       "needs_recheck_fields": [
         "mistake_30min_free_refund_rule_verified_s1"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.rail.12306-ticket-change-reschedule-rules",
@@ -403,7 +389,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "12306 铁路车票改签规则：免费改签窗口、开车后当日改签与跨日改签费率",
       "title_en": "12306 Ticket Change (Reschedule) Rules: Free Windows, Same-Day Missed Train & Next-Day Fees",
@@ -463,14 +449,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "policies_safety.rail.hsr-luggage-weight-and-130cm-size-limits",
@@ -483,7 +462,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "高铁及普速列车免费携带行李重量与尺寸规定（成人 20kg / 动车组 ≤130cm）",
       "title_en": "China Railway Free Carry-On Luggage Limits (20 kg Adult / 130 cm Sum on High-Speed Trains)",
@@ -533,14 +512,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.rail.nra-prohibited-and-restricted-items-catalog",
@@ -553,7 +525,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "国家铁路局禁止、限制携带和托运物品目录（刀具 60mm / 喷雾 150ml / 充电宝 100Wh / 酒类）",
       "title_en": "China Railway Prohibited & Restricted Items Catalog (Knives >60 mm, Aerosols 150 ml, Power Banks 100Wh, Alcohol)",
@@ -611,14 +583,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.rail.crossborder-hk-west-kowloon-luggage-and-fare-rules",
@@ -633,7 +598,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广深港跨境高铁（往返香港西九龙）特殊行李、无托运及跨境越站规则",
       "title_en": "Cross-Border Hong Kong West Kowloon HSR: Luggage Limits, No Checked Baggage & Over-Riding Rules",
@@ -690,10 +655,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-02-27",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
+        "reason": "Operational baseline in policies_safety (90d cadence-bounded TTL)"
       }
     },
     {
@@ -707,7 +672,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "12306 在线选座（A/F 靠窗）、儿童按年龄优惠票（6 岁/14 岁）与静音车厢规范",
       "title_en": "12306 Seat Codes (A/F Window), Age-Based Child Tickets (Under 6 / 6–13) & Silent Carriages",
@@ -771,14 +736,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.rail.community-12306-passport-middle-name-verification-fixes",
@@ -791,7 +749,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "【社区经验】12306 外籍护照中间名格式、收不到验证邮件与核验失败应对经验",
       "title_en": "[Community Experience] Fixing 12306 Middle-Name Format Errors, Missing Verification Emails & Rejections",
@@ -846,14 +804,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.rail.community-12306-vs-tripcom-booking-and-boarding",
@@ -866,7 +817,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "【社区经验】官方 12306 vs Trip.com 购高铁票对比与闸机一致体验",
       "title_en": "[Community Experience] Official Railway 12306 vs. Trip.com: Fees, Waitlists & Identical Boarding",
@@ -917,14 +868,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "policies_safety.rail.community-hsr-security-and-station-boarding-tips",
@@ -941,7 +885,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "【社区经验】外籍旅客高铁大站走人工通道、站台找车厢与大件行李放置实操技巧",
       "title_en": "[Community Experience] Practical Tips for Foreigners at Mega HSR Stations: Manual Lanes, Platform Colors & Luggage Racks",
@@ -990,14 +934,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

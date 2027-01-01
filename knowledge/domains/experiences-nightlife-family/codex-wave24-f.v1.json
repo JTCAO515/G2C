@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "北京中国大饭店咖啡苑｜儿童单人自助晚餐",
       "title_en": "China World Hotel Scene a Café · Child buffet dinner offer",
@@ -89,14 +89,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f25.experiences_nightlife_family.scene-family-set",
@@ -115,7 +108,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "北京中国大饭店咖啡苑｜两大一小自助",
       "title_en": "China World Hotel Scene a Café · Buffet for two adults and a child",
@@ -174,14 +167,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f25.experiences_nightlife_family.shang-market-weekend",
@@ -200,7 +186,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "北京首钢园香格里拉香景庭｜香景庭周末与假期",
       "title_en": "Shang Market, Shougang Park · Weekend and holiday buffet",
@@ -259,14 +245,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f25.experiences_nightlife_family.icafe-walk-in",
@@ -285,7 +264,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "大连香格里拉 iCafé｜非住店会员儿童餐",
       "title_en": "Shangri-La Dalian iCafé · Non-resident member dining",
@@ -344,14 +323,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f25.experiences_nightlife_family.song-lunch-age",
@@ -370,7 +342,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "哈尔滨松北香格里拉 Café Song｜Café Song 午餐",
       "title_en": "Café Song, Songbei Harbin · Lunch cutoff and child age",
@@ -429,14 +401,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f25.experiences_nightlife_family.penguin-kitchen",
@@ -455,7 +420,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "珠海长隆企鹅酒店｜帝企鹅自助餐厅与食街",
       "title_en": "Chimelong Penguin Hotel · Emperor Penguin buffet and Food Street",
@@ -514,14 +479,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f25.experiences_nightlife_family.hotel-breakfast-comparison",
@@ -540,7 +498,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼云龙轩｜云龙轩和翠乐庭早餐",
       "title_en": "Dragon Wind · Dragon Wind and Enchanted Garden breakfast",
@@ -605,14 +563,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f25.experiences_nightlife_family.garden-holiday-dinner",
@@ -631,7 +582,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼翠乐庭餐厅｜翠乐庭节日前夕晚餐",
       "title_en": "Enchanted Garden · Holiday eve dinner",
@@ -690,14 +641,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f25.experiences_nightlife_family.udatsu-children-p2",
@@ -716,7 +660,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港 Udatsu Sushi｜儿童入座与饮食限制",
       "title_en": "Udatsu Sushi Hong Kong · Child admission and dietary restrictions",
@@ -775,14 +719,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f25.experiences_nightlife_family.udatsu-party-size-p1",
@@ -801,7 +738,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港 Udatsu Sushi｜人数与免费退改期限",
       "title_en": "Udatsu Sushi Hong Kong · Party size and cancellation deadline",
@@ -861,14 +798,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f25.experiences_nightlife_family.udatsu-late-arrival-p2",
@@ -887,7 +817,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港 Udatsu Sushi｜迟到与漏餐",
       "title_en": "Udatsu Sushi Hong Kong · Late arrival and missed courses",
@@ -947,14 +877,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f25.experiences_nightlife_family.udatsu-hold-refund",
@@ -973,7 +896,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港 Udatsu Sushi｜信用卡预授权与退款",
       "title_en": "Udatsu Sushi Hong Kong · Card hold versus refund",
@@ -1032,14 +955,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }
