@@ -798,7 +798,8 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
     active_before_jan1 = dk.search_domain_entries(include_expired=False, as_of=before_jan1_utc, limit=dk.MAX_LIMIT)
     assert len(active_before_jan1) == EXPECTED_TOTAL_ENTRIES - 1
 
-    # Across Shanghai midnight to 2027-01-01: 6 entries expired (hangde-trial-pass + 5 Jan-1 entries).
+    # Across Shanghai midnight to 2027-01-01: 5 entries expired (hangde-trial-pass + 4 historical Jan-1 entries;
+    # `community_pitfalls.payment.200-rmb-threshold-and-3-percent-fee` was live-refreshed in Wave 4 Batch 1 to 2027-01-15).
     jan1_utc = datetime(2026, 12, 31, 16, 30, tzinfo=timezone.utc)
     jan1_sh = datetime(2027, 1, 1, 0, 30, tzinfo=ZoneInfo('Asia/Shanghai'))
     res_jan1_utc = dk.search_domain_entries(include_expired=True, as_of=jan1_utc, limit=dk.MAX_LIMIT)
@@ -812,7 +813,6 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
         'cdx_f227.services_channels.ticket-voucher',
         'cdx_h233.transport.hangde-trial-pass',
         'cdx_t9.transport.hgh-yiwu-december',
-        'community_pitfalls.payment.200-rmb-threshold-and-3-percent-fee',
     ]
 
     # Across Shanghai midnight to 2027-01-22: Xiamen Gaoqi->Xiang'an relocation alert newly expires (7 -> 8).
@@ -839,9 +839,9 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
         (e['id'], e['is_expired'], e['as_of']) for e in mid_sh
     ]
     expired_on_jan28 = [e for e in mid_utc if e['is_expired']]
-    # RT-25 [WP-07a]: after restoring mis-extended monthly/seasonal S1 entries & clamping structured hard deadlines,
-    # 329 entries honestly expire on or before 2027-01-28 (previously 166 when monthly S1 entries were stretched to May).
-    assert len(expired_on_jan28) == 329
+    # RT-25 [WP-07a] + WP-07b Batch 1: 329 baseline minus 16 S1 entries live-refreshed on 2027-01-01 to 2027-01-31
+    # leaves 313 entries expiring on or before 2027-01-28.
+    assert len(expired_on_jan28) == 313
     assert all(e['as_of'] == '2027-01-28' and e['expires_on'] <= '2027-01-28' for e in expired_on_jan28)
 
     # Far future: all entries expired; include_expired=False returns empty.

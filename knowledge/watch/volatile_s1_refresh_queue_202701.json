@@ -235,9 +235,10 @@
         "checked_on": "2027-01-01",
         "expires_on": "2027-03-31",
         "needs_recheck_fields": [
-          "shanghai_museum_east_feb9_tuesday_holiday_override"
+          "shanghai_museum_peoples_square_cny_2027_evening_hours",
+          "shanghai_astronomy_museum_cny_2027_schedule"
         ],
-        "schedule_status": "yugarden_2027_confirmed_museums_verify_late_jan",
+        "schedule_status": "yugarden_and_shanghai_museum_east_2027_confirmed",
         "source_urls": [
           "https://whlyj.sh.gov.cn/",
           "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west"
@@ -531,30 +532,6 @@
       ]
     },
     {
-      "id": "community_pitfalls.payment.200-rmb-threshold-and-3-percent-fee",
-      "pack": "community-and-pitfalls/connectivity-apps-and-payment-traps.v1.json",
-      "domain": "community_pitfalls",
-      "subtopic": "payment_traps",
-      "cities": [
-        "nationwide"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-01",
-      "hard_deadlines": [],
-      "title_zh": "支付宝/微信绑外卡单笔超 200 元全额收 3% 手续费及 5,000 美元限额规则",
-      "title_en": "Alipay & WeChat Pay 200 RMB Fee Waiver Threshold (3% Full-Amount Fee Above) & $5,000 Limit",
-      "needs_recheck_fields": [
-        "2027_fee_waivers",
-        "wallet_limits"
-      ],
-      "source_urls": [
-        "https://nsd.mofcom.gov.cn/tzyts/art/2024/art_a08888d0b9da42f083b00223edaf1de7.html",
-        "https://ka.sz.gov.cn/gkmlpt/content/12/12912/post_12912370.html"
-      ]
-    },
-    {
       "id": "cdx_a7.corridors_decisions.jinshan-shuttle",
       "pack": "corridors-and-decisions/codex-wave6-a.v1.json",
       "domain": "corridors_decisions",
@@ -789,33 +766,6 @@
       ],
       "source_urls": [
         "https://cfm.nefu.edu.cn/info/1011/4985.htm"
-      ]
-    },
-    {
-      "id": "booking_rules.museum.shanghai-museum",
-      "pack": "attractions-booking-master/top-national-museums-official-only.v1.json",
-      "domain": "booking_rules",
-      "subtopic": "museum",
-      "cities": [
-        "shanghai"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-04",
-      "hard_deadlines": [],
-      "title_zh": "上海博物馆（东馆免预约/周二闭馆 & 人民广场馆特展购票/周一闭馆）外籍护照双馆规则",
-      "title_en": "Shanghai Museum Dual-Campus Rules (East Wing Walk-In/Closed Tue vs. People's Square Special Exhibitions/Closed Mon)",
-      "needs_recheck_fields": [
-        "peoples_square_special_exhibition_ticket_price_cny",
-        "east_wing_digital_gallery_window_days",
-        "east_wing_extension"
-      ],
-      "source_urls": [
-        "https://reservation.shanghaimuseum.net/",
-        "https://www.shanghaimuseum.net/",
-        "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00005037",
-        "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west"
       ]
     },
     {
@@ -1089,7 +1039,7 @@
       ],
       "source_tier": "S1",
       "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
+      "checked_on": "2027-01-01",
       "expires_on": "2027-01-04",
       "hard_deadlines": [
         {
@@ -1104,43 +1054,6 @@
       "source_urls": [
         "https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html",
         "https://www.jiangmen.gov.cn/home/bmdt/content/post_3605238.html"
-      ]
-    },
-    {
-      "id": "experiences.family.china-child-ticket-height-vs-age-guide",
-      "pack": "experiences-nightlife-family/family-kids-pandas-and-science-parks.v1.json",
-      "domain": "experiences_nightlife_family",
-      "subtopic": "family_ticketing_rules",
-      "cities": [
-        "nationwide",
-        "beijing",
-        "shanghai",
-        "chengdu",
-        "guangzhou",
-        "zhuhai"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-04",
-      "hard_deadlines": [],
-      "title_zh": "中国亲子景区“身高 vs 年龄”儿童票总对照表与儿童护照随身铁律",
-      "title_en": "China Attractions Child Ticket Matrix (Height vs. Age Dual Rules) & Carrying Kids' Original Passports",
-      "needs_recheck_fields": [
-        "Chengdu Panda Base: exact age 6",
-        "Shanghai Natural History Museum and Shanghai Astronomy Museum: child eligibility and booking",
-        "Shanghai Disney: free-child entry process"
-      ],
-      "source_urls": [
-        "https://www.12306.cn/en/faq.html",
-        "https://www.shanghaidisneyresort.com/en/announcement/new-standard-and-others-pricing-policy",
-        "https://www.universalbeijingresort.com/en/news/341.html",
-        "https://www.panda.org.cn/en/service/ticket/",
-        "https://cstm.cdstm.cn/ykfw/yygp/index.html",
-        "https://shcorporate.shanghaidisneyresort.com/wp-content/uploads/2025/08/%E6%96%B0%E9%97%BB%E7%A8%BF-%E8%BF%99%E4%B8%AA%E9%87%91%E7%A7%8B%E5%9C%A8%E4%B8%8A%E6%B5%B7%E8%BF%AA%E5%A3%AB%E5%B0%BC%E5%BA%A6%E5%81%87%E5%8C%BA%E8%90%8C%E8%81%9A%E8%BE%BE%E8%8F%B2%E6%9C%88%EF%BC%8C%E7%8E%A9%E8%BD%AC%E4%B8%87%E5%9C%A3%E5%AD%A3%EF%BC%8C%E7%95%85%E6%B8%B8%E5%A5%87%E5%A6%99%E5%81%87%E6%9C%9F.pdf",
-        "https://m.panda.org.cn/en/pandavalley/tickets/",
-        "https://www.chimelong.com/zh/zh-park-science/news/3257.html",
-        "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html"
       ]
     },
     {
@@ -1491,6 +1404,33 @@
       ]
     },
     {
+      "id": "booking_rules.museum.shanghai-museum",
+      "pack": "attractions-booking-master/top-national-museums-official-only.v1.json",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "shanghai"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-15",
+      "hard_deadlines": [],
+      "title_zh": "上海博物馆（东馆免预约/周二闭馆 & 人民广场馆特展购票/周一闭馆）外籍护照双馆规则",
+      "title_en": "Shanghai Museum Dual-Campus Rules (East Wing Walk-In/Closed Tue vs. People's Square Special Exhibitions/Closed Mon)",
+      "needs_recheck_fields": [
+        "peoples_square_special_exhibition_ticket_price_cny",
+        "east_wing_digital_gallery_window_days",
+        "east_wing_extension"
+      ],
+      "source_urls": [
+        "https://reservation.shanghaimuseum.net/",
+        "https://www.shanghaimuseum.net/",
+        "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00005037",
+        "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west"
+      ]
+    },
+    {
       "id": "cdx_x4.booking_rules.three-gorges-last-admission",
       "pack": "attractions-booking-master/codex-wave3-x.v1.json",
       "domain": "booking_rules",
@@ -1561,6 +1501,67 @@
       "source_urls": [
         "https://zjpc.zjmuseum.com.cn/museum/",
         "https://www.zjmuseum.com.cn/cn/"
+      ]
+    },
+    {
+      "id": "community_pitfalls.payment.200-rmb-threshold-and-3-percent-fee",
+      "pack": "community-and-pitfalls/connectivity-apps-and-payment-traps.v1.json",
+      "domain": "community_pitfalls",
+      "subtopic": "payment_traps",
+      "cities": [
+        "nationwide"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-15",
+      "hard_deadlines": [],
+      "title_zh": "支付宝/微信绑外卡单笔超 200 元全额收 3% 手续费及 5,000 美元限额规则",
+      "title_en": "Alipay & WeChat Pay 200 RMB Fee Waiver Threshold (3% Full-Amount Fee Above) & $5,000 Limit",
+      "needs_recheck_fields": [
+        "2027_fee_waivers",
+        "wallet_limits"
+      ],
+      "source_urls": [
+        "https://nsd.mofcom.gov.cn/tzyts/art/2024/art_a08888d0b9da42f083b00223edaf1de7.html",
+        "https://ka.sz.gov.cn/gkmlpt/content/12/12912/post_12912370.html"
+      ]
+    },
+    {
+      "id": "experiences.family.china-child-ticket-height-vs-age-guide",
+      "pack": "experiences-nightlife-family/family-kids-pandas-and-science-parks.v1.json",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_ticketing_rules",
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "chengdu",
+        "guangzhou",
+        "zhuhai"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-15",
+      "hard_deadlines": [],
+      "title_zh": "中国亲子景区“身高 vs 年龄”儿童票总对照表与儿童护照随身铁律",
+      "title_en": "China Attractions Child Ticket Matrix (Height vs. Age Dual Rules) & Carrying Kids' Original Passports",
+      "needs_recheck_fields": [
+        "Chengdu Panda Base: exact age 6",
+        "Shanghai Natural History Museum and Shanghai Astronomy Museum: child eligibility and booking",
+        "Shanghai Disney: free-child entry process"
+      ],
+      "source_urls": [
+        "https://www.12306.cn/en/faq.html",
+        "https://www.shanghaidisneyresort.com/en/announcement/new-standard-and-others-pricing-policy",
+        "https://www.universalbeijingresort.com/en/news/341.html",
+        "https://www.panda.org.cn/en/service/ticket/",
+        "https://cstm.cdstm.cn/ykfw/yygp/index.html",
+        "https://shcorporate.shanghaidisneyresort.com/wp-content/uploads/2025/08/%E6%96%B0%E9%97%BB%E7%A8%BF-%E8%BF%99%E4%B8%AA%E9%87%91%E7%A7%8B%E5%9C%A8%E4%B8%8A%E6%B5%B7%E8%BF%AA%E5%A3%AB%E5%B0%BC%E5%BA%A6%E5%81%87%E5%8C%BA%E8%90%8C%E8%81%9A%E8%BE%BE%E8%8F%B2%E6%9C%88%EF%BC%8C%E7%8E%A9%E8%BD%AC%E4%B8%87%E5%9C%A3%E5%AD%A3%EF%BC%8C%E7%95%85%E6%B8%B8%E5%A5%87%E5%A6%99%E5%81%87%E6%9C%9F.pdf",
+        "https://m.panda.org.cn/en/pandavalley/tickets/",
+        "https://www.chimelong.com/zh/zh-park-science/news/3257.html",
+        "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html"
       ]
     },
     {
@@ -1905,7 +1906,7 @@
       ],
       "source_tier": "S1",
       "update_cadence": "event_driven",
-      "checked_on": "2026-12-30",
+      "checked_on": "2027-01-01",
       "expires_on": "2027-01-19",
       "hard_deadlines": [],
       "title_zh": "厦门高崎 T3 与 T4 转乘、行李寄存和鼓浪屿出发码头",
@@ -1938,7 +1939,7 @@
       ],
       "source_tier": "S1",
       "update_cadence": "event_driven",
-      "checked_on": "2026-12-29",
+      "checked_on": "2027-01-01",
       "expires_on": "2027-01-22",
       "hard_deadlines": [],
       "title_zh": "厦门机场紧急转场预警（2027年1月21日高崎关闭、翔安投运）与昆明长水（KMG）国际中转实操",
@@ -1953,220 +1954,6 @@
         "https://fj.gov.cn/xwdt/mszx/202412/t20241218_6593320.htm",
         "https://www.yidaiyilu.gov.cn/p/0U87QH70.html",
         "https://english.beijing.gov.cn/latest/news/202511/t20251105_4259688.html"
-      ]
-    },
-    {
-      "id": "booking_rules.museum.dunhuang-academy-grottoes",
-      "pack": "attractions-booking-master/top-national-museums-official-only.v1.json",
-      "domain": "booking_rules",
-      "subtopic": "museum",
-      "cities": [
-        "dunhuang",
-        "guazhou"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "敦煌研究院「一院六地」石窟体系（榆林窟/西千佛洞/敦煌石窟陈列中心）官方预约与外宾讲解规则",
-      "title_en": "Dunhuang Academy Grotto Network (Yulin Caves, Western Thousand-Buddha Caves & Exhibition Center) Official Rules",
-      "needs_recheck_fields": [
-        "yulin_and_xiqian_foreign_ticket_prices_cny",
-        "special_cave_daily_availability"
-      ],
-      "source_urls": [
-        "https://www.dha.ac.cn/",
-        "https://www.dha.ac.cn/skxl/ylk.htm",
-        "https://www.dha.ac.cn/skxl/xqfd.htm",
-        "https://www.dha.ac.cn/info/1019/5476.htm"
-      ]
-    },
-    {
-      "id": "booking_rules.museum.luoyang-museum",
-      "pack": "attractions-booking-master/top-national-museums-official-only.v1.json",
-      "domain": "booking_rules",
-      "subtopic": "museum",
-      "cities": [
-        "luoyang"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "洛阳博物馆 2026年10月19日起闭馆改造约一年重要公告与恢复后官方预约规则",
-      "title_en": "Luoyang Museum Year-Long Renovation Closure (From 2026-10-19) & Standard Official Booking Rules",
-      "needs_recheck_fields": [
-        "reopening_date_after_2026_renovation",
-        "post_renovation_booking_rules"
-      ],
-      "source_urls": [
-        "https://hct.henan.gov.cn/2026/10-13/3436843.html"
-      ]
-    },
-    {
-      "id": "booking_rules.museum.potala-palace",
-      "pack": "attractions-booking-master/top-national-museums-official-only.v1.json",
-      "domain": "booking_rules",
-      "subtopic": "museum",
-      "cities": [
-        "lhasa"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "布达拉宫分时预约与外籍游客、台湾居民入藏手续",
-      "title_en": "Potala Palace timed reservations and Tibet entry arrangements",
-      "needs_recheck_fields": [
-        "release_time",
-        "winter_tibet_free_ticket_policy_dates",
-        "peak_offpeak_ticket_price_cny",
-        "opening_hours_zh",
-        "passport_accepted",
-        "passport_entry_mode",
-        "permit_document_format"
-      ],
-      "source_urls": [
-        "https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250727_492008.html",
-        "https://wlt.xizang.gov.cn/xccx/lytg/202612/t20261211_572983.html",
-        "https://www.shannan.gov.cn/zjsn/snly/jzcs/202609/t20260918_176895.html"
-      ]
-    },
-    {
-      "id": "booking_rules.nature.changbai-mountain",
-      "pack": "attractions-booking-master/unesco-and-natural-wonders.v1.json",
-      "domain": "booking_rules",
-      "subtopic": "unesco_nature",
-      "cities": [
-        "changbaishan",
-        "yanbian"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "seasonal",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "长白山景区（北/西/南坡）提前7天18:00放票与外籍护照入园规则",
-      "title_en": "Changbai Mountain (North/West/South Slopes) 7-Day 18:00 Drop & Foreign Passport Rules",
-      "needs_recheck_fields": [
-        "opening_hours_zh",
-        "south_slope_seasonal_open_dates",
-        "shuttle_and_4wd_prices_cny"
-      ],
-      "source_urls": [
-        "https://www.changbaishan.gov.cn/hdjl/zfsqpt/jlszbsbhkfqglwyh/sqck/blhf/202309/t20230912_259549.html",
-        "https://www.thepaper.cn/newsDetail_forward_31377093",
-        "https://www.cbmt.com.cn/news/jingdianjieshao"
-      ]
-    },
-    {
-      "id": "booking_rules.nature.mogao-caves-tickets-abc",
-      "pack": "attractions-booking-master/unesco-and-natural-wonders.v1.json",
-      "domain": "booking_rules",
-      "subtopic": "unesco_nature",
-      "cities": [
-        "dunhuang"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "莫高窟常规、应急和特窟参观及外籍护照预约",
-      "title_en": "Mogao Caves regular, emergency and special cave visits with a foreign passport",
-      "needs_recheck_fields": [
-        "window_days",
-        "release_time",
-        "ticket_price_cny",
-        "emergency_passport_eligibility"
-      ],
-      "source_urls": [
-        "https://www.dha.ac.cn/info/1020/7498.htm",
-        "https://www.dha.ac.cn/skxl/mgk.htm",
-        "https://www.mgk.org.cn/",
-        "https://www.dha.ac.cn/info/1018/7786.htm"
-      ]
-    },
-    {
-      "id": "booking_rules.nature.yulong-snow-mountain-glacier-cableway",
-      "pack": "attractions-booking-master/unesco-and-natural-wonders.v1.json",
-      "domain": "booking_rules",
-      "subtopic": "unesco_nature",
-      "cities": [
-        "lijiang"
-      ],
-      "source_tier": "S2",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "丽江玉龙雪山冰川公园大索道 20:00 放票与外籍护照独立下单规则",
-      "title_en": "Jade Dragon Snow Mountain Glacier Park Cableway 20:00 Drop & Separate Passport Order Rules",
-      "needs_recheck_fields": [
-        "ticket_price_cny",
-        "opening_hours_zh",
-        "annual_quota_limit_per_passport"
-      ],
-      "source_urls": [
-        "https://www.lijiang.cn/article/133126.html",
-        "https://www.ctnews.com.cn/dongtai/content/2025-06/25/content_175505.html"
-      ]
-    },
-    {
-      "id": "booking_rules.nature.zhangjiajie-tianmen-mountain",
-      "pack": "attractions-booking-master/unesco-and-natural-wonders.v1.json",
-      "domain": "booking_rules",
-      "subtopic": "unesco_nature",
-      "cities": [
-        "zhangjiajie"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "张家界天门山国家森林公园实名分时预约与2026年索道改造C线运营规则",
-      "title_en": "Tianmen Mountain (Zhangjiajie) Timed Route Booking & 2026 Cableway Upgrade (Route C Only)",
-      "needs_recheck_fields": [
-        "special_status_2026_reopening_date",
-        "release_time",
-        "ticket_price_cny",
-        "opening_hours_zh"
-      ],
-      "source_urls": [
-        "https://www.hunan.gov.cn/hnszf/hdjl/wxszsjh/xjgs/202505/t20250529_1110094038.html",
-        "https://fgw.hunan.gov.cn/fgw/xxgk_70899/tzgg/202508/t20250825_33782047.html",
-        "https://www.hn.chinanews.com.cn/news/lyxw/2024/0702/494289.html",
-        "https://i.ifeng.com/c/8x6fWllxyWX"
-      ]
-    },
-    {
-      "id": "booking_rules.park_show.harbin-ice-and-snow-world",
-      "pack": "attractions-booking-master/theme-parks-and-shows-foreign-passport.v1.json",
-      "domain": "booking_rules",
-      "subtopic": "theme_park",
-      "cities": [
-        "harbin"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "seasonal",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "哈尔滨冰雪大世界冬季外籍护照购票（Trip/小程序/外卡自助机）与大滑梯/摩天轮入园预约规则",
-      "title_en": "Harbin Ice and Snow World Winter Foreign Passport Ticketing (App/Foreign-Card Kiosks) & Ride Slot Rules",
-      "needs_recheck_fields": [
-        "2026_2027_season_ticket_price_cny",
-        "2026_2027_season_exact_closing_date",
-        "super_slide_hourly_drop_times"
-      ],
-      "source_urls": [
-        "https://www.hrbicesnow.com/",
-        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31795471.shtml",
-        "https://m.gmw.cn/2024-12/22/content_1303929126.htm"
       ]
     },
     {
@@ -7587,51 +7374,6 @@
       ]
     },
     {
-      "id": "cdx_x.transit_hubs_240h.changsha",
-      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
-      "domain": "transit_hubs_240h",
-      "subtopic": "transit_scope_counterfactual",
-      "cities": [
-        "changsha",
-        "zhangjiajie"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "长沙和张家界是否只有一个可用入境机场？",
-      "title_en": "Which Hunan airports are designated for this transit policy?",
-      "needs_recheck_fields": [],
-      "source_urls": [
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png"
-      ]
-    },
-    {
-      "id": "cdx_x.transit_hubs_240h.dali",
-      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
-      "domain": "transit_hubs_240h",
-      "subtopic": "transit_scope_counterfactual",
-      "cities": [
-        "kunming",
-        "dali",
-        "lijiang"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "昆明、大理、丽江能否连走？",
-      "title_en": "Can I include Dali between Kunming and Lijiang?",
-      "needs_recheck_fields": [],
-      "source_urls": [
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png"
-      ]
-    },
-    {
       "id": "cdx_x.transit_hubs_240h.datong",
       "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
       "domain": "transit_hubs_240h",
@@ -7719,144 +7461,6 @@
       "source_urls": [
         "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
         "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png"
-      ]
-    },
-    {
-      "id": "cdx_x.transit_hubs_240h.jiuzhai",
-      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
-      "domain": "transit_hubs_240h",
-      "subtopic": "transit_scope_counterfactual",
-      "cities": [
-        "chengdu",
-        "jiuzhaigou"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "成都转机可否加九寨沟？",
-      "title_en": "Does a Chengdu stopover cover Jiuzhaigou?",
-      "needs_recheck_fields": [],
-      "source_urls": [
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
-        "https://abazhou.gov.cn/abazhou/c101960/202407/59fb93445a0f4abbba07c56b7fe2795f.shtml"
-      ]
-    },
-    {
-      "id": "cdx_x.transit_hubs_240h.leshan",
-      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
-      "domain": "transit_hubs_240h",
-      "subtopic": "transit_scope_counterfactual",
-      "cities": [
-        "chengdu",
-        "leshan"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "从成都去乐山看大佛，范围怎么核？",
-      "title_en": "Is Leshan in the Sichuan transit area?",
-      "needs_recheck_fields": [],
-      "source_urls": [
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png"
-      ]
-    },
-    {
-      "id": "cdx_x.transit_hubs_240h.pingyao",
-      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
-      "domain": "transit_hubs_240h",
-      "subtopic": "transit_scope_counterfactual",
-      "cities": [
-        "taiyuan",
-        "datong",
-        "pingyao"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "太原入境后能去平遥古城吗？",
-      "title_en": "Can I add Pingyao after arriving in Taiyuan?",
-      "needs_recheck_fields": [],
-      "source_urls": [
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
-        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34808"
-      ]
-    },
-    {
-      "id": "cdx_x.transit_hubs_240h.shanghai-jiangsu",
-      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
-      "domain": "transit_hubs_240h",
-      "subtopic": "transit_scope_counterfactual",
-      "cities": [
-        "shanghai",
-        "suzhou",
-        "hangzhou"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "上海入境后能把苏州和杭州连起来吗？",
-      "title_en": "May I include Suzhou and Hangzhou on a Shanghai transit stay?",
-      "needs_recheck_fields": [],
-      "source_urls": [
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png"
-      ]
-    },
-    {
-      "id": "cdx_x.transit_hubs_240h.shenzhen",
-      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
-      "domain": "transit_hubs_240h",
-      "subtopic": "transit_scope_counterfactual",
-      "cities": [
-        "shenzhen",
-        "guangzhou",
-        "zhuhai"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "广东出境口岸和入境口岸能互换吗？",
-      "title_en": "Does Guangdong allow arrival through every exit port?",
-      "needs_recheck_fields": [],
-      "source_urls": [
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png"
-      ]
-    },
-    {
-      "id": "cdx_x.transit_hubs_240h.snow-town",
-      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
-      "domain": "transit_hubs_240h",
-      "subtopic": "transit_scope_counterfactual",
-      "cities": [
-        "harbin",
-        "mudanjiang"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
-      "hard_deadlines": [],
-      "title_zh": "哈尔滨的过境停留可去雪乡吗？",
-      "title_en": "Can a Harbin transit visitor go to China Snow Town?",
-      "needs_recheck_fields": [],
-      "source_urls": [
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
-        "https://zhuanti.mct.gov.cn/rxhmxjgn2022/heilongjiang/detail/2817.html"
       ]
     },
     {
@@ -41001,32 +40605,6 @@
       ]
     },
     {
-      "id": "transit240h.airport.ckg-jiangbei-t3a-t3b-and-24h-direct",
-      "pack": "transit-hubs-and-ports-240h/mega-airport-airside-and-landside-ops.v1.json",
-      "domain": "transit_hubs_240h",
-      "subtopic": "mega_airport_transit_ops",
-      "cities": [
-        "chongqing"
-      ],
-      "source_tier": "S1",
-      "update_cadence": "monthly",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-29",
-      "hard_deadlines": [],
-      "title_zh": "重庆江北机场T3A与T3B接驳、24小时直接过境",
-      "title_en": "Chongqing Jiangbei Airport T3A and T3B connections and 24-hour direct transit",
-      "needs_recheck_fields": [
-        "verified_storage_rate_cny"
-      ],
-      "source_urls": [
-        "https://www.cq.gov.cn/ywdt/bmts/202512/t20251222_15262188.html",
-        "https://www.cq.gov.cn/ywdt/jrcq/202601/t20260101_15284900_app.html",
-        "https://admin.cq.gov.cn/ywdt/bmts/202604/t20260427_15636748.html",
-        "https://www.cq.gov.cn/ywdt/jrcq/202503/t20250328_14452741.html",
-        "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html"
-      ]
-    },
-    {
       "id": "cdx_h232.transport.bomi-g318-closure",
       "pack": "transport/codex-cont-227-244.v1.json",
       "domain": "transport",
@@ -60416,6 +59994,440 @@
       ],
       "source_urls": [
         "https://www.cq.gov.cn/zwgk/zfxxgkml/hygq/202605/t20260526_15705491.html"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.dunhuang-academy-grottoes",
+      "pack": "attractions-booking-master/top-national-museums-official-only.v1.json",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "dunhuang",
+        "guazhou"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "敦煌研究院「一院六地」石窟体系（榆林窟/西千佛洞/敦煌石窟陈列中心）官方预约与外宾讲解规则",
+      "title_en": "Dunhuang Academy Grotto Network (Yulin Caves, Western Thousand-Buddha Caves & Exhibition Center) Official Rules",
+      "needs_recheck_fields": [
+        "yulin_and_xiqian_foreign_ticket_prices_cny",
+        "special_cave_daily_availability"
+      ],
+      "source_urls": [
+        "https://www.dha.ac.cn/",
+        "https://www.dha.ac.cn/skxl/ylk.htm",
+        "https://www.dha.ac.cn/skxl/xqfd.htm",
+        "https://www.dha.ac.cn/info/1019/5476.htm"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.luoyang-museum",
+      "pack": "attractions-booking-master/top-national-museums-official-only.v1.json",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "luoyang"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "洛阳博物馆 2026年10月19日起闭馆改造约一年重要公告与恢复后官方预约规则",
+      "title_en": "Luoyang Museum Year-Long Renovation Closure (From 2026-10-19) & Standard Official Booking Rules",
+      "needs_recheck_fields": [
+        "reopening_date_after_2026_renovation",
+        "post_renovation_booking_rules"
+      ],
+      "source_urls": [
+        "https://hct.henan.gov.cn/2026/10-13/3436843.html"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.potala-palace",
+      "pack": "attractions-booking-master/top-national-museums-official-only.v1.json",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "lhasa"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [
+        {
+          "field": "winter_tibet_free_admission_2026_2027.through",
+          "date": "2027-03-15",
+          "inclusive": true
+        }
+      ],
+      "title_zh": "布达拉宫分时预约与外籍游客、台湾居民入藏手续",
+      "title_en": "Potala Palace timed reservations and Tibet entry arrangements",
+      "needs_recheck_fields": [
+        "release_time",
+        "winter_tibet_free_ticket_policy_dates",
+        "peak_offpeak_ticket_price_cny",
+        "opening_hours_zh",
+        "passport_accepted",
+        "passport_entry_mode",
+        "permit_document_format"
+      ],
+      "source_urls": [
+        "https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250727_492008.html",
+        "https://wlt.xizang.gov.cn/xccx/lytg/202612/t20261211_572983.html",
+        "https://www.shannan.gov.cn/zjsn/snly/jzcs/202609/t20260918_176895.html"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.changbai-mountain",
+      "pack": "attractions-booking-master/unesco-and-natural-wonders.v1.json",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "changbaishan",
+        "yanbian"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "seasonal",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "长白山景区（北/西/南坡）提前7天18:00放票与外籍护照入园规则",
+      "title_en": "Changbai Mountain (North/West/South Slopes) 7-Day 18:00 Drop & Foreign Passport Rules",
+      "needs_recheck_fields": [
+        "opening_hours_zh",
+        "south_slope_seasonal_open_dates",
+        "shuttle_and_4wd_prices_cny"
+      ],
+      "source_urls": [
+        "https://www.changbaishan.gov.cn/hdjl/zfsqpt/jlszbsbhkfqglwyh/sqck/blhf/202309/t20230912_259549.html",
+        "https://www.thepaper.cn/newsDetail_forward_31377093",
+        "https://www.cbmt.com.cn/news/jingdianjieshao"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.mogao-caves-tickets-abc",
+      "pack": "attractions-booking-master/unesco-and-natural-wonders.v1.json",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "dunhuang"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [
+        {
+          "field": "off_peak_2026_2027.through",
+          "date": "2027-03-31",
+          "inclusive": true
+        }
+      ],
+      "title_zh": "莫高窟常规、应急和特窟参观及外籍护照预约",
+      "title_en": "Mogao Caves regular, emergency and special cave visits with a foreign passport",
+      "needs_recheck_fields": [
+        "window_days",
+        "release_time",
+        "ticket_price_cny",
+        "emergency_passport_eligibility"
+      ],
+      "source_urls": [
+        "https://www.dha.ac.cn/info/1020/7498.htm",
+        "https://www.dha.ac.cn/skxl/mgk.htm",
+        "https://www.mgk.org.cn/",
+        "https://www.dha.ac.cn/info/1018/7786.htm"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.yulong-snow-mountain-glacier-cableway",
+      "pack": "attractions-booking-master/unesco-and-natural-wonders.v1.json",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "lijiang"
+      ],
+      "source_tier": "S2",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "丽江玉龙雪山冰川公园大索道 20:00 放票与外籍护照独立下单规则",
+      "title_en": "Jade Dragon Snow Mountain Glacier Park Cableway 20:00 Drop & Separate Passport Order Rules",
+      "needs_recheck_fields": [
+        "ticket_price_cny",
+        "opening_hours_zh",
+        "annual_quota_limit_per_passport"
+      ],
+      "source_urls": [
+        "https://www.lijiang.cn/article/133126.html",
+        "https://www.ctnews.com.cn/dongtai/content/2025-06/25/content_175505.html"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.zhangjiajie-tianmen-mountain",
+      "pack": "attractions-booking-master/unesco-and-natural-wonders.v1.json",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "张家界天门山国家森林公园实名分时预约与2026年索道改造C线运营规则",
+      "title_en": "Tianmen Mountain (Zhangjiajie) Timed Route Booking & 2026 Cableway Upgrade (Route C Only)",
+      "needs_recheck_fields": [
+        "special_status_2026_reopening_date",
+        "release_time",
+        "ticket_price_cny",
+        "opening_hours_zh"
+      ],
+      "source_urls": [
+        "https://www.hunan.gov.cn/hnszf/hdjl/wxszsjh/xjgs/202505/t20250529_1110094038.html",
+        "https://fgw.hunan.gov.cn/fgw/xxgk_70899/tzgg/202508/t20250825_33782047.html",
+        "https://www.hn.chinanews.com.cn/news/lyxw/2024/0702/494289.html",
+        "https://i.ifeng.com/c/8x6fWllxyWX"
+      ]
+    },
+    {
+      "id": "booking_rules.park_show.harbin-ice-and-snow-world",
+      "pack": "attractions-booking-master/theme-parks-and-shows-foreign-passport.v1.json",
+      "domain": "booking_rules",
+      "subtopic": "theme_park",
+      "cities": [
+        "harbin"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "seasonal",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "哈尔滨冰雪大世界冬季外籍护照购票（Trip/小程序/外卡自助机）与大滑梯/摩天轮入园预约规则",
+      "title_en": "Harbin Ice and Snow World Winter Foreign Passport Ticketing (App/Foreign-Card Kiosks) & Ride Slot Rules",
+      "needs_recheck_fields": [
+        "2026_2027_season_exact_closing_date",
+        "super_slide_hourly_drop_times"
+      ],
+      "source_urls": [
+        "https://www.hrbicesnow.com/",
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31795471.shtml",
+        "https://m.gmw.cn/2024-12/22/content_1303929126.htm"
+      ]
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.changsha",
+      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "changsha",
+        "zhangjiajie"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "长沙和张家界是否只有一个可用入境机场？",
+      "title_en": "Which Hunan airports are designated for this transit policy?",
+      "needs_recheck_fields": [],
+      "source_urls": [
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png"
+      ]
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.dali",
+      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "kunming",
+        "dali",
+        "lijiang"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "昆明、大理、丽江能否连走？",
+      "title_en": "Can I include Dali between Kunming and Lijiang?",
+      "needs_recheck_fields": [],
+      "source_urls": [
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png"
+      ]
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.jiuzhai",
+      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "chengdu",
+        "jiuzhaigou"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "成都转机可否加九寨沟？",
+      "title_en": "Does a Chengdu stopover cover Jiuzhaigou?",
+      "needs_recheck_fields": [],
+      "source_urls": [
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+        "https://abazhou.gov.cn/abazhou/c101960/202407/59fb93445a0f4abbba07c56b7fe2795f.shtml"
+      ]
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.leshan",
+      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "chengdu",
+        "leshan"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "从成都去乐山看大佛，范围怎么核？",
+      "title_en": "Is Leshan in the Sichuan transit area?",
+      "needs_recheck_fields": [],
+      "source_urls": [
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png"
+      ]
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.pingyao",
+      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "taiyuan",
+        "datong",
+        "pingyao"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "太原入境后能去平遥古城吗？",
+      "title_en": "Can I add Pingyao after arriving in Taiyuan?",
+      "needs_recheck_fields": [],
+      "source_urls": [
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34808"
+      ]
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.shanghai-jiangsu",
+      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "shanghai",
+        "suzhou",
+        "hangzhou"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "上海入境后能把苏州和杭州连起来吗？",
+      "title_en": "May I include Suzhou and Hangzhou on a Shanghai transit stay?",
+      "needs_recheck_fields": [],
+      "source_urls": [
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png"
+      ]
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.shenzhen",
+      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "shenzhen",
+        "guangzhou",
+        "zhuhai"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "广东出境口岸和入境口岸能互换吗？",
+      "title_en": "Does Guangdong allow arrival through every exit port?",
+      "needs_recheck_fields": [],
+      "source_urls": [
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png"
+      ]
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.snow-town",
+      "pack": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "harbin",
+        "mudanjiang"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "哈尔滨的过境停留可去雪乡吗？",
+      "title_en": "Can a Harbin transit visitor go to China Snow Town?",
+      "needs_recheck_fields": [],
+      "source_urls": [
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+        "https://zhuanti.mct.gov.cn/rxhmxjgn2022/heilongjiang/detail/2817.html"
+      ]
+    },
+    {
+      "id": "transit240h.airport.ckg-jiangbei-t3a-t3b-and-24h-direct",
+      "pack": "transit-hubs-and-ports-240h/mega-airport-airside-and-landside-ops.v1.json",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mega_airport_transit_ops",
+      "cities": [
+        "chongqing"
+      ],
+      "source_tier": "S1",
+      "update_cadence": "monthly",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
+      "hard_deadlines": [],
+      "title_zh": "重庆江北机场T3A与T3B接驳、24小时直接过境",
+      "title_en": "Chongqing Jiangbei Airport T3A and T3B connections and 24-hour direct transit",
+      "needs_recheck_fields": [
+        "verified_storage_rate_cny"
+      ],
+      "source_urls": [
+        "https://www.cq.gov.cn/ywdt/bmts/202512/t20251222_15262188.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202601/t20260101_15284900_app.html",
+        "https://admin.cq.gov.cn/ywdt/bmts/202604/t20260427_15636748.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202503/t20250328_14452741.html",
+        "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html"
       ]
     },
     {

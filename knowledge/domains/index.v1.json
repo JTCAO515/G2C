@@ -4,7 +4,7 @@
   "total_domains": 16,
   "total_files": 443,
   "total_entries": 4698,
-  "corpus_sha256": "2a8042cf44ff78e96b69a39aa7932a082495097b5ac771e76321116a9a0832d2",
+  "corpus_sha256": "89b69329713851e91fd87603bd711e1a530b5485a0e404cfbcd6d07279c0a56d",
   "evidence_counts": {
     "official_fact": 4350,
     "community_experience": 348
@@ -911,7 +911,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "cd4076d35a46a530200cf934ac5721b5da4e0048cd3e288ddca53396ff74351c"
+          "sha256": "1912046b33b744cfcd38bfb094675db6bdd65a6ec78433fac16ca1dcbe39cb74"
         },
         {
           "path": "attractions-booking-master/top-national-museums-official-only.v1.json",
@@ -923,7 +923,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "b63589690df6cfb1b0a043f2cb3717402e62791dc2c7a201cf6eda7c85a0e9f3"
+          "sha256": "7da384dd7b34f8c6ec5f85127c03d7d6649a3557e60b3d0cd06f56914f72c1a6"
         },
         {
           "path": "attractions-booking-master/unesco-and-natural-wonders.v1.json",
@@ -935,7 +935,7 @@
             "official_fact": 18,
             "community_experience": 0
           },
-          "sha256": "c3c15e8f1a0b30a847f61ad11301a9fb7e85432821f534496f4fed2c33cd27dc"
+          "sha256": "35e790a59a316ec58deedd81c9244f1e19f975b6b067a1a42e2efd81c26192ab"
         }
       ]
     },
@@ -1115,7 +1115,7 @@
             "official_fact": 2,
             "community_experience": 10
           },
-          "sha256": "a46801102fc7f8d167de9628c88775e602de1e5e38b3b05e1757df8130d4569f"
+          "sha256": "396ed62fc13b8a90e0d2e0bb1083e437e6a4e09bce8da6cc54d6ed21591e29c2"
         },
         {
           "path": "community-and-pitfalls/dining-qr-menus-and-allergens.v1.json",
@@ -1187,7 +1187,7 @@
             "official_fact": 32,
             "community_experience": 0
           },
-          "sha256": "6de7147546bcd503d80cc5b1eb9bc7b6c6d198a835f880e99d0770ce027b444f"
+          "sha256": "62a18d3a940ec5b127da18738e7f35d1a79ebf969b84e7e82abb913d3903dd5b"
         },
         {
           "path": "corridors-and-decisions/codex-wave26-a.v1.json",
@@ -1283,7 +1283,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "85c94c354fc00a64beafeb34f99c567169a855b60cc4ede6c2f3f7082a06e477"
+          "sha256": "46de294750691da3968e5e403941d613f9991cf4ac0384014ba4e9cdddabd1a5"
         },
         {
           "path": "events-cruise-gba/codex-ext-t2.v1.json",
@@ -1607,7 +1607,7 @@
             "official_fact": 12,
             "community_experience": 1
           },
-          "sha256": "736697599b71c51d450f800465ce48e1194eb5869ac5f99e34de6cf2a6cb64dc"
+          "sha256": "8e631b71eec0d051ef5fce2926f0a56073ac65f30bd46d37c3e5e4f6074a516e"
         },
         {
           "path": "experiences-nightlife-family/nightlife-jazz-rooftops-and-safety.v1.json",
@@ -4307,7 +4307,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "044ca5b9c52165201003b288ef3b780988cf65506d60164c1ef9e75f97b44328"
+          "sha256": "5b7b29da1d04829b697d14ba6e2c5ffb9ed4bfc45fc3e67d781995d1ab98da9b"
         },
         {
           "path": "transit-hubs-and-ports-240h/codex-wave10-t.v1.json",
@@ -4391,7 +4391,7 @@
             "official_fact": 11,
             "community_experience": 1
           },
-          "sha256": "15156caebfac26b3b82d275635e2ca34a02fe6604f1f8855a73e6838e881bcc9"
+          "sha256": "e4ed452698f611cbcab674d25cf579fb670be16a6922665869fb894f57d04acc"
         },
         {
           "path": "transit-hubs-and-ports-240h/visa-free-240h-and-entry-matrix-2026.v1.json",
@@ -4427,7 +4427,7 @@
             "official_fact": 9,
             "community_experience": 2
           },
-          "sha256": "1e5f1784542ac7f4df4a7fdceaf076c89467f3ad48ba296e961b235e4282317d"
+          "sha256": "93693ad1fece7ecf68ea935f8294e7a0f66a9f0848cc91ce6276b4954b38ec29"
         },
         {
           "path": "transport/airports-tier1-hubs.v1.json",

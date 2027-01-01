@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "2a8042cf44ff78e96b69a39aa7932a082495097b5ac771e76321116a9a0832d2",
-  "domain_sha256": "87a65b5742a5095ac7531cc90e2a5eaf9a96a54052d2b2f3105785c882b631d7",
+  "corpus_sha256": "89b69329713851e91fd87603bd711e1a530b5485a0e404cfbcd6d07279c0a56d",
+  "domain_sha256": "017c39bf29c1e3b17baa29d78ba7e537733aaffbca0f1c9d2f6c2b774b77ccd3",
   "pack_count": 44,
   "entry_count": 463,
   "latest_checked_on": "2027-01-01",
@@ -1499,8 +1499,8 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
       "update_cadence": "monthly",
       "title_zh": "敦煌研究院「一院六地」石窟体系（榆林窟/西千佛洞/敦煌石窟陈列中心）官方预约与外宾讲解规则",
       "title_en": "Dunhuang Academy Grotto Network (Yulin Caves, Western Thousand-Buddha Caves & Exhibition Center) Official Rules",
@@ -2187,8 +2187,8 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
       "update_cadence": "monthly",
       "title_zh": "洛阳博物馆 2026年10月19日起闭馆改造约一年重要公告与恢复后官方预约规则",
       "title_en": "Luoyang Museum Year-Long Renovation Closure (From 2026-10-19) & Standard Official Booking Rules",
@@ -2375,13 +2375,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-28",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
       "update_cadence": "monthly",
       "title_zh": "布达拉宫分时预约与外籍游客、台湾居民入藏手续",
       "title_en": "Potala Palace timed reservations and Tibet entry arrangements",
-      "summary_zh": "通过布达拉宫官方微信入口实名分时预约。2025年攻略列提前十天内可订，参观日起七天内不可再订。2026年冬季答疑建议提前十天。外籍及台湾游客须由有资质旅行社组团办理入藏函，进藏前核对证件及预约安排。",
-      "summary_en": "Book a timed visit via the official Potala Palace WeChat channel. The 2025 guide lists a ten-day booking window and a seven-day rebooking restriction starting on the visit date. The 2026 winter guide recommends booking ten days ahead. Foreign and Taiwan visitors need an organized trip and a Tibet entry permit arranged through a qualified travel agency.",
+      "summary_zh": "通过布达拉宫官方微信入口实名分时预约。2025年攻略列提前十天内可订，参观日起七天内不可再订。2026年冬季答疑建议提前十天。外籍及台湾游客须由有资质旅行社组团办理入藏函，进藏前核对证件及预约安排。 2026年10月15日至2027年3月15日「冬游西藏」期间布达拉宫实行免门票参观，但仍严格执行官方实名预约限流（免票不免约，淡季约09:30开馆、15:20停止入馆）。",
+      "summary_en": "Book a timed visit via the official Potala Palace WeChat channel. The 2025 guide lists a ten-day booking window and a seven-day rebooking restriction starting on the visit date. The 2026 winter guide recommends booking ten days ahead. Foreign and Taiwan visitors need an organized trip and a Tibet entry permit arranged through a qualified travel agency. Under the Oct 15, 2026–Mar 15, 2027 Winter Tour Tibet policy, admission is free, but advance real-name reservation via the official WeChat system remains mandatory (winter hours ~09:30–15:20).",
       "applicability": {
         "who": "所有参观布达拉宫的游客；外籍护照持有者须严格遵守西藏涉外旅游《入藏函》法规",
         "when": "全年开放（旺季5-10月极紧张；冬季常推出「冬游西藏」免票但仍须官方预约政策，以西藏文旅厅当季公告为准）",
@@ -2443,7 +2443,14 @@
         "ticket_price_cny": null,
         "validity_days": 1,
         "foreign_prerequisite": "外籍及台湾游客通过有资质的旅行社组团办理入藏函，核实证件及入宫预约方式。",
-        "rebooking": "No repeat booking within seven days starting on the visit date per 2025 guide."
+        "rebooking": "No repeat booking within seven days starting on the visit date per 2025 guide.",
+        "winter_tibet_free_admission_2026_2027": {
+          "from": "2026-10-15",
+          "through": "2027-03-15",
+          "admission_cny": 0,
+          "reservation_still_required": true,
+          "winter_hours": "09:30-15:20 (last entry ~15:20, closed Mondays except public holidays)"
+        }
       },
       "sources": [
         {
@@ -2670,13 +2677,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-04",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-15",
       "update_cadence": "monthly",
       "title_zh": "上海博物馆（东馆免预约/周二闭馆 & 人民广场馆特展购票/周一闭馆）外籍护照双馆规则",
       "title_en": "Shanghai Museum Dual-Campus Rules (East Wing Walk-In/Closed Tue vs. People's Square Special Exhibitions/Closed Mon)",
-      "summary_zh": "东馆（浦东世纪大道1952号）散客基本陈列免预约，持有效证件原件从B1层东门安检刷证。古代文明探索宫、数字馆另需预约。常规10:00–18:00，17:00止入。2026年12月23日至2027年1月3日延时至21:00，20:00止入，开放区域另查。周二闭馆，国定节假日除外。人民广场馆（人民大道201号）周一闭馆，国定节假日除外。日场9:00–17:00，15:00止入。2026年7月9日至2027年11月14日仅展“世界树之巅”，须购票，符合免票条件者现场凭证件原件核验。",
-      "summary_en": "East Wing (1952 Century Avenue) offers walk-in permanent galleries for individuals with original ID at B1 East Gate. Book the Ancient Civilization Exploration Palace and Digital Gallery separately. Regular hours are 10:00–18:00 with last entry at 17:00. From December 23, 2026 to January 3, 2027, closing is 21:00 and last entry 20:00. Check open galleries. Closed Tuesdays except public holidays. People’s Square (201 Renmin Avenue) closes on Mondays except public holidays. Day sessions run 09:00–17:00, last entry 15:00. The World Tree exhibition runs exclusively from July 9, 2026 to November 14, 2027. Tickets are required unless exempt. Exempt visitors present original ID on site.",
+      "summary_zh": "东馆（浦东世纪大道1952号）散客基本陈列免预约，持有效证件原件从B1层东门安检刷证。古代文明探索宫、数字馆另需预约。常规10:00–18:00，17:00止入。2026年12月23日至2027年1月3日延时至21:00，20:00止入，开放区域另查。周二闭馆，国定节假日除外。人民广场馆（人民大道201号）周一闭馆，国定节假日除外。日场9:00–17:00，15:00止入。2026年7月9日至2027年11月14日仅展“世界树之巅”，须购票，符合免票条件者现场凭证件原件核验。 2027年春节东馆开放安排已官宣：2月5日（除夕）至7日（初二）10:00–18:00（17:00止入），2月8日（初三）至13日（初八，含周二初四）延时开放10:00–21:00（20:00止入）。",
+      "summary_en": "East Wing (1952 Century Avenue) offers walk-in permanent galleries for individuals with original ID at B1 East Gate. Book the Ancient Civilization Exploration Palace and Digital Gallery separately. Regular hours are 10:00–18:00 with last entry at 17:00. From December 23, 2026 to January 3, 2027, closing is 21:00 and last entry 20:00. Check open galleries. Closed Tuesdays except public holidays. People’s Square (201 Renmin Avenue) closes on Mondays except public holidays. Day sessions run 09:00–17:00, last entry 15:00. The World Tree exhibition runs exclusively from July 9, 2026 to November 14, 2027. Tickets are required unless exempt. Exempt visitors present original ID on site. Confirmed 2027 CNY East Wing hours: Feb 5–7 10:00–18:00 (last entry 17:00); Feb 8–13 (including Tue Feb 9) extended to 10:00–21:00 (last entry 20:00).",
       "applicability": {
         "who": "所有散客及持外籍护照/港澳台证件入境旅客",
         "when": "东馆（浦东世纪大道1952号）散客基本陈列免预约，持有效证件原件从B1层东门安检刷证。古代文明探索宫、数字馆另需预约。常规10:00–18:00，17:00止入。2026年12月23日至2027年1月3日延时至21:00，20:00止入，开放区域另查。周二闭馆，国定节假日除外。人民广场馆（人民大道201号）周一闭馆，国定节假日除外。日场9:00–17:00，15:00止入。2026年7月9日至2027年11月14日仅展“世界树之巅”，须购票，符合免票条件者现场凭证件原件核验。",
@@ -2750,7 +2757,12 @@
           "channels": "官方小程序、携程旅行App、Trip.com及现场售票处。",
           "combined_day_evening": "9:00–21:00，19:00止入，按日期确认。"
         },
-        "east_wing_extension": "2026-12-23至2027-01-03 10:00–21:00，20:00止入。"
+        "east_wing_extension": "2026-12-23至2027-01-03 10:00–21:00，20:00止入。",
+        "east_wing_cny_2027_hours": {
+          "feb_5_to_feb_7": "10:00-18:00 (last entry 17:00)",
+          "feb_8_to_feb_13": "10:00-21:00 (last entry 20:00, extended night hours; open Tue Feb 9)",
+          "verified_on": "2027-01-01"
+        }
       },
       "sources": [
         {
@@ -3063,8 +3075,8 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
       "update_cadence": "seasonal",
       "title_zh": "长白山景区（北/西/南坡）提前7天18:00放票与外籍护照入园规则",
       "title_en": "Changbai Mountain (North/West/South Slopes) 7-Day 18:00 Drop & Foreign Passport Rules",
@@ -3987,13 +3999,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-28",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
       "update_cadence": "monthly",
       "title_zh": "莫高窟常规、应急和特窟参观及外籍护照预约",
       "title_en": "Mogao Caves regular, emergency and special cave visits with a foreign passport",
-      "summary_zh": "莫高窟实行实名分时预约。2026年公告列常规参观含展1馆数字电影和8个实体窟，应急参观含4窟，旺季按需启动。外籍护照及港澳台通行证游客通过“莫高窟参观预约网”微信服务号的“预约购票”菜单选择Ticket Booking。提前30分钟到数字展示中心。",
-      "summary_en": "Book a timed visit under your real name. The 2026 notice lists a digital film in Exhibition Hall 1 and eight caves for regular visits. Emergency visits cover four caves and operate only as needed in peak season. Foreign passport holders and eligible Hong Kong, Macao or Taiwan permit holders use Ticket Booking in the official 莫高窟参观预约网 WeChat service account. Arrive at the Digital Exhibition Center 30 minutes early.",
+      "summary_zh": "莫高窟实行实名分时预约。2026年公告列常规参观含展1馆数字电影和8个实体窟，应急参观含4窟，旺季按需启动。外籍护照及港澳台通行证游客通过“莫高窟参观预约网”微信服务号的“预约购票”菜单选择Ticket Booking。提前30分钟到数字展示中心。 2026年12月1日至2027年3月31日淡季全价票140元（含数字展示中心及10个实体洞窟），开放09:00–17:00（15:10停止检票，须提前30分钟抵达数字展示中心）。",
+      "summary_en": "Book a timed visit under your real name. The 2026 notice lists a digital film in Exhibition Hall 1 and eight caves for regular visits. Emergency visits cover four caves and operate only as needed in peak season. Foreign passport holders and eligible Hong Kong, Macao or Taiwan permit holders use Ticket Booking in the official 莫高窟参观预约网 WeChat service account. Arrive at the Digital Exhibition Center 30 minutes early. Off-peak (Dec 1, 2026–Mar 31, 2027): CNY 140 covers the Digital Center plus 10 caves; open 09:00–17:00 (last check-in 15:10, arrive 30 min early).",
       "applicability": {
         "who": "所有散客及持外籍护照/港澳台证件入境旅客",
         "when": "2026年公告列旺季4月1日至11月30日08:00–18:00，16:10停检。淡季12月1日至次年3月31日09:00–17:00，15:10停检。",
@@ -4062,6 +4074,13 @@
           "regular": "展1馆数字电影及8窟，单日限6000张。",
           "emergency": "旺季按需启动，4窟，单日限12000张。",
           "special_caves": "当日常规或应急参观完成后，于特窟开放时段到窟区办理。"
+        },
+        "off_peak_2026_2027": {
+          "from": "2026-12-01",
+          "through": "2027-03-31",
+          "standard_ticket_cny": 140,
+          "included_caves": 10,
+          "hours": "09:00-17:00 (last check-in 15:10; arrive 30 min early at Digital Center)"
         }
       },
       "sources": [
@@ -4586,8 +4605,8 @@
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
       "update_cadence": "monthly",
       "title_zh": "丽江玉龙雪山冰川公园大索道 20:00 放票与外籍护照独立下单规则",
       "title_en": "Jade Dragon Snow Mountain Glacier Park Cableway 20:00 Drop & Separate Passport Order Rules",
@@ -4784,8 +4803,8 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
       "update_cadence": "monthly",
       "title_zh": "张家界天门山国家森林公园实名分时预约与2026年索道改造C线运营规则",
       "title_en": "Tianmen Mountain (Zhangjiajie) Timed Route Booking & 2026 Cableway Upgrade (Route C Only)",
@@ -5072,13 +5091,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
       "update_cadence": "seasonal",
       "title_zh": "哈尔滨冰雪大世界冬季外籍护照购票（Trip/小程序/外卡自助机）与大滑梯/摩天轮入园预约规则",
       "title_en": "Harbin Ice and Snow World Winter Foreign Passport Ticketing (App/Foreign-Card Kiosks) & Ride Slot Rules",
-      "summary_zh": "哈尔滨冰雪大世界为严冬限定季节性室外主题乐园（通常每年12月中下旬开园至次年2月中下旬气温回暖闭园，具体视黑龙江冰雪季气候公告）。外籍游客可凭有效护照或外国人永久居留证，行前通过 Trip.com App、境内通过「哈尔滨冰雪大世界」官方微信商城小程序或携程实名购票，亦可直赴售检票大厅的自助售票机凭护照刷外卡/外币便捷购票，并务必携护照原件入园。园内顶流项目「超级冰滑梯」与「雪花摩天轮」须在成功入园后扫码或经官方微信公众号绑定门票分时段抢约，不可提前在家预约。",
-      "summary_en": "Harbin Ice and Snow World is a winter-only outdoor park (typically mid/late Dec to mid/late Feb depending on thaw conditions). Foreign visitors can buy real-name tickets with passports ahead on Trip.com, domestically via the official '哈尔滨冰雪大世界' WeChat mall/Ctrip, or on-site at ticketing-hall self-service kiosks accepting passports and foreign cards; carry original passports for entry. Headline attractions—Super Ice Slide and Snowflake Ferris Wheel—require separate timed reservations via QR/official WeChat AFTER entering the park.",
+      "summary_zh": "哈尔滨冰雪大世界为严冬限定季节性室外主题乐园（通常每年12月中下旬开园至次年2月中下旬气温回暖闭园，具体视黑龙江冰雪季气候公告）。外籍游客可凭有效护照或外国人永久居留证，行前通过 Trip.com App、境内通过「哈尔滨冰雪大世界」官方微信商城小程序或携程实名购票，亦可直赴售检票大厅的自助售票机凭护照刷外卡/外币便捷购票，并务必携护照原件入园。园内顶流项目「超级冰滑梯」与「雪花摩天轮」须在成功入园后扫码或经官方微信公众号绑定门票分时段抢约，不可提前在家预约。 第28届哈尔滨冰雪大世界已于2026年12月16日10:00开园，标准成人票328元、优待票240元（日夜场同价）。",
+      "summary_en": "Harbin Ice and Snow World is a winter-only outdoor park (typically mid/late Dec to mid/late Feb depending on thaw conditions). Foreign visitors can buy real-name tickets with passports ahead on Trip.com, domestically via the official '哈尔滨冰雪大世界' WeChat mall/Ctrip, or on-site at ticketing-hall self-service kiosks accepting passports and foreign cards; carry original passports for entry. Headline attractions—Super Ice Slide and Snowflake Ferris Wheel—require separate timed reservations via QR/official WeChat AFTER entering the park. The 28th edition opened on Dec 16, 2026 at 10:00; standard adult ticket is CNY 328 and concession CNY 240 (same price day/night).",
       "applicability": {
         "who": "所有冬季到访哈尔滨冰雪大世界的外籍持护照及境内外游客",
         "when": "冬季限定开放（约每年12月中下旬至次年2月中下旬，室内梦幻冰雪馆在非冬季另行运营）",
@@ -5138,7 +5157,13 @@
         "partner_links": true,
         "opening_hours_zh": "冬季限定开放，具体每日开闭园时间与亮灯时刻以当届官方公告为准",
         "ticket_price_cny": null,
-        "validity_days": 1
+        "validity_days": 1,
+        "season_28th_2026_2027": {
+          "opened_on": "2026-12-16 10:00",
+          "standard_adult_cny": 328,
+          "concession_cny": 240,
+          "verified_on": "2027-01-01"
+        }
       },
       "sources": [
         {

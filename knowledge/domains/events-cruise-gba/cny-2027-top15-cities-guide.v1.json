@@ -112,8 +112,8 @@
       "update_cadence": "seasonal",
       "title_zh": "2027 春节上海专项：豫园灯会已官宣排期（1/15–2/21，除夕不亮灯）、上博与商圈指南",
       "title_en": "2027 CNY Shanghai Guide: Confirmed Yu Garden Lantern Festival (Jan 15–Feb 21), Museums & Malls",
-      "summary_zh": "2027 年上海豫园灯会已正式官宣：举办时间为 2027 年 1 月 15 日至 2 月 21 日（共 38 天），每日 16:30 亮灯，但除夕当天（2 月 5 日）不亮灯、不售票；高峰日（含每周五至周日、正月初一至初八 2 月 6–13 日及元宵节 2 月 20 日）自 14:00 起实行分时段凭票入场（普通日 16:00 起），成人票 80 元、优惠票 50 元，凭护照原件核验入园。上海博物馆人民广场馆（周一闭馆）与东馆（周二闭馆）春节具体调休开放安排待 1 月下旬官宣；南京路、新天地、陆家嘴及上海迪士尼度假区春节照常开放。",
-      "summary_en": "Shanghai's 2027 Yu Garden Lantern Festival is officially confirmed for Jan 15 to Feb 21, 2027 (38 days), lighting up at 16:30 daily — EXCEPT Lunar New Year's Eve (Feb 5), when lights are off and no tickets are sold. Ticketed entry starts at 14:00 on peak days (Fri–Sun, Feb 6–13, and Feb 20 Lantern Festival; 16:00 on regular days), priced at CNY 80 adult / CNY 50 concession with passport check at Gates 2, 3, and 5. Verify late-Jan 2027 CNY notices for Shanghai Museum (People's Square & East); Nanjing Road, Xintiandi, Lujiazui, and Shanghai Disney Resort operate through CNY.",
+      "summary_zh": "2027 年上海豫园灯会已正式官宣：举办时间为 2027 年 1 月 15 日至 2 月 21 日（共 38 天），每日 16:30 亮灯，但除夕当天（2 月 5 日）不亮灯、不售票；高峰日（含每周五至周日、正月初一至初八 2 月 6–13 日及元宵节 2 月 20 日）自 14:00 起实行分时段凭票入场（普通日 16:00 起），成人票 80 元、优惠票 50 元，凭护照原件核验入园。上海博物馆东馆 2027 春节开放时间已官宣（散客常设展免预约）：2 月 5–7 日 10:00–18:00（17:00 止入），2 月 8–13 日（含周二初四）延时至 10:00–21:00（20:00 止入）；人民广场馆特展实行全员购票参观，具体夜场排期及上海天文馆春节安排待 1 月下旬核实；南京路、新天地、陆家嘴及上海迪士尼度假区春节照常开放。",
+      "summary_en": "Shanghai's 2027 Yu Garden Lantern Festival is officially confirmed for Jan 15 to Feb 21, 2027 (38 days), lighting up at 16:30 daily — EXCEPT Lunar New Year's Eve (Feb 5), when lights are off and no tickets are sold. Ticketed entry starts at 14:00 on peak days (Fri–Sun, Feb 6–13, and Feb 20 Lantern Festival; 16:00 on regular days), priced at CNY 80 adult / CNY 50 concession with passport check at Gates 2, 3, and 5. Shanghai Museum East Wing 2027 CNY hours are confirmed (walk-in permanent galleries): Feb 5–7 10:00–18:00 (last entry 17:00) and Feb 8–13 (open Tue Feb 9) extended 10:00–21:00 (last entry 20:00); People's Square requires special-exhibition tickets (verify CNY evening sessions & Astronomy Museum in late Jan); Nanjing Road, Xintiandi, Lujiazui, and Shanghai Disney Resort operate through CNY.",
       "applicability": {
         "who": "2027 年 1 月中旬至 2 月下旬到访上海的境外及港澳台游客",
         "when": "2027-01-15 至 2027-02-21（重点覆盖春节 2027-02-05 至 2027-02-13）",
@@ -140,7 +140,7 @@
         "春节晚间豫园及外滩周边常采取单向人流管控与地铁 10/14 号线豫园站临时限流，留足离场时间。"
       ],
       "structured_facts": {
-        "schedule_status": "yugarden_2027_confirmed_museums_verify_late_jan",
+        "schedule_status": "yugarden_and_shanghai_museum_east_2027_confirmed",
         "yu_garden_lantern_2027": {
           "dates": "2027-01-15 to 2027-02-21",
           "eve_closed_no_lights": "2027-02-05",
@@ -154,7 +154,12 @@
           "Xintiandi",
           "Lujiazui",
           "Shanghai Disney Resort"
-        ]
+        ],
+        "shanghai_museum_east_cny_2027": {
+          "feb_5_to_feb_7": "10:00-18:00 (last entry 17:00)",
+          "feb_8_to_feb_13": "10:00-21:00 (last entry 20:00, open Tue Feb 9)",
+          "walk_in_permanent_galleries": true
+        }
       },
       "sources": [
         {
@@ -172,7 +177,8 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "shanghai_museum_east_feb9_tuesday_holiday_override"
+        "shanghai_museum_peoples_square_cny_2027_evening_hours",
+        "shanghai_astronomy_museum_cny_2027_schedule"
       ],
       "ttl_tier": "volatile_s1"
     },
