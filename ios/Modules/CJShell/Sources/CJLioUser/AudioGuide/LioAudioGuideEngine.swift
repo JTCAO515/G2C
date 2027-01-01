@@ -262,7 +262,7 @@ public protocol LioAudioGuideLocationControlling: AnyObject {
 private enum LioAudioGuideSessionHelper {
     static func activateSpokenAudio() {
         let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        try? session.setCategory(.playback, mode: .spokenAudio, options: [])
         try? session.setActive(true)
     }
 
@@ -710,7 +710,7 @@ public final class LioAudioGuideEngine {
     private var shouldHydrateBundledDeepTours: Bool
     private let preferredInitialCity: LioAudioGuideCity?
     #if os(iOS)
-    private var remoteCommandTokens: [(command: MPRemoteCommand, token: Any)] = []
+    private nonisolated(unsafe) var remoteCommandTokens: [(command: MPRemoteCommand, token: Any)] = []
     #endif
 
     /// Optional pre-authorization / consent gate invoked before arming live GPS geofencing.
@@ -820,6 +820,27 @@ public final class LioAudioGuideEngine {
         if let locationController {
             wireLocationController(locationController)
         }
+    }
+
+    deinit {
+        #if os(iOS)
+        let pendingTokens = remoteCommandTokens
+        remoteCommandTokens.removeAll()
+        if !pendingTokens.isEmpty {
+            nonisolated(unsafe) let cleanupTokens = pendingTokens
+            let cleanup = {
+                for item in cleanupTokens {
+                    item.command.removeTarget(item.token)
+                }
+                MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+            }
+            if Thread.isMainThread {
+                cleanup()
+            } else {
+                DispatchQueue.main.async(execute: cleanup)
+            }
+        }
+        #endif
     }
 
     /// Maps every supported Go2China `LioLanguage` to an explicit BCP-47 `AVSpeechSynthesisVoice` tag.
@@ -1197,6 +1218,7 @@ public final class LioAudioGuideEngine {
         switch activeDriverMode {
         case .audioFile:
             audioFileDriver.setRate(nextRate)
+            updateNowPlayingInfo(isPlaying: true)
         case .speech:
             _ = playCurrent(language: language)
         case .none:

@@ -1253,13 +1253,78 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
         #expect(toolsViewSrc.contains("LioTool.audioGuide.identifier"))
         #expect(toolsViewSrc.contains("LioAudioGuideView("))
 
-        // 4. Background audio controls (AVAudioSession .playback + MPNowPlayingInfoCenter + MPRemoteCommandCenter),
+        // 4. Background audio controls (exclusive AVAudioSession .playback without .duckOthers/.mixWithOthers
+        //    so Lock Screen Now Playing & MPRemoteCommandCenter stay visible, plus deinit fallback cleanup),
         //    with zero CallKit and zero PushKit.
         let engineSrc = try String(contentsOf: Self.audioGuideSourcesDir.appendingPathComponent("LioAudioGuideEngine.swift"), encoding: .utf8)
-        #expect(engineSrc.contains(".setCategory(.playback, mode: .spokenAudio"))
+        #expect(engineSrc.contains(".setCategory(.playback, mode: .spokenAudio, options: [])"))
+        #expect(!engineSrc.contains(".duckOthers"))
         #expect(engineSrc.contains("MPNowPlayingInfoCenter.default().nowPlayingInfo"))
         #expect(engineSrc.contains("MPRemoteCommandCenter.shared()"))
+        #expect(engineSrc.contains("deinit {"))
+        #expect(engineSrc.contains("item.command.removeTarget(item.token)"))
         #expect(!engineSrc.contains("CallKit"))
         #expect(!engineSrc.contains("PushKit"))
+    }
+
+    @MainActor
+    @Test func wp09PlaybackLifecycleAndDeinitWithoutExplicitTearDownCleanUpSafely() throws {
+        let tempCacheDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("lio-audioguide-lifecycle-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: tempCacheDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempCacheDir) }
+
+        let cache = LioAudioGuideLocalCache(directoryURL: tempCacheDir)
+        let speechDriver = MockAudioGuideSpeechDriver()
+        let audioFileDriver = MockAudioGuideAudioFileDriver()
+
+        // 1. Full speech playback lifecycle: playCurrent -> pause -> resume -> setPlaybackRate -> stop -> tearDownLiveResources.
+        let speechEngine = LioAudioGuideEngine(
+            loadDeepToursSynchronously: false,
+            cache: cache,
+            speechDriver: speechDriver,
+            audioFileDriver: audioFileDriver
+        )
+        #expect(speechEngine.playCurrent(language: .english))
+        #expect(speechEngine.playbackState == .playing)
+        speechEngine.pause()
+        #expect(speechEngine.playbackState == .paused)
+        #expect(speechDriver.pauseCount == 1)
+        speechEngine.resume()
+        #expect(speechEngine.playbackState == .playing)
+        #expect(speechDriver.resumeCount == 1)
+        speechEngine.setPlaybackRate(.brisk, language: .english)
+        #expect(speechEngine.playbackRate == .brisk)
+        #expect(speechDriver.spokenCalls.last?.rate == .brisk)
+        speechEngine.stop()
+        #expect(speechEngine.playbackState == .idle)
+        speechEngine.tearDownLiveResources()
+        #expect(speechEngine.playbackState == .idle)
+
+        // 2. Cached audio-file branch updates playback rate cleanly and deallocates safely even WITHOUT calling tearDownLiveResources().
+        let firstStopID = speechEngine.activeStop.id
+        let cachedURL = try #require(cache.fileURL(forStopID: firstStopID, language: .english))
+        try Data([0x01, 0x02, 0x03]).write(to: cachedURL)
+
+        weak var weakEngine: LioAudioGuideEngine?
+        do {
+            let scopedEngine = LioAudioGuideEngine(
+                loadDeepToursSynchronously: false,
+                cache: cache,
+                speechDriver: speechDriver,
+                audioFileDriver: audioFileDriver
+            )
+            weakEngine = scopedEngine
+            #expect(scopedEngine.playCurrent(language: .english))
+            #expect(scopedEngine.lastPlaybackSourceWasCachedFile)
+            scopedEngine.setPlaybackRate(.fast, language: .english)
+            #expect(audioFileDriver.lastRate == .fast)
+            scopedEngine.pause()
+            #expect(scopedEngine.playbackState == .paused)
+            scopedEngine.resume()
+            #expect(scopedEngine.playbackState == .playing)
+            // Intentionally drop scopedEngine without calling tearDownLiveResources() to exercise deinit cleanup.
+        }
+        #expect(weakEngine == nil)
     }
 }
