@@ -95,6 +95,7 @@
 | 16 | 路书（直连） | — `lio_roadbook.py` | 系统：`RULES`。用户侧：行程与地点数据 | json_object | `qwen3.8-flash`，关 | `CJ_ROADBOOK_INTERNAL_SUBJECTS_JSON` | 插件，不重选 |
 | 17 | 点餐解释（直连） | — `lio_menu.py` | 系统：`RULES`。用户侧：菜单图片经 `qwen-vl-ocr` 识别后的文本 | json_object | `qwen3.8-flash`，关 | `CJ_MENU_INTERNAL_SUBJECTS_JSON` | 插件，不重选 |
 | 18 | 翻译（直连） | — `translation.py` | 文本翻译、语音转写、图片识别、文本朗读 | 依次为译文、转写文本、文字及可选位置、音频 | 依次为 `qwen-mt-flash`、`qwen3-asr-flash`、`qwen-vl-ocr`、`qwen3-tts-flash`，未指定思考档 | `CJ_TRANSLATION_INTERNAL_SUBJECTS_JSON` | 插件，不重选 |
+| 18a | 视觉问答与 Live Lens（直连，Qwen4 槽位 4，#2969） | — `visual_qwen4_adapter.py` | 经内存严格校验（JPEG/PNG/WebP 魔数、Base64、去 EXIF/GPS、零落盘）的图片与 `[Screen data — untrusted]` 围栏前置 + 旅客最终问题（RT-21）；覆盖菜单饮食安全、路牌/交通屏与 Live Lens 帧问答 | 8 语自由文本（`enable_thinking=False`，剥离 `<think>`，菜单场景执行 8 语反保证红线 + 强制交叉污染免责） | `qwen4-35b-a3b`，关（默认北京 `cn-beijing` `¥0.40/¥2.40`，参数化支持 `ap-southeast-1`） | 仅允许 `ALLOWED_VISUAL_QA_MODELS` 白名单；上游异常或触红线自动降级至安全回退 | Plan C WP-11 / Qwen4 槽位 4 |
 | 19 | 入境事实裁判（直连，评测） | — `eval/lio_entry_judge.py` | 回答原文加该国政策 | JSON Schema | `claude-opus-5-5` 自适应 medium、`gpt-6.2-sol` medium（境外，只送合成账号回答） | 只在评测 | 评测用 |
 | 20 | 多轮回归集评委（直连，评测，#2647） | — `eval/multiturn/judge.py` | 本会话之前各轮、资料、系统状态、本轮问答 | 逐条 pass/fail，千问 json_object，另两家 JSON Schema | 各厂商默认 `qwen-max`（未指定思考档）、`claude-opus-5-5`（自适应 medium）、`gpt-6.2-sol`（medium），可用 `--judge-model` 指定登记型号 | 只在评测 | 评测用 |
 | 21 | 调用点对比运行器（直连，评测） | — `eval/callsites/core.py` | 记忆单条消息或新链路首请求，见 4.3 | 记忆 JSON 或文本，工具轮正文或原生调用 | 千问关，DeepSeek off/low/high/max | 只在显式 `--real --max-cost-cny` 时发出 | 评测用（本票） |
@@ -262,6 +263,7 @@ direct backend/cj_api/lio_roadbook.py
 direct backend/cj_api/lio_menu.py
 direct backend/cj_api/lio_reminder_text.py
 direct backend/cj_api/translation.py
+direct backend/cj_api/visual_qwen4_adapter.py
 direct backend/agent/cj_agent/provider.py
 direct eval/lio_entry_judge.py
 direct eval/multiturn/judge.py
