@@ -439,8 +439,8 @@ class _Run:
 class WorkerModel:
     """ModelPort over the registered `model.tool_turn` operation."""
 
-    def __init__(self, run, profile, *, trip_edit=False):
-        self.run, self.profile, self.trip_edit = run, profile, trip_edit
+    def __init__(self, run, profile, *, trip_edit=False, tools_port=None):
+        self.run, self.profile, self.trip_edit, self.tools_port = run, profile, trip_edit, tools_port
 
     def complete(self, request):
         from dataclasses import fields
@@ -484,8 +484,10 @@ class WorkerModel:
             exit_supported = frozenset(exit_supported_fn(local_only_names=LOCAL_EXEMPT_TOOL_NAMES))
         else:
             exit_supported = None
-        req_tools = getattr(request, 'tools', ())
-        if req_tools:
+        req_tools = getattr(request, 'tools', None)
+        if req_tools is None:
+            requested_names = None
+        elif req_tools:
             requested_names = frozenset(
                 defn['function']['name']
                 for defn in req_tools
@@ -493,9 +495,12 @@ class WorkerModel:
                 and isinstance(defn.get('function'), dict)
                 and isinstance(defn['function'].get('name'), str)
             )
-        elif exit_supported is not None:
+        elif exit_supported is not None or self.tools_port is not None or not getattr(request, 'allow_tools', True):
+            # P2-3: When bound to a tools_port (all production harness turns), restricted exit, or final_answer step,
+            # an explicitly empty `request.tools == ()` strictly keeps the tool list empty (no fallback to all tools).
             requested_names = frozenset()
         else:
+            # Backward-compatibility path for legacy direct WorkerModel unit tests passing tools=().
             requested_names = None
         if requested_names is not None:
             extra = tuple(
@@ -1319,9 +1324,11 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
         pending_citations.append(LioCitation(target_ref, label, norm_url, observed_at))
         return True
 
-    # Pre-compute confirmed turn official-exclusive IDs from `place_ids` and `grounding_bundle.rule_ids`
-    # so a shared municipal government portal URL on a secondary F-1 source (e.g. `wglj.gz.gov.cn` on
-    # Chen Clan Ancestral Hall) never emits an unrelated venue's `official_only` card (e.g. Nanyue King Museum).
+    # Pre-compute confirmed turn official-exclusive IDs from `place_ids` and `grounding_bundle.rule_ids`,
+    # plus shared municipal/government portal hosts that belong to >= 2 venues (e.g. `wglj.gz.gov.cn`,
+    # `english.beijing.gov.cn`), so a shared municipal portal URL NEVER spuriously emits an unrelated
+    # official-exclusive card (even when `confirmed_official_ids` is empty; P2-1).
+    from urllib.parse import urlparse as _urlparse
     confirmed_official_ids = set()
     for pid in place_ids:
         cid = official_guard.match_official_exclusive_id(place_id=pid, place_ref=place_ref_for_id(pid))
@@ -1332,6 +1339,12 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
             cid = official_guard.match_official_exclusive_id(venue_id=rid)
             if cid is not None:
                 confirmed_official_ids.add(cid)
+    host_venue_counts = {}
+    for venue in getattr(getattr(official_guard, 'gate', None), 'venues', ()) or ():
+        for host_name in getattr(venue, 'allowed_official_hosts', ()) or ():
+            if isinstance(host_name, str) and host_name:
+                host_venue_counts[host_name.lower()] = host_venue_counts.get(host_name.lower(), 0) + 1
+    shared_municipal_hosts = frozenset(h for h, cnt in host_venue_counts.items() if cnt >= 2)
 
     for s_idx, source in enumerate(sources or ()):
         title = getattr(source, 'title', None)
@@ -1347,9 +1360,13 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
             destination_url=url,
             allowed_cities=allowed_cities or None,
         )
+        url_host = (_urlparse(url).hostname or '').lower() if isinstance(url, str) and url.strip() else ''
+        is_shared_host = url_host in shared_municipal_hosts
         excl_id = excl_by_name
         if excl_id is None and excl_by_url is not None:
-            if not confirmed_official_ids or excl_by_url in confirmed_official_ids:
+            if excl_by_url in confirmed_official_ids:
+                excl_id = excl_by_url
+            elif not confirmed_official_ids and not is_shared_host:
                 excl_id = excl_by_url
         if excl_id is not None:
             _emit_official_exclusive(excl_id, ev_seed=f'src:{key}:{s_idx}')
@@ -2107,9 +2124,10 @@ class HarnessDispatch:
         # Only a server-confirmed city (from this RUN's lookup or pre-confirmed City on journey_city) reaches the tools.
         state = replace(state, city=None if city is None else City(city.name, city.adcode))
         edit = (lambda call, asked, seen: edit_trip(self.database, run, call, asked, seen, mask=self._mask)) if editing else None
-        ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile, trip_edit=editing),
-                      tools=WorkerTools(run, city, locale == 'zh', city_tools=city_tools, edit=edit,
-                                        dual_form=getattr(self, '_dual_form', True), locale=locale),
+        worker_tools = WorkerTools(run, city, locale == 'zh', city_tools=city_tools, edit=edit,
+                                   dual_form=getattr(self, '_dual_form', True), locale=locale)
+        ports = Ports(state=_Loaded(state, inner), model=WorkerModel(run, profile, trip_edit=editing, tools_port=worker_tools),
+                      tools=worker_tools,
                       trip_edit=trip_edit, classify=turn_classify, classify_ambiguous=classify_ambiguous,
                       trace=self._trace if self._trace is not None else TraceStore(binding),
                       programs=self._programs, memory_intent=turn_memory_intent, shows_cards=True,

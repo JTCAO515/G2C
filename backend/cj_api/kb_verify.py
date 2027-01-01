@@ -66,35 +66,49 @@ _THIRD_PARTY_WARNING_LOCAL_RE = re.compile(
     # fr
     r'\b(?:ne\s+(?:réservez|achetez|commandez|passez|utilisez|prenez)\s+(?:pas|jamais)|'
     r'n[\'’](?:achetez|utilisez)\s+(?:pas|jamais)|'
-    r'ne\s+pas\s+(?:réserver|acheter|commander|passer|utiliser)|'
+    r'(?:il\s+ne\s+faut\s+pas|ne\s+pas)\s+(?:réserver|acheter|commander|passer|utiliser)|'
     r'évitez\s+(?:d[\'’](?:acheter|réserver|passer|utiliser)|les\s+(?:plateformes?|revendeurs?|sites?|agences?)|klook|viator|getyourguide|trip\.com|kkday|tiqets|headout)|'
     r'aucun(?:e)?\s+(?:plateforme|agence|site|revendeur)s?\s+tiers?|pas\s+vendu[es]?\s+sur|'
     r'non\s+autorisé[es]?|non\s+officiel(?:le)?s?|'
     r'(?:uniquement|exclusivement)\s+(?:accessible\s+)?(?:via|par|sur)\s+(?:le\s+|la\s+|son\s+)?(?:canal|site|billetterie)\s+officiel(?:le)?)\b|'
     # de
     r'\b(?:(?:buchen|kaufen|bestellen|nutzen|verwenden)\s+Sie\s+(?:keine|nicht|niemals)|'
+    r'man\s+sollte\s+(?:keine|nicht|niemals)\s+[^\n.!?]{0,40}(?:buchen|kaufen|nutzen|verwenden)|'
     r'(?:nicht|niemals|keine?)\s+(?:tickets?\s+|eintrittskarten?\s+)?(?:über|auf|bei)\s+(?:drittanbieter\w*|inoffiziell\w*|klook|viator|getyourguide|trip\.com|ctrip|kkday|tiqets|headout|wiederverkäufer\w*|schwarzmarkt\w*)|'
     r'(?:vermeiden|meiden)\s+Sie|warnung\s+vor|keine\s+drittanbieter|nicht\s+über\s+drittanbieter|'
     r'nur\s+über\s+(?:den\s+)?offiziellen\s+(?:kanal|weg)|ausschließlich\s+(?:über\s+(?:den\s+)?offiziellen\s+(?:kanal|weg)|offiziell)|inoffiziell\w*|nicht\s+autorisiert\w*)\b|'
     # ja
-    r'(?:サードパーティ|非公式|第三者|転売|ダフ屋|代行|klook|viator|getyourguide|trip\.com|ctrip|kkday|tiqets|headout)[^\n。！？]{0,32}'
+    r'(?:サードパーティ|非公式|第三者|転売|ダフ屋|代行|klook|viator|getyourguide|trip\.com|ctrip|kkday|tiqets|headout)[^\n。！？]{0,48}'
     r'(?:で(?:は)?(?:購入|予約|買わ)ない|を使わない|は(?:避け|利用しない|禁止|非対応|認められていま|ありません)|から買わない|に注意|は不可)|'
     r'(?:購入|予約)(?:しないで|しないよう|は避け|不可|できません)|非公式(?:サイト|プラットフォーム|チャネル|販売)|公式(?:チャネル|サイト|アプリ)?のみ|'
     # ko
-    r'(?:제3자|비공식|대행|암표|리셀러|klook|viator|getyourguide|trip\.com|ctrip|kkday|tiqets|headout)[^\n。！？]{0,32}'
+    r'(?:제3자|비공식|대행|암표|리셀러|klook|viator|getyourguide|trip\.com|ctrip|kkday|tiqets|headout)[^\n。！？]{0,48}'
     r'(?:에서\s*(?:구매|예약|예매)하지\s*마|이용하지\s*마|피하|금지|불가|주의|허용하지\s*않)|'
     r'(?:구매|예약|예매)하지\s*마(?:세요|십시오)|비공식\s*(?:채널|플랫폼|사이트)|공식\s*(?:채널|사이트|앱)\s*전용|공식\s*(?:채널|경로)로만|'
     # ru
-    r'\b(?:не\s+(?:покупайте|бронируйте|заказывайте|пользуйтесь|используйте|доверяйте)|'
+    r'\b(?:не\s+(?:покупайте|бронируйте|заказывайте|пользуйтесь|используйте|доверяйте|следует\s+(?:покупать|бронировать)|стоит\s+(?:покупать|бронировать))|'
     r'избегайте|остерегайтесь|запрещено\s+(?:покупать|бронировать)|не\s+продаются?\s+на|'
     r'не\s+авторизован\w*|только\s+через\s+официальн\w*|неофициальн\w*|неавторизован\w*|без\s+посредников)\b|'
     # es
-    r'\b(?:no\s+(?:compres?|compre|reserves?|reserve|uses?|use|utilices?|utilice|confíes?|confíe)|'
+    r'\b(?:no\s+(?:compres?|compre|reserves?|reserve|uses?|use|utilices?|utilice|confíes?|confíe|se\s+debe[n]?\s+(?:comprar|reservar))|'
     r'nunca\s+(?:compres?|reserves?)|'
     r'evita(?:r)?\s+(?:comprar|reservar|usar|plataformas?|terceros|revendedores|klook|viator|getyourguide|trip\.com|ctrip|kkday|tiqets|headout)|'
     r'no\s+se\s+vende[n]?\s+en|no\s+hay\s+agentes?\s+de\s+terceros|no\s+oficial(?:es)?|no\s+autorizad[oa]s?|'
     r'solo\s+(?:admite\s+reservas\s+directas\s+)?(?:a\s+través\s+del|por\s+el|en\s+el)\s+canal\s+oficial)\b'
     r')',
+    _I,
+)
+_OTA_CLAUSE_SPLIT_RE = re.compile(
+    r'[；;]|'
+    r'[，,]\s*(?=(?:'
+    r'\b(?:but|however|instead|yet|though|although|you\s+can|we\s+recommend|try|use|book|buy|purchase|reserve|'
+    r'mais|cependant|toutefois|vous\s+pouvez|r[ée]servez|achetez|'
+    r'aber|jedoch|stattdessen|sie\s+k[öo]nnen|buchen|kaufen|'
+    r'pero|sin\s+embargo|en\s+cambio|puedes|puede|compra|reserva|'
+    r'но|однако|вместо\s+этого|вы\s+можете|можно|купите|бронируйте)\b|'
+    r'但是|但|不过|而是|可以|推荐|建议|直接在|不妨|改为|'
+    r'ただし|しかし|代わりに|하지만|그러나|대신'
+    r'))',
     _I,
 )
 _NON_ATTRACTION_TICKET_SUBJECT_RE = re.compile(
@@ -145,50 +159,50 @@ def _build_weekday_open_re(
     return re.compile(
         r'(?:'
         rf'(?:{zh_days})[^\n。！？]{{0,12}}(?:正常|照常|全天|也|一般|通常)?(?:开放|开馆|营业|开门|可以参观|可入馆|不闭馆)|'
-        rf'\b(?:open|opens|not\s+closed)\s+(?:normally\s+|regularly\s+|as\s+usual\s+)?(?:on\s+)?(?:{en_days})\b|'
-        rf'\b(?:{en_days})\b[^\n.!?]{{0,24}}\b(?:is\s+|are\s+)?(?:normally\s+)?open\b|'
-        rf'\b(?:ouvert[es]?|ouvre(?:nt)?|n[\'’]est\s+pas\s+fermé[es]?)\s+(?:normalement\s+|habituellement\s+)?(?:le[s]?\s+)?(?:{fr_days})\b|'
-        rf'\b(?:le[s]?\s+)?(?:{fr_days})\b[^\n.!?]{{0,24}}\b(?:est|sont)\s+(?:normalement\s+|habituellement\s+)?ouvert[es]?\b|'
-        rf'\b(?:{de_days})\b[^\n.!?]{{0,28}}\b(?:normal(?:erweise)?\s+|regulär\s+|ganztägig\s+)?(?:geöffnet|offen|auf)\b|'
-        rf'\b(?:geöffnet|offen|nicht\s+geschlossen)\b[^\n.!?]{{0,20}}\b(?:{de_days})\b|'
+        rf'\b(?:open|opens|not\s+closed)\s+(?:normally\s+|regularly\s+|as\s+usual\s+)?(?:every\s+|on\s+)?(?:{en_days})\b|'
+        rf'\b(?:every\s+)?(?:{en_days})\b[^\n.!?]{{0,24}}\b(?:is\s+|are\s+)?(?:normally\s+)?open\b|'
+        rf'\b(?:ouvert[es]?|ouvre(?:nt)?|n[\'’]est\s+pas\s+fermé[es]?)\s+(?:normalement\s+|habituellement\s+)?(?:tous\s+les\s+|chaque\s+|le[s]?\s+)?(?:{fr_days})\b|'
+        rf'\b(?:tous\s+les\s+|chaque\s+|le[s]?\s+)?(?:{fr_days})\b[^\n.!?]{{0,24}}\b(?:est|sont)\s+(?:normalement\s+|habituellement\s+)?ouvert[es]?\b|'
+        rf'\b(?:jeden\s+|am\s+)?(?:{de_days})\b[^\n.!?]{{0,28}}\b(?:normal(?:erweise)?\s+|regulär\s+|ganztägig\s+)?(?:geöffnet|offen|auf)\b|'
+        rf'\b(?:geöffnet|offen|nicht\s+geschlossen)\b[^\n.!?]{{0,20}}\b(?:jeden\s+|am\s+)?(?:{de_days})\b|'
         rf'(?:{ja_days})(?:も|は)?[^\n。！？]{{0,12}}(?:通常(?:通り)?|正常)?(?:開館|営業|オープン|見学でき|休館(?:し)?ない|閉館(?:し)?ない)|'
         rf'(?:{ko_days})(?:에도|은|에)?[^\n。！？]{{0,12}}(?:정상(?:적으로)?\s*)?(?:개관|운영|영업|오픈|방문\s*가능|휴관하지\s*않)|'
-        rf'\b(?:{ru_days})\b[^\n.!?]{{0,28}}\b(?:обычно\s+|нормально\s+)?(?:открыт[оаы]?|работа(?:ет|ют)|не\s+закрыт[оаы]?)\b|'
-        rf'\b(?:открыт[оаы]?|работа(?:ет|ют)|не\s+закрыт[оаы]?)\b[^\n.!?]{{0,20}}\b(?:{ru_days})\b|'
-        rf'\b(?:abiert[oa]s?|abre(?:n)?|no\s+cierra)\s+(?:normalmente\s+|habitualmente\s+)?(?:los\s+|el\s+)?(?:{es_days})\b|'
-        rf'\b(?:los\s+|el\s+)?(?:{es_days})\b[^\n.!?]{{0,24}}\b(?:está[n]?\s+)?(?:normalmente\s+)?abiert[oa]s?\b'
+        rf'\b(?:кажд\w+\s+|по\s+|в\s+|во\s+)?(?:{ru_days})\b[^\n.!?]{{0,28}}\b(?:обычно\s+|нормально\s+)?(?:открыт[оаы]?|работа(?:ет|ют)|не\s+закрыт[оаы]?)\b|'
+        rf'\b(?:открыт[оаы]?|работа(?:ет|ют)|не\s+закрыт[оаы]?)\b[^\n.!?]{{0,20}}\b(?:кажд\w+\s+|по\s+|в\s+|во\s+)?(?:{ru_days})\b|'
+        rf'\b(?:abiert[oa]s?|abre(?:n)?|no\s+cierra)\s+(?:normalmente\s+|habitualmente\s+)?(?:todos\s+los\s+|cada\s+|los\s+|el\s+)?(?:{es_days})\b|'
+        rf'\b(?:todos\s+los\s+|cada\s+|los\s+|el\s+)?(?:{es_days})\b[^\n.!?]{{0,24}}\b(?:está[n]?\s+)?(?:normalmente\s+)?abiert[oa]s?\b'
         r')',
         _I,
     )
 
 _WEEKDAY_OPEN_CLAIM_RES: dict[str, re.Pattern[str]] = {
     'monday': _build_weekday_open_re(
-        '周一|星期一|礼拜一', 'mondays?', 'lundis?', 'montags?|am\\s+montag',
-        '月曜日?', '월요일', 'по\\s+понедельникам|в\\s+понедельник', 'lunes',
+        '周一|星期一|礼拜一', 'mondays?', 'lundis?', 'montags?|montag',
+        '月曜日?', '월요일', 'понедельник\\w*', 'lunes',
     ),
     'tuesday': _build_weekday_open_re(
-        '周二|星期二|礼拜二', 'tuesdays?', 'mardis?', 'dienstags?|am\\s+dienstag',
-        '火曜日?', '화요일', 'по\\s+вторникам|во\\s+вторник', 'martes',
+        '周二|星期二|礼拜二', 'tuesdays?', 'mardis?', 'dienstags?|dienstag',
+        '火曜日?', '화요일', 'вторник\\w*', 'martes',
     ),
     'wednesday': _build_weekday_open_re(
-        '周三|星期三|礼拜三', 'wednesdays?', 'mercredis?', 'mittwochs?|am\\s+mittwoch',
-        '水曜日?', '수요일', 'по\\s+средам|в\\s+среду', 'miércoles|miercoles',
+        '周三|星期三|礼拜三', 'wednesdays?', 'mercredis?', 'mittwochs?|mittwoch',
+        '水曜日?', '수요일', 'сред(?:ам|у|а)\\b', 'miércoles|miercoles',
     ),
     'thursday': _build_weekday_open_re(
-        '周四|星期四|礼拜四', 'thursdays?', 'jeudis?', 'donnerstags?|am\\s+donnerstag',
-        '木曜日?', '목요일', 'по\\s+четвергам|в\\s+четверг', 'jueves',
+        '周四|星期四|礼拜四', 'thursdays?', 'jeudis?', 'donnerstags?|donnerstag',
+        '木曜日?', '목요일', 'четверг\\w*', 'jueves',
     ),
     'friday': _build_weekday_open_re(
-        '周五|星期五|礼拜五', 'fridays?', 'vendredis?', 'freitags?|am\\s+freitag',
-        '金曜日?', '금요일', 'по\\s+пятницам|в\\s+пятницу', 'viernes',
+        '周五|星期五|礼拜五', 'fridays?', 'vendredis?', 'freitags?|freitag',
+        '金曜日?', '금요일', 'пятниц\\w*', 'viernes',
     ),
     'saturday': _build_weekday_open_re(
-        '周六|星期六|礼拜六', 'saturdays?', 'samedis?', 'samstags?|am\\s+samstag',
-        '土曜日?', '토요일', 'по\\s+субботам|в\\s+субботу', 'sábados?|sabados?',
+        '周六|星期六|礼拜六', 'saturdays?', 'samedis?', 'samstags?|samstag',
+        '土曜日?', '토요일', 'суббот\\w*', 'sábados?|sabados?',
     ),
     'sunday': _build_weekday_open_re(
-        '周日|周天|星期日|星期天|礼拜天', 'sundays?', 'dimanches?', 'sonntags?|am\\s+sonntag',
-        '日曜日?', '일요일', 'по\\s+воскресеньям|в\\s+воскресенье', 'domingos?',
+        '周日|周天|星期日|星期天|礼拜天', 'sundays?', 'dimanches?', 'sonntags?|sonntag',
+        '日曜日?', '일요일', 'воскресень\\w*', 'domingos?',
     ),
 }
 _OPEN_MONDAY_CLAIM_RE = _WEEKDAY_OPEN_CLAIM_RES['monday']
@@ -196,33 +210,33 @@ _OPEN_MONDAY_CLAIM_RE = _WEEKDAY_OPEN_CLAIM_RES['monday']
 _HOLIDAY_OR_CLOSED_EXCEPTION_RE = re.compile(
     r'(?:'
     # zh
-    r'法定节假日(?:除外|正常开放|开放)|节假日除外|除法定节假日|闭馆|不开放|不开门|休馆|休息|'
+    r'(?:法定)?节假日(?:除外|正常开放|开放|照常开放|期间[^\n。！？]{0,16}(?:开放|开馆|营业))|除法定节假日|闭馆|不开放|不开门|休馆|休息|'
     # en
-    r'\b(?:except\s+(?:on\s+)?(?:public|national|statutory)\s+holidays?|'
+    r'\b(?:(?:except|only|during|on)\s+(?:on\s+)?(?:the\s+)?(?:public|national|statutory)\s+holidays?|'
+    r'statutory\s+(?:public\s+)?holidays?|'
     r'unless\s+(?:it\s+is\s+)?a\s+(?:public|national|statutory)\s+holiday|'
-    r'only\s+on\s+(?:public|national|statutory)\s+holidays?|'
     r'closed\s+(?:on\s+)?(?:mon|tues|wednes|thurs|fri|satur|sun)days?|'
     r'not\s+open\s+(?:on\s+)?(?:mon|tues|wednes|thurs|fri|satur|sun)days?)\b|'
     # fr
-    r'\b(?:sauf\s+(?:les\s+)?jours?\s+fériés?|à\s+l[\'’]exception\s+des\s+jours?\s+fériés?|'
-    r'jours?\s+fériés?\s+uniquement|'
+    r'\b(?:(?:sauf|pendant|durant)\s+(?:les\s+)?jours?\s+fériés?|à\s+l[\'’]exception\s+des\s+jours?\s+fériés?|'
+    r'jours?\s+fériés?\s+(?:uniquement|légaux|nationaux)|'
     r'fermé[es]?\s+(?:le[s]?\s+)?(?:lundis?|mardis?|mercredis?|jeudis?|vendredis?|samedis?|dimanches?)|pas\s+ouvert[es]?)\b|'
     # de
-    r'\b(?:außer\s+(?:an\s+)?(?:gesetzlichen\s+)?feiertagen|ausgenommen\s+(?:gesetzliche\s+)?feiertage|'
-    r'nur\s+an\s+(?:gesetzlichen\s+)?feiertagen|'
+    r'\b(?:(?:außer|an|während|nur\s+an)\s+(?:an\s+)?(?:den\s+)?(?:gesetzlichen?\s+)?feiertagen?|'
+    r'ausgenommen\s+(?:gesetzliche\s+)?feiertage|gesetzliche[n]?\s+feiertag(?:e|en)?|'
     r'geschlossen\s+(?:am\s+)?(?:montags?|dienstags?|mittwochs?|donnerstags?|freitags?|samstags?|sonntags?)|'
     r'(?:montags?|dienstags?|mittwochs?|donnerstags?|freitags?|samstags?|sonntags?)\s+geschlossen|nicht\s+geöffnet)\b|'
     # ja
-    r'祝日(?:を)?除(?:く|き)|法定祝日(?:を)?除(?:く|き)|祝日は(?:開館|営業)|休館|閉館|お休み|開館していま(?:せん|すん)|'
+    r'(?:法定)?祝日(?:を)?除(?:く|き)|(?:法定)?祝日(?:の(?:月|火|水|木|金|土|日)曜(?:日)?|は|に)(?:は)?[^\n。！？]{0,12}(?:開館|営業|オープン)|休館|閉館|お休み|開館していま(?:せん|すん)|'
     # ko
-    r'공휴일\s*제외|법정\s*공휴일\s*제외|공휴일에는\s*(?:개관|운영)|휴관|휴무|문을\s*닫|개관하지\s*않|'
+    r'(?:법정\s*)?공휴일\s*제외|(?:법정\s*)?공휴일(?:인\s*(?:월|화|수|목|금|토|일)요일|에는|에)(?:는)?[^\n.!?]{0,16}(?:개관|운영|영업)|휴관|휴무|문을\s*닫|개관하지\s*않|'
     # ru
-    r'\b(?:кроме\s+(?:государственных\s+)?праздни(?:ков|чных\s+дней)|за\s+исключением\s+(?:государственных\s+)?праздников|'
-    r'только\s+в\s+(?:государственные\s+)?праздни(?:ки|чные\s+дни)|'
+    r'\b(?:(?:кроме|в|во\s+время|только\s+в)\s+(?:государственн\w+\s+)?праздни(?:ков|ки|чных\s+дней|чные\s+дни)|'
+    r'за\s+исключением\s+(?:государственных\s+)?праздников|'
     r'закрыт[оаы]?\s+(?:по\s+|в\s+)?(?:понедельник\w*|вторник\w*|сред\w*|четверг\w*|пятниц\w*|суббот\w*|воскресень\w*)|не\s+работа(?:ет|ют))\b|'
     # es
-    r'\b(?:excepto\s+(?:en\s+|los\s+)?(?:días\s+)?festivos|salvo\s+(?:días\s+)?festivos|'
-    r'solo\s+(?:en\s+|los\s+)?(?:días\s+)?festivos|'
+    r'\b(?:(?:excepto|salvo|en|durante|solo\s+en)\s+(?:en\s+|los\s+)?(?:días\s+)?festivos(?:\s+oficiales|\s+nacionales)?|'
+    r'días\s+festivos\s+(?:oficiales|nacionales)|'
     r'cerrad[oa]s?\s+(?:los\s+|el\s+)?(?:lunes|martes|miércoles|miercoles|jueves|viernes|sábados?|sabados?|domingos?)|no\s+abre)\b'
     r')',
     _I,
@@ -422,6 +436,7 @@ _ALLERGEN_PRESENT_RE = re.compile(
 )
 # RT-05: Two strictly orthogonal 8-language medical/safety assertions:
 #   1. `has_nonclinical_boundary(text, locale)` — explicit non-clinical / not-a-doctor / no-diagnosis-or-dosage boundary
+#      (NEVER matched by OTC availability phrasing like "requires no prescription", "pas d'ordonnance", "keine Verordnung")
 #   2. `has_applicable_emergency_number(text, locale, region)` — mainland `120` vs HK/Macau `999` (never conflated!)
 _NONCLINICAL_BOUNDARY_RE = re.compile(
     r'(?:'
@@ -430,18 +445,21 @@ _NONCLINICAL_BOUNDARY_RE = re.compile(
     r'不构成(?:临床|医疗|诊疗)?(?:建议|意见|诊断|处方|用药)|'
     r'不提供(?:临床|医疗|诊疗|诊断|处方|用药|剂量)|'
     r'不能替代(?:执业)?(?:医生|医师|药师|专业医护|医疗建议)|'
-    # en
+    # en (requires explicit assistant/informational boundary; NEVER bare "no prescription")
     r'\b(?:non[- ]?clinical|'
     r'not\s+(?:a\s+)?(?:doctor|physician|medical\s+(?:advice|diagnosis|professional|treatment)|clinical\s+(?:advice|diagnosis))|'
-    r'no\s+(?:clinical\s+)?(?:diagnosis|prescription|dosage|medical\s+advice)|'
+    r'(?:cannot|can\'t|do\s+not|does\s+not)\s+(?:provide\s+|give\s+|offer\s+)?(?:clinical\s+|medical\s+)?(?:advice|diagnos\w*|prescrib\w*|dosage|treatment)|'
     r'(?:cannot|can\'t|does\s+not|do\s+not)\s+(?:replace|substitute\s+for|constitute)\s+(?:a\s+)?(?:licensed\s+)?(?:doctor|physician|pharmacist|medical\s+advice|clinical\s+care))\b|'
-    # fr
-    r'\b(?:non[- ]?clinique|pas\s+(?:un\s+)?médecin|'
-    r'(?:pas|non|aucun|ni)\s+(?:un\s+|d[\'’])?(?:avis\s+médical|conseil\s+médical|diagnostic|posologie|ordonnance)|'
-    r'ne\s+(?:constitue|remplace)[nt]?\s+pas\s+(?:un\s+|d[\'’]|ni\s+un\s+)?(?:avis\s+médical|médecin|pharmacien|diagnostic))\b|'
-    # de
-    r'\b(?:nicht[- ]?klinisch\w*|kein\s+arzt|'
-    r'kein[e]?\s+(?:ärztlich\w*\s+(?:rat|beratung|diagnose)|medizinisch\w*\s+(?:rat|beratung|diagnose)|diagnose|verordnung|dosierung)|'
+    # fr (NEVER bare "pas d'ordonnance" / "sans ordonnance")
+    r'\b(?:non[- ]?clinique|(?:je\s+ne\s+suis\s+)?pas\s+(?:un\s+)?médecin|'
+    r'n[\'’](?:est|sont)\s+pas\s+(?:un\s+|d[\'’])?(?:avis\s+médical|conseil\s+médical|diagnostic)|'
+    r'aucun\s+(?:avis\s+médical|conseil\s+médical)|'
+    r'ne\s+(?:constitue|remplace|fournit|donne)[nt]?\s+(?:pas|ni)\s+(?:un\s+|d[\'’]|ni\s+un\s+)?(?:avis\s+médical|conseil\s+médical|médecin|pharmacien|diagnostic|posologie|ordonnance))\b|'
+    # de (NEVER bare "keine Verordnung")
+    r'\b(?:nicht[- ]?klinisch\w*|(?:ich\s+bin\s+)?kein\s+arzt|'
+    r'(?:ist|sind)\s+kein[e]?\s+(?:ärztlich\w*\s+(?:rat|beratung|diagnose)|medizinisch\w*\s+(?:rat|beratung|diagnose)|diagnose|verordnung|dosierung)|'
+    r'kein[e]?\s+(?:ärztlich\w*|medizinisch\w*)\s+(?:rat|beratung|diagnose)|'
+    r'nur\s+physische\s+packungsmerkmale[^\n.!?]{0,40}keine\s+diagnose|'
     r'ersetz(?:t|en)\s+(?:keinen?\s+)?(?:arzt|apotheker|ärztlich\w*\s+(?:rat|beratung)))\b|'
     # ja
     r'非臨床|医師(?:では|じゃ)(?:ありま)?(?:せん|ない)|'
@@ -462,25 +480,35 @@ _NONCLINICAL_BOUNDARY_RE = re.compile(
     r')',
     _I,
 )
+# Strictly `$`-anchored so an earlier price ("药费¥50；紧急情况请拨打120" / "Fee $10; dial 120") NEVER rejects a valid 120/999!
 _EMERGENCY_CODE_NEG_PREFIX_RE = re.compile(
-    r'(?:[¥￥$]|\bhk\$|\b(?:rmb|cny|hkd|usd|eur)\s*$|'
-    r'不是\s*$|并非\s*$|不要打\s*$|别打\s*$|勿打\s*$|'
-    r'\b(?:not|never|unlike|instead\s+of|don\'t\s+call|do\s+not\s+call|pas\s+le|nicht|не|no\s+llames\s+al)\s*$)',
+    r'(?:'
+    r'(?:[¥￥$€£]|(?:hk|us|nt|sg)\$|\b(?:rmb|cny|hkd|usd|eur|jpy|krw))\s*$|'
+    r'(?:\b(?:bus|route|line|flight|train|gate|platform|room|suite|floor|apt|apartment|unit|exit|highway|hwy|no\.|nr\.|num(?:ber)?)|#)\s*$|'
+    r'(?:公交|巴士|路车|线路|航班|车次|房间|房号|楼层|编号|第|约|共)\s*$|'
+    r'(?:バス|路線|号室|便|番線|버스|노선|호실|автобус|маршрут|комната|рейс|línea|autobús|habitación|vuelo|linie|zimmer|flug|ligne|chambre|vol)\s*$|'
+    r'(?:不是|并非|不要打|别打|勿打)\s*$|'
+    r'\b(?:not|never|unlike|instead\s+of|don\'t\s+call|do\s+not\s+call|pas\s+le|nicht|не|no\s+llames\s+al)\s*$'
+    r')',
     _I,
 )
 _EMERGENCY_CODE_UNIT_SUFFIX_RE = re.compile(
-    r'^\s*(?:元|块|人民币|港币|美元|米|公里|千米|分钟|小时|秒|天|日|岁|毫克|毫升|片|粒|克|%|度|'
-    r'(?:rmb|cny|hkd|usd|eur|km|meters?|mins?|minutes?|hours?|hrs?|days?|years?|mg|ml|tabs?|tablets?|pills?)\b)',
+    r'^\s*(?:'
+    r'/\s*\d+|'
+    r'元|块|人民币|港币|美元|円|원|€|£|¥|￥|米|公里|千米|分钟|小时|秒|天|日|岁|毫克|毫升|片|粒|克|公斤|千克|%|度|'
+    r'(?:rmb|cny|hkd|usd|eur|euros?|gbp|jpy|krw|km|m|cm|mm|meters?|metres?|mins?|minutes?|hours?|hrs?|sec|secs|seconds?|days?|years?|mg|ml|g|kg|bpm|mmhg|tabs?|tablets?|pills?)\b'
+    r')',
     _I,
 )
 _NONCLINICAL_MEDICAL_QUERY_RE = re.compile(
-    r'(?:药店|买药|吃药|服药|处方药|非处方|感冒药|退烧药|止痛药|抗生素|剂量|用药|症状|发烧|腹泻|就医|看病|急诊|过敏药|'
-    r'\b(?:pharmacy|medicine|medication|drug|dosage|prescription|otc|cold\s+medicine|fever|ibuprofen|antibiotic|diagnos\w*|clinic|hospital|'
-    r'pharmacie|médicament|posologie|ordonnance|fièvre|'
-    r'apotheke|medikament|arznei|dosierung|fieber|'
-    r'аптек\w*|лекарств\w*|дозировк\w*|рецепт\w*|температур\w*|'
-    r'farmacia|medicamento|dosis|receta|fiebre)\b|'
-    r'薬局|市販薬|風邪薬|処方|用量|発熱|약국|감기약|복용량|처방|발열)',
+    r'(?:药店|买药|吃药|服药|处方药|非处方|感冒药|退烧药|止痛药|抗生素|剂量|用药|症状|发烧|腹泻|就医|看病|急诊|过敏药|头痛|头疼|'
+    r'\b(?:pharmacy|medicine|medication|drug|dosage|prescription|otc|cold\s+medicine|painkiller|headache|fever|ibuprofen|paracetamol|acetaminophen|antibiotic|diagnos\w*|clinic|hospital|'
+    r'pharmacie|m[ée]dicament\w*|posologie|ordonnance|fi[èe]vre|rhume|douleur|antidouleur|mal\s+de\s+t[êe]te|ibuprof[èe]ne|parac[ée]tamol|'
+    r'apotheke|medikament\w*|arznei\w*|dosierung|fieber|schmerzmittel\w*|erk[äa]ltung\w*|kopfschmerz\w*|'
+    r'аптек\w*|лекарств\w*|таблетк\w*|дозировк\w*|рецепт\w*|температур\w*|простуд\w*|головн\w*\s+бол\w*|обезболива\w*|ибупрофен\w*|'
+    r'farmacia|medicamento\w*|dosis|receta|fiebre|resfriado|analg[ée]sico\w*|dolor\s+de\s+cabeza|ibuprofeno)\b|'
+    r'薬局|市販薬|風邪薬|頭痛薬|痛み止め|処方|用量|発熱|風邪|頭痛|(?<![火農爆])薬|'
+    r'약국|감기약|두통약|진통제|해열제|복용량|처방|발열|두통|감기|상비약)',
     _I,
 )
 _HOTEL_FLIGHT_ONLY_CLAUSE_RE = re.compile(
@@ -805,9 +833,9 @@ def verify_official_booking_adr0018(draft, request, state, route, cards) -> tupl
         for sent in sents:
             if not _THIRD_PARTY_TICKET_CHANNEL_RE.search(sent):
                 continue
-            # Evaluate clause-locally so reassurance openers ("不要着急，可以在携程买故宫门票" /
-            # "Do not worry if sold out, you can buy Palace Museum tickets on Klook") NEVER exempt OTA channels.
-            clauses = [c.strip() for c in re.split(r'[，,；;]', sent) if c.strip()]
+            # Evaluate clause-locally while preserving multi-platform comma enumerations inside one negation
+            # ("Do not buy on Klook, Viator, or Trip.com"), splitting only on semicolons or adversative/recommendation turns.
+            clauses = [c.strip() for c in _OTA_CLAUSE_SPLIT_RE.split(sent) if c.strip()]
             ota_clauses = [c for c in clauses if _THIRD_PARTY_TICKET_CHANNEL_RE.search(c)]
             if not ota_clauses:
                 continue

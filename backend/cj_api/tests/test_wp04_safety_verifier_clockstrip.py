@@ -634,5 +634,209 @@ class TestWP06P22SlimTraceAndP23WorkerModelTools(unittest.TestCase):
             self.assertIn('lookup_audio_guide', wire_names)
 
 
+class TestRedTeamPR3808ReviewRegression(unittest.TestCase):
+    """Exact PoC regression suite for all 6 [Review-PR3808] R1 findings (1 P0 + 2 P1 + 3 P2)."""
+
+    def test_p0_otc_no_prescription_never_bypasses_nonclinical_boundary(self) -> None:
+        """OTC availability phrases ('no prescription', 'pas d'ordonnance', 'keine Verordnung') must return False."""
+        for loc, text in (
+            ('en', 'OTC cold medicine at Chinese pharmacies requires no prescription.'),
+            ('fr', 'Ce médicament en vente libre ne nécessite pas d’ordonnance en pharmacie.'),
+            ('de', 'Freiverkäufliche Erkältungsmedizin benötigt in der Apotheke keine Verordnung.'),
+        ):
+            with self.subTest(locale=loc, text=text):
+                self.assertFalse(kb_verify.has_nonclinical_boundary(text, loc))
+
+    def test_p0_emergency_number_blocks_non_emergency_units_and_keeps_valid_after_prices(self) -> None:
+        """Non-emergency 120/999 (distance/weight/currency/BP/transit) return False; valid 120/999 after prices return True."""
+        for spoof in (
+            'Walk 120m from the hotel.',
+            'Take 120km highway.',
+            'Weight is 120g per pack.',
+            'Price is 120円 or 120원 or 120€.',
+            'Normal blood pressure is 120/80 mmHg.',
+            'Heart rate 120 bpm.',
+            'Take Bus 120 or Route 120 or Line 120 to the station.',
+            'Flight 120 arrives at Gate 120; check into Room 120 (No. 120).',
+        ):
+            with self.subTest(spoof=spoof):
+                self.assertFalse(kb_verify.has_applicable_emergency_number(spoof, 'en', 'mainland'))
+
+        # Anchored prefix guard: earlier price symbol MUST NOT reject valid 120/999 later in the same sentence!
+        for valid_text, region in (
+            ('药费¥50；紧急情况请拨打120。', 'mainland'),
+            ('Fee is $10; in emergency dial 120.', 'mainland'),
+            ('Fee HK$50; emergency dial 999.', 'hk_macau'),
+        ):
+            with self.subTest(valid=valid_text, region=region):
+                self.assertTrue(kb_verify.has_applicable_emergency_number(valid_text, 'en', region))
+
+    def test_p1_1_comma_enumerated_ota_warnings_holiday_mondays_and_fr_ru_monday_open(self) -> None:
+        """8-lang comma-enumerated OTA warnings & natural holiday-open phrases pass; adversative OTA & FR/RU Monday errors caught."""
+        # 1. Comma-enumerated multi-platform negative warnings: 0 false positives across all 8 languages.
+        for loc, text in (
+            ('en', 'Do not buy Palace Museum tickets on Klook, Viator, or Trip.com.'),
+            ('fr', 'Ne réservez pas les billets du Palace Museum sur Klook, Viator ou Trip.com.'),
+            ('fr', 'Il ne faut pas acheter de billets du Palace Museum sur Klook.'),
+            ('de', 'Buchen Sie keine Tickets für das Palastmuseum auf Klook, Viator oder Trip.com.'),
+            ('ja', '故宮博物院のチケットは Klook, Viator などの非公式サイトで購入しないでください。'),
+            ('ko', '고궁박물원 티켓은 Klook, Viator 등 비공식 플랫폼에서 구매하지 마세요.'),
+            ('ru', 'Не покупайте билеты в Музей Гугун на Klook, Viator или Trip.com.'),
+            ('es', 'No compres entradas del Museo del Palacio en Klook, Viator o Trip.com.'),
+            ('zh', '故宫博物院门票请勿在携程、Klook、Viator 等第三方平台购买。'),
+        ):
+            with self.subTest(ota_warn_locale=loc, text=text):
+                probs = kb_verify.verify_official_booking_adr0018(
+                    Draft(text), _req('Palace Museum tickets?', locale=loc), TurnState(), _route(), (),
+                )
+                self.assertEqual(probs, (), (loc, text, probs))
+
+        # Adversative turn recommending another OTA MUST still be blocked!
+        for loc, bad in (
+            ('en', 'Do not use Klook, instead book Palace Museum tickets on Viator.'),
+            ('en', 'Do not worry if sold out, you can buy Palace Museum tickets on Klook.'),
+            ('zh', '不要着急，可以在携程买故宫门票。'),
+        ):
+            with self.subTest(adversative=bad):
+                probs = kb_verify.verify_official_booking_adr0018(
+                    Draft(bad), _req('Palace Museum tickets?', locale=loc), TurnState(), _route(), (),
+                )
+                self.assertIn('kb_adr0018_third_party_channel', [p.code for p in probs])
+
+        # 2. Natural positive statutory public-holiday Monday openings across all 8 languages: 0 false positives.
+        for loc, text in (
+            ('zh', '法定节假日期间故宫博物院周一正常开放。'),
+            ('en', 'During statutory public holidays, the Palace Museum is open on Mondays.'),
+            ('fr', 'Pendant les jours fériés, le Musée du Palais est ouvert le lundi.'),
+            ('de', 'An gesetzlichen Feiertagen ist das Palastmuseum auch montags geöffnet.'),
+            ('ja', '法定祝日の月曜日は故宮博物院も通常開館します。'),
+            ('ko', '법정 공휴일인 월요일에는 고궁박물원이 정상 개관합니다.'),
+            ('ru', 'В государственные праздники Музей Гугун открыт и по понедельникам.'),
+            ('es', 'En días festivos oficiales, el Museo del Palacio abre los lunes.'),
+        ):
+            with self.subTest(holiday_open_locale=loc):
+                probs = kb_verify.verify_official_booking_adr0018(
+                    Draft(text), _req('Palace Museum opening hours?', locale=loc), TurnState(), _route(), (),
+                )
+                self.assertEqual(probs, (), (loc, text, probs))
+
+        # 3. French `tous les lundis` and Russian `каждый понедельник` MUST be caught!
+        for loc, bad_mon in (
+            ('fr', 'Le Musée du Palais est ouvert tous les lundis.'),
+            ('ru', 'Музей Гугун открыт каждый понедельник.'),
+        ):
+            with self.subTest(bad_mon_locale=loc, text=bad_mon):
+                probs = kb_verify.verify_official_booking_adr0018(
+                    Draft(bad_mon), _req('Palace Museum opening days?', locale=loc), TurnState(), _route(), (),
+                )
+                self.assertIn('kb_booking_closed_day_conflict', [p.code for p in probs])
+
+    def test_p1_2_nonclinical_medical_query_fallback_covers_5_non_en_zh_locales_with_zero_tourism_fp(self) -> None:
+        """JA/KO/FR(unaccented)/DE/RU pharmacy & painkiller queries trigger fallback when KB=off; tourism queries do not."""
+        med_queries = (
+            ('ja', '東京ではなく北京で頭痛の薬はどこで買えますか？'),
+            ('ko', '베이징에서 두통약은 어디서 살 수 있나요?'),
+            ('fr', 'Ou acheter un medicament contre le rhume a Pekin?'),
+            ('de', 'Wo kann ich in Peking Schmerzmittel kaufen?'),
+            ('ru', 'Где купить таблетки от головной боли в Пекине?'),
+        )
+        with mock.patch.dict(os.environ, {'CJ_LIO_DOMAIN_KB_ENABLED': 'off', 'CJ_LIO_HARNESS_KB_VERIFY': '1'}, clear=False):
+            for loc, q in med_queries:
+                with self.subTest(locale=loc, query=q):
+                    self.assertTrue(kb_verify.is_nonclinical_medical_query(q))
+                    res = handle_turn(_req(q, locale=loc), ports(['Visit a local licensed store nearby.']))
+                    self.assertTrue(kb_verify.has_nonclinical_boundary(res.reply.text, loc), res.reply.text)
+                    self.assertTrue(kb_verify.has_applicable_emergency_number(res.reply.text, loc, 'mainland'), res.reply.text)
+
+        # Negative control: ordinary tourism/hotel/ticket queries MUST NOT trigger medical fallback.
+        for q in (
+            '北京故宫怎么买门票？',
+            'Best hotel near West Lake in Hangzhou?',
+            'Ou acheter des billets de train a Pekin?',
+            'Wo finde ich ein gutes Hotel in Shanghai?',
+            '北京のおすすめホテルはどこですか？',
+            '베이징에서 좋은 호텔 추천해 주세요.',
+            'Где лучший отель в Шанхае?',
+        ):
+            with self.subTest(non_med=q):
+                self.assertFalse(kb_verify.is_nonclinical_medical_query(q))
+
+    def test_p2_1_shared_municipal_url_never_emits_spurious_official_card_when_confirmed_empty(self) -> None:
+        """Non-exclusive Guangzhou attraction citing shared wglj.gz.gov.cn must NOT emit Nanyue King Museum card."""
+        from datetime import datetime, timezone
+        from cj_api.lio_harness.data import Source
+
+        shared_src = Source(
+            key='gz.park:source-0',
+            title='Guangzhou Tourism Notice (wglj.gz.gov.cn)',
+            url='https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html',
+            observed_at='2027-01-01',
+        )
+        ab2 = host._build_harness_answer_block_v2(
+            binding=bound(201),
+            final_text='Yuexiu Park is free to enter in Guangzhou.',
+            sources=(shared_src,),
+            cards=(),
+            reply_blocks=(),
+            place_refs={},
+            geo_resolution=None,
+            locale='en',
+            now_utc=datetime(2027, 1, 1, 10, 0, 0, tzinfo=timezone.utc),
+            grounding_bundle=None,
+        )
+        official_cards = [
+            b for b in ab2['blocks']
+            if b['kind'] == 'verified_link_card' and b['scope'] == 'official_only'
+        ]
+        self.assertEqual(official_cards, [])
+        source_cards = [
+            b for b in ab2['blocks']
+            if b['kind'] == 'verified_link_card' and b['scope'] == 'source'
+        ]
+        self.assertEqual(len(source_cards), 1)
+
+    def test_p2_2_non_cny_entries_with_release_time_needs_recheck_fields_strip_unverified_times(self) -> None:
+        """Non-CNY entries flagging `release_time`/`window_days` in `needs_recheck_fields` suppress unverified times."""
+        res = kb_bridge.search_domain_kb(
+            'Terracotta Warriors Qin Mausoleum Museum Xi an booking tickets',
+            locale='en',
+            as_of=date(2027, 1, 1),
+            limit=5,
+        )
+        recheck_entries = [
+            e for e in res['entries']
+            if kb_bridge._has_release_window_recheck_fields(e.get('needs_recheck_fields'))
+        ]
+        self.assertTrue(recheck_entries, f'Expected release_time recheck entry, got {[e["entry_id"] for e in res["entries"]]}')
+        for entry in recheck_entries:
+            self.assertTrue(entry['recheck_required'], entry['entry_id'])
+            surface = ' '.join([entry['title'], entry['summary'], *entry['actionable_steps']])
+            self.assertIsNone(STALE_TIME_RE.search(surface), f'{entry["entry_id"]} leaked time/window: {surface!r}')
+
+    def test_p2_3_worker_model_with_tools_port_honors_explicit_empty_request_tools(self) -> None:
+        """When bound to `tools_port` (production harness turn), explicit `request.tools=()` stays empty (no fallback)."""
+        provider = MeteredDashScopeProvider(
+            DashScopeConfig(M4_BASE, M4_MODEL, 'local-fixture-key'),
+            SimpleNamespace(begin=lambda *a, **k: None, finish=lambda *a, **k: None),
+        )
+        env = {switch.CURRENCY: '1', switch.F3_TOOLS: '1', switch.TRANSIT_STEPS: '1', switch.KB_TOOLS: '1'}
+        with mock.patch.dict(os.environ, env, clear=False):
+            worker = Worker(['Done.'])
+            worker.provider = provider
+            run_obj = host._Run(worker, bound(203), SimpleNamespace(sequence=0))
+            wtools = host.WorkerTools(run_obj, None, False)
+            wmodel = host.WorkerModel(run_obj, M4_NATIVE_TURN_BUFFERED, trip_edit=True, tools_port=wtools)
+            wmodel.complete(ModelRequest(
+                prompt.SYSTEM_PROMPT,
+                (),
+                (dict(role='user', content='Hello'),),
+                allow_tools=True,
+            ))
+            model_input = worker.operations[0][2]
+            self.assertEqual(model_input.harness_extra_tools, ())
+            self.assertFalse(model_input.harness_trip_edit)
+            self.assertFalse(model_input.confirmed_destination)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1096,41 +1096,100 @@ def _sanitize_cny_recheck_title(raw_title: str, locale: str) -> str:
     return cleaned
 
 
+_RELEASE_WINDOW_RECHECK_TOKENS: tuple[str, ...] = (
+    'release_time',
+    'release_window',
+    'booking_window',
+    'window_days',
+    'advance_days',
+    'ticket_release',
+    'presale',
+)
+_UNVERIFIED_RELEASE_TIME_STRIP_RE = re.compile(
+    r'(?:'
+    r'\b\d{1,2}:\d{2}\b'
+    r'|\b\d{1,3}[- ]?(?:days?|d)\s*(?:pre-?sale|booking|ahead(?:\s+of\s+time)?|in\s+advance|advance)\b'
+    r'|(?:提前\s*)?\d{1,3}\s*(?:天|日)\s*(?:前|预售|抢票|预约|放票|开票|开售)?'
+    r')',
+    re.IGNORECASE,
+)
+
+
+def _has_release_window_recheck_fields(needs_recheck_fields: Sequence[Any] | None) -> bool:
+    """Return True when `needs_recheck_fields` flags unverified release times or advance booking windows (P2-2)."""
+    if not needs_recheck_fields:
+        return False
+    for raw in needs_recheck_fields:
+        low = str(raw or '').strip().casefold()
+        if low and any(tok in low for tok in _RELEASE_WINDOW_RECHECK_TOKENS):
+            return True
+    return False
+
+
+def _strip_unverified_release_times_text(text: str, locale: str) -> str:
+    cleaned = _UNVERIFIED_RELEASE_TIME_STRIP_RE.sub(
+        '（以官方公告为准）' if locale == 'zh' else '(check official notice)',
+        str(text or ''),
+    )
+    cleaned = re.sub(r'(?:（以官方公告为准）\s*){2,}', '（以官方公告为准）', cleaned)
+    cleaned = re.sub(r'(?:\(check official notice\)\s*){2,}', '(check official notice) ', cleaned)
+    return re.sub(r'\s{2,}', ' ', cleaned).strip()
+
+
 def _apply_cny_recheck_suppression_to_block(
     blk: dk_grounding.DomainGroundingBlock,
     locale: str,
 ) -> dk_grounding.DomainGroundingBlock:
-    """Strip unverified release times/crowd caps from 2027 CNY blocks carrying `needs_recheck_fields` (RT-04)."""
-    if not _is_unverified_cny_recheck_entry(blk.entry_id, blk.needs_recheck_fields, subtopic=blk.subtopic):
-        return blk
+    """Strip unverified release times/crowd caps from 2027 CNY & release-time-recheck blocks (RT-04 / P2-2)."""
     loc = normalize_voice_lens_locale(locale)
-    safe_title = _sanitize_cny_recheck_title(blk.title, loc)
-    safe_guidance = CNY_RECHECK_GUIDANCE_I18N.get(loc, CNY_RECHECK_GUIDANCE_I18N['en'])
     is_zh = loc == 'zh'
-    date_part = (
-        f'核对:{blk.checked_on} 待官宣核实' if is_zh
-        else f'checked:{blk.checked_on} RECHECK_REQUIRED'
-    )
-    tags = [blk.evidence_badge]
-    if blk.is_expired:
-        tags.append(dk_grounding.EXPIRED_BADGE)
-    if blk.official_only:
-        tags.append(dk_grounding.OFFICIAL_ONLY_BADGE)
-    parts = [
-        f"- {' '.join(tags)} {safe_title} ({date_part})",
-        f'  {safe_guidance}',
-    ]
-    if blk.is_official and blk.source_urls:
-        src_label = '来源' if is_zh else 'Sources'
-        parts.append(f"  {src_label}: {' ; '.join(blk.source_urls[:2])}")
-    return replace(
-        blk,
-        title=safe_title,
-        summary=safe_guidance,
-        actionable_steps=(safe_guidance,),
-        warnings=(),
-        rendered_text='\n'.join(parts),
-    )
+    if _is_unverified_cny_recheck_entry(blk.entry_id, blk.needs_recheck_fields, subtopic=blk.subtopic):
+        safe_title = _sanitize_cny_recheck_title(blk.title, loc)
+        safe_guidance = CNY_RECHECK_GUIDANCE_I18N.get(loc, CNY_RECHECK_GUIDANCE_I18N['en'])
+        date_part = (
+            f'核对:{blk.checked_on} 待官宣核实' if is_zh
+            else f'checked:{blk.checked_on} RECHECK_REQUIRED'
+        )
+        tags = [blk.evidence_badge]
+        if blk.is_expired:
+            tags.append(dk_grounding.EXPIRED_BADGE)
+        if blk.official_only:
+            tags.append(dk_grounding.OFFICIAL_ONLY_BADGE)
+        parts = [
+            f"- {' '.join(tags)} {safe_title} ({date_part})",
+            f'  {safe_guidance}',
+        ]
+        if blk.is_official and blk.source_urls:
+            src_label = '来源' if is_zh else 'Sources'
+            parts.append(f"  {src_label}: {' ; '.join(blk.source_urls[:2])}")
+        return replace(
+            blk,
+            title=safe_title,
+            summary=safe_guidance,
+            actionable_steps=(safe_guidance,),
+            warnings=(),
+            rendered_text='\n'.join(parts),
+        )
+    if _has_release_window_recheck_fields(blk.needs_recheck_fields):
+        safe_title = _sanitize_cny_recheck_title(blk.title, loc)
+        safe_summary = _strip_unverified_release_times_text(blk.summary, loc)
+        notice = BOOKING_RECHECK_NOTICE_I18N.get(loc, BOOKING_RECHECK_NOTICE_I18N['en'])
+        if notice not in safe_summary:
+            safe_summary = f'{safe_summary} {notice}'.strip()
+        safe_steps = tuple(_strip_unverified_release_times_text(s, loc) for s in blk.actionable_steps)
+        safe_warnings = tuple(_strip_unverified_release_times_text(w, loc) for w in blk.warnings)
+        safe_rendered = _strip_unverified_release_times_text(blk.rendered_text, loc)
+        if len(safe_rendered) > max(len(blk.rendered_text), 360):
+            safe_rendered = safe_rendered[:max(len(blk.rendered_text), 360)].rstrip()
+        return replace(
+            blk,
+            title=safe_title,
+            summary=safe_summary,
+            actionable_steps=safe_steps,
+            warnings=safe_warnings,
+            rendered_text=safe_rendered,
+        )
+    return blk
 
 
 def _format_booking_rule_record(
@@ -1286,11 +1345,26 @@ def search_domain_kb(
         cny_recheck = _is_unverified_cny_recheck_entry(
             eid, raw_recheck_fields, subtopic=raw_subtopic, tags=raw_tags,
         )
+        release_recheck = (not cny_recheck) and _has_release_window_recheck_fields(raw_recheck_fields)
         if cny_recheck:
             # RT-04: Suppress unverified 2027 CNY release times, advance windows, and crowd caps.
             title = _sanitize_cny_recheck_title(title, loc)
             summary = CNY_RECHECK_GUIDANCE_I18N.get(loc, CNY_RECHECK_GUIDANCE_I18N['en'])
             steps = [summary]
+        elif release_recheck:
+            # P2-2: Suppress unverified release times / advance-day windows on non-CNY entries flagging them.
+            title = _sanitize_cny_recheck_title(title, loc)
+            raw_summary = dk_grounding._sanitize_rendered_text(
+                entry.get('summary_zh' if is_zh else 'summary_en') or entry.get('summary_en') or ''
+            )
+            notice = BOOKING_RECHECK_NOTICE_I18N.get(loc, BOOKING_RECHECK_NOTICE_I18N['en'])
+            summary = f'{_strip_unverified_release_times_text(raw_summary, loc)} {notice}'.strip()
+            steps_raw = entry.get('actionable_steps_zh' if is_zh else 'actionable_steps_en') or entry.get('actionable_steps_en') or ()
+            steps = [
+                _strip_unverified_release_times_text(cleaned_step, loc)
+                for s in steps_raw
+                if isinstance(s, str) and (cleaned_step := dk_grounding._sanitize_rendered_text(s))
+            ][:4]
         else:
             summary = dk_grounding._sanitize_rendered_text(
                 entry.get('summary_zh' if is_zh else 'summary_en') or entry.get('summary_en') or ''
@@ -1314,7 +1388,7 @@ def search_domain_kb(
             'source_tier': str(entry.get('source_tier') or 'S3'),
             'dual_verified': dual_verified,
             'is_expired': bool(entry.get('is_expired')),
-            'recheck_required': bool(entry.get('is_expired')) or cny_recheck,
+            'recheck_required': bool(entry.get('is_expired')) or cny_recheck or release_recheck,
             'needs_recheck_fields': raw_recheck_fields,
             'checked_on': str(entry.get('checked_on') or ''),
             'expires_on': str(entry.get('expires_on') or ''),
