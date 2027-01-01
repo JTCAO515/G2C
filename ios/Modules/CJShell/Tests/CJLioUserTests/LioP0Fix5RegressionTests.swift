@@ -854,9 +854,26 @@ struct LioP0Fix5RegressionTests {
             action: "open_source",
             policyRef: "policy_source"
         )
-        let safeSource = LioSource(id: "src-1", title: "China Weather", url: URL(string: "https://weather.com.cn/"))
-        let evilSource = LioSource(id: "src-2", title: "Evil", url: URL(string: "https://attacker.example/x"))
+        let safeSource = LioSource(
+            id: "src-1",
+            title: "China Weather",
+            url: URL(string: "https://weather.com.cn/"),
+            targetRef: "src_weather"
+        )
+        let evilSource = LioSource(
+            id: "src-2",
+            title: "Evil",
+            url: URL(string: "https://attacker.example/x"),
+            targetRef: "src_weather"
+        )
+        let unrelatedSource = LioSource(
+            id: "src-3",
+            title: "Beilin Museum",
+            url: URL(string: "https://www.beilin-museum.com/"),
+            targetRef: "src_other"
+        )
         #expect(LioAnswerBlockV2ActionResolver.verifiedSourceURL(for: srcCard, turnSources: [safeSource]) == safeSource.url)
         #expect(LioAnswerBlockV2ActionResolver.verifiedSourceURL(for: srcCard, turnSources: [evilSource]) == nil)
+        #expect(LioAnswerBlockV2ActionResolver.verifiedSourceURL(for: srcCard, turnSources: [unrelatedSource]) == nil)
     }
 }

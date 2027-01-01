@@ -109,8 +109,9 @@ struct LioV4AnswerBlockV2Tests {
             label: "illustration"
         ))
 
-        // All 10 official-exclusive attractions must be rejected on commerce_action_card.
-        #expect(LioV4AnswerBlockV2Identity.officialExclusiveVenueIDs.count == 10)
+        // All 42 official-exclusive attractions must be rejected on commerce_action_card (RT-14).
+        #expect(LioV4AnswerBlockV2Identity.officialExclusiveVenueIDs.count == 42)
+        #expect(LioV4AnswerBlockV2Identity.expectedOfficialExclusiveCount == 42)
         for venueID in LioV4AnswerBlockV2Identity.officialExclusiveVenueIDs {
             let targetRef = LioV4AnswerBlockV2Identity.officialVenueTargetRef(venueID: venueID)
             let payload: [String: Any] = [
@@ -461,6 +462,67 @@ struct LioV4AnswerBlockV2Tests {
                     mor: "Generic MoR"
                 ),
                 "Expected R11 block for alias: \(alias)"
+            )
+        }
+    }
+
+    @Test func rt14_officialExclusiveGuardMatchesAll42BookingRulesWithZeroDriftAndExcludesNonBeijingPalaces() throws {
+        let rulesURL = Self.repoRoot.appendingPathComponent("knowledge/attractions/booking-rules.v1.json")
+        let data = try Data(contentsOf: rulesURL)
+        let doc = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let rules = try #require(doc["rules"] as? [[String: Any]])
+        let officialOnlyRules = rules.filter {
+            ($0["official_only"] as? Bool) == true && ($0["partner_links"] as? Bool) == false
+        }
+        let expectedIDs = officialOnlyRules.compactMap { $0["id"] as? String }
+        #expect(expectedIDs.count == 42)
+        #expect(LioV4AnswerBlockV2Identity.expectedOfficialExclusiveCount == 42)
+        #expect(LioV4AnswerBlockV2Identity.officialExclusiveVenueIDs == expectedIDs)
+
+        // Every single one of the 42 venues' target_ref, ZH/EN names, and aliases must be blocked on commerce cards.
+        for rule in officialOnlyRules {
+            let venueID = try #require(rule["id"] as? String)
+            let targetRef = LioV4AnswerBlockV2Identity.officialVenueTargetRef(venueID: venueID)
+            #expect(
+                LioV4AnswerBlockV2Identity.isOfficialExclusiveTarget(
+                    targetRef: targetRef,
+                    seller: "Generic Partner",
+                    mor: "Generic MoR"
+                ),
+                "Missing targetRef guard for \(venueID)"
+            )
+            let nameDict = try #require(rule["name"] as? [String: String])
+            let namesAndAliases = [nameDict["zh"], nameDict["en"]].compactMap { $0 }
+                + ((rule["aliases"] as? [String]) ?? [])
+            for token in namesAndAliases {
+                #expect(
+                    LioV4AnswerBlockV2Identity.isOfficialExclusiveTarget(
+                        targetRef: "00000000-0000-0000-0000-000000000999",
+                        seller: token,
+                        mor: "Generic MoR"
+                    ),
+                    "Missing seller-token guard for \(venueID) token=\(token)"
+                )
+            }
+        }
+
+        // Non-Beijing Palace Museums (official_only: false) must NOT be falsely blocked by "故宫"/"Palace Museum".
+        for allowedSeller in [
+            "香港故宫文化博物馆",
+            "Hong Kong Palace Museum",
+            "HKPM Official Ticket",
+            "台北故宫博物院",
+            "National Palace Museum Taipei",
+            "沈阳故宫",
+            "Shenyang Imperial Palace",
+        ] {
+            #expect(
+                !LioV4AnswerBlockV2Identity.isOfficialExclusiveTarget(
+                    targetRef: "00000000-0000-0000-0000-000000000999",
+                    seller: allowedSeller,
+                    mor: "Partner MoR"
+                ),
+                "Non-Beijing museum should not be falsely blocked: \(allowedSeller)"
             )
         }
     }

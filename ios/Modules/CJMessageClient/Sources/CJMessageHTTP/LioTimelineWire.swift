@@ -3,7 +3,16 @@ import Foundation
 /// Client-side wire boundary for the additive Lio timeline. This does not
 /// grant a network route or a write capability.
 public enum LioTimelineWire {
-    public enum Locale: String, Sendable { case english = "en", chinese = "zh" }
+    public enum Locale: String, CaseIterable, Sendable {
+        case english = "en"
+        case chinese = "zh"
+        case french = "fr"
+        case japanese = "ja"
+        case russian = "ru"
+        case spanish = "es"
+        case korean = "ko"
+        case german = "de"
+    }
     public enum Version: Int, Sendable { case v1 = 1, v2 = 2, v3 = 3, v4 = 4 }
     public enum V2Destination: Sendable {
         case defaultChat, newChat, existing(String)
@@ -175,6 +184,23 @@ public enum LioTimelineWire {
         public let title: String
         public let link: URL?
         public let observedAt: String?
+        /// RT-15: exact citation target_ref / source_id binding for `AnswerBlock.v2` `verified_link_card` resolution.
+        public let targetRef: String?
+        public let sourceID: String?
+
+        public init(
+            title: String,
+            link: URL?,
+            observedAt: String?,
+            targetRef: String? = nil,
+            sourceID: String? = nil
+        ) {
+            self.title = title
+            self.link = link
+            self.observedAt = observedAt
+            self.targetRef = targetRef
+            self.sourceID = sourceID
+        }
     }
 
     public enum Activity: String, Sendable, Decodable {
@@ -498,7 +524,15 @@ public enum LioTimelineWire {
                 candidate.scheme?.lowercased() == "https" && candidate.host?.isEmpty == false
                     && candidate.user == nil && candidate.password == nil ? candidate : nil
             }
-            return Source(title: title, link: link, observedAt: item.observedAt)
+            let targetRef = item.targetRef?.trimmingCharacters(in: .whitespacesAndNewlines)
+            let sourceID = item.sourceID?.trimmingCharacters(in: .whitespacesAndNewlines)
+            return Source(
+                title: title,
+                link: link,
+                observedAt: item.observedAt,
+                targetRef: targetRef?.isEmpty == false ? targetRef : nil,
+                sourceID: sourceID?.isEmpty == false ? sourceID : nil
+            )
         }
         if let trip {
             guard state == .completed, validSavedTrip(trip) else {
@@ -585,8 +619,9 @@ public enum LioTimelineWire {
         let prompt = answerShown && wire.memory?.prompt == "consent"
         let used = answerShown ? validMemoryUsed(wire.memory) : nil
         // `show` is read only under rich.2 or AnswerBlock.v2, and only in the catalogue version this App draws.
+        // RT-17: keep `show` cards even when `answerBlockV2` carries the body with an empty plain `answer`.
         var show: [Data] = []
-        if answerShown, (wire.version == answerShowVersion || wire.version == answerBlockV2Version),
+        if (answerShown || answerBlockV2 != nil), (wire.version == answerShowVersion || wire.version == answerBlockV2Version),
            let sent = wire.show, sent.version == showCatalogVersion,
            sent.cards.count <= maximumShowCards {
             show = sent.cards.compactMap { $0.value?.objectData }
@@ -803,7 +838,12 @@ public enum LioTimelineWire {
                 let title: String?
                 let url: String?
                 let observedAt: String?
-                enum CodingKeys: String, CodingKey { case title, url, observedAt = "observed_at" }
+                let targetRef: String?
+                let sourceID: String?
+                enum CodingKeys: String, CodingKey {
+                    case title, url, observedAt = "observed_at"
+                    case targetRef = "target_ref", sourceID = "source_id"
+                }
             }
             let messageID: String
             let text: String

@@ -247,6 +247,35 @@ enum LioToolRegistry {
         return (category, (trimmed?.isEmpty == false) ? trimmed : nil)
     }
 
+    /// Resolved launch destination for the Taxi tool (RT-16).
+    struct TaxiLaunchTarget: Equatable, Sendable {
+        let destination: LioTaxiPlace?
+        let opensDestinationPicker: Bool
+        let initialSearch: String
+    }
+
+    /// RT-16 hard guard: when a taxi route specifies an explicit `destination` parameter without usable
+    /// coordinates, NEVER fall back to `fallbackHotel` (`profile.taxiDestination`). Instead open the
+    /// destination search prefilled with that plain place name so the user confirms the real address.
+    /// A blank taxi route (no explicit `destination`) still keeps `fallbackHotel` (#1739).
+    static func taxiLaunchTarget(
+        route: LioRoute,
+        fallbackHotel: LioTaxiPlace?
+    ) -> TaxiLaunchTarget {
+        if let resolved = LioTaxiPlace(route: route) {
+            return TaxiLaunchTarget(destination: resolved, opensDestinationPicker: false, initialSearch: "")
+        }
+        if let explicitDestination = route["destination"]?.trimmingCharacters(in: .whitespacesAndNewlines),
+           !explicitDestination.isEmpty {
+            return TaxiLaunchTarget(
+                destination: nil,
+                opensDestinationPicker: true,
+                initialSearch: explicitDestination
+            )
+        }
+        return TaxiLaunchTarget(destination: fallbackHotel, opensDestinationPicker: false, initialSearch: "")
+    }
+
     /// Build 111-A (#B05 China Sim): dedicated registry entry kept alongside `entries` so the
     /// core 22-tool grid contract stays intact while Toolkit Essentials mounts the free 5-min sandbox.
     static let chinaSimEntry = LioToolEntry(
@@ -401,10 +430,17 @@ enum LioToolRegistry {
                      gate: .availability { $0.taxi }, parameters: LioTaxiPlace.routeParameters) { context, route in
             #if os(iOS)
             if let taxiEntry = context.taxiEntry {
+                let target = LioToolRegistry.taxiLaunchTarget(
+                    route: route,
+                    fallbackHotel: context.travelProfile().profile.taxiDestination
+                )
                 LioTaxiView(language: context.language, service: taxiEntry.service, tripPlaces: taxiEntry.tripPlaces,
-                            // A place chosen on a trip row (#1740) wins; otherwise My Hotel (#1739).
+                            // RT-16: an explicit route destination without coordinates opens address search instead
+                            // of silently falling back to My Hotel; blank taxi launch keeps My Hotel (#1739).
                             recentStore: taxiEntry.recentStore,
-                            destination: LioTaxiPlace(route: route) ?? context.travelProfile().profile.taxiDestination)
+                            destination: target.destination,
+                            opensDestinationPicker: target.opensDestinationPicker,
+                            initialSearch: target.initialSearch)
             }
             #endif
         },
