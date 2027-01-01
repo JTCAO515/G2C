@@ -19,6 +19,9 @@ from .data import HistoryTurn, pick_localized
 STRETCH_GAP = timedelta(hours=6)
 STRETCH_MAX_TURNS = 40
 STRETCH_MAX_CHARS = 24000
+# RT-31: Cap single-stretch UTF-8 byte growth alongside character count so multi-byte CJK
+# conversations roll older turns cleanly into `earlier` day_digest instead of hitting 72KB.
+STRETCH_MAX_UTF8_BYTES = 24000
 REPLY_CHARACTERS = 1500  # one Lio reply in the history, as the old chain's dialogue history
 EARLIER_DAYS = 14  # days with chat summarised, counted back from the day the stretch began
 EARLIER_TURNS_PER_DAY = 5
@@ -127,13 +130,19 @@ def _size(turn):
     return len(turn.text) + len(shown_reply(turn) or '')
 
 
+def _size_utf8(turn):
+    reply = shown_reply(turn) or ''
+    return len(turn.text.encode('utf-8')) + len(reply.encode('utf-8'))
+
+
 def _after(turn, current):
     """A later message of the current one's own conversation: never in its view, whatever its time says."""
     return ((turn.conversation_id, turn.generation) == (current.conversation_id, current.generation)
             and turn.sequence > current.sequence)
 
 
-def layout(turns, current, *, gap=STRETCH_GAP, max_turns=STRETCH_MAX_TURNS, max_chars=STRETCH_MAX_CHARS):
+def layout(turns, current, *, gap=STRETCH_GAP, max_turns=STRETCH_MAX_TURNS, max_chars=STRETCH_MAX_CHARS,
+           max_utf8_bytes=STRETCH_MAX_UTF8_BYTES):
     """Cut the timeline of earlier turns plus the current message (always last) into stretches.
 
     Turns received after the current message (another message sent while this one waits) are not part of its view.
@@ -142,14 +151,21 @@ def layout(turns, current, *, gap=STRETCH_GAP, max_turns=STRETCH_MAX_TURNS, max_
     turns = (*(turn for turn in ordered(turns) if turn.message_id != current.message_id
                and turn.received_at <= current.received_at and not _after(turn, current)), current)
     anchor = next((i for i in range(1, len(turns)) if turns[i].received_at - turns[i - 1].received_at > gap), 0)
-    start, chars, forced = anchor, 0, False
+    start, chars, utf8_bytes, forced = anchor, 0, 0, False
     for index in range(anchor, len(turns)):
         turn = turns[index]
+        turn_chars = _size(turn)
+        turn_utf8 = _size_utf8(turn)
         if index > anchor and turn.received_at - turns[index - 1].received_at > gap:
-            start, chars, forced = index, 0, False
-        elif index > start and (index - start >= max_turns or chars + _size(turn) > max_chars):
-            start, chars, forced = index, 0, True
-        chars += _size(turn)
+            start, chars, utf8_bytes, forced = index, 0, 0, False
+        elif index > start and (
+            index - start >= max_turns
+            or chars + turn_chars > max_chars
+            or (max_utf8_bytes is not None and utf8_bytes + turn_utf8 > max_utf8_bytes)
+        ):
+            start, chars, utf8_bytes, forced = index, 0, 0, True
+        chars += turn_chars
+        utf8_bytes += turn_utf8
     return Layout(earlier=turns[:start], stretch=turns[start:-1], current=turns[-1], forced=forced)
 
 

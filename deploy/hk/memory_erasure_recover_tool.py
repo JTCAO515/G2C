@@ -1,7 +1,7 @@
 """Finish the 5 Hong Kong memory erasures stuck at business/message (R lane #3029; plan
 coord/notes/r-recovery-5-erasures-plan.md, approved by the coordinator 1024). B segment.
 
-Runs inside the live g2c-beta-api-1 container on the pinned image (S27.23, Refs #2969 Harness-KB-2; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
+Runs inside the live g2c-beta-api-1 container on the pinned image (S27.25, Refs #3653 RT-02/WP-05; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
 it on stdin to `python -B -` behind a prelude of three assignments built on the host:
 
   API_IMAGE  the image id of g2c-beta-api-1 (printed back, never trusted)
@@ -44,7 +44,7 @@ ready (a worker holds the account) nothing is written for that operation and the
 
 Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
 running container, before any file or database access; else REFUSED image_mismatch. The pinned sources are
-checked next (PINNED_SOURCES = S27_24_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
+checked next (PINNED_SOURCES = S27_25_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
 needs this pin re-reviewed (#3304): deploy/release-tools/check-erasure-recover-pins.py compares it with any commit or image.
 
 Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
@@ -448,7 +448,17 @@ S27_24_SOURCES = {
     'deploy/hk/configuration.py':
         '5e098405d5f9605dc8845fe25f82fe41572fe4a7ef2e854e4101c1ce980ff491',
 }
-PINNED_SOURCES = S27_24_SOURCES
+# #3304: S27.25 (Refs #3653, 2027-01-01 WP-05 RT-02/RT-22/EX-03 switch registration):
+#   - deploy/hk/configuration.py registers default-off switch CJ_LIO_DOMAIN_KB_ENABLED ('off'/'on',
+#     absent = off) in LIO_SWITCHES and updates 8-locale / ap-southeast-1 comments (zero cleanup,
+#     erasure, RLS, or storage-registry change).
+#   - backend/storage-registry.json stays S27_15_REGISTRY_SHA256.
+S27_25_SOURCES = {
+    **S27_24_SOURCES,
+    'deploy/hk/configuration.py':
+        'bb3fcc4b63880c828d1ffdf3de602af98727a6d115e235e2d634b68ab315b202',
+}
+PINNED_SOURCES = S27_25_SOURCES
 
 
 class Refused(Exception):

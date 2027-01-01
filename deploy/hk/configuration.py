@@ -90,9 +90,10 @@ SIGNIN_POOL_MEMORY_OFF='CJ_SIGNIN_POOL_MEMORY_OFF'
 # keeps the code's values. Checked by Runtime.load and read again by every budget check.
 M4_LIMITS=M4_LIMITS_ENV
 ASSEMBLY_CLEANUP={'CJ_SUPABASE_CLEANUP_URI','CJ_BETA_CLEANUP_B64'}
-# JT 2026-12-31 (#2969): all production AI traffic defaults to Alibaba Cloud DashScope Qwen
-# (CJ_MODEL_PROVIDER defaults to 'dashscope'; CJ_DASHSCOPE_REGION selects 'cn-beijing' or
-# 'ap-southeast-1'; CJ_DASHSCOPE_MODEL and CJ_DASHSCOPE_ANSWER_MODEL select allowlisted Qwen tiers).
+# JT 2026-12-31 (#2969) & JT 2027-01-01 Decision #3 (#3653): all production AI traffic defaults to
+# Alibaba Cloud DashScope Qwen on Singapore International (ap-southeast-1, excluding mainland China endpoints).
+# CJ_MODEL_PROVIDER defaults to 'dashscope'; CJ_DASHSCOPE_REGION selects 'ap-southeast-1' (production baseline)
+# or 'cn-beijing'; CJ_DASHSCOPE_MODEL and CJ_DASHSCOPE_ANSWER_MODEL select allowlisted Qwen tiers.
 # CJ_MODEL_PROVIDER=deepseek and CJ_DEEPSEEK_API_KEY stay cold-standby compatibility only (disabled in prod).
 # #3031/#3051: api.env only, read once when the cleanup host is assembled (never hot). Absent means off. Registering the
 # name writes nothing; turning it on needs JT's approval and the adoption gate in ACCOUNT-REGISTRY-DRIFT-V1.md.
@@ -234,17 +235,21 @@ LIO_SWITCHES=frozenset({
     # #2735 F3: the new chain's model may call lookup_fact, ask_user and make_show_card (no external request, no cost).
     # Registered only; absent = off.
     'CJ_LIO_HARNESS_F3_TOOLS',
+    # #2740 / #3653 (RT-02): enable local-only read-only 16-domain KB grounding injected into Section 6
+    # (cj_api.domain_kb_grounding; worker reads it; only 'off' or 'on', anything else fails closed to off).
+    # Registered only: absent stays off. Single Home: switches.env (or worker.env), never common.env.
+    'CJ_LIO_DOMAIN_KB_ENABLED',
     # #2969 Harness-KB-1: expose the 3 zero-network local-first knowledge tools (search_domain_kb, lookup_local_place,
     # lookup_audio_guide) in fixed canonical Section 2 order (cj_api.lio_harness.switch; worker reads it; only '0'/'1').
     # Registered only; absent stays off.
     'CJ_LIO_HARNESS_KB_TOOLS',
-    # #2969 Harness-KB-2: enable Step 6 zero-network deterministic KB verifiers (ADR-0018 30/30 official-only &
+    # #2969 Harness-KB-2: enable Step 6 zero-network deterministic KB verifiers (ADR-0018 42/42 official-only &
     # booking rules, S1 high-risk number/clinical/allergen redlines, cross-city isolation, and 8-lang expiry/safety
     # footers) (cj_api.lio_harness.switch; worker reads it; only '0'/'1'). Registered only; absent stays off.
     'CJ_LIO_HARNESS_KB_VERIFY',
-    # #2969 Harness-KB-3: enable deterministic tiered DashScope Qwen routing (qwen3.8-flash / qwen4-35b-a3b /
-    # qwen4-max) per attempt with zero-PII model_routing trace (cj_api.lio_harness.switch; worker reads it;
-    # only '0'/'1'). Registered only; absent stays off (fail-closed).
+    # #2969 / #3653 Harness-KB-3: gated tiered DashScope Qwen routing (cj_api.lio_harness.switch; worker reads it;
+    # only '0'/'1'). Default stays '0' (fail-closed) per JT 2027-01-01 Decision #3 — do not treat Flash as a
+    # lower-cost tier before Singapore International (ap-southeast-1) real-model benchmark lock-in.
     'CJ_LIO_HARNESS_TIERED_QWEN',
     # #2836 box 4: the new chain's model may call transit_route (AMap city transit, budgeted as a route lookup). Registered
     # only; absent = off. Turning it on waits for AMap's written answer on showing transit line details (#2739).
@@ -290,8 +295,8 @@ LIO_SWITCHES=frozenset({
     # batches from lio_harness_host (worker; '0'/'1', absent follows CJ_LIO_ANSWER_RICH).
     'CJ_V4_TURNS_ENABLED',
     'CJ_LIO_ANSWER_BLOCK_V2',
-    # #1702: 7-locale i18n rollout switches (cj_api.i18n_locales; CJ_I18N_7LANG 'off'/'on' and
-    # CJ_I18N_ENABLED_LOCALES subset of zh,en,fr,ja,ru,es,ko read by api and worker; CJ_I18N_PIVOT_SAFETY
+    # #1702 / #3653 (RT-22): 8-locale i18n rollout switches (cj_api.i18n_locales; CJ_I18N_7LANG 'off'/'on' and
+    # CJ_I18N_ENABLED_LOCALES subset of zh,en,fr,ja,ru,es,ko,de read by api and worker; CJ_I18N_PIVOT_SAFETY
     # 'off'/'observe'/'on' read by worker). Registered only: absent stays off (('zh', 'en') / 'off').
     'CJ_I18N_7LANG',
     'CJ_I18N_ENABLED_LOCALES',
