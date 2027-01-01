@@ -36,6 +36,7 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
                _v4_turns_account_active_checker=None,
                _live_pulse_repository=None,
                _voice_lens_service=None,
+               _call_lio_service=None,
                _commerce_services=None,
                _voice_wallet_services=None):
     if os.environ.get("CJ_ENV") != "local":
@@ -148,8 +149,98 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
         boundary=_message_boundary,
         repository=_live_pulse_repository,
     )
-    from .voice_lens_routes import register_voice_lens_routes
-    register_voice_lens_routes(app, _voice_lens_service)
+    from .call_lio_routes import CallLioRuntimeService
+    from .voice_lens_routes import VoiceLensRuntimeService, register_voice_lens_routes
+
+    def _extract_strict_bearer(req: Request) -> str | None:
+        values = req.headers.getlist('authorization')
+        if len(values) != 1:
+            return None
+        scheme, sep, tok = values[0].partition(' ')
+        if scheme.lower() != 'bearer' or not sep or not tok or ',' in tok or any(c.isspace() for c in tok):
+            return None
+        return tok
+
+    def _derive_call_lio_jwt_auth_resolver():
+        checker = _v4_turns_auth_checker or getattr(_message_boundary, 'checker', None)
+        wallet_svc = _voice_wallet_services.wallet if _voice_wallet_services is not None else None
+        wallet_auth = (
+            _voice_wallet_services.auth_verifier
+            if _voice_wallet_services is not None and _voice_wallet_services.auth_verifier is not None
+            else None
+        )
+
+        def _resolve_tier(acct_id: str) -> str:
+            if wallet_svc is not None:
+                try:
+                    snap = wallet_svc.get_wallet(acct_id)
+                    if snap.pass_seconds_remaining > 0 or snap.topup_seconds_remaining > 0:
+                        return 'paid'
+                except Exception:
+                    pass
+            return 'free'
+
+        def _is_account_active(acct_id: str) -> bool:
+            if resolved_account_active is None:
+                return True
+            try:
+                return bool(resolved_account_active(acct_id))
+            except Exception:
+                return False
+
+        if checker is not None:
+            def _jwt_resolver(req: Request):
+                token = _extract_strict_bearer(req)
+                if token is None:
+                    return None
+                try:
+                    decision = checker.check(token)
+                except Exception:
+                    return None
+                principal = getattr(decision, 'principal', None)
+                if not getattr(decision, 'allowed', False) or principal is None:
+                    return None
+                acct_id = f'local:{principal.issuer}:{principal.subject}'
+                # P1-4: Fail-closed when account is erased/deactivated in account_active_checker
+                if not _is_account_active(acct_id):
+                    return None
+                return acct_id, _resolve_tier(acct_id)
+
+            return _jwt_resolver
+
+        if wallet_auth is not None:
+            def _wallet_auth_resolver(req: Request):
+                try:
+                    caller = wallet_auth(req)
+                except Exception:
+                    return None
+                if caller is None or not getattr(caller, 'account_id', None):
+                    return None
+                acct_id = str(caller.account_id)
+                if not _is_account_active(acct_id):
+                    return None
+                return acct_id, _resolve_tier(acct_id)
+
+            return _wallet_auth_resolver
+
+        return None
+
+    derived_jwt_auth = _derive_call_lio_jwt_auth_resolver()
+    resolved_vl = _voice_lens_service if _voice_lens_service is not None else VoiceLensRuntimeService.default_fail_closed()
+    if resolved_vl.auth_resolver is None and derived_jwt_auth is not None:
+        resolved_vl.auth_resolver = derived_jwt_auth
+    if _call_lio_service is not None:
+        if _call_lio_service.auth_resolver is None and resolved_vl.auth_resolver is not None:
+            _call_lio_service.auth_resolver = resolved_vl.auth_resolver
+        resolved_vl.call_lio_service = _call_lio_service
+    elif resolved_vl.call_lio_service is None:
+        resolved_vl.call_lio_service = CallLioRuntimeService.default_fail_closed(
+            env=resolved_vl.env,
+            auth_resolver=resolved_vl.auth_resolver,
+            wallet_port=(_voice_wallet_services.wallet if _voice_wallet_services is not None else None),
+            production_mode=True,
+        )
+    register_voice_lens_routes(app, resolved_vl)
     # RT-10: Mount commerce (Trip Pass StoreKit 2 IAP sync) and voice_wallet IAP sync routes
     # directly on the primary FastAPI app (strictly fail-closed behind switches & auth verifier).
     from .commerce.api import CommerceServices, register_commerce_routes

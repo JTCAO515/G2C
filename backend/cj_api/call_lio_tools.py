@@ -19,11 +19,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, datetime
 from functools import lru_cache
+import hashlib
 from pathlib import Path
 import re
 import secrets
 from types import MappingProxyType
-from typing import Any, Mapping, Sequence
+from typing import Any, Literal, Mapping, Sequence
 import unicodedata
 from zoneinfo import ZoneInfo
 
@@ -33,6 +34,12 @@ from cj_fact.policy import FactFailure
 
 from . import domain_knowledge as dk
 from . import kb_harness_bridge as kb_bridge
+from .call_lio_audio_context import (
+    VOICE_ALLERGEN_SAFETY_DECLARATION_I18N,
+    compose_voice_reply_with_reserved_safety,
+    get_voice_medical_safety_declaration,
+    resolve_voice_emergency_number,
+)
 from .call_lio_config import (
     CALL_LIO_ALLOWED_TOOLS,
     CALL_LIO_ALLOWED_TOOLS_SET,
@@ -137,34 +144,443 @@ def _strip_controls(text: str) -> str:
     return ' '.join(cleaned.split())
 
 
-def sanitize_spoken_summary(raw_text: str, *, locale: str = 'en') -> str:
-    """Enforce 1–2 concise natural spoken sentences with 0 URLs, 0 internal IDs, and 0 audit terms."""
-    loc = normalize_voice_lens_locale(locale)
-    if type(raw_text) is not str or not raw_text.strip():
-        return _SPOKEN_FALLBACK_I18N[loc]
+def _clean_spoken_fragment(raw_text: str, *, preserve_french_spacing: bool = False) -> str:
     text = _strip_controls(redact_call_lio_pii(raw_text))
     text = _RAW_URL_RE.sub('', text)
     text = _INTERNAL_AUDIT_WORD_RE.sub('', text)
     text = _INTERNAL_ID_RE.sub('', text)
     text = re.sub(r'[<>[\]{}|`]+', ' ', text)
     text = re.sub(r'\(\s*\)', '', text)
-    text = re.sub(r'\s+([,.;:!?])', r'\1', text)
-    text = ' '.join(text.split()).strip(' -·:;,')
-    if not text:
-        return _SPOKEN_FALLBACK_I18N[loc]
+    if not preserve_french_spacing:
+        text = re.sub(r'\s+([,.;:!?])', r'\1', text)
+    return ' '.join(text.split()).strip(' -·:;,')
 
-    # Keep at most 2 natural sentences (preserve tight CJK spacing when joining CJK sentences)
-    sentences = [s.strip() for s in _SENTENCE_SPLIT_RE.split(text) if s.strip()]
-    if len(sentences) > 2:
-        joiner = '' if loc in ('zh', 'ja') else ' '
-        text = joiner.join(sentences[:2])
+
+def sanitize_spoken_summary(
+    raw_text: str,
+    *,
+    locale: str = 'en',
+    mandatory_safety_tail: str | None = None,
+) -> str:
+    """Enforce concise natural spoken summary with 0 URLs, 0 internal IDs, 0 audit terms,
+    and 0% truncation of any ``mandatory_safety_tail`` (RT-05 reserved safety budget)."""
+    loc = normalize_voice_lens_locale(locale)
+    clean_tail = (
+        _clean_spoken_fragment(mandatory_safety_tail, preserve_french_spacing=(loc == 'fr'))
+        if isinstance(mandatory_safety_tail, str) and mandatory_safety_tail.strip()
+        else ''
+    )
+
+    if type(raw_text) is not str or not raw_text.strip():
+        base = _SPOKEN_FALLBACK_I18N[loc] if not clean_tail else ''
+    else:
+        base = _clean_spoken_fragment(raw_text)
+        if not base and not clean_tail:
+            base = _SPOKEN_FALLBACK_I18N[loc]
 
     max_len = 220 if loc in ('zh', 'ja', 'ko') else 320
-    if len(text) > max_len:
-        text = text[: max_len - 1].rstrip(' ,;:') + ('。' if loc in ('zh', 'ja') else '.')
+    if clean_tail:
+        # Reserve full safety budget FIRST so emergency numbers (120/999) and non-clinical boundaries are 0% clipped.
+        body_sents = [s.strip() for s in _SENTENCE_SPLIT_RE.split(base) if s.strip()] if base else []
+        if len(body_sents) > 1:
+            base = body_sents[0]
+        text = compose_voice_reply_with_reserved_safety(
+            base,
+            locale=loc,
+            mandatory_safety_tail=clean_tail,
+            max_chars=max(max_len, len(clean_tail) + 120),
+        )
+    else:
+        sentences = [s.strip() for s in _SENTENCE_SPLIT_RE.split(base) if s.strip()]
+        if len(sentences) > 2:
+            joiner = '' if loc in ('zh', 'ja') else ' '
+            text = joiner.join(sentences[:2])
+        else:
+            text = base
+        if len(text) > max_len:
+            text = text[: max_len - 1].rstrip(' ,;:') + ('。' if loc in ('zh', 'ja') else '.')
 
     assert_no_forbidden_call_lio_copy(text, context='call_lio.spoken_summary')
     return text
+
+
+# ---------------------------------------------------------------------------
+# RT-07 / RT-26 / RT-05 Complete 8-Language Structured Tables
+# ---------------------------------------------------------------------------
+
+_SAFETY_NOTICE_TITLE_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '重要安全提示',
+    'en': 'Important Safety Notice',
+    'fr': 'Avis de sécurité important',
+    'ja': '重要な安全案内',
+    'ru': 'Важное предупреждение',
+    'es': 'Aviso importante de seguridad',
+    'ko': '중요 안전 안내',
+    'de': 'Wichtiger Sicherheitshinweis',
+})
+
+_WEEKDAYS_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
+    'monday': MappingProxyType({
+        'zh': '周一', 'en': 'Monday', 'fr': 'lundi', 'ja': '月曜',
+        'ru': 'понедельник', 'es': 'lunes', 'ko': '월요일', 'de': 'Montag',
+    }),
+    'tuesday': MappingProxyType({
+        'zh': '周二', 'en': 'Tuesday', 'fr': 'mardi', 'ja': '火曜',
+        'ru': 'вторник', 'es': 'martes', 'ko': '화요일', 'de': 'Dienstag',
+    }),
+    'wednesday': MappingProxyType({
+        'zh': '周三', 'en': 'Wednesday', 'fr': 'mercredi', 'ja': '水曜',
+        'ru': 'среду', 'es': 'miércoles', 'ko': '수요일', 'de': 'Mittwoch',
+    }),
+    'thursday': MappingProxyType({
+        'zh': '周四', 'en': 'Thursday', 'fr': 'jeudi', 'ja': '木曜',
+        'ru': 'четверг', 'es': 'jueves', 'ko': '목요일', 'de': 'Donnerstag',
+    }),
+    'friday': MappingProxyType({
+        'zh': '周五', 'en': 'Friday', 'fr': 'vendredi', 'ja': '金曜',
+        'ru': 'пятницу', 'es': 'viernes', 'ko': '금요일', 'de': 'Freitag',
+    }),
+    'saturday': MappingProxyType({
+        'zh': '周六', 'en': 'Saturday', 'fr': 'samedi', 'ja': '土曜',
+        'ru': 'субботу', 'es': 'sábado', 'ko': '토요일', 'de': 'Samstag',
+    }),
+    'sunday': MappingProxyType({
+        'zh': '周日', 'en': 'Sunday', 'fr': 'dimanche', 'ja': '日曜',
+        'ru': 'воскресенье', 'es': 'domingo', 'ko': '일요일', 'de': 'Sonntag',
+    }),
+})
+
+_BOOKING_NOT_REQUIRED_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '{venue}常规入馆免预约，无需提前抢票',
+    'en': '{venue} does not require advance booking for general entry',
+    'fr': '{venue} ne nécessite aucune réservation préalable pour l’entrée générale',
+    'ja': '{venue}の通常入場は事前予約不要です',
+    'ru': 'Для обычного входа в {venue} предварительная бронь не требуется',
+    'es': '{venue} no requiere reserva previa para la entrada general',
+    'ko': '{venue} 일반 입장은 사전 예약이 필요 없습니다',
+    'de': 'Für den regulären Eintritt in {venue} ist keine Vorabbuchung erforderlich',
+})
+
+_BOOKING_OR_ONSITE_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '{venue}支持线上提前预约或现场购票入园',
+    'en': '{venue} supports advance booking or on-site entry',
+    'fr': '{venue} propose la réservation en ligne ou l’entrée sur place',
+    'ja': '{venue}は事前予約または当日入場に対応しています',
+    'ru': '{venue} допускает онлайн-бронирование или вход на месте',
+    'es': '{venue} admite reserva anticipada o entrada presencial',
+    'ko': '{venue}은(는) 사전 예약 또는 현장 입장이 모두 가능합니다',
+    'de': '{venue} bietet Vorabbuchung oder Eintritt vor Ort',
+})
+
+_BOOKING_REQUIRED_GENERIC_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '{venue}需要提前实名预约',
+    'en': '{venue} requires advance booking',
+    'fr': '{venue} nécessite une réservation préalable',
+    'ja': '{venue}は事前予約が必要です',
+    'ru': 'Для посещения {venue} требуется предварительная бронь',
+    'es': '{venue} requiere reserva anticipada',
+    'ko': '{venue}은(는) 사전 예약이 필요합니다',
+    'de': 'Für {venue} ist eine Vorabbuchung erforderlich',
+})
+
+_BOOKING_OPENS_AHEAD_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '提前 {days} 天放票',
+    'en': 'opens {days} days ahead',
+    'fr': 'ouvre {days} jours à l’avance',
+    'ja': '{days}日前から予約受付開始',
+    'ru': 'бронирование открывается за {days} дн.',
+    'es': 'abre con {days} días de antelación',
+    'ko': '{days}일 전부터 예매 오픈',
+    'de': 'öffnet {days} Tage im Voraus',
+})
+
+_BOOKING_RELEASE_TIME_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '每日 {time} 放票',
+    'en': 'at {time}',
+    'fr': 'à {time}',
+    'ja': '{time} 発売',
+    'ru': 'в {time}',
+    'es': 'a las {time}',
+    'ko': '{time} 오픈',
+    'de': 'um {time}',
+})
+
+_BOOKING_CLOSED_PREFIX_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '闭馆日：{days}',
+    'en': 'closed on {days}',
+    'fr': 'fermé le {days}',
+    'ja': '休館日：{days}',
+    'ru': 'выходной: {days}',
+    'es': 'cerrado los {days}',
+    'ko': '휴관일: {days}',
+    'de': 'geschlossen am {days}',
+})
+
+_BOOKING_OPEN_HOLIDAYS_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '法定节假日照常开放',
+    'en': 'open on public holidays',
+    'fr': 'ouvert les jours fériés',
+    'ja': '祝日は開館',
+    'ru': 'открыто в государственные праздники',
+    'es': 'abierto en festivos oficiales',
+    'ko': '공휴일 정상 개관',
+    'de': 'an Feiertagen geöffnet',
+})
+
+_BOOKING_SPECIAL_EXHIBITION_OFFICIAL_ONLY_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '特展项目仅支持官方渠道预约（零佣金），请勿通过加价代购渠道购票。',
+    'en': 'Special exhibitions are booked via the official channel only with 0% commission.',
+    'fr': 'Les expositions temporaires se réservent uniquement sur le canal officiel (0 % de commission).',
+    'ja': '特別展は公式チャネル限定予約（手数料ゼロ）です。代理購入は不要です。',
+    'ru': 'Спецвыставки бронируются только через официальный канал без комиссии (0%).',
+    'es': 'Las exposiciones especiales se reservan solo por el canal oficial con 0 % de comisión.',
+    'ko': '특별전은 공식 채널에서만 예약 가능하며 수수료는 0%입니다.',
+    'de': 'Sonderausstellungen sind ausschließlich über den offiziellen Kanal mit 0 % Provision buchbar.',
+})
+
+_BOOKING_STALE_CHANNEL_LEAD_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '{venue}请通过官方渠道「{channel}」核实出发前最新放票与开放规则。',
+    'en': 'For {venue}, check the official channel {channel} before departure for current hours and release rules.',
+    'fr': 'Pour {venue}, vérifiez le canal officiel {channel} avant le départ pour les règles actuelles.',
+    'ja': '{venue}の最新ルールは出発前に公式チャネル「{channel}」でご確認ください。',
+    'ru': 'Для {venue} перед поездкой проверьте актуальные правила на официальном канале {channel}.',
+    'es': 'Para {venue}, consulta el canal oficial {channel} antes de viajar para ver las normas vigentes.',
+    'ko': '{venue}의 최신 운영 및 예매 규칙은 출발 전 공식 채널({channel})에서 확인해 주세요.',
+    'de': 'Prüfen Sie für {venue} vor Abreise den offiziellen Kanal {channel} für aktuelle Regeln.',
+})
+
+_BOOKING_STALE_GENERIC_LEAD_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '{venue}的放票与开放规则需在出发前通过官方渠道核实。',
+    'en': 'Check the official channel for {venue} before departure to confirm current rules.',
+    'fr': 'Vérifiez le canal officiel de {venue} avant le départ pour les règles en vigueur.',
+    'ja': '{venue}の最新ルールは出発前に公式チャネルでご確認ください。',
+    'ru': 'Проверьте официальный канал {venue} перед поездкой для актуальных правил.',
+    'es': 'Verifica el canal oficial de {venue} antes de salir para confirmar las normas actuales.',
+    'ko': '{venue}의 최신 규칙은 출발 전 공식 채널에서 확인해 주세요.',
+    'de': 'Prüfen Sie vor Abreise den offiziellen Kanal von {venue} für aktuelle Regeln.',
+})
+
+_PHARMACY_SAFE_FALLBACK_LEAD_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '在当地药店可直接出示外包装或向执业药师说明情况以核对适用药品。',
+    'en': 'At a local pharmacy, show your symptom notes or box labels directly to a licensed pharmacist.',
+    'fr': 'En pharmacie, présentez vos besoins directement à un pharmacien agréé.',
+    'ja': '薬局では薬剤師に症状や外箱表示を直接見せて確認してください。',
+    'ru': 'В аптеке покажите описание симптомов или упаковку напрямую лицензированному фармацевту.',
+    'es': 'En la farmacia, consulta directamente con un farmacéutico colegiado mostrando tus notas.',
+    'ko': '약국에서는 약사에게 증상이나 약품 포장을 직접 보여주고 확인하세요.',
+    'de': 'Zeigen Sie in der Apotheke Ihre Angaben direkt einer Apothekerin oder einem Apotheker.',
+})
+
+_ALLERGEN_LABELS_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
+    'allergy:peanut': MappingProxyType({'zh': '花生', 'en': 'Peanut', 'fr': 'Arachide', 'ja': 'ピーナッツ', 'ru': 'Арахис', 'es': 'Cacahuete', 'ko': '땅콩', 'de': 'Erdnuss'}),
+    'allergy:tree_nut': MappingProxyType({'zh': '坚果', 'en': 'Tree nuts', 'fr': 'Fruits à coque', 'ja': 'ナッツ類', 'ru': 'Орехи', 'es': 'Frutos secos', 'ko': '견과류', 'de': 'Schalenfrüchte'}),
+    'allergy:shellfish': MappingProxyType({'zh': '虾蟹贝类', 'en': 'Shellfish', 'fr': 'Crustacés et mollusques', 'ja': '甲殻類・貝類', 'ru': 'Моллюски и ракообразные', 'es': 'Mariscos', 'ko': '갑각류·조개류', 'de': 'Schalentiere'}),
+    'allergy:fish': MappingProxyType({'zh': '鱼类', 'en': 'Fish', 'fr': 'Poisson', 'ja': '魚類', 'ru': 'Рыба', 'es': 'Pescado', 'ko': '생선', 'de': 'Fisch'}),
+    'allergy:egg': MappingProxyType({'zh': '鸡蛋', 'en': 'Egg', 'fr': 'Œuf', 'ja': '卵', 'ru': 'Яйцо', 'es': 'Huevo', 'ko': '달걀', 'de': 'Ei'}),
+    'allergy:dairy': MappingProxyType({'zh': '乳制品', 'en': 'Dairy', 'fr': 'Produits laitiers', 'ja': '乳製品', 'ru': 'Молочные продукты', 'es': 'Lácteos', 'ko': '유제품', 'de': 'Milchprodukte'}),
+    'allergy:wheat': MappingProxyType({'zh': '小麦/麸质', 'en': 'Wheat / Gluten', 'fr': 'Blé / Gluten', 'ja': '小麦・グルテン', 'ru': 'Пшеница / Глютен', 'es': 'Trigo / Gluten', 'ko': '밀·글루텐', 'de': 'Weizen / Gluten'}),
+    'allergy:soy': MappingProxyType({'zh': '大豆', 'en': 'Soy', 'fr': 'Soja', 'ja': '大豆', 'ru': 'Соя', 'es': 'Soja', 'ko': '대두', 'de': 'Soja'}),
+    'allergy:sesame': MappingProxyType({'zh': '芝麻', 'en': 'Sesame', 'fr': 'Sésame', 'ja': 'ごま', 'ru': 'Кунжут', 'es': 'Sésamo', 'ko': '참깨', 'de': 'Sesam'}),
+})
+
+_SHOWCARD_MEANING_PREFIX_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
+    'taxi_driver': MappingProxyType({
+        'zh': '打车前往：{detail}', 'en': 'Taxi destination: {detail}', 'fr': 'Destination taxi : {detail}',
+        'ja': 'タクシー目的地：{detail}', 'ru': 'Поездка на такси: {detail}', 'es': 'Destino en taxi: {detail}',
+        'ko': '택시 목적지: {detail}', 'de': 'Taxiziel: {detail}',
+    }),
+    'allergy_safety': MappingProxyType({
+        'zh': '过敏原提示：{detail}', 'en': 'Allergy alert: {detail}', 'fr': 'Alerte allergie : {detail}',
+        'ja': 'アレルギー提示：{detail}', 'ru': 'Аллергия: {detail}', 'es': 'Alerta de alergia: {detail}',
+        'ko': '알레르기 안내: {detail}', 'de': 'Allergiehinweis: {detail}',
+    }),
+    'restaurant_order': MappingProxyType({
+        'zh': '餐厅点餐说明（给服务员看）', 'en': 'Restaurant dining note (show server)',
+        'fr': 'Note de commande au restaurant (à montrer)', 'ja': 'レストラン注文メモ（店員に提示）',
+        'ru': 'Заметка для ресторана (показать официанту)', 'es': 'Nota para el restaurante (mostrar)',
+        'ko': '식당 주문 안내 (직원에게 제시)', 'de': 'Restaurant-Hinweis (Personal zeigen)',
+    }),
+    'custom_phrase': MappingProxyType({
+        'zh': '中文大字出示卡（给当地工作人员看）', 'en': 'Chinese ShowCard (show local staff)',
+        'fr': 'Carte chinoise à montrer au personnel', 'ja': '現地スタッフ向け中国語提示カード',
+        'ru': 'Карточка на китайском для показа персоналу', 'es': 'Tarjeta en chino para mostrar al personal',
+        'ko': '현지 직원 제시용 중국어 카드', 'de': 'Chinesische Vorzeigekarte für Personal',
+    }),
+})
+
+_TRIP_DAY_PREFIX_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '第 {day} 天', 'en': 'Day {day}', 'fr': 'Jour {day}', 'ja': '{day}日目',
+    'ru': 'День {day}', 'es': 'Día {day}', 'ko': '{day}일차', 'de': 'Tag {day}',
+})
+
+_TRIP_ACTION_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
+    'add_stop': MappingProxyType({'zh': '新增行程点', 'en': 'Add stop', 'fr': 'Ajouter étape', 'ja': 'スポット追加', 'ru': 'Добавить место', 'es': 'Añadir parada', 'ko': '일정 추가', 'de': 'Stopp hinzufügen'}),
+    'move_stop': MappingProxyType({'zh': '调整顺序', 'en': 'Move stop', 'fr': 'Déplacer étape', 'ja': '予定移動', 'ru': 'Перенести место', 'es': 'Mover parada', 'ko': '일정 이동', 'de': 'Stopp verschieben'}),
+    'remove_stop': MappingProxyType({'zh': '移除行程点', 'en': 'Remove stop', 'fr': 'Retirer étape', 'ja': 'スポット削除', 'ru': 'Удалить место', 'es': 'Quitar parada', 'ko': '일정 삭제', 'de': 'Stopp entfernen'}),
+    'swap_day': MappingProxyType({'zh': '对调日期', 'en': 'Swap day', 'fr': 'Échanger jour', 'ja': '日程入替', 'ru': 'Поменять день', 'es': 'Cambiar día', 'ko': '날짜 변경', 'de': 'Tag tauschen'}),
+    'update_time': MappingProxyType({'zh': '调整时段', 'en': 'Update time', 'fr': 'Modifier horaire', 'ja': '時間帯変更', 'ru': 'Изменить время', 'es': 'Actualizar horario', 'ko': '시간 변경', 'de': 'Zeit anpassen'}),
+})
+
+_TRIP_SLOT_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
+    'morning': MappingProxyType({'zh': '上午', 'en': 'Morning', 'fr': 'Matin', 'ja': '午前', 'ru': 'Утро', 'es': 'Mañana', 'ko': '오전', 'de': 'Vormittag'}),
+    'afternoon': MappingProxyType({'zh': '下午', 'en': 'Afternoon', 'fr': 'Après-midi', 'ja': '午後', 'ru': 'День', 'es': 'Tarde', 'ko': '오후', 'de': 'Nachmittag'}),
+    'evening': MappingProxyType({'zh': '傍晚/夜间', 'en': 'Evening', 'fr': 'Soir', 'ja': '夜', 'ru': 'Вечер', 'es': 'Noche', 'ko': '저녁', 'de': 'Abend'}),
+    'flexible': MappingProxyType({'zh': '弹性时段', 'en': 'Flexible', 'fr': 'Flexible', 'ja': '調整可', 'ru': 'Гибко', 'es': 'Flexible', 'ko': '유연', 'de': 'Flexibel'}),
+})
+
+_MEDICAL_QUERY_8LANG_RE = re.compile(
+    r'(?i)(?:'
+    r'药店|药房|感冒药|退烧药|发烧|止痛药|布洛芬|阿莫西林|抗生素|医院|急诊|急救|肚子痛|腹泻|处方药|非处方|'
+    r'\b(?:pharmacy|drugstore|medicine|medication|otc|cold\s+med\w*|fever|ibuprofen|paracetamol|acetaminophen|'
+    r'aspirin|amoxicillin|antibiotic|hospital|clinic|emergency|ambulance|doctor|physician|prescription)\b|'
+    r'\b(?:pharmacie|m[eé]dicament|rhume|fi[eè]vre|urgences|h[oô]pital|m[eé]decin)\b|'
+    r'\b(?:apotheke|medikament|erk[aä]ltung|fieber|notfall|krankenhaus|arzt)\b|'
+    r'\b(?:farmacia|medicamento|resfriado|fiebre|urgencias|hospital|m[eé]dico)\b|'
+    r'薬局|風邪薬|解熱|発熱|病院|救急|処方薬|市販薬|'
+    r'약국|감기약|해열제|병원|응급실|처방약|'
+    r'аптек\w*|лекарств\w*|простуд\w*|температур\w*|больниц\w*|скорая|врач'
+    r')'
+)
+_ALLERGY_QUERY_8LANG_RE = re.compile(
+    r'(?i)(?:'
+    r'过敏|花生|坚果|海鲜|虾蟹|麸质|乳糖|'
+    r'\b(?:allerg\w*|peanut|tree\s*nut|shellfish|gluten|anaphylax\w*|epipen)\b|'
+    r'アレルギー|알레르기|аллерги\w*'
+    r')'
+)
+_HEALTH_RELEVANT_DOMAINS: frozenset[str] = frozenset((
+    'care-and-wellness',
+    'health-and-safety',
+    'medical',
+    'pharmacy',
+    'emergency',
+    'safety',
+))
+_STALE_TIME_WINDOW_RE = re.compile(
+    r'(?i)(?:'
+    r'\b\d{1,2}:\d{2}\b|'
+    r'\b\d{1,2}\s*(?:a\.m\.|p\.m\.|am|pm)\b|'
+    r'\b\d{1,3}\s+days?\s+(?:ahead|in\s+advance)\b|'
+    r'提前\s*\d{1,3}\s*(?:天|日)|每日\s*\d{1,2}[:：点时]\d{0,2}'
+    r')'
+)
+
+
+def _stable_card_hash(seed: str) -> str:
+    return hashlib.sha256(seed.encode('utf-8')).hexdigest()[:12]
+
+
+def build_safety_notice_card(
+    notices: Sequence[str],
+    *,
+    locale: str = 'en',
+    emergency_number: Literal['120', '999'] | None = None,
+) -> dict[str, object]:
+    """Build canonical RT-07 `safety_notice` visual card (aligned 1:1 with iOS LioCallLioTransport)."""
+    loc = normalize_voice_lens_locale(locale)
+    clean_notices = [
+        _strip_controls(n)
+        for n in notices
+        if isinstance(n, str) and _strip_controls(n)
+    ]
+    if not clean_notices:
+        clean_notices = [get_voice_medical_safety_declaration(loc, emergency_number=emergency_number or '120')]
+    card_id = f'safety_notice_{_stable_card_hash("|".join(clean_notices))}'
+    card: dict[str, object] = {
+        'id': card_id,
+        'block_kind': 'safety_notice',
+        'kind': 'safety_notice',
+        'title': _SAFETY_NOTICE_TITLE_I18N[loc],
+        'summary': clean_notices[0],
+        'notices': list(clean_notices),
+        'locale': loc,
+    }
+    if emergency_number in ('120', '999'):
+        card['emergency_number'] = emergency_number
+    return card
+
+
+def _format_weekday_localized(day: str, loc: str) -> str:
+    key = day.strip().lower()
+    table = _WEEKDAYS_I18N.get(key)
+    if table is not None:
+        return table.get(loc, table['en'])
+    return day.strip()
+
+
+def _format_booking_spoken_summary(
+    *,
+    venue_name: str,
+    requirement: str,
+    window_days: int | None,
+    release_time: str | None,
+    closed_days: Sequence[str],
+    open_on_public_holidays: bool | None,
+    official_only: bool,
+    official_channel_name: str,
+    is_stale: bool,
+    loc: str,
+) -> str:
+    """RT-26 + RT-04: Structured 8-language booking spoken generator with zero stale time leaks."""
+    clean_channel = _clean_spoken_fragment(official_channel_name)
+    if is_stale:
+        if clean_channel:
+            lead = _BOOKING_STALE_CHANNEL_LEAD_I18N[loc].format(venue=venue_name, channel=clean_channel)
+        else:
+            lead = _BOOKING_STALE_GENERIC_LEAD_I18N[loc].format(venue=venue_name)
+        tail = (
+            _BOOKING_SPECIAL_EXHIBITION_OFFICIAL_ONLY_I18N[loc]
+            if (official_only and requirement == 'not_required')
+            else (_OFFICIAL_ONLY_SPOKEN_NOTE_I18N[loc] if official_only else _STALE_RECHECK_SPOKEN_I18N[loc])
+        )
+        return sanitize_spoken_summary(lead, locale=loc, mandatory_safety_tail=tail)
+
+    req_norm = (requirement or 'required').strip().lower()
+    if req_norm == 'not_required':
+        s1_parts = [_BOOKING_NOT_REQUIRED_I18N[loc].format(venue=venue_name)]
+    elif req_norm == 'booking_or_on_site':
+        s1_parts = [_BOOKING_OR_ONSITE_I18N[loc].format(venue=venue_name)]
+        if isinstance(window_days, int) and window_days > 0:
+            s1_parts.append(_BOOKING_OPENS_AHEAD_I18N[loc].format(days=window_days))
+        if isinstance(release_time, str) and release_time.strip():
+            s1_parts.append(_BOOKING_RELEASE_TIME_I18N[loc].format(time=release_time.strip()))
+    else:
+        if isinstance(window_days, int) and window_days > 0:
+            if loc == 'zh':
+                s1_parts = [f'{venue_name}需提前 {window_days} 天实名预约']
+            else:
+                s1_parts = [
+                    _BOOKING_REQUIRED_GENERIC_I18N[loc].format(venue=venue_name),
+                    _BOOKING_OPENS_AHEAD_I18N[loc].format(days=window_days),
+                ]
+        else:
+            s1_parts = [_BOOKING_REQUIRED_GENERIC_I18N[loc].format(venue=venue_name)]
+        if isinstance(release_time, str) and release_time.strip():
+            s1_parts.append(_BOOKING_RELEASE_TIME_I18N[loc].format(time=release_time.strip()))
+
+    if closed_days:
+        loc_days = ('、' if loc in ('zh', 'ja') else ', ').join(_format_weekday_localized(d, loc) for d in closed_days)
+        closed_txt = _BOOKING_CLOSED_PREFIX_I18N[loc].format(days=loc_days)
+        if open_on_public_holidays is True:
+            holiday_txt = _BOOKING_OPEN_HOLIDAYS_I18N[loc]
+            closed_txt = f'{closed_txt}（{holiday_txt}）' if loc in ('zh', 'ja') else f'{closed_txt} ({holiday_txt})'
+        s1_parts.append(closed_txt)
+    elif open_on_public_holidays is True:
+        s1_parts.append(_BOOKING_OPEN_HOLIDAYS_I18N[loc])
+
+    clause_sep = '，' if loc in ('zh', 'ja') else '; '
+    end_punct = '。' if loc in ('zh', 'ja') else '.'
+    sentence1 = clause_sep.join(s1_parts) + end_punct
+
+    official_tail: str | None = None
+    if official_only:
+        official_tail = (
+            _BOOKING_SPECIAL_EXHIBITION_OFFICIAL_ONLY_I18N[loc]
+            if req_norm == 'not_required'
+            else _OFFICIAL_ONLY_SPOKEN_NOTE_I18N[loc]
+        )
+
+    return sanitize_spoken_summary(sentence1, locale=loc, mandatory_safety_tail=official_tail)
 
 
 # ---------------------------------------------------------------------------
@@ -586,27 +1002,69 @@ class CallLioToolBridge:
         entries = kb_res['entries']
         safety_notices = list(kb_res['safety_notices'])
 
+        # RT-05: 8-language medical/allergy detection + regional emergency number (Mainland 120 / HK-Macau 999)
+        emerg_number = resolve_voice_emergency_number(query, city=city if isinstance(city, str) else None)
+        is_medical = (
+            bool(kb_res.get('requires_nonclinical_disclaimer'))
+            or (OTC_NON_CLINICAL_WARNING_I18N[loc] in safety_notices)
+            or bool(_MEDICAL_QUERY_8LANG_RE.search(query))
+        )
+        is_allergen = (
+            bool(kb_res.get('requires_allergen_disclaimer'))
+            or (ALLERGEN_CROSS_CONTAMINATION_I18N[loc] in safety_notices)
+            or bool(_ALLERGY_QUERY_8LANG_RE.search(query))
+        )
+        medical_tail = get_voice_medical_safety_declaration(loc, emergency_number=emerg_number) if is_medical else None
+        allergen_tail = VOICE_ALLERGEN_SAFETY_DECLARATION_I18N[loc] if is_allergen else None
+
+        if is_medical:
+            if emerg_number == '999':
+                # P2-3: Filter conflicting mainland `120` notices on Hong Kong / Macau queries for single-number clarity
+                safety_notices = [
+                    n for n in safety_notices
+                    if not (isinstance(n, str) and '120' in n and '999' not in n)
+                ]
+            if medical_tail and medical_tail not in safety_notices:
+                safety_notices.append(medical_tail)
+            if emerg_number == '120' and OTC_NON_CLINICAL_WARNING_I18N[loc] not in safety_notices:
+                safety_notices.append(OTC_NON_CLINICAL_WARNING_I18N[loc])
+        if is_allergen and ALLERGEN_CROSS_CONTAMINATION_I18N[loc] not in safety_notices:
+            safety_notices.append(ALLERGEN_CROSS_CONTAMINATION_I18N[loc])
+
+        dedup_notices = tuple(dict.fromkeys(safety_notices))
+
         if not entries:
-            spoken = sanitize_spoken_summary(_NOT_FOUND_SPOKEN_I18N['kb'][loc], locale=loc)
+            mandatory_tail = medical_tail or allergen_tail
+            body = _PHARMACY_SAFE_FALLBACK_LEAD_I18N[loc] if is_medical else _NOT_FOUND_SPOKEN_I18N['kb'][loc]
+            spoken = sanitize_spoken_summary(body, locale=loc, mandatory_safety_tail=mandatory_tail)
+            fallback_blocks: tuple[dict[str, object], ...] = (
+                (build_safety_notice_card(dedup_notices, locale=loc, emergency_number=emerg_number if is_medical else None),)
+                if dedup_notices
+                else ()
+            )
             return CallLioToolResult(
                 call_id=call_id,
                 tool_name='search_kb_4676',
                 ok=True,
                 spoken_summary=spoken,
-                visual_blocks=(),
-                safety_notices=tuple(dict.fromkeys(safety_notices)),
+                visual_blocks=fallback_blocks,
+                safety_notices=dedup_notices,
             )
 
         is_zh = loc == 'zh'
         visual_blocks: list[dict[str, object]] = []
         for entry in entries:
+            eid = str(entry['entry_id'])
             visual_blocks.append({
+                'id': eid,
                 'block_kind': 'kb_knowledge_card',
-                'entry_id': entry['entry_id'],
+                'kind': 'kb_knowledge_card',
+                'entry_id': eid,
                 'domain': entry['domain'],
                 'title': entry['title'],
                 'summary': entry['summary'],
                 'actionable_steps': list(entry['actionable_steps']),
+                'source_label': entry['source_tier'],
                 'evidence_level': entry['evidence_level'],
                 'is_official': entry['is_official'],
                 'source_tier': entry['source_tier'],
@@ -618,31 +1076,69 @@ class CallLioToolBridge:
             })
 
         top = visual_blocks[0]
+        top_domain = str(top.get('domain') or '').strip().lower()
         top_title = str(top['title'])
         top_summary = str(top['summary'])
-        lead = f'{top_title}：{top_summary}' if is_zh else f'{top_title}: {top_summary}'
-        has_medical_notice = OTC_NON_CLINICAL_WARNING_I18N[loc] in safety_notices
-        has_allergen_notice = ALLERGEN_CROSS_CONTAMINATION_I18N[loc] in safety_notices
-        if has_medical_notice:
-            lead = f'{lead} {_SPOKEN_MEDICAL_CAUTION_I18N[loc]}'
-        elif has_allergen_notice:
-            lead = f'{lead} {ALLERGEN_CROSS_CONTAMINATION_I18N[loc]}'
-        try:
-            spoken = sanitize_spoken_summary(lead, locale=loc)
-        except (MedicalRedlineError, CallLioComplianceError):
-            fallback_msg = (
-                _SPOKEN_MEDICAL_CAUTION_I18N[loc]
-                if has_medical_notice
-                else _SPOKEN_FALLBACK_I18N[loc]
+        top_expired = bool(top.get('is_expired'))
+
+        # RT-05 root-cause guard: on medical/pharmacy queries, NEVER read an expired or off-domain top-1 hit!
+        if is_medical:
+            top_is_health_relevant = (
+                not top_expired
+                and (
+                    top_domain in _HEALTH_RELEVANT_DOMAINS
+                    or bool(_MEDICAL_QUERY_8LANG_RE.search(f'{top_title} {top_summary}'))
+                )
             )
-            spoken = sanitize_spoken_summary(fallback_msg, locale=loc)
+            safety_card = build_safety_notice_card(dedup_notices, locale=loc, emergency_number=emerg_number)
+            if not top_is_health_relevant:
+                lead = _PHARMACY_SAFE_FALLBACK_LEAD_I18N[loc]
+                # Keep relevant non-expired health cards if any, prefixed by the mandatory safety_notice card
+                relevant_cards = [
+                    b for b in visual_blocks
+                    if not b.get('is_expired')
+                    and (
+                        str(b.get('domain') or '').lower() in _HEALTH_RELEVANT_DOMAINS
+                        or bool(_MEDICAL_QUERY_8LANG_RE.search(f'{b.get("title", "")} {b.get("summary", "")}'))
+                    )
+                ]
+                visual_blocks = [safety_card, *relevant_cards]
+            else:
+                lead = f'{top_title}：{top_summary}' if is_zh else f'{top_title}: {top_summary}'
+                visual_blocks.append(safety_card)
+            try:
+                spoken = sanitize_spoken_summary(lead, locale=loc, mandatory_safety_tail=medical_tail)
+            except (MedicalRedlineError, CallLioComplianceError):
+                spoken = sanitize_spoken_summary(
+                    _PHARMACY_SAFE_FALLBACK_LEAD_I18N[loc],
+                    locale=loc,
+                    mandatory_safety_tail=medical_tail,
+                )
+        else:
+            if top_expired and _STALE_TIME_WINDOW_RE.search(top_summary):
+                lead = f'{top_title}。' if is_zh else f'{top_title}.'
+                mandatory_tail = allergen_tail or _STALE_RECHECK_SPOKEN_I18N[loc]
+            else:
+                lead = f'{top_title}：{top_summary}' if is_zh else f'{top_title}: {top_summary}'
+                mandatory_tail = allergen_tail
+            if is_allergen:
+                visual_blocks.append(build_safety_notice_card(dedup_notices, locale=loc))
+            try:
+                spoken = sanitize_spoken_summary(lead, locale=loc, mandatory_safety_tail=mandatory_tail)
+            except (MedicalRedlineError, CallLioComplianceError):
+                spoken = sanitize_spoken_summary(
+                    _SPOKEN_FALLBACK_I18N[loc],
+                    locale=loc,
+                    mandatory_safety_tail=mandatory_tail,
+                )
+
         return CallLioToolResult(
             call_id=call_id,
             tool_name='search_kb_4676',
             ok=True,
             spoken_summary=spoken,
             visual_blocks=tuple(visual_blocks),
-            safety_notices=tuple(dict.fromkeys(safety_notices)),
+            safety_notices=dedup_notices,
         )
 
     # --- Tool 2: lookup_place_125c ---
@@ -693,9 +1189,12 @@ class CallLioToolBridge:
         is_zh = loc == 'zh'
         visual_blocks: list[dict[str, object]] = []
         for p in matched_places[:raw_limit]:
+            pid = str(p['place_id'])
             visual_blocks.append({
+                'id': pid,
                 'block_kind': 'place_info_card',
-                'place_id': p['place_id'],
+                'kind': 'place_info_card',
+                'place_id': pid,
                 'city': p['city'],
                 'category': p['category'],
                 'name_zh': p['name_zh'],
@@ -768,27 +1267,45 @@ class CallLioToolBridge:
             raise CallLioComplianceError('adr0018_official_only_must_forbid_partner_links')
 
         is_stale = bool(rule_rec['recheck_required'])
-        is_zh = loc == 'zh'
         venue_name = str(rule_rec['venue_name'])
-        closed_days = list(rule_rec['closed_weekdays'])
-        window_days = rule_rec['window_days']
-        release_time = rule_rec['release_time']
+        requirement = str(rule_rec.get('requirement') or 'required')
+        rule_id = str(rule_rec['rule_id'])
+        official_channel_name = str(rule_rec.get('official_channel_name') or '')
+
+        # RT-04 + RT-26: When stale/recheck_required, NEVER leak old release_time, window_days,
+        # closed_weekdays, open_on_public_holidays, limits, or notes!
+        if is_stale:
+            window_days = None
+            release_time = None
+            closed_days: list[str] = []
+            open_on_public_holidays = None
+            limits_out: list[str] = []
+            notes_out: list[str] = []
+        else:
+            window_days = rule_rec['window_days']
+            release_time = rule_rec['release_time']
+            closed_days = list(rule_rec['closed_weekdays'])
+            open_on_public_holidays = rule_rec['open_on_public_holidays']
+            limits_out = list(rule_rec['limits'])
+            notes_out = list(rule_rec['notes'])
 
         card: dict[str, object] = {
+            'id': rule_id,
             'block_kind': 'booking_rule_card',
-            'rule_id': rule_rec['rule_id'],
+            'kind': 'booking_rule_card',
+            'rule_id': rule_id,
             'venue_name': venue_name,
             'title': venue_name,
             'city': rule_rec['city'],
-            'requirement': rule_rec['requirement'],
+            'requirement': requirement,
             'window_days': window_days,
             'release_time': release_time,
             'passport': rule_rec['passport'],
             'closed_weekdays': closed_days,
-            'open_on_public_holidays': rule_rec['open_on_public_holidays'],
-            'limits': list(rule_rec['limits']),
-            'notes': list(rule_rec['notes']),
-            'official_channel_name': rule_rec['official_channel_name'],
+            'open_on_public_holidays': open_on_public_holidays,
+            'limits': limits_out,
+            'notes': notes_out,
+            'official_channel_name': official_channel_name,
             'official_url': rule_rec['official_url'],
             'official_only': official_only,
             'partner_links': partner_links,
@@ -798,33 +1315,24 @@ class CallLioToolBridge:
             'checked_on': rule_rec['checked_on'],
         }
 
-        if is_stale:
-            lead = (
-                f'{venue_name}需要关注官方预约规则。{_STALE_RECHECK_SPOKEN_I18N[loc]}'
-                if is_zh
-                else f'Check the official booking card for {venue_name}. {_STALE_RECHECK_SPOKEN_I18N[loc]}'
-            )
-        else:
-            if is_zh:
-                parts = [f'{venue_name}需提前 {window_days} 天预约' if window_days else f'{venue_name}预约规则已查到']
-                if release_time:
-                    parts.append(f'每日 {release_time} 放票')
-                if closed_days:
-                    parts.append('逢周一闭馆' if 'monday' in closed_days else f'闭馆日：{", ".join(closed_days)}')
-                lead = '，'.join(parts) + '。'
-            else:
-                win_txt = f'opens {window_days} days ahead' if window_days else 'requires advance booking'
-                rel_txt = f' at {release_time}' if release_time else ''
-                close_txt = f' Closed on {", ".join(closed_days)}.' if closed_days else ''
-                lead = f'{venue_name} {win_txt}{rel_txt}.{close_txt}'
-        if official_only:
-            lead = f'{lead} {_OFFICIAL_ONLY_SPOKEN_NOTE_I18N[loc]}'
+        spoken = _format_booking_spoken_summary(
+            venue_name=venue_name,
+            requirement=requirement,
+            window_days=window_days if isinstance(window_days, int) else None,
+            release_time=release_time if isinstance(release_time, str) else None,
+            closed_days=closed_days,
+            open_on_public_holidays=open_on_public_holidays if isinstance(open_on_public_holidays, bool) else None,
+            official_only=official_only,
+            official_channel_name=official_channel_name,
+            is_stale=is_stale,
+            loc=loc,
+        )
 
         return CallLioToolResult(
             call_id=call_id,
             tool_name='lookup_booking_rule_49',
             ok=True,
-            spoken_summary=sanitize_spoken_summary(lead, locale=loc),
+            spoken_summary=spoken,
             visual_blocks=(card,),
         )
 
@@ -933,20 +1441,55 @@ class CallLioToolBridge:
         assert_no_forbidden_call_lio_copy(zh_large_text, context='call_lio.showcard_out')
         assert_no_call_lio_pii({'zh_large_text': zh_large_text}, context='call_lio.showcard_out')
 
+        category_map = {
+            'allergy_safety': 'allergy',
+            'taxi_driver': 'taxi',
+            'restaurant_order': 'dining',
+            'custom_phrase': 'general',
+        }
+        category = category_map.get(card_type, 'general')
+        if allergen_codes:
+            localized_allergens = ('、' if loc in ('zh', 'ja') else ', ').join(
+                _ALLERGEN_LABELS_I18N[c][loc] for c in allergen_codes if c in _ALLERGEN_LABELS_I18N
+            )
+            localized_meaning = _SHOWCARD_MEANING_PREFIX_I18N['allergy_safety'][loc].format(detail=localized_allergens)
+        elif card_type == 'taxi_driver':
+            dest_label = _strip_controls(args.get('destination_zh') or '') or address_zh_out or zh_large_text[:24]
+            localized_meaning = _SHOWCARD_MEANING_PREFIX_I18N['taxi_driver'][loc].format(detail=dest_label)
+        elif card_type == 'restaurant_order':
+            localized_meaning = _SHOWCARD_MEANING_PREFIX_I18N['restaurant_order'][loc]
+        else:
+            localized_meaning = _SHOWCARD_MEANING_PREFIX_I18N['custom_phrase'][loc]
+
+        pinyin_or_detail = address_zh_out or ''
+        card_id = f'showcard_{category}_{_stable_card_hash(f"{zh_large_text}|{pinyin_or_detail}|{localized_meaning}")}'
+        caution_note = ALLERGEN_CROSS_CONTAMINATION_I18N[loc] if allergen_codes else None
+
         card: dict[str, object] = {
+            'id': card_id,
             'block_kind': 'showcard',
+            'kind': 'showcard',
             'card_type': card_type,
-            'title': zh_large_text[:40],
+            'category': category,
+            'title': localized_meaning,
+            'chinese_main': zh_large_text,
             'zh_large_text': zh_large_text,
+            'pinyin_or_detail': pinyin_or_detail,
+            'localized_meaning': localized_meaning,
+            'caution_note': caution_note,
             'address_zh': address_zh_out,
             'allergen_codes': allergen_codes,
-            'allergen_warning': ALLERGEN_CROSS_CONTAMINATION_I18N[loc] if allergen_codes else None,
+            'allergen_warning': caution_note,
             'mandarin_read_aloud_supported': True,
             'flip_for_staff_supported': True,
             'non_clinical_safe': True,
         }
         spoken_key = 'allergy_safety' if (card_type == 'allergy_safety' or allergen_codes) else card_type
-        spoken = sanitize_spoken_summary(_SHOWCARD_SPOKEN_I18N[spoken_key][loc], locale=loc)
+        spoken = sanitize_spoken_summary(
+            _SHOWCARD_SPOKEN_I18N[spoken_key][loc],
+            locale=loc,
+            mandatory_safety_tail=VOICE_ALLERGEN_SAFETY_DECLARATION_I18N[loc] if allergen_codes else None,
+        )
         return CallLioToolResult(
             call_id=call_id,
             tool_name='build_showcard',
@@ -993,7 +1536,16 @@ class CallLioToolBridge:
             assert_no_forbidden_call_lio_copy(notes, context='call_lio.trip_draft_notes')
 
         draft_id = f'draft_{secrets.token_hex(12)}'
+        day_lbl = _TRIP_DAY_PREFIX_I18N[loc].format(day=day_index)
+        slot_lbl = _TRIP_SLOT_I18N[time_slot][loc]
+        action_lbl = _TRIP_ACTION_I18N[action][loc]
+        summary_str = f'{day_lbl} · {slot_lbl} · {title}'
+        changes_list = [f'{action_lbl} · {day_lbl} · {slot_lbl} · {title}']
+        if notes:
+            changes_list.append(notes)
+
         draft_record: dict[str, object] = {
+            'id': draft_id,
             'draft_id': draft_id,
             'status': 'pending_confirmation',
             'persisted_to_trip': False,
@@ -1002,6 +1554,8 @@ class CallLioToolBridge:
             'action': action,
             'day_index': day_index,
             'title': title,
+            'summary': summary_str,
+            'changes': changes_list,
             'place_id': place_id,
             'time_slot': time_slot,
             'notes': notes,
@@ -1009,6 +1563,7 @@ class CallLioToolBridge:
         }
         visual_card: dict[str, object] = {
             'block_kind': 'trip_draft_card',
+            'kind': 'trip_draft_card',
             **draft_record,
             'confirm_cta_label': _DRAFT_CONFIRM_CTA_I18N['confirm'][loc],
             'dismiss_cta_label': _DRAFT_CONFIRM_CTA_I18N['dismiss'][loc],
