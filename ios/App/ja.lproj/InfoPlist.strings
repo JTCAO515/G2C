@@ -1,5 +1,6 @@
 "NSLocationWhenInUseUsageDescription" = "Go2China はアプリ使用中に位置情報を利用し、タクシーの乗車地点設定、周辺スポット検索、「ここはどこ？」での中国語住所表示、名所付近での GPS 音声ガイド再生、旅程マップの現在地表示を行います。タクシー・周辺・「ここはどこ？」の利用時、位置情報は当サービスおよび地図・配車提供元（Amap、DiDi）に送信されます。";
 "NSMicrophoneUsageDescription" = "Go2China は音声翻訳や Lio への音声入力のためにマイクを使用します。";
+"NSSpeechRecognitionUsageDescription" = "Go2China はオフライン音声翻訳や Lio とのリアルタイム音声サポートのために、端末内の音声認識を使用します。";
 "NSCameraUsageDescription" = "Go2China は看板、メニュー、テキストを撮影して翻訳・解説するためにカメラを使用します。";
 "NSPhotoLibraryUsageDescription" = "Go2China は選択した写真からテキスト翻訳、メニュー読み取り、商品比較を行うために写真ライブラリへアクセスします。";
 "NSPhotoLibraryAddUsageDescription" = "Go2China は書き出しを選んだ旅行カードや旅のポストカードを写真ライブラリに保存します。";

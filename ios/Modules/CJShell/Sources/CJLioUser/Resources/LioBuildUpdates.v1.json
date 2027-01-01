@@ -1,7 +1,106 @@
 {
   "schema": 1,
-  "currentBuild": 111,
+  "currentBuild": 112,
   "releases": [
+    {
+      "build": 112,
+      "previousBuild": 111,
+      "sections": [
+        {
+          "id": "changes",
+          "title": {
+            "en": "New and improved",
+            "zh": "本版新增和修改"
+          },
+          "items": {
+            "zh": [
+              "112（内部测试组）补齐 8 语端侧语音识别权限说明（NSSpeechRecognitionUsageDescription），并全量包含黄金 20 城真 8 语离线 GPS 语音导览与 Tools 直达入口。",
+              "含 8 语北京百炼（Alibaba Cloud DashScope）透明显式 Opt-In 同意页（无旧第三方 AI 供应商字样）与完整 8 语线协议（含德语 de）。",
+              "问答卡片精确匹配 42 家官方独家景点、精确来源解链、无图地点准确导航，支持安全提示与司机卡同屏共存。",
+              "Call Lio 升级真双向 AEC 音轨与 5 类视觉卡（待香港联调签收后开放实测），语音钱包同步永不过期文案；保持 90/91 开关全开，仅支持 iPhone（TARGETED_DEVICE_FAMILY = 1）。"
+            ],
+            "en": [
+              "112 (internal testing group) adds 8-lang on-device speech recognition copy (NSSpeechRecognitionUsageDescription) and carries Golden 20-city 8-lang offline GPS Audio Guides with a Tools entry.",
+              "Includes the 8-lang DashScope Beijing Opt-In consent sheet (no legacy AI vendor copy) and full 8-lang wire parity including German (de).",
+              "Includes 42 official-exclusive venue answer cards, exact source links, imageless place navigation, and side-by-side safety + driver cards.",
+              "Upgrades Call Lio to full-duplex AEC + 5 visual cards (pending HK live-voice sign-off) with never-expiring voice pack copy; 90/91 flags on; iPhone-only (TARGETED_DEVICE_FAMILY = 1)."
+            ]
+          }
+        },
+        {
+          "id": "comparison",
+          "title": {
+            "en": "Changes since the previous build",
+            "zh": "与上一版的区别"
+          },
+          "items": {
+            "zh": [
+              "较 111 补齐 Info.plist 与全 8 语 InfoPlist.strings 端侧语音识别权限说明及打包防回归校验，功能面全量继承 111 黄金 20 城语音导览、北京百炼 Opt-In 与 Call Lio 双向 AEC。",
+              "TestFlight 保持 90/91 开关、商业化预览与 Trip Pass 全开，App Store v1.0 零改动；服务端真实扣款（CJ_COMMERCE_*）保持关闭。"
+            ],
+            "en": [
+              "Adds NSSpeechRecognitionUsageDescription across Info.plist & all 8 InfoPlist.strings with release-gate checks, carrying all 111 features (20-city guides, DashScope Opt-In & Call Lio AEC).",
+              "TestFlight keeps 90/91 flags, commerce previews & Trip Pass on with App Store v1.0 untouched; CJ_COMMERCE_* stays off."
+            ]
+          }
+        },
+        {
+          "id": "testing",
+          "title": {
+            "en": "Suggested checks",
+            "zh": "建议怎么测"
+          },
+          "items": {
+            "zh": [
+              "在 Tools 工具箱进入黄金 20 城离线 GPS 语音导览，测试多语播放、锁屏控制与断网离线续播。",
+              "首次提问或切 8 语（含德语 de）核验北京百炼透明显式 Opt-In 同意页，确认拒绝可撤回、同意后正常作答且全程无旧第三方 AI 供应商字样。",
+              "检索故宫/九寨沟等官方独家景点及无图地点，验证问答卡片精确投卡、来源链接跳转、导航与安全/司机卡共存。",
+              "在「我的 → Trip Pass」核对语音时长包永不过期文案与商业化预览无真实扣款（Call Lio 云端实时通话待香港联调签收后开放实测）。"
+            ],
+            "en": [
+              "Open Golden 20-city offline GPS Audio Guides from Tools and verify multilingual playback, Lock Screen controls, and offline resume.",
+              "Switch across all 8 languages (including German de) to verify the transparent DashScope Beijing Opt-In consent sheet (decline/accept flows, no legacy third-party AI vendor copy).",
+              "Ask about official-exclusive venues and imageless places to verify structured answer cards, exact source links, navigation, and safety + driver card coexistence.",
+              "Check never-expiring voice pack copy and zero-charge commerce previews in Me → Trip Pass (Call Lio cloud live voice opens after HK live-voice sign-off)."
+            ]
+          }
+        },
+        {
+          "id": "known",
+          "title": {
+            "en": "Known issues and checks to avoid",
+            "zh": "已知问题和暂不测试内容"
+          },
+          "items": {
+            "zh": [
+              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码、银行卡号或个人住址。",
+              "Call Lio 实时语音云端通道待香港实时语音联调签收后开放实测（未放量前走端侧降级）；商业化预览与语音时长包均为测试环境，无真实扣款。"
+            ],
+            "en": [
+              "Internal group only, not to external testers. Use test details and never enter real IDs, card numbers, or home addresses.",
+              "Call Lio cloud live-voice leg opens for live testing after HK live-voice sign-off (falls back on-device until enabled); commerce previews and voice packs operate in TestFlight test mode with zero real charges."
+            ]
+          }
+        },
+        {
+          "id": "service",
+          "title": {
+            "en": "Online service changes",
+            "zh": "在线服务变化"
+          },
+          "items": {
+            "zh": [
+              "香港内测服务同步上线 42 家官方独家景点精确校验、8 语线协议（含德语 de）与语音钱包永不过期规则，主模型保持阿里云北京百炼（DashScope）。",
+              "Call Lio 实时语音与 5 类视觉卡控制面已就绪，待香港实时语音联调签收后按内测灰度开放；全程无真实扣款，103 远程通道不对 112 开放。"
+            ],
+            "en": [
+              "HK beta enables 42 official-exclusive venue precision checks, full 8-lang wire parity (including German de), and never-expiring voice wallet rules on Alibaba Cloud DashScope (Beijing).",
+              "Call Lio realtime voice and 5-card control plane are ready and will open for internal beta after HK live-voice sign-off; no real charges, and build 103 remote channel is inactive in 112."
+            ]
+          }
+        }
+      ]
+    },
     {
       "build": 111,
       "previousBuild": 110,
@@ -96,105 +195,6 @@
             "en": [
               "HK beta enables 42 official-exclusive venue precision checks, full 8-lang wire parity (including German de), and never-expiring voice wallet rules on Alibaba Cloud DashScope (Beijing).",
               "Call Lio realtime voice and 5-card control plane are ready and will open for internal beta after HK live-voice sign-off; no real charges, and build 103 remote channel is inactive in 111."
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "build": 110,
-      "previousBuild": 109,
-      "sections": [
-        {
-          "id": "changes",
-          "title": {
-            "en": "New and improved",
-            "zh": "本版新增和修改"
-          },
-          "items": {
-            "zh": [
-              "110（内部测试组）知识库跃升：125 城 / 3,438 官方地点 / 4,676 域库条，上线 15 城（39 路线 / 336 站点）真 8 语 GPS 语音导览，韩俄多语检索 Recall@5 达 90.6%。",
-              "语音与实景升级：上线 Call Lio 实时语音三态交互（展开 / 迷你条 / 灵动岛）、语音导览内一键「问 Lio」打断续播、StoreKit 2 语音时长包，以及 Voice Lens 2.0 同传与 30fps Visual Live Lens。",
-              "智能与引擎升级：全量切换阿里云通义千问（DashScope Qwen）主模型，并随包集成 Proactive 2.0 主动出行提醒与 Live Pulse 实时出行卡片。",
-              "TestFlight 开启 90/91 客户端开关（新增 Voice Lens 2 / 实时语音 / Live Lens；退役聊天复核开关保持关；4 项商业化预览与 Trip Pass 全开），仅支持 iPhone（TARGETED_DEVICE_FAMILY = 1）。"
-            ],
-            "en": [
-              "110 (internal testing group) expands the KB to 125 cities / 3,438 official places / 4,676 domain entries, adds 15-city true 8-lang GPS audio guides (39 routes / 336 waypoints), and lifts Ko/Ru Recall@5 to 90.6%.",
-              "Adds Call Lio 3-stage realtime voice (full stage / capsule / Dynamic Island), Audio Guide 1-tap Ask Lio interrupt-and-resume, StoreKit 2 voice minute packs, Voice Lens 2.0, and 30fps Visual Live Lens.",
-              "Switches production AI to Alibaba Cloud DashScope Qwen and bundles Proactive 2.0 advisories and Live Pulse travel cards.",
-              "Enables 90/91 TestFlight flags (adding Voice Lens 2, Realtime Voice 2 & Visual Live Lens; retired chat-review stays off; all 4 commerce/Trip Pass flags stay on); iPhone-only (TARGETED_DEVICE_FAMILY = 1)."
-            ]
-          }
-        },
-        {
-          "id": "comparison",
-          "title": {
-            "en": "Changes since the previous build",
-            "zh": "与上一版的区别"
-          },
-          "items": {
-            "zh": [
-              "较 109 新增开启 3 项语音/实景开关（90/91，移除已退役聊天复核开关），带来 125 城知识库、15 城 GPS 语音导览、Call Lio 三态语音与语音时长包。",
-              "TestFlight 商业化预览与 Trip Pass 全开，App Store v1.0 独立配置零改动；服务端真实扣款（CJ_COMMERCE_*）保持关闭，Call Lio / Voice Lens 2 / Proactive 2.0 / Live Pulse 云端链路受服务端开关门控。"
-            ],
-            "en": [
-              "Up from 109 with 3 new Voice/Live Lens flags on (90/91; retired chat-review off), adding 125-city KB, 15-city GPS audio guides, Call Lio 3-stage voice, and voice packs.",
-              "TestFlight commerce previews & Trip Pass stay on with App Store v1.0 untouched; CJ_COMMERCE_* stays off, and Call Lio / Voice Lens 2 / Proactive 2.0 / Live Pulse cloud legs stay server-flag gated."
-            ]
-          }
-        },
-        {
-          "id": "testing",
-          "title": {
-            "en": "Suggested checks",
-            "zh": "建议怎么测"
-          },
-          "items": {
-            "zh": [
-              "在 15 城 GPS 语音导览点「问 Lio」测打断续播，在 Ask Lio 启动 Call Lio 检查展开 / 迷你条 / 灵动岛三态切换。",
-              "在「我的 → Trip Pass」核对 StoreKit 2 语音时长包，确认商业化预览与实体立减券均无真实扣款。",
-              "用韩语 / 俄语及其他语种提问热门景点与政策，核验通义千问主模型回答与 125 城知识库检索。",
-              "测 Voice Lens 2.0 端侧降级与 Visual Live Lens 隐私拦截（车牌/人脸/证件），确认登出后清零灵动岛。"
-            ],
-            "en": [
-              "Test 15-city GPS audio guides + Ask Lio interrupt-and-resume, and Call Lio full-stage, capsule & Dynamic Island states.",
-              "Verify StoreKit 2 voice minute packs in Me → Trip Pass and confirm commerce previews make zero real charges.",
-              "Ask in Korean, Russian & other locales to verify DashScope Qwen responses and 125-city KB retrieval.",
-              "Test Voice Lens 2.0 fallback & Visual Live Lens privacy blocks (plates/faces/IDs), and confirm sign-out clears Live Activities."
-            ]
-          }
-        },
-        {
-          "id": "known",
-          "title": {
-            "en": "Known issues and checks to avoid",
-            "zh": "已知问题和暂不测试内容"
-          },
-          "items": {
-            "zh": [
-              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码、银行卡号或个人住址。",
-              "Call Lio / Voice Lens 2 / Proactive 2.0 / Live Pulse 云端接口按香港内测灰度开关放量（未开时走端侧降级或隐藏）；商业化预览均为示例数据，无真实扣款。"
-            ],
-            "en": [
-              "Internal group only, not to external testers. Use test details and never enter real IDs, card numbers, or home addresses.",
-              "Cloud legs for Call Lio, Voice Lens 2, Proactive 2.0 & Live Pulse are gated by HK server flags (falling back on-device until enabled); commerce previews use synthetic data with charges off."
-            ]
-          }
-        },
-        {
-          "id": "service",
-          "title": {
-            "en": "Online service changes",
-            "zh": "在线服务变化"
-          },
-          "items": {
-            "zh": [
-              "香港内测主模型切换为阿里云通义千问（DashScope Qwen），上线 125 城 3,438 地点 / 4,676 域库条与韩俄多语 BM25F 索引（Recall@5 90.6%）。",
-              "Call Lio 实时语音、语音时长包记录以及 Proactive 2.0 / Live Pulse 云端提醒服务已就绪，将按内测节奏分阶段逐步开放，全程不产生真实扣款；103 远程通道不对 110 开放。"
-            ],
-            "en": [
-              "HK beta routes primary AI traffic to Alibaba Cloud DashScope Qwen with 125-city 3,438 places, 4,676 domains & Ko/Ru BM25F index (90.6% Recall@5).",
-              "Online support for Call Lio realtime voice, voice minute packs, Proactive 2.0, and Live Pulse is ready and rolls out in stages for internal beta with no real charges; build 103 remote channel is inactive in 110."
             ]
           }
         }

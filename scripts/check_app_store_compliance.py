@@ -1154,6 +1154,7 @@ def check_symbols_links_and_review_notes(root: Path) -> list[Violation]:
             'GB 45438-2025',
         ),
         'ios/App/Info.plist': (
+            '<key>NSSpeechRecognitionUsageDescription</key>',
             '<key>NSPhotoLibraryAddUsageDescription</key>',
             '<key>NSAlarmKitUsageDescription</key>',
             '<key>UIBackgroundModes</key>',

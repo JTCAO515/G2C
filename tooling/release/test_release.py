@@ -215,7 +215,8 @@ class CheckTests(unittest.TestCase):
             (app / 'Info.plist').write_bytes(plistlib.dumps(no_family))
             self.assertEqual(build_app.main(['check-app', str(app), '--all-flags']), 1)
 
-    def _run_verify_ipa_with_family(self, family):
+    def _run_verify_ipa_with_family(self, family, info_overrides=None, otool_output='MapKit.framework\nSpeech.framework',
+                                    nm_output='', kind='ipa'):
         release = self.manifest['release']
         flags = build_app.expected_flags(self.manifest)
         with tempfile.TemporaryDirectory() as tmp:
@@ -230,7 +231,10 @@ class CheckTests(unittest.TestCase):
             notes_path.write_bytes(notes_bytes)
             (export_dir / 'ExportOptions.plist').write_bytes(plistlib.dumps({'testFlightInternalTestingOnly': True}))
 
-            app_stage = tmp_path / 'stage' / 'Payload' / 'CJProbeApp.app'
+            if kind == 'archive':
+                app_stage = work / 'a.xcarchive' / 'Products' / 'Applications' / 'CJProbeApp.app'
+            else:
+                app_stage = tmp_path / 'stage' / 'Payload' / 'CJProbeApp.app'
             app_stage.mkdir(parents=True)
             info = {'CFBundleIdentifier': build_app.BUNDLE_ID,
                     'CFBundleShortVersionString': release['marketing_version'],
@@ -242,6 +246,7 @@ class CheckTests(unittest.TestCase):
                     'UILaunchScreen': {'UIImageName': build_app.launch_image(self.manifest)},
                     'ITSAppUsesNonExemptEncryption': False,
                     'NSMicrophoneUsageDescription': 'mic',
+                    'NSSpeechRecognitionUsageDescription': 'speech',
                     'NSCameraUsageDescription': 'cam',
                     'NSLocationWhenInUseUsageDescription': 'loc',
                     'NSPhotoLibraryUsageDescription': 'photos',
@@ -250,6 +255,12 @@ class CheckTests(unittest.TestCase):
                     **flags}
             if family is not None:
                 info['UIDeviceFamily'] = family
+            if info_overrides:
+                for key, val in info_overrides.items():
+                    if val is None:
+                        info.pop(key, None)
+                    else:
+                        info[key] = val
             (app_stage / 'Info.plist').write_bytes(plistlib.dumps(info))
             (app_stage / 'CJProbeApp').write_bytes(b'\0' + build_app.BETA_API + b'\0')
             (app_stage / Path(build_app.NOTES).name).write_bytes(notes_bytes)
@@ -266,11 +277,12 @@ class CheckTests(unittest.TestCase):
             (widget_stage / 'Info.plist').write_bytes(plistlib.dumps(widget_info))
             (widget_stage / 'G2CWidgets').write_bytes(b'\0widget\0')
 
-            ipa_path = export_dir / 'Go2China.ipa'
-            with zipfile.ZipFile(ipa_path, 'w') as zf:
-                for p in app_stage.rglob('*'):
-                    if p.is_file():
-                        zf.write(p, p.relative_to(tmp_path / 'stage'))
+            if kind == 'ipa':
+                ipa_path = export_dir / 'Go2China.ipa'
+                with zipfile.ZipFile(ipa_path, 'w') as zf:
+                    for p in app_stage.rglob('*'):
+                        if p.is_file():
+                            zf.write(p, p.relative_to(tmp_path / 'stage'))
 
             record = build_app.Record(tmp_path / 'record')
             record.save('state.json', {'sha': '0' * 40, 'work': str(work), 'archive': str(work / 'a.xcarchive'),
@@ -294,12 +306,12 @@ class CheckTests(unittest.TestCase):
                 return subprocess.CompletedProcess(cmd, 0, stdout='', stderr='')
 
             def fake_out(*argv, cwd=None):
-                return 'MapKit.framework' if argv[0] == 'otool' else ''
+                return otool_output if argv[0] == 'otool' else nm_output
 
             with mock.patch.object(build_app.subprocess, 'run', side_effect=fake_run), \
                  mock.patch.object(build_app, 'out', side_effect=fake_out):
-                build_app.verify('ipa', record)
-            return record.load('ipa-verification.json')
+                build_app.verify(kind, record)
+            return record.load(f'{kind}-verification.json')
 
     def test_verify_ipa_requires_iphone_only_device_family(self):
         verified = self._run_verify_ipa_with_family([1])
@@ -308,6 +320,25 @@ class CheckTests(unittest.TestCase):
         for wrong in ([1, 2], [2], None):
             with self.subTest(family=wrong), self.assertRaises(build_app.ReleaseError):
                 self._run_verify_ipa_with_family(wrong)
+
+    def test_verify_enforces_speech_and_required_usage_descriptions(self):
+        for kind in ('archive', 'ipa'):
+            verified = self._run_verify_ipa_with_family([1], kind=kind)
+            self.assertTrue(verified['speech_linked'])
+            self.assertTrue(verified['speech_usage'])
+            self.assertTrue(all(verified['usage_descriptions'].values()))
+            self.assertTrue(verified['usage_descriptions']['NSSpeechRecognitionUsageDescription'])
+            for bad_value in (None, '', '   '):
+                with self.subTest(kind=kind, speech=bad_value), self.assertRaises(build_app.ReleaseError) as ctx:
+                    self._run_verify_ipa_with_family(
+                        [1],
+                        info_overrides={'NSSpeechRecognitionUsageDescription': bad_value},
+                        kind=kind,
+                    )
+                self.assertIn('NSSpeechRecognitionUsageDescription', str(ctx.exception))
+            for key in build_app.REQUIRED_USAGE_KEYS:
+                with self.subTest(kind=kind, missing=key), self.assertRaises(build_app.ReleaseError):
+                    self._run_verify_ipa_with_family([1], info_overrides={key: None}, kind=kind)
 
     def test_inspect_embedded_extensions_enforces_parity_and_rejects_restricted_api(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -489,6 +520,8 @@ class AppStoreReleaseTests(unittest.TestCase):
                 lambda d: d.update(G2CVisualLiveLensEnabled='YES'),
                 lambda d: d.pop('NSPhotoLibraryAddUsageDescription'),
                 lambda d: d.pop('NSAlarmKitUsageDescription'),
+                lambda d: d.pop('NSSpeechRecognitionUsageDescription'),
+                lambda d: d.update(NSSpeechRecognitionUsageDescription='   '),
             ):
                 bad = dict(info)
                 mutate(bad)
