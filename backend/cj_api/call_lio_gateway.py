@@ -396,6 +396,8 @@ class CallLioSession:
     media_ready_at_utc: datetime | None = None
     last_heartbeat_utc: datetime | None = None
     upstream_paused_acked: bool = False
+    active_tool_calls: int = 0
+    pre_tool_state: CallLioSessionState | None = None
     lease_epoch: int = 1
     audio_guide_context: CallLioAudioGuideContext | None = None
     active_seconds_dec: Decimal = Decimal('0')
@@ -455,7 +457,13 @@ class CallLioSession:
         return self.active_seconds_int + self.standby_seconds_int + self.paused_seconds_int
 
     def to_durable_gateway_state(self) -> dict[str, Any]:
-        """Serialize zero-PII control-plane billing/state cursors for cross-process / HUP hydration."""
+        """Serialize zero-PII control-plane billing/state cursors for cross-process / HUP hydration.
+
+        P1-2: Never serialize process-local `time.monotonic()` values! Cross-process hydration
+        re-anchors monotonic clocks strictly from durable UTC timestamps (`started_at`,
+        `media_ready_at`, `last_heartbeat_at`, `last_tick_at_utc`).
+        """
+        last_tick_utc = self.last_heartbeat_utc or self.media_ready_at_utc or self.started_at_utc
         return {
             'state': self.state,
             'scope_hash': self.scope_hash,
@@ -470,9 +478,7 @@ class CallLioSession:
             'session_cap_micro_usd': self.session_cap_micro_usd,
             'max_session_seconds': self.max_session_seconds,
             'max_wall_clock_seconds': self.max_wall_clock_seconds,
-            'started_at_mono': self.started_at_mono,
-            'last_tick_mono': self.last_tick_mono,
-            'media_ready_at_mono': self.media_ready_at_mono,
+            'last_tick_at_utc': last_tick_utc.isoformat(),
             'upstream_paused_acked': self.upstream_paused_acked,
             'active_seconds_dec': str(self.active_seconds_dec),
             'standby_seconds_dec': str(self.standby_seconds_dec),
@@ -776,19 +782,29 @@ class CallLioGateway:
         pricing_reg: VoicePricingRegion = (
             rec.pricing_region if rec.pricing_region in ('cn-beijing', 'ap-southeast-1') else 'cn-beijing'
         )
+        # P1-2: Strictly anchor monotonic clocks from durable UTC timestamps relative to THIS process's
+        # (now_mono, now_utc) — NEVER reuse another process's raw `time.monotonic()` value!
         elapsed_since_start = max(0.0, (now_utc - rec.started_at).total_seconds())
-        started_mono = float(gw['started_at_mono']) if 'started_at_mono' in gw else (now_mono - elapsed_since_start)
-        if 'last_tick_mono' in gw:
-            last_tick_mono = float(gw['last_tick_mono'])
-        elif rec.last_heartbeat_at is not None:
-            last_tick_mono = now_mono - max(0.0, (now_utc - rec.last_heartbeat_at).total_seconds())
-        else:
-            last_tick_mono = started_mono
+        started_mono = now_mono - elapsed_since_start
+
         media_ready_mono: float | None = None
-        if gw.get('media_ready_at_mono') is not None:
-            media_ready_mono = float(gw['media_ready_at_mono'])
-        elif rec.media_ready_at is not None:
+        if rec.media_ready_at is not None:
             media_ready_mono = now_mono - max(0.0, (now_utc - rec.media_ready_at).total_seconds())
+
+        last_tick_utc: datetime | None = rec.last_heartbeat_at
+        raw_tick_iso = gw.get('last_tick_at_utc')
+        if isinstance(raw_tick_iso, str) and raw_tick_iso.strip():
+            try:
+                parsed_tick = datetime.fromisoformat(raw_tick_iso.strip())
+                if parsed_tick.tzinfo is not None:
+                    parsed_tick = parsed_tick.astimezone(timezone.utc)
+                    if last_tick_utc is None or parsed_tick > last_tick_utc:
+                        last_tick_utc = parsed_tick
+            except ValueError:
+                pass
+        if last_tick_utc is None:
+            last_tick_utc = rec.media_ready_at or rec.started_at
+        last_tick_mono = now_mono - max(0.0, (now_utc - last_tick_utc).total_seconds())
 
         raw_state = gw.get('state')
         if rec.status != 'active':
@@ -1099,10 +1115,12 @@ class CallLioGateway:
         billable_dt = raw_dt
         if (
             enforce_heartbeat_timeout
-            and session.state in ('ACTIVE', 'STANDBY_HALF_PRICE')
+            and session.state in ('ACTIVE', 'STANDBY_HALF_PRICE', 'PAUSED_RECONNECTING', 'PAUSED_TOOL_WAIT')
             and raw_dt >= self._zombie_timeout_seconds
         ):
-            # RT-09 HARD CAP: never bill beyond zombie_heartbeat_timeout_seconds (90s) on missing heartbeat!
+            # P0-3 + RT-09 HARD CAP: ALL post-media_ready states (including PAUSED_RECONNECTING /
+            # PAUSED_TOOL_WAIT) are strictly capped at zombie_heartbeat_timeout_seconds (90s) on
+            # missing heartbeat! Overrun is recorded for platform reconciliation, NEVER billed to user.
             zombie_hit = True
             billable_dt = self._zombie_timeout_seconds
             overrun_sec = int(math.ceil(max(0.0, raw_dt - billable_dt)))
@@ -1141,15 +1159,21 @@ class CallLioGateway:
 
         return forced_end_reason, standby_entered, elapsed, reconnect_overflow
 
-    def _reap_zombies_locked(self, now_mono: float) -> list[str]:
-        """Settle & release expired, zombie, or cap-breached sessions across local & shared store (RT-09)."""
+    def _reap_zombies_locked(
+        self,
+        now_mono: float,
+        *,
+        account_id: str | None = None,
+    ) -> list[str]:
+        """Settle & release expired, zombie, or cap-breached sessions across local & shared store (RT-09 & P1-3)."""
         now_utc = self._utc()
         for acct, (_, started) in list(self._in_flight_starts.items()):
             if (now_mono - started) >= CALL_LIO_IN_FLIGHT_START_TIMEOUT_SECONDS:
                 self._in_flight_starts.pop(acct, None)
 
-        # Hydrate any active sessions in shared store not yet in local memory (multi-process / HUP recovery)
-        for rec in self.wallet.list_active_sessions():
+        # Hydrate active sessions from shared store: when `account_id` is given, this runs under
+        # `connect_scoped(account_id)` so PG17 FORCE RLS returns the caller's orphaned zombie session!
+        for rec in self.wallet.list_active_sessions(account_id=account_id):
             if rec.session_id not in self._sessions:
                 self._sessions[rec.session_id] = self._hydrate_from_wallet_record(
                     rec,
@@ -1160,6 +1184,8 @@ class CallLioGateway:
         reaped: list[str] = []
         for sid, session in list(self._sessions.items()):
             if session.state == 'ENDED':
+                continue
+            if account_id is not None and session.account_id != account_id:
                 continue
             wall_elapsed = max(0.0, now_mono - session.started_at_mono)
             since_tick = max(0.0, now_mono - session.last_tick_mono)
@@ -1200,10 +1226,10 @@ class CallLioGateway:
                 reaped.append(sid)
         return reaped
 
-    def reap_zombie_sessions(self) -> list[str]:
+    def reap_zombie_sessions(self, *, account_id: str | None = None) -> list[str]:
         """Public trigger to reap zombie/expired/capped sessions and disconnect upstream."""
         with self._lock:
-            return self._reap_zombies_locked(float(self._mono()))
+            return self._reap_zombies_locked(float(self._mono()), account_id=account_id)
 
     def _mint_track1_with_skip(
         self,
@@ -1390,15 +1416,26 @@ class CallLioGateway:
         # Gate 2: Local in-flight guard + PG17/VoiceWalletPort authoritative single-active session lease (RT-08 & RT-33)!
         in_flight_token = f'inflight_{secrets.token_hex(8)}'
         with self._lock:
-            self._reap_zombies_locked(now_mono)
+            self._reap_zombies_locked(now_mono, account_id=clean_account)
             if clean_account in self._in_flight_starts:
                 raise CallLioConcurrencyError('call_lio_start_in_flight')
             existing_id = self._active_by_account.get(clean_account)
             if existing_id is not None:
                 existing = self._sessions.get(existing_id)
                 if existing is not None and existing.state != 'ENDED':
-                    raise CallLioConcurrencyError('active_call_lio_session_exists')
-                self._active_by_account.pop(clean_account, None)
+                    # RT-33 multi-worker sync: another worker may have already settled/ended this session in PG17!
+                    remote_rec = self.wallet.get_session(clean_account, existing_id)
+                    if remote_rec is not None and remote_rec.status != 'active':
+                        existing.state = 'ENDED'
+                        existing.end_reason = remote_rec.end_reason
+                        stale_lease = existing.key_lease
+                        existing.key_lease = None
+                        self._release_lease(stale_lease)
+                        self._active_by_account.pop(clean_account, None)
+                    else:
+                        raise CallLioConcurrencyError('active_call_lio_session_exists')
+                else:
+                    self._active_by_account.pop(clean_account, None)
             self._in_flight_starts[clean_account] = (in_flight_token, now_mono)
 
         auth_session_id: str | None = None
@@ -1424,6 +1461,25 @@ class CallLioGateway:
                 max_session_seconds_override=min(budget_gate.remaining_daily_seconds, CALL_LIO_DEFAULT_MAX_SESSION_SECONDS),
                 now=now_utc,
             )
+            if not auth.allowed and auth.reason in ('concurrent_session_active', 'trial_concurrent_session_active'):
+                # P1-3: Under PG17 FORCE RLS (`connect_scoped`), run an explicit scoped per-account zombie
+                # sweep ONCE before rejecting 409 so a crashed worker's orphaned session never permanently
+                # locks out the traveler!
+                with self._lock:
+                    reaped_for_acct = self._reap_zombies_locked(float(self._mono()), account_id=clean_account)
+                if reaped_for_acct:
+                    auth = self.wallet.authorize_call_session(
+                        clean_account,
+                        track=initial_wallet_track,
+                        auto_grant_free_trial=self._auto_grant_free_trial,
+                        session_cap_micro_usd=session_cap,
+                        pricing_region=pricing_region,
+                        max_session_seconds_override=min(
+                            budget_gate.remaining_daily_seconds,
+                            CALL_LIO_DEFAULT_MAX_SESSION_SECONDS,
+                        ),
+                        now=self._utc(),
+                    )
             if not auth.allowed:
                 if auth.reason in ('concurrent_session_active', 'trial_concurrent_session_active'):
                     raise CallLioConcurrencyError('active_call_lio_session_exists')
@@ -2090,12 +2146,14 @@ class CallLioGateway:
                 self._finalize_session_locked(session, end_reason='wall_clock_limit_reached', now_mono=now_mono)
                 raise CallLioStateError('cannot_invoke_tool_on_ended_session')
 
-            # RT-34: Settle OLD state up to tool_start BEFORE entering PAUSED_TOOL_WAIT!
+            # RT-34 + P2-4: Settle OLD state up to tool_start BEFORE entering PAUSED_TOOL_WAIT,
+            # and track concurrent tool-call refcount so overlapping tools never exit pause prematurely!
             forced_reason, _, _, _ = self._settle_elapsed_until_locked(
                 session,
                 now_mono,
                 enforce_heartbeat_timeout=True,
             )
+            session.last_heartbeat_utc = now_utc
             if forced_reason is not None:
                 self._notify_upstream_disconnect(session.session_id, forced_reason)
                 self._finalize_session_locked(
@@ -2106,9 +2164,11 @@ class CallLioGateway:
                 )
                 raise CallLioStateError('cannot_invoke_tool_on_ended_session')
 
-            prior_state = session.state
-            session.current_tool_paused_dec = Decimal('0')
-            session.state = 'PAUSED_TOOL_WAIT'
+            if session.active_tool_calls == 0:
+                session.pre_tool_state = session.state
+                session.current_tool_paused_dec = Decimal('0')
+                session.state = 'PAUSED_TOOL_WAIT'
+            session.active_tool_calls += 1
             self._persist_session_state_locked(session, now_utc=now_utc)
             loc = session.locale
 
@@ -2122,23 +2182,30 @@ class CallLioGateway:
         finally:
             with self._lock:
                 session = self._sessions.get(session_id)
-                if session is not None and session.state == 'PAUSED_TOOL_WAIT':
-                    tool_end_mono = float(self._mono())
-                    tool_end_utc = self._utc()
-                    # RT-34: Settle ONLY the unsettled remainder [last_tick_mono, tool_end_mono]
-                    # under PAUSED_TOOL_WAIT — NEVER shift last_tick_mono into the future!
-                    self._settle_elapsed_until_locked(
-                        session,
-                        tool_end_mono,
-                        enforce_heartbeat_timeout=False,
-                    )
-                    session.current_tool_paused_dec = Decimal('0')
-                    if prior_state == 'AWAITING_MEDIA' or session.media_ready_at_mono is None:
-                        session.state = 'AWAITING_MEDIA'
-                    else:
-                        session.state = 'ACTIVE'
-                    session.continuous_silence_dec = Decimal('0')
-                    self._persist_session_state_locked(session, now_utc=tool_end_utc)
+                if session is not None:
+                    session.active_tool_calls = max(0, session.active_tool_calls - 1)
+                    if session.state == 'PAUSED_TOOL_WAIT' and session.active_tool_calls == 0:
+                        tool_end_mono = float(self._mono())
+                        tool_end_utc = self._utc()
+                        # RT-34: Settle ONLY the unsettled remainder [last_tick_mono, tool_end_mono]
+                        # under PAUSED_TOOL_WAIT — NEVER shift last_tick_mono into the future!
+                        self._settle_elapsed_until_locked(
+                            session,
+                            tool_end_mono,
+                            enforce_heartbeat_timeout=False,
+                        )
+                        session.last_heartbeat_utc = tool_end_utc
+                        session.current_tool_paused_dec = Decimal('0')
+                        prior_state = session.pre_tool_state
+                        session.pre_tool_state = None
+                        if prior_state == 'AWAITING_MEDIA' or session.media_ready_at_mono is None:
+                            session.state = 'AWAITING_MEDIA'
+                        else:
+                            session.state = 'ACTIVE'
+                        # P2-4: Reset upstream_paused_acked when returning to ACTIVE!
+                        session.upstream_paused_acked = False
+                        session.continuous_silence_dec = Decimal('0')
+                        self._persist_session_state_locked(session, now_utc=tool_end_utc)
 
         with self._lock:
             session = self._get_owned_session_locked(session_id, account_id)

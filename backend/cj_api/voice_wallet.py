@@ -735,6 +735,9 @@ class VoiceWalletPort(Protocol):
         entitlement_id: str,
         expires_at: datetime,
         apple_transaction_id: str | None = None,
+        environment: str = 'Production',
+        bundle_id: str = DEFAULT_APPLE_BUNDLE_ID,
+        catalog: ProductCatalogRegistry | None = None,
         now: datetime | None = None,
     ) -> tuple[VoiceWalletSnapshot, VoiceLedgerEntry, bool]: ...
 
@@ -743,6 +746,7 @@ class VoiceWalletPort(Protocol):
         *,
         account_id: str,
         verified_tx: VerifiedAppleTransaction,
+        catalog: ProductCatalogRegistry | None = None,
         now: datetime | None = None,
     ) -> tuple[VoiceWalletSnapshot, VoiceLedgerEntry | None, bool]: ...
 
@@ -966,6 +970,7 @@ class InMemoryVoiceWalletService:
             lots=self._account_lots_locked(account_id),
             updated_at=w.updated_at,
             now=now,
+            free_expires_at=w.free_expires_at,
         )
 
     def _append_ledger_locked(self, entry: VoiceLedgerEntry) -> None:
@@ -1010,6 +1015,7 @@ class InMemoryVoiceWalletService:
                 lots=self._account_lots_locked(clean_acc),
                 updated_at=w.updated_at,
                 now=stamp,
+                free_expires_at=w.free_expires_at,
             )
 
     def ensure_free_trial(
@@ -1324,6 +1330,7 @@ class InMemoryVoiceWalletService:
                 lots=self._account_lots_locked(clean_acc),
                 updated_at=stamp,
                 now=stamp,
+                free_expires_at=wallet.free_expires_at,
             )
             entry = VoiceLedgerEntry(
                 ledger_id=generate_safe_opaque_id('vl', 16),
@@ -1391,11 +1398,15 @@ class InMemoryVoiceWalletService:
         entitlement_id: str,
         expires_at: datetime,
         apple_transaction_id: str | None = None,
+        environment: str = 'Production',
+        bundle_id: str = DEFAULT_APPLE_BUNDLE_ID,
+        catalog: ProductCatalogRegistry | None = None,
         now: datetime | None = None,
     ) -> tuple[VoiceWalletSnapshot, VoiceLedgerEntry, bool]:
         clean_acc = _validate_account_id(account_id)
         clean_sku = (sku_id or '').strip()
-        minutes = self._catalog.trip_pass_voice_minutes(clean_sku)
+        active_catalog = catalog if catalog is not None else self._catalog
+        minutes = active_catalog.trip_pass_voice_minutes(clean_sku)
         if minutes is None:
             minutes = TRIP_PASS_VOICE_MINUTES.get(clean_sku)
         if minutes is None:
@@ -1404,9 +1415,20 @@ class InMemoryVoiceWalletService:
         exp_utc = _require_aware_utc(expires_at, 'expires_at')
         stamp = _utc_now() if now is None else _require_aware_utc(now, 'now')
         clean_tx = _validate_apple_tx_id(apple_transaction_id) if apple_transaction_id else None
+        clean_env = (environment or 'Production').strip() or 'Production'
+        clean_bundle = (bundle_id or DEFAULT_APPLE_BUNDLE_ID).strip() or DEFAULT_APPLE_BUNDLE_ID
         idem = f'trip_pass_grant:{entitlement_id}'
 
         with self._lock:
+            if clean_tx is not None:
+                tx_state = self._apple_tx_states.get((clean_env, clean_bundle, clean_tx))
+                if tx_state is not None:
+                    owner = tx_state.get('account_id')
+                    if owner is not None and owner != clean_acc:
+                        raise VoiceWalletConflictError('apple_transaction_id belongs to another account')
+                    if tx_state.get('state') == 'revoked':
+                        raise VoiceWalletConflictError('apple_transaction_id is revoked/tombstoned')
+
             existing_lid = self._ledger_by_idem.get(idem)
             if existing_lid is None and clean_tx is not None:
                 existing_lid = self._grant_by_apple_tx.get(clean_tx)
@@ -1445,6 +1467,7 @@ class InMemoryVoiceWalletService:
                 lots=self._account_lots_locked(clean_acc),
                 updated_at=stamp,
                 now=stamp,
+                free_expires_at=wallet.free_expires_at,
             )
             entry = VoiceLedgerEntry(
                 ledger_id=ledger_id,
@@ -1463,6 +1486,16 @@ class InMemoryVoiceWalletService:
                 expires_at=exp_utc,
                 created_at=stamp,
             )
+            if clean_tx is not None:
+                self._apple_tx_states.setdefault(
+                    (clean_env, clean_bundle, clean_tx),
+                    {
+                        'state': 'granted',
+                        'account_id': clean_acc,
+                        'product_id': clean_sku,
+                        'revoked_at': None,
+                    },
+                )
             self._wallets[clean_acc] = next_w
             self._append_ledger_locked(entry)
             return next_w, entry, True
@@ -1574,11 +1607,15 @@ class InMemoryVoiceWalletService:
                 )
                 return w_rev, rev_entry, rev_created
 
-            # RT-35: Check authoritative state tombstone BEFORE granting!
+            # RT-35 + P0-1: Check authoritative state & cross-account ownership BEFORE granting!
             existing_state = self._apple_tx_states.get(tx_key)
-            if existing_state is not None and existing_state.get('state') == 'revoked':
-                # Late/stale un-revoked purchase JWS arrived AFTER refund tombstone -> strictly refuse credit!
-                return self._get_or_init_locked(clean_acc, stamp), None, False
+            if existing_state is not None:
+                owner = existing_state.get('account_id')
+                if owner is not None and owner != clean_acc:
+                    raise VoiceWalletConflictError('apple_transaction_id already claimed or revoked by another account')
+                if existing_state.get('state') == 'revoked':
+                    # Late/stale un-revoked purchase JWS arrived AFTER refund tombstone -> strictly refuse credit!
+                    return self._get_or_init_locked(clean_acc, stamp), None, False
 
             existing_lid = self._grant_by_apple_tx.get(clean_tx) or self._ledger_by_idem.get(idem)
             if existing_lid is not None:
@@ -2178,6 +2215,7 @@ class PostgresVoiceWalletService:
                     free_trial_granted_at=raw.free_trial_granted_at,
                     updated_at=raw.updated_at,
                     now=stamp,
+                    free_expires_at=raw.free_expires_at,
                 )
 
     def _ensure_free_trial_with_cursor(
@@ -2577,6 +2615,7 @@ class PostgresVoiceWalletService:
                     free_trial_granted_at=wallet.free_trial_granted_at,
                     updated_at=stamp,
                     now=stamp,
+                    free_expires_at=wallet.free_expires_at,
                 )
                 candidate = VoiceLedgerEntry(
                     ledger_id=generate_safe_opaque_id('vl', 16),
@@ -2654,11 +2693,15 @@ class PostgresVoiceWalletService:
         entitlement_id: str,
         expires_at: datetime,
         apple_transaction_id: str | None = None,
+        environment: str = 'Production',
+        bundle_id: str = DEFAULT_APPLE_BUNDLE_ID,
+        catalog: ProductCatalogRegistry | None = None,
         now: datetime | None = None,
     ) -> tuple[VoiceWalletSnapshot, VoiceLedgerEntry, bool]:
         clean_acc = _validate_account_id(account_id)
         clean_sku = (sku_id or '').strip()
-        minutes = self._catalog.trip_pass_voice_minutes(clean_sku)
+        active_catalog = catalog if catalog is not None else self._catalog
+        minutes = active_catalog.trip_pass_voice_minutes(clean_sku)
         if minutes is None:
             minutes = TRIP_PASS_VOICE_MINUTES.get(clean_sku)
         if minutes is None:
@@ -2667,11 +2710,43 @@ class PostgresVoiceWalletService:
         exp_utc = _require_aware_utc(expires_at, 'expires_at')
         stamp = _utc_now() if now is None else _require_aware_utc(now, 'now')
         clean_tx = _validate_apple_tx_id(apple_transaction_id) if apple_transaction_id else None
+        clean_env = (environment or 'Production').strip() or 'Production'
+        clean_bundle = (bundle_id or DEFAULT_APPLE_BUNDLE_ID).strip() or DEFAULT_APPLE_BUNDLE_ID
         idem = f'trip_pass_grant:{entitlement_id}'
 
         with self._connection(clean_acc) as conn:
             with conn.cursor() as cur:
                 wallet = self._lock_or_create_wallet(cur, clean_acc, stamp)
+
+                # P0-2 + RT-35: When linked to an Apple transaction, strictly verify authoritative state
+                # (blocks revoked tombstones AND RLS-hidden cross-account claims!).
+                if clean_tx is not None:
+                    cur.execute(
+                        'INSERT INTO public.cj_apple_transaction_states ('
+                        'environment, bundle_id, apple_transaction_id, account_id, product_id, '
+                        "entitlement_kind, state, revoked_at, revocation_reason, created_at, updated_at"
+                        ") VALUES (%s, %s, %s, %s, %s, 'trip_pass', 'granted', NULL, NULL, %s, %s) "
+                        'ON CONFLICT (environment, bundle_id, apple_transaction_id) DO NOTHING '
+                        'RETURNING state, account_id',
+                        (clean_env, clean_bundle, clean_tx, clean_acc, clean_sku, stamp, stamp),
+                    )
+                    claimed_tx = cur.fetchone()
+                    if claimed_tx is None:
+                        cur.execute(
+                            'SELECT state, account_id FROM public.cj_apple_transaction_states '
+                            'WHERE environment = %s AND bundle_id = %s AND apple_transaction_id = %s FOR UPDATE',
+                            (clean_env, clean_bundle, clean_tx),
+                        )
+                        visible_tx = cur.fetchone()
+                        if visible_tx is None:
+                            raise VoiceWalletConflictError(
+                                'apple_transaction_id already claimed or revoked by another account'
+                            )
+                        if visible_tx[1] is not None and visible_tx[1] != clean_acc:
+                            raise VoiceWalletConflictError('apple_transaction_id belongs to another account')
+                        if visible_tx[0] == 'revoked':
+                            raise VoiceWalletConflictError('apple_transaction_id is revoked/tombstoned')
+
                 if clean_tx is not None:
                     cur.execute(
                         f'SELECT {_LEDGER_SELECT_COLS} FROM public.cj_voice_ledger '
@@ -2735,6 +2810,7 @@ class PostgresVoiceWalletService:
                     free_trial_granted_at=wallet.free_trial_granted_at,
                     updated_at=stamp,
                     now=stamp,
+                    free_expires_at=wallet.free_expires_at,
                 )
                 saved_w = self._persist_wallet(cur, next_w)
                 return saved_w, inserted, True
@@ -2779,13 +2855,32 @@ class PostgresVoiceWalletService:
             'environment, bundle_id, apple_transaction_id, account_id, product_id, '
             "entitlement_kind, state, revoked_at, revocation_reason, created_at, updated_at"
             ") VALUES (%s, %s, %s, %s, %s, 'voice_topup', 'revoked', %s, 'apple_revocation', %s, %s) "
-            'ON CONFLICT (environment, bundle_id, apple_transaction_id) DO UPDATE SET '
-            "state = 'revoked', "
-            'revoked_at = COALESCE(public.cj_apple_transaction_states.revoked_at, EXCLUDED.revoked_at), '
-            "revocation_reason = COALESCE(public.cj_apple_transaction_states.revocation_reason, 'apple_revocation'), "
-            'updated_at = EXCLUDED.updated_at',
+            'ON CONFLICT (environment, bundle_id, apple_transaction_id) DO NOTHING '
+            'RETURNING state, account_id',
             (environment, bundle_id, apple_transaction_id, account_id, product_id, revoked_at, stamp, stamp),
         )
+        if cur.fetchone() is not None:
+            return
+        cur.execute(
+            'SELECT state, account_id FROM public.cj_apple_transaction_states '
+            'WHERE environment = %s AND bundle_id = %s AND apple_transaction_id = %s FOR UPDATE',
+            (environment, bundle_id, apple_transaction_id),
+        )
+        existing_tx = cur.fetchone()
+        if existing_tx is None:
+            raise VoiceWalletConflictError('apple_transaction_id already claimed or revoked by another account')
+        if account_id is not None and existing_tx[1] is not None and existing_tx[1] != account_id:
+            raise VoiceWalletConflictError('apple_transaction_id belongs to another account')
+        if existing_tx[0] != 'revoked':
+            cur.execute(
+                'UPDATE public.cj_apple_transaction_states '
+                "SET state = 'revoked', "
+                'revoked_at = COALESCE(revoked_at, %s), '
+                "revocation_reason = COALESCE(revocation_reason, 'apple_revocation'), "
+                'updated_at = %s '
+                'WHERE environment = %s AND bundle_id = %s AND apple_transaction_id = %s',
+                (revoked_at, stamp, environment, bundle_id, apple_transaction_id),
+            )
 
     def _record_tombstone_reversal_with_cursor(
         self,
@@ -2870,14 +2965,6 @@ class PostgresVoiceWalletService:
             with conn.cursor() as cur:
                 wallet = self._lock_or_create_wallet(cur, clean_acc, stamp)
 
-                # RT-35: Row-lock authoritative Apple transaction state BEFORE any credit decision!
-                cur.execute(
-                    'SELECT state, account_id FROM public.cj_apple_transaction_states '
-                    'WHERE environment = %s AND bundle_id = %s AND apple_transaction_id = %s FOR UPDATE',
-                    (verified_tx.environment, verified_tx.bundle_id, clean_tx),
-                )
-                tx_state_row = cur.fetchone()
-
                 if verified_tx.revocation_date is not None:
                     cur.execute(
                         f'SELECT {_LEDGER_SELECT_COLS} FROM public.cj_voice_ledger '
@@ -2916,25 +3003,63 @@ class PostgresVoiceWalletService:
                         stamp=stamp,
                     )
 
-                # RT-35: If authoritative state is already 'revoked' (tombstone), STRICTLY refuse to credit!
-                if tx_state_row is not None and tx_state_row[0] == 'revoked':
-                    return wallet, None, False
-
+                # P0-1 + RT-35: Atomically claim the authoritative PK BEFORE any ledger/lot writes!
+                # Under FORCE RLS, an existing row owned/revoked by another account or an erased
+                # tombstone is invisible to SELECT — ONLY `INSERT ... ON CONFLICT DO NOTHING RETURNING`
+                # reliably detects cross-account & concurrent race conflicts!
                 cur.execute(
-                    f'SELECT {_LEDGER_SELECT_COLS} FROM public.cj_voice_ledger '
-                    'WHERE idempotency_key = %s '
-                    "OR (apple_transaction_id = %s AND source_type IN ('trip_pass_grant', 'iap_topup', 'iap_topup_30m', 'iap_topup_120m')) "
-                    'LIMIT 1',
-                    (idem, clean_tx),
+                    'INSERT INTO public.cj_apple_transaction_states ('
+                    'environment, bundle_id, apple_transaction_id, account_id, product_id, '
+                    "entitlement_kind, state, revoked_at, revocation_reason, created_at, updated_at"
+                    ") VALUES (%s, %s, %s, %s, %s, 'voice_topup', 'granted', NULL, NULL, %s, %s) "
+                    'ON CONFLICT (environment, bundle_id, apple_transaction_id) DO NOTHING '
+                    'RETURNING state, account_id',
+                    (
+                        verified_tx.environment,
+                        verified_tx.bundle_id,
+                        clean_tx,
+                        clean_acc,
+                        verified_tx.product_id,
+                        stamp,
+                        stamp,
+                    ),
                 )
-                existing_row = cur.fetchone()
-                if existing_row is not None:
+                claimed_row = cur.fetchone()
+                if claimed_row is None:
+                    cur.execute(
+                        'SELECT state, account_id FROM public.cj_apple_transaction_states '
+                        'WHERE environment = %s AND bundle_id = %s AND apple_transaction_id = %s FOR UPDATE',
+                        (verified_tx.environment, verified_tx.bundle_id, clean_tx),
+                    )
+                    visible_row = cur.fetchone()
+                    if visible_row is None:
+                        # Hidden by RLS: owned/revoked by another account, erased, or concurrent race -> fail-closed!
+                        raise VoiceWalletConflictError(
+                            'apple_transaction_id already claimed or revoked by another account'
+                        )
+                    tx_state, tx_owner = visible_row[0], visible_row[1]
+                    if tx_owner is not None and tx_owner != clean_acc:
+                        raise VoiceWalletConflictError('apple_transaction_id belongs to another account')
+                    if tx_state == 'revoked':
+                        # Own revoked tombstone or unauthenticated webhook tombstone -> refuse credit cleanly!
+                        return wallet, None, False
+                    # Same account already granted -> verify idempotent replay against ledger (no double credit!)
+                    cur.execute(
+                        f'SELECT {_LEDGER_SELECT_COLS} FROM public.cj_voice_ledger '
+                        'WHERE idempotency_key = %s '
+                        "OR (apple_transaction_id = %s AND source_type IN ('trip_pass_grant', 'iap_topup', 'iap_topup_30m', 'iap_topup_120m')) "
+                        'LIMIT 1',
+                        (idem, clean_tx),
+                    )
+                    existing_row = cur.fetchone()
+                    if existing_row is None:
+                        raise VoiceWalletConflictError('apple_transaction_id state conflict during concurrent sync')
                     existing = _row_to_ledger(existing_row)
                     if existing.account_id != clean_acc or existing.source_type != pack.source_type:
                         raise VoiceWalletConflictError('apple_transaction_id already claimed with conflicting SKU')
                     return wallet, existing, False
 
-                # RT-11 (Apple 3.1.1): Purchased IAP voice packs NEVER expire (`expires_at=None`)!
+                # Claimed PK exclusively in this transaction -> insert ledger + never-expiring lot atomically!
                 candidate = VoiceLedgerEntry(
                     ledger_id=generate_safe_opaque_id('vl', 16),
                     account_id=clean_acc,
@@ -2955,22 +3080,6 @@ class PostgresVoiceWalletService:
                 inserted = self._insert_ledger_row(cur, candidate)
                 if inserted is None:
                     raise VoiceWalletConflictError('apple_transaction_id already claimed by another account')
-                cur.execute(
-                    'INSERT INTO public.cj_apple_transaction_states ('
-                    'environment, bundle_id, apple_transaction_id, account_id, product_id, '
-                    "entitlement_kind, state, revoked_at, revocation_reason, created_at, updated_at"
-                    ") VALUES (%s, %s, %s, %s, %s, 'voice_topup', 'granted', NULL, NULL, %s, %s) "
-                    'ON CONFLICT (environment, bundle_id, apple_transaction_id) DO NOTHING',
-                    (
-                        verified_tx.environment,
-                        verified_tx.bundle_id,
-                        clean_tx,
-                        clean_acc,
-                        verified_tx.product_id,
-                        stamp,
-                        stamp,
-                    ),
-                )
                 self._insert_lot_row(
                     cur,
                     account_id=clean_acc,
@@ -3315,8 +3424,9 @@ def register_voice_wallet_routes(
         request: Request,
         body: VoicePackAppleIapSyncRequest,
     ) -> dict[str, Any]:
-        env = _require_wallet_enabled_and_persistent(services)
+        # P2-2: Authenticate caller (401) BEFORE feature-switch gate (503) to align with trip-pass/apple-iap/sync
         caller = _require_wallet_caller(services, request)
+        env = _require_wallet_enabled_and_persistent(services)
         active_catalog = services.catalog if services.catalog is not None else ProductCatalogRegistry.from_env(env)
         verifier = services.apple_jws_verifier or X5cAppleStoreKitJwsVerifier.from_env(
             env,
@@ -3331,6 +3441,7 @@ def register_voice_wallet_routes(
             snap, entry, created = services.wallet.credit_apple_topup_from_verified_jws(
                 account_id=caller.account_id,
                 verified_tx=verified_tx,
+                catalog=active_catalog,
                 now=now,
             )
             tombstoned = services.wallet.is_apple_transaction_tombstoned(

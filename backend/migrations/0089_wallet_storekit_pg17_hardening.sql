@@ -20,9 +20,14 @@
 --    + Optional expiration retained for gifted `free_trial` via `free_expires_at`
 -- ---------------------------------------------------------------------------
 
--- 1a. public.cj_voice_wallets: drop 365-day topup expiry requirement, add optional free_expires_at
+-- 1a. public.cj_voice_wallets: drop 365-day topup expiry requirement, clear legacy 0088 topup_expires_at,
+--     and add optional free_expires_at
 ALTER TABLE public.cj_voice_wallets
     DROP CONSTRAINT IF EXISTS voice_wallets_topup_expiry_required;
+
+UPDATE public.cj_voice_wallets
+   SET topup_expires_at = NULL
+ WHERE topup_expires_at IS NOT NULL;
 
 ALTER TABLE public.cj_voice_wallets
     ADD COLUMN IF NOT EXISTS free_expires_at timestamptz
@@ -30,7 +35,8 @@ ALTER TABLE public.cj_voice_wallets
 
 GRANT INSERT (free_expires_at), UPDATE (free_expires_at) ON public.cj_voice_wallets TO cj_m1_runtime;
 
--- 1b. public.cj_voice_ledger: allow generic `iap_topup` & enforce `expires_at IS NULL` on IAP top-ups
+-- 1b. public.cj_voice_ledger: allow generic `iap_topup` & enforce `expires_at IS NULL` on new IAP top-ups
+--     (NOT VALID preserves append-only historical 0088 ledger rows while strictly enforcing on all new writes!)
 ALTER TABLE public.cj_voice_ledger
     DROP CONSTRAINT IF EXISTS cj_voice_ledger_source_type_check;
 ALTER TABLE public.cj_voice_ledger
@@ -90,7 +96,7 @@ ALTER TABLE public.cj_voice_ledger
             AND topup_seconds_delta <= 0
             AND (apple_transaction_id IS NOT NULL OR reversal_of_ledger_id IS NOT NULL)
         )
-    );
+    ) NOT VALID;
 
 DROP INDEX IF EXISTS public.idx_cj_voice_ledger_apple_tx_grant_unique;
 CREATE UNIQUE INDEX idx_cj_voice_ledger_apple_tx_grant_unique
@@ -131,7 +137,7 @@ BEGIN
 END $$;
 REVOKE EXECUTE ON FUNCTION public.cj_voice_ledger_check_reversal() FROM PUBLIC;
 
--- 1c. public.cj_voice_lots: nullable expires_at (NULL strictly enforced for iap_topup; NOT NULL for trip_pass)
+-- 1c. public.cj_voice_lots: nullable expires_at (clean legacy 0088 iap_topup rows first, then enforce NULL for iap_topup)
 ALTER TABLE public.cj_voice_lots
     ALTER COLUMN expires_at DROP NOT NULL;
 
@@ -141,6 +147,13 @@ ALTER TABLE public.cj_voice_lots
     ADD CONSTRAINT cj_voice_lots_expires_at_check CHECK (
         expires_at IS NULL OR pg_catalog.isfinite(expires_at)
     );
+
+ALTER TABLE public.cj_voice_lots DISABLE TRIGGER voice_lots_guard_update;
+UPDATE public.cj_voice_lots
+   SET expires_at = NULL
+ WHERE bucket = 'iap_topup'
+   AND expires_at IS NOT NULL;
+ALTER TABLE public.cj_voice_lots ENABLE TRIGGER voice_lots_guard_update;
 
 ALTER TABLE public.cj_voice_lots
     DROP CONSTRAINT IF EXISTS cj_voice_lots_source_type_check;
@@ -221,7 +234,25 @@ ALTER TABLE public.cj_commerce_entitlements
 -- ---------------------------------------------------------------------------
 -- 3. RT-08, RT-09, RT-29, RT-33: Single Active Session Lease Across ALL Accounts
 --    (Trial + Paid) & Durable Gateway Control-Plane State on public.cj_voice_sessions
--- ---------------------------------------------------------------------------
+--    First safely close any historical duplicate active paid sessions from 0088 (keep newest per account).
+WITH ranked_active AS (
+    SELECT session_id,
+           row_number() OVER (
+               PARTITION BY account_id
+               ORDER BY started_at DESC, session_id DESC
+           ) AS rn
+      FROM public.cj_voice_sessions
+     WHERE status = 'active'
+)
+UPDATE public.cj_voice_sessions s
+   SET status = 'aborted',
+       end_reason = COALESCE(s.end_reason, 'server_shutdown'),
+       ended_at = GREATEST(s.started_at, COALESCE(s.ended_at, pg_catalog.clock_timestamp())),
+       updated_at = GREATEST(s.started_at, pg_catalog.clock_timestamp())
+  FROM ranked_active r
+ WHERE s.session_id = r.session_id
+   AND r.rn > 1;
+
 DROP INDEX IF EXISTS public.idx_cj_voice_sessions_single_active_trial;
 CREATE UNIQUE INDEX idx_cj_voice_sessions_single_active_account
     ON public.cj_voice_sessions (account_id)
@@ -537,12 +568,18 @@ CREATE POLICY apple_tx_states_runtime_update ON public.cj_apple_transaction_stat
     );
 CREATE POLICY account_retired ON public.cj_apple_transaction_states AS RESTRICTIVE TO cj_m1_runtime
     USING (
-        public.cj_account_scope_current(nullif(pg_catalog.current_setting('cj.message_scope', true), ''))
-        AND (account_id IS NULL OR public.cj_account_scope_current(account_id))
+        (account_id IS NULL AND state = 'revoked')
+        OR (
+            public.cj_account_scope_current(nullif(pg_catalog.current_setting('cj.message_scope', true), ''))
+            AND public.cj_account_scope_current(account_id)
+        )
     )
     WITH CHECK (
-        public.cj_account_scope_current(nullif(pg_catalog.current_setting('cj.message_scope', true), ''))
-        AND (account_id IS NULL OR public.cj_account_scope_current(account_id))
+        (account_id IS NULL AND state = 'revoked')
+        OR (
+            public.cj_account_scope_current(nullif(pg_catalog.current_setting('cj.message_scope', true), ''))
+            AND public.cj_account_scope_current(account_id)
+        )
     );
 
 GRANT SELECT ON public.cj_apple_transaction_states TO cj_m1_runtime;

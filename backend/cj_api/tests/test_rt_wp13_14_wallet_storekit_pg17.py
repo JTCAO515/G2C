@@ -86,8 +86,12 @@ from cj_api.commerce.sku_catalog import (  # noqa: E402
 from cj_api.commerce.trip_pass import (  # noqa: E402
     APPLE_STOREKIT_LEAF_OID,
     AppleIapVerificationError,
+    ENV_APPLE_IAP_ALLOWED_ENVS,
+    ENV_APPLE_IAP_BUNDLE_ID,
+    ENV_APPLE_IAP_ROOT_CERT_PEM,
     InMemoryTripPassStore,
     PostgresTripPassStore,
+    TripPassComplianceError,
     X5cAppleStoreKitJwsVerifier,
 )
 from cj_api.voice_lens_budget import (  # noqa: E402
@@ -116,6 +120,7 @@ from cj_api.voice_wallet import (  # noqa: E402
     PostgresVoiceWalletService,
     SWITCH_VOICE_WALLET_ENABLED,
     VoiceWalletCaller,
+    VoiceWalletConflictError,
     VoiceWalletHttpServices,
 )
 
@@ -934,10 +939,11 @@ class TestRT33SqliteDailySecondsAndMultiWorkerGuard(unittest.TestCase):
             store_b = SqliteVoiceDailySecondsStore(db_path)
             self.assertTrue(store_a.is_persistent)
             day = NOW.strftime('%Y-%m-%d')
-            self.assertEqual(store_a.add_seconds('scope_1', day, 45), 45)
-            self.assertEqual(store_b.get_seconds('scope_1', day), 45)
-            self.assertEqual(store_b.add_seconds('scope_1', day, 30), 75)
-            self.assertEqual(store_a.get_seconds('scope_1', day), 75)
+            # P2-6: exact parameter order (day_key, scope_key, seconds)
+            self.assertEqual(store_a.add_seconds(day, 'scope_1', 45), 45)
+            self.assertEqual(store_b.get_seconds(day, 'scope_1'), 45)
+            self.assertEqual(store_b.add_seconds(day, 'scope_1', 30), 75)
+            self.assertEqual(store_a.get_seconds(day, 'scope_1'), 75)
 
         # Multi-worker (CJ_API_PROCESSES=2) with in-memory wallet MUST fail closed with 503!
         sg, _, _ = _make_pools()
@@ -1317,6 +1323,561 @@ class TestWP13WP14RealPG17Integration(unittest.TestCase):
                         (tx_a,),
                     )
             conn.rollback()
+
+    def test_p0_1_p0_2_pg17_cross_account_tombstone_blocks_resurrection_voice_and_trip_pass(self) -> None:
+        """[Review-PR3801 P0-1 & P0-2] Real PG17 cross-account tombstone & same-tx TOCTOU defense."""
+        root_pem, sign_jws = _make_x5c_signer(root_cn='Test Apple Root CA - CrossAcct')
+        wallet = PostgresVoiceWalletService(connect_scoped=self._connect_scoped)
+        trip_store = PostgresTripPassStore(connect_scoped=self._connect_scoped)
+        vw_verifier = X5cAppleStoreKitJwsVerifier(
+            trusted_root_certs_pem=(root_pem,),
+            expected_bundle_id='space.go2china.app',
+            allowed_environments=frozenset({'Sandbox', 'Production'}),
+            allowed_product_ids=wallet._catalog.voice_topup_product_ids,
+        )
+        tp_verifier = X5cAppleStoreKitJwsVerifier(
+            trusted_root_certs_pem=(root_pem,),
+            expected_bundle_id='space.go2china.app',
+            allowed_environments=frozenset({'Sandbox', 'Production'}),
+            allowed_product_ids=trip_store._catalog.trip_pass_product_ids,
+        )
+
+        # ---- P0-1: Voice Wallet cross-account (Account A refunds first -> Account B submits purchase JWS) ----
+        tx_vw = '9100001001'
+        wallet.process_apple_refund_reversal(
+            account_id=ALICE,
+            apple_transaction_id=tx_vw,
+            environment='Sandbox',
+            bundle_id='space.go2china.app',
+            now=NOW,
+        )
+        bob_bal_before = wallet.get_wallet(BOB, now=NOW).topup_seconds_remaining
+        bob_purchase_jws = sign_jws({
+            'transactionId': tx_vw,
+            'originalTransactionId': tx_vw,
+            'bundleId': 'space.go2china.app',
+            'productId': 'g2c.voice.pack.30m',
+            'environment': 'Sandbox',
+            'purchaseDate': int(NOW.timestamp() * 1000),
+        })
+        with self.assertRaises(VoiceWalletConflictError):
+            wallet.credit_apple_topup_from_verified_jws(
+                account_id=BOB,
+                verified_tx=vw_verifier.verify_signed_transaction(bob_purchase_jws, now=NOW + timedelta(minutes=2)),
+                now=NOW + timedelta(minutes=2),
+            )
+        # Bob MUST receive 0 seconds (zero resurrection, zero ledger/lot written)!
+        self.assertEqual(wallet.get_wallet(BOB, now=NOW).topup_seconds_remaining, bob_bal_before)
+
+        # ---- P0-2: Trip Pass cross-account (Account A revokes first -> Account B submits purchase JWS) ----
+        tx_tp = '9100002001'
+        trip_store.record_apple_revocation_tombstone(
+            user_id=ALICE,
+            apple_transaction_id=tx_tp,
+            environment='Sandbox',
+            bundle_id='space.go2china.app',
+            product_id='space.go2china.app.pass.explorer14d',
+            revoked_at=NOW,
+        )
+        bob_tp_jws = sign_jws({
+            'transactionId': tx_tp,
+            'originalTransactionId': tx_tp,
+            'bundleId': 'space.go2china.app',
+            'productId': 'space.go2china.app.pass.explorer14d',
+            'environment': 'Sandbox',
+            'purchaseDate': int(NOW.timestamp() * 1000),
+            'expiresDate': int((NOW + timedelta(days=14)).timestamp() * 1000),
+        })
+        with self.assertRaises(TripPassComplianceError):
+            trip_store.activate_from_verified_apple_jws(
+                user_id=BOB,
+                verified_tx=tp_verifier.verify_signed_transaction(bob_tp_jws, now=NOW + timedelta(minutes=2)),
+            )
+        # Bob MUST NOT have any Trip Pass entitlement for tx_tp, and grant_trip_pass_minutes MUST also refuse!
+        self.assertFalse(any(e.external_transaction_ref == tx_tp for e in trip_store.list_for_user(BOB)))
+        with self.assertRaises(VoiceWalletConflictError):
+            wallet.grant_trip_pass_minutes(
+                account_id=BOB,
+                sku_id='pass_explorer_14d',
+                entitlement_id='tp_' + ('c' * 32),
+                expires_at=NOW + timedelta(days=14),
+                apple_transaction_id=tx_tp,
+                environment='Sandbox',
+                bundle_id='space.go2china.app',
+                now=NOW,
+            )
+
+    def test_p1_2_p1_3_pg17_cross_process_utc_hydration_and_connect_scoped_zombie_recovery(self) -> None:
+        """[Review-PR3801 P1-2 & P1-3] Divergent monotonic clocks never false-kill + connect_scoped RLS zombie recovery."""
+        acct_p12 = 'local:https://local.g2c.invalid:rt-wp13-p12-0004'
+        utc_box = [NOW]
+        mono_a = [100.0]
+        mono_b = [50_000.0]  # Wildly different monotonic clock on Worker B!
+
+        wallet = PostgresVoiceWalletService(connect_scoped=self._connect_scoped)
+        daily_store = PostgresVoiceDailySecondsStore(connect_scoped=self._connect_scoped)
+        wallet.grant_trip_pass_minutes(
+            account_id=acct_p12,
+            sku_id='pass_explorer_14d',
+            entitlement_id='tp_' + ('d' * 32),
+            expires_at=NOW + timedelta(days=14),
+            now=NOW,
+        )
+        env = {SWITCH_CALL_LIO_ENABLED: 'on', 'CJ_API_PROCESSES': '4', SWITCH_DASHSCOPE_REGION: 'ap-southeast-1'}
+        sg_a, cn_a, gem_a = _make_pools(clock_fn=lambda: mono_a[0])
+        sg_b, cn_b, gem_b = _make_pools(clock_fn=lambda: mono_b[0])
+
+        gw_a = CallLioGateway(
+            track1_overseas_pool=sg_a,
+            track1_cn_pool=cn_a,
+            track2_gemini_pool=gem_a,
+            budget_guard=_make_budget(mono_fn=lambda: mono_a[0], daily_seconds_store=daily_store),
+            wallet_port=wallet,
+            mono_clock=lambda: mono_a[0],
+            utc_clock=lambda: utc_box[0],
+            env=env,
+        )
+        gw_b = CallLioGateway(
+            track1_overseas_pool=sg_b,
+            track1_cn_pool=cn_b,
+            track2_gemini_pool=gem_b,
+            budget_guard=_make_budget(mono_fn=lambda: mono_b[0], daily_seconds_store=daily_store),
+            wallet_port=wallet,
+            mono_clock=lambda: mono_b[0],
+            utc_clock=lambda: utc_box[0],
+            env=env,
+        )
+
+        # P1-2: Worker A (mono=100) starts + confirms media_ready; 5s later Worker B (mono=50000) receives heartbeat!
+        sid = gw_a.start_session(account_id=acct_p12, tier='paid')['data']['session_id']
+        gw_a.confirm_media_ready(session_id=sid, account_id=acct_p12)
+
+        utc_box[0] = NOW + timedelta(seconds=5)
+        hb_b = gw_b.process_heartbeat(session_id=sid, account_id=acct_p12, event='speech_active')
+        self.assertEqual(hb_b['state'], 'ACTIVE', 'Worker B must NOT false-kill call due to mono clock offset!')
+        self.assertEqual(hb_b['active_seconds'], 5)
+        self.assertEqual(hb_b['billable_wallet_seconds'], 5)
+        gw_b.end_session(session_id=sid, account_id=acct_p12)
+
+        # P1-3: Worker A crashes leaving an active session in PG17 under connect_scoped RLS!
+        # After 100s (>90s zombie timeout), fresh Worker C (empty local memory) receives start_session ->
+        # MUST auto-reap orphaned zombie for acct_p12 via scoped list_active_sessions and succeed (NO permanent 409)!
+        utc_box[0] = NOW + timedelta(seconds=20)
+        sid_orphan = gw_a.start_session(account_id=acct_p12, tier='paid')['data']['session_id']
+        gw_a.confirm_media_ready(session_id=sid_orphan, account_id=acct_p12)
+
+        utc_box[0] = NOW + timedelta(seconds=130)  # 110s elapsed (> 90s zombie timeout!)
+        mono_c = [88_000.0]
+        sg_c, cn_c, gem_c = _make_pools(clock_fn=lambda: mono_c[0])
+        gw_c = CallLioGateway(
+            track1_overseas_pool=sg_c,
+            track1_cn_pool=cn_c,
+            track2_gemini_pool=gem_c,
+            budget_guard=_make_budget(mono_fn=lambda: mono_c[0], daily_seconds_store=daily_store),
+            wallet_port=wallet,
+            mono_clock=lambda: mono_c[0],
+            utc_clock=lambda: utc_box[0],
+            env=env,
+        )
+        recovered = gw_c.start_session(account_id=acct_p12, tier='paid')
+        self.assertTrue(recovered['ok'])
+        self.assertNotEqual(recovered['data']['session_id'], sid_orphan)
+        # Verify orphaned session is settled in PG17 (hard-capped <= 90s!)
+        orphan_rec = wallet.get_session(acct_p12, sid_orphan)
+        assert orphan_rec is not None
+        self.assertEqual(orphan_rec.status, 'settled')
+        self.assertLessEqual(orphan_rec.billed_seconds, 90)
+        gw_c.end_session(session_id=recovered['data']['session_id'], account_id=acct_p12)
+
+    def test_p1_5_pg17_unauthenticated_webhook_tombstone_allowed_under_rls(self) -> None:
+        """[Review-PR3801 P1-5] cj_m1_runtime without cj.message_scope can write/read (account_id=NULL, state='revoked')."""
+        tx_wh = '9200001001'
+        with psycopg.connect(**dict(self._config, user='cj_m1_runtime')) as conn:
+            with conn.cursor() as cur:
+                # Explicitly ensure NO cj.message_scope is set (unauthenticated Apple Server Notification V2 webhook!)
+                cur.execute('RESET cj.message_scope')
+                cur.execute(
+                    'INSERT INTO public.cj_apple_transaction_states ('
+                    'environment, bundle_id, apple_transaction_id, account_id, product_id, '
+                    "entitlement_kind, state, revoked_at, revocation_reason, created_at, updated_at"
+                    ") VALUES ('Sandbox', 'space.go2china.app', %s, NULL, 'g2c.voice.pack.30m', "
+                    "'voice_topup', 'revoked', %s, 'apple_server_v2_refund', %s, %s) "
+                    'RETURNING state, account_id',
+                    (tx_wh, NOW, NOW, NOW),
+                )
+                row = cur.fetchone()
+                self.assertEqual(row, ('revoked', None))
+            conn.commit()
+
+        # Now CAROL attempts to redeem tx_wh with a late un-revoked purchase JWS -> strictly blocked!
+        root_pem, sign_jws = _make_x5c_signer(root_cn='Test Apple Root CA - Webhook')
+        wallet = PostgresVoiceWalletService(connect_scoped=self._connect_scoped)
+        vw_verifier = X5cAppleStoreKitJwsVerifier(
+            trusted_root_certs_pem=(root_pem,),
+            expected_bundle_id='space.go2china.app',
+            allowed_environments=frozenset({'Sandbox', 'Production'}),
+            allowed_product_ids=wallet._catalog.voice_topup_product_ids,
+        )
+        carol_before = wallet.get_wallet(CAROL, now=NOW).topup_seconds_remaining
+        late_jws = sign_jws({
+            'transactionId': tx_wh,
+            'originalTransactionId': tx_wh,
+            'bundleId': 'space.go2china.app',
+            'productId': 'g2c.voice.pack.30m',
+            'environment': 'Sandbox',
+            'purchaseDate': int(NOW.timestamp() * 1000),
+        })
+        snap, entry, created = wallet.credit_apple_topup_from_verified_jws(
+            account_id=CAROL,
+            verified_tx=vw_verifier.verify_signed_transaction(late_jws, now=NOW + timedelta(minutes=5)),
+            now=NOW + timedelta(minutes=5),
+        )
+        self.assertFalse(created)
+        self.assertIsNone(entry)
+        self.assertEqual(snap.topup_seconds_remaining, carol_before)
+        self.assertTrue(
+            wallet.is_apple_transaction_tombstoned(
+                tx_wh, environment='Sandbox', bundle_id='space.go2china.app', account_id=CAROL
+            )
+        )
+
+    def test_p1_1_pg17_upgrade_from_0088_populated_data_to_0089_zero_check_violation(self) -> None:
+        """[Review-PR3801 P1-1] Real PG17 upgrade: populate 0088 legacy data -> apply 0089 cleanly -> test down refusals."""
+        pg_bin = _pg17_bindir()
+        assert pg_bin is not None
+        migrations = migrate.load()
+        with tempfile.TemporaryDirectory(prefix='cj-p1-1-upgrade-') as tmpdir, pg_suites.cluster(
+            'p1_1_0088_to_0089',
+            port=55951,
+            role='cj_p11_owner',
+            socket=f'{tmpdir}/s',
+            root=f'{tmpdir}/c',
+            pg=pg_bin,
+        ) as cfg:
+            with psycopg.connect(**cfg, autocommit=True) as conn:
+                # 1. Migrate up to 0088 ONLY
+                migrate.up(conn, migrations, 88)
+                exp_365 = NOW + timedelta(days=365)
+                legacy_acct = 'local:https://local.g2c.invalid:legacy-0088-user-0001'
+                # Seed legacy 0088 rows with 365-day topup expiry + duplicate active paid sessions!
+                conn.execute(
+                    'INSERT INTO public.cj_voice_wallets ('
+                    'account_id, free_seconds_remaining, pass_seconds_remaining, topup_seconds_remaining, '
+                    'topup_expires_at, created_at, updated_at'
+                    ') VALUES (%s, 0, 0, 1800, %s, %s, %s)',
+                    (legacy_acct, exp_365, NOW, NOW),
+                )
+                conn.execute(
+                    'INSERT INTO public.cj_voice_ledger ('
+                    'ledger_id, account_id, source_type, idempotency_key, apple_transaction_id, '
+                    'seconds_delta, free_seconds_delta, pass_seconds_delta, topup_seconds_delta, '
+                    'balance_after_seconds, expires_at, created_at'
+                    ") VALUES ('vl_' || repeat('1', 32), %s, 'iap_topup_30m', 'apple_iap:5500001', "
+                    "'5500001', 1800, 0, 0, 1800, 1800, %s, %s)",
+                    (legacy_acct, exp_365, NOW),
+                )
+                conn.execute(
+                    'INSERT INTO public.cj_voice_lots ('
+                    'lot_id, account_id, bucket, source_type, source_ledger_id, apple_transaction_id, '
+                    'initial_seconds, remaining_seconds, expires_at, created_at, updated_at'
+                    ") VALUES ('vt_' || repeat('1', 32), %s, 'iap_topup', 'iap_topup_30m', "
+                    "'vl_' || repeat('1', 32), '5500001', 1800, 1800, %s, %s, %s)",
+                    (legacy_acct, exp_365, NOW, NOW),
+                )
+                # Two concurrent active paid sessions under 0088 (0088 only fenced is_trial_only=true!)
+                conn.execute(
+                    'INSERT INTO public.cj_voice_sessions ('
+                    'session_id, account_id, track, status, max_session_seconds, is_trial_only, started_at, updated_at'
+                    ") VALUES ('vs_' || repeat('a', 32), %s, 'track1_qwen', 'active', 1800, false, %s, %s)",
+                    (legacy_acct, NOW, NOW),
+                )
+                conn.execute(
+                    'INSERT INTO public.cj_voice_sessions ('
+                    'session_id, account_id, track, status, max_session_seconds, is_trial_only, started_at, updated_at'
+                    ") VALUES ('vs_' || repeat('b', 32), %s, 'track1_qwen', 'active', 1800, false, %s, %s)",
+                    (legacy_acct, NOW + timedelta(seconds=10), NOW + timedelta(seconds=10)),
+                )
+
+                # 2. Apply migration 0089 on populated 0088 DB -> MUST succeed with ZERO CheckViolation/UniqueViolation!
+                migrate.up(conn, migrations, 89)
+
+                # Verify legacy topup lot & wallet converted cleanly to never-expiring (expires_at IS NULL)!
+                lot_exp = conn.execute(
+                    "SELECT expires_at FROM public.cj_voice_lots WHERE lot_id = 'vt_' || repeat('1', 32)"
+                ).fetchone()
+                self.assertEqual(lot_exp, (None,))
+                wallet_exp = conn.execute(
+                    'SELECT topup_expires_at FROM public.cj_voice_wallets WHERE account_id = %s',
+                    (legacy_acct,),
+                ).fetchone()
+                self.assertEqual(wallet_exp, (None,))
+                # Verify duplicate paid active session was safely closed (newest kept active!)
+                active_sids = [
+                    r[0]
+                    for r in conn.execute(
+                        "SELECT session_id FROM public.cj_voice_sessions WHERE account_id = %s AND status = 'active'",
+                        (legacy_acct,),
+                    ).fetchall()
+                ]
+                self.assertEqual(active_sids, ['vs_' + ('b' * 32)])
+
+                # 3. Verify 0089 down pre-flight check refuses rollback while never-expiring data exists!
+                with self.assertRaises(psycopg.errors.RaiseException):
+                    migrate.down(conn, migrations, 88)
+
+
+class TestReviewPR3801P0P1P2Regressions(unittest.TestCase):
+    """Dedicated regressions for P0-3, P1-4, P2-2, P2-3, P2-4, and P2-5."""
+
+    def test_p0_3_paused_reconnecting_and_paused_tool_wait_hard_capped_at_90s(self) -> None:
+        mono = [1_000.0]
+        sg, _, _ = _make_pools(clock_fn=lambda: mono[0])
+        wallet = InMemoryVoiceWalletService()
+        wallet.grant_trip_pass_minutes(
+            account_id='acct_p03_cap',
+            sku_id='pass_guardian_14d',
+            entitlement_id='tp_' + ('e' * 32),
+            expires_at=NOW + timedelta(days=14),
+            now=NOW,
+        )
+        start_bal = wallet.get_wallet('acct_p03_cap', now=NOW).total_seconds_remaining
+        gw = CallLioGateway(
+            track1_overseas_pool=sg,
+            budget_guard=_make_budget(daily_usd=50, session_cap_micro=500_000, mono_fn=lambda: mono[0]),
+            wallet_port=wallet,
+            mono_clock=lambda: mono[0],
+            utc_clock=lambda: NOW,
+            zombie_heartbeat_timeout_seconds=90.0,
+            env={SWITCH_CALL_LIO_ENABLED: 'on', SWITCH_DASHSCOPE_REGION: 'ap-southeast-1'},
+        )
+        sid = gw.start_session(account_id='acct_p03_cap', tier='paid')['data']['session_id']
+        gw.confirm_media_ready(session_id=sid, account_id='acct_p03_cap')
+
+        # t=10s: enter PAUSED_RECONNECTING, then vanish until t=600s!
+        mono[0] += 10.0
+        gw.process_heartbeat(session_id=sid, account_id='acct_p03_cap', event='reconnect_start')
+        mono[0] += 590.0  # t=600s!
+        reaped = gw.reap_zombie_sessions()
+        self.assertEqual(reaped, [sid])
+        debited = start_bal - wallet.get_wallet('acct_p03_cap', now=NOW).total_seconds_remaining
+        # 10s initial active + capped 90s reconnect interval (30s free pause + 60s overflow) = 70s <= 90s!
+        # NEVER 570s!
+        self.assertEqual(debited, 70)
+        self.assertLessEqual(debited, 90)
+        self.assertGreaterEqual(gw._sessions[sid].unbilled_overrun_seconds, 500)
+
+    def test_p1_4_and_p2_5_create_app_env_sku_catalog_and_multi_root_pem_bundle_end_to_end(self) -> None:
+        """[Review-PR3801 P1-4 & P2-5] Default stores + env CJ_IAP_SKU_CATALOG_JSON + multi-cert PEM bundle -> 200 on BOTH routes."""
+        root1_pem, _ = _make_x5c_signer(root_cn='Test Apple Root CA - G2')
+        root2_pem, sign_jws_g3 = _make_x5c_signer(root_cn='Test Apple Root CA - G3')
+        bundled_pems = (root1_pem.decode('ascii') + '\n' + root2_pem.decode('ascii')).strip()
+
+        custom_catalog_json = json.dumps({
+            'g2c.voice.pack.hot75m': {
+                'kind': 'voice_topup',
+                'sku_id': 'iap_topup_hot75m',
+                'minutes': 75,
+                'price_usd_minor': 999,
+                'name_en': 'Hot Voice Pack 75 (+75 min)',
+                'name_zh': '热注入语音包 75 分钟',
+            },
+            'space.go2china.app.pass.hot21d': {
+                'kind': 'trip_pass',
+                'sku_id': 'pass_hot_21d',
+                'duration_days': 21,
+                'voice_minutes_included': 150,
+                'price_usd_minor': 2999,
+                'seat_count': 1,
+                'billing_kind': 'non_renewing',
+                'name_en': 'Hot 21-Day Pass',
+                'name_zh': '热注入 21 天畅行卡',
+            },
+        })
+        env = {
+            'CJ_ENV': 'local',
+            'CJ_COMMERCE_ENABLED': 'on',
+            'CJ_COMMERCE_TRIP_PASS_ENABLED': 'on',
+            SWITCH_VOICE_WALLET_ENABLED: 'on',
+            ENV_IAP_SKU_CATALOG_JSON: custom_catalog_json,
+            ENV_APPLE_IAP_ROOT_CERT_PEM: bundled_pems,
+            ENV_APPLE_IAP_BUNDLE_ID: 'space.go2china.app',
+            ENV_APPLE_IAP_ALLOWED_ENVS: 'Sandbox,Production',
+        }
+        # Deliberately construct DEFAULT stores WITHOUT pre-passing custom catalog, and NO pre-built verifier!
+        default_wallet = InMemoryVoiceWalletService()
+        default_trip_store = InMemoryTripPassStore()
+
+        def _verify_caller(req):
+            if req.headers.get('authorization') == 'Bearer hot':
+                return CallerIdentity(user_id=ALICE)
+            from fastapi import HTTPException
+            raise HTTPException(status_code=401, detail='unauthorized')
+
+        commerce_services = CommerceServices(
+            env_provider=lambda: env,
+            auth_verifier=_verify_caller,
+            trip_pass_store=default_trip_store,
+            voice_wallet_service=default_wallet,
+            clock=lambda: NOW,
+        )
+        with patch.dict(os.environ, {'CJ_ENV': 'local'}, clear=False):
+            app = create_app(_commerce_services=commerce_services)
+            client = TestClient(app)
+
+            # 1. Voice Pack hot-injected SKU via env + multi-cert PEM bundle (signed by 2nd root in bundle!)
+            jws_vw = sign_jws_g3({
+                'transactionId': '9300001001',
+                'originalTransactionId': '9300001001',
+                'bundleId': 'space.go2china.app',
+                'productId': 'g2c.voice.pack.hot75m',
+                'environment': 'Sandbox',
+                'purchaseDate': int(NOW.timestamp() * 1000),
+            })
+            r_vw = client.post(
+                '/v1/voice/wallet/apple-iap/sync',
+                headers={'Authorization': 'Bearer hot'},
+                json={'signed_transaction_info': jws_vw},
+            )
+            self.assertEqual(r_vw.status_code, 200, r_vw.text)
+            self.assertTrue(r_vw.json()['acknowledged'])
+            self.assertTrue(r_vw.json()['delivered'])
+            self.assertEqual(r_vw.json()['wallet']['topup_seconds_remaining'], 75 * 60)
+
+            # 2. Trip Pass hot-injected SKU via env + multi-cert PEM bundle -> 200 with custom name & 150m voice!
+            jws_tp = sign_jws_g3({
+                'transactionId': '9300002001',
+                'originalTransactionId': '9300002001',
+                'bundleId': 'space.go2china.app',
+                'productId': 'space.go2china.app.pass.hot21d',
+                'environment': 'Sandbox',
+                'purchaseDate': int(NOW.timestamp() * 1000),
+                'expiresDate': int((NOW + timedelta(days=21)).timestamp() * 1000),
+            })
+            r_tp = client.post(
+                '/v1/commerce/trip-pass/apple-iap/sync',
+                headers={'Authorization': 'Bearer hot'},
+                json={'signed_transaction_info': jws_tp},
+            )
+            self.assertEqual(r_tp.status_code, 200, r_tp.text)
+            tp_json = r_tp.json()
+            self.assertTrue(tp_json['acknowledged'])
+            self.assertTrue(tp_json['delivered'])
+            self.assertEqual(tp_json['entitlement']['sku_id'], 'pass_hot_21d')
+            self.assertEqual(tp_json['entitlement']['name_en'], 'Hot 21-Day Pass')
+            self.assertEqual(default_wallet.get_wallet(ALICE, now=NOW).pass_seconds_remaining, 150 * 60)
+
+    def test_p2_2_p2_3_p2_4_auth_before_switch_free_expires_and_concurrent_tools(self) -> None:
+        # P2-2: Unauthenticated /v1/voice/wallet/apple-iap/sync when switch is OFF MUST return 401 (not 503)!
+        dummy_jws = f'{"a" * 24}.{"b" * 24}.{"c" * 24}'
+        with patch.dict(os.environ, {'CJ_ENV': 'local'}, clear=False):
+            app = create_app()
+            client = TestClient(app)
+            r_unauth = client.post(
+                '/v1/voice/wallet/apple-iap/sync',
+                json={'signed_transaction_info': dummy_jws},
+            )
+            self.assertEqual(r_unauth.status_code, 401)
+
+        # P2-3: free_expires_at preserved across get_wallet, grant_trip_pass_minutes, and debit_call_usage!
+        w = InMemoryVoiceWalletService()
+        w.ensure_free_trial('acct_free_exp', now=NOW)
+        exp_free = NOW + timedelta(days=30)
+        with w._lock:
+            from dataclasses import replace as _dc_replace
+            w._wallets['acct_free_exp'] = _dc_replace(w._wallets['acct_free_exp'], free_expires_at=exp_free)
+        self.assertEqual(w.get_wallet('acct_free_exp', now=NOW).free_expires_at, exp_free)
+        snap_tp, _, _ = w.grant_trip_pass_minutes(
+            account_id='acct_free_exp',
+            sku_id='pass_sprint_7d',
+            entitlement_id='tp_' + ('f' * 32),
+            expires_at=NOW + timedelta(days=7),
+            now=NOW,
+        )
+        self.assertEqual(snap_tp.free_expires_at, exp_free)
+        auth = w.authorize_call_session('acct_free_exp', auto_grant_free_trial=False, now=NOW)
+        assert auth.session_id is not None
+        debit = w.debit_call_usage(
+            account_id='acct_free_exp',
+            session_id=auth.session_id,
+            idempotency_key=f'p23:{auth.session_id}',
+            active_seconds=10,
+            end_reason='user_hangup',
+            finalize_session=True,
+            now=NOW,
+        )
+        self.assertEqual(debit.wallet.free_expires_at, exp_free)
+
+        # P2-4: Overlapping 2 concurrent execute_tool_call invocations keep PAUSED_TOOL_WAIT until BOTH finish
+        # and reset upstream_paused_acked = False upon returning to ACTIVE!
+        mono = [1_000.0]
+        sg, _, _ = _make_pools(clock_fn=lambda: mono[0])
+        gw = CallLioGateway(
+            track1_overseas_pool=sg,
+            budget_guard=_make_budget(mono_fn=lambda: mono[0]),
+            wallet_port=w,
+            tool_bridge=CallLioToolBridge(),
+            mono_clock=lambda: mono[0],
+            utc_clock=lambda: NOW,
+            env={SWITCH_CALL_LIO_ENABLED: 'on'},
+        )
+        sid = gw.start_session(account_id='acct_free_exp', tier='paid')['data']['session_id']
+        gw.confirm_media_ready(session_id=sid, account_id='acct_free_exp')
+        # Set upstream_paused_acked=True before tool call to verify reset on exit
+        gw.process_heartbeat(session_id=sid, account_id='acct_free_exp', event='upstream_session_paused')
+        self.assertTrue(gw._sessions[sid].upstream_paused_acked)
+
+        t1_entered = threading.Event()
+        t2_entered = threading.Event()
+        allow_t1_finish = threading.Event()
+        allow_t2_finish = threading.Event()
+        orig_dispatch = gw.tools.dispatch
+
+        def gated_dispatch(**kwargs):
+            cid = kwargs.get('call_id')
+            if cid == 'c1':
+                t1_entered.set()
+                allow_t1_finish.wait(timeout=2.0)
+            elif cid == 'c2':
+                t2_entered.set()
+                allow_t2_finish.wait(timeout=2.0)
+            return orig_dispatch(**kwargs)
+
+        gw.tools.dispatch = gated_dispatch  # type: ignore[method-assign]
+        t1 = threading.Thread(
+            target=lambda: gw.execute_tool_call(
+                session_id=sid,
+                account_id='acct_free_exp',
+                tool_name='lookup_booking_rule_49',
+                arguments={'attraction': 'Palace Museum'},
+                call_id='c1',
+            )
+        )
+        t2 = threading.Thread(
+            target=lambda: gw.execute_tool_call(
+                session_id=sid,
+                account_id='acct_free_exp',
+                tool_name='lookup_booking_rule_49',
+                arguments={'attraction': 'Palace Museum'},
+                call_id='c2',
+            )
+        )
+        t1.start()
+        self.assertTrue(t1_entered.wait(timeout=2.0))
+        t2.start()
+        self.assertTrue(t2_entered.wait(timeout=2.0))
+        self.assertEqual(gw._sessions[sid].active_tool_calls, 2)
+        # Let tool 1 finish while tool 2 is STILL running -> MUST remain PAUSED_TOOL_WAIT!
+        allow_t1_finish.set()
+        t1.join(timeout=2.0)
+        self.assertEqual(gw._sessions[sid].state, 'PAUSED_TOOL_WAIT')
+        self.assertEqual(gw._sessions[sid].active_tool_calls, 1)
+        # Now let tool 2 finish -> exits cleanly to ACTIVE and resets upstream_paused_acked = False!
+        allow_t2_finish.set()
+        t2.join(timeout=2.0)
+        self.assertEqual(gw._sessions[sid].state, 'ACTIVE')
+        self.assertEqual(gw._sessions[sid].active_tool_calls, 0)
+        self.assertFalse(gw._sessions[sid].upstream_paused_acked)
+        gw.end_session(session_id=sid, account_id='acct_free_exp')
 
 
 if __name__ == '__main__':

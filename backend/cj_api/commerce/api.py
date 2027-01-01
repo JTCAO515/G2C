@@ -81,6 +81,7 @@ from .web_checkout import (
 from ..voice_wallet import (
     InMemoryVoiceWalletService,
     VoiceWalletCaller,
+    VoiceWalletConflictError,
     VoiceWalletHttpServices,
     VoiceWalletPort,
     register_voice_wallet_routes,
@@ -2827,6 +2828,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             entitlement, created = services.trip_pass_store.activate_from_verified_apple_jws(
                 user_id=caller.user_id,
                 verified_tx=verified_tx,
+                catalog=active_catalog,
             )
             if entitlement.revoked_at is not None:
                 services.coupon_engine.void_unredeemed_for_entitlement(
@@ -2853,6 +2855,9 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                     entitlement_id=entitlement.entitlement_id,
                     expires_at=entitlement.expires_at,
                     apple_transaction_id=verified_tx.transaction_id,
+                    environment=verified_tx.environment,
+                    bundle_id=verified_tx.bundle_id,
+                    catalog=active_catalog,
                     now=now,
                 )
             else:
@@ -2863,6 +2868,8 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             raise HTTPException(status_code=400, detail='invalid_apple_jws_transaction') from exc
         except TripPassComplianceError as exc:
             raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except VoiceWalletConflictError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
         except (ValueError, SensitiveDataError) as exc:
             raise HTTPException(status_code=400, detail='invalid_apple_iap_sync') from exc
         is_revoked = entitlement.revoked_at is not None
@@ -2874,7 +2881,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             'revoked': is_revoked,
             'transaction_id': verified_tx.transaction_id,
             'product_id': verified_tx.product_id,
-            'entitlement': entitlement.to_public_dict(now=now),
+            'entitlement': entitlement.to_public_dict(now=now, catalog=active_catalog),
             'member_coupons': [c.to_public_dict(now=now) for c in coupons],
         }
 
@@ -2899,6 +2906,8 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             raise HTTPException(status_code=404, detail='trip_pass_not_found') from exc
         except TripPassComplianceError as exc:
             raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except VoiceWalletConflictError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
         except (ValueError, SensitiveDataError) as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         return {'entitlement': updated.to_public_dict(now=now)}

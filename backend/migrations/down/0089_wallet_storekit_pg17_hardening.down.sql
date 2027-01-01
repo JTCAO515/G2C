@@ -61,6 +61,45 @@ DO $$ BEGIN
             RAISE EXCEPTION '0089 down refused: never-expiring or SKU-agnostic cj_voice_ledger data exists';
         END IF;
     END IF;
+
+    IF pg_catalog.to_regclass('public.cj_voice_wallets') IS NOT NULL THEN
+        IF EXISTS (
+            SELECT 1 FROM public.cj_voice_wallets
+            WHERE topup_seconds_remaining > 0 AND topup_expires_at IS NULL
+        ) THEN
+            RAISE EXCEPTION '0089 down refused: never-expiring cj_voice_wallets topup balance exists';
+        END IF;
+    END IF;
+
+    IF pg_catalog.to_regclass('public.cj_commerce_entitlements') IS NOT NULL THEN
+        IF EXISTS (
+            SELECT 1 FROM public.cj_commerce_entitlements
+            WHERE NOT (
+                (sku_id = 'pass_sprint_7d' AND apple_product_id = 'space.go2china.app.pass.sprint7d')
+                OR (sku_id = 'pass_explorer_14d' AND apple_product_id = 'space.go2china.app.pass.explorer14d')
+                OR (sku_id = 'pass_explorer_30d' AND apple_product_id = 'space.go2china.app.pass.explorer30d')
+                OR (sku_id = 'pass_duo_14d' AND apple_product_id = 'space.go2china.app.pass.duo14d')
+                OR (sku_id = 'pass_guardian_14d' AND apple_product_id = 'space.go2china.app.pass.guardian14d')
+                OR (sku_id = 'pass_business_annual' AND apple_product_id = 'space.go2china.app.pass.business_annual')
+            )
+        ) THEN
+            RAISE EXCEPTION '0089 down refused: SKU-agnostic cj_commerce_entitlements data exists';
+        END IF;
+    END IF;
+
+    IF pg_catalog.to_regclass('public.cj_voice_sessions') IS NOT NULL THEN
+        IF EXISTS (
+            SELECT 1 FROM public.cj_voice_sessions
+            WHERE end_reason IN (
+                'zombie_heartbeat_timeout',
+                'wall_clock_limit_reached',
+                'audio_guide_resume',
+                'sos_switch'
+            )
+        ) THEN
+            RAISE EXCEPTION '0089 down refused: 0089-only cj_voice_sessions end_reason data exists';
+        END IF;
+    END IF;
 END $$;
 
 DROP TABLE IF EXISTS public.cj_apple_transaction_states;
