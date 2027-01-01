@@ -342,10 +342,10 @@ class TestMigration0088StaticAudit(unittest.TestCase):
             self.assertEqual(sku.voice_minutes_included, TRIP_PASS_VOICE_MINUTES[sku.sku_id])
             self.assertNotIn('unlimited', json.dumps(sku.to_public_dict()).lower())
         self.assertEqual(
-            [(p.apple_product_id, p.minutes, p.price_usd_minor, p.validity_days) for p in VOICE_PACK_CATALOG],
+            [(p.apple_product_id, p.minutes, p.price_usd_minor, p.validity_days, p.never_expires) for p in VOICE_PACK_CATALOG],
             [
-                ('g2c.voice.pack.30m', 30, 499, 365),
-                ('g2c.voice.pack.120m', 120, 1499, 365),
+                ('g2c.voice.pack.30m', 30, 499, None, True),
+                ('g2c.voice.pack.120m', 120, 1499, None, True),
             ],
         )
         with self.assertRaises(VoiceWalletComplianceError):
@@ -375,6 +375,16 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
         self.assertEqual(auth1.max_session_seconds, FREE_TRIAL_MAX_SESSION_SECONDS)
         self.assertEqual(auth1.wallet.free_seconds_remaining, FREE_TRIAL_TOTAL_SECONDS)
         self.assertTrue(auth1.sos_always_free)
+        # Close trial authorization (0s) cleanly so RT-33 single-active session lock allows next call.
+        svc.debit_call_usage(
+            account_id=ALICE,
+            session_id=auth1.session_id,
+            idempotency_key='call-close-auth1',
+            active_seconds=0,
+            finalize_session=True,
+            end_reason='client_aborted',
+            now=NOW + timedelta(seconds=5),
+        )
 
         # Second ensure_free_trial is strictly idempotent (never re-grants 300s).
         _, _, created_again = svc.ensure_free_trial(ALICE, now=NOW + timedelta(seconds=10))
@@ -602,12 +612,12 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
         self.assertEqual(r_rev.json()['wallet']['topup_seconds_remaining'], 0)
 
     def test_p0_1_lot_expiry_refund_attack_and_expired_jws_replay_inmemory(self) -> None:
-        """[P0-1] PoC: Day-364 buy+refund CANNOT extend Day-0 lot expiry; 2-year-old JWS rejected."""
+        """[P0-1 / RT-11] Independent IAP top-ups NEVER expire (Day 366 & Day 1000 intact); expired Trip Pass still rejected."""
         svc = InMemoryVoiceWalletService()
         day0 = NOW
         day364 = NOW + timedelta(days=364)
-        day365 = NOW + timedelta(days=365)
         day366 = NOW + timedelta(days=366)
+        day1000 = NOW + timedelta(days=1000)
 
         tx_day0 = VerifiedAppleTransaction(
             transaction_id='9100000000001',
@@ -622,9 +632,9 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
         w0, _, c0 = svc.credit_apple_topup_from_verified_jws(account_id=ALICE, verified_tx=tx_day0, now=day0)
         self.assertTrue(c0)
         self.assertEqual(w0.topup_seconds_remaining, 7200)
-        self.assertEqual(w0.topup_expires_at, day365)
+        self.assertIsNone(w0.topup_expires_at)
 
-        # Day 364: buy 30m (exp Day 729)
+        # Day 364: buy 30m (also never expires per Apple 3.1.1)
         tx_day364 = VerifiedAppleTransaction(
             transaction_id='9100000000002',
             original_transaction_id='9100000000002',
@@ -638,12 +648,13 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
         w1, _, c1 = svc.credit_apple_topup_from_verified_jws(account_id=ALICE, verified_tx=tx_day364, now=day364)
         self.assertTrue(c1)
         self.assertEqual(w1.topup_seconds_remaining, 9000)
-        self.assertEqual(w1.topup_expires_at, day364 + timedelta(days=365))
+        self.assertIsNone(w1.topup_expires_at)
 
-        # Even WITHOUT refund, on Day 366 the Day 0 lot MUST have expired independently (only 1800s survives)!
-        self.assertEqual(svc.get_wallet(ALICE, now=day366).topup_seconds_remaining, 1800)
+        # On Day 366 and Day 1000, BOTH purchased packs remain 100% intact!
+        self.assertEqual(svc.get_wallet(ALICE, now=day366).topup_seconds_remaining, 9000)
+        self.assertEqual(svc.get_wallet(ALICE, now=day1000).topup_seconds_remaining, 9000)
 
-        # Day 364: refund the 30m pack -> topup_expires_at MUST revert to Day 365, and Day 366 MUST be 0s!
+        # Refunding the 30m pack claws back ONLY 1800s; Day 0 7200s survives on Day 366 & Day 1000!
         w_after_ref, rev, rev_c = svc.process_apple_refund_reversal(
             account_id=ALICE,
             apple_transaction_id='9100000000002',
@@ -652,19 +663,20 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
         self.assertTrue(rev_c)
         self.assertEqual(rev.seconds_delta, -1800)
         self.assertEqual(w_after_ref.topup_seconds_remaining, 7200)
-        self.assertEqual(w_after_ref.topup_expires_at, day365)
+        self.assertIsNone(w_after_ref.topup_expires_at)
         w_day366 = svc.get_wallet(ALICE, now=day366)
-        self.assertEqual(w_day366.topup_seconds_remaining, 0)
+        self.assertEqual(w_day366.topup_seconds_remaining, 7200)
         self.assertIsNone(w_day366.topup_expires_at)
+        self.assertEqual(svc.get_wallet(ALICE, now=day1000).topup_seconds_remaining, 7200)
 
-        # FIFO consumption + target-lot refund: Lot A (exp +100d, 1800s) + Lot B (exp +365d, 7200s).
+        # FIFO consumption + target-lot refund: Lot A (created earlier, 1800s) + Lot B (created later, 7200s).
         tx_a = VerifiedAppleTransaction(
             transaction_id='9100000000010',
             original_transaction_id='9100000000010',
             product_id='g2c.voice.pack.30m',
             bundle_id='space.go2china.app',
             environment='Production',
-            purchase_date=NOW - timedelta(days=265),  # expires NOW + 100d
+            purchase_date=NOW - timedelta(days=265),
             expires_date=None,
             revocation_date=None,
         )
@@ -674,11 +686,11 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
             product_id='g2c.voice.pack.120m',
             bundle_id='space.go2china.app',
             environment='Production',
-            purchase_date=NOW,  # expires NOW + 365d
+            purchase_date=NOW,
             expires_date=None,
             revocation_date=None,
         )
-        svc.credit_apple_topup_from_verified_jws(account_id=BOB, verified_tx=tx_a, now=NOW)
+        svc.credit_apple_topup_from_verified_jws(account_id=BOB, verified_tx=tx_a, now=NOW - timedelta(seconds=10))
         svc.credit_apple_topup_from_verified_jws(account_id=BOB, verified_tx=tx_b, now=NOW)
         bob_auth = svc.authorize_call_session(BOB, auto_grant_free_trial=False, now=NOW)
         svc.debit_call_usage(
@@ -691,7 +703,7 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
             now=NOW + timedelta(minutes=17),
         )
         # FIFO consumed 1000s from Lot A (leaving 800s in Lot A, 7200s untouched in Lot B).
-        # Refunding Lot A claws back ONLY 800s; Lot B remains 7200s!
+        # Refunding Lot A claws back ONLY 800s; Lot B remains 7200s (never expires)!
         w_bob_ref, rev_a, _ = svc.process_apple_refund_reversal(
             account_id=BOB,
             apple_transaction_id='9100000000010',
@@ -699,10 +711,11 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
         )
         self.assertEqual(rev_a.seconds_delta, -800)
         self.assertEqual(w_bob_ref.topup_seconds_remaining, 7200)
-        self.assertEqual(w_bob_ref.topup_expires_at, NOW + timedelta(days=365))
+        self.assertIsNone(w_bob_ref.topup_expires_at)
 
-        # Replaying a 2-year-old expired StoreKit 2 JWS or expired Trip Pass MUST be rejected!
-        tx_expired = VerifiedAppleTransaction(
+        # RT-11: A 2-year-old StoreKit 2 voice top-up JWS NEVER expires and credits cleanly;
+        # expired Trip Pass grants STILL raise VoiceWalletExpiredGrantError!
+        tx_old_pack = VerifiedAppleTransaction(
             transaction_id='9100000000099',
             original_transaction_id='9100000000099',
             product_id='g2c.voice.pack.120m',
@@ -712,9 +725,10 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
             expires_date=None,
             revocation_date=None,
         )
-        with self.assertRaises(VoiceWalletExpiredGrantError):
-            svc.credit_apple_topup_from_verified_jws(account_id=CAROL, verified_tx=tx_expired, now=NOW)
-        self.assertEqual(svc.get_wallet(CAROL, now=NOW).topup_seconds_remaining, 0)
+        w_carol, _, c_carol = svc.credit_apple_topup_from_verified_jws(account_id=CAROL, verified_tx=tx_old_pack, now=NOW)
+        self.assertTrue(c_carol)
+        self.assertEqual(w_carol.topup_seconds_remaining, 7200)
+        self.assertIsNone(w_carol.topup_expires_at)
         with self.assertRaises(VoiceWalletExpiredGrantError):
             svc.grant_trip_pass_minutes(
                 account_id=CAROL,
@@ -826,7 +840,7 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
         self.assertEqual(bal_res.status_code, 200)
         self.assertEqual(bal_res.json()['wallet']['pass_seconds_remaining'], 3600)
 
-        # [P2-1a]: Expired Voice Pack JWS via HTTP sync -> 400!
+        # [P2-1a / RT-11]: 400-day-old Voice Pack JWS NEVER expires -> credits cleanly via HTTP sync (200)!
         jws_old_pack = sign_jws({
             'transactionId': '9200000000099',
             'originalTransactionId': '9200000000099',
@@ -840,7 +854,11 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
             headers={'X-Test-User': ALICE},
             json={'signed_transaction_info': jws_old_pack},
         )
-        self.assertEqual(r_old.status_code, 400)
+        self.assertEqual(r_old.status_code, 200)
+        self.assertTrue(r_old.json()['acknowledged'])
+        self.assertTrue(r_old.json()['delivered'])
+        self.assertEqual(r_old.json()['wallet']['topup_seconds_remaining'], 1800)
+        self.assertIsNone(r_old.json()['wallet']['topup_expires_at'])
 
         # [P2-1b]: Refund with signed JWS + admin account_id succeeds; non-admin cross-account -> 403!
         jws_pack = sign_jws({
@@ -877,14 +895,15 @@ class TestVoiceWalletEngineAndRoutes(unittest.TestCase):
             ).status_code,
             403,
         )
-        # Admin forwarding Apple Server Notification JWS with account_id=ALICE -> 200 and claws back!
+        # Admin forwarding Apple Server Notification JWS with account_id=ALICE -> 200 and claws back 1800s!
         r_admin_rev = c_client.post(
             '/v1/voice/wallet/apple-iap/refund',
             headers={'X-Test-User': 'ops-admin', 'X-Test-Admin': '1'},
             json={'signed_transaction_info': jws_pack_rev, 'account_id': ALICE},
         )
         self.assertEqual(r_admin_rev.status_code, 200)
-        self.assertEqual(r_admin_rev.json()['wallet']['topup_seconds_remaining'], 0)
+        # Only tx 9200000000030 was refunded; earlier 400-day-old never-expiring pack 9200000000099 (1800s) remains intact!
+        self.assertEqual(r_admin_rev.json()['wallet']['topup_seconds_remaining'], 1800)
 
         # [P2-1c]: Verifier raising AppleIapVerifierNotConfiguredError -> 503; wrong product_id -> 400!
         class _UnconfiguredVerifier:
@@ -1559,8 +1578,10 @@ class TestB115APg17FullIntegration(unittest.TestCase):
             )
             self.assertEqual((dave_debit.free_debited, dave_debit.pass_debited, dave_debit.topup_debited), (300, 0, 500))
             self.assertEqual(dave_debit.wallet.topup_seconds_remaining, 1300)
-            # Check 1-year expiry view (365 days later -> 0s remaining)
-            self.assertEqual(vw_service.get_wallet(dave, now=NOW + timedelta(days=366)).topup_seconds_remaining, 0)
+            # RT-11 (Apple 3.1.1): Purchased IAP top-up NEVER expires (Day 366 & Day 1000 retain full 1300s)!
+            self.assertEqual(vw_service.get_wallet(dave, now=NOW + timedelta(days=366)).topup_seconds_remaining, 1300)
+            self.assertEqual(vw_service.get_wallet(dave, now=NOW + timedelta(days=1000)).topup_seconds_remaining, 1300)
+            self.assertIsNone(vw_service.get_wallet(dave, now=NOW + timedelta(days=366)).topup_expires_at)
             # Apple refund claws back ONLY unconsumed 1300s (never -1800 -> never negative)!
             w_dave_ref, rev_dave, rev_dave_created = vw_service.process_apple_refund_reversal(
                 account_id=dave,
@@ -1579,11 +1600,11 @@ class TestB115APg17FullIntegration(unittest.TestCase):
             self.assertFalse(rev_dave_created2)
             self.assertEqual(rev_dave2.ledger_id, rev_dave.ledger_id)
 
-            # 5g. [P0-1] Real PG17 Day-0 / Day-364 buy+refund lot expiry attack & expired JWS rejection!
+            # 5g. [RT-11] Real PG17 Day-366 / Day-1000 never-expiring top-ups & target-lot refund!
             frank = 'local:https://local.g2c.invalid:b115-frank-0006'
             day364 = NOW + timedelta(days=364)
-            day365 = NOW + timedelta(days=365)
             day366 = NOW + timedelta(days=366)
+            day1000 = NOW + timedelta(days=1000)
             tx_f0 = VerifiedAppleTransaction(
                 transaction_id='8800000009001',
                 original_transaction_id='8800000009001',
@@ -1606,9 +1627,10 @@ class TestB115APg17FullIntegration(unittest.TestCase):
             )
             vw_service.credit_apple_topup_from_verified_jws(account_id=frank, verified_tx=tx_f0, now=NOW)
             vw_service.credit_apple_topup_from_verified_jws(account_id=frank, verified_tx=tx_f364, now=day364)
-            # Even before refund, Day 366 balance is ONLY 1800s (Day 0 lot expired independently)!
-            self.assertEqual(vw_service.get_wallet(frank, now=day366).topup_seconds_remaining, 1800)
-            # Refunding Day 364 pack reverts topup_expires_at to Day 365, and Day 366 drops to 0s!
+            # Both never-expiring lots remain intact on Day 366 and Day 1000!
+            self.assertEqual(vw_service.get_wallet(frank, now=day366).topup_seconds_remaining, 9000)
+            self.assertEqual(vw_service.get_wallet(frank, now=day1000).topup_seconds_remaining, 9000)
+            # Refunding Day 364 pack claws back ONLY 1800s; Day 0 lot (7200s) survives forever!
             w_f_ref, rev_f, _ = vw_service.process_apple_refund_reversal(
                 account_id=frank,
                 apple_transaction_id='8800000009002',
@@ -1616,25 +1638,26 @@ class TestB115APg17FullIntegration(unittest.TestCase):
             )
             self.assertEqual(rev_f.seconds_delta, -1800)
             self.assertEqual(w_f_ref.topup_seconds_remaining, 7200)
-            self.assertEqual(w_f_ref.topup_expires_at, day365)
-            self.assertEqual(vw_service.get_wallet(frank, now=day366).topup_seconds_remaining, 0)
-            self.assertIsNone(vw_service.get_wallet(frank, now=day366).topup_expires_at)
-            # Replaying an already-expired 2-year-old JWS on PG17 MUST fail with VoiceWalletExpiredGrantError!
-            with self.assertRaises(VoiceWalletExpiredGrantError):
-                vw_service.credit_apple_topup_from_verified_jws(
-                    account_id=frank,
-                    verified_tx=VerifiedAppleTransaction(
-                        transaction_id='8800000009099',
-                        original_transaction_id='8800000009099',
-                        product_id='g2c.voice.pack.120m',
-                        bundle_id='space.go2china.app',
-                        environment='Production',
-                        purchase_date=NOW - timedelta(days=730),
-                        expires_date=None,
-                        revocation_date=None,
-                    ),
-                    now=NOW,
-                )
+            self.assertIsNone(w_f_ref.topup_expires_at)
+            self.assertEqual(vw_service.get_wallet(frank, now=day366).topup_seconds_remaining, 7200)
+            self.assertEqual(vw_service.get_wallet(frank, now=day1000).topup_seconds_remaining, 7200)
+            # A 2-year-old StoreKit 2 voice top-up JWS NEVER expires and credits cleanly on PG17!
+            w_f_old, _, c_f_old = vw_service.credit_apple_topup_from_verified_jws(
+                account_id=frank,
+                verified_tx=VerifiedAppleTransaction(
+                    transaction_id='8800000009099',
+                    original_transaction_id='8800000009099',
+                    product_id='g2c.voice.pack.120m',
+                    bundle_id='space.go2china.app',
+                    environment='Production',
+                    purchase_date=NOW - timedelta(days=730),
+                    expires_date=None,
+                    revocation_date=None,
+                ),
+                now=NOW,
+            )
+            self.assertTrue(c_f_old)
+            self.assertEqual(w_f_old.topup_seconds_remaining, 14400)
 
             # 6a. [P0-2] Real PG17 Trial-Only Single Active Session & <=120s Cap Enforcement on Carol!
             carol_auth = vw_service.authorize_call_session(CAROL, now=NOW)

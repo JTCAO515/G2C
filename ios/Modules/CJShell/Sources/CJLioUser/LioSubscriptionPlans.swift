@@ -460,15 +460,17 @@ public enum LioSubscriptionPlans {
         ),
     ]
 
-    /// Build 115 StoreKit 2 consumable Call Lio Voice Top-Up Pack (valid 1 year, no auto-renewal, zero boundless claims).
+    /// Build 115 / RT-11 StoreKit 2 consumable Call Lio Voice Top-Up Pack (never expires per Apple 3.1.1, no auto-renewal, zero boundless claims).
     public struct VoicePack: Identifiable, Equatable, Hashable, Sendable {
         public let id: String
         public let skuID: String
         public let appleProductID: String
         public let minutes: Int
         public let priceUSCents: Int
-        public let validityDays: Int
+        public let validityDays: Int?
         public let highlighted: Bool
+
+        public var neverExpires: Bool { validityDays == nil }
 
         public var seconds: Int { minutes * 60 }
 
@@ -507,40 +509,40 @@ public enum LioSubscriptionPlans {
             if minutes == 30 {
                 return LioSubscriptionPlans.localize(
                     language,
-                    en: "One-time consumable top-up for Call Lio real-time voice · Valid 1 year · No auto-renewal",
-                    zh: "一次性消耗型语音时长加购包 · 有效期 1 年 · 不自动续费",
-                    ja: "Call Lio 用の買い切り音声チャージ・有効期限1年・自動更新なし",
-                    ko: "Call Lio 실시간 음성용 일회성 충전 팩 · 1년 유효 · 자동 갱신 없음",
-                    fr: "Recharge vocale ponctuelle Call Lio · Valable 1 an · Sans renouvellement",
-                    es: "Recarga consumible única para Call Lio · Válida 1 año · Sin renovación",
-                    ru: "Разовое пополнение минут для Call Lio · Действует 1 год · Без автопродления",
-                    de: "Einmaliges Verbrauchspaket für Call Lio · 1 Jahr gültig · Keine Verlängerung"
+                    en: "One-time consumable top-up for Call Lio real-time voice · Never expires · No auto-renewal",
+                    zh: "一次性消耗型语音时长加购包 · 永不过期 · 不自动续费",
+                    ja: "Call Lio 用の買い切り音声チャージ・有効期限なし・自動更新なし",
+                    ko: "Call Lio 실시간 음성용 일회성 충전 팩 · 유효기간 없음 · 자동 갱신 없음",
+                    fr: "Recharge vocale ponctuelle Call Lio · Sans expiration · Sans renouvellement",
+                    es: "Recarga consumible única para Call Lio · Sin caducidad · Sin renovación",
+                    ru: "Разовое пополнение минут для Call Lio · Без срока действия · Без автопродления",
+                    de: "Einmaliges Verbrauchspaket für Call Lio · Kein Ablaufdatum · Keine Verlängerung"
                 )
             }
             return LioSubscriptionPlans.localize(
                 language,
-                en: "Best value one-time top-up for multi-city Call Lio voice help · Valid 1 year · No auto-renewal",
-                zh: "高性价比多城旅途语音加购包 · 有效期 1 年 · 不自动续费",
-                ja: "多都市旅行に最適な買い切り音声パック・有効期限1年・自動更新なし",
-                ko: "다도시 여행에 알맞은 대용량 일회성 음성 팩 · 1년 유효 · 자동 갱신 없음",
-                fr: "Meilleure valeur pour plusieurs villes avec Call Lio · Valable 1 an · Sans renouvellement",
-                es: "Mejor valor para viajes por varias ciudades · Válido 1 año · Sin renovación",
-                ru: "Выгодный пакет минут для маршрута по Китаю · Действует 1 год · Без автопродления",
-                de: "Bestes Preis-Leistungs-Verhältnis für mehrere Städte · 1 Jahr gültig · Keine Verlängerung"
+                en: "Best value one-time top-up for multi-city Call Lio voice help · Never expires · No auto-renewal",
+                zh: "高性价比多城旅途语音加购包 · 永不过期 · 不自动续费",
+                ja: "多都市旅行に最適な買い切り音声パック・有効期限なし・自動更新なし",
+                ko: "다도시 여행에 알맞은 대용량 일회성 음성 팩 · 유효기간 없음 · 자동 갱신 없음",
+                fr: "Meilleure valeur pour plusieurs villes avec Call Lio · Sans expiration · Sans renouvellement",
+                es: "Mejor valor para viajes por varias ciudades · Sin caducidad · Sin renovación",
+                ru: "Выгодный пакет минут для маршрута по Китаю · Без срока действия · Без автопродления",
+                de: "Bestes Preis-Leistungs-Verhältnis für mehrere Städte · Kein Ablaufdatum · Keine Verlängerung"
             )
         }
 
         public func validityLabel(_ language: LioLanguage) -> String {
             LioSubscriptionPlans.localize(
                 language,
-                en: "Valid 1 year · Consumable top-up",
-                zh: "有效期 1 年 · 一次性加购包",
-                ja: "有効期限1年・消費型チャージ",
-                ko: "1년 유효 · 소모성 충전 팩",
-                fr: "Valable 1 an · Recharge consommable",
-                es: "Válido 1 año · Recarga consumible",
-                ru: "Действует 1 год · Разовый пакет",
-                de: "1 Jahr gültig · Verbrauchspaket"
+                en: "Never expires · Consumable top-up",
+                zh: "永不过期 · 一次性加购包",
+                ja: "有効期限なし・消費型チャージ",
+                ko: "유효기간 없음 · 소모성 충전 팩",
+                fr: "Sans expiration · Recharge consommable",
+                es: "Sin caducidad · Recarga consumible",
+                ru: "Без срока действия · Разовый пакет",
+                de: "Kein Ablaufdatum · Verbrauchspaket"
             )
         }
     }
@@ -552,7 +554,7 @@ public enum LioSubscriptionPlans {
             appleProductID: "g2c.voice.pack.30m",
             minutes: 30,
             priceUSCents: 499,
-            validityDays: 365,
+            validityDays: nil,
             highlighted: false
         ),
         .init(
@@ -561,7 +563,7 @@ public enum LioSubscriptionPlans {
             appleProductID: "g2c.voice.pack.120m",
             minutes: 120,
             priceUSCents: 1499,
-            validityDays: 365,
+            validityDays: nil,
             highlighted: true
         ),
     ]

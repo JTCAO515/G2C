@@ -24,15 +24,18 @@ Build 114-C (#2969) budget & SLO architecture:
 from __future__ import annotations
 
 from collections import deque
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_CEILING
 import math
 import os
+from pathlib import Path
+import sqlite3
 import threading
 import time
 from types import MappingProxyType
-from typing import Callable, Literal, Mapping
+from typing import Any, Callable, Iterator, Literal, Mapping, Protocol, runtime_checkable
 
 from .public_launch_guard import (
     CostLedgerStore,
@@ -87,12 +90,134 @@ TRACK1_TEXT_ONLY_MICRO_USD_PER_SECOND = 30       # $0.0018 / min
 TRACK2_BIDI_MICRO_USD_PER_SECOND = 384           # ~$0.0230 / min (gemini-live-1)
 TRACK2_TRANSLATE_MICRO_USD_PER_SECOND = 634      # ~$0.0380 / min (gemini-4-live-translate conservative upper bound)
 
-# Build 115 Call Lio (qwen-audio-4-live active vs exact half-price standby; gemini-live-1 backup)
-QWEN_AUDIO_4_LIVE_ACTIVE_MICRO_USD_PER_SECOND = 600    # $0.0360 / min
-QWEN_AUDIO_4_LIVE_STANDBY_MICRO_USD_PER_SECOND = 300   # $0.0180 / min (exact 50% half-price standby)
+# Build 115 / Plan C Wave 2 (RT-29) Dual-Region Realtime Voice Pricing Table
+# Official published rates keyed by CJ_DASHSCOPE_REGION:
+#   - Default production region: 'cn-beijing' (Alibaba Cloud Model Studio Beijing domestic)
+#       Text-in:  ¥1.50 / 1M tokens  (1_500_000 micro-CNY / 1M)
+#       Audio-in: ¥6.00 / 1M tokens  (6_000_000 micro-CNY / 1M)
+#       Text-out: ¥4.50 / 1M tokens  (4_500_000 micro-CNY / 1M)
+#       Audio-out: ¥12.00 / 1M tokens (12_000_000 micro-CNY / 1M)
+#       Conservative per-second cap (~¥0.02-¥0.06/min): 1_000 micro-CNY/s active (¥0.06/min),
+#       500 micro-CNY/s standby (¥0.03/min) -> 143 / 72 micro-USD/s (@ ~7.0 CNY/USD).
+#   - Overseas international region: 'ap-southeast-1' (Alibaba Cloud Singapore International)
+#       Official published rate: 650 micro-USD/s active ($0.0390/min), 325 micro-USD/s standby ($0.0195/min).
+#       Fixes RT-29 -8.33% undercount from legacy 600/300 constants!
+SWITCH_DASHSCOPE_REGION = 'CJ_DASHSCOPE_REGION'
+VoicePricingRegion = Literal['cn-beijing', 'ap-southeast-1']
+DEFAULT_VOICE_PRICING_REGION: VoicePricingRegion = 'cn-beijing'
+
+QWEN_CN_TEXT_IN_MICRO_CNY_PER_1M = 1_500_000      # ¥1.50 / 1M
+QWEN_CN_AUDIO_IN_MICRO_CNY_PER_1M = 6_000_000     # ¥6.00 / 1M
+QWEN_CN_TEXT_OUT_MICRO_CNY_PER_1M = 4_500_000     # ¥4.50 / 1M
+QWEN_CN_AUDIO_OUT_MICRO_CNY_PER_1M = 12_000_000   # ¥12.00 / 1M
+
+QWEN_CN_BEIJING_ACTIVE_MICRO_CNY_PER_SECOND = 1_000   # ¥0.0600 / min conservative ceiling
+QWEN_CN_BEIJING_STANDBY_MICRO_CNY_PER_SECOND = 500    # ¥0.0300 / min exact 50% standby
+QWEN_CN_BEIJING_ACTIVE_MICRO_USD_PER_SECOND = 143     # ~$0.00858 / min conservative USD equivalent
+QWEN_CN_BEIJING_STANDBY_MICRO_USD_PER_SECOND = 72     # ~$0.00432 / min exact 50% standby (ceil)
+
+# Singapore international published rates (RT-29 calibrated: 650 active / 325 standby micro-USD/s)
+QWEN_SG_LIVE_ACTIVE_MICRO_USD_PER_SECOND = 650        # $0.0390 / min
+QWEN_SG_LIVE_STANDBY_MICRO_USD_PER_SECOND = 325       # $0.0195 / min (exact 50% half-price standby)
+QWEN_AUDIO_4_LIVE_ACTIVE_MICRO_USD_PER_SECOND = QWEN_SG_LIVE_ACTIVE_MICRO_USD_PER_SECOND
+QWEN_AUDIO_4_LIVE_STANDBY_MICRO_USD_PER_SECOND = QWEN_SG_LIVE_STANDBY_MICRO_USD_PER_SECOND
+
 GEMINI_LIVE_CALL_ACTIVE_MICRO_USD_PER_SECOND = 384     # ~$0.0230 / min (gemini-live-1)
 GEMINI_LIVE_CALL_STANDBY_MICRO_USD_PER_SECOND = 192    # ~$0.0115 / min (exact 50% standby conservative upper bound)
 CALL_LIO_PER_SESSION_CAP_MICRO_USD = 180_000           # $0.18 default single-call hard circuit breaker
+
+
+@dataclass(frozen=True)
+class RealtimeVoiceRateCard:
+    region: VoicePricingRegion
+    active_micro_usd_per_second: int
+    standby_micro_usd_per_second: int
+    active_micro_cny_per_second: int
+    standby_micro_cny_per_second: int
+    effective_date: str = '2027-01-01'
+    text_in_micro_cny_per_1m: int | None = None
+    audio_in_micro_cny_per_1m: int | None = None
+    text_out_micro_cny_per_1m: int | None = None
+    audio_out_micro_cny_per_1m: int | None = None
+
+
+VOICE_REALTIME_RATE_CARDS: Mapping[VoicePricingRegion, RealtimeVoiceRateCard] = MappingProxyType({
+    'cn-beijing': RealtimeVoiceRateCard(
+        region='cn-beijing',
+        active_micro_usd_per_second=QWEN_CN_BEIJING_ACTIVE_MICRO_USD_PER_SECOND,
+        standby_micro_usd_per_second=QWEN_CN_BEIJING_STANDBY_MICRO_USD_PER_SECOND,
+        active_micro_cny_per_second=QWEN_CN_BEIJING_ACTIVE_MICRO_CNY_PER_SECOND,
+        standby_micro_cny_per_second=QWEN_CN_BEIJING_STANDBY_MICRO_CNY_PER_SECOND,
+        effective_date='2027-01-01',
+        text_in_micro_cny_per_1m=QWEN_CN_TEXT_IN_MICRO_CNY_PER_1M,
+        audio_in_micro_cny_per_1m=QWEN_CN_AUDIO_IN_MICRO_CNY_PER_1M,
+        text_out_micro_cny_per_1m=QWEN_CN_TEXT_OUT_MICRO_CNY_PER_1M,
+        audio_out_micro_cny_per_1m=QWEN_CN_AUDIO_OUT_MICRO_CNY_PER_1M,
+    ),
+    'ap-southeast-1': RealtimeVoiceRateCard(
+        region='ap-southeast-1',
+        active_micro_usd_per_second=QWEN_SG_LIVE_ACTIVE_MICRO_USD_PER_SECOND,
+        standby_micro_usd_per_second=QWEN_SG_LIVE_STANDBY_MICRO_USD_PER_SECOND,
+        active_micro_cny_per_second=4_550,
+        standby_micro_cny_per_second=2_275,
+        effective_date='2027-01-01',
+    ),
+})
+
+
+def resolve_voice_pricing_region(
+    env: Mapping[str, str] | None = None,
+    *,
+    region: str | None = None,
+    pool_region: str | None = None,
+) -> VoicePricingRegion:
+    """Resolve DashScope realtime voice pricing region (defaults to 'cn-beijing')."""
+    if region is not None and str(region).strip():
+        norm = str(region).strip().lower()
+        if norm in VOICE_REALTIME_RATE_CARDS:
+            return norm  # type: ignore[return-value]
+        raise ValueError(f'unsupported voice pricing region: {region!r}')
+    source = os.environ if env is None else env
+    raw_env = source.get(SWITCH_DASHSCOPE_REGION)
+    if isinstance(raw_env, str) and raw_env.strip():
+        norm = raw_env.strip().lower()
+        if norm in VOICE_REALTIME_RATE_CARDS:
+            return norm  # type: ignore[return-value]
+    if pool_region == 'cn_mainland':
+        return 'cn-beijing'
+    if pool_region == 'overseas':
+        return 'ap-southeast-1'
+    return DEFAULT_VOICE_PRICING_REGION
+
+
+def get_realtime_voice_rate_card(
+    *,
+    region: str | None = None,
+    env: Mapping[str, str] | None = None,
+    pool_region: str | None = None,
+) -> RealtimeVoiceRateCard:
+    resolved = resolve_voice_pricing_region(env, region=region, pool_region=pool_region)
+    return VOICE_REALTIME_RATE_CARDS[resolved]
+
+
+def compute_cn_beijing_realtime_token_micro_cny(
+    *,
+    text_input_tokens: int = 0,
+    audio_input_tokens: int = 0,
+    text_output_tokens: int = 0,
+    audio_output_tokens: int = 0,
+) -> int:
+    """Compute exact micro-CNY from Beijing DashScope published realtime token prices."""
+    for val in (text_input_tokens, audio_input_tokens, text_output_tokens, audio_output_tokens):
+        if type(val) is not int or val < 0:
+            raise ValueError('token counts must be non-negative integers')
+    scaled = (
+        text_input_tokens * QWEN_CN_TEXT_IN_MICRO_CNY_PER_1M
+        + audio_input_tokens * QWEN_CN_AUDIO_IN_MICRO_CNY_PER_1M
+        + text_output_tokens * QWEN_CN_TEXT_OUT_MICRO_CNY_PER_1M
+        + audio_output_tokens * QWEN_CN_AUDIO_OUT_MICRO_CNY_PER_1M
+    )
+    return _ceil_div(scaled, 1_000_000)
 
 LENS_OCR_FAST_MICRO_USD = 180                    # $0.00018 / call
 LENS_ROI_VLM_MICRO_USD = 550                     # $0.00055 / call
@@ -165,14 +290,55 @@ def compute_track2_gemini_micro_usd(
     return _ceil_seconds_rate(seconds, rate)
 
 
+def compute_realtime_voice_micro_usd(
+    *,
+    active_seconds: float | int | Decimal = 0,
+    standby_seconds: float | int | Decimal = 0,
+    region: str | None = None,
+    env: Mapping[str, str] | None = None,
+    pool_region: str | None = None,
+    upstream_paused_acked: bool = True,
+) -> int:
+    """Compute exact integer micro-USD using the regional rate card (defaults to 'cn-beijing').
+
+    RT-29 invariant: half-price standby applies ONLY when ``upstream_paused_acked`` is True;
+    otherwise standby seconds are priced at the conservative active rate!
+    """
+    card = get_realtime_voice_rate_card(region=region, env=env, pool_region=pool_region)
+    active_cost = _ceil_seconds_rate(active_seconds, card.active_micro_usd_per_second)
+    standby_rate = card.standby_micro_usd_per_second if upstream_paused_acked else card.active_micro_usd_per_second
+    standby_cost = _ceil_seconds_rate(standby_seconds, standby_rate)
+    return active_cost + standby_cost
+
+
 def compute_qwen_audio_4_live_micro_usd(
     *,
     active_seconds: float | int | Decimal = 0,
     standby_seconds: float | int | Decimal = 0,
+    region: str | None = None,
+    env: Mapping[str, str] | None = None,
+    upstream_paused_acked: bool = True,
 ) -> int:
-    """Compute exact integer micro-USD for ``qwen-audio-4-live`` (active + exact half-price standby)."""
+    """Compute exact integer micro-USD for DashScope realtime voice (calibrated 650/325 SG or cn-beijing).
+
+    When ``region`` or ``env`` is provided, resolves via ``CJ_DASHSCOPE_REGION`` (default 'cn-beijing');
+    legacy 2-arg calls without region/env use the calibrated Singapore international card (650/325).
+    """
+    if region is not None or env is not None:
+        return compute_realtime_voice_micro_usd(
+            active_seconds=active_seconds,
+            standby_seconds=standby_seconds,
+            region=region,
+            env=env,
+            upstream_paused_acked=upstream_paused_acked,
+        )
     active_cost = _ceil_seconds_rate(active_seconds, QWEN_AUDIO_4_LIVE_ACTIVE_MICRO_USD_PER_SECOND)
-    standby_cost = _ceil_seconds_rate(standby_seconds, QWEN_AUDIO_4_LIVE_STANDBY_MICRO_USD_PER_SECOND)
+    standby_rate = (
+        QWEN_AUDIO_4_LIVE_STANDBY_MICRO_USD_PER_SECOND
+        if upstream_paused_acked
+        else QWEN_AUDIO_4_LIVE_ACTIVE_MICRO_USD_PER_SECOND
+    )
+    standby_cost = _ceil_seconds_rate(standby_seconds, standby_rate)
     return active_cost + standby_cost
 
 
@@ -180,10 +346,16 @@ def compute_gemini_live_call_micro_usd(
     *,
     active_seconds: float | int | Decimal = 0,
     standby_seconds: float | int | Decimal = 0,
+    upstream_paused_acked: bool = True,
 ) -> int:
     """Compute exact conservative integer micro-USD for ``gemini-live-1`` Call Lio backup track."""
     active_cost = _ceil_seconds_rate(active_seconds, GEMINI_LIVE_CALL_ACTIVE_MICRO_USD_PER_SECOND)
-    standby_cost = _ceil_seconds_rate(standby_seconds, GEMINI_LIVE_CALL_STANDBY_MICRO_USD_PER_SECOND)
+    standby_rate = (
+        GEMINI_LIVE_CALL_STANDBY_MICRO_USD_PER_SECOND
+        if upstream_paused_acked
+        else GEMINI_LIVE_CALL_ACTIVE_MICRO_USD_PER_SECOND
+    )
+    standby_cost = _ceil_seconds_rate(standby_seconds, standby_rate)
     return active_cost + standby_cost
 
 
@@ -301,6 +473,163 @@ class BudgetGateDecision:
     retry_after_seconds: int = 0
 
 
+@runtime_checkable
+class VoiceDailySecondsStore(Protocol):
+    """Shared store for per-user daily voice seconds (RT-33: moves daily usage out of process memory)."""
+
+    is_persistent: bool
+
+    def get_seconds(self, day_key: str, scope_key: str, *, account_id: str | None = None) -> int: ...
+
+    def add_seconds(self, day_key: str, scope_key: str, delta: int, *, account_id: str | None = None) -> int: ...
+
+
+class InMemoryVoiceDailySecondsStore:
+    """Single-process in-memory fallback for offline unit tests."""
+
+    is_persistent: bool = False
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._by_day: dict[str, dict[str, int]] = {}
+
+    def get_seconds(self, day_key: str, scope_key: str, *, account_id: str | None = None) -> int:
+        with self._lock:
+            return self._by_day.get(day_key, {}).get(scope_key, 0)
+
+    def add_seconds(self, day_key: str, scope_key: str, delta: int, *, account_id: str | None = None) -> int:
+        if type(delta) is not int or delta < 0:
+            raise ValueError('delta must be a non-negative integer')
+        with self._lock:
+            bucket = self._by_day.setdefault(day_key, {})
+            new_total = bucket.get(scope_key, 0) + delta
+            bucket[scope_key] = new_total
+            if len(self._by_day) > 4:
+                for old_day in list(self._by_day.keys()):
+                    if old_day != day_key:
+                        self._by_day.pop(old_day, None)
+            return new_total
+
+
+class SqliteVoiceDailySecondsStore:
+    """Cross-process durable SQLite store for per-user daily voice seconds (RT-33)."""
+
+    is_persistent: bool = True
+
+    def __init__(self, db_path: str | Path) -> None:
+        self._db_path = str(db_path)
+        self._lock = threading.Lock()
+        with self._connect() as conn:
+            conn.execute(
+                'CREATE TABLE IF NOT EXISTS voice_daily_seconds ('
+                'day_key TEXT NOT NULL, '
+                'scope_key TEXT NOT NULL, '
+                'used_seconds INTEGER NOT NULL DEFAULT 0 CHECK (used_seconds >= 0), '
+                'PRIMARY KEY (day_key, scope_key)'
+                ')'
+            )
+
+    @contextmanager
+    def _connect(self) -> Iterator[sqlite3.Connection]:
+        conn = sqlite3.connect(self._db_path, timeout=10.0, isolation_level=None)
+        try:
+            conn.execute('PRAGMA journal_mode=WAL')
+            yield conn
+        finally:
+            conn.close()
+
+    def get_seconds(self, day_key: str, scope_key: str, *, account_id: str | None = None) -> int:
+        with self._lock, self._connect() as conn:
+            row = conn.execute(
+                'SELECT used_seconds FROM voice_daily_seconds WHERE day_key = ? AND scope_key = ?',
+                (day_key, scope_key),
+            ).fetchone()
+            return int(row[0]) if row is not None else 0
+
+    def add_seconds(self, day_key: str, scope_key: str, delta: int, *, account_id: str | None = None) -> int:
+        if type(delta) is not int or delta < 0:
+            raise ValueError('delta must be a non-negative integer')
+        if delta == 0:
+            return self.get_seconds(day_key, scope_key, account_id=account_id)
+        with self._lock, self._connect() as conn:
+            conn.execute('BEGIN IMMEDIATE')
+            try:
+                conn.execute(
+                    'INSERT INTO voice_daily_seconds (day_key, scope_key, used_seconds) '
+                    'VALUES (?, ?, ?) '
+                    'ON CONFLICT (day_key, scope_key) DO UPDATE SET used_seconds = used_seconds + excluded.used_seconds',
+                    (day_key, scope_key, delta),
+                )
+                row = conn.execute(
+                    'SELECT used_seconds FROM voice_daily_seconds WHERE day_key = ? AND scope_key = ?',
+                    (day_key, scope_key),
+                ).fetchone()
+                conn.execute('COMMIT')
+                return int(row[0]) if row is not None else delta
+            except Exception:
+                conn.execute('ROLLBACK')
+                raise
+
+
+class PostgresVoiceDailySecondsStore:
+    """PostgreSQL 17 persistent daily voice seconds store backed by `public.cj_voice_daily_usage` (0089)."""
+
+    is_persistent: bool = True
+
+    def __init__(
+        self,
+        conn: Any = None,
+        *,
+        connect_scoped: Callable[[str], Any] | None = None,
+    ) -> None:
+        if conn is None and connect_scoped is None:
+            raise ValueError('PostgresVoiceDailySecondsStore requires conn or connect_scoped')
+        self._conn = conn
+        self._connect_scoped = connect_scoped
+
+    @contextmanager
+    def _connection(self, account_id: str) -> Iterator[Any]:
+        if self._conn is not None:
+            yield self._conn
+            return
+        assert self._connect_scoped is not None
+        with self._connect_scoped(account_id) as conn:
+            conn.execute("SELECT pg_catalog.set_config('cj.message_scope', %s, true)", (account_id,))
+            yield conn
+
+    def get_seconds(self, day_key: str, scope_key: str, *, account_id: str | None = None) -> int:
+        acct = (account_id or scope_key).strip()
+        with self._connection(acct) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    'SELECT used_seconds FROM public.cj_voice_daily_usage '
+                    'WHERE day_key = %s::date AND account_id = %s',
+                    (day_key, acct),
+                )
+                row = cur.fetchone()
+                return int(row[0]) if row is not None else 0
+
+    def add_seconds(self, day_key: str, scope_key: str, delta: int, *, account_id: str | None = None) -> int:
+        if type(delta) is not int or delta < 0:
+            raise ValueError('delta must be a non-negative integer')
+        if delta == 0:
+            return self.get_seconds(day_key, scope_key, account_id=account_id)
+        acct = (account_id or scope_key).strip()
+        with self._connection(acct) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    'INSERT INTO public.cj_voice_daily_usage (day_key, account_id, scope_hash, used_seconds, updated_at) '
+                    'VALUES (%s::date, %s, %s, LEAST(86400, %s), pg_catalog.clock_timestamp()) '
+                    'ON CONFLICT (day_key, account_id) DO UPDATE '
+                    'SET used_seconds = LEAST(86400, public.cj_voice_daily_usage.used_seconds + EXCLUDED.used_seconds), '
+                    'updated_at = pg_catalog.clock_timestamp() '
+                    'RETURNING used_seconds',
+                    (day_key, acct, scope_key, delta),
+                )
+                row = cur.fetchone()
+                return int(row[0]) if row is not None else delta
+
+
 class VoiceLensBudgetGuard:
     """Thread-safe four-layer micro-USD budget & per-user quota guard."""
 
@@ -314,6 +643,7 @@ class VoiceLensBudgetGuard:
         global_ledger: CostLedgerStore | None = None,
         daily_quota_store: DailyQuotaStore | None = None,
         rpm_store: SlidingWindowStore | None = None,
+        voice_seconds_store: VoiceDailySecondsStore | None = None,
         hash_salt: str = 'voice-lens-2',
         now_fn: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
         mono_fn: Callable[[], float] = time.monotonic,
@@ -326,12 +656,18 @@ class VoiceLensBudgetGuard:
         self._global_ledger = global_ledger
         self._daily_quota = daily_quota_store if daily_quota_store is not None else InMemoryDailyQuotaStore()
         self._rpm = rpm_store if rpm_store is not None else InMemorySlidingWindowStore()
+        self._voice_seconds_store: VoiceDailySecondsStore = (
+            voice_seconds_store if voice_seconds_store is not None else InMemoryVoiceDailySecondsStore()
+        )
         self._hash_salt = hash_salt
         self._now = now_fn
         self._mono = mono_fn
         self._on_alert = on_budget_alert
         self._lock = threading.Lock()
-        self._voice_seconds_by_day: dict[str, dict[str, int]] = {}
+
+    @property
+    def is_voice_seconds_persistent(self) -> bool:
+        return bool(getattr(self._voice_seconds_store, 'is_persistent', False))
 
     def _day_key(self) -> str:
         current = self._now()
@@ -353,28 +689,34 @@ class VoiceLensBudgetGuard:
     def _voice_limit_seconds(self, tier: UserTier) -> int:
         return self.config.paid_voice_daily_seconds if tier == 'paid' else self.config.free_voice_daily_seconds
 
-    def get_voice_seconds_used(self, scope: str, *, scope_is_hashed: bool = False) -> int:
+    def get_voice_seconds_used(
+        self,
+        scope: str,
+        *,
+        scope_is_hashed: bool = False,
+        account_id: str | None = None,
+    ) -> int:
         day = self._day_key()
         sh = self.scope_hash(scope, is_hashed=scope_is_hashed)
-        with self._lock:
-            return self._voice_seconds_by_day.get(day, {}).get(sh, 0)
+        acct = account_id if account_id is not None else (None if scope_is_hashed else scope)
+        return self._voice_seconds_store.get_seconds(day, sh, account_id=acct)
 
-    def record_voice_seconds(self, scope: str, seconds: int, *, scope_is_hashed: bool = False) -> int:
+    def record_voice_seconds(
+        self,
+        scope: str,
+        seconds: int,
+        *,
+        scope_is_hashed: bool = False,
+        account_id: str | None = None,
+    ) -> int:
         if type(seconds) is not int or seconds < 0:
             raise ValueError('seconds must be a non-negative integer')
         if seconds == 0:
-            return self.get_voice_seconds_used(scope, scope_is_hashed=scope_is_hashed)
+            return self.get_voice_seconds_used(scope, scope_is_hashed=scope_is_hashed, account_id=account_id)
         day = self._day_key()
         sh = self.scope_hash(scope, is_hashed=scope_is_hashed)
-        with self._lock:
-            bucket = self._voice_seconds_by_day.setdefault(day, {})
-            new_total = bucket.get(sh, 0) + seconds
-            bucket[sh] = new_total
-            if len(self._voice_seconds_by_day) > 4:
-                for old_day in list(self._voice_seconds_by_day.keys()):
-                    if old_day != day:
-                        self._voice_seconds_by_day.pop(old_day, None)
-            return new_total
+        acct = account_id if account_id is not None else (None if scope_is_hashed else scope)
+        return self._voice_seconds_store.add_seconds(day, sh, seconds, account_id=acct)
 
     def check_voice_session_allowed(
         self,
@@ -382,6 +724,7 @@ class VoiceLensBudgetGuard:
         scope: str,
         tier: UserTier = 'free',
         scope_is_hashed: bool = False,
+        account_id: str | None = None,
     ) -> BudgetGateDecision:
         """Check L4 global budget and L2 daily voice seconds quota WITHOUT consuming ticket RPM."""
         day = self._day_key()
@@ -396,7 +739,7 @@ class VoiceLensBudgetGuard:
                 track2_allowed=False,
             )
         limit_sec = self._voice_limit_seconds(tier)
-        used_sec = self.get_voice_seconds_used(scope, scope_is_hashed=scope_is_hashed)
+        used_sec = self.get_voice_seconds_used(scope, scope_is_hashed=scope_is_hashed, account_id=account_id)
         remaining_sec = max(0, limit_sec - used_sec)
         if remaining_sec <= 0:
             return BudgetGateDecision(
@@ -425,10 +768,12 @@ class VoiceLensBudgetGuard:
         scope: str,
         tier: UserTier = 'free',
         scope_is_hashed: bool = False,
+        account_id: str | None = None,
     ) -> BudgetGateDecision:
         """Pre-flight check before issuing a short-lived realtime WS ticket (includes RPM)."""
         sh = self.scope_hash(scope, is_hashed=scope_is_hashed)
-        base = self.check_voice_session_allowed(scope=sh, tier=tier, scope_is_hashed=True)
+        acct = account_id if account_id is not None else (None if scope_is_hashed else scope)
+        base = self.check_voice_session_allowed(scope=sh, tier=tier, scope_is_hashed=True, account_id=acct)
         if not base.allowed:
             return base
         rpm = self._rpm.check_and_record(
@@ -470,6 +815,7 @@ class VoiceLensBudgetGuard:
         delta_micro_usd: int,
         billed_seconds: int = 0,
         scope_is_hashed: bool = False,
+        account_id: str | None = None,
     ) -> dict[str, object]:
         """Atomically charge micro-USD to voice ledger (+ Track 2 sublimit & global ledger)."""
         if type(delta_micro_usd) is not int or delta_micro_usd < 0:
@@ -478,7 +824,7 @@ class VoiceLensBudgetGuard:
             raise ValueError('billed_seconds must be a non-negative integer')
         day = self._day_key()
         if billed_seconds > 0:
-            self.record_voice_seconds(scope, billed_seconds, scope_is_hashed=scope_is_hashed)
+            self.record_voice_seconds(scope, billed_seconds, scope_is_hashed=scope_is_hashed, account_id=account_id)
         delta = delta_micro_usd
         voice_update = self._voice_ledger.add_cost(
             day,

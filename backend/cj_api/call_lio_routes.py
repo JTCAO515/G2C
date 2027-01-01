@@ -31,6 +31,7 @@ from .call_lio_config import (
 from .call_lio_gateway import (
     CallLioConcurrencyError,
     CallLioGateway,
+    CallLioPersistenceRequiredError,
     CallLioSessionNotFoundError,
     CallLioStateError,
 )
@@ -205,6 +206,8 @@ def register_call_lio_routes(
             )
         except CallLioDisabledError:
             return _disabled_response(request, gateway=runtime.gateway)
+        except CallLioPersistenceRequiredError as exc:
+            return _json_response({'ok': False, 'code': str(exc)}, status_code=503)
         except CallLioConcurrencyError:
             return _json_response({'ok': False, 'code': 'concurrent_call_limit_exceeded'}, status_code=409)
         except (CallLioAudioContextError, CallLioComplianceError, VoiceLensComplianceError, CrossRegionFallbackError, ValueError) as exc:
@@ -238,6 +241,10 @@ def register_call_lio_routes(
         if raw_snippet is not None and type(raw_snippet) is not str:
             return _json_response({'ok': False, 'code': 'invalid_transcript_snippet'}, status_code=400)
 
+        raw_paused_ack = body.get('upstream_paused_ack')
+        if raw_paused_ack is not None and type(raw_paused_ack) is not bool:
+            return _json_response({'ok': False, 'code': 'invalid_upstream_paused_ack'}, status_code=400)
+
         try:
             result = runtime.gateway.process_heartbeat(
                 session_id=session_id,
@@ -245,6 +252,7 @@ def register_call_lio_routes(
                 event=str(body.get('event') or ''),  # type: ignore[arg-type]
                 noise_db=body.get('noise_db'),
                 transcript_snippet=raw_snippet,
+                upstream_paused_ack=raw_paused_ack,
             )
         except CallLioSessionNotFoundError:
             return _json_response({'ok': False, 'code': 'session_not_found'}, status_code=404)

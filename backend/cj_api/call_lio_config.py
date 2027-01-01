@@ -40,6 +40,19 @@ from .voice_lens_config import (
     QWEN_WEBRTC_TOKEN_PATH,
 )
 from .voice_lens_i18n import normalize_voice_lens_locale
+from .voice_wallet import (
+    ALLOWED_END_REASONS as WALLET_ALLOWED_END_REASONS,
+    CallAuthorizationResult,
+    InMemoryVoiceWalletService,
+    PostgresVoiceWalletService,
+    SessionEndReason,
+    VoiceDebitResult,
+    VoiceSessionRecord,
+    VoiceTrack,
+    VoiceWalletPort,
+    VoiceWalletSnapshot,
+    compute_billable_seconds,
+)
 
 # ---------------------------------------------------------------------------
 # Fail-Closed Feature Switches (default strictly closed: 'off')
@@ -515,214 +528,64 @@ def build_static_sos_card(locale: str = 'en') -> dict[str, object]:
 
 
 # ---------------------------------------------------------------------------
-# VoiceWalletPort Protocol & Reference In-Memory Adapter (Zero Conflict w/ Track A)
+# Unified VoiceWalletPort Re-Export & Canonical Track/End-Reason Mappers (RT-08)
+#
+# Duplicate VoiceWalletPort / InMemoryVoiceWalletAdapter abolished (RT-08):
+# Call Lio now binds directly to `backend/cj_api/voice_wallet.py`'s single
+# authoritative `VoiceWalletPort` (`PostgresVoiceWalletService` /
+# `InMemoryVoiceWalletService`) with unified `vs_*` session IDs, unified
+# track & end_reason enums, and unified half-second integer rounding.
 # ---------------------------------------------------------------------------
 
-def compute_billable_wallet_seconds(*, active_seconds: int, standby_seconds: int) -> int:
-    """Compute exact integer wallet seconds (active = 1x, half-price standby = ceil(standby / 2))."""
-    if type(active_seconds) is not int or active_seconds < 0:
-        raise ValueError('active_seconds must be a non-negative integer')
-    if type(standby_seconds) is not int or standby_seconds < 0:
-        raise ValueError('standby_seconds must be a non-negative integer')
-    return active_seconds + ((standby_seconds + 1) // 2)
+def compute_billable_wallet_seconds(*, active_seconds: int, standby_seconds: int = 0) -> int:
+    """Unified half-second integer rounding delegated directly to `voice_wallet.compute_billable_seconds`."""
+    return compute_billable_seconds(active_seconds=active_seconds, standby_seconds=standby_seconds)
 
 
-def _ensure_utc(value: datetime | None) -> datetime:
-    if value is None:
-        return datetime.now(timezone.utc)
-    if value.tzinfo is None or value.utcoffset() is None:
-        raise ValueError('datetime must be timezone-aware')
-    return value.astimezone(timezone.utc)
+_TRACK_TO_WALLET: Mapping[str, VoiceTrack] = MappingProxyType({
+    'track1_qwen_audio_4_live': 'track1_qwen',
+    'track1_qwen': 'track1_qwen',
+    'track2_gemini_live_1': 'track2_gemini',
+    'track2_gemini': 'track2_gemini',
+    'track3_offline_ios26': 'track3_on_device',
+    'track3_on_device': 'track3_on_device',
+})
+
+_END_REASON_TO_WALLET: Mapping[str, SessionEndReason] = MappingProxyType({
+    'user_hangup': 'user_hangup',
+    'client_auto_hangup_60s': 'silence_timeout_60s',
+    'inactivity_60s_auto_hangup': 'silence_timeout_60s',
+    'silence_timeout_60s': 'silence_timeout_60s',
+    'trial_cap_120s': 'trial_cap_120s',
+    'wallet_exhausted': 'wallet_exhausted',
+    'wallet_or_call_limit_reached': 'wallet_exhausted',
+    'budget_cap': 'budget_cap',
+    'session_micro_usd_cap': 'budget_cap',
+    'global_budget_tripped': 'budget_cap',
+    'upstream_error': 'upstream_error',
+    'network_lost': 'network_disconnect',
+    'network_disconnect': 'network_disconnect',
+    'client_aborted': 'client_aborted',
+    'server_shutdown': 'server_shutdown',
+    'zombie_heartbeat_timeout': 'zombie_heartbeat_timeout',
+    'wall_clock_limit_reached': 'wall_clock_limit_reached',
+    'audio_guide_resume': 'audio_guide_resume',
+    'sos_switch': 'sos_switch',
+})
 
 
-@dataclass(frozen=True)
-class VoiceWalletBalance:
-    """Account voice-minute bucket snapshot aligned with Migration 0088 ``cj_voice_wallets``."""
-
-    account_id: str
-    free_seconds_remaining: int = 0
-    pass_seconds_remaining: int = 0
-    pass_expires_at: datetime | None = None
-    topup_seconds_remaining: int = 0
-    topup_expires_at: datetime | None = None
-
-    def __post_init__(self) -> None:
-        if type(self.account_id) is not str or not self.account_id.strip():
-            raise ValueError('account_id must be non-empty')
-        for field_name, val in (
-            ('free_seconds_remaining', self.free_seconds_remaining),
-            ('pass_seconds_remaining', self.pass_seconds_remaining),
-            ('topup_seconds_remaining', self.topup_seconds_remaining),
-        ):
-            if type(val) is not int or val < 0:
-                raise ValueError(f'{field_name} must be a non-negative integer')
-        if self.pass_expires_at is not None:
-            _ensure_utc(self.pass_expires_at)
-        if self.topup_expires_at is not None:
-            _ensure_utc(self.topup_expires_at)
-
-    def effective_pass_seconds(self, now: datetime | None = None) -> int:
-        if self.pass_seconds_remaining <= 0:
-            return 0
-        if self.pass_expires_at is not None and _ensure_utc(now) >= _ensure_utc(self.pass_expires_at):
-            return 0
-        return self.pass_seconds_remaining
-
-    def effective_topup_seconds(self, now: datetime | None = None) -> int:
-        if self.topup_seconds_remaining <= 0:
-            return 0
-        if self.topup_expires_at is not None and _ensure_utc(now) >= _ensure_utc(self.topup_expires_at):
-            return 0
-        return self.topup_seconds_remaining
-
-    def total_remaining_seconds(self, now: datetime | None = None) -> int:
-        ref = _ensure_utc(now)
-        return self.free_seconds_remaining + self.effective_pass_seconds(ref) + self.effective_topup_seconds(ref)
-
-    def single_call_cap_seconds(self, now: datetime | None = None) -> int:
-        """Enforce spec free_trial 2-minute single-call cap when no active pass/topup exists."""
-        ref = _ensure_utc(now)
-        paid = self.effective_pass_seconds(ref) + self.effective_topup_seconds(ref)
-        total = self.free_seconds_remaining + paid
-        if total <= 0:
-            return 0
-        if paid == 0:
-            return min(self.free_seconds_remaining, CALL_LIO_FREE_TRIAL_SINGLE_CALL_MAX_SECONDS)
-        return min(total, CALL_LIO_DEFAULT_MAX_SESSION_SECONDS)
+def map_call_lio_track_to_wallet(track: str) -> VoiceTrack:
+    mapped = _TRACK_TO_WALLET.get(track)
+    if mapped is None:
+        raise ValueError(f'unsupported call_lio track for voice_wallet: {track!r}')
+    return mapped
 
 
-@dataclass(frozen=True)
-class VoiceSessionSettlement:
-    """Zero-audio, zero-PII call session billing settlement aligned with ``cj_voice_sessions``."""
-
-    call_session_id: str
-    account_id: str
-    active_seconds: int
-    standby_seconds: int
-    billable_wallet_seconds: int
-    track: CallLioTrack
-    micro_usd_cost: int
-    end_reason: str
-    settled_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
-
-    def __post_init__(self) -> None:
-        if type(self.call_session_id) is not str or not self.call_session_id.strip():
-            raise ValueError('call_session_id must be non-empty')
-        if type(self.account_id) is not str or not self.account_id.strip():
-            raise ValueError('account_id must be non-empty')
-        for name, val in (
-            ('active_seconds', self.active_seconds),
-            ('standby_seconds', self.standby_seconds),
-            ('billable_wallet_seconds', self.billable_wallet_seconds),
-            ('micro_usd_cost', self.micro_usd_cost),
-        ):
-            if type(val) is not int or val < 0:
-                raise ValueError(f'{name} must be a non-negative integer')
-        if type(self.end_reason) is not str or not self.end_reason.strip() or len(self.end_reason) > 64:
-            raise ValueError('end_reason must be a short non-empty string')
-        assert_no_sensitive_data({'end_reason': self.end_reason}, context='call_lio.settlement')
-        _ensure_utc(self.settled_at)
-
-
-@dataclass(frozen=True)
-class VoiceWalletDebitResult:
-    debited_seconds: int
-    from_free_seconds: int
-    from_pass_seconds: int
-    from_topup_seconds: int
-    remaining_total_seconds: int
-    idempotent_replay: bool = False
-
-
-@runtime_checkable
-class VoiceWalletPort(Protocol):
-    """Port protocol decoupling Call Lio backend from Track A's Postgres ``voice_wallet.py``."""
-
-    def get_balance(self, account_id: str, *, now: datetime | None = None) -> VoiceWalletBalance:
-        ...
-
-    def settle_call_session(self, settlement: VoiceSessionSettlement) -> VoiceWalletDebitResult:
-        ...
-
-
-class InMemoryVoiceWalletAdapter:
-    """Thread-safe reference ``VoiceWalletPort`` implementing exact 0088 deduction priority & idempotency."""
-
-    def __init__(self) -> None:
-        self._lock = threading.Lock()
-        self._wallets: dict[str, VoiceWalletBalance] = {}
-        self._settled_results: dict[str, VoiceWalletDebitResult] = {}
-        self._session_audit_log: list[VoiceSessionSettlement] = []
-
-    def set_balance(self, balance: VoiceWalletBalance) -> None:
-        with self._lock:
-            self._wallets[balance.account_id] = balance
-
-    def get_balance(self, account_id: str, *, now: datetime | None = None) -> VoiceWalletBalance:
-        _ensure_utc(now)
-        with self._lock:
-            existing = self._wallets.get(account_id)
-            if existing is None:
-                return VoiceWalletBalance(account_id=account_id)
-            return existing
-
-    def settle_call_session(self, settlement: VoiceSessionSettlement) -> VoiceWalletDebitResult:
-        with self._lock:
-            prior = self._settled_results.get(settlement.call_session_id)
-            if prior is not None:
-                return VoiceWalletDebitResult(
-                    debited_seconds=prior.debited_seconds,
-                    from_free_seconds=prior.from_free_seconds,
-                    from_pass_seconds=prior.from_pass_seconds,
-                    from_topup_seconds=prior.from_topup_seconds,
-                    remaining_total_seconds=prior.remaining_total_seconds,
-                    idempotent_replay=True,
-                )
-
-            cur = self._wallets.get(settlement.account_id, VoiceWalletBalance(account_id=settlement.account_id))
-            ref = _ensure_utc(settlement.settled_at)
-            need = settlement.billable_wallet_seconds
-
-            # Deduction priority (Spec §2.3): free_trial -> trip_pass_grant -> iap_topup
-            from_free = min(cur.free_seconds_remaining, need)
-            need -= from_free
-            new_free = cur.free_seconds_remaining - from_free
-
-            avail_pass = cur.effective_pass_seconds(ref)
-            from_pass = min(avail_pass, need)
-            need -= from_pass
-            new_pass = max(0, avail_pass - from_pass)
-
-            avail_topup = cur.effective_topup_seconds(ref)
-            from_topup = min(avail_topup, need)
-            need -= from_topup
-            new_topup = max(0, avail_topup - from_topup)
-
-            updated = VoiceWalletBalance(
-                account_id=cur.account_id,
-                free_seconds_remaining=new_free,
-                pass_seconds_remaining=new_pass,
-                pass_expires_at=cur.pass_expires_at,
-                topup_seconds_remaining=new_topup,
-                topup_expires_at=cur.topup_expires_at,
-            )
-            self._wallets[cur.account_id] = updated
-
-            result = VoiceWalletDebitResult(
-                debited_seconds=from_free + from_pass + from_topup,
-                from_free_seconds=from_free,
-                from_pass_seconds=from_pass,
-                from_topup_seconds=from_topup,
-                remaining_total_seconds=updated.total_remaining_seconds(ref),
-                idempotent_replay=False,
-            )
-            self._settled_results[settlement.call_session_id] = result
-            self._session_audit_log.append(settlement)
-            return result
-
-    def audit_sessions(self) -> tuple[VoiceSessionSettlement, ...]:
-        with self._lock:
-            return tuple(self._session_audit_log)
+def map_call_lio_end_reason_to_wallet(end_reason: str) -> SessionEndReason:
+    mapped = _END_REASON_TO_WALLET.get((end_reason or '').strip())
+    if mapped is not None:
+        return mapped
+    return 'user_hangup'
 
 
 # ---------------------------------------------------------------------------

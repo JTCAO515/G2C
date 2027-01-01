@@ -35,7 +35,9 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
                _v4_turns_sse_token_service=None, _v4_turns_direct_sse_base_url=None,
                _v4_turns_account_active_checker=None,
                _live_pulse_repository=None,
-               _voice_lens_service=None):
+               _voice_lens_service=None,
+               _commerce_services=None,
+               _voice_wallet_services=None):
     if os.environ.get("CJ_ENV") != "local":
         raise RuntimeError("CJ_ENV must explicitly be local; other environments are not configured")
     # Load the required native solver before creating/serving the API. Fail-fast
@@ -148,4 +150,55 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
     )
     from .voice_lens_routes import register_voice_lens_routes
     register_voice_lens_routes(app, _voice_lens_service)
+    # RT-10: Mount commerce (Trip Pass StoreKit 2 IAP sync) and voice_wallet IAP sync routes
+    # directly on the primary FastAPI app (strictly fail-closed behind switches & auth verifier).
+    from .commerce.api import CommerceServices, register_commerce_routes
+    if _commerce_services is not None:
+        if _voice_wallet_services is not None:
+            if _commerce_services.voice_wallet_service is None:
+                _commerce_services.voice_wallet_service = _voice_wallet_services.wallet
+            if _commerce_services.voice_pack_jws_verifier is None and _voice_wallet_services.apple_jws_verifier is not None:
+                _commerce_services.voice_pack_jws_verifier = _voice_wallet_services.apple_jws_verifier
+            if _commerce_services.sku_catalog is None and _voice_wallet_services.catalog is not None:
+                _commerce_services.sku_catalog = _voice_wallet_services.catalog
+        register_commerce_routes(app, _commerce_services)
+    else:
+        default_commerce = CommerceServices(
+            voice_wallet_service=(
+                _voice_wallet_services.wallet
+                if _voice_wallet_services is not None
+                else None
+            ),
+            voice_pack_jws_verifier=(
+                _voice_wallet_services.apple_jws_verifier
+                if _voice_wallet_services is not None
+                else None
+            ),
+            env_provider=(
+                _voice_wallet_services.env_provider
+                if _voice_wallet_services is not None
+                else (lambda: os.environ)
+            ),
+            clock=(
+                _voice_wallet_services.clock
+                if _voice_wallet_services is not None
+                else CommerceServices().clock
+            ),
+            sku_catalog=(
+                _voice_wallet_services.catalog
+                if _voice_wallet_services is not None
+                else None
+            ),
+        )
+        if _voice_wallet_services is not None and _voice_wallet_services.auth_verifier is not None:
+            from .commerce.api import CallerIdentity
+
+            def _bridge_wallet_auth(req: Request) -> CallerIdentity | None:
+                caller = _voice_wallet_services.auth_verifier(req)
+                if caller is None or not caller.account_id:
+                    return None
+                return CallerIdentity(user_id=caller.account_id, is_admin=caller.is_admin)
+
+            default_commerce.auth_verifier = _bridge_wallet_auth
+        register_commerce_routes(app, default_commerce)
     return app

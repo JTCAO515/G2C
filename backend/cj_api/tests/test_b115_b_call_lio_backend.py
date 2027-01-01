@@ -45,13 +45,11 @@ from cj_api.call_lio_config import (
     CALL_LIO_TRACK_LABELS_I18N,
     CallLioComplianceError,
     CallLioDisabledError,
-    InMemoryVoiceWalletAdapter,
+    InMemoryVoiceWalletService,
     SOS_GUIDANCE_I18N,
     SOS_TITLE_I18N,
     SWITCH_CALL_LIO_ENABLED,
     SWITCH_CALL_LIO_SESSION_CAP_USD,
-    VoiceSessionSettlement,
-    VoiceWalletBalance,
     VoiceWalletPort,
     assert_no_forbidden_call_lio_copy,
     build_static_sos_card,
@@ -81,9 +79,11 @@ from cj_api.commerce.pharmacy.bilingual_meds import MedicalRedlineError
 from cj_api.voice_lens_budget import (
     QWEN_AUDIO_4_LIVE_ACTIVE_MICRO_USD_PER_SECOND,
     QWEN_AUDIO_4_LIVE_STANDBY_MICRO_USD_PER_SECOND,
+    SWITCH_DASHSCOPE_REGION,
     VoiceLensBudgetConfig,
     VoiceLensBudgetGuard,
 )
+from cj_api.voice_wallet import VoiceLotRecord, VoiceWalletSnapshot
 from cj_api.voice_lens_config import (
     GEMINI_LIVE_API_VERSION,
     GEMINI_LIVE_BIDI_MODEL,
@@ -182,6 +182,75 @@ def _make_budget(
     )
 
 
+def _seed_wallet_balance(
+    wallet: InMemoryVoiceWalletService,
+    account_id: str,
+    *,
+    free_sec: int = 300,
+    pass_sec: int = 1_800,
+    topup_sec: int = 1_800,
+    free_expires_at: datetime | None = None,
+    pass_expires_at: datetime | None = None,
+    topup_expires_at: datetime | None = None,
+    now: datetime | None = None,
+) -> InMemoryVoiceWalletService:
+    ts = now or datetime.now(timezone.utc)
+    lots: list[VoiceLotRecord] = []
+    if pass_sec > 0:
+        lots.append(
+            VoiceLotRecord(
+                lot_id=f'lot_pass_{account_id}',
+                account_id=account_id,
+                bucket='trip_pass',
+                source_type='trip_pass_grant',
+                source_ledger_id=f'vl_seed_pass_{account_id}',
+                apple_transaction_id=None,
+                entitlement_id=f'ent_seed_{account_id}',
+                initial_seconds=pass_sec,
+                remaining_seconds=pass_sec,
+                expires_at=pass_expires_at or (ts + timedelta(days=30)),
+                revoked_at=None,
+                created_at=ts,
+                updated_at=ts,
+            )
+        )
+    if topup_sec > 0:
+        lots.append(
+            VoiceLotRecord(
+                lot_id=f'lot_topup_{account_id}',
+                account_id=account_id,
+                bucket='iap_topup',
+                source_type='iap_topup',
+                source_ledger_id=f'vl_seed_topup_{account_id}',
+                apple_transaction_id=f'tx_seed_{account_id}',
+                entitlement_id=None,
+                initial_seconds=topup_sec,
+                remaining_seconds=topup_sec,
+                expires_at=topup_expires_at,
+                revoked_at=None,
+                created_at=ts,
+                updated_at=ts,
+            )
+        )
+    with wallet._lock:
+        for existing_id in [lid for lid, lot in wallet._lots_by_id.items() if lot.account_id == account_id]:
+            wallet._lots_by_id.pop(existing_id, None)
+        for lot in lots:
+            wallet._lots_by_id[lot.lot_id] = lot
+        wallet._wallets[account_id] = VoiceWalletSnapshot(
+            account_id=account_id,
+            free_seconds_remaining=free_sec,
+            pass_seconds_remaining=pass_sec,
+            topup_seconds_remaining=topup_sec,
+            free_expires_at=free_expires_at,
+            pass_expires_at=(pass_expires_at or (ts + timedelta(days=30))) if pass_sec > 0 else None,
+            topup_expires_at=topup_expires_at,
+            free_trial_granted_at=ts if free_sec > 0 else None,
+            updated_at=ts,
+        )
+    return wallet
+
+
 def _make_wallet(
     account_id: str = 'acct_traveler_1',
     *,
@@ -190,19 +259,19 @@ def _make_wallet(
     topup_sec: int = 1_800,
     pass_expires_at: datetime | None = None,
     topup_expires_at: datetime | None = None,
-) -> InMemoryVoiceWalletAdapter:
-    wallet = InMemoryVoiceWalletAdapter()
-    wallet.set_balance(
-        VoiceWalletBalance(
-            account_id=account_id,
-            free_seconds_remaining=free_sec,
-            pass_seconds_remaining=pass_sec,
-            pass_expires_at=pass_expires_at,
-            topup_seconds_remaining=topup_sec,
-            topup_expires_at=topup_expires_at,
-        )
+    now: datetime | None = None,
+) -> InMemoryVoiceWalletService:
+    wallet = InMemoryVoiceWalletService()
+    return _seed_wallet_balance(
+        wallet,
+        account_id,
+        free_sec=free_sec,
+        pass_sec=pass_sec,
+        topup_sec=topup_sec,
+        pass_expires_at=pass_expires_at,
+        topup_expires_at=topup_expires_at,
+        now=now,
     )
-    return wallet
 
 
 class TestCallLioConfigComplianceAndI18n(unittest.TestCase):
@@ -296,58 +365,79 @@ class TestCallLioConfigComplianceAndI18n(unittest.TestCase):
 class TestVoiceWalletPortAndDeductionPriority(unittest.TestCase):
     def test_wallet_port_protocol_priority_expiry_free_cap_and_idempotency(self) -> None:
         now = datetime(2026, 12, 31, 13, 0, tzinfo=timezone.utc)
-        wallet = InMemoryVoiceWalletAdapter()
+        wallet = InMemoryVoiceWalletService()
         self.assertIsInstance(wallet, VoiceWalletPort)
 
-        wallet.set_balance(VoiceWalletBalance(account_id='acct_free', free_seconds_remaining=300))
-        bal_free = wallet.get_balance('acct_free', now=now)
-        self.assertEqual(bal_free.total_remaining_seconds(now), 300)
-        self.assertEqual(bal_free.single_call_cap_seconds(now), 120)
+        _seed_wallet_balance(wallet, 'acct_free', free_sec=300, pass_sec=0, topup_sec=0, now=now)
+        bal_free = wallet.get_wallet('acct_free', now=now)
+        self.assertEqual(bal_free.total_seconds_remaining, 300)
+        free_auth = wallet.authorize_call_session('acct_free', track='track1_qwen', auto_grant_free_trial=False, now=now)
+        self.assertTrue(free_auth.allowed)
+        self.assertEqual(free_auth.max_session_seconds, 120)
 
-        wallet.set_balance(
-            VoiceWalletBalance(
-                account_id='acct_mix',
-                free_seconds_remaining=30,
-                pass_seconds_remaining=50,
-                pass_expires_at=now + timedelta(days=7),
-                topup_seconds_remaining=100,
-                topup_expires_at=now + timedelta(days=365),
-            )
+        _seed_wallet_balance(
+            wallet,
+            'acct_mix',
+            free_sec=30,
+            pass_sec=50,
+            pass_expires_at=now + timedelta(days=7),
+            topup_sec=100,
+            topup_expires_at=None,
+            now=now,
         )
         billable = compute_billable_wallet_seconds(active_seconds=80, standby_seconds=30)
         self.assertEqual(billable, 95)
 
-        settlement = VoiceSessionSettlement(
-            call_session_id='clio_sess_001',
+        auth = wallet.authorize_call_session('acct_mix', track='track1_qwen', auto_grant_free_trial=False, now=now)
+        self.assertTrue(auth.allowed)
+        assert auth.session_id is not None and auth.session_id.startswith('vs_')
+
+        micro_cost = (
+            80 * QWEN_AUDIO_4_LIVE_ACTIVE_MICRO_USD_PER_SECOND
+            + 30 * QWEN_AUDIO_4_LIVE_STANDBY_MICRO_USD_PER_SECOND
+        )
+        first = wallet.debit_call_usage(
             account_id='acct_mix',
+            session_id=auth.session_id,
+            idempotency_key=f'call_end:{auth.session_id}',
             active_seconds=80,
             standby_seconds=30,
-            billable_wallet_seconds=billable,
-            track='track1_qwen_audio_4_live',
-            micro_usd_cost=80 * QWEN_AUDIO_4_LIVE_ACTIVE_MICRO_USD_PER_SECOND + 30 * QWEN_AUDIO_4_LIVE_STANDBY_MICRO_USD_PER_SECOND,
+            micro_usd_cost=micro_cost,
+            track='track1_qwen',
             end_reason='user_hangup',
-            settled_at=now,
+            finalize_session=True,
+            now=now,
         )
-        first = wallet.settle_call_session(settlement)
-        self.assertFalse(first.idempotent_replay)
-        self.assertEqual((first.from_free_seconds, first.from_pass_seconds, first.from_topup_seconds), (30, 50, 15))
-        self.assertEqual(first.remaining_total_seconds, 85)
+        self.assertTrue(first.created)
+        self.assertEqual((first.free_debited, first.pass_debited, first.topup_debited), (30, 50, 15))
+        self.assertEqual(first.wallet.total_seconds_remaining, 85)
 
-        replay = wallet.settle_call_session(settlement)
-        self.assertTrue(replay.idempotent_replay)
-        self.assertEqual(wallet.get_balance('acct_mix', now=now).total_remaining_seconds(now), 85)
-
-        wallet.set_balance(
-            VoiceWalletBalance(
-                account_id='acct_exp',
-                free_seconds_remaining=0,
-                pass_seconds_remaining=500,
-                pass_expires_at=now - timedelta(seconds=1),
-                topup_seconds_remaining=60,
-                topup_expires_at=now + timedelta(days=30),
-            )
+        replay = wallet.debit_call_usage(
+            account_id='acct_mix',
+            session_id=auth.session_id,
+            idempotency_key=f'call_end:{auth.session_id}',
+            active_seconds=80,
+            standby_seconds=30,
+            micro_usd_cost=micro_cost,
+            track='track1_qwen',
+            end_reason='user_hangup',
+            finalize_session=True,
+            now=now,
         )
-        self.assertEqual(wallet.get_balance('acct_exp', now=now).total_remaining_seconds(now), 60)
+        self.assertFalse(replay.created)
+        self.assertEqual(wallet.get_wallet('acct_mix', now=now).total_seconds_remaining, 85)
+
+        _seed_wallet_balance(
+            wallet,
+            'acct_exp',
+            free_sec=0,
+            pass_sec=500,
+            pass_expires_at=now - timedelta(seconds=1),
+            topup_sec=60,
+            topup_expires_at=None,
+            now=now,
+        )
+        self.assertEqual(wallet.get_wallet('acct_exp', now=now).total_seconds_remaining, 60)
 
 
 class TestCallLioGatewayRoutingGuardrailsAndAntiBurn(unittest.TestCase):
@@ -477,7 +567,7 @@ class TestCallLioGatewayRoutingGuardrailsAndAntiBurn(unittest.TestCase):
         self.assertEqual(gem_cfg['generation_config']['speech_config'][0]['language'], 'fr-FR')
         gw.end_session(session_id=d2['session_id'], account_id='acct_overseas')
 
-        gw.wallet.set_balance(VoiceWalletBalance(account_id='acct_cn', pass_seconds_remaining=600))  # type: ignore[attr-defined]
+        _seed_wallet_balance(gw.wallet, 'acct_cn', free_sec=0, pass_sec=600, topup_sec=0)  # type: ignore[arg-type]
         res_cn = gw.start_session(
             account_id='acct_cn',
             locale='zh',
@@ -561,10 +651,13 @@ class TestCallLioGatewayRoutingGuardrailsAndAntiBurn(unittest.TestCase):
             wallet_port=wallet,
             tool_bridge=CallLioToolBridge(today_fn=lambda: date(2026, 12, 31)),
             mono_clock=lambda: mono[0],
-            env={SWITCH_CALL_LIO_ENABLED: 'on'},
+            env={SWITCH_CALL_LIO_ENABLED: 'on', SWITCH_DASHSCOPE_REGION: 'ap-southeast-1'},
         )
         started = gw.start_session(account_id='acct_burn', locale='en')
         sid = started['data']['session_id']
+        self.assertTrue(sid.startswith('vs_'))
+        # RT-09: confirm trusted media_ready ACK to start the billing clock!
+        gw.confirm_media_ready(session_id=sid, account_id='acct_burn')
 
         with self.assertRaises(CallLioConcurrencyError):
             gw.start_session(account_id='acct_burn', locale='en')
@@ -602,16 +695,22 @@ class TestCallLioGatewayRoutingGuardrailsAndAntiBurn(unittest.TestCase):
         self.assertEqual(hb_rec_end['paused_seconds'], 25)  # 5s tool + 20s reconnect
         self.assertEqual(hb_rec_end['active_seconds'], 10)
 
-        # 4. Continuous 30s silence -> enters half-price standby!
+        # 4. Continuous 30s silence + upstream session.paused ACK -> enters half-price standby!
         mono[0] += 30.0
-        hb_30 = gw.process_heartbeat(session_id=sid, account_id='acct_burn', event='silence')
+        hb_30 = gw.process_heartbeat(
+            session_id=sid,
+            account_id='acct_burn',
+            event='silence',
+            upstream_paused_ack=True,
+        )
         self.assertEqual(hb_30['state'], 'STANDBY_HALF_PRICE')
         self.assertTrue(hb_30['standby_entered'])
+        self.assertTrue(hb_30['upstream_paused_acked'])
         self.assertEqual(hb_30['billing_rate_multiplier'], 0.5)
         self.assertEqual(hb_30['active_seconds'], 40)
         self.assertEqual(hb_30['standby_seconds'], 0)
 
-        # 5. Another 20s silence -> EXACT half-price standby!
+        # 5. Another 20s silence -> EXACT half-price standby (650/325 ap-southeast-1 calibrated)!
         mono[0] += 20.0
         hb_50 = gw.process_heartbeat(session_id=sid, account_id='acct_burn', event='silence')
         self.assertEqual(hb_50['state'], 'STANDBY_HALF_PRICE')
@@ -640,7 +739,7 @@ class TestCallLioGatewayRoutingGuardrailsAndAntiBurn(unittest.TestCase):
         # 7. Idempotent /end never double-debits
         end_res = gw.end_session(session_id=sid, account_id='acct_burn')
         self.assertTrue(end_res['wallet_settlement']['idempotent_replay'])
-        self.assertEqual(wallet.get_balance('acct_burn').total_remaining_seconds(), 565)
+        self.assertEqual(wallet.get_wallet('acct_burn').total_seconds_remaining, 565)
 
     def test_single_session_micro_usd_hard_cap_trips_and_ends_call(self) -> None:
         mono = [100.0]
@@ -649,16 +748,17 @@ class TestCallLioGatewayRoutingGuardrailsAndAntiBurn(unittest.TestCase):
             track1_overseas_pool=sg,
             budget_guard=_make_budget(daily_usd=50, mono_fn=lambda: mono[0]),
             wallet_port=_make_wallet('acct_cap'),
-            session_cap_micro_usd=12_000,
+            session_cap_micro_usd=13_000,
             mono_clock=lambda: mono[0],
-            env={SWITCH_CALL_LIO_ENABLED: 'on'},
+            env={SWITCH_CALL_LIO_ENABLED: 'on', SWITCH_DASHSCOPE_REGION: 'ap-southeast-1'},
         )
         sid = gw.start_session(account_id='acct_cap')['data']['session_id']
+        gw.confirm_media_ready(session_id=sid, account_id='acct_cap')
         mono[0] += 20.0
         hb = gw.process_heartbeat(session_id=sid, account_id='acct_cap', event='speech_active')
         self.assertEqual(hb['state'], 'ENDED')
         self.assertEqual(hb['end_reason'], 'session_micro_usd_cap')
-        self.assertEqual(hb['micro_usd_cost'], 12_000)
+        self.assertEqual(hb['micro_usd_cost'], 13_000)
 
     def test_cross_account_idor_rejected(self) -> None:
         sg, _, _ = _make_pools()
@@ -712,6 +812,15 @@ class TestRedTeamR2SecurityAndBillingRegressions(unittest.TestCase):
             # P1-2: 10s balance MUST clamp direct-media token TTL to 10s (never 300s!)
             self.assertEqual(data['direct_media_ticket']['ttl_seconds'], 10)
 
+            # RT-09: confirm trusted media_ready before billing starts
+            r_ready = client.post(
+                f'/v1/call-lio/session/{sid}/heartbeat',
+                headers={'Authorization': 'Bearer u1'},
+                json={'event': 'media_ready'},
+            )
+            self.assertEqual(r_ready.status_code, 200)
+            self.assertTrue(r_ready.json()['media_ready'])
+
             # P0-1: HTTP /heartbeat MUST reject client-supplied delta_seconds=0 spoofing with 400!
             mono[0] += 5.0
             r_spoof = client.post(
@@ -729,7 +838,7 @@ class TestRedTeamR2SecurityAndBillingRegressions(unittest.TestCase):
             end_json = r_end.json()
             self.assertEqual(end_json['billable_wallet_seconds'], 10)
             self.assertEqual(end_json['wallet_settlement']['debited_seconds'], 10)
-            self.assertEqual(wallet.get_balance('acct_freeload').total_remaining_seconds(), 0)
+            self.assertEqual(wallet.get_wallet('acct_freeload').total_seconds_remaining, 0)
             self.assertEqual(budget.get_voice_seconds_used('acct_freeload'), 10)
 
     def test_p0_2_non_paused_reconnect_end_raises_400_without_dropping_elapsed_or_silence(self) -> None:
@@ -743,6 +852,7 @@ class TestRedTeamR2SecurityAndBillingRegressions(unittest.TestCase):
             env={SWITCH_CALL_LIO_ENABLED: 'on'},
         )
         sid = gw.start_session(account_id='acct_p02')['data']['session_id']
+        gw.confirm_media_ready(session_id=sid, account_id='acct_p02')
         mono[0] += 20.0
         gw.process_heartbeat(session_id=sid, account_id='acct_p02', event='silence')  # 20s silence
 
@@ -752,11 +862,12 @@ class TestRedTeamR2SecurityAndBillingRegressions(unittest.TestCase):
             gw.process_heartbeat(session_id=sid, account_id='acct_p02', event='reconnect_end')
 
         # Next valid silence heartbeat MUST include ALL 15s (total 35s silence -> STANDBY_HALF_PRICE, 0 lost!)
+        # RT-29: Without upstream session.paused ACK, [30, 35] bills at full active rate (35s active, 0s standby)!
         hb = gw.process_heartbeat(session_id=sid, account_id='acct_p02', event='silence')
         self.assertEqual(hb['state'], 'STANDBY_HALF_PRICE')
         self.assertEqual(hb['continuous_silence_seconds'], 35.0)
-        self.assertEqual(hb['active_seconds'], 30)
-        self.assertEqual(hb['standby_seconds'], 5)
+        self.assertEqual(hb['active_seconds'], 35)
+        self.assertEqual(hb['standby_seconds'], 0)
 
     def test_p0_3_forbids_client_tool_wait_and_caps_reconnect_pause_with_overflow_billing(self) -> None:
         mono = [1_000.0]
@@ -769,6 +880,7 @@ class TestRedTeamR2SecurityAndBillingRegressions(unittest.TestCase):
             env={SWITCH_CALL_LIO_ENABLED: 'on'},
         )
         sid = gw.start_session(account_id='acct_p03')['data']['session_id']
+        gw.confirm_media_ready(session_id=sid, account_id='acct_p03')
 
         # Client tool_wait_start / tool_wait_end strictly forbidden!
         for bad_ev in ('tool_wait_start', 'tool_wait_end'):
@@ -806,6 +918,7 @@ class TestRedTeamR2SecurityAndBillingRegressions(unittest.TestCase):
             env={SWITCH_CALL_LIO_ENABLED: 'on'},
         )
         sid = gw.start_session(account_id='acct_p04')['data']['session_id']
+        gw.confirm_media_ready(session_id=sid, account_id='acct_p04')
         mono[0] += 25.0
         gw.process_heartbeat(
             session_id=sid,
@@ -823,7 +936,7 @@ class TestRedTeamR2SecurityAndBillingRegressions(unittest.TestCase):
         self.assertEqual(end_res['state'], 'ENDED')
         self.assertEqual(end_res['end_reason'], 'user_hangup')
         self.assertEqual(end_res['wallet_settlement']['debited_seconds'], 25)
-        self.assertEqual(wallet.get_balance('acct_p04').total_remaining_seconds(), 75)
+        self.assertEqual(wallet.get_wallet('acct_p04').total_seconds_remaining, 75)
         # KeyLease released & account unlocked immediately for next call!
         self.assertEqual(sg.health_snapshot()[0]['active_streams'], 0)
         self.assertNotIn('unlimited', str(end_res['summary_card'].get('transcript_summary') or '').lower())
@@ -895,13 +1008,14 @@ class TestRedTeamR2SecurityAndBillingRegressions(unittest.TestCase):
         self.assertTrue(s1['ok'])
         self.assertEqual(s1['data']['direct_media_ticket']['ttl_seconds'], 120)
         sid1 = s1['data']['session_id']
+        gw.confirm_media_ready(session_id=sid1, account_id='acct_p12')
 
-        # Zombie auto-reap after 95s without heartbeats settles wallet & frees lease/slot!
+        # RT-09: Zombie auto-reap after 95s without heartbeats hard-caps user billing at 90s timeout & frees lease/slot!
         mono[0] += 95.0
         reaped = gw.reap_zombie_sessions()
         self.assertEqual(reaped, [sid1])
         self.assertEqual(sg.health_snapshot()[0]['active_streams'], 0)
-        self.assertEqual(wallet.get_balance('acct_p12').total_remaining_seconds(), 205)
+        self.assertEqual(wallet.get_wallet('acct_p12').total_seconds_remaining, 210)
 
         # Call 2 succeeds (2nd ticket in 2 min window; advance only 1s so still in 60s RPM window -> wait: 95s > 60s!)
         s2 = gw.start_session(account_id='acct_p12')
@@ -955,6 +1069,7 @@ class TestRedTeamR2SecurityAndBillingRegressions(unittest.TestCase):
 
         # Bounded transcript deque <= 64
         sid = gw.start_session(account_id='acct_body')['data']['session_id']
+        gw.confirm_media_ready(session_id=sid, account_id='acct_body')
         for i in range(100):
             gw.process_heartbeat(session_id=sid, account_id='acct_body', event='speech_active', transcript_snippet=f'turn {i}')
         self.assertEqual(len(gw._sessions[sid].transcript_turns), 64)
@@ -972,6 +1087,7 @@ class TestRedTeamR2SecurityAndBillingRegressions(unittest.TestCase):
             env={SWITCH_CALL_LIO_ENABLED: 'on'},
         )
         sid = gw.start_session(account_id='acct_p24')['data']['session_id']
+        gw.confirm_media_ready(session_id=sid, account_id='acct_p24')
         mono[0] += 70.0
         gw.process_heartbeat(session_id=sid, account_id='acct_p24', event='speech_active')
         mono[0] += 60.0  # total 130s > 120s free-trial single-call cap
@@ -980,7 +1096,7 @@ class TestRedTeamR2SecurityAndBillingRegressions(unittest.TestCase):
         self.assertEqual(hb2['billable_wallet_seconds'], 120)
         self.assertEqual(hb2['wallet_settlement']['debited_seconds'], 120)
         self.assertEqual(budget.get_voice_seconds_used('acct_p24'), 120)
-        self.assertEqual(wallet.get_balance('acct_p24').total_remaining_seconds(), 180)
+        self.assertEqual(wallet.get_wallet('acct_p24').total_seconds_remaining, 180)
 
 
 class TestHarnessV4ToolBridgeAndDualChannel(unittest.TestCase):
@@ -1358,6 +1474,14 @@ class TestCallLioFastAPIIntegration(unittest.TestCase):
             self.assertEqual(body['data']['track'], 'track1_qwen_audio_4_live')
             self.assertFalse(body['data']['audio_media_proxied'])
             self.assertEqual(body['data']['audio_guide_context']['script_locale'], 'de')
+
+            # RT-09: confirm trusted media_ready before tool calls & heartbeat billing!
+            r_ready = client.post(
+                f'/v1/call-lio/session/{sid}/heartbeat',
+                headers={'Authorization': 'Bearer user-1'},
+                json={'event': 'media_ready'},
+            )
+            self.assertEqual(r_ready.status_code, 200)
 
             # Disallowed tool -> 403
             r_bad_tool = client.post(

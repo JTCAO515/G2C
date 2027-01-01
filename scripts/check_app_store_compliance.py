@@ -83,6 +83,8 @@ MIGRATION_UNREGISTERED_ALLOWLIST: dict[str, str] = {
     'cj_voice_ledger': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
     'cj_voice_lots': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
     'cj_voice_sessions': '0088_commerce_and_voice_ledger.sql (#2969 staged Build 115 commerce & voice ledger, default off)',
+    'cj_voice_daily_usage': '0089_wallet_storekit_pg17_hardening.sql (#3653 staged WP-13/14 shared daily voice usage, default off)',
+    'cj_apple_transaction_states': '0089_wallet_storekit_pg17_hardening.sql (#3653 staged WP-14 StoreKit authoritative state & refund tombstone, default off)',
 }
 
 # Non-content / irreversible fence / bounded cleanup-control / retention-purged tables that intentionally

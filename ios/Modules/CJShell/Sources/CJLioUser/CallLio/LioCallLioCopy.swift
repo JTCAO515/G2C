@@ -594,14 +594,14 @@ public enum LioCallLioCopy {
     )
 
     public static let voicePackSectionSubtitle = LioCallLioText(
-        en: "One-time App Store top-up packs valid for 1 year. Used only after free trial and Trip Pass minutes. No auto-renewal.",
-        zh: "一次性 App Store 加购包，有效期 1 年。系统优先消耗体验与通行证赠送时长，到期不自动续费。",
-        fr: "Recharges ponctuelles App Store valables 1 an, débitées après les minutes incluses. Sans renouvellement automatique.",
-        ja: "App Store の買い切り音声パック（有効期限1年）。無料・パス付属分から優先消費され、自動更新はありません。",
-        ru: "Разовые пакеты минут App Store на 1 год. Расходуются после бонусных минут пропуска, без автопродления.",
-        es: "Recargas únicas de App Store válidas por 1 año. Se usan tras los minutos incluidos y no se renuevan automáticamente.",
-        ko: "1년 유효한 App Store 일회성 음성 충전 팩입니다. 기본 및 패스 제공 분을 먼저 사용하며 자동 갱신되지 않습니다.",
-        de: "Einmalige App-Store-Aufladepakete (1 Jahr gültig). Werden erst nach Freiminuten und Pass-Kontingent genutzt, keine automatische Verlängerung."
+        en: "One-time App Store top-up packs that never expire. Used only after free trial and Trip Pass minutes. No auto-renewal.",
+        zh: "一次性 App Store 加购包，永不过期。系统优先消耗体验与通行证赠送时长，不自动续费。",
+        fr: "Recharges ponctuelles App Store sans expiration, débitées après les minutes incluses. Sans renouvellement automatique.",
+        ja: "有効期限なしの App Store 買い切り音声パック。無料・パス付属分から優先消費され、自動更新はありません。",
+        ru: "Разовые пакеты минут App Store без срока действия. Расходуются после бонусных минут пропуска, без автопродления.",
+        es: "Recargas únicas de App Store sin caducidad. Se usan tras los minutos incluidos y no se renuevan automáticamente.",
+        ko: "유효기간이 없는 App Store 일회성 음성 충전 팩입니다. 기본 및 패스 제공 분을 먼저 사용하며 자동 갱신되지 않습니다.",
+        de: "Einmalige App-Store-Aufladepakete ohne Ablaufdatum. Werden erst nach Freiminuten und Pass-Kontingent genutzt, keine automatische Verlängerung."
     )
 
     public static let audioGuideContextPrefix = LioCallLioText(
