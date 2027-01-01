@@ -56,6 +56,7 @@ APPSTORE_FORBIDDEN_FLAGS = frozenset({
 })
 REQUIRED_USAGE_KEYS = (
     'NSMicrophoneUsageDescription',
+    'NSSpeechRecognitionUsageDescription',
     'NSCameraUsageDescription',
     'NSLocationWhenInUseUsageDescription',
     'NSPhotoLibraryUsageDescription',
@@ -186,7 +187,10 @@ def inspect_appstore_app(app, manifest):
         'storefront_policy': info.get('G2CStorefrontPolicy'),
         'device_family': check_device_family(info),
         'flags': check_flags(info, expected),
-        'usage_descriptions': {k: bool(info.get(k)) for k in REQUIRED_USAGE_KEYS},
+        'usage_descriptions': {
+            k: isinstance(info.get(k), str) and bool(info.get(k).strip())
+            for k in REQUIRED_USAGE_KEYS
+        },
     }
     require(result['app_store_release'] is True, 'G2CAppStoreRelease is not true')
     require(result['demo_beta'] is False, 'G2CDemoBeta must be false in AppStore release')
@@ -458,16 +462,24 @@ def verify(kind, record):
                                         capture_output=True, check=True).stdout)
     exe = app / info['CFBundleExecutable']
     links, symbols = out('otool', '-L', str(exe)), out('nm', '-u', str(exe))
+    usage_descriptions = {
+        k: isinstance(info.get(k), str) and bool(info.get(k).strip())
+        for k in REQUIRED_USAGE_KEYS
+    }
+    speech_linked = 'Speech.framework' in links or 'SFSpeechRecognizer' in symbols
     r.update({'team': ent['com.apple.developer.team-identifier'], 'minimum_os': info['MinimumOSVersion'],
               'amap_linkage': len(re.findall(r'AMap|MAMap', links, re.I)),
               'amap_symbols': len(re.findall(r'AMap|MAMap', symbols)), 'mapkit_linked': 'MapKit.framework' in links,
+              'speech_linked': speech_linked,
               'nonexempt_encryption': info.get('ITSAppUsesNonExemptEncryption'),
-              'mic_usage': bool(info.get('NSMicrophoneUsageDescription')),
-              'camera_usage': bool(info.get('NSCameraUsageDescription')),
-              'location_usage': bool(info.get('NSLocationWhenInUseUsageDescription')),
-              'photo_usage': bool(info.get('NSPhotoLibraryUsageDescription')),
-              'photo_add_usage': bool(info.get('NSPhotoLibraryAddUsageDescription')),
-              'alarmkit_usage': bool(info.get('NSAlarmKitUsageDescription'))})
+              'usage_descriptions': usage_descriptions,
+              'mic_usage': usage_descriptions['NSMicrophoneUsageDescription'],
+              'speech_usage': usage_descriptions['NSSpeechRecognitionUsageDescription'],
+              'camera_usage': usage_descriptions['NSCameraUsageDescription'],
+              'location_usage': usage_descriptions['NSLocationWhenInUseUsageDescription'],
+              'photo_usage': usage_descriptions['NSPhotoLibraryUsageDescription'],
+              'photo_add_usage': usage_descriptions['NSPhotoLibraryAddUsageDescription'],
+              'alarmkit_usage': usage_descriptions['NSAlarmKitUsageDescription']})
     require(r['bundle_id'] == BUNDLE_ID and r['version'] == release['marketing_version']
             and r['build'] == str(release['build']), f"identity is {r['bundle_id']} {r['version']} ({r['build']})")
     r['extensions'] = inspect_embedded_extensions(
@@ -496,9 +508,11 @@ def verify(kind, record):
         ext['team'] = ext_ent['com.apple.developer.team-identifier']
     require(r['team'] == TEAM and r['minimum_os'] == '17.0', f"team {r['team']}, minimum iOS {r['minimum_os']}")
     require(r['amap_linkage'] == 0 and r['amap_symbols'] == 0 and r['mapkit_linked'], 'map linkage changed')
-    require(r['nonexempt_encryption'] is False and r['mic_usage'] and r['camera_usage']
-            and r['location_usage'] and r['photo_usage'] and r['photo_add_usage'] and r['alarmkit_usage'],
-            'export compliance or a usage description is missing')
+    require(not speech_linked or r['speech_usage'],
+            'binary references Speech framework/SFSpeechRecognizer without non-empty NSSpeechRecognitionUsageDescription (ITMS-90683)')
+    missing_usage = [k for k, present in usage_descriptions.items() if not present]
+    require(r['nonexempt_encryption'] is False and not missing_usage,
+            f'export compliance or required usage description missing: {missing_usage}')
     notes = list(app.rglob(Path(NOTES).name))
     require(len(notes) == 1, f'expected one {Path(NOTES).name} in the App, found {len(notes)}')
     require(notes[0].read_bytes() == (work / 'source' / NOTES).read_bytes(), 'bundled release notes differ from source')

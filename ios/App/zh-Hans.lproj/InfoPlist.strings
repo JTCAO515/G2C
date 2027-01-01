@@ -1,5 +1,6 @@
 "NSLocationWhenInUseUsageDescription" = "Go2China 仅在你使用 App 期间读取位置，用于设置打车起点、查找附近地点、在「我在哪」显示当前中文地址、在靠近景点时触发 GPS 城市语音导览以及在行程地图定位。使用打车、附近或「我在哪」时，位置会发送到我们的服务以及地图和打车服务商（高德、滴滴）。";
 "NSMicrophoneUsageDescription" = "Go2China 使用麦克风录制语音，用于语音翻译以及向 Lio 语音提问。";
+"NSSpeechRecognitionUsageDescription" = "Go2China 使用端侧语音识别进行离线语音翻译，并在与 Lio 语音交流时提供实时语音协助。";
 "NSCameraUsageDescription" = "Go2China 使用相机拍摄路牌、菜单和文字，以便为你翻译或解读菜品。";
 "NSPhotoLibraryUsageDescription" = "Go2China 读取你选择的相册图片，用于翻译文字、识别菜单或商品比价。";
 "NSPhotoLibraryAddUsageDescription" = "Go2China 将你主动导出的旅行卡片与行程明信片保存到系统相册。";

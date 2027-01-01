@@ -1,5 +1,6 @@
 "NSLocationWhenInUseUsageDescription" = "Go2China usa tu ubicación mientras la app está abierta para fijar el punto de recogida en Taxi, buscar lugares cercanos, mostrar tu dirección actual en chino en «¿Dónde estoy?», activar las audioguías GPS cerca de lugares de interés y centrar el mapa de tu viaje. Al usar Taxi, Cerca o «¿Dónde estoy?», tu ubicación se envía a nuestro servicio y a los proveedores de mapas y taxi (Amap, DiDi).";
 "NSMicrophoneUsageDescription" = "Go2China usa tu micrófono para grabar voz en la traducción hablada y al hacer preguntas por voz a Lio.";
+"NSSpeechRecognitionUsageDescription" = "Go2China usa el reconocimiento de voz en el dispositivo para la traducción de voz sin conexión y la asistencia de voz en tiempo real al hablar con Lio.";
 "NSCameraUsageDescription" = "Go2China usa tu cámara para fotografiar carteles, menús y textos que quieras traducir o explicar.";
 "NSPhotoLibraryUsageDescription" = "Go2China accede a las fotos que elijas para traducir texto, escanear menús o comparar artículos.";
 "NSPhotoLibraryAddUsageDescription" = "Go2China guarda en tu fototeca las tarjetas de viaje y postales que elijas exportar.";
