@@ -5,13 +5,14 @@ Gated strictly behind `CJ_LIO_HARNESS_TIERED_QWEN` (default `'0'`, fail-closed):
     (100% zero side effects / zero behavioral change).
   - When `'1'`, each model attempt selects one strictly allowlisted DashScope Qwen model ID:
       * `qwen4-max` (`tier='max'`):
-          - Step 6 deterministic KB/safety verification retry escalation (`attempt >= 1`), OR
-          - High-risk complex decisions (`risk_level == 'high'` or `gate.risk == 'high'`).
+          - High-risk complex decisions on initial attempt (`attempt == 0` AND (`risk_level == 'high'` or `gate.risk == 'high'`)).
+          - RT-18: Step 6 verification retries (`attempt >= 1`) are PERMANENTLY FORBIDDEN from auto-escalating to `qwen4-max`.
       * `qwen4-35b-a3b` (`tier='standard'`):
+          - Any Step 6 retry (`attempt >= 1`, never escalating to `qwen4-max`),
           - Complex multi-city corridors (`len(turn_cities) >= 2`, e.g. 广佛 / 苏杭 / 京沪 / 大湾区),
           - Trip planning / compare-decide / edit intents (`trip_draft_plan`, `trip_compare_decide`, `trip_edit`),
           - Non-zh/en 6 supported locales (`ja`, `ko`, `fr`, `es`, `ru`, `de`),
-          - Low-confidence turns lacking verified S1/S2 official KB grounding (no KB hit, S3-only, or grounding off).
+          - Low-confidence turns lacking fresh verified S1/S2 official KB grounding (no KB hit, S3-only, expired-only, or grounding off).
       * `qwen3.8-flash` (`tier='flash'`):
           - Routine high-hit S1/S2 official-fact single-city (or national) `zh`/`en` Q&A on `attempt == 0`,
             backed by pre-injected S1 official facts and deterministic `AnswerBlock.v2` rich cards.
@@ -115,6 +116,7 @@ def _extract_grounding_signals(grounding: Any, request: Any, state: Any, locale:
     official_hit = any(
         getattr(block, 'evidence_level', None) == 'official_fact'
         and getattr(block, 'source_tier', None) in ('S1', 'S2')
+        and not bool(getattr(block, 'is_expired', False))
         for block in blocks
     )
     return len(turn_cities), hit_count, official_hit
@@ -137,12 +139,13 @@ def select_tiered_qwen_model(
     gate_risk = getattr(gate, 'risk', None) if gate is not None else None
     city_count, kb_hit_count, kb_official_hit = _extract_grounding_signals(grounding, request, state, locale)
 
-    # Tier 3 (Max): Step 6 verification retry escalation OR high-risk complex decision.
+    # RT-18: PERMANENTLY FORBID automatic escalation to `qwen4-max` on Step 6 retries (`attempt >= 1`).
+    # Deterministic KB conflicts are repaired locally; any remaining retry stays at standard `qwen4-35b-a3b`.
     if attempt >= 1:
         return ModelRoutingDecision(
-            model_id=TIER_MAX_MODEL,
-            tier='max',
-            reason='step6_retry_escalation',
+            model_id=TIER_STANDARD_MODEL,
+            tier='standard',
+            reason='step6_retry_no_max_escalation',
             attempt=attempt,
             locale=locale,
             city_count=city_count,

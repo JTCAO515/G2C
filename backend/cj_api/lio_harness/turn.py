@@ -312,6 +312,29 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         problems = enforced(results)
         trace['attempts'].append(dict(steps=draft.steps, finish=draft.finish, tools=list(draft.tool_names),
                                       checks=[trace_entry(result) for result in results]))
+        if problems and kb_verify_enabled():
+            # RT-18: Resolve deterministic KB fact conflicts via local 8-language structured repair
+            # templates with 0 extra LLM retries and 0 qwen4-max escalations.
+            from ..kb_verify import repair_deterministic_kb_conflicts
+            repaired_text, repaired_codes = repair_deterministic_kb_conflicts(
+                draft, request, state, route, cards, problems,
+            )
+            if repaired_text is not None:
+                rechecked_results = verify(
+                    replace(draft, text=repaired_text, finish='stop', sources=tuple(sources)),
+                    request, state, route, cards, disabled=disabled_checks,
+                )
+                if not enforced(rechecked_results):
+                    draft = replace(draft, text=repaired_text)
+                    trace['kb_deterministic_repair'] = list(repaired_codes)
+                    trace['attempts'].append(dict(
+                        steps=0,
+                        finish='local_deterministic_repair',
+                        tools=[],
+                        checks=[trace_entry(result) for result in rechecked_results],
+                        repaired_codes=list(repaired_codes),
+                    ))
+                    problems = []
         if not problems:
             text, show = draft.text, help_show
             if ports.shows_cards and not lead and not trace.get('tasting_stripped'):
@@ -417,11 +440,24 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
         effort = action.effort or effort
         attempt += 1
     text = supplement_lines(reply.text, request, gate)
-    if grounding_result is not None and kb_verify_enabled():
-        from ..kb_verify import apply_kb_safety_supplements
-        text, kb_supps = apply_kb_safety_supplements(text, grounding=grounding_result, locale=request.locale)
-        if kb_supps:
-            trace['kb_safety_supplements'] = list(kb_supps)
+    if kb_verify_enabled():
+        from ..kb_verify import apply_kb_safety_supplements, is_nonclinical_medical_query
+        needs_nonclinical = is_nonclinical_medical_query(
+            request.text, grounding=grounding_result, gate=gate,
+        )
+        if grounding_result is not None or needs_nonclinical:
+            kb_turn_cities = getattr(grounding_result, 'turn_cities', ()) or ()
+            text, kb_supps = apply_kb_safety_supplements(
+                text,
+                grounding=grounding_result,
+                locale=request.locale,
+                request_text=request.text,
+                turn_cities=kb_turn_cities,
+                state_city=getattr(state, 'city', None),
+                requires_nonclinical=needs_nonclinical,
+            )
+            if kb_supps:
+                trace['kb_safety_supplements'] = list(kb_supps)
     if trace.get('tasting_stripped'):
         text = keep_reminder(text, request)
     if trace.get('guarantee_stripped'):
