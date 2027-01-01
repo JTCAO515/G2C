@@ -196,8 +196,15 @@ def create_composed_app(*, environment, jwt_configuration, verification_keys,
     if (v4_turns_execution_bridge is not None or v4_turns_plan_request_factory is not None) and v4_turns_engine is None:
         raise CompositionUnavailable('v4_turns_engine required when wiring v4 execution bridge or plan request factory')
     from .app import create_app
+    from .lio_v4_turns import derive_account_active_checker
     from dataclasses import replace as _replace_dc
     from cj_auth.interfaces import AdmissionStatus
+
+    account_active_checker = derive_account_active_checker(
+        auth_checker=v4_turns_auth_checker,
+        message_boundary=boundary,
+        engine=v4_turns_engine,
+    )
 
     def _extract_strict_bearer_token(request):
         values = request.headers.getlist('authorization')
@@ -217,9 +224,16 @@ def create_composed_app(*, environment, jwt_configuration, verification_keys,
         except Exception:
             return None
         principal = getattr(decision, 'principal', None)
-        allowed = (getattr(decision, 'status', None) is AdmissionStatus.ALLOWED) or bool(getattr(decision, 'allowed', False))
-        if not allowed or principal is None:
+        if getattr(decision, 'status', None) is not AdmissionStatus.ALLOWED or principal is None:
             return None
+        acct_id = f'local:{principal.issuer}:{principal.subject}'
+        if account_active_checker is not None:
+            try:
+                active = bool(account_active_checker(acct_id))
+            except Exception:
+                active = False
+            if not active:
+                return None
         return principal
 
     resolved_voice_wallet_services = voice_wallet_services

@@ -641,3 +641,171 @@ def test_full_host_chain_create_local_app_passes_rt33_multi_worker_for_wallet_ti
         ent_res = client.get('/v1/commerce/trip-pass/entitlement', headers=headers)
         assert ent_res.status_code == 200, ent_res.text
         assert any('public.cj_commerce_entitlements' in q for _, q in state['queries'])
+
+
+@pytest.mark.parametrize('active_mode', ['false', 'raises'])
+def test_composition_auth_enforces_account_active_checker_fail_closed_across_all_three_surfaces(
+    tmp_path, monkeypatch, active_mode
+):
+    """P1-1: When access_provider.account_active(scope) returns False or raises, all 3 surfaces return 401."""
+    from cj_auth.interfaces import CJAccessFacts, Fact
+    from cj_auth.jwt_adapter import JWTConfiguration, StaticPublicKeys, VerificationKey
+    from cj_api.composition import create_composed_app
+    from cj_api.voice_lens_budget import VoiceLensBudgetConfig, VoiceLensBudgetGuard
+
+    subject = 'm4-synthetic-demo-0123456789ab'
+    auth_dir, bearer = _make_auth_fixture(tmp_path, subject)
+    state = {'connected_scopes': [], 'queries': [], 'sessions': {}, 'wallet_seconds': 300, 'daily_seconds': 0}
+    database = _make_fake_local_pg17_database(state, monkeypatch)
+
+    active_flag = {'value': True}
+    checked_scopes: list[str] = []
+
+    class _AccessWithActiveHook:
+        def evaluate(self, principal):
+            return CJAccessFacts(principal, Fact.YES, Fact.YES, Fact.YES)
+
+        def account_active(self, scope: str) -> bool:
+            checked_scopes.append(scope)
+            if not active_flag['value']:
+                if active_mode == 'raises':
+                    raise RuntimeError('db_lookup_unavailable')
+                return False
+            return True
+
+    monkeypatch.setenv('CJ_ENV', 'local')
+    monkeypatch.setenv('CJ_API_PROCESSES', '2')
+    monkeypatch.setenv('CJ_DASHSCOPE_CN_API_KEY', 'sk-hk-beijing-test')
+    monkeypatch.setenv('CJ_CALL_LIO_TICKET_SECRET_B64', VALID_TICKET_SECRET_B64)
+    monkeypatch.setenv('CJ_VOICE_DAILY_BUDGET_USD', '25')
+    monkeypatch.setenv('CJ_CALL_LIO_ENABLED', 'on')
+    monkeypatch.setenv('CJ_VOICE_WALLET_ENABLED', 'on')
+    monkeypatch.setenv('CJ_COMMERCE_ENABLED', 'on')
+    monkeypatch.setenv('CJ_COMMERCE_TRIP_PASS_ENABLED', 'on')
+
+    voice_wallet = PostgresVoiceWalletService(connect_scoped=database.connect)
+    daily_store = PostgresVoiceDailySecondsStore(connect_scoped=database.connect)
+    budget_guard = VoiceLensBudgetGuard(
+        config=VoiceLensBudgetConfig.from_env(os.environ),
+        voice_seconds_store=daily_store,
+    )
+    call_lio_svc = CallLioRuntimeService(
+        gateway=CallLioGateway(
+            budget_guard=budget_guard,
+            wallet_port=voice_wallet,
+            env=None,
+            production_mode=True,
+            ws_ticket_secret=b'S' * 32,
+        ),
+        env=None,
+    )
+    wallet_services = VoiceWalletHttpServices(wallet=voice_wallet, env_provider=lambda: os.environ)
+    commerce_services = CommerceServices(
+        trip_pass_store=PostgresTripPassStore(connect_scoped=database.connect),
+        coupon_engine=PostgresMemberCouponEngine(connect_scoped=database.connect),
+        voice_wallet_service=voice_wallet,
+        env_provider=lambda: os.environ,
+    )
+
+    keys = StaticPublicKeys({KEY_ID: VerificationKey('RS256', (auth_dir / 'public.pem').read_bytes())})
+    config = JWTConfiguration(ISSUER, AUDIENCE, 'RS256', 0)
+    app = create_composed_app(
+        environment='local',
+        jwt_configuration=config,
+        verification_keys=keys,
+        access_provider=_AccessWithActiveHook(),
+        resolve_repository=lambda _p: SimpleNamespace(scope='s'),
+        new_run_id=lambda: 'run-1',
+        max_body_bytes=16384,
+        voice_wallet_services=wallet_services,
+        call_lio_service=call_lio_svc,
+        commerce_services=commerce_services,
+    )
+    headers = {'Authorization': f'Bearer {bearer}'}
+    with TestClient(app) as client:
+        # Active account succeeds first.
+        assert client.get('/v1/voice/wallet/balance', headers=headers).status_code == 200
+        assert client.get('/v1/commerce/trip-pass/entitlement', headers=headers).status_code == 200
+
+        # Once account_active returns False or raises, ALL 3 surfaces fail closed with 401.
+        active_flag['value'] = False
+        assert client.get('/v1/voice/wallet/balance', headers=headers).status_code == 401
+        assert client.post('/v1/voice/call-lio/ticket', headers=headers, json={'locale': 'en'}).status_code == 401
+        assert client.get('/v1/commerce/trip-pass/entitlement', headers=headers).status_code == 401
+        assert scope_for(ISSUER, subject) in checked_scopes
+
+
+def test_composition_auth_rejects_non_allowed_status_even_if_allowed_attr_true(tmp_path, monkeypatch):
+    """P1-2: Strict AdmissionStatus.ALLOWED check — .allowed=True on non-ALLOWED decision MUST be rejected (401)."""
+    from cj_auth.admission import AdmissionChecker
+    from cj_auth.interfaces import AdmissionStatus, CJAccessFacts, Fact, TrustedPrincipal
+    from cj_auth.jwt_adapter import JWTConfiguration, StaticPublicKeys, VerificationKey
+    from cj_api.composition import create_composed_app
+    from cj_api.voice_lens_budget import VoiceLensBudgetConfig, VoiceLensBudgetGuard
+
+    subject = 'm4-synthetic-demo-0123456789ab'
+    auth_dir, bearer = _make_auth_fixture(tmp_path, subject)
+    state = {'connected_scopes': [], 'queries': [], 'sessions': {}, 'wallet_seconds': 300, 'daily_seconds': 0}
+    database = _make_fake_local_pg17_database(state, monkeypatch)
+
+    class _AllowAccess:
+        def evaluate(self, principal):
+            return CJAccessFacts(principal, Fact.YES, Fact.YES, Fact.YES)
+
+    monkeypatch.setenv('CJ_ENV', 'local')
+    monkeypatch.setenv('CJ_API_PROCESSES', '2')
+    monkeypatch.setenv('CJ_DASHSCOPE_CN_API_KEY', 'sk-hk-beijing-test')
+    monkeypatch.setenv('CJ_CALL_LIO_TICKET_SECRET_B64', VALID_TICKET_SECRET_B64)
+    monkeypatch.setenv('CJ_VOICE_DAILY_BUDGET_USD', '25')
+    monkeypatch.setenv('CJ_CALL_LIO_ENABLED', 'on')
+    monkeypatch.setenv('CJ_VOICE_WALLET_ENABLED', 'on')
+    monkeypatch.setenv('CJ_COMMERCE_ENABLED', 'on')
+    monkeypatch.setenv('CJ_COMMERCE_TRIP_PASS_ENABLED', 'on')
+
+    fake_principal = TrustedPrincipal(ISSUER, subject, AUDIENCE, 1, 1, 9_999_999_999)
+    spoofed_decision = SimpleNamespace(status=AdmissionStatus.DENIED, allowed=True, principal=fake_principal)
+    monkeypatch.setattr(AdmissionChecker, 'check', lambda self, _tok: spoofed_decision)
+
+    voice_wallet = PostgresVoiceWalletService(connect_scoped=database.connect)
+    daily_store = PostgresVoiceDailySecondsStore(connect_scoped=database.connect)
+    budget_guard = VoiceLensBudgetGuard(
+        config=VoiceLensBudgetConfig.from_env(os.environ),
+        voice_seconds_store=daily_store,
+    )
+    call_lio_svc = CallLioRuntimeService(
+        gateway=CallLioGateway(
+            budget_guard=budget_guard,
+            wallet_port=voice_wallet,
+            env=None,
+            production_mode=True,
+            ws_ticket_secret=b'S' * 32,
+        ),
+        env=None,
+    )
+    wallet_services = VoiceWalletHttpServices(wallet=voice_wallet, env_provider=lambda: os.environ)
+    commerce_services = CommerceServices(
+        trip_pass_store=PostgresTripPassStore(connect_scoped=database.connect),
+        coupon_engine=PostgresMemberCouponEngine(connect_scoped=database.connect),
+        voice_wallet_service=voice_wallet,
+        env_provider=lambda: os.environ,
+    )
+
+    keys = StaticPublicKeys({KEY_ID: VerificationKey('RS256', (auth_dir / 'public.pem').read_bytes())})
+    config = JWTConfiguration(ISSUER, AUDIENCE, 'RS256', 0)
+    app = create_composed_app(
+        environment='local',
+        jwt_configuration=config,
+        verification_keys=keys,
+        access_provider=_AllowAccess(),
+        resolve_repository=lambda _p: SimpleNamespace(scope='s'),
+        new_run_id=lambda: 'run-1',
+        max_body_bytes=16384,
+        voice_wallet_services=wallet_services,
+        call_lio_service=call_lio_svc,
+        commerce_services=commerce_services,
+    )
+    headers = {'Authorization': f'Bearer {bearer}'}
+    with TestClient(app) as client:
+        assert client.get('/v1/voice/wallet/balance', headers=headers).status_code == 401
+        assert client.post('/v1/voice/call-lio/ticket', headers=headers, json={'locale': 'en'}).status_code == 401
+        assert client.get('/v1/commerce/trip-pass/entitlement', headers=headers).status_code == 401
