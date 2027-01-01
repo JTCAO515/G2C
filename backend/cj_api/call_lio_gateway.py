@@ -21,13 +21,21 @@ Plan C Wave 2 WP-13 + WP-14 (#3653) hardened control plane:
 """
 from __future__ import annotations
 
+import asyncio
+import base64
 from collections import OrderedDict, deque
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_CEILING
+import hashlib
+import hmac
+import json
 import logging
 import math
+import os
 import secrets
+import ssl
+import struct
 import threading
 import time
 from typing import Any, Callable, Literal, Mapping, Protocol, Sequence
@@ -35,13 +43,20 @@ from urllib.parse import urlsplit
 
 from .call_lio_audio_context import (
     CallLioAudioGuideContext,
+    CompressedCallContext,
+    RollingCallContextCompressor,
     build_audio_guide_session_context,
     build_call_summary_card,
+    compose_voice_reply_with_reserved_safety,
+    get_voice_medical_safety_declaration,
+    resolve_voice_emergency_number,
 )
 from .call_lio_config import (
     CALL_LIO_AUTO_HANGUP_SECONDS,
     CALL_LIO_BCP47_BY_LOCALE,
+    CALL_LIO_DEFAULT_DASHSCOPE_REGION,
     CALL_LIO_DEFAULT_MAX_SESSION_SECONDS,
+    CALL_LIO_DEFAULT_REALTIME_MODEL,
     CALL_LIO_IN_FLIGHT_START_TIMEOUT_SECONDS,
     CALL_LIO_MAX_RETAINED_ENDED_SESSIONS,
     CALL_LIO_MAX_SINGLE_RECONNECT_PAUSE_SECONDS,
@@ -51,25 +66,40 @@ from .call_lio_config import (
     CALL_LIO_NOISE_HINT_DB_THRESHOLD,
     CALL_LIO_NOISE_HINT_DURATION_SECONDS,
     CALL_LIO_NOTICES_I18N,
+    CALL_LIO_REALTIME_MODEL_REGISTRY,
     CALL_LIO_STANDBY_SILENCE_SECONDS,
     CALL_LIO_TRACK_LABELS_I18N,
+    CALL_LIO_WS_LIVE_PATH,
+    CALL_LIO_WS_SUBPROTOCOL,
+    CALL_LIO_WS_TICKET_DEFAULT_TTL_SECONDS,
+    CALL_LIO_WS_TICKET_PREFIX,
     CALL_LIO_ZOMBIE_HEARTBEAT_TIMEOUT_SECONDS,
     CallLioComplianceError,
+    CallLioDashScopeRegion,
+    CallLioRealtimeModelSpec,
     CallLioTrack,
     CallLioTransportMode,
     CallLioVadMode,
     InMemoryVoiceWalletService,
     SUPPORTED_CALL_LIO_TRANSPORTS,
     SUPPORTED_CALL_LIO_VAD_MODES,
+    SWITCH_CALL_LIO_TICKET_SECRET_B64,
     VoiceDebitResult,
     VoiceSessionRecord,
     VoiceWalletPort,
     assert_no_forbidden_call_lio_copy,
+    build_call_lio_upstream_realtime_url,
     build_static_sos_card,
     compute_billable_wallet_seconds,
+    get_call_lio_realtime_model_spec,
+    get_call_lio_regional_config,
+    is_valid_ws_subprotocol_token,
     map_call_lio_end_reason_to_wallet,
     map_call_lio_track_to_wallet,
+    normalize_call_lio_vad_mode,
     require_call_lio_enabled,
+    resolve_call_lio_dashscope_region,
+    resolve_call_lio_realtime_model,
     resolve_call_lio_session_cap_micro_usd,
     resolve_call_lio_token_ttl_seconds,
     sanitize_untrusted_transcript_text,
@@ -78,6 +108,7 @@ from .call_lio_tools import (
     CallLioToolBridge,
     CallLioToolResult,
     get_call_lio_tool_declarations,
+    sanitize_spoken_summary,
 )
 from .commerce.registry import is_multi_worker_runtime
 from .voice_lens_budget import (
@@ -101,6 +132,7 @@ from .voice_lens_config import (
     PROVIDER_GEMINI_LIVE,
     QWEN_AUDIO_4_LIVE_MODEL,
     QWEN_LIVE_WS_PATH,
+    SWITCH_VOICE_TICKET_SECRET_B64,
     assert_provider_allowed,
     build_gemini_live_interaction_urls,
     build_voice_lens_aigc_provenance,
@@ -181,6 +213,18 @@ class CallLioPersistenceRequiredError(RuntimeError):
 
 class CallLioStateError(ValueError):
     """Raised on invalid heartbeat events, forbidden client pause spoofing, or illegal transitions."""
+
+
+class CallLioUpstreamUnavailableError(RuntimeError):
+    """Raised fail-closed when real upstream credentials are missing or upstream handshake fails."""
+
+    def __init__(self, code: str, message: str | None = None) -> None:
+        super().__init__(message or code)
+        self.code = code
+
+
+class CallLioWSTicketError(ValueError):
+    """Raised fail-closed on missing, malformed, expired, or replayed RFC 6455 WS tickets."""
 
 
 class EphemeralTokenMintError(RuntimeError):
@@ -421,6 +465,13 @@ class CallLioSession:
     pending_trip_drafts: list[dict[str, object]] = field(default_factory=list)
     linked_official_cards: list[dict[str, object]] = field(default_factory=list)
     transcript_turns: deque[str] = field(default_factory=lambda: deque(maxlen=_MAX_TRANSCRIPT_TURNS_PER_SESSION))
+    context_compressor: RollingCallContextCompressor | None = None
+
+    def __post_init__(self) -> None:
+        if self.context_compressor is None:
+            self.context_compressor = RollingCallContextCompressor(locale=self.locale)
+        if self.audio_guide_context is not None:
+            self.context_compressor.pin_audio_guide(self.audio_guide_context)
 
     @property
     def active_seconds_int(self) -> int:
@@ -586,8 +637,578 @@ class CallLioSessionSupervisor:
 
 
 # ---------------------------------------------------------------------------
+# RFC 6455 Subprotocol Single-Use WS Ticket Service (RT-06)
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class CallLioWSTicketClaims:
+    jti: str
+    session_id: str
+    account_id: str
+    locale: str
+    vad_mode: CallLioVadMode
+    region: CallLioDashScopeRegion
+    provider_region: str
+    model: str
+    remaining_seconds: int
+    issued_at_utc: datetime
+    expires_at_utc: datetime
+    system_instruction: str
+
+
+def extract_call_lio_ws_ticket(subprotocols: Sequence[str]) -> tuple[str | None, str | None]:
+    """Parse ``Sec-WebSocket-Protocol: g2c.voice.v2, ticket.<token>`` fail-closed (RFC 6455/9110)."""
+    selected_proto: str | None = None
+    ticket_val: str | None = None
+    for raw in subprotocols:
+        item = raw.strip() if isinstance(raw, str) else ''
+        if not item or not is_valid_ws_subprotocol_token(item):
+            continue
+        if item == CALL_LIO_WS_SUBPROTOCOL:
+            selected_proto = item
+        elif item.startswith(CALL_LIO_WS_TICKET_PREFIX):
+            candidate = item[len(CALL_LIO_WS_TICKET_PREFIX):]
+            if is_valid_ws_subprotocol_token(candidate):
+                ticket_val = candidate
+    return selected_proto, ticket_val
+
+
+class CallLioWSTicketService:
+    """HMAC-SHA256 signed single-use WS ticket issuer strictly satisfying RFC 6455 HTTP `token` charset."""
+
+    _PREFIX = 'clt2.'
+
+    def __init__(
+        self,
+        *,
+        secret: bytes | None = None,
+        utc_clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
+    ) -> None:
+        self._secret = secret if (secret is not None and len(secret) >= 16) else secrets.token_bytes(32)
+        self._utc = utc_clock
+        self._lock = threading.Lock()
+        self._pending: dict[str, CallLioWSTicketClaims] = {}
+        self._consumed: set[str] = set()
+
+    @classmethod
+    def from_env(
+        cls,
+        env: Mapping[str, str] | None = None,
+        *,
+        utc_clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
+    ) -> 'CallLioWSTicketService':
+        source = os.environ if env is None else env
+        raw_b64 = (
+            source.get(SWITCH_CALL_LIO_TICKET_SECRET_B64)
+            or source.get(SWITCH_VOICE_TICKET_SECRET_B64)
+            or ''
+        ).strip()
+        secret_bytes: bytes | None = None
+        if raw_b64:
+            try:
+                decoded = base64.b64decode(raw_b64, validate=True)
+                if len(decoded) >= 16:
+                    secret_bytes = decoded
+            except ValueError:
+                secret_bytes = None
+        return cls(secret=secret_bytes, utc_clock=utc_clock)
+
+    def _sign(self, jti: str, session_id: str, exp_epoch: int) -> str:
+        msg = f'{jti}.{session_id}.{exp_epoch}'.encode('ascii')
+        return hmac.new(self._secret, msg, hashlib.sha256).hexdigest()[:32]
+
+    def _prune_expired_locked(self, now_utc: datetime) -> None:
+        expired = [k for k, v in self._pending.items() if now_utc >= v.expires_at_utc]
+        for k in expired:
+            self._pending.pop(k, None)
+        if len(self._consumed) > 8_192:
+            self._consumed.clear()
+
+    def issue(
+        self,
+        *,
+        session_id: str,
+        account_id: str,
+        locale: str,
+        vad_mode: CallLioVadMode,
+        region: CallLioDashScopeRegion,
+        provider_region: str,
+        model: str,
+        remaining_seconds: int,
+        system_instruction: str,
+        ttl_seconds: int = CALL_LIO_WS_TICKET_DEFAULT_TTL_SECONDS,
+    ) -> tuple[str, CallLioWSTicketClaims]:
+        now_utc = self._utc()
+        effective_ttl = max(5, min(int(ttl_seconds), max(5, int(remaining_seconds))))
+        expires_at = now_utc + timedelta(seconds=effective_ttl)
+        jti = secrets.token_hex(12)
+        exp_epoch = int(expires_at.timestamp())
+        sig = self._sign(jti, session_id, exp_epoch)
+        ticket = f'{self._PREFIX}{jti}.{exp_epoch}.{sig}'
+        if not is_valid_ws_subprotocol_token(ticket):
+            raise CallLioComplianceError('minted_ws_ticket_violates_rfc6455_token')
+        claims = CallLioWSTicketClaims(
+            jti=jti,
+            session_id=session_id,
+            account_id=account_id,
+            locale=locale,
+            vad_mode=vad_mode,
+            region=region,
+            provider_region=provider_region,
+            model=model,
+            remaining_seconds=max(0, int(remaining_seconds)),
+            issued_at_utc=now_utc,
+            expires_at_utc=expires_at,
+            system_instruction=system_instruction,
+        )
+        with self._lock:
+            self._prune_expired_locked(now_utc)
+            self._pending[jti] = claims
+        return ticket, claims
+
+    def verify_and_consume(self, ticket: str) -> CallLioWSTicketClaims:
+        if type(ticket) is not str or not ticket.startswith(self._PREFIX) or not is_valid_ws_subprotocol_token(ticket):
+            raise CallLioWSTicketError('invalid_ws_ticket_format')
+        body = ticket[len(self._PREFIX):]
+        parts = body.split('.')
+        if len(parts) != 3:
+            raise CallLioWSTicketError('invalid_ws_ticket_parts')
+        jti, exp_raw, sig = parts
+        try:
+            exp_epoch = int(exp_raw)
+        except ValueError as exc:
+            raise CallLioWSTicketError('invalid_ws_ticket_expiry') from exc
+        now_utc = self._utc()
+        with self._lock:
+            self._prune_expired_locked(now_utc)
+            if jti in self._consumed:
+                raise CallLioWSTicketError('ws_ticket_replayed')
+            claims = self._pending.get(jti)
+            if claims is None:
+                raise CallLioWSTicketError('ws_ticket_unknown_or_expired')
+            expected_sig = self._sign(jti, claims.session_id, exp_epoch)
+            if not hmac.compare_digest(sig, expected_sig):
+                raise CallLioWSTicketError('ws_ticket_bad_signature')
+            if now_utc >= claims.expires_at_utc or int(now_utc.timestamp()) > exp_epoch:
+                self._pending.pop(jti, None)
+                raise CallLioWSTicketError('ws_ticket_expired')
+            self._pending.pop(jti, None)
+            self._consumed.add(jti)
+            return claims
+
+
+# ---------------------------------------------------------------------------
+# Qwen4 Slot 8 Pluggable Realtime Upstream Adapter (Beijing Default + SG)
+# ---------------------------------------------------------------------------
+
+
+class RealtimeUpstreamAdapter(Protocol):
+    """Pluggable async upstream realtime voice connection (DashScope Beijing / SG / future Qwen4)."""
+
+    @property
+    def model_id(self) -> str: ...
+
+    @property
+    def region(self) -> CallLioDashScopeRegion: ...
+
+    @property
+    def upstream_url(self) -> str: ...
+
+    async def connect(self) -> dict[str, object]: ...
+
+    async def send_audio_pcm16(self, pcm16_b64: str) -> None: ...
+
+    async def commit_audio(self) -> None: ...
+
+    async def interrupt(self) -> None: ...
+
+    async def send_camera_frame(self, image_b64: str, mime_type: str = 'image/jpeg') -> None: ...
+
+    async def update_context(self, instructions: str) -> None: ...
+
+    async def send_tool_output(self, call_id: str, output_json: str) -> None: ...
+
+    async def request_pause(self) -> None: ...
+
+    async def request_resume(self) -> None: ...
+
+    async def receive_event(self) -> dict[str, object] | None: ...
+
+    async def close(self, reason: str = 'normal') -> None: ...
+
+
+class DashScopeRealtimeWSAdapter:
+    """Zero-dependency RFC 6455 TLS WebSocket adapter for DashScope Beijing (default) & Singapore.
+
+    Supports all 3 registered Slot 8 models:
+      - ``qwen-audio-3.1-realtime-flash`` (default pure-voice flagship, smart_turn + audio/text dual-out)
+      - ``qwen3.8-omni-flash-realtime`` (voice + camera frames multimodal candidate)
+      - ``qwen-audio-4-live`` (reserved hot-swap config slot)
+
+    Strictly fail-closed: missing API key or failed TLS/WS handshake raises
+    ``CallLioUpstreamUnavailableError`` and NEVER falls back to DryRun or emits fake ``media.ready``.
+    """
+
+    _WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11'
+
+    def __init__(
+        self,
+        *,
+        api_key: str,
+        region: CallLioDashScopeRegion = CALL_LIO_DEFAULT_DASHSCOPE_REGION,
+        model: str = CALL_LIO_DEFAULT_REALTIME_MODEL,
+        vad_mode: CallLioVadMode = 'semantic_vad',
+        system_instruction: str = '',
+        tools: Sequence[Mapping[str, object]] = (),
+        connect_timeout_seconds: float = 8.0,
+    ) -> None:
+        clean_key = api_key.strip() if isinstance(api_key, str) else ''
+        if not clean_key:
+            raise CallLioUpstreamUnavailableError('missing_dashscope_api_key', 'DashScope API key is required')
+        self._api_key = clean_key
+        self._region: CallLioDashScopeRegion = resolve_call_lio_dashscope_region(explicit_region=region)
+        self._model_spec: CallLioRealtimeModelSpec = get_call_lio_realtime_model_spec(
+            resolve_call_lio_realtime_model(explicit_model=model)
+        )
+        self._upstream_url = build_call_lio_upstream_realtime_url(
+            region=self._region,
+            model=self._model_spec.model_id,
+        )
+        self._vad_mode = normalize_call_lio_vad_mode(vad_mode)
+        self._system_instruction = system_instruction
+        self._tools = list(tools)
+        self._connect_timeout = max(1.0, float(connect_timeout_seconds))
+        self._reader: asyncio.StreamReader | None = None
+        self._writer: asyncio.StreamWriter | None = None
+        self._connected = False
+        self._closed = False
+
+    @property
+    def model_id(self) -> str:
+        return self._model_spec.model_id
+
+    @property
+    def region(self) -> CallLioDashScopeRegion:
+        return self._region
+
+    @property
+    def upstream_url(self) -> str:
+        return self._upstream_url
+
+    def build_session_update_payload(self, *, instructions: str | None = None) -> dict[str, object]:
+        turn_detection: dict[str, object] | None
+        if self._vad_mode == 'semantic_vad':
+            turn_detection = {
+                'type': 'server_vad',
+                'threshold': 0.5,
+                'silence_duration_ms': 600,
+                'create_response': True,
+            }
+            if self._model_spec.supports_smart_turn:
+                turn_detection['smart_turn'] = True
+        else:
+            turn_detection = None
+
+        return {
+            'type': 'session.update',
+            'session': {
+                'modalities': ['text', 'audio'],
+                'instructions': instructions if instructions is not None else self._system_instruction,
+                'input_audio_format': 'pcm16',
+                'output_audio_format': 'pcm16',
+                'turn_detection': turn_detection,
+                'tools': self._tools,
+            },
+        }
+
+    async def _send_ws_frame(self, opcode: int, payload: bytes) -> None:
+        if self._writer is None or self._closed:
+            raise CallLioUpstreamUnavailableError('upstream_socket_closed')
+        mask = secrets.token_bytes(4)
+        length = len(payload)
+        header = bytearray([0x80 | (opcode & 0x0F)])
+        if length < 126:
+            header.append(0x80 | length)
+        elif length < 65_536:
+            header.append(0x80 | 126)
+            header.extend(struct.pack('!H', length))
+        else:
+            header.append(0x80 | 127)
+            header.extend(struct.pack('!Q', length))
+        header.extend(mask)
+        masked = bytes(b ^ mask[i % 4] for i, b in enumerate(payload))
+        self._writer.write(bytes(header) + masked)
+        await self._writer.drain()
+
+    async def _send_json(self, obj: Mapping[str, object]) -> None:
+        raw = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        await self._send_ws_frame(0x1, raw)
+
+    async def _recv_ws_frame(self) -> tuple[int, bytes] | None:
+        if self._reader is None or self._closed:
+            return None
+        try:
+            hdr = await self._reader.readexactly(2)
+        except (asyncio.IncompleteReadError, ConnectionError, OSError):
+            return None
+        b0, b1 = hdr[0], hdr[1]
+        opcode = b0 & 0x0F
+        is_masked = bool(b1 & 0x80)
+        length = b1 & 0x7F
+        try:
+            if length == 126:
+                length = struct.unpack('!H', await self._reader.readexactly(2))[0]
+            elif length == 127:
+                length = struct.unpack('!Q', await self._reader.readexactly(8))[0]
+            mask = await self._reader.readexactly(4) if is_masked else b''
+            data = await self._reader.readexactly(length)
+        except (asyncio.IncompleteReadError, ConnectionError, OSError):
+            return None
+        if is_masked:
+            data = bytes(b ^ mask[i % 4] for i, b in enumerate(data))
+        return opcode, data
+
+    async def connect(self) -> dict[str, object]:
+        parsed = urlsplit(self._upstream_url)
+        host = parsed.hostname or ''
+        port = parsed.port or 443
+        path_and_query = parsed.path + (f'?{parsed.query}' if parsed.query else '')
+        ssl_ctx = ssl.create_default_context()
+        try:
+            reader, writer = await asyncio.wait_for(
+                asyncio.open_connection(host=host, port=port, ssl=ssl_ctx, server_hostname=host),
+                timeout=self._connect_timeout,
+            )
+        except Exception as exc:
+            raise CallLioUpstreamUnavailableError('upstream_connect_failed', f'TLS connect failed: {type(exc).__name__}') from exc
+
+        self._reader = reader
+        self._writer = writer
+        ws_key = base64.b64encode(secrets.token_bytes(16)).decode('ascii')
+        expected_accept = base64.b64encode(
+            hashlib.sha1((ws_key + self._WS_GUID).encode('ascii')).digest()
+        ).decode('ascii')
+
+        req_lines = [
+            f'GET {path_and_query} HTTP/1.1',
+            f'Host: {host}',
+            'Upgrade: websocket',
+            'Connection: Upgrade',
+            f'Sec-WebSocket-Key: {ws_key}',
+            'Sec-WebSocket-Version: 13',
+            f'Authorization: Bearer {self._api_key}',
+            'User-Agent: Go2China-CallLio/1.0',
+            '',
+            '',
+        ]
+        try:
+            writer.write('\r\n'.join(req_lines).encode('ascii'))
+            await asyncio.wait_for(writer.drain(), timeout=self._connect_timeout)
+            raw_hdr = await asyncio.wait_for(reader.readuntil(b'\r\n\r\n'), timeout=self._connect_timeout)
+        except Exception as exc:
+            await self.close('handshake_io_error')
+            raise CallLioUpstreamUnavailableError('upstream_handshake_failed', f'WS handshake I/O failed: {type(exc).__name__}') from exc
+
+        lines = raw_hdr.decode('latin-1', errors='replace').split('\r\n')
+        status_line = lines[0] if lines else ''
+        if ' 101 ' not in status_line:
+            await self.close('handshake_rejected')
+            raise CallLioUpstreamUnavailableError('upstream_handshake_rejected', status_line[:80])
+
+        headers: dict[str, str] = {}
+        for line in lines[1:]:
+            if ':' in line:
+                k, v = line.split(':', 1)
+                headers[k.strip().lower()] = v.strip()
+        if headers.get('sec-websocket-accept') != expected_accept:
+            await self.close('invalid_ws_accept')
+            raise CallLioUpstreamUnavailableError('upstream_invalid_accept')
+
+        # Send session.update and await explicit upstream session.created / session.updated ACK
+        await self._send_json(self.build_session_update_payload())
+        ack = await asyncio.wait_for(self.receive_event(), timeout=self._connect_timeout)
+        if ack is None or ack.get('type') == 'session.error':
+            await self.close('upstream_session_init_failed')
+            raise CallLioUpstreamUnavailableError(
+                str((ack or {}).get('code') or 'upstream_session_init_failed')
+            )
+        self._connected = True
+        return {
+            'media_ready': True,
+            'model': self._model_spec.model_id,
+            'region': self._region,
+            'upstream_ack': ack,
+        }
+
+    async def send_audio_pcm16(self, pcm16_b64: str) -> None:
+        await self._send_json({'type': 'input_audio_buffer.append', 'audio': pcm16_b64})
+
+    async def commit_audio(self) -> None:
+        await self._send_json({'type': 'input_audio_buffer.commit'})
+
+    async def interrupt(self) -> None:
+        await self._send_json({'type': 'response.cancel'})
+
+    async def send_camera_frame(self, image_b64: str, mime_type: str = 'image/jpeg') -> None:
+        if not self._model_spec.supports_camera_frames:
+            return
+        await self._send_json({
+            'type': 'input_image_buffer.append',
+            'image': image_b64,
+            'mime_type': mime_type,
+        })
+
+    async def update_context(self, instructions: str) -> None:
+        await self._send_json(self.build_session_update_payload(instructions=instructions))
+
+    async def send_tool_output(self, call_id: str, output_json: str) -> None:
+        await self._send_json({
+            'type': 'conversation.item.create',
+            'item': {
+                'type': 'function_call_output',
+                'call_id': call_id,
+                'output': output_json,
+            },
+        })
+        await self._send_json({'type': 'response.create'})
+
+    async def request_pause(self) -> None:
+        await self._send_json({'type': 'session.pause'})
+
+    async def request_resume(self) -> None:
+        await self._send_json({'type': 'session.resume'})
+
+    @staticmethod
+    def normalize_upstream_event(raw: Mapping[str, Any]) -> dict[str, object]:
+        ev_type = str(raw.get('type') or '')
+        if ev_type in ('session.created', 'session.updated'):
+            return {'type': 'session.ready', 'media_ready': True}
+        if ev_type in ('response.audio.delta', 'audio.delta'):
+            return {
+                'type': 'audio.delta',
+                'pcm16_b64': str(raw.get('delta') or raw.get('pcm16_b64') or ''),
+                'sample_rate': int(raw.get('sample_rate') or 24_000),
+                'response_id': raw.get('response_id'),
+            }
+        if ev_type in ('input_audio_buffer.speech_started', 'audio.clear'):
+            return {'type': 'audio.clear', 'response_id': raw.get('response_id')}
+        if ev_type in ('response.audio_transcript.delta', 'response.text.delta'):
+            return {'type': 'caption', 'speaker': 'assistant', 'text': str(raw.get('delta') or ''), 'is_final': False}
+        if ev_type in ('response.audio_transcript.done', 'response.text.done'):
+            return {'type': 'caption', 'speaker': 'assistant', 'text': str(raw.get('transcript') or raw.get('text') or ''), 'is_final': True}
+        if ev_type == 'conversation.item.input_audio_transcription.completed':
+            return {'type': 'caption', 'speaker': 'user', 'text': str(raw.get('transcript') or ''), 'is_final': True}
+        if ev_type == 'session.paused':
+            return {'type': 'session.paused', 'half_rate': True, 'upstream_acked': True}
+        if ev_type == 'session.resumed':
+            return {'type': 'session.resumed', 'upstream_acked': True}
+        if ev_type == 'response.function_call_arguments.done':
+            return {
+                'type': 'tool.call',
+                'call_id': str(raw.get('call_id') or ''),
+                'tool_name': str(raw.get('name') or ''),
+                'arguments_raw': str(raw.get('arguments') or '{}'),
+            }
+        if ev_type == 'error':
+            err = raw.get('error') if isinstance(raw.get('error'), Mapping) else {}
+            return {
+                'type': 'session.error',
+                'code': str(err.get('code') or raw.get('code') or 'upstream_error'),
+                'message': str(err.get('message') or raw.get('message') or 'Upstream realtime error'),
+            }
+        return {'type': ev_type or 'noop'}
+
+    async def receive_event(self) -> dict[str, object] | None:
+        while not self._closed:
+            frame = await self._recv_ws_frame()
+            if frame is None:
+                return None
+            opcode, data = frame
+            if opcode == 0x8:  # Close
+                await self.close('upstream_closed')
+                return None
+            if opcode == 0x9:  # Ping -> Pong
+                await self._send_ws_frame(0xA, data)
+                continue
+            if opcode == 0xA:  # Pong
+                continue
+            if opcode == 0x1:  # Text JSON
+                try:
+                    parsed = json.loads(data.decode('utf-8'))
+                except (ValueError, UnicodeDecodeError):
+                    continue
+                if isinstance(parsed, Mapping):
+                    return self.normalize_upstream_event(parsed)
+        return None
+
+    async def close(self, reason: str = 'normal') -> None:
+        if self._closed:
+            return
+        self._closed = True
+        writer = self._writer
+        self._writer = None
+        self._reader = None
+        if writer is not None:
+            try:
+                writer.close()
+                await writer.wait_closed()
+            except Exception:
+                pass
+
+
+class RealtimeAdapterRegistry:
+    """Registry mapping Slot 8 realtime models to pluggable adapters (zero DeepSeek)."""
+
+    def __init__(self) -> None:
+        self._specs = dict(CALL_LIO_REALTIME_MODEL_REGISTRY)
+
+    def list_models(self) -> tuple[str, ...]:
+        return tuple(self._specs.keys())
+
+    def get_spec(self, model_id: str) -> CallLioRealtimeModelSpec:
+        return get_call_lio_realtime_model_spec(model_id)
+
+    def create_adapter(
+        self,
+        *,
+        model_id: str,
+        region: CallLioDashScopeRegion,
+        api_key: str,
+        vad_mode: CallLioVadMode = 'semantic_vad',
+        system_instruction: str = '',
+        tools: Sequence[Mapping[str, object]] = (),
+        connect_timeout_seconds: float = 8.0,
+    ) -> DashScopeRealtimeWSAdapter:
+        spec = self.get_spec(model_id)
+        return DashScopeRealtimeWSAdapter(
+            api_key=api_key,
+            region=region,
+            model=spec.model_id,
+            vad_mode=vad_mode,
+            system_instruction=system_instruction,
+            tools=tools,
+            connect_timeout_seconds=connect_timeout_seconds,
+        )
+
+
+# ---------------------------------------------------------------------------
 # Call Lio Control-Plane Gateway
 # ---------------------------------------------------------------------------
+
+
+def _fail_closed_qwen_minter(**_kwargs: Any) -> MintedDirectMediaTicket:
+    raise CallLioUpstreamUnavailableError(
+        'realtime_minter_not_configured',
+        'Production Call Lio forbids silent DryRun token minting',
+    )
+
+
+def _fail_closed_gemini_minter(**_kwargs: Any) -> MintedDirectMediaTicket:
+    raise CallLioUpstreamUnavailableError(
+        'realtime_minter_not_configured',
+        'Production Call Lio forbids silent DryRun token minting',
+    )
 
 
 class CallLioGateway:
@@ -615,6 +1236,9 @@ class CallLioGateway:
         on_upstream_disconnect: Callable[[str, str], None] | None = None,
         auto_grant_free_trial: bool = False,
         supervisor_poll_interval_seconds: float = 1.0,
+        production_mode: bool = False,
+        realtime_adapter_factory: Callable[..., RealtimeUpstreamAdapter] | None = None,
+        ws_ticket_secret: bytes | None = None,
     ) -> None:
         self._track1_overseas = track1_overseas_pool
         self._track1_cn = track1_cn_pool
@@ -623,14 +1247,29 @@ class CallLioGateway:
         self.wallet: VoiceWalletPort = wallet_port if wallet_port is not None else InMemoryVoiceWalletService()
         self.tools = tool_bridge if tool_bridge is not None else CallLioToolBridge()
         self.latency = latency_tracker if latency_tracker is not None else VoiceLensLatencyTracker()
-        dry_run = DryRunEphemeralTokenMinter()
-        self._qwen_minter: QwenTokenMinter = qwen_token_minter if qwen_token_minter is not None else dry_run.mint_qwen
-        self._gemini_minter: GeminiTokenMinter = (
-            gemini_token_minter if gemini_token_minter is not None else dry_run.mint_gemini
-        )
+        self.production_mode = bool(production_mode)
+        self.adapter_registry = RealtimeAdapterRegistry()
+        self._realtime_adapter_factory = realtime_adapter_factory
+        if self.production_mode:
+            # Strict fail-closed: production NEVER silently falls back to DryRun fake ticket minting!
+            self._qwen_minter: QwenTokenMinter = (
+                qwen_token_minter if qwen_token_minter is not None else _fail_closed_qwen_minter
+            )
+            self._gemini_minter: GeminiTokenMinter = (
+                gemini_token_minter if gemini_token_minter is not None else _fail_closed_gemini_minter
+            )
+        else:
+            dry_run = DryRunEphemeralTokenMinter()
+            self._qwen_minter = qwen_token_minter if qwen_token_minter is not None else dry_run.mint_qwen
+            self._gemini_minter = gemini_token_minter if gemini_token_minter is not None else dry_run.mint_gemini
         self._mono = mono_clock
         self._utc = utc_clock
         self._env = env
+        self.ws_tickets = (
+            CallLioWSTicketService(secret=ws_ticket_secret, utc_clock=utc_clock)
+            if ws_ticket_secret is not None
+            else CallLioWSTicketService.from_env(env, utc_clock=utc_clock)
+        )
         self._explicit_session_cap = session_cap_micro_usd
         self._audio_corpus_root = audio_corpus_root
         self._zombie_timeout_seconds = max(30.0, float(zombie_heartbeat_timeout_seconds))
@@ -2212,12 +2851,37 @@ class CallLioGateway:
             for block in result.visual_blocks:
                 if len(session.linked_official_cards) < _MAX_CARDS_PER_SESSION:
                     session.linked_official_cards.append(dict(block))
+                if session.context_compressor is not None:
+                    bkind = str(block.get('block_kind') or block.get('kind') or '')
+                    if bkind == 'place_info_card':
+                        if block.get('city'):
+                            session.context_compressor.pin_destination(str(block['city']))
+                        if block.get('title'):
+                            session.context_compressor.pin_itinerary_entity(str(block['title']))
+                    elif bkind == 'booking_rule_card':
+                        if block.get('city'):
+                            session.context_compressor.pin_destination(str(block['city']))
+                        if block.get('venue_name'):
+                            session.context_compressor.pin_itinerary_entity(str(block['venue_name']))
+                    elif bkind == 'showcard':
+                        for ac in block.get('allergen_codes') or ():
+                            session.context_compressor.pin_allergen(str(ac))
+                    elif bkind == 'safety_notice':
+                        emerg = block.get('emergency_number')
+                        session.context_compressor.pin_medical_safety(
+                            str(block.get('summary') or 'non_clinical_safety'),
+                            emergency_number=emerg if emerg in ('120', '999') else None,
+                        )
             if result.draft_record is not None and len(session.pending_trip_drafts) < _MAX_DRAFTS_PER_SESSION:
                 session.pending_trip_drafts.append(dict(result.draft_record))
+                if session.context_compressor is not None and result.draft_record.get('title'):
+                    session.context_compressor.pin_itinerary_entity(str(result.draft_record['title']))
             if result.spoken_summary:
                 cleaned = sanitize_untrusted_transcript_text(result.spoken_summary)
                 if cleaned:
                     session.transcript_turns.append(cleaned)
+                    if session.context_compressor is not None:
+                        session.context_compressor.append_turn('tool', cleaned)
 
         payload = result.to_public_dict()
         payload['session_id'] = session_id
@@ -2259,3 +2923,443 @@ class CallLioGateway:
                 'summary_card': summary_card,
                 'raw_audio_stored': False,
             }
+
+    # -----------------------------------------------------------------------
+    # WP-12a Single-Contract Live WS Ticket, Pluggable Realtime & Compression
+    # -----------------------------------------------------------------------
+
+    def resolve_dashscope_api_key(
+        self,
+        *,
+        region: CallLioDashScopeRegion,
+        env_override: Mapping[str, str] | None = None,
+    ) -> tuple[str | None, KeyLease | None]:
+        """Resolve a real DashScope API key for the requested region (fail-closed -> None, zero DryRun)."""
+        pool = self._track1_cn if region == 'cn-beijing' else self._track1_overseas
+        if pool is not None:
+            try:
+                lease = pool.acquire()
+                if lease.api_key and lease.api_key.strip():
+                    return lease.api_key.strip(), lease
+                pool.release(lease.alias)
+            except KeyPoolExhaustedError:
+                pass
+        source = env_override if env_override is not None else (self._env if self._env is not None else os.environ)
+        env_candidates = (
+            ('CJ_DASHSCOPE_INTL_API_KEY', 'DASHSCOPE_INTL_API_KEY', 'CJ_DASHSCOPE_API_KEY', 'DASHSCOPE_API_KEY')
+            if region == 'ap-southeast-1'
+            else ('CJ_DASHSCOPE_CN_API_KEY', 'CJ_DASHSCOPE_API_KEY', 'DASHSCOPE_API_KEY')
+        )
+        for key_name in env_candidates:
+            raw = source.get(key_name)
+            if isinstance(raw, str) and raw.strip():
+                return raw.strip(), None
+        return None, None
+
+    def issue_live_ws_ticket(
+        self,
+        *,
+        account_id: str,
+        locale: str = 'en',
+        tier: UserTier = 'free',
+        vad_mode: str = 'semantic_vad',
+        ws_url: str,
+        region: str | None = None,
+        model: str | None = None,
+        tour_id: str | None = None,
+        waypoint_id: str | None = None,
+        place_id: str | None = None,
+        env_override: Mapping[str, str] | None = None,
+    ) -> dict[str, object]:
+        """WP-12a single-contract ticket issuer for ``POST /v1/voice/call-lio/ticket`` (aligned 1:1 with iOS WP-12b).
+
+        Strictly fail-closed:
+          - Refuses issuing tickets when feature gate is off (503).
+          - Reads real remaining_seconds from ``VoiceWalletPort`` (402 on insufficient balance).
+          - Refuses issuing tickets when neither real DashScope API key nor explicit test adapter factory
+            is configured (503 — NEVER silently falls back to DryRun!).
+          - Billing clock stays STOPPED in ``AWAITING_MEDIA`` until real upstream handshake succeeds!
+        """
+        env_src = env_override if env_override is not None else self._env
+        require_call_lio_enabled(env_src)
+        self._require_persistent_if_multi_worker(env_src)
+
+        if type(account_id) is not str or not account_id.strip():
+            raise ValueError('account_id required')
+        clean_account = account_id.strip()
+        loc = normalize_voice_lens_locale(locale)
+        norm_vad = normalize_call_lio_vad_mode(vad_mode)
+        resolved_region = resolve_call_lio_dashscope_region(env_src, explicit_region=region)
+        resolved_model = resolve_call_lio_realtime_model(env_src, explicit_model=model)
+        regional_cfg = get_call_lio_regional_config(resolved_region)
+        # Validate ADR-0020 allowlist & upstream URL shape up-front
+        build_call_lio_upstream_realtime_url(region=resolved_region, model=resolved_model)
+
+        audio_ctx: CallLioAudioGuideContext | None = None
+        if any(x is not None and str(x).strip() != '' for x in (tour_id, waypoint_id, place_id)):
+            audio_ctx = build_audio_guide_session_context(
+                tour_id=tour_id,
+                waypoint_id=waypoint_id,
+                place_id=place_id,
+                locale=loc,
+                corpus_root=self._audio_corpus_root,
+            )
+
+        now_utc = self._utc()
+        now_mono = float(self._mono())
+        with self._lock:
+            self._reap_zombies_locked(now_mono, account_id=clean_account)
+
+        # Gate 1: Real wallet balance check (reads real remaining_seconds from PostgresVoiceWalletService / VoiceWalletPort)
+        wallet_snap = self.wallet.get_wallet(clean_account, now=now_utc)
+        if wallet_snap.total_seconds_remaining <= 0 and not self._auto_grant_free_trial:
+            return {
+                'ok': False,
+                'status_code': 402,
+                'code': 'insufficient_balance',
+                'remaining_seconds': 0,
+                'sos_card': build_static_sos_card(loc),
+            }
+
+        # Gate 2: Fail-closed upstream readiness (NO silent DryRun fallback!)
+        probe_key: str | None = None
+        probe_lease: KeyLease | None = None
+        if self._realtime_adapter_factory is None:
+            probe_key, probe_lease = self.resolve_dashscope_api_key(region=resolved_region, env_override=env_src)
+            if probe_lease is not None:
+                self._release_lease(probe_lease)
+            if not probe_key:
+                return {
+                    'ok': False,
+                    'status_code': 503,
+                    'code': 'service_unavailable',
+                    'detail': 'dashscope_realtime_credentials_unconfigured',
+                    'remaining_seconds': wallet_snap.total_seconds_remaining,
+                    'sos_card': build_static_sos_card(loc),
+                }
+
+        # Gate 3: RPM + micro-USD daily budget guard
+        session_cap = (
+            self._explicit_session_cap
+            if self._explicit_session_cap is not None
+            else resolve_call_lio_session_cap_micro_usd(env_src)
+        )
+        scope_hash = self.budget.scope_hash(clean_account)
+        budget_gate = self.budget.check_voice_ticket_allowed(
+            scope=scope_hash,
+            tier=tier,
+            scope_is_hashed=True,
+            account_id=clean_account,
+        )
+        if not budget_gate.allowed or session_cap <= 0:
+            return {
+                'ok': False,
+                'status_code': budget_gate.status_code if not budget_gate.allowed else 503,
+                'code': budget_gate.code if not budget_gate.allowed else 'budget_breaker_fallback',
+                'remaining_seconds': wallet_snap.total_seconds_remaining,
+                'retry_after_seconds': budget_gate.retry_after_seconds,
+                'sos_card': build_static_sos_card(loc),
+            }
+
+        # Gate 4: Single-active session lease in PG17 / VoiceWalletPort
+        in_flight_token = f'inflight_{secrets.token_hex(8)}'
+        with self._lock:
+            if clean_account in self._in_flight_starts:
+                raise CallLioConcurrencyError('call_lio_start_in_flight')
+            existing_id = self._active_by_account.get(clean_account)
+            if existing_id is not None:
+                existing = self._sessions.get(existing_id)
+                if existing is not None and existing.state != 'ENDED':
+                    remote_rec = self.wallet.get_session(clean_account, existing_id)
+                    if remote_rec is not None and remote_rec.status != 'active':
+                        existing.state = 'ENDED'
+                        self._active_by_account.pop(clean_account, None)
+                    else:
+                        raise CallLioConcurrencyError('active_call_lio_session_exists')
+                else:
+                    self._active_by_account.pop(clean_account, None)
+            self._in_flight_starts[clean_account] = (in_flight_token, now_mono)
+
+        auth_session_id: str | None = None
+        committed = False
+        try:
+            auth = self.wallet.authorize_call_session(
+                clean_account,
+                track='track1_qwen',
+                auto_grant_free_trial=self._auto_grant_free_trial,
+                session_cap_micro_usd=session_cap,
+                pricing_region=resolved_region,
+                max_session_seconds_override=min(budget_gate.remaining_daily_seconds, CALL_LIO_DEFAULT_MAX_SESSION_SECONDS),
+                now=now_utc,
+            )
+            if not auth.allowed:
+                if auth.reason in ('concurrent_session_active', 'trial_concurrent_session_active'):
+                    raise CallLioConcurrencyError('active_call_lio_session_exists')
+                return {
+                    'ok': False,
+                    'status_code': 402,
+                    'code': 'insufficient_balance',
+                    'remaining_seconds': auth.wallet.total_seconds_remaining,
+                    'sos_card': build_static_sos_card(loc),
+                }
+
+            assert auth.session_id is not None
+            auth_session_id = auth.session_id
+            remaining_wallet_sec = auth.wallet.total_seconds_remaining
+            max_session_seconds = min(
+                auth.max_session_seconds,
+                budget_gate.remaining_daily_seconds,
+                CALL_LIO_DEFAULT_MAX_SESSION_SECONDS,
+            )
+            if max_session_seconds <= 0:
+                return {
+                    'ok': False,
+                    'status_code': 402,
+                    'code': 'insufficient_balance',
+                    'remaining_seconds': remaining_wallet_sec,
+                    'sos_card': build_static_sos_card(loc),
+                }
+
+            system_instruction = build_call_lio_system_instruction(locale=loc, audio_guide_context=audio_ctx)
+            ticket_ttl = min(CALL_LIO_WS_TICKET_DEFAULT_TTL_SECONDS, max_session_seconds)
+            ticket_str, claims = self.ws_tickets.issue(
+                session_id=auth_session_id,
+                account_id=clean_account,
+                locale=loc,
+                vad_mode=norm_vad,
+                region=resolved_region,
+                provider_region=regional_cfg.provider_id,
+                model=resolved_model,
+                remaining_seconds=remaining_wallet_sec,
+                system_instruction=system_instruction,
+                ttl_seconds=ticket_ttl,
+            )
+            max_wall_clock = (
+                max_session_seconds
+                + int(CALL_LIO_MAX_TOTAL_RECONNECT_PAUSE_SECONDS)
+                + int(CALL_LIO_MAX_TOTAL_TOOL_PAUSE_SECONDS)
+            )
+            session = CallLioSession(
+                session_id=auth_session_id,
+                account_id=clean_account,
+                scope_hash=scope_hash,
+                tier=tier,
+                locale=loc,
+                pool_region=regional_cfg.pool_region,
+                pricing_region=resolved_region,
+                transport='ws_live',
+                vad_mode=norm_vad,
+                track='track1_qwen_audio_4_live',
+                model=resolved_model,
+                key_lease=None,
+                session_cap_micro_usd=session_cap,
+                max_session_seconds=max_session_seconds,
+                max_wall_clock_seconds=max_wall_clock,
+                started_at_mono=now_mono,
+                last_tick_mono=now_mono,
+                started_at_utc=now_utc,
+                last_heartbeat_utc=now_utc,
+                state='AWAITING_MEDIA',
+                media_ready_at_mono=None,
+                media_ready_at_utc=None,
+                upstream_paused_acked=False,
+                lease_epoch=1,
+                audio_guide_context=audio_ctx,
+            )
+            with self._lock:
+                self._persist_session_state_locked(session, now_utc=now_utc)
+                self._sessions[session.session_id] = session
+                self._active_by_account[clean_account] = session.session_id
+                in_flight = self._in_flight_starts.get(clean_account)
+                if in_flight is not None and in_flight[0] == in_flight_token:
+                    self._in_flight_starts.pop(clean_account, None)
+                committed = True
+        finally:
+            if not committed:
+                with self._lock:
+                    in_flight = self._in_flight_starts.get(clean_account)
+                    if in_flight is not None and in_flight[0] == in_flight_token:
+                        self._in_flight_starts.pop(clean_account, None)
+                if auth_session_id is not None:
+                    try:
+                        self.wallet.debit_call_usage(
+                            account_id=clean_account,
+                            session_id=auth_session_id,
+                            idempotency_key=f'call_abort:{auth_session_id}',
+                            active_seconds=0,
+                            standby_seconds=0,
+                            micro_usd_cost=0,
+                            end_reason='upstream_error',
+                            finalize_session=True,
+                            allow_partial_floor=True,
+                            now=now_utc,
+                        )
+                    except Exception:
+                        _AUDIT.warning('CALL_LIO_TICKET_ABORT_CLEANUP_FAILED session_id=%s', auth_session_id)
+
+        return {
+            'ok': True,
+            'status_code': 200,
+            'session_id': auth_session_id,
+            'track': resolved_model,
+            'model': resolved_model,
+            'provider_region': regional_cfg.provider_id,
+            'dashscope_region': resolved_region,
+            'ws_url': ws_url,
+            'ws_subprotocol': CALL_LIO_WS_SUBPROTOCOL,
+            'webrtc_url': None,
+            'ticket': ticket_str,
+            'remaining_seconds': remaining_wallet_sec,
+            'ttl_seconds': ticket_ttl,
+            'expires_at': claims.expires_at_utc.isoformat(),
+            'vad_mode': norm_vad,
+            'rate_card': regional_cfg.to_public_rate_dict(),
+            'aigc_provenance': build_voice_lens_aigc_provenance(
+                content_id=auth_session_id,
+                model=resolved_model,
+            ),
+            'sos_card': build_static_sos_card(loc),
+        }
+
+    def create_realtime_adapter_for_ticket(
+        self,
+        claims: CallLioWSTicketClaims,
+        *,
+        env_override: Mapping[str, str] | None = None,
+    ) -> tuple[RealtimeUpstreamAdapter, KeyLease | None]:
+        """Instantiate pluggable Slot 8 realtime adapter (fail-closed if key missing; never DryRun)."""
+        tool_decls = get_call_lio_tool_declarations()
+        if self._realtime_adapter_factory is not None:
+            adapter = self._realtime_adapter_factory(
+                claims=claims,
+                model=claims.model,
+                region=claims.region,
+                vad_mode=claims.vad_mode,
+                system_instruction=claims.system_instruction,
+                tools=tool_decls,
+            )
+            return adapter, None
+
+        api_key, lease = self.resolve_dashscope_api_key(region=claims.region, env_override=env_override)
+        if not api_key:
+            raise CallLioUpstreamUnavailableError('missing_dashscope_api_key', 'Real DashScope API key required')
+        try:
+            adapter = self.adapter_registry.create_adapter(
+                model_id=claims.model,
+                region=claims.region,
+                api_key=api_key,
+                vad_mode=claims.vad_mode,
+                system_instruction=claims.system_instruction,
+                tools=tool_decls,
+            )
+        except Exception:
+            self._release_lease(lease)
+            raise
+        return adapter, lease
+
+    def release_adapter_lease(self, lease: KeyLease | None) -> None:
+        self._release_lease(lease)
+
+    def abort_unconnected_session(
+        self,
+        *,
+        session_id: str,
+        account_id: str,
+        reason: str = 'upstream_error',
+    ) -> dict[str, object]:
+        """Abort an unconnected session with 0s billed / $0 and release its single-active wallet lease."""
+        with self._lock:
+            session = self._get_owned_session_locked(session_id, account_id)
+            debit_res, summary_card = self._finalize_session_locked(
+                session,
+                end_reason=reason,
+                catch_up_clock=False,
+            )
+            return {
+                'ok': True,
+                'session_id': session.session_id,
+                'state': 'ENDED',
+                'end_reason': session.end_reason,
+                'billed_seconds': debit_res.debited_seconds,
+                'remaining_seconds': debit_res.wallet.total_seconds_remaining,
+                'summary_card': summary_card,
+            }
+
+    def record_dialogue_turn(
+        self,
+        *,
+        session_id: str,
+        account_id: str,
+        speaker: Literal['user', 'assistant', 'tool'],
+        text: str,
+    ) -> CompressedCallContext:
+        """Append a dialogue turn to the session's rolling long-call compressor and return bounded context."""
+        with self._lock:
+            session = self._get_owned_session_locked(session_id, account_id)
+            if session.context_compressor is None:
+                session.context_compressor = RollingCallContextCompressor(locale=session.locale)
+            session.context_compressor.append_turn(speaker, text)
+            cleaned = sanitize_untrusted_transcript_text(text)
+            if cleaned:
+                session.transcript_turns.append(cleaned)
+            return session.context_compressor.render_context()
+
+    def get_compressed_context(self, *, session_id: str, account_id: str) -> CompressedCallContext:
+        with self._lock:
+            session = self._get_owned_session_locked(session_id, account_id)
+            if session.context_compressor is None:
+                session.context_compressor = RollingCallContextCompressor(locale=session.locale)
+            return session.context_compressor.render_context()
+
+    def record_confirmed_trip_draft(
+        self,
+        *,
+        session_id: str,
+        account_id: str,
+        draft_id: str,
+    ) -> dict[str, object] | None:
+        with self._lock:
+            session = self._get_owned_session_locked(session_id, account_id)
+            matched = next(
+                (d for d in session.pending_trip_drafts if str(d.get('draft_id')) == draft_id),
+                None,
+            )
+            if matched is None:
+                return None
+            confirmed = dict(matched)
+            confirmed['status'] = 'confirmed'
+            if len(session.confirmed_changes) < _MAX_CONFIRMED_PER_SESSION:
+                session.confirmed_changes.append(confirmed)
+            return confirmed
+
+    @staticmethod
+    def build_tool_result_ws_event(tool_payload: Mapping[str, Any]) -> dict[str, object]:
+        """Wrap deterministic tool output into the exact iOS ``tool.result`` WS frame (RT-07)."""
+        return {
+            'type': 'tool.result',
+            'call_id': str(tool_payload.get('call_id') or ''),
+            'tool': str(tool_payload.get('tool_name') or ''),
+            'spoken_summary': str(tool_payload.get('spoken_summary') or ''),
+            'visual_blocks': list(tool_payload.get('visual_blocks') or ()),
+            'safety_notices': list(tool_payload.get('safety_notices') or ()),
+        }
+
+    @staticmethod
+    def apply_safety_reservation_to_spoken(
+        text: str,
+        *,
+        locale: str = 'en',
+        is_medical: bool = False,
+        city: str | None = None,
+        extra_safety_tail: str | None = None,
+    ) -> tuple[str, list[str]]:
+        """Protect RT-05 regional emergency number (120/999) + 8-language non-clinical declaration from clipping."""
+        notices: list[str] = []
+        mandatory_tail = extra_safety_tail
+        if is_medical:
+            emerg = resolve_voice_emergency_number(text, city=city)
+            med_decl = get_voice_medical_safety_declaration(locale, emergency_number=emerg)
+            notices.append(med_decl)
+            mandatory_tail = med_decl if not mandatory_tail else f'{mandatory_tail} {med_decl}'
+        spoken = sanitize_spoken_summary(text, locale=locale, mandatory_safety_tail=mandatory_tail)
+        return spoken, notices

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from decimal import Decimal
 import logging
 import os
 import re
@@ -28,16 +29,40 @@ from .commerce.orders.pii_guard import SensitiveDataError, assert_no_sensitive_d
 from .commerce.pharmacy.bilingual_meds import MedicalRedlineError, assert_no_medical_redline
 from .i18n_locales import SUPPORTED_LOCALES
 from .public_launch_guard import usd_to_micro_usd
-from .voice_lens_budget import CALL_LIO_PER_SESSION_CAP_MICRO_USD
+from .voice_lens_budget import (
+    CALL_LIO_PER_SESSION_CAP_MICRO_USD,
+    QWEN_CN_AUDIO_IN_MICRO_CNY_PER_1M,
+    QWEN_CN_AUDIO_OUT_MICRO_CNY_PER_1M,
+    QWEN_CN_BEIJING_ACTIVE_MICRO_CNY_PER_SECOND,
+    QWEN_CN_BEIJING_ACTIVE_MICRO_USD_PER_SECOND,
+    QWEN_CN_BEIJING_STANDBY_MICRO_CNY_PER_SECOND,
+    QWEN_CN_BEIJING_STANDBY_MICRO_USD_PER_SECOND,
+    QWEN_CN_TEXT_IN_MICRO_CNY_PER_1M,
+    QWEN_CN_TEXT_OUT_MICRO_CNY_PER_1M,
+    QWEN_SG_AUDIO_IN_MICRO_PER_1M,
+    QWEN_SG_AUDIO_OUT_MICRO_PER_1M,
+    QWEN_SG_LIVE_ACTIVE_MICRO_USD_PER_SECOND,
+    QWEN_SG_LIVE_STANDBY_MICRO_USD_PER_SECOND,
+    QWEN_SG_TEXT_IN_MICRO_PER_1M,
+    QWEN_SG_TEXT_OUT_MICRO_PER_1M,
+)
 from .voice_lens_config import (
     AIGC_CONTENT_PRODUCER,
     AIGC_EU_AI_ACT_CODE,
     AIGC_STANDARD_LABEL,
+    DASHSCOPE_CN_LIVE_HOST,
+    DASHSCOPE_SG_LIVE_HOST,
     GEMINI_LIVE_API_VERSION,
     GEMINI_LIVE_BIDI_MODEL,
+    PROVIDER_DASHSCOPE_CN,
+    PROVIDER_DASHSCOPE_SG,
+    QWEN_AUDIO_31_REALTIME_FLASH_MODEL,
     QWEN_AUDIO_4_LIVE_MODEL,
     QWEN_LIVE_WS_PATH,
+    QWEN_OMNI_REALTIME_MODEL,
+    QWEN_REALTIME_WS_PATH,
     QWEN_WEBRTC_TOKEN_PATH,
+    assert_provider_allowed,
 )
 from .voice_lens_i18n import normalize_voice_lens_locale
 from .voice_wallet import (
@@ -61,6 +86,38 @@ from .voice_wallet import (
 SWITCH_CALL_LIO_ENABLED = 'CJ_CALL_LIO_ENABLED'
 SWITCH_CALL_LIO_SESSION_CAP_USD = 'CJ_CALL_LIO_SESSION_CAP_USD'
 SWITCH_CALL_LIO_WEBRTC_TOKEN_TTL_SECONDS = 'CJ_CALL_LIO_WEBRTC_TOKEN_TTL_SECONDS'
+SWITCH_CALL_LIO_REALTIME_MODEL = 'CJ_CALL_LIO_REALTIME_MODEL'
+SWITCH_CALL_LIO_DASHSCOPE_REGION = 'CJ_DASHSCOPE_REGION'
+SWITCH_CALL_LIO_LIVE_WS_BASE_URL = 'CJ_CALL_LIO_LIVE_WS_BASE_URL'
+SWITCH_CALL_LIO_TICKET_SECRET_B64 = 'CJ_CALL_LIO_TICKET_SECRET_B64'
+
+# WP-12a single-contract HTTP ticket & live WebSocket control/relay paths (aligned 1:1 with iOS WP-12b)
+CALL_LIO_TICKET_PATH = '/v1/voice/call-lio/ticket'
+CALL_LIO_WS_LIVE_PATH = '/api-ws/v1/live'
+CALL_LIO_WS_SUBPROTOCOL = 'g2c.voice.v2'
+CALL_LIO_WS_TICKET_PREFIX = 'ticket.'
+CALL_LIO_WS_TICKET_DEFAULT_TTL_SECONDS: int = 60
+CALL_LIO_WS_CLOSE_NORMAL: int = 1000
+CALL_LIO_WS_CLOSE_UNAUTHORIZED: int = 4001
+CALL_LIO_WS_CLOSE_CONCURRENCY_LIMIT: int = 4002
+CALL_LIO_WS_CLOSE_BALANCE_EXHAUSTED: int = 4008
+CALL_LIO_WS_CLOSE_UPSTREAM_FAILED: int = 4013
+CALL_LIO_WS_CLOSE_SERVICE_UNAVAILABLE: int = 4014
+CALL_LIO_WS_FORBIDDEN_QUERY_KEYS: frozenset[str] = frozenset((
+    'ticket',
+    'token',
+    'access_token',
+    'authorization',
+    'api_key',
+    'key',
+))
+
+# Qwen4 Slot 8 Pluggable Realtime Model & Region Constants (zero DeepSeek)
+CALL_LIO_DEFAULT_DASHSCOPE_REGION: Literal['cn-beijing', 'ap-southeast-1'] = 'cn-beijing'
+CALL_LIO_SUPPORTED_DASHSCOPE_REGIONS: frozenset[str] = frozenset(('cn-beijing', 'ap-southeast-1'))
+CALL_LIO_DEFAULT_REALTIME_MODEL = QWEN_AUDIO_31_REALTIME_FLASH_MODEL
+CALL_LIO_OMNI_REALTIME_MODEL = QWEN_OMNI_REALTIME_MODEL
+CALL_LIO_HOT_SWAP_REALTIME_MODEL = QWEN_AUDIO_4_LIVE_MODEL
 
 _ENABLED_VALUES = frozenset(('1', 'on'))
 _DISABLED_VALUES = frozenset(('0', 'off'))
@@ -589,19 +646,279 @@ def map_call_lio_end_reason_to_wallet(end_reason: str) -> SessionEndReason:
 
 
 # ---------------------------------------------------------------------------
+# RFC 6455 / RFC 9110 HTTP `token` Validation & VAD Normalization (RT-06)
+# ---------------------------------------------------------------------------
+
+_RFC6455_FORBIDDEN_TOKEN_ORDS: frozenset[int] = frozenset((
+    0x22,  # "
+    0x28, 0x29,  # ( )
+    0x2C,  # ,
+    0x2F,  # /
+    0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0x40,  # : ; < = > ? @
+    0x5B, 0x5C, 0x5D,  # [ \ ]
+    0x7B, 0x7D,  # { }
+))
+
+
+def is_valid_ws_subprotocol_token(value: str) -> bool:
+    """Validate RFC 6455 / RFC 9110 HTTP `token` charset for `Sec-WebSocket-Protocol` values.
+
+    Matches iOS `LioCallLioSessionTicket.isValidWebSocketSubprotocolToken(_:)` 1:1.
+    """
+    if type(value) is not str or not value:
+        return False
+    for ch in value:
+        code = ord(ch)
+        if code <= 0x20 or code >= 0x7F or code in _RFC6455_FORBIDDEN_TOKEN_ORDS:
+            return False
+    return True
+
+
+def normalize_call_lio_vad_mode(raw: str | None) -> CallLioVadMode:
+    """Normalize client VAD mode (accepts iOS `hold_to_talk`, `push_to_talk`, `semantic_vad`)."""
+    if raw is None or type(raw) is not str or not raw.strip():
+        return 'semantic_vad'
+    norm = raw.strip().lower()
+    if norm == 'semantic_vad':
+        return 'semantic_vad'
+    if norm in ('push_to_talk', 'hold_to_talk'):
+        return 'push_to_talk'
+    raise ValueError('unsupported vad_mode')
+
+
+# ---------------------------------------------------------------------------
+# Qwen4 Slot 8 Pluggable Realtime Model Registry & Dual-Region Rate Tables
+# ---------------------------------------------------------------------------
+
+CallLioDashScopeRegion = Literal['cn-beijing', 'ap-southeast-1']
+
+
+@dataclass(frozen=True)
+class CallLioRealtimeModelSpec:
+    """Pluggable Slot 8 realtime voice model descriptor (zero DeepSeek)."""
+
+    model_id: str
+    adapter_kind: Literal['dashscope_realtime_ws', 'dashscope_live_ws']
+    ws_path: str
+    supports_smart_turn: bool
+    supports_audio_text_dual_out: bool
+    supports_camera_frames: bool
+    status: Literal['live', 'reserved_hot_swap']
+    supported_regions: tuple[CallLioDashScopeRegion, ...] = ('cn-beijing', 'ap-southeast-1')
+    default_region: CallLioDashScopeRegion = 'cn-beijing'
+
+
+@dataclass(frozen=True)
+class CallLioRegionalRealtimeConfig:
+    """Published DashScope realtime endpoint & rate table per region (default Beijing)."""
+
+    region: CallLioDashScopeRegion
+    provider_id: Literal['dashscope_cn', 'dashscope_sg']
+    pool_region: Literal['cn_mainland', 'overseas']
+    host: str
+    realtime_ws_base: str
+    live_ws_base: str
+    currency: Literal['CNY', 'USD']
+    text_input_per_1m: Decimal
+    audio_input_per_1m: Decimal
+    text_output_per_1m: Decimal
+    audio_output_per_1m: Decimal
+    text_input_micro_per_1m: int
+    audio_input_micro_per_1m: int
+    text_output_micro_per_1m: int
+    audio_output_micro_per_1m: int
+    active_micro_usd_per_second: int
+    standby_micro_usd_per_second: int
+    active_micro_cny_per_second: int
+    standby_micro_cny_per_second: int
+
+    def to_public_rate_dict(self) -> dict[str, object]:
+        return {
+            'region': self.region,
+            'provider_id': self.provider_id,
+            'currency': self.currency,
+            'text_input_per_1m': str(self.text_input_per_1m),
+            'audio_input_per_1m': str(self.audio_input_per_1m),
+            'text_output_per_1m': str(self.text_output_per_1m),
+            'audio_output_per_1m': str(self.audio_output_per_1m),
+            'active_micro_usd_per_second': self.active_micro_usd_per_second,
+            'standby_micro_usd_per_second': self.standby_micro_usd_per_second,
+            'active_micro_cny_per_second': self.active_micro_cny_per_second,
+            'standby_micro_cny_per_second': self.standby_micro_cny_per_second,
+            'half_rate_requires_upstream_paused_ack': True,
+        }
+
+
+CALL_LIO_REALTIME_MODEL_REGISTRY: Mapping[str, CallLioRealtimeModelSpec] = MappingProxyType({
+    QWEN_AUDIO_31_REALTIME_FLASH_MODEL: CallLioRealtimeModelSpec(
+        model_id=QWEN_AUDIO_31_REALTIME_FLASH_MODEL,
+        adapter_kind='dashscope_realtime_ws',
+        ws_path=QWEN_REALTIME_WS_PATH,
+        supports_smart_turn=True,
+        supports_audio_text_dual_out=True,
+        supports_camera_frames=False,
+        status='live',
+    ),
+    QWEN_OMNI_REALTIME_MODEL: CallLioRealtimeModelSpec(
+        model_id=QWEN_OMNI_REALTIME_MODEL,
+        adapter_kind='dashscope_realtime_ws',
+        ws_path=QWEN_REALTIME_WS_PATH,
+        supports_smart_turn=True,
+        supports_audio_text_dual_out=True,
+        supports_camera_frames=True,
+        status='live',
+    ),
+    QWEN_AUDIO_4_LIVE_MODEL: CallLioRealtimeModelSpec(
+        model_id=QWEN_AUDIO_4_LIVE_MODEL,
+        adapter_kind='dashscope_live_ws',
+        ws_path=QWEN_LIVE_WS_PATH,
+        supports_smart_turn=True,
+        supports_audio_text_dual_out=True,
+        supports_camera_frames=False,
+        status='reserved_hot_swap',
+    ),
+})
+
+CALL_LIO_REGIONAL_REALTIME_CONFIG: Mapping[CallLioDashScopeRegion, CallLioRegionalRealtimeConfig] = MappingProxyType({
+    'cn-beijing': CallLioRegionalRealtimeConfig(
+        region='cn-beijing',
+        provider_id=PROVIDER_DASHSCOPE_CN,
+        pool_region='cn_mainland',
+        host=DASHSCOPE_CN_LIVE_HOST,
+        realtime_ws_base=f'wss://{DASHSCOPE_CN_LIVE_HOST}{QWEN_REALTIME_WS_PATH}',
+        live_ws_base=f'wss://{DASHSCOPE_CN_LIVE_HOST}{QWEN_LIVE_WS_PATH}',
+        currency='CNY',
+        text_input_per_1m=Decimal('1.50'),
+        audio_input_per_1m=Decimal('6.00'),
+        text_output_per_1m=Decimal('4.50'),
+        audio_output_per_1m=Decimal('12.00'),
+        text_input_micro_per_1m=QWEN_CN_TEXT_IN_MICRO_CNY_PER_1M,
+        audio_input_micro_per_1m=QWEN_CN_AUDIO_IN_MICRO_CNY_PER_1M,
+        text_output_micro_per_1m=QWEN_CN_TEXT_OUT_MICRO_CNY_PER_1M,
+        audio_output_micro_per_1m=QWEN_CN_AUDIO_OUT_MICRO_CNY_PER_1M,
+        active_micro_usd_per_second=QWEN_CN_BEIJING_ACTIVE_MICRO_USD_PER_SECOND,
+        standby_micro_usd_per_second=QWEN_CN_BEIJING_STANDBY_MICRO_USD_PER_SECOND,
+        active_micro_cny_per_second=QWEN_CN_BEIJING_ACTIVE_MICRO_CNY_PER_SECOND,
+        standby_micro_cny_per_second=QWEN_CN_BEIJING_STANDBY_MICRO_CNY_PER_SECOND,
+    ),
+    'ap-southeast-1': CallLioRegionalRealtimeConfig(
+        region='ap-southeast-1',
+        provider_id=PROVIDER_DASHSCOPE_SG,
+        pool_region='overseas',
+        host=DASHSCOPE_SG_LIVE_HOST,
+        realtime_ws_base=f'wss://{DASHSCOPE_SG_LIVE_HOST}{QWEN_REALTIME_WS_PATH}',
+        live_ws_base=f'wss://{DASHSCOPE_SG_LIVE_HOST}{QWEN_LIVE_WS_PATH}',
+        currency='USD',
+        text_input_per_1m=Decimal('0.23'),
+        audio_input_per_1m=Decimal('0.93'),
+        text_output_per_1m=Decimal('0.70'),
+        audio_output_per_1m=Decimal('1.87'),
+        text_input_micro_per_1m=QWEN_SG_TEXT_IN_MICRO_PER_1M,
+        audio_input_micro_per_1m=QWEN_SG_AUDIO_IN_MICRO_PER_1M,
+        text_output_micro_per_1m=QWEN_SG_TEXT_OUT_MICRO_PER_1M,
+        audio_output_micro_per_1m=QWEN_SG_AUDIO_OUT_MICRO_PER_1M,
+        active_micro_usd_per_second=QWEN_SG_LIVE_ACTIVE_MICRO_USD_PER_SECOND,
+        standby_micro_usd_per_second=QWEN_SG_LIVE_STANDBY_MICRO_USD_PER_SECOND,
+        active_micro_cny_per_second=4_550,
+        standby_micro_cny_per_second=2_275,
+    ),
+})
+
+
+def resolve_call_lio_dashscope_region(
+    env: Mapping[str, str] | None = None,
+    *,
+    explicit_region: str | None = None,
+) -> CallLioDashScopeRegion:
+    """Resolve DashScope realtime voice region fail-closed (default strictly ``cn-beijing``)."""
+    if explicit_region is not None and str(explicit_region).strip():
+        norm = str(explicit_region).strip().lower()
+        if norm in CALL_LIO_REGIONAL_REALTIME_CONFIG:
+            return norm  # type: ignore[return-value]
+        raise CallLioComplianceError(f'unsupported_dashscope_region:{explicit_region!r}')
+    source = os.environ if env is None else env
+    raw = source.get(SWITCH_CALL_LIO_DASHSCOPE_REGION)
+    if raw is None or not str(raw).strip():
+        return CALL_LIO_DEFAULT_DASHSCOPE_REGION
+    norm = str(raw).strip().lower()
+    if norm in CALL_LIO_REGIONAL_REALTIME_CONFIG:
+        return norm  # type: ignore[return-value]
+    raise CallLioComplianceError(f'unsupported_dashscope_region:{raw!r}')
+
+
+def resolve_call_lio_realtime_model(
+    env: Mapping[str, str] | None = None,
+    *,
+    explicit_model: str | None = None,
+) -> str:
+    """Resolve Slot 8 pluggable realtime voice model fail-closed (default ``qwen-audio-3.1-realtime-flash``)."""
+    if explicit_model is not None and str(explicit_model).strip():
+        norm = str(explicit_model).strip()
+        if norm in CALL_LIO_REALTIME_MODEL_REGISTRY:
+            return norm
+        raise CallLioComplianceError(f'unsupported_realtime_model:{explicit_model!r}')
+    source = os.environ if env is None else env
+    raw = source.get(SWITCH_CALL_LIO_REALTIME_MODEL)
+    if raw is None or not str(raw).strip():
+        return CALL_LIO_DEFAULT_REALTIME_MODEL
+    norm = str(raw).strip()
+    if norm in CALL_LIO_REALTIME_MODEL_REGISTRY:
+        return norm
+    raise CallLioComplianceError(f'unsupported_realtime_model:{raw!r}')
+
+
+def get_call_lio_realtime_model_spec(model_id: str) -> CallLioRealtimeModelSpec:
+    spec = CALL_LIO_REALTIME_MODEL_REGISTRY.get(model_id)
+    if spec is None:
+        raise CallLioComplianceError(f'unsupported_realtime_model:{model_id!r}')
+    return spec
+
+
+def get_call_lio_regional_config(region: str) -> CallLioRegionalRealtimeConfig:
+    cfg = CALL_LIO_REGIONAL_REALTIME_CONFIG.get(region)  # type: ignore[arg-type]
+    if cfg is None:
+        raise CallLioComplianceError(f'unsupported_dashscope_region:{region!r}')
+    return cfg
+
+
+def build_call_lio_upstream_realtime_url(
+    *,
+    region: str = CALL_LIO_DEFAULT_DASHSCOPE_REGION,
+    model: str = CALL_LIO_DEFAULT_REALTIME_MODEL,
+) -> str:
+    """Build strictly ADR-0020 validated upstream DashScope Realtime WS URL (zero DeepSeek)."""
+    cfg = get_call_lio_regional_config(region)
+    spec = get_call_lio_realtime_model_spec(model)
+    assert_provider_allowed(cfg.provider_id, model=spec.model_id, host=cfg.host)
+    base = cfg.live_ws_base if spec.ws_path == QWEN_LIVE_WS_PATH else cfg.realtime_ws_base
+    return f'{base}?model={spec.model_id}'
+
+
+# ---------------------------------------------------------------------------
 # Frozen Machine-Readable Contract for Call Lio Control Plane
 # ---------------------------------------------------------------------------
 
 CALL_LIO_PROTOCOL_V1: Mapping[str, object] = MappingProxyType({
     'schema': 'g2c.call_lio_protocol.v1',
-    'checked_on': '2026-12-31',
+    'checked_on': '2027-01-01',
     'audio_media_proxied': False,
     'raw_audio_stored': False,
+    'ticket_path': CALL_LIO_TICKET_PATH,
+    'ws_live_path': CALL_LIO_WS_LIVE_PATH,
+    'ws_subprotocol': CALL_LIO_WS_SUBPROTOCOL,
+    'default_dashscope_region': CALL_LIO_DEFAULT_DASHSCOPE_REGION,
+    'default_realtime_model': CALL_LIO_DEFAULT_REALTIME_MODEL,
+    'registered_realtime_models': tuple(CALL_LIO_REALTIME_MODEL_REGISTRY.keys()),
     'tracks': MappingProxyType({
         'track1_qwen_audio_4_live': MappingProxyType({
             'model': QWEN_AUDIO_4_LIVE_MODEL,
+            'default_active_model': CALL_LIO_DEFAULT_REALTIME_MODEL,
+            'omni_multimodal_model': CALL_LIO_OMNI_REALTIME_MODEL,
+            'hot_swap_slot_model': CALL_LIO_HOT_SWAP_REALTIME_MODEL,
             'ws_live_path': QWEN_LIVE_WS_PATH,
+            'ws_realtime_path': QWEN_REALTIME_WS_PATH,
             'webrtc_token_path': QWEN_WEBRTC_TOKEN_PATH,
+            'default_region': 'cn-beijing',
             'overseas_region': 'ap-southeast-1',
             'cn_compliance_region': 'cn-beijing',
             'standby_after_seconds': int(CALL_LIO_STANDBY_SILENCE_SECONDS),
