@@ -85,6 +85,7 @@ SAFETY_PROTECTED_SWITCHES = frozenset({
 # Explicit allowlist of non-safety feature switches permitted for emergency Kill Switch.
 # Any future hot switch is non-killable by default until explicitly reviewed and added here.
 DEFAULT_KILLABLE_SWITCHES = frozenset({
+    'CJ_CALL_LIO_ENABLED',
     'CJ_EXTERNAL_CACHE',
     'CJ_I18N_7LANG',
     'CJ_JOURNEY',
@@ -142,6 +143,7 @@ DEFAULT_KILLABLE_SWITCHES = frozenset({
     'CJ_LIO_TRIP_WEATHER_ALERTS',
     'CJ_ME_AVATAR',
     'CJ_ME_PROFILE',
+    'CJ_VOICE_WALLET_ENABLED',
 })
 
 if DEFAULT_KILLABLE_SWITCHES & SAFETY_PROTECTED_SWITCHES:

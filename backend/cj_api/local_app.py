@@ -514,7 +514,8 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                      lio_exploration_subjects=None,lio_profile_epoch_reader=None,lio_rich_undo_sources=None,
                      apple_revocation=None,public_launch_guard=None,account_roster=False,
                      v4_turns_engine=None,v4_turns_execution_bridge=None,v4_turns_plan_request_factory=None,
-                     v4_turns_mac_key=None,v4_turns_require_restore_pin=True):
+                     v4_turns_mac_key=None,v4_turns_require_restore_pin=True,
+                     voice_wallet_services=None,call_lio_service=None,commerce_services=None):
     if os.environ.get('CJ_ENV') != 'local':
         raise CompositionUnavailable('CJ_ENV must explicitly be local')
     if type(account_roster) is not bool:
@@ -749,7 +750,10 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
         trip_confirmation_signer=confirmation_signer,
         v4_turns_engine=v4_turns_engine,
         v4_turns_execution_bridge=v4_turns_execution_bridge,
-        v4_turns_plan_request_factory=v4_turns_plan_request_factory)
+        v4_turns_plan_request_factory=v4_turns_plan_request_factory,
+        voice_wallet_services=voice_wallet_services,
+        call_lio_service=call_lio_service,
+        commerce_services=commerce_services)
     if not account_roster:
         if lio_dialogue_subjects and (not demo_dialogue_subjects or not lio_dialogue_subjects <= demo_dialogue_subjects):
             raise CompositionUnavailable('Lio subjects must belong to the admitted Demo scope')

@@ -109,7 +109,8 @@ def create_composed_app(*, environment, jwt_configuration, verification_keys,
                         run_events_configuration=None, resolve_travel_repository=None,formal_memory_producer=None,
                         ops_console=None, ops_roster=None,
                         v4_turns_engine=None, v4_turns_auth_checker=None, v4_turns_scope_resolver=None,
-                        v4_turns_execution_bridge=None, v4_turns_plan_request_factory=None):
+                        v4_turns_execution_bridge=None, v4_turns_plan_request_factory=None,
+                        voice_wallet_services=None, call_lio_service=None, commerce_services=None):
     """No zero-argument/public production configuration exists."""
     if type(max_body_bytes) is not int or max_body_bytes <= 0:
         raise CompositionUnavailable('Explicit positive body byte limit required')
@@ -195,6 +196,108 @@ def create_composed_app(*, environment, jwt_configuration, verification_keys,
     if (v4_turns_execution_bridge is not None or v4_turns_plan_request_factory is not None) and v4_turns_engine is None:
         raise CompositionUnavailable('v4_turns_engine required when wiring v4 execution bridge or plan request factory')
     from .app import create_app
+    from .lio_v4_turns import derive_account_active_checker
+    from dataclasses import replace as _replace_dc
+    from cj_auth.interfaces import AdmissionStatus
+
+    account_active_checker = derive_account_active_checker(
+        auth_checker=v4_turns_auth_checker,
+        message_boundary=boundary,
+        engine=v4_turns_engine,
+    )
+
+    def _extract_strict_bearer_token(request):
+        values = request.headers.getlist('authorization')
+        if len(values) != 1:
+            return None
+        scheme, sep, tok = values[0].partition(' ')
+        if scheme.lower() != 'bearer' or not sep or not tok or ',' in tok or any(c.isspace() for c in tok):
+            return None
+        return tok
+
+    def _verify_boundary_principal(request):
+        token = _extract_strict_bearer_token(request)
+        if token is None:
+            return None
+        try:
+            decision = boundary.checker.check(token)
+        except Exception:
+            return None
+        principal = getattr(decision, 'principal', None)
+        if getattr(decision, 'status', None) is not AdmissionStatus.ALLOWED or principal is None:
+            return None
+        acct_id = f'local:{principal.issuer}:{principal.subject}'
+        if account_active_checker is not None:
+            try:
+                active = bool(account_active_checker(acct_id))
+            except Exception:
+                active = False
+            if not active:
+                return None
+        return principal
+
+    resolved_voice_wallet_services = voice_wallet_services
+    if resolved_voice_wallet_services is not None and resolved_voice_wallet_services.auth_verifier is None:
+        from .voice_wallet import VoiceWalletCaller
+
+        def _wallet_auth_from_boundary(request):
+            principal = _verify_boundary_principal(request)
+            if principal is None:
+                return None
+            return VoiceWalletCaller(account_id=f'local:{principal.issuer}:{principal.subject}', is_admin=False)
+
+        resolved_voice_wallet_services = _replace_dc(
+            resolved_voice_wallet_services,
+            auth_verifier=_wallet_auth_from_boundary,
+        )
+
+    resolved_call_lio_service = call_lio_service
+    if resolved_call_lio_service is not None and resolved_call_lio_service.auth_resolver is None:
+        wallet_svc = (
+            resolved_voice_wallet_services.wallet
+            if resolved_voice_wallet_services is not None
+            else getattr(resolved_call_lio_service.gateway, 'wallet', None)
+        )
+
+        def _call_lio_auth_from_boundary(request):
+            principal = _verify_boundary_principal(request)
+            if principal is None:
+                return None
+            acct_id = f'local:{principal.issuer}:{principal.subject}'
+            tier = 'free'
+            if wallet_svc is not None:
+                try:
+                    snap = wallet_svc.get_wallet(acct_id)
+                    if snap.pass_seconds_remaining > 0 or snap.topup_seconds_remaining > 0:
+                        tier = 'paid'
+                except Exception:
+                    pass
+            return acct_id, tier
+
+        resolved_call_lio_service = _replace_dc(
+            resolved_call_lio_service,
+            auth_resolver=_call_lio_auth_from_boundary,
+        )
+
+    resolved_commerce_services = commerce_services
+    if resolved_commerce_services is not None and resolved_commerce_services.auth_verifier is None:
+        from .commerce.api import CallerIdentity
+
+        def _commerce_auth_from_boundary(request):
+            principal = _verify_boundary_principal(request)
+            if principal is None:
+                return None
+            return CallerIdentity(
+                user_id=f'local:{principal.issuer}:{principal.subject}',
+                subject=principal.subject,
+                is_admin=False,
+            )
+
+        resolved_commerce_services = _replace_dc(
+            resolved_commerce_services,
+            auth_verifier=_commerce_auth_from_boundary,
+        )
+
     def formal_receive(token,raw,project):return boundary.receive_formal_memory(token,raw,formal_memory_producer,project)
     app=create_app(_message_boundary=boundary, _max_body_bytes=max_body_bytes,
                       _formal_message_receiver=None if formal_memory_producer is None else formal_receive,
@@ -213,7 +316,10 @@ def create_composed_app(*, environment, jwt_configuration, verification_keys,
                       _v4_turns_engine=v4_turns_engine, _v4_turns_auth_checker=v4_turns_auth_checker,
                       _v4_turns_scope_resolver=v4_turns_scope_resolver,
                       _v4_turns_execution_bridge=v4_turns_execution_bridge,
-                      _v4_turns_plan_request_factory=v4_turns_plan_request_factory)
+                      _v4_turns_plan_request_factory=v4_turns_plan_request_factory,
+                      _call_lio_service=resolved_call_lio_service,
+                      _commerce_services=resolved_commerce_services,
+                      _voice_wallet_services=resolved_voice_wallet_services)
     if cleanup_gateway is not None:
         from .cleanup_progress_routes import attach_cleanup_progress_gateway
         attach_cleanup_progress_gateway(app, cleanup_gateway)

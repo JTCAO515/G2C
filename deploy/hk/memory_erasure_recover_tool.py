@@ -458,7 +458,24 @@ S27_25_SOURCES = {
     'deploy/hk/configuration.py':
         '29231049bea9b1148404c0ac77b6e096af2b553bf218c9e80bb01bdd97c5fc86',
 }
-PINNED_SOURCES = S27_25_SOURCES
+# #3304: S27.26 (Refs #3651, #3653, 2027-01-01 Wave 4 HK Call Lio host wiring — RT-02/RT-06/RT-33):
+#   - deploy/hk/configuration.py registers API-only CALL_LIO_API_SECRETS (CJ_DASHSCOPE_CN_API_KEY,
+#     CJ_DASHSCOPE_API_KEY, CJ_CALL_LIO_TICKET_SECRET_B64) and default-off CALL_LIO_SWITCHES
+#     (CJ_CALL_LIO_ENABLED, CJ_VOICE_WALLET_ENABLED, CJ_VOICE_DAILY_BUDGET_USD, CJ_CALL_LIO_REALTIME_MODEL),
+#     enforces fail-closed >=32-byte Base64 ticket secret validation when enabled with CJ_API_PROCESSES > 1,
+#     and injects PostgresVoiceWalletService + PostgresVoiceDailySecondsStore (+ PostgresTripPassStore /
+#     PostgresMemberCouponEngine) into create_local_app().
+#   - backend/cj_api/local_app.py forwards optional voice_wallet_services / call_lio_service / commerce_services
+#     to create_composed_app() (zero cleanup, erasure, RLS, or storage-registry change).
+#   - backend/storage-registry.json stays S27_15_REGISTRY_SHA256.
+S27_26_SOURCES = {
+    **S27_25_SOURCES,
+    'backend/cj_api/local_app.py':
+        '0d98eea167a0f89ed15a33f5631d1fd5116f63a611297e6fe434b6184896fc9d',
+    'deploy/hk/configuration.py':
+        '228f44eb455abbf29eea91c8a4e3553bf67f8ead1c09a8597c266a090e3d121e',
+}
+PINNED_SOURCES = S27_26_SOURCES
 
 
 class Refused(Exception):
