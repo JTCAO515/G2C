@@ -648,7 +648,7 @@ class AuthorizationBudget:
         return anchor
 
     @contextmanager
-    def mutation(self):
+    def mutation(self,*,on_committed=None):
         # Commit a non-restored write intent before SQLite can commit. A crash
         # between stores is HOLD, never permission to replay an original send.
         thread_lock=_journal_thread_lock(self.path)
@@ -683,6 +683,10 @@ class AuthorizationBudget:
                 if intent is not None:
                     from .sublimits import ADOPTED
                     save_anchor(dict(intent,state=ADOPTED if 'sublimits_sha256' in intent else 'ADOPTED'))
+                # Execute post-commit snapshot export WHILE STILL HOLDING thread_lock & adoption.lock
+                # so concurrent begin()/finish() calls can never interleave or overwrite newer totals (RT-28 P1-1).
+                if on_committed is not None:
+                    on_committed()
 
     def begin(self,attempt,kind,raw,*,estimated_micro_usd=None):
         self.check_date()
@@ -693,9 +697,12 @@ class AuthorizationBudget:
         before_begin,_,tx_reserve,_,after_commit,_=_get_model_cost_hooks()
         if kind=='model' and before_begin is not None:
             before_begin()
-        reserved_snapshot=None
+        reserved_snapshot=[]
+        def _export_reserved():
+            if reserved_snapshot and after_commit is not None:
+                after_commit(reserved_snapshot[0],phase='reserve')
         try:
-            with self.mutation() as db:
+            with self.mutation(on_committed=_export_reserved if kind=='model' and after_commit is not None else None) as db:
                 if db.execute('SELECT 1 FROM attempt WHERE id=?',(attempt,)).fetchone():
                     raise BudgetUnknown('M4 original attempt is read only')
                 rows,has_sublimits=_active_mutation_snapshot(db)
@@ -718,7 +725,9 @@ class AuthorizationBudget:
                     has_sublimits=is_active(db)
                 line=admit(db,attempt,kind) if has_sublimits else None
                 if kind=='model' and tx_reserve is not None:
-                    reserved_snapshot=tx_reserve(db,attempt,estimated_micro_usd)
+                    snap=tx_reserve(db,attempt,estimated_micro_usd)
+                    if snap is not None:
+                        reserved_snapshot.append(snap)
                 db.execute('INSERT INTO attempt VALUES(?,?,?,\'INTENT\',NULL)',
                            (attempt,kind,hashlib.sha256(raw).hexdigest()))
                 if line is not None:db.execute('INSERT INTO attempt_sublimit VALUES(?,?)',(attempt,line))
@@ -730,17 +739,18 @@ class AuthorizationBudget:
             if isinstance(exc,sqlite3.Error):
                 raise BudgetUnknown('M4 authorization storage unavailable') from None
             raise
-        if reserved_snapshot is not None and after_commit is not None:
-            after_commit(reserved_snapshot)
 
     def finish(self,attempt,receipt):
         # The producer supplies bounded metadata only; keys/body/text never enter.
         raw_receipt=canonical(receipt).decode()
         is_model=False
-        settled_snapshot=None
+        settled_snapshot=[]
         _,after_finish,_,tx_settle,after_commit,_=_get_model_cost_hooks()
+        def _export_settled():
+            if settled_snapshot and after_commit is not None:
+                after_commit(settled_snapshot[0],phase='settle')
         try:
-            with self.mutation() as db:
+            with self.mutation(on_committed=_export_settled if after_commit is not None else None) as db:
                 if 'receipt_sha256' in receipt and db.execute(
                         "SELECT 1 FROM attempt WHERE id<>? AND kind='model' AND receipt IS NOT NULL AND json_extract(receipt,'$.receipt_sha256')=?",
                         (attempt,receipt['receipt_sha256']),
@@ -754,7 +764,9 @@ class AuthorizationBudget:
                               (raw_receipt,attempt)).rowcount!=1:
                     raise BudgetUnknown('M4 original receipt unavailable')
                 if is_model and tx_settle is not None:
-                    settled_snapshot=tx_settle(db,attempt,raw_receipt)
+                    snap=tx_settle(db,attempt,raw_receipt)
+                    if snap is not None:
+                        settled_snapshot.append(snap)
         except BudgetUnknown:
             raise
         except (sqlite3.Error,OSError) as exc:
@@ -762,11 +774,8 @@ class AuthorizationBudget:
             if isinstance(exc,sqlite3.Error):
                 raise BudgetUnknown('M4 authorization storage unavailable') from None
             raise
-        if is_model:
-            if settled_snapshot is not None and after_commit is not None:
-                after_commit(settled_snapshot)
-            elif tx_settle is None and after_finish is not None:
-                after_finish(attempt,raw_receipt)
+        if is_model and tx_settle is None and after_finish is not None:
+            after_finish(attempt,raw_receipt)
 
     def daily_budget_state(self,auth_day_key):
         """Read-only summary of transactional daily USD entries for `auth_day_key`."""
@@ -791,10 +800,13 @@ class AuthorizationBudget:
             raise BudgetUnknown('M4 daily budget key invalid')
         stamp=released_at if type(released_at) is str and released_at else self.clock().isoformat()
         released=False
-        snapshot_info=None
+        snapshot_info=[]
         _,_,_,_,after_commit,_=_get_model_cost_hooks()
+        def _export_released():
+            if snapshot_info and after_commit is not None:
+                after_commit(snapshot_info[0],phase='release')
         try:
-            with self.mutation() as db:
+            with self.mutation(on_committed=_export_released if after_commit is not None else None) as db:
                 ensure_daily_budget_table(db)
                 cur=db.execute(
                     "UPDATE daily_budget_entry SET state='RELEASED',settled_at=? "
@@ -804,7 +816,7 @@ class AuthorizationBudget:
                 released=cur.rowcount==1
                 if released:
                     spent,held,active_count,_,_,_=daily_budget_totals(db,auth_day_key)
-                    snapshot_info=(auth_day_key,spent,held,active_count,0)
+                    snapshot_info.append((auth_day_key,spent,held,active_count))
         except BudgetUnknown:
             raise
         except (sqlite3.Error,OSError) as exc:
@@ -812,8 +824,6 @@ class AuthorizationBudget:
             if isinstance(exc,sqlite3.Error):
                 raise BudgetUnknown('M4 authorization storage unavailable') from None
             raise
-        if snapshot_info is not None and after_commit is not None:
-            after_commit(snapshot_info)
         return released
 
     def settle_daily_budget_hold(self,auth_day_key,attempt_id,actual_micro_usd,*,settled_at=None):
@@ -827,10 +837,13 @@ class AuthorizationBudget:
             raise BudgetUnknown('M4 daily budget settlement invalid')
         stamp=settled_at if type(settled_at) is str and settled_at else self.clock().isoformat()
         settled=False
-        snapshot_info=None
+        snapshot_info=[]
         _,_,_,_,after_commit,_=_get_model_cost_hooks()
+        def _export_settled():
+            if snapshot_info and after_commit is not None:
+                after_commit(snapshot_info[0],phase='settle')
         try:
-            with self.mutation() as db:
+            with self.mutation(on_committed=_export_settled if after_commit is not None else None) as db:
                 ensure_daily_budget_table(db)
                 cur=db.execute(
                     "UPDATE daily_budget_entry SET state='SETTLED',settled_micro_usd=?,settled_at=? "
@@ -840,7 +853,7 @@ class AuthorizationBudget:
                 settled=cur.rowcount==1
                 if settled:
                     spent,held,active_count,_,_,_=daily_budget_totals(db,auth_day_key)
-                    snapshot_info=(auth_day_key,spent,held,active_count,actual_micro_usd)
+                    snapshot_info.append((auth_day_key,spent,held,active_count))
         except BudgetUnknown:
             raise
         except (sqlite3.Error,OSError) as exc:
@@ -848,8 +861,6 @@ class AuthorizationBudget:
             if isinstance(exc,sqlite3.Error):
                 raise BudgetUnknown('M4 authorization storage unavailable') from None
             raise
-        if snapshot_info is not None and after_commit is not None:
-            after_commit(snapshot_info)
         return settled
 
     def inspect(self):

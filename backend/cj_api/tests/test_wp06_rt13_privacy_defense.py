@@ -8,11 +8,13 @@ from __future__ import annotations
 
 from datetime import date
 import json
+import os
 from types import SimpleNamespace
 import unittest
+from unittest import mock
 
 from cj_api.lio_harness import context as harness_context
-from cj_api.lio_harness import handle_turn, trace_redaction
+from cj_api.lio_harness import handle_turn, safety_profile, switch, trace_redaction
 from cj_api.lio_harness.data import (
     City,
     FileEntry,
@@ -232,6 +234,82 @@ class TestRT13PrivacyDefense(unittest.TestCase):
         self.assertNotIn('text', redacted['sections'][1])
         self.assertEqual(redacted['sections'][1]['chars'], len('SECRET_OMITTED_PRIVATE_FLAG'))
         self.assertEqual(len(redacted['sections'][1]['sha256']), 64)
+
+    def test_p1_3_safety_profile_switch_on_blocks_long_term_memory_safety_entries_in_prompt_and_trace(self) -> None:
+        """P1-3: With CJ_LIO_HARNESS_SAFETY_PROFILE=1, unauthorized traveler safety entries must NOT leak to prompt or trace."""
+        with mock.patch.dict(os.environ, {switch.SAFETY_PROFILE: '1'}):
+            for status in ('not_granted', 'withheld', 'empty'):
+                with self.subTest(memory=status):
+                    state = TurnState(
+                        traveler=TravelerFile(entries=(
+                            FileEntry('diet.allergy', 'severe peanut allergy', origin='stated', safety=True),
+                            FileEntry('mobility', 'uses wheelchair, step-free only', origin='stated', safety=True),
+                        )),
+                        trip=TripFile(saved=('Day 1: Arrive Shanghai',)),
+                        memory=status,
+                    )
+                    captured_messages: list[str] = []
+                    turn_ports = ports(['Visit Yu Garden in the morning.'], state=state)
+                    orig_complete = turn_ports.model.complete
+
+                    def spy_complete(req, _orig=orig_complete, _buf=captured_messages):
+                        _buf.append(json.dumps(list(req.messages), ensure_ascii=False))
+                        return _orig(req)
+
+                    turn_ports.model.complete = spy_complete
+                    result = handle_turn(_request('What should I do in Shanghai?'), turn_ports)
+                    self.assertTrue(result.handled)
+                    # Zero leak into trace['safety_profile']!
+                    self.assertEqual(result.trace.get('safety_profile', {}).get('keys'), [])
+                    # Zero leak into model messages!
+                    model_blob = '\n'.join(captured_messages).lower()
+                    for forbidden in ('peanut', 'wheelchair', 'must observe', '花生', '轮椅', '必须满足'):
+                        self.assertNotIn(forbidden, model_blob)
+
+            # Defense-in-depth in context.assemble(): even a pre-populated unfiltered state.safety_profile is overridden!
+            forged_profile = safety_profile.Profile(
+                constraints=(safety_profile.Stated('peanut_allergy', 'file'),),
+                unread_entries=1,
+            )
+            state_forged = TurnState(
+                traveler=TravelerFile(entries=(FileEntry('diet.allergy', 'severe peanut allergy', safety=True),)),
+                safety_profile=forged_profile,
+                memory='not_granted',
+            )
+            ctx_forged = harness_context.assemble(_request('Any restaurant tips?'), state_forged, Route(GENERAL, by='default'), tools=())
+            forged_wire = json.dumps(list(ctx_forged.messages), ensure_ascii=False).lower()
+            self.assertNotIn('peanut', forged_wire)
+            self.assertNotIn('must observe', forged_wire)
+            self.assertNotIn('unread safety', forged_wire)
+
+            # Positive control: current-turn safety statement & explicit chat_safety entry still work with memory='not_granted'!
+            state_chat = TurnState(
+                traveler=TravelerFile(entries=(
+                    _sourced_entry('mobility', 'uses wheelchair', safety=True, source='chat_safety'),
+                    _sourced_entry('diet.allergy', 'severe peanut allergy', safety=True, source='long_term_memory'),
+                )),
+                memory='not_granted',
+            )
+            result_chat = handle_turn(_request('Recommend an accessible museum in Shanghai'), ports(['Try Shanghai Museum East.'], state=state_chat))
+            self.assertIn('wheelchair', result_chat.trace['safety_profile']['keys'])
+            self.assertNotIn('peanut_allergy', result_chat.trace['safety_profile']['keys'])
+
+    def test_p1_4_unknown_memory_status_fails_closed_in_assemble_branch_1_without_keyerror(self) -> None:
+        """P1-4: Unrecognized state.memory in Branch 1 must fail closed (MEMORY_LINES['withheld']), never raise KeyError."""
+        state = TurnState(
+            traveler=TravelerFile(entries=(
+                FileEntry('pref.secret', 'SECRET_UNKNOWN_STATUS_99', origin='stated', safety=False),
+                FileEntry('diet.allergy', 'severe peanut allergy', origin='stated', safety=True),
+            )),
+            trip=TripFile(saved=('Day 1: West Lake',)),
+            memory='corrupt_unknown_status',
+        )
+        ctx = harness_context.assemble(_request('Where should I walk?'), state, Route(GENERAL, by='default'), tools=())
+        wire = json.dumps(list(ctx.messages), ensure_ascii=False)
+        self.assertNotIn('SECRET_UNKNOWN_STATUS_99', wire)
+        self.assertNotIn('peanut', wire.lower())
+        self.assertIn('Day 1: West Lake', wire)
+        self.assertIn(harness_context.MEMORY_LINES['withheld'], ctx.messages[-1]['content'])
 
 
 if __name__ == '__main__':

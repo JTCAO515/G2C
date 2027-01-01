@@ -447,7 +447,6 @@ class FileCostLedgerStore:
         spent_micro_usd: int,
         held_micro_usd: int,
         request_count: int,
-        delta_spent_micro_usd: int = 0,
         budget_micro_usd: int,
         warn_ratio: Decimal,
         allow_trip: bool = True,
@@ -460,8 +459,6 @@ class FileCostLedgerStore:
             raise ValueError('held_micro_usd must be a non-negative int')
         if type(request_count) is not int or request_count < 0:
             raise ValueError('request_count must be a non-negative int')
-        if type(delta_spent_micro_usd) is not int or delta_spent_micro_usd < 0:
-            raise ValueError('delta_spent_micro_usd must be a non-negative int')
         if type(budget_micro_usd) is not int or budget_micro_usd < 0:
             raise ValueError('budget_micro_usd must be a non-negative int')
         if type(warn_ratio) is not Decimal or not warn_ratio.is_finite() or warn_ratio <= 0 or warn_ratio > 1:
@@ -480,7 +477,8 @@ class FileCostLedgerStore:
                     _audit.warning('PUBLIC_COST_LEDGER_CORRUPT mode=fail_closed_preserve')
                     raise RuntimeError('public_cost_ledger_corrupt')
                 state = days.get(day_key, DailyCostState(day_key=day_key))
-                new_spent = max(spent_micro_usd, state.spent_micro_usd + delta_spent_micro_usd)
+                # Authoritative SQLite totals (serialized under mutation lock; never re-add delta).
+                new_spent = max(spent_micro_usd, state.spent_micro_usd)
                 new_requests = max(request_count, state.request_count)
                 warn_emitted = state.warn_emitted
                 tripped = state.tripped
@@ -1430,7 +1428,7 @@ class PublicLaunchGuardRuntime:
                     cost_breaker._recent_alerts.append(event)
             cost_breaker._emit_alerts(events)
 
-    def _tx_reserve_model_budget(self, db: Any, attempt: str, estimated_micro_usd: int | None = None) -> tuple[str, int, int, int, int] | None:
+    def _tx_reserve_model_budget(self, db: Any, attempt: str, estimated_micro_usd: int | None = None) -> tuple[str, int, int, int] | None:
         """Atomically reserve a conservative HELD daily USD amount inside `AuthorizationBudget.mutation()`."""
         from cj_usage.authorization_budget import daily_budget_totals, ensure_daily_budget_table
         from cj_usage.metered_exit import BudgetUnknown
@@ -1472,15 +1470,36 @@ class PublicLaunchGuardRuntime:
             ") VALUES (?, ?, 'HELD', ?, NULL, ?, NULL)",
             (auth_day_key, attempt, hold_micro, now_dt.isoformat()),
         )
-        return (auth_day_key, sql_spent, sql_held + hold_micro, sql_count + 1, 0)
+        return (auth_day_key, sql_spent, sql_held + hold_micro, sql_count + 1)
 
-    def _tx_settle_model_budget(self, db: Any, attempt: str, raw_receipt: str) -> tuple[str, int, int, int, int] | None:
+    def _tx_settle_model_budget(self, db: Any, attempt: str, raw_receipt: str) -> tuple[str, int, int, int] | None:
         """Atomically settle a model receipt against its original `(auth_day_key, attempt_id)` inside SQLite."""
         from cj_usage.authorization_budget import daily_budget_totals, ensure_daily_budget_table
 
-        if not self.enabled():
-            return None
         now_dt = self._now_dt()
+        if not self.enabled():
+            # P2-1: even after hot-toggling guard=off, settle any pre-existing HELD row for this attempt
+            # so it never remains stuck as a zombie hold if the guard is re-enabled later the same day.
+            if db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='daily_budget_entry'"
+            ).fetchone() is None:
+                return None
+            existing = db.execute(
+                "SELECT auth_day_key, state FROM daily_budget_entry WHERE attempt_id=?",
+                (attempt,),
+            ).fetchone()
+            if existing is None or existing[1] != 'HELD':
+                return None
+            auth_day_key = existing[0]
+            actual_micro_usd = model_receipt_micro_usd(raw_receipt)
+            db.execute(
+                "UPDATE daily_budget_entry SET state='SETTLED', settled_micro_usd=?, settled_at=? "
+                "WHERE auth_day_key=? AND attempt_id=? AND state='HELD'",
+                (actual_micro_usd, now_dt.isoformat(), auth_day_key, attempt),
+            )
+            sql_spent, sql_held, sql_count, _, _, _ = daily_budget_totals(db, auth_day_key)
+            return (auth_day_key, sql_spent, sql_held, sql_count)
+
         actual_micro_usd = model_receipt_micro_usd(raw_receipt)
         ensure_daily_budget_table(db)
         existing = db.execute(
@@ -1507,14 +1526,24 @@ class PublicLaunchGuardRuntime:
                 (auth_day_key, attempt, actual_micro_usd, now_dt.isoformat(), now_dt.isoformat()),
             )
         sql_spent, sql_held, sql_count, _, _, _ = daily_budget_totals(db, auth_day_key)
-        return (auth_day_key, sql_spent, sql_held, sql_count, actual_micro_usd)
+        return (auth_day_key, sql_spent, sql_held, sql_count)
 
-    def _after_budget_commit(self, snapshot_info: tuple[str, int, int, int, int]) -> None:
-        """Export authoritative SQLite day state to the read-only JSON snapshot; latch fail-closed on any fault."""
-        auth_day_key, sql_spent, sql_held, sql_count, delta_spent = snapshot_info
+    def _after_budget_commit(self, snapshot_info: tuple[str, int, int, int], *, phase: str = 'settle') -> None:
+        """Export authoritative SQLite day state to the read-only JSON snapshot while still holding the journal lock.
+
+        On export failure:
+        - Always preserves disk evidence and trips `_ledger_fault_latched` fail-closed.
+        - During `phase='reserve'` (before upstream dispatch), also raises `BudgetUnknown('service_budget_paused')`
+          to immediately block the current outbound call while retaining the SQLite HELD entry (RT-28 P1-2).
+        - During `phase='settle'` / `'release'`, does not raise so an already-settled supplier receipt never
+          turns into UNKNOWN.
+        """
+        from cj_usage.metered_exit import BudgetUnknown
+
+        auth_day_key, sql_spent, sql_held, sql_count = snapshot_info
         try:
             _, _, cost_breaker = self._guards()
-            allow_trip = not cost_breaker.config.config_invalid and not cost_breaker._force_open
+            allow_trip = self.enabled() and not cost_breaker.config.config_invalid and not cost_breaker._force_open
             sync_fn = getattr(self.cost_store, 'sync_day_state', None)
             if callable(sync_fn):
                 update = sync_fn(
@@ -1522,25 +1551,27 @@ class PublicLaunchGuardRuntime:
                     spent_micro_usd=sql_spent,
                     held_micro_usd=sql_held,
                     request_count=sql_count,
-                    delta_spent_micro_usd=delta_spent,
                     budget_micro_usd=cost_breaker.config.daily_budget_micro_usd,
                     warn_ratio=cost_breaker.config.warn_ratio,
                     allow_trip=allow_trip,
                 )
             else:
+                prev = self.cost_store.get_state(auth_day_key)
+                delta = max(0, sql_spent - prev.spent_micro_usd)
                 update = self.cost_store.add_cost(
                     auth_day_key,
-                    delta_spent,
+                    delta,
                     budget_micro_usd=cost_breaker.config.daily_budget_micro_usd,
                     warn_ratio=cost_breaker.config.warn_ratio,
                     allow_trip=allow_trip,
                 )
-            self._emit_sync_alerts(cost_breaker, update)
+            if self.enabled():
+                self._emit_sync_alerts(cost_breaker, update)
         except Exception as exc:
-            # SQLite already committed the receipt; preserve disk evidence and latch process fail-closed
-            # so no subsequent model authorization can bypass a broken export ledger.
-            _audit.warning('PUBLIC_COST_LEDGER_RECORD_ERROR error=%s', type(exc).__name__)
+            _audit.warning('PUBLIC_COST_LEDGER_RECORD_ERROR phase=%s error=%s', phase, type(exc).__name__)
             self.latch_ledger_fault(exc)
+            if phase == 'reserve':
+                raise BudgetUnknown('service_budget_paused') from None
 
     def record_model_receipt(self, attempt: str, raw_receipt: str) -> DailyCostState | None:
         del attempt  # never logged to keep logs identifier-minimal

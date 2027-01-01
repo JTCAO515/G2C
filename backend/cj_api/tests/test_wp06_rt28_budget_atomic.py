@@ -412,6 +412,141 @@ class TestRT28DailyBudgetAtomicReservation(unittest.TestCase):
                     self.assertEqual(hk_reopened.daily_budget_state('2026-12-26')['spent_micro_usd'], 14_515)
                     self.assertTrue((control / 'adoption.lock').exists())
 
+    def test_p1_1_concurrent_interleaved_finish_and_begin_zero_double_count_zero_zombie_held(self) -> None:
+        """P1-1: Slow interleaved concurrent begin()/finish() must keep SQLite & JSON 100% consistent (no double-count, no zombie held)."""
+        import time
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger_path = Path(tmp) / 'daily-cost.json'
+            journal_dir = Path(tmp) / 'journal'
+            wall = _MutableWallClock(datetime(2026, 12, 26, 15, 0, 0, tzinfo=timezone.utc))
+            budget = AuthorizationBudget(journal_dir, clock=lambda: DEADLINE - timedelta(days=1))
+            runtime = PublicLaunchGuardRuntime(
+                env={
+                    SWITCH_GUARD_ENABLED: 'on',
+                    SWITCH_LLM_DAILY_BUDGET_USD: '0.35',
+                    SWITCH_LLM_COST_BREAKER_FORCE_OPEN: 'off',
+                },
+                cost_ledger_path=ledger_path,
+                wall_clock=wall,
+            )
+            orig_sync = runtime.cost_store.sync_day_state
+
+            def slow_sync(*args, **kwargs):
+                # Deliberately widen export window to expose any out-of-lock interleaving race.
+                time.sleep(0.02)
+                return orig_sync(*args, **kwargs)
+
+            runtime.cost_store.sync_day_state = slow_sync  # type: ignore[method-assign]
+            runtime.install_worker_hooks()
+
+            # 2 concurrent begin() calls (2 * 142,858 = 285,716 <= 350,000)
+            b_begin = threading.Barrier(2)
+
+            def do_begin(idx: int) -> None:
+                b_begin.wait()
+                budget.begin(f'interleave-{idx}', 'model', f'req-{idx}'.encode())
+
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                list(pool.map(do_begin, range(2)))
+
+            sql_after_begin = budget.daily_budget_state('2026-12-26')
+            json_after_begin = FileCostLedgerStore(ledger_path).get_state('2026-12-26')
+            self.assertEqual(sql_after_begin['held_micro_usd'], 2 * DEFAULT_MODEL_HOLD_MICRO_USD)
+            self.assertEqual(json_after_begin.held_micro_usd, 2 * DEFAULT_MODEL_HOLD_MICRO_USD)
+            self.assertEqual(json_after_begin.spent_micro_usd, 0)
+
+            # 2 concurrent finish() calls (each settles at exact 14,515 micro-USD -> total MUST be 29,030, held MUST be 0).
+            b_finish = threading.Barrier(2)
+
+            def do_finish(idx: int) -> None:
+                b_finish.wait()
+                budget.finish(f'interleave-{idx}', _qwen4_max_sg_receipt(f'interleave-{idx}'))
+
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                list(pool.map(do_finish, range(2)))
+
+            sql_after_finish = budget.daily_budget_state('2026-12-26')
+            json_after_finish = FileCostLedgerStore(ledger_path).get_state('2026-12-26')
+            self.assertEqual(sql_after_finish['spent_micro_usd'], 29_030)
+            self.assertEqual(sql_after_finish['held_micro_usd'], 0)
+            # Zero +50% double counting and zero zombie held overwrite!
+            self.assertEqual(json_after_finish.spent_micro_usd, 29_030)
+            self.assertEqual(json_after_finish.held_micro_usd, 0)
+
+            # A subsequent begin() sees exact un-poisoned headroom ($0.35 - $0.02903 = $0.32097 >= $0.142858).
+            budget.begin('interleave-3', 'model', b'req-3')
+            self.assertEqual(FileCostLedgerStore(ledger_path).get_state('2026-12-26').held_micro_usd, DEFAULT_MODEL_HOLD_MICRO_USD)
+
+    def test_p1_2_begin_export_failure_blocks_current_outbound_dispatch_and_retains_hold(self) -> None:
+        """P1-2: Export failure during begin() MUST both latch fail-closed AND raise BudgetUnknown to block current dispatch."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger_path = Path(tmp) / 'daily-cost.json'
+            journal_dir = Path(tmp) / 'journal'
+            wall = _MutableWallClock(datetime(2026, 12, 26, 16, 0, 0, tzinfo=timezone.utc))
+            budget = AuthorizationBudget(journal_dir, clock=lambda: DEADLINE - timedelta(days=1))
+            runtime = PublicLaunchGuardRuntime(
+                env={
+                    SWITCH_GUARD_ENABLED: 'on',
+                    SWITCH_LLM_DAILY_BUDGET_USD: '10.00',
+                    SWITCH_LLM_COST_BREAKER_FORCE_OPEN: 'off',
+                },
+                cost_ledger_path=ledger_path,
+                wall_clock=wall,
+            )
+            runtime.install_worker_hooks()
+
+            with mock.patch.object(runtime.cost_store, 'sync_day_state', side_effect=OSError('disk full')):
+                with self.assertLogs('cj_usage.audit', level='WARNING'):
+                    with self.assertRaisesRegex(BudgetUnknown, 'service_budget_paused'):
+                        budget.begin('reserve-export-fail', 'model', b'must-not-dispatch')
+
+            # Process latch tripped AND SQLite HELD row retained!
+            self.assertTrue(runtime.is_ledger_fault_latched())
+            day_sql = budget.daily_budget_state('2026-12-26')
+            self.assertEqual(day_sql['held_count'], 1)
+            self.assertEqual(day_sql['held_micro_usd'], DEFAULT_MODEL_HOLD_MICRO_USD)
+            # Subsequent begin() is also blocked fail-closed.
+            with self.assertRaisesRegex(BudgetUnknown, 'service_budget_paused'):
+                budget.begin('after-reserve-export-fail', 'model', b'blocked')
+
+    def test_p2_1_hot_toggle_guard_off_still_settles_existing_held_row(self) -> None:
+        """P2-1: Hot-toggling guard=off before finish() still settles pre-existing HELD rows so no zombie hold leaks."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger_path = Path(tmp) / 'daily-cost.json'
+            journal_dir = Path(tmp) / 'journal'
+            wall = _MutableWallClock(datetime(2026, 12, 26, 17, 0, 0, tzinfo=timezone.utc))
+            env = {
+                SWITCH_GUARD_ENABLED: 'on',
+                SWITCH_LLM_DAILY_BUDGET_USD: '0.25',
+                SWITCH_LLM_COST_BREAKER_FORCE_OPEN: 'off',
+            }
+            budget = AuthorizationBudget(journal_dir, clock=lambda: DEADLINE - timedelta(days=1))
+            runtime = PublicLaunchGuardRuntime(env=env, cost_ledger_path=ledger_path, wall_clock=wall)
+            runtime.install_worker_hooks()
+
+            # Reserve while guard=on (holds 142,858 out of 250,000).
+            budget.begin('hot-off-1', 'model', b'p1')
+            self.assertEqual(budget.daily_budget_state('2026-12-26')['held_micro_usd'], DEFAULT_MODEL_HOLD_MICRO_USD)
+
+            # Hot-toggle guard=off before finish().
+            env[SWITCH_GUARD_ENABLED] = 'off'
+            budget.finish('hot-off-1', _qwen4_max_sg_receipt('hot-off-1'))
+
+            # Pre-existing HELD row was settled cleanly (held=0, spent=14,515) in both SQLite and JSON!
+            sql_state = budget.daily_budget_state('2026-12-26')
+            self.assertEqual(sql_state['held_count'], 0)
+            self.assertEqual(sql_state['held_micro_usd'], 0)
+            self.assertEqual(sql_state['spent_micro_usd'], 14_515)
+            json_state = FileCostLedgerStore(ledger_path).get_state('2026-12-26')
+            self.assertEqual(json_state.held_micro_usd, 0)
+            self.assertEqual(json_state.spent_micro_usd, 14_515)
+
+            # Re-enable guard=on: a new attempt fits because no zombie HELD row remains!
+            env[SWITCH_GUARD_ENABLED] = 'on'
+            budget.begin('hot-off-2', 'model', b'p2')
+            self.assertEqual(budget.daily_budget_state('2026-12-26')['held_count'], 1)
+
 
 if __name__ == '__main__':
     unittest.main()

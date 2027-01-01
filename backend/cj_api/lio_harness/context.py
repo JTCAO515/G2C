@@ -446,7 +446,7 @@ def task_text(request, state, route, safety_lead=False, *, has_memory_prose=Fals
     if getattr(state, 'writes', ()):
         lines.append('Write status: only say something was saved, changed or deleted when Status lines above marks it done.')
     if state.memory:
-        lines.append(MEMORY_LINES[state.memory])
+        lines.append(MEMORY_LINES.get(state.memory, MEMORY_LINES['withheld']))
     elif has_memory_prose:
         lines.append(MEMORY_LINES['given'])
     if has_memory_prose:
@@ -477,7 +477,10 @@ def task_text(request, state, route, safety_lead=False, *, has_memory_prose=Fals
         lines.append(currency_note)
     from .safety_profile import profile as safety_profile_for, safety_line
     prof = getattr(state, 'safety_profile', None)
-    if prof is None:
+    memory_status = getattr(state, 'memory', '') or ''
+    if prof is None or memory_status not in ('', 'given'):
+        # Defense-in-depth (#3653 RT-13 P1-3): never blindly trust a pre-populated safety_profile when
+        # long-term memory is not granted/withheld/empty/unknown; recompute from current chat + authorized entries.
         prof = safety_profile_for(
             getattr(request, 'text', ''),
             getattr(state, 'history', ()),

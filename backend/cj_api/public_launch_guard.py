@@ -955,7 +955,6 @@ class InMemoryCostLedgerStore:
         spent_micro_usd: int,
         held_micro_usd: int,
         request_count: int,
-        delta_spent_micro_usd: int = 0,
         budget_micro_usd: int,
         warn_ratio: Decimal,
         allow_trip: bool = True,
@@ -966,8 +965,6 @@ class InMemoryCostLedgerStore:
             raise ValueError('held_micro_usd must be a non-negative int')
         if not _is_strict_int(request_count) or request_count < 0:
             raise ValueError('request_count must be a non-negative int')
-        if not _is_strict_int(delta_spent_micro_usd) or delta_spent_micro_usd < 0:
-            raise ValueError('delta_spent_micro_usd must be a non-negative int')
         if not _is_strict_int(budget_micro_usd) or budget_micro_usd < 0:
             raise ValueError('budget_micro_usd must be a non-negative int')
         if type(warn_ratio) is not Decimal or not warn_ratio.is_finite() or warn_ratio <= 0 or warn_ratio > 1:
@@ -984,7 +981,8 @@ class InMemoryCostLedgerStore:
             else:
                 self._states.move_to_end(day_key)
 
-            new_spent = max(spent_micro_usd, state.spent_micro_usd + delta_spent_micro_usd)
+            # Authoritative SQLite totals (strictly serialized under mutation lock; never re-add delta).
+            new_spent = max(spent_micro_usd, state.spent_micro_usd)
             new_requests = max(request_count, state.request_count)
             warn_emitted = state.warn_emitted
             tripped = state.tripped
