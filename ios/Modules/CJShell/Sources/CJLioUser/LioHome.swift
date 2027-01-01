@@ -1139,9 +1139,12 @@ private struct LioHomeBody<MenuContent: View>: View {
     }
     /// #1748: the account's in-app location choice, when the build asks for it (`G2CLocationConsentEnabled`).
     @State private var locationConsent: LioLocationConsent?
-    /// #1747: the account's AI processing choice (Me → Privacy) and its memory choice. Signing in is the agreement to the
-    /// terms and the privacy policy; no consent page stands in front of the app (JT 12-15).
+    /// #1747 / RT-01 / EX-02: the account's explicit AI processing choice (Singapore International) and memory choice.
     @State private var consent: LioConsent?
+    /// RT-01 / EX-02: explicit Opt-In / region-update AI consent sheet state.
+    @State private var showsAIOptInConsent = false
+    @State private var aiOptInPromptDismissedThisRun = false
+    @State private var aiOptInSaveFailed = false
     /// Leaves for the sign-in page.
     private let leaveToSignIn: (@MainActor () -> Void)?
     private var tab: LioTab {
@@ -1685,6 +1688,7 @@ private struct LioHomeBody<MenuContent: View>: View {
         .environment(\.lioTaxiEntry, taxiEntry)
         .environment(\.lioLocationConsent, locationConsent)
         .environment(\.lioConsent, consent)
+        .environment(\.lioAIProcessingRegion, consent?.activeRegion ?? .defaultRegion)
         .environment(\.lioChatReviewConsent, chatReview)
         // The latest check, not the one from when this screen was first made: the app going to the background and
         // coming back builds a new session for the same account without rebuilding this screen.
@@ -2679,8 +2683,8 @@ private struct LioHomeBody<MenuContent: View>: View {
                 if !consent.allowsAIProcessing {
                     // Keep the composer above the keyboard when large type makes the notice taller than the space left.
                     ViewThatFits(in: .vertical) {
-                        LioAIOffNotice(language: language)
-                        ScrollView { LioAIOffNotice(language: language) }
+                        aiOffPromptBanner
+                        ScrollView { aiOffPromptBanner }
                     }
                 }
                 composer.lioHandoffEntrance(.composer)
@@ -2689,6 +2693,33 @@ private struct LioHomeBody<MenuContent: View>: View {
         .lioRedesignLaunch(enabled: redesignLaunch, language: language, tripHome: tripHomeStore)
         .background {
             LioV4PureShowCardHost(controller: focusController, language: language).equatable()
+        }
+        .onAppear {
+            if consent?.needsAIOptInPrompt == true && !aiOptInPromptDismissedThisRun && !settingsOpen {
+                showsAIOptInConsent = true
+            }
+        }
+        .onChange(of: consent?.needsAIOptInPrompt) { _, shouldAsk in
+            if shouldAsk == true && !aiOptInPromptDismissedThisRun && !settingsOpen {
+                showsAIOptInConsent = true
+            }
+        }
+        .sheet(isPresented: $showsAIOptInConsent, onDismiss: {
+            aiOptInPromptDismissedThisRun = true
+        }) {
+            LioAIOptInConsentSheet(
+                language: language,
+                isReconfirmation: consent?.needsAIReconfirmation == true,
+                region: consent?.activeRegion ?? .defaultRegion,
+                saveFailed: $aiOptInSaveFailed
+            ) { allow in
+                if consent?.setAIProcessing(allow, isCurrent: toolsSessionIsCurrent) == true {
+                    aiOptInPromptDismissedThisRun = true
+                    showsAIOptInConsent = false
+                } else {
+                    aiOptInSaveFailed = true
+                }
+            }
         }
         // #2790: asked once, only once the server has said
         // whether this account already chose.
@@ -2699,6 +2730,27 @@ private struct LioHomeBody<MenuContent: View>: View {
         }
         .alert(LioChatReviewConsentCopy.failed(language), isPresented: $chatReviewFailed) {
             Button(language.pick(en: "OK", zh: "好", fr: "OK", ja: "OK", ru: "ОК", es: "Aceptar", ko: "확인", de: "OK")) {}
+        }
+    }
+
+    private var aiOffPromptBanner: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            LioAIOffNotice(language: language)
+            if consent != nil {
+                Button {
+                    showsAIOptInConsent = true
+                } label: {
+                    Text(LioConsentCopy.allowAI(language))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(LioTheme.vermilion)
+                        .frame(minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .padding(.horizontal, LioTheme.Spacing.md)
+                .padding(.bottom, LioTheme.Spacing.xs)
+                .accessibilityIdentifier("lio.consent.ai-off.turn-on")
+            }
         }
     }
 
@@ -3478,7 +3530,7 @@ private struct LioHomeBody<MenuContent: View>: View {
         let latestNotice = isLatestCard ? tripPlan?.notice : nil
         let hasFeedback = answerFeedback != nil && shown
         let turnRoutableTools: Set<LioTool> = ((answerRichOn && turn.status == .finished && !turn.cards.isEmpty) || turn.answerBlockV2 != nil) ? chatRoutableTools : []
-        let turnSavePhrase: LioSavePhraseAction? = (answerRichOn && turn.status == .finished && !turn.showCards.isEmpty) ? savePhraseHandler : nil
+        let turnSavePhrase: LioSavePhraseAction? = ((answerRichOn || turn.answerBlockV2 != nil) && turn.status == .finished && !turn.showCards.isEmpty) ? savePhraseHandler : nil
         let core = LioTurnRowCoreProps(
             turn: turn,
             language: language,
@@ -5086,7 +5138,12 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                     }
                     .lioChatPlanZoomSource(zoomID, in: tripZoomNamespace, reduceMotion: reduceMotion)
                 }
-            } else if let batch = turn.answerBlockV2 {
+            } else if let rawBatch = turn.answerBlockV2 {
+                // RT-15: hide/disable source link cards whose exact `targetRef` cannot resolve to a same-turn verified URL.
+                let batch = LioAnswerBlockV2ActionResolver.filteringUnresolvedSourceCards(
+                    in: rawBatch,
+                    turnSources: turn.sources
+                )
                 let quote = answerShown ? (turn.answer.isEmpty ? batch.proseSummary : turn.answer) : nil
                 let authorizedV2Tools = LioAnswerBlockV2ToolRouter.authorizedTools(
                     routable: core.routableTools,
@@ -5106,7 +5163,7 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                         onPlaceAction: { place, action in
                             switch action {
                             case .showDriver:
-                                if let matched = LioPlaceThumbAssetRegistry.bundled.entry(forPlaceRef: place.placeRef)?.place {
+                                if let matched = LioPlaceLookupRegistry.bundled.place(forPlaceRef: place.placeRef) {
                                     router.onOpenDriverSign?(LioDriverSignRequest(
                                         nameZH: matched.nameZH,
                                         nameEN: matched.nameEN,
@@ -5131,7 +5188,7 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                                     router.onFeatureUnavailable?()
                                 }
                             case .proposeWish:
-                                if let matched = LioPlaceThumbAssetRegistry.bundled.entry(forPlaceRef: place.placeRef)?.place,
+                                if let matched = LioPlaceLookupRegistry.bundled.place(forPlaceRef: place.placeRef),
                                    let activePlaceAdder {
                                     let result = activePlaceAdder(matched)
                                     router.onWishlistPlaceAdded?(matched, result)
@@ -5144,7 +5201,7 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                                     router.onPrefillDraft?(LioAnswerBlockV2ActionResolver.proposeStopDraft(for: place, language: language))
                                 }
                             case .focus:
-                                if let matched = LioPlaceThumbAssetRegistry.bundled.entry(forPlaceRef: place.placeRef)?.place {
+                                if let matched = LioPlaceLookupRegistry.bundled.place(forPlaceRef: place.placeRef) {
                                     router.onOpenPlacePage?(matched.id)
                                 } else if let route = LioAnswerBlockV2ActionResolver.picksRoute(
                                     for: place,
@@ -5234,6 +5291,14 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                             router.onBodyComplete?(turn.id, token)
                         }
                     }
+                }
+                // RT-17 / EX-04: coexist-render safety & driver catalog cards not losslessly replaced by answerBlockV2.
+                let coexistingShowCards = LioAnswerBlockV2ShowCardCoexistence.coexistingShowCards(
+                    from: turn.showCards,
+                    with: batch
+                )
+                if turn.status == .finished, !coexistingShowCards.isEmpty {
+                    LioCatalogCards(cards: coexistingShowCards, language: language, onSavePhrase: core.savePhraseHandler)
                 }
                 if turn.status == .finished, !turn.sources.isEmpty {
                     LioHarnessSourcesBadge(sources: turn.sources, language: language)

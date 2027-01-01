@@ -379,6 +379,17 @@ class AppStoreReleaseTests(unittest.TestCase):
         self.assertEqual(appstore['marketing_version'], '1.0.0')
         self.assertEqual(appstore['storefront_policy'], 'overseas_excluding_mainland_china')
         self.assertIn('CHN', appstore['excluded_storefronts'])
+        for expected_forbidden in (
+            'G2C_COMMERCE_PREVIEW_MODE_ENABLED',
+            'G2C_CHAT_REVIEW_CONSENT_ENABLED',
+            'G2C_COMMERCE_ESIM_ENABLED',
+            'G2C_COMMERCE_HOTEL_ENABLED',
+            'G2C_TRIP_PASS_STORE_ENABLED',
+            'G2C_VOICE_LENS_2_ENABLED',
+            'G2C_VOICE_REALTIME_2_ENABLED',
+            'G2C_VISUAL_LIVE_LENS_ENABLED',
+        ):
+            self.assertIn(expected_forbidden, build_app.APPSTORE_FORBIDDEN_FLAGS)
         for forbidden in build_app.APPSTORE_FORBIDDEN_FLAGS:
             self.assertNotIn(forbidden, appstore['on'])
         # TestFlight Beta keeps preview mode enabled per JT decision.
@@ -473,6 +484,9 @@ class AppStoreReleaseTests(unittest.TestCase):
                 lambda d: d.update(G2CChatReviewConsentEnabled='YES'),
                 lambda d: d.update(G2CCommerceHotelEnabled='YES'),
                 lambda d: d.update(G2CTripPassStoreEnabled='YES'),
+                lambda d: d.update(G2CVoiceLens2Enabled='YES'),
+                lambda d: d.update(G2CVoiceRealtime2Enabled='YES'),
+                lambda d: d.update(G2CVisualLiveLensEnabled='YES'),
                 lambda d: d.pop('NSPhotoLibraryAddUsageDescription'),
                 lambda d: d.pop('NSAlarmKitUsageDescription'),
             ):

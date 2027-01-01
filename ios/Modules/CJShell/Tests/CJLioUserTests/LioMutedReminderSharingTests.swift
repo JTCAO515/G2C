@@ -48,7 +48,7 @@ private actor MutedWire: ClientTransport {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite); try? FileManager.default.removeItem(at: root) }
         let consent = LioConsent.forSignedIn(store: store)
-        consent.persistImpliedAgreement()
+        #expect(consent.setAIProcessing(true))
         let scope = try StorageScope(environment: "fixture", account: account.uuidString)
         let recovery = MessageRecovery(storage: session)
         let endpoint = try MessageEndpoint(url: #require(URL(string: "https://synthetic.invalid")),
@@ -97,6 +97,7 @@ private actor MutedWire: ClientTransport {
         #expect(!choose(consent, true))
         #expect(!consent.sharesMutedReminders)
         try FileManager.default.removeItem(at: root)
+        try #require(consent.setAIProcessing(true))
         try #require(choose(consent, true))
         let file = store.directory.appendingPathComponent(LioConsentStore.fileName)
         try FileManager.default.removeItem(at: file)
@@ -123,6 +124,10 @@ private actor MutedWire: ClientTransport {
         let file = store.directory.appendingPathComponent(LioConsentStore.fileName)
         try Data(#"{"version":1,"storageAgreedAt":0,"aiProcessing":true,"aiChangedAt":0}"#.utf8).write(to: file)
         let consent = LioConsent(store: store)
+        // RT-01 / EX-02: legacy v1 consent without current disclosure version/region fails closed until re-confirmed.
+        #expect(!consent.aiProcessing && consent.needsAIReconfirmation && !consent.sharesMutedReminders && send().isEmpty)
+        #expect(!choose(consent, true))
+        #expect(consent.setAIProcessing(true))
         #expect(consent.aiProcessing && !consent.sharesMutedReminders && send().isEmpty)
         session.current = false
         #expect(!choose(consent, true))

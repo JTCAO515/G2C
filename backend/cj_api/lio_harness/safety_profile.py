@@ -78,8 +78,9 @@ def profile(text, history=(), entries=()):
 
 
 def for_turn(request, state):
-    """profile() for step 1: the request's text, the stretch's history and the traveler file of the snapshot."""
-    return profile(request.text, state.history, state.traveler.entries)
+    """profile() for step 1: the request's text, the stretch's history and authorized traveler entries (#3653 RT-13)."""
+    from .context import authorized_traveler_entries
+    return profile(request.text, state.history, authorized_traveler_entries(state))
 
 
 def safety_line(prof, *, locale='zh'):

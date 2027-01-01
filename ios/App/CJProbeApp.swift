@@ -27,8 +27,11 @@ struct CJProbeApp: App {
     /// B110-5: start StoreKit 2 Transaction.updates observation at launch so Ask-to-Buy/renewals/revocations are never missed.
     init() {
         LioReminderPresentation.install()
-        Task { @MainActor in
-            LioTripPassStore.shared.startObservingTransactions()
+        // EX-04 / RT-10: only observe StoreKit 2 transactions when the Trip Pass store is enabled in this build.
+        if LioAppStoreReleaseFeature.showsTripPassStore() {
+            Task { @MainActor in
+                LioTripPassStore.shared.startObservingTransactions()
+            }
         }
     }
     #endif

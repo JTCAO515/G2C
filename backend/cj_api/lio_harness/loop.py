@@ -7,8 +7,10 @@ from .failure import diagnose_model_turn, downgrade_reason_for_transition
 from .intents import EDIT_TRIP, TOOL_NAMES
 from .streaming import emit, status_event
 from .switch import tool_enabled
-from .tools import F3_NAMES, KB_NAMES, OPTIONAL_NAMES, TRANSIT_NAMES
+from .tools import F3_NAMES, KB_NAMES, LOCAL_NAMES, OPTIONAL_NAMES, TRANSIT_NAMES
 from .ports import ToolFailed
+
+LOCAL_EXEMPT_TOOL_NAMES = frozenset((*LOCAL_NAMES, EDIT_TRIP))
 
 NOT_FOR_THIS = ('This tool is not used for this kind of question. Answer from the fact cards and results you have, '
                 'and say what you could not confirm.')
@@ -49,7 +51,73 @@ def query_of(call):
         return call.name, call.arguments
 
 
-def gated(call, route, state, *, ran=(), in_step=0, failed=(), query=query_of):
+def _budget_exit_for_ports(ports):
+    """Locate an active RegisteredExit/Native4RegisteredExit on `ports` without importing host modules."""
+    for holder in (getattr(ports, 'tools', None), getattr(ports, 'model', None)):
+        run = getattr(holder, 'run', None)
+        worker = getattr(run, 'worker', None)
+        budget_exit = getattr(worker, 'budget_exit', None)
+        if budget_exit is not None:
+            return budget_exit
+    return getattr(ports, 'budget_exit', None)
+
+
+def supported_tool_names_for_ports(ports):
+    """Return the frozenset of tool names supported by the active exit, or None when unrestricted (#3653 RT-32)."""
+    tools_port = getattr(ports, 'tools', None)
+    direct = getattr(tools_port, 'supported_tool_names', None)
+    if callable(direct):
+        names = direct()
+        return None if names is None else frozenset(names)
+    budget_exit = _budget_exit_for_ports(ports)
+    if budget_exit is not None:
+        exit_fn = getattr(budget_exit, 'supported_tool_names', None)
+        if callable(exit_fn):
+            return frozenset(exit_fn(local_only_names=LOCAL_EXEMPT_TOOL_NAMES))
+    return None
+
+
+def filter_definitions_for_ports(definitions, ports):
+    """Intersect tool definitions against the active exit's real supported capabilities (#3653 RT-32)."""
+    supported = supported_tool_names_for_ports(ports)
+    if supported is None:
+        return tuple(definitions)
+    return tuple(
+        defn for defn in definitions
+        if isinstance(defn, dict) and isinstance(defn.get('function'), dict) and defn['function'].get('name') in supported
+    )
+
+
+def resolve_model_call_budget(ports, *, max_model_calls=None, reserve_memory_calls=None):
+    """Resolve `(total_model_cap, memory_extraction_reserve)` for bounded exits such as Native4 (#3653 RT-32)."""
+    budget_exit = _budget_exit_for_ports(ports)
+    cap = max_model_calls
+    if cap is None:
+        for obj in (getattr(ports, 'model', None), ports):
+            candidate = getattr(obj, 'max_model_calls', None)
+            if type(candidate) is int:
+                cap = candidate
+                break
+    if cap is None and budget_exit is not None:
+        candidate = getattr(budget_exit, 'MODEL_CALL_LIMIT', None)
+        if type(candidate) is int:
+            cap = candidate
+    if cap is None:
+        return None, 0
+    if type(cap) is not int or cap < 0:
+        raise ValueError('max_model_calls must be a non-negative int')
+    if reserve_memory_calls is not None:
+        if type(reserve_memory_calls) is not int or reserve_memory_calls < 0:
+            raise ValueError('reserve_memory_calls must be a non-negative int')
+        mem_reserve = reserve_memory_calls
+    elif budget_exit is not None and type(getattr(budget_exit, 'MEMORY_EXTRACTION_RESERVE', None)) is int:
+        mem_reserve = max(0, int(getattr(budget_exit, 'MEMORY_EXTRACTION_RESERVE')))
+    else:
+        mem_reserve = 1
+    return cap, min(mem_reserve, cap)
+
+
+def gated(call, route, state, *, ran=(), in_step=0, failed=(), query=query_of, supported_tools=None):
     """The error a withheld call returns, or None when the call may run. `ran` holds what the lookups that already ran
     in this turn asked (`query_of`: the name and the arguments in one order), `failed` those of them that failed, and
     `in_step` how many calls this model step made before this one. `query` is the tool port's own normalisation when it
@@ -62,11 +130,17 @@ def gated(call, route, state, *, ran=(), in_step=0, failed=(), query=query_of):
         + (TRANSIT_NAMES if route.intent.key == 'city_transport' else ())
         + (KB_NAMES if route.intent.key in _KB_TOOL_INTENTS else ())
     )
-    listed = tuple(name for name in allowed if name not in optional or tool_enabled(name))
+    listed = tuple(
+        name for name in allowed
+        if (name not in optional or tool_enabled(name))
+        and (supported_tools is None or name in supported_tools)
+    )
     # edit_trip is a tool only of the route that carries it (#2644); on every other turn it is a name there is no tool for.
     offered = call.name == EDIT_TRIP and call.name in route.intent.tools
     if call.name not in TOOL_NAMES and not offered and not (call.name in optional and tool_enabled(call.name)):
         return NO_SUCH_TOOL.format(name=call.name, tools=', '.join(listed) or 'none')
+    if supported_tools is not None and call.name not in supported_tools:
+        return NOT_FOR_THIS
     if call.name not in allowed:
         return NOT_FOR_THIS
     if call.name in _CITY_TOOLS and state.city is None:
@@ -92,12 +166,20 @@ def malformed(call):
 
 
 def run_loop(context, route, ports, request, state, *, effort=None, no_think=False, model_id=None, calls=None, ran=None, failed=None, found=None,
-             evidence_store=None):
+             evidence_store=None, max_model_calls=None, reserve_memory_calls=None):
     """Returns the Draft. `calls` collects one trace record per model call and tool call. `ran` is the list of lookups
     already made in this turn; a retry passes the same list on, so the allowance and the no-repeat rule hold per turn.
     `found` collects what the successful lookups returned, for every attempt of the turn (the checks' evidence).
     Supports both `ToolResult` and `DualFormResult` (full structured evidence enters `evidence_store` and `found`,
-    compact `model_summary` enters model context)."""
+    compact `model_summary` enters model context).
+
+    RT-32 (#3653):
+    - Intersects exposed tools against the active exit's real capabilities (`supported_tool_names_for_ports`),
+      preventing unregistered tool calls from triggering `BudgetUnknown`.
+    - When bounded by a total model+memory call ceiling (e.g. Native4 `NATIVE4_MODEL_CALLS=6`), explicitly
+      reserves `memory_reserve` call(s) for post-turn memory extraction and disables tools on the final
+      remaining step to guarantee final answer synthesis without ever exceeding the ceiling across retries.
+    """
     messages = list(context.messages)
     effort = effort or route.intent.effort
     sources, names, show = [], [], []
@@ -106,10 +188,30 @@ def run_loop(context, route, ports, request, state, *, effort=None, no_think=Fal
     found = [] if found is None else found
     store = EvidenceStore() if evidence_store is None else evidence_store
     query = getattr(ports.tools, 'query', None) or query_of
-    for step in range(route.intent.step_limit):
-        last = step == route.intent.step_limit - 1
+    supported_tools = supported_tool_names_for_ports(ports)
+    effective_tools = filter_definitions_for_ports(context.tools, ports)
+    total_cap, memory_reserve = resolve_model_call_budget(
+        ports, max_model_calls=max_model_calls, reserve_memory_calls=reserve_memory_calls,
+    )
+    budget_capped = False
+    if total_cap is not None:
+        prior_calls = sum(1 for item in (calls or ()) if isinstance(item, dict) and item.get('kind') == 'model')
+        run_model_calls = getattr(getattr(ports.model, 'run', None), 'model_calls', 0)
+        used_model_calls = max(prior_calls, run_model_calls if type(run_model_calls) is int else 0)
+        answer_budget = max(0, total_cap - memory_reserve)
+        remaining_calls = max(0, answer_budget - used_model_calls)
+        if remaining_calls == 0:
+            return Draft('', tuple(sources), 0, 'budget_exhausted', tuple(names),
+                         (), tuple(found), tuple(show), evidence_store=store)
+        effective_step_limit = min(route.intent.step_limit, remaining_calls)
+        budget_capped = effective_step_limit < route.intent.step_limit
+    else:
+        effective_step_limit = route.intent.step_limit
+
+    for step in range(effective_step_limit):
+        last = step == effective_step_limit - 1
         step_no_think = bool(no_think and step < 2)
-        asked = ModelRequest(context.system, context.tools, tuple(messages), effort=effort, allow_tools=not last,
+        asked = ModelRequest(context.system, effective_tools, tuple(messages), effort=effort, allow_tools=not last,
                              step=step, no_think=step_no_think, model_id=model_id)
         turn = ports.model.complete(asked)
         empty_reason = diagnose_model_turn(turn)
@@ -127,6 +229,9 @@ def run_loop(context, route, ports, request, state, *, effort=None, no_think=Fal
                          finish=turn.finish, prompt_tokens=turn.usage.prompt_tokens,
                          completion_tokens=turn.usage.completion_tokens, cache_hit_tokens=turn.usage.cache_hit_tokens,
                          cache_miss_tokens=turn.usage.cache_miss_tokens)
+            if budget_capped:
+                entry['budget_capped'] = True
+                entry['reserved_memory_calls'] = memory_reserve
             if step == 0:
                 prev_model = next((item for item in reversed(calls) if item.get('kind') == 'model'), None)
                 if prev_model is not None:
@@ -151,7 +256,8 @@ def run_loop(context, route, ports, request, state, *, effort=None, no_think=Fal
                          evidence_store=store)
         messages.append(turn.assistant_message())
         for index, call in enumerate(turn.tool_calls):
-            withheld = gated(call, route, state, ran=ran, in_step=index, failed=failed, query=query)
+            withheld = gated(call, route, state, ran=ran, in_step=index, failed=failed, query=query,
+                             supported_tools=supported_tools)
             if withheld is None:
                 withheld = malformed(call)
             if withheld is None:

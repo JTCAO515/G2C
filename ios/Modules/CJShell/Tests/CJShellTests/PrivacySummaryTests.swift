@@ -26,11 +26,39 @@ struct PrivacySummaryTests {
         #expect(ids == ["process", "where", "not", "keep", "choices", "adults"])
         #expect(PrivacySummary.paragraphs(.chinese).map(\.id) == ids)
         let english = everything(.english), chinese = everything(.chinese)
-        for word in ["Apple, Google or your email", "Hong Kong", "Model Studio", "DeepSeek", "AMap", "DiDi", "VariFlight", "system prompt", "18", "admin@go2china.space"] {
+        for word in ["Apple, Google or your email", "Hong Kong", "Model Studio", "Beijing", "AMap", "DiDi", "VariFlight", "system prompt", "18", "admin@go2china.space"] {
             #expect(english.contains(word), "\(word)")
         }
-        for word in ["Apple、Google 或邮箱", "中国香港", "阿里云百炼", "DeepSeek", "高德", "滴滴", "飞常准", "系统弹窗", "18 周岁", "admin@go2china.space"] {
+        for word in ["Apple、Google 或邮箱", "中国香港", "阿里云百炼", "北京", "高德", "滴滴", "飞常准", "系统弹窗", "18 周岁", "admin@go2china.space"] {
             #expect(chinese.contains(word), "\(word)")
+        }
+        for language in ShellLanguage.allCases {
+            let text = everything(language)
+            #expect(!text.localizedStandardContains("DeepSeek"), "\(language.bcp47) still contains DeepSeek")
+            for unexpectedSingapore in ["Singapore", "新加坡", "Singapour", "シンガポール", "Сингапур", "Singapur", "싱가포르"] {
+                #expect(!text.contains(unexpectedSingapore), "\(language.bcp47) default BJ summary leaked \(unexpectedSingapore)")
+            }
+        }
+    }
+
+    @Test func supportsBothSingaporeAndBeijingRegionsInAll8LanguagesWithoutDeepSeek() throws {
+        let singaporeMarkers: [ShellLanguage: String] = [
+            .english: "Singapore", .chinese: "新加坡", .french: "Singapour", .japanese: "シンガポール",
+            .russian: "Сингапур", .spanish: "Singapur", .korean: "싱가포르", .german: "Singapur",
+        ]
+        let beijingMarkers: [ShellLanguage: String] = [
+            .english: "Beijing", .chinese: "北京", .french: "Pékin", .japanese: "北京",
+            .russian: "Пекин", .spanish: "Pekín", .korean: "베이징", .german: "Peking",
+        ]
+        for language in ShellLanguage.allCases {
+            let sgWhere = try #require(PrivacySummary.paragraphs(language, aiRegion: .singaporeInternational).first { $0.id == "where" }?.text)
+            let bjWhere = try #require(PrivacySummary.paragraphs(language, aiRegion: .beijing).first { $0.id == "where" }?.text)
+            #expect(!sgWhere.localizedStandardContains("DeepSeek"))
+            #expect(!bjWhere.localizedStandardContains("DeepSeek"))
+            #expect(sgWhere.contains(singaporeMarkers[language]!))
+            #expect(!sgWhere.contains(beijingMarkers[language]!))
+            #expect(bjWhere.contains(beijingMarkers[language]!))
+            #expect(!bjWhere.contains(singaporeMarkers[language]!))
         }
     }
 

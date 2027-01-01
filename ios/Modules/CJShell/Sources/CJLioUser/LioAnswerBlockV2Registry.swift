@@ -121,6 +121,49 @@ struct LioPlaceThumbAssetRegistry: Sendable {
     }
 }
 
+// MARK: - Full Bundled Place Lookup Registry (RT-16: Decoupled from 474-Thumb Table)
+
+/// Full offline index of all bundled `LioPlaces.v1.json` entries (including places without thumbnails)
+/// keyed by `place.id` and canonical UUIDv5 `place_ref`. Decouples coordinate and place-metadata lookup
+/// from `LioPlaceThumbAssetRegistry` so thumbnail-less places with verified coordinates still resolve
+/// cleanly instead of missing coordinates on navigation (RT-16).
+struct LioPlaceLookupRegistry: Sendable {
+    static let bundled = LioPlaceLookupRegistry(places: LioBundledPlaces.places)
+
+    let places: [LioPlace]
+    private let byPlaceID: [String: LioPlace]
+    private let byPlaceRef: [String: LioPlace]
+
+    init(places: [LioPlace]) {
+        var list: [LioPlace] = []
+        var placeIDMap: [String: LioPlace] = [:]
+        var placeRefMap: [String: LioPlace] = [:]
+        list.reserveCapacity(places.count)
+
+        for place in places {
+            guard placeIDMap[place.id] == nil else { continue }
+            let pRef = LioV4AnswerBlockV2Identity.placeRef(forPlaceID: place.id)
+            list.append(place)
+            placeIDMap[place.id] = place
+            placeRefMap[pRef] = place
+        }
+
+        self.places = list
+        self.byPlaceID = placeIDMap
+        self.byPlaceRef = placeRefMap
+    }
+
+    var count: Int { places.count }
+
+    func place(forPlaceID placeID: String) -> LioPlace? {
+        byPlaceID[placeID]
+    }
+
+    func place(forPlaceRef placeRef: String) -> LioPlace? {
+        byPlaceRef[placeRef]
+    }
+}
+
 // MARK: - 22-Tool Authorization Matrix & Fail-Closed Router
 
 /// Routes `AnswerBlock.v2` `tool_action_strip` chips strictly across the 22 registered tools in
@@ -755,15 +798,17 @@ enum LioAnswerBlockV2ActionResolver {
     }
 
     /// 1. `.navigate` -> `.taxi` route carrying full coordinates (`lat`, `lng`, `destination`, `destinationEN`, `address`)
-    /// so `LioTaxiPlace(route:)` succeeds instead of falling back to the user's hotel.
+    /// resolved from the full `LioPlaceLookupRegistry` (decoupled from the 474-thumbnail table, RT-16).
+    /// When coordinates are unavailable, still passes explicit `destination` so `LioToolRegistry` enters address
+    /// confirmation instead of silently falling back to the user's saved hotel.
     static func taxiRoute(
         for place: LioV4AnswerBlockV2Place,
         authorized: Set<LioV4AnswerBlockV2Tool>,
-        registry: LioPlaceThumbAssetRegistry = .bundled
+        placeRegistry: LioPlaceLookupRegistry = .bundled
     ) -> LioRoute? {
         guard authorized.contains(.taxi) else { return nil }
         var params: [String: String] = ["destination": place.name]
-        if let matched = registry.entry(forPlaceRef: place.placeRef)?.place {
+        if let matched = placeRegistry.place(forPlaceRef: place.placeRef) {
             params["destination"] = matched.nameZH
             if !matched.nameEN.isEmpty { params["destinationEN"] = matched.nameEN }
             if let addr = matched.addressZH, !addr.isEmpty { params["address"] = addr }
@@ -783,11 +828,11 @@ enum LioAnswerBlockV2ActionResolver {
     static func picksRoute(
         for place: LioV4AnswerBlockV2Place,
         authorized: Set<LioV4AnswerBlockV2Tool>,
-        registry: LioPlaceThumbAssetRegistry = .bundled
+        placeRegistry: LioPlaceLookupRegistry = .bundled
     ) -> LioRoute? {
         guard authorized.contains(.picks) else { return nil }
         var params: [String: String] = [:]
-        if let matched = registry.entry(forPlaceRef: place.placeRef)?.place {
+        if let matched = placeRegistry.place(forPlaceRef: place.placeRef) {
             if let city = matched.city, !city.isEmpty { params["city"] = city }
             switch matched.category {
             case .hotel: params["category"] = "hotels"
@@ -824,15 +869,16 @@ enum LioAnswerBlockV2ActionResolver {
     }
 
     /// 4. `commerce_action_card` -> real partner destination.
-    /// Critically: `.connectivity` opens the native eSIM store (NEVER `.localSupport` emergency hotlines!),
-    /// and `.localService` routes to `.eatPlay`/`.picks` (NEVER `.localSupport`!).
+    /// Critically: `.connectivity` opens the native eSIM store ONLY when `showsESIM` is true (EX-04 gate,
+    /// NEVER `.localSupport` emergency hotlines!), and `.localService` routes to `.eatPlay`/`.picks` (NEVER `.localSupport`!).
     static func partnerDestination(
         for card: LioV4AnswerBlockV2CommerceActionCardBlock,
-        authorized: Set<LioV4AnswerBlockV2Tool>
+        authorized: Set<LioV4AnswerBlockV2Tool>,
+        showsESIM: Bool = LioAppStoreReleaseFeature.showsESIMToolkitEntry()
     ) -> PartnerDestination {
         switch card.category {
         case .connectivity:
-            return .openESIMStore
+            return showsESIM ? .openESIMStore : .unavailable
         case .hotel:
             if let route = LioAnswerBlockV2ToolRouter.route(
                 for: .init(tool: .hotels, parametersRef: nil),
@@ -868,20 +914,20 @@ enum LioAnswerBlockV2ActionResolver {
         forLabel label: String,
         slot: LioV4AnswerBlockV2Slot,
         in batch: LioV4AnswerBlockV2Batch,
-        registry: LioPlaceThumbAssetRegistry = .bundled
+        placeRegistry: LioPlaceLookupRegistry = .bundled
     ) -> LioPlace? {
         for block in batch.blocks {
             switch block {
             case .placeCard(let card):
                 if card.place.slot.itemRef == slot.itemRef || card.place.slot == slot,
-                   let entry = registry.entry(forPlaceRef: card.place.placeRef) {
-                    return entry.place
+                   let place = placeRegistry.place(forPlaceRef: card.place.placeRef) {
+                    return place
                 }
             case .placeCarousel(let carousel):
                 for place in carousel.places {
                     if place.slot.itemRef == slot.itemRef || place.slot == slot,
-                       let entry = registry.entry(forPlaceRef: place.placeRef) {
-                        return entry.place
+                       let matched = placeRegistry.place(forPlaceRef: place.placeRef) {
+                        return matched
                     }
                 }
             default:
@@ -890,9 +936,9 @@ enum LioAnswerBlockV2ActionResolver {
         }
         let cleanLabel = label.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleanLabel.isEmpty else { return nil }
-        return registry.entries.first(where: {
-            $0.place.nameZH == cleanLabel || $0.place.nameEN.caseInsensitiveCompare(cleanLabel) == .orderedSame
-        })?.place
+        return placeRegistry.places.first(where: {
+            $0.nameZH == cleanLabel || $0.nameEN.caseInsensitiveCompare(cleanLabel) == .orderedSame
+        })
     }
 
     /// 6. Builds a localized concrete stop-proposal prompt for `.proposeStop`.
@@ -910,19 +956,173 @@ enum LioAnswerBlockV2ActionResolver {
         )
     }
 
-    /// 7. Matches a `verified_link_card` (`.source`) against server-verified `turn.sources` URLs.
+    private static let blockedSourceHostSuffixes: [String] = [
+        ".localhost", ".local", ".internal", ".localdomain", ".lan",
+        ".home.arpa", ".corp", ".invalid", ".example", ".test",
+    ]
+
+    private static let blockedSourceExactOrParentDomains: Set<String> = [
+        "localhost", "example.com", "example.org", "example.net",
+        "bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd",
+        "buff.ly", "rb.gy", "shorturl.at", "dwz.cn", "url.cn", "suo.im", "t.cn",
+    ]
+
+    private static func isIPv4Literal(_ host: String) -> Bool {
+        let parts = host.split(separator: ".", omittingEmptySubsequences: false)
+        guard parts.count == 4 else { return false }
+        return parts.allSatisfy { part in
+            guard !part.isEmpty, part.count <= 3, part.allSatisfy(\.isASCII), part.allSatisfy(\.isNumber),
+                  let octet = Int(part) else {
+                return false
+            }
+            return octet >= 0 && octet <= 255
+        }
+    }
+
+    /// Host safety guard for same-turn server-authorized source citations (RT-15):
+    /// allows standard official domains (`.gov.cn`/`.gov.hk`/`.gov.mo`/`.edu.cn`/etc. and server-signed
+    /// same-turn official source domains like `www.hongkongairport.com`, `www.mtr.com.hk`, `www.pumch.cn`)
+    /// while rejecting reserved/test/internal hosts, raw IP literals, malformed labels, and link shorteners.
+    static func isPermittedVerifiedSourceHost(_ rawHost: String) -> Bool {
+        let trimmed = rawHost.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return false }
+        var components = URLComponents()
+        components.scheme = "https"
+        components.host = trimmed
+        guard let asciiHost = components.url?.host?.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ".")),
+              !asciiHost.isEmpty,
+              asciiHost.utf8.allSatisfy({ $0 < 128 }),
+              !asciiHost.contains(":"),
+              !isIPv4Literal(asciiHost) else {
+            return false
+        }
+        let labels = asciiHost.split(separator: ".", omittingEmptySubsequences: false)
+        guard labels.count >= 2 else { return false }
+        for label in labels {
+            guard !label.isEmpty, !label.hasPrefix("-"), !label.hasSuffix("-"),
+                  label.allSatisfy({ ($0 >= "a" && $0 <= "z") || ($0 >= "0" && $0 <= "9") || $0 == "-" }) else {
+                return false
+            }
+        }
+        for suffix in blockedSourceHostSuffixes {
+            if asciiHost.hasSuffix(suffix) { return false }
+        }
+        for blocked in blockedSourceExactOrParentDomains {
+            if asciiHost == blocked || asciiHost.hasSuffix("." + blocked) {
+                return false
+            }
+        }
+        return true
+    }
+
+    /// 7. Strictly resolves a `verified_link_card` (`.source`) by exact `targetRef` / `sourceID` match
+    /// against same-turn authorized `turnSources` + HTTPS / host safety validation (RT-15).
+    /// NEVER falls back to `turnSources.first` or fuzzy title matching; returns `nil` on miss or ambiguity.
     static func verifiedSourceURL(
         for card: LioV4AnswerBlockV2VerifiedLinkCardBlock,
         turnSources: [LioSource]
     ) -> URL? {
-        let label = card.label.trimmingCharacters(in: .whitespacesAndNewlines)
-        if let exact = turnSources.first(where: {
-            $0.title.localizedCaseInsensitiveContains(label) || label.localizedCaseInsensitiveContains($0.title)
-        }), let url = exact.url, LioExternalLinkGate.isAllowedMarkdownLink(url, allowedSourceURLs: nil) {
-            return url
+        guard card.linkScope == .source else { return nil }
+        let targetKey = card.targetRef.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !targetKey.isEmpty else { return nil }
+
+        let matchedSources = turnSources.filter { source in
+            let candidates = [source.targetRef, source.sourceID, source.id]
+                .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+                .filter { !$0.isEmpty }
+            return candidates.contains(targetKey)
         }
-        return turnSources.compactMap(\.url).first { url in
-            LioExternalLinkGate.isAllowedMarkdownLink(url, allowedSourceURLs: nil)
+        guard !matchedSources.isEmpty else { return nil }
+
+        var resolvedURLs: [URL] = []
+        var normalizedSet = Set<String>()
+        for source in matchedSources {
+            guard let url = source.url,
+                  let normalized = LioExternalLinkGate.normalizedURLString(url),
+                  let host = LioExternalLinkGate.normalizedHost(url),
+                  isPermittedVerifiedSourceHost(host) else {
+                continue
+            }
+            if normalizedSet.insert(normalized).inserted {
+                resolvedURLs.append(url)
+            }
+        }
+        // Fail closed when zero valid official HTTPS URLs match or when conflicting URLs share the same ref.
+        guard resolvedURLs.count == 1 else { return nil }
+        return resolvedURLs[0]
+    }
+
+    /// RT-15: hides/disables `.verifiedLinkCard(linkScope == .source)` blocks whose exact `targetRef`
+    /// cannot resolve to a verified same-turn official HTTPS URL, preventing dead or hijacked jump buttons.
+    static func filteringUnresolvedSourceCards(
+        in batch: LioV4AnswerBlockV2Batch,
+        turnSources: [LioSource]
+    ) -> LioV4AnswerBlockV2Batch {
+        let filtered = batch.blocks.filter { block in
+            guard case .verifiedLinkCard(let card) = block, card.linkScope == .source else {
+                return true
+            }
+            return verifiedSourceURL(for: card, turnSources: turnSources) != nil
+        }
+        guard filtered.count != batch.blocks.count else { return batch }
+        let finalBlocks: [LioV4AnswerBlockV2Block]
+        if filtered.isEmpty {
+            // Preserve a non-interactive prose citation label if every block was an unresolved source card.
+            finalBlocks = batch.blocks.compactMap { block in
+                guard case .verifiedLinkCard(let card) = block else { return block }
+                return .prose(LioV4AnswerBlockV2ProseBlock(
+                    blockId: card.blockId,
+                    runs: [.text(card.label)]
+                ))
+            }
+        } else {
+            finalBlocks = filtered
+        }
+        return LioV4AnswerBlockV2Batch(
+            schema: batch.schema,
+            batchId: batch.batchId,
+            viewRef: batch.viewRef,
+            revision: batch.revision,
+            risk: batch.risk,
+            release: batch.release,
+            blocks: finalBlocks,
+            projectionId: batch.projectionId,
+            authorityRef: batch.authorityRef
+        )
+    }
+}
+
+// MARK: - RT-17 / EX-04: AnswerBlock.v2 + Legacy ShowCard Coexistence Filter
+
+/// Deduplicates legacy `cards.1` catalog cards against an `AnswerBlock.v2` batch so safety-critical and
+/// action cards (`driver`, `allergy_offer`, `ask`, `local_help`, `steps`, `save_phrase_hint`, `shop_assist`)
+/// NEVER disappear when `answerBlockV2` is rendered alongside `turn.showCards` (RT-17 / EX-04).
+enum LioAnswerBlockV2ShowCardCoexistence {
+    static func coexistingShowCards(
+        from showCards: [LioCatalogCard],
+        with batch: LioV4AnswerBlockV2Batch
+    ) -> [LioCatalogCard] {
+        let renderable = LioCatalogCard.renderableCards(showCards)
+        guard !renderable.isEmpty else { return [] }
+        let hasV2VerifiedLinks = batch.blocks.contains { block in
+            if case .verifiedLinkCard = block { return true }
+            return false
+        }
+        let hasV2Places = batch.blocks.contains { block in
+            switch block {
+            case .placeCard, .placeCarousel: return true
+            default: return false
+            }
+        }
+        return renderable.filter { card in
+            switch card {
+            case .driver, .allergyOffer, .ask, .localHelp, .steps, .savePhraseHint, .shopAssist:
+                return true
+            case .source:
+                return !hasV2VerifiedLinks
+            case .pickChoice:
+                return !hasV2Places
+            }
         }
     }
 }

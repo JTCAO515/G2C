@@ -1033,15 +1033,42 @@ class RealTools:
             if overridden is None:
                 raise BudgetUnknown('tiered model override requires allowlisted dashscope model')
             answering = overridden
-        # Apply 28KB UTF-8 history trimming only to multi-turn conversational inputs on 32KB-bounded
-        # suppliers, preserving existing 32KB contracts for single-message/structured calls
-        # (memory.lio_extract.1, model.lio_intake.9, model.draft, exploration, tasks, discussion_preview).
+        # RT-31: Dynamic same-source `canonical(body)` wire-budget trimming for multi-turn conversational
+        # inputs on 32KB-bounded suppliers. Deducts exact system prompt + all active tool definitions +
+        # fixed JSON framing bytes before trimming oldest history turns atomically, guaranteeing
+        # `len(canonical(body)) <= answering.input_bound` (32,768 B) while preserving single-message
+        # structured contracts (memory.lio_extract.1, model.lio_intake.9, model.draft, exploration, tasks,
+        # discussion_preview).
         is_structured_single=(grouped or national_intake or exploration or tasks
                               or release_after_send or discussion_preview or len(messages)<=1)
         if answering.input_bound<=32768 and isinstance(messages,(list,tuple)) and not is_structured_single:
             from . import external_guard
+            from cj_agent.provider import canonical_m4_body_bytes
+            target_provider=(
+                self.services.model.answer
+                if (self.services.model.answer is not None and native_turn
+                    and turn_profile==M4_NATIVE_TURN_BUFFERED and model_override is None)
+                else self.services.model
+            )
+            wire_kwargs=dict(
+                supplier=answering,
+                max_output_tokens=target_provider.config.max_output_tokens,
+                tools=selected_tools,
+                native_turn_profile=turn_profile if native_turn else None,
+                final_answer=final_answer,
+                lio_answer=bool(native_turn and argument.lio_answer),
+                lio_locale=argument.lio_locale if native_turn else None,
+            )
+            fixed_bytes=canonical_m4_body_bytes([],system,**wire_kwargs)
+            max_messages_bytes=answering.input_bound-fixed_bytes
+            if max_messages_bytes<=0:
+                raise ProviderFailed('bounded M4 model input required')
             try:
-                trimmed=external_guard.trim_messages_utf8(messages,max_bytes=28672)
+                trimmed=external_guard.trim_messages_utf8(
+                    messages,
+                    max_bytes=answering.input_bound,
+                    measure_bytes=lambda items: canonical_m4_body_bytes(items,system,**wire_kwargs),
+                )
             except ValueError:
                 raise ProviderFailed('bounded M4 model input required') from None
             if len(trimmed)!=len(messages):

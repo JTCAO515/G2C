@@ -559,19 +559,15 @@ class HostAndRoutesTest(unittest.TestCase):
                     'cj_api.lio_memory_prose.render_memory_prose',
                     side_effect=AssertionError('render_memory_prose must not run'),
                 ):
+                    res_blocked = turn.handle_turn(
+                        req_fr,
+                        ports(['Try dumplings.'], state=TurnState(memory=mem_state, memory_items=(item,))),
+                    )
+                    self.assertNotIn('slow mornings', str(res_blocked.trace.get('sections', ())))
                     if mem_state == 'unavailable':
-                        # MEMORY_LINES lacks 'unavailable'; verify it fails closed there without rendering prose.
-                        with self.assertRaises(KeyError):
-                            turn.handle_turn(
-                                req_fr,
-                                ports(['Try dumplings.'], state=TurnState(memory=mem_state, memory_items=(item,))),
-                            )
-                    else:
-                        res_blocked = turn.handle_turn(
-                            req_fr,
-                            ports(['Try dumplings.'], state=TurnState(memory=mem_state, memory_items=(item,))),
-                        )
-                        self.assertNotIn('slow mornings', str(res_blocked.trace.get('sections', ())))
+                        # RT-13 P1-4: unknown memory state fails closed via MEMORY_LINES['withheld'] (no KeyError).
+                        from cj_api.lio_harness.context import MEMORY_LINES
+                        self.assertIn(MEMORY_LINES['withheld'], res_blocked.trace['sections'][-1]['text'])
 
             # Inactive, unconfirmed, inferred, and sensitive items must never leak into prose sections.
             excluded_items = (

@@ -17,6 +17,23 @@ struct LioSource: Identifiable, Equatable, Sendable {
     let id: String
     let title: String
     let url: URL?
+    /// RT-15: exact citation target reference / source identifier for `AnswerBlock.v2` `verified_link_card` matching.
+    let targetRef: String?
+    let sourceID: String?
+
+    init(
+        id: String,
+        title: String,
+        url: URL?,
+        targetRef: String? = nil,
+        sourceID: String? = nil
+    ) {
+        self.id = id
+        self.title = title
+        self.url = url
+        self.targetRef = targetRef
+        self.sourceID = sourceID
+    }
 }
 
 enum LioActivity: Equatable, Sendable {

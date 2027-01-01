@@ -262,6 +262,89 @@ struct LioTimelineWireTests {
         #expect(page.messages[0].layout == nil && page.messages[0].followups.isEmpty)
     }
 
+    // MARK: RT-22 8-language wire protocol & historical pending byte compatibility
+
+    @Test func rt22_all8LocalesEncodeWireCodesAndHistoricalPendingBytesDecodeUnchanged() throws {
+        let expectedCodes = ["en", "zh", "fr", "ja", "ru", "es", "ko", "de"]
+        #expect(LioTimelineWire.Locale.allCases.map(\.rawValue) == expectedCodes)
+
+        for locale in LioTimelineWire.Locale.allCases {
+            let v2 = try LioTimelineWire.Send(
+                messageID: "m-\(locale.rawValue)",
+                text: "12306?",
+                locale: locale,
+                destination: .newChat,
+                version: .v2
+            )
+            let obj = try #require(JSONSerialization.jsonObject(with: v2.originalUTF8) as? [String: Any])
+            #expect(obj["locale"] as? String == locale.rawValue)
+
+            // Round-trip through recordedFirst preserves exact pending bytes.
+            let recorded = try #require(try LioTimelineWire.Send.recordedFirst(v2.originalUTF8, messageID: "m-\(locale.rawValue)"))
+            #expect(recorded.original.originalUTF8 == v2.originalUTF8)
+            #expect(recorded.title == "12306?")
+        }
+
+        // Historical pre-RT-22 pending JSON bytes ("zh" / "en") remain byte-for-byte compatible.
+        let legacyPending = Data(#"{"locale":"zh","message_id":"legacy-1","new_conversation":true,"text":"故宫怎么预约","version":"LIO-message.2"}"#.utf8)
+        let decodedLegacy = try #require(try LioTimelineWire.Send.recordedFirst(legacyPending, messageID: "legacy-1"))
+        #expect(decodedLegacy.original.originalUTF8 == legacyPending)
+        #expect(decodedLegacy.title == "故宫怎么预约")
+    }
+
+    // MARK: RT-15 citation target_ref/source_id & RT-17 show cards on AnswerBlock.v2
+
+    @Test func rt15AndRT17_timelineDecodesCitationTargetRefAndShowCardsAlongsideAnswerBlockV2() throws {
+        let batchJSON = """
+        {
+          "schema":"AnswerBlock.v2",
+          "batch_id":"00000000-0000-0000-0000-000000000001",
+          "view_ref":"00000000-0000-0000-0000-000000000002",
+          "revision":1,
+          "risk":"R3",
+          "release":"verified_batch",
+          "blocks":[
+            {"kind":"prose","block_id":"00000000-0000-0000-0000-000000000010","runs":[{"type":"text","text":"请出示司机卡。"}]}
+          ],
+          "projection_id":"00000000-0000-0000-0000-000000000500",
+          "authority_ref":"00000000-0000-0000-0000-000000000501"
+        }
+        """
+        let pageJSON = """
+        {
+          "version":"LIO-timeline.2",
+          "conversation_id":"\(conversation)",
+          "next_before":null,
+          "messages":[{
+            "message_id":"m-rt15-17",
+            "text":"去故宫",
+            "answer":"",
+            "status":"completed",
+            "sources":[
+              {"title":"Palace Museum","url":"https://www.dpm.org.cn/","observed_at":"2027-01-01","target_ref":"00000000-0000-0000-0000-000000000123","source_id":"kb-src-1"}
+            ],
+            "rich":{
+              "version":"AnswerBlock.v2",
+              "answer_block_v2":\(batchJSON),
+              "show":{
+                "version":"cards.1",
+                "cards":[
+                  {"kind":"driver","destination_zh":"故宫博物院","address_zh":"景山前街4号"}
+                ]
+              }
+            }
+          }]
+        }
+        """
+        let decoded = try LioTimelineWire.decodePage(Data(pageJSON.utf8), for: conversation, version: .v2)
+        let msg = try #require(decoded.messages.first)
+        #expect(msg.sources.count == 1)
+        #expect(msg.sources[0].targetRef == "00000000-0000-0000-0000-000000000123")
+        #expect(msg.sources[0].sourceID == "kb-src-1")
+        #expect(msg.rich?.answerBlockV2 != nil)
+        #expect(msg.rich?.show.count == 1)
+    }
+
     private func page(_ rows: String) -> Data {
         Data("""
             {"version":"LIO-timeline.1","conversation_id":"\(conversation)","messages":[\(rows)],"next_before":null}
