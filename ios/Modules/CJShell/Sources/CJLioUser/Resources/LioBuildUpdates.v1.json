@@ -1,7 +1,106 @@
 {
   "schema": 1,
-  "currentBuild": 110,
+  "currentBuild": 111,
   "releases": [
+    {
+      "build": 111,
+      "previousBuild": 110,
+      "sections": [
+        {
+          "id": "changes",
+          "title": {
+            "en": "New and improved",
+            "zh": "本版新增和修改"
+          },
+          "items": {
+            "zh": [
+              "111（内部测试组）黄金 20 城真 8 语离线 GPS 语音导览全量上线：Tools 工具箱新增直达入口，支持锁屏与灵动岛播放控制。",
+              "合规与 8 语升级：新增 8 语北京百炼（Alibaba Cloud DashScope）透明显式 Opt-In 同意页（无旧第三方 AI 供应商字样），补齐完整 8 语线协议（含德语 de）。",
+              "核心体验修复：问答卡片精确匹配 42 家官方独家景点卡片、精确来源解链、无图地点准确导航，并支持安全提示与司机卡同屏共存。",
+              "Call Lio 升级真双向 AEC 音轨与 5 类视觉卡（待香港实时语音联调签收后开放实测），语音时长钱包同步永不过期文案；TestFlight 保持 90/91 客户端开关全开，仅支持 iPhone（TARGETED_DEVICE_FAMILY = 1）。"
+            ],
+            "en": [
+              "111 (internal testing group) ships Golden 20-city true 8-lang offline GPS Audio Guides with a direct Tools entry and Lock Screen playback controls.",
+              "Adds an 8-lang transparent explicit Opt-In consent sheet for Alibaba Cloud DashScope (Beijing, no legacy third-party AI vendor copy) and completes full 8-lang wire parity including German (de).",
+              "Fixes answer cards precision matching for all 42 official-exclusive venues, exact source deep links, imageless place navigation, and side-by-side safety + driver cards.",
+              "Upgrades Call Lio to full-duplex AEC audio with 5 visual card types (pending HK live-voice sign-off before live testing) and aligns never-expiring voice wallet copy; keeps 90/91 TestFlight flags on; iPhone-only (TARGETED_DEVICE_FAMILY = 1)."
+            ]
+          }
+        },
+        {
+          "id": "comparison",
+          "title": {
+            "en": "Changes since the previous build",
+            "zh": "与上一版的区别"
+          },
+          "items": {
+            "zh": [
+              "较 110 离线 GPS 语音导览由 15 城扩至黄金 20 城并在 Tools 页显式露出，补齐 8 语北京百炼 Opt-In 同意页、问答卡片精确投卡与来源解链、以及 Call Lio 真双向 AEC 音轨与 5 类视觉卡。",
+              "TestFlight 保持 90/91 客户端开关、商业化预览与 Trip Pass 全开，App Store v1.0 独立配置零改动；服务端真实扣款（CJ_COMMERCE_*）保持关闭。"
+            ],
+            "en": [
+              "Expands offline GPS Audio Guides from 15 to Golden 20 cities with a Tools entry, adds the 8-lang DashScope Beijing Opt-In consent sheet, fixes 42-venue answer cards & source links, and upgrades Call Lio to full-duplex AEC + 5 card types.",
+              "TestFlight keeps 90/91 flags, commerce previews & Trip Pass on with App Store v1.0 untouched; CJ_COMMERCE_* stays off."
+            ]
+          }
+        },
+        {
+          "id": "testing",
+          "title": {
+            "en": "Suggested checks",
+            "zh": "建议怎么测"
+          },
+          "items": {
+            "zh": [
+              "在 Tools 工具箱进入黄金 20 城离线 GPS 语音导览，测试多语播放、锁屏控制与断网离线续播。",
+              "首次提问或切 8 语（含德语 de）核验北京百炼透明显式 Opt-In 同意页，确认拒绝可撤回、同意后正常作答且全程无旧第三方 AI 供应商字样。",
+              "检索故宫/九寨沟等官方独家景点及无图地点，验证问答卡片精确投卡、来源链接跳转、导航与安全/司机卡共存。",
+              "在「我的 → Trip Pass」核对语音时长包永不过期文案与商业化预览无真实扣款（Call Lio 云端实时通话待香港联调签收后开放实测）。"
+            ],
+            "en": [
+              "Open Golden 20-city offline GPS Audio Guides from Tools and verify multilingual playback, Lock Screen controls, and offline resume.",
+              "Switch across all 8 languages (including German de) to verify the transparent DashScope Beijing Opt-In consent sheet (decline/accept flows, no legacy third-party AI vendor copy).",
+              "Ask about official-exclusive venues and imageless places to verify structured answer cards, exact source links, navigation, and safety + driver card coexistence.",
+              "Check never-expiring voice pack copy and zero-charge commerce previews in Me → Trip Pass (Call Lio cloud live voice opens after HK live-voice sign-off)."
+            ]
+          }
+        },
+        {
+          "id": "known",
+          "title": {
+            "en": "Known issues and checks to avoid",
+            "zh": "已知问题和暂不测试内容"
+          },
+          "items": {
+            "zh": [
+              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码、银行卡号或个人住址。",
+              "Call Lio 实时语音云端通道待香港实时语音联调签收后开放实测（未放量前走端侧降级）；商业化预览与语音时长包均为测试环境，无真实扣款。"
+            ],
+            "en": [
+              "Internal group only, not to external testers. Use test details and never enter real IDs, card numbers, or home addresses.",
+              "Call Lio cloud live-voice leg opens for live testing after HK live-voice sign-off (falls back on-device until enabled); commerce previews and voice packs operate in TestFlight test mode with zero real charges."
+            ]
+          }
+        },
+        {
+          "id": "service",
+          "title": {
+            "en": "Online service changes",
+            "zh": "在线服务变化"
+          },
+          "items": {
+            "zh": [
+              "香港内测服务同步上线 42 家官方独家景点精确校验、8 语线协议（含德语 de）与语音钱包永不过期规则，主模型保持阿里云北京百炼（DashScope）。",
+              "Call Lio 实时语音与 5 类视觉卡控制面已就绪，待香港实时语音联调签收后按内测灰度开放；全程无真实扣款，103 远程通道不对 111 开放。"
+            ],
+            "en": [
+              "HK beta enables 42 official-exclusive venue precision checks, full 8-lang wire parity (including German de), and never-expiring voice wallet rules on Alibaba Cloud DashScope (Beijing).",
+              "Call Lio realtime voice and 5-card control plane are ready and will open for internal beta after HK live-voice sign-off; no real charges, and build 103 remote channel is inactive in 111."
+            ]
+          }
+        }
+      ]
+    },
     {
       "build": 110,
       "previousBuild": 109,
@@ -96,105 +195,6 @@
             "en": [
               "HK beta routes primary AI traffic to Alibaba Cloud DashScope Qwen with 125-city 3,438 places, 4,676 domains & Ko/Ru BM25F index (90.6% Recall@5).",
               "Online support for Call Lio realtime voice, voice minute packs, Proactive 2.0, and Live Pulse is ready and rolls out in stages for internal beta with no real charges; build 103 remote channel is inactive in 110."
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "build": 109,
-      "previousBuild": 108,
-      "sections": [
-        {
-          "id": "changes",
-          "title": {
-            "en": "New and improved",
-            "zh": "本版新增和修改"
-          },
-          "items": {
-            "zh": [
-              "109（内部测试组）解锁全端 8 语（新增德语 de-DE），上线 v4 焦点栏、AnswerBlock v2、Trip Plan E 与纯中文 ShowCard 离线应急卡。",
-              "新增 Trip Pass 商店与 3.1.3(e) 实体立减券预览；88/88 客户端与商业化预览开关全开（含 G2C_COMMERCE_PREVIEW_MODE_ENABLED、G2C_TRIP_PASS_STORE_ENABLED，服务端真实扣款关闭）。",
-              "新增 China Ready 行前 T-72h 生存包（1.8s 离线熔断、3C/12306/¥200 快查与分享码）与互动灵动岛 2.0（AppIntents、控制中心与锁屏交互）。",
-              "新增 China Sim 5 分钟旅华沙盒与 Sourcing Pro 采办工作台（广交会/义乌/深圳场景包）；仅支持 iPhone（TARGETED_DEVICE_FAMILY = 1）。"
-            ],
-            "en": [
-              "109 (internal testing group) unlocks full 8-language parity (adding German de-DE), plus the v4 Focus Bar, AnswerBlock v2, Trip Plan E, and pure-Chinese ShowCard & offline emergency card.",
-              "Adds Trip Pass store and 3.1.3(e) physical discount coupon previews while keeping all 88/88 client and commerce preview flags on (including G2C_COMMERCE_PREVIEW_MODE_ENABLED and G2C_TRIP_PASS_STORE_ENABLED; server charge switches stay off).",
-              "Adds China Ready T-72h survival kit (1.8s offline breaker, 3C/12306/¥200 checks & share QR) and Interactive Live Activity 2.0 (AppIntents, Control Center & Lock Screen controls).",
-              "Adds China Sim (5-minute China survival sandbox) and Sourcing Pro workspace (Canton Fair/Yiwu/Shenzhen packs); iPhone-only (TARGETED_DEVICE_FAMILY = 1)."
-            ]
-          }
-        },
-        {
-          "id": "comparison",
-          "title": {
-            "en": "Changes since the previous build",
-            "zh": "与上一版的区别"
-          },
-          "items": {
-            "zh": [
-              "较 108 增至 88/88 开关全开（新增 G2C_TRIP_PASS_STORE_ENABLED），集成 8 语德语、v4 焦点/行程架构、China Ready T-72h、互动灵动岛 2.0、China Sim 与 Sourcing Pro。",
-              "TestFlight 保持商业化预览与 Trip Pass 全开，不影响 App Store v1.0 独立配置；服务端真实扣款开关（CJ_COMMERCE_*）继续关闭。"
-            ],
-            "en": [
-              "Expands from 108 to 88/88 flags on (adding G2C_TRIP_PASS_STORE_ENABLED), integrating 8-lang German, v4 focus/trip stack, China Ready T-72h, Interactive Live Activity 2.0, China Sim, and Sourcing Pro.",
-              "TestFlight keeps commerce previews and Trip Pass on without affecting App Store v1.0 config; server charge switches (CJ_COMMERCE_*) stay off."
-            ]
-          }
-        },
-        {
-          "id": "testing",
-          "title": {
-            "en": "Suggested checks",
-            "zh": "建议怎么测"
-          },
-          "items": {
-            "zh": [
-              "在「我的 → 语言」切德语（de-DE）及其他 7 语，确认 Ask Lio、Trip Plan E 与 474 景点无英文漏译，ShowCard 保持纯中文。",
-              "在工具箱试玩 China Ready T-72h（3C/12306/¥200）、China Sim 5 分钟沙盒与 Sourcing Pro，检查深浅色与 AX5 大字号。",
-              "打开 Trip Pass 与实体立减券、eSIM、酒店 L2、旅行卡包预览，确认无真实扣款。",
-              "在有行程的真机测互动灵动岛 2.0、锁屏按钮与控制中心入口，确认登出后立即清除。"
-            ],
-            "en": [
-              "Switch to German (de-DE) and the other 7 languages in Me → Language; verify Ask Lio, Trip Plan E, and 474 places stay localized while ShowCards stay pure Chinese.",
-              "Try China Ready T-72h (3C/12306/¥200), China Sim 5-min sandbox, and Sourcing Pro in Toolkit across Light/Dark and AX5 text.",
-              "Open Trip Pass and commerce previews (coupons, eSIM, Hotel L2, Travel Wallet) to verify preview banners and zero charges.",
-              "Test Interactive Live Activity 2.0, Lock Screen controls, and Control Center shortcuts on an active trip, and confirm sign-out clears them."
-            ]
-          }
-        },
-        {
-          "id": "known",
-          "title": {
-            "en": "Known issues and checks to avoid",
-            "zh": "已知问题和暂不测试内容"
-          },
-          "items": {
-            "zh": [
-              "只发内部组，不发外部测试员。请使用测试资料，不要输入真实证件号码、银行卡号或个人住址。",
-              "商业化预览与实体立减券均为虚构示例（如 SAMPLE-0001），服务端真实扣款关闭，勿作真实报价或凭证。"
-            ],
-            "en": [
-              "Internal group only, not to external testers. Use test details and never enter real IDs, card numbers, or home addresses.",
-              "Commerce previews and sample coupons use synthetic data (e.g. SAMPLE-0001) with server charges off; not live rates or vouchers."
-            ]
-          }
-        },
-        {
-          "id": "service",
-          "title": {
-            "en": "Online service changes",
-            "zh": "在线服务变化"
-          },
-          "items": {
-            "zh": [
-              "香港内测服务同步支持 8 语（含德语意图与验证码邮件）、v4 焦点对话与 GB/T 2260 防串城校验。",
-              "全部服务端真实扣款开关（CJ_COMMERCE_*）关闭；103 专用远程通道不对 109 开放。"
-            ],
-            "en": [
-              "HK beta supports all 8 locales (including German intent & sign-up emails), v4 focus dialogue, and GB/T 2260 geo anti-bleed checks.",
-              "All server charge switches (CJ_COMMERCE_*) stay off; build 103 remote channel is inactive in 109."
             ]
           }
         }
