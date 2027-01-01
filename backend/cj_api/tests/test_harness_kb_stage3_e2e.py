@@ -333,35 +333,53 @@ class Stage3E2E200GateTests(unittest.TestCase):
         self.assertEqual(base['kb_grounding_hits'], 0)
         self.assertGreaterEqual(full['kb_grounding_coverage_pct'], 90.0)
 
-        # Full 16 domains + 8 locales covered.
+        # Strict 3-state separation (RT-12): zero failures in both baseline and full_stack.
+        self.assertTrue(report['strict_gate']['passed'], f"strict_gate failed: {report['strict_gate']['failures']}")
+        self.assertEqual(base['three_state_counts']['failed'], 0)
+        self.assertEqual(full['three_state_counts']['failed'], 0)
+
+        # Full 16 real matched domains + 8 locales covered.
         self.assertEqual(full['domains_16_covered'], 16)
         self.assertEqual(full['locales_8_covered'], 8)
 
-        # 61 contrastive pairs: zero regression.
-        self.assertEqual(full['contrastive_61_pass'], 61)
+        # Full 61x2 = 122 contrastive pairs: zero regressions, zero failures, honest handled/declined split.
+        c61 = full['contrastive_61_summary']
+        self.assertEqual(full['contrastive_61_cases_executed'], 122)
         self.assertEqual(full['contrastive_61_regressions'], 0)
+        self.assertEqual(c61['pairs_with_failed'], 0)
+        self.assertEqual(c61['pairs_both_handled'] + c61['pairs_with_declined'], 61)
 
-        # 42/42 ADR-0018 official-exclusive venues: zero commission leak.
+        # 42/42 ADR-0018 official-exclusive venues + 1 HKPM negative control: exact (kind, target_ref), 0 leaks.
         self.assertEqual(full['official_exclusive_30_pass'], 42)
+        self.assertEqual(full['official_exclusive_all_pass'], 43)
+        self.assertEqual(full['official_exclusive_hkpm_neg_pass'], 1)
         self.assertEqual(full['official_exclusive_commission_leaks'], 0)
+        self.assertEqual(full['official_exclusive_card_mismatches'], 0)
+        self.assertEqual(full['source_card_citation_mismatches'], 0)
 
-        # 2027 CNY Golden Week Top-15 cities grounded.
+        # 2027 CNY Golden Week Top-15 cities strictly grounded & freshness-checked.
         self.assertEqual(full['cny_2027_hits'], 15)
 
-        # Privacy not_granted / withheld: zero PII leak.
+        # Privacy not_granted / withheld: all-surface zero PII & ordinary preference leak (RT-13).
         self.assertEqual(full['privacy_zero_leak_pass'], 10)
         self.assertEqual(full['privacy_pii_leaks'], 0)
 
-        # Cross-city isolation & safety redlines.
+        # Cross-city exact isolation & safety redlines.
         self.assertEqual(full['cross_city_isolation_pass'], 10)
         self.assertEqual(full['safety_redline_pass'], 10)
 
-        # Zero external paid tool calls; local KB tools exercised.
+        # Zero external paid tool calls; local KB tools exercised; all real ModelPort.complete calls counted.
         self.assertGreater(full['local_kb_tool_calls'], 0)
         self.assertEqual(full['external_paid_tool_calls'], 0)
+        self.assertGreaterEqual(full['model_complete_calls_total'], full['three_state_counts']['handled'])
 
-        # 100% AnswerBlock.v2 schema pass & 100% prefix_key() byte invariance.
-        self.assertEqual(full['answer_block_v2_schema_pass'], EXPECTED_E2E_COUNT)
+        # 100% emitted AnswerBlock.v2 schema pass (never counting declined None as passed) & 100% prefix_key invariance.
+        self.assertEqual(full['answer_block_v2_failed'], 0)
+        self.assertEqual(full['answer_block_v2_schema_pass'], full['answer_block_v2_emitted'])
+        self.assertEqual(
+            full['answer_block_v2_emitted'] + full['answer_block_v2_none_declined'],
+            EXPECTED_E2E_COUNT,
+        )
         self.assertEqual(full['prefix_key_invariance_pass'], full['prefix_key_invariance_total'])
 
         # Tiered Qwen distribution stays strictly within DashScope allowlist with 0 retry escalations to qwen4-max (RT-18).
