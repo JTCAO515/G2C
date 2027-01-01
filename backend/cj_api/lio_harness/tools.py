@@ -126,16 +126,16 @@ LOOKUP_AUDIO_GUIDE = 'lookup_audio_guide'
 KB_TOOLS = (
     _function(
         SEARCH_DOMAIN_KB,
-        'Search the local verified China travel knowledge base (4,676 entries across 16 vertical domains: payments, '
+        'Search the local verified China travel knowledge base across vertical travel domains (payments, '
         '240h visa-free transit, HSR/12306, allergens, attractions, regional corridors, safety). Zero network, zero '
         'fee. Local-first strategy: use local KB, local place, and audio guide tools FIRST for China travel guides, '
-        '125-city curated sights, booking rules, and walking routes; call AMap tools (place_search, place_detail, '
+        'curated sights, booking rules, and walking routes; call AMap tools (place_search, place_detail, '
         'place_route, weather) ONLY for live weather, live turn-by-turn routing, or long-tail POIs not in the local catalog.',
         dict(
             query=dict(type='string', minLength=1, maxLength=256,
                        description='Search question or keywords in Chinese, English, or any supported travel language.'),
             domain=dict(type='string', minLength=1, maxLength=64,
-                        description='Optional 16-domain filter such as payments-tax-refund-and-shopping or food-and-allergens.'),
+                        description='Optional domain filter such as payments-tax-refund-and-shopping or food-and-allergens.'),
             city=dict(type='string', minLength=1, maxLength=64,
                       description='Optional city or region filter (e.g. beijing, guangzhou, gba, yangtze_delta).'),
             evidence_level=dict(type='string', enum=['official_fact', 'community_experience'],
@@ -147,15 +147,15 @@ KB_TOOLS = (
     ),
     _function(
         LOOKUP_LOCAL_PLACE,
-        'Look up curated official China places across 125 cities (3,438 places) with Chinese/English names, addresses, '
-        'nearest metro, hours, and automatic official booking rules (49 venues, 30 official-only zero-commission). '
+        'Look up curated official China places across covered cities with Chinese/English names, addresses, '
+        'nearest metro, hours, and automatic official booking rules (including official-only zero-commission venues). '
         'Zero network, zero AMap quota. Local-first strategy: call this BEFORE AMap place_search for China landmarks, '
         'museums, and booking rules; call AMap tools ONLY for live weather, live routing, or long-tail POIs missing here.',
         dict(
             query=dict(type='string', minLength=1, maxLength=120,
                        description='Place or attraction name in Chinese, English, or supported 8-language alias.'),
             city=dict(type='string', minLength=1, maxLength=64,
-                      description='Optional city name or slug across 125 covered China cities.'),
+                      description='Optional city name or slug across covered China cities.'),
             category=dict(type='string', enum=['attraction', 'experience', 'food', 'hotel', 'hub', 'service', 'shopping'],
                           description='Optional curated place category filter.'),
             place_id=dict(type='string', minLength=1, maxLength=80,
@@ -167,7 +167,7 @@ KB_TOOLS = (
     ),
     _function(
         LOOKUP_AUDIO_GUIDE,
-        'Look up curated self-guided walking audio tours (15 China cities, 39 routes, 336 waypoints, 8 languages) with '
+        'Look up curated self-guided walking audio tours across covered China cities in 8 languages with '
         'route overview, duration, and matching stops. Zero network, zero AMap quota. Local-first strategy: use this '
         'FIRST for walking tours and audio guides in covered cities; call AMap tools ONLY for live weather, live '
         'turn-by-turn navigation, or uncovered long-tail POIs.',

@@ -39,7 +39,7 @@ from . import audio_guide as ag_mod
 from . import domain_kb_grounding as dk_grounding
 from . import domain_knowledge as dk
 from .commerce.affiliate.links import match_official_only
-from .lio_v4_geo import CITY_META_BY_SLUG, DISTRICT_ADCODES, CanonicalGeoRegistry
+from .lio_v4_geo import CITY_META_BY_SLUG, DISTRICT_ADCODES, CanonicalGeoRegistry, OfficialExclusiveNeutralityGate
 from .voice_lens_i18n import (
     ALLERGEN_CROSS_CONTAMINATION_I18N,
     OTC_NON_CLINICAL_WARNING_I18N,
@@ -68,9 +68,9 @@ _PLACE_PREFIX_TO_CITY: Mapping[str, str] = MappingProxyType({
 # Ordered longest/most-specific first.
 _MULTI_CITY_CLUSTERS: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
     (re.compile(r'粤港澳大湾区|大湾区|\bgreater\s+bay\s+area\b|\bgba\b', re.IGNORECASE),
-     ('guangzhou', 'shenzhen', 'zhuhai', 'foshan', 'hong_kong', 'macau')),
+     ('guangzhou', 'shenzhen', 'zhuhai', 'foshan', 'hongkong', 'macau')),
     (re.compile(r'粤港澳', re.IGNORECASE),
-     ('guangzhou', 'shenzhen', 'hong_kong', 'macau')),
+     ('guangzhou', 'shenzhen', 'hongkong', 'macau')),
     (re.compile(r'长三角|江浙沪|\byangtze\s+(?:river\s+)?delta\b|\byrd\b', re.IGNORECASE),
      ('shanghai', 'hangzhou', 'suzhou', 'nanjing')),
     (re.compile(r'广佛(?:同城|线)?|\bguangfo\b|\bguangzhou[-/\s]+foshan\b', re.IGNORECASE),
@@ -94,13 +94,13 @@ _MULTI_CITY_CLUSTERS: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
     (re.compile(r'沪苏|\bshanghai[-/\s]+suzhou\b', re.IGNORECASE),
      ('shanghai', 'suzhou')),
     (re.compile(r'深港|\bshenzhen[-/\s]+hong\s*kong\b', re.IGNORECASE),
-     ('shenzhen', 'hong_kong')),
+     ('shenzhen', 'hongkong')),
     (re.compile(r'港深|\bhong\s*kong[-/\s]+shenzhen\b', re.IGNORECASE),
-     ('hong_kong', 'shenzhen')),
+     ('hongkong', 'shenzhen')),
     (re.compile(r'珠澳|\bzhuhai[-/\s]+macau\b', re.IGNORECASE),
      ('zhuhai', 'macau')),
     (re.compile(r'港澳|\bhong\s*kong[-/\s]+macau\b', re.IGNORECASE),
-     ('hong_kong', 'macau')),
+     ('hongkong', 'macau')),
     (re.compile(r'厦漳泉', re.IGNORECASE),
      ('xiamen', 'zhangzhou', 'quanzhou')),
 )
@@ -115,7 +115,7 @@ _IATA_TO_CITY: Mapping[str, str] = MappingProxyType({
     'SZX': 'shenzhen',
     'TFU': 'chengdu',
     'CTU': 'chengdu',
-    'HKG': 'hong_kong',
+    'HKG': 'hongkong',
     'MFM': 'macau',
     'XMN': 'xiamen',
     'KMG': 'kunming',
@@ -230,12 +230,32 @@ _PRIORITY_PLACE_CITIES: tuple[str, ...] = (
     'hongkong', 'macau', 'chongqing', 'guilin', 'nanjing', 'zhangjiajie', 'lijiang', 'harbin',
 )
 
-# Supported audio guide cities in canonical order.
-AUDIO_GUIDE_CITIES: tuple[str, ...] = (
-    'beijing', 'chengdu', 'chongqing', 'guangzhou', 'guilin', 'hangzhou', 'harbin',
-    'hongkong', 'lijiang', 'macau', 'nanjing', 'shanghai', 'suzhou', 'xian', 'zhangjiajie',
-)
-_AUDIO_GUIDE_CITY_SET: frozenset[str] = frozenset(AUDIO_GUIDE_CITIES)
+# County/sub-city -> prefecture place-pack mapping for shared-prefecture filtering (RT-23).
+_SHARED_PREFECTURE_CITY_MAP: Mapping[str, str] = MappingProxyType({
+    'dujiangyan': 'chengdu',
+    'guanghan': 'chengdu',
+    'deyang': 'chengdu',
+    'yangshuo': 'guilin',
+})
+
+# Extra unambiguous official venue aliases to ensure longest-span consuming resolution wins over shorter tokens.
+_EXTRA_VENUE_ALIASES: Mapping[str, tuple[str, ...]] = MappingProxyType({
+    'beijing.prince-gong-mansion': ("Prince Kung's Palace Museum",),
+    'lijiang.jade-dragon-snow-mountain-cableway': ('冰川公园大索道', 'Yulong Glacier Park Cableway'),
+    'xiamen.gulangyu-ferry': ('厦门轮渡码头', 'Xiamen Ferry Terminal'),
+})
+
+
+def get_audio_guide_cities(root: Path | None = None) -> tuple[str, ...]:
+    """Dynamically derive covered audio-guide city slugs from the loaded KB33 corpus (RT-24)."""
+    corpus = get_audio_guide_corpus() if root is None else ag_mod.load_kb33_audio_guide_corpus(root=root)
+    return tuple(sorted(corpus.city_packs.keys()))
+
+
+def __getattr__(name: str) -> Any:
+    if name == 'AUDIO_GUIDE_CITIES':
+        return get_audio_guide_cities()
+    raise AttributeError(f'module {__name__!r} has no attribute {name!r}')
 
 
 def _strip_controls(text: str) -> str:
@@ -284,8 +304,14 @@ def load_booking_rules(booking_rules_path: Path | None = None) -> dict[str, Any]
 
 
 @lru_cache(maxsize=1)
+def get_official_exclusive_gate() -> OfficialExclusiveNeutralityGate:
+    """Return the cached 42-venue ADR-0018 OfficialExclusiveNeutralityGate bound to CanonicalGeoRegistry."""
+    return OfficialExclusiveNeutralityGate.load_default(registry=get_geo_registry())
+
+
+@lru_cache(maxsize=1)
 def get_audio_guide_corpus() -> ag_mod.KB33AudioGuideCorpus:
-    """Return the cached 15-city / 39-route / 336-waypoint 8-lang KB33 audio guide corpus."""
+    """Return the cached 20-city / 44-route / 372-waypoint 8-lang KB33 audio guide corpus."""
     return ag_mod.load_kb33_audio_guide_corpus()
 
 
@@ -312,8 +338,8 @@ def _load_geo_lexicon_tables() -> _GeoLexiconTables:
 
     def _canonical_kb(slug: str) -> str:
         s = slug.strip().casefold().replace('-', '_').replace(' ', '_')
-        if s == 'hongkong':
-            return 'hong_kong'
+        if s in ('hong_kong', 'hongkong'):
+            return 'hongkong'
         return dk._CITY_ALIASES.get(s, s)
 
     def _register_alias(alias: str, kb_slug: str) -> None:
@@ -349,6 +375,33 @@ def _load_geo_lexicon_tables() -> _GeoLexiconTables:
         for localized_name in meta.names.values():
             _register_alias(localized_name, kb_slug)
 
+    # Pre-index canonical place_id by official-exclusive rule_id so every official-exclusive venue resolves to a real place_id.
+    rule_to_pid: dict[str, str] = {}
+    try:
+        gate = get_official_exclusive_gate()
+        for v in gate.venues:
+            if v.canonical_place_ids:
+                rule_to_pid[v.rule_id] = v.canonical_place_ids[0]
+    except Exception:
+        pass
+
+    def _register_venue_alias(nm: str, kb_slug: str, pid: str | None, rid: str | None) -> None:
+        if not isinstance(nm, str) or len(nm.strip()) < 2:
+            return
+        nfc = unicodedata.normalize('NFC', nm.strip())
+        t2s = mlex.fold_traditional_to_simplified(nfc)
+        for variant in (nfc, t2s):
+            nf = variant.casefold().replace('’', "'")
+            if (
+                len(nf) < 2
+                or nf in blocked_all
+                or nf in _GENERIC_VENUE_STOPWORDS
+                or nf in alias_to_kb
+                or (nf.isascii() and len(nf) <= 2)
+            ):
+                continue
+            venue_map.setdefault(nf, (kb_slug, pid, rid))
+
     # 3. 8-language lexicon `china_travel_8lang_synonyms.v1.json` (`cities_100` + `top60_venues`)
     venue_map: dict[str, tuple[str, str | None, str | None]] = {}
     if _SYNONYMS_PATH.is_file():
@@ -369,6 +422,8 @@ def _load_geo_lexicon_tables() -> _GeoLexiconTables:
             kb_slug = _canonical_kb(str(v.get('domain_kb_city_slug') or v.get('city_slug') or ''))
             pid = str(v['place_id']) if isinstance(v.get('place_id'), str) and v['place_id'].strip() else None
             rid = str(v['rule_id']) if isinstance(v.get('rule_id'), str) and v['rule_id'].strip() else None
+            if pid is None and rid is not None:
+                pid = rule_to_pid.get(rid)
             names: list[str] = []
             for f in ('canonical_en', 'canonical_zh'):
                 if isinstance(v.get(f), str) and v[f].strip():
@@ -377,36 +432,31 @@ def _load_geo_lexicon_tables() -> _GeoLexiconTables:
                 for val in v.get(lf) or ():
                     if isinstance(val, str) and val.strip():
                         names.append(val.strip())
+            if rid is not None:
+                names.extend(_EXTRA_VENUE_ALIASES.get(rid, ()))
             for nm in names:
-                nf = unicodedata.normalize('NFC', nm).casefold()
-                if (
-                    len(nf) < 2
-                    or nf in blocked_all
-                    or nf in _GENERIC_VENUE_STOPWORDS
-                    or nf in alias_to_kb
-                    or (nf.isascii() and len(nf) <= 2)
-                ):
-                    continue
-                venue_map.setdefault(nf, (kb_slug, pid, rid))
+                _register_venue_alias(nm, kb_slug, pid, rid)
 
-    # 4. Also index the 49 booking rules for venue -> (city, rule_id) lookup
+    # 4. Also index all booking rules for venue -> (city, place_id, rule_id) lookup
     try:
         rules_doc = get_booking_rules()
         for rule in rules_doc.get('rules') or ():
             rid = str(rule['id'])
             city_raw = str(rule.get('city', {}).get('en') or rule.get('city', {}).get('zh') or '')
-            kb_slug = _canonical_kb(alias_to_kb.get(city_raw.casefold(), city_raw))
-            for nm in (rule['name'].get('zh', ''), rule['name'].get('en', ''), *(rule.get('aliases') or ())):
-                if isinstance(nm, str) and len(nm.strip()) >= 2:
-                    nf = unicodedata.normalize('NFC', nm.strip()).casefold()
-                    if (
-                        nf not in venue_map
-                        and nf not in blocked_all
-                        and nf not in _GENERIC_VENUE_STOPWORDS
-                        and nf not in alias_to_kb
-                        and not (nf.isascii() and len(nf) <= 2)
-                    ):
-                        venue_map[nf] = (kb_slug, None, rid)
+            raw_lookup = alias_to_kb.get(city_raw.casefold())
+            if raw_lookup:
+                kb_slug = _canonical_kb(raw_lookup)
+            else:
+                # Fall back to canonical city prefix of rule_id (e.g. 'deyang.sanxingdui-museum' -> 'deyang').
+                kb_slug = _canonical_kb(rid.split('.', 1)[0])
+            pid = rule_to_pid.get(rid)
+            for nm in (
+                rule['name'].get('zh', ''),
+                rule['name'].get('en', ''),
+                *(rule.get('aliases') or ()),
+                *_EXTRA_VENUE_ALIASES.get(rid, ()),
+            ):
+                _register_venue_alias(nm, kb_slug, pid, rid)
     except Exception:
         pass
 
@@ -511,10 +561,12 @@ def normalize_places_city_slug(raw_city: object | None) -> str | None:
     return None
 
 
-def normalize_audio_guide_city_slug(raw_city: object | None) -> str | None:
-    """Normalize any city input to one of the 15 covered KB33 audio-guide city slugs (or None)."""
+def normalize_audio_guide_city_slug(raw_city: object | None, *, root: Path | None = None) -> str | None:
+    """Normalize any city input to one of the dynamically loaded KB33 audio-guide city slugs (or None)."""
     places_slug = normalize_places_city_slug(raw_city)
-    if places_slug in _AUDIO_GUIDE_CITY_SET:
+    if places_slug is None:
+        return None
+    if places_slug in get_audio_guide_cities(root=root):
         return places_slug
     return None
 
@@ -549,8 +601,71 @@ def _is_latin_non_city_occurrence(folded_text: str, start: int, end: int) -> boo
     return False
 
 
-def _scan_explicit_cities(text: str) -> tuple[str, ...]:
-    """Scan `text` for Priority ① explicit cities, 8-lang aliases, IATA codes, and multi-city clusters."""
+def _scan_known_venues_with_spans(
+    text: str,
+) -> tuple[list[tuple[int, int, str, str | None, str | None]], list[bool]]:
+    """Longest-span consuming venue entity resolution on unified T2S+casefold coordinates (RT-03).
+
+    Returns `(hits, consumed_mask)` where each hit is `(start, end, city_kb_slug, place_id, rule_id)`
+    ordered left-to-right by `start`, and `consumed_mask` marks every character span already consumed
+    by a matched concrete venue (e.g. `香港故宫文化博物馆` consumes `香港`+`故宫`, `中山陵` consumes `中山`).
+    """
+    cleaned = unicodedata.normalize('NFC', _strip_controls(text))[:dk.MAX_QUERY_CHARS]
+    if not cleaned:
+        return [], []
+    t2s_cleaned = mlex.fold_traditional_to_simplified(cleaned)
+    folded = t2s_cleaned.casefold().replace('’', "'")
+    consumed = [False] * len(folded)
+    # Do not match Beijing Palace Museum on "台北故宫" / "Taiwan" queries
+    if _TAIWAN_GUARD_RE.search(cleaned):
+        return [], consumed
+
+    # Mask non-Hangzhou homonymous West Lakes with equal-length spaces so span indices remain exact.
+    masked_folded = _NON_HANGZHOU_WEST_LAKE_RE.sub(lambda m: ' ' * len(m.group(0)), folded)
+    tables = _load_geo_lexicon_tables()
+    raw_hits: list[tuple[int, int, str, str | None, str | None]] = []
+    for alias, kb_slug, pid, rid in tables.venue_aliases:
+        idx = masked_folded.find(alias)
+        while idx >= 0:
+            end = idx + len(alias)
+            if not any(consumed[idx:end]):
+                word_ok = True
+                if not any(_is_cjk_char(ch) for ch in alias):
+                    if (idx > 0 and _is_word_char(masked_folded[idx - 1])) or (
+                        end < len(masked_folded) and _is_word_char(masked_folded[end])
+                    ):
+                        word_ok = False
+                if word_ok:
+                    for i in range(idx, end):
+                        consumed[i] = True
+                    raw_hits.append((idx, end, kb_slug, pid, rid))
+            idx = masked_folded.find(alias, idx + 1)
+
+    raw_hits.sort(key=lambda item: (item[0], -(item[1] - item[0])))
+    deduped: list[tuple[int, int, str, str | None, str | None]] = []
+    seen_keys: set[tuple[str, str | None, str | None]] = set()
+    for start, end, kb_slug, pid, rid in raw_hits:
+        key = (kb_slug, pid, rid)
+        if key not in seen_keys:
+            seen_keys.add(key)
+            deduped.append((start, end, kb_slug, pid, rid))
+            if len(deduped) >= 6:
+                break
+    return deduped, consumed
+
+
+def _scan_explicit_cities(
+    text: str,
+    *,
+    pre_consumed: Sequence[bool] | None = None,
+    venue_hits: Sequence[tuple[int, int, str, str | None, str | None]] = (),
+) -> tuple[str, ...]:
+    """Scan `text` for Priority ① explicit cities, 8-lang aliases, IATA codes, and multi-city clusters.
+
+    When `pre_consumed` / `venue_hits` are supplied from longest-span consuming venue resolution,
+    consumed character spans are skipped during city alias scanning so concrete venues like
+    `中山陵` (`nanjing`) or `香港故宫文化博物馆` (`hongkong`) NEVER mis-trigger substring city hits.
+    """
     cleaned = unicodedata.normalize('NFC', _strip_controls(text))[:dk.MAX_QUERY_CHARS]
     if not cleaned:
         return ()
@@ -562,12 +677,25 @@ def _scan_explicit_cities(text: str) -> tuple[str, ...]:
 
     hits: list[tuple[int, str]] = []
 
+    # 0. Cities inferred directly from longest-span consumed concrete venues (at their exact span start).
+    for start, _end, v_city, _pid, _rid in venue_hits:
+        if v_city:
+            hits.append((start * 10, v_city))
+
+    base_consumed = (
+        list(pre_consumed)
+        if pre_consumed is not None and len(pre_consumed) == len(folded)
+        else [False] * len(folded)
+    )
+
     # 1. Multi-city corridors / clusters (广佛/廣佛, 苏杭/蘇杭, 京津, 大湾区/大灣區, 长三角/長三角, ...)
     for pattern, cities in _MULTI_CITY_CLUSTERS:
-        for match in pattern.finditer(t2s_cleaned):
-            pos = match.start()
+        for match in pattern.finditer(folded):
+            m_start, m_end = match.start(), match.end()
+            if any(base_consumed[m_start:m_end]):
+                continue
             for offset, c in enumerate(cities):
-                hits.append((pos * 10 + offset, c))
+                hits.append((m_start * 10 + offset, c))
 
     # 2. Case-sensitive IATA airport codes (PEK, PKX, PVG, CAN, ...)
     for match in _IATA_RE.finditer(cleaned):
@@ -577,8 +705,8 @@ def _scan_explicit_cities(text: str) -> tuple[str, ...]:
 
     tables = _load_geo_lexicon_tables()
 
-    # 3. CJK / Kana / Hangul city aliases (longest-first, masking matched spans to avoid partial shadows)
-    cjk_consumed = [False] * len(folded)
+    # 3. CJK / Kana / Hangul city aliases (longest-first, respecting venue-consumed spans)
+    cjk_consumed = list(base_consumed)
     for alias, kb_slug in tables.cjk_city_aliases:
         idx = folded.find(alias)
         while idx >= 0:
@@ -590,8 +718,8 @@ def _scan_explicit_cities(text: str) -> tuple[str, ...]:
                     cjk_consumed[i] = True
             idx = folded.find(alias, end)
 
-    # 4. Latin / Cyrillic city aliases (word-boundary checked)
-    latin_consumed = [False] * len(folded)
+    # 4. Latin / Cyrillic city aliases (word-boundary checked, respecting venue-consumed spans)
+    latin_consumed = list(base_consumed)
     for alias, kb_slug in tables.latin_city_aliases:
         idx = folded.find(alias)
         while idx >= 0:
@@ -618,34 +746,8 @@ def _scan_explicit_cities(text: str) -> tuple[str, ...]:
 
 def _scan_known_venues(text: str) -> list[tuple[str, str | None, str | None]]:
     """Return list of `(city_kb_slug, place_id, rule_id)` for known top venues named in `text`."""
-    cleaned = unicodedata.normalize('NFC', _strip_controls(text))[:dk.MAX_QUERY_CHARS]
-    if not cleaned:
-        return []
-    # Do not match Beijing Palace Museum on "台北故宫" / "Taiwan" queries
-    if _TAIWAN_GUARD_RE.search(cleaned):
-        return []
-
-    # Mask non-Hangzhou homonymous West Lakes (e.g. 惠州西湖, 福州西湖, 瘦西湖) so bare 西湖 never misfires.
-    masked_cleaned = _NON_HANGZHOU_WEST_LAKE_RE.sub(' ', cleaned)
-    folded = masked_cleaned.casefold().replace('’', "'")
-    tables = _load_geo_lexicon_tables()
-    found: list[tuple[str, str | None, str | None]] = []
-    seen_keys: set[tuple[str, str | None, str | None]] = set()
-    for alias, kb_slug, pid, rid in tables.venue_aliases:
-        idx = folded.find(alias)
-        if idx < 0:
-            continue
-        end = idx + len(alias)
-        if not any(_is_cjk_char(ch) for ch in alias):
-            if (idx > 0 and _is_word_char(folded[idx - 1])) or (end < len(folded) and _is_word_char(folded[end])):
-                continue
-        key = (kb_slug, pid, rid)
-        if key not in seen_keys:
-            seen_keys.add(key)
-            found.append(key)
-            if len(found) >= 6:
-                break
-    return found
+    hits, _ = _scan_known_venues_with_spans(text)
+    return [(kb_slug, pid, rid) for _s, _e, kb_slug, pid, rid in hits]
 
 
 def resolve_turn_kb_cities(
@@ -658,8 +760,8 @@ def resolve_turn_kb_cities(
     """Resolve turn-local canonical KB city slugs with strict cross-city pollution isolation.
 
     Priority:
-      1. Explicit city / 8-lang alias / IATA code / multi-city cluster parsed from `request_text`
-         (e.g. `广佛` -> `('guangzhou', 'foshan')`, `苏杭`, `京津`, `大湾区`, `长三角`).
+      1. Longest-span consuming venue entity resolution followed by explicit city / 8-lang alias /
+         IATA code / multi-city cluster scanning on remaining unconsumed spans (RT-03).
       2. `attached_entity.city` (or `attached_entity` itself when `kind == 'city'`).
       3. `state_city` ONLY when `request_text` is a city-less deictic local question
          (e.g. "这里周一闭馆吗？", "Is it closed on Monday here?") and does not name a venue in
@@ -668,8 +770,9 @@ def resolve_turn_kb_cities(
     del locale  # Multilingual lexicon covers all 8 languages deterministically regardless of UI locale.
     text = request_text if isinstance(request_text, str) else ''
 
-    # Priority ①: Explicit cities / multi-city clusters in current turn text
-    explicit = _scan_explicit_cities(text)
+    # Priority ①: Longest-span consuming concrete venues FIRST, then explicit cities / clusters on remaining text.
+    venue_hits, venue_consumed = _scan_known_venues_with_spans(text)
+    explicit = _scan_explicit_cities(text, pre_consumed=venue_consumed, venue_hits=venue_hits)
     if explicit:
         return explicit
 
@@ -1078,6 +1181,35 @@ def _match_place_booking_rule(
     return None
 
 
+def _place_matches_target_cities(
+    place: Mapping[str, Any],
+    venue_city_kb: str | None,
+    target_cities: Sequence[str],
+) -> bool:
+    """True iff `place` belongs to `target_cities`, honoring shared-prefecture county mappings (RT-23)."""
+    if not target_cities:
+        return True
+    target_set = set(target_cities)
+    place_city = str(place.get('city') or '').strip().lower()
+    if place_city in target_set:
+        return True
+    if venue_city_kb:
+        norm_v = normalize_places_city_slug(venue_city_kb)
+        if norm_v and norm_v in target_set:
+            return True
+    # County-level district inside a prefecture pack (e.g. pl_cd_dujiangyan has city='chengdu', district_zh='都江堰市').
+    dist_zh = place.get('district_zh')
+    if isinstance(dist_zh, str) and dist_zh.strip():
+        dist_slug = normalize_places_city_slug(dist_zh)
+        if dist_slug and dist_slug in target_set:
+            return True
+    # County-level pack queried under its prefecture (e.g. dujiangyan -> chengdu, yangshuo -> guilin).
+    parent_pref = _SHARED_PREFECTURE_CITY_MAP.get(place_city)
+    if parent_pref and parent_pref in target_set:
+        return True
+    return False
+
+
 def lookup_local_place(
     *,
     place_id: str | None = None,
@@ -1090,7 +1222,7 @@ def lookup_local_place(
     limit: int = 3,
     booking_rules_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Zero-network lookup over 125-city / 3,438-place catalog + automatic 49-rule & 30 official-only enrichment."""
+    """Zero-network lookup over 125-city curated place catalog + unified ADR-0018 OfficialExclusiveNeutralityGate."""
     if type(limit) is bool or type(limit) is not int or not (1 <= limit <= 6):
         raise ValueError('limit_must_be_int_1_to_6')
     if query is not None and type(query) is not str:
@@ -1101,7 +1233,13 @@ def lookup_local_place(
     loc = normalize_voice_lens_locale(locale)
     today = _today_shanghai(as_of)
     rules_doc = load_booking_rules(booking_rules_path)
+    rules_by_id = {str(r['id']): r for r in (rules_doc.get('rules') or ())}
     registry = get_geo_registry()
+    official_gate = (
+        OfficialExclusiveNeutralityGate.load_default(booking_rules_path=booking_rules_path, registry=registry)
+        if (booking_rules_path is not None and Path(booking_rules_path).is_file())
+        else get_official_exclusive_gate()
+    )
 
     matched: list[dict[str, Any]] = []
     if place_id is not None:
@@ -1125,45 +1263,71 @@ def lookup_local_place(
 
         q_str = _strip_controls(query)[:120] if isinstance(query, str) and query.strip() else None
 
-        if target_cities:
+        if not target_cities and q_str is None:
+            raise ValueError('place_id_city_or_query_required')
+
+        seen_ids: set[str] = set()
+
+        # RT-23: ALWAYS run 8-language synonym / venue lexicon FIRST when `query` is provided,
+        # THEN filter by canonical `target_cities` (never skip 8-lang aliases when `city` is specified!).
+        if q_str is not None:
+            venue_hits = _scan_known_venues(q_str)
+            for v_city, pid, rid in venue_hits:
+                cand_pids: list[str] = []
+                if pid:
+                    cand_pids.append(pid)
+                elif rid:
+                    g_venue = official_gate.match(rule_id=rid)
+                    if g_venue is not None:
+                        cand_pids.extend(g_venue.canonical_place_ids)
+                for cand_pid in cand_pids:
+                    if cand_pid in seen_ids:
+                        continue
+                    found = resolve_place_by_id(cand_pid)
+                    if found is None:
+                        continue
+                    if category is not None and found.get('category') != category:
+                        continue
+                    if target_cities and not _place_matches_target_cities(found, v_city, target_cities):
+                        continue
+                    matched.append(found)
+                    seen_ids.add(cand_pid)
+                    if len(matched) >= limit:
+                        break
+                if len(matched) >= limit:
+                    break
+
+        if target_cities and len(matched) < limit:
             for cslug in target_cities:
                 try:
                     doc = get_places_city_doc(cslug)
                 except FactFailure as exc:
-                    if len(target_cities) == 1:
+                    if len(target_cities) == 1 and not matched:
                         raise ValueError(f'places_city_unavailable:{exc}') from exc
                     continue
-                matched.extend(search_places_in_city(doc, query=q_str, category=category, limit=limit))
+                for p in search_places_in_city(doc, query=q_str, category=category, limit=limit):
+                    if p['id'] not in seen_ids:
+                        matched.append(p)
+                        seen_ids.add(p['id'])
+                        if len(matched) >= limit:
+                            break
                 if len(matched) >= limit:
-                    matched = matched[:limit]
                     break
-        elif q_str is not None:
-            # First check 8-lang top60_venues -> direct place_id hit (handles FR/DE/JA/KO/RU/ES venue queries!)
-            venue_hits = _scan_known_venues(q_str)
-            seen_ids: set[str] = set()
-            for _, pid, _ in venue_hits:
-                if pid and pid not in seen_ids:
-                    found = resolve_place_by_id(pid)
-                    if found is not None and (category is None or found.get('category') == category):
-                        matched.append(found)
-                        seen_ids.add(pid)
-                        if len(matched) >= limit:
-                            break
-            if len(matched) < limit:
-                ordered_cities = list(_PRIORITY_PLACE_CITIES) + [
-                    c for c in sorted(cj_places.CITIES) if c not in _PRIORITY_PLACE_CITIES
-                ]
-                for c in ordered_cities:
-                    try:
-                        doc = get_places_city_doc(c)
-                    except FactFailure:
-                        continue
-                    exact = cj_places.match_name(doc, q_str)
-                    if exact is not None and exact['id'] not in seen_ids and (category is None or exact.get('category') == category):
-                        matched.append(exact)
-                        seen_ids.add(exact['id'])
-                        if len(matched) >= limit:
-                            break
+        elif not target_cities and q_str is not None and len(matched) < limit:
+            ordered_cities = list(_PRIORITY_PLACE_CITIES) + [
+                c for c in sorted(cj_places.CITIES) if c not in _PRIORITY_PLACE_CITIES
+            ]
+            for c in ordered_cities:
+                try:
+                    doc = get_places_city_doc(c)
+                except FactFailure:
+                    continue
+                exact = cj_places.match_name(doc, q_str)
+                if exact is not None and exact['id'] not in seen_ids and (category is None or exact.get('category') == category):
+                    matched.append(exact)
+                    seen_ids.add(exact['id'])
+                    if len(matched) >= limit:
+                        break
             if not matched:
                 for c in _PRIORITY_PLACE_CITIES:
                     try:
@@ -1177,29 +1341,47 @@ def lookup_local_place(
                     if len(matched) >= limit:
                         matched = matched[:limit]
                         break
-        else:
-            raise ValueError('place_id_city_or_query_required')
 
     is_zh = loc == 'zh'
     projected: list[dict[str, Any]] = []
     for p in matched[:limit]:
         pid = str(p['id'])
         reg_entity = registry.get(pid)
-        official_rule = (
-            match_official_only(
-                venue_name=str(p.get('name_zh') or ''),
-                destination_url=p.get('official_url') if isinstance(p.get('official_url'), str) else None,
+        # RT-14 SSOT: Evaluate unified OfficialExclusiveNeutralityGate(place_id) FIRST so text, voice,
+        # tools, and AnswerBlock.v2 commerce guard return 100% identical official-exclusive permissions.
+        place_names = [
+            str(p.get('name_zh') or ''),
+            str(p.get('name_en') or ''),
+            *(str(a) for a in (p.get('aliases_zh') or ())),
+            *(str(a) for a in (p.get('aliases_en') or ())),
+        ]
+        gate_venue = official_gate.match(
+            canonical_id=pid,
+            names=place_names,
+            urls=[p.get('official_url')] if isinstance(p.get('official_url'), str) else (),
+        )
+        booking_rule: dict[str, Any] | None = None
+        if gate_venue is not None:
+            matched_rule, official_match = match_booking_rule(
+                gate_venue.rule_id, booking_rules_path=booking_rules_path,
             )
-            or match_official_only(venue_name=str(p.get('name_en') or ''))
-        )
-        booking_rule = _match_place_booking_rule(
-            p, doc=rules_doc, locale=loc, today=today, booking_rules_path=booking_rules_path,
-        )
-        is_official_only = (official_rule is not None) or bool(booking_rule and booking_rule.get('official_only'))
+            if matched_rule is not None:
+                booking_rule = _format_booking_rule_record(
+                    matched_rule,
+                    doc=rules_doc,
+                    official_match=official_match or match_official_only(venue_id=gate_venue.rule_id),
+                    locale=loc,
+                    today=today,
+                )
+        else:
+            booking_rule = _match_place_booking_rule(
+                p, doc=rules_doc, locale=loc, today=today, booking_rules_path=booking_rules_path,
+            )
+        is_official_only = (gate_venue is not None) or bool(booking_rule and booking_rule.get('official_only'))
         official_url = (
             booking_rule['official_url']
             if booking_rule and isinstance(booking_rule.get('official_url'), str)
-            else (official_rule.official_url if official_rule is not None else p.get('official_url'))
+            else (gate_venue.official_url if gate_venue is not None else p.get('official_url'))
         )
         if not (isinstance(official_url, str) and official_url.startswith('https://')):
             official_url = None
@@ -1245,7 +1427,7 @@ def lookup_audio_guide(
     limit: int = 5,
     root: Path | None = None,
 ) -> dict[str, Any]:
-    """Zero-network lookup over the 15-city / 39-route / 336-waypoint 8-language audio guide corpus."""
+    """Zero-network lookup over the dynamically loaded KB33 20-city 8-language audio guide corpus (RT-24)."""
     if type(city) is not str or not city.strip():
         raise ValueError('city_required')
     if query is not None and type(query) is not str:
@@ -1254,14 +1436,15 @@ def lookup_audio_guide(
         raise ValueError('limit_must_be_int_1_to_10')
 
     loc = normalize_voice_lens_locale(locale)
-    city_slug = normalize_audio_guide_city_slug(city)
+    supported_cities = get_audio_guide_cities(root=root)
+    city_slug = normalize_audio_guide_city_slug(city, root=root)
     if city_slug is None:
         return {
             'status': 'city_not_covered',
             'data_origin': 'local_audio_guide_kb33',
             'city': _strip_controls(city)[:64],
             'locale': loc,
-            'supported_cities': list(AUDIO_GUIDE_CITIES),
+            'supported_cities': list(supported_cities),
             'tours': [],
         }
 
@@ -2143,11 +2326,13 @@ def _collect_hit_ids(
     turn_cities: tuple[str, ...],
     blocks: Sequence[dk_grounding.DomainGroundingBlock],
 ) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]:
-    """Collect structured `(place_ids, rule_ids, audio_route_ids)` in < 1 ms for PR 2 projection.
+    """Collect structured `(place_ids, rule_ids, audio_route_ids)` from turn-resolved entities only (RT-03).
 
+    NEVER synthesizes unrelated venues or official booking rules from retrieved KB article titles.
     When `turn_cities` is non-empty, strictly filters out any out-of-city `place_id` / `rule_id`
-    to prevent cross-city card leaks.
+    (honoring shared-prefecture mappings such as `deyang` <-> `chengdu` and `dujiangyan` <-> `chengdu`).
     """
+    del blocks  # RT-03: retrieved KB titles must never independently inject new venues/rules.
     place_ids: list[str] = []
     rule_ids: list[str] = []
     audio_route_ids: list[str] = []
@@ -2156,17 +2341,24 @@ def _collect_hit_ids(
     def _city_allowed(v_city: str, pid: str | None) -> bool:
         if not allowed_cities:
             return True
-        if v_city and v_city not in allowed_cities:
+        if v_city:
+            if v_city in allowed_cities:
+                return True
+            parent = _SHARED_PREFECTURE_CITY_MAP.get(v_city)
+            if parent and parent in allowed_cities:
+                return True
             return False
         if pid:
             raw_place = resolve_place_by_id(pid)
             if raw_place is not None:
                 p_city = normalize_kb_city_slug(raw_place.get('city'))
                 if p_city and p_city not in allowed_cities:
-                    return False
+                    dist_slug = normalize_kb_city_slug(raw_place.get('district_zh'))
+                    if not (dist_slug and dist_slug in allowed_cities):
+                        return False
         return True
 
-    # 1. Venues directly named in request_text (covers 8 languages via top60_venues + 49 booking rules)
+    # 1. Venues directly named in request_text via longest-span consuming resolution
     for v_city, pid, rid in _scan_known_venues(request_text):
         if not _city_allowed(v_city, pid):
             continue
@@ -2175,18 +2367,7 @@ def _collect_hit_ids(
         if rid and rid not in rule_ids:
             rule_ids.append(rid)
 
-    # 2. Venues referenced by matched Domain KB blocks
-    for blk in blocks:
-        if blk.domain in ('booking-rules-and-tickets', 'attractions-booking-master', 'experiences-nightlife-family', 'experiences-and-culture') or blk.official_only:
-            for v_city, pid, rid in _scan_known_venues(blk.title):
-                if not _city_allowed(v_city, pid):
-                    continue
-                if pid and pid not in place_ids:
-                    place_ids.append(pid)
-                if rid and rid not in rule_ids:
-                    rule_ids.append(rid)
-
-    # 3. Audio guide routes when turn asks about walking/audio guides in a covered city
+    # 2. Audio guide routes when turn asks about walking/audio guides in a covered city
     if turn_cities and _AUDIO_GUIDE_INTENT_RE.search(request_text):
         try:
             corpus = get_audio_guide_corpus()

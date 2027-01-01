@@ -975,10 +975,81 @@ def _ab2_kb_source_label(blk, *, locale):
     return f'{base[:max_base].rstrip()}{suffix}'[:96]
 
 
+def _place_has_verified_coordinates(place_id, ref_entry=None):
+    """Return True iff `place_id` (or its verified tool `ref_entry`) has verified finite GCJ-02 or WGS-84 coordinates (RT-16)."""
+    import math
+
+    def _valid_point(pt):
+        if not isinstance(pt, dict):
+            return False
+        lat = pt.get('lat')
+        lng = pt.get('lng')
+        if type(lat) not in (int, float) or type(lng) not in (int, float):
+            return False
+        if isinstance(lat, bool) or isinstance(lng, bool):
+            return False
+        if not (math.isfinite(lat) and math.isfinite(lng)):
+            return False
+        return 18.0 <= float(lat) <= 54.0 and 73.0 <= float(lng) <= 135.5
+
+    try:
+        from .kb_harness_bridge import resolve_place_by_id
+        raw_place = resolve_place_by_id(place_id)
+    except Exception:
+        raw_place = None
+    if isinstance(raw_place, dict):
+        loc = raw_place.get('location')
+        if isinstance(loc, dict):
+            if _valid_point(loc.get('gcj02')) or _valid_point(loc.get('wgs84')):
+                return True
+    if isinstance(ref_entry, dict):
+        coord = ref_entry.get('coordinate')
+        val = coord.get('value') if isinstance(coord, dict) else None
+        if isinstance(val, dict):
+            if _valid_point(val):
+                return True
+            raw_str = val.get('raw')
+            if isinstance(raw_str, str) and ',' in raw_str:
+                parts = raw_str.split(',', 1)
+                try:
+                    lng_f, lat_f = float(parts[0].strip()), float(parts[1].strip())
+                    if math.isfinite(lat_f) and math.isfinite(lng_f) and 18.0 <= lat_f <= 54.0 and 73.0 <= lng_f <= 135.5:
+                        return True
+                except ValueError:
+                    pass
+    return False
+
+
+def _extract_ab2_allowed_cities(*, geo_resolution=None, grounding_bundle=None):
+    """Extract canonical turn city slugs from `grounding_bundle.turn_cities` and/or `geo_resolution` (RT-03)."""
+    cities = []
+    if grounding_bundle is not None:
+        for c in getattr(grounding_bundle, 'turn_cities', ()) or ():
+            if isinstance(c, str) and c.strip():
+                norm = 'hongkong' if c.strip().lower() in ('hong_kong', 'hongkong') else c.strip().lower()
+                if norm not in cities:
+                    cities.append(norm)
+    if not cities and geo_resolution is not None:
+        for anchor in getattr(geo_resolution, 'anchors', ()) or ():
+            slug = getattr(anchor, 'city_slug', None) or getattr(anchor, 'slug', None)
+            if isinstance(slug, str) and slug.strip():
+                norm = 'hongkong' if slug.strip().lower() in ('hong_kong', 'hongkong') else slug.strip().lower()
+                if norm not in cities:
+                    cities.append(norm)
+    return tuple(cities)
+
+
 def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply_blocks, place_refs,
-                                   geo_resolution, locale, now_utc=None, grounding_bundle=None):
-    """Construct and strictly validate a closed `AnswerBlock.v2` batch for a finished harness turn."""
-    del geo_resolution
+                                   geo_resolution, locale, now_utc=None, grounding_bundle=None,
+                                   authorized_citations_out=None):
+    """Construct and strictly validate a closed `AnswerBlock.v2` batch for a finished harness turn.
+
+    When `authorized_citations_out` is a list, appends one `LioCitation(key=target_ref, ...)` per
+    emitted `verified_link_card(scope='source')` so 100% of source cards resolve deterministically
+    in the same turn by exact `target_ref` (RT-15).
+    """
+    from cj_message.lio_context import LioCitation
+
     eval_now = now_utc if now_utc is not None else datetime.now(timezone.utc)
     expires_iso = (eval_now + timedelta(hours=24)).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
     seed = f'{binding.scope}:{binding.run_id}:{binding.message_id}'
@@ -988,6 +1059,7 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
     authority_ref = str(uuid5(_HARNESS_AB2_NAMESPACE, f'authority:{seed}'))
     list_id = str(uuid5(_HARNESS_AB2_NAMESPACE, f'list:{seed}'))
     policy_ref = str(uuid5(_HARNESS_AB2_NAMESPACE, 'policy:g2c-answer-block-v2'))
+    allowed_cities = _extract_ab2_allowed_cities(geo_resolution=geo_resolution, grounding_bundle=grounding_bundle)
 
     safe_text = _sanitize_ab2_text(final_text)
     if not safe_text:
@@ -1010,7 +1082,7 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
 
     # 2. Place cards / carousel (no `asset is None: continue` drop; no hard single-card `break`).
     # Emits 1 `place_card` or 2–3-place `place_carousel` with bundled PlaceThumbs when available
-    # and graceful `media: []` fallback across all 3,438 official places in 125 cities.
+    # and graceful `media: []` fallback; emits `navigate` ONLY for places with verified coordinates (RT-16).
     thumb_registry = get_default_place_thumb_registry()
     official_guard = get_default_official_exclusive_guard()
     geo_registry = None
@@ -1075,10 +1147,11 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
                 raw_area = _ab2_localized_city_label(ref_entry.get('city') or ref_entry.get('district_zh'), locale=locale)
         name = _sanitize_ab2_text(raw_name)[:96] or pid
         area = _sanitize_ab2_text(raw_area)[:96] or ('中国' if is_zh else 'China')
-        resolved_places.append((pid, name, area))
+        actions = ('focus', 'navigate') if _place_has_verified_coordinates(pid, ref_by_pid.get(pid)) else ('focus',)
+        resolved_places.append((pid, name, area, actions))
 
     if len(resolved_places) == 1:
-        pid, name, area = resolved_places[0]
+        pid, name, area, actions = resolved_places[0]
         place_obj = build_place_object(
             place_id=pid,
             name=name,
@@ -1088,7 +1161,7 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
                 ordinal=1,
                 item_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'item:{seed}:{pid}')),
             ),
-            actions=('focus', 'navigate'),
+            actions=actions,
             thumb_registry=thumb_registry,
         )
         blocks.append(build_place_card_block(
@@ -1105,9 +1178,9 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
                     place_id=pid, place_ref=place_ref_for_id(pid),
                 ) is not None,
                 traveler_fit_bps=max(5000, 9500 - idx * 500),
-                actions=('focus', 'navigate'),
+                actions=actions,
             )
-            for idx, (pid, name, area) in enumerate(resolved_places[:3])
+            for idx, (pid, name, area, actions) in enumerate(resolved_places[:3])
         ]
         blocks.append(build_neutral_place_carousel_block(
             block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'carousel:{seed}')),
@@ -1118,9 +1191,14 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
             max_places=3,
         ))
 
-    # 3. Official-exclusive (30/30 ADR-0018 R11) & S1/S2 verified source link cards (strictly filtering S3).
+    # 3. Official-exclusive (42/42 ADR-0018 R11) & S1/S2 verified source link cards (strictly filtering S3).
+    # RT-03: Emit official_only cards strictly from confirmed turn entities (`place_ids`, `rule_ids`, verified `sources`),
+    # NEVER independently from arbitrary retrieved Domain KB block titles or expired blocks.
+    # RT-15: Every emitted `scope='source'` card MUST carry a valid official HTTPS URL and emit a synchronized
+    # same-turn `LioCitation` with identical `key == target_ref`.
     seen_official = set()
     seen_source_urls = set()
+    pending_citations = []
 
     def _emit_official_exclusive(excl_id, *, ev_seed):
         if excl_id is None or excl_id in seen_official or len(seen_official) >= 3:
@@ -1136,36 +1214,54 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
             official_guard=official_guard,
         ))
 
+    def _emit_source_card(*, block_id, evidence_ref, target_ref, label, url, observed_at=None):
+        norm_url = str(url or '').strip()
+        if not norm_url.startswith('https://') or not label or norm_url in seen_source_urls:
+            return False
+        seen_source_urls.add(norm_url)
+        blocks.append(build_verified_link_card_block(
+            block_id=block_id,
+            evidence_ref=evidence_ref,
+            target_ref=target_ref,
+            scope='source',
+            label=label,
+            expires_at=expires_iso,
+            policy_ref=policy_ref,
+        ))
+        pending_citations.append(LioCitation(target_ref, label, norm_url, observed_at))
+        return True
+
     for s_idx, source in enumerate(sources or ()):
         title = getattr(source, 'title', None)
         url = getattr(source, 'url', None)
         key = getattr(source, 'key', f'src-{s_idx}')
+        observed_at = getattr(source, 'observed_at', None)
         evidence_ref = str(uuid5(_HARNESS_AB2_NAMESPACE, f'evidence:{seed}:{key}:{s_idx}'))
-        excl_id = official_guard.match_official_exclusive_id(venue_name=title, destination_url=url)
+        excl_id = official_guard.match_official_exclusive_id(
+            venue_name=title,
+            destination_url=url,
+            allowed_cities=allowed_cities or None,
+        )
         if excl_id is not None:
             _emit_official_exclusive(excl_id, ev_seed=f'src:{key}:{s_idx}')
         elif url and title and len(blocks) < 8:
-            norm_url = str(url).strip()
             safe_label = _sanitize_ab2_text(title)[:96]
-            if norm_url.startswith('https://') and safe_label and norm_url not in seen_source_urls:
-                seen_source_urls.add(norm_url)
-                blocks.append(build_verified_link_card_block(
-                    block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'source:{seed}:{s_idx}')),
-                    evidence_ref=evidence_ref,
-                    target_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'target:{seed}:{key}:{s_idx}')),
-                    scope='source',
-                    label=safe_label,
-                    expires_at=expires_iso,
-                    policy_ref=policy_ref,
-                ))
+            _emit_source_card(
+                block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'source:{seed}:{s_idx}')),
+                evidence_ref=evidence_ref,
+                target_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'target:{seed}:{key}:{s_idx}')),
+                label=safe_label,
+                url=url,
+                observed_at=observed_at,
+            )
 
-    # Emit official-exclusive cards for any resolved place across all 30/30 ADR-0018 venues.
+    # Emit official-exclusive cards for any confirmed turn place across all 42/42 ADR-0018 venues.
     for pid in place_ids:
         excl_id = official_guard.match_official_exclusive_id(place_id=pid, place_ref=place_ref_for_id(pid))
         if excl_id is not None:
             _emit_official_exclusive(excl_id, ev_seed=f'place:{pid}')
 
-    # Project S1/S2 Domain KB official-exclusive & verified source cards (NEVER S3 community blocks!).
+    # Project confirmed turn rule_ids + non-expired S1/S2 Domain KB source cards (NEVER S3, NEVER new official cards from KB titles!).
     if grounding_bundle is not None:
         for rid in getattr(grounding_bundle, 'rule_ids', ()) or ():
             excl_id = official_guard.match_official_exclusive_id(venue_id=rid)
@@ -1174,6 +1270,9 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
 
         kb_source_cards = 0
         for b_idx, blk in enumerate(getattr(grounding_bundle, 'blocks', ()) or ()):
+            # RT-03: Never project cards from expired KB blocks.
+            if getattr(blk, 'is_expired', False):
+                continue
             # Strict S1/S2 evidence gate: NEVER project S3 / community_experience as official source cards.
             is_s1_s2 = bool(
                 getattr(blk, 'is_official', False)
@@ -1186,33 +1285,26 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
                 u.strip() for u in (getattr(blk, 'source_urls', ()) or ())
                 if isinstance(u, str) and u.strip().startswith('https://')
             ]
-            # Check if this S1/S2 block corresponds to one of the 30 official-exclusive venues.
-            matched_excl = official_guard.match_official_exclusive_id(
-                venue_name=getattr(blk, 'title', None),
-                destination_url=urls[0] if urls else None,
-            )
-            if matched_excl is not None:
-                _emit_official_exclusive(matched_excl, ev_seed=f'kb:{blk.entry_id}')
-                continue
             if not urls or kb_source_cards >= 3 or len(blocks) >= 12:
                 continue
             primary_url = urls[0]
-            if primary_url in seen_source_urls:
+            # If this block's URL matches an already-emitted official_only card, avoid emitting a duplicate source card.
+            url_excl = official_guard.match_official_exclusive_id(destination_url=primary_url)
+            if url_excl is not None and url_excl in seen_official:
                 continue
             safe_label = _ab2_kb_source_label(blk, locale=locale)
             if not safe_label:
                 continue
-            seen_source_urls.add(primary_url)
-            kb_source_cards += 1
-            blocks.append(build_verified_link_card_block(
+            checked_on = getattr(blk, 'checked_on', None)
+            if _emit_source_card(
                 block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'kb-source:{seed}:{blk.entry_id}:{b_idx}')),
                 evidence_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'kb-evidence:{seed}:{blk.entry_id}')),
                 target_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'kb-target:{blk.entry_id}:{primary_url}')),
-                scope='source',
                 label=safe_label,
-                expires_at=expires_iso,
-                policy_ref=policy_ref,
-            ))
+                url=primary_url,
+                observed_at=checked_on if isinstance(checked_on, str) and checked_on.strip() else None,
+            ):
+                kb_source_cards += 1
 
     # 4. Authorized tool chips (closed 22-tool matrix, max 3 chips).
     auth_tools = resolve_authorized_tools()
@@ -1246,7 +1338,7 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
             authorized_tools=auth_tools,
         ))
 
-    return build_answer_block_v2_batch(
+    batch = build_answer_block_v2_batch(
         batch_id=batch_id,
         view_ref=view_ref,
         revision=1,
@@ -1259,6 +1351,16 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
         authorized_tools=auth_tools,
         official_guard=official_guard,
     )
+    if authorized_citations_out is not None and batch is not None:
+        emitted_source_refs = {
+            blk['target_ref']
+            for blk in batch.get('blocks', ())
+            if blk.get('kind') == 'verified_link_card' and blk.get('scope') == 'source'
+        }
+        authorized_citations_out.extend(
+            cit for cit in pending_citations if cit.key in emitted_source_refs
+        )
+    return batch
 
 
 class HarnessDispatch:
@@ -1938,10 +2040,12 @@ class HarnessDispatch:
                 self._set_entity_refs(stretch_key, updated_refs)
         from cj_message.lio_context import LioCitation
         from .lio_harness.failure import HIGH_RISK_CONTRACTS, conservative_text, is_high_risk_route
+        emitted_citation_keys = set()
         for source in result.reply.sources:
             # compose keeps the original Source objects. A fact card can win the same key independently.
             if any(source is unverified for unverified in run.mismatched_place_sources):
                 continue
+            emitted_citation_keys.add(source.key)
             run.event('effect_committed', LioCitation(source.key, source.title, source.url, source.observed_at).effect())
         # Compute final_text BEFORE emitting blocks_effect so text_delta and blocks_effect stay 100% in sync.
         reply_text = result.reply.text
@@ -1984,10 +2088,12 @@ class HarnessDispatch:
             if encoded_blocks is not None:
                 run.event('effect_committed', encoded_blocks)
         # WS-3 mainline wiring (#A02 ARCH-P0-2): emit validated closed `AnswerBlock.v2` (`lio_answer_block_v2:`)
-        # effect before `text_delta` when enabled, binding 474 bundled PlaceThumbs & ADR-0018 R11 official channels.
+        # effect before `text_delta` when enabled, emitting synchronized `LioCitation` effects with matching
+        # `target_ref` keys right before `lio_answer_block_v2:` (RT-15).
         if self._answer_block_v2_active():
             try:
                 ab2_now = datetime.now(timezone.utc)
+                ab2_citations = []
                 ab2_batch = _build_harness_answer_block_v2(
                     binding=binding,
                     final_text=final_text,
@@ -2002,6 +2108,7 @@ class HarnessDispatch:
                     locale=locale,
                     now_utc=ab2_now,
                     grounding_bundle=getattr(result, 'grounding_bundle', None),
+                    authorized_citations_out=ab2_citations,
                 )
                 if ab2_batch is not None:
                     encoded_ab2 = encode_answer_block_v2_effect(
@@ -2009,6 +2116,10 @@ class HarnessDispatch:
                         now=ab2_now,
                         authorized_tools=resolve_authorized_tools(),
                     )
+                    for cit in ab2_citations:
+                        if cit.key not in emitted_citation_keys:
+                            emitted_citation_keys.add(cit.key)
+                            run.event('effect_committed', cit.effect())
                     run.event('effect_committed', encoded_ab2)
                     lock = getattr(self, '_counters_lock', None)
                     if lock is not None:

@@ -68,7 +68,7 @@ class TestTurnLocalGeoScoping(unittest.TestCase):
             ('beijing', 'tianjin'),
         )
         gba = kb_bridge.resolve_turn_kb_cities('大湾区过境免签口岸有哪些', state_city=BEIJING, locale='zh')
-        self.assertTrue({'guangzhou', 'shenzhen', 'foshan', 'hong_kong', 'macau'} <= set(gba))
+        self.assertTrue({'guangzhou', 'shenzhen', 'foshan', 'hongkong', 'macau'} <= set(gba))
         yrd = kb_bridge.resolve_turn_kb_cities('长三角五日游怎么安排', state_city=BEIJING, locale='zh')
         self.assertEqual(yrd[:4], ('shanghai', 'hangzhou', 'suzhou', 'nanjing'))
         self.assertEqual(
@@ -523,7 +523,7 @@ class TestPrefixCacheInvarianceAndSection6PreInjection(unittest.TestCase):
         self.assertEqual(kb_bridge.resolve_turn_kb_cities('廣佛三日遊', state_city=BEIJING), ('guangzhou', 'foshan'))
         self.assertEqual(kb_bridge.resolve_turn_kb_cities('蘇杭自由行', state_city=BEIJING), ('suzhou', 'hangzhou'))
         gba_trad = kb_bridge.resolve_turn_kb_cities('大灣區過境免簽', state_city=BEIJING)
-        self.assertTrue({'guangzhou', 'shenzhen', 'foshan', 'hong_kong', 'macau'} <= set(gba_trad))
+        self.assertTrue({'guangzhou', 'shenzhen', 'foshan', 'hongkong', 'macau'} <= set(gba_trad))
         self.assertEqual(
             kb_bridge.resolve_turn_kb_cities('長三角旅遊', state_city=BEIJING),
             ('shanghai', 'hangzhou', 'suzhou', 'nanjing'),
@@ -789,7 +789,9 @@ class TestLocalFirstFixedOrderKBTools(unittest.TestCase):
             self.assertTrue(res_ag_miss.ok)
             miss_payload = res_ag_miss.evidence['results'][0]['result']
             self.assertEqual(miss_payload['status'], 'city_not_covered')
-            self.assertEqual(len(miss_payload['supported_cities']), 15)
+            self.assertEqual(len(miss_payload['supported_cities']), 20)
+        for newly_unlocked in ('shenzhen', 'xiamen', 'wuhan', 'qingdao', 'sanya'):
+            self.assertIn(newly_unlocked, miss_payload['supported_cities'])
 
     def test_all_30_official_only_venues_enforced_in_bridge(self) -> None:
         self.assertEqual(len(OFFICIAL_ONLY_RULES), 42)

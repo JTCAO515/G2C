@@ -6,7 +6,7 @@
   "canonical_attribution": "https://go2china.space/datasets",
   "coordinate_policy": "wikidata_cc0_wgs84_only",
   "city_count": 125,
-  "total_places": 3538,
+  "total_places": 3548,
   "cc0_coordinates_count": 732,
   "cities": [
     {
@@ -14,8 +14,8 @@
       "name_en": "Beijing",
       "name_zh": "北京",
       "counts": {
-        "total": 130,
-        "attraction": 41,
+        "total": 133,
+        "attraction": 44,
         "food": 16,
         "shopping": 18,
         "hotel": 8,
@@ -1088,6 +1088,51 @@
           },
           "intro_short_en": "Look across western Beijing from the Central Radio and TV Tower.",
           "intro_short_zh": "从高处找北京西部的城市轮廓",
+          "coordinates": null
+        },
+        {
+          "id": "pl_bj_maozhuxi_jiniantang",
+          "city": "beijing",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Chairman Mao Memorial Hall",
+          "name_zh": "毛主席纪念堂",
+          "subcategory": "landmark",
+          "aliases_zh": [
+            "毛主席紀念堂"
+          ],
+          "aliases_en": [
+            "Mao Mausoleum",
+            "Chairman Mao Mausoleum",
+            "Mausoleum of Mao Zedong"
+          ],
+          "address_zh": "北京市东城区天安门广场南侧",
+          "address_en": "South side of Tiananmen Square, Dongcheng District, Beijing",
+          "district_zh": "东城区",
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": null,
+            "english_service": null,
+            "evidence": []
+          },
+          "official_url": "https://cpc.people.com.cn/GB/143527/143528/index.html",
+          "sources": [
+            "https://cpc.people.com.cn/GB/143527/143528/index.html",
+            "https://cpc.people.com.cn/n1/2023/1118/c143528-40121116.html"
+          ],
+          "checked_on": "2026-12-30",
+          "ticket": {
+            "booking": "required",
+            "passport_required": null,
+            "closed_weekdays": [
+              1
+            ],
+            "booking_channel_zh": "毛主席纪念堂官方实名预约小程序",
+            "booking_url": "https://cpc.people.com.cn/GB/143527/143528/index.html"
+          },
+          "intro_short_en": "Memorial hall on the south side of Tiananmen Square with free official booking.",
+          "intro_short_zh": "位于天安门广场南侧的纪念堂，免费实名官方预约入场。",
           "coordinates": null
         },
         {
@@ -3191,6 +3236,92 @@
           "coordinates": null
         },
         {
+          "id": "pl_bj_tiananmen",
+          "city": "beijing",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Tian'anmen Rostrum",
+          "name_zh": "天安门城楼",
+          "subcategory": "landmark",
+          "aliases_zh": [
+            "天安門城樓"
+          ],
+          "aliases_en": [
+            "Tiananmen Rostrum",
+            "Tiananmen Gate Tower",
+            "Tian'anmen Gate Tower"
+          ],
+          "address_zh": "北京市东城区长安街天安门广场北侧",
+          "address_en": "North side of Tiananmen Square, Chang'an Avenue, Dongcheng District, Beijing",
+          "district_zh": "东城区",
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": null,
+            "english_service": null,
+            "evidence": []
+          },
+          "official_url": "https://www.tiananmenchenglou.com/",
+          "sources": [
+            "https://www.tiananmenchenglou.com/",
+            "https://english.beijing.gov.cn/latest/news/202509/t20250906_4192380.html"
+          ],
+          "checked_on": "2026-12-30",
+          "ticket": {
+            "booking": "required",
+            "passport_required": null,
+            "closed_weekdays": [
+              1
+            ],
+            "booking_channel_zh": "天安门城楼参观预约官网及官方小程序",
+            "booking_url": "https://www.tiananmenchenglou.com/"
+          },
+          "intro_short_en": "Historic gate tower on Beijing's central axis requiring official booking.",
+          "intro_short_zh": "北京中轴线标志性城楼，须通过官方实名预约登楼参观。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_bj_tiananmen_guangchang",
+          "city": "beijing",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Tian'anmen Square",
+          "name_zh": "天安门广场",
+          "subcategory": "landmark",
+          "aliases_zh": [
+            "天安門廣場"
+          ],
+          "aliases_en": [
+            "Tiananmen Square"
+          ],
+          "address_zh": "北京市东城区长安街南侧天安门广场",
+          "address_en": "South of Chang'an Avenue, Dongcheng District, Beijing",
+          "district_zh": "东城区",
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": null,
+            "english_service": null,
+            "evidence": []
+          },
+          "official_url": "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html",
+          "sources": [
+            "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html",
+            "https://tamgw.beijing.gov.cn/zhengwugongkai/tzgg/202111/t20211119_2541156.html"
+          ],
+          "checked_on": "2026-12-30",
+          "ticket": {
+            "booking": "required",
+            "passport_required": true,
+            "closed_weekdays": null,
+            "booking_channel_zh": "天安门广场官方预约参观小程序",
+            "booking_url": "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html"
+          },
+          "intro_short_en": "Beijing's central ceremonial square with free official real-name booking.",
+          "intro_short_zh": "从天安门广场看中轴上的开阔空间，须官方免费实名预约。",
+          "coordinates": null
+        },
+        {
           "id": "pl_bj_universal_beijing_resort",
           "city": "beijing",
           "category": "attraction",
@@ -4742,8 +4873,8 @@
       "name_en": "Shanghai",
       "name_zh": "上海",
       "counts": {
-        "total": 136,
-        "attraction": 32,
+        "total": 137,
+        "attraction": 33,
         "food": 21,
         "shopping": 16,
         "hotel": 12,
@@ -6454,6 +6585,50 @@
           },
           "intro_short_en": "A historic Sheshan observatory presents the history of sky observation",
           "intro_short_zh": "佘山上的旧天文台展示早期观测历史",
+          "coordinates": null
+        },
+        {
+          "id": "pl_sh_astronomy_museum",
+          "city": "shanghai",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Shanghai Astronomy Museum",
+          "name_zh": "上海天文馆",
+          "subcategory": "museum",
+          "aliases_zh": [
+            "上海科技馆分馆天文馆",
+            "临港天文馆"
+          ],
+          "aliases_en": [
+            "Shanghai Planetarium"
+          ],
+          "address_zh": "上海市浦东新区临港新片区临港大道380号",
+          "address_en": "380 Lingang Avenue, Pudong New Area, Shanghai",
+          "district_zh": "浦东新区",
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": null,
+            "english_service": null,
+            "evidence": []
+          },
+          "official_url": "https://www.sstm-sam.org.cn/",
+          "sources": [
+            "https://www.sstm-sam.org.cn/",
+            "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+          ],
+          "checked_on": "2026-12-30",
+          "ticket": {
+            "booking": "required",
+            "passport_required": true,
+            "closed_weekdays": [
+              1
+            ],
+            "booking_channel_zh": "上海天文馆官网与官方微信公众号",
+            "booking_url": "https://www.sstm-sam.org.cn/"
+          },
+          "intro_short_en": "Landmark astronomy museum in Lingang with official-only advance tickets.",
+          "intro_short_zh": "临港地标级天文科技馆，仅限官方渠道提前实名购票。",
           "coordinates": null
         },
         {
@@ -17262,8 +17437,8 @@
       "name_en": "Chengdu",
       "name_zh": "成都",
       "counts": {
-        "total": 106,
-        "attraction": 28,
+        "total": 107,
+        "attraction": 29,
         "food": 17,
         "shopping": 11,
         "hotel": 9,
@@ -19123,6 +19298,47 @@
           "checked_on": "2026-12-02",
           "intro_short_en": "An indoor shopping break on Renmin South Road.",
           "intro_short_zh": "在人民南路可一站看零售、书店或找个室内歇脚点。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_cd_sanxingdui_museum",
+          "city": "chengdu",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Sanxingdui Museum",
+          "name_zh": "三星堆博物馆",
+          "subcategory": "museum",
+          "aliases_zh": [
+            "三星堆",
+            "广汉三星堆博物馆"
+          ],
+          "aliases_en": [
+            "Sanxingdui"
+          ],
+          "address_zh": "四川省德阳市广汉市三星堆景区（成都周边）",
+          "address_en": "Guanghan, Deyang, Sichuan (near Chengdu)",
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": null,
+            "english_service": null,
+            "evidence": []
+          },
+          "official_url": "https://www.sxd.cn/SocialEducation?type=203",
+          "sources": [
+            "https://www.sxd.cn/SocialEducation?type=203",
+            "https://www.sxd.cn/"
+          ],
+          "checked_on": "2026-12-30",
+          "ticket": {
+            "booking": "required",
+            "passport_required": true,
+            "closed_weekdays": [],
+            "booking_channel_zh": "三星堆博物馆官网与官方微信小程序",
+            "booking_url": "https://www.sxd.cn/SocialEducation?type=203"
+          },
+          "intro_short_en": "Ancient Shu bronze museum near Chengdu with official-only booking.",
+          "intro_short_zh": "成都周边广汉古蜀青铜遗址博物馆，仅限官方渠道实名预约。",
           "coordinates": null
         },
         {
@@ -26840,8 +27056,8 @@
       "name_en": "Hangzhou",
       "name_zh": "杭州",
       "counts": {
-        "total": 53,
-        "attraction": 9,
+        "total": 54,
+        "attraction": 10,
         "food": 9,
         "shopping": 5,
         "hotel": 7,
@@ -28205,6 +28421,50 @@
           "hours_zh": "11:00-21:30（以门店当日公告为准）",
           "intro_short_en": "Halal restaurant near Hangzhou’s historic Phoenix Mosque serving Muslim-friendly dishes.",
           "intro_short_zh": "靠近杭州历史名刹凤凰寺的清真餐厅，方便穆斯林游客就餐。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_hz_zhejiang_provincial_museum",
+          "city": "hangzhou",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Zhejiang Provincial Museum (Zhijiang Branch)",
+          "name_zh": "浙江省博物馆之江馆区",
+          "subcategory": "museum",
+          "aliases_zh": [
+            "浙博之江馆",
+            "浙江省博物馆"
+          ],
+          "aliases_en": [
+            "Zhejiang Museum"
+          ],
+          "address_zh": "杭州市西湖区之江文化中心",
+          "address_en": "Zhijiang Cultural Center, Xihu District, Hangzhou",
+          "district_zh": "西湖区",
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": null,
+            "english_service": null,
+            "evidence": []
+          },
+          "official_url": "https://www.zjmuseum.com.cn/cn/",
+          "sources": [
+            "https://www.zjmuseum.com.cn/cn/",
+            "https://zjpc.zjmuseum.com.cn/museum/"
+          ],
+          "checked_on": "2026-12-30",
+          "ticket": {
+            "booking": "none",
+            "passport_required": null,
+            "closed_weekdays": [
+              1
+            ],
+            "booking_channel_zh": "浙江省博物馆官网与官方微信公众号",
+            "booking_url": "https://www.zjmuseum.com.cn/cn/"
+          },
+          "intro_short_en": "Major museum campus in Zhijiang showcasing Zhejiang's history and crafts.",
+          "intro_short_zh": "之江文化中心大型省博新馆，集中呈现浙江历史与工艺。",
           "coordinates": null
         },
         {
@@ -31070,8 +31330,8 @@
       "name_en": "Nanjing",
       "name_zh": "南京",
       "counts": {
-        "total": 66,
-        "attraction": 13,
+        "total": 68,
+        "attraction": 15,
         "food": 6,
         "shopping": 11,
         "hotel": 8,
@@ -31778,6 +32038,50 @@
           "hours_zh": "11:00-14:00、17:00-20:30（以门店当日公告为准）",
           "intro_short_en": "Historic Qing-dynasty Nanjing halal restaurant serving classic Huaiyang dishes.",
           "intro_short_zh": "始创于清代的南京清真中华老字号，以美人肝与松鼠鱼著称。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_nj_nanjing_massacre_memorial",
+          "city": "nanjing",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Memorial Hall of the Victims in Nanjing Massacre",
+          "name_zh": "侵华日军南京大屠杀遇难同胞纪念馆",
+          "subcategory": "museum",
+          "aliases_zh": [
+            "南京大屠杀遇难同胞纪念馆",
+            "江东门纪念馆"
+          ],
+          "aliases_en": [
+            "Nanjing Massacre Memorial"
+          ],
+          "address_zh": "南京市建邺区水西门大街418号",
+          "address_en": "418 Shuiximen Street, Jianye District, Nanjing",
+          "district_zh": "建邺区",
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": null,
+            "english_service": null,
+            "evidence": []
+          },
+          "official_url": "https://www.19371213.com.cn/",
+          "sources": [
+            "https://www.19371213.com.cn/",
+            "https://www.xinhuanet.com/politics/2020-03/19/c_1125735841.htm"
+          ],
+          "checked_on": "2026-12-30",
+          "ticket": {
+            "booking": "required",
+            "passport_required": true,
+            "closed_weekdays": [
+              1
+            ],
+            "booking_channel_zh": "纪念馆官网及官方微信小程序",
+            "booking_url": "https://www.19371213.com.cn/"
+          },
+          "intro_short_en": "Historical memorial hall in Nanjing with free official real-name booking.",
+          "intro_short_zh": "以遗址与历史档案铭记历史的纪念馆，免费官方实名预约。",
           "coordinates": null
         },
         {
@@ -32498,6 +32802,50 @@
           },
           "intro_short_en": "See remains of ancient Jiankang and objects from the Six Dynasties.",
           "intro_short_zh": "在长江路先看建康城遗址，再看六朝器物。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_nj_zhongshanling",
+          "city": "nanjing",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Sun Yat-sen Mausoleum",
+          "name_zh": "南京中山陵",
+          "subcategory": "history",
+          "aliases_zh": [
+            "中山陵",
+            "中山陵陵寝"
+          ],
+          "aliases_en": [
+            "Dr. Sun Yat-sen's Mausoleum"
+          ],
+          "address_zh": "南京市玄武区紫金山南麓钟山风景名胜区",
+          "address_en": "Zhongshan Scenic Area, Southern Slope of Purple Mountain, Xuanwu District, Nanjing",
+          "district_zh": "玄武区",
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": null,
+            "english_service": null,
+            "evidence": []
+          },
+          "official_url": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+          "sources": [
+            "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html"
+          ],
+          "checked_on": "2026-12-30",
+          "hours_zh": "08:30–17:00；周一维护关闭，法定节假日及相关纪念日除外。",
+          "ticket": {
+            "booking": "required",
+            "passport_required": true,
+            "closed_weekdays": [
+              1
+            ],
+            "booking_channel_zh": "钟山风景名胜区官网及官方微信小程序",
+            "booking_url": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html"
+          },
+          "intro_short_en": "Monumental mausoleum on Purple Mountain with free official booking.",
+          "intro_short_zh": "紫金山南坡长阶直上的孙中山陵寝，免费官方实名预约。",
           "coordinates": null
         },
         {
@@ -33261,8 +33609,8 @@
       "name_en": "Xiamen",
       "name_zh": "厦门",
       "counts": {
-        "total": 38,
-        "attraction": 7,
+        "total": 39,
+        "attraction": 8,
         "food": 4,
         "shopping": 4,
         "hotel": 7,
@@ -34277,6 +34625,49 @@
           "hours_zh": "每日 10:00-22:00",
           "intro_short_en": "Browse the waterfront shopping centre by Xiamen’s Dongdu cruise port.",
           "intro_short_zh": "到东渡邮轮母港边的海上世界购物中心逛店。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_xm_xiamen_university",
+          "city": "xiamen",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Xiamen University (Siming Campus)",
+          "name_zh": "厦门大学思明校区",
+          "subcategory": "history",
+          "aliases_zh": [
+            "厦大",
+            "厦门大学"
+          ],
+          "aliases_en": [
+            "Xiamen University",
+            "XMU"
+          ],
+          "address_zh": "厦门市思明区思明南路厦门大学思明校区",
+          "address_en": "Siming South Road, Siming District, Xiamen",
+          "district_zh": "思明区",
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": null,
+            "english_service": null,
+            "evidence": []
+          },
+          "official_url": "https://baowei.xmu.edu.cn/info/1003/1005.htm",
+          "sources": [
+            "https://baowei.xmu.edu.cn/info/1003/1005.htm",
+            "https://news.xmnn.cn/xmxw/202601/t20260118_389334.html"
+          ],
+          "checked_on": "2026-12-30",
+          "ticket": {
+            "booking": "required",
+            "passport_required": true,
+            "closed_weekdays": [],
+            "booking_channel_zh": "微信小程序「参观厦大」",
+            "booking_url": "https://baowei.xmu.edu.cn/info/1003/1005.htm"
+          },
+          "intro_short_en": "Coastal university campus with Tan Kah Kee architecture; free official booking.",
+          "intro_short_zh": "海滨嘉庚风格大学校园，须经官方「参观厦大」免费实名预约。",
           "coordinates": null
         },
         {
@@ -89246,8 +89637,8 @@
       "name_en": "Macau",
       "name_zh": "澳门",
       "counts": {
-        "total": 42,
-        "attraction": 7,
+        "total": 43,
+        "attraction": 8,
         "food": 5,
         "shopping": 3,
         "hotel": 5,
@@ -89716,6 +90107,47 @@
           "hours_zh": "每日 11:30-15:00、17:30-22:00",
           "intro_short_en": "Halal-certified restaurant listed by MGTO serving Xinjiang lamb skewers, pilaf, and.",
           "intro_short_zh": "澳门旅游局官网收录的清真认证餐厅，供应清真烤羊肉串、手抓饭与拉面。",
+          "coordinates": null
+        },
+        {
+          "id": "pl_mo_macao_grand_prix_museum",
+          "city": "macau",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Macao Grand Prix Museum",
+          "name_zh": "澳门大赛车博物馆",
+          "subcategory": "museum",
+          "aliases_zh": [
+            "大赛车博物馆"
+          ],
+          "aliases_en": [
+            "Macau Grand Prix Museum"
+          ],
+          "address_zh": "澳门半岛高美士街澳门大赛车博物馆",
+          "address_en": "Rua de Luis Gonzaga Gomes, Macao Peninsula",
+          "foreigner_signals": {
+            "english_signage": null,
+            "foreign_cards": null,
+            "english_service": null,
+            "evidence": []
+          },
+          "official_url": "https://mgpm.macaotourism.gov.mo/",
+          "sources": [
+            "https://mgpm.macaotourism.gov.mo/"
+          ],
+          "checked_on": "2026-12-30",
+          "ticket": {
+            "booking": "recommended",
+            "passport_required": true,
+            "closed_weekdays": [
+              2
+            ],
+            "booking_channel_zh": "澳门大赛车博物馆官网（旅游局官方售票）",
+            "booking_url": "https://mgpm.macaotourism.gov.mo/"
+          },
+          "intro_short_en": "MGTO motorsport museum showcasing Macao Grand Prix cars; closed Tuesdays.",
+          "intro_short_zh": "澳门旅游局直营赛车主题博物馆，逢周二常规休馆。",
           "coordinates": null
         },
         {

@@ -3128,6 +3128,67 @@
       }
     },
     {
+      "id": "pl_hz_zhejiang_provincial_museum",
+      "city": "hangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "浙江省博物馆之江馆区",
+      "name_en": "Zhejiang Provincial Museum (Zhijiang Branch)",
+      "aliases_zh": [
+        "浙博之江馆",
+        "浙江省博物馆"
+      ],
+      "aliases_en": [
+        "Zhejiang Museum"
+      ],
+      "address_zh": "杭州市西湖区之江文化中心",
+      "address_en": "Zhijiang Cultural Center, Xihu District, Hangzhou",
+      "address_source": null,
+      "district_zh": "西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zjmuseum.com.cn/cn/",
+      "sources": [
+        "https://www.zjmuseum.com.cn/cn/",
+        "https://zjpc.zjmuseum.com.cn/museum/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "常设展免费开放，特展或高峰时段请以馆方官网及公众号公告为准；周一常规闭馆。坐标待高德核实。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "浙江省博物馆官网与官方微信公众号",
+        "booking_url": "https://www.zjmuseum.com.cn/cn/"
+      },
+      "intro_short_zh": "之江文化中心大型省博新馆，集中呈现浙江历史与工艺。",
+      "intro_short_en": "Major museum campus in Zhijiang showcasing Zhejiang's history and crafts.",
+      "intro_long_zh": "大型新馆位于之江文化中心，可集中看浙江万年历史、青瓷与非遗工艺。之江馆区与孤山馆区分开，规划行程时请确认馆区及周一闭馆安排。",
+      "intro_long_en": "Located in Zhijiang Cultural Center, this large branch highlights Zhejiang's history, celadon, and crafts. Confirm you are heading to the Zhijiang branch rather than Gushan, and note regular Monday closures.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "rt14-ssot-closure",
+        "reviewed_on": "2027-01-01",
+        "note": "RT-14 SSOT closure from booking-rules.v1.json (hangzhou.zhejiang-provincial-museum); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_hz_zhiweiguan_renhe",
       "city": "hangzhou",
       "category": "food",

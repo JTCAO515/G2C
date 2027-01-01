@@ -432,13 +432,35 @@ _EXTRA_OFFICIAL_VENUE_ALIASES: Mapping[str, tuple[str, ...]] = {
 }
 
 
+_NON_BEIJING_PALACE_GUARD_RE = re.compile(
+    r'香港故[宫宮]|hong\s*kong\s*palace|\bhkpm\b|'
+    r'沈阳故[宫宮]|shenyang\s*(?:imperial\s*)?palace|'
+    r'台北故[宫宮]|臺北故宮|taipei\s+palace\s+museum|'
+    r'故[宫宮]鼓浪屿|鼓浪屿外国文物馆|kulangsu\s+gallery\s+of\s+foreign\s+artifacts',
+    re.IGNORECASE,
+)
+
+_SHARED_CITY_COMPATIBILITY: Mapping[str, frozenset[str]] = {
+    'deyang': frozenset({'deyang', 'chengdu'}),
+    'chengdu': frozenset({'chengdu', 'deyang', 'dujiangyan'}),
+    'dujiangyan': frozenset({'dujiangyan', 'chengdu'}),
+    'guilin': frozenset({'guilin', 'yangshuo'}),
+    'yangshuo': frozenset({'yangshuo', 'guilin'}),
+}
+
+
 def _normalize_official_match_text(text: str) -> str:
     nfkc = unicodedata.normalize('NFKC', text).translate(_APOSTROPHE_FOLD_TABLE)
     return _WS_COLLAPSE_RE.sub(' ', nfkc).strip().casefold()
 
 
+def _normalize_guard_city(city: str) -> str:
+    c = city.strip().casefold().replace('-', '_').replace(' ', '_')
+    return 'hongkong' if c in ('hong_kong', 'hongkong') else c
+
+
 class OfficialExclusiveAnswerBlockGuard:
-    """Enforces ADR-0018 R11: all 10 official-exclusive attractions strictly forbid commercial
+    """Enforces ADR-0018 R11: all official-exclusive attractions strictly forbid commercial
     offers/affiliate links (`commerce_action_card`) and may only emit `verified_link_card`
     with `scope == "official_only"`.
     """
@@ -452,39 +474,38 @@ class OfficialExclusiveAnswerBlockGuard:
         self._by_target_ref: dict[str, str] = {}
         self._by_place_ref: dict[str, str] = {}
         self._by_rule_id: dict[str, str] = {}
-        self._normalized_tokens: list[tuple[str, str]] = []
-        seen_tokens: set[tuple[str, str]] = set()
+        self._rule_city_slug: dict[str, str] = {}
+        self._exact_alias_to_rule_id: dict[str, str] = {}
         for v in gate.venues:
             self._by_rule_id[v.rule_id] = v.rule_id
+            self._rule_city_slug[v.rule_id] = _normalize_guard_city(v.rule_id.split('.', 1)[0])
             self._by_target_ref[official_venue_target_ref(v.rule_id)] = v.rule_id
             for pid in v.canonical_place_ids:
                 self._by_place_ref[place_ref_for_id(pid)] = v.rule_id
                 self._by_target_ref[place_ref_for_id(pid)] = v.rule_id
             for raw_alias in (*v.aliases, *_EXTRA_OFFICIAL_VENUE_ALIASES.get(v.rule_id, ())):
                 norm = _normalize_official_match_text(raw_alias)
-                if norm and (norm, v.rule_id) not in seen_tokens:
-                    seen_tokens.add((norm, v.rule_id))
-                    self._normalized_tokens.append((norm, v.rule_id))
+                if norm:
+                    self._exact_alias_to_rule_id.setdefault(norm, v.rule_id)
         for rule in OFFICIAL_ONLY_RULES:
             if rule.venue_id not in self._by_rule_id:
                 continue
-            for raw_kw in (rule.official_name_zh, rule.official_name_en, *rule.keywords):
+            for raw_kw in (rule.official_name_zh, rule.official_name_en, *rule.exact_keywords):
                 norm = _normalize_official_match_text(raw_kw)
-                if norm and (norm, rule.venue_id) not in seen_tokens:
-                    seen_tokens.add((norm, rule.venue_id))
-                    self._normalized_tokens.append((norm, rule.venue_id))
+                if norm:
+                    self._exact_alias_to_rule_id.setdefault(norm, rule.venue_id)
 
     @classmethod
     def load_default(cls) -> 'OfficialExclusiveAnswerBlockGuard':
         geo_registry = CanonicalGeoRegistry.load_default()
         gate = OfficialExclusiveNeutralityGate.load_default(registry=geo_registry)
-        # Cross-verify against commerce affiliate SSOT (must also contain all 30 venues).
+        # Cross-verify against commerce affiliate SSOT (must also contain all official-exclusive venues).
         affiliate_ids = frozenset(r.venue_id for r in OFFICIAL_ONLY_RULES)
         if not gate.venue_ids.issubset(affiliate_ids):
             missing = sorted(gate.venue_ids - affiliate_ids)
             raise RuntimeError(f'OFFICIAL_ONLY_RULES missing official-exclusive venues: {missing}')
         guard = cls(gate)
-        # ADR-0018 30/30 place_ref closure invariant: every official-exclusive venue must map >=1 place_ref.
+        # ADR-0018 42/42 place_ref closure invariant: every official-exclusive venue must map >=1 place_ref.
         unmapped = sorted(v.rule_id for v in gate.venues if not v.canonical_place_ids)
         if unmapped:
             raise RuntimeError(f'OfficialExclusiveAnswerBlockGuard missing place_ref mappings: {unmapped}')
@@ -498,6 +519,18 @@ class OfficialExclusiveAnswerBlockGuard:
     def venue_ids(self) -> frozenset[str]:
         return self._gate.venue_ids
 
+    def _city_compatible(self, rule_id: str, allowed_cities: Sequence[str] | None) -> bool:
+        if not allowed_cities:
+            return True
+        norm_allowed = {_normalize_guard_city(c) for c in allowed_cities if isinstance(c, str) and c.strip()}
+        if not norm_allowed:
+            return True
+        rule_city = self._rule_city_slug.get(rule_id)
+        if not rule_city:
+            return True
+        compat = _SHARED_CITY_COMPATIBILITY.get(rule_city, frozenset({rule_city}))
+        return bool(compat & norm_allowed)
+
     def match_official_exclusive_id(
         self,
         *,
@@ -508,6 +541,7 @@ class OfficialExclusiveAnswerBlockGuard:
         venue_name: str | None = None,
         seller: str | None = None,
         destination_url: str | None = None,
+        allowed_cities: Sequence[str] | None = None,
     ) -> str | None:
         if target_ref and target_ref in self._by_target_ref:
             return self._by_target_ref[target_ref]
@@ -524,25 +558,34 @@ class OfficialExclusiveAnswerBlockGuard:
             for item in (venue_name, seller)
             if isinstance(item, str) and item.strip()
         ]
+        # Exact normalized alias match first (e.g. "Prince Kung's Palace Museum" -> beijing.prince-gong-mansion,
+        # never falling through to a shorter substring token like "palace museum").
+        for candidate in normalized_names:
+            exact_hit = self._exact_alias_to_rule_id.get(candidate)
+            if exact_hit is not None and self._city_compatible(exact_hit, allowed_cities):
+                return exact_hit
         matched_gate = self._gate.match(
             rule_id=venue_id,
             canonical_id=place_id,
             names=[venue_name, seller, *normalized_names],
             urls=[destination_url],
         )
-        if matched_gate is not None:
+        if matched_gate is not None and self._city_compatible(matched_gate.rule_id, allowed_cities):
             return matched_gate.rule_id
-        for candidate in normalized_names:
-            for token, rule_id in self._normalized_tokens:
-                if token in candidate:
-                    return rule_id
+        # Guard homonymous non-Beijing palaces (Hong Kong Palace Museum / Shenyang / Taipei / Kulangsu)
+        # before falling back to `match_official_only`.
+        raw_name_blob = ' '.join(item for item in (venue_name, seller) if isinstance(item, str) and item.strip())
+        is_non_beijing_palace = bool(raw_name_blob and _NON_BEIJING_PALACE_GUARD_RE.search(raw_name_blob))
         matched_aff = match_official_only(
             venue_id=venue_id,
             venue_name=venue_name or seller,
             destination_url=destination_url,
         )
         if matched_aff is not None:
-            return matched_aff.venue_id
+            if matched_aff.venue_id == 'beijing.palace-museum' and is_non_beijing_palace:
+                return None
+            if self._city_compatible(matched_aff.venue_id, allowed_cities):
+                return matched_aff.venue_id
         return None
 
 

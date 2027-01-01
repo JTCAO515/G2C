@@ -473,29 +473,158 @@ def verify_official_booking_adr0018(draft, request, state, route, cards) -> tupl
                         )
                         break
 
-    # (c) S3 non-official evidence honesty (`s3_evidence_honesty`)
+    # (c) S3 non-official evidence honesty (`s3_evidence_honesty`, entity/topic-scoped per RT-20)
     if kb_blocks:
-        has_s1_s2 = any(bool(b.get('is_official')) for b in kb_blocks)
-        has_official_cards = bool(cards)
-        has_official_draft_sources = bool(getattr(draft, 'sources', ()))
-        if not has_s1_s2 and not has_official_cards and not has_official_draft_sources:
-            for sent in sents:
-                if _S3_OFFICIAL_CLAIM_RE.search(sent) and not _S3_NON_OFFICIAL_HEDGE_RE.search(sent):
-                    _add(
-                        'kb_s3_official_claim',
-                        'Evidence honesty violation: only S3 non-official community experience entries matched this turn. '
-                        'Do not present community tips as official policy or official website requirements.',
-                        sent,
-                    )
-                elif _HTTPS_URL_RE.search(sent):
-                    _add(
-                        'kb_s3_official_claim',
-                        'Evidence honesty violation: only S3 non-official entries matched this turn; do not invent or emit '
-                        'official URLs unsupported by S1/S2 evidence.',
-                        sent,
-                    )
+        _verify_s3_scoped_escalation(sents, kb_blocks, ctx['kb_rules'], cards, draft, _add)
 
     return tuple(problems)
+
+
+_S3_SCOPE_STOPWORDS: frozenset[str] = frozenset((
+    'official', 'policy', 'rules', 'rule', 'requirement', 'requirements', 'requires', 'required',
+    'website', 'channel', 'booking', 'reservation', 'reservations', 'ticket', 'tickets', 'china',
+    'travel', 'guide', 'tips', 'check', 'confirm', 'must', 'need', 'needs', 'should', 'please',
+    'according', 'per', 'with', 'from', 'that', 'this', 'your', 'have', 'for', 'the', 'and',
+    'officials', 'government', 'regulation', 'regulations', 'notice', 'visit', 'visiting',
+    '官方', '规定', '政策', '要求', '必须', '需要', '预约', '门票', '网站', '渠道', '根据', '中国', '旅行', '攻略',
+))
+_S3_TOKEN_RE = re.compile(r'[a-z0-9]{3,}|[\u4e00-\u9fff]{2,}', _I)
+
+
+def _s3_scope_tokens(text: str) -> frozenset[str]:
+    if not isinstance(text, str) or not text.strip():
+        return frozenset()
+    folded = unicodedata.normalize('NFC', text).casefold()
+    tokens: set[str] = set()
+    for raw in _S3_TOKEN_RE.findall(folded):
+        if raw in _S3_SCOPE_STOPWORDS:
+            continue
+        tokens.add(raw)
+        # Add 2-char CJK bigrams for long Chinese phrases so entity/topic overlap catches compound wording.
+        if len(raw) >= 3 and '\u4e00' <= raw[0] <= '\u9fff':
+            for i in range(len(raw) - 1):
+                bg = raw[i:i + 2]
+                if bg not in _S3_SCOPE_STOPWORDS:
+                    tokens.add(bg)
+    return frozenset(tokens)
+
+
+def _sentence_has_official_scope_support(
+    sent: str,
+    official_token_sets: list[frozenset[str]],
+    official_venue_ids: frozenset[str],
+) -> bool:
+    if not official_token_sets and not official_venue_ids:
+        return False
+    # 1. Exact venue entity match against official rules / venues present in this turn.
+    if official_venue_ids:
+        sent_venues = {
+            rid for _, _, rid in kb_bridge._scan_known_venues(sent) if rid
+        } | {
+            pid for _, pid, _ in kb_bridge._scan_known_venues(sent) if pid
+        }
+        if sent_venues & official_venue_ids:
+            return True
+    # 2. Specific entity/topic token overlap with an official block/card/source in this turn.
+    sent_tokens = _s3_scope_tokens(sent)
+    if not sent_tokens:
+        return False
+    for off_tokens in official_token_sets:
+        if sent_tokens & off_tokens:
+            return True
+    return False
+
+
+def _verify_s3_scoped_escalation(
+    sents: list[str],
+    kb_blocks: list[dict[str, Any]],
+    kb_rules: list[dict[str, Any]],
+    cards: Any,
+    draft: Any,
+    add_fn: Any,
+) -> None:
+    """RT-20: Entity/topic-scoped S3 escalation check (never disabled globally by unrelated official cards)."""
+    s3_blocks = [b for b in kb_blocks if isinstance(b, dict) and not bool(b.get('is_official'))]
+    if not s3_blocks:
+        return
+    s1_s2_blocks = [b for b in kb_blocks if isinstance(b, dict) and bool(b.get('is_official'))]
+
+    official_urls: set[str] = set()
+    official_token_sets: list[frozenset[str]] = []
+    official_venue_ids: set[str] = set()
+
+    for blk in s1_s2_blocks:
+        for u in (blk.get('source_urls') or ()):
+            if isinstance(u, str) and u.strip().startswith('https://'):
+                official_urls.add(u.strip().rstrip('/'))
+        blob = ' '.join(
+            str(blk.get(k) or '')
+            for k in ('entry_id', 'domain', 'subtopic', 'title', 'summary')
+        )
+        toks = _s3_scope_tokens(blob)
+        if toks:
+            official_token_sets.append(toks)
+        for _, pid, rid in kb_bridge._scan_known_venues(str(blk.get('title') or '')):
+            if pid:
+                official_venue_ids.add(pid)
+            if rid:
+                official_venue_ids.add(rid)
+
+    for rule in kb_rules:
+        if not isinstance(rule, dict):
+            continue
+        url = rule.get('official_url')
+        if isinstance(url, str) and url.strip().startswith('https://'):
+            official_urls.add(url.strip().rstrip('/'))
+        if rule.get('rule_id'):
+            official_venue_ids.add(str(rule['rule_id']))
+        blob = ' '.join(
+            str(rule.get(k) or '')
+            for k in ('rule_id', 'venue_name', 'venue_name_zh', 'venue_name_en', 'official_channel_name')
+        )
+        toks = _s3_scope_tokens(blob)
+        if toks:
+            official_token_sets.append(toks)
+
+    for card in (cards or ()):
+        for src in (getattr(card, 'sources', ()) or ()):
+            u = getattr(src, 'url', None)
+            if isinstance(u, str) and u.strip().startswith('https://'):
+                official_urls.add(u.strip().rstrip('/'))
+        card_key = str(getattr(card, 'key', '') or '')
+        card_text = str(getattr(card, 'text', '') or '').splitlines()[0] if getattr(card, 'text', '') else ''
+        toks = _s3_scope_tokens(f'{card_key} {card_text}')
+        if toks:
+            official_token_sets.append(toks)
+
+    for src in (getattr(draft, 'sources', ()) or ()):
+        u = getattr(src, 'url', None)
+        if isinstance(u, str) and u.strip().startswith('https://'):
+            official_urls.add(u.strip().rstrip('/'))
+        title = str(getattr(src, 'title', '') or '')
+        toks = _s3_scope_tokens(title)
+        if toks:
+            official_token_sets.append(toks)
+
+    for sent in sents:
+        if _S3_OFFICIAL_CLAIM_RE.search(sent) and not _S3_NON_OFFICIAL_HEDGE_RE.search(sent):
+            if not _sentence_has_official_scope_support(sent, official_token_sets, frozenset(official_venue_ids)):
+                add_fn(
+                    'kb_s3_official_claim',
+                    'Evidence honesty violation: claim presents S3 community experience or unsupported guidance '
+                    'as official policy without matching S1/S2 official evidence for this entity/topic.',
+                    sent,
+                )
+        else:
+            urls_in_sent = [m.group(0).rstrip('.,;:!?)\'"。，；！？】》') for m in _HTTPS_URL_RE.finditer(sent)]
+            if urls_in_sent:
+                if any(u.rstrip('/') not in official_urls for u in urls_in_sent):
+                    add_fn(
+                        'kb_s3_official_claim',
+                        'Evidence honesty violation: URL is not supported by verified S1/S2 official evidence '
+                        'in this turn; do not invent URLs or elevate S3 community links.',
+                        sent,
+                    )
 
 
 def verify_high_risk_redlines(draft, request, state, route, cards) -> tuple[Problem, ...]:
@@ -515,7 +644,7 @@ def verify_high_risk_redlines(draft, request, state, route, cards) -> tuple[Prob
         state_city=getattr(state, 'city', None),
         locale=getattr(request, 'locale', 'en'),
     )
-    is_hk_macau = bool(turn_cities) and set(turn_cities).issubset({'hong_kong', 'macau'})
+    is_hk_macau = bool(turn_cities) and set(turn_cities).issubset({'hongkong', 'hong_kong', 'macau'})
 
     problems: list[Problem] = []
     seen_quotes: set[tuple[str, str]] = set()

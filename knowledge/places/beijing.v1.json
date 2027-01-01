@@ -5292,6 +5292,68 @@
       }
     },
     {
+      "id": "pl_bj_maozhuxi_jiniantang",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "毛主席纪念堂",
+      "name_en": "Chairman Mao Memorial Hall",
+      "aliases_zh": [
+        "毛主席紀念堂"
+      ],
+      "aliases_en": [
+        "Mao Mausoleum",
+        "Chairman Mao Mausoleum",
+        "Mausoleum of Mao Zedong"
+      ],
+      "address_zh": "北京市东城区天安门广场南侧",
+      "address_en": "South side of Tiananmen Square, Dongcheng District, Beijing",
+      "address_source": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://cpc.people.com.cn/GB/143527/143528/index.html",
+      "sources": [
+        "https://cpc.people.com.cn/GB/143527/143528/index.html",
+        "https://cpc.people.com.cn/n1/2023/1118/c143528-40121116.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "免费实名预约参观，仅限官方预约渠道，严禁第三方代约；周一闭馆。坐标待高德核实。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "毛主席纪念堂官方实名预约小程序",
+        "booking_url": "https://cpc.people.com.cn/GB/143527/143528/index.html"
+      },
+      "intro_short_zh": "位于天安门广场南侧的纪念堂，免费实名官方预约入场。",
+      "intro_short_en": "Memorial hall on the south side of Tiananmen Square with free official booking.",
+      "intro_long_zh": "位于天安门广场中轴线南侧，实行免费实名制官方预约参观，不收取门票费用。行前请通过官方渠道核对当日开放时段、存包与安检要求，周一常规闭馆。",
+      "intro_long_en": "Located on the southern side of Tiananmen Square, Chairman Mao Memorial Hall offers free admission via official real-name reservation only. Check official announcements for opening windows, bag storage rules, and regular Monday closures.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "rt14-ssot-closure",
+        "reviewed_on": "2027-01-01",
+        "note": "RT-14 SSOT closure from booking-rules.v1.json (beijing.mao-mausoleum); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_bj_mingchengqiang",
       "city": "beijing",
       "category": "attraction",
@@ -6777,6 +6839,126 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
         "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_tiananmen",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天安门城楼",
+      "name_en": "Tian'anmen Rostrum",
+      "aliases_zh": [
+        "天安門城樓"
+      ],
+      "aliases_en": [
+        "Tiananmen Rostrum",
+        "Tiananmen Gate Tower",
+        "Tian'anmen Gate Tower"
+      ],
+      "address_zh": "北京市东城区长安街天安门广场北侧",
+      "address_en": "North side of Tiananmen Square, Chang'an Avenue, Dongcheng District, Beijing",
+      "address_source": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.tiananmenchenglou.com/",
+      "sources": [
+        "https://www.tiananmenchenglou.com/",
+        "https://english.beijing.gov.cn/latest/news/202509/t20250906_4192380.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "登城楼须通过官方渠道提前实名预约，周一常规闭馆。坐标待高德核实。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "天安门城楼参观预约官网及官方小程序",
+        "booking_url": "https://www.tiananmenchenglou.com/"
+      },
+      "intro_short_zh": "北京中轴线标志性城楼，须通过官方实名预约登楼参观。",
+      "intro_short_en": "Historic gate tower on Beijing's central axis requiring official booking.",
+      "intro_long_zh": "天安门城楼位于长安街北侧、天安门广场以北，登楼参观实行官方实名制提前预约，现场不售当日票。请核对官方安检与存包规定，周一常规闭馆。",
+      "intro_long_en": "Standing on the northern edge of Tiananmen Square, Tian'anmen Rostrum requires advance real-name reservation through its official booking portal. Check security and bag-check requirements in advance; regularly closed on Mondays.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "rt14-ssot-closure",
+        "reviewed_on": "2027-01-01",
+        "note": "RT-14 SSOT closure from booking-rules.v1.json (beijing.tiananmen-rostrum); zero fabricated coordinates."
+      }
+    },
+    {
+      "id": "pl_bj_tiananmen_guangchang",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天安门广场",
+      "name_en": "Tian'anmen Square",
+      "aliases_zh": [
+        "天安門廣場"
+      ],
+      "aliases_en": [
+        "Tiananmen Square"
+      ],
+      "address_zh": "北京市东城区长安街南侧天安门广场",
+      "address_en": "South of Chang'an Avenue, Dongcheng District, Beijing",
+      "address_source": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html",
+      "sources": [
+        "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html",
+        "https://tamgw.beijing.gov.cn/zhengwugongkai/tzgg/202111/t20211119_2541156.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "免费实名预约入场，支持护照预约，仅限官方渠道。坐标待高德核实。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": null,
+        "booking_channel_zh": "天安门广场官方预约参观小程序",
+        "booking_url": "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html"
+      },
+      "intro_short_zh": "从天安门广场看中轴上的开阔空间，须官方免费实名预约。",
+      "intro_short_en": "Beijing's central ceremonial square with free official real-name booking.",
+      "intro_long_zh": "从天安门广场看中轴上的开阔空间。进入广场参观实行免费官方实名制预约，请携带有效身份证件或护照并按官方提示时段过安检入场。",
+      "intro_long_en": "Get a sense of scale on Beijing's central square. Entry is free but requires advance official real-name reservation; bring your passport and follow official time-slot security instructions.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "rt14-ssot-closure",
+        "reviewed_on": "2027-01-01",
+        "note": "RT-14 SSOT closure from booking-rules.v1.json (beijing.tiananmen-square); zero fabricated coordinates."
       }
     },
     {

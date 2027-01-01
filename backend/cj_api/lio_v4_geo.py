@@ -1027,7 +1027,7 @@ _SUPPLEMENTARY_OFFICIAL_EXCLUSIVE_PLACE_IDS: Mapping[str, tuple[str, ...]] = {
     'beijing.mao-mausoleum': ('pl_bj_maozhuxi_jiniantang',),
     'beijing.tiananmen-rostrum': ('pl_bj_tiananmen',),
     'beijing.tiananmen-square': ('pl_bj_tiananmen_guangchang',),
-    'deyang.sanxingdui-museum': ('pl_dy_sanxingdui_museum',),
+    'deyang.sanxingdui-museum': ('pl_cd_sanxingdui_museum',),
     'nanjing.sun-yat-sen-mausoleum': ('pl_nj_zhongshanling',),
     'nanjing.nanjing-massacre-memorial': ('pl_nj_nanjing_massacre_memorial',),
     'xiamen.gulangyu-ferry': ('pl_xm_gulangyu', 'pl_xm_xiamen_w21t_lujiang_ferry'),

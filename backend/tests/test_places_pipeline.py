@@ -650,6 +650,7 @@ def test_codex_fix_3_d02_curated_coords_backfilled_and_unverified_blocked():
     # never masquerading as GCJ-02, and stay lat/lng=null in LioPlaces.v1.json).
     sh_attractions = [p for p in docs['shanghai'].values() if p['category'] == 'attraction']
     expected_sh_unverified = [
+        'pl_sh_astronomy_museum',
         'pl_sh_chenshan',
         'pl_sh_shanghai_disneyland',
         'pl_sh_top_of_shanghai_tower',
@@ -667,7 +668,7 @@ def test_codex_fix_3_d02_curated_coords_backfilled_and_unverified_blocked():
         assert entry['location']['wikidata_qid'] == expected_qid
         assert placelib.can_generate_exact_taxi_destination(entry) is False
         assert app_places[pid]['lat'] is None and app_places[pid]['lng'] is None
-    assert [p['id'] for p in sh_attractions if p['location'] is None] == []
+    assert [p['id'] for p in sh_attractions if p['location'] is None] == ['pl_sh_astronomy_museum']
 
     # Geometric regression checks for Tianzifang (Taikang Rd 210 / OSM way 293829293) and Qibao (within 60m of repo Amap POIs).
     import math
