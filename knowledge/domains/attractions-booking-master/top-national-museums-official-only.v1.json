@@ -758,8 +758,8 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
       "update_cadence": "monthly",
       "title_zh": "洛阳博物馆 2026年10月19日起闭馆改造约一年重要公告与恢复后官方预约规则",
       "title_en": "Luoyang Museum Year-Long Renovation Closure (From 2026-10-19) & Standard Official Booking Rules",
@@ -1144,8 +1144,8 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
       "update_cadence": "monthly",
       "title_zh": "敦煌研究院「一院六地」石窟体系（榆林窟/西千佛洞/敦煌石窟陈列中心）官方预约与外宾讲解规则",
       "title_en": "Dunhuang Academy Grotto Network (Yulin Caves, Western Thousand-Buddha Caves & Exhibition Center) Official Rules",
@@ -1257,13 +1257,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-28",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
       "update_cadence": "monthly",
       "title_zh": "布达拉宫分时预约与外籍游客、台湾居民入藏手续",
       "title_en": "Potala Palace timed reservations and Tibet entry arrangements",
-      "summary_zh": "通过布达拉宫官方微信入口实名分时预约。2025年攻略列提前十天内可订，参观日起七天内不可再订。2026年冬季答疑建议提前十天。外籍及台湾游客须由有资质旅行社组团办理入藏函，进藏前核对证件及预约安排。",
-      "summary_en": "Book a timed visit via the official Potala Palace WeChat channel. The 2025 guide lists a ten-day booking window and a seven-day rebooking restriction starting on the visit date. The 2026 winter guide recommends booking ten days ahead. Foreign and Taiwan visitors need an organized trip and a Tibet entry permit arranged through a qualified travel agency.",
+      "summary_zh": "通过布达拉宫官方微信入口实名分时预约。2025年攻略列提前十天内可订，参观日起七天内不可再订。2026年冬季答疑建议提前十天。外籍及台湾游客须由有资质旅行社组团办理入藏函，进藏前核对证件及预约安排。 2026年10月15日至2027年3月15日「冬游西藏」期间布达拉宫实行免门票参观，但仍严格执行官方实名预约限流（免票不免约，淡季约09:30开馆、15:20停止入馆）。",
+      "summary_en": "Book a timed visit via the official Potala Palace WeChat channel. The 2025 guide lists a ten-day booking window and a seven-day rebooking restriction starting on the visit date. The 2026 winter guide recommends booking ten days ahead. Foreign and Taiwan visitors need an organized trip and a Tibet entry permit arranged through a qualified travel agency. Under the Oct 15, 2026–Mar 15, 2027 Winter Tour Tibet policy, admission is free, but advance real-name reservation via the official WeChat system remains mandatory (winter hours ~09:30–15:20).",
       "applicability": {
         "who": "所有参观布达拉宫的游客；外籍护照持有者须严格遵守西藏涉外旅游《入藏函》法规",
         "when": "全年开放（旺季5-10月极紧张；冬季常推出「冬游西藏」免票但仍须官方预约政策，以西藏文旅厅当季公告为准）",
@@ -1325,7 +1325,14 @@
         "ticket_price_cny": null,
         "validity_days": 1,
         "foreign_prerequisite": "外籍及台湾游客通过有资质的旅行社组团办理入藏函，核实证件及入宫预约方式。",
-        "rebooking": "No repeat booking within seven days starting on the visit date per 2025 guide."
+        "rebooking": "No repeat booking within seven days starting on the visit date per 2025 guide.",
+        "winter_tibet_free_admission_2026_2027": {
+          "from": "2026-10-15",
+          "through": "2027-03-15",
+          "admission_cny": 0,
+          "reservation_still_required": true,
+          "winter_hours": "09:30-15:20 (last entry ~15:20, closed Mondays except public holidays)"
+        }
       },
       "sources": [
         {
@@ -1369,13 +1376,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-30",
-      "expires_on": "2027-01-04",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-15",
       "update_cadence": "monthly",
       "title_zh": "上海博物馆（东馆免预约/周二闭馆 & 人民广场馆特展购票/周一闭馆）外籍护照双馆规则",
       "title_en": "Shanghai Museum Dual-Campus Rules (East Wing Walk-In/Closed Tue vs. People's Square Special Exhibitions/Closed Mon)",
-      "summary_zh": "东馆（浦东世纪大道1952号）散客基本陈列免预约，持有效证件原件从B1层东门安检刷证。古代文明探索宫、数字馆另需预约。常规10:00–18:00，17:00止入。2026年12月23日至2027年1月3日延时至21:00，20:00止入，开放区域另查。周二闭馆，国定节假日除外。人民广场馆（人民大道201号）周一闭馆，国定节假日除外。日场9:00–17:00，15:00止入。2026年7月9日至2027年11月14日仅展“世界树之巅”，须购票，符合免票条件者现场凭证件原件核验。",
-      "summary_en": "East Wing (1952 Century Avenue) offers walk-in permanent galleries for individuals with original ID at B1 East Gate. Book the Ancient Civilization Exploration Palace and Digital Gallery separately. Regular hours are 10:00–18:00 with last entry at 17:00. From December 23, 2026 to January 3, 2027, closing is 21:00 and last entry 20:00. Check open galleries. Closed Tuesdays except public holidays. People’s Square (201 Renmin Avenue) closes on Mondays except public holidays. Day sessions run 09:00–17:00, last entry 15:00. The World Tree exhibition runs exclusively from July 9, 2026 to November 14, 2027. Tickets are required unless exempt. Exempt visitors present original ID on site.",
+      "summary_zh": "东馆（浦东世纪大道1952号）散客基本陈列免预约，持有效证件原件从B1层东门安检刷证。古代文明探索宫、数字馆另需预约。常规10:00–18:00，17:00止入。2026年12月23日至2027年1月3日延时至21:00，20:00止入，开放区域另查。周二闭馆，国定节假日除外。人民广场馆（人民大道201号）周一闭馆，国定节假日除外。日场9:00–17:00，15:00止入。2026年7月9日至2027年11月14日仅展“世界树之巅”，须购票，符合免票条件者现场凭证件原件核验。 2027年春节东馆开放安排已官宣：2月5日（除夕）至7日（初二）10:00–18:00（17:00止入），2月8日（初三）至13日（初八，含周二初四）延时开放10:00–21:00（20:00止入）。",
+      "summary_en": "East Wing (1952 Century Avenue) offers walk-in permanent galleries for individuals with original ID at B1 East Gate. Book the Ancient Civilization Exploration Palace and Digital Gallery separately. Regular hours are 10:00–18:00 with last entry at 17:00. From December 23, 2026 to January 3, 2027, closing is 21:00 and last entry 20:00. Check open galleries. Closed Tuesdays except public holidays. People’s Square (201 Renmin Avenue) closes on Mondays except public holidays. Day sessions run 09:00–17:00, last entry 15:00. The World Tree exhibition runs exclusively from July 9, 2026 to November 14, 2027. Tickets are required unless exempt. Exempt visitors present original ID on site. Confirmed 2027 CNY East Wing hours: Feb 5–7 10:00–18:00 (last entry 17:00); Feb 8–13 (including Tue Feb 9) extended to 10:00–21:00 (last entry 20:00).",
       "applicability": {
         "who": "所有散客及持外籍护照/港澳台证件入境旅客",
         "when": "东馆（浦东世纪大道1952号）散客基本陈列免预约，持有效证件原件从B1层东门安检刷证。古代文明探索宫、数字馆另需预约。常规10:00–18:00，17:00止入。2026年12月23日至2027年1月3日延时至21:00，20:00止入，开放区域另查。周二闭馆，国定节假日除外。人民广场馆（人民大道201号）周一闭馆，国定节假日除外。日场9:00–17:00，15:00止入。2026年7月9日至2027年11月14日仅展“世界树之巅”，须购票，符合免票条件者现场凭证件原件核验。",
@@ -1449,7 +1456,12 @@
           "channels": "官方小程序、携程旅行App、Trip.com及现场售票处。",
           "combined_day_evening": "9:00–21:00，19:00止入，按日期确认。"
         },
-        "east_wing_extension": "2026-12-23至2027-01-03 10:00–21:00，20:00止入。"
+        "east_wing_extension": "2026-12-23至2027-01-03 10:00–21:00，20:00止入。",
+        "east_wing_cny_2027_hours": {
+          "feb_5_to_feb_7": "10:00-18:00 (last entry 17:00)",
+          "feb_8_to_feb_13": "10:00-21:00 (last entry 20:00, extended night hours; open Tue Feb 9)",
+          "verified_on": "2027-01-01"
+        }
       },
       "sources": [
         {

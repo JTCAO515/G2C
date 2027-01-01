@@ -3,7 +3,7 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "2a8042cf44ff78e96b69a39aa7932a082495097b5ac771e76321116a9a0832d2",
+  "corpus_sha256": "89b69329713851e91fd87603bd711e1a530b5485a0e404cfbcd6d07279c0a56d",
   "total_domains": 16,
   "total_packs": 443,
   "total_entries": 4698,
@@ -55,7 +55,7 @@
         "S2": 27,
         "S3": 0
       },
-      "domain_sha256": "87a65b5742a5095ac7531cc90e2a5eaf9a96a54052d2b2f3105785c882b631d7"
+      "domain_sha256": "017c39bf29c1e3b17baa29d78ba7e537733aaffbca0f1c9d2f6c2b774b77ccd3"
     },
     {
       "domain_dir": "care-and-wellness",
@@ -86,7 +86,7 @@
       "description_en": "Evidence-labeled community field reports and official warnings covering payment friction, transit traps and scams.",
       "pack_count": 5,
       "entry_count": 81,
-      "latest_checked_on": "2026-12-30",
+      "latest_checked_on": "2027-01-01",
       "evidence_counts": {
         "official_fact": 35,
         "community_experience": 46
@@ -96,7 +96,7 @@
         "S2": 1,
         "S3": 46
       },
-      "domain_sha256": "5de61683ad6b2588ff862ac8887a0407171b854db0a5582e08753d5f9ba96c27"
+      "domain_sha256": "5668a170b7bc7bbe3e4f6c241b3f216954db4c965c7764a69dd0bcbf9166b58a"
     },
     {
       "domain_dir": "corridors-and-decisions",
@@ -106,7 +106,7 @@
       "description_en": "2026–2027 public holidays and make-up workdays, regional weather hazards, classic multi-day corridors and 6–24h layovers.",
       "pack_count": 7,
       "entry_count": 107,
-      "latest_checked_on": "2026-12-30",
+      "latest_checked_on": "2027-01-01",
       "evidence_counts": {
         "official_fact": 88,
         "community_experience": 19
@@ -116,7 +116,7 @@
         "S2": 6,
         "S3": 19
       },
-      "domain_sha256": "dc8f0fe71c6ad9969172dd28086f01962cad7fd9fcdd550b2ec14fef66c0a2b8"
+      "domain_sha256": "638ca06491f8e4be0a12840932781f07bfff6f710c7d47a01d6add005c727872"
     },
     {
       "domain_dir": "events-cruise-gba",
@@ -136,7 +136,7 @@
         "S2": 3,
         "S3": 10
       },
-      "domain_sha256": "d978cddc82d76d3debeec71ba39e5e9ffaf60a3cb3cae0b5b78f39ebde139f15"
+      "domain_sha256": "7b7d3650c8d45434e793af2fa21d44ac28f2c57df2cc3f1b9aeeb3604e82b688"
     },
     {
       "domain_dir": "experiences-nightlife-family",
@@ -146,7 +146,7 @@
       "description_en": "Family museum pacing, age-based child ticket rules, cultural performances and evening neighborhood tips.",
       "pack_count": 19,
       "entry_count": 197,
-      "latest_checked_on": "2026-12-30",
+      "latest_checked_on": "2027-01-01",
       "evidence_counts": {
         "official_fact": 181,
         "community_experience": 16
@@ -156,7 +156,7 @@
         "S2": 6,
         "S3": 16
       },
-      "domain_sha256": "bbaae676c2d00121606ede009366cc588d5aa5c3544566664a87405081b8180a"
+      "domain_sha256": "eb832eee972a85d28033fabae6d71333072cf14b863bbc8d4245a796cf89d8cb"
     },
     {
       "domain_dir": "food-and-allergens",
@@ -299,7 +299,7 @@
         "S2": 3,
         "S3": 6
       },
-      "domain_sha256": "1125a729716aab85b847416502ed2b60cbf8421824d17f3409d198cc5481453f"
+      "domain_sha256": "114682bbe364c5d5ff7dec35d984948c87c3f9519cb1b80b88db167f2c7c1a44"
     },
     {
       "domain_dir": "transport",
@@ -309,7 +309,7 @@
       "description_en": "Tier-1 & regional airport transfers, HSR mega-station layouts, metro contactless card tap rules and ride-hailing.",
       "pack_count": 76,
       "entry_count": 605,
-      "latest_checked_on": "2026-12-30",
+      "latest_checked_on": "2027-01-01",
       "evidence_counts": {
         "official_fact": 597,
         "community_experience": 8
@@ -319,7 +319,7 @@
         "S2": 7,
         "S3": 8
       },
-      "domain_sha256": "c7893b05a89318acfcdad1c9500b070b9e956cf2120992329a155994a376c15d"
+      "domain_sha256": "de5ed9696954af8e0b22edce8456a9b7b6737469bebd8aee021dcc5a90d76fc7"
     },
     {
       "domain_dir": "winter-ski-and-outdoor",

@@ -528,13 +528,13 @@
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
-      "checked_on": "2026-12-29",
-      "expires_on": "2027-01-28",
+      "checked_on": "2027-01-01",
+      "expires_on": "2027-01-31",
       "update_cadence": "seasonal",
       "title_zh": "哈尔滨冰雪大世界冬季外籍护照购票（Trip/小程序/外卡自助机）与大滑梯/摩天轮入园预约规则",
       "title_en": "Harbin Ice and Snow World Winter Foreign Passport Ticketing (App/Foreign-Card Kiosks) & Ride Slot Rules",
-      "summary_zh": "哈尔滨冰雪大世界为严冬限定季节性室外主题乐园（通常每年12月中下旬开园至次年2月中下旬气温回暖闭园，具体视黑龙江冰雪季气候公告）。外籍游客可凭有效护照或外国人永久居留证，行前通过 Trip.com App、境内通过「哈尔滨冰雪大世界」官方微信商城小程序或携程实名购票，亦可直赴售检票大厅的自助售票机凭护照刷外卡/外币便捷购票，并务必携护照原件入园。园内顶流项目「超级冰滑梯」与「雪花摩天轮」须在成功入园后扫码或经官方微信公众号绑定门票分时段抢约，不可提前在家预约。",
-      "summary_en": "Harbin Ice and Snow World is a winter-only outdoor park (typically mid/late Dec to mid/late Feb depending on thaw conditions). Foreign visitors can buy real-name tickets with passports ahead on Trip.com, domestically via the official '哈尔滨冰雪大世界' WeChat mall/Ctrip, or on-site at ticketing-hall self-service kiosks accepting passports and foreign cards; carry original passports for entry. Headline attractions—Super Ice Slide and Snowflake Ferris Wheel—require separate timed reservations via QR/official WeChat AFTER entering the park.",
+      "summary_zh": "哈尔滨冰雪大世界为严冬限定季节性室外主题乐园（通常每年12月中下旬开园至次年2月中下旬气温回暖闭园，具体视黑龙江冰雪季气候公告）。外籍游客可凭有效护照或外国人永久居留证，行前通过 Trip.com App、境内通过「哈尔滨冰雪大世界」官方微信商城小程序或携程实名购票，亦可直赴售检票大厅的自助售票机凭护照刷外卡/外币便捷购票，并务必携护照原件入园。园内顶流项目「超级冰滑梯」与「雪花摩天轮」须在成功入园后扫码或经官方微信公众号绑定门票分时段抢约，不可提前在家预约。 第28届哈尔滨冰雪大世界已于2026年12月16日10:00开园，标准成人票328元、优待票240元（日夜场同价）。",
+      "summary_en": "Harbin Ice and Snow World is a winter-only outdoor park (typically mid/late Dec to mid/late Feb depending on thaw conditions). Foreign visitors can buy real-name tickets with passports ahead on Trip.com, domestically via the official '哈尔滨冰雪大世界' WeChat mall/Ctrip, or on-site at ticketing-hall self-service kiosks accepting passports and foreign cards; carry original passports for entry. Headline attractions—Super Ice Slide and Snowflake Ferris Wheel—require separate timed reservations via QR/official WeChat AFTER entering the park. The 28th edition opened on Dec 16, 2026 at 10:00; standard adult ticket is CNY 328 and concession CNY 240 (same price day/night).",
       "applicability": {
         "who": "所有冬季到访哈尔滨冰雪大世界的外籍持护照及境内外游客",
         "when": "冬季限定开放（约每年12月中下旬至次年2月中下旬，室内梦幻冰雪馆在非冬季另行运营）",
@@ -594,7 +594,13 @@
         "partner_links": true,
         "opening_hours_zh": "冬季限定开放，具体每日开闭园时间与亮灯时刻以当届官方公告为准",
         "ticket_price_cny": null,
-        "validity_days": 1
+        "validity_days": 1,
+        "season_28th_2026_2027": {
+          "opened_on": "2026-12-16 10:00",
+          "standard_adult_cny": 328,
+          "concession_cny": 240,
+          "verified_on": "2027-01-01"
+        }
       },
       "sources": [
         {
@@ -618,7 +624,6 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [
-        "2026_2027_season_ticket_price_cny",
         "2026_2027_season_exact_closing_date",
         "super_slide_hourly_drop_times"
       ],
