@@ -1568,5 +1568,162 @@ class TestPR3809RedTeamR1AdversarialFixes(unittest.TestCase):
         self.assertFalse(any('120' in n for n in res_hk.safety_notices))
 
 
+class TestEG09BeijingLiveProtocolHardening(unittest.TestCase):
+    """Regression tests for real Beijing DashScope Realtime protocol quirks observed in EG-09 live tests."""
+
+    def test_session_created_does_not_emit_ready_only_session_updated_does(self) -> None:
+        ev_created = DashScopeRealtimeWSAdapter.normalize_upstream_event({'type': 'session.created'})
+        self.assertEqual(ev_created, {'type': 'session.created'})
+        self.assertNotEqual(ev_created.get('type'), 'session.ready')
+
+        ev_updated = DashScopeRealtimeWSAdapter.normalize_upstream_event({'type': 'session.updated'})
+        self.assertEqual(ev_updated, {'type': 'session.ready', 'media_ready': True})
+
+        # DashScope top-level account/quota errors (e.g. Arrearage) omit `type` and send top-level `code` + `message`
+        ev_arrearage = DashScopeRealtimeWSAdapter.normalize_upstream_event({
+            'code': 'Arrearage',
+            'message': 'Access denied, please make sure your account is in good standing.',
+            'request_id': 'req-123',
+        })
+        self.assertEqual(ev_arrearage['type'], 'session.error')
+        self.assertEqual(ev_arrearage['code'], 'Arrearage')
+
+    def test_cancelled_response_done_maps_to_audio_clear_for_barge_in(self) -> None:
+        ev_cancel = DashScopeRealtimeWSAdapter.normalize_upstream_event({
+            'type': 'response.done',
+            'response': {'id': 'resp_123', 'status': 'cancelled'},
+        })
+        self.assertEqual(ev_cancel, {'type': 'audio.clear', 'response_id': 'resp_123'})
+
+        ev_done = DashScopeRealtimeWSAdapter.normalize_upstream_event({
+            'type': 'response.done',
+            'response': {'id': 'resp_456', 'status': 'completed'},
+        })
+        self.assertEqual(ev_done, {'type': 'response.done'})
+
+    def test_request_pause_resume_skipped_on_realtime_ws_and_sent_on_live_ws(self) -> None:
+        async def _run() -> None:
+            sent_rt: list[dict[str, object]] = []
+            ad_rt = DashScopeRealtimeWSAdapter(
+                api_key='sk-test-eg09',
+                region='cn-beijing',
+                model='qwen-audio-3.1-realtime-flash',
+            )
+
+            async def _cap_rt(obj):
+                sent_rt.append(dict(obj))
+
+            ad_rt._send_json = _cap_rt  # type: ignore[method-assign]
+            await ad_rt.request_pause()
+            await ad_rt.request_resume()
+            # `/api-ws/v1/realtime` rejects `session.pause` with `invalid_value` -> must be safe no-op!
+            self.assertEqual(sent_rt, [])
+
+            sent_live: list[dict[str, object]] = []
+            ad_live = DashScopeRealtimeWSAdapter(
+                api_key='sk-test-eg09',
+                region='cn-beijing',
+                model='qwen-audio-4-live',
+            )
+
+            async def _cap_live(obj):
+                sent_live.append(dict(obj))
+
+            ad_live._send_json = _cap_live  # type: ignore[method-assign]
+            await ad_live.request_pause()
+            await ad_live.request_resume()
+            self.assertEqual(sent_live, [{'type': 'session.pause'}, {'type': 'session.resume'}])
+
+        asyncio.run(_run())
+
+    def test_omni_camera_frame_prepends_silence_before_first_audio_and_caps_256kib(self) -> None:
+        async def _run() -> None:
+            sent: list[dict[str, object]] = []
+            ad = DashScopeRealtimeWSAdapter(
+                api_key='sk-test-eg09',
+                region='cn-beijing',
+                model='qwen3.8-omni-flash-realtime',
+            )
+
+            async def _cap(obj):
+                sent.append(dict(obj))
+
+            ad._send_json = _cap  # type: ignore[method-assign]
+            # Oversized (> 256 KiB base64) frame MUST be dropped silently
+            await ad.send_camera_frame('A' * 262_145)
+            self.assertEqual(sent, [])
+
+            # First valid frame before any audio MUST auto-prepend a 20ms silent PCM16 append!
+            await ad.send_camera_frame('AAAA')
+            self.assertEqual(len(sent), 2)
+            self.assertEqual(sent[0]['type'], 'input_audio_buffer.append')
+            self.assertEqual(sent[1], {'type': 'input_image_buffer.append', 'image': 'AAAA'})
+
+            # Second valid frame after audio already sent sends image directly without extra silence
+            await ad.send_camera_frame('BBBB')
+            self.assertEqual(len(sent), 3)
+            self.assertEqual(sent[2], {'type': 'input_image_buffer.append', 'image': 'BBBB'})
+
+        asyncio.run(_run())
+
+    def test_cn_beijing_key_resolution_falls_back_to_cj_model_api_key_isolated_from_sg(self) -> None:
+        gw = CallLioGateway(
+            budget_guard=_make_budget(),
+            wallet_port=_seed_wallet(),
+            env={SWITCH_CALL_LIO_ENABLED: 'on', 'CJ_MODEL_API_KEY': 'sk-beijing-only-fallback'},
+        )
+        key_cn, _ = gw.resolve_dashscope_api_key(region='cn-beijing')
+        self.assertEqual(key_cn, 'sk-beijing-only-fallback')
+
+        # Strict regional isolation: `ap-southeast-1` MUST NEVER fall back to CN `CJ_MODEL_API_KEY`!
+        key_sg, _ = gw.resolve_dashscope_api_key(region='ap-southeast-1')
+        self.assertIsNone(key_sg)
+
+    def test_watchdog_emits_session_error_before_closing_upstream_on_timeout_and_exhaustion(self) -> None:
+        from fastapi import FastAPI
+        from cj_api.call_lio_routes import register_call_lio_routes
+
+        for case_name, seeded_sec, jump_sec, expected_err in [
+            ('balance', 5, 8.0, 'balance_exhausted'),
+            ('heartbeat', 300, 95.0, 'heartbeat_timeout'),
+        ]:
+            acct = f'local:https://auth.g2c.test:eg09-{case_name}'
+            now_mono = [500.0]
+            wallet = _seed_wallet(acct, free_sec=0, pass_sec=0, topup_sec=seeded_sec)
+            env = {SWITCH_CALL_LIO_ENABLED: 'on', 'CJ_DASHSCOPE_REGION': 'cn-beijing'}
+            gw = CallLioGateway(
+                budget_guard=_make_budget(mono_fn=lambda: now_mono[0]),
+                wallet_port=wallet,
+                env=env,
+                mono_clock=lambda: now_mono[0],
+                realtime_adapter_factory=lambda **kw: _StubRealtimeUpstreamAdapter(),
+            )
+            runtime = CallLioRuntimeService(
+                gateway=gw,
+                env=env,
+                auth_resolver=lambda _req: (acct, 'paid'),
+                ws_watchdog_interval_seconds=0.05,
+            )
+            app = FastAPI()
+            register_call_lio_routes(app, service=runtime)
+            client = TestClient(app)
+            tk = client.post(CALL_LIO_TICKET_PATH, json={'lang': 'en'}).json()['ticket']
+            seen: list[dict[str, object]] = []
+            with client.websocket_connect(
+                CALL_LIO_WS_LIVE_PATH,
+                subprotocols=[CALL_LIO_WS_SUBPROTOCOL, f'ticket.{tk}'],
+            ) as ws:
+                first = ws.receive_json()
+                self.assertEqual(first['type'], 'media.ready')
+                now_mono[0] += jump_sec
+                while True:
+                    try:
+                        seen.append(ws.receive_json())
+                    except Exception:
+                        break
+            err_codes = [e.get('code') for e in seen if e.get('type') == 'session.error']
+            self.assertIn(expected_err, err_codes, f'{case_name} missing {expected_err} in {seen}')
+
+
 if __name__ == '__main__':
     unittest.main()

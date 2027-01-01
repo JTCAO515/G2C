@@ -999,6 +999,7 @@ class DashScopeRealtimeWSAdapter:
         self._reader: asyncio.StreamReader | None = None
         self._writer: asyncio.StreamWriter | None = None
         self._write_lock = asyncio.Lock()
+        self._has_sent_audio = False
         self._connected = False
         self._closed = False
 
@@ -1188,6 +1189,7 @@ class DashScopeRealtimeWSAdapter:
 
     async def send_audio_pcm16(self, pcm16_b64: str) -> None:
         await self._send_json({'type': 'input_audio_buffer.append', 'audio': pcm16_b64})
+        self._has_sent_audio = True
 
     async def commit_audio(self) -> None:
         await self._send_json({'type': 'input_audio_buffer.commit'})
@@ -1196,12 +1198,15 @@ class DashScopeRealtimeWSAdapter:
         await self._send_json({'type': 'response.cancel'})
 
     async def send_camera_frame(self, image_b64: str, mime_type: str = 'image/jpeg') -> None:
-        if not self._model_spec.supports_camera_frames:
+        del mime_type  # DashScope Qwen-Omni-Realtime uses raw base64 JPEG/PNG in `image` (<= 256 KiB)
+        if not self._model_spec.supports_camera_frames or not image_b64 or len(image_b64) > 262_144:
             return
+        # DashScope rejects `input_image_buffer.append` if sent before any `input_audio_buffer.append`
+        if not self._has_sent_audio:
+            await self.send_audio_pcm16(base64.b64encode(b'\x00' * 640).decode('ascii'))
         await self._send_json({
             'type': 'input_image_buffer.append',
             'image': image_b64,
-            'mime_type': mime_type,
         })
 
     async def update_context(self, instructions: str) -> None:
@@ -1224,15 +1229,27 @@ class DashScopeRealtimeWSAdapter:
         await self._send_json({'type': 'response.create'})
 
     async def request_pause(self) -> None:
+        # Verified live on Beijing DashScope (EG-09): `/api-ws/v1/realtime` rejects `session.pause`
+        # with `invalid_value` (which would terminate an active call). Only `/api-ws/v1/live`
+        # (`dashscope_live_ws`, e.g. `qwen-audio-4-live`) speaks wire `session.pause`/`session.resume`.
+        # Never synthesize a fake `session.paused` ACK (RT-29 iron law preserved).
+        if self._model_spec.adapter_kind != 'dashscope_live_ws':
+            return
         await self._send_json({'type': 'session.pause'})
 
     async def request_resume(self) -> None:
+        if self._model_spec.adapter_kind != 'dashscope_live_ws':
+            return
         await self._send_json({'type': 'session.resume'})
 
     @staticmethod
     def normalize_upstream_event(raw: Mapping[str, Any]) -> dict[str, object]:
         ev_type = str(raw.get('type') or '')
-        if ev_type in ('session.created', 'session.updated'):
+        if ev_type == 'session.created':
+            # Do NOT emit `session.ready` on `session.created`: wait for `session.updated` ACK
+            # so `connect()` verifies instructions, tools, PCM16, and VAD were accepted by DashScope.
+            return {'type': 'session.created'}
+        if ev_type == 'session.updated':
             return {'type': 'session.ready', 'media_ready': True}
         if ev_type in ('response.audio.delta', 'audio.delta'):
             return {
@@ -1241,8 +1258,13 @@ class DashScopeRealtimeWSAdapter:
                 'sample_rate': int(raw.get('sample_rate') or 24_000),
                 'response_id': raw.get('response_id'),
             }
-        if ev_type in ('input_audio_buffer.speech_started', 'audio.clear'):
+        if ev_type in ('input_audio_buffer.speech_started', 'audio.clear', 'response.cancelled'):
             return {'type': 'audio.clear', 'response_id': raw.get('response_id')}
+        if ev_type == 'response.done':
+            resp = raw.get('response')
+            if isinstance(resp, Mapping) and resp.get('status') == 'cancelled':
+                return {'type': 'audio.clear', 'response_id': resp.get('id') or raw.get('response_id')}
+            return {'type': 'response.done'}
         if ev_type in ('response.audio_transcript.delta', 'response.text.delta'):
             return {'type': 'caption', 'speaker': 'assistant', 'text': str(raw.get('delta') or ''), 'is_final': False}
         if ev_type in ('response.audio_transcript.done', 'response.text.done'):
@@ -1260,7 +1282,7 @@ class DashScopeRealtimeWSAdapter:
                 'tool_name': str(raw.get('name') or ''),
                 'arguments_raw': str(raw.get('arguments') or '{}'),
             }
-        if ev_type == 'error':
+        if ev_type == 'error' or (not ev_type and raw.get('code') and raw.get('message')):
             err = raw.get('error') if isinstance(raw.get('error'), Mapping) else {}
             return {
                 'type': 'session.error',
@@ -3204,7 +3226,7 @@ class CallLioGateway:
         env_candidates = (
             ('CJ_DASHSCOPE_INTL_API_KEY', 'DASHSCOPE_INTL_API_KEY', 'CJ_DASHSCOPE_API_KEY', 'DASHSCOPE_API_KEY')
             if region == 'ap-southeast-1'
-            else ('CJ_DASHSCOPE_CN_API_KEY', 'CJ_DASHSCOPE_API_KEY', 'DASHSCOPE_API_KEY')
+            else ('CJ_DASHSCOPE_CN_API_KEY', 'CJ_DASHSCOPE_API_KEY', 'DASHSCOPE_API_KEY', 'CJ_MODEL_API_KEY')
         )
         for key_name in env_candidates:
             raw = source.get(key_name)
