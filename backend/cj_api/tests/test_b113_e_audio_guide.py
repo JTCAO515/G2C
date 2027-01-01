@@ -595,8 +595,8 @@ class TestB113EAudioGuide(unittest.TestCase):
         self.assertEqual(corpus.i18n_sha256, index_doc['i18n_sha256'])
         ios_bundle_path = ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioAudioGuideTours.v1.json'
         ios_bundle = json.loads(ios_bundle_path.read_text(encoding='utf-8'))
-        self.assertEqual(len(ios_bundle['corpus_sha256']), 64)
-        self.assertEqual(len(ios_bundle['i18n_sha256']), 64)
+        self.assertEqual(ios_bundle['corpus_sha256'], corpus.corpus_sha256)
+        self.assertEqual(ios_bundle['i18n_sha256'], corpus.i18n_sha256)
 
         # Fail-closed feature switch checks
         with self.assertRaises(ag.AudioGuideDisabledError):

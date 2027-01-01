@@ -17,17 +17,20 @@ public struct LioAudioGuideView: View {
 
     public let language: LioLanguage
     private let engineSource: EngineSource
+    private let initialCity: LioAudioGuideCity?
     private let callLioEnabled: Bool
     private let onAskLioInterrupt: (@MainActor (LioCallLioAudioGuideContext, @escaping @MainActor () -> Void) -> Void)?
 
     public init(
         language: LioLanguage,
         engine: LioAudioGuideEngine? = nil,
+        initialCity: LioAudioGuideCity? = nil,
         entitlement: any LioAudioGuideEntitlementProviding = LioAudioGuideEntitlementGate(isAudioGuideUnlocked: false),
         callLioEnabled: Bool = LioCallLioFeature.isEnabledInBuild,
         onAskLioInterrupt: (@MainActor (LioCallLioAudioGuideContext, @escaping @MainActor () -> Void) -> Void)? = nil
     ) {
         self.language = language
+        self.initialCity = initialCity
         self.callLioEnabled = callLioEnabled
         self.onAskLioInterrupt = onAskLioInterrupt
         if let engine {
@@ -49,6 +52,7 @@ public struct LioAudioGuideView: View {
         case .owned(let entitlement):
             LioAudioGuideOwnedHost(
                 language: language,
+                initialCity: initialCity,
                 entitlement: entitlement,
                 callLioEnabled: callLioEnabled,
                 onAskLioInterrupt: onAskLioInterrupt
@@ -65,6 +69,7 @@ private struct LioAudioGuideOwnedHost: View {
 
     init(
         language: LioLanguage,
+        initialCity: LioAudioGuideCity?,
         entitlement: any LioAudioGuideEntitlementProviding,
         callLioEnabled: Bool,
         onAskLioInterrupt: (@MainActor (LioCallLioAudioGuideContext, @escaping @MainActor () -> Void) -> Void)?
@@ -72,7 +77,13 @@ private struct LioAudioGuideOwnedHost: View {
         self.language = language
         self.callLioEnabled = callLioEnabled
         self.onAskLioInterrupt = onAskLioInterrupt
-        _ownedEngine = State(initialValue: LioAudioGuideEngine(loadDeepToursSynchronously: false, entitlement: entitlement))
+        _ownedEngine = State(
+            initialValue: LioAudioGuideEngine(
+                initialCity: initialCity,
+                loadDeepToursSynchronously: false,
+                entitlement: entitlement
+            )
+        )
     }
 
     var body: some View {

@@ -100,14 +100,15 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
     private static let audioGuideSourcesDir = repoRoot
         .appendingPathComponent("ios/Modules/CJShell/Sources/CJLioUser/AudioGuide")
 
-    // MARK: - 1. 15 Cities × 6 Core Landmarks × 8 Languages (Zero English Fallback)
+    // MARK: - 1. 20 Cities × 6 Core Landmarks × 8 Languages (Zero English Fallback)
 
-    @Test func fifteenCitiesSixPacksAndAllStopsHaveCompleteEightLanguageParity() throws {
+    @Test func twentyCitiesSixPacksAndAllStopsHaveCompleteEightLanguageParity() throws {
         #expect(LioAudioGuideCity.allCases == [
             .beijing, .shanghai, .xian,
             .chengdu, .guangzhou, .hangzhou, .suzhou,
             .chongqing, .guilin, .hongkong, .macau,
             .nanjing, .zhangjiajie, .lijiang, .harbin,
+            .shenzhen, .xiamen, .wuhan, .qingdao, .sanya,
         ])
         #expect(LioAudioGuideCity.beijing.adcode == "110000")
         #expect(LioAudioGuideCity.shanghai.adcode == "310000")
@@ -124,13 +125,18 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
         #expect(LioAudioGuideCity.zhangjiajie.adcode == "430800")
         #expect(LioAudioGuideCity.lijiang.adcode == "530700")
         #expect(LioAudioGuideCity.harbin.adcode == "230100")
+        #expect(LioAudioGuideCity.shenzhen.adcode == "440300")
+        #expect(LioAudioGuideCity.xiamen.adcode == "350200")
+        #expect(LioAudioGuideCity.wuhan.adcode == "420100")
+        #expect(LioAudioGuideCity.qingdao.adcode == "370200")
+        #expect(LioAudioGuideCity.sanya.adcode == "460200")
         for city in LioAudioGuideCity.allCases {
             for lang in LioLanguage.allCases {
                 #expect(!city.title(lang).isEmpty, "City title empty for \(city.rawValue).\(lang.wireCode)")
             }
         }
-        #expect(LioAudioGuideData.screenSubtitle.en.contains("15"))
-        #expect(LioAudioGuideData.screenSubtitle.zh.contains("15"))
+        #expect(LioAudioGuideData.screenSubtitle.en.contains("20"))
+        #expect(LioAudioGuideData.screenSubtitle.zh.contains("20"))
 
         #expect(LioAudioGuideData.packs.count == 6)
         #expect(LioAudioGuideData.packs.map(\.id) == [
@@ -718,11 +724,11 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
         #expect(!engine.isGeofenceArmed)
     }
 
-    // MARK: - 5. 15-City Museum-Grade Corpus (39 Routes · 336 Waypoints · 165 CC0 Anchors · All 15 Cities Flagship True 8-Lang)
+    // MARK: - 5. 20-City Museum-Grade Corpus (44 Routes · 372 Waypoints · 186 CC0 Anchors · All 20 Cities Flagship True 8-Lang)
 
-    @Test func fifteenCityDeepToursLoadAll39Routes336WaypointsAndMatchKnowledgeCorpusSHA256() throws {
+    @Test func twentyCityDeepToursLoadAll44Routes372WaypointsAndMatchKnowledgeCorpusSHA256() throws {
         let tours = LioAudioGuideData.deepTours
-        #expect(tours.count == 39)
+        #expect(tours.count == 44)
         #expect(LioAudioGuideData.deepTours(for: .beijing).count == 5)
         #expect(LioAudioGuideData.deepTours(for: .shanghai).count == 3)
         #expect(LioAudioGuideData.deepTours(for: .xian).count == 3)
@@ -738,9 +744,14 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
         #expect(LioAudioGuideData.deepTours(for: .zhangjiajie).count == 2)
         #expect(LioAudioGuideData.deepTours(for: .lijiang).count == 2)
         #expect(LioAudioGuideData.deepTours(for: .harbin).count == 2)
+        #expect(LioAudioGuideData.deepTours(for: .shenzhen).count == 1)
+        #expect(LioAudioGuideData.deepTours(for: .xiamen).count == 1)
+        #expect(LioAudioGuideData.deepTours(for: .wuhan).count == 1)
+        #expect(LioAudioGuideData.deepTours(for: .qingdao).count == 1)
+        #expect(LioAudioGuideData.deepTours(for: .sanya).count == 1)
 
         let totalWaypoints = tours.reduce(0) { $0 + $1.waypoints.count }
-        #expect(totalWaypoints == 336)
+        #expect(totalWaypoints == 372)
         #expect(LioAudioGuideData.deepTours(for: .beijing).reduce(0) { $0 + $1.waypoints.count } == 40)
         #expect(LioAudioGuideData.deepTours(for: .shanghai).reduce(0) { $0 + $1.waypoints.count } == 25)
         #expect(LioAudioGuideData.deepTours(for: .xian).reduce(0) { $0 + $1.waypoints.count } == 25)
@@ -756,25 +767,26 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
         #expect(LioAudioGuideData.deepTours(for: .zhangjiajie).reduce(0) { $0 + $1.waypoints.count } == 18)
         #expect(LioAudioGuideData.deepTours(for: .lijiang).reduce(0) { $0 + $1.waypoints.count } == 18)
         #expect(LioAudioGuideData.deepTours(for: .harbin).reduce(0) { $0 + $1.waypoints.count } == 18)
+        #expect(LioAudioGuideData.deepTours(for: .shenzhen).reduce(0) { $0 + $1.waypoints.count } == 7)
+        #expect(LioAudioGuideData.deepTours(for: .xiamen).reduce(0) { $0 + $1.waypoints.count } == 7)
+        #expect(LioAudioGuideData.deepTours(for: .wuhan).reduce(0) { $0 + $1.waypoints.count } == 7)
+        #expect(LioAudioGuideData.deepTours(for: .qingdao).reduce(0) { $0 + $1.waypoints.count } == 8)
+        #expect(LioAudioGuideData.deepTours(for: .sanya).reduce(0) { $0 + $1.waypoints.count } == 7)
 
         let bridgedPacks = LioAudioGuideData.deepTourPacks
-        #expect(bridgedPacks.count == 39)
-        #expect(LioAudioGuideData.allPacks.count == 45)
-        #expect(LioAudioGuideData.allDeepTourGeofencedStops.count == 165)
+        #expect(bridgedPacks.count == 44)
+        #expect(LioAudioGuideData.allPacks.count == 50)
+        #expect(LioAudioGuideData.allDeepTourGeofencedStops.count == 186)
 
-        // Verify non-empty 64-char hex corpus_sha256 & i18n_sha256 on both the bundled 15-city pack and knowledge index.
-        // TODO(WP-09): restore exact corpus_sha256/i18n_sha256 equality once 20-city LioAudioGuideTours.v1.json is synced.
+        // RT-24: Exact 100% corpus_sha256 & i18n_sha256 parity between bundled 20-city pack and knowledge/audio-guides/index.v1.json.
         let indexURL = Self.repoRoot.appendingPathComponent("knowledge/audio-guides/index.v1.json")
         let indexDoc = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: indexURL)) as? [String: Any])
         let expectedSHA = try #require(indexDoc["corpus_sha256"] as? String)
         let expectedI18nSHA = try #require(indexDoc["i18n_sha256"] as? String)
         let bundledSHA = try #require(LioAudioGuideData.deepTourCorpusSHA256)
         let bundledI18nSHA = try #require(LioAudioGuideData.deepTourI18nSHA256)
-        let isHex64: (String) -> Bool = { $0.count == 64 && $0.allSatisfy(\.isHexDigit) }
-        #expect(isHex64(expectedSHA))
-        #expect(isHex64(expectedI18nSHA))
-        #expect(isHex64(bundledSHA))
-        #expect(isHex64(bundledI18nSHA))
+        #expect(bundledSHA == expectedSHA)
+        #expect(bundledI18nSHA == expectedI18nSHA)
 
         // All new 8-language UI copy bundles & 8 mobility modes + 3 difficulties have ZERO English fallback.
         let nonEN: [LioLanguage] = [.chinese, .french, .japanese, .russian, .spanish, .korean, .german]
@@ -812,7 +824,7 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
             }
         }
 
-        // Strict ADR-0018 & official-only enforcement across all 39 tours and 336 waypoints.
+        // Strict ADR-0018 & official-only enforcement across all 44 tours and 372 waypoints.
         let officialOnlyTourIDs = Set(tours.filter(\.officialOnlyVenue).map(\.id))
         #expect(officialOnlyTourIDs == LioAudioGuideCompliance.mandatoryOfficialOnlyTourIDs)
         let flagship8LangIDs = Set(tours.filter(\.hasFullEightLanguageLocalization).map(\.id))
@@ -832,12 +844,17 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
             "tour_zjj_yuanjiajie_tianzishan",
             "tour_lj_dayan_unesco_mufu",
             "tour_hrb_central_street_sophia",
+            "tour_sz_futian_civic_bay",
+            "tour_xm_kulangsu_harbour_heritage",
+            "tour_wh_yellow_crane_chu_hankou",
+            "tour_qd_old_town_coast",
+            "tour_sy_tropical_coast_culture",
         ])
-        // All 15 cities have 1 flagship true 8-language tour (138 total flagship waypoints × 8 languages).
+        // All 20 cities have 1 flagship true 8-language tour (174 total flagship waypoints × 8 languages).
         let flagshipCities = Set(tours.filter(\.hasFullEightLanguageLocalization).map(\.city))
         #expect(flagshipCities == Set(LioAudioGuideCity.allCases))
         let flagshipWaypointsCount = tours.filter(\.hasFullEightLanguageLocalization).reduce(0) { $0 + $1.waypoints.count }
-        #expect(flagshipWaypointsCount == 138)
+        #expect(flagshipWaypointsCount == 174)
         for tour in tours {
             #expect(LioAudioGuideCompliance.isTourPackCompliant(tour), "Tour failed ADR-0018: \(tour.id)")
             #expect(!tour.partnerLinks)
@@ -901,8 +918,8 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
         )
 
         #expect(engine.catalogMode == .flagship)
-        #expect(engine.deepTourPacks.count == 39)
-        #expect(engine.availableCities.count == 15)
+        #expect(engine.deepTourPacks.count == 44)
+        #expect(engine.availableCities.count == 20)
 
         // Switch to deepTours mode -> Beijing exposes 5 curated routes starting with Forbidden City (10 stops, true 8-lang!).
         engine.selectCatalogMode(.deepTours)
@@ -1109,7 +1126,7 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
             }
         }
 
-        // P1-1: Deferred engine initializes on @MainActor without synchronously decoding 4.8 MB JSON, then hydrates off-main.
+        // P1-1: Deferred engine initializes on @MainActor without synchronously decoding 5.6 MB JSON, then hydrates off-main.
         let deferredEngine = LioAudioGuideEngine(
             loadDeepToursSynchronously: false,
             speechDriver: MockAudioGuideSpeechDriver()
@@ -1117,11 +1134,11 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
         #expect(deferredEngine.packs.count == 6)
         #expect(deferredEngine.deepTourPacks.isEmpty)
         await deferredEngine.loadBundledDeepToursIfNeeded()
-        #expect(deferredEngine.deepTourPacks.count == 39)
+        #expect(deferredEngine.deepTourPacks.count == 44)
 
         // Calling hydrate a second time is an idempotent no-op.
         await deferredEngine.loadBundledDeepToursIfNeeded()
-        #expect(deferredEngine.deepTourPacks.count == 39)
+        #expect(deferredEngine.deepTourPacks.count == 44)
 
         // Structural check: LioAudioGuideView uses deferred init + .task background hydration.
         let viewSrc = try String(contentsOf: Self.audioGuideSourcesDir.appendingPathComponent("LioAudioGuideView.swift"), encoding: .utf8)
@@ -1152,5 +1169,97 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
             speechDriver: MockAudioGuideSpeechDriver()
         )
         #expect(filteredEngine.deepTourPacks.isEmpty)
+    }
+
+    // MARK: - 6. WP-09 (RT-24 + EX-01): Five New Cities 8-Lang Playback & User-Visible App Store Entry
+
+    @MainActor
+    @Test func wp09FiveNewCitiesPlayNativeEightLanguageScriptsAndSupportInitialCityHydration() async throws {
+        let speechDriver = MockAudioGuideSpeechDriver()
+        let engine = LioAudioGuideEngine(
+            speechDriver: speechDriver,
+            audioFileDriver: MockAudioGuideAudioFileDriver()
+        )
+
+        let expectedCityTours: [(city: LioAudioGuideCity, tourID: String, lang: LioLanguage, voice: String)] = [
+            (.shenzhen, "tour_sz_futian_civic_bay", .german, "de-DE"),
+            (.xiamen, "tour_xm_kulangsu_harbour_heritage", .french, "fr-FR"),
+            (.wuhan, "tour_wh_yellow_crane_chu_hankou", .japanese, "ja-JP"),
+            (.qingdao, "tour_qd_old_town_coast", .korean, "ko-KR"),
+            (.sanya, "tour_sy_tropical_coast_culture", .russian, "ru-RU"),
+        ]
+
+        for item in expectedCityTours {
+            engine.selectCity(item.city)
+            #expect(engine.catalogMode == .deepTours)
+            #expect(engine.selectedCity == item.city)
+            #expect(engine.activePack.id == item.tourID)
+            #expect(engine.playCurrent(language: item.lang))
+            #expect(speechDriver.spokenCalls.last?.voiceIdentifier == item.voice)
+            #expect(speechDriver.spokenCalls.last?.text == engine.activeStop.script.text(item.lang))
+            #expect(engine.activeStop.script.text(item.lang) != engine.activeStop.script.en)
+            engine.stop()
+        }
+
+        // City slug resolver normalizes aliases cleanly.
+        #expect(LioAudioGuideCity.resolve(cityID: "shenzhen") == .shenzhen)
+        #expect(LioAudioGuideCity.resolve(cityID: "hong_kong") == .hongkong)
+        #expect(LioAudioGuideCity.resolve(cityID: "Xi'an") == .xian)
+        #expect(LioAudioGuideCity.resolve(cityID: "SANYA") == .sanya)
+        #expect(LioAudioGuideCity.resolve(cityID: "unknown-city") == nil)
+
+        // Deferred hydration with initialCity automatically switches to that city once bundled tours hydrate.
+        let deferredShenzhen = LioAudioGuideEngine(
+            initialCity: .shenzhen,
+            loadDeepToursSynchronously: false,
+            speechDriver: MockAudioGuideSpeechDriver()
+        )
+        await deferredShenzhen.loadBundledDeepToursIfNeeded()
+        #expect(deferredShenzhen.catalogMode == .deepTours)
+        #expect(deferredShenzhen.selectedCity == .shenzhen)
+        #expect(deferredShenzhen.activePack.id == "tour_sz_futian_civic_bay")
+    }
+
+    @Test func wp09Ex01UserVisibleToolsEntryIsReachableInAppStoreReleaseWithBackgroundAudioControls() throws {
+        // 1. Dedicated Tools entry metadata has full 8-language localization (zero English fallback).
+        #expect(LioTool.audioGuide.identifier == "lio.tools.audio-guide")
+        #expect(LioTool.audioGuide.symbol == "headphones")
+        #expect(LioToolRegistry.audioGuideEntry.tool == .audioGuide)
+        let enName = LioTool.audioGuide.name(.english)
+        let enSummary = LioTool.audioGuide.summary(.english)
+        #expect(!enName.isEmpty)
+        #expect(!enSummary.isEmpty)
+        for lang in LioLanguage.allCases where lang != .english {
+            #expect(!LioTool.audioGuide.name(lang).isEmpty)
+            #expect(LioTool.audioGuide.name(lang) != enName, "Audio Guide name fell back to EN for \(lang.wireCode)")
+            #expect(!LioTool.audioGuide.summary(lang).isEmpty)
+            #expect(LioTool.audioGuide.summary(lang) != enSummary, "Audio Guide summary fell back to EN for \(lang.wireCode)")
+        }
+
+        // 2. Always visible in App Store Release even when Call Lio & Trip Pass Store are strictly disabled.
+        let appStoreInfo: [String: Any] = [
+            LioAppStoreReleaseFeature.infoKey: "YES",
+            "G2CCallLioEnabled": "NO",
+            "G2CTripPassStoreEnabled": "NO",
+        ]
+        #expect(LioAppStoreReleaseFeature.isAppStoreRelease(info: appStoreInfo))
+        #expect(!LioAppStoreReleaseFeature.showsTripPassStore(info: appStoreInfo))
+        #expect(LioAudioGuideData.isToolsEntryVisible(info: appStoreInfo))
+
+        // 3. Static verification: LioToolsView mounts LioAudioGuideView in Travel Essentials unconditionally.
+        let toolsViewPath = Self.audioGuideSourcesDir.deletingLastPathComponent().appendingPathComponent("LioToolsView.swift")
+        let toolsViewSrc = try String(contentsOf: toolsViewPath, encoding: .utf8)
+        #expect(toolsViewSrc.contains("LioAudioGuideData.isToolsEntryVisible()"))
+        #expect(toolsViewSrc.contains("LioTool.audioGuide.identifier"))
+        #expect(toolsViewSrc.contains("LioAudioGuideView("))
+
+        // 4. Background audio controls (AVAudioSession .playback + MPNowPlayingInfoCenter + MPRemoteCommandCenter),
+        //    with zero CallKit and zero PushKit.
+        let engineSrc = try String(contentsOf: Self.audioGuideSourcesDir.appendingPathComponent("LioAudioGuideEngine.swift"), encoding: .utf8)
+        #expect(engineSrc.contains(".setCategory(.playback, mode: .spokenAudio"))
+        #expect(engineSrc.contains("MPNowPlayingInfoCenter.default().nowPlayingInfo"))
+        #expect(engineSrc.contains("MPRemoteCommandCenter.shared()"))
+        #expect(!engineSrc.contains("CallKit"))
+        #expect(!engineSrc.contains("PushKit"))
     }
 }
