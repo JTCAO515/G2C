@@ -3,6 +3,67 @@
   "city": "shanghai",
   "places": [
     {
+      "id": "pl_sh_astronomy_museum",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海天文馆",
+      "name_en": "Shanghai Astronomy Museum",
+      "aliases_zh": [
+        "上海科技馆分馆天文馆",
+        "临港天文馆"
+      ],
+      "aliases_en": [
+        "Shanghai Planetarium"
+      ],
+      "address_zh": "上海市浦东新区临港新片区临港大道380号",
+      "address_en": "380 Lingang Avenue, Pudong New Area, Shanghai",
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.sstm-sam.org.cn/",
+      "sources": [
+        "https://www.sstm-sam.org.cn/",
+        "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅限官网及官方公众号实名购票，严禁第三方代抢；周一常规闭馆。坐标待高德核实。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "上海天文馆官网与官方微信公众号",
+        "booking_url": "https://www.sstm-sam.org.cn/"
+      },
+      "intro_short_zh": "临港地标级天文科技馆，仅限官方渠道提前实名购票。",
+      "intro_short_en": "Landmark astronomy museum in Lingang with official-only advance tickets.",
+      "intro_long_zh": "上海天文馆（上海科技馆分馆）位于临港新片区，以轨道几何建筑和沉浸式宇宙展陈著称。实行官方实名制分时段售票，周一常规闭馆（法定节假日除外）。",
+      "intro_long_en": "Located in Lingang New Area, the Shanghai Astronomy Museum features orbital architecture and immersive space galleries. Timed real-name tickets are sold exclusively via official channels; regularly closed Mondays.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "rt14-ssot-closure",
+        "reviewed_on": "2027-01-01",
+        "note": "RT-14 SSOT closure from booking-rules.v1.json (shanghai.astronomy-museum); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_sh_bfc_bund_finance_center",
       "city": "shanghai",
       "category": "shopping",

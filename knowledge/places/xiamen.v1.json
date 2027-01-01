@@ -1861,6 +1861,66 @@
       }
     },
     {
+      "id": "pl_xm_xiamen_university",
+      "city": "xiamen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "厦门大学思明校区",
+      "name_en": "Xiamen University (Siming Campus)",
+      "aliases_zh": [
+        "厦大",
+        "厦门大学"
+      ],
+      "aliases_en": [
+        "Xiamen University",
+        "XMU"
+      ],
+      "address_zh": "厦门市思明区思明南路厦门大学思明校区",
+      "address_en": "Siming South Road, Siming District, Xiamen",
+      "address_source": null,
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://baowei.xmu.edu.cn/info/1003/1005.htm",
+      "sources": [
+        "https://baowei.xmu.edu.cn/info/1003/1005.htm",
+        "https://news.xmnn.cn/xmxw/202601/t20260118_389334.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "教学科研校园，访客免费实名预约入校，仅限「参观厦大」官方渠道，无收费团票。坐标待高德核实。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信小程序「参观厦大」",
+        "booking_url": "https://baowei.xmu.edu.cn/info/1003/1005.htm"
+      },
+      "intro_short_zh": "海滨嘉庚风格大学校园，须经官方「参观厦大」免费实名预约。",
+      "intro_short_en": "Coastal university campus with Tan Kah Kee architecture; free official booking.",
+      "intro_long_zh": "校园中可看嘉庚风格建筑、芙蓉湖与滨海风光。学校以教学科研优先，社会访客须通过官方「参观厦大」渠道免费实名预约并按指定校门与时段入校。",
+      "intro_long_en": "Known for its Tan Kah Kee architecture and lakeside grounds, Xiamen University Siming Campus admits public visitors free of charge strictly via official real-name booking.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "rt14-ssot-closure",
+        "reviewed_on": "2027-01-01",
+        "note": "RT-14 SSOT closure from booking-rules.v1.json (xiamen.xiamen-university); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_xm_xiamen_w21s_apple_sm",
       "city": "xiamen",
       "category": "shopping",

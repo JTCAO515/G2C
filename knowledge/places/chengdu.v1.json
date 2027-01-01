@@ -4922,6 +4922,65 @@
       }
     },
     {
+      "id": "pl_cd_sanxingdui_museum",
+      "city": "chengdu",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "三星堆博物馆",
+      "name_en": "Sanxingdui Museum",
+      "aliases_zh": [
+        "三星堆",
+        "广汉三星堆博物馆"
+      ],
+      "aliases_en": [
+        "Sanxingdui"
+      ],
+      "address_zh": "四川省德阳市广汉市三星堆景区（成都周边）",
+      "address_en": "Guanghan, Deyang, Sichuan (near Chengdu)",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.sxd.cn/SocialEducation?type=203",
+      "sources": [
+        "https://www.sxd.cn/SocialEducation?type=203",
+        "https://www.sxd.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "古蜀文明遗址博物馆，位于成都北侧德阳广汉，仅限官方渠道实名购票，外宾亦可通过官网及预约邮箱核实。坐标待高德核实。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "三星堆博物馆官网与官方微信小程序",
+        "booking_url": "https://www.sxd.cn/SocialEducation?type=203"
+      },
+      "intro_short_zh": "成都周边广汉古蜀青铜遗址博物馆，仅限官方渠道实名预约。",
+      "intro_short_en": "Ancient Shu bronze museum near Chengdu with official-only booking.",
+      "intro_long_zh": "三星堆博物馆位于成都以北的德阳广汉，集中展示古蜀青铜面具、神树与黄金权杖等珍贵文物。门票仅通过三星堆博物馆官网及官方小程序实名发售，严禁第三方加价代约。",
+      "intro_long_en": "Located in Guanghan just north of Chengdu, Sanxingdui Museum displays monumental Bronze Age Shu masks and gold artifacts. Book real-name tickets strictly via the official museum website or WeChat mini-program.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "rt14-ssot-closure",
+        "reviewed_on": "2027-01-01",
+        "note": "RT-14 SSOT closure from booking-rules.v1.json (deyang.sanxingdui-museum, near Chengdu); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_cd_service_04f48d2d816f",
       "city": "chengdu",
       "category": "service",

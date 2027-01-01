@@ -1761,6 +1761,67 @@
       }
     },
     {
+      "id": "pl_nj_nanjing_massacre_memorial",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "侵华日军南京大屠杀遇难同胞纪念馆",
+      "name_en": "Memorial Hall of the Victims in Nanjing Massacre",
+      "aliases_zh": [
+        "南京大屠杀遇难同胞纪念馆",
+        "江东门纪念馆"
+      ],
+      "aliases_en": [
+        "Nanjing Massacre Memorial"
+      ],
+      "address_zh": "南京市建邺区水西门大街418号",
+      "address_en": "418 Shuiximen Street, Jianye District, Nanjing",
+      "address_source": "official",
+      "district_zh": "建邺区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.19371213.com.cn/",
+      "sources": [
+        "https://www.19371213.com.cn/",
+        "https://www.xinhuanet.com/politics/2020-03/19/c_1125735841.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "免费实名预约参观，仅限官方渠道，周一常规闭馆（法定节假日除外）。坐标待高德核实。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "纪念馆官网及官方微信小程序",
+        "booking_url": "https://www.19371213.com.cn/"
+      },
+      "intro_short_zh": "以遗址与历史档案铭记历史的纪念馆，免费官方实名预约。",
+      "intro_short_en": "Historical memorial hall in Nanjing with free official real-name booking.",
+      "intro_long_zh": "以遗址、档案和纪念空间讲述历史。参观免费但实行实名制官方预约，严禁第三方收费代约；请保持庄严肃穆并提前核对周一闭馆及入馆时段公告。",
+      "intro_long_en": "A solemn memorial preserving historical records and sites. Admission is free through official real-name reservation only; check official opening hours and regular Monday closures before visiting.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "rt14-ssot-closure",
+        "reviewed_on": "2027-01-01",
+        "note": "RT-14 SSOT closure from booking-rules.v1.json (nanjing.nanjing-massacre-memorial); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_nj_nanjing_nkg_t1_info",
       "city": "nanjing",
       "category": "service",
@@ -3795,6 +3856,66 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市文旅及管理机构均确认雨花路215号雨花台风景区，高德 close 同名同门牌。 运营方公开的纪念馆及讲解时段不能用于整个雨花台风景区。"
+      }
+    },
+    {
+      "id": "pl_nj_zhongshanling",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南京中山陵",
+      "name_en": "Sun Yat-sen Mausoleum",
+      "aliases_zh": [
+        "中山陵",
+        "中山陵陵寝"
+      ],
+      "aliases_en": [
+        "Dr. Sun Yat-sen's Mausoleum"
+      ],
+      "address_zh": "南京市玄武区紫金山南麓钟山风景名胜区",
+      "address_en": "Zhongshan Scenic Area, Southern Slope of Purple Mountain, Xuanwu District, Nanjing",
+      "address_source": null,
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+      "sources": [
+        "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "陵寝免费参观，仅限官方实名预约，周一常规维护关闭（法定节假日除外）。坐标待高德核实。",
+      "subcategory": "history",
+      "hours_zh": "08:30–17:00；周一维护关闭，法定节假日及相关纪念日除外。",
+      "hours_source": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "钟山风景名胜区官网及官方微信小程序",
+        "booking_url": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html"
+      },
+      "intro_short_zh": "紫金山南坡长阶直上的孙中山陵寝，免费官方实名预约。",
+      "intro_short_en": "Monumental mausoleum on Purple Mountain with free official booking.",
+      "intro_long_zh": "从牌坊沿长阶登上紫金山南坡的陵寝。陵寝区域实行免费实名制官方预约参观，周一例行维护关闭（法定节假日及相关纪念日除外），请通过钟山风景名胜区官方渠道预约。",
+      "intro_long_en": "A long stone staircase climbs the southern slope of Purple Mountain to the mausoleum. Admission is free via official real-name booking; closed Mondays for maintenance except public holidays.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "rt14-ssot-closure",
+        "reviewed_on": "2027-01-01",
+        "note": "RT-14 SSOT closure from booking-rules.v1.json (nanjing.sun-yat-sen-mausoleum); zero fabricated coordinates."
       }
     },
     {

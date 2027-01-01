@@ -324,6 +324,16 @@ APP_EXCLUDED_IDS = frozenset((
     'pl_zjj_huatian_hotel',
     'pl_zjj_qinghe_jinjiang',
     'pl_zjj_tujia_suoxi_shanzhai',
+    # RT-14 SSOT closure: 9 official-exclusive flagship-city places kept server-only so LioPlaces.v1.json stays 694 0-diff.
+    'pl_bj_maozhuxi_jiniantang',
+    'pl_bj_tiananmen',
+    'pl_bj_tiananmen_guangchang',
+    'pl_cd_sanxingdui_museum',
+    'pl_hz_zhejiang_provincial_museum',
+    'pl_nj_nanjing_massacre_memorial',
+    'pl_nj_zhongshanling',
+    'pl_sh_astronomy_museum',
+    'pl_xm_xiamen_university',
 ))
 
 

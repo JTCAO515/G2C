@@ -662,7 +662,7 @@ _MULTILINGUAL_CITY_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r'厦门|\bxiamen\b|сямынь|샤먼', re.I), 'xiamen'),
     (re.compile(r'青岛|\bqingdao\b|циндао|칭다오', re.I), 'qingdao'),
     (re.compile(r'天津|\btianjin\b|тяньцзинь|톈진', re.I), 'tianjin'),
-    (re.compile(r'香港|\bhong\s*kong\b|гонконг|홍콩', re.I), 'hong_kong'),
+    (re.compile(r'香港|\bhong\s*kong\b|гонконг|홍콩', re.I), 'hongkong'),
     (re.compile(r'澳门|澳門|\bmacau\b|\bmacao\b|макао|마카오', re.I), 'macau'),
     (re.compile(r'长三角|\byangtze[_\s-]?delta\b', re.I), 'yangtze_delta'),
     (re.compile(r'大湾区|粤港澳大湾区|\bgreater\s+bay\s+area\b|\bgba\b', re.I), 'gba'),
@@ -1248,7 +1248,8 @@ def _render_block_text(
         safe_title = _escape_xml_data(rendered_title)
         if minimal:
             return f"- {' '.join(tags)} {S3_DATA_FENCE_OPEN}{safe_title}{S3_DATA_FENCE_CLOSE}"
-        header = f"{' '.join(tags)} {safe_title}".strip()
+        # RT-20: Keep ALL untrusted S3 text (including title) strictly inside `<community_reference_data>`.
+        header = ' '.join(tags).strip()
     else:
         header = f"{' '.join(tags)} {rendered_title}".strip()
         if minimal:
@@ -1266,8 +1267,11 @@ def _render_block_text(
     parts = [f'- {header} ({date_part})']
 
     if not is_official:
-        # Isolate ALL untrusted S3 community text (including compliance_boundary) inside an escaped XML data fence.
+        # Isolate ALL untrusted S3 community text (title, summary, steps, warnings, compliance_boundary)
+        # inside a single escaped XML data fence; never emit S3 titles or community URLs outside the fence.
         s3_segments: list[str] = []
+        if safe_title:
+            s3_segments.append(safe_title)
         if effective_summary:
             s3_segments.append(_escape_xml_data(effective_summary))
         if not compact:
@@ -1296,7 +1300,7 @@ def _render_block_text(
             cb_label = '合规边界' if zh else 'Boundary'
             parts.append(f'  {cb_label}: {_trim_text(compliance_boundary, 140 if compact else 200)}')
 
-    if include_urls and source_urls:
+    if include_urls and is_official and source_urls:
         src_label = '来源' if zh else 'Sources'
         urls_to_show = source_urls[:1] if compact else source_urls[:2]
         parts.append(f"  {src_label}: {' ; '.join(urls_to_show)}")
@@ -1656,11 +1660,11 @@ def _get_inverted_index(root: str | Path | None) -> _GroundInvertedIndex:
     kb = dk.load_domain_kb(root=root)
     cache_key = (str(kb.root), kb.corpus_sha256)
     cached = _INVERTED_INDEX_CACHE.get(cache_key)
-    if cached is not None and cached.kb is kb:
+    if cached is not None:
         return cached
     with _INVERTED_INDEX_LOCK:
         cached = _INVERTED_INDEX_CACHE.get(cache_key)
-        if cached is not None and cached.kb is kb:
+        if cached is not None:
             return cached
         inv = _build_inverted_index(kb)
         if len(_INVERTED_INDEX_CACHE) >= _INVERTED_INDEX_CACHE_MAX:

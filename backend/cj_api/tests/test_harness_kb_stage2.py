@@ -61,7 +61,7 @@ ELEVEN_NEW_OFFICIAL_VENUES: dict[str, tuple[str, ...]] = {
     'beijing.mao-mausoleum': ('pl_bj_maozhuxi_jiniantang',),
     'beijing.tiananmen-rostrum': ('pl_bj_tiananmen',),
     'beijing.tiananmen-square': ('pl_bj_tiananmen_guangchang',),
-    'deyang.sanxingdui-museum': ('pl_dy_sanxingdui_museum',),
+    'deyang.sanxingdui-museum': ('pl_cd_sanxingdui_museum',),
     'nanjing.sun-yat-sen-mausoleum': ('pl_nj_zhongshanling',),
     'nanjing.nanjing-massacre-memorial': ('pl_nj_nanjing_massacre_memorial',),
     'xiamen.gulangyu-ferry': ('pl_xm_gulangyu', 'pl_xm_xiamen_w21t_lujiang_ferry'),
@@ -203,7 +203,8 @@ class AnswerBlockV2RichCardProjectionTests(unittest.TestCase):
         self.assertEqual(len(place_cards), 1)
         self.assertEqual(place_cards[0]['place']['place_ref'], place_ref_for_id(pid))
         self.assertEqual(place_cards[0]['place']['media'], [])
-        self.assertEqual(place_cards[0]['place']['actions'], ['focus', 'navigate'])
+        # RT-16: Wikidata wgs84-only place has coord_status='unverified' -> omit 'navigate' action.
+        self.assertEqual(place_cards[0]['place']['actions'], ['focus'])
         # Also projects official_only verified_link_card for the newly mapped 11th venue!
         official_cards = [b for b in validated['blocks'] if b['kind'] == 'verified_link_card' and b['scope'] == 'official_only']
         self.assertEqual(len(official_cards), 1)

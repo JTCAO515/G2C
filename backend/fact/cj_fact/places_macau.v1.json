@@ -655,6 +655,65 @@
       "reservation_needed": false
     },
     {
+      "id": "pl_mo_macao_grand_prix_museum",
+      "city": "macau",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "澳门大赛车博物馆",
+      "name_en": "Macao Grand Prix Museum",
+      "aliases_zh": [
+        "大赛车博物馆"
+      ],
+      "aliases_en": [
+        "Macau Grand Prix Museum"
+      ],
+      "address_zh": "澳门半岛高美士街澳门大赛车博物馆",
+      "address_en": "Rua de Luis Gonzaga Gomes, Macao Peninsula",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://mgpm.macaotourism.gov.mo/",
+      "sources": [
+        "https://mgpm.macaotourism.gov.mo/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "澳门旅游局官方直营博物馆，支持官网线上预约及现场购票，逢周二休馆。坐标待核实。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [
+          2
+        ],
+        "booking_channel_zh": "澳门大赛车博物馆官网（旅游局官方售票）",
+        "booking_url": "https://mgpm.macaotourism.gov.mo/"
+      },
+      "intro_short_zh": "澳门旅游局直营赛车主题博物馆，逢周二常规休馆。",
+      "intro_short_en": "MGTO motorsport museum showcasing Macao Grand Prix cars; closed Tuesdays.",
+      "intro_long_zh": "澳门大赛车博物馆由澳门特别行政区政府旅游局营运，展示历届东望洋大赛经典方程式赛车、电单车与互动模拟器。请通过官网或现场官方票务购票，逢周二常规休馆。",
+      "intro_long_en": "Operated by the Macao Government Tourism Office, the Macao Grand Prix Museum showcases historic Formula and motorcycle racing machines alongside interactive exhibits. Book directly on the official portal; closed Tuesdays.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "rt14-ssot-closure",
+        "reviewed_on": "2027-01-01",
+        "note": "RT-14 SSOT closure from booking-rules.v1.json (macau.grand-prix-museum); zero fabricated coordinates."
+      }
+    },
+    {
       "id": "pl_mo_macao_museum_mount_fortress",
       "city": "macau",
       "category": "attraction",

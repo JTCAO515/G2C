@@ -422,6 +422,34 @@ class EvidenceStore:
         if rules:
             self.add('local_booking_rules_kb', list(rules))
 
+    @staticmethod
+    def _unwrap_tool_payloads(tool_name, parsed):
+        """Yield `(effective_tool_name, payload_dict)` for both bare payloads and formal `results[*].result` envelopes."""
+        if isinstance(parsed, dict):
+            yield tool_name, parsed
+            results = parsed.get('results')
+            if isinstance(results, list):
+                for item in results:
+                    if not isinstance(item, dict):
+                        continue
+                    inner = item.get('result')
+                    inner_name = item.get('name') or item.get('tool') or tool_name
+                    if isinstance(inner, str):
+                        try:
+                            inner = json.loads(inner)
+                        except (ValueError, TypeError):
+                            inner = None
+                    if isinstance(inner, dict):
+                        yield inner_name, inner
+                    elif isinstance(inner, list):
+                        for elem in inner:
+                            if isinstance(elem, dict):
+                                yield inner_name, elem
+        elif isinstance(parsed, list):
+            for elem in parsed:
+                if isinstance(elem, dict):
+                    yield tool_name, elem
+
     def add(self, tool_name, raw_evidence, *, sources=()):
         parsed = raw_evidence
         raw_text = raw_evidence if isinstance(raw_evidence, str) else json.dumps(
@@ -435,17 +463,58 @@ class EvidenceStore:
         self._texts.append(raw_text)
         if parsed is not None:
             self._index_structured(parsed)
-            if tool_name == 'lookup_local_place' and isinstance(parsed, dict):
-                extra_rules = [
-                    p['booking_rule']
-                    for p in (parsed.get('places') or ())
-                    if isinstance(p, dict) and isinstance(p.get('booking_rule'), dict)
-                ]
-                if extra_rules:
-                    existing_ids = {r.get('rule_id') for r in self.kb_booking_rules if isinstance(r, dict)}
-                    added = [r for r in extra_rules if r.get('rule_id') not in existing_ids]
-                    if added:
-                        self.kb_booking_rules = (*self.kb_booking_rules, *added)
+            extra_rules = []
+            extra_places = []
+            extra_blocks = []
+            for eff_name, payload in self._unwrap_tool_payloads(tool_name, parsed):
+                if eff_name in ('lookup_local_place', 'local_places_kb', 'lookup_booking_rule') or 'places' in payload or 'booking_rules' in payload or 'booking_rule' in payload:
+                    for p in (payload.get('places') or ()):
+                        if isinstance(p, dict):
+                            if isinstance(p.get('place_id'), str) and p['place_id']:
+                                extra_places.append(p)
+                            if isinstance(p.get('booking_rule'), dict):
+                                extra_rules.append(p['booking_rule'])
+                    for r in (payload.get('booking_rules') or ()):
+                        if isinstance(r, dict) and r.get('rule_id'):
+                            extra_rules.append(r)
+                    if isinstance(payload.get('booking_rule'), dict):
+                        extra_rules.append(payload['booking_rule'])
+                    if isinstance(payload.get('rule'), dict) and payload['rule'].get('rule_id'):
+                        extra_rules.append(payload['rule'])
+                if eff_name == 'search_domain_kb':
+                    for entry in (payload.get('entries') or ()):
+                        if isinstance(entry, dict) and entry.get('entry_id'):
+                            extra_blocks.append(entry)
+            if extra_rules:
+                existing_ids = {r.get('rule_id') for r in self.kb_booking_rules if isinstance(r, dict)}
+                added = []
+                for r in extra_rules:
+                    rid = r.get('rule_id')
+                    if rid and rid not in existing_ids:
+                        existing_ids.add(rid)
+                        added.append(r)
+                if added:
+                    self.kb_booking_rules = (*self.kb_booking_rules, *added)
+            if extra_places:
+                existing_pids = {p.get('place_id') for p in self.kb_places if isinstance(p, dict)}
+                added_places = []
+                for p in extra_places:
+                    pid = p.get('place_id')
+                    if pid and pid not in existing_pids:
+                        existing_pids.add(pid)
+                        added_places.append(p)
+                if added_places:
+                    self.kb_places = (*self.kb_places, *added_places)
+            if extra_blocks:
+                existing_eids = {b.get('entry_id') for b in self.kb_blocks if isinstance(b, dict)}
+                added_blocks = []
+                for b in extra_blocks:
+                    eid = b.get('entry_id')
+                    if eid and eid not in existing_eids:
+                        existing_eids.add(eid)
+                        added_blocks.append(b)
+                if added_blocks:
+                    self.kb_blocks = (*self.kb_blocks, *added_blocks)
 
     def _index_structured(self, node):
         if isinstance(node, list):
