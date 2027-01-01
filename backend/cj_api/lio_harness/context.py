@@ -110,6 +110,20 @@ class Section:
     text: str
     private: bool = False  # holds traveler data: masked in the trace store (#2646)
 
+    def to_trace(self, *, include_private_text=False, include_placeholder=False):
+        """Serialize section metadata for trace persistence (strips `private=True` plaintext by default)."""
+        if include_private_text:
+            return dict(
+                number=self.number,
+                name=self.name,
+                chars=len(self.text),
+                private=self.private,
+                sha256=hashlib.sha256(self.text.encode('utf-8', 'surrogatepass')).hexdigest(),
+                text=self.text,
+            )
+        from .trace_redaction import redact_private_section
+        return redact_private_section(self, include_placeholder=include_placeholder)
+
 
 @dataclass(frozen=True)
 class Context:
@@ -119,6 +133,13 @@ class Context:
     history_messages: int  # how many of them are ③④⑤a + ⑤ + the current message
     prefix_messages: int | None = None  # optional leading-message count when prose memory is attached
     scope_epoch: int | None = None  # optional memory scope epoch; when set, prefix_key() invalidates on epoch bump
+
+    def trace_sections(self, *, include_private_text=False, include_placeholder=False):
+        """Build trace section entries, redacting `private=True` plaintext by default (#3653 RT-13)."""
+        return [
+            s.to_trace(include_private_text=include_private_text, include_placeholder=include_placeholder)
+            for s in self.sections
+        ]
 
     @property
     def system(self):
@@ -162,9 +183,49 @@ class Context:
         )
 
 
+_LONG_TERM_MEMORY_SOURCES = frozenset(('long_term_memory', 'memory', 'profile'))
+_CHAT_SAFETY_SOURCES = frozenset(('chat_safety', 'turn', 'current_chat'))
+_DISALLOWED_MEMORY_STATES = frozenset(('not_granted', 'withheld', 'empty'))
+
+
+def authorized_traveler_entries(state):
+    """Gate `state.traveler.entries` fail-closed against `state.memory` across both assembly branches (#3653 RT-13).
+
+    - Entries explicitly tagged `source in ('long_term_memory', 'memory', 'profile')` are included ONLY when
+      `state.memory == 'given'`.
+    - Entries explicitly tagged `source in ('chat_safety', 'turn', 'current_chat')` with `safety=True` are
+      current-chat safety constraints (not long-term memory) and remain permitted.
+    - Legacy unsourced `FileEntry` objects (`source is None`) fail closed whenever `state.memory` is
+      `'not_granted'`, `'withheld'`, `'empty'`, or any unrecognized non-empty value; they remain allowed when
+      `state.memory` is `''` (no Memory system attached) or `'given'`.
+    - Current `state.trip` is separate from long-term memory and is never stripped by this gate.
+    """
+    entries = getattr(getattr(state, 'traveler', None), 'entries', ()) or ()
+    if not entries:
+        return ()
+    memory_status = getattr(state, 'memory', '') or ''
+    kept = []
+    for entry in entries:
+        source = getattr(entry, 'source', None)
+        if source in _CHAT_SAFETY_SOURCES and bool(getattr(entry, 'safety', False)):
+            kept.append(entry)
+        elif source in _LONG_TERM_MEMORY_SOURCES:
+            if memory_status == 'given':
+                kept.append(entry)
+        elif source is None:
+            if memory_status in ('', 'given'):
+                kept.append(entry)
+        else:
+            # Unknown explicit source fails closed unless memory was explicitly granted.
+            if memory_status == 'given':
+                kept.append(entry)
+    return tuple(kept)
+
+
 def traveler_text(traveler):
+    entries = getattr(traveler, 'entries', traveler) or ()
     lines = []
-    for entry in traveler.entries:
+    for entry in entries:
         tag = 'safety, applies to every suggestion' if entry.safety else {
             'stated': 'said by the traveler', 'inferred': 'inferred, not confirmed', 'system': 'from the app'}[entry.origin]
         lines.append(f'- {entry.key}: {entry.text} ({tag})')
@@ -357,7 +418,8 @@ def task_text(request, state, route, safety_lead=False, *, has_memory_prose=Fals
     It points at the traveler's message by position and never copies it (or a Lio reply, which can repeat it): this
     note sits inside App material, and the traveler's own words must not be able to write App material (S line,
     #2661 §2.5). Known lists keys only; their values are in ③ and ④."""
-    known = [entry.key for entry in state.traveler.entries]
+    allowed_entries = authorized_traveler_entries(state)
+    known = [entry.key for entry in allowed_entries]
     if state.memory == 'given' or has_memory_prose:
         known.append('saved preferences')
     if state.city is not None:
@@ -419,7 +481,7 @@ def task_text(request, state, route, safety_lead=False, *, has_memory_prose=Fals
         prof = safety_profile_for(
             getattr(request, 'text', ''),
             getattr(state, 'history', ()),
-            getattr(getattr(state, 'traveler', None), 'entries', ()),
+            allowed_entries,
         )
     line = safety_line(prof, locale=getattr(request, 'locale', 'zh'))
     if line:
@@ -486,7 +548,8 @@ def assemble(
     domain_kb_text=None,
     kb_card_hint=None,
 ):
-    traveler, trip = traveler_text(state.traveler), trip_text(state.trip)
+    allowed_entries = authorized_traveler_entries(state)
+    traveler, trip = traveler_text(allowed_entries), trip_text(state.trip)
     earlier = _effective_earlier(request, state)
     # v3 Zone-4 trip placement (opt-in): when `trip_in_dynamic_tail=True`, omit the mutable TripFile from
     # the leading Zone-2 Traveler file and inject the authoritative current snapshot in Zone-4 (section ⑥)
@@ -522,7 +585,7 @@ def assemble(
         messages.append(dict(role='user', content=f'[This turn — {DATA_NOTE}]\n{dynamic}\n\n{task}'))
         return Context(sections, tuple(tools), tuple(messages), stable, scope_epoch=scope_epoch)
 
-    if state.memory in ('not_granted', 'withheld', 'empty'):
+    if getattr(state, 'memory', '') not in ('', 'given'):
         raise ValueError('cannot inject memory prose when memory permission is not granted, withheld, or empty')
     prose = _validated_prose_slot(memory_prose)
     stable_msg = None if prose.stable_message is None else dict(prose.stable_message)

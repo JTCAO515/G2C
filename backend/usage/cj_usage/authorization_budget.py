@@ -181,17 +181,96 @@ HK_JOURNAL_ROOT=Path('/home/cj/.local/share/g2c/m4-real-services')
 HK_ANCHOR=Path('/control/budget/adoption.json')
 
 # Optional runtime hooks for #3648 global daily LLM cost breaker (unset/None by default).
+# RT-28 (#3653): transactional hooks (`tx_reserve`, `tx_settle`, `after_commit`, `on_fault`) run
+# inside `adoption.lock` + SQLite `BEGIN IMMEDIATE` so daily USD holds and settlements are atomic.
 _MODEL_COST_HOOKS_LOCK=threading.Lock()
 _before_model_begin=None
 _after_model_finish=None
+_tx_reserve_model_budget=None
+_tx_settle_model_budget=None
+_after_model_budget_commit=None
+_on_model_budget_fault=None
+
+_JOURNAL_LOCKS_GUARD=threading.Lock()
+_JOURNAL_LOCKS={}
 
 
-def set_model_cost_hooks(*,before_begin=None,after_finish=None):
-    """Register optional worker-level model budget gate and post-finish cost observer."""
+def _journal_thread_lock(path):
+    resolved=Path(path).resolve()
+    with _JOURNAL_LOCKS_GUARD:
+        lock=_JOURNAL_LOCKS.get(resolved)
+        if lock is None:
+            lock=threading.RLock()
+            _JOURNAL_LOCKS[resolved]=lock
+        return lock
+
+
+_DAILY_BUDGET_TABLE_SQL=(
+    "CREATE TABLE IF NOT EXISTS daily_budget_entry ("
+    "auth_day_key TEXT NOT NULL,"
+    "attempt_id TEXT NOT NULL,"
+    "state TEXT NOT NULL CHECK(state IN ('HELD','SETTLED','RELEASED')),"
+    "held_micro_usd INTEGER NOT NULL CHECK(held_micro_usd >= 0),"
+    "settled_micro_usd INTEGER CHECK(settled_micro_usd IS NULL OR settled_micro_usd >= 0),"
+    "created_at TEXT NOT NULL,"
+    "settled_at TEXT,"
+    "PRIMARY KEY (auth_day_key, attempt_id))"
+)
+_DAILY_BUDGET_ATTEMPT_INDEX_SQL=(
+    "CREATE UNIQUE INDEX IF NOT EXISTS daily_budget_entry_attempt_id "
+    "ON daily_budget_entry(attempt_id)"
+)
+
+
+def ensure_daily_budget_table(db):
+    """Idempotently ensure the transactional daily USD hold/settle ledger table exists in `m4-outflows.sqlite`."""
+    db.execute(_DAILY_BUDGET_TABLE_SQL)
+    db.execute(_DAILY_BUDGET_ATTEMPT_INDEX_SQL)
+
+
+def daily_budget_totals(db, auth_day_key):
+    """Return `(spent_micro_usd, held_micro_usd, active_count, held_count, settled_count, released_count)`."""
+    if db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='daily_budget_entry'"
+    ).fetchone() is None:
+        return 0, 0, 0, 0, 0, 0
+    row=db.execute(
+        "SELECT "
+        "COALESCE(SUM(CASE WHEN state='SETTLED' THEN settled_micro_usd ELSE 0 END), 0),"
+        "COALESCE(SUM(CASE WHEN state='HELD' THEN held_micro_usd ELSE 0 END), 0),"
+        "COALESCE(SUM(CASE WHEN state IN ('HELD','SETTLED') THEN 1 ELSE 0 END), 0),"
+        "COALESCE(SUM(CASE WHEN state='HELD' THEN 1 ELSE 0 END), 0),"
+        "COALESCE(SUM(CASE WHEN state='SETTLED' THEN 1 ELSE 0 END), 0),"
+        "COALESCE(SUM(CASE WHEN state='RELEASED' THEN 1 ELSE 0 END), 0) "
+        "FROM daily_budget_entry WHERE auth_day_key=?",
+        (auth_day_key,),
+    ).fetchone()
+    return tuple(int(v) for v in row)
+
+
+def set_model_cost_hooks(*,before_begin=None,after_finish=None,tx_reserve=None,tx_settle=None,after_commit=None,on_fault=None):
+    """Register optional worker-level model budget gate, transactional hold/settle hooks, and fault latch."""
     global _before_model_begin,_after_model_finish
+    global _tx_reserve_model_budget,_tx_settle_model_budget,_after_model_budget_commit,_on_model_budget_fault
     with _MODEL_COST_HOOKS_LOCK:
         _before_model_begin=before_begin
         _after_model_finish=after_finish
+        _tx_reserve_model_budget=tx_reserve
+        _tx_settle_model_budget=tx_settle
+        _after_model_budget_commit=after_commit
+        _on_model_budget_fault=on_fault
+
+
+def _get_model_cost_hooks():
+    with _MODEL_COST_HOOKS_LOCK:
+        return (
+            _before_model_begin,
+            _after_model_finish,
+            _tx_reserve_model_budget,
+            _tx_settle_model_budget,
+            _after_model_budget_commit,
+            _on_model_budget_fault,
+        )
 
 
 def check_model_budget():
@@ -207,6 +286,13 @@ def _notify_model_finished(attempt,raw_receipt):
         hook=_after_model_finish
     if hook is not None:
         hook(attempt,raw_receipt)
+
+
+def _notify_model_budget_fault(exc):
+    with _MODEL_COST_HOOKS_LOCK:
+        hook=_on_model_budget_fault
+    if hook is not None:
+        hook(exc)
 
 
 _RECEIPT_INDEX_NAME='attempt_model_receipt_sha'
@@ -565,88 +651,206 @@ class AuthorizationBudget:
     def mutation(self):
         # Commit a non-restored write intent before SQLite can commit. A crash
         # between stores is HOLD, never permission to replay an original send.
-        lock=(HK_ANCHOR.parent/'adoption.lock').open('a') if self.producer==HK_PRODUCER else nullcontext()
-        with lock as handle:
-            if self.producer==HK_PRODUCER:fcntl.flock(handle,fcntl.LOCK_EX)
-            intent=None
-            with self.connect() as db:
-                db.execute('BEGIN IMMEDIATE')
-                if (type(self).require_producer is AuthorizationBudget.require_producer
-                        and 'require_producer' not in self.__dict__):
-                    anchor,rows,has_sublimits=self._require_producer_snapshot(db)
-                else:
-                    anchor=self.require_producer(db)
-                    rows=None;has_sublimits=None
-                stack=getattr(_MUTATION_STATE,'stack',None)
-                if stack is None:
-                    stack=[];_MUTATION_STATE.stack=stack
-                stack.append((db,getattr(db,'total_changes',None),rows,has_sublimits))
-                try:
-                    yield db
-                finally:
-                    stack.pop()
-                if self.producer==HK_PRODUCER:
-                    from .sublimits import snapshot
-                    count,digest=journal_state(db)
-                    intent=dict(anchor,state='WRITE_INTENT',attempt_count=count,attempts_sha256=digest)
-                    allocations=snapshot(db)
-                    if allocations is not None:intent['sublimits_sha256']=allocations
-                    save_anchor(intent)
-            if intent is not None:
-                from .sublimits import ADOPTED
-                save_anchor(dict(intent,state=ADOPTED if 'sublimits_sha256' in intent else 'ADOPTED'))
+        thread_lock=_journal_thread_lock(self.path)
+        with thread_lock:
+            lock=(HK_ANCHOR.parent/'adoption.lock').open('a') if self.producer==HK_PRODUCER else nullcontext()
+            with lock as handle:
+                if self.producer==HK_PRODUCER:fcntl.flock(handle,fcntl.LOCK_EX)
+                intent=None
+                with self.connect() as db:
+                    db.execute('BEGIN IMMEDIATE')
+                    if (type(self).require_producer is AuthorizationBudget.require_producer
+                            and 'require_producer' not in self.__dict__):
+                        anchor,rows,has_sublimits=self._require_producer_snapshot(db)
+                    else:
+                        anchor=self.require_producer(db)
+                        rows=None;has_sublimits=None
+                    stack=getattr(_MUTATION_STATE,'stack',None)
+                    if stack is None:
+                        stack=[];_MUTATION_STATE.stack=stack
+                    stack.append((db,getattr(db,'total_changes',None),rows,has_sublimits))
+                    try:
+                        yield db
+                    finally:
+                        stack.pop()
+                    if self.producer==HK_PRODUCER:
+                        from .sublimits import snapshot
+                        count,digest=journal_state(db)
+                        intent=dict(anchor,state='WRITE_INTENT',attempt_count=count,attempts_sha256=digest)
+                        allocations=snapshot(db)
+                        if allocations is not None:intent['sublimits_sha256']=allocations
+                        save_anchor(intent)
+                if intent is not None:
+                    from .sublimits import ADOPTED
+                    save_anchor(dict(intent,state=ADOPTED if 'sublimits_sha256' in intent else 'ADOPTED'))
 
-    def begin(self,attempt,kind,raw):
+    def begin(self,attempt,kind,raw,*,estimated_micro_usd=None):
         self.check_date()
         if kind not in LIMITS or type(attempt) is not str or not 1<=len(attempt)<=128:
             raise BudgetUnknown('M4 original attempt unavailable')
-        if kind=='model':
-            check_model_budget()
-        with self.mutation() as db:
-            if db.execute('SELECT 1 FROM attempt WHERE id=?',(attempt,)).fetchone():
-                raise BudgetUnknown('M4 original attempt is read only')
-            rows,has_sublimits=_active_mutation_snapshot(db)
-            counts,estimates,holds=authorization_usage(db,rows=rows)
-            count=counts[kind]
-            if kind in ('place','route'):
-                # Separately authorized services (Nearby, hotel search, intercity trains)
-                # share cash, not the legacy Lio place or route allowance.
-                count-=separately_counted(db,kind)
-            if count>=call_limit(kind):
-                raise BudgetUnknown('M4 call allowance exhausted')
-            reserve=unit_hold(kind)
+        if estimated_micro_usd is not None and (type(estimated_micro_usd) is not int or estimated_micro_usd<0):
+            raise BudgetUnknown('M4 daily budget estimate invalid')
+        before_begin,_,tx_reserve,_,after_commit,_=_get_model_cost_hooks()
+        if kind=='model' and before_begin is not None:
+            before_begin()
+        reserved_snapshot=None
+        try:
+            with self.mutation() as db:
+                if db.execute('SELECT 1 FROM attempt WHERE id=?',(attempt,)).fetchone():
+                    raise BudgetUnknown('M4 original attempt is read only')
+                rows,has_sublimits=_active_mutation_snapshot(db)
+                counts,estimates,holds=authorization_usage(db,rows=rows)
+                count=counts[kind]
+                if kind in ('place','route'):
+                    # Separately authorized services (Nearby, hotel search, intercity trains)
+                    # share cash, not the legacy Lio place or route allowance.
+                    count-=separately_counted(db,kind)
+                if count>=call_limit(kind):
+                    raise BudgetUnknown('M4 call allowance exhausted')
+                reserve=unit_hold(kind)
+                if kind=='model':
+                    if estimates[kind]+holds[kind]+reserve>model_ceiling():
+                        raise BudgetUnknown('M4 model authorization ceiling')
+                elif sum(estimates[k]+holds[k] for k in LIMITS if k!='model')+reserve>tool_ceiling():
+                    raise BudgetUnknown('M4 tool authorization ceiling')
+                from .sublimits import admit,is_active
+                if has_sublimits is None:
+                    has_sublimits=is_active(db)
+                line=admit(db,attempt,kind) if has_sublimits else None
+                if kind=='model' and tx_reserve is not None:
+                    reserved_snapshot=tx_reserve(db,attempt,estimated_micro_usd)
+                db.execute('INSERT INTO attempt VALUES(?,?,?,\'INTENT\',NULL)',
+                           (attempt,kind,hashlib.sha256(raw).hexdigest()))
+                if line is not None:db.execute('INSERT INTO attempt_sublimit VALUES(?,?)',(attempt,line))
+        except BudgetUnknown:
+            raise
+        except (sqlite3.Error,OSError) as exc:
             if kind=='model':
-                if estimates[kind]+holds[kind]+reserve>model_ceiling():
-                    raise BudgetUnknown('M4 model authorization ceiling')
-            elif sum(estimates[k]+holds[k] for k in LIMITS if k!='model')+reserve>tool_ceiling():
-                raise BudgetUnknown('M4 tool authorization ceiling')
-            from .sublimits import admit,is_active
-            if has_sublimits is None:
-                has_sublimits=is_active(db)
-            line=admit(db,attempt,kind) if has_sublimits else None
-            db.execute('INSERT INTO attempt VALUES(?,?,?,\'INTENT\',NULL)',
-                       (attempt,kind,hashlib.sha256(raw).hexdigest()))
-            if line is not None:db.execute('INSERT INTO attempt_sublimit VALUES(?,?)',(attempt,line))
+                _notify_model_budget_fault(exc)
+            if isinstance(exc,sqlite3.Error):
+                raise BudgetUnknown('M4 authorization storage unavailable') from None
+            raise
+        if reserved_snapshot is not None and after_commit is not None:
+            after_commit(reserved_snapshot)
 
     def finish(self,attempt,receipt):
         # The producer supplies bounded metadata only; keys/body/text never enter.
         raw_receipt=canonical(receipt).decode()
         is_model=False
-        with self.mutation() as db:
-            if 'receipt_sha256' in receipt and db.execute(
-                    "SELECT 1 FROM attempt WHERE id<>? AND kind='model' AND receipt IS NOT NULL AND json_extract(receipt,'$.receipt_sha256')=?",
-                    (attempt,receipt['receipt_sha256']),
-            ).fetchone():
-                raise BudgetUnknown('M4 supplier receipt identity reused; original outcome unknown')
-            row=db.execute('SELECT kind FROM attempt WHERE id=? AND state=\'INTENT\'',(attempt,)).fetchone()
-            if row is None:
-                raise BudgetUnknown('M4 original receipt unavailable')
-            is_model=row[0]=='model'
-            if db.execute('UPDATE attempt SET state=\'RECEIVED\',receipt=? WHERE id=? AND state=\'INTENT\'',
-                          (raw_receipt,attempt)).rowcount!=1:
-                raise BudgetUnknown('M4 original receipt unavailable')
+        settled_snapshot=None
+        _,after_finish,_,tx_settle,after_commit,_=_get_model_cost_hooks()
+        try:
+            with self.mutation() as db:
+                if 'receipt_sha256' in receipt and db.execute(
+                        "SELECT 1 FROM attempt WHERE id<>? AND kind='model' AND receipt IS NOT NULL AND json_extract(receipt,'$.receipt_sha256')=?",
+                        (attempt,receipt['receipt_sha256']),
+                ).fetchone():
+                    raise BudgetUnknown('M4 supplier receipt identity reused; original outcome unknown')
+                row=db.execute('SELECT kind FROM attempt WHERE id=? AND state=\'INTENT\'',(attempt,)).fetchone()
+                if row is None:
+                    raise BudgetUnknown('M4 original receipt unavailable')
+                is_model=row[0]=='model'
+                if db.execute('UPDATE attempt SET state=\'RECEIVED\',receipt=? WHERE id=? AND state=\'INTENT\'',
+                              (raw_receipt,attempt)).rowcount!=1:
+                    raise BudgetUnknown('M4 original receipt unavailable')
+                if is_model and tx_settle is not None:
+                    settled_snapshot=tx_settle(db,attempt,raw_receipt)
+        except BudgetUnknown:
+            raise
+        except (sqlite3.Error,OSError) as exc:
+            _notify_model_budget_fault(exc)
+            if isinstance(exc,sqlite3.Error):
+                raise BudgetUnknown('M4 authorization storage unavailable') from None
+            raise
         if is_model:
-            _notify_model_finished(attempt,raw_receipt)
+            if settled_snapshot is not None and after_commit is not None:
+                after_commit(settled_snapshot)
+            elif tx_settle is None and after_finish is not None:
+                after_finish(attempt,raw_receipt)
+
+    def daily_budget_state(self,auth_day_key):
+        """Read-only summary of transactional daily USD entries for `auth_day_key`."""
+        with self.connect() as db:
+            spent,held,active_count,held_count,settled_count,released_count=daily_budget_totals(db,auth_day_key)
+        return dict(
+            auth_day_key=auth_day_key,
+            spent_micro_usd=spent,
+            held_micro_usd=held,
+            request_count=active_count,
+            held_count=held_count,
+            settled_count=settled_count,
+            released_count=released_count,
+        )
+
+    def release_daily_budget_hold(self,auth_day_key,attempt_id,*,released_at=None):
+        """Idempotently release an unresolved HELD entry keyed by `(auth_day_key, attempt_id)`.
+
+        Never modifies a SETTLED entry or a different `auth_day_key`. Returns True iff a HELD row transitioned.
+        """
+        if type(auth_day_key) is not str or not auth_day_key or type(attempt_id) is not str or not attempt_id:
+            raise BudgetUnknown('M4 daily budget key invalid')
+        stamp=released_at if type(released_at) is str and released_at else self.clock().isoformat()
+        released=False
+        snapshot_info=None
+        _,_,_,_,after_commit,_=_get_model_cost_hooks()
+        try:
+            with self.mutation() as db:
+                ensure_daily_budget_table(db)
+                cur=db.execute(
+                    "UPDATE daily_budget_entry SET state='RELEASED',settled_at=? "
+                    "WHERE auth_day_key=? AND attempt_id=? AND state='HELD'",
+                    (stamp,auth_day_key,attempt_id),
+                )
+                released=cur.rowcount==1
+                if released:
+                    spent,held,active_count,_,_,_=daily_budget_totals(db,auth_day_key)
+                    snapshot_info=(auth_day_key,spent,held,active_count,0)
+        except BudgetUnknown:
+            raise
+        except (sqlite3.Error,OSError) as exc:
+            _notify_model_budget_fault(exc)
+            if isinstance(exc,sqlite3.Error):
+                raise BudgetUnknown('M4 authorization storage unavailable') from None
+            raise
+        if snapshot_info is not None and after_commit is not None:
+            after_commit(snapshot_info)
+        return released
+
+    def settle_daily_budget_hold(self,auth_day_key,attempt_id,actual_micro_usd,*,settled_at=None):
+        """Idempotently settle a HELD entry keyed by `(auth_day_key, attempt_id)`.
+
+        Returns True iff a HELD row transitioned to SETTLED (repeat calls are no-ops returning False).
+        """
+        if (type(auth_day_key) is not str or not auth_day_key
+                or type(attempt_id) is not str or not attempt_id
+                or type(actual_micro_usd) is not int or actual_micro_usd<0):
+            raise BudgetUnknown('M4 daily budget settlement invalid')
+        stamp=settled_at if type(settled_at) is str and settled_at else self.clock().isoformat()
+        settled=False
+        snapshot_info=None
+        _,_,_,_,after_commit,_=_get_model_cost_hooks()
+        try:
+            with self.mutation() as db:
+                ensure_daily_budget_table(db)
+                cur=db.execute(
+                    "UPDATE daily_budget_entry SET state='SETTLED',settled_micro_usd=?,settled_at=? "
+                    "WHERE auth_day_key=? AND attempt_id=? AND state='HELD'",
+                    (actual_micro_usd,stamp,auth_day_key,attempt_id),
+                )
+                settled=cur.rowcount==1
+                if settled:
+                    spent,held,active_count,_,_,_=daily_budget_totals(db,auth_day_key)
+                    snapshot_info=(auth_day_key,spent,held,active_count,actual_micro_usd)
+        except BudgetUnknown:
+            raise
+        except (sqlite3.Error,OSError) as exc:
+            _notify_model_budget_fault(exc)
+            if isinstance(exc,sqlite3.Error):
+                raise BudgetUnknown('M4 authorization storage unavailable') from None
+            raise
+        if snapshot_info is not None and after_commit is not None:
+            after_commit(snapshot_info)
+        return settled
 
     def inspect(self):
         with self.connect() as db:

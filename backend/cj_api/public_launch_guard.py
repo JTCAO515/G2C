@@ -449,6 +449,7 @@ class DailyCostState:
     warn_emitted: bool = False
     tripped: bool = False
     request_count: int = 0
+    held_micro_usd: int = 0
 
 
 @dataclass(frozen=True)
@@ -938,6 +939,74 @@ class InMemoryCostLedgerStore:
                 warn_emitted=warn_emitted,
                 tripped=tripped,
                 request_count=new_requests,
+                held_micro_usd=state.held_micro_usd,
+            )
+            self._states[day_key] = updated
+            return CostLedgerUpdate(
+                state=updated,
+                warn_triggered=warn_triggered,
+                trip_triggered=trip_triggered,
+            )
+
+    def sync_day_state(
+        self,
+        day_key: str,
+        *,
+        spent_micro_usd: int,
+        held_micro_usd: int,
+        request_count: int,
+        delta_spent_micro_usd: int = 0,
+        budget_micro_usd: int,
+        warn_ratio: Decimal,
+        allow_trip: bool = True,
+    ) -> CostLedgerUpdate:
+        if not _is_strict_int(spent_micro_usd) or spent_micro_usd < 0:
+            raise ValueError('spent_micro_usd must be a non-negative int')
+        if not _is_strict_int(held_micro_usd) or held_micro_usd < 0:
+            raise ValueError('held_micro_usd must be a non-negative int')
+        if not _is_strict_int(request_count) or request_count < 0:
+            raise ValueError('request_count must be a non-negative int')
+        if not _is_strict_int(delta_spent_micro_usd) or delta_spent_micro_usd < 0:
+            raise ValueError('delta_spent_micro_usd must be a non-negative int')
+        if not _is_strict_int(budget_micro_usd) or budget_micro_usd < 0:
+            raise ValueError('budget_micro_usd must be a non-negative int')
+        if type(warn_ratio) is not Decimal or not warn_ratio.is_finite() or warn_ratio <= 0 or warn_ratio > 1:
+            raise ValueError('warn_ratio must be a finite Decimal in (0, 1]')
+        if type(allow_trip) is not bool:
+            raise ValueError('allow_trip must be a bool')
+
+        with self._lock:
+            state = self._states.get(day_key)
+            if state is None:
+                state = DailyCostState(day_key=day_key)
+                while len(self._states) >= self._max_days:
+                    self._states.popitem(last=False)
+            else:
+                self._states.move_to_end(day_key)
+
+            new_spent = max(spent_micro_usd, state.spent_micro_usd + delta_spent_micro_usd)
+            new_requests = max(request_count, state.request_count)
+            warn_emitted = state.warn_emitted
+            tripped = state.tripped
+            warn_triggered = False
+            trip_triggered = False
+
+            if allow_trip and budget_micro_usd > 0 and not warn_emitted:
+                if Decimal(new_spent) >= Decimal(budget_micro_usd) * warn_ratio:
+                    warn_emitted = True
+                    warn_triggered = True
+
+            if allow_trip and not tripped and (budget_micro_usd == 0 or new_spent >= budget_micro_usd):
+                tripped = True
+                trip_triggered = True
+
+            updated = DailyCostState(
+                day_key=day_key,
+                spent_micro_usd=new_spent,
+                warn_emitted=warn_emitted,
+                tripped=tripped,
+                request_count=new_requests,
+                held_micro_usd=held_micro_usd,
             )
             self._states[day_key] = updated
             return CostLedgerUpdate(
@@ -1798,7 +1867,8 @@ class GlobalDailyCostBreaker:
             return 'force_open'
         if self.config.daily_budget_micro_usd == 0:
             return 'budget_exhausted'
-        if state.tripped or state.spent_micro_usd >= self.config.daily_budget_micro_usd:
+        exposure = state.spent_micro_usd + state.held_micro_usd
+        if state.tripped or exposure >= self.config.daily_budget_micro_usd:
             return 'budget_exhausted'
         return None
 
@@ -1818,8 +1888,9 @@ class GlobalDailyCostBreaker:
             now_dt = self._wall_clock()
             state, events = self._sync_day_locked(now_dt)
             reason = self._blocked_reason_locked(state)
+            exposure = state.spent_micro_usd + state.held_micro_usd
             if reason is None and estimated_micro_usd > 0:
-                if state.spent_micro_usd + estimated_micro_usd > self.config.daily_budget_micro_usd:
+                if exposure + estimated_micro_usd > self.config.daily_budget_micro_usd:
                     reason = 'budget_would_exceed'
             if reason is not None:
                 retry_after = (
@@ -1837,11 +1908,12 @@ class GlobalDailyCostBreaker:
                         'day_key': state.day_key,
                         'day_timezone': self.config.day_timezone,
                         'spent_micro_usd': state.spent_micro_usd,
+                        'held_micro_usd': state.held_micro_usd,
                         'daily_budget_micro_usd': self.config.daily_budget_micro_usd,
                     },
                 )
             else:
-                remaining = max(0, self.config.daily_budget_micro_usd - state.spent_micro_usd)
+                remaining = max(0, self.config.daily_budget_micro_usd - exposure)
                 decision = GuardDecision(
                     allowed=True,
                     status_code=200,
@@ -1851,6 +1923,7 @@ class GlobalDailyCostBreaker:
                         'day_key': state.day_key,
                         'day_timezone': self.config.day_timezone,
                         'spent_micro_usd': state.spent_micro_usd,
+                        'held_micro_usd': state.held_micro_usd,
                         'daily_budget_micro_usd': self.config.daily_budget_micro_usd,
                     },
                 )
@@ -1920,8 +1993,11 @@ class GlobalDailyCostBreaker:
                 'day_key': state.day_key,
                 'day_timezone': self.config.day_timezone,
                 'spent_micro_usd': state.spent_micro_usd,
+                'held_micro_usd': state.held_micro_usd,
                 'daily_budget_micro_usd': self.config.daily_budget_micro_usd,
-                'remaining_micro_usd': max(0, self.config.daily_budget_micro_usd - state.spent_micro_usd),
+                'remaining_micro_usd': max(
+                    0, self.config.daily_budget_micro_usd - (state.spent_micro_usd + state.held_micro_usd)
+                ),
                 'warn_ratio': format(self.config.warn_ratio, 'f'),
                 'warn_emitted': state.warn_emitted,
                 'tripped': reason is not None,
