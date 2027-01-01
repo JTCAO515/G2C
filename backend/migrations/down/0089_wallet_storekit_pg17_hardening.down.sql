@@ -102,10 +102,10 @@ DO $$ BEGIN
     END IF;
 END $$;
 
-DROP TABLE IF EXISTS public.cj_apple_transaction_states;
+DROP TABLE public.cj_apple_transaction_states;
 DROP FUNCTION IF EXISTS public.cj_apple_transaction_states_guard_update();
 
-DROP TABLE IF EXISTS public.cj_voice_daily_usage;
+DROP TABLE public.cj_voice_daily_usage;
 DROP FUNCTION IF EXISTS public.cj_voice_daily_usage_guard_update();
 
 -- Restore 0088 cj_voice_sessions schema, index, constraints, and trigger

@@ -713,7 +713,7 @@
       "file": "backend/migrations/0089_wallet_storekit_pg17_hardening.sql",
       "sha256": "2386f273a615ec09c9d929f4ad0c2a3d013772c33d8d735178c981f2ba0e3db7",
       "down": "backend/migrations/down/0089_wallet_storekit_pg17_hardening.down.sql",
-      "down_sha256": "973d13c492e7523dc58d9ae92ec2d197d22a97fa27526b0b49a050be6439e84d"
+      "down_sha256": "2ed79861ad79558d914e94f810471aaca0d6150462ceb0deb9deb5ac06ca72fb"
     }
   ]
 }
