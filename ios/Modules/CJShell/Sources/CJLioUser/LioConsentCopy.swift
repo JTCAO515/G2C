@@ -1,7 +1,7 @@
 import Foundation
 
 /// The wording of the consent pages, as approved in `docs/privacy/consent-screens.md` (#1961 / #3649).
-/// Parameterized by `LioAIProcessingRegion` (dual-region SSOT: `ap-southeast-1` default & `cn-beijing`, zero DeepSeek).
+/// Parameterized by `LioAIProcessingRegion` (dual-region SSOT: `cn-beijing` default & `ap-southeast-1` extension, zero DeepSeek).
 /// A test checks every English and Chinese string here (for both regions) against `docs/privacy/consent-screens.md`.
 enum LioConsentCopy {
     // Me → Privacy

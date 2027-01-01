@@ -4,20 +4,21 @@ import Observation
 import SwiftUI
 
 /// Supported production AI processing regions for Alibaba Cloud Model Studio (DashScope) (RT-01 / EX-02).
-/// Default is `.singaporeInternational` (`ap-southeast-1`, excluding mainland China nodes); switching regions
+/// Default is `.beijing` (`cn-beijing`, unified Alibaba Cloud Model Studio Beijing for text & realtime voice, zero DeepSeek);
+/// `.singaporeInternational` (`ap-southeast-1`) is retained as a parameterized SSOT extension. Switching regions
 /// or bumping `disclosureVersion` automatically invalidates prior consent and triggers explicit Opt-In re-confirmation.
 public enum LioAIProcessingRegion: String, CaseIterable, Codable, Hashable, Sendable {
-    case singaporeInternational = "ap-southeast-1"
     case beijing = "cn-beijing"
+    case singaporeInternational = "ap-southeast-1"
 
-    /// Default configured production region (JT Decision #3: Singapore International).
-    public static let defaultRegion: LioAIProcessingRegion = .singaporeInternational
+    /// Default configured production region (JT final decision: Alibaba Cloud Model Studio Beijing `cn-beijing`).
+    public static let defaultRegion: LioAIProcessingRegion = .beijing
 
     /// Canonical disclosure version bound to each processing region.
     public var disclosureVersion: String {
         switch self {
-        case .singaporeInternational: "2027-01-sg-v2"
         case .beijing: "2027-01-bj-v2"
+        case .singaporeInternational: "2027-01-sg-v2"
         }
     }
 }
@@ -45,7 +46,7 @@ public enum LioAIProcessingRegion: String, CaseIterable, Codable, Hashable, Send
         let version: Int
         /// When the traveller agreed to keep the account's data on the servers in Hong Kong.
         let storageAgreedAt: Date
-        /// Whether content may be sent to Alibaba Cloud Model Studio (Singapore International), and when that last changed.
+        /// Whether content may be sent to Alibaba Cloud Model Studio (default: Beijing `cn-beijing`), and when that last changed.
         let aiProcessing: Bool
         let aiChangedAt: Date
         /// #1999: whether Lio may offer to remember preferences. Absent until the traveller has been asked once. It lives
@@ -53,10 +54,10 @@ public enum LioAIProcessingRegion: String, CaseIterable, Codable, Hashable, Send
         var memory: Memory? = nil
         /// #3436: independent of notification settings. Existing accounts have no opt-in.
         var shareMutedReminderKinds: Bool? = nil
-        /// RT-01 / EX-02: disclosure text version accepted or declined by the traveller (e.g. `"2027-01-sg-v2"`).
+        /// RT-01 / EX-02: disclosure text version accepted or declined by the traveller (e.g. `"2027-01-bj-v2"`).
         /// Optional for backward-compatible decoding of historical v1 `consent.json` files.
         var aiDisclosureVersion: String? = nil
-        /// RT-01 / EX-02: AI processing region accepted or declined by the traveller (e.g. `"ap-southeast-1"`).
+        /// RT-01 / EX-02: AI processing region accepted or declined by the traveller (e.g. `"cn-beijing"`).
         /// Optional for backward-compatible decoding of historical v1 `consent.json` files.
         var aiProcessingRegion: String? = nil
         /// EX-02: true once the traveller explicitly answered the AI opt-in / update prompt or toggled AI in Privacy.

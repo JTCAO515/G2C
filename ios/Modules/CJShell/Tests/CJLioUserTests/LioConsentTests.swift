@@ -79,7 +79,7 @@ struct LioConsentTests {
         #expect(held.storageAgreed && held.aiProcessing)
     }
 
-    /// RT-01 / EX-02: legacy consent files lacking version/region or bound to cn-beijing fail closed and
+    /// RT-01 / EX-02: legacy consent files lacking version/region or bound to an older version / different region fail closed and
     /// trigger re-confirmation; declining keeps storageAgreed == true so offline tools, saved items & SOS stay usable.
     @Test func legacyOrCrossRegionRecordsRequireReconfirmationAndDeclineNeverLocksOffline() throws {
         let root = try temporaryRoot()
@@ -93,49 +93,49 @@ struct LioConsentTests {
         try Data(#"{"version":1,"storageAgreedAt":0,"aiProcessing":true,"aiChangedAt":0}"#.utf8).write(to: file)
         let legacyOn = LioConsent.forSignedIn(store: store(root, session))
         #expect(legacyOn.storageAgreed)
-        #expect(!legacyOn.aiProcessing, "legacy record without current Singapore version/region must not send AI traffic")
+        #expect(!legacyOn.aiProcessing, "legacy record without current Beijing version/region must not send AI traffic")
         #expect(legacyOn.needsAIReconfirmation)
         #expect(legacyOn.needsAIOptInPrompt)
 
-        // 2. Old Beijing region record -> fail-closed & re-confirm.
+        // 2. Old disclosure version or mismatched Singapore region record -> fail-closed & re-confirm.
         try Data(#"{"version":1,"storageAgreedAt":0,"aiProcessing":true,"aiChangedAt":0,"aiDisclosureVersion":"2026-12-bj-v1","aiProcessingRegion":"cn-beijing","aiChoiceExplicit":true}"#.utf8).write(to: file)
-        let beijingOn = LioConsent.forSignedIn(store: store(root, session))
-        #expect(beijingOn.storageAgreed && !beijingOn.aiProcessing && beijingOn.needsAIReconfirmation && beijingOn.needsAIOptInPrompt)
+        let oldVersionOn = LioConsent.forSignedIn(store: store(root, session))
+        #expect(oldVersionOn.storageAgreed && !oldVersionOn.aiProcessing && oldVersionOn.needsAIReconfirmation && oldVersionOn.needsAIOptInPrompt)
 
-        // Re-confirming updates persisted version & region to Singapore International.
-        #expect(beijingOn.setAIProcessing(true))
-        #expect(beijingOn.aiProcessing && !beijingOn.needsAIReconfirmation && !beijingOn.needsAIOptInPrompt)
-        #expect(beijingOn.aiDisclosureVersion == "2027-01-sg-v2")
-        #expect(beijingOn.aiProcessingRegion == "ap-southeast-1")
+        // Re-confirming updates persisted version & region to default Beijing (`cn-beijing` / `2027-01-bj-v2`).
+        #expect(oldVersionOn.setAIProcessing(true))
+        #expect(oldVersionOn.aiProcessing && !oldVersionOn.needsAIReconfirmation && !oldVersionOn.needsAIOptInPrompt)
+        #expect(oldVersionOn.aiDisclosureVersion == "2027-01-bj-v2")
+        #expect(oldVersionOn.aiProcessingRegion == "cn-beijing")
         let persisted = LioConsent(store: store(root, session))
-        #expect(persisted.aiProcessing && persisted.aiDisclosureVersion == "2027-01-sg-v2" && persisted.aiProcessingRegion == "ap-southeast-1")
+        #expect(persisted.aiProcessing && persisted.aiDisclosureVersion == "2027-01-bj-v2" && persisted.aiProcessingRegion == "cn-beijing")
 
         // 3. Explicit decline persists version/region, keeps AI off, stops prompting, and keeps storageAgreed == true (no lockout).
         #expect(persisted.setAIProcessing(false))
         let declined = LioConsent.forSignedIn(store: store(root, session))
         #expect(declined.storageAgreed && !declined.aiProcessing && !declined.needsAIOptInPrompt && !declined.needsAIReconfirmation)
-        #expect(declined.aiDisclosureVersion == "2027-01-sg-v2")
-        #expect(declined.aiProcessingRegion == "ap-southeast-1")
+        #expect(declined.aiDisclosureVersion == "2027-01-bj-v2")
+        #expect(declined.aiProcessingRegion == "cn-beijing")
 
         // 4. Legacy explicit opt-out (aiProcessing=false, no version) stays off without re-nagging.
         try Data(#"{"version":1,"storageAgreedAt":0,"aiProcessing":false,"aiChangedAt":0}"#.utf8).write(to: file)
         let legacyOff = LioConsent.forSignedIn(store: store(root, session))
         #expect(legacyOff.storageAgreed && !legacyOff.aiProcessing && !legacyOff.needsAIOptInPrompt && !legacyOff.needsAIReconfirmation)
 
-        // 5. Bidirectional region switching (ap-southeast-1 <-> cn-beijing) & version bump ALWAYS require fresh Opt-In.
-        let sgConsent = LioConsent.forSignedIn(store: store(root, session), region: .singaporeInternational)
-        #expect(sgConsent.setAIProcessing(true))
-        #expect(sgConsent.aiProcessing && sgConsent.aiProcessingRegion == "ap-southeast-1" && sgConsent.aiDisclosureVersion == "2027-01-sg-v2")
+        // 5. Bidirectional region switching (cn-beijing <-> ap-southeast-1) & version bump ALWAYS require fresh Opt-In.
+        let bjConsent = LioConsent.forSignedIn(store: store(root, session), region: .beijing)
+        #expect(bjConsent.setAIProcessing(true))
+        #expect(bjConsent.aiProcessing && bjConsent.aiProcessingRegion == "cn-beijing" && bjConsent.aiDisclosureVersion == "2027-01-bj-v2")
 
-        // Switch runtime region to cn-beijing -> previously approved Singapore consent fails closed & prompts re-confirmation.
-        let switchedToBJ = LioConsent.forSignedIn(store: store(root, session), region: .beijing)
-        #expect(switchedToBJ.storageAgreed && !switchedToBJ.aiProcessing && switchedToBJ.needsAIReconfirmation && switchedToBJ.needsAIOptInPrompt)
-        #expect(switchedToBJ.setAIProcessing(true))
-        #expect(switchedToBJ.aiProcessing && switchedToBJ.aiProcessingRegion == "cn-beijing" && switchedToBJ.aiDisclosureVersion == "2027-01-bj-v2")
-
-        // Switch runtime region back to ap-southeast-1 -> previously approved Beijing consent fails closed & prompts re-confirmation.
+        // Switch runtime region to ap-southeast-1 -> previously approved Beijing consent fails closed & prompts re-confirmation.
         let switchedToSG = LioConsent.forSignedIn(store: store(root, session), region: .singaporeInternational)
         #expect(switchedToSG.storageAgreed && !switchedToSG.aiProcessing && switchedToSG.needsAIReconfirmation && switchedToSG.needsAIOptInPrompt)
+        #expect(switchedToSG.setAIProcessing(true))
+        #expect(switchedToSG.aiProcessing && switchedToSG.aiProcessingRegion == "ap-southeast-1" && switchedToSG.aiDisclosureVersion == "2027-01-sg-v2")
+
+        // Switch runtime region back to cn-beijing -> previously approved Singapore consent fails closed & prompts re-confirmation.
+        let switchedToBJ = LioConsent.forSignedIn(store: store(root, session), region: .beijing)
+        #expect(switchedToBJ.storageAgreed && !switchedToBJ.aiProcessing && switchedToBJ.needsAIReconfirmation && switchedToBJ.needsAIOptInPrompt)
 
         // Same region with bumped disclosureVersion -> fails closed & prompts re-confirmation.
         let bumpedVersion = LioConsent.forSignedIn(store: store(root, session), region: .beijing, disclosureVersion: "2027-02-bj-v3")
@@ -281,9 +281,9 @@ struct LioConsentTests {
     }
 
     /// RT-01: all 8 languages have zero DeepSeek references and parameterize accurately across BOTH
-    /// `ap-southeast-1` (default Singapore International, zero Beijing) and `cn-beijing` (Beijing, zero Singapore).
+    /// `cn-beijing` (default Beijing, zero Singapore) and `ap-southeast-1` (Singapore International extension, zero Beijing).
     @Test func all8LanguagesSupportBothRegionsWithZeroDeepSeekAndZeroCrossRegionDrift() {
-        #expect(LioAIProcessingRegion.defaultRegion == .singaporeInternational)
+        #expect(LioAIProcessingRegion.defaultRegion == .beijing)
         let singaporeMarkers: [LioLanguage: String] = [
             .english: "Singapore",
             .chinese: "新加坡",
