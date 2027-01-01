@@ -1,26 +1,23 @@
 """Full-duplex Call Lio control-plane gateway, ephemeral token minting, and billing state machine.
 
-Build 115-B (#2969):
-  - Track 1 (Primary): ``qwen-audio-4-live`` with ``/api-ws/v1/live`` and ephemeral short-lived
-    WebRTC direct-media token minting (client connects directly to DashScope media plane; audio
-    streams NEVER proxy through the HK server). Strictly isolates ``cn-beijing``
-    (``dashscope.aliyuncs.com``) vs ``ap-southeast-1`` (``dashscope-intl.aliyuncs.com``) pools.
-  - Track 2 (Overseas minor-language / failover backup): ``gemini-live-1`` Live Interactions
-    ``v1beta`` WebRTC ``auth_tokens`` direct-media minting (strictly overseas-only, ``store=False``,
-    lowercase ``thinking_level``, array ``speech_config``).
-  - Track 3 (Offline $0 guarantee): iOS 26 ``SpeechAnalyzer`` degradation signaling + permanently
-    free static SOS emergency card (110/120/119/122/12308/12367/consulates).
-  - Anti-burn-seconds, server-clock billing & micro-USD circuit breakers:
-      * Strictly server-owned monotonic clock (NEVER trusts client-supplied delta_seconds!).
-      * 30s continuous silence -> ``STANDBY_HALF_PRICE`` (exact 50% micro-USD & wallet rate).
-      * 60s continuous inactivity -> server + client dual-insurance auto-hangup.
-      * Tool wait managed strictly server-side (<=20s single / <=60s cumulative); reconnect pause
-        capped at <=30s single / <=60s cumulative with automatic overflow billing + wall-clock cap.
-      * Pre-flight order: switch -> RPM + micro-USD budget breaker -> VoiceWalletPort -> atomic
-        in-flight concurrency lock -> clamped-TTL direct-media token mint with secondary URL check.
-      * Ironclad ``try/finally`` session teardown guaranteeing lease release, concurrency cleanup,
-        and wallet settlement even on hostile user transcripts.
-      * SOS static emergency card NEVER blocked by zero balance, zero budget, or disabled gate.
+Plan C Wave 2 WP-13 + WP-14 (#3653) hardened control plane:
+  - RT-08: Directly binds to `voice_wallet.py`'s single authoritative `VoiceWalletPort`
+    (`PostgresVoiceWalletService` / `InMemoryVoiceWalletService`) with PG-generated `vs_*`
+    session IDs, unified track & end_reason enums, and unified half-second integer rounding.
+  - RT-09: Billing clock starts strictly upon trusted `media_ready` ACK (unconnected calls
+    net 0s / $0). Independent `CallLioSessionSupervisor` proactively terminates expired or
+    capped sessions and invokes upstream disconnect callbacks; catch-up billing is strictly
+    hard-capped by `min(zombie_heartbeat_timeout_90s, session_cap_micro_usd, wallet_remaining)`.
+  - RT-29: Dual-region realtime voice pricing table (`cn-beijing` default, `ap-southeast-1`
+    650/325 micro-USD/s) selected via `CJ_DASHSCOPE_REGION`. Half-rate standby applies ONLY
+    after upstream `session.paused` ACK (`upstream_session_paused`), NEVER on local silence alone.
+  - RT-33: Durable single-active lease across ALL accounts (trial + paid) enforced at PG17
+    unique-index level; session control-plane state persisted to `cj_voice_sessions` so any
+    API worker or post-HUP process can hydrate and serve heartbeats/tools/end without 404.
+    Refuses non-persistent wallet or daily-seconds stores when `CJ_API_PROCESSES > 1`.
+  - RT-34: Single locked interval-settlement function `_settle_elapsed_until_locked()` settles
+    the OLD state up to `now_mono` and advances `last_tick_mono` monotonically BEFORE every
+    state transition — eliminating tool-pause / heartbeat interleaving double-billing.
 """
 from __future__ import annotations
 
@@ -61,15 +58,17 @@ from .call_lio_config import (
     CallLioTrack,
     CallLioTransportMode,
     CallLioVadMode,
-    InMemoryVoiceWalletAdapter,
+    InMemoryVoiceWalletService,
     SUPPORTED_CALL_LIO_TRANSPORTS,
     SUPPORTED_CALL_LIO_VAD_MODES,
-    VoiceSessionSettlement,
-    VoiceWalletDebitResult,
+    VoiceDebitResult,
+    VoiceSessionRecord,
     VoiceWalletPort,
     assert_no_forbidden_call_lio_copy,
     build_static_sos_card,
     compute_billable_wallet_seconds,
+    map_call_lio_end_reason_to_wallet,
+    map_call_lio_track_to_wallet,
     require_call_lio_enabled,
     resolve_call_lio_session_cap_micro_usd,
     resolve_call_lio_token_ttl_seconds,
@@ -80,12 +79,18 @@ from .call_lio_tools import (
     CallLioToolResult,
     get_call_lio_tool_declarations,
 )
+from .commerce.registry import is_multi_worker_runtime
 from .voice_lens_budget import (
+    GEMINI_LIVE_CALL_ACTIVE_MICRO_USD_PER_SECOND,
+    GEMINI_LIVE_CALL_STANDBY_MICRO_USD_PER_SECOND,
     UserTier,
     VoiceLensBudgetGuard,
     VoiceLensLatencyTracker,
+    VoicePricingRegion,
     compute_gemini_live_call_micro_usd,
-    compute_qwen_audio_4_live_micro_usd,
+    compute_realtime_voice_micro_usd,
+    get_realtime_voice_rate_card,
+    resolve_voice_pricing_region,
 )
 from .voice_lens_config import (
     GEMINI_LIVE_API_VERSION,
@@ -114,6 +119,7 @@ from .voice_lens_key_pool import (
 _AUDIT = logging.getLogger('cj_usage.audit')
 
 CallLioSessionState = Literal[
+    'AWAITING_MEDIA',
     'ACTIVE',
     'STANDBY_HALF_PRICE',
     'PAUSED_TOOL_WAIT',
@@ -121,17 +127,23 @@ CallLioSessionState = Literal[
     'ENDED',
 ]
 CallLioHeartbeatEvent = Literal[
+    'media_ready',
     'speech_active',
     'silence',
     'reconnect_start',
     'reconnect_end',
+    'upstream_session_paused',
+    'upstream_session_resumed',
 ]
-# P0-3: tool_wait_start / tool_wait_end are managed strictly server-side inside execute_tool_call!
+# tool_wait_start / tool_wait_end are strictly server-side inside execute_tool_call!
 SUPPORTED_HEARTBEAT_EVENTS: frozenset[str] = frozenset((
+    'media_ready',
     'speech_active',
     'silence',
     'reconnect_start',
     'reconnect_end',
+    'upstream_session_paused',
+    'upstream_session_resumed',
 ))
 ALLOWED_CLIENT_END_REASONS: frozenset[str] = frozenset((
     'user_hangup',
@@ -139,6 +151,7 @@ ALLOWED_CLIENT_END_REASONS: frozenset[str] = frozenset((
     'audio_guide_resume',
     'sos_switch',
     'network_lost',
+    'client_aborted',
 ))
 
 _STANDBY_DEC = Decimal(str(int(CALL_LIO_STANDBY_SILENCE_SECONDS)))
@@ -160,6 +173,10 @@ class CallLioSessionNotFoundError(LookupError):
 
 class CallLioConcurrencyError(RuntimeError):
     """Raised when an account already has an active or in-flight Call Lio session."""
+
+
+class CallLioPersistenceRequiredError(RuntimeError):
+    """Raised fail-closed when CJ_API_PROCESSES > 1 is configured with non-persistent state stores."""
 
 
 class CallLioStateError(ValueError):
@@ -350,7 +367,7 @@ def build_call_lio_system_instruction(
 
 
 # ---------------------------------------------------------------------------
-# Active Call Lio Session State
+# Active Call Lio Session State (Serializable across Processes / HUP)
 # ---------------------------------------------------------------------------
 
 
@@ -362,6 +379,7 @@ class CallLioSession:
     tier: UserTier
     locale: str
     pool_region: PoolRegion
+    pricing_region: VoicePricingRegion
     transport: CallLioTransportMode
     vad_mode: CallLioVadMode
     track: CallLioTrack
@@ -373,21 +391,31 @@ class CallLioSession:
     started_at_mono: float
     last_tick_mono: float
     started_at_utc: datetime
-    state: CallLioSessionState = 'ACTIVE'
+    state: CallLioSessionState = 'AWAITING_MEDIA'
+    media_ready_at_mono: float | None = None
+    media_ready_at_utc: datetime | None = None
+    last_heartbeat_utc: datetime | None = None
+    upstream_paused_acked: bool = False
+    active_tool_calls: int = 0
+    pre_tool_state: CallLioSessionState | None = None
+    lease_epoch: int = 1
     audio_guide_context: CallLioAudioGuideContext | None = None
     active_seconds_dec: Decimal = Decimal('0')
     standby_seconds_dec: Decimal = Decimal('0')
     paused_seconds_dec: Decimal = Decimal('0')
     current_reconnect_paused_dec: Decimal = Decimal('0')
     total_reconnect_paused_dec: Decimal = Decimal('0')
+    current_tool_paused_dec: Decimal = Decimal('0')
     total_tool_paused_dec: Decimal = Decimal('0')
     continuous_silence_dec: Decimal = Decimal('0')
     high_noise_dec: Decimal = Decimal('0')
     push_to_talk_hint_emitted: bool = False
     micro_usd_cost: int = 0
     wallet_seconds_charged_to_budget: int = 0
+    unbilled_overrun_seconds: int = 0
+    platform_reconciliation_micro_usd: int = 0
     end_reason: str | None = None
-    settlement_result: VoiceWalletDebitResult | None = None
+    settlement_result: VoiceDebitResult | None = None
     summary_card: dict[str, object] | None = None
     confirmed_changes: list[dict[str, object]] = field(default_factory=list)
     pending_trip_drafts: list[dict[str, object]] = field(default_factory=list)
@@ -421,17 +449,52 @@ class CallLioSession:
 
     @property
     def billable_wallet_seconds(self) -> int:
-        """P2-4 unified clamped billable seconds across response, budget guard, and wallet settlement."""
+        """Unified clamped billable seconds matching voice_wallet.compute_billable_seconds."""
         return min(self.raw_billable_wallet_seconds, self.max_session_seconds)
 
     @property
     def total_duration_seconds(self) -> int:
         return self.active_seconds_int + self.standby_seconds_int + self.paused_seconds_int
 
+    def to_durable_gateway_state(self) -> dict[str, Any]:
+        """Serialize zero-PII control-plane billing/state cursors for cross-process / HUP hydration.
 
-# ---------------------------------------------------------------------------
-# Call Lio Control-Plane Gateway
-# ---------------------------------------------------------------------------
+        P1-2: Never serialize process-local `time.monotonic()` values! Cross-process hydration
+        re-anchors monotonic clocks strictly from durable UTC timestamps (`started_at`,
+        `media_ready_at`, `last_heartbeat_at`, `last_tick_at_utc`).
+        """
+        last_tick_utc = self.last_heartbeat_utc or self.media_ready_at_utc or self.started_at_utc
+        return {
+            'state': self.state,
+            'scope_hash': self.scope_hash,
+            'tier': self.tier,
+            'locale': self.locale,
+            'pool_region': self.pool_region,
+            'pricing_region': self.pricing_region,
+            'transport': self.transport,
+            'vad_mode': self.vad_mode,
+            'track': self.track,
+            'model': self.model,
+            'session_cap_micro_usd': self.session_cap_micro_usd,
+            'max_session_seconds': self.max_session_seconds,
+            'max_wall_clock_seconds': self.max_wall_clock_seconds,
+            'last_tick_at_utc': last_tick_utc.isoformat(),
+            'upstream_paused_acked': self.upstream_paused_acked,
+            'active_seconds_dec': str(self.active_seconds_dec),
+            'standby_seconds_dec': str(self.standby_seconds_dec),
+            'paused_seconds_dec': str(self.paused_seconds_dec),
+            'current_reconnect_paused_dec': str(self.current_reconnect_paused_dec),
+            'total_reconnect_paused_dec': str(self.total_reconnect_paused_dec),
+            'current_tool_paused_dec': str(self.current_tool_paused_dec),
+            'total_tool_paused_dec': str(self.total_tool_paused_dec),
+            'continuous_silence_dec': str(self.continuous_silence_dec),
+            'high_noise_dec': str(self.high_noise_dec),
+            'push_to_talk_hint_emitted': self.push_to_talk_hint_emitted,
+            'micro_usd_cost': self.micro_usd_cost,
+            'wallet_seconds_charged_to_budget': self.wallet_seconds_charged_to_budget,
+            'unbilled_overrun_seconds': self.unbilled_overrun_seconds,
+            'platform_reconciliation_micro_usd': self.platform_reconciliation_micro_usd,
+        }
 
 
 def _to_nonneg_decimal(value: float | int | Decimal, *, name: str) -> Decimal:
@@ -450,6 +513,81 @@ def _to_nonneg_decimal(value: float | int | Decimal, *, name: str) -> Decimal:
             raise CallLioStateError(f'{name} must be finite and non-negative')
         return Decimal(str(value))
     raise CallLioStateError(f'{name} must be numeric')
+
+
+def _format_wallet_settlement_dict(debit_res: VoiceDebitResult | None) -> dict[str, object] | None:
+    if debit_res is None:
+        return None
+    return {
+        'debited_seconds': debit_res.debited_seconds,
+        'from_free_seconds': debit_res.free_debited,
+        'from_pass_seconds': debit_res.pass_debited,
+        'from_topup_seconds': debit_res.topup_debited,
+        'remaining_total_seconds': debit_res.wallet.total_seconds_remaining,
+        'idempotent_replay': not debit_res.created,
+        'ledger_id': debit_res.ledger_entry.ledger_id,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Independent Background Timeout / Cap Supervisor (RT-09)
+# ---------------------------------------------------------------------------
+
+
+class CallLioSessionSupervisor:
+    """Independent background watchdog enforcing 90s heartbeat, cap, and balance deadlines."""
+
+    def __init__(
+        self,
+        gateway: 'CallLioGateway',
+        *,
+        poll_interval_seconds: float = 1.0,
+    ) -> None:
+        self._gateway = gateway
+        self._poll_interval = max(0.05, float(poll_interval_seconds))
+        self._stop_event = threading.Event()
+        self._thread: threading.Thread | None = None
+        self._lock = threading.Lock()
+
+    @property
+    def is_running(self) -> bool:
+        with self._lock:
+            return self._thread is not None and self._thread.is_alive()
+
+    def start(self) -> None:
+        with self._lock:
+            if self._thread is not None and self._thread.is_alive():
+                return
+            self._stop_event.clear()
+            self._thread = threading.Thread(
+                target=self._run_loop,
+                name='call-lio-timeout-supervisor',
+                daemon=True,
+            )
+            self._thread.start()
+
+    def stop(self, *, timeout: float = 2.0) -> None:
+        self._stop_event.set()
+        with self._lock:
+            t = self._thread
+            self._thread = None
+        if t is not None and t.is_alive():
+            t.join(timeout=timeout)
+
+    def sweep_once(self) -> list[str]:
+        return self._gateway.reap_zombie_sessions()
+
+    def _run_loop(self) -> None:
+        while not self._stop_event.wait(self._poll_interval):
+            try:
+                self._gateway.reap_zombie_sessions()
+            except Exception:
+                _AUDIT.warning('CALL_LIO_SUPERVISOR_SWEEP_ERROR')
+
+
+# ---------------------------------------------------------------------------
+# Call Lio Control-Plane Gateway
+# ---------------------------------------------------------------------------
 
 
 class CallLioGateway:
@@ -474,12 +612,15 @@ class CallLioGateway:
         audio_corpus_root: Any | None = None,
         zombie_heartbeat_timeout_seconds: float = CALL_LIO_ZOMBIE_HEARTBEAT_TIMEOUT_SECONDS,
         max_retained_ended_sessions: int = CALL_LIO_MAX_RETAINED_ENDED_SESSIONS,
+        on_upstream_disconnect: Callable[[str, str], None] | None = None,
+        auto_grant_free_trial: bool = False,
+        supervisor_poll_interval_seconds: float = 1.0,
     ) -> None:
         self._track1_overseas = track1_overseas_pool
         self._track1_cn = track1_cn_pool
         self._track2_gemini = track2_gemini_pool
         self.budget = budget_guard if budget_guard is not None else VoiceLensBudgetGuard()
-        self.wallet: VoiceWalletPort = wallet_port if wallet_port is not None else InMemoryVoiceWalletAdapter()
+        self.wallet: VoiceWalletPort = wallet_port if wallet_port is not None else InMemoryVoiceWalletService()
         self.tools = tool_bridge if tool_bridge is not None else CallLioToolBridge()
         self.latency = latency_tracker if latency_tracker is not None else VoiceLensLatencyTracker()
         dry_run = DryRunEphemeralTokenMinter()
@@ -494,11 +635,30 @@ class CallLioGateway:
         self._audio_corpus_root = audio_corpus_root
         self._zombie_timeout_seconds = max(30.0, float(zombie_heartbeat_timeout_seconds))
         self._max_retained_ended = max(1, int(max_retained_ended_sessions))
+        self._on_upstream_disconnect = on_upstream_disconnect
+        self._auto_grant_free_trial = bool(auto_grant_free_trial)
         self._lock = threading.Lock()
         self._sessions: OrderedDict[str, CallLioSession] = OrderedDict()
         self._active_by_account: dict[str, str] = {}
-        # P1-1: dedicated in-flight start map (account_id -> (session_id, started_mono)) preventing TOCTOU races
         self._in_flight_starts: dict[str, tuple[str, float]] = {}
+        self.supervisor = CallLioSessionSupervisor(
+            self,
+            poll_interval_seconds=supervisor_poll_interval_seconds,
+        )
+
+    def start_supervisor(self) -> None:
+        self.supervisor.start()
+
+    def stop_supervisor(self, *, timeout: float = 2.0) -> None:
+        self.supervisor.stop(timeout=timeout)
+
+    def _require_persistent_if_multi_worker(self, env_src: Mapping[str, str] | None) -> None:
+        """RT-33 fail-closed guard: refuse in-memory wallet or daily-seconds stores when CJ_API_PROCESSES > 1."""
+        if is_multi_worker_runtime(env_src):
+            if not bool(getattr(self.wallet, 'is_persistent', False)):
+                raise CallLioPersistenceRequiredError('persistent_wallet_required_for_multi_worker')
+            if not self.budget.is_voice_seconds_persistent:
+                raise CallLioPersistenceRequiredError('persistent_voice_daily_usage_required_for_multi_worker')
 
     def _pool_for_track1(self, pool_region: PoolRegion) -> ProviderKeyPool | None:
         if pool_region == 'cn_mainland':
@@ -517,9 +677,17 @@ class CallLioGateway:
         elif lease.provider == PROVIDER_GEMINI_LIVE and self._track2_gemini is not None:
             self._track2_gemini.release(lease.alias)
 
+    def _notify_upstream_disconnect(self, session_id: str, reason: str) -> None:
+        cb = self._on_upstream_disconnect
+        if cb is not None:
+            try:
+                cb(session_id, reason)
+            except Exception:
+                _AUDIT.warning('CALL_LIO_UPSTREAM_DISCONNECT_CB_ERROR session_id=%s', session_id)
+
     @staticmethod
     def _assert_minted_ticket_safe(ticket: MintedDirectMediaTicket, lease: KeyLease) -> None:
-        """P2-3 & secret check: block raw API key leaks and non-allowlisted host/scheme redirects."""
+        """Block raw API key leaks and non-allowlisted host/scheme redirects."""
         tok = (ticket.ephemeral_token or '').strip()
         if not tok:
             raise CallLioComplianceError('empty_ephemeral_token_rejected')
@@ -590,45 +758,478 @@ class CallLioGateway:
         return out
 
     def _prune_ended_sessions_locked(self) -> None:
-        """P1-2: keep ended sessions bounded by LRU cap without evicting any active session."""
         ended_ids = [sid for sid, s in self._sessions.items() if s.state == 'ENDED']
         overflow = len(ended_ids) - self._max_retained_ended
         if overflow > 0:
             for sid in ended_ids[:overflow]:
                 self._sessions.pop(sid, None)
 
-    def _reap_zombies_locked(self, now_mono: float) -> list[str]:
-        """P1-2: automatically settle & release zombie or wall-clock-expired sessions."""
-        # Prune stale abandoned in-flight start locks (>30s)
+    def _hydrate_from_wallet_record(
+        self,
+        rec: VoiceSessionRecord,
+        *,
+        now_mono: float,
+        now_utc: datetime,
+    ) -> CallLioSession:
+        """Hydrate a CallLioSession from durable PG17 / shared VoiceWalletPort storage (RT-33)."""
+        gw = dict(rec.gateway_state or {})
+        track_val: CallLioTrack = gw.get('track') or (
+            'track2_gemini_live_1'
+            if rec.track == 'track2_gemini'
+            else ('track3_offline_ios26' if rec.track == 'track3_on_device' else 'track1_qwen_audio_4_live')
+        )
+        pool_reg: PoolRegion = gw.get('pool_region') or ('cn_mainland' if rec.pricing_region == 'cn-beijing' else 'overseas')
+        pricing_reg: VoicePricingRegion = (
+            rec.pricing_region if rec.pricing_region in ('cn-beijing', 'ap-southeast-1') else 'cn-beijing'
+        )
+        # P1-2: Strictly anchor monotonic clocks from durable UTC timestamps relative to THIS process's
+        # (now_mono, now_utc) — NEVER reuse another process's raw `time.monotonic()` value!
+        elapsed_since_start = max(0.0, (now_utc - rec.started_at).total_seconds())
+        started_mono = now_mono - elapsed_since_start
+
+        media_ready_mono: float | None = None
+        if rec.media_ready_at is not None:
+            media_ready_mono = now_mono - max(0.0, (now_utc - rec.media_ready_at).total_seconds())
+
+        last_tick_utc: datetime | None = rec.last_heartbeat_at
+        raw_tick_iso = gw.get('last_tick_at_utc')
+        if isinstance(raw_tick_iso, str) and raw_tick_iso.strip():
+            try:
+                parsed_tick = datetime.fromisoformat(raw_tick_iso.strip())
+                if parsed_tick.tzinfo is not None:
+                    parsed_tick = parsed_tick.astimezone(timezone.utc)
+                    if last_tick_utc is None or parsed_tick > last_tick_utc:
+                        last_tick_utc = parsed_tick
+            except ValueError:
+                pass
+        if last_tick_utc is None:
+            last_tick_utc = rec.media_ready_at or rec.started_at
+        last_tick_mono = now_mono - max(0.0, (now_utc - last_tick_utc).total_seconds())
+
+        raw_state = gw.get('state')
+        if rec.status != 'active':
+            state_val: CallLioSessionState = 'ENDED'
+        elif raw_state in ('AWAITING_MEDIA', 'ACTIVE', 'STANDBY_HALF_PRICE', 'PAUSED_TOOL_WAIT', 'PAUSED_RECONNECTING'):
+            state_val = raw_state  # type: ignore[assignment]
+        else:
+            state_val = 'ACTIVE' if rec.media_ready_at is not None else 'AWAITING_MEDIA'
+
+        max_wall = int(gw.get('max_wall_clock_seconds') or (
+            rec.max_session_seconds
+            + int(CALL_LIO_MAX_TOTAL_RECONNECT_PAUSE_SECONDS)
+            + int(CALL_LIO_MAX_TOTAL_TOOL_PAUSE_SECONDS)
+        ))
+        return CallLioSession(
+            session_id=rec.session_id,
+            account_id=rec.account_id,
+            scope_hash=str(gw.get('scope_hash') or self.budget.scope_hash(rec.account_id)),
+            tier=gw.get('tier') if gw.get('tier') in ('free', 'paid') else 'paid',
+            locale=str(gw.get('locale') or 'en'),
+            pool_region=pool_reg,
+            pricing_region=pricing_reg,
+            transport=gw.get('transport') if gw.get('transport') in SUPPORTED_CALL_LIO_TRANSPORTS else 'webrtc',
+            vad_mode=gw.get('vad_mode') if gw.get('vad_mode') in SUPPORTED_CALL_LIO_VAD_MODES else 'semantic_vad',
+            track=track_val,
+            model=str(gw.get('model') or QWEN_AUDIO_4_LIVE_MODEL),
+            key_lease=None,
+            session_cap_micro_usd=int(gw.get('session_cap_micro_usd', rec.session_cap_micro_usd)),
+            max_session_seconds=rec.max_session_seconds,
+            max_wall_clock_seconds=max_wall,
+            started_at_mono=started_mono,
+            last_tick_mono=last_tick_mono,
+            started_at_utc=rec.started_at,
+            state=state_val,
+            media_ready_at_mono=media_ready_mono,
+            media_ready_at_utc=rec.media_ready_at,
+            last_heartbeat_utc=rec.last_heartbeat_at,
+            upstream_paused_acked=bool(gw.get('upstream_paused_acked', rec.upstream_paused)),
+            lease_epoch=rec.lease_epoch,
+            active_seconds_dec=Decimal(str(gw.get('active_seconds_dec', rec.active_seconds))),
+            standby_seconds_dec=Decimal(str(gw.get('standby_seconds_dec', rec.standby_seconds))),
+            paused_seconds_dec=Decimal(str(gw.get('paused_seconds_dec', '0'))),
+            current_reconnect_paused_dec=Decimal(str(gw.get('current_reconnect_paused_dec', '0'))),
+            total_reconnect_paused_dec=Decimal(str(gw.get('total_reconnect_paused_dec', '0'))),
+            current_tool_paused_dec=Decimal(str(gw.get('current_tool_paused_dec', '0'))),
+            total_tool_paused_dec=Decimal(str(gw.get('total_tool_paused_dec', '0'))),
+            continuous_silence_dec=Decimal(str(gw.get('continuous_silence_dec', '0'))),
+            high_noise_dec=Decimal(str(gw.get('high_noise_dec', '0'))),
+            push_to_talk_hint_emitted=bool(gw.get('push_to_talk_hint_emitted', False)),
+            micro_usd_cost=max(int(gw.get('micro_usd_cost', 0)), rec.micro_usd_cost),
+            wallet_seconds_charged_to_budget=int(gw.get('wallet_seconds_charged_to_budget', 0)),
+            unbilled_overrun_seconds=int(gw.get('unbilled_overrun_seconds', 0)),
+            platform_reconciliation_micro_usd=int(gw.get('platform_reconciliation_micro_usd', 0)),
+            end_reason=rec.end_reason,
+        )
+
+    def _persist_session_state_locked(self, session: CallLioSession, *, now_utc: datetime) -> None:
+        if session.state == 'ENDED':
+            return
+        try:
+            updated = self.wallet.save_session_gateway_state(
+                account_id=session.account_id,
+                session_id=session.session_id,
+                expected_lease_epoch=session.lease_epoch,
+                active_seconds=session.active_seconds_int,
+                standby_seconds=session.standby_seconds_int,
+                micro_usd_cost=session.micro_usd_cost,
+                media_ready_at=session.media_ready_at_utc,
+                last_heartbeat_at=session.last_heartbeat_utc or now_utc,
+                upstream_paused=session.upstream_paused_acked,
+                gateway_state=session.to_durable_gateway_state(),
+                now=now_utc,
+            )
+            session.lease_epoch = updated.lease_epoch
+        except Exception:
+            # Refresh epoch if another worker updated concurrently; caller remains safe under wallet transaction
+            rec = self.wallet.get_session(session.account_id, session.session_id)
+            if rec is not None and rec.status == 'active':
+                session.lease_epoch = rec.lease_epoch
+
+    def _get_owned_session_locked(self, session_id: str, account_id: str) -> CallLioSession:
+        """Look up session locally or transparently hydrate from durable VoiceWalletPort (RT-33)."""
+        session = self._sessions.get(session_id)
+        if session is not None:
+            if session.account_id != account_id:
+                raise CallLioSessionNotFoundError('call_lio_session_not_found')
+            # Sync if another process advanced or settled this session
+            rec = self.wallet.get_session(account_id, session_id)
+            if rec is not None and (rec.status != 'active' or rec.lease_epoch > session.lease_epoch):
+                hydrated = self._hydrate_from_wallet_record(
+                    rec,
+                    now_mono=float(self._mono()),
+                    now_utc=self._utc(),
+                )
+                hydrated.key_lease = session.key_lease
+                hydrated.audio_guide_context = session.audio_guide_context
+                hydrated.confirmed_changes = session.confirmed_changes
+                hydrated.pending_trip_drafts = session.pending_trip_drafts
+                hydrated.linked_official_cards = session.linked_official_cards
+                hydrated.transcript_turns = session.transcript_turns
+                hydrated.settlement_result = session.settlement_result
+                hydrated.summary_card = session.summary_card
+                self._sessions[session_id] = hydrated
+                return hydrated
+            return session
+
+        rec = self.wallet.get_session(account_id, session_id)
+        if rec is None:
+            raise CallLioSessionNotFoundError('call_lio_session_not_found')
+        hydrated = self._hydrate_from_wallet_record(
+            rec,
+            now_mono=float(self._mono()),
+            now_utc=self._utc(),
+        )
+        self._sessions[session_id] = hydrated
+        if hydrated.state != 'ENDED':
+            self._active_by_account[account_id] = session_id
+        return hydrated
+
+    def _active_rate_micro_usd(self, session: CallLioSession) -> int:
+        if session.track == 'track2_gemini_live_1':
+            return GEMINI_LIVE_CALL_ACTIVE_MICRO_USD_PER_SECOND
+        if session.track == 'track3_offline_ios26':
+            return 0
+        return get_realtime_voice_rate_card(region=session.pricing_region).active_micro_usd_per_second
+
+    def _standby_rate_micro_usd(self, session: CallLioSession) -> int:
+        if session.track == 'track2_gemini_live_1':
+            return GEMINI_LIVE_CALL_STANDBY_MICRO_USD_PER_SECOND
+        if session.track == 'track3_offline_ios26':
+            return 0
+        return get_realtime_voice_rate_card(region=session.pricing_region).standby_micro_usd_per_second
+
+    def _compute_session_micro_usd(self, session: CallLioSession) -> int:
+        if session.track == 'track1_qwen_audio_4_live':
+            return compute_realtime_voice_micro_usd(
+                active_seconds=session.active_seconds_dec,
+                standby_seconds=session.standby_seconds_dec,
+                region=session.pricing_region,
+                upstream_paused_acked=True,  # standby_seconds_dec ONLY accrues when upstream_paused_acked is True
+            )
+        if session.track == 'track2_gemini_live_1':
+            return compute_gemini_live_call_micro_usd(
+                active_seconds=session.active_seconds_dec,
+                standby_seconds=session.standby_seconds_dec,
+                upstream_paused_acked=True,
+            )
+        return 0
+
+    def _remaining_cap_seconds_for_rate(self, session: CallLioSession, rate_micro_per_sec: int) -> Decimal:
+        """Return exact integer seconds remaining before breaching `session.session_cap_micro_usd`."""
+        if rate_micro_per_sec <= 0:
+            return Decimal(session.max_session_seconds)
+        current_cost = self._compute_session_micro_usd(session)
+        rem_micro = max(0, session.session_cap_micro_usd - current_cost)
+        return Decimal(rem_micro // rate_micro_per_sec)
+
+    def _accrue_active_capped_locked(self, session: CallLioSession, elapsed: Decimal) -> tuple[Decimal, bool, bool]:
+        """Accrue active seconds strictly bounded by BOTH wallet remaining and session_cap_micro_usd.
+
+        Returns (accrued_seconds, hit_cap, hit_wallet_limit).
+        """
+        if elapsed <= 0:
+            return Decimal('0'), False, False
+        wallet_room = Decimal(max(0, session.max_session_seconds - session.raw_billable_wallet_seconds))
+        active_rate = self._active_rate_micro_usd(session)
+        cap_room = self._remaining_cap_seconds_for_rate(session, active_rate)
+        allowed = min(elapsed, wallet_room, cap_room)
+        if allowed > 0:
+            session.active_seconds_dec += allowed
+        overrun = elapsed - allowed
+        if overrun > 0:
+            overrun_int = int(overrun.to_integral_value(rounding=ROUND_CEILING))
+            session.unbilled_overrun_seconds += overrun_int
+            session.platform_reconciliation_micro_usd += overrun_int * active_rate
+        hit_cap = cap_room <= wallet_room and (elapsed >= cap_room or self._compute_session_micro_usd(session) >= session.session_cap_micro_usd)
+        hit_wallet = (not hit_cap) and (session.raw_billable_wallet_seconds >= session.max_session_seconds)
+        return allowed, hit_cap, hit_wallet
+
+    def _accrue_standby_capped_locked(self, session: CallLioSession, elapsed: Decimal) -> tuple[Decimal, bool, bool]:
+        """Accrue half-price standby seconds ONLY when `session.upstream_paused_acked` is True (RT-29)."""
+        if elapsed <= 0:
+            return Decimal('0'), False, False
+        if not session.upstream_paused_acked:
+            # RT-29 hard rule: local standby without upstream `session.paused` ACK bills at full active rate!
+            return self._accrue_active_capped_locked(session, elapsed)
+        wallet_room_half_units = max(0, session.max_session_seconds - session.raw_billable_wallet_seconds) * 2
+        wallet_room = Decimal(wallet_room_half_units)
+        standby_rate = self._standby_rate_micro_usd(session)
+        cap_room = self._remaining_cap_seconds_for_rate(session, standby_rate)
+        allowed = min(elapsed, wallet_room, cap_room)
+        if allowed > 0:
+            session.standby_seconds_dec += allowed
+        overrun = elapsed - allowed
+        if overrun > 0:
+            overrun_int = int(overrun.to_integral_value(rounding=ROUND_CEILING))
+            session.unbilled_overrun_seconds += overrun_int
+            session.platform_reconciliation_micro_usd += overrun_int * standby_rate
+        hit_cap = cap_room <= wallet_room and (elapsed >= cap_room or self._compute_session_micro_usd(session) >= session.session_cap_micro_usd)
+        hit_wallet = (not hit_cap) and (session.raw_billable_wallet_seconds >= session.max_session_seconds)
+        return allowed, hit_cap, hit_wallet
+
+    def _accrue_silence_locked(self, session: CallLioSession, elapsed: Decimal) -> tuple[bool, bool, bool, bool]:
+        """Split silence across 30s standby & 60s hangup boundaries.
+
+        Returns (standby_entered, hangup_hit, hit_cap, hit_wallet).
+        RT-29: Half-rate standby applies ONLY when `session.upstream_paused_acked` is True!
+        """
+        if elapsed <= 0:
+            return False, session.continuous_silence_dec >= _HANGUP_DEC, False, False
+        prev_s = session.continuous_silence_dec
+        target_s = prev_s + elapsed
+        effective_end = min(target_s, _HANGUP_DEC)
+        hit_cap = False
+        hit_wallet = False
+        if prev_s < _STANDBY_DEC:
+            active_part = max(Decimal('0'), min(effective_end, _STANDBY_DEC) - prev_s)
+            _, c1, w1 = self._accrue_active_capped_locked(session, active_part)
+            hit_cap = hit_cap or c1
+            hit_wallet = hit_wallet or w1
+        if effective_end > _STANDBY_DEC and not hit_cap and not hit_wallet:
+            standby_start = max(prev_s, _STANDBY_DEC)
+            standby_part = max(Decimal('0'), effective_end - standby_start)
+            _, c2, w2 = self._accrue_standby_capped_locked(session, standby_part)
+            hit_cap = hit_cap or c2
+            hit_wallet = hit_wallet or w2
+        session.continuous_silence_dec = effective_end
+        if prev_s < _STANDBY_DEC <= effective_end and effective_end < _HANGUP_DEC:
+            session.state = 'STANDBY_HALF_PRICE'
+            return True, False, hit_cap, hit_wallet
+        return False, effective_end >= _HANGUP_DEC, hit_cap, hit_wallet
+
+    def _accrue_reconnect_pause_locked(self, session: CallLioSession, elapsed: Decimal) -> tuple[Decimal, bool, bool]:
+        """Accrue bounded reconnect pause (<=30s single, <=60s cumulative); bill overflow with hard cap."""
+        if elapsed <= 0:
+            return Decimal('0'), False, False
+        single_rem = max(Decimal('0'), _MAX_SINGLE_RECONNECT_DEC - session.current_reconnect_paused_dec)
+        total_rem = max(Decimal('0'), _MAX_TOTAL_RECONNECT_DEC - session.total_reconnect_paused_dec)
+        allowed = min(elapsed, single_rem, total_rem)
+        session.paused_seconds_dec += allowed
+        session.current_reconnect_paused_dec += allowed
+        session.total_reconnect_paused_dec += allowed
+        overflow = elapsed - allowed
+        hit_cap = False
+        hit_wallet = False
+        if (
+            overflow > 0
+            or session.current_reconnect_paused_dec >= _MAX_SINGLE_RECONNECT_DEC
+            or session.total_reconnect_paused_dec >= _MAX_TOTAL_RECONNECT_DEC
+        ):
+            session.state = 'ACTIVE'
+            session.current_reconnect_paused_dec = Decimal('0')
+            if overflow > 0:
+                _, hit_cap, hit_wallet = self._accrue_active_capped_locked(session, overflow)
+        return overflow, hit_cap, hit_wallet
+
+    def _accrue_tool_pause_locked(self, session: CallLioSession, elapsed: Decimal) -> tuple[Decimal, bool, bool]:
+        """Accrue bounded tool-wait pause (<=20s single, <=60s cumulative); bill overflow with hard cap."""
+        if elapsed <= 0:
+            return Decimal('0'), False, False
+        single_rem = max(Decimal('0'), _MAX_SINGLE_TOOL_DEC - session.current_tool_paused_dec)
+        total_rem = max(Decimal('0'), _MAX_TOTAL_TOOL_DEC - session.total_tool_paused_dec)
+        allowed = min(elapsed, single_rem, total_rem)
+        session.paused_seconds_dec += allowed
+        session.current_tool_paused_dec += allowed
+        session.total_tool_paused_dec += allowed
+        overflow = elapsed - allowed
+        hit_cap = False
+        hit_wallet = False
+        if overflow > 0:
+            _, hit_cap, hit_wallet = self._accrue_active_capped_locked(session, overflow)
+        return overflow, hit_cap, hit_wallet
+
+    def _settle_elapsed_until_locked(
+        self,
+        session: CallLioSession,
+        now_mono: float,
+        *,
+        treat_active_as_silence: bool = False,
+        enforce_heartbeat_timeout: bool = True,
+    ) -> tuple[str | None, bool, Decimal, Decimal]:
+        """RT-34 + RT-09 SINGLE locked interval-settlement function!
+
+        Settles `[session.last_tick_mono, now_mono]` strictly according to the OLD `session.state`,
+        advances `session.last_tick_mono` monotonically ONCE, and enforces the hard 90s heartbeat
+        timeout, `$0.18` (session_cap_micro_usd) ceiling, and wallet remaining limit.
+
+        Returns `(forced_end_reason, standby_entered, elapsed_dec, reconnect_overflow_dec)`.
+        """
+        if session.state == 'ENDED':
+            return None, False, Decimal('0'), Decimal('0')
+
+        effective_now = max(float(now_mono), session.last_tick_mono)
+
+        # RT-09: Before trusted `media_ready` ACK, billing clock has NOT started (0s / $0)!
+        if session.state == 'AWAITING_MEDIA' or session.media_ready_at_mono is None:
+            session.last_tick_mono = effective_now
+            if enforce_heartbeat_timeout and (effective_now - session.started_at_mono) >= self._zombie_timeout_seconds:
+                return 'zombie_heartbeat_timeout', False, Decimal('0'), Decimal('0')
+            return None, False, Decimal('0'), Decimal('0')
+
+        raw_dt = max(0.0, effective_now - session.last_tick_mono)
+        session.last_tick_mono = effective_now
+        if raw_dt <= 0.0:
+            return None, False, Decimal('0'), Decimal('0')
+
+        zombie_hit = False
+        billable_dt = raw_dt
+        if (
+            enforce_heartbeat_timeout
+            and session.state in ('ACTIVE', 'STANDBY_HALF_PRICE', 'PAUSED_RECONNECTING', 'PAUSED_TOOL_WAIT')
+            and raw_dt >= self._zombie_timeout_seconds
+        ):
+            # P0-3 + RT-09 HARD CAP: ALL post-media_ready states (including PAUSED_RECONNECTING /
+            # PAUSED_TOOL_WAIT) are strictly capped at zombie_heartbeat_timeout_seconds (90s) on
+            # missing heartbeat! Overrun is recorded for platform reconciliation, NEVER billed to user.
+            zombie_hit = True
+            billable_dt = self._zombie_timeout_seconds
+            overrun_sec = int(math.ceil(max(0.0, raw_dt - billable_dt)))
+            if overrun_sec > 0:
+                session.unbilled_overrun_seconds += overrun_sec
+                session.platform_reconciliation_micro_usd += overrun_sec * self._active_rate_micro_usd(session)
+
+        elapsed = _to_nonneg_decimal(round(billable_dt, 3), name='elapsed')
+        forced_end_reason: str | None = None
+        standby_entered = False
+        reconnect_overflow = Decimal('0')
+        hit_cap = False
+        hit_wallet = False
+
+        if session.state == 'PAUSED_TOOL_WAIT':
+            _, hit_cap, hit_wallet = self._accrue_tool_pause_locked(session, elapsed)
+        elif session.state == 'PAUSED_RECONNECTING':
+            reconnect_overflow, hit_cap, hit_wallet = self._accrue_reconnect_pause_locked(session, elapsed)
+        elif session.state == 'STANDBY_HALF_PRICE' or (session.state == 'ACTIVE' and treat_active_as_silence):
+            standby_entered, hit_hangup, hit_cap, hit_wallet = self._accrue_silence_locked(session, elapsed)
+            if hit_hangup:
+                forced_end_reason = 'inactivity_60s_auto_hangup'
+        else:
+            # ACTIVE
+            _, hit_cap, hit_wallet = self._accrue_active_capped_locked(session, elapsed)
+
+        if forced_end_reason is None:
+            if hit_cap or self._compute_session_micro_usd(session) >= session.session_cap_micro_usd:
+                forced_end_reason = 'session_micro_usd_cap'
+            elif hit_wallet or session.raw_billable_wallet_seconds >= session.max_session_seconds:
+                forced_end_reason = 'wallet_or_call_limit_reached'
+            elif zombie_hit:
+                forced_end_reason = 'zombie_heartbeat_timeout'
+            elif (effective_now - session.started_at_mono) >= session.max_wall_clock_seconds:
+                forced_end_reason = 'wall_clock_limit_reached'
+
+        return forced_end_reason, standby_entered, elapsed, reconnect_overflow
+
+    def _reap_zombies_locked(
+        self,
+        now_mono: float,
+        *,
+        account_id: str | None = None,
+    ) -> list[str]:
+        """Settle & release expired, zombie, or cap-breached sessions across local & shared store (RT-09 & P1-3)."""
+        now_utc = self._utc()
         for acct, (_, started) in list(self._in_flight_starts.items()):
             if (now_mono - started) >= CALL_LIO_IN_FLIGHT_START_TIMEOUT_SECONDS:
                 self._in_flight_starts.pop(acct, None)
+
+        # Hydrate active sessions from shared store: when `account_id` is given, this runs under
+        # `connect_scoped(account_id)` so PG17 FORCE RLS returns the caller's orphaned zombie session!
+        for rec in self.wallet.list_active_sessions(account_id=account_id):
+            if rec.session_id not in self._sessions:
+                self._sessions[rec.session_id] = self._hydrate_from_wallet_record(
+                    rec,
+                    now_mono=now_mono,
+                    now_utc=now_utc,
+                )
 
         reaped: list[str] = []
         for sid, session in list(self._sessions.items()):
             if session.state == 'ENDED':
                 continue
+            if account_id is not None and session.account_id != account_id:
+                continue
             wall_elapsed = max(0.0, now_mono - session.started_at_mono)
             since_tick = max(0.0, now_mono - session.last_tick_mono)
+
+            if session.state == 'AWAITING_MEDIA' or session.media_ready_at_mono is None:
+                if wall_elapsed >= self._zombie_timeout_seconds:
+                    self._notify_upstream_disconnect(sid, 'zombie_heartbeat_timeout')
+                    self._finalize_session_locked(session, end_reason='zombie_heartbeat_timeout', now_mono=now_mono)
+                    reaped.append(sid)
+                continue
+
             standby_expired = (
                 session.state == 'STANDBY_HALF_PRICE'
                 and (session.continuous_silence_dec + _to_nonneg_decimal(round(since_tick, 3), name='dt')) >= _HANGUP_DEC
             )
-            if wall_elapsed >= session.max_wall_clock_seconds:
-                self._finalize_session_locked(session, end_reason='wall_clock_limit_reached', now_mono=now_mono)
-                reaped.append(sid)
-            elif standby_expired:
-                self._finalize_session_locked(session, end_reason='inactivity_60s_auto_hangup', now_mono=now_mono)
-                reaped.append(sid)
+            active_rate = self._active_rate_micro_usd(session)
+            cap_sec_rem = (
+                max(0, session.session_cap_micro_usd - session.micro_usd_cost) // active_rate
+                if active_rate > 0
+                else session.max_session_seconds
+            )
+            wallet_sec_rem = max(0, session.max_session_seconds - session.raw_billable_wallet_seconds)
+            deadline_sec = min(self._zombie_timeout_seconds, float(cap_sec_rem), float(wallet_sec_rem))
+
+            reason: str | None = None
+            if standby_expired:
+                reason = 'inactivity_60s_auto_hangup'
             elif since_tick >= self._zombie_timeout_seconds:
-                self._finalize_session_locked(session, end_reason='zombie_heartbeat_timeout', now_mono=now_mono)
+                reason = 'zombie_heartbeat_timeout'
+            elif wall_elapsed >= session.max_wall_clock_seconds:
+                reason = 'wall_clock_limit_reached'
+            elif session.state == 'ACTIVE' and since_tick >= deadline_sec and deadline_sec >= 0:
+                reason = 'session_micro_usd_cap' if cap_sec_rem <= wallet_sec_rem else 'wallet_or_call_limit_reached'
+
+            if reason is not None:
+                self._notify_upstream_disconnect(sid, reason)
+                self._finalize_session_locked(session, end_reason=reason, now_mono=now_mono)
                 reaped.append(sid)
         return reaped
 
-    def reap_zombie_sessions(self) -> list[str]:
-        """Public trigger to reap zombie/expired sessions and release leases & concurrency slots."""
+    def reap_zombie_sessions(self, *, account_id: str | None = None) -> list[str]:
+        """Public trigger to reap zombie/expired/capped sessions and disconnect upstream."""
         with self._lock:
-            return self._reap_zombies_locked(float(self._mono()))
+            return self._reap_zombies_locked(float(self._mono()), account_id=account_id)
 
     def _mint_track1_with_skip(
         self,
@@ -757,9 +1358,10 @@ class CallLioGateway:
         place_id: str | None = None,
         env_override: Mapping[str, str] | None = None,
     ) -> dict[str, object]:
-        """Validate gate -> RPM & budget -> wallet -> atomic in-flight concurrency BEFORE minting."""
+        """Validate gate -> persistence -> RPM & budget -> PG17 single-active wallet lease BEFORE minting."""
         env_src = env_override if env_override is not None else self._env
         require_call_lio_enabled(env_src)
+        self._require_persistent_if_multi_worker(env_src)
 
         if type(account_id) is not str or not account_id.strip():
             raise ValueError('account_id required')
@@ -774,8 +1376,8 @@ class CallLioGateway:
         loc = normalize_voice_lens_locale(locale)
         now_utc = self._utc()
         now_mono = float(self._mono())
+        pricing_region = resolve_voice_pricing_region(env_src, pool_region=pool_region)
 
-        # Optional 15-city GPS audio-guide context injection (strict anti-traversal validation BEFORE paid calls)
         audio_ctx: CallLioAudioGuideContext | None = None
         if any(x is not None and str(x).strip() != '' for x in (tour_id, waypoint_id, place_id)):
             audio_ctx = build_audio_guide_session_context(
@@ -786,11 +1388,10 @@ class CallLioGateway:
                 corpus_root=self._audio_corpus_root,
             )
 
-        # Reap any zombie/expired sessions first so stale calls release slots & settle promptly
         with self._lock:
             self._reap_zombies_locked(now_mono)
 
-        # Gate 1 (P1-2): RPM + Micro-USD budget circuit breaker MUST pass BEFORE any paid upstream minting!
+        # Gate 1: RPM + Micro-USD budget circuit breaker MUST pass BEFORE any paid upstream minting!
         session_cap = (
             self._explicit_session_cap
             if self._explicit_session_cap is not None
@@ -801,6 +1402,7 @@ class CallLioGateway:
             scope=scope_hash,
             tier=tier,
             scope_is_hashed=True,
+            account_id=clean_account,
         )
         if not budget_gate.allowed or session_cap <= 0:
             code = budget_gate.code if not budget_gate.allowed else 'budget_breaker_fallback'
@@ -811,49 +1413,32 @@ class CallLioGateway:
                 retry_after_seconds=budget_gate.retry_after_seconds,
             )
 
-        # Gate 2: VoiceWalletPort balance check MUST pass BEFORE any paid upstream token minting!
-        balance = self.wallet.get_balance(clean_account, now=now_utc)
-        remaining_wallet_sec = balance.total_remaining_seconds(now_utc)
-        if remaining_wallet_sec <= 0:
-            return self._build_track3_fallback_response(
-                locale=loc,
-                code='wallet_insufficient_balance',
-                status_code=402,
-                remaining_wallet_seconds=0,
-            )
-        max_session_seconds = min(
-            balance.single_call_cap_seconds(now_utc),
-            budget_gate.remaining_daily_seconds,
-            CALL_LIO_DEFAULT_MAX_SESSION_SECONDS,
-        )
-        if max_session_seconds <= 0:
-            return self._build_track3_fallback_response(
-                locale=loc,
-                code='budget_breaker_fallback',
-                status_code=429,
-                remaining_wallet_seconds=remaining_wallet_sec,
-            )
-
-        # Gate 3 (P1-1): Atomic in-flight start lock + active session concurrency check (zero TOCTOU!)
-        placeholder_id = f'clio_{secrets.token_hex(10)}'
+        # Gate 2: Local in-flight guard + PG17/VoiceWalletPort authoritative single-active session lease (RT-08 & RT-33)!
+        in_flight_token = f'inflight_{secrets.token_hex(8)}'
         with self._lock:
-            self._reap_zombies_locked(now_mono)
+            self._reap_zombies_locked(now_mono, account_id=clean_account)
             if clean_account in self._in_flight_starts:
                 raise CallLioConcurrencyError('call_lio_start_in_flight')
             existing_id = self._active_by_account.get(clean_account)
             if existing_id is not None:
                 existing = self._sessions.get(existing_id)
                 if existing is not None and existing.state != 'ENDED':
-                    raise CallLioConcurrencyError('active_call_lio_session_exists')
-                self._active_by_account.pop(clean_account, None)
-            self._in_flight_starts[clean_account] = (placeholder_id, now_mono)
+                    # RT-33 multi-worker sync: another worker may have already settled/ended this session in PG17!
+                    remote_rec = self.wallet.get_session(clean_account, existing_id)
+                    if remote_rec is not None and remote_rec.status != 'active':
+                        existing.state = 'ENDED'
+                        existing.end_reason = remote_rec.end_reason
+                        stale_lease = existing.key_lease
+                        existing.key_lease = None
+                        self._release_lease(stale_lease)
+                        self._active_by_account.pop(clean_account, None)
+                    else:
+                        raise CallLioConcurrencyError('active_call_lio_session_exists')
+                else:
+                    self._active_by_account.pop(clean_account, None)
+            self._in_flight_starts[clean_account] = (in_flight_token, now_mono)
 
-        # P1-2: Clamp direct-media ephemeral token TTL strictly to <= max_session_seconds!
-        configured_ttl = resolve_call_lio_token_ttl_seconds(env_src)
-        effective_ttl_seconds = max(1, min(configured_ttl, max_session_seconds))
-        system_instruction = build_call_lio_system_instruction(locale=loc, audio_guide_context=audio_ctx)
-        tool_decls = get_call_lio_tool_declarations()
-
+        auth_session_id: str | None = None
         lease: KeyLease | None = None
         ticket: MintedDirectMediaTicket | None = None
         track: CallLioTrack = 'track3_offline_ios26'
@@ -862,6 +1447,70 @@ class CallLioGateway:
         committed = False
 
         try:
+            initial_wallet_track = (
+                'track2_gemini'
+                if (client_track_hint == 'track2_gemini_live_1' and pool_region == 'overseas' and budget_gate.track2_allowed)
+                else 'track1_qwen'
+            )
+            auth = self.wallet.authorize_call_session(
+                clean_account,
+                track=initial_wallet_track,
+                auto_grant_free_trial=self._auto_grant_free_trial,
+                session_cap_micro_usd=session_cap,
+                pricing_region=pricing_region,
+                max_session_seconds_override=min(budget_gate.remaining_daily_seconds, CALL_LIO_DEFAULT_MAX_SESSION_SECONDS),
+                now=now_utc,
+            )
+            if not auth.allowed and auth.reason in ('concurrent_session_active', 'trial_concurrent_session_active'):
+                # P1-3: Under PG17 FORCE RLS (`connect_scoped`), run an explicit scoped per-account zombie
+                # sweep ONCE before rejecting 409 so a crashed worker's orphaned session never permanently
+                # locks out the traveler!
+                with self._lock:
+                    reaped_for_acct = self._reap_zombies_locked(float(self._mono()), account_id=clean_account)
+                if reaped_for_acct:
+                    auth = self.wallet.authorize_call_session(
+                        clean_account,
+                        track=initial_wallet_track,
+                        auto_grant_free_trial=self._auto_grant_free_trial,
+                        session_cap_micro_usd=session_cap,
+                        pricing_region=pricing_region,
+                        max_session_seconds_override=min(
+                            budget_gate.remaining_daily_seconds,
+                            CALL_LIO_DEFAULT_MAX_SESSION_SECONDS,
+                        ),
+                        now=self._utc(),
+                    )
+            if not auth.allowed:
+                if auth.reason in ('concurrent_session_active', 'trial_concurrent_session_active'):
+                    raise CallLioConcurrencyError('active_call_lio_session_exists')
+                return self._build_track3_fallback_response(
+                    locale=loc,
+                    code='wallet_insufficient_balance',
+                    status_code=402,
+                    remaining_wallet_seconds=auth.wallet.total_seconds_remaining,
+                )
+
+            assert auth.session_id is not None
+            auth_session_id = auth.session_id
+            remaining_wallet_sec = auth.wallet.total_seconds_remaining
+            max_session_seconds = min(
+                auth.max_session_seconds,
+                budget_gate.remaining_daily_seconds,
+                CALL_LIO_DEFAULT_MAX_SESSION_SECONDS,
+            )
+            if max_session_seconds <= 0:
+                return self._build_track3_fallback_response(
+                    locale=loc,
+                    code='budget_breaker_fallback',
+                    status_code=429,
+                    remaining_wallet_seconds=remaining_wallet_sec,
+                )
+
+            configured_ttl = resolve_call_lio_token_ttl_seconds(env_src)
+            effective_ttl_seconds = max(1, min(configured_ttl, max_session_seconds))
+            system_instruction = build_call_lio_system_instruction(locale=loc, audio_guide_context=audio_ctx)
+            tool_decls = get_call_lio_tool_declarations()
+
             prefer_track2 = (
                 client_track_hint == 'track2_gemini_live_1'
                 and pool_region == 'overseas'
@@ -924,12 +1573,13 @@ class CallLioGateway:
                 CALL_LIO_MAX_TOTAL_TOOL_PAUSE_SECONDS
             )
             session = CallLioSession(
-                session_id=placeholder_id,
+                session_id=auth_session_id,
                 account_id=clean_account,
                 scope_hash=scope_hash,
                 tier=tier,
                 locale=loc,
                 pool_region=pool_region,
+                pricing_region=pricing_region,
                 transport=transport_mode,
                 vad_mode=vad_mode,
                 track=track,
@@ -941,29 +1591,54 @@ class CallLioGateway:
                 started_at_mono=now_mono,
                 last_tick_mono=now_mono,
                 started_at_utc=now_utc,
-                state='ACTIVE',
+                last_heartbeat_utc=now_utc,
+                state='AWAITING_MEDIA',
+                media_ready_at_mono=None,
+                media_ready_at_utc=None,
+                upstream_paused_acked=False,
+                lease_epoch=1,
                 audio_guide_context=audio_ctx,
             )
             with self._lock:
+                self._persist_session_state_locked(session, now_utc=now_utc)
                 self._sessions[session.session_id] = session
                 self._active_by_account[clean_account] = session.session_id
                 in_flight = self._in_flight_starts.get(clean_account)
-                if in_flight is not None and in_flight[0] == placeholder_id:
+                if in_flight is not None and in_flight[0] == in_flight_token:
                     self._in_flight_starts.pop(clean_account, None)
                 committed = True
         finally:
             if not committed:
                 with self._lock:
                     in_flight = self._in_flight_starts.get(clean_account)
-                    if in_flight is not None and in_flight[0] == placeholder_id:
+                    if in_flight is not None and in_flight[0] == in_flight_token:
                         self._in_flight_starts.pop(clean_account, None)
                 self._release_lease(lease)
+                if auth_session_id is not None:
+                    # Release PG17/wallet active session lease cleanly on failed mint (0s debited!)
+                    try:
+                        self.wallet.debit_call_usage(
+                            account_id=clean_account,
+                            session_id=auth_session_id,
+                            idempotency_key=f'call_abort:{auth_session_id}',
+                            active_seconds=0,
+                            standby_seconds=0,
+                            micro_usd_cost=0,
+                            end_reason='upstream_error',
+                            finalize_session=True,
+                            allow_partial_floor=True,
+                            now=now_utc,
+                        )
+                    except Exception:
+                        _AUDIT.warning('CALL_LIO_ABORT_LEASE_CLEANUP_FAILED session_id=%s', auth_session_id)
 
         _AUDIT.info(
-            'CALL_LIO_SESSION_STARTED session_id=%s track=%s region=%s transport=%s locale=%s key_alias=%s key_fp=%s ttl_s=%d',
+            'CALL_LIO_SESSION_STARTED session_id=%s track=%s region=%s pricing_region=%s transport=%s locale=%s '
+            'key_alias=%s key_fp=%s ttl_s=%d',
             session.session_id,
             track,
             pool_region,
+            pricing_region,
             transport_mode,
             loc,
             lease.alias,
@@ -971,12 +1646,24 @@ class CallLioGateway:
             effective_ttl_seconds,
         )
 
+        rate_card = get_realtime_voice_rate_card(region=pricing_region)
         data: dict[str, object] = {
             'session_id': session.session_id,
             'state': session.state,
+            'media_ready': False,
             'track': track,
+            'wallet_track': map_call_lio_track_to_wallet(track),
             'track_label': CALL_LIO_TRACK_LABELS_I18N[track][loc],
             'pool_region': pool_region,
+            'pricing_region': pricing_region,
+            'rate_card': {
+                'region': rate_card.region,
+                'active_micro_usd_per_second': rate_card.active_micro_usd_per_second,
+                'standby_micro_usd_per_second': rate_card.standby_micro_usd_per_second,
+                'active_micro_cny_per_second': rate_card.active_micro_cny_per_second,
+                'standby_micro_cny_per_second': rate_card.standby_micro_cny_per_second,
+                'half_rate_requires_upstream_paused_ack': True,
+            },
             'model': model,
             'key_alias': lease.alias,
             'key_fingerprint': lease.fingerprint,
@@ -986,8 +1673,11 @@ class CallLioGateway:
             'guardrails': {
                 'standby_after_seconds': int(CALL_LIO_STANDBY_SILENCE_SECONDS),
                 'standby_rate_multiplier': 0.5,
+                'half_rate_requires_upstream_paused_ack': True,
+                'billing_starts_on_media_ready_ack': True,
                 'server_auto_hangup_seconds': int(CALL_LIO_AUTO_HANGUP_SECONDS),
                 'client_auto_hangup_seconds': int(CALL_LIO_AUTO_HANGUP_SECONDS),
+                'zombie_heartbeat_timeout_seconds': int(self._zombie_timeout_seconds),
                 'pause_billing_on_tool_wait': True,
                 'pause_billing_on_reconnect': True,
                 'max_single_reconnect_pause_seconds': int(CALL_LIO_MAX_SINGLE_RECONNECT_PAUSE_SECONDS),
@@ -1015,105 +1705,22 @@ class CallLioGateway:
             data['gemini_live_interactions_config'] = gemini_create_payload
         return {'ok': True, 'status_code': 200, 'data': data}
 
-    def _compute_session_micro_usd(self, session: CallLioSession) -> int:
-        if session.track == 'track1_qwen_audio_4_live':
-            return compute_qwen_audio_4_live_micro_usd(
-                active_seconds=session.active_seconds_dec,
-                standby_seconds=session.standby_seconds_dec,
-            )
-        if session.track == 'track2_gemini_live_1':
-            return compute_gemini_live_call_micro_usd(
-                active_seconds=session.active_seconds_dec,
-                standby_seconds=session.standby_seconds_dec,
-            )
-        return 0
-
-    def _accrue_active_clamped_locked(self, session: CallLioSession, elapsed: Decimal) -> None:
-        """Accrue active seconds without wildly overshooting max_session_seconds."""
-        if elapsed <= 0:
-            return
-        remaining_wallet_room = Decimal(max(0, session.max_session_seconds - session.raw_billable_wallet_seconds))
-        if remaining_wallet_room <= 0:
-            return
-        session.active_seconds_dec += min(elapsed, remaining_wallet_room)
-
-    def _accrue_silence_locked(self, session: CallLioSession, elapsed: Decimal) -> tuple[bool, bool]:
-        """Split silence across 30s standby & 60s hangup boundaries; return (standby_entered, hangup_hit)."""
-        if elapsed <= 0:
-            return False, session.continuous_silence_dec >= _HANGUP_DEC
-        prev_s = session.continuous_silence_dec
-        target_s = prev_s + elapsed
-        effective_end = min(target_s, _HANGUP_DEC)
-        if prev_s < _STANDBY_DEC:
-            active_part = max(Decimal('0'), min(effective_end, _STANDBY_DEC) - prev_s)
-            self._accrue_active_clamped_locked(session, active_part)
-        if effective_end > _STANDBY_DEC:
-            standby_start = max(prev_s, _STANDBY_DEC)
-            standby_part = max(Decimal('0'), effective_end - standby_start)
-            remaining_room = max(0, session.max_session_seconds - session.raw_billable_wallet_seconds)
-            if remaining_room > 0:
-                session.standby_seconds_dec += min(standby_part, Decimal(remaining_room * 2))
-        session.continuous_silence_dec = effective_end
-        if prev_s < _STANDBY_DEC <= effective_end and effective_end < _HANGUP_DEC:
-            session.state = 'STANDBY_HALF_PRICE'
-            return True, False
-        return False, effective_end >= _HANGUP_DEC
-
-    def _accrue_reconnect_pause_locked(self, session: CallLioSession, elapsed: Decimal) -> Decimal:
-        """P0-3: accrue bounded reconnect pause (<=30s single, <=60s cumulative) and return billable overflow."""
-        if elapsed <= 0:
-            return Decimal('0')
-        single_rem = max(Decimal('0'), _MAX_SINGLE_RECONNECT_DEC - session.current_reconnect_paused_dec)
-        total_rem = max(Decimal('0'), _MAX_TOTAL_RECONNECT_DEC - session.total_reconnect_paused_dec)
-        allowed = min(elapsed, single_rem, total_rem)
-        session.paused_seconds_dec += allowed
-        session.current_reconnect_paused_dec += allowed
-        session.total_reconnect_paused_dec += allowed
-        overflow = elapsed - allowed
-        if (
-            overflow > 0
-            or session.current_reconnect_paused_dec >= _MAX_SINGLE_RECONNECT_DEC
-            or session.total_reconnect_paused_dec >= _MAX_TOTAL_RECONNECT_DEC
-        ):
-            session.state = 'ACTIVE'
-            session.current_reconnect_paused_dec = Decimal('0')
-            if overflow > 0:
-                self._accrue_active_clamped_locked(session, overflow)
-        return overflow
-
-    def _accrue_unreported_elapsed_locked(self, session: CallLioSession, now_mono: float) -> str | None:
-        """P0-1: catch up un-reported wall-clock time on /end or zombie reap so zero seconds are freeloaded."""
-        raw_dt = max(0.0, now_mono - session.last_tick_mono)
-        session.last_tick_mono = now_mono
-        if raw_dt <= 0.0:
-            return None
-        elapsed = _to_nonneg_decimal(round(raw_dt, 3), name='elapsed')
-        if session.state == 'PAUSED_RECONNECTING':
-            self._accrue_reconnect_pause_locked(session, elapsed)
-        elif session.state == 'PAUSED_TOOL_WAIT':
-            allowed = min(elapsed, _MAX_SINGLE_TOOL_DEC, max(Decimal('0'), _MAX_TOTAL_TOOL_DEC - session.total_tool_paused_dec))
-            session.paused_seconds_dec += allowed
-            session.total_tool_paused_dec += allowed
-            overflow = elapsed - allowed
-            if overflow > 0:
-                session.state = 'ACTIVE'
-                self._accrue_active_clamped_locked(session, overflow)
-        elif session.state == 'STANDBY_HALF_PRICE':
-            _, hit_hangup = self._accrue_silence_locked(session, elapsed)
-            if hit_hangup:
-                return 'inactivity_60s_auto_hangup'
-        else:
-            # ACTIVE without heartbeats: bill real wall-clock elapsed (clamped to max_session_seconds)
-            self._accrue_active_clamped_locked(session, elapsed)
-
-        if session.raw_billable_wallet_seconds >= session.max_session_seconds:
-            return 'wallet_or_call_limit_reached'
-        return None
+    def confirm_media_ready(
+        self,
+        *,
+        session_id: str,
+        account_id: str,
+    ) -> dict[str, object]:
+        """RT-09: Start the billing clock strictly upon the first trusted media-ready ACK."""
+        return self.process_heartbeat(
+            session_id=session_id,
+            account_id=account_id,
+            event='media_ready',
+        )
 
     def _charge_incremental_budget_locked(self, session: CallLioSession) -> Mapping[str, object]:
-        new_total = self._compute_session_micro_usd(session)
+        new_total = min(self._compute_session_micro_usd(session), session.session_cap_micro_usd)
         delta_micro = max(0, new_total - session.micro_usd_cost)
-        # P2-4: unified clamped billable_wallet_seconds
         new_wallet_sec = session.billable_wallet_seconds
         delta_wallet_sec = max(0, new_wallet_sec - session.wallet_seconds_charged_to_budget)
         if delta_micro == 0 and delta_wallet_sec == 0:
@@ -1129,6 +1736,7 @@ class CallLioGateway:
             delta_micro_usd=delta_micro,
             billed_seconds=delta_wallet_sec,
             scope_is_hashed=True,
+            account_id=session.account_id,
         )
 
     def _finalize_session_locked(
@@ -1140,27 +1748,33 @@ class CallLioGateway:
         extra_transcript_turns: Sequence[str] = (),
         now_mono: float | None = None,
         catch_up_clock: bool = True,
-    ) -> tuple[VoiceWalletDebitResult, dict[str, object]]:
-        """P0-1 & P0-4: catch up un-reported wall clock, settle wallet, release lease/slot via try/finally."""
+    ) -> tuple[VoiceDebitResult, dict[str, object]]:
+        """Catch up capped elapsed time, settle PG17 wallet, release lease/slot via ironclad try/finally."""
         if session.state == 'ENDED' and session.settlement_result is not None and session.summary_card is not None:
-            replay = VoiceWalletDebitResult(
+            replay = VoiceDebitResult(
+                wallet=session.settlement_result.wallet,
+                ledger_entry=session.settlement_result.ledger_entry,
+                created=False,
                 debited_seconds=session.settlement_result.debited_seconds,
-                from_free_seconds=session.settlement_result.from_free_seconds,
-                from_pass_seconds=session.settlement_result.from_pass_seconds,
-                from_topup_seconds=session.settlement_result.from_topup_seconds,
-                remaining_total_seconds=session.settlement_result.remaining_total_seconds,
-                idempotent_replay=True,
+                free_debited=session.settlement_result.free_debited,
+                pass_debited=session.settlement_result.pass_debited,
+                topup_debited=session.settlement_result.topup_debited,
+                wallet_exhausted=session.settlement_result.wallet_exhausted,
+                session=session.settlement_result.session,
             )
             return replay, dict(session.summary_card)
 
         effective_now = float(self._mono()) if now_mono is None else now_mono
         effective_reason = end_reason
         if catch_up_clock:
-            inferred_reason = self._accrue_unreported_elapsed_locked(session, effective_now)
+            inferred_reason, _, _, _ = self._settle_elapsed_until_locked(
+                session,
+                effective_now,
+                enforce_heartbeat_timeout=True,
+            )
             if inferred_reason is not None and effective_reason == 'user_hangup':
                 effective_reason = inferred_reason
 
-        # Bounded, safely sanitized copy of optional end-of-call annotations (P0-4 & P1-4: never throws!)
         for item in list(confirmed_changes)[:_MAX_CONFIRMED_PER_SESSION]:
             if isinstance(item, Mapping) and len(session.confirmed_changes) < _MAX_CONFIRMED_PER_SESSION:
                 session.confirmed_changes.append(dict(item))
@@ -1171,7 +1785,7 @@ class CallLioGateway:
                     session.transcript_turns.append(cleaned_turn)
 
         lease = session.key_lease
-        debit_res: VoiceWalletDebitResult | None = None
+        debit_res: VoiceDebitResult | None = None
         summary: dict[str, object] | None = None
 
         try:
@@ -1179,19 +1793,21 @@ class CallLioGateway:
             session.state = 'ENDED'
             session.end_reason = effective_reason
 
-            billable_sec = session.billable_wallet_seconds
-            settlement = VoiceSessionSettlement(
-                call_session_id=session.session_id,
+            wallet_track = map_call_lio_track_to_wallet(session.track)
+            wallet_end_reason = map_call_lio_end_reason_to_wallet(effective_reason)
+            debit_res = self.wallet.debit_call_usage(
                 account_id=session.account_id,
+                session_id=session.session_id,
+                idempotency_key=f'call_end:{session.session_id}',
                 active_seconds=session.active_seconds_int,
                 standby_seconds=session.standby_seconds_int,
-                billable_wallet_seconds=billable_sec,
-                track=session.track,
                 micro_usd_cost=session.micro_usd_cost,
-                end_reason=effective_reason,
-                settled_at=self._utc(),
+                track=wallet_track,
+                end_reason=wallet_end_reason,
+                finalize_session=True,
+                allow_partial_floor=True,
+                now=self._utc(),
             )
-            debit_res = self.wallet.settle_call_session(settlement)
             session.settlement_result = debit_res
 
             try:
@@ -1227,7 +1843,6 @@ class CallLioGateway:
                 )
             session.summary_card = summary
         finally:
-            # P0-4 ironclad teardown: ALWAYS mark ENDED, release lease, free account slot, prune LRU!
             session.state = 'ENDED'
             session.key_lease = None
             if self._active_by_account.get(session.account_id) == session.session_id:
@@ -1237,24 +1852,20 @@ class CallLioGateway:
 
         assert debit_res is not None and summary is not None
         _AUDIT.info(
-            'CALL_LIO_SESSION_ENDED session_id=%s track=%s active_s=%d standby_s=%d paused_s=%d '
-            'wallet_s=%d micro_usd=%d end_reason=%s',
+            'CALL_LIO_SESSION_ENDED session_id=%s track=%s pricing_region=%s active_s=%d standby_s=%d '
+            'paused_s=%d wallet_s=%d micro_usd=%d unbilled_overrun_s=%d end_reason=%s',
             session.session_id,
             session.track,
+            session.pricing_region,
             session.active_seconds_int,
             session.standby_seconds_int,
             session.paused_seconds_int,
             session.billable_wallet_seconds,
             session.micro_usd_cost,
+            session.unbilled_overrun_seconds,
             effective_reason,
         )
         return debit_res, dict(summary)
-
-    def _get_owned_session_locked(self, session_id: str, account_id: str) -> CallLioSession:
-        session = self._sessions.get(session_id)
-        if session is None or session.account_id != account_id:
-            raise CallLioSessionNotFoundError('call_lio_session_not_found')
-        return session
 
     def process_heartbeat(
         self,
@@ -1264,6 +1875,7 @@ class CallLioGateway:
         event: CallLioHeartbeatEvent,
         noise_db: float | int | None = None,
         transcript_snippet: str | None = None,
+        upstream_paused_ack: bool | None = None,
     ) -> dict[str, object]:
         """Advance server-clock billing & silence state machine (ZERO client delta_seconds trust)."""
         if event in ('tool_wait_start', 'tool_wait_end'):
@@ -1281,6 +1893,8 @@ class CallLioGateway:
                     'ok': True,
                     'session_id': session.session_id,
                     'state': 'ENDED',
+                    'media_ready': session.media_ready_at_mono is not None,
+                    'upstream_paused_acked': session.upstream_paused_acked,
                     'auto_hangup': True,
                     'end_reason': session.end_reason,
                     'active_seconds': session.active_seconds_int,
@@ -1288,10 +1902,52 @@ class CallLioGateway:
                     'paused_seconds': session.paused_seconds_int,
                     'billable_wallet_seconds': session.billable_wallet_seconds,
                     'micro_usd_cost': session.micro_usd_cost,
+                    'unbilled_overrun_seconds': session.unbilled_overrun_seconds,
                     'summary_card': dict(session.summary_card) if session.summary_card else None,
                 }
 
-            # P0-2 & P0-3: validate illegal state transitions BEFORE mutating last_tick_mono or silence!
+            now_mono = float(self._mono())
+            now_utc = self._utc()
+
+            # RT-09: Handle trusted media_ready ACK first to start the billing clock!
+            if event == 'media_ready':
+                if session.media_ready_at_mono is None:
+                    session.media_ready_at_mono = now_mono
+                    session.media_ready_at_utc = now_utc
+                    session.last_tick_mono = now_mono
+                    session.last_heartbeat_utc = now_utc
+                    if session.state == 'AWAITING_MEDIA':
+                        session.state = 'ACTIVE'
+                    self._persist_session_state_locked(session, now_utc=now_utc)
+                return {
+                    'ok': True,
+                    'session_id': session.session_id,
+                    'state': session.state,
+                    'media_ready': True,
+                    'upstream_paused_acked': session.upstream_paused_acked,
+                    'billing_paused': False,
+                    'billing_rate_multiplier': 1.0,
+                    'standby_entered': False,
+                    'auto_hangup': False,
+                    'client_auto_hangup_directive': False,
+                    'end_reason': None,
+                    'active_seconds': session.active_seconds_int,
+                    'standby_seconds': session.standby_seconds_int,
+                    'paused_seconds': session.paused_seconds_int,
+                    'continuous_silence_seconds': float(session.continuous_silence_dec),
+                    'billable_wallet_seconds': session.billable_wallet_seconds,
+                    'remaining_session_seconds': max(0, session.max_session_seconds - session.billable_wallet_seconds),
+                    'micro_usd_cost': session.micro_usd_cost,
+                    'session_cap_micro_usd': session.session_cap_micro_usd,
+                    'unbilled_overrun_seconds': session.unbilled_overrun_seconds,
+                    'notices': [],
+                    'wallet_settlement': None,
+                    'summary_card': None,
+                }
+
+            # Validate illegal state transitions BEFORE mutating last_tick_mono or silence!
+            if session.state == 'AWAITING_MEDIA' or session.media_ready_at_mono is None:
+                raise CallLioStateError('media_not_ready')
             if session.state == 'PAUSED_TOOL_WAIT' and event in ('reconnect_start', 'reconnect_end'):
                 raise CallLioStateError('tool_call_in_progress')
             if event == 'reconnect_end' and session.state != 'PAUSED_RECONNECTING':
@@ -1302,92 +1958,102 @@ class CallLioGateway:
                 if session.total_reconnect_paused_dec >= _MAX_TOTAL_RECONNECT_DEC:
                     raise CallLioStateError('reconnect_pause_quota_exhausted')
 
-            # P0-1: compute elapsed strictly from trusted server monotonic clock!
-            now_mono = float(self._mono())
-            raw_dt = max(0.0, now_mono - session.last_tick_mono)
-            elapsed = _to_nonneg_decimal(round(raw_dt, 3), name='elapsed')
-            session.last_tick_mono = now_mono
-
-            # P0-4 & P1-4: safely sanitize & append untrusted transcript snippet (bounded deque, never throws!)
             if isinstance(transcript_snippet, str):
                 cleaned_snip = sanitize_untrusted_transcript_text(transcript_snippet)
                 if cleaned_snip:
                     session.transcript_turns.append(cleaned_snip)
 
             notices: list[dict[str, object]] = []
-            standby_entered = False
-            auto_hangup_reason: str | None = None
             loc = session.locale
+            old_state = session.state
 
-            if session.state == 'PAUSED_RECONNECTING':
-                overflow = self._accrue_reconnect_pause_locked(session, elapsed)
-                if event in ('reconnect_end', 'speech_active'):
-                    session.state = 'ACTIVE'
-                    session.current_reconnect_paused_dec = Decimal('0')
-                    session.continuous_silence_dec = Decimal('0')
-                elif overflow > 0:
-                    # Exceeded 30s single or 60s cumulative reconnect cap -> forced billing resume!
-                    notices.append({
-                        'code': 'reconnect_pause_cap_resumed_billing',
-                        'overflow_seconds': float(overflow),
-                    })
-            elif session.state == 'PAUSED_TOOL_WAIT':
-                allowed = min(
-                    elapsed,
-                    _MAX_SINGLE_TOOL_DEC,
-                    max(Decimal('0'), _MAX_TOTAL_TOOL_DEC - session.total_tool_paused_dec),
-                )
-                session.paused_seconds_dec += allowed
-                session.total_tool_paused_dec += allowed
-                overflow = elapsed - allowed
-                if overflow > 0:
-                    session.state = 'ACTIVE'
-                    self._accrue_active_clamped_locked(session, overflow)
-            else:
-                # Currently in ACTIVE or STANDBY_HALF_PRICE
-                if event == 'reconnect_start':
-                    if session.state == 'STANDBY_HALF_PRICE':
-                        _, hit_hangup = self._accrue_silence_locked(session, elapsed)
-                        if hit_hangup:
-                            auto_hangup_reason = 'inactivity_60s_auto_hangup'
-                    else:
-                        self._accrue_active_clamped_locked(session, elapsed)
-                    if auto_hangup_reason is None:
+            # RT-34 + RT-09: Settle elapsed interval strictly under OLD state BEFORE mutating state!
+            forced_end_reason, standby_entered, elapsed, reconnect_overflow = self._settle_elapsed_until_locked(
+                session,
+                now_mono,
+                treat_active_as_silence=(event == 'silence'),
+                enforce_heartbeat_timeout=True,
+            )
+            session.last_heartbeat_utc = now_utc
+
+            if forced_end_reason is None:
+                if old_state == 'PAUSED_RECONNECTING':
+                    if event in ('reconnect_end', 'speech_active'):
+                        session.state = 'ACTIVE'
+                        session.current_reconnect_paused_dec = Decimal('0')
+                        session.continuous_silence_dec = Decimal('0')
+                        session.upstream_paused_acked = False
+                    elif reconnect_overflow > 0:
+                        notices.append({
+                            'code': 'reconnect_pause_cap_resumed_billing',
+                            'overflow_seconds': float(reconnect_overflow),
+                        })
+                elif old_state == 'PAUSED_TOOL_WAIT':
+                    # Tool wait is strictly owned by execute_tool_call; heartbeat settled [last_tick, now] cleanly!
+                    pass
+                else:
+                    if event == 'upstream_session_paused':
+                        session.upstream_paused_acked = True
+                        if session.continuous_silence_dec >= _STANDBY_DEC:
+                            session.state = 'STANDBY_HALF_PRICE'
+                    elif event == 'upstream_session_resumed':
+                        session.upstream_paused_acked = False
+                        if session.state == 'STANDBY_HALF_PRICE':
+                            session.state = 'ACTIVE'
+                    elif event == 'reconnect_start':
                         session.state = 'PAUSED_RECONNECTING'
                         session.current_reconnect_paused_dec = Decimal('0')
-                elif event == 'speech_active':
-                    self._accrue_active_clamped_locked(session, elapsed)
-                    session.state = 'ACTIVE'
-                    session.continuous_silence_dec = Decimal('0')
-                    if noise_db is not None and float(noise_db) > CALL_LIO_NOISE_HINT_DB_THRESHOLD:
-                        session.high_noise_dec += elapsed
-                        if not session.push_to_talk_hint_emitted and session.high_noise_dec >= _NOISE_DUR_DEC:
-                            session.push_to_talk_hint_emitted = True
+                    elif event == 'speech_active':
+                        session.state = 'ACTIVE'
+                        session.continuous_silence_dec = Decimal('0')
+                        session.upstream_paused_acked = False
+                        if noise_db is not None and float(noise_db) > CALL_LIO_NOISE_HINT_DB_THRESHOLD:
+                            session.high_noise_dec += elapsed
+                            if not session.push_to_talk_hint_emitted and session.high_noise_dec >= _NOISE_DUR_DEC:
+                                session.push_to_talk_hint_emitted = True
+                                notices.append({
+                                    'code': 'noise_suggest_push_to_talk',
+                                    'noise_db': float(noise_db),
+                                    'message': CALL_LIO_NOTICES_I18N['noise_suggest_push_to_talk'][loc],
+                                })
+                        else:
+                            session.high_noise_dec = Decimal('0')
+                    elif event == 'silence':
+                        if upstream_paused_ack is not None:
+                            session.upstream_paused_acked = bool(upstream_paused_ack)
+                        if standby_entered:
                             notices.append({
-                                'code': 'noise_suggest_push_to_talk',
-                                'noise_db': float(noise_db),
-                                'message': CALL_LIO_NOTICES_I18N['noise_suggest_push_to_talk'][loc],
+                                'code': 'standby_30s_half_price',
+                                'billing_rate_multiplier': 0.5 if session.upstream_paused_acked else 1.0,
+                                'upstream_paused_acked': session.upstream_paused_acked,
+                                'message': CALL_LIO_NOTICES_I18N['standby_30s_half_price'][loc],
                             })
-                    else:
-                        session.high_noise_dec = Decimal('0')
-                elif event == 'silence':
-                    standby_entered, hit_hangup = self._accrue_silence_locked(session, elapsed)
-                    if standby_entered:
-                        notices.append({
-                            'code': 'standby_30s_half_price',
-                            'billing_rate_multiplier': 0.5,
-                            'message': CALL_LIO_NOTICES_I18N['standby_30s_half_price'][loc],
-                        })
-                    elif hit_hangup:
-                        auto_hangup_reason = 'inactivity_60s_auto_hangup'
-                        notices.append({
-                            'code': 'auto_hangup_60s',
-                            'message': CALL_LIO_NOTICES_I18N['auto_hangup_60s'][loc],
-                        })
 
             # Sync integer micro-USD budget & enforce hard caps + wall-clock cap
             charge_state = self._charge_incremental_budget_locked(session)
             wall_elapsed = max(0.0, now_mono - session.started_at_mono)
+            auto_hangup_reason = forced_end_reason
+            if auto_hangup_reason == 'inactivity_60s_auto_hangup':
+                notices.append({
+                    'code': 'auto_hangup_60s',
+                    'message': CALL_LIO_NOTICES_I18N['auto_hangup_60s'][loc],
+                })
+            elif auto_hangup_reason == 'session_micro_usd_cap':
+                notices.append({
+                    'code': 'session_cap_reached',
+                    'message': CALL_LIO_NOTICES_I18N['session_cap_reached'][loc],
+                })
+            elif auto_hangup_reason == 'wallet_or_call_limit_reached':
+                notices.append({
+                    'code': 'wallet_insufficient_balance',
+                    'message': CALL_LIO_NOTICES_I18N['wallet_insufficient_balance'][loc],
+                })
+            elif auto_hangup_reason in ('wall_clock_limit_reached', 'zombie_heartbeat_timeout'):
+                notices.append({
+                    'code': 'session_cap_reached',
+                    'message': CALL_LIO_NOTICES_I18N['session_cap_reached'][loc],
+                })
+
             if auto_hangup_reason is None:
                 if bool(charge_state.get('tripped')):
                     auto_hangup_reason = 'global_budget_tripped'
@@ -1415,25 +2081,33 @@ class CallLioGateway:
                     })
 
             summary_card: dict[str, object] | None = None
-            debit_res: VoiceWalletDebitResult | None = None
+            debit_res: VoiceDebitResult | None = None
             if auto_hangup_reason is not None:
+                self._notify_upstream_disconnect(session.session_id, auto_hangup_reason)
                 debit_res, summary_card = self._finalize_session_locked(
                     session,
                     end_reason=auto_hangup_reason,
                     now_mono=now_mono,
                     catch_up_clock=False,
                 )
+            else:
+                self._persist_session_state_locked(session, now_utc=now_utc)
+
+            # RT-29: billing_rate_multiplier is 0.5 ONLY when upstream_paused_acked is True!
+            effective_multiplier = (
+                0.0
+                if session.state in ('AWAITING_MEDIA', 'PAUSED_TOOL_WAIT', 'PAUSED_RECONNECTING', 'ENDED')
+                else (0.5 if (session.state == 'STANDBY_HALF_PRICE' and session.upstream_paused_acked) else 1.0)
+            )
 
             return {
                 'ok': True,
                 'session_id': session.session_id,
                 'state': session.state,
-                'billing_paused': session.state in ('PAUSED_TOOL_WAIT', 'PAUSED_RECONNECTING'),
-                'billing_rate_multiplier': (
-                    0.0
-                    if session.state in ('PAUSED_TOOL_WAIT', 'PAUSED_RECONNECTING', 'ENDED')
-                    else (0.5 if session.state == 'STANDBY_HALF_PRICE' else 1.0)
-                ),
+                'media_ready': session.media_ready_at_mono is not None,
+                'upstream_paused_acked': session.upstream_paused_acked,
+                'billing_paused': session.state in ('AWAITING_MEDIA', 'PAUSED_TOOL_WAIT', 'PAUSED_RECONNECTING'),
+                'billing_rate_multiplier': effective_multiplier,
                 'standby_entered': standby_entered,
                 'auto_hangup': auto_hangup_reason is not None,
                 'client_auto_hangup_directive': auto_hangup_reason is not None,
@@ -1446,19 +2120,9 @@ class CallLioGateway:
                 'remaining_session_seconds': max(0, session.max_session_seconds - session.billable_wallet_seconds),
                 'micro_usd_cost': session.micro_usd_cost,
                 'session_cap_micro_usd': session.session_cap_micro_usd,
+                'unbilled_overrun_seconds': session.unbilled_overrun_seconds,
                 'notices': notices,
-                'wallet_settlement': (
-                    {
-                        'debited_seconds': debit_res.debited_seconds,
-                        'from_free_seconds': debit_res.from_free_seconds,
-                        'from_pass_seconds': debit_res.from_pass_seconds,
-                        'from_topup_seconds': debit_res.from_topup_seconds,
-                        'remaining_total_seconds': debit_res.remaining_total_seconds,
-                        'idempotent_replay': debit_res.idempotent_replay,
-                    }
-                    if debit_res is not None
-                    else None
-                ),
+                'wallet_settlement': _format_wallet_settlement_dict(debit_res),
                 'summary_card': summary_card,
             }
 
@@ -1471,18 +2135,41 @@ class CallLioGateway:
         arguments: Mapping[str, Any] | None = None,
         call_id: str | None = None,
     ) -> dict[str, object]:
-        """Execute an allowlisted Harness v4 tool while pausing billing server-side (bounded <=20s/60s)."""
+        """Execute an allowlisted Harness v4 tool while settling prior state & pausing cleanly (RT-34)."""
         with self._lock:
             session = self._get_owned_session_locked(session_id, account_id)
             now_mono = float(self._mono())
+            now_utc = self._utc()
             if session.state == 'ENDED':
                 raise CallLioStateError('cannot_invoke_tool_on_ended_session')
             if (now_mono - session.started_at_mono) >= session.max_wall_clock_seconds:
                 self._finalize_session_locked(session, end_reason='wall_clock_limit_reached', now_mono=now_mono)
                 raise CallLioStateError('cannot_invoke_tool_on_ended_session')
-            prior_state = session.state
-            tool_start = now_mono
-            session.state = 'PAUSED_TOOL_WAIT'
+
+            # RT-34 + P2-4: Settle OLD state up to tool_start BEFORE entering PAUSED_TOOL_WAIT,
+            # and track concurrent tool-call refcount so overlapping tools never exit pause prematurely!
+            forced_reason, _, _, _ = self._settle_elapsed_until_locked(
+                session,
+                now_mono,
+                enforce_heartbeat_timeout=True,
+            )
+            session.last_heartbeat_utc = now_utc
+            if forced_reason is not None:
+                self._notify_upstream_disconnect(session.session_id, forced_reason)
+                self._finalize_session_locked(
+                    session,
+                    end_reason=forced_reason,
+                    now_mono=now_mono,
+                    catch_up_clock=False,
+                )
+                raise CallLioStateError('cannot_invoke_tool_on_ended_session')
+
+            if session.active_tool_calls == 0:
+                session.pre_tool_state = session.state
+                session.current_tool_paused_dec = Decimal('0')
+                session.state = 'PAUSED_TOOL_WAIT'
+            session.active_tool_calls += 1
+            self._persist_session_state_locked(session, now_utc=now_utc)
             loc = session.locale
 
         try:
@@ -1495,20 +2182,30 @@ class CallLioGateway:
         finally:
             with self._lock:
                 session = self._sessions.get(session_id)
-                if session is not None and session.state == 'PAUSED_TOOL_WAIT':
-                    tool_elapsed_f = max(0.0, float(self._mono()) - tool_start)
-                    tool_elapsed = _to_nonneg_decimal(round(tool_elapsed_f, 3), name='tool_elapsed')
-                    allowed_pause = min(
-                        tool_elapsed,
-                        _MAX_SINGLE_TOOL_DEC,
-                        max(Decimal('0'), _MAX_TOTAL_TOOL_DEC - session.total_tool_paused_dec),
-                    )
-                    session.paused_seconds_dec += allowed_pause
-                    session.total_tool_paused_dec += allowed_pause
-                    # Exclude ONLY the allowed pause window from future billable wall clock
-                    session.last_tick_mono += float(allowed_pause)
-                    session.state = 'ACTIVE' if prior_state != 'ENDED' else 'ENDED'
-                    session.continuous_silence_dec = Decimal('0')
+                if session is not None:
+                    session.active_tool_calls = max(0, session.active_tool_calls - 1)
+                    if session.state == 'PAUSED_TOOL_WAIT' and session.active_tool_calls == 0:
+                        tool_end_mono = float(self._mono())
+                        tool_end_utc = self._utc()
+                        # RT-34: Settle ONLY the unsettled remainder [last_tick_mono, tool_end_mono]
+                        # under PAUSED_TOOL_WAIT — NEVER shift last_tick_mono into the future!
+                        self._settle_elapsed_until_locked(
+                            session,
+                            tool_end_mono,
+                            enforce_heartbeat_timeout=False,
+                        )
+                        session.last_heartbeat_utc = tool_end_utc
+                        session.current_tool_paused_dec = Decimal('0')
+                        prior_state = session.pre_tool_state
+                        session.pre_tool_state = None
+                        if prior_state == 'AWAITING_MEDIA' or session.media_ready_at_mono is None:
+                            session.state = 'AWAITING_MEDIA'
+                        else:
+                            session.state = 'ACTIVE'
+                        # P2-4: Reset upstream_paused_acked when returning to ACTIVE!
+                        session.upstream_paused_acked = False
+                        session.continuous_silence_dec = Decimal('0')
+                        self._persist_session_state_locked(session, now_utc=tool_end_utc)
 
         with self._lock:
             session = self._get_owned_session_locked(session_id, account_id)
@@ -1536,7 +2233,7 @@ class CallLioGateway:
         confirmed_changes: Sequence[Mapping[str, Any]] = (),
         transcript_turns: Sequence[str] = (),
     ) -> dict[str, object]:
-        """Idempotently catch up un-reported wall-clock time, settle wallet, and return Summary Card."""
+        """Idempotently catch up hard-capped elapsed time, settle PG17 wallet, and return Summary Card."""
         raw_reason = end_reason.strip() if type(end_reason) is str else ''
         clean_reason = raw_reason if raw_reason in ALLOWED_CLIENT_END_REASONS else 'user_hangup'
         with self._lock:
@@ -1557,14 +2254,8 @@ class CallLioGateway:
                 'paused_seconds': session.paused_seconds_int,
                 'billable_wallet_seconds': session.billable_wallet_seconds,
                 'micro_usd_cost': session.micro_usd_cost,
-                'wallet_settlement': {
-                    'debited_seconds': debit_res.debited_seconds,
-                    'from_free_seconds': debit_res.from_free_seconds,
-                    'from_pass_seconds': debit_res.from_pass_seconds,
-                    'from_topup_seconds': debit_res.from_topup_seconds,
-                    'remaining_total_seconds': debit_res.remaining_total_seconds,
-                    'idempotent_replay': debit_res.idempotent_replay,
-                },
+                'unbilled_overrun_seconds': session.unbilled_overrun_seconds,
+                'wallet_settlement': _format_wallet_settlement_dict(debit_res),
                 'summary_card': summary_card,
                 'raw_audio_stored': False,
             }

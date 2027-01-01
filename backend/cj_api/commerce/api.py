@@ -60,6 +60,7 @@ from .payments.airwallex_checkout import (
     AirwallexNotConfiguredError,
     verify_airwallex_webhook_signature,
 )
+from .sku_catalog import DEFAULT_PRODUCT_CATALOG, ProductCatalogRegistry
 from .trip_pass import (
     AppleIapVerificationError,
     AppleIapVerifierNotConfiguredError,
@@ -80,6 +81,7 @@ from .web_checkout import (
 from ..voice_wallet import (
     InMemoryVoiceWalletService,
     VoiceWalletCaller,
+    VoiceWalletConflictError,
     VoiceWalletHttpServices,
     VoiceWalletPort,
     register_voice_wallet_routes,
@@ -399,6 +401,7 @@ class CommerceServices:
     clock: Callable[[], datetime] = _utc_now
     webhook_clock_ts: Callable[[], int] | None = None
     sandbox_mode: bool = False
+    sku_catalog: ProductCatalogRegistry | None = None
 
 
 class CreateEsimOrderRequest(BaseModel):
@@ -2790,12 +2793,14 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
 
     @app.get('/v1/commerce/trip-pass/catalog')
     def get_trip_pass_catalog() -> dict[str, object]:
+        env = services.env_provider()
+        active_catalog = services.sku_catalog if services.sku_catalog is not None else ProductCatalogRegistry.from_env(env)
         return {
             'schema': 'G2C-trip-pass-catalog.1',
             'adr_ref': 'ADR-0006',
             'p0_emergency_free': True,
             'memory_never_auto_deleted': True,
-            'plans': [sku.to_public_dict() for sku in TRIP_PASS_CATALOG],
+            'plans': [spec.to_public_dict() for spec in active_catalog.trip_passes],
         }
 
     @app.post('/v1/commerce/trip-pass/apple-iap/sync')
@@ -2809,7 +2814,12 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         _require_persistent_store_if_multi_worker(services.trip_pass_store, env)
         _require_persistent_store_if_multi_worker(services.coupon_engine, env)
         _require_persistent_store_if_multi_worker(shared_voice_wallet, env)
-        verifier = services.apple_jws_verifier or X5cAppleStoreKitJwsVerifier.from_env(env)
+        active_catalog = services.sku_catalog if services.sku_catalog is not None else ProductCatalogRegistry.from_env(env)
+        verifier = services.apple_jws_verifier or X5cAppleStoreKitJwsVerifier.from_env(
+            env,
+            allowed_product_ids=active_catalog.trip_pass_product_ids,
+            catalog=active_catalog,
+        )
         if verifier is None:
             raise HTTPException(status_code=503, detail='apple_iap_verifier_not_configured')
         now = services.clock()
@@ -2818,6 +2828,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             entitlement, created = services.trip_pass_store.activate_from_verified_apple_jws(
                 user_id=caller.user_id,
                 verified_tx=verified_tx,
+                catalog=active_catalog,
             )
             if entitlement.revoked_at is not None:
                 services.coupon_engine.void_unredeemed_for_entitlement(
@@ -2833,13 +2844,20 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 )
                 coupons = services.coupon_engine.list_for_user(caller.user_id)
             elif entitlement.is_active(now):
-                coupons = services.coupon_engine.issue_for_entitlement(entitlement, now=now)
+                coupons = services.coupon_engine.issue_for_entitlement(
+                    entitlement,
+                    now=now,
+                    catalog=active_catalog,
+                )
                 shared_voice_wallet.grant_trip_pass_minutes(
                     account_id=caller.user_id,
                     sku_id=entitlement.sku_id,
                     entitlement_id=entitlement.entitlement_id,
                     expires_at=entitlement.expires_at,
                     apple_transaction_id=verified_tx.transaction_id,
+                    environment=verified_tx.environment,
+                    bundle_id=verified_tx.bundle_id,
+                    catalog=active_catalog,
                     now=now,
                 )
             else:
@@ -2850,11 +2868,20 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             raise HTTPException(status_code=400, detail='invalid_apple_jws_transaction') from exc
         except TripPassComplianceError as exc:
             raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except VoiceWalletConflictError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
         except (ValueError, SensitiveDataError) as exc:
             raise HTTPException(status_code=400, detail='invalid_apple_iap_sync') from exc
+        is_revoked = entitlement.revoked_at is not None
         return {
+            'acknowledged': True,
+            'delivered': not is_revoked,
+            'status': 'revoked' if is_revoked else ('activated' if created else 'already_activated'),
             'created': created,
-            'entitlement': entitlement.to_public_dict(now=now),
+            'revoked': is_revoked,
+            'transaction_id': verified_tx.transaction_id,
+            'product_id': verified_tx.product_id,
+            'entitlement': entitlement.to_public_dict(now=now, catalog=active_catalog),
             'member_coupons': [c.to_public_dict(now=now) for c in coupons],
         }
 
@@ -2879,6 +2906,8 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             raise HTTPException(status_code=404, detail='trip_pass_not_found') from exc
         except TripPassComplianceError as exc:
             raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except VoiceWalletConflictError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
         except (ValueError, SensitiveDataError) as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         return {'entitlement': updated.to_public_dict(now=now)}
@@ -3398,6 +3427,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             auth_verifier=_wallet_auth,
             env_provider=services.env_provider,
             clock=services.clock,
+            catalog=services.sku_catalog,
         ),
     )
 

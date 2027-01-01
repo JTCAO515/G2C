@@ -36,6 +36,7 @@ from typing import Any, Callable, Iterator, Literal, Mapping, Protocol, Sequence
 from .orders.pii_guard import assert_no_sensitive_data, generate_safe_opaque_id
 from .payments.stripe_checkout import assert_not_apple_iap
 from .registry import LegalEntity
+from .sku_catalog import DEFAULT_PRODUCT_CATALOG, ProductCatalogRegistry
 from .trip_pass import (
     TRIP_PASS_BY_SKU_ID,
     TripPassEntitlement,
@@ -235,12 +236,14 @@ class MemberCouponEngine:
         entitlement: TripPassEntitlement,
         *,
         now: datetime | None = None,
+        catalog: ProductCatalogRegistry | None = None,
     ) -> tuple[MemberCoupon, ...]:
         """Idempotently unlock member-exclusive eSIM ($5) and pickup ($8) coupons for an active Pass."""
         current = _utc_now() if now is None else _require_aware_utc(now, 'now')
         if not entitlement.is_active(current):
             raise CouponValidationError('cannot issue coupons for inactive, expired, or revoked Trip Pass')
-        sku = TRIP_PASS_BY_SKU_ID.get(entitlement.sku_id)
+        active_catalog = DEFAULT_PRODUCT_CATALOG if catalog is None else catalog
+        sku = active_catalog.lookup_trip_pass(entitlement.sku_id) or TRIP_PASS_BY_SKU_ID.get(entitlement.sku_id)
         if sku is None:
             raise CouponValidationError(f'unknown Trip Pass sku: {entitlement.sku_id!r}')
 
@@ -560,6 +563,7 @@ class CouponEngineProtocol(Protocol):
         entitlement: TripPassEntitlement,
         *,
         now: datetime | None = None,
+        catalog: ProductCatalogRegistry | None = None,
     ) -> tuple[MemberCoupon, ...]: ...
     def list_for_user(
         self,
@@ -733,11 +737,13 @@ class PostgresMemberCouponEngine:
         entitlement: TripPassEntitlement,
         *,
         now: datetime | None = None,
+        catalog: ProductCatalogRegistry | None = None,
     ) -> tuple[MemberCoupon, ...]:
         current = _utc_now() if now is None else _require_aware_utc(now, 'now')
         if not entitlement.is_active(current):
             raise CouponValidationError('cannot issue coupons for inactive, expired, or revoked Trip Pass')
-        sku = TRIP_PASS_BY_SKU_ID.get(entitlement.sku_id)
+        active_catalog = DEFAULT_PRODUCT_CATALOG if catalog is None else catalog
+        sku = active_catalog.lookup_trip_pass(entitlement.sku_id) or TRIP_PASS_BY_SKU_ID.get(entitlement.sku_id)
         if sku is None:
             raise CouponValidationError(f'unknown Trip Pass sku: {entitlement.sku_id!r}')
 

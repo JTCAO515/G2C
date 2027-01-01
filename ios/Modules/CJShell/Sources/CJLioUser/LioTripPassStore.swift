@@ -381,10 +381,14 @@ public final class LioTripPassStore {
         }
     }
 
-    /// Builds a fail-closed backend StoreKit 2 JWS verification & Postgres sync handler:
+    /// Builds a fail-closed backend StoreKit 2 JWS verification & Postgres sync handler (RT-10):
     /// - Trip Passes -> `POST /v1/commerce/trip-pass/apple-iap/sync`
-    /// - Consumable Voice Packs (`g2c.voice.pack.*`) -> `POST /v1/commerce/voice-wallet/apple-iap/sync`
-    /// Returns `false` (leaving StoreKit transaction unfinished for safe retry) on missing JWS, missing auth, or non-2xx.
+    /// - Consumable Voice Packs (`g2c.voice.pack.*`) -> `POST /v1/voice/wallet/apple-iap/sync`
+    /// Sends strictly the single-contract `{"signed_transaction_info": jws}` payload (no extra keys) and
+    /// decodes an explicit backend delivery confirmation (`acknowledged: true`, `delivered: true`, and
+    /// `wallet`/`entitlement` object) BEFORE returning `true` to trigger `Transaction.finish()`.
+    /// Returns `false` (leaving StoreKit transaction unfinished for safe retry) on missing JWS, missing auth,
+    /// non-2xx, empty/malformed body, or missing delivery confirmation.
     public static func makeBackendEntitlementSyncHandler(
         endpoint: URL,
         bearer: @escaping @Sendable () async -> String?,
@@ -406,7 +410,7 @@ public final class LioTripPassStore {
             }
             let isVoicePack = LioSubscriptionPlans.voicePack(forAppleProductID: record.productID) != nil
             let path = isVoicePack
-                ? "v1/commerce/voice-wallet/apple-iap/sync"
+                ? "v1/voice/wallet/apple-iap/sync"
                 : "v1/commerce/trip-pass/apple-iap/sync"
             let url = endpoint.appendingPathComponent(path)
             var request = URLRequest(url: url)
@@ -416,10 +420,9 @@ public final class LioTripPassStore {
             request.setValue("no-store", forHTTPHeaderField: "Cache-Control")
             request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
 
-            let payload: [String: Any] = [
+            // Single-contract request body matching backend strict `extra="forbid"` Pydantic schema.
+            let payload: [String: String] = [
                 "signed_transaction_info": jws,
-                "transaction_id": record.transactionID,
-                "product_id": record.productID,
             ]
             guard let body = try? JSONSerialization.data(withJSONObject: payload) else {
                 return false
@@ -427,8 +430,42 @@ public final class LioTripPassStore {
             request.httpBody = body
 
             do {
-                let (_, response) = try await transport.send(request)
-                return (200...299).contains(response.statusCode)
+                let (data, response) = try await transport.send(request)
+                guard (200...299).contains(response.statusCode), !data.isEmpty else {
+                    return false
+                }
+                guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+                    return false
+                }
+                guard (json["acknowledged"] as? Bool) == true else {
+                    return false
+                }
+                if let echoedTxID = json["transaction_id"] as? String,
+                   !echoedTxID.isEmpty,
+                   echoedTxID != record.transactionID {
+                    return false
+                }
+                let isLocallyRevoked = record.revocationDate != nil
+                let isDelivered = (json["delivered"] as? Bool) == true
+                let isBackendRevoked = (json["revoked"] as? Bool) == true
+                let isTombstoned = (json["tombstoned"] as? Bool) == true
+                if isVoicePack {
+                    guard json["wallet"] is [String: Any] else {
+                        return false
+                    }
+                    if !isLocallyRevoked {
+                        return isDelivered && !isBackendRevoked && !isTombstoned
+                    }
+                    return true
+                } else {
+                    guard json["entitlement"] is [String: Any] else {
+                        return false
+                    }
+                    if !isLocallyRevoked {
+                        return isDelivered && !isBackendRevoked && !isTombstoned
+                    }
+                    return true
+                }
             } catch {
                 return false
             }
