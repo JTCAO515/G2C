@@ -24,6 +24,7 @@ Endpoints:
 """
 from __future__ import annotations
 
+import anyio
 import asyncio
 import base64
 from dataclasses import dataclass
@@ -329,7 +330,8 @@ def register_call_lio_routes(
             await websocket.close(code=CALL_LIO_WS_CLOSE_UNAUTHORIZED)
             return
 
-        raw_proto = websocket.headers.get('sec-websocket-protocol', '')
+        # P2-5: Support multi-header Sec-WebSocket-Protocol per RFC 6455 / RFC 9110
+        raw_proto = ','.join(websocket.headers.getlist('sec-websocket-protocol'))
         subprotocols = [part.strip() for part in raw_proto.split(',') if part.strip()]
         selected_proto, ticket_val = extract_call_lio_ws_ticket(subprotocols)
         if selected_proto != CALL_LIO_WS_SUBPROTOCOL or not ticket_val:
@@ -337,7 +339,8 @@ def register_call_lio_routes(
             return
 
         try:
-            claims = await _run_sync(runtime.gateway.ws_tickets.verify_and_consume, ticket_val)
+            # P1-3: Cross-worker stateless HMAC + durable optimistic-locked single-use consumption
+            claims = await _run_sync(runtime.gateway.verify_and_consume_ws_ticket, ticket_val)
         except CallLioWSTicketError:
             await websocket.close(code=CALL_LIO_WS_CLOSE_UNAUTHORIZED)
             return
@@ -351,6 +354,62 @@ def register_call_lio_routes(
         end_reason = 'user_hangup'
         last_compressed_pushed = 0
 
+        async def _shielded_finalize() -> None:
+            """P0-1: Shielded teardown settling billing & releasing PG17 lease BEFORE WS close or on cancellation."""
+            nonlocal session_ended, adapter_lease
+            with anyio.CancelScope(shield=True):
+                if adapter is not None:
+                    try:
+                        await asyncio.shield(adapter.close(end_reason))
+                    except BaseException:
+                        pass
+                if adapter_lease is not None:
+                    lease_ref = adapter_lease
+                    adapter_lease = None
+                    runtime.gateway.release_adapter_lease(lease_ref)
+                if not session_ended:
+                    session_ended = True
+                    try:
+                        if media_ready_confirmed:
+                            await asyncio.shield(
+                                run_in_threadpool(
+                                    runtime.gateway.end_session,
+                                    session_id=claims.session_id,
+                                    account_id=claims.account_id,
+                                    end_reason=end_reason,
+                                    allow_server_end_reason=True,
+                                )
+                            )
+                        else:
+                            await asyncio.shield(
+                                run_in_threadpool(
+                                    runtime.gateway.abort_unconnected_session,
+                                    session_id=claims.session_id,
+                                    account_id=claims.account_id,
+                                    reason='upstream_error',
+                                )
+                            )
+                    except asyncio.CancelledError:
+                        # Last-resort synchronous fallback if outer asyncio Task is forcefully cancelled
+                        try:
+                            if media_ready_confirmed:
+                                runtime.gateway.end_session(
+                                    session_id=claims.session_id,
+                                    account_id=claims.account_id,
+                                    end_reason=end_reason,
+                                    allow_server_end_reason=True,
+                                )
+                            else:
+                                runtime.gateway.abort_unconnected_session(
+                                    session_id=claims.session_id,
+                                    account_id=claims.account_id,
+                                    reason='upstream_error',
+                                )
+                        except Exception:
+                            pass
+                    except Exception:
+                        pass
+
         try:
             # RT-06 IRON LAW: Connect to REAL upstream Realtime Adapter BEFORE sending media.ready!
             try:
@@ -362,13 +421,7 @@ def register_call_lio_routes(
                 await adapter.connect()
             except Exception as exc:
                 err_code = exc.code if isinstance(exc, CallLioUpstreamUnavailableError) else 'upstream_connect_failed'
-                await _run_sync(
-                    runtime.gateway.abort_unconnected_session,
-                    session_id=claims.session_id,
-                    account_id=claims.account_id,
-                    reason='upstream_error',
-                )
-                session_ended = True
+                await _shielded_finalize()
                 try:
                     await websocket.send_json({
                         'type': 'session.error',
@@ -390,7 +443,8 @@ def register_call_lio_routes(
                 account_id=claims.account_id,
             )
             media_ready_confirmed = True
-            rem_sec = int(ready_hb.get('remaining_session_seconds', claims.remaining_seconds))
+            # P2-1: Push real total wallet remaining seconds (not clamped to 30:00 single-call cap)
+            rem_sec = int(ready_hb.get('wallet_total_remaining_seconds', claims.remaining_seconds))
             await websocket.send_json({
                 'type': 'media.ready',
                 'media_ready': True,
@@ -405,6 +459,7 @@ def register_call_lio_routes(
             stop_event = asyncio.Event()
             client_last_activity = [float(runtime.gateway._mono())]
             client_muted = [False]
+            upstream_in_standby = [False]
 
             async def _safe_send(payload: Mapping[str, object]) -> None:
                 if stop_event.is_set():
@@ -450,6 +505,15 @@ def register_call_lio_routes(
                             if len(decoded) > _MAX_WS_PCM16_DECODED_BYTES:
                                 await _safe_send({'type': 'session.error', 'code': 'audio_frame_too_large'})
                                 continue
+                            # P1-1: Real client speech exits half-rate standby cleanly
+                            if upstream_in_standby[0]:
+                                upstream_in_standby[0] = False
+                                await _run_sync(
+                                    runtime.gateway.process_heartbeat,
+                                    session_id=claims.session_id,
+                                    account_id=claims.account_id,
+                                    event='speech_active',
+                                )
                             await adapter.send_audio_pcm16(b64_pcm)
 
                         elif ev_type == 'audio.commit':
@@ -462,11 +526,30 @@ def register_call_lio_routes(
                         elif ev_type == 'audio.mute':
                             client_muted[0] = bool(msg.get('muted', False))
 
+                        elif ev_type == 'session.config':
+                            # P1-2: Handle iOS session.config (semantic_vad / push_to_talk / hold_to_talk)
+                            raw_vad = msg.get('vad_mode')
+                            if isinstance(raw_vad, str) and raw_vad.strip():
+                                try:
+                                    norm_vad = await _run_sync(
+                                        runtime.gateway.update_session_vad_mode,
+                                        session_id=claims.session_id,
+                                        account_id=claims.account_id,
+                                        vad_mode=raw_vad,
+                                    )
+                                except ValueError:
+                                    await _safe_send({'type': 'session.error', 'code': 'unsupported_vad_mode'})
+                                    continue
+                                if hasattr(adapter, 'update_vad_mode'):
+                                    await adapter.update_vad_mode(norm_vad)
+                                await _safe_send({'type': 'session.configured', 'vad_mode': norm_vad})
+
                         elif ev_type == 'session.standby':
                             # RT-29: Forward pause request to upstream; half-rate billing ONLY activates on upstream ACK!
                             await adapter.request_pause()
 
                         elif ev_type == 'session.resume':
+                            upstream_in_standby[0] = False
                             await adapter.request_resume()
 
                         elif ev_type == 'trip_draft.confirm':
@@ -478,6 +561,18 @@ def register_call_lio_routes(
                                     account_id=claims.account_id,
                                     draft_id=draft_id,
                                 )
+
+                        elif ev_type == 'trip_draft.discard':
+                            # P1-2: Handle iOS trip_draft.discard so discarded drafts never appear in summary card
+                            draft_id = str(msg.get('draft_id') or '').strip()
+                            if draft_id:
+                                await _run_sync(
+                                    runtime.gateway.discard_trip_draft,
+                                    session_id=claims.session_id,
+                                    account_id=claims.account_id,
+                                    draft_id=draft_id,
+                                )
+
                         elif ev_type == 'image.append':
                             img_b64 = msg.get('image_b64')
                             mime = str(msg.get('mime_type') or 'image/jpeg')
@@ -525,7 +620,8 @@ def register_call_lio_routes(
                             await _safe_send(ev)
 
                         elif ev_type == 'session.paused':
-                            # RT-29: ONLY upstream `session.paused` ACK enables half-rate standby billing!
+                            # P1-1 / RT-29: ONLY upstream `session.paused` ACK enables half-rate standby billing!
+                            upstream_in_standby[0] = True
                             hb = await _run_sync(
                                 runtime.gateway.process_heartbeat,
                                 session_id=claims.session_id,
@@ -551,6 +647,7 @@ def register_call_lio_routes(
                                 return
 
                         elif ev_type == 'session.resumed':
+                            upstream_in_standby[0] = False
                             await _run_sync(
                                 runtime.gateway.process_heartbeat,
                                 session_id=claims.session_id,
@@ -620,7 +717,13 @@ def register_call_lio_routes(
                         await _safe_send({'type': 'session.error', 'code': 'heartbeat_timeout'})
                         stop_event.set()
                         return
-                    hb_ev = 'silence' if client_muted[0] else 'speech_active'
+                    # P1-1: Never overwrite upstream-acked STANDBY_HALF_PRICE with speech_active!
+                    if upstream_in_standby[0]:
+                        hb_ev = 'standby_tick'
+                    elif client_muted[0]:
+                        hb_ev = 'silence'
+                    else:
+                        hb_ev = 'speech_active'
                     try:
                         hb = await _run_sync(
                             runtime.gateway.process_heartbeat,
@@ -631,7 +734,8 @@ def register_call_lio_routes(
                     except Exception:
                         stop_event.set()
                         return
-                    rem = int(hb.get('remaining_session_seconds', 0))
+                    # P2-1: Push real total wallet remaining seconds (not clamped to 30:00 single-call cap)
+                    rem = int(hb.get('wallet_total_remaining_seconds', hb.get('remaining_session_seconds', 0)))
                     await _safe_send({'type': 'wallet.balance', 'remaining_seconds': rem})
                     if hb.get('auto_hangup'):
                         end_reason = str(hb.get('end_reason') or 'wallet_exhausted')
@@ -645,16 +749,27 @@ def register_call_lio_routes(
                         stop_event.set()
                         return
 
+            # P0-1: Wrap all 3 background tasks in try/finally with shielded cancel+gather so zero tasks leak!
             tasks = [
                 asyncio.create_task(_client_to_upstream()),
                 asyncio.create_task(_upstream_to_client()),
                 asyncio.create_task(_watchdog()),
             ]
-            done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-            stop_event.set()
-            for task in pending:
-                task.cancel()
-            await asyncio.gather(*pending, *done, return_exceptions=True)
+            try:
+                done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+            finally:
+                stop_event.set()
+                with anyio.CancelScope(shield=True):
+                    for task in tasks:
+                        if not task.done():
+                            task.cancel()
+                    try:
+                        await asyncio.shield(asyncio.gather(*tasks, return_exceptions=True))
+                    except BaseException:
+                        pass
+
+            # P0-1: ALWAYS settle billing & release PG17 single-active lease BEFORE closing client WebSocket!
+            await _shielded_finalize()
 
             close_code = (
                 CALL_LIO_WS_CLOSE_BALANCE_EXHAUSTED
@@ -666,31 +781,7 @@ def register_call_lio_routes(
             except Exception:
                 pass
         finally:
-            if adapter is not None:
-                try:
-                    await adapter.close(end_reason)
-                except Exception:
-                    pass
-            if adapter_lease is not None:
-                runtime.gateway.release_adapter_lease(adapter_lease)
-            if not session_ended:
-                try:
-                    if media_ready_confirmed:
-                        await _run_sync(
-                            runtime.gateway.end_session,
-                            session_id=claims.session_id,
-                            account_id=claims.account_id,
-                            end_reason=end_reason,
-                        )
-                    else:
-                        await _run_sync(
-                            runtime.gateway.abort_unconnected_session,
-                            session_id=claims.session_id,
-                            account_id=claims.account_id,
-                            reason='upstream_error',
-                        )
-                except Exception:
-                    pass
+            await _shielded_finalize()
 
     # -----------------------------------------------------------------------
     # Control-Plane HTTP Session Routes (RT-27: All 4 Offloaded via Threadpool)

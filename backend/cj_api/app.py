@@ -180,6 +180,14 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
                     pass
             return 'free'
 
+        def _is_account_active(acct_id: str) -> bool:
+            if resolved_account_active is None:
+                return True
+            try:
+                return bool(resolved_account_active(acct_id))
+            except Exception:
+                return False
+
         if checker is not None:
             def _jwt_resolver(req: Request):
                 token = _extract_strict_bearer(req)
@@ -193,6 +201,9 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
                 if not getattr(decision, 'allowed', False) or principal is None:
                     return None
                 acct_id = f'local:{principal.issuer}:{principal.subject}'
+                # P1-4: Fail-closed when account is erased/deactivated in account_active_checker
+                if not _is_account_active(acct_id):
+                    return None
                 return acct_id, _resolve_tier(acct_id)
 
             return _jwt_resolver
@@ -206,6 +217,8 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
                 if caller is None or not getattr(caller, 'account_id', None):
                     return None
                 acct_id = str(caller.account_id)
+                if not _is_account_active(acct_id):
+                    return None
                 return acct_id, _resolve_tier(acct_id)
 
             return _wallet_auth_resolver

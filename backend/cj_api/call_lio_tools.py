@@ -1018,6 +1018,12 @@ class CallLioToolBridge:
         allergen_tail = VOICE_ALLERGEN_SAFETY_DECLARATION_I18N[loc] if is_allergen else None
 
         if is_medical:
+            if emerg_number == '999':
+                # P2-3: Filter conflicting mainland `120` notices on Hong Kong / Macau queries for single-number clarity
+                safety_notices = [
+                    n for n in safety_notices
+                    if not (isinstance(n, str) and '120' in n and '999' not in n)
+                ]
             if medical_tail and medical_tail not in safety_notices:
                 safety_notices.append(medical_tail)
             if emerg_number == '120' and OTC_NON_CLINICAL_WARNING_I18N[loc] not in safety_notices:

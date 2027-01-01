@@ -37,6 +37,7 @@ from datetime import date, datetime, timedelta, timezone
 import json
 import os
 import re
+import struct
 import threading
 import time
 import unittest
@@ -76,7 +77,9 @@ from cj_api.call_lio_config import (
 )
 from cj_api.call_lio_gateway import (
     CallLioGateway,
+    CallLioPersistenceRequiredError,
     CallLioUpstreamUnavailableError,
+    CallLioWSTicketError,
     DashScopeRealtimeWSAdapter,
     extract_call_lio_ws_ticket,
 )
@@ -213,6 +216,7 @@ class _StubRealtimeUpstreamAdapter:
         self.resume_requested = 0
         self.tool_outputs: list[tuple[str, str]] = []
         self.context_updates: list[str] = []
+        self.vad_updates: list[str] = []
         self._queue: asyncio.Queue[dict[str, object] | None] = asyncio.Queue()
         for ev in (scripted_events or []):
             self._queue.put_nowait(ev)
@@ -249,6 +253,9 @@ class _StubRealtimeUpstreamAdapter:
 
     async def update_context(self, instructions: str) -> None:
         self.context_updates.append(instructions)
+
+    async def update_vad_mode(self, vad_mode: str) -> None:
+        self.vad_updates.append(vad_mode)
 
     async def send_tool_output(self, call_id: str, output_json: str) -> None:
         self.tool_outputs.append((call_id, output_json))
@@ -963,27 +970,27 @@ class TestRT27AsyncThreadpoolNonBlocking(unittest.TestCase):
         class _SlowBlockingGateway(CallLioGateway):
             def issue_live_ws_ticket(self, **kwargs):
                 observed_threads['ticket'] = threading.get_ident()
-                time.sleep(0.12)
+                time.sleep(0.20)
                 return super().issue_live_ws_ticket(**kwargs)
 
             def start_session(self, **kwargs):
                 observed_threads['start'] = threading.get_ident()
-                time.sleep(0.12)
+                time.sleep(0.20)
                 return super().start_session(**kwargs)
 
             def process_heartbeat(self, **kwargs):
                 observed_threads['heartbeat'] = threading.get_ident()
-                time.sleep(0.12)
+                time.sleep(0.20)
                 return super().process_heartbeat(**kwargs)
 
             def execute_tool_call(self, **kwargs):
                 observed_threads['tool_call'] = threading.get_ident()
-                time.sleep(0.12)
+                time.sleep(0.20)
                 return super().execute_tool_call(**kwargs)
 
             def end_session(self, **kwargs):
                 observed_threads['end'] = threading.get_ident()
-                time.sleep(0.12)
+                time.sleep(0.20)
                 return super().end_session(**kwargs)
 
         acct = 'local:https://auth.g2c.test:async-1'
@@ -1007,6 +1014,8 @@ class TestRT27AsyncThreadpoolNonBlocking(unittest.TestCase):
                 transport = httpx.ASGITransport(app=app)
                 async with httpx.AsyncClient(transport=transport, base_url='http://127.0.0.1:8000') as ac:
                     headers = {'Authorization': 'Bearer tok-async'}
+                    # Warm up ASGI router & threadpool before timing
+                    self.assertEqual((await ac.get('/v1/probe')).status_code, 200)
 
                     async def _assert_non_blocking(coro):
                         t0 = time.perf_counter()
@@ -1018,8 +1027,8 @@ class TestRT27AsyncThreadpoolNonBlocking(unittest.TestCase):
                         res = await req_task
                         total_ms = (time.perf_counter() - t0) * 1000.0
                         self.assertEqual(probe_res.status_code, 200)
-                        # If event loop were blocked by time.sleep(0.12), probe_ms would be >= 100ms!
-                        self.assertLess(probe_ms, 80.0, f'event loop blocked! probe took {probe_ms:.1f}ms (total {total_ms:.1f}ms)')
+                        # If event loop were blocked by time.sleep(0.20), probe_ms would be >= 180ms!
+                        self.assertLess(probe_ms, 100.0, f'event loop blocked! probe took {probe_ms:.1f}ms (total {total_ms:.1f}ms)')
                         return res
 
                     # 1. POST /v1/voice/call-lio/ticket
@@ -1064,6 +1073,499 @@ class TestRT27AsyncThreadpoolNonBlocking(unittest.TestCase):
                 loop_thread_id,
                 f'route {route_name} executed on asyncio event loop thread!',
             )
+
+
+# ---------------------------------------------------------------------------
+# 7. PR #3809 Red-Team R1 Adversarial Regression Suite (2 P0 + 5 P1 + 5 P2)
+# ---------------------------------------------------------------------------
+
+
+def _build_server_ws_frame(*, fin: bool, opcode: int, payload: bytes) -> bytes:
+    """Build an unmasked server-to-client RFC 6455 frame for testing DashScopeRealtimeWSAdapter."""
+    b0 = (0x80 if fin else 0x00) | (opcode & 0x0F)
+    length = len(payload)
+    if length < 126:
+        return bytes([b0, length]) + payload
+    if length < 65_536:
+        return bytes([b0, 126]) + struct.pack('!H', length) + payload
+    return bytes([b0, 127]) + struct.pack('!Q', length) + payload
+
+
+class TestPR3809RedTeamR1AdversarialFixes(unittest.TestCase):
+    # --- P0-1: Shielded WS teardown & settle-before-close (zero billing escape, zero 409 lock, zero task leak) ---
+
+    def test_p0_1_ws_disconnect_and_cancelled_error_settles_billing_releases_lease_and_allows_immediate_redial(self) -> None:
+        acct = 'local:https://auth.g2c.test:p01-user'
+        checker = _FakeJWTAdmissionChecker({'tok-p01': ('https://auth.g2c.test', 'p01-user')})
+        wallet = _seed_wallet(acct, free_sec=0, pass_sec=0, topup_sec=7_200)
+        mono = [2_000.0]
+        env = {SWITCH_CALL_LIO_ENABLED: 'on'}
+        adapters: list[_StubRealtimeUpstreamAdapter] = []
+
+        def _factory(**kw):
+            ad = _StubRealtimeUpstreamAdapter(model=kw['model'], region=kw['region'])
+            adapters.append(ad)
+            return ad
+
+        gw = CallLioGateway(
+            budget_guard=_make_budget(mono_fn=lambda: mono[0]),
+            wallet_port=wallet,
+            mono_clock=lambda: mono[0],
+            env=env,
+            production_mode=True,
+            realtime_adapter_factory=_factory,
+        )
+        svc = CallLioRuntimeService(gateway=gw, env=env, ws_watchdog_interval_seconds=10.0)
+
+        with patch.dict(os.environ, {'CJ_ENV': 'local'}, clear=False):
+            app = create_app(_v4_turns_auth_checker=checker, _call_lio_service=svc)
+            client = TestClient(app)
+
+            # 1) Issue ticket & connect WS -> verify P2-1 real 7200s total wallet remaining on media.ready!
+            r1 = client.post(CALL_LIO_TICKET_PATH, headers={'Authorization': 'Bearer tok-p01'}, json={'lang': 'en'})
+            self.assertEqual(r1.status_code, 200)
+            sid1 = r1.json()['session_id']
+            t1 = r1.json()['ticket']
+
+            with client.websocket_connect(
+                CALL_LIO_WS_LIVE_PATH,
+                subprotocols=[CALL_LIO_WS_SUBPROTOCOL, f'ticket.{t1}'],
+            ) as ws:
+                ev = ws.receive_json()
+                self.assertEqual(ev['type'], 'media.ready')
+                self.assertEqual(ev['remaining_seconds'], 7_200)
+                # Advance 15s of live call, then abruptly close WS without sending session.close!
+                mono[0] += 15.0
+
+            # Immediately after WS exits: MUST have billed 15s (zero 0s escape!) AND released single-active lease!
+            self.assertTrue(adapters[0].closed)
+            self.assertEqual(wallet.get_wallet(acct).total_seconds_remaining, 7_185)
+            sess1 = wallet.get_session(acct, sid1)
+            assert sess1 is not None
+            self.assertEqual(sess1.status, 'settled')
+
+            # Immediate redial MUST return 200 (NEVER 409 lockout!)
+            r2 = client.post(CALL_LIO_TICKET_PATH, headers={'Authorization': 'Bearer tok-p01'}, json={'lang': 'en'})
+            self.assertEqual(r2.status_code, 200)
+            t2 = r2.json()['ticket']
+            sid2 = r2.json()['session_id']
+
+            # 2) Simulate direct asyncio.CancelledError mid-call via ASGI websocket invocation!
+            async def _run_cancelled_asgi() -> None:
+                route = next(r for r in app.routes if getattr(r, 'path', None) == CALL_LIO_WS_LIVE_PATH)
+                ready_sent = asyncio.Event()
+                recv_gate = asyncio.Event()
+
+                first_recv = [True]
+
+                async def _receive():
+                    if first_recv[0]:
+                        first_recv[0] = False
+                        return {'type': 'websocket.connect'}
+                    await recv_gate.wait()
+                    return {'type': 'websocket.disconnect', 'code': 1006}
+
+                sent_frames: list[dict[str, object]] = []
+
+                async def _send(msg):
+                    sent_frames.append(msg)
+                    if msg.get('type') == 'websocket.send' and '"media.ready"' in str(msg.get('text', '')):
+                        ready_sent.set()
+
+                scope = {
+                    'type': 'websocket',
+                    'asgi': {'version': '3.0'},
+                    'path': CALL_LIO_WS_LIVE_PATH,
+                    'raw_path': CALL_LIO_WS_LIVE_PATH.encode('ascii'),
+                    'query_string': b'',
+                    # P2-5: Also verify multi-line Sec-WebSocket-Protocol headers!
+                    'headers': [
+                        (b'sec-websocket-protocol', CALL_LIO_WS_SUBPROTOCOL.encode('ascii')),
+                        (b'sec-websocket-protocol', f'ticket.{t2}'.encode('ascii')),
+                    ],
+                    'subprotocols': [CALL_LIO_WS_SUBPROTOCOL, f'ticket.{t2}'],
+                }
+                task = asyncio.create_task(route.app(scope, _receive, _send))
+                await asyncio.wait_for(ready_sent.wait(), timeout=2.0)
+                mono[0] += 12.0
+                task.cancel()
+                try:
+                    await task
+                except asyncio.CancelledError:
+                    pass
+
+            asyncio.run(_run_cancelled_asgi())
+            # Even after forced CancelledError: MUST have settled 12s, closed adapter, and freed single-active lease!
+            self.assertTrue(adapters[1].closed)
+            self.assertEqual(wallet.get_wallet(acct).total_seconds_remaining, 7_173)
+            sess2 = wallet.get_session(acct, sid2)
+            assert sess2 is not None
+            self.assertEqual(sess2.status, 'settled')
+
+            # Immediate 3rd redial MUST still succeed with 200!
+            r3 = client.post(CALL_LIO_TICKET_PATH, headers={'Authorization': 'Bearer tok-p01'}, json={'lang': 'en'})
+            self.assertEqual(r3.status_code, 200)
+
+    # --- P0-2: DashScopeRealtimeWSAdapter RFC 6455 fragmentation, 4 MiB cap & write lock ---
+
+    def test_p0_2_dashscope_ws_fragmentation_reassembly_size_cap_and_write_lock(self) -> None:
+        async def _run() -> None:
+            # 1) Fragmented JSON message (FIN=0, opcode=0x1) + interleaved Ping (0x9) + Continuation (FIN=1, opcode=0x0)
+            adapter = DashScopeRealtimeWSAdapter(api_key='sk-test-p02', max_message_bytes=4096)
+            reader = asyncio.StreamReader()
+            written_chunks: list[bytes] = []
+            active_drains = [0]
+            max_concurrent_drains = [0]
+
+            class _FakeWriter:
+                def write(self, data: bytes) -> None:
+                    written_chunks.append(bytes(data))
+
+                async def drain(self) -> None:
+                    active_drains[0] += 1
+                    max_concurrent_drains[0] = max(max_concurrent_drains[0], active_drains[0])
+                    await asyncio.sleep(0.01)
+                    active_drains[0] -= 1
+
+                def close(self) -> None:
+                    pass
+
+                async def wait_closed(self) -> None:
+                    pass
+
+            adapter._reader = reader
+            adapter._writer = _FakeWriter()  # type: ignore[assignment]
+
+            full_json = json.dumps({'type': 'response.audio_transcript.done', 'transcript': 'Fragmented hello Beijing!'}).encode('utf-8')
+            mid = len(full_json) // 2
+            reader.feed_data(_build_server_ws_frame(fin=False, opcode=0x1, payload=full_json[:mid]))
+            reader.feed_data(_build_server_ws_frame(fin=True, opcode=0x9, payload=b'ping1'))
+            reader.feed_data(_build_server_ws_frame(fin=True, opcode=0x0, payload=full_json[mid:]))
+
+            ev = await adapter.receive_event()
+            self.assertIsNotNone(ev)
+            assert ev is not None
+            self.assertEqual(ev['type'], 'caption')
+            self.assertEqual(ev['text'], 'Fragmented hello Beijing!')
+            # Interleaved Ping MUST have triggered a Pong frame (opcode 0xA)
+            self.assertTrue(any((chunk[0] & 0x0F) == 0xA for chunk in written_chunks))
+
+            # 2) Concurrent _send_ws_frame writes MUST be serialized by asyncio.Lock (never >1 concurrent drain)
+            await asyncio.gather(
+                adapter.send_audio_pcm16('AAAA'),
+                adapter.send_audio_pcm16('BBBB'),
+                adapter.send_audio_pcm16('CCCC'),
+            )
+            self.assertEqual(max_concurrent_drains[0], 1)
+
+            # 3) Single frame > max_message_bytes MUST raise CallLioUpstreamUnavailableError and close socket!
+            adapter_cap = DashScopeRealtimeWSAdapter(api_key='sk-test-p02-cap', max_message_bytes=1024)
+            reader_cap = asyncio.StreamReader()
+            adapter_cap._reader = reader_cap
+            adapter_cap._writer = _FakeWriter()  # type: ignore[assignment]
+            reader_cap.feed_data(_build_server_ws_frame(fin=True, opcode=0x1, payload=b'A' * 2048))
+            with self.assertRaises(CallLioUpstreamUnavailableError) as ctx_err:
+                await adapter_cap.receive_event()
+            self.assertEqual(ctx_err.exception.code, 'upstream_frame_too_large')
+            self.assertTrue(adapter_cap._closed)
+
+            # 4) Fragmented reassembled message > max_message_bytes MUST also fail closed!
+            adapter_frag_cap = DashScopeRealtimeWSAdapter(api_key='sk-test-p02-fcap', max_message_bytes=1024)
+            reader_fcap = asyncio.StreamReader()
+            adapter_frag_cap._reader = reader_fcap
+            adapter_frag_cap._writer = _FakeWriter()  # type: ignore[assignment]
+            reader_fcap.feed_data(_build_server_ws_frame(fin=False, opcode=0x1, payload=b'X' * 700))
+            reader_fcap.feed_data(_build_server_ws_frame(fin=True, opcode=0x0, payload=b'Y' * 700))
+            with self.assertRaises(CallLioUpstreamUnavailableError) as ctx_ferr:
+                await adapter_frag_cap.receive_event()
+            self.assertEqual(ctx_ferr.exception.code, 'upstream_message_too_large')
+            self.assertTrue(adapter_frag_cap._closed)
+
+        asyncio.run(_run())
+
+    # --- P1-1: RT-29 WS Half-Rate Standby Billing Across Multiple Watchdog Cycles ---
+
+    def test_p1_1_ws_upstream_paused_ack_bills_half_rate_across_20s_watchdog_cycles(self) -> None:
+        acct = 'local:https://auth.g2c.test:p11-standby'
+        checker = _FakeJWTAdmissionChecker({'tok-p11': ('https://auth.g2c.test', 'p11-standby')})
+        wallet = _seed_wallet(acct, free_sec=0, pass_sec=1_200, topup_sec=0)
+        mono = [5_000.0]
+        env = {SWITCH_CALL_LIO_ENABLED: 'on'}
+        adapter = _StubRealtimeUpstreamAdapter()
+        gw = CallLioGateway(
+            budget_guard=_make_budget(mono_fn=lambda: mono[0]),
+            wallet_port=wallet,
+            mono_clock=lambda: mono[0],
+            env=env,
+            production_mode=True,
+            realtime_adapter_factory=lambda **kw: adapter,
+        )
+        svc = CallLioRuntimeService(gateway=gw, env=env, ws_watchdog_interval_seconds=0.05)
+
+        with patch.dict(os.environ, {'CJ_ENV': 'local'}, clear=False):
+            app = create_app(_v4_turns_auth_checker=checker, _call_lio_service=svc)
+            client = TestClient(app)
+
+            r_tkt = client.post(CALL_LIO_TICKET_PATH, headers={'Authorization': 'Bearer tok-p11'}, json={'lang': 'en'})
+            self.assertEqual(r_tkt.status_code, 200)
+            sid = r_tkt.json()['session_id']
+            tkt = r_tkt.json()['ticket']
+
+            with client.websocket_connect(
+                CALL_LIO_WS_LIVE_PATH,
+                subprotocols=[CALL_LIO_WS_SUBPROTOCOL, f'ticket.{tkt}'],
+            ) as ws:
+                ev_ready = ws.receive_json()
+                self.assertEqual(ev_ready['type'], 'media.ready')
+
+                # Upstream confirms session.paused ACK -> MUST immediately enter STANDBY_HALF_PRICE @ 0.5x!
+                adapter.push_event({'type': 'session.paused', 'half_rate': True, 'upstream_acked': True})
+                paused_ev = None
+                for _ in range(6):
+                    ev = ws.receive_json()
+                    if ev.get('type') == 'session.paused':
+                        paused_ev = ev
+                        break
+                self.assertIsNotNone(paused_ev)
+                assert paused_ev is not None
+                self.assertEqual(paused_ev['billing_rate_multiplier'], 0.5)
+
+                # Advance 20s across 4 watchdog ticks (5s each) while paused!
+                for _ in range(4):
+                    mono[0] += 5.0
+                    # Wait for watchdog wallet.balance frame
+                    for _ in range(6):
+                        ev = ws.receive_json()
+                        if ev.get('type') == 'wallet.balance':
+                            break
+
+                self.assertEqual(gw._sessions[sid].state, 'STANDBY_HALF_PRICE')
+                self.assertTrue(gw._sessions[sid].upstream_paused_acked)
+                ws.send_json({'type': 'session.close', 'reason': 'user_hangup'})
+
+            # 20s in upstream-acked standby MUST debit strictly 10s (0.5x), NOT 20s!
+            sess_rec = wallet.get_session(acct, sid)
+            assert sess_rec is not None
+            self.assertEqual(sess_rec.active_seconds, 0)
+            self.assertEqual(sess_rec.standby_seconds, 20)
+            self.assertEqual(wallet.get_wallet(acct).total_seconds_remaining, 1_190)
+
+    # --- P1-2 & P1-5: WS session.config, trip_draft.discard & End-Reason Fidelity ---
+
+    def test_p1_2_and_p1_5_ws_session_config_trip_draft_discard_and_end_reason_fidelity(self) -> None:
+        acct = 'local:https://auth.g2c.test:p12-cfg'
+        checker = _FakeJWTAdmissionChecker({'tok-p12': ('https://auth.g2c.test', 'p12-cfg')})
+        wallet = _seed_wallet(acct, free_sec=0, pass_sec=1_200, topup_sec=0)
+        mono = [6_000.0]
+        env = {SWITCH_CALL_LIO_ENABLED: 'on'}
+        adapters: list[_StubRealtimeUpstreamAdapter] = []
+
+        def _factory(**kw):
+            ad = _StubRealtimeUpstreamAdapter(model=kw['model'], region=kw['region'])
+            adapters.append(ad)
+            return ad
+
+        gw = CallLioGateway(
+            budget_guard=_make_budget(mono_fn=lambda: mono[0]),
+            wallet_port=wallet,
+            mono_clock=lambda: mono[0],
+            env=env,
+            production_mode=True,
+            realtime_adapter_factory=_factory,
+        )
+        svc = CallLioRuntimeService(gateway=gw, env=env, ws_watchdog_interval_seconds=10.0)
+
+        with patch.dict(os.environ, {'CJ_ENV': 'local'}, clear=False):
+            app = create_app(_v4_turns_auth_checker=checker, _call_lio_service=svc)
+            client = TestClient(app)
+
+            # Call 1: session.config + trip_draft.discard + iOS silence_60s_auto_hangup
+            r1 = client.post(CALL_LIO_TICKET_PATH, headers={'Authorization': 'Bearer tok-p12'}, json={'lang': 'en'})
+            self.assertEqual(r1.status_code, 200)
+            sid1 = r1.json()['session_id']
+            t1 = r1.json()['ticket']
+
+            with client.websocket_connect(
+                CALL_LIO_WS_LIVE_PATH,
+                subprotocols=[CALL_LIO_WS_SUBPROTOCOL, f'ticket.{t1}'],
+            ) as ws:
+                self.assertEqual(ws.receive_json()['type'], 'media.ready')
+
+                # Trigger propose_trip_draft via upstream tool.call
+                adapters[0].push_event({
+                    'type': 'tool.call',
+                    'call_id': 'tc_draft',
+                    'tool_name': 'propose_trip_draft',
+                    'arguments': {'action': 'add_stop', 'day_index': 2, 'title': 'Jingshan Sunset'},
+                })
+                draft_id = ''
+                for _ in range(6):
+                    ev = ws.receive_json()
+                    if ev.get('type') == 'tool.result':
+                        draft_id = str(ev['visual_blocks'][0]['draft_id'])
+                        break
+                self.assertTrue(draft_id.startswith('draft_'))
+
+                # Send session.config -> push_to_talk & semantic_vad
+                ws.send_json({'type': 'session.config', 'vad_mode': 'push_to_talk'})
+                cfg1 = ws.receive_json()
+                self.assertEqual(cfg1, {'type': 'session.configured', 'vad_mode': 'push_to_talk'})
+                ws.send_json({'type': 'session.config', 'vad_mode': 'semantic_vad'})
+                cfg2 = ws.receive_json()
+                self.assertEqual(cfg2, {'type': 'session.configured', 'vad_mode': 'semantic_vad'})
+
+                # Discard the trip draft -> must be removed from summary card!
+                ws.send_json({'type': 'trip_draft.discard', 'draft_id': draft_id})
+                # Close with iOS silence_60s_auto_hangup
+                ws.send_json({'type': 'session.close', 'reason': 'silence_60s_auto_hangup'})
+
+            self.assertEqual(adapters[0].vad_updates, ['push_to_talk', 'semantic_vad'])
+            self.assertEqual(gw._sessions[sid1].pending_trip_drafts, [])
+            self.assertEqual(gw._sessions[sid1].summary_card['pending_trip_drafts'], [])  # type: ignore[index]
+            self.assertEqual(gw._sessions[sid1].end_reason, 'silence_60s_auto_hangup')
+            rec1 = wallet.get_session(acct, sid1)
+            assert rec1 is not None
+            self.assertEqual(rec1.end_reason, 'silence_timeout_60s')
+
+            # Call 2: upstream session.error -> MUST preserve 'upstream_error' (NOT overwrite as 'user_hangup'!)
+            r2 = client.post(CALL_LIO_TICKET_PATH, headers={'Authorization': 'Bearer tok-p12'}, json={'lang': 'en'})
+            self.assertEqual(r2.status_code, 200)
+            sid2 = r2.json()['session_id']
+            t2 = r2.json()['ticket']
+
+            with client.websocket_connect(
+                CALL_LIO_WS_LIVE_PATH,
+                subprotocols=[CALL_LIO_WS_SUBPROTOCOL, f'ticket.{t2}'],
+            ) as ws:
+                self.assertEqual(ws.receive_json()['type'], 'media.ready')
+                adapters[1].push_event({'type': 'session.error', 'code': 'upstream_dropped', 'message': 'boom'})
+                err_ev = ws.receive_json()
+                self.assertEqual(err_ev['type'], 'session.error')
+
+            self.assertEqual(gw._sessions[sid2].end_reason, 'upstream_error')
+            rec2 = wallet.get_session(acct, sid2)
+            assert rec2 is not None
+            self.assertEqual(rec2.end_reason, 'upstream_error')
+
+    # --- P1-3 & P1-4: Cross-Worker Stateless Ticket + Single-Use Replay + Account Active Gate ---
+
+    def test_p1_3_and_p1_4_multi_worker_ticket_consumption_replay_and_inactive_account_rejection(self) -> None:
+        acct = 'local:https://auth.g2c.test:multi-worker-1'
+        shared_wallet = _seed_wallet(acct, free_sec=0, pass_sec=1_200, topup_sec=0)
+        shared_secret = b'0123456789abcdef0123456789abcdef'
+        mono = [8_000.0]
+        env = {SWITCH_CALL_LIO_ENABLED: 'on'}
+
+        # Two completely independent CallLioGateway worker instances sharing only wallet + ws_ticket_secret!
+        worker_a = CallLioGateway(
+            budget_guard=_make_budget(mono_fn=lambda: mono[0]),
+            wallet_port=shared_wallet,
+            mono_clock=lambda: mono[0],
+            env=env,
+            production_mode=True,
+            ws_ticket_secret=shared_secret,
+            realtime_adapter_factory=lambda **kw: _StubRealtimeUpstreamAdapter(),
+        )
+        worker_b = CallLioGateway(
+            budget_guard=_make_budget(mono_fn=lambda: mono[0]),
+            wallet_port=shared_wallet,
+            mono_clock=lambda: mono[0],
+            env=env,
+            production_mode=True,
+            ws_ticket_secret=shared_secret,
+            realtime_adapter_factory=lambda **kw: _StubRealtimeUpstreamAdapter(),
+        )
+
+        # Worker A issues WS ticket
+        tkt_res = worker_a.issue_live_ws_ticket(
+            account_id=acct,
+            locale='zh',
+            tier='paid',
+            ws_url='wss://api.go2china.space/api-ws/v1/live',
+        )
+        self.assertTrue(tkt_res['ok'])
+        ticket_str = str(tkt_res['ticket'])
+        self.assertTrue(is_valid_ws_subprotocol_token(ticket_str))
+
+        # Worker B (different process memory!) verifies & atomically consumes the ticket ONCE -> PASS!
+        claims_b = worker_b.verify_and_consume_ws_ticket(ticket_str)
+        self.assertEqual(claims_b.session_id, tkt_res['session_id'])
+        self.assertEqual(claims_b.account_id, acct)
+
+        # Replay on Worker A OR Worker B MUST fail closed with CallLioWSTicketError!
+        with self.assertRaises(CallLioWSTicketError):
+            worker_a.verify_and_consume_ws_ticket(ticket_str)
+        with self.assertRaises(CallLioWSTicketError):
+            worker_b.verify_and_consume_ws_ticket(ticket_str)
+
+        # P2-4: Unconnected AWAITING_MEDIA WS session reaps at ticket TTL (60s), NOT 90s!
+        mono[0] += 61.0
+        reaped = worker_b.reap_zombie_sessions(account_id=acct)
+        self.assertEqual(reaped, [tkt_res['session_id']])
+
+        # P1-3: CJ_API_PROCESSES > 1 without shared ws_ticket_secret MUST fail closed!
+        class _PersistentWalletProxy(InMemoryVoiceWalletService):
+            is_persistent = True
+
+        pw = _PersistentWalletProxy()
+        gw_no_secret = CallLioGateway(
+            budget_guard=_make_budget(),
+            wallet_port=pw,
+            env={SWITCH_CALL_LIO_ENABLED: 'on', 'CJ_API_PROCESSES': '2'},
+            production_mode=True,
+            realtime_adapter_factory=lambda **kw: _StubRealtimeUpstreamAdapter(),
+        )
+        gw_no_secret.budget._voice_seconds_store.is_persistent = True  # type: ignore[misc]
+        with self.assertRaises(CallLioPersistenceRequiredError):
+            gw_no_secret.issue_live_ws_ticket(
+                account_id=acct,
+                locale='en',
+                tier='paid',
+                ws_url='wss://api.go2china.space/api-ws/v1/live',
+            )
+
+        # P1-4: Main app.py with resolved_account_active=False MUST reject erased/deactivated account (401)!
+        checker = _FakeJWTAdmissionChecker({'tok-erased': ('https://auth.g2c.test', 'erased-user')})
+        with patch.dict(os.environ, {'CJ_ENV': 'local', SWITCH_CALL_LIO_ENABLED: 'on'}, clear=False):
+            app = create_app(
+                _v4_turns_auth_checker=checker,
+                _v4_turns_account_active_checker=lambda account_id: False,
+                _call_lio_service=CallLioRuntimeService(gateway=worker_a, env=env),
+            )
+            client = TestClient(app)
+            r_erased = client.post(
+                CALL_LIO_TICKET_PATH,
+                headers={'Authorization': 'Bearer tok-erased'},
+                json={'lang': 'en'},
+            )
+            self.assertEqual(r_erased.status_code, 401)
+
+    # --- P2-2 & P2-3: Pinned Safety First + HK/Macau Clean 999 Without 120 Conflict ---
+
+    def test_p2_2_pinned_safety_comes_first_and_p2_3_hk_pharmacy_has_only_999(self) -> None:
+        comp = RollingCallContextCompressor(locale='en', max_total_chars=480)
+        for i in range(8):
+            comp.pin_destination(f'VeryLongDestinationCityNameNumber{i}')
+            comp.pin_itinerary_entity(f'VeryLongItineraryLandmarkMuseumNameNumber{i}')
+        comp.pin_allergen('peanut')
+        comp.pin_medical_safety('non_clinical_boundary(emergency:999)', emergency_number='999')
+        ctx = comp.render_context()
+        # Even under tight max_total_chars, medical safety & allergen pins MUST appear FIRST and survive intact!
+        self.assertIn('999', ctx.rendered_text)
+        self.assertIn('peanut', ctx.rendered_text)
+        self.assertLess(ctx.rendered_text.index('Pinned medical safety'), ctx.rendered_text.index('Pinned destinations'))
+
+        # P2-3: Hong Kong pharmacy query MUST contain 999 and ZERO conflicting mainland 120 notices!
+        bridge = CallLioToolBridge(today_fn=lambda: date(2027, 2, 6))
+        res_hk = bridge.dispatch(
+            tool_name='search_kb_4676',
+            arguments={'query': 'pharmacy cold medicine fever', 'city': 'hongkong', 'as_of': '2027-02-06'},
+            locale='en',
+        )
+        self.assertIn('999', res_hk.spoken_summary)
+        self.assertNotIn('120', res_hk.spoken_summary)
+        self.assertTrue(any('999' in n for n in res_hk.safety_notices))
+        self.assertFalse(any('120' in n for n in res_hk.safety_notices))
 
 
 if __name__ == '__main__':

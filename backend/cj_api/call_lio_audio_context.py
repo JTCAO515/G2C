@@ -788,18 +788,19 @@ class RollingCallContextCompressor:
             self._trim_summary_snippets()
 
     def _render_pinned_block(self) -> str:
+        # P2-2: Safety constraints MUST come FIRST so any tail truncation never clips medical/allergen guardrails!
         lines: list[str] = []
-        if self.pinned.confirmed_destinations:
-            lines.append('Pinned destinations: ' + ', '.join(self.pinned.confirmed_destinations))
-        if self.pinned.itinerary_entities:
-            lines.append('Pinned itinerary entities: ' + ', '.join(self.pinned.itinerary_entities))
-        if self.pinned.allergen_constraints:
-            lines.append('Pinned allergen constraints (NEVER drop): ' + ', '.join(self.pinned.allergen_constraints))
         if self.pinned.medical_safety_constraints:
             lines.append(
                 f'Pinned medical safety (emergency={self.pinned.emergency_number}, NEVER drop): '
                 + '; '.join(self.pinned.medical_safety_constraints)
             )
+        if self.pinned.allergen_constraints:
+            lines.append('Pinned allergen constraints (NEVER drop): ' + ', '.join(self.pinned.allergen_constraints))
+        if self.pinned.confirmed_destinations:
+            lines.append('Pinned destinations: ' + ', '.join(self.pinned.confirmed_destinations))
+        if self.pinned.itinerary_entities:
+            lines.append('Pinned itinerary entities: ' + ', '.join(self.pinned.itinerary_entities))
         return '\n'.join(lines)
 
     def render_context(self) -> CompressedCallContext:

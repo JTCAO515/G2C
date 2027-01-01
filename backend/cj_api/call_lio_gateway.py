@@ -162,6 +162,7 @@ CallLioHeartbeatEvent = Literal[
     'media_ready',
     'speech_active',
     'silence',
+    'standby_tick',
     'reconnect_start',
     'reconnect_end',
     'upstream_session_paused',
@@ -172,6 +173,7 @@ SUPPORTED_HEARTBEAT_EVENTS: frozenset[str] = frozenset((
     'media_ready',
     'speech_active',
     'silence',
+    'standby_tick',
     'reconnect_start',
     'reconnect_end',
     'upstream_session_paused',
@@ -180,10 +182,30 @@ SUPPORTED_HEARTBEAT_EVENTS: frozenset[str] = frozenset((
 ALLOWED_CLIENT_END_REASONS: frozenset[str] = frozenset((
     'user_hangup',
     'client_auto_hangup_60s',
+    'silence_60s_auto_hangup',
+    'balance_exhausted',
     'audio_guide_resume',
     'sos_switch',
     'network_lost',
+    'network_dropped',
     'client_aborted',
+    'error',
+))
+ALLOWED_SERVER_END_REASONS: frozenset[str] = ALLOWED_CLIENT_END_REASONS | frozenset((
+    'inactivity_60s_auto_hangup',
+    'silence_timeout_60s',
+    'trial_cap_120s',
+    'wallet_exhausted',
+    'wallet_or_call_limit_reached',
+    'budget_cap',
+    'session_micro_usd_cap',
+    'global_budget_tripped',
+    'upstream_error',
+    'network_disconnect',
+    'server_shutdown',
+    'zombie_heartbeat_timeout',
+    'heartbeat_timeout',
+    'wall_clock_limit_reached',
 ))
 
 _STANDBY_DEC = Decimal(str(int(CALL_LIO_STANDBY_SILENCE_SECONDS)))
@@ -456,6 +478,10 @@ class CallLioSession:
     push_to_talk_hint_emitted: bool = False
     micro_usd_cost: int = 0
     wallet_seconds_charged_to_budget: int = 0
+    wallet_initial_remaining_seconds: int | None = None
+    awaiting_media_timeout_seconds: float | None = None
+    ws_ticket_jti: str | None = None
+    ws_ticket_consumed: bool = False
     unbilled_overrun_seconds: int = 0
     platform_reconciliation_micro_usd: int = 0
     end_reason: str | None = None
@@ -543,6 +569,23 @@ class CallLioSession:
             'push_to_talk_hint_emitted': self.push_to_talk_hint_emitted,
             'micro_usd_cost': self.micro_usd_cost,
             'wallet_seconds_charged_to_budget': self.wallet_seconds_charged_to_budget,
+            'wallet_initial_remaining_seconds': (
+                self.wallet_initial_remaining_seconds
+                if self.wallet_initial_remaining_seconds is not None
+                else self.max_session_seconds
+            ),
+            'awaiting_media_timeout_seconds': self.awaiting_media_timeout_seconds,
+            'ws_ticket_jti': self.ws_ticket_jti,
+            'ws_ticket_consumed': self.ws_ticket_consumed,
+            'audio_guide_ids': (
+                {
+                    'tour_id': self.audio_guide_context.tour_id,
+                    'waypoint_id': self.audio_guide_context.waypoint_id,
+                    'place_id': self.audio_guide_context.place_id,
+                }
+                if self.audio_guide_context is not None
+                else None
+            ),
             'unbilled_overrun_seconds': self.unbilled_overrun_seconds,
             'platform_reconciliation_micro_usd': self.platform_reconciliation_micro_usd,
         }
@@ -675,7 +718,13 @@ def extract_call_lio_ws_ticket(subprotocols: Sequence[str]) -> tuple[str | None,
 
 
 class CallLioWSTicketService:
-    """HMAC-SHA256 signed single-use WS ticket issuer strictly satisfying RFC 6455 HTTP `token` charset."""
+    """Stateless HMAC-SHA256 signed WS ticket issuer strictly satisfying RFC 6455 HTTP ``token`` charset (P1-3).
+
+    Wire format: ``clt2.<base64url_no_pad_json>.<hmac_sha256_hex32>`` (strictly ``[A-Za-z0-9._-]``).
+    Cross-worker single-use replay protection is enforced atomically in durable session storage via
+    ``CallLioGateway.verify_and_consume_ws_ticket``; local ``verify_and_consume`` also enforces
+    in-process single-use replay prevention for standalone unit tests.
+    """
 
     _PREFIX = 'clt2.'
 
@@ -685,11 +734,16 @@ class CallLioWSTicketService:
         secret: bytes | None = None,
         utc_clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
     ) -> None:
-        self._secret = secret if (secret is not None and len(secret) >= 16) else secrets.token_bytes(32)
+        self._has_shared_secret = secret is not None and len(secret) >= 16
+        self._secret = secret if self._has_shared_secret else secrets.token_bytes(32)
         self._utc = utc_clock
         self._lock = threading.Lock()
         self._pending: dict[str, CallLioWSTicketClaims] = {}
         self._consumed: set[str] = set()
+
+    @property
+    def has_shared_secret(self) -> bool:
+        return self._has_shared_secret
 
     @classmethod
     def from_env(
@@ -714,9 +768,8 @@ class CallLioWSTicketService:
                 secret_bytes = None
         return cls(secret=secret_bytes, utc_clock=utc_clock)
 
-    def _sign(self, jti: str, session_id: str, exp_epoch: int) -> str:
-        msg = f'{jti}.{session_id}.{exp_epoch}'.encode('ascii')
-        return hmac.new(self._secret, msg, hashlib.sha256).hexdigest()[:32]
+    def _sign_payload(self, payload_b64: str) -> str:
+        return hmac.new(self._secret, payload_b64.encode('ascii'), hashlib.sha256).hexdigest()[:32]
 
     def _prune_expired_locked(self, now_utc: datetime) -> None:
         expired = [k for k, v in self._pending.items() if now_utc >= v.expires_at_utc]
@@ -744,8 +797,24 @@ class CallLioWSTicketService:
         expires_at = now_utc + timedelta(seconds=effective_ttl)
         jti = secrets.token_hex(12)
         exp_epoch = int(expires_at.timestamp())
-        sig = self._sign(jti, session_id, exp_epoch)
-        ticket = f'{self._PREFIX}{jti}.{exp_epoch}.{sig}'
+        iat_epoch = int(now_utc.timestamp())
+        payload_obj = {
+            'jti': jti,
+            'sid': session_id,
+            'aid': account_id,
+            'loc': locale,
+            'vad': vad_mode,
+            'reg': region,
+            'preg': provider_region,
+            'mod': model,
+            'rem': max(0, int(remaining_seconds)),
+            'iat': iat_epoch,
+            'exp': exp_epoch,
+        }
+        payload_raw = json.dumps(payload_obj, separators=(',', ':'), sort_keys=True).encode('utf-8')
+        payload_b64 = base64.urlsafe_b64encode(payload_raw).rstrip(b'=').decode('ascii')
+        sig = self._sign_payload(payload_b64)
+        ticket = f'{self._PREFIX}{payload_b64}.{sig}'
         if not is_valid_ws_subprotocol_token(ticket):
             raise CallLioComplianceError('minted_ws_ticket_violates_rfc6455_token')
         claims = CallLioWSTicketClaims(
@@ -767,34 +836,77 @@ class CallLioWSTicketService:
             self._pending[jti] = claims
         return ticket, claims
 
-    def verify_and_consume(self, ticket: str) -> CallLioWSTicketClaims:
+    def verify_stateless(self, ticket: str) -> CallLioWSTicketClaims:
+        """Verify HMAC signature and expiry WITHOUT requiring process-local pending state (cross-worker safe)."""
         if type(ticket) is not str or not ticket.startswith(self._PREFIX) or not is_valid_ws_subprotocol_token(ticket):
             raise CallLioWSTicketError('invalid_ws_ticket_format')
         body = ticket[len(self._PREFIX):]
         parts = body.split('.')
-        if len(parts) != 3:
+        if len(parts) != 2:
             raise CallLioWSTicketError('invalid_ws_ticket_parts')
-        jti, exp_raw, sig = parts
+        payload_b64, sig = parts
+        expected_sig = self._sign_payload(payload_b64)
+        if not hmac.compare_digest(sig, expected_sig):
+            raise CallLioWSTicketError('ws_ticket_bad_signature')
+        pad = '=' * ((4 - (len(payload_b64) % 4)) % 4)
         try:
-            exp_epoch = int(exp_raw)
-        except ValueError as exc:
-            raise CallLioWSTicketError('invalid_ws_ticket_expiry') from exc
+            decoded = base64.urlsafe_b64decode(payload_b64 + pad)
+            obj = json.loads(decoded.decode('utf-8'))
+        except Exception as exc:
+            raise CallLioWSTicketError('invalid_ws_ticket_payload') from exc
+        if not isinstance(obj, dict):
+            raise CallLioWSTicketError('invalid_ws_ticket_payload')
+        try:
+            jti = str(obj['jti'])
+            session_id = str(obj['sid'])
+            account_id = str(obj['aid'])
+            locale = normalize_voice_lens_locale(str(obj['loc']))
+            vad_mode = normalize_call_lio_vad_mode(str(obj['vad']))
+            region = resolve_call_lio_dashscope_region(explicit_region=str(obj['reg']))
+            provider_region = str(obj['preg'])
+            model = resolve_call_lio_realtime_model(explicit_model=str(obj['mod']))
+            rem_sec = max(0, int(obj['rem']))
+            iat_epoch = int(obj['iat'])
+            exp_epoch = int(obj['exp'])
+        except Exception as exc:
+            raise CallLioWSTicketError('invalid_ws_ticket_claims') from exc
+        now_utc = self._utc()
+        expires_at = datetime.fromtimestamp(exp_epoch, tz=timezone.utc)
+        issued_at = datetime.fromtimestamp(iat_epoch, tz=timezone.utc)
+        if now_utc >= expires_at or int(now_utc.timestamp()) >= exp_epoch:
+            raise CallLioWSTicketError('ws_ticket_expired')
+        with self._lock:
+            cached = self._pending.get(jti)
+        sys_inst = cached.system_instruction if cached is not None else build_call_lio_system_instruction(locale=locale)
+        return CallLioWSTicketClaims(
+            jti=jti,
+            session_id=session_id,
+            account_id=account_id,
+            locale=locale,
+            vad_mode=vad_mode,
+            region=region,
+            provider_region=provider_region,
+            model=model,
+            remaining_seconds=rem_sec,
+            issued_at_utc=issued_at,
+            expires_at_utc=expires_at,
+            system_instruction=sys_inst,
+        )
+
+    def mark_consumed_local(self, jti: str) -> None:
+        with self._lock:
+            self._pending.pop(jti, None)
+            self._consumed.add(jti)
+
+    def verify_and_consume(self, ticket: str) -> CallLioWSTicketClaims:
+        claims = self.verify_stateless(ticket)
         now_utc = self._utc()
         with self._lock:
             self._prune_expired_locked(now_utc)
-            if jti in self._consumed:
+            if claims.jti in self._consumed:
                 raise CallLioWSTicketError('ws_ticket_replayed')
-            claims = self._pending.get(jti)
-            if claims is None:
-                raise CallLioWSTicketError('ws_ticket_unknown_or_expired')
-            expected_sig = self._sign(jti, claims.session_id, exp_epoch)
-            if not hmac.compare_digest(sig, expected_sig):
-                raise CallLioWSTicketError('ws_ticket_bad_signature')
-            if now_utc >= claims.expires_at_utc or int(now_utc.timestamp()) > exp_epoch:
-                self._pending.pop(jti, None)
-                raise CallLioWSTicketError('ws_ticket_expired')
-            self._pending.pop(jti, None)
-            self._consumed.add(jti)
+            self._pending.pop(claims.jti, None)
+            self._consumed.add(claims.jti)
             return claims
 
 
@@ -827,6 +939,8 @@ class RealtimeUpstreamAdapter(Protocol):
 
     async def update_context(self, instructions: str) -> None: ...
 
+    async def update_vad_mode(self, vad_mode: CallLioVadMode) -> None: ...
+
     async def send_tool_output(self, call_id: str, output_json: str) -> None: ...
 
     async def request_pause(self) -> None: ...
@@ -851,6 +965,7 @@ class DashScopeRealtimeWSAdapter:
     """
 
     _WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11'
+    MAX_WS_MESSAGE_BYTES: int = 4 * 1024 * 1024  # 4 MiB hard anti-OOM frame & assembled message ceiling
 
     def __init__(
         self,
@@ -862,6 +977,7 @@ class DashScopeRealtimeWSAdapter:
         system_instruction: str = '',
         tools: Sequence[Mapping[str, object]] = (),
         connect_timeout_seconds: float = 8.0,
+        max_message_bytes: int = MAX_WS_MESSAGE_BYTES,
     ) -> None:
         clean_key = api_key.strip() if isinstance(api_key, str) else ''
         if not clean_key:
@@ -879,8 +995,10 @@ class DashScopeRealtimeWSAdapter:
         self._system_instruction = system_instruction
         self._tools = list(tools)
         self._connect_timeout = max(1.0, float(connect_timeout_seconds))
+        self._max_message_bytes = max(1024, int(max_message_bytes))
         self._reader: asyncio.StreamReader | None = None
         self._writer: asyncio.StreamWriter | None = None
+        self._write_lock = asyncio.Lock()
         self._connected = False
         self._closed = False
 
@@ -923,29 +1041,31 @@ class DashScopeRealtimeWSAdapter:
         }
 
     async def _send_ws_frame(self, opcode: int, payload: bytes) -> None:
-        if self._writer is None or self._closed:
-            raise CallLioUpstreamUnavailableError('upstream_socket_closed')
-        mask = secrets.token_bytes(4)
-        length = len(payload)
-        header = bytearray([0x80 | (opcode & 0x0F)])
-        if length < 126:
-            header.append(0x80 | length)
-        elif length < 65_536:
-            header.append(0x80 | 126)
-            header.extend(struct.pack('!H', length))
-        else:
-            header.append(0x80 | 127)
-            header.extend(struct.pack('!Q', length))
-        header.extend(mask)
-        masked = bytes(b ^ mask[i % 4] for i, b in enumerate(payload))
-        self._writer.write(bytes(header) + masked)
-        await self._writer.drain()
+        # P0-2: Serialize concurrent StreamWriter write() + drain() under asyncio.Lock
+        async with self._write_lock:
+            if self._writer is None or self._closed:
+                raise CallLioUpstreamUnavailableError('upstream_socket_closed')
+            mask = secrets.token_bytes(4)
+            length = len(payload)
+            header = bytearray([0x80 | (opcode & 0x0F)])
+            if length < 126:
+                header.append(0x80 | length)
+            elif length < 65_536:
+                header.append(0x80 | 126)
+                header.extend(struct.pack('!H', length))
+            else:
+                header.append(0x80 | 127)
+                header.extend(struct.pack('!Q', length))
+            header.extend(mask)
+            masked = bytes(b ^ mask[i % 4] for i, b in enumerate(payload))
+            self._writer.write(bytes(header) + masked)
+            await self._writer.drain()
 
     async def _send_json(self, obj: Mapping[str, object]) -> None:
         raw = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
         await self._send_ws_frame(0x1, raw)
 
-    async def _recv_ws_frame(self) -> tuple[int, bytes] | None:
+    async def _recv_ws_frame(self) -> tuple[bool, int, bytes] | None:
         if self._reader is None or self._closed:
             return None
         try:
@@ -953,6 +1073,7 @@ class DashScopeRealtimeWSAdapter:
         except (asyncio.IncompleteReadError, ConnectionError, OSError):
             return None
         b0, b1 = hdr[0], hdr[1]
+        fin = bool(b0 & 0x80)
         opcode = b0 & 0x0F
         is_masked = bool(b1 & 0x80)
         length = b1 & 0x7F
@@ -961,13 +1082,22 @@ class DashScopeRealtimeWSAdapter:
                 length = struct.unpack('!H', await self._reader.readexactly(2))[0]
             elif length == 127:
                 length = struct.unpack('!Q', await self._reader.readexactly(8))[0]
+            # P0-2: Enforce hard max frame size BEFORE reading payload bytes (anti-OOM!)
+            if length > self._max_message_bytes:
+                await self.close('frame_too_large')
+                raise CallLioUpstreamUnavailableError('upstream_frame_too_large', f'WS frame exceeded {self._max_message_bytes} bytes')
+            if opcode >= 0x8 and (not fin or length > 125):
+                await self.close('protocol_error')
+                raise CallLioUpstreamUnavailableError('upstream_protocol_error', 'Invalid RFC 6455 control frame')
             mask = await self._reader.readexactly(4) if is_masked else b''
             data = await self._reader.readexactly(length)
+        except CallLioUpstreamUnavailableError:
+            raise
         except (asyncio.IncompleteReadError, ConnectionError, OSError):
             return None
         if is_masked:
             data = bytes(b ^ mask[i % 4] for i, b in enumerate(data))
-        return opcode, data
+        return fin, opcode, data
 
     async def connect(self) -> dict[str, object]:
         parsed = urlsplit(self._upstream_url)
@@ -1025,14 +1155,29 @@ class DashScopeRealtimeWSAdapter:
             await self.close('invalid_ws_accept')
             raise CallLioUpstreamUnavailableError('upstream_invalid_accept')
 
-        # Send session.update and await explicit upstream session.created / session.updated ACK
+        # P2-4: Send session.update and loop up to deadline awaiting EXPLICIT session.ready(media_ready=True)!
         await self._send_json(self.build_session_update_payload())
-        ack = await asyncio.wait_for(self.receive_event(), timeout=self._connect_timeout)
-        if ack is None or ack.get('type') == 'session.error':
-            await self.close('upstream_session_init_failed')
-            raise CallLioUpstreamUnavailableError(
-                str((ack or {}).get('code') or 'upstream_session_init_failed')
-            )
+        deadline = time.monotonic() + self._connect_timeout
+        ack: dict[str, object] | None = None
+        while True:
+            rem = deadline - time.monotonic()
+            if rem <= 0:
+                await self.close('upstream_session_init_timeout')
+                raise CallLioUpstreamUnavailableError('upstream_session_init_timeout')
+            try:
+                ev = await asyncio.wait_for(self.receive_event(), timeout=rem)
+            except asyncio.TimeoutError as exc:
+                await self.close('upstream_session_init_timeout')
+                raise CallLioUpstreamUnavailableError('upstream_session_init_timeout') from exc
+            if ev is None:
+                await self.close('upstream_session_init_failed')
+                raise CallLioUpstreamUnavailableError('upstream_session_init_failed')
+            if ev.get('type') == 'session.error':
+                await self.close('upstream_session_init_failed')
+                raise CallLioUpstreamUnavailableError(str(ev.get('code') or 'upstream_session_init_failed'))
+            if ev.get('type') == 'session.ready' and ev.get('media_ready') is True:
+                ack = ev
+                break
         self._connected = True
         return {
             'media_ready': True,
@@ -1060,7 +1205,12 @@ class DashScopeRealtimeWSAdapter:
         })
 
     async def update_context(self, instructions: str) -> None:
+        self._system_instruction = instructions
         await self._send_json(self.build_session_update_payload(instructions=instructions))
+
+    async def update_vad_mode(self, vad_mode: CallLioVadMode) -> None:
+        self._vad_mode = normalize_call_lio_vad_mode(vad_mode)
+        await self._send_json(self.build_session_update_payload())
 
     async def send_tool_output(self, call_id: str, output_json: str) -> None:
         await self._send_json({
@@ -1120,11 +1270,17 @@ class DashScopeRealtimeWSAdapter:
         return {'type': ev_type or 'noop'}
 
     async def receive_event(self) -> dict[str, object] | None:
+        # P0-2: Complete RFC 6455 FIN + continuation(0x0) reassembly with interleaved control frames & 4 MiB ceiling
+        frag_opcode: int | None = None
+        frag_chunks: list[bytes] = []
+        frag_total = 0
+
         while not self._closed:
             frame = await self._recv_ws_frame()
             if frame is None:
                 return None
-            opcode, data = frame
+            fin, opcode, data = frame
+            # RFC 6455 §5.4: Control frames may be injected in the middle of a fragmented message
             if opcode == 0x8:  # Close
                 await self.close('upstream_closed')
                 return None
@@ -1133,9 +1289,44 @@ class DashScopeRealtimeWSAdapter:
                 continue
             if opcode == 0xA:  # Pong
                 continue
-            if opcode == 0x1:  # Text JSON
+
+            if opcode in (0x1, 0x2):  # Text or Binary start frame
+                if frag_opcode is not None:
+                    await self.close('protocol_error')
+                    raise CallLioUpstreamUnavailableError('upstream_protocol_error', 'Unexpected data frame during fragmentation')
+                if fin:
+                    assembled_opcode = opcode
+                    assembled = data
+                else:
+                    frag_opcode = opcode
+                    frag_chunks = [data]
+                    frag_total = len(data)
+                    continue
+            elif opcode == 0x0:  # Continuation frame
+                if frag_opcode is None:
+                    await self.close('protocol_error')
+                    raise CallLioUpstreamUnavailableError('upstream_protocol_error', 'Unexpected continuation frame')
+                frag_total += len(data)
+                if frag_total > self._max_message_bytes:
+                    await self.close('message_too_large')
+                    raise CallLioUpstreamUnavailableError(
+                        'upstream_message_too_large',
+                        f'Reassembled WS message exceeded {self._max_message_bytes} bytes',
+                    )
+                frag_chunks.append(data)
+                if not fin:
+                    continue
+                assembled_opcode = frag_opcode
+                assembled = b''.join(frag_chunks)
+                frag_opcode = None
+                frag_chunks = []
+                frag_total = 0
+            else:
+                continue
+
+            if assembled_opcode == 0x1:  # Text JSON
                 try:
-                    parsed = json.loads(data.decode('utf-8'))
+                    parsed = json.loads(assembled.decode('utf-8'))
                 except (ValueError, UnicodeDecodeError):
                     continue
                 if isinstance(parsed, Mapping):
@@ -1291,13 +1482,20 @@ class CallLioGateway:
     def stop_supervisor(self, *, timeout: float = 2.0) -> None:
         self.supervisor.stop(timeout=timeout)
 
-    def _require_persistent_if_multi_worker(self, env_src: Mapping[str, str] | None) -> None:
-        """RT-33 fail-closed guard: refuse in-memory wallet or daily-seconds stores when CJ_API_PROCESSES > 1."""
+    def _require_persistent_if_multi_worker(
+        self,
+        env_src: Mapping[str, str] | None,
+        *,
+        require_ws_ticket_secret: bool = False,
+    ) -> None:
+        """RT-33 + P1-3 fail-closed guard: refuse in-memory wallet/daily stores or unshared WS secret when CJ_API_PROCESSES > 1."""
         if is_multi_worker_runtime(env_src):
             if not bool(getattr(self.wallet, 'is_persistent', False)):
                 raise CallLioPersistenceRequiredError('persistent_wallet_required_for_multi_worker')
             if not self.budget.is_voice_seconds_persistent:
                 raise CallLioPersistenceRequiredError('persistent_voice_daily_usage_required_for_multi_worker')
+            if require_ws_ticket_secret and not self.ws_tickets.has_shared_secret:
+                raise CallLioPersistenceRequiredError('shared_ws_ticket_secret_required_for_multi_worker')
 
     def _pool_for_track1(self, pool_region: PoolRegion) -> ProviderKeyPool | None:
         if pool_region == 'cn_mainland':
@@ -1495,6 +1693,18 @@ class CallLioGateway:
             push_to_talk_hint_emitted=bool(gw.get('push_to_talk_hint_emitted', False)),
             micro_usd_cost=max(int(gw.get('micro_usd_cost', 0)), rec.micro_usd_cost),
             wallet_seconds_charged_to_budget=int(gw.get('wallet_seconds_charged_to_budget', 0)),
+            wallet_initial_remaining_seconds=(
+                int(gw['wallet_initial_remaining_seconds'])
+                if isinstance(gw.get('wallet_initial_remaining_seconds'), int)
+                else None
+            ),
+            awaiting_media_timeout_seconds=(
+                float(gw['awaiting_media_timeout_seconds'])
+                if isinstance(gw.get('awaiting_media_timeout_seconds'), (int, float))
+                else None
+            ),
+            ws_ticket_jti=str(gw['ws_ticket_jti']) if isinstance(gw.get('ws_ticket_jti'), str) else None,
+            ws_ticket_consumed=bool(gw.get('ws_ticket_consumed', False)),
             unbilled_overrun_seconds=int(gw.get('unbilled_overrun_seconds', 0)),
             platform_reconciliation_micro_usd=int(gw.get('platform_reconciliation_micro_usd', 0)),
             end_reason=rec.end_reason,
@@ -1738,10 +1948,15 @@ class CallLioGateway:
 
         effective_now = max(float(now_mono), session.last_tick_mono)
 
-        # RT-09: Before trusted `media_ready` ACK, billing clock has NOT started (0s / $0)!
+        # RT-09 + P2-4: Before trusted `media_ready` ACK, billing clock has NOT started (0s / $0)!
         if session.state == 'AWAITING_MEDIA' or session.media_ready_at_mono is None:
             session.last_tick_mono = effective_now
-            if enforce_heartbeat_timeout and (effective_now - session.started_at_mono) >= self._zombie_timeout_seconds:
+            awaiting_timeout = (
+                session.awaiting_media_timeout_seconds
+                if session.awaiting_media_timeout_seconds is not None
+                else self._zombie_timeout_seconds
+            )
+            if enforce_heartbeat_timeout and (effective_now - session.started_at_mono) >= awaiting_timeout:
                 return 'zombie_heartbeat_timeout', False, Decimal('0'), Decimal('0')
             return None, False, Decimal('0'), Decimal('0')
 
@@ -1778,6 +1993,18 @@ class CallLioGateway:
             _, hit_cap, hit_wallet = self._accrue_tool_pause_locked(session, elapsed)
         elif session.state == 'PAUSED_RECONNECTING':
             reconnect_overflow, hit_cap, hit_wallet = self._accrue_reconnect_pause_locked(session, elapsed)
+        elif session.state == 'STANDBY_HALF_PRICE' and session.upstream_paused_acked:
+            # P1-1 / RT-29: Upstream `session.paused` ACK confirmed -> accrue strictly at 0.5x standby rate!
+            if treat_active_as_silence:
+                prev_s = session.continuous_silence_dec
+                target_s = min(_HANGUP_DEC, prev_s + elapsed)
+                eff_elapsed = max(Decimal('0'), target_s - prev_s)
+                _, hit_cap, hit_wallet = self._accrue_standby_capped_locked(session, eff_elapsed)
+                session.continuous_silence_dec = target_s
+                if target_s >= _HANGUP_DEC:
+                    forced_end_reason = 'inactivity_60s_auto_hangup'
+            else:
+                _, hit_cap, hit_wallet = self._accrue_standby_capped_locked(session, elapsed)
         elif session.state == 'STANDBY_HALF_PRICE' or (session.state == 'ACTIVE' and treat_active_as_silence):
             standby_entered, hit_hangup, hit_cap, hit_wallet = self._accrue_silence_locked(session, elapsed)
             if hit_hangup:
@@ -1830,7 +2057,12 @@ class CallLioGateway:
             since_tick = max(0.0, now_mono - session.last_tick_mono)
 
             if session.state == 'AWAITING_MEDIA' or session.media_ready_at_mono is None:
-                if wall_elapsed >= self._zombie_timeout_seconds:
+                awaiting_timeout = (
+                    session.awaiting_media_timeout_seconds
+                    if session.awaiting_media_timeout_seconds is not None
+                    else self._zombie_timeout_seconds
+                )
+                if wall_elapsed >= awaiting_timeout:
                     self._notify_upstream_disconnect(sid, 'zombie_heartbeat_timeout')
                     self._finalize_session_locked(session, end_reason='zombie_heartbeat_timeout', now_mono=now_mono)
                     reaped.append(sid)
@@ -2237,6 +2469,7 @@ class CallLioGateway:
                 upstream_paused_acked=False,
                 lease_epoch=1,
                 audio_guide_context=audio_ctx,
+                wallet_initial_remaining_seconds=remaining_wallet_sec,
             )
             with self._lock:
                 self._persist_session_state_locked(session, now_utc=now_utc)
@@ -2576,6 +2809,15 @@ class CallLioGateway:
                     'continuous_silence_seconds': float(session.continuous_silence_dec),
                     'billable_wallet_seconds': session.billable_wallet_seconds,
                     'remaining_session_seconds': max(0, session.max_session_seconds - session.billable_wallet_seconds),
+                    'wallet_total_remaining_seconds': max(
+                        0,
+                        (
+                            session.wallet_initial_remaining_seconds
+                            if session.wallet_initial_remaining_seconds is not None
+                            else session.max_session_seconds
+                        )
+                        - session.billable_wallet_seconds,
+                    ),
                     'micro_usd_cost': session.micro_usd_cost,
                     'session_cap_micro_usd': session.session_cap_micro_usd,
                     'unbilled_overrun_seconds': session.unbilled_overrun_seconds,
@@ -2632,13 +2874,16 @@ class CallLioGateway:
                     pass
                 else:
                     if event == 'upstream_session_paused':
+                        # P1-1 / RT-29: Upstream `session.paused` ACK immediately enters half-rate standby!
                         session.upstream_paused_acked = True
-                        if session.continuous_silence_dec >= _STANDBY_DEC:
-                            session.state = 'STANDBY_HALF_PRICE'
+                        session.state = 'STANDBY_HALF_PRICE'
                     elif event == 'upstream_session_resumed':
                         session.upstream_paused_acked = False
                         if session.state == 'STANDBY_HALF_PRICE':
                             session.state = 'ACTIVE'
+                    elif event == 'standby_tick':
+                        # P1-1: Watchdog tick while paused — strictly preserves STANDBY_HALF_PRICE & upstream_paused_acked!
+                        pass
                     elif event == 'reconnect_start':
                         session.state = 'PAUSED_RECONNECTING'
                         session.current_reconnect_paused_dec = Decimal('0')
@@ -2757,6 +3002,15 @@ class CallLioGateway:
                 'continuous_silence_seconds': float(session.continuous_silence_dec),
                 'billable_wallet_seconds': session.billable_wallet_seconds,
                 'remaining_session_seconds': max(0, session.max_session_seconds - session.billable_wallet_seconds),
+                'wallet_total_remaining_seconds': max(
+                    0,
+                    (
+                        session.wallet_initial_remaining_seconds
+                        if session.wallet_initial_remaining_seconds is not None
+                        else session.max_session_seconds
+                    )
+                    - session.billable_wallet_seconds,
+                ),
                 'micro_usd_cost': session.micro_usd_cost,
                 'session_cap_micro_usd': session.session_cap_micro_usd,
                 'unbilled_overrun_seconds': session.unbilled_overrun_seconds,
@@ -2896,10 +3150,12 @@ class CallLioGateway:
         end_reason: str = 'user_hangup',
         confirmed_changes: Sequence[Mapping[str, Any]] = (),
         transcript_turns: Sequence[str] = (),
+        allow_server_end_reason: bool = False,
     ) -> dict[str, object]:
         """Idempotently catch up hard-capped elapsed time, settle PG17 wallet, and return Summary Card."""
         raw_reason = end_reason.strip() if type(end_reason) is str else ''
-        clean_reason = raw_reason if raw_reason in ALLOWED_CLIENT_END_REASONS else 'user_hangup'
+        allowed_reasons = ALLOWED_SERVER_END_REASONS if allow_server_end_reason else ALLOWED_CLIENT_END_REASONS
+        clean_reason = raw_reason if raw_reason in allowed_reasons else 'user_hangup'
         with self._lock:
             session = self._get_owned_session_locked(session_id, account_id)
             debit_res, summary_card = self._finalize_session_locked(
@@ -2982,7 +3238,7 @@ class CallLioGateway:
         """
         env_src = env_override if env_override is not None else self._env
         require_call_lio_enabled(env_src)
-        self._require_persistent_if_multi_worker(env_src)
+        self._require_persistent_if_multi_worker(env_src, require_ws_ticket_secret=True)
 
         if type(account_id) is not str or not account_id.strip():
             raise ValueError('account_id required')
@@ -3165,6 +3421,10 @@ class CallLioGateway:
                 upstream_paused_acked=False,
                 lease_epoch=1,
                 audio_guide_context=audio_ctx,
+                wallet_initial_remaining_seconds=remaining_wallet_sec,
+                awaiting_media_timeout_seconds=float(ticket_ttl),
+                ws_ticket_jti=claims.jti,
+                ws_ticket_consumed=False,
             )
             with self._lock:
                 self._persist_session_state_locked(session, now_utc=now_utc)
@@ -3311,6 +3571,105 @@ class CallLioGateway:
                 session.context_compressor = RollingCallContextCompressor(locale=session.locale)
             return session.context_compressor.render_context()
 
+    def verify_and_consume_ws_ticket(self, ticket: str) -> CallLioWSTicketClaims:
+        """P1-3: Cross-worker stateless HMAC verification + durable optimistic-locked single-use consumption."""
+        claims = self.ws_tickets.verify_stateless(ticket)
+        now_utc = self._utc()
+        rec = self.wallet.get_session(claims.account_id, claims.session_id)
+        if rec is None or rec.status != 'active':
+            raise CallLioWSTicketError('ws_ticket_session_inactive')
+
+        gw_state = dict(rec.gateway_state or {})
+        expected_jti = gw_state.get('ws_ticket_jti')
+        if expected_jti != claims.jti:
+            raise CallLioWSTicketError('ws_ticket_jti_mismatch')
+        if bool(gw_state.get('ws_ticket_consumed', False)):
+            raise CallLioWSTicketError('ws_ticket_replayed')
+
+        gw_state['ws_ticket_consumed'] = True
+        try:
+            updated = self.wallet.save_session_gateway_state(
+                account_id=claims.account_id,
+                session_id=claims.session_id,
+                expected_lease_epoch=rec.lease_epoch,
+                gateway_state=gw_state,
+                now=now_utc,
+            )
+        except Exception as exc:
+            raise CallLioWSTicketError('ws_ticket_replayed') from exc
+
+        self.ws_tickets.mark_consumed_local(claims.jti)
+
+        # Reconstruct full audio-guide system instruction on cross-worker hydration if needed
+        resolved_instruction = claims.system_instruction
+        audio_ids = gw_state.get('audio_guide_ids')
+        audio_ctx: CallLioAudioGuideContext | None = None
+        if isinstance(audio_ids, Mapping) and any(audio_ids.get(k) for k in ('tour_id', 'waypoint_id', 'place_id')):
+            try:
+                audio_ctx = build_audio_guide_session_context(
+                    tour_id=audio_ids.get('tour_id'),
+                    waypoint_id=audio_ids.get('waypoint_id'),
+                    place_id=audio_ids.get('place_id'),
+                    locale=claims.locale,
+                    corpus_root=self._audio_corpus_root,
+                )
+                resolved_instruction = build_call_lio_system_instruction(
+                    locale=claims.locale,
+                    audio_guide_context=audio_ctx,
+                )
+            except Exception:
+                audio_ctx = None
+
+        with self._lock:
+            local_sess = self._sessions.get(claims.session_id)
+            if local_sess is not None:
+                local_sess.ws_ticket_consumed = True
+                local_sess.lease_epoch = updated.lease_epoch
+            else:
+                hydrated = self._hydrate_from_wallet_record(
+                    updated,
+                    now_mono=float(self._mono()),
+                    now_utc=now_utc,
+                )
+                if audio_ctx is not None:
+                    hydrated.audio_guide_context = audio_ctx
+                    if hydrated.context_compressor is not None:
+                        hydrated.context_compressor.pin_audio_guide(audio_ctx)
+                self._sessions[claims.session_id] = hydrated
+                self._active_by_account[claims.account_id] = claims.session_id
+
+        if resolved_instruction != claims.system_instruction:
+            return CallLioWSTicketClaims(
+                jti=claims.jti,
+                session_id=claims.session_id,
+                account_id=claims.account_id,
+                locale=claims.locale,
+                vad_mode=claims.vad_mode,
+                region=claims.region,
+                provider_region=claims.provider_region,
+                model=claims.model,
+                remaining_seconds=claims.remaining_seconds,
+                issued_at_utc=claims.issued_at_utc,
+                expires_at_utc=claims.expires_at_utc,
+                system_instruction=resolved_instruction,
+            )
+        return claims
+
+    def update_session_vad_mode(
+        self,
+        *,
+        session_id: str,
+        account_id: str,
+        vad_mode: str,
+    ) -> CallLioVadMode:
+        """P1-2: Persist live WS ``session.config`` VAD mode switch (``semantic_vad`` / ``push_to_talk``)."""
+        norm_vad = normalize_call_lio_vad_mode(vad_mode)
+        with self._lock:
+            session = self._get_owned_session_locked(session_id, account_id)
+            session.vad_mode = norm_vad
+            self._persist_session_state_locked(session, now_utc=self._utc())
+            return norm_vad
+
     def record_confirmed_trip_draft(
         self,
         *,
@@ -3331,6 +3690,32 @@ class CallLioGateway:
             if len(session.confirmed_changes) < _MAX_CONFIRMED_PER_SESSION:
                 session.confirmed_changes.append(confirmed)
             return confirmed
+
+    def discard_trip_draft(
+        self,
+        *,
+        session_id: str,
+        account_id: str,
+        draft_id: str,
+    ) -> bool:
+        """P1-2: Handle iOS ``trip_draft.discard`` by removing the draft from pending & confirmed summary lists."""
+        clean_id = draft_id.strip() if isinstance(draft_id, str) else ''
+        if not clean_id:
+            return False
+        with self._lock:
+            session = self._get_owned_session_locked(session_id, account_id)
+            before_pending = len(session.pending_trip_drafts)
+            before_confirmed = len(session.confirmed_changes)
+            session.pending_trip_drafts = [
+                d for d in session.pending_trip_drafts if str(d.get('draft_id') or '') != clean_id
+            ]
+            session.confirmed_changes = [
+                c for c in session.confirmed_changes if str(c.get('draft_id') or '') != clean_id
+            ]
+            return (
+                len(session.pending_trip_drafts) < before_pending
+                or len(session.confirmed_changes) < before_confirmed
+            )
 
     @staticmethod
     def build_tool_result_ws_event(tool_payload: Mapping[str, Any]) -> dict[str, object]:
