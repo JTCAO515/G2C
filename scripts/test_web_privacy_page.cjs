@@ -143,7 +143,10 @@ test("policy 2.0 names App Store v1.0 overseas release, international rights, an
     ["每次发送前", "before each submission"], ["提问编号", "question ID"],
     ["手动选点", "manually selected"], ["起点和终点坐标", "pickup and destination coordinates"],
     ["我在哪", "Where am I?"], ["记忆更新时间", "memory update time"],
-    ["AI 处理默认开启", "AI processing is on by default"],
+    ["显式 Opt-In，不再默认静默开启 AI 处理", "explicit opt-in consent prompt rather than turning AI processing on silently by default"],
+    ["中国北京节点", "Beijing, mainland China"],
+    ["cn-beijing", "cn-beijing"],
+    ["阿里云百炼（通义千问）", "Alibaba Cloud Model Studio"],
     ["关闭时不请求模型撰写提醒建议", "we do not ask a model to write reminder suggestions"],
     ["重新同意后恢复使用", "resume use"], ["你同意才上传", "only if you agree"],
     ["admin@go2china.space", "admin@go2china.space"],
@@ -153,8 +156,8 @@ test("policy 2.0 names App Store v1.0 overseas release, international rights, an
     assert.ok(zh.includes(chinese), chinese);
     assert.ok(en.includes(english), english);
   }
-  assert.doesNotMatch(zh, /App 内目前没有提交反馈的入口|首次启动时先请你同意|2026 年 12 月 31 日|还没有在 App Store 上架/);
-  assert.doesNotMatch(en, /There is no way to submit feedback|at first launch we first ask|31 December 2026|not yet on the App Store/);
+  assert.doesNotMatch(zh, /App 内目前没有提交反馈的入口|首次启动时先请你同意|2026 年 12 月 31 日|还没有在 App Store 上架|AI 处理默认开启|DeepSeek/i);
+  assert.doesNotMatch(en, /There is no way to submit feedback|at first launch we first ask|31 December 2026|not yet on the App Store|AI processing is on by default|DeepSeek/i);
 });
 
 test("a change to the policy changes the page", () => {

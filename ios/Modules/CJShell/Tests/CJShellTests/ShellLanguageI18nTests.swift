@@ -79,10 +79,11 @@ struct ShellLanguageI18nTests {
             let allText = ([PrivacySummary.title(language), PrivacySummary.updateNotice(language),
                             PrivacySummary.operatorLine(language), PrivacySummary.intro(language)]
                            + paragraphs.flatMap { [$0.title, $0.text] }).joined(separator: "\n")
-            for required in ["2.0", "go2china.space/privacy", "DeepSeek", "30", "7", "18",
+            for required in ["2.0", "go2china.space/privacy", "30", "7", "18",
                              "admin@go2china.space"] {
                 #expect(allText.contains(required), "\(language.bcp47) missing \(required)")
             }
+            #expect(!allText.localizedStandardContains("DeepSeek"), "\(language.bcp47) must not mention DeepSeek")
             let providers = language == .chinese
                 ? ["阿里云", "阿里云百炼", "高德", "滴滴", "飞常准"]
                 : ["Alibaba Cloud", "Model Studio", "AMap", "DiDi", "VariFlight"]

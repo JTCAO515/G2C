@@ -67,6 +67,7 @@ import Testing
             let account = try #require(UUID(uuidString: id))
             let root = folder.appendingPathComponent(id)
             let consent = LioConsent.forSignedIn(store: .init(directory: LioConsentStore.storageDirectory(inMessageDirectory: root)))
+            try #require(consent.setAIProcessing(true))
             let optedIn = consent.setMutedReminderSharing(true, isCurrent: { true })
             try #require(optedIn)
             let read = LioReminderMutedKinds.provider(account: account, messageDirectory: root, isCurrent: { true },

@@ -218,6 +218,7 @@ struct SupportInformationView: View {
 
 public struct PrivacyNoticeView: View {
     @Environment(\.lioPrivacyPaths) private var privacyPaths
+    @Environment(\.lioAIProcessingRegion) private var environmentAIRegion
     let language: ShellLanguage
     /// The engineering shell links on to its Support page; Lio Settings has no such route (#1880).
     let showsSupportLink: Bool
@@ -227,12 +228,15 @@ public struct PrivacyNoticeView: View {
     let lioStyled: Bool
     /// Optional release metadata shown when opened from a privacy policy update prompt (#2947).
     let release: PrivacyPolicyRelease?
+    /// Optional explicit AI processing region override; falls back to `\.lioAIProcessingRegion` from active consent.
+    let aiRegion: LioAIProcessingRegion?
     public init(language: ShellLanguage, showsSupportLink: Bool = true, lioStyled: Bool? = nil,
-                release: PrivacyPolicyRelease? = nil) {
+                release: PrivacyPolicyRelease? = nil, aiRegion: LioAIProcessingRegion? = nil) {
         self.language = language
         self.showsSupportLink = showsSupportLink
         self.lioStyled = lioStyled ?? !showsSupportLink
         self.release = release
+        self.aiRegion = aiRegion
     }
     public var body: some View {
         List {
@@ -270,7 +274,7 @@ public struct PrivacyNoticeView: View {
             }
             // #1880: a short summary of the Go2China Privacy Policy 1.0 (approved by the coordinator under JT's
             // pre-authorisation, 2026-11-26). The full page generated from the policy text comes with #1747.
-            ForEach(PrivacySummary.paragraphs(language, lioPaths: privacyPaths), id: \.id) { paragraph in
+            ForEach(PrivacySummary.paragraphs(language, lioPaths: privacyPaths, aiRegion: aiRegion ?? environmentAIRegion), id: \.id) { paragraph in
                 Section {
                     Text(paragraph.text)
                         .fixedSize(horizontal: false, vertical: true)

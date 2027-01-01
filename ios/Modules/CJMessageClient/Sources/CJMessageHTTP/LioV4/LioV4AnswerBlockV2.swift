@@ -10,7 +10,7 @@ public enum LioV4AnswerBlockV2Identity {
     public static let maxPayloadUTF8Bytes = 262_144
     public static let maxBlocksPerBatch = 24
     public static let expectedPlaceThumbCount = 474
-    public static let expectedOfficialExclusiveCount = 10
+    public static let expectedOfficialExclusiveCount = 42
 
     private static let placeRefNamespace = UUID(uuidString: "5e3d4c2b-1a0f-4e7d-8c6b-0f1e2d3c4b5a")!
     private static let placeThumbAssetNamespace = UUID(uuidString: "6f4e5d3c-2b1a-4f8e-9d7c-1a2b3c4d5e6f")!
@@ -18,21 +18,54 @@ public enum LioV4AnswerBlockV2Identity {
     private static let officialVenueTargetNamespace = UUID(uuidString: "8b6c7d5e-4f3a-4b0c-9d7e-3c4d5e6f7a8b")!
     private static let degradedBlockNamespace = UUID(uuidString: "9c7d8e6f-5a4b-4c1d-8e9f-4d5e6f7a8b9c")!
 
-    /// Exact 10 official-exclusive venue IDs aligned 1:1 with `OFFICIAL_ONLY_RULES` & ADR-0018 R11.
+    /// Exact 42 official-exclusive venue IDs aligned 1:1 with `knowledge/attractions/booking-rules.v1.json`
+    /// (`official_only == true && partner_links == false`, RT-14 / ADR-0018 R11).
     public static let officialExclusiveVenueIDs: [String] = [
         "beijing.palace-museum",
         "beijing.national-museum",
         "beijing.mao-mausoleum",
         "beijing.tiananmen-rostrum",
         "beijing.tiananmen-square",
-        "xian.shaanxi-history-museum",
         "beijing.prince-gong-mansion",
+        "xian.shaanxi-history-museum",
         "xian.beilin-museum",
         "chengdu.museum",
         "shanghai.museum-east",
+        "suzhou.suzhou-museum-main",
+        "deyang.sanxingdui-museum",
+        "nanjing.nanjing-museum",
+        "nanjing.sun-yat-sen-mausoleum",
+        "nanjing.nanjing-massacre-memorial",
+        "xiamen.gulangyu-ferry",
+        "xiamen.xiamen-university",
+        "hangzhou.lingyin-feilaifeng",
+        "hangzhou.liangzhu-archaeological-ruins",
+        "hangzhou.zhejiang-provincial-museum",
+        "wuhan.hubei-provincial-museum",
+        "changsha.hunan-museum",
+        "dunhuang.mogao-caves",
+        "lhasa.potala-palace",
+        "beijing.lama-temple",
+        "shanghai.astronomy-museum",
+        "guangzhou.guangdong-museum",
+        "zhengzhou.henan-museum",
+        "lijiang.jade-dragon-snow-mountain-cableway",
+        "chongqing.three-gorges-museum",
+        "guangzhou.nanyue-king-museum",
+        "guangzhou.chen-clan-ancestral-hall",
+        "shenzhen.shenzhen-museum",
+        "shenzhen.mocape",
+        "chengdu.sichuan-museum",
+        "chengdu.wuhou-shrine",
+        "hangzhou.china-national-silk-museum",
+        "nanjing.presidential-palace",
+        "guilin.elephant-trunk-hill",
+        "harbin.unit-731-museum",
+        "macau.grand-prix-museum",
+        "beijing.china-science-technology-museum",
     ]
 
-    /// Canonical place IDs corresponding to the 10 official-exclusive attractions in `LioPlaces.v1.json`.
+    /// Canonical place IDs corresponding to the 42 official-exclusive attractions (aligned with `OfficialExclusiveNeutralityGate`).
     public static let officialExclusivePlaceIDs: [String] = [
         "pl_bj_gugong",
         "pl_bj_guojia_bowuguan",
@@ -44,27 +77,118 @@ public enum LioV4AnswerBlockV2Identity {
         "pl_xa_beilin",
         "pl_cd_chengdu_bowuguan",
         "pl_sh_shangbo_dongguan",
+        "pl_su_suzhou_bowuguan",
+        "pl_dy_sanxingdui_museum",
+        "pl_nj_nanjing_bowuyuan",
+        "pl_nj_zhongshanling",
+        "pl_nj_nanjing_massacre_memorial",
+        "pl_xm_gulangyu",
+        "pl_xm_xiamen_w21t_lujiang_ferry",
+        "pl_xm_xiamen_university",
+        "pl_hz_lingyin_feilaifeng",
+        "pl_hz_liangzhu_yizhi",
+        "pl_hz_zhejiang_provincial_museum",
+        "pl_wh_hubei_provincial_museum",
+        "pl_cs_hunan_museum",
+        "pl_dh_mogao_caves",
+        "pl_ls_potala_palace",
+        "pl_bj_yonghe_lama_temple",
+        "pl_sh_astronomy_museum",
+        "pl_gz_guangdong_bowuguan",
+        "pl_zz_henan_museum",
+        "pl_lj_jade_dragon_snow_mountain",
+        "pl_cq_sanxia_bowuguan",
+        "pl_gz_nanyue_wanggong",
+        "pl_gz_nanyue_wangmu",
+        "pl_gz_chenjiaci",
+        "pl_sz_shenzhen_bowuguan",
+        "pl_sz_dangdai_yishu_guihua",
+        "pl_cd_sichuan_bowuyuan",
+        "pl_cd_wuhouci",
+        "pl_hz_sichou_bowuguan",
+        "pl_nj_zongtongfu",
+        "pl_gl_xiangbishan",
+        "pl_hrb_unit_731_museum",
+        "pl_mo_macao_grand_prix_museum",
+        "pl_bj_cstm",
     ]
 
-    /// Complete normalized 10-venue alias table aligned 1:1 with Python `OfficialExclusiveNeutralityGate`
-    /// + `OFFICIAL_ONLY_RULES` + `LioPlaces.v1.json` (ADR-0018 R11).
-    private static let officialExclusiveSellerTokens: [String] = [
+    /// Palace Museum disambiguation tokens that MUST NOT match non-Beijing museums (Hong Kong / Taipei / Shenyang).
+    private static let palaceMuseumSellerTokens: Set<String> = [
         "故宫博物院", "故宫", "紫禁城", "the palace museum", "palace museum", "palacemuseum",
         "forbidden city", "forbiddencity",
-        "中国国家博物馆", "国家博物馆", "国博", "national museum of china", "national museum",
+    ]
+
+    private static let nonBeijingPalaceMuseumExclusions: [String] = [
+        "香港故宫", "香港故宮", "hong kong palace", "hkpm",
+        "台北故宫", "台北故宮", "臺北故宮", "taipei palace", "national palace museum",
+        "沈阳故宫", "瀋陽故宮", "shenyang imperial palace", "mukden palace",
+    ]
+
+    /// Short ASCII acronyms matched only on ASCII word boundaries so they never collide with unrelated words.
+    private static let wordBoundedOfficialAcronyms: Set<String> = [
+        "xmu", "cstm", "mocape", "mocaup",
+    ]
+
+    /// Complete normalized 42-venue alias table aligned 1:1 with `knowledge/attractions/booking-rules.v1.json`
+    /// and Python `OfficialExclusiveNeutralityGate` (RT-14 / ADR-0018 R11).
+    private static let officialExclusiveSellerTokens: [String] = [
+        "故宫博物院", "the palace museum", "故宫", "紫禁城", "palace museum", "forbidden city",
+        "palacemuseum", "forbiddencity",
+        "中国国家博物馆", "national museum of china", "国家博物馆", "国博", "national museum",
         "毛主席纪念堂", "chairman mao memorial hall", "chairman mao memorial",
-        "chairman mao mausoleum", "mao mausoleum", "mausoleum of mao zedong",
-        "天安门城楼", "天安门广场", "天安门",
-        "tiananmen rostrum", "tian'anmen rostrum", "tiananmen gate tower", "tian'anmen gate tower",
-        "tiananmen square", "tian'anmen square", "tiananmen", "tian'anmen",
-        "陕西历史博物馆本馆", "陕西历史博物馆", "陕历博", "shaanxi history museum",
-        "恭王府博物馆", "恭王府",
-        "prince kung's palace museum", "prince kung's mansion",
-        "prince gong's mansion museum", "prince gong's mansion", "prince gong mansion",
-        "西安碑林博物馆", "西安碑林", "碑林博物馆", "碑林",
-        "xi'an beilin museum", "beilin museum", "forest of stone steles", "forest of steles",
-        "成都博物馆", "成博", "chengdu museum",
-        "上海博物馆东馆", "上博东馆", "shanghai museum east",
+        "mao mausoleum", "chairman mao mausoleum", "mausoleum of mao zedong",
+        "天安门城楼", "tian'anmen rostrum", "tiananmen rostrum", "tiananmen gate tower", "tian'anmen gate tower",
+        "天安门广场", "tian'anmen square", "tiananmen square", "天安门", "tiananmen", "tian'anmen",
+        "恭王府博物馆", "prince gong's mansion", "恭王府", "prince gong mansion",
+        "prince kung's mansion", "prince gong's mansion museum", "prince kung's palace museum",
+        "陕西历史博物馆", "shaanxi history museum", "陕历博", "陕西历史博物馆本馆",
+        "西安碑林博物馆", "xi'an beilin museum", "碑林", "西安碑林", "碑林博物馆",
+        "beilin museum", "forest of stone steles", "forest of steles",
+        "成都博物馆", "chengdu museum", "成博",
+        "上海博物馆东馆", "shanghai museum east", "上博东馆",
+        "苏州博物馆本馆", "suzhou museum (main branch)", "苏博本馆", "苏州博物馆", "suzhou museum", "i.m. pei museum",
+        "三星堆博物馆", "sanxingdui museum", "三星堆", "广汉三星堆博物馆", "sanxingdui",
+        "南京博物院", "nanjing museum", "南博",
+        "南京中山陵", "sun yat-sen mausoleum", "中山陵", "中山陵陵寝",
+        "侵华日军南京大屠杀遇难同胞纪念馆", "memorial hall of the victims in nanjing massacre",
+        "南京大屠杀遇难同胞纪念馆", "江东门纪念馆", "nanjing massacre memorial",
+        "鼓浪屿轮渡游客航线(厦门轮渡有限公司)", "gulangyu island official tourist ferry (xiamen ferry)",
+        "鼓浪屿轮渡", "鼓浪屿船票", "厦门轮渡", "屿见厦门轮渡", "gulangyu ferry", "kulangsu ferry",
+        "厦门大学思明校区", "xiamen university (siming campus)", "厦大", "厦门大学", "xiamen university", "xmu",
+        "杭州灵隐飞来峰景区(含灵隐寺)", "lingyin temple & feilai peak scenic area",
+        "灵隐寺", "飞来峰", "灵隐飞来峰景区", "lingyin temple",
+        "良渚古城遗址公园", "archaeological ruins of liangzhu city", "良渚遗址公园", "良渚古城", "liangzhu ruins",
+        "浙江省博物馆之江馆区", "zhejiang provincial museum (zhijiang branch)",
+        "浙博之江馆", "浙江省博物馆", "zhejiang museum",
+        "湖北省博物馆", "hubei provincial museum", "鄂博", "湖北省博", "hubei museum",
+        "湖南博物院", "hunan museum", "湖南省博物馆", "湘博", "马王堆博物馆", "hunan provincial museum",
+        "敦煌莫高窟", "mogao caves (dunhuang)", "莫高窟", "千佛洞", "mogao grottoes", "mogao caves",
+        "拉萨布达拉宫", "potala palace", "布达拉宫",
+        "北京雍和宫", "lama temple (yonghegong)", "雍和宫", "yonghe temple", "lama temple",
+        "上海天文馆", "shanghai astronomy museum", "上海科技馆分馆天文馆", "临港天文馆", "shanghai planetarium",
+        "广东省博物馆", "guangdong museum", "粤博", "广东博物馆", "guangdong provincial museum",
+        "河南博物院", "henan museum", "豫博", "河南省博物馆", "henan provincial museum",
+        "丽江玉龙雪山冰川公园大索道", "jade dragon snow mountain glacier park cableway",
+        "玉龙雪山大索道", "冰川公园索道", "yulong snow mountain cableway",
+        "重庆中国三峡博物馆", "chongqing china three gorges museum", "三峡博物馆", "重庆博物馆", "three gorges museum",
+        "南越王博物院", "nanyue king museum", "南越王博物院(王墓展区)", "南越王博物院(王宫展区)",
+        "南越王博物馆", "nanyue king museum (tomb exhibition area)", "nanyue king museum (palace exhibition area)",
+        "陈家祠", "chen clan ancestral hall", "广东民间工艺博物馆", "陈家祠堂",
+        "guangdong folk arts museum", "chen clan academy",
+        "深圳博物馆", "shenzhen museum", "深圳博物馆(金田路馆·历史民俗)", "深圳博物馆历史民俗馆",
+        "shenzhen museum (jintian road branch · history and folk culture)",
+        "深圳市当代艺术与城市规划馆", "shenzhen museum of contemporary art and urban planning",
+        "深圳两馆", "深圳当代艺术与城市规划馆", "mocape", "mocaup",
+        "四川博物院", "sichuan museum", "川博", "sichuan provincial museum",
+        "成都武侯祠博物馆", "wuhou shrine museum", "武侯祠", "成都武侯祠", "wuhou temple", "temple of marquis wu",
+        "中国丝绸博物馆", "china national silk museum", "国丝馆", "丝绸博物馆",
+        "南京总统府景区", "presidential palace, nanjing", "南京总统府", "总统府", "nanjing presidential palace",
+        "象鼻山", "elephant trunk hill", "象鼻山景区", "象山公园", "elephant trunk hill scenic area",
+        "侵华日军第七三一部队罪证陈列馆", "exhibition hall of evidences of crime committed by unit 731",
+        "731陈列馆", "731罪证陈列馆", "侵华日军第731部队罪证陈列馆", "unit 731 museum",
+        "澳门大赛车博物馆", "macao grand prix museum", "大赛车博物馆", "macau grand prix museum",
+        "中国科学技术馆", "china science and technology museum", "中国科技馆", "北京科技馆", "cstm",
     ]
 
     public static let officialExclusiveTargetRefs: Set<String> = {
@@ -135,12 +259,42 @@ public enum LioV4AnswerBlockV2Identity {
             .lowercased()
     }
 
+    private static func containsWordBounded(_ token: String, in haystack: String) -> Bool {
+        var searchStart = haystack.startIndex
+        while let range = haystack.range(of: token, range: searchStart..<haystack.endIndex) {
+            let leftOK: Bool = {
+                guard range.lowerBound > haystack.startIndex else { return true }
+                let prev = haystack[haystack.index(before: range.lowerBound)]
+                return !(prev.isASCII && (prev.isLetter || prev.isNumber))
+            }()
+            let rightOK: Bool = {
+                guard range.upperBound < haystack.endIndex else { return true }
+                let next = haystack[range.upperBound]
+                return !(next.isASCII && (next.isLetter || next.isNumber))
+            }()
+            if leftOK && rightOK { return true }
+            searchStart = range.upperBound
+        }
+        return false
+    }
+
     public static func isOfficialExclusiveTarget(targetRef: String, seller: String, mor: String) -> Bool {
         if officialExclusiveTargetRefs.contains(targetRef) {
             return true
         }
         let haystack = normalizeForOfficialExclusiveMatch("\(seller) \(mor)")
-        return officialExclusiveSellerTokens.contains { haystack.contains($0) }
+        let isNonBeijingPalace = nonBeijingPalaceMuseumExclusions.contains { haystack.contains($0) }
+        for token in officialExclusiveSellerTokens {
+            if isNonBeijingPalace && palaceMuseumSellerTokens.contains(token) {
+                continue
+            }
+            if wordBoundedOfficialAcronyms.contains(token) {
+                if containsWordBounded(token, in: haystack) { return true }
+            } else if haystack.contains(token) {
+                return true
+            }
+        }
+        return false
     }
 }
 
