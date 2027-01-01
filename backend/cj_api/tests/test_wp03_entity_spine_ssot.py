@@ -91,19 +91,28 @@ class TestWP03RT03EntitySpineAndExactProjection(unittest.TestCase):
         self.assertEqual(probs, ())
 
     def test_longest_span_consuming_hkpm_zhongshanling_guangfo_and_cny_palace(self) -> None:
-        # 1. Hong Kong Palace Museum (zh/trad/en/acronym): ZERO Beijing Palace Museum card
+        # 1. Hong Kong Palace Museum across all 8 languages (zh/trad/en/ko/fr/es/ru/de/ja): ZERO Beijing Palace Museum card!
         for loc, q in (
             ('zh', '香港故宫文化博物馆怎么预约？'),
             ('zh', '香港故宮文化博物館怎麼預約？'),
             ('en', 'How do I book Hong Kong Palace Museum tickets?'),
             ('en', 'HKPM ticket booking guide'),
+            ('ko', '홍콩 고궁박물관 티켓 예매 방법은?'),
+            ('ko', '홍콩고궁박물관 예약'),
+            ('fr', 'Comment réserver des billets pour le Musée du Palais de Hong Kong ?'),
+            ('es', '¿Cómo reservar entradas para el Museo del Palacio de Hong Kong?'),
+            ('ru', 'Как забронировать билеты в Гонконгский музей Гугун?'),
+            ('ru', 'Как попасть в Музей Гугун в Гонконге?'),
+            ('de', 'Wie buche ich Tickets für das Hongkong-Palastmuseum?'),
+            ('de', 'Öffnungszeiten Palastmuseum Hongkong'),
+            ('ja', '香港故宮文化博物館のチケット予約方法は？'),
         ):
-            with self.subTest(hkpm=q):
+            with self.subTest(hkpm=q, locale=loc):
                 g = kb_bridge.build_turn_grounding(q, locale=loc, as_of=AS_OF_CNY, enforce_switch=False)
-                self.assertEqual(g.turn_cities, ('hongkong',))
-                self.assertEqual(g.rule_ids, ('hongkong.palace-museum',))
+                self.assertEqual(g.turn_cities, ('hongkong',), (loc, q, g.turn_cities))
+                self.assertEqual(g.rule_ids, ('hongkong.palace-museum',), (loc, q, g.rule_ids))
                 ab = _build_harness_answer_block_v2(
-                    binding=_binding('hkpm'),
+                    binding=_binding(f'hkpm-{loc}'),
                     final_text='Book tickets via the Hong Kong Palace Museum website.',
                     sources=(),
                     cards=(),
@@ -119,7 +128,37 @@ class TestWP03RT03EntitySpineAndExactProjection(unittest.TestCase):
                     for b in ab['blocks']
                     if b['kind'] == 'verified_link_card' and b['scope'] == 'official_only'
                 ]
-                self.assertEqual(official_refs, [])
+                self.assertEqual(official_refs, [], (loc, q, official_refs))
+
+        # 1b. P2-2: Taipei Palace Museum stays blocked, while visiting Beijing Palace Museum FROM Taiwan resolves Beijing!
+        self.assertEqual(kb_bridge.resolve_turn_kb_cities('台北故宫要预约吗？', state_city=None), ())
+        self.assertEqual(kb_bridge._scan_known_venues('台北故宫博物院怎么买票？'), [])
+        for loc, q in (
+            ('zh', '从台湾去北京故宫怎么预约？'),
+            ('en', 'Visiting Beijing Palace Museum from Taiwan, how to book?'),
+        ):
+            with self.subTest(taiwan_to_bj=q):
+                g_tw = kb_bridge.build_turn_grounding(q, locale=loc, as_of=AS_OF_CNY, enforce_switch=False)
+                self.assertIn('beijing', g_tw.turn_cities)
+                self.assertEqual(g_tw.rule_ids, ('beijing.palace-museum',))
+                ab_tw = _build_harness_answer_block_v2(
+                    binding=_binding(f'tw-bj-{loc}'),
+                    final_text='Book Beijing Palace Museum via the official mini-program 7 days ahead.',
+                    sources=(),
+                    cards=(),
+                    reply_blocks=(),
+                    place_refs={},
+                    geo_resolution=None,
+                    locale=loc,
+                    now_utc=EVAL_NOW,
+                    grounding_bundle=g_tw,
+                )
+                tw_refs = [
+                    b['target_ref']
+                    for b in ab_tw['blocks']
+                    if b['kind'] == 'verified_link_card' and b['scope'] == 'official_only'
+                ]
+                self.assertEqual(tw_refs, [official_venue_target_ref('beijing.palace-museum')])
 
         # 2. Sun Yat-sen Mausoleum ("中山陵") MUST resolve to Nanjing, NEVER Guangdong Zhongshan
         g_zsl = kb_bridge.build_turn_grounding('中山陵怎么预约？', locale='zh', as_of=AS_OF_CNY, enforce_switch=False)
@@ -188,6 +227,13 @@ class TestWP03RT03EntitySpineAndExactProjection(unittest.TestCase):
             '香港故宫文化博物馆',
             'Hong Kong Palace Museum',
             'HKPM',
+            '홍콩 고궁박물관',
+            'Musée du Palais de Hong Kong',
+            'Museo del Palacio de Hong Kong',
+            'Гонконгский музей Гугун',
+            'Музей Гугун в Гонконге',
+            'Hongkong-Palastmuseum',
+            'Palastmuseum Hongkong',
             '沈阳故宫',
             '台北故宫博物院',
             '故宫鼓浪屿外国文物馆',
@@ -357,6 +403,16 @@ class TestWP03RT15SourceCardsTargetRefCitations(unittest.TestCase):
             Source('s-ok', 'Official Payment Guide', 'https://official.example.gov.cn/pay', '2026-12-30'),
             Source('s-nourl', 'No URL Source', None, '2026-12-30'),
             Source('s-http', 'Insecure HTTP Source', 'http://insecure.example.com/pay', '2026-12-30'),
+            # P1-4 adversarial malformed / private / reserved / credential / S3 community URLs MUST be rejected!
+            Source('s-localhost', 'Localhost URL', 'https://localhost/admin', '2026-12-30'),
+            Source('s-ip', 'Private IP URL', 'https://169.254.169.254/latest/meta-data', '2026-12-30'),
+            Source('s-userinfo', 'Userinfo Phish URL', 'https://official.gov.cn@evil.com/pay', '2026-12-30'),
+            Source('s-invalid-tld', 'Reserved Invalid TLD', 'https://fake.invalid/guide', '2026-12-30'),
+            Source('s-example-tld', 'Reserved Example TLD', 'https://fake.example/guide', '2026-12-30'),
+            Source('s-reddit', 'Reddit S3 URL', 'https://www.reddit.com/r/chinatravel/comments/123', '2026-12-30'),
+            Source('s-xhs', 'Xiaohongshu S3 URL', 'https://www.xiaohongshu.com/explore/abc', '2026-12-30'),
+            Source('s-zhihu', 'Zhihu S3 URL', 'https://www.zhihu.com/question/999', '2026-12-30'),
+            Source('s-space', 'Whitespace URL', 'https://www.alipay.com/bad path', '2026-12-30'),
         )
         cits = []
         ab = _build_harness_answer_block_v2(
@@ -385,18 +441,23 @@ class TestWP03RT15SourceCardsTargetRefCitations(unittest.TestCase):
             self.assertIn(tref, cit_map, f'missing LioCitation for target_ref={tref}')
             self.assertTrue(cit_map[tref].url.startswith('https://'))
             self.assertEqual(cit_map[tref].title, card['label'])
-        # Sources without valid HTTPS URL MUST NOT emit source cards
+        # Sources without valid public official HTTPS URL MUST NOT emit source cards
         labels = {c['label'] for c in source_cards}
-        self.assertNotIn('No URL Source', labels)
-        self.assertNotIn('Insecure HTTP Source', labels)
+        for forbidden_label in (
+            'No URL Source', 'Insecure HTTP Source', 'Localhost URL', 'Private IP URL',
+            'Userinfo Phish URL', 'Reserved Invalid TLD', 'Reserved Example TLD',
+            'Reddit S3 URL', 'Xiaohongshu S3 URL', 'Zhihu S3 URL', 'Whitespace URL',
+        ):
+            self.assertNotIn(forbidden_label, labels)
 
 
 class TestWP03RT16NavigateOnlyForVerifiedCoordinates(unittest.TestCase):
     def test_navigate_action_emitted_only_with_verified_coordinates(self) -> None:
         cases = (
             ('pl_bj_gugong', ('focus', 'navigate')),                     # GCJ-02 verified
-            ('pl_lj_jade_dragon_snow_mountain', ('focus', 'navigate')),  # WGS-84 verified
-            ('pl_dh_mogao_caves', ('focus', 'navigate')),                # WGS-84 verified
+            ('pl_xm_gulangyu', ('focus', 'navigate')),                   # GCJ-02 verified
+            ('pl_lj_jade_dragon_snow_mountain', ('focus',)),             # Wikidata wgs84-only -> unverified (P1-1)
+            ('pl_dh_mogao_caves', ('focus',)),                           # Wikidata wgs84-only -> unverified (P1-1)
             ('pl_xm_xiamen_w21t_lujiang_ferry', ('focus',)),             # location: None
             ('pl_bj_maozhuxi_jiniantang', ('focus',)),                   # location: None
             ('pl_cd_sanxingdui_museum', ('focus',)),                     # location: None
@@ -458,10 +519,19 @@ class TestWP03RT19EvidenceStoreUnwrap(unittest.TestCase):
                 {'index': 1, 'name': 'lookup_local_place', 'tool': 'lookup_local_place', 'result': raw_nmc},
             ]
         }
+        json_str_inner_env = {
+            'results': [{
+                'index': 0,
+                'name': 'lookup_local_place',
+                'tool': 'lookup_local_place',
+                'result': json.dumps(raw_gugong, ensure_ascii=False),
+            }]
+        }
         for label, payload, expected_count in (
             ('bare_dict', raw_gugong, 1),
             ('single_env_dict', single_env, 1),
             ('single_env_str', json.dumps(single_env, ensure_ascii=False), 1),
+            ('json_str_inner_result', json_str_inner_env, 1),
             ('multi_env_dict', multi_env, 2),
         ):
             with self.subTest(form=label):
@@ -590,7 +660,85 @@ class TestWP03RT20S3IsolationAndScopedEscalation(unittest.TestCase):
         )
         self.assertIn('kb_s3_official_claim', [p.code for p in probs3])
 
-        # 4. Positive control: official sentence matching the official S1 topic passes
+        # 4. P1-3a: Same sentence combining valid S1 official claim + unauthorized S3 URL MUST still trigger!
+        probs_3a = kb_verify.verify_official_booking_adr0018(
+            Draft(
+                'According to official 240-hour visa-free transit policy, see https://www.reddit.com/r/chinatravel/fake for details.',
+                evidence_store=store2,
+            ),
+            _req('Visa?', locale='en'),
+            TurnState(),
+            Route(intents.BY_KEY['general']),
+            (),
+        )
+        self.assertIn('kb_s3_official_claim', [p.code for p in probs_3a])
+
+        # 5. P1-3b: S1 entry from `search_domain_kb` carrying `official_urls`/`official_url` MUST NOT false-positive!
+        store_tool_s1 = EvidenceStore()
+        store_tool_s1.kb_blocks = (
+            s3_block,
+            {
+                'entry_id': 'pay.alipay.foreign-card',
+                'domain': 'payments-tax-refund-and-shopping',
+                'title': 'Alipay Foreign Credit Card Fee',
+                'is_official': True,
+                'source_tier': 'S1',
+                'evidence_level': 'official_fact',
+                'official_urls': ['https://www.alipay.com/intl-guide'],
+                'official_url': 'https://www.alipay.com/intl-guide',
+            },
+        )
+        probs_3b = kb_verify.verify_official_booking_adr0018(
+            Draft(
+                'Per official Alipay rules, check https://www.alipay.com/intl-guide for foreign card fees.',
+                evidence_store=store_tool_s1,
+            ),
+            _req('Alipay?', locale='en'),
+            TurnState(),
+            Route(intents.BY_KEY['general']),
+            (),
+        )
+        self.assertEqual(probs_3b, ())
+
+        # 6. P1-3c: City name ("Beijing") or generic words ("days"/"travelers") in an unrelated S1 block MUST NOT
+        #    exempt an S3-topic official claim (e.g. street food / night market)!
+        store_city_overlap = EvidenceStore()
+        store_city_overlap.kb_blocks = (
+            {
+                'entry_id': 'community.bj.night-market',
+                'subtopic': 'night-market',
+                'title': 'Beijing Night Market Street Food Queue',
+                'summary': 'Travelers say arrive early for street food stalls.',
+                'is_official': False,
+                'source_tier': 'S3',
+                'evidence_level': 'community_experience',
+            },
+            {
+                'entry_id': 'transit.bj.240h',
+                'subtopic': 'visa-free',
+                'title': 'Beijing 240-hour Visa-Free Transit Policy',
+                'summary': 'Travelers in Beijing can stay up to 10 days.',
+                'is_official': True,
+                'source_tier': 'S1',
+                'evidence_level': 'official_fact',
+                'source_urls': ['https://en.nia.gov.cn/n147418/n147463/index.html'],
+            },
+        )
+        for bad_draft in (
+            'Official policy in Beijing requires travelers to reserve night market street food stalls 3 days ahead.',
+            'Official policy requires travelers in Beijing to book night market street food stalls 3 days in advance.',
+        ):
+            with self.subTest(city_overlap_draft=bad_draft):
+                probs_3c = kb_verify.verify_official_booking_adr0018(
+                    Draft(bad_draft, evidence_store=store_city_overlap),
+                    _req('Beijing night market?', locale='en'),
+                    TurnState(),
+                    Route(intents.BY_KEY['general']),
+                    (),
+                )
+                self.assertIn('kb_s3_official_claim', [p.code for p in probs_3c])
+
+        # 7. Positive control: official sentence matching the official S1 topic passes
         probs_ok = kb_verify.verify_official_booking_adr0018(
             Draft(
                 'According to official 240-hour visa-free transit policy, eligible passports may stay up to 10 days. '
@@ -650,6 +798,12 @@ class TestWP03RT23MultilingualCityPlaceLookup(unittest.TestCase):
                 with self.subTest(city=city_arg, locale=loc):
                     res = kb_bridge.lookup_local_place(query=q, city=city_arg, locale=loc, as_of=AS_OF_FRESH)
                     self.assertIn('pl_cd_dujiangyan', [x['place_id'] for x in res['places']])
+
+        # P2-1: `city='deyang'` automatically maps to Chengdu shared-prefecture pack (never raises unsupported_city!)
+        sxd = kb_bridge.lookup_local_place(query='三星堆', city='deyang', locale='zh', as_of=AS_OF_FRESH)
+        self.assertEqual(sxd['status'], 'found')
+        self.assertIn('pl_cd_sanxingdui_museum', [x['place_id'] for x in sxd['places']])
+        self.assertTrue(sxd['places'][0]['official_only'])
 
 
 class TestWP03RT24RT27RT36(unittest.TestCase):

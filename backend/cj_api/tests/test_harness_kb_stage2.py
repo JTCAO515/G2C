@@ -203,7 +203,8 @@ class AnswerBlockV2RichCardProjectionTests(unittest.TestCase):
         self.assertEqual(len(place_cards), 1)
         self.assertEqual(place_cards[0]['place']['place_ref'], place_ref_for_id(pid))
         self.assertEqual(place_cards[0]['place']['media'], [])
-        self.assertEqual(place_cards[0]['place']['actions'], ['focus', 'navigate'])
+        # RT-16: Wikidata wgs84-only place has coord_status='unverified' -> omit 'navigate' action.
+        self.assertEqual(place_cards[0]['place']['actions'], ['focus'])
         # Also projects official_only verified_link_card for the newly mapped 11th venue!
         official_cards = [b for b in validated['blocks'] if b['kind'] == 'verified_link_card' and b['scope'] == 'official_only']
         self.assertEqual(len(official_cards), 1)

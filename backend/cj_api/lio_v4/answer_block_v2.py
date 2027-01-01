@@ -434,8 +434,14 @@ _EXTRA_OFFICIAL_VENUE_ALIASES: Mapping[str, tuple[str, ...]] = {
 
 _NON_BEIJING_PALACE_GUARD_RE = re.compile(
     r'香港故[宫宮]|hong\s*kong\s*palace|\bhkpm\b|'
+    r'홍콩\s*고궁|'
+    r'mus[eé]e\s+du\s+palais(?:\s+culturel)?\s+de\s+hong\s*kong|'
+    r'museo\s+del\s+palacio(?:\s+cultural)?\s+de\s+hong\s*kong|'
+    r'гонконг\w*\s+(?:музе\w*\s+(?:дворца\s+)?)?гугун\w*|'
+    r'музе\w*\s+(?:дворца\s+)?гугун\w*\s+в\s+гонконге|'
+    r'hong\s*kong[-\s]*palastmuseum|palastmuseum\s+hong\s*kong|'
     r'沈阳故[宫宮]|shenyang\s*(?:imperial\s*)?palace|'
-    r'台北故[宫宮]|臺北故宮|taipei\s+palace\s+museum|'
+    r'台北故[宫宮]|臺北故宮|taipei\s+(?:national\s+)?palace\s+museum|'
     r'故[宫宮]鼓浪屿|鼓浪屿外国文物馆|kulangsu\s+gallery\s+of\s+foreign\s+artifacts',
     re.IGNORECASE,
 )

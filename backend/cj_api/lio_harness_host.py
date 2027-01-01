@@ -976,7 +976,12 @@ def _ab2_kb_source_label(blk, *, locale):
 
 
 def _place_has_verified_coordinates(place_id, ref_entry=None):
-    """Return True iff `place_id` (or its verified tool `ref_entry`) has verified finite GCJ-02 or WGS-84 coordinates (RT-16)."""
+    """Return True iff `place_id` has verified GCJ-02 coordinates (`cj_places.coord_status == 'verified'`)
+    or a live verified GCJ-02 coordinate from `ref_entry` (RT-16).
+
+    Wikidata `wgs84`-only entries have `coord_status == 'unverified'` and `lat/lng=null` in
+    `LioPlaces.v1.json`, so they MUST NOT emit `navigate`.
+    """
     import math
 
     def _valid_point(pt):
@@ -993,14 +998,16 @@ def _place_has_verified_coordinates(place_id, ref_entry=None):
         return 18.0 <= float(lat) <= 54.0 and 73.0 <= float(lng) <= 135.5
 
     try:
+        from cj_fact import places as cj_places
         from .kb_harness_bridge import resolve_place_by_id
         raw_place = resolve_place_by_id(place_id)
     except Exception:
+        cj_places = None
         raw_place = None
-    if isinstance(raw_place, dict):
-        loc = raw_place.get('location')
-        if isinstance(loc, dict):
-            if _valid_point(loc.get('gcj02')) or _valid_point(loc.get('wgs84')):
+    if isinstance(raw_place, dict) and cj_places is not None:
+        if cj_places.coord_status(raw_place) == 'verified':
+            loc = raw_place.get('location')
+            if isinstance(loc, dict) and _valid_point(loc.get('gcj02')):
                 return True
     if isinstance(ref_entry, dict):
         coord = ref_entry.get('coordinate')
@@ -1018,6 +1025,56 @@ def _place_has_verified_coordinates(place_id, ref_entry=None):
                 except ValueError:
                     pass
     return False
+
+
+_AB2_RESERVED_TEST_HOSTS: frozenset[str] = frozenset((
+    'localhost', 'example.com', 'example.org', 'example.net',
+))
+_AB2_RESERVED_TEST_TLDS: tuple[str, ...] = (
+    '.localhost', '.local', '.internal', '.invalid', '.example', '.test',
+    '.example.com', '.example.org', '.example.net',
+)
+_AB2_COMMUNITY_S3_HOSTS: tuple[str, ...] = (
+    'reddit.com', 'redd.it', 'xiaohongshu.com', 'xhslink.com', 'zhihu.com',
+    'dianping.com', 'mafengwo.cn', 'mafengwo.com', 'tripadvisor.com', 'tripadvisor.cn',
+    'douyin.com', 'tiktok.com', 'instagram.com', 'facebook.com', 'twitter.com', 'x.com',
+    'youtube.com', 'youtu.be', 'weibo.com', 'douban.com', 'tieba.baidu.com', 'quora.com',
+    'medium.com', 'qyer.com',
+)
+
+
+def _validate_public_official_https_url(raw_url):
+    """Return normalized public official HTTPS URL, or None for malformed/private/reserved/S3 URLs (RT-15)."""
+    import ipaddress
+    from urllib.parse import urlparse
+
+    if not isinstance(raw_url, str):
+        return None
+    norm_url = raw_url.strip()
+    if not norm_url or any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in norm_url):
+        return None
+    try:
+        parsed = urlparse(norm_url)
+        _ = parsed.port
+    except ValueError:
+        return None
+    if parsed.scheme.lower() != 'https':
+        return None
+    if parsed.username is not None or parsed.password is not None:
+        return None
+    host = (parsed.hostname or '').strip().lower().rstrip('.')
+    if not host or '.' not in host:
+        return None
+    try:
+        ipaddress.ip_address(host)
+        return None
+    except ValueError:
+        pass
+    if host in _AB2_RESERVED_TEST_HOSTS or any(host.endswith(suffix) for suffix in _AB2_RESERVED_TEST_TLDS):
+        return None
+    if any(host == dom or host.endswith('.' + dom) for dom in _AB2_COMMUNITY_S3_HOSTS):
+        return None
+    return norm_url
 
 
 def _extract_ab2_allowed_cities(*, geo_resolution=None, grounding_bundle=None):
@@ -1215,8 +1272,8 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
         ))
 
     def _emit_source_card(*, block_id, evidence_ref, target_ref, label, url, observed_at=None):
-        norm_url = str(url or '').strip()
-        if not norm_url.startswith('https://') or not label or norm_url in seen_source_urls:
+        norm_url = _validate_public_official_https_url(url)
+        if norm_url is None or not label or norm_url in seen_source_urls:
             return False
         seen_source_urls.add(norm_url)
         blocks.append(build_verified_link_card_block(
@@ -1282,8 +1339,9 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
             if not is_s1_s2:
                 continue
             urls = [
-                u.strip() for u in (getattr(blk, 'source_urls', ()) or ())
-                if isinstance(u, str) and u.strip().startswith('https://')
+                valid_u
+                for u in (getattr(blk, 'source_urls', ()) or ())
+                if (valid_u := _validate_public_official_https_url(u)) is not None
             ]
             if not urls or kb_source_cards >= 3 or len(blocks) >= 12:
                 continue

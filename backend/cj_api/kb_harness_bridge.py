@@ -145,8 +145,14 @@ _EN_NON_CITY_FOLLOWERS = (
 )
 _EN_STILL_CITY_FOLLOWERS = ('street food', 'street snack')
 
-# Non-mainland / disambiguation phrases that must NOT be misinterpreted as Beijing/mainland cities.
-_TAIWAN_GUARD_RE = re.compile(r'台北|臺北|台湾|台灣|高雄|台中|臺中|台南|臺南|\btaipei\b|\btaiwan\b', re.IGNORECASE)
+# Non-mainland Taipei Palace Museum spans masked in-place (equal length) so "台北故宫" NEVER matches Beijing,
+# while genuine mainland queries like "从台湾去北京故宫怎么预约？" or "Visiting Beijing Palace Museum from Taiwan" still resolve!
+_TAIPEI_PALACE_MASK_RE = re.compile(
+    r'(?:台北|臺北|台湾|台灣)\s*(?:国立|國立)?\s*故[宫宮](?:博物院|博物馆|博物館)?|'
+    r'(?:国立|國立)\s*故[宫宮]博物院\s*(?:台北|臺北)?(?:院区|院區)?|'
+    r'\b(?:taipei\s+(?:national\s+)?palace\s+museum|national\s+palace\s+museum\s*(?:,?\s*(?:in\s+)?)?taipei)\b',
+    re.IGNORECASE,
+)
 
 # Ambiguous short/common aliases skipped from free-text scanning unless matched via exact explicit form.
 _FREE_TEXT_SKIP_ALIASES: frozenset[str] = frozenset((
@@ -238,11 +244,23 @@ _SHARED_PREFECTURE_CITY_MAP: Mapping[str, str] = MappingProxyType({
     'yangshuo': 'guilin',
 })
 
-# Extra unambiguous official venue aliases to ensure longest-span consuming resolution wins over shorter tokens.
+# Extra unambiguous official/disambiguation venue aliases so longest-span consuming resolution wins across all 8 languages.
 _EXTRA_VENUE_ALIASES: Mapping[str, tuple[str, ...]] = MappingProxyType({
     'beijing.prince-gong-mansion': ("Prince Kung's Palace Museum",),
     'lijiang.jade-dragon-snow-mountain-cableway': ('冰川公园大索道', 'Yulong Glacier Park Cableway'),
     'xiamen.gulangyu-ferry': ('厦门轮渡码头', 'Xiamen Ferry Terminal'),
+    'hongkong.palace-museum': (
+        '香港故宫文化博物馆', '香港故宫', '香港故宮文化博物館', '香港故宮博物館', '香港故宮博物院', '香港故宮',
+        'Hong Kong Palace Museum', 'HKPM',
+        '홍콩 고궁박물관', '홍콩고궁박물관', '홍콩 고궁문화박물관', '홍콩 고궁 문화 박물관', '홍콩 고궁박물원', '홍콩고궁박물원', '홍콩 고궁', '홍콩고궁',
+        'Musée du Palais de Hong Kong', 'Musee du Palais de Hong Kong', 'Musée du Palais culturel de Hong Kong',
+        'Museo del Palacio de Hong Kong', 'Museo del Palacio Cultural de Hong Kong',
+        'Гонконгский музей Гугун', 'Гонконгского музея Гугун', 'Гонконгском музее Гугун',
+        'Музей Гугун в Гонконге', 'Музея Гугун в Гонконге', 'Музее Гугун в Гонконге',
+        'Гонконгский музей дворца Гугун', 'Гонконгский Гугун',
+        'Hongkong-Palastmuseum', 'Hongkong Palastmuseum', 'Palastmuseum Hongkong',
+        'Palastmuseum Hong Kong', 'Hong Kong Palastmuseum',
+    ),
 })
 
 
@@ -558,6 +576,10 @@ def normalize_places_city_slug(raw_city: object | None) -> str | None:
     compact = kb_slug.replace('_', '')
     if compact in cj_places.CITIES:
         return compact
+    # Shared-prefecture fallback for county/satellite cities without a separate place pack (e.g. deyang/guanghan -> chengdu).
+    mapped = _SHARED_PREFECTURE_CITY_MAP.get(kb_slug) or _SHARED_PREFECTURE_CITY_MAP.get(compact)
+    if mapped and mapped in cj_places.CITIES:
+        return mapped
     return None
 
 
@@ -616,12 +638,11 @@ def _scan_known_venues_with_spans(
     t2s_cleaned = mlex.fold_traditional_to_simplified(cleaned)
     folded = t2s_cleaned.casefold().replace('’', "'")
     consumed = [False] * len(folded)
-    # Do not match Beijing Palace Museum on "台北故宫" / "Taiwan" queries
-    if _TAIWAN_GUARD_RE.search(cleaned):
-        return [], consumed
 
-    # Mask non-Hangzhou homonymous West Lakes with equal-length spaces so span indices remain exact.
-    masked_folded = _NON_HANGZHOU_WEST_LAKE_RE.sub(lambda m: ' ' * len(m.group(0)), folded)
+    # Mask non-mainland Taipei Palace Museum spans and non-Hangzhou homonymous West Lakes with equal-length spaces
+    # so span indices remain exact while mainland venues mentioned alongside Taiwan (e.g. "从台湾去北京故宫") still resolve!
+    masked_folded = _TAIPEI_PALACE_MASK_RE.sub(lambda m: ' ' * len(m.group(0)), folded)
+    masked_folded = _NON_HANGZHOU_WEST_LAKE_RE.sub(lambda m: ' ' * len(m.group(0)), masked_folded)
     tables = _load_geo_lexicon_tables()
     raw_hits: list[tuple[int, int, str, str | None, str | None]] = []
     for alias, kb_slug, pid, rid in tables.venue_aliases:

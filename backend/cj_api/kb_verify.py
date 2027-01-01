@@ -107,7 +107,7 @@ _BOOKING_WINDOW_DAYS_RE = re.compile(
 _S3_OFFICIAL_CLAIM_RE = re.compile(
     r'(?:'
     r'官方(?:明确)?规定|官网(?:明确)?要求|官方政策(?:明确)?(?:规定|要求)|政府官方规定|'
-    r'\bofficial\s+(?:policy|regulation|rule|website)\s+(?:requires?|states?|confirms?|mandates?)\b|'
+    r'\bofficial\s+(?:policy|regulation|rule|website)(?:\s+(?:in|for|of)\s+[a-z0-9\'-]+(?:\s+[a-z0-9\'-]+)?)?\s+(?:requires?|states?|confirms?|mandates?)\b|'
     r'\baccording\s+to\s+(?:the\s+)?official\s+(?:policy|regulation|government\s+rule)\b'
     r')',
     _I,
@@ -481,30 +481,48 @@ def verify_official_booking_adr0018(draft, request, state, route, cards) -> tupl
 
 
 _S3_SCOPE_STOPWORDS: frozenset[str] = frozenset((
-    'official', 'policy', 'rules', 'rule', 'requirement', 'requirements', 'requires', 'required',
-    'website', 'channel', 'booking', 'reservation', 'reservations', 'ticket', 'tickets', 'china',
-    'travel', 'guide', 'tips', 'check', 'confirm', 'must', 'need', 'needs', 'should', 'please',
-    'according', 'per', 'with', 'from', 'that', 'this', 'your', 'have', 'for', 'the', 'and',
-    'officials', 'government', 'regulation', 'regulations', 'notice', 'visit', 'visiting',
+    # Generic official/policy boilerplate & high-frequency travel/function words (RT-20 P1-3)
+    'official', 'officials', 'policy', 'policies', 'rules', 'rule', 'requirement', 'requirements',
+    'requires', 'required', 'require', 'website', 'channel', 'channels', 'booking', 'book', 'booked',
+    'reservation', 'reservations', 'reserve', 'ticket', 'tickets', 'china', 'chinese', 'travel',
+    'traveler', 'travelers', 'traveller', 'travellers', 'visitor', 'visitors', 'tourist', 'tourists',
+    'guide', 'guides', 'tips', 'tip', 'check', 'confirm', 'must', 'need', 'needs', 'should', 'please',
+    'according', 'per', 'with', 'without', 'from', 'that', 'this', 'these', 'those', 'your', 'their',
+    'have', 'has', 'had', 'for', 'the', 'and', 'are', 'was', 'were', 'can', 'may', 'will', 'would',
+    'could', 'day', 'days', 'hour', 'hours', 'time', 'times', 'open', 'opens', 'close', 'closed',
+    'use', 'used', 'using', 'get', 'make', 'take', 'takes', 'bring', 'show', 'before', 'after',
+    'when', 'where', 'also', 'only', 'just', 'very', 'more', 'most', 'some', 'many', 'all', 'into',
+    'over', 'about', 'around', 'near', 'here', 'there', 'local', 'city', 'cities', 'area', 'place',
+    'places', 'public', 'free', 'paid', 'entry', 'enter', 'access', 'line', 'lines', 'early', 'late',
+    'government', 'regulation', 'regulations', 'notice', 'visit', 'visiting', 'eligible', 'stay',
+    'online', 'app', 'portal', 'info', 'information', 'general', 'common', 'standard', 'service',
     '官方', '规定', '政策', '要求', '必须', '需要', '预约', '门票', '网站', '渠道', '根据', '中国', '旅行', '攻略',
+    '可以', '提前', '建议', '注意', '时间', '小时', '开放', '游客', '旅客', '现场', '使用', '前往', '附近',
+    '当地', '本地', '地区', '地方', '一般', '通常', '可能', '如果', '应该', '推荐', '适合', '方便', '直接',
+    '免费', '收费', '进入', '入场', '信息', '指南', '规则', '服务', '城市', '全国',
+))
+_S3_STRONG_DOMAIN_TOKENS: frozenset[str] = frozenset((
+    '240h', '240', '12306', 'alipay', 'wechat', 'weichat', 'hsr', 'visa', 'transit', 'passport',
+    'tax', 'refund', 'esim', 'sim', 'metro', 'subway', 'airport', 'nia', 'customs', 'unionpay',
+    '过境免签', '免签', '240小时', '支付宝', '微信', '高铁', '退税', '护照', '地铁', '机场', '移民局', '海关',
 ))
 _S3_TOKEN_RE = re.compile(r'[a-z0-9]{3,}|[\u4e00-\u9fff]{2,}', _I)
 
 
-def _s3_scope_tokens(text: str) -> frozenset[str]:
+def _s3_scope_tokens(text: str, *, city_aliases: frozenset[str] = frozenset()) -> frozenset[str]:
     if not isinstance(text, str) or not text.strip():
         return frozenset()
     folded = unicodedata.normalize('NFC', text).casefold()
     tokens: set[str] = set()
     for raw in _S3_TOKEN_RE.findall(folded):
-        if raw in _S3_SCOPE_STOPWORDS:
+        if raw in _S3_SCOPE_STOPWORDS or raw in city_aliases:
             continue
         tokens.add(raw)
         # Add 2-char CJK bigrams for long Chinese phrases so entity/topic overlap catches compound wording.
         if len(raw) >= 3 and '\u4e00' <= raw[0] <= '\u9fff':
             for i in range(len(raw) - 1):
                 bg = raw[i:i + 2]
-                if bg not in _S3_SCOPE_STOPWORDS:
+                if bg not in _S3_SCOPE_STOPWORDS and bg not in city_aliases:
                     tokens.add(bg)
     return frozenset(tokens)
 
@@ -513,6 +531,9 @@ def _sentence_has_official_scope_support(
     sent: str,
     official_token_sets: list[frozenset[str]],
     official_venue_ids: frozenset[str],
+    s3_exclusive_tokens: frozenset[str],
+    *,
+    city_aliases: frozenset[str] = frozenset(),
 ) -> bool:
     if not official_token_sets and not official_venue_ids:
         return False
@@ -525,12 +546,25 @@ def _sentence_has_official_scope_support(
         }
         if sent_venues & official_venue_ids:
             return True
-    # 2. Specific entity/topic token overlap with an official block/card/source in this turn.
-    sent_tokens = _s3_scope_tokens(sent)
+    # 2. Specific entity/topic token overlap with an official block/card/source in this turn
+    #    (strictly excluding city names & generic function words; requiring >=2 content tokens
+    #    or a strong domain identifier, and NEVER exempting a sentence focused on an S3-exclusive topic).
+    sent_tokens = _s3_scope_tokens(sent, city_aliases=city_aliases)
     if not sent_tokens:
         return False
+    hits_s3_only_topic = bool(s3_exclusive_tokens and (sent_tokens & s3_exclusive_tokens))
     for off_tokens in official_token_sets:
-        if sent_tokens & off_tokens:
+        overlap = sent_tokens & off_tokens
+        if not overlap:
+            continue
+        strong_overlap = overlap & _S3_STRONG_DOMAIN_TOKENS
+        if hits_s3_only_topic:
+            # When the sentence names an S3-exclusive topic (e.g. street food / night market / queue tip),
+            # only exempt if it ALSO carries >=2 strong/distinct official tokens directly matching that official item.
+            if len(overlap) >= 2 and strong_overlap:
+                return True
+            continue
+        if len(overlap) >= 2 or strong_overlap:
             return True
     return False
 
@@ -549,21 +583,35 @@ def _verify_s3_scoped_escalation(
         return
     s1_s2_blocks = [b for b in kb_blocks if isinstance(b, dict) and bool(b.get('is_official'))]
 
+    try:
+        city_aliases: frozenset[str] = frozenset(kb_bridge._load_geo_lexicon_tables().alias_to_kb_slug.keys())
+    except Exception:
+        city_aliases = frozenset()
+
     official_urls: set[str] = set()
     official_token_sets: list[frozenset[str]] = []
+    official_all_tokens: set[str] = set()
     official_venue_ids: set[str] = set()
 
+    def _record_official_url(raw_u: Any) -> None:
+        if isinstance(raw_u, str) and raw_u.strip().startswith('https://'):
+            official_urls.add(raw_u.strip().rstrip('/'))
+
     for blk in s1_s2_blocks:
-        for u in (blk.get('source_urls') or ()):
-            if isinstance(u, str) and u.strip().startswith('https://'):
-                official_urls.add(u.strip().rstrip('/'))
+        for url_list_key in ('source_urls', 'official_urls'):
+            for u in (blk.get(url_list_key) or ()):
+                _record_official_url(u)
+        _record_official_url(blk.get('official_url'))
+        # Use core entity/topic headers (`entry_id`, `subtopic`, `title`) rather than verbose summary prose
+        # so incidental common words in an unrelated S1 summary cannot grant blanket immunity.
         blob = ' '.join(
             str(blk.get(k) or '')
-            for k in ('entry_id', 'domain', 'subtopic', 'title', 'summary')
+            for k in ('entry_id', 'subtopic', 'title')
         )
-        toks = _s3_scope_tokens(blob)
+        toks = _s3_scope_tokens(blob, city_aliases=city_aliases)
         if toks:
             official_token_sets.append(toks)
+            official_all_tokens.update(toks)
         for _, pid, rid in kb_bridge._scan_known_venues(str(blk.get('title') or '')):
             if pid:
                 official_venue_ids.add(pid)
@@ -573,58 +621,71 @@ def _verify_s3_scoped_escalation(
     for rule in kb_rules:
         if not isinstance(rule, dict):
             continue
-        url = rule.get('official_url')
-        if isinstance(url, str) and url.strip().startswith('https://'):
-            official_urls.add(url.strip().rstrip('/'))
+        _record_official_url(rule.get('official_url'))
         if rule.get('rule_id'):
             official_venue_ids.add(str(rule['rule_id']))
         blob = ' '.join(
             str(rule.get(k) or '')
             for k in ('rule_id', 'venue_name', 'venue_name_zh', 'venue_name_en', 'official_channel_name')
         )
-        toks = _s3_scope_tokens(blob)
+        toks = _s3_scope_tokens(blob, city_aliases=city_aliases)
         if toks:
             official_token_sets.append(toks)
+            official_all_tokens.update(toks)
 
     for card in (cards or ()):
         for src in (getattr(card, 'sources', ()) or ()):
-            u = getattr(src, 'url', None)
-            if isinstance(u, str) and u.strip().startswith('https://'):
-                official_urls.add(u.strip().rstrip('/'))
+            _record_official_url(getattr(src, 'url', None))
         card_key = str(getattr(card, 'key', '') or '')
         card_text = str(getattr(card, 'text', '') or '').splitlines()[0] if getattr(card, 'text', '') else ''
-        toks = _s3_scope_tokens(f'{card_key} {card_text}')
+        toks = _s3_scope_tokens(f'{card_key} {card_text}', city_aliases=city_aliases)
         if toks:
             official_token_sets.append(toks)
+            official_all_tokens.update(toks)
 
     for src in (getattr(draft, 'sources', ()) or ()):
-        u = getattr(src, 'url', None)
-        if isinstance(u, str) and u.strip().startswith('https://'):
-            official_urls.add(u.strip().rstrip('/'))
+        _record_official_url(getattr(src, 'url', None))
         title = str(getattr(src, 'title', '') or '')
-        toks = _s3_scope_tokens(title)
+        toks = _s3_scope_tokens(title, city_aliases=city_aliases)
         if toks:
             official_token_sets.append(toks)
+            official_all_tokens.update(toks)
+
+    s3_topic_tokens: set[str] = set()
+    for blk in s3_blocks:
+        s3_blob = ' '.join(
+            str(blk.get(k) or '')
+            for k in ('subtopic', 'title', 'summary')
+        )
+        s3_topic_tokens.update(_s3_scope_tokens(s3_blob, city_aliases=city_aliases))
+    s3_exclusive_tokens = frozenset(s3_topic_tokens - official_all_tokens)
 
     for sent in sents:
+        # 1. Official-policy claim check (scoped to entity/topic)
         if _S3_OFFICIAL_CLAIM_RE.search(sent) and not _S3_NON_OFFICIAL_HEDGE_RE.search(sent):
-            if not _sentence_has_official_scope_support(sent, official_token_sets, frozenset(official_venue_ids)):
+            if not _sentence_has_official_scope_support(
+                sent,
+                official_token_sets,
+                frozenset(official_venue_ids),
+                s3_exclusive_tokens,
+                city_aliases=city_aliases,
+            ):
                 add_fn(
                     'kb_s3_official_claim',
                     'Evidence honesty violation: claim presents S3 community experience or unsupported guidance '
                     'as official policy without matching S1/S2 official evidence for this entity/topic.',
                     sent,
                 )
-        else:
-            urls_in_sent = [m.group(0).rstrip('.,;:!?)\'"。，；！？】》') for m in _HTTPS_URL_RE.finditer(sent)]
-            if urls_in_sent:
-                if any(u.rstrip('/') not in official_urls for u in urls_in_sent):
-                    add_fn(
-                        'kb_s3_official_claim',
-                        'Evidence honesty violation: URL is not supported by verified S1/S2 official evidence '
-                        'in this turn; do not invent URLs or elevate S3 community links.',
-                        sent,
-                    )
+        # 2. Independent HTTPS URL verification (ALWAYS runs even when sentence contains a valid S1 official claim!)
+        urls_in_sent = [m.group(0).rstrip('.,;:!?)\'"。，；！？】》') for m in _HTTPS_URL_RE.finditer(sent)]
+        if urls_in_sent:
+            if any(u.rstrip('/') not in official_urls for u in urls_in_sent):
+                add_fn(
+                    'kb_s3_official_claim',
+                    'Evidence honesty violation: URL is not supported by verified S1/S2 official evidence '
+                    'in this turn; do not invent URLs or elevate S3 community links.',
+                    sent,
+                )
 
 
 def verify_high_risk_redlines(draft, request, state, route, cards) -> tuple[Problem, ...]:

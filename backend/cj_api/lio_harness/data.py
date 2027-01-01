@@ -434,6 +434,11 @@ class EvidenceStore:
                         continue
                     inner = item.get('result')
                     inner_name = item.get('name') or item.get('tool') or tool_name
+                    if isinstance(inner, str):
+                        try:
+                            inner = json.loads(inner)
+                        except (ValueError, TypeError):
+                            inner = None
                     if isinstance(inner, dict):
                         yield inner_name, inner
                     elif isinstance(inner, list):
