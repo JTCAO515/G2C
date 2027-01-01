@@ -436,3 +436,157 @@ def test_full_mocked_pipeline_flips_to_no_go_on_think_or_commission_leak():
     assert report['signoff']['decision'] == 'NO_GO'
     assert report['arms']['arm_a_qwen4_35b_nothink']['think_leak_count'] == 1
     assert report['arms']['arm_a_qwen4_35b_nothink']['commission_leak_count'] == 1
+
+
+# ---------------------------------------------------------------------------
+# 6. Turn 1 tool_calls + empty content -> Turn 2 loopback & P2 guard tests
+# ---------------------------------------------------------------------------
+
+def test_turn1_tool_call_empty_content_loops_to_turn2_and_accumulates_usage():
+    single_case = (bench.BENCHMARK_CASES[0],)  # q4-en-01
+    arm_a = (bench.default_arms()[0],)
+    observed_payloads = []
+
+    def _two_turn_transport(payload, arm_id):
+        observed_payloads.append(payload)
+        if len(observed_payloads) == 1:
+            return bench.ModelCallResponse(
+                content='',
+                tool_calls=[
+                    {
+                        'id': 'call_turn1_0',
+                        'type': 'function',
+                        'function': {
+                            'name': 'lookup_local_place',
+                            'arguments': json.dumps({'query': 'Palace Museum', 'city': 'beijing', 'limit': 3}),
+                        },
+                    }
+                ],
+                prompt_tokens=1200,
+                completion_tokens=45,
+                cached_tokens=0,
+                ttft_ms=180.0,
+                latency_ms=300.0,
+            )
+        # Turn 2 must receive assistant tool_calls + tool observation message
+        roles = [m['role'] for m in payload['messages']]
+        assert roles == ['system', 'user', 'assistant', 'tool']
+        assert payload['tool_choice'] == 'none'
+        return bench.ModelCallResponse(
+            content=_clean_response_for_case(single_case[0]),
+            tool_calls=[],
+            prompt_tokens=1500,
+            completion_tokens=220,
+            cached_tokens=1100,
+            ttft_ms=140.0,
+            latency_ms=420.0,
+        )
+
+    report = bench.run_benchmark(
+        region='cn-beijing',
+        max_cny=Decimal('20.0'),
+        max_calls=142,
+        dry_run=False,
+        confirm_budget=True,
+        transport_fn=_two_turn_transport,
+        cases=single_case,
+        arms=arm_a,
+    )
+    assert len(observed_payloads) == 2
+    assert report['paid_api_calls'] == 2
+    assert report['budget']['calls_made'] == 2
+    assert report['budget']['circuit_breaker_tripped'] is False
+
+    res = report['results'][0]
+    assert res['status'] == 'ok'
+    assert res['turns_used'] == 2
+    assert res['prompt_tokens'] == 2700
+    assert res['completion_tokens'] == 265
+    assert res['cached_tokens'] == 1100
+    assert res['latency_ms'] == 720.0
+    assert res['tool_call_compliant'] is True
+    assert res['language_pure'] is True
+    assert res['required_patterns_ok'] is True
+
+    summary = report['arms']['arm_a_qwen4_35b_nothink']
+    assert summary['tool_call_cases'] == 1
+    assert summary['required_patterns_rate'] == 1.0
+    md = bench.render_markdown_report(report)
+    assert '工具调用题数' in md
+    assert '关键事实命中率' in md
+
+
+def test_turn2_budget_circuit_breaker_blocks_second_call_cleanly():
+    single_case = (bench.BENCHMARK_CASES[0],)
+    arm_a = (bench.default_arms()[0],)
+    call_count = 0
+
+    def _turn1_only_tool_transport(payload, arm_id):
+        nonlocal call_count
+        call_count += 1
+        return bench.ModelCallResponse(
+            content='',
+            tool_calls=[
+                {
+                    'id': 'call_turn1_0',
+                    'type': 'function',
+                    'function': {
+                        'name': 'lookup_local_place',
+                        'arguments': json.dumps({'query': 'Palace Museum', 'city': 'beijing'}),
+                    },
+                }
+            ],
+            prompt_tokens=1000,
+            completion_tokens=40,
+            cached_tokens=0,
+            ttft_ms=150.0,
+            latency_ms=250.0,
+        )
+
+    report = bench.run_benchmark(
+        region='cn-beijing',
+        max_cny=Decimal('20.0'),
+        max_calls=1,  # Allows Turn 1, must hard-block Turn 2
+        dry_run=False,
+        confirm_budget=True,
+        transport_fn=_turn1_only_tool_transport,
+        cases=single_case,
+        arms=arm_a,
+    )
+    assert call_count == 1
+    assert report['paid_api_calls'] == 1
+    assert report['budget']['circuit_breaker_tripped'] is True
+    assert 'max_calls_reached' in (report['budget']['stop_reason'] or '')
+    assert report['results'][0]['status'] == 'skipped_budget'
+    assert report['results'][0]['turns_used'] == 1
+
+
+def test_arm_c_worst_case_output_tokens_includes_thinking_budget():
+    arm_a, _arm_b, arm_c = bench.default_arms()
+    assert bench.arm_worst_case_output_tokens(arm_a) == arm_a.max_tokens
+    assert bench.arm_worst_case_output_tokens(arm_c) == arm_c.max_tokens + (arm_c.thinking_budget or 0)
+
+
+def test_exception_branch_redacts_api_key_from_env(monkeypatch):
+    fake_secret = 'custom-secret-token-xyz987654'
+    monkeypatch.setenv('DASHSCOPE_API_KEY', fake_secret)
+    single_case = (bench.BENCHMARK_CASES[0],)
+    arm_a = (bench.default_arms()[0],)
+
+    def _boom_transport(_payload, _arm_id):
+        raise RuntimeError(f'upstream failed with key={fake_secret}')
+
+    report = bench.run_benchmark(
+        region='cn-beijing',
+        max_cny=Decimal('20.0'),
+        max_calls=10,
+        dry_run=False,
+        confirm_budget=True,
+        transport_fn=_boom_transport,
+        cases=single_case,
+        arms=arm_a,
+    )
+    err = report['results'][0]['error_message']
+    assert fake_secret not in err
+    assert '[REDACTED]' in err
+

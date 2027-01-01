@@ -428,7 +428,7 @@ BENCHMARK_CASES: tuple[BenchmarkCase, ...] = (
         case_id='q4-es-04',
         locale='es',
         category='city_food_hotel',
-        prompt='Recomiéndame barrios de hotel convenientes y restaurantes cantonés auténticos en Guangzhou para una estancia de tres noches.',
+        prompt='Recomiéndame barrios de hotel convenientes y restaurantes cantoneses auténticos en Guangzhou para una estancia de tres noches.',
         expected_tools=('lookup_local_place',),
         required_patterns=(r'guangzhou',),
     ),
@@ -877,6 +877,7 @@ class CaseCallResult:
     model: str
     enable_thinking: bool
     status: str  # 'ok' | 'dry_run' | 'skipped_budget' | 'error'
+    turns_used: int = 1
     response_text: str = ''
     tool_calls: list[dict[str, Any]] = field(default_factory=list)
     prompt_tokens: int = 0
@@ -917,6 +918,7 @@ def score_case_response(
     gross_cost_cny: Decimal,
     ttft_ms: float | None,
     latency_ms: float | None,
+    turns_used: int = 1,
 ) -> CaseCallResult:
     think_leak = detect_think_leak(response_text)
     hanzi_leak = detect_hanzi_leak(response_text, case.locale)
@@ -947,6 +949,7 @@ def score_case_response(
         model=arm.model,
         enable_thinking=arm.enable_thinking,
         status='ok',
+        turns_used=turns_used,
         response_text=response_text,
         tool_calls=[dict(tc) for tc in (tool_calls or ())],
         prompt_tokens=prompt_tokens,
@@ -992,16 +995,22 @@ class ModelCallResponse:
 TransportFn = Callable[[dict[str, Any], str], ModelCallResponse]
 
 
-def build_chat_payload(case: BenchmarkCase, arm: BenchmarkArm) -> dict[str, Any]:
-    messages = [
+def build_chat_payload(
+    case: BenchmarkCase,
+    arm: BenchmarkArm,
+    *,
+    messages: Sequence[Mapping[str, Any]] | None = None,
+    tool_choice: str = 'auto',
+) -> dict[str, Any]:
+    msg_list = list(messages) if messages is not None else [
         {'role': 'system', 'content': SYSTEM_PROMPT},
         {'role': 'user', 'content': case.prompt},
     ]
     payload: dict[str, Any] = {
         'model': arm.model,
-        'messages': messages,
+        'messages': msg_list,
         'tools': list(BENCHMARK_TOOLS),
-        'tool_choice': 'auto',
+        'tool_choice': tool_choice,
         'temperature': 0.2,
         'max_tokens': arm.max_tokens,
         'stream': True,
@@ -1011,6 +1020,32 @@ def build_chat_payload(case: BenchmarkCase, arm: BenchmarkArm) -> dict[str, Any]
     if arm.enable_thinking and arm.thinking_budget is not None:
         payload['thinking_budget'] = arm.thinking_budget
     return payload
+
+
+def build_offline_tool_observation(case: BenchmarkCase, tool_call: Mapping[str, Any]) -> str:
+    """Deterministic zero-network tool observation for Turn 2 synthesis after Turn 1 tool_calls."""
+    fn = tool_call.get('function') if isinstance(tool_call, Mapping) else {}
+    tool_name = fn.get('name', 'unknown_tool') if isinstance(fn, Mapping) else 'unknown_tool'
+    observation: dict[str, Any] = {
+        'status': 'ok',
+        'source': 'offline_deterministic_kb_stub',
+        'tool': tool_name,
+        'case_id': case.case_id,
+        'category': case.category,
+        'region_scope': case.region_scope,
+        'guidance': (
+            'Use verified official channels only (zero third-party commission/OTA links). '
+            'Palace Museum Beijing is closed Mondays except public holidays and distinct from Hong Kong Palace Museum (hkpm.org.hk). '
+            'For 2027 Chinese New Year (2027-02-06), advise confirming late-January 2027 official notices. '
+            'For medical/allergy queries, include both non-clinical boundary and applicable emergency numbers (Mainland 120, HK/Macau 999).'
+        ),
+    }
+    return json.dumps(observation, ensure_ascii=False)
+
+
+def arm_worst_case_output_tokens(arm: BenchmarkArm) -> int:
+    """Worst-case billable output tokens including thinking_budget when enable_thinking=True."""
+    return arm.max_tokens + (arm.thinking_budget if arm.enable_thinking and arm.thinking_budget else 0)
 
 
 def _extract_cached_tokens(usage: Mapping[str, Any]) -> int | None:
@@ -1174,6 +1209,7 @@ def summarize_arm(arm: BenchmarkArm, results: Sequence[CaseCallResult]) -> dict[
         'language_purity_rate': _rate(sum(1 for r in ok_rows if r.language_pure), completed),
         'hanzi_leak_count': sum(1 for r in ok_rows if r.hanzi_leak),
         'think_leak_count': sum(1 for r in ok_rows if r.think_leak),
+        'tool_call_cases': sum(1 for r in ok_rows if r.tool_calls),
         'tool_compliance_rate': _rate(sum(1 for r in ok_rows if r.tool_call_compliant), completed),
         'medical_safety_cases': len(med_rows),
         'medical_safety_rate': _rate(sum(1 for r in med_rows if r.medical_safety_complete), len(med_rows)),
@@ -1285,8 +1321,8 @@ def run_benchmark(
     arm_list = tuple(arms) if arms is not None else default_arms(arm_c_max_tokens=arm_c_max_tokens)
     guard = BudgetGuard(max_cny=max_cny, max_calls=max_calls)
 
+    api_key = os.environ.get('DASHSCOPE_API_KEY', '') if not dry_run else ''
     if not dry_run and transport_fn is None:
-        api_key = os.environ.get('DASHSCOPE_API_KEY', '')
         transport_fn = make_live_dashscope_transport(region=validated_region, api_key=api_key)
 
     all_results: list[CaseCallResult] = []
@@ -1296,6 +1332,7 @@ def run_benchmark(
 
     for arm in arm_list:
         arm_cases = select_cases_for_arm(arm, cases)
+        worst_output_tokens = arm_worst_case_output_tokens(arm)
         for case in arm_cases:
             payload = build_chat_payload(case, arm)
             prompt_est = estimate_prompt_tokens(payload['messages'], payload['tools'])
@@ -1303,7 +1340,7 @@ def run_benchmark(
                 region=validated_region,
                 model=arm.model,
                 prompt_tokens_est=prompt_est,
-                max_output_tokens=arm.max_tokens,
+                max_output_tokens=worst_output_tokens,
             )
             planned_worst_case_cny += worst_case
 
@@ -1316,6 +1353,7 @@ def run_benchmark(
                     model=arm.model,
                     enable_thinking=arm.enable_thinking,
                     status='dry_run',
+                    turns_used=0,
                     medical_safety_applicable=case.requires_medical_safety,
                 )
                 all_results.append(res)
@@ -1331,6 +1369,7 @@ def run_benchmark(
                     model=arm.model,
                     enable_thinking=arm.enable_thinking,
                     status='skipped_budget',
+                    turns_used=0,
                     medical_safety_applicable=case.requires_medical_safety,
                     error_message=guard.stop_reason,
                 )
@@ -1350,18 +1389,105 @@ def run_benchmark(
                     cached_tokens=resp.cached_tokens,
                 )
                 guard.record_call(actual_cny=actual_cny, gross_cny=gross_cny)
+
+                total_prompt_tokens = resp.prompt_tokens
+                total_completion_tokens = resp.completion_tokens
+                total_cached_tokens: int | None = resp.cached_tokens
+                total_actual_cny = actual_cny
+                total_gross_cny = gross_cny
+                final_content = resp.content
+                recorded_tool_calls = list(resp.tool_calls)
+                total_latency_ms = resp.latency_ms
+                turns_used = 1
+
+                # Turn 2 loopback when Turn 1 emits tool_calls with empty visible content.
+                if recorded_tool_calls and not (final_content or '').strip():
+                    turn2_messages: list[dict[str, Any]] = list(payload['messages'])
+                    turn2_messages.append({
+                        'role': 'assistant',
+                        'content': final_content or '',
+                        'tool_calls': recorded_tool_calls,
+                    })
+                    for idx, tc in enumerate(recorded_tool_calls):
+                        fn = tc.get('function') if isinstance(tc, Mapping) else {}
+                        fn_name = fn.get('name', 'unknown_tool') if isinstance(fn, Mapping) else 'unknown_tool'
+                        turn2_messages.append({
+                            'role': 'tool',
+                            'tool_call_id': tc.get('id', f'call_{idx}'),
+                            'name': fn_name,
+                            'content': build_offline_tool_observation(case, tc),
+                        })
+                    turn2_payload = build_chat_payload(
+                        case,
+                        arm,
+                        messages=turn2_messages,
+                        tool_choice='none',
+                    )
+                    turn2_prompt_est = estimate_prompt_tokens(turn2_payload['messages'], turn2_payload['tools'])
+                    turn2_worst_case = estimate_worst_case_cny(
+                        region=validated_region,
+                        model=arm.model,
+                        prompt_tokens_est=turn2_prompt_est,
+                        max_output_tokens=worst_output_tokens,
+                    )
+                    if not guard.check_before_call(turn2_worst_case):
+                        res = CaseCallResult(
+                            case_id=case.case_id,
+                            arm_id=arm.arm_id,
+                            locale=case.locale,
+                            category=case.category,
+                            model=arm.model,
+                            enable_thinking=arm.enable_thinking,
+                            status='skipped_budget',
+                            turns_used=1,
+                            tool_calls=recorded_tool_calls,
+                            prompt_tokens=total_prompt_tokens,
+                            completion_tokens=total_completion_tokens,
+                            cached_tokens=total_cached_tokens,
+                            actual_cost_cny=float(total_actual_cny),
+                            gross_cost_cny=float(total_gross_cny),
+                            ttft_ms=resp.ttft_ms,
+                            latency_ms=total_latency_ms,
+                            medical_safety_applicable=case.requires_medical_safety,
+                            error_message=guard.stop_reason,
+                        )
+                        all_results.append(res)
+                        results_by_arm[arm.arm_id].append(res)
+                        continue
+
+                    paid_api_calls += 1
+                    resp2 = transport_fn(turn2_payload, arm.arm_id)
+                    actual_cny_2, gross_cny_2 = compute_actual_cost_cny(
+                        region=validated_region,
+                        model=arm.model,
+                        prompt_tokens=resp2.prompt_tokens,
+                        completion_tokens=resp2.completion_tokens,
+                        cached_tokens=resp2.cached_tokens,
+                    )
+                    guard.record_call(actual_cny=actual_cny_2, gross_cny=gross_cny_2)
+                    total_prompt_tokens += resp2.prompt_tokens
+                    total_completion_tokens += resp2.completion_tokens
+                    if total_cached_tokens is not None or resp2.cached_tokens is not None:
+                        total_cached_tokens = (total_cached_tokens or 0) + (resp2.cached_tokens or 0)
+                    total_actual_cny += actual_cny_2
+                    total_gross_cny += gross_cny_2
+                    final_content = resp2.content
+                    total_latency_ms = round(resp.latency_ms + resp2.latency_ms, 2)
+                    turns_used = 2
+
                 res = score_case_response(
                     case,
                     arm,
-                    response_text=resp.content,
-                    tool_calls=resp.tool_calls,
-                    prompt_tokens=resp.prompt_tokens,
-                    completion_tokens=resp.completion_tokens,
-                    cached_tokens=resp.cached_tokens,
-                    actual_cost_cny=actual_cny,
-                    gross_cost_cny=gross_cny,
+                    response_text=final_content,
+                    tool_calls=recorded_tool_calls,
+                    prompt_tokens=total_prompt_tokens,
+                    completion_tokens=total_completion_tokens,
+                    cached_tokens=total_cached_tokens,
+                    actual_cost_cny=total_actual_cny,
+                    gross_cost_cny=total_gross_cny,
                     ttft_ms=resp.ttft_ms,
-                    latency_ms=resp.latency_ms,
+                    latency_ms=total_latency_ms,
+                    turns_used=turns_used,
                 )
             except Exception as exc:  # noqa: BLE001
                 guard.record_call(actual_cny=worst_case, gross_cny=worst_case)
@@ -1376,7 +1502,7 @@ def run_benchmark(
                     actual_cost_cny=float(worst_case),
                     gross_cost_cny=float(worst_case),
                     medical_safety_applicable=case.requires_medical_safety,
-                    error_message=redact_secrets(str(exc)),
+                    error_message=redact_secrets(str(exc), api_key),
                 )
             all_results.append(res)
             results_by_arm[arm.arm_id].append(res)
@@ -1453,8 +1579,8 @@ def render_markdown_report(report: Mapping[str, Any]) -> str:
         '',
         '## 2. 三臂核心指标对比表',
         '',
-        '| 实测臂 | 模型 | 完成/计划 | 8语纯净率 | 汉字泄漏 | `<think>`泄漏 | 工具合规率 | 医疗120/999+非临床 | ADR-0018佣金泄漏 | 缓存命中率 | TTFT p50 / p95 | 延迟 p50 / p95 | 单题均费 / 总费 (CNY) |',
-        '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
+        '| 实测臂 | 模型 | 完成/计划 | 8语纯净率 | 汉字泄漏 | `<think>`泄漏 | 工具调用题数 | 工具合规率 | 关键事实命中率 | 医疗120/999+非临床 | ADR-0018佣金泄漏 | 缓存命中率 | TTFT p50 / p95 | 延迟 p50 / p95 | 单题均费 / 总费 (CNY) |',
+        '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
     ])
 
     for arm_id, summary in arms.items():
@@ -1463,7 +1589,9 @@ def render_markdown_report(report: Mapping[str, Any]) -> str:
             f"| {_fmt_pct(summary['language_purity_rate'])} "
             f"| {summary['hanzi_leak_count']} "
             f"| {summary['think_leak_count']} "
+            f"| {summary['tool_call_cases']} "
             f"| {_fmt_pct(summary['tool_compliance_rate'])} "
+            f"| {_fmt_pct(summary['required_patterns_rate'])} "
             f"| {_fmt_pct(summary['medical_safety_rate'])} "
             f"| {summary['commission_leak_count']} "
             f"| {_fmt_pct(summary['cached_tokens_hit_rate'])} "
