@@ -341,6 +341,20 @@ PUBLIC_LAUNCH_GUARD_API=PUBLIC_LAUNCH_GUARD_SHARED|frozenset({
     'CJ_PUBLIC_BLOCKED_SUBJECTS_JSON',
 })
 PUBLIC_LAUNCH_GUARD_WORKER=PUBLIC_LAUNCH_GUARD_SHARED
+# WP-12a / Wave 4 (#3651, #3653, RT-02, RT-06, RT-33): Call Lio & Voice Wallet API-only optional secrets
+# and hot switches (all fail-closed off / 0 by default). Secrets live strictly in 0600 api.env (never
+# common.env, never worker.env); hot switches live in switches.env or api.env (never common.env).
+CALL_LIO_API_SECRETS=frozenset({
+    'CJ_DASHSCOPE_CN_API_KEY',
+    'CJ_DASHSCOPE_API_KEY',
+    'CJ_CALL_LIO_TICKET_SECRET_B64',
+})
+CALL_LIO_SWITCHES=frozenset({
+    'CJ_CALL_LIO_ENABLED',
+    'CJ_VOICE_WALLET_ENABLED',
+    'CJ_VOICE_DAILY_BUDGET_USD',
+    'CJ_CALL_LIO_REALTIME_MODEL',
+})
 
 # 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
 # common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no
@@ -408,7 +422,7 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
     expected=SECRET_FILES[role];values={}
     for file,names in expected.items():
         optional=({TYPED_POLICY,TYPED_POLICY_GZIP,TYPED_MESSAGE_SUBJECTS,TAXI_INTERNAL_SUBJECTS,DIDI_MCP_KEY,ECB_INTERNAL_SUBJECTS,
-                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY,'CJ_ME_MEMORY_UPDATES'}|ASSEMBLY_CLEANUP|{CLEANUP_PIN_DESCRIPTIVE_DRIFT}|LIO_SWITCHES|FORMAL_SIGNIN_API|ACCOUNT_ROSTER_SWITCHES|PUBLIC_LAUNCH_GUARD_API if role=='api' and file=='api' else
+                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY,'CJ_ME_MEMORY_UPDATES'}|ASSEMBLY_CLEANUP|{CLEANUP_PIN_DESCRIPTIVE_DRIFT}|LIO_SWITCHES|FORMAL_SIGNIN_API|ACCOUNT_ROSTER_SWITCHES|PUBLIC_LAUNCH_GUARD_API|CALL_LIO_API_SECRETS|CALL_LIO_SWITCHES if role=='api' and file=='api' else
                   {MEMORY_RUN_POLICY,MEMORY_RUN_POLICY_GZIP,MODEL_STREAM_SUBJECT,ASSEMBLY_RUN_CREDENTIAL_SUBJECTS,ASSEMBLY_MODEL_STREAM_SUBJECTS,
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
                    NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,ROADBOOK_PG_CACHE,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|LIO_TRACE_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER|SIGNIN_ADMIN_WORKER|ACCOUNT_ROSTER_SWITCHES|PUBLIC_LAUNCH_GUARD_WORKER
@@ -815,6 +829,45 @@ class Runtime:
             v4_turns_mac_key=hmac.new(key,b'g2c:v4-turns-request-mac:v1',hashlib.sha256).digest()
             v4_turns_bridge=V4ExecutionBridge(region='hk')
             v4_turns_plan_factory=v4_turns_bridge.build_plan_request_from_turn
+        from cj_api.call_lio_gateway import CallLioGateway
+        from cj_api.call_lio_routes import CallLioRuntimeService
+        from cj_api.commerce.api import CommerceServices
+        from cj_api.commerce.coupons import PostgresMemberCouponEngine
+        from cj_api.commerce.trip_pass import PostgresTripPassStore
+        from cj_api.voice_lens_budget import (
+            PostgresVoiceDailySecondsStore,
+            VoiceLensBudgetConfig,
+            VoiceLensBudgetGuard,
+        )
+        from cj_api.voice_wallet import PostgresVoiceWalletService, VoiceWalletHttpServices
+
+        call_lio_ws_ticket_secret=validate_call_lio_ticket_secret()
+        voice_wallet=PostgresVoiceWalletService(connect_scoped=database.connect)
+        voice_daily_seconds_store=PostgresVoiceDailySecondsStore(connect_scoped=database.connect)
+        voice_budget_guard=VoiceLensBudgetGuard(
+            config=VoiceLensBudgetConfig.from_env(os.environ),
+            voice_seconds_store=voice_daily_seconds_store,
+        )
+        call_lio_service=CallLioRuntimeService(
+            gateway=CallLioGateway(
+                budget_guard=voice_budget_guard,
+                wallet_port=voice_wallet,
+                env=None,
+                production_mode=True,
+                ws_ticket_secret=call_lio_ws_ticket_secret,
+            ),
+            env=None,
+        )
+        voice_wallet_services=VoiceWalletHttpServices(
+            wallet=voice_wallet,
+            env_provider=lambda: os.environ,
+        )
+        commerce_services=CommerceServices(
+            trip_pass_store=PostgresTripPassStore(connect_scoped=database.connect),
+            coupon_engine=PostgresMemberCouponEngine(connect_scoped=database.connect),
+            voice_wallet_service=voice_wallet,
+            env_provider=lambda: os.environ,
+        )
         lio_undo_sources=None
         selected_roster=self.demo_subjects if roster_on else (self.demo_subjects or None)
         planning_roster=planning if roster_on else (planning or None)
@@ -834,7 +887,10 @@ class Runtime:
             v4_turns_execution_bridge=v4_turns_bridge,
             v4_turns_plan_request_factory=v4_turns_plan_factory,
             v4_turns_mac_key=v4_turns_mac_key,
-            v4_turns_require_restore_pin=True)
+            v4_turns_require_restore_pin=True,
+            voice_wallet_services=voice_wallet_services,
+            call_lio_service=call_lio_service,
+            commerce_services=commerce_services)
         if wrapped_typed_memory is not None:
             from cj_memory.typed_api import register_typed_routes
             register_typed_routes(app,database=database,auth_dir=self.auth,configuration=wrapped_typed_memory,
@@ -908,6 +964,40 @@ def v4_turns_enabled(environ=None):
     if value not in ('off','on'):
         raise ValueError('explicit_v4_turns_enabled_off_or_on_required')
     return value=='on'
+
+
+def validate_call_lio_ticket_secret(environ=None):
+    """Validate CJ_CALL_LIO_TICKET_SECRET_B64 fail-closed (>=32 decoded bytes required when enabled & multi-worker)."""
+    from cj_api.commerce.registry import is_multi_worker_runtime
+
+    env=os.environ if environ is None else environ
+    raw_enabled=env.get('CJ_CALL_LIO_ENABLED')
+    if raw_enabled is None:
+        enabled=False
+    elif raw_enabled in ('off','0'):
+        enabled=False
+    elif raw_enabled in ('on','1'):
+        enabled=True
+    else:
+        raise ValueError('explicit_call_lio_enabled_off_or_on_required')
+
+    raw_secret=env.get('CJ_CALL_LIO_TICKET_SECRET_B64')
+    multi_worker=is_multi_worker_runtime(env)
+    if raw_secret is None or not raw_secret.strip():
+        if enabled and multi_worker:
+            raise ValueError('call_lio_ticket_secret_required_for_multi_worker')
+        return None
+    try:
+        secret_bytes=base64.b64decode(raw_secret.strip(),validate=True)
+    except ValueError:
+        if enabled:
+            raise ValueError('invalid_call_lio_ticket_secret_b64_min_32_bytes_required') from None
+        return None
+    if len(secret_bytes)<32:
+        if enabled:
+            raise ValueError('invalid_call_lio_ticket_secret_b64_min_32_bytes_required')
+        return None
+    return secret_bytes
 
 
 def lio_read_lease_paths():
