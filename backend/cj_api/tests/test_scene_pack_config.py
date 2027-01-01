@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/LioToolRegistry.swift'
 # #1980: hub and merged-card ids that exist only on the Tools tab. The server never names them (a scene pack
 # lists KNOWN_TOOLS only, and answer buttons come from the fixed table), so they are not in KNOWN_TOOLS.
-APP_ONLY_TOOLS = frozenset({'eat-play', 'convenience', 'money', 'face-to-face', 'reminders', 'china-sim'})  # #1796, #1790, #2969
+APP_ONLY_TOOLS = frozenset({'eat-play', 'convenience', 'money', 'face-to-face', 'reminders', 'china-sim', 'audio-guide'})  # #1796, #1790, #2969, #3649
 
 
 class ScenePackTests(unittest.TestCase):
