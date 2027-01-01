@@ -61,6 +61,9 @@ ALLOWED_PROVIDERS: frozenset[str] = frozenset((
 
 ALLOWED_MODELS_BY_PROVIDER: Mapping[str, frozenset[str]] = MappingProxyType({
     PROVIDER_DASHSCOPE_SG: frozenset((
+        'qwen4-35b-a3b',
+        'qwen-audio-3.1-realtime-flash',
+        'qwen-audio-3.1-realtime-plus',
         'qwen-audio-4-live',
         'qwen3.8-omni-flash-realtime',
         'qwen3-omni-flash-realtime',
@@ -68,6 +71,9 @@ ALLOWED_MODELS_BY_PROVIDER: Mapping[str, frozenset[str]] = MappingProxyType({
         'qwen3.8-flash',
     )),
     PROVIDER_DASHSCOPE_CN: frozenset((
+        'qwen4-35b-a3b',
+        'qwen-audio-3.1-realtime-flash',
+        'qwen-audio-3.1-realtime-plus',
         'qwen-audio-4-live',
         'qwen3.8-omni-flash-realtime',
         'qwen3-omni-flash-realtime',
@@ -90,9 +96,15 @@ _INTERACTION_ID_RE = re.compile(r'^[A-Za-z0-9_-]{1,128}$', re.ASCII)
 _SG_MAAS_HOST_RE = re.compile(r'^[A-Za-z0-9_-]{1,64}\.ap-southeast-1\.maas\.aliyuncs\.com$', re.ASCII)
 _CN_MAAS_HOST_RE = re.compile(r'^[A-Za-z0-9_-]{1,64}\.cn-beijing\.maas\.aliyuncs\.com$', re.ASCII)
 
+DASHSCOPE_DEFAULT_REGION = 'cn-beijing'
+DASHSCOPE_SUPPORTED_REGIONS: frozenset[str] = frozenset(('cn-beijing', 'ap-southeast-1'))
 DASHSCOPE_SG_LIVE_HOST = 'dashscope-intl.aliyuncs.com'
 DASHSCOPE_CN_LIVE_HOST = 'dashscope.aliyuncs.com'
+DASHSCOPE_COMPATIBLE_CHAT_PATH = '/compatible-mode/v1/chat/completions'
+DASHSCOPE_CN_COMPATIBLE_CHAT_URL = f'https://{DASHSCOPE_CN_LIVE_HOST}{DASHSCOPE_COMPATIBLE_CHAT_PATH}'
+DASHSCOPE_SG_COMPATIBLE_CHAT_URL = f'https://{DASHSCOPE_SG_LIVE_HOST}{DASHSCOPE_COMPATIBLE_CHAT_PATH}'
 QWEN_LIVE_WS_PATH = '/api-ws/v1/live'
+QWEN_REALTIME_WS_PATH = '/api-ws/v1/realtime'
 QWEN_WEBRTC_TOKEN_PATH = '/api/v1/live/webrtc/token'
 
 ALLOWED_EXACT_HOSTS_BY_PROVIDER: Mapping[str, frozenset[str]] = MappingProxyType({
@@ -121,10 +133,20 @@ GEMINI_LIVE_INTERACTIONS_WS_URL = 'wss://generativelanguage.googleapis.com/v1bet
 GEMINI_LIVE_DEFAULT_VOICE = 'Fola'
 GEMINI_LIVE_BIDI_MODEL = 'gemini-live-1'
 GEMINI_LIVE_CONTINUOUS_MODEL = 'gemini-4-live-translate'
+QWEN4_VISUAL_MODEL = 'qwen4-35b-a3b'
+QWEN_AUDIO_31_REALTIME_FLASH_MODEL = 'qwen-audio-3.1-realtime-flash'
+QWEN_AUDIO_31_REALTIME_PLUS_MODEL = 'qwen-audio-3.1-realtime-plus'
 QWEN_AUDIO_4_LIVE_MODEL = 'qwen-audio-4-live'
 QWEN_OMNI_REALTIME_MODEL = 'qwen3.8-omni-flash-realtime'
 QWEN_VL_OCR_MODEL = 'qwen-vl-ocr'
 QWEN_FLASH_MODEL = 'qwen3.8-flash'
+
+DASHSCOPE_CN_REALTIME_MODELS: frozenset[str] = frozenset((
+    QWEN_AUDIO_31_REALTIME_FLASH_MODEL,
+    QWEN_AUDIO_31_REALTIME_PLUS_MODEL,
+    QWEN_OMNI_REALTIME_MODEL,
+    'qwen3-omni-flash-realtime',
+))
 
 # ---------------------------------------------------------------------------
 # AIGC Provenance Metadata (GB 45438-2025 & EU AI Act Art. 50(2))
@@ -281,6 +303,48 @@ def assert_provider_allowed(
             raise VoiceLensComplianceError('model_not_in_adr0020_allowlist')
     if host is not None and not is_allowed_provider_host(provider, host):
         raise VoiceLensComplianceError('host_not_in_adr0020_allowlist')
+
+
+def validate_dashscope_region(region: str) -> tuple[str, str]:
+    """Validate DashScope region fail-closed (default ``cn-beijing``; also supports ``ap-southeast-1``).
+
+    Returns ``(provider, canonical_host)``.
+    """
+    if type(region) is not str:
+        raise VoiceLensComplianceError('unsupported_dashscope_region')
+    clean = region.strip()
+    if clean == 'cn-beijing':
+        provider, host = PROVIDER_DASHSCOPE_CN, DASHSCOPE_CN_LIVE_HOST
+    elif clean == 'ap-southeast-1':
+        provider, host = PROVIDER_DASHSCOPE_SG, DASHSCOPE_SG_LIVE_HOST
+    else:
+        raise VoiceLensComplianceError('unsupported_dashscope_region')
+    assert_provider_allowed(provider, host=host)
+    return provider, host
+
+
+def build_qwen_compatible_chat_url(
+    *,
+    region: str = DASHSCOPE_DEFAULT_REGION,
+    model: str = QWEN4_VISUAL_MODEL,
+) -> str:
+    """Build strictly validated DashScope OpenAI-compatible multimodal chat URL (default Beijing ``cn-beijing``)."""
+    provider, host = validate_dashscope_region(region)
+    assert_provider_allowed(provider, model=model, host=host)
+    return f'https://{host}{DASHSCOPE_COMPATIBLE_CHAT_PATH}'
+
+
+def build_qwen_dashscope_realtime_ws_url(
+    *,
+    region: str = DASHSCOPE_DEFAULT_REGION,
+    model: str = QWEN_AUDIO_31_REALTIME_FLASH_MODEL,
+    workspace: str | None = None,
+) -> str:
+    """Build strictly allowlisted DashScope ``/api-ws/v1/realtime`` URL supporting Beijing ``dashscope.aliyuncs.com``
+    (default) and Singapore ``dashscope-intl.aliyuncs.com`` as well as optional workspace MaaS hosts."""
+    provider, host = _resolve_dashscope_live_host(region=region, workspace=workspace)
+    assert_provider_allowed(provider, model=model, host=host)
+    return f'wss://{host}{QWEN_REALTIME_WS_PATH}?model={model}'
 
 
 def build_qwen_realtime_ws_url(*, region: str, workspace: str | None, model: str = QWEN_OMNI_REALTIME_MODEL) -> str:
