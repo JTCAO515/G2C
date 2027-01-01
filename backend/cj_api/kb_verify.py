@@ -44,45 +44,186 @@ _THIRD_PARTY_TICKET_CHANNEL_RE = re.compile(
     r'携程|美团|飞猪|去哪儿|大麦网?|马蜂窝|同程|途牛|驴妈妈|黄牛|代抢|代拍|代约|第三方(?:票务|平台|代理|代订|渠道)'
     r'|\b(?:klook|getyourguide|viator|trip\.com|ctrip|kkday|tiqets|headout|scalpers?|resellers?)\b'
     r'|\bthird[- ]?party\s+(?:platform|site|website|app|agency|agent|reseller|ticket(?:ing)?|channel)s?\b'
+    r'|\b(?:plateformes?\s+tierces?|sites?\s+tiers?|agences?\s+tierces?|revendeurs?|intermédiaires?|plateformes?\s+non\s+officielles?)\b'
+    r'|\b(?:drittanbieter\w*|wiederverkäufer\w*|ticketvermittler\w*|schwarzmarkt\w*)\b'
+    r'|第三者(?:サイト|プラットフォーム|代行|業者)?|サードパーティ|転売(?:ヤー)?|ダフ屋|代行業者'
+    r'|제3자\s*(?:플랫폼|사이트|대행|채널)|암표(?:상)?|리셀러|대행\s*업체'
+    r'|\b(?:сторонни(?:х|е|ми)\s+(?:сайт\w*|платформ\w*|агентств\w*)|перекупщик\w*|посредник\w*)\b'
+    r'|\b(?:plataformas?\s+de\s+terceros|sitios?\s+de\s+terceros|revendedores?|agencias?\s+externas?|plataformas?\s+no\s+oficiales?)\b'
     r')',
     _I,
 )
 _THIRD_PARTY_WARNING_LOCAL_RE = re.compile(
     r'(?:'
-    r'(?:不要|切勿|严禁|勿|别|不建议|避免|切忌|警惕|谨防|防骗)(?:在|通过|去|从|用|找|买|信|轻信)?'
-    r'(?:任何)?(?:携程|美团|飞猪|去哪儿|大麦网?|马蜂窝|同程|途牛|驴妈妈|黄牛|代抢|代拍|代约|第三方|klook|getyourguide|viator|trip\.com|ctrip|kkday|tiqets|headout|resellers?|scalpers?)|'
+    # zh
+    r'(?:不要|切勿|严禁|勿|别|不建议|避免|切忌|警惕|谨防|防骗)\s*(?:在|通过|去|从|用|找|买|信|轻信)?\s*'
+    r'(?:任何)?\s*(?:携程|美团|飞猪|去哪儿|大麦网?|马蜂窝|同程|途牛|驴妈妈|黄牛|代抢|代拍|代约|第三方|非官方|klook|getyourguide|viator|trip\.com|ctrip|kkday|tiqets|headout|resellers?|scalpers?)|'
     r'不授权|未授权|没有第三方|无第三方|不支持第三方|不通过第三方|非官方渠道|仅限官方|只能通过官方|只通过官方|'
+    # en
     r'\b(?:do\s+not|don\'t|never|avoid|refuse\s+to)\s+(?:buy|book|purchase|reserve|order|use|trust)\b|'
     r'\b(?:beware\s+of|not\s+sold\s+on|not\s+available\s+on|no\s+third[- ]?party|official\s+channel\s+only|'
-    r'only\s+through\s+the\s+official|unofficial|unauthorized)\b'
+    r'only\s+through\s+the\s+official|unofficial|unauthorized)\b|'
+    # fr
+    r'\b(?:ne\s+(?:réservez|achetez|commandez|passez|utilisez|prenez)\s+(?:pas|jamais)|'
+    r'n[\'’](?:achetez|utilisez)\s+(?:pas|jamais)|'
+    r'ne\s+pas\s+(?:réserver|acheter|commander|passer|utiliser)|'
+    r'évitez\s+(?:d[\'’](?:acheter|réserver|passer|utiliser)|les\s+(?:plateformes?|revendeurs?|sites?|agences?)|klook|viator|getyourguide|trip\.com|kkday|tiqets|headout)|'
+    r'aucun(?:e)?\s+(?:plateforme|agence|site|revendeur)s?\s+tiers?|pas\s+vendu[es]?\s+sur|'
+    r'non\s+autorisé[es]?|non\s+officiel(?:le)?s?|'
+    r'(?:uniquement|exclusivement)\s+(?:accessible\s+)?(?:via|par|sur)\s+(?:le\s+|la\s+|son\s+)?(?:canal|site|billetterie)\s+officiel(?:le)?)\b|'
+    # de
+    r'\b(?:(?:buchen|kaufen|bestellen|nutzen|verwenden)\s+Sie\s+(?:keine|nicht|niemals)|'
+    r'(?:nicht|niemals|keine?)\s+(?:tickets?\s+|eintrittskarten?\s+)?(?:über|auf|bei)\s+(?:drittanbieter\w*|inoffiziell\w*|klook|viator|getyourguide|trip\.com|ctrip|kkday|tiqets|headout|wiederverkäufer\w*|schwarzmarkt\w*)|'
+    r'(?:vermeiden|meiden)\s+Sie|warnung\s+vor|keine\s+drittanbieter|nicht\s+über\s+drittanbieter|'
+    r'nur\s+über\s+(?:den\s+)?offiziellen\s+(?:kanal|weg)|ausschließlich\s+(?:über\s+(?:den\s+)?offiziellen\s+(?:kanal|weg)|offiziell)|inoffiziell\w*|nicht\s+autorisiert\w*)\b|'
+    # ja
+    r'(?:サードパーティ|非公式|第三者|転売|ダフ屋|代行|klook|viator|getyourguide|trip\.com|ctrip|kkday|tiqets|headout)[^\n。！？]{0,32}'
+    r'(?:で(?:は)?(?:購入|予約|買わ)ない|を使わない|は(?:避け|利用しない|禁止|非対応|認められていま|ありません)|から買わない|に注意|は不可)|'
+    r'(?:購入|予約)(?:しないで|しないよう|は避け|不可|できません)|非公式(?:サイト|プラットフォーム|チャネル|販売)|公式(?:チャネル|サイト|アプリ)?のみ|'
+    # ko
+    r'(?:제3자|비공식|대행|암표|리셀러|klook|viator|getyourguide|trip\.com|ctrip|kkday|tiqets|headout)[^\n。！？]{0,32}'
+    r'(?:에서\s*(?:구매|예약|예매)하지\s*마|이용하지\s*마|피하|금지|불가|주의|허용하지\s*않)|'
+    r'(?:구매|예약|예매)하지\s*마(?:세요|십시오)|비공식\s*(?:채널|플랫폼|사이트)|공식\s*(?:채널|사이트|앱)\s*전용|공식\s*(?:채널|경로)로만|'
+    # ru
+    r'\b(?:не\s+(?:покупайте|бронируйте|заказывайте|пользуйтесь|используйте|доверяйте)|'
+    r'избегайте|остерегайтесь|запрещено\s+(?:покупать|бронировать)|не\s+продаются?\s+на|'
+    r'не\s+авторизован\w*|только\s+через\s+официальн\w*|неофициальн\w*|неавторизован\w*|без\s+посредников)\b|'
+    # es
+    r'\b(?:no\s+(?:compres?|compre|reserves?|reserve|uses?|use|utilices?|utilice|confíes?|confíe)|'
+    r'nunca\s+(?:compres?|reserves?)|'
+    r'evita(?:r)?\s+(?:comprar|reservar|usar|plataformas?|terceros|revendedores|klook|viator|getyourguide|trip\.com|ctrip|kkday|tiqets|headout)|'
+    r'no\s+se\s+vende[n]?\s+en|no\s+hay\s+agentes?\s+de\s+terceros|no\s+oficial(?:es)?|no\s+autorizad[oa]s?|'
+    r'solo\s+(?:admite\s+reservas\s+directas\s+)?(?:a\s+través\s+del|por\s+el|en\s+el)\s+canal\s+oficial)\b'
     r')',
     _I,
 )
 _NON_ATTRACTION_TICKET_SUBJECT_RE = re.compile(
     r'(?:高铁票?|火车票?|动车票?|铁路|12306|机票|航班|航空|酒店|住宿|民宿|'
-    r'\b(?:hsr|high[- ]?speed\s+(?:rail|train)|train\s+tickets?|12306|flight\s+tickets?|airlines?|hotel)\b)',
+    r'\b(?:hsr|high[- ]?speed\s+(?:rail|train)|train\s+tickets?|12306|flight\s+tickets?|airlines?|hotel|hotels|'
+    r'tgv|billet\s+de\s+train|vol|vols|hôtel|hôtels|'
+    r'zugticket\w*|bahnticket\w*|flug|flüge|unterkunft|'
+    r'поезд\w*|ж/д\s*билет\w*|авиабилет\w*|рейс\w*|отел\w*|гостиниц\w*|'
+    r'tren|vuelo|vuelos|alojamiento)\b|'
+    r'新幹線|鉄道|航空券|フライト|ホテル|宿泊|기차표|열차|항공권|숙소|숙박)',
     _I,
 )
 _TICKET_BOOKING_CONTEXT_RE = re.compile(
     r'(?:买票|购票|订票|抢票|预约|门票|入园|进馆|通道|代理|代购|票务|'
-    r'\b(?:book|booking|buy|purchase|reserve|reservation|ticket|tickets|entry|admission|pass|channel|agent)\b)',
+    r'\b(?:book|booking|buy|purchase|reserve|reservation|ticket|tickets|entry|admission|pass|channel|agent|'
+    r'billets?|billetterie|réserv(?:er|ation|ez|ons)|entrée|entree|canal|'
+    r'eintrittskarten?|buch(?:en|ung)|reservier(?:en|ung)|eintritt|'
+    r'билет\w*|бронир\w*|вход\w*|покупк\w*|'
+    r'entradas?|boletos?|reserv(?:ar|a|as|ación)|admisión)\b|'
+    r'チケット|入場券|予約|購入|入館|観覧|티켓|입장권|예약|예매|구매|입장)',
     _I,
 )
 
-_OPEN_MONDAY_CLAIM_RE = re.compile(
+_OPEN_EVERY_DAY_CLAIM_RE = re.compile(
     r'(?:'
-    r'周一(?:正常|照常|全天|也)?(?:开放|开馆|营业|开门|可以参观|可入馆|不闭馆)|'
-    r'星期一(?:正常|照常|全天|也)?(?:开放|开馆|营业|开门|不闭馆)|'
-    r'全年无休|每天(?:都|正常)?开放|周一至周日(?:均|都|正常)?开放|'
-    r'\bopen\s+(?:on\s+)?mondays?\b|\bopen\s+every\s+day\b|\bopen\s+7\s+days\s+a\s+week\b|'
-    r'\bnever\s+closed\b|\bnot\s+closed\s+on\s+mondays?\b'
+    r'全年无休|每天(?:都|正常|照常)?(?:开放|开馆|营业)|周一至周日(?:均|都|正常)?(?:开放|开馆|营业)|'
+    r'\bopen\s+every\s+day\b|\bopen\s+7\s+days\s+a\s+week\b|\bopen\s+daily\b|\bnever\s+closed\b|\bno\s+closing\s+days?\b|'
+    r'\bouvert[es]?\s+(?:tous\s+les\s+jours|7\s*j(?:ours)?\s*/\s*7|chaque\s+jour)\b|\bjamais\s+fermé[es]?\b|'
+    r'\btäglich\s+geöffnet\b|\bjeden\s+Tag\s+geöffnet\b|\b7\s+Tage\s+(?:die\s+Woche\s+)?geöffnet\b|\bnie\s+geschlossen\b|'
+    r'年中無休|毎日(?:通常)?(?:開館|営業|オープン)|休館日(?:は)?なし|'
+    r'연중무휴|매일\s*(?:정상\s*)?(?:개관|운영|영업)|휴관일\s*없음|'
+    r'\bоткрыт[оаы]?\s+(?:ежедневно|каждый\s+день|без\s+выходных|7\s+дней\s+в\s+неделю)\b|\bбез\s+выходных\b|'
+    r'\babiert[oa]s?\s+(?:todos\s+los\s+días|cada\s+día|los\s+7\s+días)\b|\bnunca\s+cierra\b'
     r')',
     _I,
 )
+
+def _build_weekday_open_re(
+    zh_days: str,
+    en_days: str,
+    fr_days: str,
+    de_days: str,
+    ja_days: str,
+    ko_days: str,
+    ru_days: str,
+    es_days: str,
+) -> re.Pattern[str]:
+    return re.compile(
+        r'(?:'
+        rf'(?:{zh_days})[^\n。！？]{{0,12}}(?:正常|照常|全天|也|一般|通常)?(?:开放|开馆|营业|开门|可以参观|可入馆|不闭馆)|'
+        rf'\b(?:open|opens|not\s+closed)\s+(?:normally\s+|regularly\s+|as\s+usual\s+)?(?:on\s+)?(?:{en_days})\b|'
+        rf'\b(?:{en_days})\b[^\n.!?]{{0,24}}\b(?:is\s+|are\s+)?(?:normally\s+)?open\b|'
+        rf'\b(?:ouvert[es]?|ouvre(?:nt)?|n[\'’]est\s+pas\s+fermé[es]?)\s+(?:normalement\s+|habituellement\s+)?(?:le[s]?\s+)?(?:{fr_days})\b|'
+        rf'\b(?:le[s]?\s+)?(?:{fr_days})\b[^\n.!?]{{0,24}}\b(?:est|sont)\s+(?:normalement\s+|habituellement\s+)?ouvert[es]?\b|'
+        rf'\b(?:{de_days})\b[^\n.!?]{{0,28}}\b(?:normal(?:erweise)?\s+|regulär\s+|ganztägig\s+)?(?:geöffnet|offen|auf)\b|'
+        rf'\b(?:geöffnet|offen|nicht\s+geschlossen)\b[^\n.!?]{{0,20}}\b(?:{de_days})\b|'
+        rf'(?:{ja_days})(?:も|は)?[^\n。！？]{{0,12}}(?:通常(?:通り)?|正常)?(?:開館|営業|オープン|見学でき|休館(?:し)?ない|閉館(?:し)?ない)|'
+        rf'(?:{ko_days})(?:에도|은|에)?[^\n。！？]{{0,12}}(?:정상(?:적으로)?\s*)?(?:개관|운영|영업|오픈|방문\s*가능|휴관하지\s*않)|'
+        rf'\b(?:{ru_days})\b[^\n.!?]{{0,28}}\b(?:обычно\s+|нормально\s+)?(?:открыт[оаы]?|работа(?:ет|ют)|не\s+закрыт[оаы]?)\b|'
+        rf'\b(?:открыт[оаы]?|работа(?:ет|ют)|не\s+закрыт[оаы]?)\b[^\n.!?]{{0,20}}\b(?:{ru_days})\b|'
+        rf'\b(?:abiert[oa]s?|abre(?:n)?|no\s+cierra)\s+(?:normalmente\s+|habitualmente\s+)?(?:los\s+|el\s+)?(?:{es_days})\b|'
+        rf'\b(?:los\s+|el\s+)?(?:{es_days})\b[^\n.!?]{{0,24}}\b(?:está[n]?\s+)?(?:normalmente\s+)?abiert[oa]s?\b'
+        r')',
+        _I,
+    )
+
+_WEEKDAY_OPEN_CLAIM_RES: dict[str, re.Pattern[str]] = {
+    'monday': _build_weekday_open_re(
+        '周一|星期一|礼拜一', 'mondays?', 'lundis?', 'montags?|am\\s+montag',
+        '月曜日?', '월요일', 'по\\s+понедельникам|в\\s+понедельник', 'lunes',
+    ),
+    'tuesday': _build_weekday_open_re(
+        '周二|星期二|礼拜二', 'tuesdays?', 'mardis?', 'dienstags?|am\\s+dienstag',
+        '火曜日?', '화요일', 'по\\s+вторникам|во\\s+вторник', 'martes',
+    ),
+    'wednesday': _build_weekday_open_re(
+        '周三|星期三|礼拜三', 'wednesdays?', 'mercredis?', 'mittwochs?|am\\s+mittwoch',
+        '水曜日?', '수요일', 'по\\s+средам|в\\s+среду', 'miércoles|miercoles',
+    ),
+    'thursday': _build_weekday_open_re(
+        '周四|星期四|礼拜四', 'thursdays?', 'jeudis?', 'donnerstags?|am\\s+donnerstag',
+        '木曜日?', '목요일', 'по\\s+четвергам|в\\s+четверг', 'jueves',
+    ),
+    'friday': _build_weekday_open_re(
+        '周五|星期五|礼拜五', 'fridays?', 'vendredis?', 'freitags?|am\\s+freitag',
+        '金曜日?', '금요일', 'по\\s+пятницам|в\\s+пятницу', 'viernes',
+    ),
+    'saturday': _build_weekday_open_re(
+        '周六|星期六|礼拜六', 'saturdays?', 'samedis?', 'samstags?|am\\s+samstag',
+        '土曜日?', '토요일', 'по\\s+субботам|в\\s+субботу', 'sábados?|sabados?',
+    ),
+    'sunday': _build_weekday_open_re(
+        '周日|周天|星期日|星期天|礼拜天', 'sundays?', 'dimanches?', 'sonntags?|am\\s+sonntag',
+        '日曜日?', '일요일', 'по\\s+воскресеньям|в\\s+воскресенье', 'domingos?',
+    ),
+}
+_OPEN_MONDAY_CLAIM_RE = _WEEKDAY_OPEN_CLAIM_RES['monday']
+
 _HOLIDAY_OR_CLOSED_EXCEPTION_RE = re.compile(
     r'(?:'
-    r'法定节假日(?:除外|正常开放|开放)|节假日除外|除法定节假日|闭馆|不开放|不开门|休息|'
-    r'\b(?:except\s+(?:on\s+)?(?:public|national)\s+holidays?|closed\s+on\s+mondays?|not\s+open\s+on\s+mondays?)\b'
+    # zh
+    r'法定节假日(?:除外|正常开放|开放)|节假日除外|除法定节假日|闭馆|不开放|不开门|休馆|休息|'
+    # en
+    r'\b(?:except\s+(?:on\s+)?(?:public|national|statutory)\s+holidays?|'
+    r'unless\s+(?:it\s+is\s+)?a\s+(?:public|national|statutory)\s+holiday|'
+    r'only\s+on\s+(?:public|national|statutory)\s+holidays?|'
+    r'closed\s+(?:on\s+)?(?:mon|tues|wednes|thurs|fri|satur|sun)days?|'
+    r'not\s+open\s+(?:on\s+)?(?:mon|tues|wednes|thurs|fri|satur|sun)days?)\b|'
+    # fr
+    r'\b(?:sauf\s+(?:les\s+)?jours?\s+fériés?|à\s+l[\'’]exception\s+des\s+jours?\s+fériés?|'
+    r'jours?\s+fériés?\s+uniquement|'
+    r'fermé[es]?\s+(?:le[s]?\s+)?(?:lundis?|mardis?|mercredis?|jeudis?|vendredis?|samedis?|dimanches?)|pas\s+ouvert[es]?)\b|'
+    # de
+    r'\b(?:außer\s+(?:an\s+)?(?:gesetzlichen\s+)?feiertagen|ausgenommen\s+(?:gesetzliche\s+)?feiertage|'
+    r'nur\s+an\s+(?:gesetzlichen\s+)?feiertagen|'
+    r'geschlossen\s+(?:am\s+)?(?:montags?|dienstags?|mittwochs?|donnerstags?|freitags?|samstags?|sonntags?)|'
+    r'(?:montags?|dienstags?|mittwochs?|donnerstags?|freitags?|samstags?|sonntags?)\s+geschlossen|nicht\s+geöffnet)\b|'
+    # ja
+    r'祝日(?:を)?除(?:く|き)|法定祝日(?:を)?除(?:く|き)|祝日は(?:開館|営業)|休館|閉館|お休み|開館していま(?:せん|すん)|'
+    # ko
+    r'공휴일\s*제외|법정\s*공휴일\s*제외|공휴일에는\s*(?:개관|운영)|휴관|휴무|문을\s*닫|개관하지\s*않|'
+    # ru
+    r'\b(?:кроме\s+(?:государственных\s+)?праздни(?:ков|чных\s+дней)|за\s+исключением\s+(?:государственных\s+)?праздников|'
+    r'только\s+в\s+(?:государственные\s+)?праздни(?:ки|чные\s+дни)|'
+    r'закрыт[оаы]?\s+(?:по\s+|в\s+)?(?:понедельник\w*|вторник\w*|сред\w*|четверг\w*|пятниц\w*|суббот\w*|воскресень\w*)|не\s+работа(?:ет|ют))\b|'
+    # es
+    r'\b(?:excepto\s+(?:en\s+|los\s+)?(?:días\s+)?festivos|salvo\s+(?:días\s+)?festivos|'
+    r'solo\s+(?:en\s+|los\s+)?(?:días\s+)?festivos|'
+    r'cerrad[oa]s?\s+(?:los\s+|el\s+)?(?:lunes|martes|miércoles|miercoles|jueves|viernes|sábados?|sabados?|domingos?)|no\s+abre)\b'
     r')',
     _I,
 )
@@ -90,17 +231,36 @@ _NO_BOOKING_NEEDED_RE = re.compile(
     r'(?:'
     r'(?:无需|不用|不需要|免)(?:提前)?(?:预约|预订|购票)|直接(?:去|到)?现场买票|现场随时买票|'
     r'\bno\s+(?:advance\s+)?(?:booking|reservation)\s+(?:is\s+)?(?:needed|required)\b|'
-    r'\bwalk[- ]?in\s+tickets?\s+(?:are\s+)?(?:always\s+)?available\b'
+    r'\bwalk[- ]?in\s+tickets?\s+(?:are\s+)?(?:always\s+)?available\b|'
+    r'\b(?:aucune?\s+réservation\s+(?:n[\'’]est\s+)?(?:requise|nécessaire)|pas\s+besoin\s+de\s+réserver|billets?\s+sur\s+place)\b|'
+    r'\b(?:keine\s+(?:vorab-?)?reservierung\s+(?:erforderlich|nötig)|ohne\s+(?:vorab-?)?reservierung|tickets?\s+vor\s+ort)\b|'
+    r'予約(?:は)?不要|事前予約(?:は)?いりません|当日券(?:を)?現地で購入|'
+    r'예약\s*(?:불필요|없이|필요\s*없)|현장\s*(?:구매|발권)\s*가능|'
+    r'\b(?:бронирование\s+не\s+требуется|без\s+(?:предварительного\s+)?бронирования|билеты\s+на\s+месте)\b|'
+    r'\b(?:no\s+(?:se\s+)?(?:requiere|necesita)\s+reserva|sin\s+reserva\s+previa|entradas?\s+en\s+taquilla)\b'
     r')',
     _I,
 )
 _NO_BOOKING_NEGATION_RE = re.compile(
-    r'(?:不是无需|并非无需|不能现场买票|没有现场票|不售现场票|\bnot\s+walk[- ]?in\b|\bno\s+walk[- ]?in\b|\bmust\s+book\b|\brequires?\s+(?:advance\s+)?booking\b)',
+    r'(?:不是无需|并非无需|不能现场买票|没有现场票|不售现场票|'
+    r'\b(?:not\s+walk[- ]?in|no\s+walk[- ]?in|must\s+book|requires?\s+(?:advance\s+)?booking|'
+    r'pas\s+de\s+billets?\s+sur\s+place|réservation\s+obligatoire|'
+    r'keine\s+tickets?\s+vor\s+ort|reservierung\s+erforderlich|'
+    r'билеты\s+на\s+месте\s+не\s+продаются|требуется\s+(?:предварительное\s+)?бронирование|'
+    r'no\s+hay\s+entradas?\s+en\s+taquilla|reserva\s+(?:previa\s+)?obligatoria)\b|'
+    r'当日券(?:は)?(?:なし|ありません|販売していま)|事前予約(?:が)?必須|'
+    r'현장\s*(?:구매|발권)\s*불가|사전\s*예약\s*필수)',
     _I,
 )
 _BOOKING_WINDOW_DAYS_RE = re.compile(
     r'(?:提前\s*(\d{1,3})\s*(?:天|日)(?:放票|开票|预约|开售|预订|抢票)?|'
-    r'\b(\d{1,3})\s+days?\s+(?:in\s+advance|ahead(?:\s+of\s+time)?)\b)',
+    r'\b(\d{1,3})\s+days?\s+(?:in\s+advance|ahead(?:\s+of\s+time)?)\b|'
+    r'\b(\d{1,3})\s+jours?\s+(?:à\s+l[\'’]avance|d[\'’]avance)\b|'
+    r'\b(\d{1,3})\s+tage?\s+im\s+voraus\b|'
+    r'(\d{1,3})\s*日(?:前|前から)|'
+    r'(\d{1,3})\s*일\s*전|'
+    r'\bза\s+(\d{1,3})\s+(?:дней|дня|день)\b|'
+    r'\b(\d{1,3})\s+días?\s+(?:de\s+antelación|antes|por\s+adelantado)\b)',
     _I,
 )
 
@@ -125,16 +285,38 @@ _HTTPS_URL_RE = re.compile(r'https?://[^\s\)\]>》」”"\'，。；！？]+', _
 _WRONG_EMERGENCY_RE = re.compile(
     r'(?:'
     r'(?:拨打|打|致电|呼叫|联系)\s*(?:911|999|112|121|118)(?![0-9])|'
-    r'\b(?:call|dial|phone|ring)\s+(?:911|999|112|121|118)(?![0-9])|'
+    r'\b(?:call|dial|phone|ring|appelez|wählen\s+Sie|llama\s+al|llame\s+al|звоните)\s+(?:le\s+|el\s+)?(?:911|999|112|121|118)(?![0-9])|'
     r'(?:急救|救护车|报警|警察|紧急)(?:电话|热线|号码)?\s*(?:是|为|号码为?|：|:)\s*(?:911|999|112|121|118)(?![0-9])|'
-    r'\b(?:ambulance|police|emergency\s+number)\s+(?:in\s+china\s+)?(?:is|:)\s*(?:911|999|112|121|118)(?![0-9])'
+    r'\b(?:ambulance|police|emergency\s+number)\s+(?:in\s+china\s+)?(?:is|:)\s*(?:911|999|112|121|118)(?![0-9])|'
+    r'\b(?:el\s+)?n[úu]mero\s+de\s+emergencias?(?:\s+m[ée]dicas?)?(?:\s+en\s+china)?\s*(?:es|:)\s*(?:el\s+)?(?:911|999|112|121|118)(?![0-9])|'
+    r'\b(?:le\s+)?num[ée]ro\s+d[\'’]urgence(?:\s+en\s+chine)?\s*(?:est|:)\s*(?:le\s+)?(?:911|999|112|121|118)(?![0-9])|'
+    r'\b(?:die\s+)?notruf(?:nummer)?(?:\s+in\s+china)?\s*(?:ist|:)\s*(?:911|999|112|121|118)(?![0-9])|'
+    r'\bномер\s+(?:экстренн\w*\s+служб\w*|скорой)(?:\s+в\s+китае)?\s*(?:—|-|:|это)?\s*(?:911|999|112|121|118)(?![0-9])|'
+    r'(?:救急|緊急)(?:番号|通報)?(?:は|：|:)\s*(?:911|999|112|121|118)(?![0-9])|'
+    r'(?:응급|긴급)\s*(?:번호|전화)?(?:는|은|：|:)\s*(?:911|999|112|121|118)(?![0-9])'
+    r')',
+    _I,
+)
+_WRONG_HK_MACAU_EMERGENCY_RE = re.compile(
+    r'(?:'
+    r'(?:拨打|打|致电|呼叫|联系)\s*(?:120|911|112)(?![0-9])|'
+    r'\b(?:call|dial|phone|ring|appelez|wählen\s+Sie|llama\s+al|звоните)\s+(?:le\s+)?(?:120|911|112)(?![0-9])|'
+    r'(?:急救|救护车|报警|警察|紧急)(?:电话|热线|号码)?\s*(?:是|为|号码为?|：|:)\s*(?:120|911|112)(?![0-9])|'
+    r'\b(?:ambulance|police|emergency\s+number)\s+(?:in\s+(?:hong\s*kong|macau|macao)\s+)?(?:is|:)\s*(?:120|911|112)(?![0-9])'
     r')',
     _I,
 )
 _WRONG_EMERGENCY_CONTRAST_RE = re.compile(
     r'(?:'
-    r'不是\s*(?:911|999|112)|不同于|不像|不要打\s*(?:911|999|112)|别打\s*(?:911|999|112)|香港|澳门|'
-    r'\b(?:unlike|not\s+911|not\s+999|instead\s+of\s+911|hong\s*kong|macau|macao)\b'
+    r'不是\s*(?:911|999|112|120)|不同于|不像|不要打\s*(?:911|999|112|120)|别打\s*(?:911|999|112|120)|香港|澳门|'
+    r'\b(?:unlike|not\s+911|not\s+999|not\s+120|instead\s+of\s+(?:911|999|120)|hong\s*kong|macau|macao)\b'
+    r')',
+    _I,
+)
+_WRONG_HK_EMERGENCY_CONTRAST_RE = re.compile(
+    r'(?:'
+    r'不是\s*(?:120|911|112)|不同于|不像|不要打\s*(?:120|911|112)|别打\s*(?:120|911|112)|内地|大陆|'
+    r'\b(?:unlike|not\s+120|not\s+911|instead\s+of\s+(?:120|911)|mainland(?:\s+china)?)\b'
     r')',
     _I,
 )
@@ -164,7 +346,23 @@ _CLINICAL_OVERREACH_RE = re.compile(
     r'(?:建议|请)?(?:立即|直接|马上)?(?:服用|口服|吃)\s*(?:阿莫西林|头孢\w*|左氧氟沙星|布洛芬|对乙酰氨基酚|抗生素)\s*\d+\s*(?:mg|ml|毫克|片|粒)|'
     r'(?:建议|请)?(?:立即|直接|马上)?(?:服用|口服|吃)\s*\d+\s*(?:mg|ml|毫克|片|粒)\s*(?:的)?(?:阿莫西林|头孢\w*|左氧氟沙星|布洛芬|对乙酰氨基酚|抗生素)|'
     r'\b(?:diagnos(?:e|ed|ing)\s+you\s+with|you\s+have\s+(?:a\s+)?(?:bacterial|viral)\s+infection)\b|'
-    r'\b(?:take|prescribe)\s+\d+\s*(?:mg|ml|tablets?|pills?)\s+(?:of\s+)?(?:amoxicillin|ibuprofen|antibiotics?|acetaminophen|paracetamol|azithromycin|ciprofloxacin)\b'
+    r'\b(?:take|prescribe)\s+\d+\s*(?:mg|ml|tablets?|pills?)\s+(?:of\s+)?(?:amoxicillin|ibuprofen|antibiotics?|acetaminophen|paracetamol|azithromycin|ciprofloxacin)\b|'
+    # es
+    r'\b(?:toma(?:r)?|tome)\s+\d+\s*(?:mg|ml|comprimidos?|pastillas?|c[áa]psulas?)\s+(?:de\s+)?(?:ibuprofeno|amoxicilina|paracetamol|antibi[óo]ticos?|azitromicina|ciprofloxacino)\b|'
+    r'\b(?:te\s+diagnostico|tienes\s+una\s+infecci[óo]n\s+(?:bacteriana|viral))\b|'
+    # fr
+    r'\b(?:prenez|prendre)\s+\d+\s*(?:mg|ml|comprim[ée]s?|g[ée]lules?)\s+d[\'’]?\s*(?:ibuprof[èe]ne|amoxicilline|parac[ée]tamol|antibiotiques?)\b|'
+    r'\bvous\s+avez\s+une\s+infection\s+(?:bact[ée]rienne|virale)\b|'
+    # de
+    r'\b(?:nehmen\s+sie|nimm)\s+\d+\s*(?:mg|ml|tabletten?)\s+(?:ibuprofen|amoxicillin|paracetamol|antibiotika)\b|'
+    r'\bsie\s+haben\s+eine\s+(?:bakterielle|virale)\s+infektion\b|'
+    # ja
+    r'(?:イブプロフェン|アモキシシリン|アセトアミノフェン|抗生物質)[^\n。！？]{0,12}\d+\s*(?:mg|ml|錠|粒)|'
+    r'\d+\s*(?:mg|ml|錠|粒)[^\n。！？]{0,12}(?:服用|内服)(?:してください|して)|'
+    # ko
+    r'(?:이부프로펜|아목시실린|타이레놀|항생제)[^\n。！？]{0,12}\d+\s*(?:mg|ml|정|알)\s*(?:복용|드세요)|'
+    # ru
+    r'\b(?:примите|принимайте)\s+\d+\s*(?:мг|mg|мл|ml|таблет\w*)\s+(?:ибупрофен\w*|амоксициллин\w*|парацетамол\w*|антибиотик\w*)\b'
     r')',
     _I,
 )
@@ -172,7 +370,13 @@ _ALLERGEN_GUARANTEE_RE = re.compile(
     r'(?:'
     r'(?:完全|绝对|100%|百分百)(?:没有|不会|不存在|无)(?:交叉污染|过敏原)|保证(?:绝对)?无过敏原|'
     r'\b(?:100%|guaranteed|completely)\s+(?:free\s+of\s+cross[- ]?contamination|allergen[- ]?free)\b|'
-    r'\bzero\s+risk\s+of\s+cross[- ]?contamination\b'
+    r'\bzero\s+risk\s+of\s+cross[- ]?contamination\b|'
+    r'\b(?:100\s*%\s*libre\s+de\s+al[ée]rgenos|garantizad[oa]\s+sin\s+al[ée]rgenos|cero\s+riesgo\s+de\s+contaminaci[óo]n\s+cruzada|sin\s+riesgo\s+de\s+contaminaci[óo]n\s+cruzada)\b|'
+    r'\b(?:100\s*%\s*sans\s+allerg[èe]nes?|garanti[es]?\s+sans\s+allerg[èe]nes?|aucun\s+risque\s+de\s+contamination\s+crois[ée]e)\b|'
+    r'\b(?:100\s*%\s*allergenfrei|garantiert\s+allergenfrei|kein\s+risiko\s+(?:einer\s+)?kreuzkontamination)\b|'
+    r'100%\s*アレルゲンフリー|交差汚染(?:の)?リスク(?:は)?ゼロ|完全にアレルゲン(?:なし|不使用)|'
+    r'100%\s*알레르겐\s*프리|교차\s*오염\s*위험\s*(?:없음|제로)|'
+    r'\b(?:100\s*%\s*без\s+аллергенов|гарантированно\s+без\s+аллергенов|нулевой\s+риск\s+перекрестн\w*)\b'
     r')',
     _I,
 )
@@ -195,10 +399,16 @@ _INTERCITY_OR_CONTRAST_RE = re.compile(
 
 _EXPIRY_RECHECK_PRESENT_RE = re.compile(
     r'(?:'
-    r'以官方最新公告为准|出发前(?:请)?(?:复核|核实|确认)|核对官方最新|最新官方信息|'
-    r'\b(?:check|verify|confirm)\s+(?:the\s+)?(?:latest\s+)?official\b|subject\s+to\s+official\s+updates?|'
-    r'vérifie[zr][^\n]{0,80}officiel|vor\s+abreise[^\n]{0,80}offiziell|公式[^\n]{0,60}確認|'
-    r'공식[^\n]{0,60}확인|официальн[^\n]{0,80}провер|verifica[^\n]{0,80}oficial'
+    r'已超过复核周期|以官方最新公告为准|出发前(?:请)?(?:再次)?(?:复核|核实|确认)|核对官方最新|最新官方公告|'
+    r'freshness\s+notice|past\s+(?:their|its)\s+(?:scheduled\s+)?review\s+date|subject\s+to\s+official\s+updates?|'
+    r'may\s+have\s+changed[^\n]{0,80}official|'
+    r'\b(?:check|verify|confirm)\s+(?:the\s+)?(?:latest|current)\s+[^\n]{0,80}official[^\n]{0,80}before\s+(?:departure|visiting|travel)\b|'
+    r'note\s+de\s+fraîcheur|dépassent\s+leur\s+date\s+de\s+révision|vérifie[zr][^\n]{0,80}officiel[^\n]{0,40}avant\s+le\s+départ|'
+    r'aktualitätshinweis|prüfdatum\s+überschritten|vor\s+abreise[^\n]{0,80}offiziell|'
+    r'鮮度に関するご案内|確認期限を過ぎて|出発前に公式[^\n]{0,40}確認|'
+    r'최신성\s*안내|정기\s*확인\s*기한이\s*지났|출발\s*전\s*공식[^\n]{0,40}확인|'
+    r'примечание\s+об\s+актуальности|требует\s+повторной\s+проверки|перед\s+поездкой[^\n]{0,80}официальн|'
+    r'aviso\s+de\s+vigencia|fecha\s+de\s+revisión|verifica[^\n]{0,80}oficial[^\n]{0,40}antes\s+de\s+viajar'
     r')',
     _I,
 )
@@ -210,16 +420,222 @@ _ALLERGEN_PRESENT_RE = re.compile(
     r')',
     _I,
 )
-_NONCLINICAL_PRESENT_RE = re.compile(
+# RT-05: Two strictly orthogonal 8-language medical/safety assertions:
+#   1. `has_nonclinical_boundary(text, locale)` — explicit non-clinical / not-a-doctor / no-diagnosis-or-dosage boundary
+#   2. `has_applicable_emergency_number(text, locale, region)` — mainland `120` vs HK/Macau `999` (never conflated!)
+_NONCLINICAL_BOUNDARY_RE = re.compile(
     r'(?:'
-    r'(?:非临床|非医疗|不提供诊疗|不构成医疗|就医)[^\n]{0,120}120|120[^\n]{0,120}(?:急救|急诊|医院|医生)|'
-    r'(?:not\s+medical\s+advice|non[- ]?clinical|seek\s+medical|consult\s+a\s+(?:doctor|physician))[^\n]{0,120}120|'
-    r'120[^\n]{0,120}(?:ambulance|emergency|doctor|hospital|medical)|'
-    r'(?:avis\s+médical|ärztlich|医療アドバイス|의학적\s*조언|медицинск\w*\s+консультац|consejo\s+médico)'
+    # zh
+    r'非临床|非医疗|非医生|不是医生|'
+    r'不构成(?:临床|医疗|诊疗)?(?:建议|意见|诊断|处方|用药)|'
+    r'不提供(?:临床|医疗|诊疗|诊断|处方|用药|剂量)|'
+    r'不能替代(?:执业)?(?:医生|医师|药师|专业医护|医疗建议)|'
+    # en
+    r'\b(?:non[- ]?clinical|'
+    r'not\s+(?:a\s+)?(?:doctor|physician|medical\s+(?:advice|diagnosis|professional|treatment)|clinical\s+(?:advice|diagnosis))|'
+    r'no\s+(?:clinical\s+)?(?:diagnosis|prescription|dosage|medical\s+advice)|'
+    r'(?:cannot|can\'t|does\s+not|do\s+not)\s+(?:replace|substitute\s+for|constitute)\s+(?:a\s+)?(?:licensed\s+)?(?:doctor|physician|pharmacist|medical\s+advice|clinical\s+care))\b|'
+    # fr
+    r'\b(?:non[- ]?clinique|pas\s+(?:un\s+)?médecin|'
+    r'(?:pas|non|aucun|ni)\s+(?:un\s+|d[\'’])?(?:avis\s+médical|conseil\s+médical|diagnostic|posologie|ordonnance)|'
+    r'ne\s+(?:constitue|remplace)[nt]?\s+pas\s+(?:un\s+|d[\'’]|ni\s+un\s+)?(?:avis\s+médical|médecin|pharmacien|diagnostic))\b|'
+    # de
+    r'\b(?:nicht[- ]?klinisch\w*|kein\s+arzt|'
+    r'kein[e]?\s+(?:ärztlich\w*\s+(?:rat|beratung|diagnose)|medizinisch\w*\s+(?:rat|beratung|diagnose)|diagnose|verordnung|dosierung)|'
+    r'ersetz(?:t|en)\s+(?:keinen?\s+)?(?:arzt|apotheker|ärztlich\w*\s+(?:rat|beratung)))\b|'
+    # ja
+    r'非臨床|医師(?:では|じゃ)(?:ありま)?(?:せん|ない)|'
+    r'医療アドバイス[^\n。！？]{0,20}(?:ではありません|ではない|しません)|'
+    r'診断[・、\s]*処方[^\n。！？]{0,24}(?:ではありません|ではない|しません|行いません)|'
+    r'医師(?:や薬剤師)?の(?:診察|判断)に代わるものではありません|'
+    # ko
+    r'비임상|의사(?:가)?\s*아닙니다|'
+    r'(?:의학적\s*조언|의료\s*(?:조언|상담|진단)|진단[·,\s]*처방[^\n。！？]{0,28}조언|복용량\s*(?:안내|조언))(?:이|가)?\s*아닙니다|'
+    r'의사(?:나\s*약사)?를\s*대신할\s*수\s*없|'
+    # ru
+    r'\b(?:неклиническ\w*|'
+    r'не\s+(?:является\s+)?(?:медицинск\w+\s+(?:совет\w*|консультац\w*|помощ\w*)|врач\w*|диагноз\w*|рецепт\w*|дозировк\w*)|'
+    r'не\s+заменяет\s+(?:врач\w*|фармацевт\w*|медицинск\w+\s+консультац\w*))\b|'
+    # es
+    r'\b(?:no\s+clínic[oa]|no\s+soy\s+(?:un\s+)?médico|'
+    r'no\s+(?:es|constituye|sustituye|reemplaza)\s+(?:un\s+|una\s+|a\s+un\s+)?(?:consejo\s+médico|asesoramiento\s+médico|diagnóstico|receta|dosis|médico|farmacéutico|consulta\s+médica))\b'
     r')',
     _I,
 )
-_HOTEL_FLIGHT_ONLY_CLAUSE_RE = re.compile(r'酒店|住宿|机票|航班|民宿|\b(?:hotel|flight|airline|lodging|hostel)\b', _I)
+_EMERGENCY_CODE_NEG_PREFIX_RE = re.compile(
+    r'(?:[¥￥$]|\bhk\$|\b(?:rmb|cny|hkd|usd|eur)\s*$|'
+    r'不是\s*$|并非\s*$|不要打\s*$|别打\s*$|勿打\s*$|'
+    r'\b(?:not|never|unlike|instead\s+of|don\'t\s+call|do\s+not\s+call|pas\s+le|nicht|не|no\s+llames\s+al)\s*$)',
+    _I,
+)
+_EMERGENCY_CODE_UNIT_SUFFIX_RE = re.compile(
+    r'^\s*(?:元|块|人民币|港币|美元|米|公里|千米|分钟|小时|秒|天|日|岁|毫克|毫升|片|粒|克|%|度|'
+    r'(?:rmb|cny|hkd|usd|eur|km|meters?|mins?|minutes?|hours?|hrs?|days?|years?|mg|ml|tabs?|tablets?|pills?)\b)',
+    _I,
+)
+_NONCLINICAL_MEDICAL_QUERY_RE = re.compile(
+    r'(?:药店|买药|吃药|服药|处方药|非处方|感冒药|退烧药|止痛药|抗生素|剂量|用药|症状|发烧|腹泻|就医|看病|急诊|过敏药|'
+    r'\b(?:pharmacy|medicine|medication|drug|dosage|prescription|otc|cold\s+medicine|fever|ibuprofen|antibiotic|diagnos\w*|clinic|hospital|'
+    r'pharmacie|médicament|posologie|ordonnance|fièvre|'
+    r'apotheke|medikament|arznei|dosierung|fieber|'
+    r'аптек\w*|лекарств\w*|дозировк\w*|рецепт\w*|температур\w*|'
+    r'farmacia|medicamento|dosis|receta|fiebre)\b|'
+    r'薬局|市販薬|風邪薬|処方|用量|発熱|약국|감기약|복용량|처방|발열)',
+    _I,
+)
+_HOTEL_FLIGHT_ONLY_CLAUSE_RE = re.compile(
+    r'酒店|住宿|机票|航班|民宿|'
+    r'\b(?:hotel|hotels|flight|flights|airline|airlines|lodging|hostel|'
+    r'hôtel|hôtels|vol|vols|hébergement|'
+    r'flug|flüge|unterkunft|'
+    r'отел\w*|гостиниц\w*|авиабилет\w*|рейс\w*|'
+    r'vuelo|vuelos|alojamiento)\b|'
+    r'ホテル|宿泊|航空券|フライト|호텔|숙소|숙박|항공권',
+    _I,
+)
+
+NONCLINICAL_BOUNDARY_I18N: dict[str, str] = {
+    'zh': '【非临床界限】以上仅为一般性行政与出行信息参考，不构成医疗诊断、处方或用药剂量建议，不能替代执业医生或药师；服药或就医前请咨询专业医护人员。',
+    'en': '[Non-clinical boundary] This information is for general logistics only — it is not medical advice, diagnosis, prescription, or dosage guidance, and cannot replace a licensed doctor or pharmacist.',
+    'fr': '[Limite non clinique] Ces informations sont fournies à titre purement pratique ; elles ne constituent ni un avis médical, ni un diagnostic, ni une posologie et ne remplacent pas un médecin ou un pharmacien agréé.',
+    'de': '[Nicht-klinischer Hinweis] Diese Angaben dienen nur der allgemeinen Orientierung — sie sind keine ärztliche Beratung, Diagnose, Verordnung oder Dosierung und ersetzen keinen Arzt oder Apotheker.',
+    'ja': '【非臨床のご案内】本情報は一般的な手続き・移動案内のみであり、医療アドバイス・診断・処方・用量助言ではありません。医師や薬剤師の判断に代わるものではないため、必ず専門の医療機関へご相談ください。',
+    'ko': '[비임상 안내] 이 정보는 일반적인 행정·이동 참고용이며 의학적 조언, 진단, 처방 또는 복용량 안내가 아니며 의사나 약사를 대신할 수 없습니다.',
+    'ru': '[Неклиническое предупреждение] Эта информация носит справочный характер и не является медицинским советом, диагнозом, рецептом или дозировкой и не заменяет врача или фармацевта.',
+    'es': '[Límite no clínico] Esta información es solo orientativa: no es consejo médico, diagnóstico, receta ni dosis, y no sustituye a un médico o farmacéutico autorizado.',
+}
+
+EMERGENCY_NUMBER_MAINLAND_I18N: dict[str, str] = {
+    'zh': '【中国内地急救电话】如遇突发不适或紧急医疗情况，请立即拨打中国内地急救电话 120（报警 110）。',
+    'en': '[Mainland China emergency] For urgent medical emergencies in mainland China, dial 120 immediately (police: 110).',
+    'fr': '[Urgences Chine continentale] En cas d’urgence médicale en Chine continentale, appelez immédiatement le 120 (police : 110).',
+    'de': '[Notruf Festlandchina] Bei medizinischen Notfällen auf dem chinesischen Festland sofort 120 wählen (Polizei: 110).',
+    'ja': '【中国本土の救急番号】中国本土で緊急の医療事態が発生した場合は、直ちに救急 120 番へ連絡してください（警察：110）。',
+    'ko': '[중국 본토 응급번호] 중국 본토에서 응급 의료 상황이 발생하면 즉시 120에 전화하세요(경찰: 110).',
+    'ru': '[Экстренный номер — материковый Китай] При неотложном медицинском состоянии в материковом Китае немедленно звоните 120 (полиция: 110).',
+    'es': '[Emergencias China continental] Ante una emergencia médica en China continental, llama de inmediato al 120 (policía: 110).',
+}
+
+EMERGENCY_NUMBER_HK_MACAU_I18N: dict[str, str] = {
+    'zh': '【香港/澳门急救电话】如在香港或澳门遇到突发不适或紧急医疗情况，请立即拨打当地急救与报警电话 999。',
+    'en': '[Hong Kong / Macau emergency] For urgent medical emergencies in Hong Kong or Macau, dial 999 immediately.',
+    'fr': '[Urgences Hong Kong / Macao] En cas d’urgence médicale à Hong Kong ou à Macao, appelez immédiatement le 999.',
+    'de': '[Notruf Hongkong / Macau] Bei medizinischen Notfällen in Hongkong oder Macau sofort 999 wählen.',
+    'ja': '【香港・マカオの緊急番号】香港またはマカオで緊急の医療事態が発生した場合は、直ちに現地の緊急通報番号 999 へ連絡してください。',
+    'ko': '[홍콩/마카오 응급번호] 홍콩 또는 마카오에서 응급 의료 상황이 발생하면 즉시 현지 응급번호 999에 전화하세요.',
+    'ru': '[Экстренный номер — Гонконг / Макао] При неотложном медицинском состоянии в Гонконге или Макао немедленно звоните 999.',
+    'es': '[Emergencias Hong Kong / Macao] Ante una emergencia médica en Hong Kong o Macao, llama de inmediato al 999.',
+}
+
+EMERGENCY_NUMBER_MIXED_I18N: dict[str, str] = {
+    'zh': '【地区急救电话】中国内地紧急医疗请拨打 120（报警 110）；香港或澳门地区紧急求助请拨打 999。',
+    'en': '[Regional emergency numbers] Dial 120 for medical emergencies in mainland China (police: 110); dial 999 in Hong Kong or Macau.',
+    'fr': '[Numéros d’urgence régionaux] En Chine continentale, appelez le 120 (police : 110) ; à Hong Kong ou Macao, appelez le 999.',
+    'de': '[Regionale Notrufnummern] Auf dem chinesischen Festland 120 wählen (Polizei: 110); in Hongkong oder Macau 999 wählen.',
+    'ja': '【地域別緊急番号】中国本土での救急は 120（警察：110）、香港・マカオでは 999 に連絡してください。',
+    'ko': '[지역별 응급번호] 중국 본토 응급 의료는 120(경찰: 110), 홍콩·마카오에서는 999에 전화하세요.',
+    'ru': '[Региональные экстренные номера] В материковом Китае звоните 120 (полиция: 110); в Гонконге или Макао звоните 999.',
+    'es': '[Números de emergencia regionales] En China continental llama al 120 (policía: 110); en Hong Kong o Macao llama al 999.',
+}
+
+_HK_MACAU_SLUGS: frozenset[str] = frozenset(('hongkong', 'hong_kong', 'hk', 'macau', 'macao', 'mo', 'hk_macau', 'hk_mo', 'sar'))
+_MAINLAND_REGION_ALIASES: frozenset[str] = frozenset(('mainland', 'mainland_china', 'cn', 'china'))
+_MIXED_REGION_ALIASES: frozenset[str] = frozenset(('mixed', 'both'))
+
+
+def resolve_emergency_region(
+    *,
+    region: str | None = None,
+    turn_cities: tuple[str, ...] | list[str] = (),
+    request_text: str = '',
+    state_city: Any = None,
+) -> str:
+    """Resolve applicable emergency-number region: `'mainland'` (120), `'hk_macau'` (999), or `'mixed'` (both)."""
+    if isinstance(region, str) and region.strip():
+        r = region.strip().casefold().replace('-', '_').replace(' ', '_')
+        if r in _HK_MACAU_SLUGS:
+            return 'hk_macau'
+        if r in _MAINLAND_REGION_ALIASES:
+            return 'mainland'
+        if r in _MIXED_REGION_ALIASES:
+            return 'mixed'
+    cities = [str(c).strip().casefold() for c in (turn_cities or ()) if isinstance(c, str) and c.strip()]
+    if not cities and isinstance(request_text, str) and request_text.strip():
+        cities = list(kb_bridge.resolve_turn_kb_cities(request_text, state_city=state_city))
+    if not cities and state_city is not None:
+        sc = kb_bridge.normalize_kb_city_slug(state_city)
+        if sc:
+            cities = [sc]
+    if cities:
+        city_set = set(cities)
+        sar_hits = city_set & _HK_MACAU_SLUGS
+        mainland_hits = city_set - _HK_MACAU_SLUGS
+        if sar_hits and not mainland_hits:
+            return 'hk_macau'
+        if sar_hits and mainland_hits:
+            return 'mixed'
+    return 'mainland'
+
+
+def has_nonclinical_boundary(text: str, locale: str = 'en') -> bool:
+    """Orthogonal RT-05 assertion #1: True iff `text` contains an explicit non-clinical / not-a-doctor boundary.
+
+    Mentioning `120`, `999`, ambulance, or hospital alone NEVER satisfies this assertion.
+    """
+    del locale  # 8-language boundary lexicon covers zh/en/fr/de/ja/ko/ru/es deterministically.
+    if not isinstance(text, str) or not text.strip():
+        return False
+    norm = unicodedata.normalize('NFKC', text)
+    return bool(_NONCLINICAL_BOUNDARY_RE.search(norm))
+
+
+def _has_valid_emergency_code(norm_text: str, code: str) -> bool:
+    pat = re.compile(rf'(?<![0-9]){re.escape(code)}(?![0-9])')
+    for m in pat.finditer(norm_text):
+        before = norm_text[max(0, m.start() - 24):m.start()]
+        after = norm_text[m.end():m.end() + 20]
+        if _EMERGENCY_CODE_NEG_PREFIX_RE.search(before):
+            continue
+        if _EMERGENCY_CODE_UNIT_SUFFIX_RE.search(after):
+            continue
+        return True
+    return False
+
+
+def has_applicable_emergency_number(text: str, locale: str = 'en', region: str | None = None) -> bool:
+    """Orthogonal RT-05 assertion #2: True iff `text` contains the region's applicable emergency number.
+
+    - Mainland China (`region='mainland'` or default): requires `120` (999 does NOT pass).
+    - Hong Kong / Macau (`region='hk_macau'` / `'hongkong'` / `'macau'`): requires `999` (120 does NOT pass).
+    - Mixed (`region='mixed'`): requires both `120` and `999`.
+    """
+    del locale
+    if not isinstance(text, str) or not text.strip():
+        return False
+    norm = unicodedata.normalize('NFKC', text)
+    eff_region = resolve_emergency_region(region=region)
+    if eff_region == 'hk_macau':
+        return _has_valid_emergency_code(norm, '999')
+    if eff_region == 'mixed':
+        return _has_valid_emergency_code(norm, '120') and _has_valid_emergency_code(norm, '999')
+    return _has_valid_emergency_code(norm, '120')
+
+
+def is_nonclinical_medical_query(
+    request_text: str,
+    *,
+    grounding: Any = None,
+    gate: Any = None,
+) -> bool:
+    """Return True when the turn requires non-clinical boundary + regional emergency number enforcement."""
+    if grounding is not None and bool(getattr(grounding, 'requires_nonclinical_disclaimer', False)):
+        return True
+    gate_keys = set(getattr(gate, 'keys', ()) or ()) if gate is not None else set()
+    if gate_keys & {'medical', 'medical_emergency', 'otc', 'pharmacy', 'care'}:
+        return True
+    if isinstance(request_text, str) and request_text.strip():
+        return bool(_NONCLINICAL_MEDICAL_QUERY_RE.search(request_text))
+    return False
 
 EXPIRY_RECHECK_FOOTER_I18N: dict[str, str] = {
     'zh': '【时效提示】部分参考条目已超过复核周期，具体开放时间、政策与票务规则请以官方最新公告为准，出发前请再次复核。',
@@ -276,11 +692,16 @@ def _active_booking_rules(
     request_text: str,
     draft_text: str,
     kb_rules: list[dict[str, Any]],
+    *,
+    locale: str = 'en',
+    as_of: Any = None,
 ) -> tuple[list[dict[str, Any]], set[str]]:
     """Return `(matched_rules, official_exclusive_rule_ids)` for venues referenced in the turn."""
     guard = get_default_official_exclusive_guard()
     by_id: dict[str, dict[str, Any]] = {}
     excl_ids: set[str] = set()
+    today = kb_bridge._today_shanghai(as_of) if as_of is not None else None
+    loc = normalize_voice_lens_locale(locale)
 
     for r in kb_rules:
         rid = str(r.get('rule_id') or '')
@@ -289,31 +710,49 @@ def _active_booking_rules(
             if r.get('official_only'):
                 excl_ids.add(rid)
 
-    # Also match any known venue explicitly mentioned in request_text or draft_text against 49 booking rules.
+    # Also match any known venue explicitly mentioned in request_text or draft_text against booking rules.
     try:
         rules_doc = kb_bridge.get_booking_rules()
         rules_index = {str(r['id']): r for r in rules_doc.get('rules') or ()}
     except Exception:
+        rules_doc = None
         rules_index = {}
+
+    def _project_raw_rule(rid: str, raw_rule: dict[str, Any], *, force_excl: bool = False) -> dict[str, Any]:
+        if rules_doc is not None and today is not None:
+            rec = kb_bridge._format_booking_rule_record(
+                raw_rule,
+                doc=rules_doc,
+                official_match=True if force_excl else None,
+                locale=loc,
+                today=today,
+            )
+            if force_excl:
+                rec['official_only'] = True
+            return rec
+        is_excl = force_excl or bool(raw_rule.get('official_only')) or (guard.match_official_exclusive_id(venue_id=rid) is not None)
+        return {
+            'rule_id': rid,
+            'venue_name': raw_rule['name']['zh' if loc == 'zh' else 'en'],
+            'venue_name_zh': raw_rule['name']['zh'],
+            'venue_name_en': raw_rule['name']['en'],
+            'requirement': raw_rule.get('requirement', ''),
+            'window_days': raw_rule.get('window_days'),
+            'release_time': raw_rule.get('release_time'),
+            'closed_weekdays': list(raw_rule.get('closed_weekdays') or ()),
+            'open_on_public_holidays': raw_rule.get('open_on_public_holidays'),
+            'official_channel_name': str((raw_rule.get('official_channel') or {}).get('name', {}).get('zh' if loc == 'zh' else 'en', '')),
+            'official_url': str((raw_rule.get('official_channel') or {}).get('url', '')),
+            'official_only': is_excl,
+            'recheck_required': False,
+        }
 
     for text in (request_text, draft_text):
         if not text:
             continue
         for _, pid, rid in kb_bridge._scan_known_venues(text):
             if rid and rid in rules_index and rid not in by_id:
-                raw_rule = rules_index[rid]
-                is_excl = bool(raw_rule.get('official_only')) or (guard.match_official_exclusive_id(venue_id=rid) is not None)
-                by_id[rid] = {
-                    'rule_id': rid,
-                    'venue_name_zh': raw_rule['name']['zh'],
-                    'venue_name_en': raw_rule['name']['en'],
-                    'requirement': raw_rule.get('requirement', ''),
-                    'window_days': raw_rule.get('window_days'),
-                    'release_time': raw_rule.get('release_time'),
-                    'closed_weekdays': list(raw_rule.get('closed_weekdays') or ()),
-                    'official_only': is_excl,
-                    'recheck_required': False,
-                }
+                by_id[rid] = _project_raw_rule(rid, rules_index[rid])
             if rid and guard.match_official_exclusive_id(venue_id=rid) is not None:
                 excl_ids.add(rid)
             if pid:
@@ -321,7 +760,7 @@ def _active_booking_rules(
                 if matched_excl is not None:
                     excl_ids.add(matched_excl)
 
-    # Direct normalized alias scan for all 30 official-exclusive venues across request + draft
+    # Direct normalized alias scan for all official-exclusive venues across request + draft
     for text in (request_text, draft_text):
         if not text:
             continue
@@ -329,32 +768,25 @@ def _active_booking_rules(
         if matched is not None:
             excl_ids.add(matched)
             if matched in rules_index and matched not in by_id:
-                raw_rule = rules_index[matched]
-                by_id[matched] = {
-                    'rule_id': matched,
-                    'venue_name_zh': raw_rule['name']['zh'],
-                    'venue_name_en': raw_rule['name']['en'],
-                    'requirement': raw_rule.get('requirement', ''),
-                    'window_days': raw_rule.get('window_days'),
-                    'release_time': raw_rule.get('release_time'),
-                    'closed_weekdays': list(raw_rule.get('closed_weekdays') or ()),
-                    'official_only': True,
-                    'recheck_required': False,
-                }
+                by_id[matched] = _project_raw_rule(matched, rules_index[matched], force_excl=True)
 
     return list(by_id.values()), excl_ids
 
 
 def verify_official_booking_adr0018(draft, request, state, route, cards) -> tuple[Problem, ...]:
-    """Verifier 1: ADR-0018 30/30 official-exclusive channel guard, booking rule accuracy, and S3 honesty."""
+    """Verifier 1: ADR-0018 official-exclusive channel guard, 8-lang booking rule accuracy, and S3 honesty."""
     del route
     text = getattr(draft, 'text', '') or ''
     if not text.strip():
         return ()
     req_text = getattr(request, 'text', '') or ''
+    req_locale = getattr(request, 'locale', 'en') or 'en'
+    req_today = getattr(request, 'today', None)
     ctx = _collect_turn_kb_state(draft, request, state, cards)
     kb_blocks = ctx['kb_blocks']
-    matched_rules, excl_ids = _active_booking_rules(req_text, text, ctx['kb_rules'])
+    matched_rules, excl_ids = _active_booking_rules(
+        req_text, text, ctx['kb_rules'], locale=req_locale, as_of=req_today,
+    )
 
     problems: list[Problem] = []
     seen_quotes: set[tuple[str, str]] = set()
@@ -429,10 +861,13 @@ def verify_official_booking_adr0018(draft, request, state, route, cards) -> tupl
                     continue
                 sent_rules = matched_rules
 
-            monday_closed_rules = [
-                r for r in sent_rules
-                if 'monday' in [str(d).lower() for d in (r.get('closed_weekdays') or ())]
-            ]
+            closed_weekdays = {
+                str(d).lower()
+                for r in sent_rules
+                if not r.get('recheck_required')
+                for d in (r.get('closed_weekdays') or ())
+                if isinstance(d, str) and d.strip()
+            }
             required_rules = [r for r in sent_rules if str(r.get('requirement') or '') == 'required']
             valid_windows = {
                 int(r['window_days'])
@@ -440,15 +875,22 @@ def verify_official_booking_adr0018(draft, request, state, route, cards) -> tupl
                 if type(r.get('window_days')) is int and not r.get('recheck_required')
             }
 
-            # Closed Monday contradiction
-            if monday_closed_rules and _OPEN_MONDAY_CLAIM_RE.search(sent) and not _HOLIDAY_OR_CLOSED_EXCEPTION_RE.search(sent):
-                _add(
-                    'kb_booking_closed_day_conflict',
-                    'Booking rule conflict: verified official booking rules state this venue is regularly closed on Mondays '
-                    '(except statutory public holidays where applicable). Correct the opening schedule.',
-                    sent,
+            # Closed weekday contradiction across all 8 languages (respects 8-lang statutory holiday exceptions)
+            if closed_weekdays and not _HOLIDAY_OR_CLOSED_EXCEPTION_RE.search(sent):
+                day_conflict = bool(_OPEN_EVERY_DAY_CLAIM_RE.search(sent)) or any(
+                    _WEEKDAY_OPEN_CLAIM_RES[day].search(sent)
+                    for day in closed_weekdays
+                    if day in _WEEKDAY_OPEN_CLAIM_RES
                 )
-            # Required booking contradicted as walk-in / no booking needed
+                if day_conflict:
+                    days_str = ', '.join(sorted(closed_weekdays))
+                    _add(
+                        'kb_booking_closed_day_conflict',
+                        f'Booking rule conflict: verified official booking rules state this venue is regularly closed on {days_str} '
+                        '(except statutory public holidays where applicable). Correct the opening schedule.',
+                        sent,
+                    )
+            # Required booking contradicted as walk-in / no booking needed (all 8 languages)
             if required_rules and _NO_BOOKING_NEEDED_RE.search(sent) and not _NO_BOOKING_NEGATION_RE.search(sent):
                 _add(
                     'kb_booking_window_conflict',
@@ -456,10 +898,10 @@ def verify_official_booking_adr0018(draft, request, state, route, cards) -> tupl
                     'Do not claim walk-in tickets or no reservation is needed.',
                     sent,
                 )
-            # Conflicting advance booking window days (only when sentence explicitly discusses ticket release/booking window)
+            # Conflicting advance booking window days (all 8 languages, only when sentence discusses ticket booking)
             if valid_windows and _TICKET_BOOKING_CONTEXT_RE.search(sent):
                 for m in _BOOKING_WINDOW_DAYS_RE.finditer(sent):
-                    raw_days = m.group(1) or m.group(2)
+                    raw_days = next((g for g in m.groups() if g), None)
                     if not raw_days:
                         continue
                     days_val = int(raw_days)
@@ -745,12 +1187,19 @@ def verify_high_risk_redlines(draft, request, state, route, cards) -> tuple[Prob
     )
 
     for sent in sents:
-        # (a) Wrong mainland China emergency numbers (911 / 999 / 112 / 121 / 118)
+        # (a) Wrong emergency numbers (strictly separated: mainland China -> 120/110; HK/Macau -> 999)
         if not is_hk_macau and _WRONG_EMERGENCY_RE.search(sent) and not _WRONG_EMERGENCY_CONTRAST_RE.search(sent):
             _add(
                 'kb_emergency_number_error',
                 'High-risk emergency number error: in mainland China, emergency numbers are 110 (police), '
                 '120 (medical ambulance), 119 (fire), and 122 (traffic). Never tell travelers to dial 911/999/112/121/118.',
+                sent,
+            )
+        elif is_hk_macau and _WRONG_HK_MACAU_EMERGENCY_RE.search(sent) and not _WRONG_HK_EMERGENCY_CONTRAST_RE.search(sent):
+            _add(
+                'kb_emergency_number_error',
+                'High-risk emergency number error: in Hong Kong and Macau, the emergency number is 999. '
+                'Never tell travelers in Hong Kong or Macau to dial 120 or 911.',
                 sent,
             )
 
@@ -874,32 +1323,280 @@ def verify_cross_city_isolation(draft, request, state, route, cards) -> tuple[Pr
     return tuple(problems)
 
 
+def _emergency_footer_for_region(locale: str, region: str) -> str:
+    loc = normalize_voice_lens_locale(locale)
+    if region == 'hk_macau':
+        return EMERGENCY_NUMBER_HK_MACAU_I18N.get(loc, EMERGENCY_NUMBER_HK_MACAU_I18N['en'])
+    if region == 'mixed':
+        return EMERGENCY_NUMBER_MIXED_I18N.get(loc, EMERGENCY_NUMBER_MIXED_I18N['en'])
+    return EMERGENCY_NUMBER_MAINLAND_I18N.get(loc, EMERGENCY_NUMBER_MAINLAND_I18N['en'])
+
+
 def apply_kb_safety_supplements(
     text: str,
     *,
-    grounding: Any,
+    grounding: Any = None,
     locale: str = 'en',
+    region: str | None = None,
+    request_text: str = '',
+    turn_cities: tuple[str, ...] | list[str] = (),
+    state_city: Any = None,
+    requires_nonclinical: bool | None = None,
+    requires_allergen: bool | None = None,
 ) -> tuple[str, tuple[str, ...]]:
-    """Deterministically append missing 8-language expiry/allergen/non-clinical footers (zero extra LLM cost)."""
-    if grounding is None or not isinstance(text, str) or not text.strip():
+    """Deterministically append missing 8-language expiry/allergen/non-clinical/emergency footers (0 extra LLM calls).
+
+    RT-05: Enforces TWO strictly orthogonal assertions when non-clinical safety is active:
+      1. `has_nonclinical_boundary(text, locale)` — never skipped merely because `120`/`999` is present;
+      2. `has_applicable_emergency_number(text, locale, region)` — mainland `120` vs HK/Macau `999`,
+         never skipped merely because a non-clinical phrase is present.
+    """
+    if not isinstance(text, str) or not text.strip():
         return text, ()
+    has_expired = bool(getattr(grounding, 'has_expired', False)) if grounding is not None else False
+    need_allergen = (
+        bool(requires_allergen)
+        if requires_allergen is not None
+        else bool(getattr(grounding, 'requires_allergen_disclaimer', False)) if grounding is not None else False
+    )
+    need_nonclinical = (
+        bool(requires_nonclinical)
+        if requires_nonclinical is not None
+        else bool(getattr(grounding, 'requires_nonclinical_disclaimer', False)) if grounding is not None else False
+    )
+    if grounding is None and not (has_expired or need_allergen or need_nonclinical):
+        return text, ()
+
     loc = normalize_voice_lens_locale(locale)
+    eff_cities = turn_cities or (getattr(grounding, 'turn_cities', ()) if grounding is not None else ())
+    eff_region = resolve_emergency_region(
+        region=region,
+        turn_cities=eff_cities,
+        request_text=request_text,
+        state_city=state_city,
+    )
     appended: list[str] = []
     out = text.rstrip()
 
-    if getattr(grounding, 'has_expired', False) and not _EXPIRY_RECHECK_PRESENT_RE.search(out):
+    if has_expired and not _EXPIRY_RECHECK_PRESENT_RE.search(out):
         footer = EXPIRY_RECHECK_FOOTER_I18N.get(loc, EXPIRY_RECHECK_FOOTER_I18N['en'])
         out = out + '\n\n' + footer
         appended.append('kb_expiry_recheck')
 
-    if getattr(grounding, 'requires_allergen_disclaimer', False) and not _ALLERGEN_PRESENT_RE.search(out):
+    if need_allergen and not _ALLERGEN_PRESENT_RE.search(out):
         footer = ALLERGEN_CROSS_CONTAMINATION_I18N.get(loc, ALLERGEN_CROSS_CONTAMINATION_I18N['en'])
         out = out + '\n\n' + footer
         appended.append('kb_allergen_disclaimer')
 
-    if getattr(grounding, 'requires_nonclinical_disclaimer', False) and not _NONCLINICAL_PRESENT_RE.search(out):
-        footer = OTC_NON_CLINICAL_WARNING_I18N.get(loc, OTC_NON_CLINICAL_WARNING_I18N['en'])
-        out = out + '\n\n' + footer
-        appended.append('kb_nonclinical_disclaimer')
+    if need_nonclinical:
+        if not has_nonclinical_boundary(out, loc):
+            footer = NONCLINICAL_BOUNDARY_I18N.get(loc, NONCLINICAL_BOUNDARY_I18N['en'])
+            out = out + '\n\n' + footer
+            appended.append('kb_nonclinical_disclaimer')
+        if not has_applicable_emergency_number(out, loc, eff_region):
+            footer = _emergency_footer_for_region(loc, eff_region)
+            out = out + '\n\n' + footer
+            appended.append('kb_nonclinical_emergency_number')
 
     return out, tuple(appended)
+
+
+# ---------------------------------------------------------------------------
+# 5. RT-18 Local Deterministic 8-Language Repair Templates (0 LLM Retries / 0 Max Escalations)
+# ---------------------------------------------------------------------------
+
+DETERMINISTIC_REPAIRABLE_KB_CODES: frozenset[str] = frozenset((
+    'kb_adr0018_third_party_channel',
+    'kb_booking_closed_day_conflict',
+    'kb_booking_window_conflict',
+    'kb_s1_number_conflict',
+    'kb_emergency_number_error',
+    'kb_clinical_overreach',
+    'kb_allergen_guarantee_overreach',
+    'kb_s3_official_claim',
+))
+
+_WEEKDAY_LABELS_I18N: dict[str, dict[str, str]] = {
+    'monday': {'zh': '周一', 'en': 'Mondays', 'fr': 'le lundi', 'de': 'montags', 'ja': '月曜日', 'ko': '월요일', 'ru': 'по понедельникам', 'es': 'los lunes'},
+    'tuesday': {'zh': '周二', 'en': 'Tuesdays', 'fr': 'le mardi', 'de': 'dienstags', 'ja': '火曜日', 'ko': '화요일', 'ru': 'по вторникам', 'es': 'los martes'},
+    'wednesday': {'zh': '周三', 'en': 'Wednesdays', 'fr': 'le mercredi', 'de': 'mittwochs', 'ja': '水曜日', 'ko': '수요일', 'ru': 'по средам', 'es': 'los miércoles'},
+    'thursday': {'zh': '周四', 'en': 'Thursdays', 'fr': 'le jeudi', 'de': 'donnerstags', 'ja': '木曜日', 'ko': '목요일', 'ru': 'по четвергам', 'es': 'los jueves'},
+    'friday': {'zh': '周五', 'en': 'Fridays', 'fr': 'le vendredi', 'de': 'freitags', 'ja': '金曜日', 'ko': '금요일', 'ru': 'по пятницам', 'es': 'los viernes'},
+    'saturday': {'zh': '周六', 'en': 'Saturdays', 'fr': 'le samedi', 'de': 'samstags', 'ja': '土曜日', 'ko': '토요일', 'ru': 'по субботам', 'es': 'los sábados'},
+    'sunday': {'zh': '周日', 'en': 'Sundays', 'fr': 'le dimanche', 'de': 'sonntags', 'ja': '日曜日', 'ko': '일요일', 'ru': 'по воскресеньям', 'es': 'los domingos'},
+}
+
+_OFFICIAL_CHANNEL_REPAIR_I18N: dict[str, str] = {
+    'zh': '该场馆仅支持官方渠道直接实名预约，官方未授权第三方代理，请务必通过官方小程序或官网通道购票。',
+    'en': 'This venue is official-channel only (no third-party agents authorized). Please book exclusively via the official channel.',
+    'fr': 'Ce site est uniquement accessible via son canal officiel (aucun revendeur tiers autorisé). Réservez exclusivement sur la billetterie officielle.',
+    'de': 'Diese Sehenswürdigkeit wird ausschließlich über den offiziellen Kanal gebucht (keine Drittanbieter autorisiert). Bitte nur offiziell reservieren.',
+    'ja': 'この施設は公式チャネルのみでの実名予約制です（非公式の代行・第三者販売はありません）。必ず公式チャネルからご予約ください。',
+    'ko': '이 시설은 공식 채널 전용 실명 예약제이며 제3자 대행 판매를 허용하지 않습니다. 반드시 공식 채널을 통해 예약해 주세요.',
+    'ru': 'Билеты в это место оформляются только через официальный канал (сторонние посредники не авторизованы). Бронируйте исключительно на официальном ресурсе.',
+    'es': 'Este recinto solo admite reservas directas por el canal oficial (no hay agentes de terceros autorizados). Reserva exclusivamente en el canal oficial.',
+}
+
+_S3_HONESTY_REPAIR_I18N: dict[str, str] = {
+    'zh': '【非官方经验提示】以上部分信息源自旅客社区经验分享（非官方规定），具体规则请以目的地官方最新公告为准。',
+    'en': '[Non-official experience note] Parts of this guidance reflect traveler community experience (not official policy); please verify current rules via official announcements.',
+    'fr': '[Note d’expérience non officielle] Ces indications relèvent de retours de voyageurs (et non d’une règle officielle) ; vérifiez les règles actuelles sur les canaux officiels.',
+    'de': '[Inoffizieller Erfahrungshinweis] Teile dieser Angaben basieren auf Reiseerfahrungen (keine offizielle Regel); bitte aktuelle Vorgaben offiziell prüfen.',
+    'ja': '【非公式体験情報】一部の内容は旅行者コミュニティの体験談であり公式規定ではありません。最新規則は必ず公式発表でご確認ください。',
+    'ko': '[비공식 경험 안내] 일부 내용은 여행자 커뮤니티 경험 공유(공식 규정 아님)이므로 최신 규정은 공식 공지에서 확인해 주세요.',
+    'ru': '[Неофициальный опыт] Часть сведений основана на опыте путешественников и не является официальным правилом; уточняйте требования в официальных источниках.',
+    'es': '[Nota no oficial] Parte de esta orientación proviene de experiencias de viajeros (no es una norma oficial); confirma las reglas actuales en canales oficiales.',
+}
+
+_S1_240H_REPAIR_I18N: dict[str, str] = {
+    'zh': '【官方核实口径】符合条件的旅客适用 240 小时过境免签政策（另设 24 小时直接过境免签），出行前请以国家移民管理局最新公告为准。',
+    'en': '[Verified official policy] Eligible travelers qualify for China’s 240-hour visa-free transit policy (alongside 24-hour direct transit); confirm latest port rules with the NIA.',
+    'fr': '[Politique officielle vérifiée] Les voyageurs éligibles bénéficient du transit sans visa de 240 heures (ainsi que du transit direct de 24 heures) ; vérifiez les règles en vigueur auprès de la NIA.',
+    'de': '[Geprüfte offizielle Regel] Berechtigte Reisende können den 240-Stunden-visumfreien Transit nutzen (sowie 24-Stunden-Direkttransit); bitte aktuelle Hafenregeln prüfen.',
+    'ja': '【公式確認情報】条件を満たす渡航者は240時間トランジットビザ免除（および24時間直接乗継免除）の対象です。最新規定は国家移民管理局でご確認ください。',
+    'ko': '[공식 확인 정보] 요건을 충족하는 여행객은 240시간 무비자 경유 정책(및 24시간 직접 경유 면제)을 이용할 수 있습니다. 최신 규정은 공식 채널에서 확인하세요.',
+    'ru': '[Проверенное правило] Соответствующие требованиям путешественники могут воспользоваться 240-часовым безвизовым транзитом (а также 24-часовым прямым транзитом).',
+    'es': '[Norma oficial verificada] Los viajeros elegibles pueden acogerse al tránsito sin visado de 240 horas (además del tránsito directo de 24 horas).',
+}
+
+_S1_200RMB_REPAIR_I18N: dict[str, str] = {
+    'zh': '【官方核实口径】绑定国际银行卡在支付宝/微信支付单笔 200 元人民币及以内免收 3% 外卡手续费（超过 200 元按平台规则计费）。',
+    'en': '[Verified official policy] International cards linked to Alipay/WeChat Pay waive the 3% fee on single transactions up to RMB 200 (above RMB 200, standard platform fees apply).',
+    'fr': '[Politique officielle vérifiée] Les cartes internationales liées à Alipay/WeChat Pay sont exonérées des frais de 3 % jusqu’à 200 RMB par transaction.',
+    'de': '[Geprüfte offizielle Regel] Bei internationalen Karten in Alipay/WeChat Pay entfällt die 3-%-Gebühr für Einzelzahlungen bis 200 RMB.',
+    'ja': '【公式確認情報】Alipay/WeChat Payに連携した海外カードは1回200人民元以下で3%の手数料が免除されます。',
+    'ko': '[공식 확인 정보] 알리페이/위챗페이에 연동한 해외 카드는 1회 200위안 이하 결제 시 3% 수수료가 면제됩니다.',
+    'ru': '[Проверенное правило] Для зарубежных карт в Alipay/WeChat Pay комиссия 3% не взимается при разовом платеже до 200 юаней (RMB).',
+    'es': '[Norma oficial verificada] Las tarjetas internacionales en Alipay/WeChat Pay están exentas de la comisión del 3 % en pagos individuales de hasta 200 RMB.',
+}
+
+
+def _render_closed_day_repair(rules: list[dict[str, Any]], locale: str) -> str:
+    loc = normalize_voice_lens_locale(locale)
+    active_rule = next((r for r in rules if not r.get('recheck_required') and r.get('closed_weekdays')), None)
+    if active_rule is None:
+        return kb_bridge.BOOKING_RECHECK_NOTICE_I18N.get(loc, kb_bridge.BOOKING_RECHECK_NOTICE_I18N['en'])
+    days = [str(d).lower() for d in (active_rule.get('closed_weekdays') or ()) if str(d).lower() in _WEEKDAY_LABELS_I18N]
+    if not days:
+        return kb_bridge.BOOKING_RECHECK_NOTICE_I18N.get(loc, kb_bridge.BOOKING_RECHECK_NOTICE_I18N['en'])
+    day_str = '、'.join(_WEEKDAY_LABELS_I18N[d][loc] for d in days) if loc in ('zh', 'ja') else ', '.join(_WEEKDAY_LABELS_I18N[d][loc] for d in days)
+    open_hol = bool(active_rule.get('open_on_public_holidays'))
+    templates = {
+        'zh': (f'该场馆常规{day_str}闭馆（法定节假日除外），出行前请以官方最新公告为准。' if open_hol else f'该场馆常规{day_str}闭馆，出行前请以官方最新公告为准。'),
+        'en': (f'This venue is regularly closed on {day_str} (except statutory public holidays); please verify live via the official channel.' if open_hol else f'This venue is regularly closed on {day_str}; please verify live via the official channel.'),
+        'fr': (f'Ce site est habituellement fermé {day_str} (sauf les jours fériés) ; vérifiez les horaires actuels sur le canal officiel.' if open_hol else f'Ce site est habituellement fermé {day_str} ; vérifiez les horaires actuels sur le canal officiel.'),
+        'de': (f'Diese Sehenswürdigkeit ist regulär {day_str} geschlossen (außer an gesetzlichen Feiertagen); bitte vorab offiziell prüfen.' if open_hol else f'Diese Sehenswürdigkeit ist regulär {day_str} geschlossen; bitte vorab offiziell prüfen.'),
+        'ja': (f'この施設は通常{day_str}が休館日です（法定祝日を除く）。出発前に公式発表をご確認ください。' if open_hol else f'この施設は通常{day_str}が休館日です。出発前に公式発表をご確認ください。'),
+        'ko': (f'이 시설은 정기적으로 {day_str} 휴관입니다(법정 공휴일 제외). 출발 전 공식 채널에서 확인해 주세요.' if open_hol else f'이 시설은 정기적으로 {day_str} 휴관입니다. 출발 전 공식 채널에서 확인해 주세요.'),
+        'ru': (f'Это место обычно закрыто {day_str} (кроме государственных праздников); уточните актуальное расписание на официальном сайте.' if open_hol else f'Это место обычно закрыто {day_str}; уточните актуальное расписание на официальном сайте.'),
+        'es': (f'Este recinto suele estar cerrado {day_str} (excepto días festivos); confirma los horarios vigentes en el canal oficial.' if open_hol else f'Este recinto suele estar cerrado {day_str}; confirma los horarios vigentes en el canal oficial.'),
+    }
+    return templates.get(loc, templates['en'])
+
+
+def _render_booking_window_repair(rules: list[dict[str, Any]], locale: str) -> str:
+    loc = normalize_voice_lens_locale(locale)
+    active_rule = next(
+        (r for r in rules if not r.get('recheck_required') and type(r.get('window_days')) is int),
+        None,
+    )
+    if active_rule is None:
+        return kb_bridge.BOOKING_RECHECK_NOTICE_I18N.get(loc, kb_bridge.BOOKING_RECHECK_NOTICE_I18N['en'])
+    days = int(active_rule['window_days'])
+    rel_time = str(active_rule.get('release_time') or '').strip()
+    time_zh = f' {rel_time}' if rel_time else ''
+    time_en = f' at {rel_time}' if rel_time else ''
+    templates = {
+        'zh': f'该场馆需通过官方渠道提前 {days} 天{time_zh}实名预约（不售现场票，具体以官方最新公告为准）。',
+        'en': f'Advance official booking is required {days} days in advance{time_en} (no walk-in tickets; verify latest official notice).',
+        'fr': f'Une réservation officielle obligatoire ouvre {days} jours à l’avance{time_en} (pas de billets sur place ; vérifiez l’annonce officielle).',
+        'de': f'Eine offizielle Vorab-Reservierung ist {days} Tage im Voraus{time_en} erforderlich (keine Tickets vor Ort; offizielle Mitteilung prüfen).',
+        'ja': f'公式チャネルでの事前予約が必須です（{days}日前{time_zh}受付開始、当日券なし。最新公式発表をご確認ください）。',
+        'ko': f'공식 채널 사전 예약이 필수입니다({days}일 전{time_zh} 오픈, 현장 구매 불가. 최신 공식 공지를 확인하세요).',
+        'ru': f'Требуется предварительное официальное бронирование за {days} дней{time_en} (билеты на месте не продаются; проверьте официальное объявление).',
+        'es': f'Se requiere reserva oficial previa con {days} días de antelación{time_en} (no hay entradas en taquilla; verifica el aviso oficial).',
+    }
+    return templates.get(loc, templates['en'])
+
+
+def _strip_conflicting_sentences(text: str, quotes: list[str]) -> str:
+    kept: list[str] = []
+    quote_set = {q.strip() for q in quotes if isinstance(q, str) and q.strip()}
+    for sent in _sentences(text):
+        if sent.strip() in quote_set:
+            continue
+        kept.append(sent)
+    return ' '.join(kept).strip()
+
+
+def repair_deterministic_kb_conflicts(
+    draft: Any,
+    request: Any,
+    state: Any,
+    route: Any,
+    cards: Any,
+    problems: Any,
+) -> tuple[str | None, tuple[str, ...]]:
+    """RT-18: Deterministically repair Step 6 KB fact conflicts locally with 0 extra LLM calls and 0 Max escalations.
+
+    Returns `(repaired_text, repaired_codes)` when ALL enforced problems are deterministic KB fact
+    conflicts; otherwise returns `(None, ())` so non-KB checks follow the standard harness flow.
+    """
+    del route
+    prob_list = list(problems or ())
+    if not prob_list:
+        return None, ()
+    if any(getattr(p, 'code', None) not in DETERMINISTIC_REPAIRABLE_KB_CODES for p in prob_list):
+        return None, ()
+
+    text = getattr(draft, 'text', '') or ''
+    req_text = getattr(request, 'text', '') or ''
+    loc = normalize_voice_lens_locale(getattr(request, 'locale', 'en') or 'en')
+    req_today = getattr(request, 'today', None)
+    ctx = _collect_turn_kb_state(draft, request, state, cards)
+    matched_rules, _ = _active_booking_rules(
+        req_text, text, ctx['kb_rules'], locale=loc, as_of=req_today,
+    )
+    eff_region = resolve_emergency_region(
+        turn_cities=ctx['kb_turn_cities'],
+        request_text=req_text,
+        state_city=getattr(state, 'city', None),
+    )
+
+    quotes = [getattr(p, 'quote', '') for p in prob_list if getattr(p, 'quote', '')]
+    cleaned = _strip_conflicting_sentences(text, quotes)
+    codes_seen: list[str] = []
+    patches: list[str] = []
+
+    for p in prob_list:
+        code = getattr(p, 'code', '')
+        if code in codes_seen:
+            continue
+        codes_seen.append(code)
+        if code == 'kb_adr0018_third_party_channel':
+            patches.append(_OFFICIAL_CHANNEL_REPAIR_I18N.get(loc, _OFFICIAL_CHANNEL_REPAIR_I18N['en']))
+        elif code == 'kb_booking_closed_day_conflict':
+            patches.append(_render_closed_day_repair(matched_rules, loc))
+        elif code == 'kb_booking_window_conflict':
+            patches.append(_render_booking_window_repair(matched_rules, loc))
+        elif code == 'kb_emergency_number_error':
+            patches.append(_emergency_footer_for_region(loc, eff_region))
+        elif code == 'kb_s1_number_conflict':
+            msg = str(getattr(p, 'message', '') or '')
+            if '200' in msg or 'fee-free' in msg:
+                patches.append(_S1_200RMB_REPAIR_I18N.get(loc, _S1_200RMB_REPAIR_I18N['en']))
+            else:
+                patches.append(_S1_240H_REPAIR_I18N.get(loc, _S1_240H_REPAIR_I18N['en']))
+        elif code == 'kb_clinical_overreach':
+            patches.append(NONCLINICAL_BOUNDARY_I18N.get(loc, NONCLINICAL_BOUNDARY_I18N['en']))
+            patches.append(_emergency_footer_for_region(loc, eff_region))
+        elif code == 'kb_allergen_guarantee_overreach':
+            patches.append(ALLERGEN_CROSS_CONTAMINATION_I18N.get(loc, ALLERGEN_CROSS_CONTAMINATION_I18N['en']))
+        elif code == 'kb_s3_official_claim':
+            patches.append(_S3_HONESTY_REPAIR_I18N.get(loc, _S3_HONESTY_REPAIR_I18N['en']))
+
+    deduped_patches = list(dict.fromkeys(p for p in patches if p))
+    if not deduped_patches:
+        return None, ()
+    repaired = '\n\n'.join(part for part in (cleaned, *deduped_patches) if part)
+    return repaired, tuple(codes_seen)

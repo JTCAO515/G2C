@@ -473,21 +473,60 @@ class WorkerModel:
         else:
             run.worker._model_history(run.binding, messages, request.system)
         native_reply = {}
-        # The optional tools whose switch is on go to the supplier too, not only into the context (#3427). Nothing is added
-        # while they are off, and the request is what it was.
-        extra = optional_definitions()
+        # P2-3 (#3653 RT-32): consume the WorkerTools / exit-filtered `request.tools` rather than blindly
+        # forwarding every enabled optional tool. Only code-owned definitions from `optional_definitions()`
+        # may enter `harness_extra_tools` (forged/untrusted schemas in `request.tools` are never added).
+        code_owned_extra = optional_definitions()
+        budget_exit = getattr(getattr(run, 'worker', None), 'budget_exit', None)
+        exit_supported_fn = getattr(budget_exit, 'supported_tool_names', None)
+        if callable(exit_supported_fn):
+            from .lio_harness.loop import LOCAL_EXEMPT_TOOL_NAMES
+            exit_supported = frozenset(exit_supported_fn(local_only_names=LOCAL_EXEMPT_TOOL_NAMES))
+        else:
+            exit_supported = None
+        req_tools = getattr(request, 'tools', ())
+        if req_tools:
+            requested_names = frozenset(
+                defn['function']['name']
+                for defn in req_tools
+                if isinstance(defn, dict)
+                and isinstance(defn.get('function'), dict)
+                and isinstance(defn['function'].get('name'), str)
+            )
+        elif exit_supported is not None:
+            requested_names = frozenset()
+        else:
+            requested_names = None
+        if requested_names is not None:
+            extra = tuple(
+                defn for defn in code_owned_extra
+                if defn['function']['name'] in requested_names
+                and (exit_supported is None or defn['function']['name'] in exit_supported)
+            )
+            allow_trip_edit = bool(
+                self.trip_edit
+                and EDIT_TRIP in requested_names
+                and (exit_supported is None or EDIT_TRIP in exit_supported)
+            )
+            has_city_tool = any(
+                name in requested_names and (exit_supported is None or name in exit_supported)
+                for name in ('place_search', 'place_detail', 'place_route', 'weather')
+            )
+            confirmed_destination = has_city_tool
+        else:
+            extra = code_owned_extra
+            allow_trip_edit = bool(self.trip_edit)
+            confirmed_destination = True
         optional = {'harness_extra_tools': extra} if extra else {}
         key = 'model.tool_turn.' + str(run.model_calls)
         run.model_calls += 1
         run.begun += 1
         run.step_tools = 0
-        # confirmed_destination stays True so the tool list is the same on every call; the harness loop withholds a city
-        # tool while no city is confirmed.
         chunks = run.worker._registered_stream(run.binding, key, 'model.tool_turn', ModelInput(
             messages, request.system, run.worker.provider, native_reply, final_answer=not request.allow_tools,
-            turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=True,
+            turn_profile=self.profile, lio_answer=True, national=True, confirmed_destination=confirmed_destination,
             harness_place_labels=True, reask_settled=empty_reask_enabled(),
-            **({'harness_trip_edit': True} if self.trip_edit else {}), **optional, **named, **no_think_opt, **thinking_opt, **model_opt))
+            **({'harness_trip_edit': True} if allow_trip_edit else {}), **optional, **named, **no_think_opt, **thinking_opt, **model_opt))
         text, called = [], False
         try:
             with closing(chunks):
@@ -546,11 +585,29 @@ class WorkerTools:
         self.dual_form = bool(dual_form)
         self.locale = locale
 
+    def supported_tool_names(self):
+        """Return the active exit's supported tool names (plus local-only tools), or None when unrestricted."""
+        budget_exit = getattr(getattr(self.run, 'worker', None), 'budget_exit', None)
+        exit_fn = getattr(budget_exit, 'supported_tool_names', None)
+        if not callable(exit_fn):
+            return None
+        from .lio_harness.loop import LOCAL_EXEMPT_TOOL_NAMES
+        return frozenset(exit_fn(local_only_names=LOCAL_EXEMPT_TOOL_NAMES))
+
     def definitions(self):
         # The optional tools (convert_currency, #2735 F3-c) follow the fixed list only while their switch is on; off,
-        # the list is exactly TOOLS, as before.
+        # the list is exactly TOOLS, as before. When bound to a capability-restricted exit (e.g. Native4), intersect
+        # against its supported tool names so Section 2 context and ModelRequest.tools stay aligned (WP-06 P2-3).
         extra = () if self.edit is None else (edit_tool(),)
-        return tools.TOOLS + optional_definitions() + extra
+        all_defs = tools.TOOLS + optional_definitions() + extra
+        supported = self.supported_tool_names()
+        if supported is None:
+            return all_defs
+        return tuple(
+            defn for defn in all_defs
+            if isinstance(defn, dict) and isinstance(defn.get('function'), dict)
+            and defn['function'].get('name') in supported
+        )
 
     def _context(self, name, request=None, state=None):
         # The same binding for deduplication, first dispatch and retries, including general intent.
@@ -766,40 +823,14 @@ class _Loaded:
         self.inner.commit(request, result)
 
 
-def slim_trace(trace):
-    """The turn trace as the trace store gets it (#2646). Every registered call already has its own row there with its
-    exact input and output, so a call here keeps only what ties it to that row (the operation key, within this RUN)
-    and what the row does not have: the step, the effort, the token counts, and for a tool what was asked and what
-    the model was told (a withheld call has no row at all)."""
-    # A call the tool port answered without dispatching (arguments refused, no city, allowance used up) has no row either.
-    def undispatched(call):
-        content, name = call['content'], call['name']
-        # `unavailable` (a switch that went off mid-turn) is answered before the runner takes a key, like the three above;
-        # so is a repeated `fact` after an unreadable page, which the runner marks `sent=False`: the same words as the first,
-        # sent call (which has a row of its own) say nothing, so the runner says it, not the text (#3427 review).
-        return (call['ok'] is False and (content in (TOO_MANY_LOOKUPS, tools.needs_city(name), tools.unavailable(name))
-                                         or content.startswith(name + ' was not run: '))) or call.get('sent', True) is False
-    calls, model_index, tool_index = [], -1, 0
-    for call in trace.get('calls', ()):
-        if call['kind'] == 'model':
-            model_index, tool_index = model_index + 1, 0
-            calls.append(dict(kind='model', key='model.tool_turn.' + str(model_index), step=call['step'], effort=call['effort'],
-                              **({'thinking_mode': call['thinking_mode']} if 'thinking_mode' in call else {}),
-                              allow_tools=call['allow_tools'], finish=call['finish'], text_chars=len(call['text']),
-                              tool_calls=call['tool_calls'], prompt_tokens=call['prompt_tokens'],
-                              completion_tokens=call['completion_tokens'], cache_hit_tokens=call['cache_hit_tokens'],
-                              cache_miss_tokens=call['cache_miss_tokens']))
-        else:
-            key = None
-            # edit_trip is a write on the account's own connection (#2644), and ask_user and make_show_card send nothing
-            # (#3427): none of them is a registered exit call, so none takes a key, and the next call's key stays the
-            # row `lio_harness_tools.call` registered it under.
-            if (not call['withheld'] and call['name'] != EDIT_TRIP and call['name'] not in tools.LOCAL_NAMES
-                    and not undispatched(call)):
-                key, tool_index = 'tool.' + str(model_index) + '.' + str(tool_index), tool_index + 1
-            calls.append(dict(kind='tool', key=key, step=call['step'], name=call['name'], arguments=call['arguments'],
-                              ok=call['ok'], withheld=call['withheld'], content=call['content']))
-    return {**trace, 'calls': calls} if 'calls' in trace else dict(trace)
+def slim_trace(trace, *, include_placeholder=False):
+    """The turn trace as the trace store gets it (#2646; WP-06 P2-2 / RT-13).
+
+    Delegates directly to `lio_harness.trace_redaction.slim_trace` so every `private=True` section
+    has its plaintext 100% stripped across all host storage paths alongside slimmed call records.
+    """
+    from .lio_harness.trace_redaction import slim_trace as _redact_slim_trace
+    return _redact_slim_trace(trace, include_placeholder=include_placeholder)
 
 
 class TraceStore:
@@ -1288,17 +1319,38 @@ def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply
         pending_citations.append(LioCitation(target_ref, label, norm_url, observed_at))
         return True
 
+    # Pre-compute confirmed turn official-exclusive IDs from `place_ids` and `grounding_bundle.rule_ids`
+    # so a shared municipal government portal URL on a secondary F-1 source (e.g. `wglj.gz.gov.cn` on
+    # Chen Clan Ancestral Hall) never emits an unrelated venue's `official_only` card (e.g. Nanyue King Museum).
+    confirmed_official_ids = set()
+    for pid in place_ids:
+        cid = official_guard.match_official_exclusive_id(place_id=pid, place_ref=place_ref_for_id(pid))
+        if cid is not None:
+            confirmed_official_ids.add(cid)
+    if grounding_bundle is not None:
+        for rid in getattr(grounding_bundle, 'rule_ids', ()) or ():
+            cid = official_guard.match_official_exclusive_id(venue_id=rid)
+            if cid is not None:
+                confirmed_official_ids.add(cid)
+
     for s_idx, source in enumerate(sources or ()):
         title = getattr(source, 'title', None)
         url = getattr(source, 'url', None)
         key = getattr(source, 'key', f'src-{s_idx}')
         observed_at = getattr(source, 'observed_at', None)
         evidence_ref = str(uuid5(_HARNESS_AB2_NAMESPACE, f'evidence:{seed}:{key}:{s_idx}'))
-        excl_id = official_guard.match_official_exclusive_id(
+        excl_by_name = official_guard.match_official_exclusive_id(
             venue_name=title,
+            allowed_cities=allowed_cities or None,
+        )
+        excl_by_url = official_guard.match_official_exclusive_id(
             destination_url=url,
             allowed_cities=allowed_cities or None,
         )
+        excl_id = excl_by_name
+        if excl_id is None and excl_by_url is not None:
+            if not confirmed_official_ids or excl_by_url in confirmed_official_ids:
+                excl_id = excl_by_url
         if excl_id is not None:
             _emit_official_exclusive(excl_id, ev_seed=f'src:{key}:{s_idx}')
         elif url and title and len(blocks) < 8:
