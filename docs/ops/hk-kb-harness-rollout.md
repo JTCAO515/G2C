@@ -5,7 +5,7 @@
 > All switches covered by this runbook default to **OFF (`off` / `0`, fail-closed)** in code and in Hong Kong production.
 > **Do NOT modify `/srv/g2c-beta/switches/switches.env`, `common.env`, `worker.env`, or any Hong Kong host configuration without explicit written approval from JT for each stage.**
 >
-> **Inference Region Baseline (JT Decision #3, 2027-01-01)**: Production LLM inference uses **Alibaba Cloud Model Studio — Singapore International (`ap-southeast-1`, `dashscope-intl.aliyuncs.com`, International scope, excluding mainland China endpoints)**. Keep **`CJ_LIO_HARNESS_TIERED_QWEN=0`** by default (do **NOT** treat `qwen3.8-flash` as a low-cost tier; `qwen3.8-flash` is priced higher than `qwen4-35b-a3b`).
+> **Inference Region Baseline (JT Final Decision — Option B, 2027-01-01)**: `v1.0.0` production LLM inference (text and Call Lio real-time voice) defaults to **Alibaba Cloud Model Studio — Beijing (`CJ_DASHSCOPE_REGION=cn-beijing`, `dashscope.aliyuncs.com`)**, while retaining **`ap-southeast-1`** (`dashscope-intl.aliyuncs.com`) in the allowlist/enum for regional extensibility. Keep **`CJ_LIO_HARNESS_TIERED_QWEN=0`** by default (do **NOT** treat `qwen3.8-flash` as a low-cost tier; `qwen3.8-flash` is priced higher than `qwen4-35b-a3b` in both Beijing and Singapore pricing).
 
 ---
 
@@ -20,62 +20,78 @@ Before requesting Stage A approval, verify **every** pre-condition on the target
    - **`CJ_LIO_HARNESS=1`** and an explicit **`CJ_LIO_HARNESS_SUBJECTS_JSON`** (`["..."]` or `all`) MUST already be active in `/srv/g2c-beta/switches/switches.env` before Stage A/B/C take effect on harness turns.
    - `CJ_API_PROCESSES >= 2` is required if `SIGHUP` hot-reloading `g2c-beta-api-1` (single-process API logs `ALERT beta_api_hot_switches_need_two_processes` and ignores `SIGHUP`).
 4. **8-Locale Alignment (`RT-22`)**: `CJ_I18N_ENABLED_LOCALES` accepts all 8 supported locales (`zh,en,fr,ja,ru,es,ko,de`, aligned with `cj_api.i18n_locales.SUPPORTED_LOCALES`) when `CJ_I18N_7LANG=on`.
-5. **Production Inference Region & Tiered Routing Policy (JT Decision #3)**:
-   - Worker runs strictly on Alibaba Cloud DashScope **Singapore International (`CJ_DASHSCOPE_REGION=ap-southeast-1`, `dashscope-intl.aliyuncs.com`)** with a matching Singapore International `CJ_MODEL_API_KEY` (excluding mainland China endpoints; zero Anthropic/DeepSeek production traffic).
-   - **`CJ_LIO_HARNESS_TIERED_QWEN=0`** MUST stay `0` by default (fixed primary model only until the WP-08 32-question × 8-locale Singapore real-model benchmark completes and JT explicitly signs off).
+5. **Production Inference Region & Tiered Routing Policy (JT Final Decision — Option B)**:
+   - Worker runs on Alibaba Cloud DashScope **Beijing (`CJ_DASHSCOPE_REGION=cn-beijing`, `dashscope.aliyuncs.com`)** as the `v1.0.0` production default with a matching Beijing `CJ_MODEL_API_KEY` (`ap-southeast-1` / `dashscope-intl.aliyuncs.com` remains compatible and extensible in enum/config; zero Anthropic/DeepSeek production traffic).
+   - **`CJ_LIO_HARNESS_TIERED_QWEN=0`** MUST stay `0` by default (fixed primary model only until the WP-08 32-question × 8-locale real-model benchmark completes and JT explicitly signs off).
 6. **Single Home Rule (`deploy/hk/hot_switches.py`)**:
    - Confirm none of `CJ_LIO_DOMAIN_KB_ENABLED`, `CJ_LIO_HARNESS_KB_TOOLS`, `CJ_LIO_HARNESS_KB_VERIFY`, `CJ_LIO_HARNESS_TIERED_QWEN` (nor any other hot switch) is set in `common.env`, `api.env`, or `worker.env`.
    - Every key in `/srv/g2c-beta/switches/switches.env` MUST appear **at most once** (duplicate keys fail `hot_switches.read()`).
 7. **Dual-Role Pre-Check & Atomic Replacement Rule (`RT-02` / `EX-03`)**:
    - **NEVER** use `sed -i` or `tee -a` on `/srv/g2c-beta/switches/switches.env` (in-place edits risk truncation, permission drift, or duplicate keys; cold-start `hot_switches.apply()` exits `1` on an invalid file!).
-   - **ALWAYS** build a complete candidate file via `mktemp` in `/srv/g2c-beta/switches/`, set `root:root` + `0600`, run **both** `hot_switches.check('api', ...)` and `hot_switches.check('worker', ...)` inside the running containers BEFORE replacing, then atomically `mv -f` and `SIGHUP`.
+   - **ALWAYS** build a complete candidate file via `mktemp` in `/srv/g2c-beta/switches/`, set `root:root` + **`0644`** (required so non-root UID `10001:10001` containers can read it while keeping `mode & 0o022 == 0`, matching `hot_switches.py` & `hot_switch_agent.py`; **NEVER** set `0600` on a `root:root` switches file or UID `10001` hits `PermissionError`), run **both** `hot_switches.check('api', ...)` and `hot_switches.check('worker', ...)` inside a fail-fast `set -euo pipefail` subshell BEFORE replacing, then atomically `mv -f` and `SIGHUP`.
    - Emergency Kill Switch (`deploy/hk/hot_switch_agent.py`): all 4 switches (`CJ_LIO_DOMAIN_KB_ENABLED`, `CJ_LIO_HARNESS_KB_TOOLS`, `CJ_LIO_HARNESS_KB_VERIFY`, `CJ_LIO_HARNESS_TIERED_QWEN`) are registered in `DEFAULT_KILLABLE_SWITCHES` for audited one-click shutoff.
 
 ---
 
 ## 1. Atomic Candidate Update Helper (Mandatory for Every Stage & Rollback)
 
-Run the following atomic helper on the Hong Kong host as `root` (never `sed -i`, never bare append):
+Run the following fail-fast atomic helper on the Hong Kong host as `root` (never `sed -i`, never bare append, never mode `0600` on `root:root` switches files):
 
 ```bash
-# Atomic update + mandatory dual-role hot_switches.check('api') & check('worker') pre-flight
+# Fail-fast atomic update + mandatory dual-role hot_switches.check('api') & check('worker') pre-flight.
+# Runs in a strict ( set -euo pipefail ) subshell so interactive shells NEVER execute mv/HUP if pre-check fails.
 apply_switches_atomically() {
-  local src="/srv/g2c-beta/switches/switches.env"
-  local ts
-  ts="$(date +%Y%m%dT%H%M%S)"
-  cp -a "$src" "${src}.bak-${ts}"
+  (
+    set -euo pipefail
+    local src="/srv/g2c-beta/switches/switches.env"
+    local dir="/srv/g2c-beta/switches"
+    local ts tmp candidate_in_container
+    ts="$(date +%Y%m%dT%H%M%S)"
 
-  # Create temp candidate inside the same mounted directory so both containers can pre-check it
-  # and final mv(1) is an atomic rename on the same filesystem.
-  local tmp
-  tmp="$(mktemp /srv/g2c-beta/switches/.switches.env.XXXXXX)"
-  trap 'rm -f "$tmp"' RETURN
+    # Create temp candidate inside the same mounted directory so both containers can pre-check it
+    # and final mv(1) is an atomic rename on the same filesystem.
+    tmp="$(mktemp "${dir}/.switches.env.XXXXXX")"
+    trap 'rm -f "$tmp"' EXIT
 
-  # Strip managed keys cleanly (zero duplicates), then append the exact desired target values passed on stdin
-  grep -Ev '^(CJ_LIO_DOMAIN_KB_ENABLED|CJ_LIO_HARNESS_KB_TOOLS|CJ_LIO_HARNESS_KB_VERIFY|CJ_LIO_HARNESS_TIERED_QWEN)=' "$src" > "$tmp" || true
-  cat >> "$tmp"
+    if [[ -f "$src" ]]; then
+      cp -a "$src" "${src}.bak-${ts}"
+      # awk strips managed keys cleanly (zero duplicates) and always terminates every line with '\n'
+      awk '!/^(CJ_LIO_DOMAIN_KB_ENABLED|CJ_LIO_HARNESS_KB_TOOLS|CJ_LIO_HARNESS_KB_VERIFY|CJ_LIO_HARNESS_TIERED_QWEN)=/ {print}' "$src" > "$tmp"
+    else
+      : > "$tmp"
+    fi
 
-  chown root:root "$tmp"
-  chmod 0600 "$tmp"
+    # Append desired target values from stdin (ensuring trailing newline safely under set -e)
+    cat >> "$tmp"
+    if [[ -s "$tmp" && "$(tail -c 1 "$tmp" | wc -l)" -eq 0 ]]; then
+      printf '\n' >> "$tmp"
+    fi
 
-  local candidate_in_container="/run/config/switches/$(basename "$tmp")"
+    # Non-root containers run as UID 10001:10001; root:root 0644 is readable by 10001 and satisfies (mode & 0o022 == 0).
+    chown root:root "$tmp"
+    chmod 0644 "$tmp"
 
-  # Mandatory dual-role pre-check BEFORE atomic mv (fails fast on unknown/duplicate/invalid/Single-Home conflict)
-  docker exec g2c-beta-api-1 python -B -c "from deploy.hk import hot_switches; hot_switches.check('api', '${candidate_in_container}'); print('API_CHECK_OK')"
-  docker exec g2c-beta-worker-1 python -B -c "from deploy.hk import hot_switches; hot_switches.check('worker', '${candidate_in_container}'); print('WORKER_CHECK_OK')"
+    candidate_in_container="/run/config/switches/$(basename "$tmp")"
 
-  mv -f "$tmp" "$src"
-  trap - RETURN
+    # Mandatory dual-role pre-check BEFORE atomic mv (set -euo pipefail aborts immediately on any error)
+    docker exec g2c-beta-api-1 python -B -c "from deploy.hk import hot_switches; hot_switches.check('api', '${candidate_in_container}'); print('API_CHECK_OK')"
+    docker exec g2c-beta-worker-1 python -B -c "from deploy.hk import hot_switches; hot_switches.check('worker', '${candidate_in_container}'); print('WORKER_CHECK_OK')"
 
-  # Reload worker (always) and api (when API-visible switches also changed and CJ_API_PROCESSES >= 2)
-  docker kill -s HUP g2c-beta-worker-1
+    mv -f "$tmp" "$src"
+    trap - EXIT
+
+    # Reload worker (always) and api (when API-visible switches also changed and CJ_API_PROCESSES >= 2)
+    docker kill -s HUP g2c-beta-worker-1
+  )
 }
 ```
 
 > **Post-HUP Verification (Required after every stage or rollback)**:
 > 1. Confirm `g2c-beta-worker-1` re-execs cleanly (`WORKER_HOT_SWITCHES ...` summary matches expected values, zero `ALERT beta_worker_hot_switches_refused`).
 > 2. When Stage A or Stage B is active, confirm `WORKER_KB_WARMUP status=ok entries=4698 ...` completes within `< 12s` while `worker_pulse` keeps `/health/ready` green (`worker.json` age `< 15s`).
-> 3. Confirm `docker exec g2c-beta-api-1 python -B -m deploy.hk.healthcheck` returns `200 OK` and `docker exec g2c-beta-api-1 python -B -c "from deploy.hk import hot_switches; hot_switches.check('api')"` + `hot_switches.check('worker')` both pass.
+> 3. Confirm `docker exec g2c-beta-api-1 python -B -m deploy.hk.healthcheck` returns `200 OK`, and verify both roles live:
+>    - `docker exec g2c-beta-api-1 python -B -c "from deploy.hk import hot_switches; hot_switches.check('api')"`
+>    - `docker exec g2c-beta-worker-1 python -B -c "from deploy.hk import hot_switches; hot_switches.check('worker')"`
 > 4. Record cgroup `memory.current` and `memory.peak` (or `memory.max_usage_in_bytes` on cgroup v1) and verify `failcnt == 0`.
 
 ---
@@ -99,7 +115,7 @@ EOF
 
 - **Prerequisites**:
   - `CJ_LIO_HARNESS=1` + `CJ_LIO_HARNESS_SUBJECTS_JSON` active;
-  - `CJ_DASHSCOPE_REGION=ap-southeast-1` (Singapore International, excluding mainland China endpoints);
+  - `CJ_DASHSCOPE_REGION=cn-beijing` (`v1.0.0` production default; `ap-southeast-1` kept compatible in enum/config);
   - JT written approval for Stage A.
 - **What activates**:
   - Process-level single-flight read-only 4,698-entry 16-domain KB + 125-city / 3,538-place + 90-booking-rule (42 official-exclusive) grounding injected strictly into Section ⑥ (`[This turn — App material]`, max 3 blocks / 1,800 chars, discarded post-turn).
@@ -154,12 +170,12 @@ EOF
 
 ### Stage C — Gated Tiered DashScope Qwen Routing (`CJ_LIO_HARNESS_TIERED_QWEN=1`, **DEFAULT FROZEN OFF**)
 
-> **IMPORTANT (JT Decision #3 & `RT-30`)**:
-> **Do NOT enable Stage C by default.** Under Singapore International (`ap-southeast-1`) pricing, `qwen3.8-flash` is MORE expensive than `qwen4-35b-a3b` (do not treat Flash as a low-cost tier). Keep `CJ_LIO_HARNESS_TIERED_QWEN=0` until WP-08 completes the `< $3` 32-question × 8-locale real Singapore Qwen benchmark and JT explicitly approves any tiered policy.
+> **IMPORTANT (JT Final Decision — Option B & `RT-30`)**:
+> **Do NOT enable Stage C by default.** In both Beijing (`cn-beijing`) and Singapore (`ap-southeast-1`) pricing, `qwen3.8-flash` is MORE expensive than `qwen4-35b-a3b` (do not treat Flash as a low-cost tier). Keep `CJ_LIO_HARNESS_TIERED_QWEN=0` until WP-08 completes the `< $3` 32-question × 8-locale real Qwen benchmark and JT explicitly approves any tiered policy.
 
 - **Prerequisites (if explicitly approved after WP-08)**:
   - Stage B clean for >= 24h + WP-08 benchmark report signed off by JT + explicit written Stage C approval;
-  - `CJ_LIO_HARNESS=1` + `CJ_DASHSCOPE_REGION=ap-southeast-1`.
+  - `CJ_LIO_HARNESS=1` + `CJ_DASHSCOPE_REGION=cn-beijing` (or approved `ap-southeast-1` extension).
 - **Canary Enablement (only if explicitly approved by JT after WP-08)**:
   ```bash
   apply_switches_atomically <<'EOF'
@@ -171,7 +187,7 @@ EOF
   ```
 - **Key Metrics to Watch**:
   - Per-call `model_id` / `input_tokens` / `output_tokens` / `cached_tokens` telemetry (never turn-end only);
-  - Per-1,000-turn Singapore DashScope spend vs fixed-model Stage B baseline;
+  - Per-1,000-turn DashScope spend vs fixed-model Stage B baseline;
   - `T_useful` p50 / p95 latency and zero `ProviderFailed` / `BudgetUnknown` model-identity mismatches.
 
 ---
@@ -231,16 +247,23 @@ CJ_LIO_HARNESS_TIERED_QWEN=0
 EOF
 ```
 
-### Instant Last-Known-Good Backup Restore (Atomic)
+### Instant Last-Known-Good Backup Restore (Fail-Fast Atomic)
 ```bash
-# Replace <BACKUP_FILE> with the verified pre-change backup in /srv/g2c-beta/switches/
-BACKUP_FILE="/srv/g2c-beta/switches/switches.env.bak-<TIMESTAMP>"
-TMP_RESTORE="$(mktemp /srv/g2c-beta/switches/.switches.restore.XXXXXX)"
-cp -a "$BACKUP_FILE" "$TMP_RESTORE" && chown root:root "$TMP_RESTORE" && chmod 0600 "$TMP_RESTORE"
-docker exec g2c-beta-api-1 python -B -c "from deploy.hk import hot_switches; hot_switches.check('api', '/run/config/switches/$(basename "$TMP_RESTORE")')"
-docker exec g2c-beta-worker-1 python -B -c "from deploy.hk import hot_switches; hot_switches.check('worker', '/run/config/switches/$(basename "$TMP_RESTORE")')"
-mv -f "$TMP_RESTORE" /srv/g2c-beta/switches/switches.env
-docker kill -s HUP g2c-beta-worker-1
+# Replace <TIMESTAMP> with the verified pre-change backup in /srv/g2c-beta/switches/
+(
+  set -euo pipefail
+  BACKUP_FILE="/srv/g2c-beta/switches/switches.env.bak-<TIMESTAMP>"
+  TMP_RESTORE="$(mktemp /srv/g2c-beta/switches/.switches.restore.XXXXXX)"
+  trap 'rm -f "$TMP_RESTORE"' EXIT
+  cp -a "$BACKUP_FILE" "$TMP_RESTORE"
+  chown root:root "$TMP_RESTORE"
+  chmod 0644 "$TMP_RESTORE"
+  docker exec g2c-beta-api-1 python -B -c "from deploy.hk import hot_switches; hot_switches.check('api', '/run/config/switches/$(basename "$TMP_RESTORE")')"
+  docker exec g2c-beta-worker-1 python -B -c "from deploy.hk import hot_switches; hot_switches.check('worker', '/run/config/switches/$(basename "$TMP_RESTORE")')"
+  mv -f "$TMP_RESTORE" /srv/g2c-beta/switches/switches.env
+  trap - EXIT
+  docker kill -s HUP g2c-beta-worker-1
+)
 ```
 
 After any rollback, confirm `WORKER_HOT_SWITCHES` in `docker logs --tail 50 g2c-beta-worker-1`, verify `hot_switches.check('api')` and `hot_switches.check('worker')` both pass, and verify `g2c-beta-api-1` `/health/ready` returns `200 OK`.

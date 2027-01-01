@@ -450,13 +450,13 @@ S27_24_SOURCES = {
 }
 # #3304: S27.25 (Refs #3653, 2027-01-01 WP-05 RT-02/RT-22/EX-03 switch registration):
 #   - deploy/hk/configuration.py registers default-off switch CJ_LIO_DOMAIN_KB_ENABLED ('off'/'on',
-#     absent = off) in LIO_SWITCHES and updates 8-locale / ap-southeast-1 comments (zero cleanup,
+#     absent = off) in LIO_SWITCHES and updates 8-locale / cn-beijing baseline comments (zero cleanup,
 #     erasure, RLS, or storage-registry change).
 #   - backend/storage-registry.json stays S27_15_REGISTRY_SHA256.
 S27_25_SOURCES = {
     **S27_24_SOURCES,
     'deploy/hk/configuration.py':
-        'bb3fcc4b63880c828d1ffdf3de602af98727a6d115e235e2d634b68ab315b202',
+        '29231049bea9b1148404c0ac77b6e096af2b553bf218c9e80bb01bdd97c5fc86',
 }
 PINNED_SOURCES = S27_25_SOURCES
 

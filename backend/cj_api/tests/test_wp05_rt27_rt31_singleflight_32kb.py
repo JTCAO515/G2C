@@ -11,7 +11,7 @@ import unittest
 from unittest import mock
 
 from cj_agent.provider import (
-    DASHSCOPE_SINGAPORE_BASE,
+    DASHSCOPE_BEIJING_BASE,
     DASHSCOPE_SUPPLIERS,
     DashScopeConfig,
     M4_NATIVE_TURN_BUFFERED,
@@ -157,7 +157,7 @@ class RT31SameSource32KBWireBudgetTests(unittest.TestCase):
         ).encode('utf-8')
 
         provider = MeteredDashScopeProvider(
-            DashScopeConfig(DASHSCOPE_SINGAPORE_BASE, 'qwen4-35b-a3b', 'local-test-key-0123456789'),
+            DashScopeConfig(DASHSCOPE_BEIJING_BASE, 'qwen4-35b-a3b', 'local-test-key-0123456789'),
             budget,
         )
 
@@ -248,7 +248,7 @@ class RT31SameSource32KBWireBudgetTests(unittest.TestCase):
         expected_bytes = canonical_m4_body_bytes(
             payload['messages'],
             payload['system'],
-            supplier=DASHSCOPE_SUPPLIERS[('ap-southeast-1', 'qwen4-35b-a3b')],
+            supplier=DASHSCOPE_SUPPLIERS[('cn-beijing', 'qwen4-35b-a3b')],
             max_output_tokens=provider.config.max_output_tokens,
             tools=payload['native_tools'],
             native_turn_profile=M4_NATIVE_TURN_BUFFERED,

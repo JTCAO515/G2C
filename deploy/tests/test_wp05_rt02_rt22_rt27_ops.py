@@ -151,8 +151,8 @@ def test_ex03_all_four_kb_switches_in_killable_allowlist_and_killable_via_agent(
 ])
 def test_rt02_dual_role_check_and_apply_across_all_rollout_stages(tmp_path, stage_name, stage_values):
     base_lines = [
-        '# Singapore International baseline (JT Decision #3)',
-        'CJ_DASHSCOPE_REGION=ap-southeast-1',
+        '# Beijing production default (JT Option B); ap-southeast-1 stays compatible',
+        'CJ_DASHSCOPE_REGION=cn-beijing',
         'CJ_DASHSCOPE_MODEL=qwen4-35b-a3b',
         'CJ_I18N_7LANG=on',
         f'CJ_I18N_ENABLED_LOCALES={ALL_8_LOCALES}',
@@ -170,7 +170,7 @@ def test_rt02_dual_role_check_and_apply_across_all_rollout_stages(tmp_path, stag
         assert api_checked[key] == val, f'{stage_name} api mismatch on {key}'
         assert worker_checked[key] == val, f'{stage_name} worker mismatch on {key}'
     assert 'CJ_DASHSCOPE_REGION' not in api_checked
-    assert worker_checked['CJ_DASHSCOPE_REGION'] == 'ap-southeast-1'
+    assert worker_checked['CJ_DASHSCOPE_REGION'] == 'cn-beijing'
     assert api_checked['CJ_I18N_ENABLED_LOCALES'] == ALL_8_LOCALES
     assert worker_checked['CJ_I18N_ENABLED_LOCALES'] == ALL_8_LOCALES
 
@@ -178,6 +178,13 @@ def test_rt02_dual_role_check_and_apply_across_all_rollout_stages(tmp_path, stag
     applied = hot_switches.apply('worker', path, worker_env)
     for key, val in stage_values.items():
         assert applied[key] == val and worker_env[key] == val
+
+
+def test_rt02_dashscope_region_accepts_cn_beijing_default_and_ap_southeast_1_extension(tmp_path):
+    for region in ('cn-beijing', 'ap-southeast-1'):
+        path = _write_switches(tmp_path, [f'CJ_DASHSCOPE_REGION={region}'])
+        assert 'CJ_DASHSCOPE_REGION' not in hot_switches.check('api', path, {})
+        assert hot_switches.check('worker', path, {})['CJ_DASHSCOPE_REGION'] == region
 
 
 def test_rt02_negative_controls_duplicate_keys_invalid_values_and_single_home(tmp_path):
@@ -240,27 +247,33 @@ def test_rt22_hot_switches_locales_match_supported_locales_including_de(tmp_path
 
 
 # ---------------------------------------------------------------------------
-# EX-03 + JT Decision #3: HK Rollout Runbook invariants
+# EX-03 + JT Final Decision (Option B): HK Rollout Runbook invariants
 # ---------------------------------------------------------------------------
 
-def test_ex03_runbook_uses_real_container_names_atomic_replace_and_singapore_baseline():
+def test_ex03_runbook_uses_real_container_names_atomic_replace_and_beijing_baseline():
     text = RUNBOOK.read_text(encoding='utf-8')
     assert 'g2c-beta-worker-1' in text
     assert 'g2c-beta-api-1' in text
     # Wrong container name `g2c-worker` must never appear anywhere in the runbook.
     assert re.search(r'\bg2c-worker\b', text) is None
-    # No executable `sed -i` commands (only atomic mktemp + mv).
+    # No executable `sed -i` commands (only atomic mktemp + mv inside fail-fast subshells).
     assert 'sudo sed -i' not in text
     assert 'mktemp' in text and 'mv -f' in text
-    # Dual-role hot_switches.check pre-flight mandatory.
-    assert "hot_switches.check('api'" in text
-    assert "hot_switches.check('worker'" in text
+    assert text.count('set -euo pipefail') >= 2
+    # P0-1 guard: root:root switches.env MUST be chmod 0644 (never chmod 0600) so UID 10001 containers can read it.
+    assert 'chmod 0644' in text
+    assert 'chmod 0600' not in text
+    # Dual-role hot_switches.check pre-flight and live post-HUP verification mandatory on both containers.
+    assert "docker exec g2c-beta-api-1 python -B -c \"from deploy.hk import hot_switches; hot_switches.check('api'" in text
+    assert "docker exec g2c-beta-worker-1 python -B -c \"from deploy.hk import hot_switches; hot_switches.check('worker'" in text
+    assert "docker exec g2c-beta-worker-1 python -B -c \"from deploy.hk import hot_switches; hot_switches.check('worker')\"" in text
     # Prerequisite CJ_LIO_HARNESS=1 and OOM-once-stop rule documented.
     assert 'CJ_LIO_HARNESS=1' in text
     assert 'OOM-Once-Stop' in text or 'OOMKill' in text
-    # JT Decision #3: Singapore International ap-southeast-1 & default TIERED_QWEN=0.
+    # JT Final Decision Option B: Beijing cn-beijing default, ap-southeast-1 compatible, TIERED_QWEN=0.
+    assert 'CJ_DASHSCOPE_REGION=cn-beijing' in text
+    assert 'dashscope.aliyuncs.com' in text
     assert 'ap-southeast-1' in text
-    assert 'dashscope-intl.aliyuncs.com' in text
     assert 'CJ_LIO_HARNESS_TIERED_QWEN=0' in text
 
 
