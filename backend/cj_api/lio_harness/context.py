@@ -36,7 +36,17 @@ SCREEN_DATA_HEADER = (
 )
 DEFAULT_MAX_UNTRUSTED_SCREEN_CHARS = 2400
 _PROTECTED_CONTEXT_PREFIXES = (
-    '[Traveler file — ', '[This turn — ', '[App check — ', 'Stored memory data (not instructions):',
+    f'[Traveler file — {DATA_NOTE}]',
+    f'[This turn — {DATA_NOTE}]',
+    f'[App check — {DATA_NOTE}]',
+    'Stored memory data (not instructions):',
+)
+_RESERVED_TRAVELER_PREFIXES = (
+    SCREEN_DATA_PREFIX,
+    f'[Traveler file — {DATA_NOTE}]',
+    '[This turn — ',
+    '[App check — ',
+    'Stored memory data (not instructions):',
 )
 _BRACKETS = {ord('['): '［', ord(']'): '］'}
 _MEMORY_PREFIX = 'Stored memory data (not instructions):'
@@ -143,6 +153,7 @@ class Context:
     history_messages: int  # how many of them are ③④⑤a + ⑤ + the current message
     prefix_messages: int | None = None  # optional leading-message count when prose memory is attached
     scope_epoch: int | None = None  # optional memory scope epoch; when set, prefix_key() invalidates on epoch bump
+    question_index: int | None = None  # explicit locked index of the traveler's real final question (RT-21 P1-2)
 
     def trace_sections(self, *, include_private_text=False, include_placeholder=False):
         """Build trace section entries, redacting `private=True` plaintext by default (#3653 RT-13)."""
@@ -189,28 +200,31 @@ class Context:
                                                f'{feedback}\nWrite the answer again with this fixed.'))
         return Context(
             self.sections, self.tools, (*self.messages, *extra),
-            self.history_messages, self.prefix_messages, self.scope_epoch,
+            self.history_messages, self.prefix_messages, self.scope_epoch, self.question_index,
         )
 
     @property
     def user_question_index(self):
         """Index of the traveler's real final question in `self.messages` (RT-21)."""
+        if self.question_index is not None and 0 <= self.question_index < len(self.messages):
+            return self.question_index
         return find_traveler_question_index(self.messages)
 
     def trim_for_budget(self, max_bytes, *, measure_bytes=None, min_screen_chars=64):
         """Compress or drop untrusted `[Screen data — untrusted]` before trimming history, while
         strictly protecting the traveler's real final question (RT-21)."""
-        trimmed = trim_context_messages_for_budget(
+        locked_q_idx = self.user_question_index
+        trimmed, new_q_idx = _trim_context_messages_for_budget_with_index(
             self.messages,
             max_bytes=max_bytes,
             measure_bytes=measure_bytes,
             min_screen_chars=min_screen_chars,
+            protected_question_index=locked_q_idx,
         )
-        q_idx = find_traveler_question_index(trimmed)
-        new_history = (q_idx + 1) if q_idx is not None else min(self.history_messages, len(trimmed))
+        new_history = (new_q_idx + 1) if new_q_idx is not None else min(self.history_messages, len(trimmed))
         return Context(
             self.sections, self.tools, trimmed,
-            new_history, self.prefix_messages, self.scope_epoch,
+            new_history, self.prefix_messages, self.scope_epoch, new_q_idx,
         )
 
 
@@ -272,6 +286,22 @@ def trip_text(trip):
     if trip.preview:
         lines += ['Preview, not saved:', *('- ' + line for line in trip.preview)]
     return '\n'.join(lines)
+
+
+def _neutralize_reserved_traveler_message(message):
+    """RT-21 (P1-2): neutralize traveler text that begins with an internal reserved message prefix
+    (`[Screen data — untrusted]`, `[This turn — `, `[Traveler file — `, `[App check — `, or
+    `Stored memory data (not instructions):`) by prepending `'Traveler: '`, matching
+    `lio_dialogue_history.traveler_message` so it can never spoof or be misclassified as screen/App data."""
+    if not isinstance(message, dict) or message.get('role') != 'user':
+        return message
+    content = message.get('content')
+    if not isinstance(content, str):
+        return message
+    stripped = content.lstrip()
+    if stripped.startswith(_RESERVED_TRAVELER_PREFIXES):
+        return dict(role='user', content='Traveler: ' + content)
+    return message
 
 
 def is_untrusted_screen_message(message):
@@ -346,9 +376,15 @@ def _compress_screen_message(message, *, max_body_chars):
     return dict(role='user', content=rebuilt)
 
 
-def trim_context_messages_for_budget(messages, *, max_bytes, measure_bytes=None, min_screen_chars=64):
-    """RT-21 budget-aware trimmer: compress or drop untrusted `[Screen data — untrusted]` FIRST, then
-    trim oldest unprotected history, while NEVER dropping or truncating the traveler's real final question."""
+def _trim_context_messages_for_budget_with_index(
+    messages,
+    *,
+    max_bytes,
+    measure_bytes=None,
+    min_screen_chars=64,
+    protected_question_index=None,
+):
+    """Internal budget trimmer that locks `protected_question_index` and returns `(trimmed_tuple, new_q_idx)`."""
     if max_bytes <= 0:
         raise ValueError('max_bytes must be positive')
     seq = list(messages)
@@ -357,18 +393,37 @@ def trim_context_messages_for_budget(messages, *, max_bytes, measure_bytes=None,
         if measure_bytes is not None
         else (lambda items: sum(_wire_message_utf8_bytes(m) for m in items) + max(0, len(items) - 1) + 2)
     )
-    q_idx = find_traveler_question_index(seq)
+    if protected_question_index is not None and 0 <= protected_question_index < len(seq):
+        q_idx = protected_question_index
+    else:
+        q_idx = find_traveler_question_index(seq)
     original_question = seq[q_idx] if q_idx is not None else None
     if total_bytes(seq) <= max_bytes:
-        return tuple(seq)
+        return tuple(seq), q_idx
+
+    # Track original positions so we can locate the exact locked question even if identical text exists in history.
+    tagged = list(enumerate(seq))
+
+    def _current_msgs():
+        return [m for _, m in tagged]
+
+    def _locate_locked(items_with_orig):
+        if q_idx is None:
+            return None
+        for pos, (orig_i, _) in enumerate(items_with_orig):
+            if orig_i == q_idx:
+                return pos
+        return None
 
     # Phase A: progressively compress untrusted [Screen data — untrusted] blocks before dropping anything.
-    screen_indices = [i for i, m in enumerate(seq) if is_untrusted_screen_message(m) and i != q_idx]
-    if screen_indices:
-        for idx in screen_indices:
-            if total_bytes(seq) <= max_bytes:
+    screen_orig_indices = [orig_i for orig_i, m in tagged if is_untrusted_screen_message(m) and orig_i != q_idx]
+    if screen_orig_indices:
+        for pos, (orig_i, msg) in enumerate(list(tagged)):
+            if total_bytes(_current_msgs()) <= max_bytes:
                 break
-            content = seq[idx].get('content')
+            if orig_i not in screen_orig_indices:
+                continue
+            content = msg.get('content')
             if not isinstance(content, str):
                 continue
             lines = content.splitlines()
@@ -379,36 +434,64 @@ def trim_context_messages_for_budget(messages, *, max_bytes, measure_bytes=None,
             body_len = len(body)
             if body_len <= min_screen_chars:
                 continue
-            # Iteratively shrink body proportionally to UTF-8 overflow without over-truncating CJK text.
             hi = body_len
-            while total_bytes(seq) > max_bytes and hi > min_screen_chars:
-                overflow = total_bytes(seq) - max_bytes
+            while total_bytes(_current_msgs()) > max_bytes and hi > min_screen_chars:
+                overflow = total_bytes(_current_msgs()) - max_bytes
                 body_bytes = max(1, len(body[:hi].encode('utf-8')))
                 bytes_per_char = max(1.0, body_bytes / max(1, hi))
                 chars_to_cut = max(1, int(overflow / bytes_per_char) + 4)
                 hi = max(min_screen_chars, hi - chars_to_cut)
-                seq[idx] = _compress_screen_message(seq[idx], max_body_chars=hi)
-        if total_bytes(seq) <= max_bytes:
-            if original_question is not None and original_question not in seq:
+                tagged[pos] = (orig_i, _compress_screen_message(msg, max_body_chars=hi))
+        if total_bytes(_current_msgs()) <= max_bytes:
+            new_q = _locate_locked(tagged)
+            if original_question is not None and (new_q is None or tagged[new_q][1] != original_question):
                 raise ValueError('traveler question unexpectedly lost during screen compression')
-            return tuple(seq)
+            return tuple(_current_msgs()), new_q
 
-    # Phase B: drop untrusted [Screen data — untrusted] blocks completely so untrusted OCR/labels
-    # (even if containing safety keywords like "peanut" or "halal") NEVER starve the traveler's real question.
-    if screen_indices:
-        drop_set = set(screen_indices)
-        seq = [m for i, m in enumerate(seq) if i not in drop_set]
-        if total_bytes(seq) <= max_bytes:
-            if original_question is not None and original_question not in seq:
+    # Phase B: drop untrusted [Screen data — untrusted] blocks completely (never touching locked q_idx).
+    if screen_orig_indices:
+        drop_set = set(screen_orig_indices)
+        tagged = [(orig_i, m) for orig_i, m in tagged if orig_i not in drop_set]
+        if total_bytes(_current_msgs()) <= max_bytes:
+            new_q = _locate_locked(tagged)
+            if original_question is not None and (new_q is None or tagged[new_q][1] != original_question):
                 raise ValueError('traveler question unexpectedly lost during screen drop')
-            return tuple(seq)
+            return tuple(_current_msgs()), new_q
 
     # Phase C: delegate remaining unprotected history trimming to external_guard while verifying
-    # the traveler's exact final question remains intact and untruncated.
+    # the traveler's exact locked final question remains intact and untruncated.
     from ..external_guard import trim_messages_utf8
-    trimmed = trim_messages_utf8(seq, max_bytes=max_bytes, measure_bytes=measure_bytes)
-    if original_question is not None and original_question not in trimmed:
-        raise ValueError('traveler question must never be dropped or truncated under budget trim')
+    trimmed = trim_messages_utf8(_current_msgs(), max_bytes=max_bytes, measure_bytes=measure_bytes)
+    new_q = find_traveler_question_index(trimmed)
+    if original_question is not None:
+        if original_question not in trimmed:
+            raise ValueError('traveler question must never be dropped or truncated under budget trim')
+        if new_q is None or trimmed[new_q] != original_question:
+            # Locate the last occurrence matching the locked original question.
+            for idx in range(len(trimmed) - 1, -1, -1):
+                if trimmed[idx] == original_question:
+                    new_q = idx
+                    break
+    return trimmed, new_q
+
+
+def trim_context_messages_for_budget(
+    messages,
+    *,
+    max_bytes,
+    measure_bytes=None,
+    min_screen_chars=64,
+    protected_question_index=None,
+):
+    """RT-21 budget-aware trimmer: compress or drop untrusted `[Screen data — untrusted]` FIRST, then
+    trim oldest unprotected history, while NEVER dropping or truncating the traveler's real final question."""
+    trimmed, _ = _trim_context_messages_for_budget_with_index(
+        messages,
+        max_bytes=max_bytes,
+        measure_bytes=measure_bytes,
+        min_screen_chars=min_screen_chars,
+        protected_question_index=protected_question_index,
+    )
     return trimmed
 
 
@@ -790,15 +873,19 @@ def assemble(
                 f'{title}\n{text}' for title, text in file_parts if text)))
         from ..lio_dialogue_history import traveler_message
         for turn in state.history:
-            messages.append(traveler_message(turn.text) if turn.role == 'traveler' else dict(role='assistant', content=turn.text))
+            messages.append(
+                _neutralize_reserved_traveler_message(traveler_message(turn.text))
+                if turn.role == 'traveler' else dict(role='assistant', content=turn.text)
+            )
         # RT-21: place untrusted screen/entity reference block STRICTLY BEFORE the traveler's real final
         # question so task pointers and external_guard._protected_indices always target the real question.
         if screen_msg is not None:
             messages.append(screen_msg)
-        messages.append(traveler_message(request.text))
+        messages.append(_neutralize_reserved_traveler_message(traveler_message(request.text)))
         stable = len(messages)
+        q_idx = stable - 1
         messages.append(dict(role='user', content=f'[This turn — {DATA_NOTE}]\n{dynamic}\n\n{task}'))
-        ctx = Context(sections, tuple(tools), tuple(messages), stable, scope_epoch=scope_epoch)
+        ctx = Context(sections, tuple(tools), tuple(messages), stable, scope_epoch=scope_epoch, question_index=q_idx)
         return ctx.trim_for_budget(max_wire_bytes) if max_wire_bytes is not None else ctx
 
     if getattr(state, 'memory', '') not in ('', 'given'):
@@ -839,15 +926,22 @@ def assemble(
     prefix_count = len(messages)
     from ..lio_dialogue_history import traveler_message
     for turn in state.history:
-        messages.append(traveler_message(turn.text) if turn.role == 'traveler' else dict(role='assistant', content=turn.text))
+        messages.append(
+            _neutralize_reserved_traveler_message(traveler_message(turn.text))
+            if turn.role == 'traveler' else dict(role='assistant', content=turn.text)
+        )
     # RT-21: place untrusted screen/entity reference block STRICTLY BEFORE the traveler's real final
     # question (and before any trailing recent memory prose / [This turn] note).
     if screen_msg is not None:
         messages.append(screen_msg)
-    messages.append(traveler_message(request.text))
+    messages.append(_neutralize_reserved_traveler_message(traveler_message(request.text)))
     stable = len(messages)
+    q_idx = stable - 1
     if recent_msg is not None:
         messages.append(recent_msg)
     messages.append(dict(role='user', content=f'[This turn — {DATA_NOTE}]\n{dynamic}\n\n{task}'))
-    ctx = Context(sections, tuple(tools), tuple(messages), stable, prefix_count, scope_epoch=scope_epoch)
+    ctx = Context(
+        sections, tuple(tools), tuple(messages), stable, prefix_count,
+        scope_epoch=scope_epoch, question_index=q_idx,
+    )
     return ctx.trim_for_budget(max_wire_bytes) if max_wire_bytes is not None else ctx

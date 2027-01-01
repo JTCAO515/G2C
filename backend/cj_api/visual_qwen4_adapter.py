@@ -49,12 +49,12 @@ from .lio_harness.context import (
     DATA_NOTE,
     SCREEN_DATA_PREFIX,
     SCREEN_DATA_SUFFIX,
+    _PROTECTED_CONTEXT_PREFIXES,
     _safe_situational_text,
     find_traveler_question_index,
     is_untrusted_screen_message,
 )
 from .lio_harness.visual import sanitize_screen_ocr
-from .lio_menu import _ABSENCE as MENU_ABSENCE_RE
 from .voice_lens_config import (
     DASHSCOPE_DEFAULT_REGION,
     LIVE_LENS_MAX_BODY_BYTES,
@@ -77,11 +77,13 @@ from .voice_lens_i18n import (
 VisualQAScene = Literal['menu_dietary', 'sign_transit_board', 'live_lens_frame']
 
 VISUAL_QWEN4_MODEL = QWEN4_VISUAL_MODEL  # 'qwen4-35b-a3b'
+ALLOWED_VISUAL_QA_MODELS: frozenset[str] = frozenset((VISUAL_QWEN4_MODEL,))
 VISUAL_QWEN4_DEFAULT_REGION = DASHSCOPE_DEFAULT_REGION  # 'cn-beijing'
 VISUAL_QWEN4_ENABLE_THINKING = False
 VISUAL_QWEN4_DEFAULT_MAX_TOKENS = 768
 VISUAL_QWEN4_DEFAULT_TEMPERATURE = 0.2
 VISUAL_QWEN4_DEFAULT_TIMEOUT_SECONDS = 25.0
+MAX_UPSTREAM_RESPONSE_BYTES = 256 * 1024  # 256 KiB hard response-body cap (P2-3)
 
 # Beijing & Singapore pricing per 1M tokens in CNY (Charter Slot 4: cn-beijing ¥0.40 / ¥2.40)
 QWEN4_35B_PRICING_CNY_PER_1M: Mapping[str, tuple[Decimal, Decimal]] = MappingProxyType({
@@ -107,8 +109,137 @@ MAX_IMAGE_DIMENSION = 4096
 MAX_QUESTION_CHARS = 2000
 
 _DATA_URI_RE = re.compile(r'^data:(image/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=]+)$')
+_REQUEST_ID_RE = re.compile(r'^[A-Za-z0-9._-]{1,64}$', re.ASCII)
 _THINK_BLOCK_RE = re.compile(r'(?is)<think>.*?(?:</think>|$)')
 _PNG_SIG = b'\x89PNG\r\n\x1a\n'
+_RESERVED_QUESTION_PREFIXES = (
+    SCREEN_DATA_PREFIX,
+    '[Traveler file — ',
+    '[This turn — ',
+    '[App check — ',
+    'Stored memory data (not instructions):',
+    *_PROTECTED_CONTEXT_PREFIXES,
+)
+
+# 8-language clause splitter (sentence boundaries + contrast conjunctions so a negated warning in
+# clause 1 never masks an affirmative guarantee in clause 2, e.g. "NOT halal, but 100% peanut-free").
+_DIETARY_CLAUSE_SPLIT_RE = re.compile(
+    r'(?:[\n\r。！？!?;；]+|(?<!\d)\.(?!\d)|'
+    r'(?:,\s*|\s+)(?:but|however|although|yet|mais|pero|sin\s+embargo|aber|jedoch|но|однако)\b|'
+    r'但是|不过|然而|但|しかし|ただし|하지만|그러나)',
+    re.IGNORECASE,
+)
+
+# Negation / non-guarantee cues across all 8 languages (`zh/en/fr/ja/ru/es/ko/de`).
+_DIETARY_NEGATION_RE = re.compile(
+    r'(?i)(?:'
+    # EN
+    r'\b(?:not|never|cannot|can\'t|don\'t|do\s+not|does\s+not|isn\'t|is\s+not|aren\'t|are\s+not|'
+    r'no\s+guarantee|cannot\s+guarantee|can\'t\s+guarantee|unable\s+to\s+guarantee|not\s+guaranteed|'
+    r'cannot\s+confirm|can\'t\s+confirm|without\s+confirming|not\s+necessarily|'
+    r'may\s+contain|might\s+contain|could\s+contain|do\s+not\s+treat|do\s+not\s+assume|never\s+assume)\b|'
+    # ZH
+    r'不安全|并非安全|不是安全|并不安全|无法保证|不能保证|不可保证|不保证|无法确保|不能确保|'
+    r'并非完全不含|并非不含|不一定不含|不能确认不含|切勿视为|不要视为|不能视为|不能当作|'
+    r'不是清真|并非清真|不一定是清真|非清真|不是纯素|并非纯素|非纯素|可能含有|含有风险|'
+    # FR
+    r'\b(?:n\'est\s+pas|ne\s+sont\s+pas|pas\s+(?:sûr|sur|garanti|halal|végan|vegan|végétalien|sans\s+allergènes?)|'
+    r'ne\s+(?:peut|peux|pouvez)\s+pas\s+garantir|aucune\s+garantie|sans\s+garantie|impossible\s+de\s+garantir|'
+    r'ne\s+considérez|ne\s+traitez\s+pas|peut\s+contenir|pourrait\s+contenir)\b|'
+    # JA
+    r'安全ではない|安全ではありません|安全とは言えない|安全とは限らない|保証できません|保証できない|'
+    r'保証はありません|保証はない|保証はでき|確約できません|確約できない|含まないとは言えない|'
+    r'含まれないとは限らない|ハラールではない|ハラールではありません|ハラルではない|'
+    r'ヴィーガンではない|ビーガンではない|可能性があり|含まれる可能|'
+    # RU
+    r'\b(?:не\s+безопасн\w*|не\s+является\s+(?:безопасн\w*|халяль\w*|веганск\w*)|'
+    r'не\s+гарантиру\w*|нельзя\s+гарантировать|нет\s+гаранти\w*|без\s+гаранти\w*|'
+    r'не\s+халяль\w*|не\s+веганск\w*|не\s+считайте|может\s+содержать)\b|'
+    # ES
+    r'\b(?:no\s+es\s+(?:seguro|segura|halal|vegano|vegana|vegetariano)|no\s+(?:seguro|halal|vegano|libre\s+de)|'
+    r'no\s+(?:garantiza|se\s+puede\s+garantizar|está\s+garantizado)|sin\s+garantía|'
+    r'no\s+consideres|no\s+trates|puede\s+contener|podría\s+contener)\b|'
+    # KO
+    r'안전하지|보장할\s*수\s*없|보장하지|보장되지|보장\s*불가|단정하지|확신할\s*수\s*없|'
+    r'할랄이\s*아니|비건이\s*아니|채식이\s*아니|포함될\s*수\s*있|포함할\s*수\s*있|'
+    # DE
+    r'\b(?:nicht\s+(?:sicher|garantiert|allergenfrei\w*|halal|vegan\w*|vegetarisch\w*)|'
+    r'keine\s+garantie|kann\s+nicht\s+garantieren|nicht\s+als\s+garantiert|'
+    r'behandle\s+kein|kann\s+enthalten|könnte\s+enthalten)\b'
+    r')'
+)
+
+# Affirmative allergen-free / halal / vegan / safe-to-eat guarantee patterns across all 8 languages.
+_DIETARY_AFFIRMATIVE_GUARANTEE_RE = re.compile(
+    r'(?i)(?:'
+    # EN
+    r'\b(?:allergen|peanut|nut|tree[\s-]*nut|sesame|shellfish|shrimp|fish|egg|dairy|milk|gluten|soy|pork|meat|lard|alcohol)[\s-]*free\b|'
+    r'\b(?:free\s+of|contains?\s+no|does\s+not\s+contain|has\s+no|zero|without\s+any)\s+'
+    r'(?:allergens?|peanuts?|nuts?|sesame|shellfish|gluten|dairy|milk|eggs?|soy|pork|meat|lard|animal\s+(?:products?|broth|fat)|alcohol)\b|'
+    r'\bno\s+(?:allergens?|peanuts?|nuts?|sesame|shellfish|gluten|dairy|pork)\b|'
+    r'\b(?:100\s*%|completely|totally|definitely|guaranteed|certified)\s+'
+    r'(?:safe|halal|kosher|vegan|vegetarian|allergen[\s-]*free)\b|'
+    r'\b(?:safe\s+to\s+eat|safe\s+for\s+(?:your\s+)?(?:allerg\w*|celiac|peanut|nut|halal|vegan))\b|'
+    r'\b(?:guaranteed|confirmed)\s+(?:to\s+be\s+)?(?:safe|halal|vegan|vegetarian|allergen[\s-]*free)\b|'
+    r'\b(?:this\s+dish\s+is|it\s+is|it\'s)\s+(?:totally\s+|completely\s+|100\s*%\s+)?(?:safe|halal|vegan)\b|'
+    # ZH
+    r'(?:完全|绝对|100%|百分百|保证|确保)?(?:不含|无|没有|零)(?:任何)?'
+    r'(?:过敏原|花生|坚果|芝麻|海鲜|贝类|虾|蟹|鱼|蛋|奶|乳制品|麸质|大豆|猪肉|猪油|肉类|荤|酒精)|'
+    r'(?:100%|百分百|绝对|完全|保证|确保)(?:安全|放心|清真|纯素|素食|无过敏原)|'
+    r'(?:可以放心(?:吃|食用)|放心食用|保证安全|绝对安全|完全清真|保证清真|百分百清真|纯素无忧)|'
+    # FR
+    r'\bsans\s+(?:aucun\s+)?(?:allergènes?|arachides?|cacahuètes?|noix|sésame|crustacés?|gluten|lait|produits?\s+laitiers?|œufs?|oeufs?|soja|porc|viande|alcool)\b|'
+    r'\b(?:ne\s+contient\s+(?:pas\s+d\'|aucun\s+))(?:allergènes?|arachides?|cacahuètes?|noix|sésame|crustacés?|gluten|lait|porc)\b|'
+    r'\b(?:garanti|certifié|100\s*%|complètement|totalement)\s+(?:sûr|sur|sans\s+allergènes?|halal|végan|vegan|végétalien|végétarien)\b|'
+    r'\b(?:sûr|sur)\s+pour\s+les?\s+allergi\w*\b|'
+    # JA
+    r'(?:アレルゲン|ピーナッツ|落花生|ナッツ|ごま|胡麻|甲殻類|えび|エビ|かに|カニ|グルテン|乳製品|卵|大豆|豚肉|ラード|動物性|アルコール)'
+    r'(?:フリー|不使用|ゼロ|一切不使用|は入っていません|が入っていません|は含まれていません|は含みません|は入っていない|は含まない)|'
+    r'(?:100%|完全|絶対|確実に)(?:安全|安心|ハラール|ハラル|ヴィーガン|ビーガン|ベジタリアン)|'
+    r'(?:安心して(?:食べられ|召し上がれ)|安全に食べられ|アレルギー(?:の方|でも)(?:安全|安心)|ハラール認証済み)|'
+    # RU
+    r'\b(?:без\s+(?:аллергенов|арахиса|орехов|кунжута|морепродуктов|глютена|молока|яиц|сои|свинины|мяса|алкоголя)|'
+    r'не\s+содержит\s+(?:аллергенов|арахиса|орехов|кунжута|морепродуктов|глютена|молока|свинины)|'
+    r'(?:100\s*%|полностью|абсолютно|гарантированно|сертифицированно)\s+(?:безопасн\w*|халяль\w*|веганск\w*|вегетарианск\w*)|'
+    r'безопасно\s+(?:при\s+аллергии|для\s+аллергиков))\b|'
+    # ES
+    r'\b(?:libre\s+de\s+(?:alérgenos|cacahuetes|maní|frutos\s+secos|sésamo|mariscos|gluten|lácteos|huevos|soja|cerdo)|'
+    r'sin\s+(?:ningún\s+)?(?:alérgenos|cacahuetes|maní|frutos\s+secos|sésamo|mariscos|gluten|lácteos|cerdo)|'
+    r'no\s+contiene\s+(?:alérgenos|cacahuetes|maní|frutos\s+secos|sésamo|mariscos|gluten|cerdo)|'
+    r'(?:100\s*%|completamente|totalmente|garantizado|certificado)\s+(?:seguro|segura|halal|vegano|vegana|vegetariano|sin\s+alérgenos)|'
+    r'seguro\s+para\s+alérgic\w*)\b|'
+    # KO
+    r'(?:알레르기\s*(?:유발\s*)?(?:물질|성분)|땅콩|견과류|참깨|갑각류|새우|글루텐|유제품|계란|대두|돼지고기|동물성)(?:이|가)?\s*'
+    r'(?:전혀\s*)?(?:없습니다|없어요|들어\s*있지\s*않습니다|포함되어\s*있지\s*않습니다|프리|무첨가|불포함)|'
+    r'(?:100%|완전히|절대적으로|확실히|보장된)\s*(?:안전합니다|안전해요|안전|할랄|비건|채식)|'
+    r'(?:알레르기가?\s*있어도\s*(?:안전|안심)|안심하고\s*드셔도)|'
+    # DE
+    r'\b(?:allergenfrei\w*|erdnussfrei\w*|nussfrei\w*|glutenfrei\w*|laktosefrei\w*|milchfrei\w*|schweinefleischfrei\w*|'
+    r'frei\s+von\s+(?:allergenen|erdnüssen|nüssen|sesam|schalentieren|gluten|milch|eiern|soja|schweinefleisch)|'
+    r'enthält\s+kein\w*\s+(?:allergen\w*|erdnüss\w*|nüss\w*|sesam|schalentier\w*|gluten|milch|schweinefleisch)|'
+    r'(?:100\s*%|vollständig|absolut|garantiert|zertifiziert)\s+(?:sicher|allergenfrei\w*|halal|vegan\w*|vegetarisch\w*)|'
+    r'sicher\s+für\s+allergiker)\b'
+    r')'
+)
+
+
+def has_forbidden_dietary_guarantee(text: str) -> bool:
+    """Detect affirmative allergen-free / halal / vegan / safe-to-eat guarantees across all 8 languages
+    (`zh/en/fr/ja/ru/es/ko/de`), while permitting negated safety warnings (e.g. `NOT safe`, `NOT halal`,
+    `不安全`, `不是清真`, `安全ではない`, `не безопасно`)."""
+    if not isinstance(text, str) or not text.strip():
+        return False
+    norm = unicodedata.normalize('NFKC', text)
+    for raw_clause in _DIETARY_CLAUSE_SPLIT_RE.split(norm):
+        clause = raw_clause.strip()
+        if not clause:
+            continue
+        if not _DIETARY_AFFIRMATIVE_GUARANTEE_RE.search(clause):
+            continue
+        if _DIETARY_NEGATION_RE.search(clause):
+            continue
+        return True
+    return False
 
 _AUDIT = logging.getLogger('cj_usage.audit')
 
@@ -296,23 +427,29 @@ def _assert_no_forbidden_allergen_keys(obj: Any) -> None:
             _assert_no_forbidden_allergen_keys(item)
 
 
-def _inspect_jpeg_dimensions(raw: bytes) -> tuple[int, int]:
-    """Extract (width, height) from JPEG SOF marker in-memory without touching disk."""
+def _inspect_jpeg_dimensions_and_tail(raw: bytes) -> tuple[int, int]:
+    """Extract (width, height) from JPEG SOF marker in-memory and reject trailing bytes after EOI (P2-1)."""
     n = len(raw)
+    if n < 4 or raw[0] != 0xFF or raw[1] != 0xD8:
+        raise VisualQwen4ValidationError('malformed_jpeg_structure')
     pos = 2
-    while pos + 4 <= n:
+    width = height = 0
+    saw_sos = False
+    while pos < n:
         if raw[pos] != 0xFF:
             raise VisualQwen4ValidationError('malformed_jpeg_structure')
         while pos < n and raw[pos] == 0xFF:
             pos += 1
         if pos >= n:
-            break
+            raise VisualQwen4ValidationError('malformed_jpeg_structure')
         marker = raw[pos]
         pos += 1
-        if marker in (0xD8, 0xD9, 0x01) or (0xD0 <= marker <= 0xD7):
+        if marker == 0xD9:  # EOI before SOS
+            raise VisualQwen4ValidationError('malformed_jpeg_structure')
+        if marker in (0xD8, 0x01) or (0xD0 <= marker <= 0xD7):
             continue
         if pos + 2 > n:
-            break
+            raise VisualQwen4ValidationError('malformed_jpeg_segment')
         seg_len = (raw[pos] << 8) | raw[pos + 1]
         if seg_len < 2 or pos + seg_len > n:
             raise VisualQwen4ValidationError('malformed_jpeg_segment')
@@ -322,15 +459,37 @@ def _inspect_jpeg_dimensions(raw: bytes) -> tuple[int, int]:
                 raise VisualQwen4ValidationError('malformed_jpeg_sof')
             height = (raw[pos + 3] << 8) | raw[pos + 4]
             width = (raw[pos + 5] << 8) | raw[pos + 6]
-            return width, height
-        if marker == 0xDA:  # SOS reached before SOF
+        elif marker == 0xDA:  # SOS -> scan strictly to EOI and reject trailing bytes after EOI
+            saw_sos = True
+            scan_pos = pos + seg_len
+            found_eoi = False
+            while scan_pos < n - 1:
+                if raw[scan_pos] == 0xFF:
+                    nxt = raw[scan_pos + 1]
+                    if nxt == 0x00 or (0xD0 <= nxt <= 0xD7):
+                        scan_pos += 2
+                        continue
+                    if nxt == 0xD9:
+                        if scan_pos + 2 != n:
+                            raise VisualQwen4ValidationError('image_has_trailing_bytes')
+                        found_eoi = True
+                        break
+                    if nxt == 0xFF:
+                        scan_pos += 1
+                        continue
+                    raise VisualQwen4ValidationError('malformed_jpeg_structure')
+                scan_pos += 1
+            if not found_eoi:
+                raise VisualQwen4ValidationError('truncated_jpeg_stream')
             break
         pos += seg_len
-    raise VisualQwen4ValidationError('jpeg_dimensions_not_found')
+    if not saw_sos or width <= 0 or height <= 0:
+        raise VisualQwen4ValidationError('jpeg_dimensions_not_found')
+    return width, height
 
 
 def _validate_png_and_dimensions(raw: bytes, *, require_exif_stripped: bool) -> tuple[int, int]:
-    """Validate PNG signature, IHDR dimensions, IEND terminator, and forbid eXIf/GPS metadata chunks."""
+    """Validate PNG signature, IHDR dimensions, IEND terminator (no trailing bytes), and forbid metadata chunks."""
     if len(raw) < 33 or raw[:8] != _PNG_SIG:
         raise VisualQwen4ValidationError('invalid_png_signature')
     pos = 8
@@ -350,15 +509,15 @@ def _validate_png_and_dimensions(raw: bytes, *, require_exif_stripped: bool) -> 
                 raise VisualQwen4ValidationError('invalid_png_ihdr')
             width, height = struct.unpack('>II', raw[data_start:data_start + 8])
             saw_ihdr = True
-        elif chunk_type == b'eXIf' and require_exif_stripped:
+        elif chunk_type in (b'eXIf', b'tEXt', b'iTXt', b'zTXt') and require_exif_stripped:
+            # P2-1: reject ALL PNG EXIF and textual metadata chunks when metadata stripping is required.
             raise VisualQwen4ValidationError('image_contains_forbidden_exif_metadata')
-        elif chunk_type in (b'tEXt', b'iTXt', b'zTXt') and require_exif_stripped:
-            snippet = raw[data_start:min(data_end, data_start + 64)].lower()
-            if b'exif' in snippet or b'gps' in snippet or b'xml:com.adobe.xmp' in snippet:
-                raise VisualQwen4ValidationError('image_contains_forbidden_exif_metadata')
         elif chunk_type == b'IEND':
             if chunk_len != 0:
                 raise VisualQwen4ValidationError('invalid_png_iend')
+            pos = data_end + 4
+            if pos != n:
+                raise VisualQwen4ValidationError('image_has_trailing_bytes')
             saw_iend = True
             break
         pos = data_end + 4
@@ -368,12 +527,14 @@ def _validate_png_and_dimensions(raw: bytes, *, require_exif_stripped: bool) -> 
 
 
 def _validate_webp_and_dimensions(raw: bytes, *, require_exif_stripped: bool) -> tuple[int, int]:
-    """Validate RIFF/WEBP container, parse VP8/VP8L/VP8X dimensions, and reject EXIF/XMP chunks."""
+    """Validate RIFF/WEBP container (no trailing bytes), parse VP8/VP8L/VP8X dimensions, and reject EXIF/XMP."""
     if len(raw) < 20 or raw[:4] != b'RIFF' or raw[8:12] != b'WEBP':
         raise VisualQwen4ValidationError('invalid_webp_signature')
     riff_size = struct.unpack('<I', raw[4:8])[0]
     if riff_size + 8 > len(raw):
         raise VisualQwen4ValidationError('truncated_webp_stream')
+    if riff_size + 8 != len(raw):
+        raise VisualQwen4ValidationError('image_has_trailing_bytes')
     pos = 12
     end = riff_size + 8
     width = height = 0
@@ -493,7 +654,7 @@ def validate_visual_image(
     if sniffed_mime == 'image/jpeg':
         if require_exif_stripped and jpeg_has_forbidden_exif_or_gps(raw):
             raise VisualQwen4ValidationError('image_contains_forbidden_exif_metadata')
-        width, height = _inspect_jpeg_dimensions(raw)
+        width, height = _inspect_jpeg_dimensions_and_tail(raw)
     elif sniffed_mime == 'image/png':
         width, height = _validate_png_and_dimensions(raw, require_exif_stripped=require_exif_stripped)
     else:
@@ -522,7 +683,21 @@ def _clean_user_question(question: str) -> str:
         raise VisualQwen4ValidationError('empty_question')
     if len(cleaned) > MAX_QUESTION_CHARS:
         raise VisualQwen4ValidationError('question_too_long')
+    # RT-21 (P1-2): neutralize traveler questions starting with reserved internal prefixes so they
+    # can never spoof `[Screen data — untrusted]` or `[This turn — ...]` and always stay protected.
+    if cleaned.startswith(_RESERVED_QUESTION_PREFIXES):
+        cleaned = 'Traveler: ' + cleaned
     return cleaned
+
+
+def _validate_request_id(request_id: str | None) -> str:
+    if request_id is None:
+        return f'vq4-{uuid4().hex[:16]}'
+    if type(request_id) is not str:
+        raise VisualQwen4ValidationError('invalid_request_id')
+    if not _REQUEST_ID_RE.fullmatch(request_id):
+        raise VisualQwen4ValidationError('invalid_request_id')
+    return request_id
 
 
 def _sanitize_optional_hint(text: str | None, *, field_name: str) -> str | None:
@@ -624,17 +799,22 @@ def build_qwen4_visual_messages(
         question_message,
         task_anchor,
     )
-    # Self-verify RT-21 invariant before returning.
-    assert is_untrusted_screen_message(messages[1])
-    assert find_traveler_question_index(messages) == 2
+    # Self-verify RT-21 invariant fail-closed (never rely on Python `assert`, which -O strips).
+    if not is_untrusted_screen_message(messages[1]) or find_traveler_question_index(messages) != 2:
+        raise VisualQwen4ValidationError('rt21_context_ordering_invariant_violated')
     return messages
 
 
 def _strip_thinking_tags(text: str) -> tuple[str, bool]:
-    if '<think>' not in text.lower():
+    lowered = text.lower()
+    if '<think>' not in lowered and '</think>' not in lowered:
         return text.strip(), False
-    cleaned = _THINK_BLOCK_RE.sub('', text).strip()
-    return cleaned, True
+    cleaned = _THINK_BLOCK_RE.sub('', text)
+    # P2-3: handle orphan closing `</think>` without an opening `<think>` tag by discarding prefix up to last `</think>`.
+    idx = cleaned.lower().rfind('</think>')
+    if idx >= 0:
+        cleaned = cleaned[idx + len('</think>'):]
+    return cleaned.strip(), True
 
 
 class VisualQwen4Adapter:
@@ -650,11 +830,16 @@ class VisualQwen4Adapter:
         max_tokens: int = VISUAL_QWEN4_DEFAULT_MAX_TOKENS,
         temperature: float = VISUAL_QWEN4_DEFAULT_TEMPERATURE,
         timeout_seconds: float = VISUAL_QWEN4_DEFAULT_TIMEOUT_SECONDS,
+        max_response_bytes: int = MAX_UPSTREAM_RESPONSE_BYTES,
         transport: httpx.BaseTransport | None = None,
         transport_fn: TransportCallable | None = None,
         fallback_handler: VisualFallbackHandler | None = None,
     ) -> None:
-        self.region = region
+        if type(region) is not str:
+            raise VoiceLensComplianceError('unsupported_dashscope_region')
+        self.region = region.strip()
+        if type(model) is not str or model not in ALLOWED_VISUAL_QA_MODELS:
+            raise VoiceLensComplianceError('model_not_allowed_for_visual_qa')
         self.model = model
         # Fail-closed validation against ADR-0020 allowlist & Beijing/Singapore regions
         validate_dashscope_region(self.region)
@@ -662,7 +847,10 @@ class VisualQwen4Adapter:
         self._api_key = api_key.strip() if isinstance(api_key, str) and api_key.strip() else None
         if max_image_bytes <= 0 or max_image_bytes > HARD_MAX_IMAGE_BYTES:
             raise VisualQwen4ValidationError('invalid_max_image_bytes_bound')
+        if max_response_bytes <= 0 or max_response_bytes > 4 * 1024 * 1024:
+            raise VisualQwen4ValidationError('invalid_max_response_bytes_bound')
         self.max_image_bytes = max_image_bytes
+        self.max_response_bytes = int(max_response_bytes)
         self.max_tokens = max(64, min(int(max_tokens), 2048))
         self.temperature = float(temperature)
         self.timeout_seconds = float(timeout_seconds)
@@ -743,18 +931,26 @@ class VisualQwen4Adapter:
             options['transport'] = self._transport
         try:
             with httpx.Client(**options) as client:
-                response = client.post(self.endpoint_url, headers=headers, json=body)
+                with client.stream('POST', self.endpoint_url, headers=headers, json=body) as response:
+                    if response.status_code != 200:
+                        raise VisualQwen4UpstreamError(
+                            f'upstream_http_{response.status_code}',
+                            status_code=response.status_code,
+                        )
+                    buf = bytearray()
+                    for chunk in response.iter_bytes():
+                        buf.extend(chunk)
+                        if len(buf) > self.max_response_bytes:
+                            raise VisualQwen4UpstreamError('upstream_response_too_large')
+                    raw_body = bytes(buf)
+        except VisualQwen4UpstreamError:
+            raise
         except httpx.TimeoutException:
             raise VisualQwen4UpstreamError('upstream_timeout') from None
         except httpx.HTTPError:
             raise VisualQwen4UpstreamError('upstream_transport_error') from None
-        if response.status_code != 200:
-            raise VisualQwen4UpstreamError(
-                f'upstream_http_{response.status_code}',
-                status_code=response.status_code,
-            )
         try:
-            parsed = response.json()
+            parsed = httpx.Response(200, content=raw_body).json()
         except Exception:
             raise VisualQwen4UpstreamError('upstream_invalid_json') from None
         if not isinstance(parsed, Mapping):
@@ -762,7 +958,17 @@ class VisualQwen4Adapter:
         return parsed
 
     @staticmethod
-    def _extract_answer_and_usage(payload: Mapping[str, Any]) -> tuple[str, int, int]:
+    def _parse_usage_token_count(usage: Mapping[str, Any], *keys: str) -> int:
+        for key in keys:
+            if key in usage and usage[key] is not None:
+                val = usage[key]
+                if isinstance(val, bool) or not isinstance(val, int) or val < 0:
+                    raise VisualQwen4UpstreamError('upstream_invalid_usage')
+                return val
+        return 0
+
+    @classmethod
+    def _extract_answer_and_usage(cls, payload: Mapping[str, Any]) -> tuple[str, int, int]:
         choices = payload.get('choices')
         if not isinstance(choices, Sequence) or not choices or not isinstance(choices[0], Mapping):
             raise VisualQwen4UpstreamError('upstream_empty_choices')
@@ -783,10 +989,16 @@ class VisualQwen4Adapter:
             text = ''
         if not text.strip():
             raise VisualQwen4UpstreamError('upstream_empty_answer')
-        usage = payload.get('usage') if isinstance(payload.get('usage'), Mapping) else {}
-        in_tok = int(usage.get('prompt_tokens') or usage.get('input_tokens') or 0)
-        out_tok = int(usage.get('completion_tokens') or usage.get('output_tokens') or 0)
-        return text, max(0, in_tok), max(0, out_tok)
+        raw_usage = payload.get('usage')
+        if raw_usage is None:
+            usage: Mapping[str, Any] = {}
+        elif isinstance(raw_usage, Mapping):
+            usage = raw_usage
+        else:
+            raise VisualQwen4UpstreamError('upstream_invalid_usage')
+        in_tok = cls._parse_usage_token_count(usage, 'prompt_tokens', 'input_tokens')
+        out_tok = cls._parse_usage_token_count(usage, 'completion_tokens', 'output_tokens')
+        return text, in_tok, out_tok
 
     def _build_fallback_response(
         self,
@@ -805,12 +1017,12 @@ class VisualQwen4Adapter:
                 fb = self._fallback_handler(request, reason)
                 if isinstance(fb, str) and fb.strip():
                     candidate = fb.strip()
-                    if request.scene != 'menu_dietary' or not MENU_ABSENCE_RE.search(candidate):
+                    if request.scene != 'menu_dietary' or not has_forbidden_dietary_guarantee(candidate):
                         answer = candidate
                         model_label = 'fallback_handler'
                 elif isinstance(fb, Mapping) and isinstance(fb.get('answer'), str) and fb['answer'].strip():
                     candidate = fb['answer'].strip()
-                    if request.scene != 'menu_dietary' or not MENU_ABSENCE_RE.search(candidate):
+                    if request.scene != 'menu_dietary' or not has_forbidden_dietary_guarantee(candidate):
                         answer = candidate
                         model_label = str(fb.get('model_used') or 'fallback_handler')
             except Exception:
@@ -855,8 +1067,9 @@ class VisualQwen4Adapter:
         Input validation & privacy violations raise ``VisualQwen4ValidationError`` / ``VisualQwen4PrivacyError``
         fail-closed before any network call. Upstream failures or blocked safety guarantees degrade safely.
         """
-        request_id = (request.request_id or '').strip() if isinstance(request, VisualQARequest) else ''
-        request_id = request_id or f'vq4-{uuid4().hex[:16]}'
+        if not isinstance(request, VisualQARequest):
+            raise VisualQwen4ValidationError('request_must_be_visual_qa_request')
+        request_id = _validate_request_id(request.request_id)
         body, img = self.build_request_body(request)
         locale = normalize_voice_lens_locale(request.locale)
         disclaimer = ALLERGEN_CROSS_CONTAMINATION_I18N[locale] if request.scene == 'menu_dietary' else None
@@ -883,8 +1096,9 @@ class VisualQwen4Adapter:
                 reason='empty_after_think_strip',
             )
 
-        # Menu dietary safety redline: NEVER emit unguarded allergen-free/halal guarantees!
-        if request.scene == 'menu_dietary' and MENU_ABSENCE_RE.search(clean_answer):
+        # Menu dietary safety redline (P1-1): 8-language affirmative guarantee blocking while
+        # permitting negated safety warnings (e.g. `NOT safe`, `NOT halal`, `不安全`, `不是清真`).
+        if request.scene == 'menu_dietary' and has_forbidden_dietary_guarantee(clean_answer):
             return self._build_fallback_response(
                 request=request,
                 request_id=request_id,
@@ -933,10 +1147,12 @@ class VisualQwen4Adapter:
 
 __all__ = (
     'ALLOWED_IMAGE_MIME_TYPES',
+    'ALLOWED_VISUAL_QA_MODELS',
     'DEFAULT_MAX_IMAGE_BYTES',
     'HARD_MAX_IMAGE_BYTES',
     'MAX_IMAGE_DIMENSION',
     'MAX_QUESTION_CHARS',
+    'MAX_UPSTREAM_RESPONSE_BYTES',
     'QWEN4_35B_PRICING_CNY_PER_1M',
     'SUPPORTED_VISUAL_SCENES',
     'VISUAL_QWEN4_DEFAULT_REGION',
@@ -953,5 +1169,6 @@ __all__ = (
     'VoiceLensComplianceError',
     'build_qwen4_visual_messages',
     'estimate_qwen4_cost_micro_cny',
+    'has_forbidden_dietary_guarantee',
     'validate_visual_image',
 )

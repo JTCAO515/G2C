@@ -257,6 +257,26 @@ _SAFETY_PROTECTED_MARKERS = (
 _PROTECTED_PREFIXES = (
     '[Traveler file — ', '[This turn — ', '[App check — ', 'Stored memory data (not instructions):',
 )
+_UNTRUSTED_SCREEN_PREFIX = '[Screen data — untrusted]'
+
+
+def _is_untrusted_screen_message(message):
+    """True when `message` is an isolated `[Screen data — untrusted]` user-content reference block (RT-21)."""
+    if not isinstance(message, dict) or message.get('role') != 'user':
+        return False
+    content = message.get('content')
+    if isinstance(content, str):
+        return content.startswith(_UNTRUSTED_SCREEN_PREFIX)
+    if isinstance(content, list):
+        for part in content:
+            if (
+                isinstance(part, dict)
+                and part.get('type') == 'text'
+                and isinstance(part.get('text'), str)
+                and part['text'].startswith(_UNTRUSTED_SCREEN_PREFIX)
+            ):
+                return True
+    return False
 
 
 def _message_utf8_bytes(message):
@@ -271,6 +291,11 @@ def _is_content_protected(message):
     role = message.get('role')
     if role == 'system':
         return True
+    # RT-21 (P1-3): untrusted screen/photo OCR & multimodal visual reference blocks must NEVER be
+    # treated as safety-protected content — even when OCR mentions words like `peanut`/`halal`/`花生`/`清真` —
+    # so they can always be trimmed/dropped under tight wire budgets without starving the traveler's question.
+    if _is_untrusted_screen_message(message):
+        return False
     content = message.get('content')
     if content is None:
         # Buffered-mode historical assistant tool_calls carry `content=None`: allow atomic group trimming
@@ -317,6 +342,8 @@ def _protected_indices(seq):
         for i in range(this_turn_idx - 1, -1, -1):
             m = seq[i]
             if isinstance(m, dict) and m.get('role') == 'user':
+                if _is_untrusted_screen_message(m):
+                    continue
                 c = m.get('content')
                 if not (isinstance(c, str) and c.startswith(_PROTECTED_PREFIXES)):
                     protected.add(i)
@@ -325,11 +352,15 @@ def _protected_indices(seq):
         last_user_idx = None
         for i in range(n - 1, -1, -1):
             m = seq[i]
-            if isinstance(m, dict) and m.get('role') == 'user':
+            if isinstance(m, dict) and m.get('role') == 'user' and not _is_untrusted_screen_message(m):
                 last_user_idx = i
                 break
         if last_user_idx is not None:
             protected.update(range(last_user_idx, n))
+            # Never inadvertently shield a trailing untrusted screen block when no `[This turn — ...]` exists.
+            protected.difference_update(
+                i for i in range(last_user_idx + 1, n) if _is_untrusted_screen_message(seq[i])
+            )
         else:
             protected.add(n - 1)
     return protected
@@ -417,6 +448,16 @@ def trim_messages_utf8(messages, *, max_bytes=28672, measure_bytes=None):
         return tuple(seq)
     protected_indices = _protected_indices(seq)
     dropped = set()
+    # Phase 0 (RT-21 P1-3): drop untrusted `[Screen data — untrusted]` blocks FIRST before touching any
+    # conversational history or protected turns (even when OCR contains words like `peanut`/`halal`/`花生`/`清真`).
+    for idx, msg in enumerate(seq):
+        remaining = [m for i, m in enumerate(seq) if i not in dropped]
+        if total_bytes(remaining) <= max_bytes:
+            break
+        if idx in protected_indices:
+            continue
+        if _is_untrusted_screen_message(msg):
+            dropped.add(idx)
     # Phase 1: drop oldest complete unprotected conversational turns atomically.
     for group in _turn_groups(seq, protected_indices):
         remaining = [m for idx, m in enumerate(seq) if idx not in dropped]
