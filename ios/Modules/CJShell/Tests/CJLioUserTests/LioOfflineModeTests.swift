@@ -193,4 +193,37 @@ import Testing
         #expect(!used)
         #expect(!asked)
     }
+
+    /// P0-1 (EX-02 / RT-01): offline translation MUST fail closed when no consent file exists yet,
+    /// when the file is unreadable/legacy/cross-region, or when AI processing was declined.
+    @Test @MainActor func offlineAllowsTranslationFailsClosedUntilExplicitCurrentRegionOptIn() throws {
+        let directory = try folder()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let account = LioOfflineAccount(messageDirectory: directory, accountID: "a", isCurrent: { true })
+
+        // 1. Fresh account with NO consent file -> fail closed (never silently allow AI translation).
+        #expect(!account.allowsTranslation)
+
+        // 2. Legacy v1 consent file lacking version/region -> fail closed.
+        let consentDir = LioConsentStore.storageDirectory(inMessageDirectory: directory)
+        try FileManager.default.createDirectory(at: consentDir, withIntermediateDirectories: true)
+        let consentFile = consentDir.appendingPathComponent(LioConsentStore.fileName)
+        try Data(#"{"version":1,"storageAgreedAt":0,"aiProcessing":true,"aiChangedAt":0}"#.utf8).write(to: consentFile)
+        #expect(!account.allowsTranslation)
+
+        // 3. Cross-region consent (Singapore when active default is Beijing) -> fail closed.
+        try Data(#"{"version":1,"storageAgreedAt":0,"aiProcessing":true,"aiChangedAt":0,"aiDisclosureVersion":"2027-01-sg-v2","aiProcessingRegion":"ap-southeast-1","aiChoiceExplicit":true}"#.utf8).write(to: consentFile)
+        #expect(!account.allowsTranslation)
+
+        // 4. Corrupt consent file -> fail closed.
+        try Data("not-json".utf8).write(to: consentFile)
+        #expect(!account.allowsTranslation)
+
+        // 5. Explicit Opt-In for current region -> allows translation; turning off disables it again.
+        let consent = LioConsent.forSignedIn(store: LioConsentStore(directory: consentDir))
+        #expect(consent.setAIProcessing(true))
+        #expect(account.allowsTranslation)
+        #expect(consent.setAIProcessing(false))
+        #expect(!account.allowsTranslation)
+    }
 }

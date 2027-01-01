@@ -51,14 +51,15 @@ struct LioTimelineTurn: Sendable {
             ? LioPlaceMentions.resolve(answer: message.answer, entities: message.rich?.entities ?? [], in: repository) : []
         memoryPrompt = richEnabled && message.rich?.memoryPrompt == true
         cards = richEnabled ? message.rich?.cards ?? [] : []
-        showCards = richEnabled ? LioCatalogCard.cards((message.rich?.show ?? []).compactMap {
+        let showCardsEnabled = richEnabled || message.rich?.answerBlockV2 != nil
+        showCards = showCardsEnabled ? LioCatalogCard.cards((message.rich?.show ?? []).compactMap {
             try? JSONSerialization.jsonObject(with: $0)
         }) : []
         answerBlockV2 = message.rich?.answerBlockV2
         memoryNote = richEnabled && memoryNoteEnabled ? LioMemoryUsedNote(message.rich?.memoryUsed) : nil
         memoryUsed = richEnabled ? Self.displayable(message.rich?.memoryUsed) : nil
         memoryTags = message.memoryTags.filter { LioPublicDisplay.permitsText($0.text) }
-        sources = Self.projectSources(message.sources.map { ($0.title, $0.link) }, messageID: message.id)
+        sources = Self.projectSources(message.sources.map { ($0.title, $0.link, $0.targetRef, $0.sourceID) }, messageID: message.id)
         status = Self.status(message.state, activity: message.activity, answer: message.answer)
     }
 
@@ -79,7 +80,7 @@ struct LioTimelineTurn: Sendable {
         // Native calendar/rich summaries keep their actual type and binding in exploration.trip.
         itinerary = nil
         memoryTags = message.memoryTags.filter { LioPublicDisplay.permitsText($0.text) }
-        sources = Self.projectSources(message.sources.map { ($0.title, $0.link) }, messageID: message.id)
+        sources = Self.projectSources(message.sources.map { ($0.title, $0.link, nil, nil) }, messageID: message.id)
         status = Self.status(message.state, activity: message.activity, answer: message.answer)
     }
 
@@ -91,11 +92,17 @@ struct LioTimelineTurn: Sendable {
         return LioTimelineWire.MemoryUsed(items: shown, total: max(used.total, shown.count))
     }
 
-    private static func projectSources(_ values: [(String, URL?)], messageID: String) -> [LioSource] {
+    private static func projectSources(_ values: [(String, URL?, String?, String?)], messageID: String) -> [LioSource] {
         values.enumerated().compactMap { index, source in
             guard LioPublicDisplay.permitsText(source.0) else { return nil }
             let url = source.1.flatMap { LioPublicDisplay.permitsSource($0) ? $0 : nil }
-            return LioSource(id: "\(messageID).\(index)", title: source.0, url: url)
+            return LioSource(
+                id: "\(messageID).\(index)",
+                title: source.0,
+                url: url,
+                targetRef: source.2,
+                sourceID: source.3
+            )
         }
     }
 
@@ -436,7 +443,9 @@ private actor LioTimelineSession {
         case (false, .notSent):
             return .notSent
         case (false, nil):
-            let locale: LioTimelineWire.Locale = question.language == .english ? .english : .chinese
+            // RT-22: pass all 8 supported wire codes faithfully (`en, zh, fr, ja, ru, es, ko, de`)
+            // without collapsing the 6 non-EN/ZH languages into `.chinese`.
+            let locale = LioTimelineWire.Locale(rawValue: question.language.wireCode) ?? .english
             if let destination {
                 // A chip's ticket rides only on LIO-message.2; any other version sends the words as typed.
                 original = try LioTimelineWire.Send(messageID: question.messageID, text: question.text, locale: locale,

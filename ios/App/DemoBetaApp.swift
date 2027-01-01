@@ -119,7 +119,9 @@ struct DemoBetaRootView: View {
                 .lioReminderScope(trip.messages.lioReminderScope)
                 .lioToolServices(LioToolServices().with(profileSource))
                 .task(id: trip.messages.lioMessageDirectory) {
-                    LioTripPassStore.shared.configure(entitlementSyncHandler: trip.lioStoreKitSyncHandler)
+                    if LioAppStoreReleaseFeature.showsTripPassStore() {
+                        LioTripPassStore.shared.configure(entitlementSyncHandler: trip.lioStoreKitSyncHandler)
+                    }
                     LioCallLioLifecycleCoordinator.shared.configureHostSession(
                         endpoint: trip.lioCallLioEndpoint,
                         bearerProvider: trip.lioCallLioBearerProvider

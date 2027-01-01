@@ -169,7 +169,23 @@ struct LioMemoryConsentTests {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try Data(#"{"version":1,"storageAgreedAt":0,"aiProcessing":true,"aiChangedAt":0}"#.utf8)
             .write(to: directory.appendingPathComponent(LioConsentStore.fileName))
-        let value = consent(root)
+        let legacy = consent(root)
+        #expect(legacy.storageAgreed)
+        #expect(!legacy.aiProcessing && legacy.needsAIReconfirmation)
+        #expect(legacy.memoryChoice == .undecided && legacy.memoryCandidateGate == .hide)
+        #expect(legacy.setAIProcessing(true))
+        #expect(legacy.aiProcessing && legacy.memoryChoice == .undecided && legacy.memoryCandidateGate == .ask)
+
+        let currentRoot = try temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: currentRoot) }
+        let currentDirectory = LioConsentStore.storageDirectory(inMessageDirectory: currentRoot)
+        try FileManager.default.createDirectory(at: currentDirectory, withIntermediateDirectories: true)
+        let currentPayload = """
+        {"version":1,"storageAgreedAt":0,"aiProcessing":true,"aiChangedAt":0,"aiDisclosureVersion":"\(LioConsent.currentAIDisclosureVersion)","aiProcessingRegion":"\(LioAIProcessingRegion.defaultRegion.rawValue)","aiChoiceExplicit":true}
+        """
+        try Data(currentPayload.utf8)
+            .write(to: currentDirectory.appendingPathComponent(LioConsentStore.fileName))
+        let value = consent(currentRoot)
         #expect(value.storageAgreed && value.aiProcessing)
         #expect(value.memoryChoice == .undecided && value.memoryCandidateGate == .ask)
     }

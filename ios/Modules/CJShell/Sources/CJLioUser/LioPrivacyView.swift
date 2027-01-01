@@ -18,7 +18,7 @@ struct LioPrivacyView: View {
             Section {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                     Text(LioConsentCopy.aiTitle(language)).font(.headline).foregroundStyle(LioTheme.ink)
-                    Text(consent.aiProcessing ? LioConsentCopy.aiOnDetail(language) : LioConsentCopy.aiOffDetail(language))
+                    Text(consent.aiProcessing ? LioConsentCopy.aiOnDetail(language, region: consent.activeRegion) : LioConsentCopy.aiOffDetail(language))
                         .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("lio.privacy.ai-detail")
@@ -43,11 +43,11 @@ struct LioPrivacyView: View {
         .lioPage()
         .navigationTitle(LioConsentCopy.privacyTitle(language))
         .navigationBarTitleDisplayMode(.inline)
-        .alert(LioConsentCopy.turnOffConfirm(language), isPresented: $confirmingOff) {
+        .alert(LioConsentCopy.turnOffConfirm(language, region: consent.activeRegion), isPresented: $confirmingOff) {
             Button(LioConsentCopy.turnOff(language), role: .destructive) { change(to: false) }
             Button(LioConsentCopy.cancel(language), role: .cancel) {}
         }
-        .alert(LioConsentCopy.turnOnConfirm(language), isPresented: $confirmingOn) {
+        .alert(LioConsentCopy.turnOnConfirm(language, region: consent.activeRegion), isPresented: $confirmingOn) {
             Button(LioConsentCopy.turnOn(language)) { change(to: true) }
             Button(LioConsentCopy.cancel(language), role: .cancel) {}
         }
