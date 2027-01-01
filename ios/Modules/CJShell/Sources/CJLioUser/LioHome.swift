@@ -1688,6 +1688,7 @@ private struct LioHomeBody<MenuContent: View>: View {
         .environment(\.lioTaxiEntry, taxiEntry)
         .environment(\.lioLocationConsent, locationConsent)
         .environment(\.lioConsent, consent)
+        .environment(\.lioAIProcessingRegion, consent?.activeRegion ?? .defaultRegion)
         .environment(\.lioChatReviewConsent, chatReview)
         // The latest check, not the one from when this screen was first made: the app going to the background and
         // coming back builds a new session for the same account without rebuilding this screen.
@@ -2709,7 +2710,8 @@ private struct LioHomeBody<MenuContent: View>: View {
             LioAIOptInConsentSheet(
                 language: language,
                 isReconfirmation: consent?.needsAIReconfirmation == true,
-                region: consent?.activeRegion ?? .defaultRegion
+                region: consent?.activeRegion ?? .defaultRegion,
+                saveFailed: $aiOptInSaveFailed
             ) { allow in
                 if consent?.setAIProcessing(allow, isCurrent: toolsSessionIsCurrent) == true {
                     aiOptInPromptDismissedThisRun = true
@@ -2718,18 +2720,6 @@ private struct LioHomeBody<MenuContent: View>: View {
                     aiOptInSaveFailed = true
                 }
             }
-        }
-        .alert(language.pick(
-            en: "Could not save your choice. Try again.",
-            zh: "没能保存你的选择，请再试一次。",
-            fr: "Impossible d’enregistrer votre choix. Réessayez.",
-            ja: "選択を保存できませんでした。もう一度お試しください。",
-            ru: "Не удалось сохранить выбор. Попробуйте ещё раз.",
-            es: "No se pudo guardar tu elección. Inténtalo de nuevo.",
-            ko: "선택을 저장하지 못했습니다. 다시 시도해 주세요.",
-            de: "Deine Auswahl konnte nicht gespeichert werden. Bitte versuche es erneut."
-        ), isPresented: $aiOptInSaveFailed) {
-            Button(language.pick(en: "OK", zh: "好", fr: "OK", ja: "OK", ru: "ОК", es: "Aceptar", ko: "확인", de: "OK")) {}
         }
         // #2790: asked once, only once the server has said
         // whether this account already chose.
@@ -3540,7 +3530,7 @@ private struct LioHomeBody<MenuContent: View>: View {
         let latestNotice = isLatestCard ? tripPlan?.notice : nil
         let hasFeedback = answerFeedback != nil && shown
         let turnRoutableTools: Set<LioTool> = ((answerRichOn && turn.status == .finished && !turn.cards.isEmpty) || turn.answerBlockV2 != nil) ? chatRoutableTools : []
-        let turnSavePhrase: LioSavePhraseAction? = (answerRichOn && turn.status == .finished && !turn.showCards.isEmpty) ? savePhraseHandler : nil
+        let turnSavePhrase: LioSavePhraseAction? = ((answerRichOn || turn.answerBlockV2 != nil) && turn.status == .finished && !turn.showCards.isEmpty) ? savePhraseHandler : nil
         let core = LioTurnRowCoreProps(
             turn: turn,
             language: language,

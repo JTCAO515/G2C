@@ -509,11 +509,15 @@ struct LioV4AnswerBlockV2Tests {
         // Non-Beijing Palace Museums (official_only: false) must NOT be falsely blocked by "故宫"/"Palace Museum".
         for allowedSeller in [
             "香港故宫文化博物馆",
+            "香港故宮文化博物館",
             "Hong Kong Palace Museum",
             "HKPM Official Ticket",
             "台北故宫博物院",
+            "台北故宮博物院",
+            "臺北故宮博物院",
             "National Palace Museum Taipei",
             "沈阳故宫",
+            "瀋陽故宮",
             "Shenyang Imperial Palace",
         ] {
             #expect(

@@ -120,9 +120,9 @@ public enum LioV4AnswerBlockV2Identity {
     ]
 
     private static let nonBeijingPalaceMuseumExclusions: [String] = [
-        "香港故宫", "hong kong palace", "hkpm",
-        "台北故宫", "taipei palace", "national palace museum",
-        "沈阳故宫", "shenyang imperial palace", "mukden palace",
+        "香港故宫", "香港故宮", "hong kong palace", "hkpm",
+        "台北故宫", "台北故宮", "臺北故宮", "taipei palace", "national palace museum",
+        "沈阳故宫", "瀋陽故宮", "shenyang imperial palace", "mukden palace",
     ]
 
     /// Short ASCII acronyms matched only on ASCII word boundaries so they never collide with unrelated words.

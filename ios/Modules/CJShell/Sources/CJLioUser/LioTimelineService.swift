@@ -51,7 +51,8 @@ struct LioTimelineTurn: Sendable {
             ? LioPlaceMentions.resolve(answer: message.answer, entities: message.rich?.entities ?? [], in: repository) : []
         memoryPrompt = richEnabled && message.rich?.memoryPrompt == true
         cards = richEnabled ? message.rich?.cards ?? [] : []
-        showCards = richEnabled ? LioCatalogCard.cards((message.rich?.show ?? []).compactMap {
+        let showCardsEnabled = richEnabled || message.rich?.answerBlockV2 != nil
+        showCards = showCardsEnabled ? LioCatalogCard.cards((message.rich?.show ?? []).compactMap {
             try? JSONSerialization.jsonObject(with: $0)
         }) : []
         answerBlockV2 = message.rich?.answerBlockV2

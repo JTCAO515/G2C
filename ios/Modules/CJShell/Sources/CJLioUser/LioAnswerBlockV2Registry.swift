@@ -956,8 +956,67 @@ enum LioAnswerBlockV2ActionResolver {
         )
     }
 
+    private static let blockedSourceHostSuffixes: [String] = [
+        ".localhost", ".local", ".internal", ".localdomain", ".lan",
+        ".home.arpa", ".corp", ".invalid", ".example", ".test",
+    ]
+
+    private static let blockedSourceExactOrParentDomains: Set<String> = [
+        "localhost", "example.com", "example.org", "example.net",
+        "bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd",
+        "buff.ly", "rb.gy", "shorturl.at", "dwz.cn", "url.cn", "suo.im", "t.cn",
+    ]
+
+    private static func isIPv4Literal(_ host: String) -> Bool {
+        let parts = host.split(separator: ".", omittingEmptySubsequences: false)
+        guard parts.count == 4 else { return false }
+        return parts.allSatisfy { part in
+            guard !part.isEmpty, part.count <= 3, part.allSatisfy(\.isASCII), part.allSatisfy(\.isNumber),
+                  let octet = Int(part) else {
+                return false
+            }
+            return octet >= 0 && octet <= 255
+        }
+    }
+
+    /// Host safety guard for same-turn server-authorized source citations (RT-15):
+    /// allows standard official domains (`.gov.cn`/`.gov.hk`/`.gov.mo`/`.edu.cn`/etc. and server-signed
+    /// same-turn official source domains like `www.hongkongairport.com`, `www.mtr.com.hk`, `www.pumch.cn`)
+    /// while rejecting reserved/test/internal hosts, raw IP literals, malformed labels, and link shorteners.
+    static func isPermittedVerifiedSourceHost(_ rawHost: String) -> Bool {
+        let trimmed = rawHost.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return false }
+        var components = URLComponents()
+        components.scheme = "https"
+        components.host = trimmed
+        guard let asciiHost = components.url?.host?.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ".")),
+              !asciiHost.isEmpty,
+              asciiHost.utf8.allSatisfy({ $0 < 128 }),
+              !asciiHost.contains(":"),
+              !isIPv4Literal(asciiHost) else {
+            return false
+        }
+        let labels = asciiHost.split(separator: ".", omittingEmptySubsequences: false)
+        guard labels.count >= 2 else { return false }
+        for label in labels {
+            guard !label.isEmpty, !label.hasPrefix("-"), !label.hasSuffix("-"),
+                  label.allSatisfy({ ($0 >= "a" && $0 <= "z") || ($0 >= "0" && $0 <= "9") || $0 == "-" }) else {
+                return false
+            }
+        }
+        for suffix in blockedSourceHostSuffixes {
+            if asciiHost.hasSuffix(suffix) { return false }
+        }
+        for blocked in blockedSourceExactOrParentDomains {
+            if asciiHost == blocked || asciiHost.hasSuffix("." + blocked) {
+                return false
+            }
+        }
+        return true
+    }
+
     /// 7. Strictly resolves a `verified_link_card` (`.source`) by exact `targetRef` / `sourceID` match
-    /// against same-turn authorized `turnSources` + HTTPS official domain whitelist (RT-15).
+    /// against same-turn authorized `turnSources` + HTTPS / host safety validation (RT-15).
     /// NEVER falls back to `turnSources.first` or fuzzy title matching; returns `nil` on miss or ambiguity.
     static func verifiedSourceURL(
         for card: LioV4AnswerBlockV2VerifiedLinkCardBlock,
@@ -979,8 +1038,9 @@ enum LioAnswerBlockV2ActionResolver {
         var normalizedSet = Set<String>()
         for source in matchedSources {
             guard let url = source.url,
-                  LioExternalLinkGate.isAllowedMarkdownLink(url, allowedSourceURLs: nil),
-                  let normalized = LioExternalLinkGate.normalizedURLString(url) else {
+                  let normalized = LioExternalLinkGate.normalizedURLString(url),
+                  let host = LioExternalLinkGate.normalizedHost(url),
+                  isPermittedVerifiedSourceHost(host) else {
                 continue
             }
             if normalizedSet.insert(normalized).inserted {

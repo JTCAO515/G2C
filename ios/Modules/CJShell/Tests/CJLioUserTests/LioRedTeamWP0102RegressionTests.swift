@@ -75,14 +75,49 @@ struct LioRedTeamWP0102RegressionTests {
         #expect(LioAnswerBlockV2ActionResolver.verifiedSourceURL(for: palaceCard, turnSources: [beilinSource, palaceSource]) == palaceSource.url)
         #expect(LioAnswerBlockV2ActionResolver.verifiedSourceURL(for: palaceCard, turnSources: [palaceSource, beilinSource]) == palaceSource.url)
 
-        // 4. Case-insensitive UUID match works; untrusted domain or HTTP fails closed.
+        // 4. Case-insensitive UUID match works; official S1/S2 server-authorized domains pass, while HTTP / reserved / internal / shortener / IP fail closed.
         let upperBeilinCard = makeSourceCard(targetRef: beilinRef.uppercased(), label: "Beilin")
         #expect(LioAnswerBlockV2ActionResolver.verifiedSourceURL(for: upperBeilinCard, turnSources: [beilinSource]) == beilinSource.url)
 
-        let httpSource = LioSource(id: "http", title: "HTTP", url: URL(string: "http://www.dpm.org.cn/"), targetRef: palaceRef)
-        let evilSource = LioSource(id: "evil", title: "Evil", url: URL(string: "https://phishing.invalid/dpm"), targetRef: palaceRef)
-        #expect(LioAnswerBlockV2ActionResolver.verifiedSourceURL(for: palaceCard, turnSources: [httpSource]) == nil)
-        #expect(LioAnswerBlockV2ActionResolver.verifiedSourceURL(for: palaceCard, turnSources: [evilSource]) == nil)
+        let officialS1S2URLs = [
+            "https://www.shanghai.gov.cn/nw12344/20261201/guide.html",
+            "https://www.mtr.com.hk/en/customer/services/airport_express_index.html",
+            "https://www.hongkongairport.com/en/transport/to-from-airport/airport-express.page",
+            "https://www.pumch.cn/international.html",
+        ]
+        for (idx, rawURL) in officialS1S2URLs.enumerated() {
+            let ref = "00000000-0000-0000-0000-00000000c00\(idx)"
+            let url = try #require(URL(string: rawURL))
+            let source = LioSource(id: "s1-\(idx)", title: "Official \(idx)", url: url, targetRef: ref)
+            let card = makeSourceCard(targetRef: ref, label: "Official \(idx)")
+            #expect(
+                LioAnswerBlockV2ActionResolver.verifiedSourceURL(for: card, turnSources: [beilinSource, source]) == url,
+                "RT-15 P1-1: same-turn official source \(rawURL) must not be falsely blocked"
+            )
+            // Unmatched ref still fails closed even when official source is present at index 0.
+            let wrongRefCard = makeSourceCard(targetRef: "00000000-0000-0000-0000-00000000d99\(idx)", label: "Wrong Ref")
+            #expect(LioAnswerBlockV2ActionResolver.verifiedSourceURL(for: wrongRefCard, turnSources: [source]) == nil)
+        }
+
+        let blockedURLs = [
+            "http://www.dpm.org.cn/",
+            "https://phishing.invalid/dpm",
+            "https://evil.example/dpm",
+            "https://example.com/dpm",
+            "https://localhost/dpm",
+            "https://service.local/dpm",
+            "https://127.0.0.1/dpm",
+            "https://bit.ly/fake-dpm",
+            "https://api.go2china.space/internal",
+            "https://user:pass@www.dpm.org.cn/",
+        ]
+        for rawURL in blockedURLs {
+            let badSource = LioSource(id: "bad", title: "Bad", url: URL(string: rawURL), targetRef: palaceRef)
+            #expect(
+                LioAnswerBlockV2ActionResolver.verifiedSourceURL(for: palaceCard, turnSources: [badSource]) == nil,
+                "RT-15: \(rawURL) must be rejected"
+            )
+        }
 
         // 5. Conflicting URLs bound to the same targetRef fail closed.
         let conflictingPalace = LioSource(id: "msg.2", title: "Conflict", url: URL(string: "https://weather.com.cn/"), targetRef: palaceRef)
@@ -255,10 +290,68 @@ struct LioRedTeamWP0102RegressionTests {
         #expect(kept.contains(stepsCard), "RT-17 / EX-04: steps card must never disappear under answerBlockV2")
         #expect(!kept.contains(sourceCard), "RT-17: legacy source card should deduplicate when answerBlockV2 already has verifiedLinkCard")
 
-        // Static check: LioHome.swift wires coexistingShowCards into LioCatalogCards inside the answerBlockV2 branch.
+        // Static check: LioHome.swift wires coexistingShowCards into LioCatalogCards inside the answerBlockV2 branch
+        // and keeps savePhraseHandler enabled whenever answerBlockV2 != nil even if answerRichOn is false (P1-2).
         let homeURL = Self.repoRoot.appendingPathComponent("ios/Modules/CJShell/Sources/CJLioUser/LioHome.swift")
         let homeSource = try String(contentsOf: homeURL, encoding: .utf8)
         #expect(homeSource.contains("LioAnswerBlockV2ShowCardCoexistence.coexistingShowCards("))
+        #expect(homeSource.contains("((answerRichOn || turn.answerBlockV2 != nil) && turn.status == .finished && !turn.showCards.isEmpty)"))
+
+        // P1-2: LioTimelineTurn preserves showCards when richEnabled == false and answerBlockV2 != nil.
+        let convID = "lio-dialogue-0123456789abcdef0123456789abcdef"
+        let pageJSON = Data("""
+            {
+              "version": "LIO-timeline.2",
+              "conversation_id": "\(convID)",
+              "messages": [
+                {
+                  "message_id": "m-rt17-p1-2",
+                  "text": "Take me to the hotel and ask for restroom",
+                  "status": "completed",
+                  "answer": "Show these cards to the driver and staff.",
+                  "sources": [],
+                  "rich": {
+                    "version": "AnswerBlock.v2",
+                    "show": {
+                      "version": "cards.1",
+                      "cards": [
+                        {"kind": "driver", "destination_zh": "北京王府井希尔顿酒店", "address_zh": "王府井东街8号"},
+                        {"kind": "ask", "zh": "请问洗手间在哪里？", "gloss": "Where is the restroom?"}
+                      ]
+                    },
+                    "answer_block_v2": {
+                      "schema": "AnswerBlock.v2",
+                      "batch_id": "00000000-0000-0000-0000-000000000001",
+                      "view_ref": "00000000-0000-0000-0000-000000000002",
+                      "revision": 1,
+                      "risk": "R3",
+                      "release": "verified_batch",
+                      "projection_id": "00000000-0000-0000-0000-000000000500",
+                      "authority_ref": "00000000-0000-0000-0000-000000000501",
+                      "blocks": [
+                        {
+                          "kind": "prose",
+                          "block_id": "00000000-0000-0000-0000-000000000010",
+                          "runs": [{"type": "text", "text": "Show the driver and ask cards below."}]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "next_before": null
+            }
+            """.utf8)
+        let decodedPage = try LioTimelineWire.decodePage(pageJSON, for: convID, version: .v2)
+        let wireMessage = try #require(decodedPage.messages.first)
+        let turnWithRichOff = LioTimelineTurn(wireMessage, richEnabled: false)
+        #expect(turnWithRichOff.answerBlockV2 != nil)
+        #expect(turnWithRichOff.showCards.count == 2, "P1-2: answerBlockV2 turns must keep showCards even when richEnabled is false")
+        let coexistingFromRichOff = LioAnswerBlockV2ShowCardCoexistence.coexistingShowCards(
+            from: turnWithRichOff.showCards,
+            with: try #require(turnWithRichOff.answerBlockV2)
+        )
+        #expect(coexistingFromRichOff.count == 2)
     }
 
     // MARK: - RT-22: 8-Language Wire Transmission for Short Prompts + Resend Byte Preservation
@@ -355,5 +448,18 @@ struct LioRedTeamWP0102RegressionTests {
         let plistSource = try String(contentsOf: Self.repoRoot.appendingPathComponent("ios/App/Info.plist"), encoding: .utf8)
         #expect(plistSource.contains("<key>UIBackgroundModes</key>"))
         #expect(plistSource.contains("<string>audio</string>"))
+
+        // P0-2: LioPrivacyView & PublicInformation propagate active AI processing region; P1-3: save-failed alert lives inside LioAIOptInConsentSheet.
+        let privacyViewSource = try String(contentsOf: Self.repoRoot.appendingPathComponent("ios/Modules/CJShell/Sources/CJLioUser/LioPrivacyView.swift"), encoding: .utf8)
+        #expect(privacyViewSource.contains("LioConsentCopy.aiOnDetail(language, region: consent.activeRegion)"))
+        #expect(privacyViewSource.contains("LioConsentCopy.turnOffConfirm(language, region: consent.activeRegion)"))
+        #expect(privacyViewSource.contains("LioConsentCopy.turnOnConfirm(language, region: consent.activeRegion)"))
+
+        let publicInfoSource = try String(contentsOf: Self.repoRoot.appendingPathComponent("ios/Modules/CJShell/Sources/CJShell/PublicInformation.swift"), encoding: .utf8)
+        #expect(publicInfoSource.contains("@Environment(\\.lioAIProcessingRegion)"))
+        #expect(publicInfoSource.contains("aiRegion: aiRegion ?? environmentAIRegion"))
+
+        let consentSource = try String(contentsOf: Self.repoRoot.appendingPathComponent("ios/Modules/CJShell/Sources/CJLioUser/LioConsent.swift"), encoding: .utf8)
+        #expect(consentSource.contains("isPresented: $saveFailed"))
     }
 }

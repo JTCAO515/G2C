@@ -380,6 +380,9 @@ private struct LioConsentSessionKey: EnvironmentKey {
 }
 
 extension EnvironmentValues {
+    /// Active AI processing region exposed across `CJShell` & `CJLioUser` privacy views (RT-01 / EX-02).
+    @Entry public var lioAIProcessingRegion: LioAIProcessingRegion = .defaultRegion
+
     /// The account's consent record (#1747); nil only where no home screen made one (previews, tests).
     var lioConsent: LioConsent? {
         get { self[LioConsentKey.self] }
@@ -412,7 +415,22 @@ struct LioAIOptInConsentSheet: View {
     let language: LioLanguage
     let isReconfirmation: Bool
     var region: LioAIProcessingRegion = .defaultRegion
+    @Binding var saveFailed: Bool
     let onChoose: (Bool) -> Void
+
+    init(
+        language: LioLanguage,
+        isReconfirmation: Bool,
+        region: LioAIProcessingRegion = .defaultRegion,
+        saveFailed: Binding<Bool> = .constant(false),
+        onChoose: @escaping (Bool) -> Void
+    ) {
+        self.language = language
+        self.isReconfirmation = isReconfirmation
+        self.region = region
+        self._saveFailed = saveFailed
+        self.onChoose = onChoose
+    }
 
     var body: some View {
         NavigationStack {
@@ -470,6 +488,18 @@ struct LioAIOptInConsentSheet: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .interactiveDismissDisabled(false)
+        .alert(language.pick(
+            en: "Could not save your choice. Try again.",
+            zh: "没能保存你的选择，请再试一次。",
+            fr: "Impossible d’enregistrer votre choix. Réessayez.",
+            ja: "選択を保存できませんでした。もう一度お試しください。",
+            ru: "Не удалось сохранить выбор. Попробуйте ещё раз.",
+            es: "No se pudo guardar tu elección. Inténtalo de nuevo.",
+            ko: "선택을 저장하지 못했습니다. 다시 시도해 주세요.",
+            de: "Deine Auswahl konnte nicht gespeichert werden. Bitte versuche es erneut."
+        ), isPresented: $saveFailed) {
+            Button(language.pick(en: "OK", zh: "好", fr: "OK", ja: "OK", ru: "ОК", es: "Aceptar", ko: "확인", de: "OK")) {}
+        }
     }
 }
 #endif
