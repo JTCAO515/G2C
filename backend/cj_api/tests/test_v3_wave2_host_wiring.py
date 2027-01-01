@@ -556,7 +556,12 @@ class HarnessHostDefaultsAndMixedErasureTests(unittest.TestCase):
 
         binding = bound(len(database.rows))
         original = SimpleNamespace(locale='en', question_day=DAY)
-        dispatch.execute(worker, binding, SimpleNamespace(sequence=1), 'Any tips for Shanghai?', original)
+        # RT-13 (#3653): `worker.memory_run` above only stubs `snapshot.epoch=7` without `_memory_messages`,
+        # which causes `answer_memory()` to fall back to `withheld` (now strictly blocked in Zone 2).
+        # Explicitly grant `memory='given'` so this test exercises authorized Zone-2 traveler placement
+        # alongside Zone-4 dynamic trip placement and scope_epoch=7 binding.
+        with mock.patch.object(host, 'answer_memory', return_value=((), 'given')):
+            dispatch.execute(worker, binding, SimpleNamespace(sequence=1), 'Any tips for Shanghai?', original)
 
         self.assertEqual(len(worker.operations), 1)
         sent_messages = worker.operations[0][2].messages
